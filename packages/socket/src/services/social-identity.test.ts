@@ -138,6 +138,7 @@ describe("OIDC signature and claim validation", () => {
       provider: "google",
       subject: "subject-1",
       email: "user@example.com",
+      emailAuthoritative: false,
     })
     await expect(
       verifier.verify(
@@ -149,6 +150,34 @@ describe("OIDC signature and claim validation", () => {
     ).resolves.toMatchObject({ email: null })
     expect(fetchKeys).toHaveBeenCalledTimes(1)
   })
+  it.each([
+    [{ email: "User@GMAIL.com" }, true],
+    [{ email: "member@workspace.example", hd: "workspace.example" }, true],
+    [{ email: "former-owner@external.example" }, false],
+    [{ email: "member@gmail.com.attacker.example" }, false],
+    [{ email: "member@external.example", hd: "" }, false],
+    [{ email: "member@external.example", hd: 123 }, false],
+    [
+      {
+        email: "member@workspace.example",
+        hd: "workspace.example",
+        email_verified: false,
+      },
+      false,
+    ],
+  ])(
+    "requires current Google mailbox authority for direct account creation: %j",
+    async (claims, emailAuthoritative) => {
+      await expect(
+        new SocialIdentityVerifier(fetchKeys, () => clock).verify(
+          token(claims),
+          google,
+          "the-nonce",
+          clock,
+        ),
+      ).resolves.toMatchObject({ emailAuthoritative })
+    },
+  )
   it.each([
     { iss: "https://attacker.test" },
     { aud: "another-client" },
@@ -227,6 +256,7 @@ describe("OIDC signature and claim validation", () => {
     ).resolves.toMatchObject({
       provider: "apple",
       email: "private@privaterelay.appleid.com",
+      emailAuthoritative: true,
     })
     await expect(
       verifier.verify(
@@ -235,7 +265,11 @@ describe("OIDC signature and claim validation", () => {
         "the-nonce",
         clock,
       ),
-    ).resolves.toMatchObject({ subject: "subject-1", email: null })
+    ).resolves.toMatchObject({
+      subject: "subject-1",
+      email: null,
+      emailAuthoritative: false,
+    })
   })
   it("exchanges a Google code with matching redirect and PKCE, never exposing other tokens", async () => {
     const requests: Array<{ url: string; init?: RequestInit }> = []
@@ -257,6 +291,7 @@ describe("OIDC signature and claim validation", () => {
       provider: "google",
       subject: "subject-1",
       email: "user@example.com",
+      emailAuthoritative: false,
     })
     const body = requests[0].init!.body as URLSearchParams
     expect(body.get("code_verifier")).toBe("verifier")

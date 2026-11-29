@@ -386,5 +386,6 @@
   "Please verify your existing account or contact support before connecting it.": "אמת את החשבון הקיים שלך או פנה לתמיכה לפני קישורו.",
   "Please try again and confirm your existing account password.": "נסה שוב ואשר את הסיסמה של החשבון הקיים.",
   "Unable to complete sign-in. Please try again.": "לא ניתן להשלים את ההתחברות. נסה שוב.",
-  "Sign-in was cancelled. You can try again or use email.": "ההתחברות בוטלה. אפשר לנסות שוב או להתחבר עם אימייל."
+  "Sign-in was cancelled. You can try again or use email.": "ההתחברות בוטלה. אפשר לנסות שוב או להתחבר עם אימייל.",
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "לכתובת Google זו יש ליצור תחילה חשבון Tadazz באמצעות אימייל ולאמת את הכתובת. לאחר מכן יש לבחור שוב ב-Google ולאשר את סיסמת Tadazz כדי לקשר את החשבונות."
 }

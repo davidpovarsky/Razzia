@@ -386,5 +386,6 @@
   "Please verify your existing account or contact support before connecting it.": "Bağlamadan önce mevcut hesabınızı doğrulayın veya destekle iletişime geçin.",
   "Please try again and confirm your existing account password.": "Yeniden deneyin ve mevcut hesabınızın şifresini doğrulayın.",
   "Unable to complete sign-in. Please try again.": "Giriş tamamlanamadı. Lütfen yeniden deneyin.",
-  "Sign-in was cancelled. You can try again or use email.": "Giriş iptal edildi. Yeniden deneyebilir veya e-posta kullanabilirsiniz."
+  "Sign-in was cancelled. You can try again or use email.": "Giriş iptal edildi. Yeniden deneyebilir veya e-posta kullanabilirsiniz.",
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Bu Google e-posta adresi için önce e-posta ile bir Tadazz hesabı oluşturup adresinizi doğrulayın. Ardından tekrar Google’ı seçin ve hesapları bağlamak için Tadazz şifrenizi onaylayın."
 }

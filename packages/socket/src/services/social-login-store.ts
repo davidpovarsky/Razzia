@@ -61,10 +61,14 @@ interface FlowRow {
   return_path: string
   created_at: number
 }
-interface HandoffRow extends VerifiedSocialIdentity {
+interface HandoffRow extends Omit<
+  VerifiedSocialIdentity,
+  "emailAuthoritative"
+> {
   digest: string
   return_path: string
   attempts: number
+  email_authoritative: number
 }
 
 export function beginSocialLogin(provider: SocialProvider, returnTo: unknown) {
@@ -122,8 +126,8 @@ export function createSocialHandoff(
   const token = opaqueSocialValue()
   getAccountDb()
     .prepare(
-      `INSERT INTO social_login_handoffs(digest,browser_digest,provider,subject,email,return_path,expires_at)
-    VALUES(?,?,?,?,?,?,?)`,
+      `INSERT INTO social_login_handoffs(digest,browser_digest,provider,subject,email,email_authoritative,return_path,expires_at)
+    VALUES(?,?,?,?,?,?,?,?)`,
     )
     .run(
       digest("handoff", token),
@@ -131,6 +135,7 @@ export function createSocialHandoff(
       identity.provider,
       identity.subject,
       identity.email,
+      identity.emailAuthoritative === true ? 1 : 0,
       socialReturnTo(returnPath),
       Date.now() + SOCIAL_HANDOFF_SECONDS * 1000,
     )
@@ -145,7 +150,7 @@ function pendingHandoff(
   return (
     (getAccountDb()
       .prepare(
-        `SELECT digest,provider,subject,email,return_path,attempts FROM social_login_handoffs
+        `SELECT digest,provider,subject,email,email_authoritative,return_path,attempts FROM social_login_handoffs
     WHERE digest=? AND browser_digest=? AND expires_at>? AND attempts<5`,
       )
       .get(digest("handoff", token), digest("browser", browser), Date.now()) as
@@ -248,6 +253,11 @@ export async function completeSocialLogin(
       } else {
         if (!pending.email || linkOwner)
           throw new Error("social-account-unavailable")
+        // An old Google Account can retain a verified external address after
+        // the mailbox changes hands. Do not create a persistent social login
+        // anchored to that address until Tadazz has verified current ownership.
+        if (pending.email_authoritative !== 1)
+          throw new Error("social-email-verification-required")
         const id = randomUUID(),
           now = Date.now()
         // A new social-only account has no known password. A later verified

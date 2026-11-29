@@ -177,6 +177,8 @@ export interface VerifiedSocialIdentity {
   subject: string
   /** Only a provider-verified email; no browser `user` payload is trusted. */
   email: string | null
+  /** Whether the provider currently controls the mailbox used for recovery. */
+  emailAuthoritative: boolean
 }
 
 const object = (value: unknown): Record<string, unknown> => {
@@ -347,7 +349,20 @@ export class SocialIdentityVerifier {
         (config.provider === "apple" && claims.email_verified === "true"))
         ? claims.email.trim().toLowerCase()
         : null
-    return { provider: config.provider, subject: claims.sub, email }
+    // Google can retain email_verified for a third-party mailbox after its
+    // ownership changes. Only Gmail or a signed Workspace hd claim establishes
+    // current provider authority; other addresses need our own email challenge.
+    const emailAuthoritative =
+      email !== null &&
+      (config.provider === "apple" ||
+        email.endsWith("@gmail.com") ||
+        (typeof claims.hd === "string" && claims.hd.trim().length > 0))
+    return {
+      provider: config.provider,
+      subject: claims.sub,
+      email,
+      emailAuthoritative,
+    }
   }
 
   async exchange(

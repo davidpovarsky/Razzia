@@ -61,6 +61,11 @@ all nine supported site languages, including Hebrew RTL.
    `POST /api/auth/social/complete` with `{password}` then links the provider.
    The displayed email cannot be edited. Cancellation uses
    `POST /api/auth/social/cancel` and returns to email login.
+5. A new Google identity with an external mailbox that Google does not currently
+   control receives `social-email-verification-required`. The localized account
+   page directs the user to create and verify an email account in Tadazz, then
+   choose Google again and confirm their Tadazz password. The local return path
+   and pending MCP consent request are retained through that registration flow.
 
 No provider ID/access/refresh token or Tadazz bearer token is included in the
 completion URL. Google authorization codes arrive only at their normal callback
@@ -75,9 +80,15 @@ Origin and JSON content type; cross-site Fetch Metadata is rejected.
   relay email is supported, and a later identity token can omit its email once
   that subject is linked. A changed provider email does not overwrite the
   account email.
-- New identities require a provider-verified email. New social accounts have
-  no known password; the existing verified email recovery flow can establish
-  one. Disabled or unverified existing accounts cannot be linked or signed in.
+- Direct creation requires a verified email whose mailbox the provider controls:
+  Google Gmail or a signed nonempty Workspace `hd` claim, or Apple's verified
+  email. Google can retain `email_verified` for external mailboxes after ownership
+  changes, so those identities must complete Tadazz email registration and
+  verification before explicit password-based linking. A derived authority flag
+  is stored only in the short-lived handoff; the `hd` claim is not retained.
+  New social accounts have no known password; the existing verified email
+  recovery flow can establish one. Disabled or unverified existing accounts
+  cannot be linked or signed in.
 - Google uses S256 PKCE in addition to state and nonce. Apple uses its documented
   confidential-client code flow with state and nonce; the implementation does
   not pretend that Apple documents PKCE parameters for this web endpoint.
@@ -104,6 +115,8 @@ Origin and JSON content type; cross-site Fetch Metadata is rejected.
   initiation; consumed rows are deleted immediately. Provider tokens are not
   persisted. Native manager sessions keep their existing twelve-hour lifetime
   and revocation behavior.
+  A preexisting handoff table gains an additive `email_authoritative` column;
+  older rows default to false and cannot directly create verified accounts.
 
 ## Verification and release
 
@@ -127,6 +140,7 @@ image backup retained.
 
 - [Google OpenID Connect server flow](https://developers.google.com/identity/openid-connect/openid-connect)
 - [Google ID token reference](https://developers.google.com/identity/openid-connect/reference)
+- [Google email authority and server token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
 - [Apple authorization request](https://developer.apple.com/documentation/signinwithapplerestapi/request-an-authorization-to-the-sign-in-with-apple-server.)
 - [Apple token validation](https://developer.apple.com/documentation/signinwithapplerestapi/generate-and-validate-tokens)
 - [Apple verification](https://developer.apple.com/documentation/signinwithapple/verifying-a-user)

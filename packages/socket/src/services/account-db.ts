@@ -571,6 +571,7 @@ export function getAccountDb(): DatabaseSync {
       provider TEXT NOT NULL CHECK(provider IN ('google','apple')),
       subject TEXT NOT NULL,
       email TEXT,
+      email_authoritative INTEGER NOT NULL DEFAULT 0 CHECK(email_authoritative IN (0,1)),
       return_path TEXT NOT NULL,
       expires_at INTEGER NOT NULL,
       attempts INTEGER NOT NULL DEFAULT 0
@@ -602,6 +603,18 @@ export function getAccountDb(): DatabaseSync {
     );
     CREATE INDEX IF NOT EXISTS managed_client_sessions_client ON managed_client_sessions(client_id);
   `)
+    // Existing short-lived handoffs have no proof of provider mailbox authority.
+    // An additive default keeps them fail-closed without changing account data.
+    if (
+      !db
+        .prepare("PRAGMA table_info(social_login_handoffs)")
+        .all()
+        .some((column) => column.name === "email_authoritative")
+    ) {
+      db.exec(
+        "ALTER TABLE social_login_handoffs ADD COLUMN email_authoritative INTEGER NOT NULL DEFAULT 0 CHECK(email_authoritative IN (0,1))",
+      )
+    }
   } finally {
     if (priorUmask !== null) {
       process.umask(priorUmask)

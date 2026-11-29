@@ -1,0 +1,27 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90mC:/Users/DAVID/Code/Razzia-worktrees/tadazz-social-auth-20261129[39m
+
+(node:31408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/social-identity.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/social-login-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 4932[2mms[22m[39m
+   [32m✓[39m one-time browser-bound state [2m(9)[22m
+     [33m[2m✓[22m[39m rejects a wrong browser/provider without consuming the valid flow, then blocks replay[33m 674[2mms[22m[39m
+   [32m✓[39m social identity ownership [2m(8)[22m
+     [33m[2m✓[22m[39m blocks stale external Google email provisioning until Tadazz verifies ownership and the password proves the link[33m 754[2mms[22m[39m
+     [33m[2m✓[22m[39m creates a new verified account once and reuses its stable identity without another email[33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m never merges existing accounts by email; wrong passwords cannot attach identity[33m 804[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects unverified or disabled existing accounts[33m 415[2mms[22m[39m
+     [33m[2m✓[22m[39m requires a verified email for a new identity and stops after five link password attempts[33m 1414[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/social-auth.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m57 passed[39m[22m[90m (57)[39m
+[2m   Start at [22m 00:19:07
+[2m   Duration [22m 7.84s[2m (tests 39%, transform 36%, import 23%, setup 1%, worker 1%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 4.87s[39m[2m · 36% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m

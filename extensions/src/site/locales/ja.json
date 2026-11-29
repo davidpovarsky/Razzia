@@ -386,5 +386,6 @@
   "Please verify your existing account or contact support before connecting it.": "連携する前に既存のアカウントを確認するか、サポートにお問い合わせください。",
   "Please try again and confirm your existing account password.": "もう一度試し、既存のアカウントのパスワードを確認してください。",
   "Unable to complete sign-in. Please try again.": "ログインを完了できませんでした。もう一度お試しください。",
-  "Sign-in was cancelled. You can try again or use email.": "ログインがキャンセルされました。もう一度試すか、メールを使用してください。"
+  "Sign-in was cancelled. You can try again or use email.": "ログインがキャンセルされました。もう一度試すか、メールを使用してください。",
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "このGoogleメールアドレスを使うには、まずメールでTadazzアカウントを作成し、アドレスを確認してください。その後、もう一度Googleを選び、Tadazzのパスワードを入力してアカウントを連携してください。"
 }
