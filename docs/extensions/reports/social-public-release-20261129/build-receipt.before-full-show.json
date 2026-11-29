@@ -1,0 +1,44 @@
+{
+  "source": "6e8af0162759f98b6f48aa8ef84baff6bd16932f",
+  "started": 1795991756.6609886,
+  "steps": [
+    {
+      "name": "types",
+      "exit": 1,
+      "seconds": 14.26,
+      "log": "/var/tmp/tadazz-social-public-20261129/types.log",
+      "logSha256": "747b800fc6673e842035172498064e7932ebe2d45c6e7c0070cc4c12f442e800",
+      "sameBaselineTypeErrors": true
+    },
+    {
+      "name": "application-preview",
+      "exit": 0,
+      "seconds": 5.82,
+      "log": "/var/tmp/tadazz-social-public-20261129/application-preview.log",
+      "logSha256": "6089306d5f7bfce0859a9221f36a033b26a9bed1a25ec44c700e66d20c0b1fba"
+    },
+    {
+      "name": "site",
+      "exit": 0,
+      "seconds": 8.56,
+      "log": "/var/tmp/tadazz-social-public-20261129/site.log",
+      "logSha256": "5d8e9726e0d39d587062a2c6b90680ef5613d6ea7fe8513608446b76322e6013"
+    },
+    {
+      "name": "widget",
+      "exit": 0,
+      "seconds": 5.18,
+      "log": "/var/tmp/tadazz-social-public-20261129/widget.log",
+      "logSha256": "3507c93ef8e6d295095cd30f971a5fd507164007bb47f9d81f45987dc84952d0"
+    },
+    {
+      "name": "native",
+      "exit": 1,
+      "seconds": 0.29,
+      "log": "/var/tmp/tadazz-social-public-20261129/native.log",
+      "logSha256": "1023c714de50e863635c38ec810fad2252b50ce200e54510019be2b6ad57290a"
+    }
+  ],
+  "success": false,
+  "outputDirectory": "/var/tmp/tadazz-social-public-20261129"
+}

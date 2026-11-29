@@ -1,0 +1,16 @@
+{
+  "source": "1ea20072d2ced8868c96fb425a966cf731a14efd",
+  "started": 1795991407.206305,
+  "steps": [
+    {
+      "name": "types",
+      "exit": 1,
+      "seconds": 14.74,
+      "log": "/var/tmp/tadazz-social-public-20261129/types.log",
+      "logSha256": "15354293c625142fdc443e33aed45c6b094faa94c625052141e0bfcc0291e3fd",
+      "sameBaselineTypeErrors": false
+    }
+  ],
+  "success": false,
+  "outputDirectory": "/var/tmp/tadazz-social-public-20261129"
+}

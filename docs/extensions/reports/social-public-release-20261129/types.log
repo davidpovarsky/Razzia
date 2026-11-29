@@ -1,0 +1,4 @@
+extensions/src/core/show-library/approved-theme-games.test.ts(31,32): error TS2532: Object is possibly 'undefined'.
+extensions/src/site/tests/browser/site.spec.ts(5,31): error TS2307: Cannot find module '../../../../../packages/e2e/utils/i18n' or its corresponding type declarations.
+extensions/src/site/tests/browser/site.spec.ts(9,8): error TS2307: Cannot find module '../../../../../packages/e2e/utils/manager' or its corresponding type declarations.
+extensions/src/site/tests/browser/site.spec.ts(10,34): error TS2307: Cannot find module '../../../../../packages/e2e/utils/player' or its corresponding type declarations.

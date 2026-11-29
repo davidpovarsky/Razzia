@@ -1,0 +1,12 @@
+{
+  "deployedSource": "c285c9be9405c8ee628e217c74d774705706e968",
+  "deployment": "PASSED",
+  "googleConfiguration": "PASSED",
+  "googleLiveProviderLogin": "IN_PROGRESS",
+  "appleConfiguration": "BLOCKED_RELATED_APP_ELIGIBILITY",
+  "reviewerMcpAcceptance": "IN_PROGRESS",
+  "chatgptDirectorySubmission": "BLOCKED_PUBLISHER_SIGN_IN",
+  "claudeDirectorySubmission": "BLOCKED_PUBLISHER_SIGN_IN",
+  "activeUxExcluded": true,
+  "privatePluginPreserved": true
+}

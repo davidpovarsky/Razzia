@@ -1,0 +1,366 @@
+{
+  "task": "Compiled combined social/public candidate acceptance",
+  "success": false,
+  "started": "2026-11-29T22:43:13.535Z",
+  "completed": "2026-11-29T22:43:13.933Z",
+  "node": "v24.22.0",
+  "script": {
+    "path": "/var/tmp/tadazz-social-public-20261129/candidate-browser.cjs",
+    "sha256": "b3f2aa79b5397e84423bf7567251b7c617495f911dd812c1c52fc378d799262a"
+  },
+  "buildReceipt": {
+    "source": "c285c9be9405c8ee628e217c74d774705706e968",
+    "sha256": "bb267dfd11f9daf8d6584ba7e2410133690d77b5762c77675402fc46d58699c3",
+    "success": true
+  },
+  "sourceScope": {
+    "head": "c285c9be9405c8ee628e217c74d774705706e968",
+    "base": "9adeb40ff2c54653d41aa0aa0edae92891e48b98",
+    "approved": {
+      "socialAuth": "1fba0b8aa0d26e91d6739d1f59aaab2778e83be5",
+      "publicPlugin": "2a76252d47d93cb1980ea06ae2f4347309c28922",
+      "liveWholePoundPricing": "1ecd913f0dc33476ba84da92476bf38729ede77e"
+    },
+    "activeUxExcluded": {
+      "branch": "codex/tadazz-ux-staging-20261129",
+      "workspace": "C:\\Users\\DAVID\\Code\\Tadazz-UX-Review-20261129",
+      "observedHead": "711c64cb050bd65b099197c09358bef35bc0c869",
+      "note": "Separate active uncommitted redesign; no files imported. Candidate runtime blobs are compared with approved auth, public integration and whole-pound pricing commits."
+    },
+    "files": [
+      {
+        "path": "extensions/src/core/show-library/application-preview-build.json",
+        "blob": "e98fd44f440518cde673c365c08787b0b444b989",
+        "approvedLane": null,
+        "generatedManifest": true
+      },
+      {
+        "path": "extensions/src/mcp-app/contracts/tools.ts",
+        "blob": "2d0b9532b8336b37a2690ce2dad329a23671fcef",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/mcp-app/first-party/oauth-protocol.ts",
+        "blob": "8b297c66bf1f6e6d600e26fbe48623f8c035efd7",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/mcp-app/first-party/oauth.ts",
+        "blob": "53ba97c3efe60c3502b0e848cb6ab2d1e88d2e5d",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/mcp-app/native-host/production-config.ts",
+        "blob": "ecddd7797cfbaafa8294941f2826fb1def788ce9",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/mcp-app/server/factory.ts",
+        "blob": "c32f1d158d32e84c6cd1c35266b4aedf71259606",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/bootstrap.tsx",
+        "blob": "c2626204eec35a901683dee8ca5befbde583812a",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/de.json",
+        "blob": "a485fa979780f8ef28fd32d1cfa95d989fc343d0",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/en.json",
+        "blob": "4976e8d7e757f970c117b18cbe3ae60b34dea7d1",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/es.json",
+        "blob": "659c2b000850aab2ff9b979060b9fccb1bd114d3",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/fr.json",
+        "blob": "ff9f95b3dd8290a18505c02a8b17f4474f4dc4f9",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/he.json",
+        "blob": "c2bab6f099701e19e206f704aff45d2924f72ddf",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/it.json",
+        "blob": "1230bc286c50b63ee97747b1a56322eff2882f1d",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/ja.json",
+        "blob": "4684c94bdc81ba349c237bbb74bb93976abe8f8b",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/tr.json",
+        "blob": "39ba34c67a2ee9b984291d68c95edbf79843051e",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/locales/vi.json",
+        "blob": "6a07da9661bd2c866ee5a2bfe6a9b66acc4c4eb2",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/themes/account.ts",
+        "blob": "cc4382a175c427f4d27a1705d3817c04d2392bb5",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/account/AccountGateway.tsx",
+        "blob": "669d7847af3ef659b6ba54f91c04cdcf3066c68f",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/account/social-login.ts",
+        "blob": "b73af413d200d67106198db65a89b5448e90e9a2",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/account/social-provider-fonts.css",
+        "blob": "87f8ab7eb3a761b6957e4d954a4f96cc35d04001",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/marketing/ConnectedServices.tsx",
+        "blob": "525c842954edc6ccf24f945d549c2ab1ee8cbc9c",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/marketing/LegalPolicies.tsx",
+        "blob": "1b5055f7a99c40eba2b8dad609a134015d0470b4",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+        "blob": "f4030775c9682e40235bf7d8fc9a93e5cf615793",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/marketing/Pricing.tsx",
+        "blob": "3b41f81125f2c047496686bb47e8deaa24d6e711",
+        "approvedLane": "liveWholePoundPricing",
+        "generatedManifest": false
+      },
+      {
+        "path": "extensions/src/site/web/shared/site-metadata-policy.ts",
+        "blob": "6a6b55eca1d6d96f3bbb2851f9ce0c52d630cbff",
+        "approvedLane": "publicPlugin",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/socket/src/api/routes/auth.ts",
+        "blob": "e294d7479a55b8989a0d1e0e8f1871aa7a10dd2f",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/socket/src/api/routes/social-auth.ts",
+        "blob": "446d8cb5f279651802fe68eb54f9b0146f3b4036",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/socket/src/services/account-db.ts",
+        "blob": "c98983ccef16d2aaba6dea043d5d16e153f96c22",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/socket/src/services/social-identity.ts",
+        "blob": "e6a5285ff5ffbf6c416e1f1b36b508631ae553e5",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/socket/src/services/social-login-store.ts",
+        "blob": "7f20176bd74b09be6f9800824d06222aaad26a87",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/Google-Sans-OFL.txt",
+        "blob": "035131accc0d7bc0ec5880f906800ebe1b1f854f",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/apple.png",
+        "blob": "9a0345ba2ae9c277e39f3c94408679b6260db5cd",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/google-sans-hebrew.woff2",
+        "blob": "d068b7e24c2f177a5dae658c11632f4e43551494",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/google-sans-latin-ext.woff2",
+        "blob": "1efc7b4bf69b4416c879430590c637e65bb6c63e",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/google-sans-latin.woff2",
+        "blob": "967be49c5f9d187662b6442fb1fbc0e894e68149",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/google-sans-vietnamese.woff2",
+        "blob": "3067bf9f41e8d5abe41bcfeb51b2bb6687a226a5",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      },
+      {
+        "path": "packages/web/public/auth-providers/google.png",
+        "blob": "cd6d16acd67bbfda71f8252edc769921c5a521a1",
+        "approvedLane": "socialAuth",
+        "generatedManifest": false
+      }
+    ],
+    "dirtyRuntime": [],
+    "unexpectedRuntimeFiles": []
+  },
+  "fixtureBoundary": {
+    "note": "Only declared auth-mode and billing API responses are fixtures. The actual compiled web candidate is served locally. No provider authorization, real account login, checkout, directory publication or production interaction is exercised.",
+    "responses": [
+      {
+        "route": "/api/billing/catalog",
+        "sha256": "bf62c1c9fcd87ea6796846ab11136cfdd3da90c41adacfceb28a34c44ab1e6ad",
+        "source": "/mnt/development/projects/tadazz-hotfix-media-pricing-20261129/.hotfix-evidence/catalog.json",
+        "body": {
+          "enabled": true,
+          "configured": true,
+          "pricingPublished": true,
+          "environment": "live",
+          "currencies": [
+            "USD"
+          ],
+          "plans": [
+            {
+              "id": "single-20",
+              "version": 1,
+              "kind": "single",
+              "games": 1,
+              "participants": 20,
+              "phoneMinutes": 0,
+              "prices": [
+                {
+                  "currency": "USD",
+                  "amountMinor": 6013
+                }
+              ]
+            },
+            {
+              "id": "single-50",
+              "version": 1,
+              "kind": "single",
+              "games": 1,
+              "participants": 50,
+              "phoneMinutes": 0,
+              "prices": [
+                {
+                  "currency": "USD",
+                  "amountMinor": 8351
+                }
+              ]
+            },
+            {
+              "id": "single-100",
+              "version": 1,
+              "kind": "single",
+              "games": 1,
+              "participants": 100,
+              "phoneMinutes": 0,
+              "prices": [
+                {
+                  "currency": "USD",
+                  "amountMinor": 10689
+                }
+              ]
+            },
+            {
+              "id": "single-250",
+              "version": 1,
+              "kind": "single",
+              "games": 1,
+              "participants": 250,
+              "phoneMinutes": 0,
+              "prices": [
+                {
+                  "currency": "USD",
+                  "amountMinor": 16702
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "route": "/api/billing/config",
+        "sha256": "c727f1e38a4c4fbebbe3c5285b255344a345f92518c678d2ab3106ad02decb75",
+        "source": "/mnt/development/projects/tadazz-hotfix-media-pricing-20261129/.hotfix-evidence/config.json",
+        "body": {
+          "enabled": true,
+          "configured": true,
+          "environment": "live",
+          "catalogAvailable": true
+        }
+      },
+      {
+        "route": "/api/auth/mode",
+        "sha256": "766a409f3893ab7b2cbb0c2473a42e8192b992d268e722c87debe780e7b03f8b",
+        "source": "inline Google-only configured-provider response",
+        "body": {
+          "accountsEnabled": true,
+          "socialProviders": [
+            "google"
+          ]
+        }
+      }
+    ],
+    "usedRoutes": [],
+    "externalNetworkAllowed": false,
+    "blockedExternalRequests": [],
+    "unexpectedApis": []
+  },
+  "findings": [],
+  "servedAssets": [],
+  "missingAssets": [],
+  "errors": [
+    "browserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n    at /var/tmp/tadazz-social-public-20261129/candidate-browser.cjs:152:30"
+  ]
+}

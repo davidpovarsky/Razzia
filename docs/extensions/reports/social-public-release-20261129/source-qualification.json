@@ -1,0 +1,10 @@
+{
+  "authSourceFilesVerified": 34,
+  "finalAuthReceiptSha256": "72e22ef4f5f7f44bb7cb15ac962c54f34003d192b8f60e93958286f5bc124608",
+  "initialAuthReceiptSha256": "1996f59b22e2c3d3d74a9984aba9796d396b0e86a0cffc9f33066448efa0d766",
+  "behaviorChecksPassedOrReused": 89,
+  "productionBasePreserved": true,
+  "activeUXMerged": false,
+  "source": "c285c9be9405c8ee628e217c74d774705706e968",
+  "narrowTestOnlyAdjustment": "6e8af0162759f98b6f48aa8ef84baff6bd16932f const tuple fixes assertion typing without runtime change"
+}

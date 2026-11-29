@@ -1,0 +1,71 @@
+{
+  "revision": "c285c9be9405c8ee628e217c74d774705706e968",
+  "tree": "fd5c64dcf853b2b35209d285df1bd31a8556351c",
+  "baseRevision": "1ecd913f0dc33476ba84da92476bf38729ede77e",
+  "baseImage": "sha256:b136b7d54802176fabe0f4652e7723ecdc38e56bc2e699c72bc3e71dd27f3625",
+  "baseContainer": "f7a5a604dcb48347599689ab5b27c40883ac72f78dd45d82ed522812094d4006",
+  "indexSha256": "e1480c4acd0065ba3fbfe0907346151f4ffc79a49034080a9d11b82a190dd5ad",
+  "checks": {
+    "auth-security": {
+      "status": "passed",
+      "evidence": "auth-corrected-receipt.json + auth-initial-receipt.json + source-qualification.json",
+      "behaviorChecksPassedOrReused": 89,
+      "sourceFilesVerified": 34,
+      "liveProviderLoginClaimed": false
+    },
+    "mcp-confidential-auth": {
+      "status": "passed",
+      "evidence": "mcp-validation.md + mcp-linux-validation.md",
+      "oauthSdkChecks": 23,
+      "siteMetadataChecks": 30
+    },
+    "integration-regressions": {
+      "status": "passed",
+      "evidence": "integration-audit.md; live GBP-only source1ecd integrated fromd2f; browser-receipt.json",
+      "phoneTests": 10,
+      "pricingPriorTests": 19
+    },
+    "browser-candidate": {
+      "status": "passed",
+      "evidence": "browser-receipt.json sha256:37381ba86ac6161195c098db0e3f87dd1f78c22d03b8b8f33e1fba198359eab5",
+      "views": 10,
+      "apiFixturesExplicit": true,
+      "liveProviderLoginClaimed": false
+    },
+    "build-application-preview": {
+      "status": "passed",
+      "evidence": "build-receipt.json step application-preview logSHA256:6089306d5f7bfce0859a9221f36a033b26a9bed1a25ec44c700e66d20c0b1fba"
+    },
+    "build-site": {
+      "status": "passed",
+      "evidence": "build-receipt.json step site logSHA256:40ccaa109cb09c5d7e01ecb55f5ad022fe6a2783f0d699afb63023f74294787f"
+    },
+    "build-native": {
+      "status": "passed",
+      "evidence": "build-receipt.json step native logSHA256:da72fb8379d40d8e86cd80c5756c6500b12867bf0deaa5e72065af879bbf7d89"
+    },
+    "build-widget": {
+      "status": "passed",
+      "evidence": "build-receipt.json step full-show-widget logSHA256:3a6455d61e5ebe2e171d13d2c575f1712f76ffced373effe8a64c4e535d4c6e8"
+    },
+    "types-no-new-errors": {
+      "status": "passed",
+      "evidence": "build-receipt.json + types.log",
+      "preExistingErrors": 4,
+      "unqualifiedTypeCheckPass": false
+    },
+    "ux-excluded": {
+      "status": "passed",
+      "evidence": "browser-receipt.json sourceScope exact approved runtime blob comparison + integration-audit.md",
+      "runtimeFiles": 37
+    }
+  },
+  "providerConfiguration": {
+    "googlePrivatelyConfigured": true,
+    "appleConfigured": false,
+    "providerValuesIncluded": false
+  },
+  "directoryPublicationClaimed": false,
+  "launcherUmask": "0077 ensures private backup/archive and result files",
+  "reusedNativeAndWidgetPhysicalInputsVerified": 1560
+}

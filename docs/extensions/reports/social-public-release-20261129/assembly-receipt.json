@@ -1,0 +1,11 @@
+{
+  "source": "c285c9be9405c8ee628e217c74d774705706e968",
+  "tree": "fd5c64dcf853b2b35209d285df1bd31a8556351c",
+  "fullFiles": 504,
+  "fullBytes": 205687891,
+  "overlayFiles": 54,
+  "overlayBytes": 10784021,
+  "comparisonManifest": "/mnt/development/projects/tadazz-hotfix-media-pricing-20261129/.hotfix-evidence/release-9adeb40/full-artifact-manifest.json",
+  "comparisonIsOptimizationOnly": "Every candidate path, including omitted inherited files, must be verified inside final image before cutover. Live base is 1ecd913f GBP-only descendant; this optimization does not assert inherited equality.",
+  "freeBytes": 2058137600
+}

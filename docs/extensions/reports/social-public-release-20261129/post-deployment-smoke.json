@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "atUTC": "2026-11-29T22:57:55.749407+00:00",
+  "revision": "c285c9be9405c8ee628e217c74d774705706e968",
+  "container": "24d8ee72d690b99dd555ba17e7ecfe3d072c90a735a6308503b5de04168c503d",
+  "image": "sha256:f7e7255591c24c14eb0cf5d6b58a075c9efd6b5cc661d47d627a78c5c92700f8",
+  "health": {
+    "status": "ok"
+  },
+  "authMode": {
+    "accountsEnabled": true,
+    "socialProviders": [
+      "google"
+    ]
+  },
+  "oauthIssuer": "https://tadazz.com/oauth",
+  "oauthTokenEndpointAuthMethods": [
+    "none",
+    "client_secret_post"
+  ],
+  "indexSha256": "e1480c4acd0065ba3fbfe0907346151f4ffc79a49034080a9d11b82a190dd5ad",
+  "protectedApisUnauthorized": 3,
+  "unrelatedEnvironmentPreserved": true,
+  "privateProviderConfigurationMatches": true,
+  "mountsUnchanged": true,
+  "phoneGatewayRunning": true,
+  "liveProviderSignInClaimed": false
+}

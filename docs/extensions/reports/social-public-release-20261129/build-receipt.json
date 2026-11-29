@@ -1,0 +1,83 @@
+{
+  "source": "c285c9be9405c8ee628e217c74d774705706e968",
+  "started": 1795991756.6609886,
+  "steps": [
+    {
+      "name": "application-preview",
+      "exit": 0,
+      "seconds": 5.82,
+      "log": "/var/tmp/tadazz-social-public-20261129/application-preview.log",
+      "logSha256": "6089306d5f7bfce0859a9221f36a033b26a9bed1a25ec44c700e66d20c0b1fba"
+    },
+    {
+      "name": "widget",
+      "exit": 0,
+      "seconds": 5.18,
+      "log": "/var/tmp/tadazz-social-public-20261129/widget.log",
+      "logSha256": "3507c93ef8e6d295095cd30f971a5fd507164007bb47f9d81f45987dc84952d0"
+    },
+    {
+      "name": "full-show-widget",
+      "exit": 0,
+      "seconds": 8.54,
+      "log": "/var/tmp/tadazz-social-public-20261129/full-show-widget.log",
+      "logSha256": "3a6455d61e5ebe2e171d13d2c575f1712f76ffced373effe8a64c4e535d4c6e8"
+    },
+    {
+      "name": "native",
+      "exit": 0,
+      "seconds": 1.4,
+      "log": "/var/tmp/tadazz-social-public-20261129/native.log",
+      "logSha256": "da72fb8379d40d8e86cd80c5756c6500b12867bf0deaa5e72065af879bbf7d89"
+    },
+    {
+      "name": "types",
+      "exit": 1,
+      "seconds": 13.81,
+      "log": "/var/tmp/tadazz-social-public-20261129/types.log",
+      "logSha256": "747b800fc6673e842035172498064e7932ebe2d45c6e7c0070cc4c12f442e800",
+      "sameBaselineTypeErrors": true
+    },
+    {
+      "name": "site",
+      "exit": 0,
+      "seconds": 11.33,
+      "log": "/var/tmp/tadazz-social-public-20261129/site.log",
+      "logSha256": "40ccaa109cb09c5d7e01ecb55f5ad022fe6a2783f0d699afb63023f74294787f"
+    }
+  ],
+  "success": true,
+  "outputDirectory": "/var/tmp/tadazz-social-public-20261129",
+  "priorFailedNativeAttempt": {
+    "name": "native",
+    "exit": 1,
+    "seconds": 0.29,
+    "log": "/var/tmp/tadazz-social-public-20261129/native.before-full-show.log",
+    "logSha256": "1023c714de50e863635c38ec810fad2252b50ce200e54510019be2b6ad57290a"
+  },
+  "resolvedCause": "Explicit full-show widget build is a separate required stage; previous generic widget build did not refresh full-show physical inputs.",
+  "finished": 1795992095.6657073,
+  "indexSha256": "e1480c4acd0065ba3fbfe0907346151f4ffc79a49034080a9d11b82a190dd5ad",
+  "freeBytes": 2071994368,
+  "generatedManifestSha256": "3254297d2a7896bc518335dcf8977f2a655f2deb9d4c71c118995c9b338c457e",
+  "pricingDriftMerged": "d2f152238aa4316ea30861f0338cc84258beb391",
+  "reusedBuildSource": "6e8af0162759f98b6f48aa8ef84baff6bd16932f",
+  "supersededChecks": [
+    {
+      "name": "types",
+      "exit": 1,
+      "seconds": 14.26,
+      "log": "/var/tmp/tadazz-social-public-20261129/types.log",
+      "logSha256": "747b800fc6673e842035172498064e7932ebe2d45c6e7c0070cc4c12f442e800",
+      "sameBaselineTypeErrors": true
+    },
+    {
+      "name": "site",
+      "exit": 0,
+      "seconds": 8.56,
+      "log": "/var/tmp/tadazz-social-public-20261129/site.log",
+      "logSha256": "5d8e9726e0d39d587062a2c6b90680ef5613d6ea7fe8513608446b76322e6013"
+    }
+  ],
+  "reusedPhysicalInputFilesVerified": 1560
+}

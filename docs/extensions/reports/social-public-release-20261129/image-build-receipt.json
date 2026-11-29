@@ -1,0 +1,15 @@
+{
+  "source": "c285c9be9405c8ee628e217c74d774705706e968",
+  "archiveSha256": "b4f5c740cb4e95e6172b103bf9f1b6d338d32323317d599213a5edd77dcda902",
+  "buildExit": 0,
+  "buildSeconds": 4.43,
+  "logSha256": "9fb409be76d088074fae9d78fbaf8aa892a5466705f0c2cef2d22bebdc61d58c",
+  "releaseDirectory": "/home/ubuntu/tadazz-social-public-c285c9be9405",
+  "baseImage": "sha256:b136b7d54802176fabe0f4652e7723ecdc38e56bc2e699c72bc3e71dd27f3625",
+  "success": true,
+  "image": "sha256:f7e7255591c24c14eb0cf5d6b58a075c9efd6b5cc661d47d627a78c5c92700f8",
+  "baseLayerPrefixVerified": true,
+  "imageVerificationExit": 0,
+  "imageVerification": "{\"filesVerified\":504,\"success\":true}",
+  "freeBytes": 436674560
+}
