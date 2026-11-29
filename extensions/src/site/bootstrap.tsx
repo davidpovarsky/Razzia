@@ -166,7 +166,18 @@ const routes = pages.map((path) =>
       if (
         location.pathname !== CONSENT_PATH &&
         !(
-          location.pathname === "/login" &&
+          // Email registration, verification and recovery are part of the same
+          // pending sign-in. Retain only an exact local consent destination;
+          // expiry, cross-tab isolation and explicit approval stay unchanged.
+          [
+            "/login",
+            "/signup",
+            "/verify",
+            "/forgot",
+            "/reset",
+            "/site/login",
+            "/site/signup",
+          ].includes(location.pathname) &&
           new URLSearchParams(location.searchStr).get("returnTo") ===
             CONSENT_PATH
         )

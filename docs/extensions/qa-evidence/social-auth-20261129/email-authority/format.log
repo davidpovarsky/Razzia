@@ -1,0 +1,19 @@
+[90mpackages/socket/src/services/social-identity.ts[39m 302ms (unchanged)
+packages/socket/src/services/social-login-store.ts 65ms
+packages/socket/src/services/account-db.ts 116ms
+[90mpackages/socket/src/api/routes/social-auth.ts[39m 55ms (unchanged)
+[90mextensions/src/site/web/account/AccountGateway.tsx[39m 147ms (unchanged)
+packages/socket/src/services/social-identity.test.ts 56ms
+packages/socket/src/services/social-login-store.test.ts 40ms
+packages/socket/src/api/routes/social-auth.test.ts 67ms
+extensions/src/site/tests/browser/social-login.spec.ts 51ms
+[90mdocs/extensions/SOCIAL_SIGN_IN_2026-11-29.md[39m 110ms (unchanged)
+[90mextensions/src/site/locales/en.json[39m 27ms (unchanged)
+[90mextensions/src/site/locales/he.json[39m 26ms (unchanged)
+[90mextensions/src/site/locales/fr.json[39m 22ms (unchanged)
+[90mextensions/src/site/locales/de.json[39m 19ms (unchanged)
+[90mextensions/src/site/locales/es.json[39m 12ms (unchanged)
+[90mextensions/src/site/locales/it.json[39m 8ms (unchanged)
+[90mextensions/src/site/locales/ja.json[39m 18ms (unchanged)
+[90mextensions/src/site/locales/tr.json[39m 18ms (unchanged)
+[90mextensions/src/site/locales/vi.json[39m 18ms (unchanged)

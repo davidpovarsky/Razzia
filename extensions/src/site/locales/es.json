@@ -386,5 +386,6 @@
   "Please verify your existing account or contact support before connecting it.": "Verifica tu cuenta existente o contacta con soporte antes de vincularla.",
   "Please try again and confirm your existing account password.": "Inténtalo de nuevo y confirma la contraseña de tu cuenta existente.",
   "Unable to complete sign-in. Please try again.": "No se pudo completar el acceso. Inténtalo de nuevo.",
-  "Sign-in was cancelled. You can try again or use email.": "Se canceló el acceso. Puedes intentarlo de nuevo o usar tu correo electrónico."
+  "Sign-in was cancelled. You can try again or use email.": "Se canceló el acceso. Puedes intentarlo de nuevo o usar tu correo electrónico.",
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Para esta dirección de Google, crea primero una cuenta de Tadazz con tu correo y verifica la dirección. Después, elige Google de nuevo y confirma tu contraseña de Tadazz para vincular las cuentas."
 }

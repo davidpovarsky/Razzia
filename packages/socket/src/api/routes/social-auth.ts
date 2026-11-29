@@ -257,6 +257,7 @@ export function createSocialAuthRoutes(
         "invalid-credentials",
         "social-session-expired",
         "social-email-required",
+        "social-email-verification-required",
         "social-account-unavailable",
         "social-link-required",
       ]

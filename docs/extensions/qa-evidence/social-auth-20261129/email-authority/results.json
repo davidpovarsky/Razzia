@@ -1,0 +1,53 @@
+[
+  {
+    "name": "security-tests",
+    "exit": 0,
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "--project",
+      "socket",
+      "packages/socket/src/services/social-identity.test.ts",
+      "packages/socket/src/services/social-login-store.test.ts",
+      "packages/socket/src/api/routes/social-auth.test.ts"
+    ],
+    "log": "C:\\Users\\DAVID\\Code\\Razzia-worktrees\\tadazz-social-auth-20261129\\docs\\extensions\\qa-evidence\\social-auth-20261129\\email-authority\\security-tests.log",
+    "output": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.3 \u001b[39m\u001b[90mC:/Users/DAVID/Code/Razzia-worktrees/tadazz-social-auth-20261129\u001b[39m\n\n(node:31408) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:33244) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m packages/socket/src/services/social-identity.test.ts \u001b[2m(\u001b[22m\u001b[2m33 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 158\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m packages/socket/src/services/social-login-store.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 4932\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m\u2713\u001b[39m one-time browser-bound state \u001b[2m(9)\u001b[22m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m rejects a wrong browser/provider without consuming the valid flow, then blocks replay\u001b[33m 674\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m\u2713\u001b[39m social identity ownership \u001b[2m(8)\u001b[22m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m blocks stale external Google email provisioning until Tadazz verifies ownership and the password proves the link\u001b[33m 754\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m creates a new verified account once and reuses its stable identity without another email\u001b[33m 374\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m never merges existing accounts by email; wrong passwords cannot attach identity\u001b[33m 804\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m rejects unverified or disabled existing accounts\u001b[33m 415\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m requires a verified email for a new identity and stops after five link password attempts\u001b[33m 1414\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m packages/socket/src/api/routes/social-auth.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 312\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m57 passed\u001b[39m\u001b[22m\u001b[90m (57)\u001b[39m\n\u001b[2m   Start at \u001b[22m 00:19:07\n\u001b[2m   Duration \u001b[22m 7.84s\u001b[2m (tests 39%, transform 36%, import 23%, setup 1%, worker 1%)\u001b[22m\n\n\u001b[2m  Transform \u001b[22m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m \u001b[33mtransforming modules took 4.87s\u001b[39m\u001b[2m \u00b7 36% of tracked time, re-done on every run\u001b[22m\n\u001b[2m            \u001b[22m \u001b[2mpersist transforms across runs with \u001b[22m\u001b[33mfsModuleCache: true\u001b[39m\n\u001b[2m            \u001b[22m \u001b[2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns\u001b[22m\n\n"
+  },
+  {
+    "name": "socket-types",
+    "exit": 0,
+    "command": [
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit",
+      "-p",
+      "packages/socket/tsconfig.json"
+    ],
+    "log": "C:\\Users\\DAVID\\Code\\Razzia-worktrees\\tadazz-social-auth-20261129\\docs\\extensions\\qa-evidence\\social-auth-20261129\\email-authority\\socket-types.log",
+    "output": ""
+  },
+  {
+    "name": "browser-test",
+    "exit": 1,
+    "command": [
+      "pnpm",
+      "--dir",
+      "extensions",
+      "exec",
+      "playwright",
+      "test",
+      "-c",
+      "social-auth.playwright.config.ts",
+      "--grep",
+      "external Google mailbox",
+      "--reporter=list",
+      "--output=../docs/extensions/qa-evidence/social-auth-20261129/email-authority/browser"
+    ],
+    "log": "C:\\Users\\DAVID\\Code\\Razzia-worktrees\\tadazz-social-auth-20261129\\docs\\extensions\\qa-evidence\\social-auth-20261129\\email-authority\\browser-test.log",
+    "output": "[WebServer] (node:36208) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:37224) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n[WebServer]   - import \"../packages/web/vite.config\" without a file extension (../../extensions/site.vite.config.ts:14:23). Add the file extension\n[WebServer]   - import \"./vite/private-media\" without a file extension (vite.config.ts:14:8). Add the file extension\n[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\nRunning 1 test using 1 worker\n\n  x  1 [edge-chromium] \u203a src\\site\\tests\\browser\\social-login.spec.ts:193:1 \u203a external Google mailbox guidance is localized and preserves MCP consent through email registration (5.9s)\n\n\n  1) [edge-chromium] \u203a src\\site\\tests\\browser\\social-login.spec.ts:193:1 \u203a external Google mailbox guidance is localized and preserves MCP consent through email registration \n\n    Error: expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"{\\\"ticket\\\":\\\"social-sealed-consent-request-social-sealed-consent-request-social-sealed-consent-request-social-sealed-consent-request-social-sealed-consent-request-\\\",\\\"expiresAt\\\":1795991065963}\"\n    Received: null\n\n      222 |       CONSENT_HANDOFF_KEY,\n      223 |     ),\n    > 224 |   ).toBe(pending)\n          |     ^\n      225 | })\n      226 |\n      227 | test.describe(\"Apple device and Hebrew layout\", () => {\n        at C:\\Users\\DAVID\\Code\\Razzia-worktrees\\tadazz-social-auth-20261129\\extensions\\src\\site\\tests\\browser\\social-login.spec.ts:224:5\n\n    Error Context: ..\\docs\\extensions\\qa-evidence\\social-auth-20261129\\email-authority\\browser\\social-login-external-Goog-d2549--through-email-registration-edge-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    ..\\docs\\extensions\\qa-evidence\\social-auth-20261129\\email-authority\\browser\\social-login-external-Goog-d2549--through-email-registration-edge-chromium\\trace.zip\n    Usage:\n\n        pnpm exec playwright show-trace ..\\docs\\extensions\\qa-evidence\\social-auth-20261129\\email-authority\\browser\\social-login-external-Goog-d2549--through-email-registration-edge-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n  1 failed\n    [edge-chromium] \u203a src\\site\\tests\\browser\\social-login.spec.ts:193:1 \u203a external Google mailbox guidance is localized and preserves MCP consent through email registration \n"
+  }
+]

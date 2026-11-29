@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { mkdtempSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { tmpdir } from "node:os"
+import { DatabaseSync } from "node:sqlite"
 import { closeAccountDb, getAccountDb } from "./account-db"
 import {
   authenticate,
@@ -38,6 +39,7 @@ const identity: VerifiedSocialIdentity = {
   provider: "google",
   subject: "google-subject",
   email: "member@example.invalid",
+  emailAuthoritative: true,
 }
 const handoff = (value = identity) => {
   const browser = opaqueSocialValue()
@@ -94,6 +96,87 @@ describe("one-time browser-bound state", () => {
 })
 
 describe("social identity ownership", () => {
+  it("blocks stale external Google email provisioning until Tadazz verifies ownership and the password proves the link", async () => {
+    const external = { ...identity, emailAuthoritative: false }
+    const pending = handoff(external)
+    await expect(
+      completeSocialLogin(pending.token, pending.browser, "google"),
+    ).rejects.toThrow("social-email-verification-required")
+    for (const table of ["accounts", "social_identities", "sessions"]) {
+      expect(
+        getAccountDb().prepare(`SELECT COUNT(*) AS count FROM ${table}`).get()!
+          .count,
+      ).toBe(0)
+    }
+    const registered = await existingAccount(false)
+    await expect(
+      completeSocialLogin(
+        pending.token,
+        pending.browser,
+        "google",
+        "existing-secure-password",
+      ),
+    ).rejects.toThrow("social-account-unavailable")
+    consumeCode(registered.email, "verify", issueCode(registered.id, "verify"))
+    expect(
+      await completeSocialLogin(pending.token, pending.browser, "google"),
+    ).toMatchObject({
+      status: "link_required",
+      returnTo: "/studio/oauth-consent",
+    })
+    await expect(
+      completeSocialLogin(
+        pending.token,
+        pending.browser,
+        "google",
+        "incorrect-password-value",
+      ),
+    ).rejects.toThrow("invalid-credentials")
+    expect(
+      await completeSocialLogin(
+        pending.token,
+        pending.browser,
+        "google",
+        "existing-secure-password",
+      ),
+    ).toMatchObject({
+      status: "authenticated",
+      account: { id: registered.id },
+    })
+    const returning = handoff({ ...external, email: null })
+    expect(
+      await completeSocialLogin(returning.token, returning.browser, "google"),
+    ).toMatchObject({
+      status: "authenticated",
+      account: { id: registered.id },
+    })
+  })
+  it("adds a fail-closed authority flag to existing handoffs without discarding rows", () => {
+    const previous = new DatabaseSync(join(directory, "tadazz-accounts.sqlite"))
+    previous.exec(`CREATE TABLE social_login_handoffs (
+      digest TEXT PRIMARY KEY, browser_digest TEXT NOT NULL,
+      provider TEXT NOT NULL, subject TEXT NOT NULL, email TEXT,
+      return_path TEXT NOT NULL, expires_at INTEGER NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0);
+      INSERT INTO social_login_handoffs VALUES('legacy-digest','legacy-browser','google','legacy-subject','old@external.example','/studio',9999999999999,0);`)
+    previous.close()
+    expect(
+      getAccountDb()
+        .prepare(
+          "SELECT subject,email_authoritative FROM social_login_handoffs",
+        )
+        .get(),
+    ).toEqual({
+      subject: "legacy-subject",
+      email_authoritative: 0,
+    })
+    closeAccountDb()
+    expect(
+      getAccountDb()
+        .prepare("SELECT COUNT(*) AS count FROM social_login_handoffs")
+        .get()!.count,
+    ).toBe(1)
+  })
   it("creates a new verified account once and reuses its stable identity without another email", async () => {
     const first = handoff()
     const result = await completeSocialLogin(

@@ -1,0 +1,236 @@
+{
+  "task": "Google mailbox authority and preserved registration-to-consent handoff",
+  "parent_sha": "93d75ef6ecd0a176472d24fd0b33462c519fdda9",
+  "branch": "codex/tadazz-social-auth-20261129",
+  "recorded_at_utc": "2026-11-29T22:25:45.938370+00:00",
+  "status": "PASSED",
+  "changes": [
+    "Only signed, verified Gmail or Google Workspace hd email can directly provision a Google account; Apple verified email remains supported.",
+    "External Google email requires Tadazz registration and email verification, then explicit password-proven linking; known issuer/subject login remains stable.",
+    "Additive email_authoritative handoff column defaults false, including preexisting rows; no provider hd claim or token is persisted.",
+    "Actionable refusal copy in all 9 locales; the account route guard retains an exact local MCP consent returnTo through registration, verification and recovery."
+  ],
+  "route_allowlist": [
+    "/login",
+    "/signup",
+    "/verify",
+    "/forgot",
+    "/reset",
+    "/site/login",
+    "/site/signup"
+  ],
+  "checks": [
+    {
+      "id": "AUTH-EMAIL-AUTHORITY-SECURITY",
+      "status": "PASSED",
+      "count": 57,
+      "job": "job_efe684ef4b42",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--project",
+        "socket",
+        "packages/socket/src/services/social-identity.test.ts",
+        "packages/socket/src/services/social-login-store.test.ts",
+        "packages/socket/src/api/routes/social-auth.test.ts"
+      ],
+      "log": "security-tests.log"
+    },
+    {
+      "id": "AUTH-EMAIL-AUTHORITY-SOCKET-TYPES",
+      "status": "PASSED",
+      "job": "job_efe684ef4b42",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--noEmit",
+        "-p",
+        "packages/socket/tsconfig.json"
+      ],
+      "log": "socket-types.log"
+    },
+    {
+      "id": "AUTH-REGISTRATION-CONSENT-BROWSER",
+      "status": "PASSED",
+      "count": 9,
+      "job": "job_3386a8bdef1d",
+      "command": [
+        "pnpm",
+        "--dir",
+        "extensions",
+        "exec",
+        "playwright",
+        "test",
+        "-c",
+        "social-auth.playwright.config.ts",
+        "--grep",
+        "oauth-login.spec.ts|external Google mailbox|StrictMode completes",
+        "--reporter=list",
+        "--output=../docs/extensions/qa-evidence/social-auth-20261129/email-authority/browser-consent"
+      ],
+      "log": "browser-consent.log",
+      "scope": "Actual Edge, Hebrew email registration/verification/native login and original consent request; expiry, replacement, cross-tab, small-screen and StrictMode regressions. Provider responses remain explicit fixtures."
+    },
+    {
+      "id": "INITIAL-REGISTRATION-BROWSER",
+      "status": "FAILED_THEN_FIXED",
+      "job": "job_efe684ef4b42",
+      "log": "browser-test.log",
+      "resolution": "Existing bootstrap guard cleared the ticket on signup. Exact account-route allowlist corrected; final 9-case browser run passed."
+    },
+    {
+      "id": "UNCHANGED-PRIOR-BEHAVIOR",
+      "status": "REUSED",
+      "count": 23,
+      "receipt": "../receipt.json",
+      "scope": "10 native account/session tests, 8 frontend ordering/handoff units, 5 unaffected social browser cases. Their implementations and dependencies are unchanged; the only client behavior delta is the tested registration-route guard and one localized error."
+    },
+    {
+      "id": "SITE-TYPES",
+      "status": "FAILED_PRE_EXISTING",
+      "receipt": "../receipt.json",
+      "error": "extensions/src/core/show-library/approved-theme-games.test.ts(31,32): TS2532; unchanged from base"
+    },
+    {
+      "id": "LIVE-PROVIDERS",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Real provider credentials/console settings and Apple eligibility remain external; no live provider login claimed."
+    },
+    {
+      "id": "INTEGRATION-RELEASE",
+      "status": "INCOMPLETE",
+      "reason": "Root coordinator owns merge, combined build and deployment."
+    }
+  ],
+  "unique_behavior_checks_passed_or_reused": 89,
+  "dependencies": "Unchanged lockfile and cached pnpm 11.24 installation; Node 22.17.0",
+  "source_files": [
+    {
+      "path": "docs/extensions/SOCIAL_SIGN_IN_2026-11-29.md",
+      "sha256": "340cfbb5f9c81573ec54af184ccab28c1eb778231e275b31d65ed0dfceff3b55"
+    },
+    {
+      "path": "extensions/src/site/bootstrap.tsx",
+      "sha256": "70efb2461bf9eab09f1e969251ca4048d74f7973b56ffdc6812924a12f817943"
+    },
+    {
+      "path": "extensions/src/site/locales/de.json",
+      "sha256": "be3647c2c3b46eb59e7460ea4a33dba547f76610a8de594f953dd220c75cad97"
+    },
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "sha256": "f9cbf75e1ef0bbe7a880d427bda5205f8228b5e19614938b163fcbb685ffb6bb"
+    },
+    {
+      "path": "extensions/src/site/locales/es.json",
+      "sha256": "7b11900b478e656b935fe16e9dd10c45823c7ce736b5badb6edb52f4df397b55"
+    },
+    {
+      "path": "extensions/src/site/locales/fr.json",
+      "sha256": "112285563ce81d9e676dfdf695c7dbe44a63ec7a9f668d14abf322b57799bf99"
+    },
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "sha256": "f850b231003102add62da86b2f9295c75dcb1ec2c667eabbeda82b28108a42eb"
+    },
+    {
+      "path": "extensions/src/site/locales/it.json",
+      "sha256": "ad0018ff7d8db95ef793a52b2e4c400236b785def60a884f8b1092d927466991"
+    },
+    {
+      "path": "extensions/src/site/locales/ja.json",
+      "sha256": "c8fad6d9719625ffc11128076f991f55af3e6e7c466e0818b1b047a0e14d9ead"
+    },
+    {
+      "path": "extensions/src/site/locales/tr.json",
+      "sha256": "e5533080dab887765ce1ad41b71aec2c412265016e5b453562c0bae02ec626ae"
+    },
+    {
+      "path": "extensions/src/site/locales/vi.json",
+      "sha256": "82e102f4a7d3f02c680abbe9e50350c64d4e1d47852e0f4e9c4d3d7ed4e3231d"
+    },
+    {
+      "path": "extensions/src/site/tests/browser/social-login.spec.ts",
+      "sha256": "856f0a65161dead805b367856cd1d96762b12755d9e0def07b3a263c887c0e39"
+    },
+    {
+      "path": "extensions/src/site/web/account/AccountGateway.tsx",
+      "sha256": "f53d0a98a1c04835825e91bf0894ce61fc37d7798e29b0edb2a64958a842c601"
+    },
+    {
+      "path": "packages/socket/src/api/routes/social-auth.test.ts",
+      "sha256": "722546702cf8472ccad6a8435b35b2db99b8cd2bce3bdd4d92b2e23bbdbd4f9e"
+    },
+    {
+      "path": "packages/socket/src/api/routes/social-auth.ts",
+      "sha256": "59060be3695281694f20601bed45705fa4d1de95115f50305943ee67b3014329"
+    },
+    {
+      "path": "packages/socket/src/services/account-db.ts",
+      "sha256": "93d036e411587c274e2bb48daf26fc00650aad249483a2f85210ded2f94bd1e2"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.test.ts",
+      "sha256": "4ba66769dace43f2fd97c8a4fdbed8de26a2070d8f3c7af5617319dddb80ecc9"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.ts",
+      "sha256": "b6f0b5b22f7c2d8a58055d0f47aaa59d380e28c2b8f7b677284d220c9f3966c6"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.test.ts",
+      "sha256": "06f9548bdb332cb7f5aa0fc0b6bdedee1f02af5f08cb2ff1c301ca157e2b7967"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.ts",
+      "sha256": "a1ccacb68b884cd12f0308956726b30f6a0fc59f6d7269442e2129d1c25b809d"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "browser-consent-result.json",
+      "sha256": "1ee29fd7e47f44b70bbe02a83ea7ae64a733d764bcff4c8bc7e668d52d167111"
+    },
+    {
+      "path": "browser-consent.log",
+      "sha256": "65054f64e4d8eaa7ed962b6ca4c57717d0597309b7c36dcad920cd86ccced47e"
+    },
+    {
+      "path": "browser-test.log",
+      "sha256": "215d0d562e19546d8df77f929727076f77b95af55778a2a7c9f71a46f747dfa7"
+    },
+    {
+      "path": "consent-tested-source.json",
+      "sha256": "8ab6624c8c66d84956cd3039550a12ff35a1d88c6b401b4747fa1ee78bb4856a"
+    },
+    {
+      "path": "format-consent.log",
+      "sha256": "eb181289625dce10d4e7e2271ec6917713ccfdfda6e6c50e08cf99c4af31501a"
+    },
+    {
+      "path": "format.log",
+      "sha256": "60f8dd68818723a7d1615198c0c76af3be4e64d09f715266566c9a5d8be0b3d4"
+    },
+    {
+      "path": "results.json",
+      "sha256": "152fa8490885531bf374114f3a8c1f6ae96e51e3d87229e73da16d5f815f3594"
+    },
+    {
+      "path": "security-tests.log",
+      "sha256": "9a24cd493a370dfd168928b51f8ebc7472ccd1d33bf08db1ce2736f4ccc70dde"
+    },
+    {
+      "path": "socket-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tested-source.json",
+      "sha256": "449b91980801f7a63b3e840148bd730e85d993afd44e659e7b604eb5385b3da1"
+    }
+  ],
+  "intermediate_browser_artifacts_retained_at": "C:\\Users\\DAVID\\Code\\tadazz-social-auth-evidence-20261129\\email-authority-jobs",
+  "log_format": "Trailing whitespace trimmed in text logs; raw captured output remains in results JSON files."
+}

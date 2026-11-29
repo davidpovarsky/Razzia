@@ -1,0 +1,22 @@
+[WebServer] (node:37636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30792) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "../packages/web/vite.config" without a file extension (../../extensions/site.vite.config.ts:14:23). Add the file extension
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 9 tests using 1 worker
+
+  ok 1 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:74:1 › logged-out consent survives actual login and repeated guards without extending its deadline (13.4s)
+  ok 2 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:109:1 › expired pending ticket is not restored by a successful native login (4.5s)
+  ok 3 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:128:1 › a replacement request supersedes the old ticket before native login (6.1s)
+  ok 4 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:139:1 › a real cross-tab native session replacement cancels the pending handoff (6.8s)
+  ok 5 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:162:3 › small iPhone account access › the primary login action fits the initial viewport and completes the real consent handoff (4.4s)
+  ok 6 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:182:3 › small iPhone account access › Hebrew login keeps its action visible without horizontal overflow (1.6s)
+  ok 7 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:207:3 › small iPhone account access › focused fields and all account actions remain reachable in a keyboard-sized viewport (10.4s)
+  ok 8 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:85:1 › StrictMode completes once and preserves first-party MCP consent without approving it (6.6s)
+  ok 9 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:193:1 › external Google mailbox guidance is localized and preserves MCP consent through email registration (7.1s)
+
+  9 passed (1.3m)

@@ -1,0 +1,21 @@
+{
+  "packages/socket/src/services/social-identity.ts": "b6f0b5b22f7c2d8a58055d0f47aaa59d380e28c2b8f7b677284d220c9f3966c6",
+  "packages/socket/src/services/social-login-store.ts": "a1ccacb68b884cd12f0308956726b30f6a0fc59f6d7269442e2129d1c25b809d",
+  "packages/socket/src/services/account-db.ts": "93d036e411587c274e2bb48daf26fc00650aad249483a2f85210ded2f94bd1e2",
+  "packages/socket/src/api/routes/social-auth.ts": "59060be3695281694f20601bed45705fa4d1de95115f50305943ee67b3014329",
+  "extensions/src/site/web/account/AccountGateway.tsx": "f53d0a98a1c04835825e91bf0894ce61fc37d7798e29b0edb2a64958a842c601",
+  "packages/socket/src/services/social-identity.test.ts": "4ba66769dace43f2fd97c8a4fdbed8de26a2070d8f3c7af5617319dddb80ecc9",
+  "packages/socket/src/services/social-login-store.test.ts": "06f9548bdb332cb7f5aa0fc0b6bdedee1f02af5f08cb2ff1c301ca157e2b7967",
+  "packages/socket/src/api/routes/social-auth.test.ts": "722546702cf8472ccad6a8435b35b2db99b8cd2bce3bdd4d92b2e23bbdbd4f9e",
+  "extensions/src/site/tests/browser/social-login.spec.ts": "6251633f49c8c2f7cdf633125c6d97495b2b803c5d0e28dc1a14bfda39e86172",
+  "docs/extensions/SOCIAL_SIGN_IN_2026-11-29.md": "340cfbb5f9c81573ec54af184ccab28c1eb778231e275b31d65ed0dfceff3b55",
+  "extensions/src/site/locales/en.json": "f9cbf75e1ef0bbe7a880d427bda5205f8228b5e19614938b163fcbb685ffb6bb",
+  "extensions/src/site/locales/he.json": "f850b231003102add62da86b2f9295c75dcb1ec2c667eabbeda82b28108a42eb",
+  "extensions/src/site/locales/fr.json": "112285563ce81d9e676dfdf695c7dbe44a63ec7a9f668d14abf322b57799bf99",
+  "extensions/src/site/locales/de.json": "be3647c2c3b46eb59e7460ea4a33dba547f76610a8de594f953dd220c75cad97",
+  "extensions/src/site/locales/es.json": "7b11900b478e656b935fe16e9dd10c45823c7ce736b5badb6edb52f4df397b55",
+  "extensions/src/site/locales/it.json": "ad0018ff7d8db95ef793a52b2e4c400236b785def60a884f8b1092d927466991",
+  "extensions/src/site/locales/ja.json": "c8fad6d9719625ffc11128076f991f55af3e6e7c466e0818b1b047a0e14d9ead",
+  "extensions/src/site/locales/tr.json": "e5533080dab887765ce1ad41b71aec2c412265016e5b453562c0bae02ec626ae",
+  "extensions/src/site/locales/vi.json": "82e102f4a7d3f02c680abbe9e50350c64d4e1d47852e0f4e9c4d3d7ed4e3231d"
+}

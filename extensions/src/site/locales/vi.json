@@ -386,5 +386,6 @@
   "Please verify your existing account or contact support before connecting it.": "Hãy xác minh tài khoản hiện có hoặc liên hệ hỗ trợ trước khi liên kết.",
   "Please try again and confirm your existing account password.": "Vui lòng thử lại và xác nhận mật khẩu tài khoản hiện có.",
   "Unable to complete sign-in. Please try again.": "Không thể hoàn tất đăng nhập. Vui lòng thử lại.",
-  "Sign-in was cancelled. You can try again or use email.": "Đã hủy đăng nhập. Bạn có thể thử lại hoặc dùng email."
+  "Sign-in was cancelled. You can try again or use email.": "Đã hủy đăng nhập. Bạn có thể thử lại hoặc dùng email.",
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Với địa chỉ email Google này, trước tiên hãy tạo tài khoản Tadazz bằng email và xác minh địa chỉ. Sau đó chọn Google lần nữa và xác nhận mật khẩu Tadazz để liên kết tài khoản."
 }

@@ -50,6 +50,7 @@ function fixture() {
     provider: config.provider,
     subject: "verified-fixture-subject",
     email: "route@example.invalid",
+    emailAuthoritative: true,
   }))
   return { app: createSocialAuthRoutes({ exchange }), exchange }
 }
@@ -158,6 +159,44 @@ describe("social login HTTP boundary", () => {
     ).toBe(401)
     getAccountDb().prepare("DELETE FROM sessions WHERE id=?").run(claims.sid!)
     await expect(verifyToken(result.token)).rejects.toThrow()
+  })
+  it("returns an actionable external-email verification error without minting a session or losing the consent destination", async () => {
+    const { app, exchange } = fixture()
+    exchange.mockResolvedValueOnce({
+      provider: "google",
+      subject: "former-external-mailbox-owner",
+      email: "route@example.invalid",
+      emailAuthoritative: false,
+    })
+    const start = await begin(app)
+    const callback = await app.request(
+      `${origin}/google/callback?state=${start.url.searchParams.get("state")}&code=one-time-code`,
+      { headers: { Cookie: start.cookie } },
+    )
+    expect(callback.headers.get("location")).toBe(
+      "/login?social=complete&returnTo=%2Fstudio%2Foauth-consent",
+    )
+    const completed = await app.request(`${origin}/social/complete`, {
+      method: "POST",
+      headers: {
+        ...jsonHeaders,
+        Cookie: [start.cookie, ...cookies(callback)].join("; "),
+      },
+      body: "{}",
+    })
+    expect(completed.status).toBe(401)
+    expect(await completed.json()).toEqual({
+      error: "social-email-verification-required",
+    })
+    expect(completed.headers.get("set-cookie") ?? "").not.toContain(
+      "tdz_media_auth=",
+    )
+    for (const table of ["accounts", "social_identities", "sessions"]) {
+      expect(
+        getAccountDb().prepare(`SELECT COUNT(*) AS count FROM ${table}`).get()!
+          .count,
+      ).toBe(0)
+    }
   })
   it("Apple form_post retains browser binding; a missing binding cannot exchange a code", async () => {
     const { app, exchange } = fixture()

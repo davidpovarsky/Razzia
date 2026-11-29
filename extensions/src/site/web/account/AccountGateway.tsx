@@ -73,6 +73,8 @@ const errorCopy: Record<string, string> = {
     "This sign-in method is unavailable. Please use email.",
   "social-email-required":
     "A verified email address is required. Please use email sign-in.",
+  "social-email-verification-required":
+    "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.",
   "social-account-unavailable":
     "Please verify your existing account or contact support before connecting it.",
   "social-link-required":

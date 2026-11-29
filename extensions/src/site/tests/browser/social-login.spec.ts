@@ -190,6 +190,65 @@ test("cancelled and expired callbacks retain a usable email fallback", async ({
   ).toBeEnabled()
 })
 
+test("external Google mailbox guidance is localized and preserves MCP consent through email registration", async ({
+  page,
+}) => {
+  await page.route("**/api/auth/social/complete", (route) =>
+    route.fulfill({
+      status: 401,
+      json: { error: "social-email-verification-required" },
+    }),
+  )
+  await page.goto(`${CONSENT_PATH}?oauth_request=${ticket}`)
+  await expect(page).toHaveURL(/\/login\?/u)
+  const pending = await page.evaluate(
+    (key) => sessionStorage.getItem(key),
+    CONSENT_HANDOFF_KEY,
+  )
+  expect(pending).not.toBeNull()
+  await page.goto(
+    `/login?social=complete&returnTo=${encodeURIComponent(CONSENT_PATH)}&lng=he`,
+  )
+  await expect(page.getByRole("alert")).toContainText(
+    "תחילה חשבון Tadazz באמצעות אימייל",
+  )
+  await expect(page.getByRole("alert")).toContainText("לאמת את הכתובת")
+  await page.getByRole("button", { name: "יצירת חשבון", exact: true }).click()
+  await expect(page).toHaveURL(/\/signup\?/u)
+  expect(new URL(page.url()).searchParams.get("returnTo")).toBe(CONSENT_PATH)
+  expect(
+    await page.evaluate(
+      (key) => sessionStorage.getItem(key),
+      CONSENT_HANDOFF_KEY,
+    ),
+  ).toBe(pending)
+  const address = `external-google-${Date.now()}@example.invalid`
+  await page.locator('input[type="email"]').fill(address)
+  await page.locator('input[type="password"]').fill(password)
+  await page.locator(".account-submit").click()
+  await expect(page).toHaveURL(/\/verify\?/u)
+  const { code } = (
+    JSON.parse(readFileSync(mail, "utf8")) as Record<string, { code: string }>
+  )[address]
+  await page.locator('input[type="email"]').fill(address)
+  await page.locator('input[type="password"]').fill(password)
+  await page.locator('input[autocomplete="one-time-code"]').fill(code)
+  await page.locator(".account-submit").click()
+  await expect(page).toHaveURL(/\/login\?/u)
+  expect(
+    await page.evaluate(
+      (key) => sessionStorage.getItem(key),
+      CONSENT_HANDOFF_KEY,
+    ),
+  ).toBe(pending)
+  await page.locator('input[type="email"]').fill(address)
+  await page.locator('input[type="password"]').fill(password)
+  await page.locator(".account-submit").click()
+  await expect(page.getByTestId("oauth-native-account")).toContainText(address)
+  expect(new URL(page.url()).pathname).toBe(CONSENT_PATH)
+  expect(new URL(page.url()).searchParams.get("oauth_request")).toBe(ticket)
+})
+
 test.describe("Apple device and Hebrew layout", () => {
   test.use({
     viewport: { width: 320, height: 568 },
