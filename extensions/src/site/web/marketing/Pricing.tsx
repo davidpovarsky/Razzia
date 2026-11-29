@@ -141,6 +141,8 @@ export function Pricing({ custom }: { custom: () => void }) {
                         style: "currency",
                         currency: "GBP",
                         currencyDisplay: "narrowSymbol",
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 0,
                       }).format(price.amountMinor / 100)}
                     </bdi>
                   </p>
