@@ -1,4 +1,4 @@
-import { BillingPanel } from "@razzia/extensions/editor"
+import { BillingPanel, type BillingUi } from "@razzia/extensions/editor"
 import type { BillingCurrency, BillingSnapshot } from "@razzia/extensions/core"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -6,7 +6,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { getClientId } from "@razzia/web/lib/session"
 import { billingRequest } from "./api"
 import { billingUi } from "./ui"
-import { openPaddleCheckout } from "./paddle-checkout"
+import { openBillingCheckout, type CheckoutResponse } from "./open-checkout"
 import { checkoutRequestId } from "./checkout-intent"
 
 export function useBillingEnabled() {
@@ -29,13 +29,18 @@ export function useBillingEnabled() {
   )
 }
 
-export function AccountBilling() {
+export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const [currency, setCurrency] = useState<BillingCurrency>("GBP")
+  const [preferredCurrency, setCurrency] = useState<BillingCurrency>("GBP")
   const [notice, setNotice] = useState<string | null>(null)
-  const [pollUntil, setPollUntil] = useState(0)
-  const [pendingTransactionId, setPendingTransactionId] = useState("")
+  const [pollUntil, setPollUntil] = useState(() => Date.now() + 120000)
+  const [pendingTransactionId, setPendingTransactionId] = useState(() => {
+    const id =
+      new URLSearchParams(window.location.search).get("checkout_id") ?? ""
+
+    return /^ch_[A-Za-z0-9]{10,64}$/u.test(id) ? id : ""
+  })
   const confirmation = useQuery({
     queryKey: ["billing-checkout", getClientId(), pendingTransactionId],
     enabled: pendingTransactionId !== "",
@@ -60,6 +65,9 @@ export function AccountBilling() {
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: key })
   }
+  const currency = query.data?.currencies.includes(preferredCurrency)
+    ? preferredCurrency
+    : (query.data?.currencies[0] ?? preferredCurrency)
   useEffect(() => {
     if (confirmation.data?.completed) {
       void queryClient.invalidateQueries({
@@ -83,12 +91,7 @@ export function AccountBilling() {
           currency,
           action.gameId,
         )
-        const checkout = await billingRequest<{
-          completed: boolean
-          transactionId: string
-          clientToken: string
-          environment: "sandbox" | "live"
-        }>("/checkout", {
+        const checkout = await billingRequest<CheckoutResponse>("/checkout", {
           planId: action.planId,
           currency,
           gameId: action.gameId,
@@ -103,7 +106,7 @@ export function AccountBilling() {
           return
         }
 
-        await openPaddleCheckout(checkout, (completed) => {
+        await openBillingCheckout(checkout, (completed) => {
           if (completed) {
             intent.clear()
             setNotice("waiting")
@@ -123,7 +126,7 @@ export function AccountBilling() {
 
   return (
     <BillingPanel
-      ui={billingUi}
+      ui={ui}
       t={(label, values) => t(`extensions:billing.${label}`, values ?? {})}
       data={query.data}
       loading={query.isPending}

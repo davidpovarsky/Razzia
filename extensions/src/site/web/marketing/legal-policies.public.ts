@@ -3,8 +3,8 @@ import { validateLegalPolicies } from "./legal-policies"
 /** Complete English policy text and public seller details approved by the owner. */
 const approvedPolicyBundle: unknown = {
   status: "approved",
-  version: "2026-11-27-1",
-  effectiveDate: "2026-11-27",
+  version: "2026-11-29-1",
+  effectiveDate: "2026-11-29",
   approvedAt: "2026-11-26T22:42:28Z",
   approvedBy: "Owner via explicit approval in the Tadazz payment setup chat",
   locale: "en",
@@ -23,6 +23,7 @@ const approvedPolicyBundle: unknown = {
           paragraphs: [
             "Tadazz is operated by Golda Sterling trading as Tadazz, at the address above. These terms cover your access to our software for preparing and hosting interactive quizzes and gameshows.",
             "Where you purchase through Paddle, Paddle is the authorised reseller and its Buyer Terms govern the payment transaction. These terms govern the Tadazz software and service. Mandatory consumer rights take priority over any inconsistent term.",
+            "Purchases through Creem are resold by Creem (Armitage Labs OÜ), which handles payment, invoices and applicable sales tax. Creem's Buyer Terms at https://www.creem.io/buyer-terms govern that transaction. Tadazz supplies the software and support. Contact hello@tadazz.com for refund requests; approved refunds are processed through Creem. Mandatory consumer rights remain unaffected.",
           ],
         },
         {
@@ -46,7 +47,7 @@ const approvedPolicyBundle: unknown = {
           id: "payment",
           heading: "Payment and access",
           paragraphs: [
-            "Prices are displayed on the pricing page and the final payable total, including applicable tax, is confirmed by Paddle before payment. Access is provisioned when the payment is confirmed by the payment provider.",
+            "Prices are displayed on the pricing page and the final payable total, including applicable tax, is confirmed by the payment provider named at checkout before payment. Access is provisioned when the payment is confirmed by the payment provider.",
             "You can review your own licences in your account. Contact hello@tadazz.com with your purchase reference if paid access is missing. Do not send full card details to Tadazz.",
           ],
         },
@@ -93,7 +94,7 @@ const approvedPolicyBundle: unknown = {
           paragraphs: [
             "Account information includes your email, authentication records and account status. We store password-verification information rather than a readable account password.",
             "Service information includes the quizzes and media you upload, game and room identifiers, participant names or identifiers, responses, scores and results. Where an organiser enables telephone participation or imports a contact list, this may also include participant telephone information.",
-            "We process messages sent through the contact form or support mailbox, purchase and licence references, and technical records needed to operate and secure the service, such as network, browser, session and error information. Paddle processes payment details; Tadazz does not receive or store complete payment-card details.",
+            "We process messages sent through the contact form or support mailbox, purchase and licence references, and technical records needed to operate and secure the service, such as network, browser, session and error information. The payment provider named at checkout processes payment details; Tadazz does not receive or store complete payment-card details.",
           ],
         },
         {
@@ -111,6 +112,7 @@ const approvedPolicyBundle: unknown = {
             "The current application and its account, game and media storage are hosted on Oracle Cloud infrastructure in the United Kingdom (London region). Resend delivers account and contact-form email, and our business mailbox uses Apple iCloud Mail.",
             "These email providers and Paddle may process information outside the United Kingdom under their applicable service and data-protection arrangements. Resend's Data Processing Addendum describes its contractual transfer safeguards, including its UK addendum: https://resend.com/legal/dpa. Apple's privacy information is at https://www.apple.com/legal/privacy/.",
             "Paddle acts as the reseller for payment transactions and explains its own payment-data processing at https://www.paddle.com/legal/privacy. Contact hello@tadazz.com for information about a particular provider or transfer relevant to your data.",
+            "For Creem purchases, Creem processes payment data and shares purchase references needed to deliver your licence. Creem's privacy notice describes its processing and transfers: https://www.creem.io/privacy. Checkout storage is also covered by that notice.",
           ],
         },
         {
@@ -185,7 +187,7 @@ const approvedPolicyBundle: unknown = {
           id: "processing",
           heading: "Processing and licence effects",
           paragraphs: [
-            "An approved refund is normally returned through Paddle to the original payment method where possible. Processing time depends on the payment method and the rules applicable to the request; statutory withdrawal timing takes priority.",
+            "An approved refund is normally returned through the payment provider named in your receipt to the original payment method where possible. Processing time depends on the payment method and the rules applicable to the request; statutory withdrawal timing takes priority.",
             "A refunded or charged-back purchase may no longer provide rights to start new games. We do not delete your saved show merely because you request a refund. Your mandatory consumer rights and Paddle's applicable Refund Policy take priority over inconsistent wording in this policy.",
           ],
         },

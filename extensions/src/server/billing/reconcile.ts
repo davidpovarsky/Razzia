@@ -28,7 +28,7 @@ export async function reconcileBilling(
   const rows = db.sql
     .prepare(
       `SELECT transaction_id FROM billing_intents
-    WHERE tenant_id=? AND completed=0 AND transaction_id IS NOT NULL ORDER BY created_at DESC LIMIT 20`,
+    WHERE tenant_id=? AND completed=0 AND transaction_id LIKE 'txn_%' ORDER BY created_at DESC LIMIT 20`,
     )
     .all(tenantId) as unknown as Array<{ transaction_id: string }>
   for (const row of rows) {

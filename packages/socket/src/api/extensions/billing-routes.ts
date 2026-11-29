@@ -11,7 +11,11 @@ import {
 import { billingCurrencySchema } from "@razzia/extensions/core"
 import { requireManager } from "@razzia/socket/api/middleware"
 import type { ApiEnv } from "@razzia/socket/api/factory"
-import { getBilling, requireBilling } from "@razzia/socket/services/billing"
+import {
+  getBilling,
+  requireBilling,
+  isLegacyBillingAccount,
+} from "@razzia/socket/services/billing"
 import { limitAction } from "@razzia/socket/services/account-auth"
 
 const checkoutBody = z.strictObject({
@@ -56,11 +60,22 @@ export const billingRoutes = new Hono<ApiEnv>()
   .post("/webhooks/paddle", async (c) => {
     const billing = getBilling()
 
-    if (!billing) {
+    if (!billing || billing.config.provider === "creem") {
       return c.json({ error: "extensions:billing.errors.disabled" }, 404)
     }
 
     billing.inbox.receive(await c.req.text(), c.req.header("Paddle-Signature"))
+
+    return c.json({ received: true })
+  })
+  .post("/webhooks/creem", async (c) => {
+    const billing = getBilling()
+
+    if (!billing?.creem) {
+      return c.json({ error: "extensions:billing.errors.disabled" }, 404)
+    }
+
+    billing.creem.receive(await c.req.text(), c.req.header("creem-signature"))
 
     return c.json({ received: true })
   })
@@ -73,30 +88,56 @@ export const billingRoutes = new Hono<ApiEnv>()
     c.header("Cache-Control", "no-store")
     await next()
   })
-  .get("/", (c) => c.json(requireBilling().snapshot(c.get("claims").sub)))
+  .get("/", (c) =>
+    c.json({
+      ...requireBilling().snapshot(c.get("claims").sub),
+      legacyAccess: isLegacyBillingAccount(c.get("claims").sub),
+    }),
+  )
   .post("/checkout", async (c) => {
     const body = checkoutBody.parse(await c.req.json())
     const billing = requireBilling()
+
+    if (isLegacyBillingAccount(c.get("claims").sub)) {
+      throw new BillingError("invalidRequest", 400)
+    }
 
     if (!isBillingCheckoutConfigured(billing.config)) {
       throw new BillingError("notConfigured", 503)
     }
 
     return c.json({
-      ...(await billing.checkout.create(c.get("claims").sub, body)),
+      ...(await billing.createCheckout(c.get("claims").sub, body)),
       clientToken: billing.config.clientToken,
       environment: billing.config.environment,
     })
   })
-  .post("/portal", async (c) =>
-    c.json(await requireBilling().checkout.portal(c.get("claims").sub)),
-  )
-  .get("/checkout/:transactionId", (c) => {
+  .post("/portal", async (c) => {
+    const billing = requireBilling()
+
+    if (billing.creem) {
+      throw new BillingError("notFound", 404)
+    }
+
+    return c.json(await billing.checkout.portal(c.get("claims").sub))
+  })
+  .get("/checkout/:transactionId", async (c) => {
     const transactionId = z
       .string()
-      .regex(/^txn_[a-z0-9]{26}$/u)
+      .regex(/^(?:txn_[a-z0-9]{26}|ch_[A-Za-z0-9]{10,64})$/u)
       .parse(c.req.param("transactionId"))
     const billing = requireBilling()
+
+    if (billing.creem) {
+      if (!limitAction(`billing-status:${c.get("claims").sub}`, 90, 60000)) {
+        throw new BillingError("tooManyRequests", 429)
+      }
+
+      return c.json(
+        await billing.creem.status(c.get("claims").sub, transactionId),
+      )
+    }
+
     const row = billing.database.sql
       .prepare(
         "SELECT completed FROM billing_intents WHERE tenant_id=? AND transaction_id=?",

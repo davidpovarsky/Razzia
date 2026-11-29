@@ -7,6 +7,7 @@ export function startBillingMaintenance(service: BillingService) {
   const inbox = setInterval(() => {
     try {
       service.inbox.drain()
+      service.creem?.drain()
     } catch {
       console.error("Billing inbox retry failed")
     }
@@ -20,7 +21,7 @@ export function startBillingMaintenance(service: BillingService) {
 
     const row = service.database.sql
       .prepare(
-        `SELECT tenant_id FROM billing_customers
+        `SELECT tenant_id FROM (SELECT tenant_id FROM billing_customers UNION SELECT tenant_id FROM billing_intents)
       WHERE tenant_id>? ORDER BY tenant_id LIMIT 1`,
       )
       .get(cursor) as { tenant_id: string } | undefined

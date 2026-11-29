@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Select } from "@razzia/extensions/platform-ui"
 import {
   billingPublicCatalogSchema,
-  type BillingCurrency,
   type BillingPublicCatalog,
 } from "../../../core/billing"
 import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
+import { sterlingPrice } from "./pricing-display"
 
 type CatalogState =
   | { status: "loading" | "error" }
@@ -19,7 +18,6 @@ export function Pricing({ custom }: { custom: () => void }) {
   const { i18n } = useTranslation()
   const [catalog, setCatalog] = useState<CatalogState>({ status: "loading" })
   const [attempt, setAttempt] = useState(0)
-  const [currency, setCurrency] = useState<BillingCurrency>("GBP")
 
   useEffect(() => {
     const controller = new AbortController()
@@ -58,16 +56,16 @@ export function Pricing({ custom }: { custom: () => void }) {
   }, [attempt])
 
   const data = catalog.status === "ready" ? catalog.data : undefined
-  const selectedCurrency = data?.currencies.includes(currency)
-    ? currency
-    : data?.currencies[0]
-  const plans = data?.plans.filter((plan) =>
-    plan.prices.some((price) => price.currency === selectedCurrency),
+  const plans = data?.plans.filter(
+    (plan) => sterlingPrice(plan.prices) !== null,
   )
   const available = Boolean(plans?.length)
   const purchasesOpen = Boolean(data?.enabled && data.configured)
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
+  const indicative = plans?.some(
+    (plan) => sterlingPrice(plan.prices)?.indicative,
+  )
 
   return (
     <div className="wrap">
@@ -100,42 +98,22 @@ export function Pricing({ custom }: { custom: () => void }) {
           className="compare-card"
           aria-label={t("Licence availability")}
         >
-          <h2>{t("Online purchases are currently unavailable.")}</h2>
+          <h2>{t("New licences are not available yet.")}</h2>
           <SiteLink className="btn btn-outline" href="/studio/account">
             {t("Account & licences")}
           </SiteLink>
         </section>
       )}
-      {available && selectedCurrency && (
+      {available && (
         <>
           {!purchasesOpen && (
             <p className="prose" role="status">
               {t("Online purchases are currently unavailable.")}
             </p>
           )}
-          {(data?.currencies.length ?? 0) > 1 && (
-            <div style={{ maxWidth: 280, marginBlockEnd: 24 }}>
-              <Select
-                id="site-billing-currency"
-                label={t("Currency")}
-                value={selectedCurrency}
-                onChange={(event) =>
-                  setCurrency(event.target.value as BillingCurrency)
-                }
-              >
-                {data?.currencies.map((value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          )}
           <div className="comparison" aria-label={t("Available licences")}>
             {plans?.map((plan) => {
-              const price = plan.prices.find(
-                (item) => item.currency === selectedCurrency,
-              )
+              const price = sterlingPrice(plan.prices)
 
               if (!price) {
                 return null
@@ -147,55 +125,46 @@ export function Pricing({ custom }: { custom: () => void }) {
                   key={plan.id}
                   data-billing-plan={plan.id}
                 >
-                  <h2>
-                    {t(
-                      plan.kind === "monthly"
-                        ? "Monthly subscription"
-                        : "One-time licence",
-                    )}
+                  <h2 className="section-title pricing-participants">
+                    {t("{{participants}} participants", {
+                      participants: number(plan.participants),
+                    })}
                   </h2>
-                  <p className="section-title" style={{ marginBlock: 20 }}>
+                  <p
+                    className="section-title pricing-amount"
+                    style={{ marginBlock: 20 }}
+                  >
                     <bdi>
                       {new Intl.NumberFormat(locale, {
                         style: "currency",
-                        currency: price.currency,
+                        currency: "GBP",
+                        currencyDisplay: "narrowSymbol",
                       }).format(price.amountMinor / 100)}
                     </bdi>
                   </p>
-                  <ul>
-                    <li>
-                      {t(
-                        plan.kind === "monthly"
-                          ? "Games per month"
-                          : "Games included",
-                      )}
-                      :{" "}
-                      <strong>
-                        <bdi>{number(plan.games)}</bdi>
-                      </strong>
-                    </li>
-                    <li>
-                      {t("Players per game")}:{" "}
-                      <strong>
-                        <bdi>{number(plan.participants)}</bdi>
-                      </strong>
-                    </li>
-                    {plan.phoneMinutes > 0 && (
-                      <li>
-                        {t("Phone minutes per game")}:{" "}
-                        <strong>
-                          <bdi>{number(plan.phoneMinutes)}</bdi>
-                        </strong>
-                      </li>
+                  <p className="note">
+                    {t(
+                      plan.kind === "monthly"
+                        ? "Billed monthly"
+                        : "One-time licence",
                     )}
-                  </ul>
+                  </p>
                 </article>
               )
             })}
           </div>
+          {indicative && (
+            <p className="note" style={{ marginBlock: 24 }}>
+              {t(
+                "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.",
+              )}
+            </p>
+          )}
           {purchasesOpen && (
             <p className="note" style={{ marginBlock: 24 }}>
-              {t("Final tax is shown at checkout.")}
+              {t(
+                "Final tax is shown at checkout.",
+              )}
             </p>
           )}
           <SiteLink

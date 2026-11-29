@@ -6,6 +6,9 @@ import { useTranslation } from "react-i18next"
 import { siteKey, siteRequest, type Account } from "../../adapters/client"
 import { siteLanguages, useSiteText } from "../../locales"
 import { Badge, Card, Select } from "@razzia/extensions/platform-ui"
+import { AccountBilling } from "@razzia/web/features/manager/billing"
+import { siteBillingUi } from "./billing-ui"
+import type { CSSProperties } from "react"
 
 export function AccountPanel({ account }: { account: Account }) {
   const t = useSiteText()
@@ -40,6 +43,20 @@ export function AccountPanel({ account }: { account: Account }) {
       <div className="pagehead">
         <h1>{t("Account & licences")}</h1>
       </div>
+      {availableCapacity && (
+        <Card
+          className="site-account-card"
+          style={
+            {
+              "--color-foreground": "var(--tds-text)",
+              "--color-muted-foreground": "var(--tds-muted-text)",
+              "--color-muted": "var(--tds-surface)",
+            } as CSSProperties
+          }
+        >
+          <AccountBilling ui={siteBillingUi} />
+        </Card>
+      )}
       <div className="site-account-grid">
         <Card className="site-account-card">
           <h2>{t("My account")}</h2>

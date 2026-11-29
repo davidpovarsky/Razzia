@@ -8,9 +8,31 @@ import {
   startBillingMaintenance,
 } from "@razzia/extensions/server"
 import { invalidInput } from "./errors"
+import { getAccountDb } from "./account-db"
 
 let service: BillingService | null = null
 let stopMaintenance: (() => void) | null = null
+
+/** Explicit migration cutoff preserves the access existing pilot accounts had. */
+export function isLegacyBillingAccount(tenantId: string): boolean {
+  const cutoff = Number(process.env.TADAZZ_BILLING_LEGACY_BEFORE ?? 0)
+
+  if (cutoff > 0 && Number.isSafeInteger(cutoff)) {
+    const account = getAccountDb()
+      .prepare("SELECT created_at FROM accounts WHERE id=?")
+      .get(tenantId) as { created_at: number } | undefined
+
+    if (account && account.created_at < cutoff) {
+      return true
+    }
+  }
+
+  return false
+}
+
+function gameBilling(tenantId: string) {
+  return isLegacyBillingAccount(tenantId) ? null : getBilling()
+}
 
 export function getBilling(): BillingService | null {
   if (process.env.TADAZZ_BILLING_ENABLED !== "true") {
@@ -48,7 +70,7 @@ export function requireBilling(): BillingService {
 
 export function reserveBilledGame(tenantId: string, gameId: string) {
   try {
-    getBilling()?.entitlements.reserve(tenantId, gameId)
+    gameBilling(tenantId)?.entitlements.reserve(tenantId, gameId)
   } catch (error) {
     if (error instanceof BillingError) {
       throw invalidInput(error.message)
@@ -63,7 +85,7 @@ export function startBilledGame(
   gameId: string,
 ): string | null {
   try {
-    getBilling()?.entitlements.start(tenantId, gameId)
+    gameBilling(tenantId)?.entitlements.start(tenantId, gameId)
 
     return null
   } catch (error) {
@@ -83,7 +105,7 @@ export function admitBilledParticipant(
   join: () => string | null,
 ) {
   try {
-    const billing = getBilling()
+    const billing = gameBilling(tenantId)
 
     return billing
       ? billing.entitlements.admit(tenantId, gameId, identity, join)
@@ -101,7 +123,7 @@ export function admitBilledPhone(
   callId: string,
   join: () => string | null,
 ): string | null {
-  const billing = getBilling()
+  const billing = gameBilling(tenantId)
 
   if (!billing) {
     return join()

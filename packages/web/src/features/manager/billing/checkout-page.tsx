@@ -4,7 +4,7 @@ import ManagerAuthBackground from "@razzia/web/features/manager/components/Manag
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { billingRequest } from "./api"
-import { openPaddleCheckout } from "./paddle-checkout"
+import { openBillingCheckout, type CheckoutResponse } from "./open-checkout"
 
 export function AccountCheckoutPage({
   transactionId,
@@ -16,12 +16,7 @@ export function AccountCheckoutPage({
   const [ready, setReady] = useState(false)
   useEffect(() => {
     const abort = new AbortController()
-    void billingRequest<{
-      transactionId: string
-      completed: boolean
-      environment: "sandbox" | "live"
-      clientToken: string
-    }>(
+    void billingRequest<CheckoutResponse>(
       `/checkout/${encodeURIComponent(transactionId)}`,
       undefined,
       abort.signal,
@@ -34,7 +29,7 @@ export function AccountCheckoutPage({
         setReady(true)
 
         if (!checkout.completed) {
-          await openPaddleCheckout(checkout, () => {
+          await openBillingCheckout(checkout, () => {
             window.location.assign("/manager/config")
           })
         }

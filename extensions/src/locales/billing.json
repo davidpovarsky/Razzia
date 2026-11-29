@@ -59,7 +59,8 @@
       "disabled": "Billing is not enabled.",
       "signature": "The payment notification could not be verified.",
       "invalidEvent": "The payment notification is invalid."
-    }
+    },
+    "legacyAccess": "Your existing account access is preserved. No purchase is required."
   },
   "fr": {
     "tab": "Facturation",
@@ -121,7 +122,8 @@
       "disabled": "La facturation n’est pas activée.",
       "signature": "La notification de paiement n’a pas pu être vérifiée.",
       "invalidEvent": "La notification de paiement est invalide."
-    }
+    },
+    "legacyAccess": "Votre accès actuel est conservé. Aucun achat n’est nécessaire."
   },
   "de": {
     "tab": "Abrechnung",
@@ -183,7 +185,8 @@
       "disabled": "Die Abrechnung ist nicht aktiviert.",
       "signature": "Die Zahlungsbenachrichtigung konnte nicht geprüft werden.",
       "invalidEvent": "Die Zahlungsbenachrichtigung ist ungültig."
-    }
+    },
+    "legacyAccess": "Ihr bestehender Kontozugang bleibt erhalten. Ein Kauf ist nicht erforderlich."
   },
   "es": {
     "tab": "Facturación",
@@ -245,7 +248,8 @@
       "disabled": "La facturación no está activada.",
       "signature": "No se pudo verificar la notificación de pago.",
       "invalidEvent": "La notificación de pago no es válida."
-    }
+    },
+    "legacyAccess": "Se mantiene el acceso de tu cuenta actual. No necesitas comprar."
   },
   "it": {
     "tab": "Fatturazione",
@@ -307,7 +311,8 @@
       "disabled": "La fatturazione non è attiva.",
       "signature": "Impossibile verificare la notifica di pagamento.",
       "invalidEvent": "La notifica di pagamento non è valida."
-    }
+    },
+    "legacyAccess": "L’accesso esistente al tuo account è mantenuto. Non è necessario acquistare."
   },
   "ja": {
     "tab": "お支払い",
@@ -369,7 +374,8 @@
       "disabled": "お支払い機能は有効になっていません。",
       "signature": "決済通知を確認できませんでした。",
       "invalidEvent": "決済通知が無効です。"
-    }
+    },
+    "legacyAccess": "既存のアカウントのアクセスは維持されます。購入は不要です。"
   },
   "tr": {
     "tab": "Faturalandırma",
@@ -431,7 +437,8 @@
       "disabled": "Faturalandırma etkin değil.",
       "signature": "Ödeme bildirimi doğrulanamadı.",
       "invalidEvent": "Ödeme bildirimi geçersiz."
-    }
+    },
+    "legacyAccess": "Mevcut hesap erişiminiz korunur. Satın alma gerekmez."
   },
   "vi": {
     "tab": "Thanh toán",
@@ -493,7 +500,8 @@
       "disabled": "Chưa bật thanh toán.",
       "signature": "Không thể xác minh thông báo thanh toán.",
       "invalidEvent": "Thông báo thanh toán không hợp lệ."
-    }
+    },
+    "legacyAccess": "Quyền truy cập hiện tại của tài khoản được giữ nguyên. Bạn không cần mua."
   },
   "he": {
     "tab": "תשלומים",
@@ -555,6 +563,7 @@
       "disabled": "התשלומים אינם מופעלים.",
       "signature": "לא ניתן לאמת את הודעת התשלום.",
       "invalidEvent": "הודעת התשלום אינה תקינה."
-    }
+    },
+    "legacyAccess": "הגישה הקיימת לחשבונך נשמרת. אין צורך ברכישה."
   }
 }

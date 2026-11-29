@@ -1,5 +1,15 @@
 /* Public-page typography and navigation use the current Rubik platform tokens.
    The archived reference CSS remains unchanged. Show renderers own their type. */
+.tds-scope[data-platform-scope="platform.marketing"] .pricing-amount {
+  color: var(--tds-action);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .pricing-participants {
+  font-size: var(--tds-type-title);
+  font-weight: var(--tds-weight-heading);
+  line-height: 1.2;
+}
+
 .tds-scope[data-platform-scope="platform.marketing"] {
   --marketing-title-tracking: -0.025em;
   --marketing-heading-tracking: -0.015em;
