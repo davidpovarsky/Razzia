@@ -23,3 +23,17 @@ Scoped formatting/lint and the site build passed. The browser showed 20 / 50 /
 licence label. Games and phone-minute rows were absent. At 390px the page used
 one column and had no horizontal overflow; the temporary viewport was reset.
 The disclosed GBP figures are reference conversions of the actual USD catalog.
+
+Deployed and browser-verified on 29 November 2026 at 16:45 UTC. Source revision:
+55358bd89a8792deaf70866d1bab1eb63adc8c5d. Image:
+sha256:ffbfc99b9197178e7eca8075022d18f4c68f40bcf21d119aa8e25c51a3966230.
+Public HTML SHA256: 1ed9c4a85a75370b64f07bf8da242d8b8165ce8d7397415cb856903b75f29d94.
+Server, MCP widget/manifest and nginx bytes were independently compared with the
+prior running image and matched. Live billing config and catalog, environment,
+mounts, host configuration, 391 private payload files and phone gateway were
+unchanged. The public page showed all four GBP cards and the USD checkout notice.
+
+Rollback container: tadazz-pre-pricing-55358bd89a87. A fresh private full data
+backup and operator receipt remain under /home/ubuntu/tadazz-pricing-gbp-55358bd89a87/
+on the production host. No active rooms were observed at cutover. No payment,
+product, key or bank-setting mutation was part of this correction.
