@@ -7,7 +7,7 @@ import {
 import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
-import { sterlingPrice } from "./pricing-display"
+import { formatSterlingPrice, sterlingPrice } from "./pricing-display"
 
 type CatalogState =
   | { status: "loading" | "error" }
@@ -131,15 +131,13 @@ export function Pricing({ custom }: { custom: () => void }) {
                     className="section-title pricing-amount"
                     style={{ marginBlock: 20 }}
                   >
-                    <bdi>
-                      {new Intl.NumberFormat(locale, {
-                        style: "currency",
-                        currency: "GBP",
-                        currencyDisplay: "narrowSymbol",
-                      }).format(price.amountMinor / 100)}
-                    </bdi>
+                    <bdi>{formatSterlingPrice(price.amountMinor, locale)}</bdi>
                   </p>
-                  {price.indicative && <small className="pricing-currency-note">{t("GBP estimate · USD at checkout")}</small>}
+                  {price.indicative && (
+                    <small className="pricing-currency-note">
+                      {t("GBP estimate · USD at checkout")}
+                    </small>
+                  )}
                   <p className="note">
                     {t(
                       plan.kind === "monthly"
