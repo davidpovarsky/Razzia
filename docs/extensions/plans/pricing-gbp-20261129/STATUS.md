@@ -46,3 +46,11 @@ display/locale tests remain applicable; no pricing logic or locale changed.
 An older full backup was archived byte-for-byte to the owner's private vault
 with its SHA256 verified, while retaining the newer production backup, to make
 room for a fresh backup at this cutover.
+
+Accent deployed and verified on 29 November 2026 at 18:10 UTC. Application source:
+609592c9b9c17a68011d258a1f86e93d66117e8f. Image:
+sha256:98c0326ee702bbcee8ba1a970d8419f5aefb2aa93962c7b02162a43bf737974c.
+All four production prices resolved to rgb(231, 255, 55) in the browser.
+Billing, environment, mounts, 391 private payload files and gateway remained
+unchanged. Fresh private backup: /home/ubuntu/tadazz-pricing-gbp-609592c9b9c1/.
+Rollback container: tadazz-pre-pricing-609592c9b9c1.
