@@ -208,6 +208,108 @@ describe("media-delete deterministic restart snapshots", () => {
 
     return journals()[0]
   }
+  it.skipIf(process.platform !== "linux").each(["staged", "committed"])(
+    "keeps quarantine when a durability fence fails with a %s marker",
+    (status) => {
+      const { getPath } = requireInitializedFixture()
+      const journalDirectory = getMediaDeleteJournalDirectory(getPath)
+      const quarantineDirectory = getMediaQuarantineDirectory(getPath)
+      const publicBase = getPath("quizz/show-a.json")
+      const binaryHash = fileDigest(mediaPath())
+      const before = transactionState()
+      const nativeSync = fs.fsyncSync.bind(fs)
+      let failedFence = false
+      const fence = vi.spyOn(fs, "fsyncSync").mockImplementation((fd) => {
+        if (!failedFence && !fs.existsSync(mediaPath())) {
+          const [journal] = journals()
+          const marker = requireMediaRecord(
+            JSON.parse(fs.readFileSync(journal, "utf8")),
+          )
+          const target = status === "committed" ? journalDirectory : publicBase
+          const expected = fs.statSync(target, { bigint: true })
+          const opened = fs.fstatSync(fd, { bigint: true })
+
+          if (
+            marker.status === status &&
+            expected.dev === opened.dev &&
+            expected.ino === opened.ino
+          ) {
+            failedFence = true
+            throw new Error("Injected fsync failure")
+          }
+        }
+
+        nativeSync(fd)
+      })
+
+      expect(transaction()).toMatchObject({
+        allowed: false,
+        error: expect.stringContaining("Injected fsync failure"),
+      })
+      expect(failedFence).toBe(true)
+
+      failedFence = false
+      if (status === "staged") {
+        const directory = fs.statSync(path.dirname(mediaPath()), {
+          bigint: true,
+        })
+        fence.mockImplementation((fd) => {
+          const opened = fs.fstatSync(fd, { bigint: true })
+          if (
+            fs.existsSync(mediaPath()) &&
+            opened.dev === directory.dev &&
+            opened.ino === directory.ino
+          ) {
+            failedFence = true
+            throw new Error("Injected restored-media namespace fence failure")
+          }
+
+          nativeSync(fd)
+        })
+      }
+
+      expect(recoverMediaDeleteJournals(getPath)).toMatchObject({
+        recoveredCount: 0,
+        unresolvedCount: 1,
+      })
+      expect(failedFence).toBe(true)
+      fence.mockRestore()
+      expect(transactionState().journals).toEqual([{ status }])
+      const [quarantineFile] = fs.readdirSync(quarantineDirectory)
+      expect(fileDigest(path.join(quarantineDirectory, quarantineFile))).toBe(
+        binaryHash,
+      )
+      expect(transaction()).toMatchObject({
+        allowed: false,
+        error: expect.stringContaining("requires recovery"),
+      })
+
+      expect(recoverMediaDeleteJournals(getPath)).toMatchObject({
+        recoveredCount: 1,
+        unresolvedCount: 0,
+      })
+      expect(recoverMediaDeleteJournals(getPath)).toMatchObject({
+        recoveredCount: 0,
+        unresolvedCount: 0,
+      })
+      expect(transactionState()).toMatchObject({
+        journals: [],
+        quarantine: [],
+      })
+      if (status === "staged") {
+        expect(transactionState()).toEqual(before)
+      } else {
+        expect(fs.existsSync(mediaPath())).toBe(false)
+        expect(
+          findMediaReferencesAcrossShows(
+            MEDIA_NAME,
+            loadAllShowsHealth(getPath).records,
+          ),
+        ).toEqual([])
+      }
+    },
+  )
+
   it.each([
     "quarantine-copy",
     "staged-journal",
@@ -836,7 +938,9 @@ describe("media-delete deterministic restart snapshots", () => {
           if (
             fault === "binary" &&
             rollingBack &&
-            String(destination) === mediaPath()
+            (process.platform === "linux"
+              ? String(destination).endsWith(".restore")
+              : String(destination) === mediaPath())
           ) {
             injected += 1
             const corrupted = fs.readFileSync(destination)
@@ -876,19 +980,23 @@ describe("media-delete deterministic restart snapshots", () => {
       renameSpy.mockRestore()
       copySpy.mockRestore()
       chmod.mockRestore()
-      const blocked = transactionState()
-      expect(() =>
-        recoverStartupJournals({
-          getPath: requireInitializedFixture().getPath,
-        }),
-      ).toThrow("startup blocked")
-      expect(transactionState()).toStrictEqual(blocked)
-
-      if (fault === "binary") {
-        // A present but different binary may be a concurrent replacement. Startup
-        // preserves both copies until this disposable corrupted fixture is removed.
-        fs.unlinkSync(mediaPath())
+      if (fault === "binary" && process.platform === "linux") {
+        // Corruption of the private restore copy must never reach the media path.
+        expect(fs.existsSync(mediaPath())).toBe(false)
       } else {
+        const blocked = transactionState()
+        expect(() =>
+          recoverStartupJournals({
+            getPath: requireInitializedFixture().getPath,
+          }),
+        ).toThrow("startup blocked")
+        expect(transactionState()).toStrictEqual(blocked)
+      }
+
+      if (fault === "binary" && process.platform !== "linux") {
+        // Remove only the intentionally corrupted public file in this fixture.
+        fs.unlinkSync(mediaPath())
+      } else if (fault !== "binary") {
         const entry = requireMediaJournal(
           JSON.parse(fs.readFileSync(journals()[0], "utf8")),
         )
@@ -979,6 +1087,7 @@ describe("media-delete deterministic restart snapshots", () => {
       const spy = vi.spyOn(fs, "unlinkSync").mockImplementation((file) => {
         if (
           (fault === "quarantine" &&
+            !String(file).endsWith(".restore") &&
             String(file).startsWith(
               getMediaQuarantineDirectory(requireInitializedFixture().getPath),
             )) ||
