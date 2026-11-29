@@ -21,3 +21,14 @@ Preview verification reproduced the accepted renderer files/resources/toolchain;
 the strict metadata check differed only in Pricing.tsx's source-inventory hash.
 Keep the existing committed native manifest and preserve the existing server,
 MCP and native renderer artifact bytes in the web-only release.
+
+Deployed source 1ecd913f0dc33476ba84da92476bf38729ede77e on the exact inspected
+9adeb40 image, with zero active rooms observed. New image:
+sha256:b136b7d54802176fabe0f4652e7723ecdc38e56bc2e699c72bc3e71dd27f3625.
+Public HTML and MarketingSite bundle hashes matched the qualified artifact;
+the served bundle contains minimumFractionDigits:0 and maximumFractionDigits:0.
+All six retained server/MCP/nginx/native-renderer file fingerprints matched.
+Billing, environment, mounts, 391 private payload files and phone gateway remained
+unchanged. Private backup and receipts: /home/ubuntu/tadazz-pricing-gbp-1ecd913f0dc3/.
+Rollback container: tadazz-pre-pricing-1ecd913f0dc3. Browser validation remains
+unavailable and is not claimed.
