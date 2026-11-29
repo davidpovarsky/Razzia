@@ -1,0 +1,313 @@
+{
+  "task": "Google and Apple social account sign-in",
+  "base_sha": "9adeb40ff2c54653d41aa0aa0edae92891e48b98",
+  "branch": "codex/tadazz-social-auth-20261129",
+  "recorded_at_utc": "2026-11-29T22:09:54.583045+00:00",
+  "scope": "Account auth only; excluded UX unchanged; coordinator owns integration, full build and release",
+  "environment": {
+    "host": "Windows david_and_goldy",
+    "node": "22.17.0",
+    "pnpm": "11.24.0",
+    "vitest": "5.0.3",
+    "dependencies": "pnpm install --frozen-lockfile --prefer-offline; cache-only; lockfile unchanged"
+  },
+  "checks": [
+    {
+      "id": "AUTH-SECURITY-ACCOUNT",
+      "status": "PASSED",
+      "count": 57,
+      "job": "job_44165289e521",
+      "command": "pnpm exec vitest run --project socket packages/socket/src/services/social-identity.test.ts packages/socket/src/services/social-login-store.test.ts packages/socket/src/api/routes/social-auth.test.ts packages/socket/src/services/account-auth.test.ts packages/socket/src/services/auth.test.ts"
+    },
+    {
+      "id": "AUTH-CLIENT-HANDOFF",
+      "status": "PASSED",
+      "count": 8,
+      "job": "job_bcabc4066133",
+      "command": "pnpm --dir extensions exec vitest run src/site/web/account/social-login.test.ts src/components/oauth-consent/login-handoff.test.ts"
+    },
+    {
+      "id": "AUTH-BROWSER",
+      "status": "PASSED",
+      "count": 13,
+      "job": "job_bcabc4066133",
+      "command": "pnpm --dir extensions exec playwright test -c social-auth.playwright.config.ts",
+      "limits": "Actual Edge browser and native account API; Google/Apple responses deliberately simulated; iPhone viewport and user-agent emulation, not Safari/device hardware."
+    },
+    {
+      "id": "AUTH-SOCKET-TYPES",
+      "status": "PASSED",
+      "job": "job_637512254a22",
+      "command": "pnpm exec tsc --noEmit -p packages/socket/tsconfig.json"
+    },
+    {
+      "id": "SITE-TYPES",
+      "status": "FAILED_PRE_EXISTING",
+      "job": "job_637512254a22",
+      "command": "pnpm exec tsc --noEmit -p extensions/tsconfig.json",
+      "errors": [
+        "extensions/src/core/show-library/approved-theme-games.test.ts(31,32):TS2532 Object is possibly undefined"
+      ],
+      "evidence": "File byte-for-byte unchanged from base; no auth dependency changes its types."
+    },
+    {
+      "id": "FORMAT-EQUIVALENCE",
+      "status": "PASSED",
+      "count": 14,
+      "method": "esbuild type erasure and minified-whitespace output equality before/after formatting. Removed invalid type-only JsonWebKey import/cast; no runtime change."
+    },
+    {
+      "id": "LIVE-PROVIDERS",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Provider portal credentials/settings and Apple related-app eligibility remain to be verified by assigned portal worker."
+    },
+    {
+      "id": "RELEASE",
+      "status": "INCOMPLETE",
+      "reason": "Coordinator owns branch integration, combined build, staging/live smoke and deployment."
+    }
+  ],
+  "runtime_equivalence": [
+    {
+      "path": "packages/socket/src/services/account-db.ts",
+      "equivalent": true,
+      "sha256": "e043e5024086559e54b41e2ff3158ea758ce6f1811c9ec0e6b569776a8467560"
+    },
+    {
+      "path": "packages/socket/src/api/routes/auth.ts",
+      "equivalent": true,
+      "sha256": "92838d733f60c0fd0ff3c562ba6d3969414102cdfe4c8de1f9ccd8bcf28f9182"
+    },
+    {
+      "path": "extensions/src/site/web/account/AccountGateway.tsx",
+      "equivalent": true,
+      "sha256": "5459df5989b0dd5adf266a92b9949b1f1901a5dc411e70dd90641efee233c5b5"
+    },
+    {
+      "path": "extensions/src/site/themes/account.ts",
+      "equivalent": true,
+      "sha256": "80db3add09ba1f4df0cfbc3200ec7057de33583e42714fa795c2740623e92683"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.ts",
+      "equivalent": true,
+      "sha256": "7ee7754d9f9d70bcf3739295d35bc45bab18c2519b5dcccb95ee49bfed1114ce"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.ts",
+      "equivalent": true,
+      "sha256": "b225d04177c0f0aa17f97513f9c70d7db9be4ceab8ee7a2ac8f971ee9ed2892c"
+    },
+    {
+      "path": "packages/socket/src/api/routes/social-auth.ts",
+      "equivalent": true,
+      "sha256": "e470b1bc5862ac2806050eddb01a635ce95907df8a0b04aa3aecc3bec2915dba"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.test.ts",
+      "equivalent": true,
+      "sha256": "e69cc740909fab0d78e42074a980439260cd379b25c529b086a818ee178fd2b9"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.test.ts",
+      "equivalent": true,
+      "sha256": "0c6334728627e323d1233ce469006b352c6d4d1d40c78fda878331215337e32b"
+    },
+    {
+      "path": "packages/socket/src/api/routes/social-auth.test.ts",
+      "equivalent": true,
+      "sha256": "758866e6aacd99c8ace7923dc7175db1235b49672cb2d9f8c9f44d6f44674989"
+    },
+    {
+      "path": "extensions/src/site/web/account/social-login.ts",
+      "equivalent": true,
+      "sha256": "05fce7ad19a19ce788eb3d39968986b52f3e0772b4ff0376a919715fc73f188e"
+    },
+    {
+      "path": "extensions/src/site/web/account/social-login.test.ts",
+      "equivalent": true,
+      "sha256": "b3fcea46641ec6fb1fcb772d29fe20fd9874e62f81b437324b88585bda613ef5"
+    },
+    {
+      "path": "extensions/social-auth.playwright.config.ts",
+      "equivalent": true,
+      "sha256": "bfa9e2f19461c1c6f5e7e3e23490304a0cc44a87e103c57fa30f4c3a06b15721"
+    },
+    {
+      "path": "extensions/src/site/tests/browser/social-login.spec.ts",
+      "equivalent": true,
+      "sha256": "19502883ea0d45c8f71765f2593c7b180f927041371c21a2e50513fba012f965"
+    }
+  ],
+  "source_files": [
+    {
+      "path": ".env.example",
+      "bytes": 1687,
+      "sha256": "968e6ddbbd14a24c97b12525e8a0c4815fb3160b4c1cdd0f99127d3189733809"
+    },
+    {
+      "path": "docs/extensions/SOCIAL_SIGN_IN_2026-11-29.md",
+      "bytes": 9534,
+      "sha256": "53f68ac6d036d2dc2afbd88f3d6e5e1e563f22e776d7cc52265fb836b0d58b55"
+    },
+    {
+      "path": "extensions/social-auth.playwright.config.ts",
+      "bytes": 2155,
+      "sha256": "bfa9e2f19461c1c6f5e7e3e23490304a0cc44a87e103c57fa30f4c3a06b15721"
+    },
+    {
+      "path": "extensions/src/site/locales/de.json",
+      "bytes": 28741,
+      "sha256": "22b2731052be7346e4fbf8f144e90379f1a6343081ae425280cd853c25586442"
+    },
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "bytes": 26796,
+      "sha256": "cf06b276e1c7baea1afd870b38ce577adcaaa002726422b610c6b2933ae8923e"
+    },
+    {
+      "path": "extensions/src/site/locales/es.json",
+      "bytes": 28211,
+      "sha256": "aedf5cd88aaae546c201c559b8be331b4620189f21af345cd91a2461fb8a78df"
+    },
+    {
+      "path": "extensions/src/site/locales/fr.json",
+      "bytes": 28800,
+      "sha256": "c4f4efe678b7a44ea073d8666fbc9112fa2c99c18b81560f5837baecbf772e86"
+    },
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "bytes": 32917,
+      "sha256": "2d01c40dd961393306009a6532054d208c8f498f158801f9326cbcf42926e6f6"
+    },
+    {
+      "path": "extensions/src/site/locales/it.json",
+      "bytes": 27802,
+      "sha256": "1d10f162520bd63692d4678a2432e8478d723def81eb7a58b05264e912892594"
+    },
+    {
+      "path": "extensions/src/site/locales/ja.json",
+      "bytes": 31499,
+      "sha256": "f7a781217c52286dedb7c932760ad82029e9f63d66da3ba075cfce24527a0ec7"
+    },
+    {
+      "path": "extensions/src/site/locales/tr.json",
+      "bytes": 28183,
+      "sha256": "bf6791ef41425facbb9973008f9854fbff9b8467e416ca5a9190af0e2478cfbd"
+    },
+    {
+      "path": "extensions/src/site/locales/vi.json",
+      "bytes": 30741,
+      "sha256": "8c438b8335e7ec2c35796d93d64abfb5a4f2146ed9a73313db7db1f0afa988c7"
+    },
+    {
+      "path": "extensions/src/site/tests/browser/social-login.spec.ts",
+      "bytes": 8207,
+      "sha256": "19502883ea0d45c8f71765f2593c7b180f927041371c21a2e50513fba012f965"
+    },
+    {
+      "path": "extensions/src/site/themes/account.ts",
+      "bytes": 3652,
+      "sha256": "80db3add09ba1f4df0cfbc3200ec7057de33583e42714fa795c2740623e92683"
+    },
+    {
+      "path": "extensions/src/site/web/account/AccountGateway.tsx",
+      "bytes": 18844,
+      "sha256": "5459df5989b0dd5adf266a92b9949b1f1901a5dc411e70dd90641efee233c5b5"
+    },
+    {
+      "path": "extensions/src/site/web/account/social-login.test.ts",
+      "bytes": 1152,
+      "sha256": "b3fcea46641ec6fb1fcb772d29fe20fd9874e62f81b437324b88585bda613ef5"
+    },
+    {
+      "path": "extensions/src/site/web/account/social-login.ts",
+      "bytes": 1189,
+      "sha256": "05fce7ad19a19ce788eb3d39968986b52f3e0772b4ff0376a919715fc73f188e"
+    },
+    {
+      "path": "extensions/src/site/web/account/social-provider-fonts.css",
+      "bytes": 1420,
+      "sha256": "b553404ab91f65a57102d980cea4194216b26d9e9d03e2f3776c8ecdc17000c8"
+    },
+    {
+      "path": "packages/socket/src/api/routes/auth.ts",
+      "bytes": 5345,
+      "sha256": "92838d733f60c0fd0ff3c562ba6d3969414102cdfe4c8de1f9ccd8bcf28f9182"
+    },
+    {
+      "path": "packages/socket/src/api/routes/social-auth.test.ts",
+      "bytes": 8820,
+      "sha256": "758866e6aacd99c8ace7923dc7175db1235b49672cb2d9f8c9f44d6f44674989"
+    },
+    {
+      "path": "packages/socket/src/api/routes/social-auth.ts",
+      "bytes": 9625,
+      "sha256": "e470b1bc5862ac2806050eddb01a635ce95907df8a0b04aa3aecc3bec2915dba"
+    },
+    {
+      "path": "packages/socket/src/services/account-db.ts",
+      "bytes": 18671,
+      "sha256": "e043e5024086559e54b41e2ff3158ea758ce6f1811c9ec0e6b569776a8467560"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.test.ts",
+      "bytes": 9377,
+      "sha256": "e69cc740909fab0d78e42074a980439260cd379b25c529b086a818ee178fd2b9"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.ts",
+      "bytes": 12544,
+      "sha256": "7ee7754d9f9d70bcf3739295d35bc45bab18c2519b5dcccb95ee49bfed1114ce"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.test.ts",
+      "bytes": 7712,
+      "sha256": "0c6334728627e323d1233ce469006b352c6d4d1d40c78fda878331215337e32b"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.ts",
+      "bytes": 9162,
+      "sha256": "b225d04177c0f0aa17f97513f9c70d7db9be4ceab8ee7a2ac8f971ee9ed2892c"
+    },
+    {
+      "path": "packages/web/public/auth-providers/Google-Sans-OFL.txt",
+      "bytes": 4488,
+      "sha256": "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958"
+    },
+    {
+      "path": "packages/web/public/auth-providers/apple.png",
+      "bytes": 902,
+      "sha256": "a66d1973508ed37be676c7446411ed14eb0ebefe6f89465fe13c5b8638f31b0e"
+    },
+    {
+      "path": "packages/web/public/auth-providers/google-sans-hebrew.woff2",
+      "bytes": 8420,
+      "sha256": "89d1d651155c60390cf8e7b9716293a383e2d70f83a91825e6fca204111c1fd8"
+    },
+    {
+      "path": "packages/web/public/auth-providers/google-sans-latin-ext.woff2",
+      "bytes": 13780,
+      "sha256": "06002e05f779e57d9e7df97e4e41c65fdea3465189b9555a100fa51d16e5993b"
+    },
+    {
+      "path": "packages/web/public/auth-providers/google-sans-latin.woff2",
+      "bytes": 23264,
+      "sha256": "d3b4783117b6edbed5844c88de043af44045bb6c9975e1c53d0da82f27fe9640"
+    },
+    {
+      "path": "packages/web/public/auth-providers/google-sans-vietnamese.woff2",
+      "bytes": 5752,
+      "sha256": "f2b5aecdd8abe106241835c92aad7cb238e0d361231b31011c684acde9d5095d"
+    },
+    {
+      "path": "packages/web/public/auth-providers/google.png",
+      "bytes": 33661,
+      "sha256": "d1ce9c2af0b10a7333abc99bc706f9a6a199e5b65bf3e3009624f076b8638e6a"
+    }
+  ],
+  "screenshots": {
+    "social_login_iphone_hebrew": "browser/social-login-Apple-device--6f17d-ssets-load-without-overflow-edge-chromium/social-login-iphone-hebrew.png",
+    "visually_inspected": true
+  }
+}

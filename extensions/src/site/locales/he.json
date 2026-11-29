@@ -373,5 +373,18 @@
   "Keep your adventure. Imagine the next one.": "שמרו את ההרפתקה. דמיינו את הבאה.",
   "{{participants}} participants": "{{participants}} משתתפים",
   "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "המחירים מוצגים בפאונד בריטי לצורך השוואה. החיוב מתבצע בדולר אמריקאי; הסכום הסופי והמס מוצגים במעמד התשלום.",
-  "GBP estimate · USD at checkout": "מחיר משוער בליש״ט · תשלום בדולר"
+  "GBP estimate · USD at checkout": "מחיר משוער בליש״ט · תשלום בדולר",
+  "Continue with Google": "המשך עם Google",
+  "Continue with Apple": "המשך עם Apple",
+  "Or use your email": "או התחבר באמצעות אימייל",
+  "Connect account": "קישור החשבון",
+  "Cancel and use email": "ביטול והתחברות עם אימייל",
+  "Confirm your existing password to connect this sign-in method to your account.": "אשר את הסיסמה הקיימת שלך כדי לקשר את שיטת ההתחברות הזו לחשבונך.",
+  "Your sign-in attempt expired. Please start again.": "ניסיון ההתחברות פג. התחל מחדש.",
+  "This sign-in method is unavailable. Please use email.": "שיטת ההתחברות הזו אינה זמינה. התחבר באמצעות אימייל.",
+  "A verified email address is required. Please use email sign-in.": "נדרשת כתובת אימייל מאומתת. התחבר באמצעות אימייל.",
+  "Please verify your existing account or contact support before connecting it.": "אמת את החשבון הקיים שלך או פנה לתמיכה לפני קישורו.",
+  "Please try again and confirm your existing account password.": "נסה שוב ואשר את הסיסמה של החשבון הקיים.",
+  "Unable to complete sign-in. Please try again.": "לא ניתן להשלים את ההתחברות. נסה שוב.",
+  "Sign-in was cancelled. You can try again or use email.": "ההתחברות בוטלה. אפשר לנסות שוב או להתחבר עם אימייל."
 }

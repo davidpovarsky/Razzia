@@ -373,5 +373,18 @@
   "Keep your adventure. Imagine the next one.": "Bewahrt euer Abenteuer. Erfindet das nächste.",
   "{{participants}} participants": "{{participants}} Teilnehmer",
   "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "Die Preise werden als Richtwerte in GBP angezeigt. Die Zahlung erfolgt in USD; der endgültige Gesamtbetrag und die Steuern werden beim Bezahlen angezeigt.",
-  "GBP estimate · USD at checkout": "GBP-Richtpreis · Zahlung in USD"
+  "GBP estimate · USD at checkout": "GBP-Richtpreis · Zahlung in USD",
+  "Continue with Google": "Weiter mit Google",
+  "Continue with Apple": "Weiter mit Apple",
+  "Or use your email": "Oder E-Mail verwenden",
+  "Connect account": "Konto verknüpfen",
+  "Cancel and use email": "Abbrechen und E-Mail verwenden",
+  "Confirm your existing password to connect this sign-in method to your account.": "Bestätigen Sie Ihr bisheriges Passwort, um diese Anmeldemethode mit Ihrem Konto zu verknüpfen.",
+  "Your sign-in attempt expired. Please start again.": "Ihr Anmeldeversuch ist abgelaufen. Bitte beginnen Sie erneut.",
+  "This sign-in method is unavailable. Please use email.": "Diese Anmeldemethode ist nicht verfügbar. Bitte verwenden Sie Ihre E-Mail-Adresse.",
+  "A verified email address is required. Please use email sign-in.": "Eine bestätigte E-Mail-Adresse ist erforderlich. Bitte melden Sie sich per E-Mail an.",
+  "Please verify your existing account or contact support before connecting it.": "Bestätigen Sie Ihr bestehendes Konto oder kontaktieren Sie den Support, bevor Sie es verknüpfen.",
+  "Please try again and confirm your existing account password.": "Versuchen Sie es erneut und bestätigen Sie das Passwort Ihres bestehenden Kontos.",
+  "Unable to complete sign-in. Please try again.": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
+  "Sign-in was cancelled. You can try again or use email.": "Die Anmeldung wurde abgebrochen. Versuchen Sie es erneut oder verwenden Sie E-Mail."
 }

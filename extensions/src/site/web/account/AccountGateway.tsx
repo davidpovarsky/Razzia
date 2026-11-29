@@ -2,7 +2,7 @@ import { Input } from "@razzia/extensions/platform-ui"
 import { SiteLink } from "../shared/SiteLink"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { SiteButton } from "../shared/SiteButton"
-import { useEffect, useState, type SubmitEvent } from "react"
+import { useEffect, useRef, useState, type SubmitEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react"
 import { setToken } from "@razzia/web/lib/session"
@@ -16,6 +16,13 @@ import {
   browserConsentLoginHandoff,
   CONSENT_PATH,
 } from "../../../components/oauth-consent/login-handoff"
+import {
+  orderedSocialProviders,
+  socialLoginRequest,
+  type SocialLoginResult,
+  type SocialProvider,
+} from "./social-login"
+import "./social-provider-fonts.css"
 
 type Step = "login" | "register" | "verify" | "forgot" | "reset"
 const routeStep = (): Step => {
@@ -61,6 +68,15 @@ const errorCopy: Record<string, string> = {
   "invalid-or-expired-code": "The code is incorrect or has expired.",
   "too-many-requests": "Too many attempts. Please try again later.",
   "accounts-disabled": "Account service is unavailable.",
+  "social-session-expired": "Your sign-in attempt expired. Please start again.",
+  "social-provider-unavailable":
+    "This sign-in method is unavailable. Please use email.",
+  "social-email-required":
+    "A verified email address is required. Please use email sign-in.",
+  "social-account-unavailable":
+    "Please verify your existing account or contact support before connecting it.",
+  "social-link-required":
+    "Please try again and confirm your existing account password.",
 }
 
 export function AccountGateway() {
@@ -74,11 +90,15 @@ export function AccountGateway() {
   const [error, setError] = useState("")
   const [notice, setNotice] = useState("")
   const [available, setAvailable] = useState<boolean | null>(null)
+  const [providers, setProviders] = useState<SocialProvider[]>([])
+  const [linkProvider, setLinkProvider] = useState<SocialProvider | null>(null)
+  const completion = useRef<Promise<SocialLoginResult> | null>(null)
   const returnTo = safeReturnTo(
     new URLSearchParams(window.location.search).get("returnTo"),
   )
 
   useEffect(() => {
+    let active = true
     const handoff = browserConsentLoginHandoff()
 
     if (returnTo !== CONSENT_PATH) {
@@ -99,18 +119,73 @@ export function AccountGateway() {
       signal: controller.signal,
       cache: "no-store",
     })
-      .then(
-        async (response) =>
-          response.ok &&
-          ((await response.json()) as { accountsEnabled: boolean })
-            .accountsEnabled,
-      )
-      .then(setAvailable)
+      .then(async (response) => {
+        if (!response.ok) throw new Error("accounts-unavailable")
+        const mode = (await response.json()) as {
+          accountsEnabled: boolean
+          socialProviders?: unknown
+        }
+        if (active) {
+          setAvailable(mode.accountsEnabled === true)
+          setProviders(
+            mode.accountsEnabled
+              ? orderedSocialProviders(
+                  mode.socialProviders,
+                  navigator.userAgent,
+                )
+              : [],
+          )
+        }
+      })
       .catch(() => {
         if (!controller.signal.aborted) {
           setAvailable(false)
         }
       })
+    const social = new URLSearchParams(window.location.search).get("social")
+    if (social === "complete") {
+      setBusy(true)
+      // StrictMode replays effects. Reuse this one exchange; never consume the
+      // one-time completion cookie twice or abort an already accepted exchange.
+      completion.current ??=
+        socialLoginRequest<SocialLoginResult>("social/complete")
+      void completion.current
+        .then(async (result) => {
+          if (!active) return
+          if (
+            result.status === "link_required" &&
+            result.provider &&
+            result.email
+          ) {
+            setLinkProvider(result.provider)
+            setEmail(result.email)
+            setPassword("")
+            setNotice(
+              "Confirm your existing password to connect this sign-in method to your account.",
+            )
+            setBusy(false)
+          } else if (result.token) {
+            await finishLogin(result.token, safeReturnTo(result.returnTo))
+          } else {
+            throw new Error("social-login-failed")
+          }
+        })
+        .catch((failure: unknown) => {
+          if (active) {
+            setError(
+              errorCopy[failure instanceof Error ? failure.message : ""] ??
+                "Unable to complete sign-in. Please try again.",
+            )
+            setBusy(false)
+          }
+        })
+    } else if (social === "cancelled" || social === "failed") {
+      setError(
+        social === "cancelled"
+          ? "Sign-in was cancelled. You can try again or use email."
+          : "Unable to complete sign-in. Please try again.",
+      )
+    }
     const onBack = () => {
       setStep(routeStep())
       setError("")
@@ -121,6 +196,7 @@ export function AccountGateway() {
     window.addEventListener("popstate", onBack)
 
     return () => {
+      active = false
       controller.abort()
       window.removeEventListener("popstate", onBack)
       window.removeEventListener("storage", onSessionChange)
@@ -128,6 +204,11 @@ export function AccountGateway() {
   }, [])
 
   const switchTo = (next: Step, message = "") => {
+    if (linkProvider) {
+      void socialLoginRequest("social/cancel").catch(() => undefined)
+      setLinkProvider(null)
+      setPassword("")
+    }
     setStep(next)
     setError("")
     setNotice(message)
@@ -137,6 +218,45 @@ export function AccountGateway() {
       "",
       `/${next === "register" ? "signup" : next}?returnTo=${encodeURIComponent(returnTo)}`,
     )
+  }
+  const finishLogin = async (token: string, destination = returnTo) => {
+    await queryClient.cancelQueries()
+    queryClient.clear()
+    socketClient.disconnect()
+    useManagerStore.getState().resetManager()
+    setToken(token)
+    leaveManagedClientMode()
+    const pending = browserConsentLoginHandoff().resume({
+      pathname: destination,
+      searchStr: "",
+    })
+    window.location.assign(
+      pending ? `${destination}?${new URLSearchParams(pending)}` : destination,
+    )
+  }
+  const beginSocial = async (provider: SocialProvider) => {
+    if (busy || !available) return
+    setBusy(true)
+    setError("")
+    try {
+      const result = await socialLoginRequest<{ url: string }>(
+        `${provider}/start`,
+        { returnTo },
+      )
+      const url = new URL(result.url)
+      const expected =
+        provider === "google"
+          ? "https://accounts.google.com"
+          : "https://appleid.apple.com"
+      if (url.origin !== expected) throw new Error("social-login-failed")
+      window.location.assign(url.href)
+    } catch (failure) {
+      setError(
+        errorCopy[failure instanceof Error ? failure.message : ""] ??
+          "Unable to complete sign-in. Please try again.",
+      )
+      setBusy(false)
+    }
   }
   const request = async (
     action: Step | "resend",
@@ -172,6 +292,15 @@ export function AccountGateway() {
     setNotice("")
 
     try {
+      if (linkProvider) {
+        const result = await socialLoginRequest<SocialLoginResult>(
+          "social/complete",
+          { password },
+        )
+        if (!result.token) throw new Error("social-login-failed")
+        await finishLogin(result.token, safeReturnTo(result.returnTo))
+        return
+      }
       const fields: Record<string, string> = {
         email: email.trim().toLowerCase(),
       }
@@ -191,19 +320,7 @@ export function AccountGateway() {
           throw new Error("missing-token")
         }
 
-        await queryClient.cancelQueries()
-        queryClient.clear()
-        socketClient.disconnect()
-        useManagerStore.getState().resetManager()
-        setToken(result.token)
-        leaveManagedClientMode()
-        const pending = browserConsentLoginHandoff().resume({
-          pathname: returnTo,
-          searchStr: "",
-        })
-        window.location.assign(
-          pending ? `${returnTo}?${new URLSearchParams(pending)}` : returnTo,
-        )
+        await finishLogin(result.token)
       } else if (step === "register") {
         switchTo("verify", "Check your email for a six-digit code.")
       } else if (step === "verify") {
@@ -272,6 +389,37 @@ export function AccountGateway() {
             <span className="account-kicker">{t("Your TADAZZ Studio")}</span>
             <h1>{t(titles[step])}</h1>
             <p className="account-lead">{t(descriptions[step])}</p>
+            {(step === "login" || step === "register") &&
+              !linkProvider &&
+              providers.length > 0 && (
+                <div className="account-social">
+                  {providers.map((provider) => (
+                    <button
+                      type="button"
+                      key={provider}
+                      className={`account-social-button account-social-${provider}`}
+                      disabled={busy || !available}
+                      onClick={() => void beginSocial(provider)}
+                    >
+                      <img
+                        src={`/auth-providers/${provider}.png`}
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {t(
+                          provider === "google"
+                            ? "Continue with Google"
+                            : "Continue with Apple",
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                  <p className="account-social-divider">
+                    {t("Or use your email")}
+                  </p>
+                </div>
+              )}
             <form
               className="account-fields"
               onSubmit={(event) => void submit(event)}
@@ -283,6 +431,7 @@ export function AccountGateway() {
                 maxLength={254}
                 autoComplete="email"
                 value={email}
+                readOnly={linkProvider !== null}
                 disabled={busy}
                 onChange={(event) => setEmail(event.target.value)}
               />
@@ -339,7 +488,13 @@ export function AccountGateway() {
                 className="account-submit"
                 disabled={busy || available !== true}
               >
-                {t(busy ? "Please wait…" : actions[step])}
+                {t(
+                  busy
+                    ? "Please wait…"
+                    : linkProvider
+                      ? "Connect account"
+                      : actions[step],
+                )}
                 <ArrowRight
                   size={16}
                   className="site-directional-icon"
@@ -348,7 +503,16 @@ export function AccountGateway() {
               </SiteButton>
             </form>
             <div className="account-links">
-              {step === "login" ? (
+              {linkProvider ? (
+                <SiteButton
+                  disabled={busy}
+                  variant="ghost"
+                  className="account-link"
+                  onClick={() => switchTo("login")}
+                >
+                  {t("Cancel and use email")}
+                </SiteButton>
+              ) : step === "login" ? (
                 <>
                   <SiteButton
                     disabled={busy}

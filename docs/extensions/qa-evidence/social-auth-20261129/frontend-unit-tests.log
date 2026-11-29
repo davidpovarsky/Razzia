@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 C:/Users/DAVID/Code/Razzia-worktrees/tadazz-social-auth-20261129/extensions
+
+ ✓ src/site/web/account/social-login.test.ts (2 tests) 10ms
+ ✓ src/components/oauth-consent/login-handoff.test.ts (6 tests) 18ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  00:03:04
+   Duration  767ms (transform 63%, import 18%, worker 12%, tests 6%, environment 1%)
+
+

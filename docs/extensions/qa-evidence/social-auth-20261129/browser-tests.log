@@ -1,0 +1,27 @@
+
+Running 13 tests using 1 worker
+
+  ok  1 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:74:1 › logged-out consent survives actual login and repeated guards without extending its deadline (14.8s)
+  ok  2 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:109:1 › expired pending ticket is not restored by a successful native login (5.1s)
+  ok  3 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:128:1 › a replacement request supersedes the old ticket before native login (5.0s)
+  ok  4 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:139:1 › a real cross-tab native session replacement cancels the pending handoff (8.7s)
+  ok  5 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:162:3 › small iPhone account access › the primary login action fits the initial viewport and completes the real consent handoff (5.6s)
+  ok  6 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:182:3 › small iPhone account access › Hebrew login keeps its action visible without horizontal overflow (3.0s)
+  ok  7 [edge-chromium] › src\site\tests\browser\oauth-login.spec.ts:207:3 › small iPhone account access › focused fields and all account actions remain reachable in a keyboard-sized viewport (10.6s)
+  ok  8 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:19:1 › unconfigured providers preserve email login without dead buttons (3.1s)
+  ok  9 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:25:1 › Windows prefers Google, retains Apple, and starts only the chosen method (3.6s)
+  ok 10 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:41:1 › StrictMode completes once and preserves first-party MCP consent without approving it (11.0s)
+  ok 11 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:62:1 › existing-account linking requires a password and keeps the provider email read-only (4.2s)
+  ok 12 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:85:1 › cancelled and expired callbacks retain a usable email fallback (5.1s)
+  ok 13 [edge-chromium] › src\site\tests\browser\social-login.spec.ts:98:3 › Apple device and Hebrew layout › Apple comes first, both buttons are reachable and branded assets load without overflow (3.4s)
+
+  13 passed (1.7m)
+
+[WebServer] (node:26752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33352) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "../packages/web/vite.config" without a file extension (../../extensions/site.vite.config.ts:14:23). Add the file extension
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.

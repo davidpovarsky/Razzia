@@ -373,5 +373,18 @@
   "Keep your adventure. Imagine the next one.": "Gardez votre aventure. Imaginez la suivante.",
   "{{participants}} participants": "{{participants}} participants",
   "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "Les prix sont affichés en GBP à titre indicatif. Le paiement est encaissé en USD ; le total final et les taxes sont indiqués lors du paiement.",
-  "GBP estimate · USD at checkout": "Estimation en GBP · Paiement en USD"
+  "GBP estimate · USD at checkout": "Estimation en GBP · Paiement en USD",
+  "Continue with Google": "Continuer avec Google",
+  "Continue with Apple": "Continuer avec Apple",
+  "Or use your email": "Ou utilisez votre e-mail",
+  "Connect account": "Associer le compte",
+  "Cancel and use email": "Annuler et utiliser l’e-mail",
+  "Confirm your existing password to connect this sign-in method to your account.": "Confirmez votre mot de passe actuel pour associer cette méthode de connexion à votre compte.",
+  "Your sign-in attempt expired. Please start again.": "Votre tentative de connexion a expiré. Veuillez recommencer.",
+  "This sign-in method is unavailable. Please use email.": "Cette méthode de connexion est indisponible. Utilisez votre e-mail.",
+  "A verified email address is required. Please use email sign-in.": "Une adresse e-mail vérifiée est requise. Connectez-vous par e-mail.",
+  "Please verify your existing account or contact support before connecting it.": "Vérifiez votre compte existant ou contactez l’assistance avant de l’associer.",
+  "Please try again and confirm your existing account password.": "Réessayez et confirmez le mot de passe de votre compte existant.",
+  "Unable to complete sign-in. Please try again.": "Impossible de terminer la connexion. Réessayez.",
+  "Sign-in was cancelled. You can try again or use email.": "La connexion a été annulée. Réessayez ou utilisez votre e-mail."
 }

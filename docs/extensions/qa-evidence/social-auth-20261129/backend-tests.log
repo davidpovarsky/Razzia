@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 C:/Users/DAVID/Code/Razzia-worktrees/tadazz-social-auth-20261129
+
+ ✓  socket  packages/socket/src/services/auth.test.ts (6 tests) 36ms
+ ✓  socket  packages/socket/src/services/social-identity.test.ts (26 tests) 114ms
+ ✓  socket  packages/socket/src/services/social-login-store.test.ts (15 tests) 2323ms
+   ✓ social identity ownership (6)
+     ✓ never merges existing accounts by email; wrong passwords cannot attach identity 680ms
+     ✓ requires a verified email for a new identity and stops after five link password attempts 1018ms
+ ✓  socket  packages/socket/src/api/routes/social-auth.test.ts (6 tests) 245ms
+ ✓  socket  packages/socket/src/services/account-auth.test.ts (4 tests) 1249ms
+   ✓ Tadazz account ownership and authentication (4)
+     ✓ creates distinct verified accounts, never grants access to unverified users 866ms
+     ✓ reset with code invalidates previous sessions and changes password 360ms
+
+ Test Files  5 passed (5)
+      Tests  57 passed (57)
+   Start at  00:00:29
+   Duration  5.98s (transform 40%, import 30%, tests 28%, setup 2%)
+
+  Transform   socket  transforming modules took 5.61s · 40% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+(node:34772) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37504) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
