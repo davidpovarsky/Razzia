@@ -39,11 +39,12 @@ const eventSchema = z.discriminatedUnion("eventType", [
 
 export class CreemBilling {
   readonly client: CreemClient
-  constructor(
-    private readonly db: BillingDatabase,
-    private readonly config: BillingConfig,
-    request: typeof fetch = fetch,
-  ) {
+  private readonly db: BillingDatabase
+  private readonly config: BillingConfig
+
+  constructor(db: BillingDatabase, config: BillingConfig, request: typeof fetch = fetch) {
+    this.db = db
+    this.config = config
     this.client = new CreemClient(config, request)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_creem_checkouts (
       checkout_id TEXT PRIMARY KEY, intent_id TEXT NOT NULL UNIQUE REFERENCES billing_intents(id),
