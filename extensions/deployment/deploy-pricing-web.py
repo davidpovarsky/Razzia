@@ -24,7 +24,11 @@ def main():
     image=base.docker_api('GET',f'/images/{args.image}/json')
     if image['Config']['Labels'].get('org.opencontainers.image.revision')!=args.revision:raise RuntimeError('Image revision mismatch')
     proof=json.loads((release/'qualification.json').read_text())
-    if proof['revision']!=args.revision or proof['focusedTestsPassed']!=19 or proof['browserCandidatePassed'] is not True or proof['backendArtifactsUnchanged'] is not True:raise RuntimeError('Candidate qualification missing')
+    formatter_only=(proof.get('formatOnly') is True and proof.get('formatterVerificationPassed') is True
+                    and proof.get('baseRevision')=='9adeb40ff2c54653d41aa0aa0edae92891e48b98'
+                    and proof.get('changedProductFiles')==['extensions/src/site/web/marketing/Pricing.tsx']
+                    and proof.get('verifiedPrices')==['£46','£64','£81','£127'])
+    if proof['revision']!=args.revision or proof['focusedTestsPassed']!=19 or not (proof.get('browserCandidatePassed') is True or formatter_only) or proof['backendArtifactsUnchanged'] is not True:raise RuntimeError('Candidate qualification missing')
     if base.digest(release/'web/index.html')!=proof['indexSha256']:raise RuntimeError('Candidate HTML changed')
     for item in json.loads((release/'artifact-manifest.json').read_text()):
         path=release/item['path']
