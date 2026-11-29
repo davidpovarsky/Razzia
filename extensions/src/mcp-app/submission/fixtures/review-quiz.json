@@ -1,0 +1,123 @@
+{
+  "format": "tada-show",
+  "version": 1,
+  "title": "Directory Review Quiz",
+  "cards": [
+    {
+      "key": "review-q1",
+      "kind": "quiz",
+      "question": "Which planet is closest to the Sun?",
+      "answers": [
+        {
+          "text": "Mercury"
+        },
+        {
+          "text": "Venus"
+        },
+        {
+          "text": "Earth"
+        },
+        {
+          "text": "Mars"
+        }
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "timeSeconds": 20
+    },
+    {
+      "key": "review-q2",
+      "kind": "quiz",
+      "question": "How many sides does a hexagon have?",
+      "answers": [
+        {
+          "text": "Five"
+        },
+        {
+          "text": "Six"
+        },
+        {
+          "text": "Seven"
+        },
+        {
+          "text": "Eight"
+        }
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "timeSeconds": 20
+    },
+    {
+      "key": "review-q3",
+      "kind": "quiz",
+      "question": "Which musical instrument commonly has 88 keys?",
+      "answers": [
+        {
+          "text": "Violin"
+        },
+        {
+          "text": "Trumpet"
+        },
+        {
+          "text": "Piano"
+        },
+        {
+          "text": "Flute"
+        }
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "timeSeconds": 20
+    },
+    {
+      "key": "review-q4",
+      "kind": "quiz",
+      "question": "Which is the largest ocean on Earth?",
+      "answers": [
+        {
+          "text": "Arctic Ocean"
+        },
+        {
+          "text": "Indian Ocean"
+        },
+        {
+          "text": "Atlantic Ocean"
+        },
+        {
+          "text": "Pacific Ocean"
+        }
+      ],
+      "correctAnswers": [
+        4
+      ],
+      "timeSeconds": 20
+    },
+    {
+      "key": "review-q5",
+      "kind": "quiz",
+      "question": "Which gas do plants take in during photosynthesis?",
+      "answers": [
+        {
+          "text": "Carbon dioxide"
+        },
+        {
+          "text": "Helium"
+        },
+        {
+          "text": "Neon"
+        },
+        {
+          "text": "Hydrogen"
+        }
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "timeSeconds": 20
+    }
+  ],
+  "settings": []
+}
