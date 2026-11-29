@@ -617,7 +617,7 @@ function NativeApplicationPreviewStage({
       : undefined
   const stageOwnsImage = stageOwnsQuestionImage({
     card: questionCard,
-    phase: chapter.phase,
+    phase,
     originalFamily,
   })
   const nativeMedia =

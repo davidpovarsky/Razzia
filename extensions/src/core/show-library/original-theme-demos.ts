@@ -1,10 +1,18 @@
 import type { AuthoredCard } from "../show-authoring-schema"
+import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
+import {
+  approvedThemeActTitles,
+  expandApprovedThemeRounds,
+} from "./approved-theme-rounds"
 import type { OriginalThemeId } from "../show-themes/original-theme-families"
 import type { PublicDemoMetadata } from "./public-demo-catalogue"
 import { poll, quiz, type Round } from "./public-demo-authoring"
 
 /** Original public content. No account data or licensed television formats. */
-export const originalThemeRounds: Record<Exclude<OriginalThemeId, "family-mixup">, Round[]> = {
+const legacyOriginalThemeRounds: Record<
+  Exclude<OriginalThemeId, "family-mixup">,
+  Round[]
+> = {
   "royal-quiz": [
     quiz("royal-compass", "A quarter turn is how many degrees?", {
       answers: ["45", "90", "180", "360"],
@@ -361,6 +369,20 @@ export const originalThemeRounds: Record<Exclude<OriginalThemeId, "family-mixup"
   ],
 }
 
+export const originalThemeRounds: typeof legacyOriginalThemeRounds = {
+  ...legacyOriginalThemeRounds,
+  ...Object.fromEntries(
+    Object.entries(legacyOriginalThemeRounds)
+      .filter(([family]) => isApprovedThemeId(family))
+      .map(([family, questions]) => [
+        family,
+        isApprovedThemeId(family)
+          ? expandApprovedThemeRounds(family, questions)
+          : questions,
+      ]),
+  ),
+}
+
 export const originalThemeDemoDefinitions: ReadonlyArray<
   Omit<PublicDemoMetadata, "coverUrl" | "questionCount">
 > = [
@@ -368,8 +390,8 @@ export const originalThemeDemoDefinitions: ReadonlyArray<
     id: "royal-quiz",
     title: "The Crown Challenge",
     category: "Trivia",
-    time: "6–10 min",
-    desc: "Six elegant challenges in logic, words and numbers. Build your score across three acts and claim your crown.",
+    time: "12–18 min",
+    desc: "18 questions in three acts: world knowledge, wordplay, picture puzzles and logic, with audience choices and a final crown challenge.",
     audience: ["Adults", "Organisations", "Families"],
     themeId: "royal-quiz",
     themeName: "Royal Quiz",
@@ -381,8 +403,8 @@ export const originalThemeDemoDefinitions: ReadonlyArray<
     id: "neon-arcade",
     title: "Power-Up Circuit",
     category: "Trivia",
-    time: "6–10 min",
-    desc: "Six bright logic challenges with pixels, patterns and bonus gates. Three scoreboards mark your route to the finish.",
+    time: "12–18 min",
+    desc: "18 quick-thinking challenges with pictures, patterns and bonus gates. Three scoreboards mark your route through the arcade.",
     audience: ["Children", "Families", "Schools"],
     themeId: "neon-arcade",
     themeName: "Neon Arcade",
@@ -394,8 +416,8 @@ export const originalThemeDemoDefinitions: ReadonlyArray<
     id: "retro-tv",
     title: "The Big Rewind",
     category: "Trivia",
-    time: "6–10 min",
-    desc: "Turn the dial for six playful rounds about records, clocks and everyday inventions, framed like a vintage television show.",
+    time: "12–18 min",
+    desc: "Turn the dial through 18 questions about records, inventions, pictures and wordplay, with nostalgic audience votes and three scoreboards.",
     audience: ["Adults", "Families"],
     themeId: "retro-tv",
     themeName: "Retro TV",
@@ -407,8 +429,8 @@ export const originalThemeDemoDefinitions: ReadonlyArray<
     id: "magic-storybook",
     title: "The Lantern Library",
     category: "Story",
-    time: "6–10 min",
-    desc: "Create a gentle adventure in six audience choices. Meet a visitor, follow a clue and choose an ending together.",
+    time: "12–18 min",
+    desc: "Build an adventure across three chapters: 12 audience choices and 6 scored riddles, with chapter recaps and real scoreboards.",
     audience: ["Children", "Families", "Schools"],
     themeId: "magic-storybook",
     themeName: "Magic Storybook",
@@ -446,8 +468,8 @@ export const originalThemeDemoDefinitions: ReadonlyArray<
     id: "sports-arena",
     title: "Champions Together",
     category: "Trivia",
-    time: "6–10 min",
-    desc: "Six sporting number puzzles with a bold arena scoreboard. Count points, race the clock and celebrate real results.",
+    time: "12–18 min",
+    desc: "18 arena challenges about sport, timing, tactics and teamwork. Choose your team spirit and climb three real scoreboards.",
     audience: ["Schools", "Families", "Organisations"],
     themeId: "sports-arena",
     themeName: "Sports Arena",
@@ -459,8 +481,8 @@ export const originalThemeDemoDefinitions: ReadonlyArray<
     id: "mystery-noir",
     title: "The Midnight Case",
     category: "Trivia",
-    time: "6–10 min",
-    desc: "Follow six original logic clues through a theatrical mystery. Crack the final code and reveal your score.",
+    time: "12–18 min",
+    desc: "Follow 18 original clues and audience choices through three acts. Examine pictures, solve logic puzzles and crack the final code.",
     audience: ["Adults", "Families", "Organisations"],
     themeId: "mystery-noir",
     themeName: "Mystery Noir",
@@ -475,6 +497,10 @@ export function makeOriginalThemeCards(
   metadata: PublicDemoMetadata,
   questions: Round[],
 ): AuthoredCard[] {
+  if (isApprovedThemeId(metadata.themeId)) {
+    return makeApprovedThemeCards(metadata, questions, metadata.themeId)
+  }
+
   const story = questions.every((card) => card.kind === "survey")
   const cards: AuthoredCard[] = [
     {
@@ -540,6 +566,74 @@ export function makeOriginalThemeCards(
     subtitle: story
       ? "Keep your adventure. Imagine the next one."
       : "Keep the laughter. Take the memories.",
+    durationMs: 5000,
+    advance: "manual",
+  })
+
+  return cards
+}
+
+function makeApprovedThemeCards(
+  metadata: PublicDemoMetadata,
+  questions: Round[],
+  family: import("../show-themes/approved-theme-versions").ApprovedThemeId,
+): AuthoredCard[] {
+  const story = family === "magic-storybook"
+  const titles = approvedThemeActTitles[family]
+  const cards: AuthoredCard[] = [
+    {
+      key: "welcome",
+      kind: "opening",
+      title: metadata.title,
+      subtitle: story
+        ? "Three chapters. Twelve choices. Six riddles."
+        : "18 questions. Three acts. One final challenge.",
+      durationMs: 4000,
+      advance: "auto",
+    },
+  ]
+  for (let act = 0; act < 3; act += 1) {
+    cards.push({
+      key: `act-${act + 1}`,
+      kind: "transition",
+      title: titles[act],
+      description: story ? `Chapter ${act + 1} of 3` : `Act ${act + 1} of 3`,
+      durationMs: 2500,
+      advance: "auto",
+    })
+    const chapter = questions.slice(act * 6, act * 6 + 6)
+    cards.push(...chapter)
+    if (story) {
+      cards.push({
+        key: `chapter-${act + 1}-choices`,
+        kind: "answerRecap",
+        title: act === 2 ? "The final chapter" : "Our chapter discoveries",
+        startQuestionKey: chapter[0].key,
+        mode: "mostSelected",
+        maxItemsPerPage: 6,
+        showCounts: true,
+        showPercentages: true,
+        durationMs: 7000,
+        advance: "manual",
+      })
+    }
+    cards.push({
+      key: `act-${act + 1}-scores`,
+      kind: "leaderboard",
+      title: act === 2 ? "The final scores" : "The scores so far",
+      durationMs: 6000,
+      advance: "manual",
+    })
+  }
+  cards.push({
+    key: "thank-you",
+    kind: "closing",
+    title: story
+      ? "Every voice added a little magic"
+      : "Thanks for playing together!",
+    subtitle: story
+      ? "Keep your adventure. Imagine the next one."
+      : "Your next challenge awaits.",
     durationMs: 5000,
     advance: "manual",
   })

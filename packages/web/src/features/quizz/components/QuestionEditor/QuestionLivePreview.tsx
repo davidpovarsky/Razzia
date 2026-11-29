@@ -26,7 +26,7 @@ import AnswerCountdown from "@razzia/web/features/game/components/AnswerCountdow
 import defaultBackground from "@razzia/web/assets/background.png"
 import { getBranding } from "@razzia/web/branding"
 import Button from "@razzia/web/components/Button"
-import { PresentationControls } from "@razzia/extensions/platform-ui"
+import Tooltip from "@razzia/web/components/Tooltip"
 import QuestionMedia from "@razzia/web/components/QuestionMedia"
 import ToggleGroup from "@razzia/web/components/ToggleGroup"
 import { NativeGameSurface } from "@razzia/web/features/game/components/tadazz-show/NativeGameLayout"
@@ -38,7 +38,7 @@ import {
 } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useInstalledThemeCatalog } from "../studio/installed-theme-catalog"
 import { useStudioEditor } from "../studio/studio-editor-context"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff, RotateCcw } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import {
   useCallback,
@@ -589,6 +589,49 @@ export function QuestionLivePreview({
                 })}
               />
             </div>
+            <div className="ms-auto flex shrink-0 items-center gap-1">
+              <Tooltip content={t("extensions:editorPreview.replay")}>
+                <Button
+                  type="button"
+                  size="sm"
+                  className="bg-accent text-foreground focus-visible:outline-primary h-9 w-9 shrink-0 p-0 focus-visible:outline-2"
+                  aria-label={t("extensions:editorPreview.replay")}
+                  data-testid="question-preview-replay"
+                  onClick={replayQuestion}
+                >
+                  <RotateCcw className="size-4" aria-hidden="true" />
+                </Button>
+              </Tooltip>
+              {reveal && reveal.effect !== "none" && phase !== "results" && (
+                <Tooltip
+                  content={t(
+                    revealed
+                      ? "extensions:editorPreview.resetImage"
+                      : "extensions:editorPreview.showImage",
+                  )}
+                >
+                  <Button
+                    type="button"
+                    size="sm"
+                    className="bg-accent text-foreground focus-visible:outline-primary h-9 w-9 shrink-0 p-0 focus-visible:outline-2"
+                    aria-label={t(
+                      revealed
+                        ? "extensions:editorPreview.resetImage"
+                        : "extensions:editorPreview.showImage",
+                    )}
+                    aria-pressed={revealed}
+                    data-testid="question-preview-reveal"
+                    onClick={() => setRevealed((value) => !value)}
+                  >
+                    {revealed ? (
+                      <EyeOff className="size-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="size-4" aria-hidden="true" />
+                    )}
+                  </Button>
+                </Tooltip>
+              )}
+            </div>
           </div>
           {workspace ? (
             <EditorCanvasFrame aspect={aspect}>
@@ -597,29 +640,6 @@ export function QuestionLivePreview({
           ) : (
             stageContent
           )}
-          <div
-            className={
-              workspace
-                ? "native-question-preview-footer"
-                : "flex flex-wrap items-center gap-2"
-            }
-          >
-            <PresentationControls
-              replay={{
-                onClick: replayQuestion,
-                testId: "question-preview-replay",
-              }}
-              reveal={
-                reveal && reveal.effect !== "none" && phase !== "results"
-                  ? {
-                      revealed,
-                      onClick: () => setRevealed((value) => !value),
-                      testId: "question-preview-reveal",
-                    }
-                  : undefined
-              }
-            />
-          </div>
           {/* Keep the canvas position stable when the results note appears. */}
           <p
             className="text-muted-foreground text-xs"

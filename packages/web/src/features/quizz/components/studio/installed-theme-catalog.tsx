@@ -25,8 +25,11 @@ interface CatalogState extends Catalog {
 }
 const bundled: Catalog = {
   registry: showThemeRegistry,
-  available: showThemeRegistry.list(),
+  available: showThemeRegistry.listLatest(),
 }
+const latestBundledPins = new Set(
+  bundled.available.map((theme) => `${theme.id}@${theme.version}`),
+)
 const ThemeCatalogContext = createContext<CatalogState>({
   ...bundled,
   failed: false,
@@ -105,8 +108,9 @@ export function InstalledThemeCatalogProvider({
             .list()
             .filter(
               (value) =>
-                Boolean(showThemeRegistry.get(value.id, value.version)) ||
-                offered.has(`${value.id}@${value.version}`),
+                latestBundledPins.has(`${value.id}@${value.version}`) ||
+                (!showThemeRegistry.get(value.id, value.version) &&
+                  offered.has(`${value.id}@${value.version}`)),
             ),
         }
       })

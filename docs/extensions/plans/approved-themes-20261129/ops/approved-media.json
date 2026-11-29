@@ -1,0 +1,55 @@
+{
+  "files": {
+    "web/tadazz-show/originals/magic-storybook/1.1.0/backdrop.webp": {
+      "bytes": 407310,
+      "sha256": "b753bd7f19f26d1de60f7f47370078ed7bfbc600e0d5bd8ee3868644072b6cc7"
+    },
+    "web/tadazz-show/originals/magic-storybook/1.1.0/poster.webp": {
+      "bytes": 471430,
+      "sha256": "c1cf7b4c25bf1ae7b8127f90bc53be6b2b22ee7a0637a3ee45a07a9a67d0a170"
+    },
+    "web/tadazz-show/originals/mystery-noir/1.1.0/backdrop.webp": {
+      "bytes": 231656,
+      "sha256": "116176ad43fd2fd7b8446839553f55e8fa0bf2e20e188aba0e024dd9e154ab4d"
+    },
+    "web/tadazz-show/originals/mystery-noir/1.1.0/poster.webp": {
+      "bytes": 266940,
+      "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a"
+    },
+    "web/tadazz-show/originals/neon-arcade/1.1.0/backdrop.webp": {
+      "bytes": 213658,
+      "sha256": "813f2fff3a359db1f8cb4e15eada82a375a69568d16f15e7dd6fba870f0ed55d"
+    },
+    "web/tadazz-show/originals/neon-arcade/1.1.0/poster.webp": {
+      "bytes": 249324,
+      "sha256": "36faf72d877da447095fded7ba29b93ff7cefd5bc5bbf0328c0fc389a2833512"
+    },
+    "web/tadazz-show/originals/retro-tv/1.1.0/backdrop.webp": {
+      "bytes": 411808,
+      "sha256": "620d3862d0a3ff19a58a14b75ec86f55a457bc901bc6f545cb8d1ceeb425949a"
+    },
+    "web/tadazz-show/originals/retro-tv/1.1.0/poster.webp": {
+      "bytes": 413922,
+      "sha256": "6e01824d7172dcd4526343f9dd63b40f17d9a069117a95f20ea2e17d1046391b"
+    },
+    "web/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp": {
+      "bytes": 211350,
+      "sha256": "eec406248c253adbbaf5cd44b91abf4883daa7417cf7bd90835bb3b9712016cd"
+    },
+    "web/tadazz-show/originals/royal-quiz/1.1.0/poster.webp": {
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    "web/tadazz-show/originals/sports-arena/1.1.0/backdrop.webp": {
+      "bytes": 312884,
+      "sha256": "2ebfdae1fa7a8813336b51f588acb323b6732d387a934326d5e6a9cfe1fde970"
+    },
+    "web/tadazz-show/originals/sports-arena/1.1.0/poster.webp": {
+      "bytes": 340662,
+      "sha256": "95210d17c47ec112b99f02e30d2dd8e84b18298587c2d2e8c380ae1eb4afb8bc"
+    }
+  },
+  "format": "tadazz-approved-theme-media",
+  "provenanceSha256": "e49ef855a0abd64a5ebf87017521a8767b1ed43100912811950e61568930b28d",
+  "version": 1
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "royal-quiz",
+    "assets": [
+      {
+        "name": "backdrop.webp",
+        "size": 211350,
+        "sha256": "eec406248c253adbbaf5cd44b91abf4883daa7417cf7bd90835bb3b9712016cd",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/royal-quiz/1.1.0/backdrop.webp"
+      },
+      {
+        "name": "poster.webp",
+        "size": 260396,
+        "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/royal-quiz/1.1.0/poster.webp"
+      }
+    ],
+    "source_sha256": "5dd225836b958e79d1870e2fd9122ddc562ad5a51f2422736056794fbf00bbab",
+    "reference_sha256": "9aace565751391ed825af8ec1f93293b7d8bd38bd8e19277777ca778f7903694",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: production 16:9 clean background plate for a fully interactive Tadazz gameshow theme. Edit the provided approved reference with the same framing, precise art direction, composition, lighting, materials, richness and color palette. Retain the blue velvet royal studio, polished gold arch and column structures, crown/laurel emblems on the side banners, small lower-center marble podium and reflective floor. Preserve the ROYAL QUIZ golden crown/laurel wordmark and small LIVE GAMESHOW strapline at top center. Remove ALL dynamic game interface elements completely: every question and answer text, question cards/borders, choice buttons/borders and choice letters, countdown clocks and rings, round/question labels, live status badges, player/team avatars, score capsules/scoreboards, score numbers, rank badges. Do not leave any ghost text, empty UI boxes, UI borders, answer slots or timer outlines. Reconstruct seamless scene behind them. This is a CLEAN STAGE PLATE, not a new concept design. Keep the one STATIC theme wordmark/insignia in the top center as stated above. Everything from x=14% to86%, y=26% to78% must be visually calm and unobstructed; live adaptable question and answer components will be rendered there later. Preserve rich scene props at extreme sides and foreground. Keep top central logo within x=30% to70%, y=1% to22%, clearly readable. No other text anywhere. No people in foreground except original retro audience silhouette; no new decorative objects. Full-bleed exact landscape16:9, polished high-resolution rendering, no outer border. Preserve original perspective and spectacular stage lighting; don't flatten/simplify the scene."
+  },
+  {
+    "id": "neon-arcade",
+    "assets": [
+      {
+        "name": "backdrop.webp",
+        "size": 213658,
+        "sha256": "813f2fff3a359db1f8cb4e15eada82a375a69568d16f15e7dd6fba870f0ed55d",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/neon-arcade/1.1.0/backdrop.webp"
+      },
+      {
+        "name": "poster.webp",
+        "size": 249324,
+        "sha256": "36faf72d877da447095fded7ba29b93ff7cefd5bc5bbf0328c0fc389a2833512",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/neon-arcade/1.1.0/poster.webp"
+      }
+    ],
+    "source_sha256": "62125d5a095d53203edc99d18db2a88993b3ccbc4a74ca34cc2618270183d87d",
+    "reference_sha256": "fe233bef6e3ca6d398059da5445f3c147973ee562103b4efe841aa888496651d",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: production 16:9 clean background plate for a fully interactive Tadazz gameshow theme. Edit the provided approved reference with the same framing, precise art direction, composition, lighting, materials, richness and color palette. Retain cyan-magenta arcade studio trusses and lights, left arcade cabinet, right neon controller outline, reflective circular floor stage. Preserve NEON ARCADE neon wordmark and small LIVE WEB GAMESHOW strapline top center. Remove ALL dynamic game interface elements completely: every question and answer text, question cards/borders, choice buttons/borders and choice letters, countdown clocks and rings, round/question labels, live status badges, player/team avatars, score capsules/scoreboards, score numbers, rank badges. Do not leave any ghost text, empty UI boxes, UI borders, answer slots or timer outlines. Reconstruct seamless scene behind them. This is a CLEAN STAGE PLATE, not a new concept design. Keep the one STATIC theme wordmark/insignia in the top center as stated above. Everything from x=14% to86%, y=26% to78% must be visually calm and unobstructed; live adaptable question and answer components will be rendered there later. Preserve rich scene props at extreme sides and foreground. Keep top central logo within x=30% to70%, y=1% to22%, clearly readable. No other text anywhere. No people in foreground except original retro audience silhouette; no new decorative objects. Full-bleed exact landscape16:9, polished high-resolution rendering, no outer border. Preserve original perspective and spectacular stage lighting; don't flatten/simplify the scene."
+  },
+  {
+    "id": "mystery-noir",
+    "assets": [
+      {
+        "name": "backdrop.webp",
+        "size": 231656,
+        "sha256": "116176ad43fd2fd7b8446839553f55e8fa0bf2e20e188aba0e024dd9e154ab4d",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/mystery-noir/1.1.0/backdrop.webp"
+      },
+      {
+        "name": "poster.webp",
+        "size": 266940,
+        "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/mystery-noir/1.1.0/poster.webp"
+      }
+    ],
+    "source_sha256": "ccd03308111b2db4684a68a100405e10920599dc42c81c3ac73650fcf6d713b9",
+    "reference_sha256": "8130f78aa060ca2589c80b1918d0d02b07c9699fde56435a3e80ff9348d2a293",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: production 16:9 clean background plate for a fully interactive Tadazz gameshow theme. Edit the provided approved reference with the same framing, precise art direction, composition, lighting, materials, richness and color palette. Retain deep aubergine theatrical curtains, left window noir skyline, small lower-left brass lamp/magnifier/files (remove CASE FILE lettering), right vault door and cinematic copper stage lighting. Preserve MYSTERY NOIR detective-emblem wordmark and small LIVE GAMESHOW strapline top center. Remove ALL dynamic game interface elements completely: every question and answer text, question cards/borders, choice buttons/borders and choice letters, countdown clocks and rings, round/question labels, live status badges, player/team avatars, score capsules/scoreboards, score numbers, rank badges. Do not leave any ghost text, empty UI boxes, UI borders, answer slots or timer outlines. Reconstruct seamless scene behind them. This is a CLEAN STAGE PLATE, not a new concept design. Keep the one STATIC theme wordmark/insignia in the top center as stated above. Everything from x=14% to86%, y=26% to78% must be visually calm and unobstructed; live adaptable question and answer components will be rendered there later. Preserve rich scene props at extreme sides and foreground. Keep top central logo within x=30% to70%, y=1% to22%, clearly readable. No other text anywhere. No people in foreground except original retro audience silhouette; no new decorative objects. Full-bleed exact landscape16:9, polished high-resolution rendering, no outer border. Preserve original perspective and spectacular stage lighting; don't flatten/simplify the scene."
+  },
+  {
+    "id": "sports-arena",
+    "assets": [
+      {
+        "name": "backdrop.webp",
+        "size": 312884,
+        "sha256": "2ebfdae1fa7a8813336b51f588acb323b6732d387a934326d5e6a9cfe1fde970",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/sports-arena/1.1.0/backdrop.webp"
+      },
+      {
+        "name": "poster.webp",
+        "size": 340662,
+        "sha256": "95210d17c47ec112b99f02e30d2dd8e84b18298587c2d2e8c380ae1eb4afb8bc",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/sports-arena/1.1.0/poster.webp"
+      }
+    ],
+    "source_sha256": "64027171d9202a82486fa66efcadc50f1fd9814f8ae9f7a483726a2b4fbacead",
+    "reference_sha256": "780512ec9465b7590644106057bd1af51088cf0b6f943e2029e78d078e0789a6",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: production 16:9 clean background plate for a fully interactive Tadazz gameshow theme. Edit the provided approved reference with the same framing, precise art direction, composition, lighting, materials, richness and color palette. Retain full stadium audience stands, red left/blue right spotlights and rail lights, steel overhead trusses and circular arena floor. Preserve SPORTS ARENA shield/trophy/laurel wordmark with its small LIVE GAMESHOW red ribbon at top center, entirely in top22percent of frame. Remove BOTH team scoreboard panels including animal team logos, names and scores; keep underlying arena visible. Remove ALL dynamic game interface elements completely: every question and answer text, question cards/borders, choice buttons/borders and choice letters, countdown clocks and rings, round/question labels, live status badges, player/team avatars, score capsules/scoreboards, score numbers, rank badges. Do not leave any ghost text, empty UI boxes, UI borders, answer slots or timer outlines. Reconstruct seamless scene behind them. This is a CLEAN STAGE PLATE, not a new concept design. Keep the one STATIC theme wordmark/insignia in the top center as stated above. Everything from x=14% to86%, y=26% to78% must be visually calm and unobstructed; live adaptable question and answer components will be rendered there later. Preserve rich scene props at extreme sides and foreground. Keep top central logo within x=30% to70%, y=1% to22%, clearly readable. No other text anywhere. No people in foreground except original retro audience silhouette; no new decorative objects. Full-bleed exact landscape16:9, polished high-resolution rendering, no outer border. Preserve original perspective and spectacular stage lighting; don't flatten/simplify the scene."
+  },
+  {
+    "id": "magic-storybook",
+    "assets": [
+      {
+        "name": "backdrop.webp",
+        "size": 407310,
+        "sha256": "b753bd7f19f26d1de60f7f47370078ed7bfbc600e0d5bd8ee3868644072b6cc7",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/magic-storybook/1.1.0/backdrop.webp"
+      },
+      {
+        "name": "poster.webp",
+        "size": 471430,
+        "sha256": "c1cf7b4c25bf1ae7b8127f90bc53be6b2b22ee7a0637a3ee45a07a9a67d0a170",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/magic-storybook/1.1.0/poster.webp"
+      }
+    ],
+    "source_sha256": "e3eaa54265617722b65e039a25984807b33c312ff7129cb993ce5b95ec36374a",
+    "reference_sha256": "953e6440a5934a587494866ad19880030a42b1ae34b9bc703a674497f616fd68",
+    "dimensions": [
+      1671,
+      941
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: production 16:9 clean background plate for a fully interactive Tadazz gameshow theme. Edit the provided approved reference with the same framing, precise art direction, composition, lighting, materials, richness and color palette. Retain enchanted library window scenery and castle vistas at side edges, plum curtains, ivy, left globe and book stack, right lantern/quill/bookstack, open enchanted storybook at bottom center. Preserve MAGIC STORYBOOK gilded wordmark with book/castle motif and small LIVE GAMESHOW green ribbon top center. Remove entire parchment question UI panel and all answer buttons so center is unobstructed quiet deep teal/plum atmospheric scenery. Remove ALL dynamic game interface elements completely: every question and answer text, question cards/borders, choice buttons/borders and choice letters, countdown clocks and rings, round/question labels, live status badges, player/team avatars, score capsules/scoreboards, score numbers, rank badges. Do not leave any ghost text, empty UI boxes, UI borders, answer slots or timer outlines. Reconstruct seamless scene behind them. This is a CLEAN STAGE PLATE, not a new concept design. Keep the one STATIC theme wordmark/insignia in the top center as stated above. Everything from x=14% to86%, y=26% to78% must be visually calm and unobstructed; live adaptable question and answer components will be rendered there later. Preserve rich scene props at extreme sides and foreground. Keep top central logo within x=30% to70%, y=1% to22%, clearly readable. No other text anywhere. No people in foreground except original retro audience silhouette; no new decorative objects. Full-bleed exact landscape16:9, polished high-resolution rendering, no outer border. Preserve original perspective and spectacular stage lighting; don't flatten/simplify the scene."
+  },
+  {
+    "id": "retro-tv",
+    "assets": [
+      {
+        "name": "backdrop.webp",
+        "size": 411808,
+        "sha256": "620d3862d0a3ff19a58a14b75ec86f55a457bc901bc6f545cb8d1ceeb425949a",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/retro-tv/1.1.0/backdrop.webp"
+      },
+      {
+        "name": "poster.webp",
+        "size": 413922,
+        "sha256": "6e01824d7172dcd4526343f9dd63b40f17d9a069117a95f20ea2e17d1046391b",
+        "path": "/workspace/scratch/7addd26259f8/theme-assets/retro-tv/1.1.0/poster.webp"
+      }
+    ],
+    "source_sha256": "f8b74b85d773d41d14e7c2677cacf511597772b662b95dfa8bf17d808cdb1942",
+    "reference_sha256": "b6913f21dcba9e055b108c2413f3d6f56b74d1df370bd07635b3418062f0f1f6",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: production 16:9 clean background plate for a fully interactive Tadazz gameshow theme. Edit the provided approved reference with the same framing, precise art direction, composition, lighting, materials, richness and color palette. Retain warm vintage TV studio, teal curtains, left small analog television and plant, striped orange/cream/teal side walls, right vintage studio camera, warm marquee floor lights, audience silhouettes along very bottom. Preserve RETRO TV sign and LIVE WEB GAMESHOW strapline top center. Remove the ENTIRE big center CRT question-screen frame and its inner question and answer surfaces. Reconstruct unobstructed teal curtain backdrop in center with gentle studio lighting. Remove ALL dynamic game interface elements completely: every question and answer text, question cards/borders, choice buttons/borders and choice letters, countdown clocks and rings, round/question labels, live status badges, player/team avatars, score capsules/scoreboards, score numbers, rank badges. Do not leave any ghost text, empty UI boxes, UI borders, answer slots or timer outlines. Reconstruct seamless scene behind them. This is a CLEAN STAGE PLATE, not a new concept design. Keep the one STATIC theme wordmark/insignia in the top center as stated above. Everything from x=14% to86%, y=26% to78% must be visually calm and unobstructed; live adaptable question and answer components will be rendered there later. Preserve rich scene props at extreme sides and foreground. Keep top central logo within x=30% to70%, y=1% to22%, clearly readable. No other text anywhere. No people in foreground except original retro audience silhouette; no new decorative objects. Full-bleed exact landscape16:9, polished high-resolution rendering, no outer border. Preserve original perspective and spectacular stage lighting; don't flatten/simplify the scene."
+  }
+]

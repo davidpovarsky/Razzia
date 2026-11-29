@@ -726,6 +726,19 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     }
   }, [votingEndsAt, votingSeconds, votingQuestion])
 
+  const readingQuestion =
+    useV4 && scene.kind === "question" ? scene.question : undefined
+  useEffect(() => {
+    if (readingQuestion) {
+      // Current public totals may change independently of the question text.
+      // The optional adapter method only patches the matching reading phase.
+      stageRef.current?.updateQuestionTeams?.(
+        readingQuestion.key,
+        readingQuestion.teams,
+      )
+    }
+  }, [readingQuestion])
+
   // ── Player answering (same socket contract as the registry components) ──
   const isPlayer = role === "player" && Boolean(player)
   const [selected, setSelected] = useState<number[]>([])

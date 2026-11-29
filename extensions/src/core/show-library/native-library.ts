@@ -2,6 +2,7 @@ import classic from "../show-themes/classic.manifest.json" with { type: "json" }
 import razzia from "../show-themes/razzia.manifest.json" with { type: "json" }
 import { showThemeDefinitionSchema } from "../show-themes/definition"
 import { bundledOriginalThemes } from "../show-themes/original-themes"
+import { bundledApprovedThemes } from "../show-themes/approved-themes"
 import {
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_SLOTS,
@@ -11,7 +12,12 @@ import { freeze } from "./primitives"
 import { createNativeLibraryPager } from "./native-library-page"
 
 /** Catalog metadata is not an executable preview pin or a media authorization. */
-const families = [classic, razzia, ...bundledOriginalThemes].map((input) => {
+const families = [
+  classic,
+  razzia,
+  ...bundledOriginalThemes,
+  ...bundledApprovedThemes,
+].map((input) => {
   const definition = showThemeDefinitionSchema.parse(input)
 
   return {
@@ -42,7 +48,7 @@ const catalog = freeze({
   format: "tadazz-native-show-library" as const,
   schemaVersion: 1 as const,
   id: "tadazz-bundled-native-library",
-  version: "1.0.0",
+  version: "1.1.0",
   families,
 })
 

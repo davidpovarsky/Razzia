@@ -16,6 +16,9 @@ import {
   type TadazzV4Data,
   type TadazzV4Scene,
 } from "../tadazz-v4/types"
+import { ApprovedThemeScene } from "./ApprovedThemeScene"
+import { isApprovedTheme } from "./approved-theme-contract"
+import approvedThemeCss from "./approved-theme.css?inline"
 
 interface WorldParts {
   identity: ReactNode
@@ -307,10 +310,12 @@ function Answers({
   data,
   scene,
   recap = false,
+  approved = false,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
   recap?: boolean
+  approved?: boolean
 }) {
   const source = recap ? (data.winners ?? []) : (data.answers ?? [])
   const page = Math.max(0, data.page ?? 0)
@@ -363,12 +368,20 @@ function Answers({
         const winner = winners.includes(index)
         const label =
           answer.title || answer.alt || `${labels.choiceLabel} ${index + 1}`
-        let textSize = 33
+        let textSize = approved ? 46 : 33
 
         if (label.length > 90) {
-          textSize = 23
+          textSize = approved ? 27 : 23
         } else if (label.length > 50) {
-          textSize = 27
+          textSize = approved ? 34 : 27
+        }
+
+        if (approved && !answer.imageUrl) {
+          if (label.length > 100) textSize = 21
+          else if (label.length > 60) textSize = 26
+          else if (label.length > 30) textSize = 34
+
+          if (answers.length === 5 && label.length > 45) textSize = 22
         }
 
         const accessibleLabel = [
@@ -668,7 +681,7 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
   )
 }
 
-function OriginalRecap({ data }: { data: TadazzV4Data }) {
+function OriginalRecap({ data, approved = false }: { data: TadazzV4Data; approved?: boolean }) {
   const title = data.title || labelsFor(data).roundRecap
   let titleSize = data.subtitle ? 48 : 66
 
@@ -698,7 +711,7 @@ function OriginalRecap({ data }: { data: TadazzV4Data }) {
           </p>
         ) : null}
       </header>
-      <Answers data={data} scene="round-recap" recap />
+      <Answers data={data} scene="round-recap" recap approved={approved} />
       <div className="story-connection" />
     </section>
   )
@@ -709,6 +722,17 @@ export function OriginalThemeAtmosphere({
 }: {
   family: OriginalThemeId
 }) {
+  const theme = useOptionalShowTheme()
+
+  if (isApprovedTheme(family, theme?.definition.version)) {
+    return (
+      <>
+        <style data-approved-theme-styles>{approvedThemeCss}</style>
+        <div className={`ap-atmosphere ap-atmosphere-${family}`} aria-hidden="true" />
+      </>
+    )
+  }
+
   return (
     <div className={`og-atmosphere og-atmosphere-${family}`} aria-hidden="true">
       <div className="og-halo og-halo-one" />
@@ -729,6 +753,54 @@ export function OriginalThemeScene({
   data: TadazzV4Data
   motionOwnsCountdownText?: boolean
 }) {
+  const theme = useOptionalShowTheme()
+
+  if (isApprovedTheme(family, theme?.definition.version)) {
+    if (questionScenes.has(scene)) {
+      return (
+        <ApprovedThemeScene
+          family={family}
+          scene={scene}
+          data={data}
+          question={<Question data={data} />}
+          answers={scene === "question" ? null : <Answers data={data} scene={scene} approved />}
+          clock={<Clock data={data} scene={scene} motionOwnsCountdownText={motionOwnsCountdownText} />}
+          status={<Status data={data} scene={scene} />}
+        />
+      )
+    }
+
+    if (isFullShowScene(scene)) {
+      return (
+        <div
+          className="og-full-show ap-full-show full-show-root"
+          data-original-layout={`${family}-approved-event`}
+          data-full-show-scene={scene}
+        >
+          <FullShowSceneView scene={scene} data={data} />
+          {scene === "grand-finale" && data.title ? <h2 className="ap-finale-caption" dir="auto">{data.title}</h2> : null}
+        </div>
+      )
+    }
+
+    return (
+      <ApprovedThemeScene
+        family={family}
+        scene={scene}
+        data={data}
+        event={
+          <>
+            {scene === "leaderboard" ? <OriginalLeaderboard data={data} /> : null}
+            {scene === "top-pick" ? <OriginalTopPick data={data} /> : null}
+            {scene === "interlude" ? <OriginalInterlude data={data} /> : null}
+            {scene === "round-recap" ? <OriginalRecap data={data} approved /> : null}
+            {scene === "z-wipe" ? <><div className="wipe" /><div className="wipe second" /></> : null}
+          </>
+        }
+      />
+    )
+  }
+
   if (family === "family-mixup") {
     return (
       <FamilyMixupScene
@@ -796,3 +868,4 @@ export function OriginalThemeScene({
     </div>
   )
 }
+

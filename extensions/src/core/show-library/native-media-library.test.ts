@@ -122,7 +122,9 @@ describe("independent native asset/audio metadata without new playback authority
             value.ref.assetId === asset.id && value.ref.sha256 === asset.sha256,
         )!
         const declaration = entry.declarations.find(
-          (value) => value.theme.id === family.ref.id,
+          (value) =>
+            value.theme.id === family.ref.id &&
+            value.theme.version === family.ref.version,
         )!
         expect(declaration.asset).toEqual(asset)
         expect(entry.executionOrExportAuthorized).toBe(false)
@@ -135,10 +137,12 @@ describe("independent native asset/audio metadata without new playback authority
     expect(new Set(library.events.map((entry) => entry.event)).size).toBe(16)
     expect(library.playbackOwner).toBe("existing-audio-cue-player")
     for (const event of library.events) {
-      expect(event.families).toHaveLength(10)
+      expect(event.families).toHaveLength(16)
       for (const item of event.families) {
         const family = getNativeShowLibrary().families.find(
-          (value) => value.ref.id === item.theme.id,
+          (value) =>
+            value.ref.id === item.theme.id &&
+            value.ref.version === item.theme.version,
         )!
         expect(item.variants).toEqual(
           family.definition.audioEvents[event.event].variants,

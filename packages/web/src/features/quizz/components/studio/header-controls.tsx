@@ -150,6 +150,7 @@ export function StudioCardKindBar({
           >
             <div className="min-w-0 flex-1 scrollbar-none overflow-x-auto py-1">
               <ToggleGroup
+                className="w-max"
                 value={selectedKind}
                 onChange={(next) =>
                   changeSelectedCardKind(next as TimelineItemKind)

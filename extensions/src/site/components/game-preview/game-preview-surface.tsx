@@ -2,7 +2,7 @@ import { applicationChapterPhase } from "../../../core/show-library/full-show-pr
 import type { PreviewPhase } from "../../../core/show-library/primitives"
 import { requireLibraryValue } from "../../../core/show-library/required"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Play } from "lucide-react"
+import { Play, VolumeX } from "lucide-react"
 import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../game-viewer/GameViewer"
 import { SiteButton } from "../../web/shared/SiteButton"
@@ -31,6 +31,7 @@ export function GamePreviewSurface({
   audioAudition,
   dismissOnOutside = true,
   initiallyOpen = false,
+  inlineTeaser = false,
 }: {
   selection: PreviewSelection
   children: ReactNode
@@ -51,14 +52,69 @@ export function GamePreviewSurface({
   }
   dismissOnOutside?: boolean
   initiallyOpen?: boolean
+  /** Muted hover/hold playback in a gallery tile. A click opens the full viewer. */
+  inlineTeaser?: boolean
 }) {
   const controller = useGamePreview(selection, disabled)
   const root = useRef<HTMLDivElement>(null)
+  const [mode, setMode] = useState<"teaser" | "modal">("modal")
+  const modeRef = useRef(mode)
+  const playbackIntent = useRef<"muted" | "sound" | null>(null)
+  const soundStarted = useRef(false)
+  const openTeaser = () => {
+    if (controller.active || !inlineTeaser) {
+      return
+    }
+
+    modeRef.current = "teaser"
+    setMode("teaser")
+    playbackIntent.current = "muted"
+    controller.open({ focus: false })
+  }
+  const closeTeaser = () => {
+    if (modeRef.current === "teaser") {
+      playbackIntent.current = null
+      controller.close(false)
+    }
+  }
+  const startPlayback = () => {
+    void controller.run(async (s, signal) => {
+      if (
+        s.source.kind === "published-demo" &&
+        !soundStarted.current &&
+        s.setSoundEnabled
+      ) {
+        await s.setSoundEnabled(true, signal)
+        signal.throwIfAborted()
+        setSoundEnabled(true)
+        soundStarted.current = true
+      }
+
+      if (s.snapshot().ended) {
+        await s.replay(signal)
+      } else {
+        await s.play(signal)
+      }
+    })
+  }
+  const openModal = () => {
+    modeRef.current = "modal"
+    setMode("modal")
+    playbackIntent.current =
+      selection.kind === "published-demo" ? "sound" : null
+    controller.open()
+
+    if (controller.session && selection.kind === "published-demo") {
+      startPlayback()
+    }
+  }
   const gesture = usePreviewActivation({
     enabled: controller.enabled,
     active: controller.active,
     rootRef: root,
-    open: controller.open,
+    open: inlineTeaser ? openTeaser : openModal,
+    inlineTeaser,
+    close: inlineTeaser ? closeTeaser : undefined,
   })
   const { text, active, state } = controller
   const { session } = controller
@@ -75,6 +131,7 @@ export function GamePreviewSurface({
   useEffect(() => {
     setSoundEnabled(false)
     canvasIntent.current = null
+    soundStarted.current = false
   }, [session])
   useEffect(() => {
     if (session) {
@@ -124,6 +181,18 @@ export function GamePreviewSurface({
 
         if (!signal.aborted) {
           canvasIntent.current = intent
+          const playback = playbackIntent.current
+
+          if (playback && s.source.kind === "published-demo") {
+            if (s.setSoundEnabled) {
+              await s.setSoundEnabled(playback === "sound", signal)
+              signal.throwIfAborted()
+              setSoundEnabled(playback === "sound")
+              soundStarted.current = playback === "sound"
+            }
+
+            await s.play(signal)
+          }
         }
       })
     }
@@ -156,7 +225,38 @@ export function GamePreviewSurface({
     return () => window.removeEventListener("pointerdown", outside, true)
   }, [active, controller.close, dismissOnOutside])
 
-  const closePreview = () => controller.close()
+  useEffect(() => {
+    if (!active || mode !== "teaser" || !root.current) {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.1) {
+          controller.close(false)
+        }
+      },
+      { threshold: [0, 0.1] },
+    )
+    observer.observe(root.current)
+    const hidden = () => {
+      if (document.hidden) {
+        controller.close(false)
+      }
+    }
+    document.addEventListener("visibilitychange", hidden)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", hidden)
+    }
+  }, [active, mode, controller.close])
+
+  const closePreview = () => {
+    playbackIntent.current = null
+    controller.close()
+  }
+  const teaser = inlineTeaser && active && mode === "teaser"
 
   const snapshot = state.status === "ready" ? state.snapshot : null
   const publishedDemo = session?.source.kind === "published-demo"
@@ -203,9 +303,13 @@ export function GamePreviewSurface({
       : "paused"
   const seek = (chapter: typeof previous) => {
     if (session && chapter && canSeekChapter(session, chapter)) {
-      void controller.run((current, signal) =>
-        current.seekChapter(chapter.id, signal),
-      )
+      void controller.run(async (current, signal) => {
+        await current.seekChapter(chapter.id, signal)
+
+        if (current.source.kind === "published-demo") {
+          await current.play(signal)
+        }
+      })
     }
   }
 
@@ -214,19 +318,22 @@ export function GamePreviewSurface({
       ref={root}
       className="game-preview-surface"
       data-preview-active={active || undefined}
+      data-preview-mode={active ? mode : undefined}
+      data-inline-teaser={inlineTeaser || undefined}
       {...gesture}
     >
       <style>{gamePreviewCss}</style>
       <div
         className="game-preview-poster"
-        aria-hidden={active || undefined}
-        inert={active || undefined}
+        aria-hidden={(active && !teaser) || undefined}
+        inert={(active && !teaser) || undefined}
+        data-teaser={teaser || undefined}
       >
-        {onOpen ? (
+        {onOpen || (inlineTeaser && controller.enabled) ? (
           <SiteButton
             className="game-preview-cover-action"
             data-preview-cover-action
-            onClick={onOpen}
+            onClick={inlineTeaser && controller.enabled ? openModal : onOpen}
             aria-label={label}
           >
             {children}
@@ -235,25 +342,38 @@ export function GamePreviewSurface({
           <div data-preview-cover-action>{children}</div>
         )}
       </div>
-      {controller.enabled && text && !active && (
+      {controller.enabled && text && (!active || teaser) && (
         <SiteButton
           ref={controller.triggerRef}
           className="game-preview-trigger"
-          onClick={controller.open}
+          onClick={openModal}
           aria-label={`${text("preview")}: ${label}`}
         >
           <Play size={16} aria-hidden="true" />
           {text("preview")}
         </SiteButton>
       )}
-      <div className="game-preview-overlay" hidden={!active}>
+      {teaser && text && (
+        <span className="game-preview-muted" title={text("muted")}>
+          <VolumeX size={14} aria-hidden="true" />
+          <span>{text("muted")}</span>
+        </span>
+      )}
+      <div
+        className="game-preview-overlay"
+        data-teaser={teaser || undefined}
+        hidden={!active}
+      >
         <GameViewer
           title={label}
           status={
-            text && (session?.sampleData ? text("sample") : text("preview"))
+            selection.kind === "account-owned" && text
+              ? text("preview")
+              : undefined
           }
           open={active}
-          modal
+          modal={!teaser}
+          embedded={teaser}
           dismissOnOutside={dismissOnOutside}
           busy={state.status === "loading" || controller.pending}
           onClose={closePreview}
@@ -261,8 +381,10 @@ export function GamePreviewSurface({
           controls={
             text &&
             snapshot && (
-              <div className="game-preview-bottom">
-                <PreviewTimeline controller={controller} />
+              <div
+                className="game-preview-bottom"
+                data-compact={publishedDemo || undefined}
+              >
                 <PresentationControls
                   previous={
                     session?.coverage === "full-show"
@@ -276,16 +398,26 @@ export function GamePreviewSurface({
                         }
                       : undefined
                   }
-                  playback={{
-                    state: snapshot.clock.paused ? pausedState : "playing",
-                    disabled:
-                      controller.pending || snapshot.screenPhase === "lobby",
-                    onClick: () =>
-                      void controller.run((s, signal) =>
-                        snapshot.clock.paused ? s.play(signal) : s.pause(),
-                      ),
-                    testId: "game-preview-play-pause",
-                  }}
+                  playback={
+                    snapshot.ended
+                      ? undefined
+                      : {
+                          state: snapshot.clock.paused
+                            ? pausedState
+                            : "playing",
+                          disabled:
+                            controller.pending ||
+                            snapshot.screenPhase === "lobby",
+                          onClick: () => {
+                            if (snapshot.clock.paused) {
+                              startPlayback()
+                            } else {
+                              void controller.run((s) => s.pause())
+                            }
+                          },
+                          testId: "game-preview-play-pause",
+                        }
+                  }
                   next={
                     session?.coverage === "full-show"
                       ? {
@@ -299,13 +431,25 @@ export function GamePreviewSurface({
                         }
                       : undefined
                   }
-                  replay={{
-                    disabled:
-                      controller.pending || snapshot.screenPhase === "lobby",
-                    onClick: () =>
-                      void controller.run((s, signal) => s.replay(signal)),
-                    testId: "game-preview-replay",
-                  }}
+                  replay={
+                    !publishedDemo || snapshot.ended
+                      ? {
+                          disabled:
+                            controller.pending ||
+                            snapshot.screenPhase === "lobby",
+                          onClick: () => {
+                            if (publishedDemo) {
+                              startPlayback()
+                            } else {
+                              void controller.run((s, signal) =>
+                                s.replay(signal),
+                              )
+                            }
+                          },
+                          testId: "game-preview-replay",
+                        }
+                      : undefined
+                  }
                   sound={
                     session?.setSoundEnabled
                       ? {
@@ -317,6 +461,7 @@ export function GamePreviewSurface({
                                 s.setSoundEnabled?.bind(s),
                               )(!soundEnabled, signal)
                               setSoundEnabled(!soundEnabled)
+                              soundStarted.current = true
                             }),
                           testId: "game-preview-sound",
                         }
@@ -340,6 +485,7 @@ export function GamePreviewSurface({
                       : undefined
                   }
                 />
+                <PreviewTimeline controller={controller} />
               </div>
             )
           }

@@ -22,4 +22,22 @@ export const gamePreviewCss = `
 .game-preview-segments span{flex:1;background:var(--preview-border)}
 .game-preview-segments span[data-passed]{background:var(--preview-action)}
 @media(max-width:700px){.game-preview-bottom{flex-wrap:wrap;gap:6px}.game-preview-timeline{flex-basis:100%}.game-preview-bottom>.tds-presentation-controls{justify-content:center;width:100%}}
+
+/* Teasers occupy the original cover box and never intercept its click or a pan. */
+.game-preview-poster[data-teaser]{opacity:0}
+.game-preview-overlay[data-teaser]{pointer-events:none;background:#09021c;border-radius:inherit}
+.game-preview-muted{position:absolute;z-index:3;inset-block-start:10px;inset-inline-end:10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#09021cbb;color:#fff;pointer-events:none}
+.game-preview-muted>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.game-preview-surface[data-inline-teaser] .game-preview-trigger{z-index:4;inset-inline-end:12px;inset-block-end:12px;min-height:40px;padding:9px 13px!important;gap:7px;border:1px solid #ffffff38;border-radius:999px;background:#100b20e6!important;color:#fff!important;box-shadow:0 3px 12px #0003;transition:opacity .15s ease,transform .15s ease}
+.game-preview-bottom[data-compact]{gap:16px}
+.game-preview-bottom[data-compact]>.tds-presentation-controls{gap:4px;flex:0 0 auto}
+.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control{min-width:44px;min-height:44px;padding:9px!important;border-color:transparent;background:transparent;color:var(--tds-text,#fff)}
+.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control:is([data-presentation-action="playback"],[data-presentation-action="replay"]){padding-inline:13px!important;background:var(--tds-action,#e7ff37);color:var(--tds-action-text,#15121b);border-radius:999px;min-width:96px}
+.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control:not([data-presentation-action="playback"],[data-presentation-action="replay"]) .tds-presentation-control-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.game-preview-bottom[data-compact] .game-preview-segments{display:none}
+.game-preview-bottom[data-compact] .game-preview-timeline{flex:1 1 auto}
+.game-preview-bottom[data-compact] .game-preview-timeline output{font-size:12px;color:var(--tds-muted-text,#b9afc7)}
+@media(hover:hover) and (pointer:fine){.game-preview-surface[data-inline-teaser]:not(:hover):not(:focus-within) .game-preview-trigger{opacity:0;transform:translateY(4px)}}
+@media(max-width:700px){.game-preview-bottom[data-compact]{flex-wrap:nowrap;gap:8px}.game-preview-bottom[data-compact]>.tds-presentation-controls{width:auto;justify-content:flex-start}.game-preview-bottom[data-compact] .game-preview-timeline{flex-basis:0}.game-preview-bottom[data-compact] [data-presentation-action="previous"]{display:none}}
+@media(max-width:420px){.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control:is([data-presentation-action="playback"],[data-presentation-action="replay"]){min-width:40px}.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}}
 `

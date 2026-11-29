@@ -1,5 +1,6 @@
 import { bundledGalleryThemes } from "./bundled-gallery-themes"
 import { bundledOriginalThemes } from "./original-themes"
+import { bundledApprovedThemes } from "./approved-themes"
 import { familyMixupTheme } from "./family-mixup-theme"
 import razziaManifest from "./razzia.manifest.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
@@ -43,6 +44,24 @@ export class ShowThemeRegistry {
     return [...this.definitions.values()]
   }
 
+  /** The picker offers one current revision per family; get/list retain all pins. */
+  listLatest(): readonly ShowThemeDefinition[] {
+    const latest = new Map<string, ShowThemeDefinition>()
+    for (const definition of this.definitions.values()) {
+      const previous = latest.get(definition.id)
+      if (
+        !previous ||
+        definition.version.localeCompare(previous.version, "en", {
+          numeric: true,
+        }) > 0
+      ) {
+        latest.set(definition.id, definition)
+      }
+    }
+
+    return [...latest.values()]
+  }
+
   classic(): ShowThemeDefinition {
     const definition = this.get(CLASSIC_THEME_ID, CLASSIC_THEME_VERSION)
 
@@ -62,7 +81,7 @@ showThemeRegistry.register(familyMixupTheme)
 for (const theme of bundledGalleryThemes) {
   showThemeRegistry.register(theme)
 }
-for (const theme of bundledOriginalThemes) {
+for (const theme of [...bundledOriginalThemes, ...bundledApprovedThemes]) {
   showThemeRegistry.register(theme)
 }
 

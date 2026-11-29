@@ -32,6 +32,21 @@ export function createPreviewActivation(
   }
 
   return {
+    hover() {
+      cancel()
+      suppressClick = false
+      activated = false
+
+      if (!disposed) {
+        cancelTimer = schedule(() => {
+          cancelTimer = null
+
+          if (!disposed) {
+            activate()
+          }
+        }, 350)
+      }
+    },
     down(input: PressInput) {
       cancel()
       // A new real pointer gesture cannot be the old hold's synthetic click.

@@ -1,4 +1,5 @@
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
+import { approvedThemeMotion } from "./approved-theme-motion"
 
 /**
  * Visual strategies only. The shared motion owner still schedules every cue,
@@ -80,6 +81,12 @@ export function originalThemeMotion(
     return { frames }
   }
 
+  const approved = approvedThemeMotion(family, node, frames)
+
+  if (approved) {
+    return approved
+  }
+
   const profile = entrances[family]
   const entering = frames[0]?.opacity === 0
 
@@ -130,3 +137,4 @@ export function originalThemeMotion(
 
   return { frames }
 }
+

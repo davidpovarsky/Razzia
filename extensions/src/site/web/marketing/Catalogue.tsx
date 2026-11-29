@@ -129,6 +129,7 @@ export function GameCard({
         <GamePreviewSurface
           selection={{ kind: "published-demo", catalogueId: game.id }}
           label={t("View {{name}}", { name: t(game.title) })}
+          inlineTeaser
           onOpen={open}
           onActiveChange={setActive}
         >

@@ -254,6 +254,8 @@ export const TadazzV4StageAdapter = forwardRef<
             ? Math.floor((q.number - 1) / 5) + 1
             : 1),
         totalQuestions: q.totalQuestions,
+        // An explicit absent value clears prior rows during same-question patches.
+        teams: q.teams?.map(({ id, name, score }) => ({ id, name, score })),
         answerCount: q.answerCount ?? q.options.length,
         answers: toV4Answers(q.options),
         questionImage: q.questionImage,
@@ -381,6 +383,25 @@ export const TadazzV4StageAdapter = forwardRef<
           scene,
           buildQuestionData(data, { questionAlreadyOnStage }),
         )
+      },
+      updateQuestionTeams(questionKey, teams) {
+        const current = questionRef.current
+
+        if (
+          !current ||
+          current.key !== questionKey ||
+          modeRef.current !== "question"
+        ) {
+          return
+        }
+
+        const publicTeams = teams?.map(({ id, name, score }) => ({
+          id,
+          name,
+          score,
+        }))
+        questionRef.current = { ...current, teams: publicTeams }
+        v4Ref.current?.patchData({ teams: publicTeams })
       },
       async openVoting(seconds, deadlineMs, question) {
         const previous = questionRef.current

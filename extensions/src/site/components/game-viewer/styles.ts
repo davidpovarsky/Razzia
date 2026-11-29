@@ -1,6 +1,7 @@
 /** Shared viewer chrome. Native stage art and typography stay inside the stage. */
 export const gameViewerCss = `
 .game-viewer-dialog {
+  --game-viewer-window-gap: 24px;
   box-sizing: border-box;
   color: var(--tds-text, #fff);
   background: var(--tds-surface, #1d1130);
@@ -53,7 +54,7 @@ export const gameViewerCss = `
   backdrop-filter: blur(5px);
 }
 .game-viewer {
-  --game-viewer-stage-reserve: 144px;
+  --game-viewer-chrome-height: 144px;
   box-sizing: border-box;
   min-inline-size: 0;
   inline-size: 100%;
@@ -62,9 +63,6 @@ export const gameViewerCss = `
   border-radius: 16px;
   background: var(--tds-surface, #1d1130);
   color: var(--tds-text, #fff);
-}
-.game-viewer:has(> .game-viewer-details) {
-  --game-viewer-stage-reserve: 188px;
 }
 .game-viewer[data-expanded="true"] {
   border: 0;
@@ -136,7 +134,7 @@ export const gameViewerCss = `
 }
 .game-viewer[data-expanded="true"] > .game-viewer-stage,
 .catalogue-viewer-page .game-viewer > .game-viewer-stage {
-  inline-size: min(100%, calc((100dvh - var(--game-viewer-stage-reserve)) * 16 / 9));
+  inline-size: min(100%, calc((100dvh - var(--game-viewer-window-gap, 24px) - var(--game-viewer-chrome-height)) * 16 / 9));
 }
 .game-viewer-controls {
   box-sizing: border-box;
@@ -183,6 +181,9 @@ export const gameViewerCss = `
   overflow-wrap: anywhere;
 }
 @media (max-width: 700px) {
+  .game-viewer-dialog {
+    --game-viewer-window-gap: 12px;
+  }
   .game-viewer-dialog[open][data-expanded="true"] {
     inline-size: calc(100vw - 12px);
     max-block-size: calc(100dvh - 12px);
@@ -204,12 +205,24 @@ export const gameViewerCss = `
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .game-viewer[data-expanded="true"] > .game-viewer-stage,
-  .catalogue-viewer-page .game-viewer > .game-viewer-stage {
-    inline-size: min(100%, calc((100dvh - 144px) * 16 / 9));
-  }
   .game-viewer-heading :is(p, small, [role="status"]) {
     display: none;
   }
 }
+
+/* The gallery uses this same dialog and renderer as it moves into the full viewer. */
+.game-viewer-dialog[open][data-embedded] {
+  position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;max-block-size:none;
+  margin:0;overflow:hidden;border:0;border-radius:inherit;pointer-events:none;
+}
+.game-viewer-dialog[data-embedded] .game-viewer {
+  inline-size:100%;block-size:100%;border:0;border-radius:inherit;pointer-events:none;
+}
+.game-viewer-dialog[data-embedded] .game-viewer-stage {
+  inline-size:100%;block-size:100%;aspect-ratio:auto;pointer-events:none;
+}
+.game-viewer-dialog[data-embedded] :is(.game-viewer-header,.game-viewer-controls,.game-viewer-details){display:none}
+.game-viewer-header .tds-presentation-control {min-width:40px;min-height:40px;padding:9px!important;background:transparent;border-color:transparent}
+.game-viewer-header .tds-presentation-control-label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.game-viewer-header:has(+ .game-viewer-stage + .game-viewer-controls .game-preview-bottom[data-compact]) {min-block-size:48px}
 `

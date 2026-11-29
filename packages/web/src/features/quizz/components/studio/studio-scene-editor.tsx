@@ -29,7 +29,7 @@ import {
   resolveThemeAnimationPreset,
 } from "@razzia/extensions/presentation"
 import { EditorPreviewViewport } from "../QuestionEditor/EditorPreviewViewport"
-import { PresentationControls } from "@razzia/extensions/platform-ui"
+import Tooltip from "@razzia/web/components/Tooltip"
 import Button from "@razzia/web/components/Button"
 import Input from "@razzia/web/components/Input"
 import ToggleGroup from "@razzia/web/components/ToggleGroup"
@@ -60,7 +60,9 @@ import {
   List,
   Pencil,
   Palette,
-  SlidersHorizontal,
+  Play,
+  Pause,
+  RotateCcw,
 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useFormContext, useWatch } from "react-hook-form"
@@ -630,12 +632,15 @@ export const StudioSceneEditor = () => {
     subtitleOrDesc = scene.description
   }
 
-  const animationPreset =
-    scene.kind === "animation"
-      ? isLegacyShowRollback(defaults)
-        ? scene.preset
-        : resolveThemeAnimationPreset(scene.preset, activeTheme)
-      : "spotlight"
+  const animationPreset = (() => {
+    if (scene.kind !== "animation") {
+      return "spotlight" as const
+    }
+
+    return isLegacyShowRollback(defaults)
+      ? scene.preset
+      : resolveThemeAnimationPreset(scene.preset, activeTheme)
+  })()
   const durationMs = "durationMs" in scene ? scene.durationMs : 5000
   const advanceMode = "advance" in scene ? scene.advance : "auto"
   const mediaUrl = "mediaUrl" in scene ? (scene.mediaUrl ?? "") : ""
@@ -1145,7 +1150,9 @@ export const StudioSceneEditor = () => {
       correct && question?.type !== "estimation"
         ? (question?.solutions ?? []).map((index) => {
             const visual = perQuestion?.answerVisuals?.find(
-              (item) => item.answerIndex === index && item.display !== "text",
+              (answerVisual) =>
+                answerVisual.answerIndex === index &&
+                answerVisual.display !== "text",
             )
 
             return {
@@ -1708,7 +1715,7 @@ export const StudioSceneEditor = () => {
           data-testid="studio-overlay-animations-section"
           className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Button
               size="sm"
               type="button"
@@ -2904,7 +2911,10 @@ export const StudioSceneEditor = () => {
     </div>
   )
   const previewControls = (
-    <div className="scene-preview-panel">
+    <div
+      data-testid="studio-scene-preview-controls"
+      className="scene-preview-panel"
+    >
       {stageFitWarnings.length > 0 && (
         <div
           data-testid="stage-fit-warning-banner"
@@ -2995,11 +3005,24 @@ export const StudioSceneEditor = () => {
 
           {hasTimedPreview && (
             <div className="flex flex-wrap items-center gap-2">
-              <PresentationControls
-                playback={{
-                  state: isPreviewPlaying ? "playing" : "paused",
-                  testId: "studio-preview-play-pause",
-                  onClick: () => {
+              <Tooltip
+                content={t(
+                  isPreviewPlaying
+                    ? "extensions:studio.scene.overlays.pause"
+                    : "extensions:studio.scene.overlays.play",
+                )}
+              >
+                <Button
+                  type="button"
+                  size="sm"
+                  className="bg-accent text-foreground focus-visible:outline-primary h-9 w-9 shrink-0 p-0 focus-visible:outline-2"
+                  aria-label={t(
+                    isPreviewPlaying
+                      ? "extensions:studio.scene.overlays.pause"
+                      : "extensions:studio.scene.overlays.play",
+                  )}
+                  data-testid="studio-preview-play-pause"
+                  onClick={() => {
                     if (
                       !isPreviewPlaying &&
                       previewTimeMs >= effectivePreviewDurationMs
@@ -3008,16 +3031,30 @@ export const StudioSceneEditor = () => {
                     }
 
                     setIsPreviewPlaying((previous) => !previous)
-                  },
-                }}
-                replay={{
-                  testId: "studio-preview-replay",
-                  onClick: () => {
+                  }}
+                >
+                  {isPreviewPlaying ? (
+                    <Pause className="size-4" aria-hidden="true" />
+                  ) : (
+                    <Play className="size-4" aria-hidden="true" />
+                  )}
+                </Button>
+              </Tooltip>
+              <Tooltip content={t("extensions:studio.scene.overlays.replay")}>
+                <Button
+                  type="button"
+                  size="sm"
+                  className="bg-accent text-foreground focus-visible:outline-primary h-9 w-9 shrink-0 p-0 focus-visible:outline-2"
+                  aria-label={t("extensions:studio.scene.overlays.replay")}
+                  data-testid="studio-preview-replay"
+                  onClick={() => {
                     setIsPreviewPlaying(false)
                     setPreviewTimeMs(0)
-                  },
-                }}
-              />
+                  }}
+                >
+                  <RotateCcw className="size-4" aria-hidden="true" />
+                </Button>
+              </Tooltip>
               <span
                 data-testid="studio-preview-time-readout"
                 dir="ltr"
@@ -3065,75 +3102,81 @@ export const StudioSceneEditor = () => {
           </div>
 
           {resolvedOverlays.length > 0 && (
-            <div className="flex flex-col gap-1 pt-0.5">
-              {resolvedOverlays.map((ov, idx) => {
-                const startPct = Math.max(
-                  0,
-                  Math.min(
-                    100,
-                    (ov.startMs / effectivePreviewDurationMs) * 100,
-                  ),
-                )
-                const endMs =
-                  ov.durationMs !== undefined
-                    ? ov.startMs + ov.durationMs
-                    : effectivePreviewDurationMs
-                const widthPct = Math.max(
-                  3,
-                  Math.min(
-                    100 - startPct,
-                    ((endMs - ov.startMs) / effectivePreviewDurationMs) * 100,
-                  ),
-                )
-                const colorCls =
-                  overlayTrackColors[idx % overlayTrackColors.length]
+            <details data-testid="studio-preview-overlay-tracks">
+              <summary className="text-muted-foreground cursor-pointer py-1 text-[11px] font-bold">
+                {t("extensions:studio.scene.overlays.sectionTitle")} (
+                {resolvedOverlays.length})
+              </summary>
+              <div className="flex flex-col gap-1 pt-0.5">
+                {resolvedOverlays.map((ov, idx) => {
+                  const startPct = Math.max(
+                    0,
+                    Math.min(
+                      100,
+                      (ov.startMs / effectivePreviewDurationMs) * 100,
+                    ),
+                  )
+                  const endMs =
+                    ov.durationMs !== undefined
+                      ? ov.startMs + ov.durationMs
+                      : effectivePreviewDurationMs
+                  const widthPct = Math.max(
+                    3,
+                    Math.min(
+                      100 - startPct,
+                      ((endMs - ov.startMs) / effectivePreviewDurationMs) * 100,
+                    ),
+                  )
+                  const colorCls =
+                    overlayTrackColors[idx % overlayTrackColors.length]
 
-                return (
-                  <Button
-                    type="button"
-                    size="sm"
-                    classNameContent="contents"
-                    key={ov.id}
-                    data-testid={`studio-preview-track-${ov.id}`}
-                    onClick={() => {
-                      setSelectedOverlayId(ov.id)
-                      setExpandedOverlayId(ov.id)
-                      setOverlaysSectionOpen(true)
-                    }}
-                    className={`bg-accent/50 relative h-4 w-full cursor-pointer overflow-hidden rounded border-0 bg-transparent p-0 disabled:opacity-100`}
-                    title={`${ov.label || t("extensions:studio.scene.overlays.layerDefaultLabel", { num: idx + 1 })}: ${(ov.startMs / 1000).toFixed(1)} ${t("common:seconds")} – ${(endMs / 1000).toFixed(1)} ${t("common:seconds")}`}
-                  >
-                    <div
-                      className={clsx(
-                        "absolute top-0 bottom-0 flex items-center truncate rounded border px-1.5 text-[10px] font-bold text-slate-950 transition",
-                        colorCls,
-                        !ov.enabled && "opacity-35",
-                        selectedOverlayId === ov.id &&
-                          "ring-primary ring-2 ring-offset-1",
-                      )}
-                      style={{
-                        left: `${startPct}%`,
-                        width: `${widthPct}%`,
+                  return (
+                    <Button
+                      type="button"
+                      size="sm"
+                      classNameContent="contents"
+                      key={ov.id}
+                      data-testid={`studio-preview-track-${ov.id}`}
+                      onClick={() => {
+                        setSelectedOverlayId(ov.id)
+                        setExpandedOverlayId(ov.id)
+                        setOverlaysSectionOpen(true)
                       }}
+                      className={`bg-accent/50 relative h-4 w-full cursor-pointer overflow-hidden rounded border-0 bg-transparent p-0 disabled:opacity-100`}
+                      title={`${ov.label || t("extensions:studio.scene.overlays.layerDefaultLabel", { num: idx + 1 })}: ${(ov.startMs / 1000).toFixed(1)} ${t("common:seconds")} – ${(endMs / 1000).toFixed(1)} ${t("common:seconds")}`}
                     >
-                      <span className="truncate">
-                        {ov.label ||
-                          t(
-                            "extensions:studio.scene.overlays.layerDefaultLabel",
-                            { num: idx + 1 },
-                          )}
-                      </span>
-                    </div>
-                  </Button>
-                )
-              })}
-              <p className="text-muted-foreground text-[10px]">
-                {t(
-                  "extensions:studio.scene.overlays.dragHint",
-                  "Tip: Click or drag any overlay directly on the stage preview (Arrow keys nudge 1%, Shift+Arrow 5%).",
-                )}
-              </p>
-            </div>
+                      <div
+                        className={clsx(
+                          "absolute top-0 bottom-0 flex items-center truncate rounded border px-1.5 text-[10px] font-bold text-slate-950 transition",
+                          colorCls,
+                          !ov.enabled && "opacity-35",
+                          selectedOverlayId === ov.id &&
+                            "ring-primary ring-2 ring-offset-1",
+                        )}
+                        style={{
+                          left: `${startPct}%`,
+                          width: `${widthPct}%`,
+                        }}
+                      >
+                        <span className="truncate">
+                          {ov.label ||
+                            t(
+                              "extensions:studio.scene.overlays.layerDefaultLabel",
+                              { num: idx + 1 },
+                            )}
+                        </span>
+                      </div>
+                    </Button>
+                  )
+                })}
+                <p className="text-muted-foreground text-[10px]">
+                  {t(
+                    "extensions:studio.scene.overlays.dragHint",
+                    "Tip: Click or drag any overlay directly on the stage preview (Arrow keys nudge 1%, Shift+Arrow 5%).",
+                  )}
+                </p>
+              </div>
+            </details>
           )}
         </div>
       )}
@@ -3169,14 +3212,9 @@ export const StudioSceneEditor = () => {
             icon: <Palette size={19} />,
             content: <ShowThemeSettings compact />,
           },
-          {
-            id: "preview",
-            label: t("extensions:editorPreview.title", "Preview"),
-            icon: <SlidersHorizontal size={19} />,
-            content: previewControls,
-          },
         ]}
       >
+        {previewControls}
         <EditorCanvasFrame aspect={previewAspect}>
           {/* Stage Preview Container */}
           <div

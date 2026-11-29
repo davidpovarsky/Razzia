@@ -1,0 +1,52 @@
+{
+  "baseRevision": "711c64cb050bd65b099197c09358bef35bc0c869",
+  "noProductionOperationsExecuted": true,
+  "owner": "ubuntu",
+  "runtimeRoot": "/mnt/development/projects/tadazz-approved-themes-20261129/.approved-qa",
+  "sourceBlueprints": {
+    "activate-candidate.py": {
+      "sha256": "c21b4fe298b81a4c2326a651100c6efd587feefd563f220aa2f0976047e894f9",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/activate-candidate.py"
+    },
+    "build-candidate.py": {
+      "sha256": "6a6e7fb28fd8e2b616c76269da52cbeb46c7df3a64add47aabe08fd062547949",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/build-candidate.py"
+    },
+    "github-relay-push.py": {
+      "sha256": "985d86fca9c5642942d933e2a10c2dbe0abdf05185f0a60c877054d433f05561",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/github-relay-push.py"
+    },
+    "package-release.py": {
+      "sha256": "4d39a870f50a37d0ee2e029bf2f8de3e60a3df5211f50de95ca699a5923f736a",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/package-release.py"
+    },
+    "prepare-fixtures.py": {
+      "sha256": "b90ba5156bfea2ea6233d4079db6f54c4fa888d9fae04005a86ef50e71c16eed",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/prepare-fixtures.py"
+    },
+    "production-base-711c64c-manifest.json": {
+      "sha256": "51a455b7ea06b68e1db9d4e22342258bdefb08fc57c244839d18f94efda086a5",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/production-base-711c64c-manifest.json"
+    },
+    "production-release.py": {
+      "sha256": "b80da0db58bba930fe441b239c306b41577347f87393fbb40e5066598b2fbf8d",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/production-release.py"
+    },
+    "production_bridge.py": {
+      "sha256": "c55281470ecada87640621431e0309c7fa14e583e406c56e7bba7bc2099a7bc1",
+      "source": "/mnt/development/projects/tadazz-family-ops-20261127/production_bridge.py"
+    },
+    "qa_settings.py": {
+      "sha256": "b61d79c1ef33469af47df885a45083fa7544fdbdd0a707b8ab56f71b3d63d2e7",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/qa_settings.py"
+    },
+    "read_production_pin.py": {
+      "sha256": "e1c87ad8f61c43b83407e1e8c96a2ab23d429afd54da354d467e742cb552dd7b",
+      "source": "/mnt/development/projects/tadazz-family-ops-20261127/read_production_pin.py"
+    },
+    "release-transport.py": {
+      "sha256": "531c30ae0b096cb2f34d4b65e4e7b0b9a099dafb9e53320e40090d5a37b1f02e",
+      "source": "/mnt/development/projects/tadazz-gallery-editor-20261128/.qa-gallery-20261128/release-transport.py"
+    }
+  }
+}

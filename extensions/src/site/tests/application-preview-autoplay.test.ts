@@ -1,0 +1,193 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { normalizeApplicationPreviewDraft } from "../../core/show-library/application-preview-input"
+import { resolveApplicationPreviewPlan } from "../../core/show-library/application-preview-resolve"
+import { authoredFixture } from "../../core/show-library/preview-fixtures"
+import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
+import { createApplicationPreviewSession } from "../components/game-preview/application-session"
+import { demoPlaybackDuration } from "../components/game-preview/demo-playback"
+import type { GamePreviewSession } from "../components/game-preview/contracts"
+
+const sessions: GamePreviewSession[] = []
+beforeEach(() => {
+  vi.useFakeTimers({
+    toFake: ["setTimeout", "clearTimeout", "Date", "performance"],
+  })
+  vi.stubGlobal("document", Object.assign(new EventTarget(), { hidden: false }))
+})
+afterEach(async () => {
+  for (const session of sessions.splice(0)) {
+    await session.dispose()
+  }
+  vi.clearAllTimers()
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
+
+function fixture(published = true) {
+  const authored = authoredFixture(4, 2)
+  const source = published
+    ? {
+        kind: "published-demo",
+        catalogueId: "autoplay-fixture",
+        immutableRevision: "a".repeat(64),
+      }
+    : {
+        kind: "account-owned",
+        quizId: "autoplay-fixture",
+        immutableRevision: "a".repeat(64),
+      }
+  const draft = normalizeApplicationPreviewDraft(
+    {
+      source,
+      show: {
+        ...authored,
+        cards: [
+          {
+            key: "intro",
+            kind: "transition",
+            durationMs: 500,
+            advance: "manual",
+          },
+          ...authored.cards,
+        ],
+      },
+      assets: [],
+    },
+    { locale: "en", reducedMotion: false, role: "spectator" },
+  )
+  const frames: ApplicationPreviewFrame[] = []
+  const session = createApplicationPreviewSession({
+    source: draft.source,
+    show: draft.show,
+    plan: resolveApplicationPreviewPlan(draft),
+    preferences: { locale: "en", reducedMotion: false },
+    revalidate: () => Promise.resolve(),
+    authorizeMedia: () => Promise.resolve([]),
+    runtime: {
+      mount: () => ({
+        update: (frame) => {
+          frames.push(frame)
+
+          return Promise.resolve()
+        },
+        mediaElement: () => null,
+        dispose: () => undefined,
+      }),
+      dispose: () => undefined,
+    },
+  })
+  sessions.push(session)
+  const phase = () =>
+    session.chapters.find(
+      (chapter) => chapter.id === session.snapshot().chapterId,
+    )?.phase
+
+  return { session, frames, phase }
+}
+
+describe("published gallery playback through presenter-controlled milestones", () => {
+  it("plays a manual intro, both questions, their timers and results to the end with one start", async () => {
+    const { session, frames, phase } = fixture()
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.play()
+    await vi.advanceTimersByTimeAsync(4_999)
+    expect(phase()).toBe("transition")
+    await vi.advanceTimersByTimeAsync(1)
+    expect(phase()).toBe("question")
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(phase()).toBe("voting")
+    await vi.advanceTimersByTimeAsync(20_000)
+    expect(phase()).toBe("results")
+    await vi.advanceTimersByTimeAsync(4_500)
+    expect(session.snapshot().chapterId).toBe("question-2:question")
+    await vi.advanceTimersByTimeAsync(26_500)
+    expect(session.snapshot()).toMatchObject({
+      ended: true,
+      clock: { paused: true },
+    })
+    expect(
+      new Set(frames.map((frame) => session.chapters[frame.chapterIndex].id)),
+    ).toEqual(
+      new Set([
+        "intro:transition",
+        "question-1:question",
+        "question-1:voting",
+        "question-1:results",
+        "question-2:question",
+        "question-2:voting",
+        "question-2:results",
+      ]),
+    )
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it("preserves authored manual timing for an account-owned editor preview", async () => {
+    const { session, phase } = fixture(false)
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.play()
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(phase()).toBe("transition")
+    await session.seekChapter(
+      "question-1:question",
+      new AbortController().signal,
+    )
+    await session.play()
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(phase()).toBe("results")
+    expect(session.snapshot().ended).toBe(false)
+  })
+
+  it("pauses and resumes a result without consuming time while paused", async () => {
+    const { session } = fixture()
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.seekChapter(
+      "question-1:results",
+      new AbortController().signal,
+    )
+    await session.play()
+    await vi.advanceTimersByTimeAsync(2_000)
+    await session.pause()
+    await vi.advanceTimersByTimeAsync(20_000)
+    expect(session.snapshot()).toMatchObject({
+      chapterId: "question-1:results",
+      clock: { elapsedMs: 2_000, paused: true },
+    })
+    await session.play()
+    await vi.advanceTimersByTimeAsync(2_499)
+    expect(session.snapshot().chapterId).toBe("question-1:results")
+    await vi.advanceTimersByTimeAsync(1)
+    expect(session.snapshot().chapterId).toBe("question-2:question")
+  })
+
+  it("keeps authored video end and known durations authoritative", () => {
+    const published = { kind: "published-demo" } as const
+    expect(
+      demoPlaybackDuration(
+        published,
+        { phase: "media", duration: { kind: "unknown" } },
+        true,
+      ),
+    ).toBeNull()
+    expect(
+      demoPlaybackDuration(
+        published,
+        { phase: "media", duration: { kind: "unknown" } },
+        false,
+      ),
+    ).toBe(5_000)
+    expect(
+      demoPlaybackDuration(
+        published,
+        { phase: "voting", duration: { kind: "known", milliseconds: 20_000 } },
+        false,
+      ),
+    ).toBe(20_000)
+    expect(
+      demoPlaybackDuration(
+        published,
+        { phase: "voting", duration: { kind: "infinite" } },
+        false,
+      ),
+    ).toBe(12_000)
+  })
+})

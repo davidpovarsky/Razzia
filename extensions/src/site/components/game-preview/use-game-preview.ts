@@ -26,6 +26,7 @@ export function useGamePreview(selection: PreviewSelection, disabled = false) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const restoreTriggerFocus = useRef(false)
+  const focusOnOpen = useRef(true)
   const ownerRef = useRef<ReturnType<typeof createPreviewSessionOwner> | null>(
     null,
   )
@@ -78,9 +79,13 @@ export function useGamePreview(selection: PreviewSelection, disabled = false) {
     }
   }, [enabled, page, selected])
 
-  const open = useCallback(() => {
+  const open = useCallback((options: { focus?: boolean } = {}) => {
+    focusOnOpen.current = options.focus !== false
+
     if (stateRef.current.status !== "inactive") {
-      closeRef.current?.focus({ preventScroll: true })
+      if (focusOnOpen.current) {
+        closeRef.current?.focus({ preventScroll: true })
+      }
 
       return
     }
@@ -96,7 +101,9 @@ export function useGamePreview(selection: PreviewSelection, disabled = false) {
 
   useLayoutEffect(() => {
     if (active) {
-      closeRef.current?.focus({ preventScroll: true })
+      if (focusOnOpen.current) {
+        closeRef.current?.focus({ preventScroll: true })
+      }
 
       return
     }

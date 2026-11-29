@@ -9,6 +9,7 @@ import {
 } from "../show-themes/registry"
 import { resolveShowTheme } from "../show-themes/resolve"
 import { bundledGalleryThemes } from "../show-themes/bundled-gallery-themes"
+import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
 import { ORIGINAL_THEME_IDS } from "../show-themes/original-theme-families"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
 import { getPublicDemo, publicDemoCatalogue } from "./public-demo-catalogue"
@@ -86,7 +87,7 @@ describe("published gallery games", () => {
     },
   )
 
-  it("preserves the legacy catalogue and adds the family flagship plus eight original six-round shows", () => {
+  it("preserves the legacy catalogue and extends exactly six original shows to eighteen rounds", () => {
     expect(
       publicDemoCatalogue
         .slice(0, 10)
@@ -101,9 +102,24 @@ describe("published gallery games", () => {
     expect(publicDemoCatalogue.slice(11).map((item) => item.id)).toEqual(
       originalDemoIds,
     )
+    expect(publicDemoCatalogue).toHaveLength(19)
     expect(
-      publicDemoCatalogue.slice(11).every((item) => item.questionCount === 6),
-    ).toBe(true)
+      publicDemoCatalogue.reduce((sum, item) => sum + item.questionCount, 0),
+    ).toBe(245)
+    expect(
+      publicDemoCatalogue
+        .slice(11)
+        .map(({ id, questionCount }) => [id, questionCount]),
+    ).toEqual([
+      ["royal-quiz", 18],
+      ["neon-arcade", 18],
+      ["retro-tv", 18],
+      ["magic-storybook", 18],
+      ["crystal-future", 6],
+      ["carnival-pop", 6],
+      ["sports-arena", 18],
+      ["mystery-noir", 18],
+    ])
   })
 
   it.each(originalDemoIds)(
@@ -113,33 +129,46 @@ describe("published gallery games", () => {
       const show = tadaShowV1Schema.parse(demo.show)
       let answered = 0
       const checkpoints: number[] = []
+      const recaps: number[] = []
       const transitions: number[] = []
       for (const card of show.cards) {
         if (card.kind === "quiz" || card.kind === "survey") {
           answered += 1
         }
 
-        if (card.kind === "leaderboard" || card.kind === "answerRecap") {
+        if (card.kind === "leaderboard") {
           checkpoints.push(answered)
+        }
+
+        if (card.kind === "answerRecap") {
+          recaps.push(answered)
         }
 
         if (card.kind === "transition") {
           transitions.push(answered)
         }
       }
-      expect(checkpoints).toEqual([2, 4, 6])
-      expect(transitions).toEqual([2, 4])
+      const approved = isApprovedThemeId(id)
+      expect(checkpoints).toEqual(approved ? [6, 12, 18] : [2, 4, 6])
+      expect(recaps).toEqual(id === "magic-storybook" ? [6, 12, 18] : [])
+      expect(transitions).toEqual(approved ? [0, 6, 12] : [2, 4])
       expect(new Set(show.cards.map((card) => card.key)).size).toBe(
         show.cards.length,
       )
       expect(demo.metadata.coverUrl).toBe(
-        `/tadazz-show/originals/${id}/poster.png`,
+        approved
+          ? `/tadazz-show/originals/${id}/1.1.0/poster.webp`
+          : `/tadazz-show/originals/${id}/poster.png`,
       )
       expect(show.defaults?.showTheme?.id).toBe(id)
-      expect(show.defaults?.showTheme?.version).toBe("1.0.0")
+      expect(show.defaults?.showTheme?.version).toBe(
+        approved ? "1.1.0" : "1.0.0",
+      )
       demo.show.cards.splice(1, 3)
       demo.show.title = "Private edits"
-      expect(getPublicDemo(id)?.show.cards).toHaveLength(13)
+      expect(getPublicDemo(id)?.show.cards).toHaveLength(
+        id === "magic-storybook" ? 29 : approved ? 26 : 13,
+      )
       expect(getPublicDemo(id)?.show.title).not.toBe("Private edits")
     },
   )
@@ -194,7 +223,8 @@ describe("site-wide gallery themes", () => {
         .size,
     ).toBe(9)
     const registry = createShowThemeRegistry()
-    expect(registry.list()).toHaveLength(20)
+    expect(registry.list()).toHaveLength(26)
+    expect(registry.listLatest()).toHaveLength(20)
     for (const definition of bundledGalleryThemes) {
       for (const role of ["manager", "player", "spectator"] as const) {
         const theme = resolveShowTheme({

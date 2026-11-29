@@ -97,19 +97,30 @@ class MemoryStorage implements CompositionStorage {
 }
 
 describe("real bundled native library discovery", () => {
-  it("preserves both existing families and eight original IDs with all15 slots/16 audio events and sources", () => {
+  it("preserves all ten native families and adds six immutable revisions with all 15 slots and 16 audio events", () => {
     const library = getNativeShowLibrary()
-    expect(library.families.map((family) => family.ref.id)).toEqual([
-      "tadazz-classic",
-      "razzia-original",
-      "royal-quiz",
-      "neon-arcade",
-      "retro-tv",
-      "magic-storybook",
-      "crystal-future",
-      "carnival-pop",
-      "sports-arena",
-      "mystery-noir",
+    expect(library.version).toBe("1.1.0")
+    expect(
+      library.families.map(
+        (family) => `${family.ref.id}@${family.ref.version}`,
+      ),
+    ).toEqual([
+      "tadazz-classic@1.0.0",
+      "razzia-original@1.0.0",
+      "royal-quiz@1.0.0",
+      "neon-arcade@1.0.0",
+      "retro-tv@1.0.0",
+      "magic-storybook@1.0.0",
+      "crystal-future@1.0.0",
+      "carnival-pop@1.0.0",
+      "sports-arena@1.0.0",
+      "mystery-noir@1.0.0",
+      "royal-quiz@1.1.0",
+      "neon-arcade@1.1.0",
+      "retro-tv@1.1.0",
+      "magic-storybook@1.1.0",
+      "sports-arena@1.1.0",
+      "mystery-noir@1.1.0",
     ])
     for (const family of library.families) {
       expect(family.visualSlots).toHaveLength(15)

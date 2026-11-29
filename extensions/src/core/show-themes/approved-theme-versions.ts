@@ -1,0 +1,29 @@
+/** Exact, compiled revisions approved from the six visual references. */
+export const APPROVED_THEME_IDS = [
+  "royal-quiz",
+  "neon-arcade",
+  "retro-tv",
+  "magic-storybook",
+  "sports-arena",
+  "mystery-noir",
+] as const
+
+export type ApprovedThemeId = (typeof APPROVED_THEME_IDS)[number]
+
+export const APPROVED_THEME_VERSION = "1.1.0" as const
+
+export function isApprovedThemeId(id: string): id is ApprovedThemeId {
+  return (APPROVED_THEME_IDS as readonly string[]).includes(id)
+}
+
+/** Other revisions remain unknown; authored JSON cannot register a renderer. */
+export function isCompiledOriginalThemeVersion(id: string, version: string) {
+  return (
+    version === "1.0.0" ||
+    (version === APPROVED_THEME_VERSION && isApprovedThemeId(id))
+  )
+}
+
+export function currentOriginalThemeVersion(id: string): string {
+  return isApprovedThemeId(id) ? APPROVED_THEME_VERSION : "1.0.0"
+}

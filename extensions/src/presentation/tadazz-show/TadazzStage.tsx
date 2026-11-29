@@ -64,6 +64,8 @@ export interface StageQuestion {
   question: string
   number: number
   totalQuestions: number | null
+  /** Current public team totals; absence clears any previous question's strip. */
+  teams?: Pick<StageLeaderEntry, "id" | "name" | "score">[]
   round?: number | null
   options: StageOption[]
   /** Layout metadata is safe before answer text is disclosed. */
@@ -131,6 +133,8 @@ export interface TadazzStageHandle {
   ): void
   showIntro(): Promise<void>
   showQuestion(data: StageQuestion): Promise<void>
+  /** Patch only public totals while the matching question is being read. */
+  updateQuestionTeams?(questionKey: string, teams: StageQuestion["teams"]): void
   /** Adds/updates option cards for the question already on stage (SHOW_QUESTION → SELECT_ANSWER). */
   presentOptions(data: StageQuestion): Promise<void>
   /** Commit answer cards and the authoritative voting clock in one frame. */

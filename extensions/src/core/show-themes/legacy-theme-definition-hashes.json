@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "711c64cb050bd65b099197c09358bef35bc0c869",
+  "algorithm": "sha256(canonicalJson(definition))",
+  "hashes": {
+    "tadazz-classic@1.0.0": "4d4260b0f8b6fa6f9946c2b79f0cd0284cf40baacb0aff90a377125608be9a04",
+    "razzia-original@1.0.0": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+    "family-mixup@1.0.0": "e25dcf520051fe1b2048f30c5ee25c2bb432d240141ed9c257403ecd25b33125",
+    "tadazz-electric-social@1.0.0": "26941fd493caf009a1b77369485705c889335b63e8d171c39b730ce517f54825",
+    "tadazz-midnight-club@1.0.0": "f519c05bf5caf5e6ee1c85ad9bc4dab5ce6ef9deeccc430b41d73dede064734c",
+    "tadazz-storybook-grove@1.0.0": "d5ae5089688c44ca782579a87534914b66f4e2b9c5344ff46b9a54a9ebb3d1e4",
+    "tadazz-colour-pop@1.0.0": "232a1dc67a222d4258a6a4509f88e7325dd1f35f85dc02d2dc24c02305a16fb6",
+    "tadazz-curiosity-lab@1.0.0": "4f125ec760e15427c6fa3b013a8f08e3c1123ca5527e4e45242ec57eda988941",
+    "tadazz-golden-hour@1.0.0": "c42095c7accfc697dbe76622611d2bcc7754fc5fe26419f0ce7c028559fa81f2",
+    "tadazz-family-fiesta@1.0.0": "c0f859f9e1b637a3125ee1b150b8fc447418accebe9b37bd481c0f55b1801511",
+    "tadazz-discovery-lab@1.0.0": "f3498b7cf59953a7847e37e90f703286bf6ff282e2aad8b8879e65c592f95b9a",
+    "tadazz-team-together@1.0.0": "03b6b7b78ccf653ce23a98b40174a3b31fea6704009389e59d6eea31c2d9e617",
+    "royal-quiz@1.0.0": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+    "neon-arcade@1.0.0": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+    "retro-tv@1.0.0": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+    "magic-storybook@1.0.0": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+    "crystal-future@1.0.0": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+    "carnival-pop@1.0.0": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+    "sports-arena@1.0.0": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+    "mystery-noir@1.0.0": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226"
+  }
+}

@@ -545,6 +545,7 @@ export const TadazzV4Stage = forwardRef<
         data-theme-palette={paletteTheme?.definition.id}
         data-original-family={originalFamily}
         data-original-theme={originalFamily}
+        data-original-version={originalFamily ? theme?.definition.version : undefined}
         data-v4-scene={view?.scene ?? "idle"}
         data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
         data-question-key={data.questionKey ?? ""}

@@ -20,6 +20,7 @@ export interface GameViewerProps {
   details?: ReactNode
   open?: boolean
   modal?: boolean
+  embedded?: boolean
   dismissOnOutside?: boolean
   busy?: boolean
   onClose?: () => void
@@ -35,6 +36,7 @@ export function GameViewer({
   details,
   open = true,
   modal = false,
+  embedded = false,
   busy = false,
   dismissOnOutside = true,
   onClose,
@@ -43,7 +45,11 @@ export function GameViewer({
   const { i18n } = useTranslation()
   const dialog = useRef<HTMLDialogElement>(null)
   const [expanded, setExpanded] = useState(modal)
-  const inModalLayer = modal || expanded
+  const inModalLayer = !embedded && (modal || expanded)
+
+  useLayoutEffect(() => {
+    setExpanded(modal)
+  }, [modal])
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -71,11 +77,14 @@ export function GameViewer({
     if (!element.open) {
       if (inModalLayer) {
         element.showModal()
+      } else if (embedded) {
+        // A passive teaser must not run the native dialog focusing steps.
+        element.open = true
       } else {
         element.show()
       }
     }
-  }, [open, inModalLayer, modal])
+  }, [open, inModalLayer, modal, embedded])
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -86,6 +95,52 @@ export function GameViewer({
       }
     }
   }, [])
+
+  useLayoutEffect(() => {
+    const element = dialog.current
+    const viewer = element?.querySelector<HTMLElement>(".game-viewer")
+
+    if (!element || !viewer || !open || embedded) {
+      return
+    }
+
+    // Fit the stage around the actual chrome, including localized controls,
+    // expanded details and both borders. A fixed reserve clips the footer.
+    const chrome = [...viewer.children].filter(
+      (child) => !child.classList.contains("game-viewer-stage"),
+    )
+    const boxEdges = (target: Element) => {
+      const style = getComputedStyle(target)
+
+      return [
+        style.borderBlockStartWidth,
+        style.borderBlockEndWidth,
+        style.paddingBlockStart,
+        style.paddingBlockEnd,
+      ].reduce((total, value) => total + (Number.parseFloat(value) || 0), 0)
+    }
+    const measure = () => {
+      const height = chrome.reduce(
+        (total, child) => total + child.getBoundingClientRect().height,
+        boxEdges(element) + boxEdges(viewer),
+      )
+      viewer.style.setProperty(
+        "--game-viewer-chrome-height",
+        `${Math.ceil(height)}px`,
+      )
+    }
+    const observer = new ResizeObserver(measure)
+    chrome.forEach((child) => {
+      observer.observe(child)
+    })
+    window.addEventListener("resize", measure)
+    measure()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", measure)
+    }
+  }, [open, embedded, expanded, Boolean(controls), Boolean(details)])
 
   const dismiss = () => {
     if (modal) {
@@ -101,8 +156,11 @@ export function GameViewer({
       <dialog
         ref={dialog}
         className="game-viewer-dialog"
-        data-expanded={expanded}
+        data-expanded={embedded ? false : expanded}
         data-modal={modal}
+        data-embedded={embedded || undefined}
+        inert={embedded || undefined}
+        aria-hidden={embedded || undefined}
         data-testid="game-viewer-dialog"
         aria-label={title}
         aria-busy={busy || undefined}
@@ -143,7 +201,10 @@ export function GameViewer({
           }
         }}
       >
-        <section className="game-viewer" data-expanded={expanded}>
+        <section
+          className="game-viewer"
+          data-expanded={embedded ? false : expanded}
+        >
           <header className="game-viewer-header">
             <div className="game-viewer-heading">
               <h2>{title}</h2>

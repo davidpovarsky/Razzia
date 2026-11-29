@@ -11,6 +11,11 @@ import {
   makeOriginalThemeCards,
 } from "./original-theme-demos"
 import { isOriginalThemeId } from "../show-themes/original-theme-families"
+import {
+  currentOriginalThemeVersion,
+  isApprovedThemeId,
+  APPROVED_THEME_VERSION,
+} from "../show-themes/approved-theme-versions"
 
 /** Original, public examples. This catalogue never reads a customer's account. */
 export interface PublicDemoMetadata {
@@ -677,6 +682,8 @@ export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
 
     if (item.themeId === "family-mixup") {
       coverUrl = "/tadazz-show/family-mixup/poster.webp"
+    } else if (isApprovedThemeId(item.themeId)) {
+      coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
     } else if (isOriginalThemeId(item.themeId)) {
       coverUrl = `/tadazz-show/originals/${item.themeId}/poster.png`
     } else if (item.id === "great-guessoff") {
@@ -711,7 +718,11 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
     baseGameMode: allSurvey ? "survey" : "quiz",
     settings: [],
     defaults: {
-      showTheme: { id: metadata.themeId, version: "1.0.0", overrides: {} },
+      showTheme: {
+        id: metadata.themeId,
+        version: currentOriginalThemeVersion(metadata.themeId),
+        overrides: {},
+      },
     },
     cards:
       metadata.id === "family-mixup"

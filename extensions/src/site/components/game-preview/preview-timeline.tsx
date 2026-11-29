@@ -64,7 +64,16 @@ export function PreviewTimeline({
       seeking.current = true
       requested.current = target
       setPendingIndex(target)
-      void run((s, signal) => s.seekChapter(next.id, signal)).finally(() => {
+      const continuePlaying =
+        session.source.kind === "published-demo" &&
+        !session.snapshot().clock.paused
+      void run(async (s, signal) => {
+        await s.seekChapter(next.id, signal)
+
+        if (continuePlaying) {
+          await s.play(signal)
+        }
+      }).finally(() => {
         if (ticket !== intent.current) {
           return
         }

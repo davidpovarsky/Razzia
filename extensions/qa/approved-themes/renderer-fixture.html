@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Approved themes — synthetic native renderer QA</title>
+    <style>
+      html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #070b14; }
+      #root { position: relative; }
+      [data-approved-fixture] { position: absolute; inset: 0; }
+      [data-approved-fixture-caption] { position: fixed; z-index: 100; bottom: 4px; left: 8px; padding: 3px 6px; border-radius: 4px; color: #b7c3db; background: #060b17c9; font: 10px/1.2 system-ui, sans-serif; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./renderer-fixture.tsx"></script>
+  </body>
+</html>

@@ -23,6 +23,7 @@ import type {
   PreviewSource,
 } from "./contracts"
 import { isSeekableMediaTime } from "./timeline-input"
+import { demoPlaybackDuration } from "./demo-playback"
 import type {
   ApplicationPreviewMount,
   loadApplicationPreviewRuntime,
@@ -169,8 +170,10 @@ export function createApplicationPreviewSession(options: {
     clock.replay()
     const chapter = chapters[chapterIndex]
 
-    if (chapter.phase === "voting" && chapter.duration.kind === "known") {
-      clock.startVoting(chapter.duration.milliseconds / 1000)
+    const duration = demoPlaybackDuration(options.source, chapter, false)
+
+    if (chapter.phase === "voting" && duration !== null) {
+      clock.startVoting(duration / 1000)
     }
 
     // A previous scene's late tick cannot consume a new question's reading
@@ -231,12 +234,15 @@ export function createApplicationPreviewSession(options: {
     const media = native?.mediaElement()
     const mediaEnded =
       chapter.duration.kind === "unknown" && media?.ended && !media.loop
+    const elapsedDuration = demoPlaybackDuration(
+      options.source,
+      chapter,
+      Boolean(media),
+    )
 
     if (
       !stagePhase &&
-      (mediaEnded ||
-        (chapter.duration.kind === "known" &&
-          elapsedMs >= chapter.duration.milliseconds))
+      (mediaEnded || (elapsedDuration !== null && elapsedMs >= elapsedDuration))
     ) {
       if (chapterIndex + 1 === chapters.length) {
         ended = true
@@ -260,8 +266,8 @@ export function createApplicationPreviewSession(options: {
               )
         chapterIndex = phaseIndex >= 0 ? phaseIndex : chapterIndex + 1
         const carryMs =
-          chapter.duration.kind === "known"
-            ? Math.max(0, elapsedMs - chapter.duration.milliseconds)
+          elapsedDuration !== null
+            ? Math.max(0, elapsedMs - elapsedDuration)
             : 0
         beginChapter(carryMs)
 
@@ -280,10 +286,14 @@ export function createApplicationPreviewSession(options: {
     emit()
 
     if (!disposed && !clock.snapshot().paused) {
-      const { duration } = chapters[chapterIndex]
+      const duration = demoPlaybackDuration(
+        options.source,
+        chapters[chapterIndex],
+        Boolean(native?.mediaElement()),
+      )
       const remaining =
-        !stagePhase && duration.kind === "known"
-          ? Math.max(0, duration.milliseconds - clock.snapshot().elapsedMs)
+        !stagePhase && duration !== null
+          ? Math.max(0, duration - clock.snapshot().elapsedMs)
           : 100
       timer = setTimeout(
         () => {
@@ -427,10 +437,14 @@ export function createApplicationPreviewSession(options: {
 
       emit()
       clear()
-      const { duration } = chapters[chapterIndex]
+      const duration = demoPlaybackDuration(
+        options.source,
+        chapters[chapterIndex],
+        Boolean(native?.mediaElement()),
+      )
       const remaining =
-        !stagePhase && duration.kind === "known"
-          ? Math.max(0, duration.milliseconds - clock.snapshot().elapsedMs)
+        !stagePhase && duration !== null
+          ? Math.max(0, duration - clock.snapshot().elapsedMs)
           : 100
       timer = setTimeout(
         () => {
@@ -485,10 +499,14 @@ export function createApplicationPreviewSession(options: {
       }
 
       emit()
-      const { duration } = chapters[chapterIndex]
+      const duration = demoPlaybackDuration(
+        options.source,
+        chapters[chapterIndex],
+        Boolean(native?.mediaElement()),
+      )
       const remaining =
-        !stagePhase && duration.kind === "known"
-          ? Math.max(0, duration.milliseconds - clock.snapshot().elapsedMs)
+        !stagePhase && duration !== null
+          ? Math.max(0, duration - clock.snapshot().elapsedMs)
           : 100
       timer = setTimeout(
         () => {

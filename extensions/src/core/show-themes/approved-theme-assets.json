@@ -1,0 +1,98 @@
+[
+  {
+    "family": "royal-quiz",
+    "name": "backdrop",
+    "url": "/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+    "sha256": "eec406248c253adbbaf5cd44b91abf4883daa7417cf7bd90835bb3b9712016cd",
+    "bytes": 211350,
+    "provenance": "Owner-approved reference artwork, generated clean stage background with live game content rendered separately."
+  },
+  {
+    "family": "royal-quiz",
+    "name": "poster",
+    "url": "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+    "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d",
+    "bytes": 260396,
+    "provenance": "Owner-approved original concept reference, encoded as WebP for the theme poster."
+  },
+  {
+    "family": "neon-arcade",
+    "name": "backdrop",
+    "url": "/tadazz-show/originals/neon-arcade/1.1.0/backdrop.webp",
+    "sha256": "813f2fff3a359db1f8cb4e15eada82a375a69568d16f15e7dd6fba870f0ed55d",
+    "bytes": 213658,
+    "provenance": "Owner-approved reference artwork, generated clean stage background with live game content rendered separately."
+  },
+  {
+    "family": "neon-arcade",
+    "name": "poster",
+    "url": "/tadazz-show/originals/neon-arcade/1.1.0/poster.webp",
+    "sha256": "36faf72d877da447095fded7ba29b93ff7cefd5bc5bbf0328c0fc389a2833512",
+    "bytes": 249324,
+    "provenance": "Owner-approved original concept reference, encoded as WebP for the theme poster."
+  },
+  {
+    "family": "retro-tv",
+    "name": "backdrop",
+    "url": "/tadazz-show/originals/retro-tv/1.1.0/backdrop.webp",
+    "sha256": "620d3862d0a3ff19a58a14b75ec86f55a457bc901bc6f545cb8d1ceeb425949a",
+    "bytes": 411808,
+    "provenance": "Owner-approved reference artwork, generated clean stage background with live game content rendered separately."
+  },
+  {
+    "family": "retro-tv",
+    "name": "poster",
+    "url": "/tadazz-show/originals/retro-tv/1.1.0/poster.webp",
+    "sha256": "6e01824d7172dcd4526343f9dd63b40f17d9a069117a95f20ea2e17d1046391b",
+    "bytes": 413922,
+    "provenance": "Owner-approved original concept reference, encoded as WebP for the theme poster."
+  },
+  {
+    "family": "magic-storybook",
+    "name": "backdrop",
+    "url": "/tadazz-show/originals/magic-storybook/1.1.0/backdrop.webp",
+    "sha256": "b753bd7f19f26d1de60f7f47370078ed7bfbc600e0d5bd8ee3868644072b6cc7",
+    "bytes": 407310,
+    "provenance": "Owner-approved reference artwork, generated clean stage background with live game content rendered separately."
+  },
+  {
+    "family": "magic-storybook",
+    "name": "poster",
+    "url": "/tadazz-show/originals/magic-storybook/1.1.0/poster.webp",
+    "sha256": "c1cf7b4c25bf1ae7b8127f90bc53be6b2b22ee7a0637a3ee45a07a9a67d0a170",
+    "bytes": 471430,
+    "provenance": "Owner-approved original concept reference, encoded as WebP for the theme poster."
+  },
+  {
+    "family": "sports-arena",
+    "name": "backdrop",
+    "url": "/tadazz-show/originals/sports-arena/1.1.0/backdrop.webp",
+    "sha256": "2ebfdae1fa7a8813336b51f588acb323b6732d387a934326d5e6a9cfe1fde970",
+    "bytes": 312884,
+    "provenance": "Owner-approved reference artwork, generated clean stage background with live game content rendered separately."
+  },
+  {
+    "family": "sports-arena",
+    "name": "poster",
+    "url": "/tadazz-show/originals/sports-arena/1.1.0/poster.webp",
+    "sha256": "95210d17c47ec112b99f02e30d2dd8e84b18298587c2d2e8c380ae1eb4afb8bc",
+    "bytes": 340662,
+    "provenance": "Owner-approved original concept reference, encoded as WebP for the theme poster."
+  },
+  {
+    "family": "mystery-noir",
+    "name": "backdrop",
+    "url": "/tadazz-show/originals/mystery-noir/1.1.0/backdrop.webp",
+    "sha256": "116176ad43fd2fd7b8446839553f55e8fa0bf2e20e188aba0e024dd9e154ab4d",
+    "bytes": 231656,
+    "provenance": "Owner-approved reference artwork, generated clean stage background with live game content rendered separately."
+  },
+  {
+    "family": "mystery-noir",
+    "name": "poster",
+    "url": "/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+    "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a",
+    "bytes": 266940,
+    "provenance": "Owner-approved original concept reference, encoded as WebP for the theme poster."
+  }
+]

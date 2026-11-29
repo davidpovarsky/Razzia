@@ -70,11 +70,15 @@ const result = await build({
           ),
           path.join(
             root,
+            "extensions/src/presentation/original-themes/approved-theme.css",
+          ),
+          path.join(
+            root,
             "extensions/src/presentation/family-mixup/family-mixup.css",
           ),
         ])
         bundler.onResolve(
-          { filter: /(?:original-themes|family-mixup)\.css\?inline$/ },
+          { filter: /(?:original-themes|approved-theme|family-mixup)\.css\?inline$/ },
           (resolveArgs) => ({
             path: path.resolve(
               resolveArgs.resolveDir,
@@ -83,7 +87,7 @@ const result = await build({
           }),
         )
         bundler.onLoad(
-          { filter: /(?:original-themes|family-mixup)\.css$/ },
+          { filter: /(?:original-themes|approved-theme|family-mixup)\.css$/ },
           async (loadArgs) => {
             if (!nativeThemeStyles.has(loadArgs.path)) {
               return

@@ -8,6 +8,11 @@ import { isNativeFinaleContentPending } from "../../core/platform-opening"
 import type { Status } from "@razzia/common/types/game/status"
 import { isLegacyShowRollback } from "../../core/show-themes/selection"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
+import {
+  APPROVED_THEME_VERSION,
+  isApprovedThemeId,
+  isCompiledOriginalThemeVersion,
+} from "../../core/show-themes/approved-theme-versions"
 import type {
   ActiveSceneData,
   PublicRankEntry,
@@ -197,6 +202,7 @@ export function buildStageQuestion(input: {
   visuals?: AnswerVisual[]
   questionId?: string | null
   questionStates: ShowInput["questionStates"]
+  teams?: StageQuestion["teams"]
   note?: string
   questionImage?: string
   photoAlt?: string
@@ -220,6 +226,7 @@ export function buildStageQuestion(input: {
     question: text,
     number,
     totalQuestions: questionStates?.total ?? null,
+    teams: input.teams,
     answerCount: input.answerCount ?? answers.length,
     hasAnswerImages: Boolean(
       visuals?.some((visual) => visual.url && visual.display !== "text"),
@@ -246,6 +253,67 @@ export function buildStageQuestion(input: {
       }
     }),
   }
+}
+
+/** Read only current, already-public team totals; never reuse leaderboard data. */
+function currentQuestionTeamScores(
+  envelope: ShowEnvelope | null,
+  questionId: unknown,
+): StageQuestion["teams"] {
+  if (
+    !envelope ||
+    !isTadazzV4Active(envelope) ||
+    typeof questionId !== "string" ||
+    questionId.length === 0 ||
+    questionId !== envelope.questionId ||
+    (envelope.phase !== "question" && envelope.phase !== "responses") ||
+    typeof envelope.epoch !== "number" ||
+    !Number.isSafeInteger(envelope.epoch) ||
+    envelope.epoch < 0 ||
+    typeof envelope.seq !== "number" ||
+    !Number.isSafeInteger(envelope.seq) ||
+    envelope.seq < 0
+  ) {
+    return undefined
+  }
+
+  const extras = envelope.extras
+  const selection = asRecord(asRecord(extras.defaults).showTheme)
+  const raw = extras.teamScores
+
+  if (
+    typeof selection.id !== "string" ||
+    !isApprovedThemeId(selection.id) ||
+    selection.version !== APPROVED_THEME_VERSION ||
+    asRecord(extras.teams).enabled !== true ||
+    !Array.isArray(raw)
+  ) {
+    return undefined
+  }
+
+  const ids = new Set<string>()
+  const teams: NonNullable<StageQuestion["teams"]> = []
+
+  for (const value of raw) {
+    const row = asRecord(value)
+
+    if (
+      typeof row.id !== "string" ||
+      row.id.trim().length === 0 ||
+      ids.has(row.id) ||
+      typeof row.name !== "string" ||
+      row.name.trim().length === 0 ||
+      typeof row.points !== "number" ||
+      !Number.isFinite(row.points)
+    ) {
+      return undefined
+    }
+
+    ids.add(row.id)
+    teams.push({ id: row.id, name: row.name, score: row.points })
+  }
+
+  return teams
 }
 
 /** Answer visuals are only trusted when they belong to the current answer set. */
@@ -394,7 +462,8 @@ export function computeShowScene(input: ShowInput): ShowScene {
     isTadazzV4Active(envelope) &&
     typeof selection.id === "string" &&
     isOriginalThemeId(selection.id) &&
-    selection.version === "1.0.0"
+    typeof selection.version === "string" &&
+    isCompiledOriginalThemeVersion(selection.id, selection.version)
 
   if (envelope?.phase === "scene") {
     const scene = extras.currentScene as SceneDescriptor | undefined
@@ -484,6 +553,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
       ? { current: data.questionNumber, total: counter?.total ?? null }
       : counter
   const qNumber = questionStates?.current ?? 0
+  const teams = currentQuestionTeamScores(envelope, data.questionId)
 
   switch (status.name) {
     case "SHOW_ROOM":
@@ -549,6 +619,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
             : undefined,
         questionId: envelope?.questionId,
         questionStates,
+        teams,
       })
 
       return {
@@ -597,6 +668,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         visuals,
         questionId: envelope?.questionId,
         questionStates,
+        teams,
         questionImage: hasStageQuestionImage ? mediaRef?.url : undefined,
         photoAlt: fullQuestion,
       })
@@ -663,6 +735,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         visuals: currentAnswerVisuals(envelope, answers.length),
         questionId: envelope?.questionId,
         questionStates,
+        teams,
         note,
         questionImage:
           originalQuestionImages &&

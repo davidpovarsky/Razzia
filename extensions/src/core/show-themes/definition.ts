@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
 import { runtimePinSchema, sandboxDefinitionSchema } from "../packages/protocol"
 import {
   isOriginalThemeId,
@@ -199,7 +200,7 @@ export const showThemeDefinitionSchema = z
     if (
       theme.rendererId === "tadazz-original-stage" &&
       (!isOriginalThemeId(theme.id) ||
-        theme.version !== "1.0.0" ||
+        !isCompiledOriginalThemeVersion(theme.id, theme.version) ||
         theme.kind !== "code-backed")
     ) {
       ctx.addIssue({

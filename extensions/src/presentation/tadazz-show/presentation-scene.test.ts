@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { ORIGINAL_THEME_IDS } from "../../core/show-themes/original-theme-families"
 import {
+  APPROVED_THEME_IDS,
+  APPROVED_THEME_VERSION,
+} from "../../core/show-themes/approved-theme-versions"
+import { projectTeamScores as projectPublicTeamScores } from "../../gameplay/teams"
+import {
   buildReveal,
   computeShowScene,
   isShowSceneContentPending,
@@ -15,6 +20,7 @@ import {
 import {
   collapseForResume,
   planTransition,
+  showSceneTransitionIdentity,
   usesSharedScenePresenter,
   type StageStep,
 } from "./show-director"
@@ -62,9 +68,15 @@ const answers = [
 ]
 
 describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () => {
-  it.each(ORIGINAL_THEME_IDS)(
-    "%s retains question media alongside two to five answer images in every phase",
-    (id) => {
+  it.each([
+    ...ORIGINAL_THEME_IDS.map((id) => ({ id, version: "1.0.0" })),
+    ...APPROVED_THEME_IDS.map((id) => ({
+      id,
+      version: APPROVED_THEME_VERSION,
+    })),
+  ])(
+    "$id@$version retains question media alongside two to five answer images in every phase",
+    ({ id, version }) => {
       const media = { type: "image", url: "/media/authored-question.webp" }
 
       for (const count of [2, 3, 4, 5]) {
@@ -76,7 +88,7 @@ describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () 
           const scene = computeShowScene(
             base({
               envelope: envelope({
-                defaults: { showTheme: { id, version: "1.0.0" } },
+                defaults: { showTheme: { id, version } },
                 answerVisuals: visuals.slice(0, count),
               }),
               status: {
@@ -116,6 +128,10 @@ describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () 
     for (const selection of [
       { id: "tadazz-classic", version: "1.0.0" },
       { id: "royal-quiz", version: "unregistered" },
+      { id: "royal-quiz", version: "1.1.1" },
+      { id: "crystal-future", version: "1.1.0" },
+      { id: "carnival-pop", version: "1.1.0" },
+      { id: "unregistered", version: "1.1.0" },
     ]) {
       const scene = computeShowScene(
         base({
@@ -154,29 +170,34 @@ describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () 
       question: { questionImage: media.url },
     })
 
-    const player = computeShowScene(
-      base({
-        role: "player",
-        envelope: envelope({
-          defaults: { showTheme: { id: "royal-quiz", version: "1.0.0" } },
-          answerVisuals: visuals,
-        }),
-        status: {
-          name: "SELECT_ANSWER",
-          data: {
-            question: "Private question",
-            answers,
-            time: 30,
-            media,
-            answersOnly: true,
+    for (const version of ["1.0.0", APPROVED_THEME_VERSION]) {
+      const player = computeShowScene(
+        base({
+          role: "player",
+          envelope: envelope({
+            defaults: { showTheme: { id: "royal-quiz", version } },
+            answerVisuals: visuals,
+          }),
+          status: {
+            name: "SELECT_ANSWER",
+            data: {
+              question: "Private question",
+              answers,
+              time: 30,
+              media,
+              answersOnly: true,
+            },
           },
-        },
-      }),
-    )
-    expect(player).toMatchObject({ kind: "voting", question: { question: "" } })
+        }),
+      )
+      expect(player).toMatchObject({
+        kind: "voting",
+        question: { question: "" },
+      })
 
-    if (player.kind === "voting") {
-      expect(player.question.questionImage).toBeUndefined()
+      if (player.kind === "voting") {
+        expect(player.question.questionImage).toBeUndefined()
+      }
     }
   })
 
@@ -433,6 +454,330 @@ describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () 
       "connecting",
     )
     expect(computeShowScene(base({ isConnected: true })).kind).toBe("wait")
+  })
+})
+
+describe("approved question strips use current public team totals", () => {
+  const definitions = [
+    { id: "blue", name: "Blue", color: "#0066ff" },
+    { id: "gold", name: "Gold", color: "#ffcc00" },
+  ]
+  const assignments = new Map([
+    ["blue-a", "blue"],
+    ["blue-b", "blue"],
+    ["gold-a", "gold"],
+  ])
+  const publicScores = projectPublicTeamScores(
+    definitions,
+    [
+      { clientId: "blue-a", score: 300, isConnected: false },
+      { clientId: "blue-b", score: 450 },
+      { clientId: "gold-a", score: 500 },
+    ],
+    assignments,
+  )
+  const expected = [
+    { id: "blue", name: "Blue", score: 750 },
+    { id: "gold", name: "Gold", score: 500 },
+  ]
+  const status: NonNullable<ShowInput["status"]> = {
+    name: "SELECT_ANSWER",
+    data: {
+      questionId: QID,
+      questionNumber: 4,
+      question: "Current question",
+      answers,
+      totalAnswers: answers.length,
+      time: 25,
+      type: "single",
+      responses: {},
+    },
+  }
+  const scoreEnvelope = (
+    extras: Record<string, unknown> = {},
+    over: Partial<ShowEnvelope> = {},
+  ) =>
+    envelope(
+      {
+        defaults: {
+          showTheme: { id: "royal-quiz", version: APPROVED_THEME_VERSION },
+        },
+        teams: { enabled: true, teams: definitions },
+        teamScores: publicScores,
+        activeTimelineStep: { kind: "question", questionId: QID },
+        ...extras,
+      },
+      over,
+    )
+  const scoredScene = (over: Partial<ShowInput> = {}) =>
+    computeShowScene(base({ status, envelope: scoreEnvelope(), ...over }))
+  const stageQuestion = (scene: ReturnType<typeof computeShowScene>) => {
+    if (
+      scene.kind !== "question" &&
+      scene.kind !== "voting" &&
+      scene.kind !== "results"
+    ) {
+      throw new Error("Expected a question-bearing scene")
+    }
+
+    return scene.question
+  }
+
+  it.each(APPROVED_THEME_IDS)(
+    "%s carries canonical totals through every question phase for all public roles",
+    (id) => {
+      for (const role of ["manager", "spectator", "player"] as const) {
+        for (const name of [
+          "SHOW_QUESTION",
+          "SELECT_ANSWER",
+          "SHOW_RESPONSES",
+        ] as const) {
+          const scene = scoredScene({
+            role,
+            status: { ...status, name },
+            envelope: scoreEnvelope(
+              {
+                defaults: {
+                  showTheme: { id, version: APPROVED_THEME_VERSION },
+                },
+              },
+              { phase: name === "SHOW_RESPONSES" ? "responses" : "question" },
+            ),
+          })
+          expect(stageQuestion(scene).teams).toEqual(expected)
+          const steps = planTransition(null, scene, {
+            mode: "idle",
+            questionKey: null,
+          })
+          expect(steps.find((step) => "question" in step)).toMatchObject({
+            question: { teams: expected },
+          })
+        }
+      }
+      // The public projection can contain member metadata; stage rows cannot.
+      expect(publicScores[0].memberClientIds).toEqual(["blue-a", "blue-b"])
+      expect(stageQuestion(scoredScene()).teams?.[0]).not.toHaveProperty(
+        "memberClientIds",
+      )
+    },
+  )
+
+  it.each([
+    ...ORIGINAL_THEME_IDS.map((id) => ({ id, version: "1.0.0" })),
+    { id: "crystal-future", version: APPROVED_THEME_VERSION },
+    { id: "carnival-pop", version: APPROVED_THEME_VERSION },
+    { id: "royal-quiz", version: "1.1.1" },
+    { id: "unknown", version: APPROVED_THEME_VERSION },
+  ])("does not add a strip to $id@$version", (selection) => {
+    const question = stageQuestion(
+      scoredScene({
+        envelope: scoreEnvelope({ defaults: { showTheme: selection } }),
+      }),
+    )
+    expect(question).toHaveProperty("teams", undefined)
+  })
+
+  it.each([
+    {
+      name: "legacy without a selected theme",
+      defaults: { motionKit: "legacy" },
+    },
+    {
+      name: "goldy-20261105",
+      defaults: {
+        motionKit: "goldy-20261105",
+        showTheme: { id: "royal-quiz", version: APPROVED_THEME_VERSION },
+      },
+    },
+  ])("keeps the $name rollback free of approved score data", ({ defaults }) => {
+    expect(
+      stageQuestion(scoredScene({ envelope: scoreEnvelope({ defaults }) })),
+    ).toHaveProperty("teams", undefined)
+  })
+
+  it("preserves explicit modern theme selection ahead of an archived legacy flag", () => {
+    const scene = scoredScene({
+      envelope: scoreEnvelope({
+        defaults: {
+          motionKit: "legacy",
+          showTheme: { id: "royal-quiz", version: APPROVED_THEME_VERSION },
+        },
+      }),
+    })
+    expect(stageQuestion(scene).teams).toEqual(expected)
+  })
+
+  it.each([
+    { label: "absent totals", extras: { teamScores: undefined } },
+    { label: "disabled teams", extras: { teams: { enabled: false } } },
+    { label: "non-array totals", extras: { teamScores: {} } },
+    {
+      label: "non-numeric points",
+      extras: { teamScores: [{ id: "blue", name: "Blue", points: "750" }] },
+    },
+    {
+      label: "non-finite points",
+      extras: { teamScores: [{ id: "blue", name: "Blue", points: Infinity }] },
+    },
+    {
+      label: "missing identity",
+      extras: { teamScores: [{ id: "", name: "Blue", points: 750 }] },
+    },
+    {
+      label: "duplicate rows",
+      extras: { teamScores: [publicScores[0], publicScores[0]] },
+    },
+  ])(
+    "clears $label without falling back to a prior leaderboard",
+    ({ extras }) => {
+      const question = stageQuestion(
+        scoredScene({
+          envelope: scoreEnvelope({
+            activeSceneData: {
+              leaderboard: {
+                entries: [{ displayName: "Old row", points: 9999 }],
+              },
+            },
+            ...extras,
+          }),
+        }),
+      )
+      expect(question).toHaveProperty("teams", undefined)
+    },
+  )
+
+  it("preserves real zero and negative totals and an explicitly empty snapshot", () => {
+    const teamScores = projectPublicTeamScores(
+      definitions,
+      [{ clientId: "gold-a", score: -50 }],
+      assignments,
+    )
+    expect(
+      stageQuestion(scoredScene({ envelope: scoreEnvelope({ teamScores }) }))
+        .teams,
+    ).toEqual([
+      { id: "blue", name: "Blue", score: 0 },
+      { id: "gold", name: "Gold", score: -50 },
+    ])
+    expect(
+      stageQuestion(
+        scoredScene({ envelope: scoreEnvelope({ teamScores: [] }) }),
+      ).teams,
+    ).toEqual([])
+  })
+
+  it("refreshes the stored question before revealing updated results and clears later totals", () => {
+    const voting = scoredScene()
+    const resultsStatus = { ...status, name: "SHOW_RESPONSES" as const }
+    const results = scoredScene({
+      status: resultsStatus,
+      envelope: scoreEnvelope(
+        {
+          teamScores: projectPublicTeamScores(
+            definitions,
+            [{ clientId: "gold-a", score: 900 }],
+            assignments,
+          ),
+        },
+        { phase: "responses", seq: 10 },
+      ),
+    })
+    const first = planTransition(voting, results, {
+      mode: "voting",
+      questionKey: stageQuestion(voting).key,
+    })
+    expect(first.map((step) => step.op)).toEqual([
+      "presentOptions",
+      "lockVoting",
+      "revealResults",
+    ])
+    expect(first[0]).toMatchObject({
+      question: {
+        teams: [
+          { id: "gold", name: "Gold", score: 900 },
+          { id: "blue", name: "Blue", score: 0 },
+        ],
+      },
+    })
+    const cleared = scoredScene({
+      status: resultsStatus,
+      envelope: scoreEnvelope(
+        { teamScores: undefined },
+        { phase: "responses", seq: 11 },
+      ),
+    })
+    expect(showSceneTransitionIdentity(cleared)).not.toBe(
+      showSceneTransitionIdentity(results),
+    )
+    const refresh = planTransition(results, cleared, {
+      mode: "results",
+      questionKey: stageQuestion(results).key,
+    })
+    expect(refresh.map((step) => step.op)).toEqual([
+      "presentOptions",
+      "revealResults",
+    ])
+    expect(refresh[0]).toHaveProperty("question.teams", undefined)
+  })
+
+  it("retains question-content guards and never carries rows into a new epoch", () => {
+    const nextId = "22222222-2222-4222-8222-222222222222"
+    for (const mismatched of [
+      scoreEnvelope({}, { questionId: nextId, epoch: 4, seq: 1 }),
+      scoreEnvelope({
+        activeTimelineStep: { kind: "question", questionId: nextId },
+      }),
+    ]) {
+      expect(scoredScene({ envelope: mismatched })).toMatchObject({
+        kind: "wait",
+        key: "wait:question-content",
+      })
+    }
+    expect(
+      scoredScene({ questionStates: { current: 5, total: 10 } }),
+    ).toMatchObject({
+      kind: "wait",
+      key: "wait:question-content",
+    })
+    const next = scoredScene({
+      status: {
+        ...status,
+        data: { ...status.data, questionId: nextId, questionNumber: 5 },
+      },
+      questionStates: { current: 5, total: 10 },
+      envelope: scoreEnvelope(
+        {
+          teamScores: undefined,
+          activeTimelineStep: { kind: "question", questionId: nextId },
+        },
+        { questionId: nextId, epoch: 4, seq: 1 },
+      ),
+    })
+    expect(stageQuestion(next)).toHaveProperty("teams", undefined)
+  })
+
+  it("omits scores from uncorrelated or unversioned snapshots", () => {
+    expect(
+      stageQuestion(
+        scoredScene({
+          status: {
+            ...status,
+            data: { ...status.data, questionId: undefined },
+          },
+        }),
+      ),
+    ).toHaveProperty("teams", undefined)
+    for (const over of [
+      { questionId: undefined },
+      { epoch: undefined },
+      { seq: undefined },
+      { epoch: -1 },
+      { phase: "prepared" },
+    ]) {
+      expect(
+        stageQuestion(scoredScene({ envelope: scoreEnvelope({}, over) })),
+      ).toHaveProperty("teams", undefined)
+    }
   })
 })
 

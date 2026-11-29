@@ -1,0 +1,113 @@
+{
+  "base": "711c64cb050bd65b099197c09358bef35bc0c869",
+  "source": "/mnt/development/projects/tadazz-gallery-editor-20261128",
+  "destination": "/mnt/development/projects/tadazz-approved-themes-20261129",
+  "at": "2026-11-28T22:49:22.808695+00:00",
+  "records": [
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "sourceSha256": "e74639580cfcc302bc02ea944857081931c346d97bd6b8f8a49fd611967fad40",
+      "baseSha256": "55438967a98c5c1011b76af2f77e60fc734505200ceb5ece6ef5194f59999c1a"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/activation.ts",
+      "sourceSha256": "6516c169fe92ac973700d788cb8cd33b4491a8acc51cb74035351d1abfb55930",
+      "baseSha256": "443428f2ac9cbdd33e7be6a476ac3574cbcee0916729261d580a41ef0abf9af6"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/application-session.ts",
+      "sourceSha256": "83704372518ce53b79afd9ae387c5d9198de54285b63278f053afd2fcd21c537",
+      "baseSha256": "af5123c4c7174c024b8d5f6347260f3ffdade01e84ce0fd73c029828576929c0"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/game-preview-surface.tsx",
+      "sourceSha256": "ddd83ecd8710b3eb9da3faaa7fe7ff77440220e3b886f155f951a6e57b06bb2f",
+      "baseSha256": "06b2243844e7c9b8128988119a5c76806bb245138e5870cfa93500b04f462431"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/preview-timeline.tsx",
+      "sourceSha256": "e93a85b04290ebdd3514ae08170d633585f727d1130fbaf3d5d112349e750437",
+      "baseSha256": "85179f0ef0844ea628c21b456ab1f68c5343d3e603a9d390d19d9dca7e671a82"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/styles.ts",
+      "sourceSha256": "a7039d7a6307dbabeb2ef42595b4d954f583f26025298e219fd8e5f8c0ae624d",
+      "baseSha256": "23dd4b09a4c90f3bbc79b35dc508a256a8934def56523c25b417d8535fad03b1"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/use-game-preview.ts",
+      "sourceSha256": "fa8f83b4fa66e6dd456816b1bbd1fdc46ef6cc3dbcc6247e494b2563b8c37773",
+      "baseSha256": "c3b81fa83cffbd3a4a3db1f4250dc7a1513e20cdd419ff6444921890329c7506"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/use-preview-activation.ts",
+      "sourceSha256": "45e7bead25eb36c36330cbeaa793c6b3386d32b48e88a3716f0b719aa36a80ae",
+      "baseSha256": "348d24c1372d4fbe9858416cbb7ca2d6e8dde54f8a5f4b3b0fc86d36720f7d08"
+    },
+    {
+      "path": "extensions/src/site/components/game-viewer/GameViewer.tsx",
+      "sourceSha256": "4a834055a75498c483fe28d85a35e3025b130170aa08f0cac1f69345fd557d85",
+      "baseSha256": "a74a762f13fec951ceaa021716151d10cf70a72089ad89bdb298d475648d3d0d"
+    },
+    {
+      "path": "extensions/src/site/components/game-viewer/styles.ts",
+      "sourceSha256": "6530ce0dfe4d6fd6457b565ed668825793258ba2d8aa5fdf3b741464410845b5",
+      "baseSha256": "b0bb33b5fc7d98c759e5d983f9bb113771e9f12fe039ee6fb733596c17494201"
+    },
+    {
+      "path": "extensions/src/site/tests/inline-game-preview-activation.test.ts",
+      "sourceSha256": "2cbdf98416483a6472a6e5ab4aaf8b54983f3d8fa03b500d418f80b656f7804c",
+      "baseSha256": "e52d3d9aacde920d93be86c9f74a5d40d41324246361012cb9bed9f917752f7d"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/Catalogue.tsx",
+      "sourceSha256": "361d1fcb79d4d44fedf563dad3fc13b7fdabb9a882e2e6f9d25c3c72e03fbb14",
+      "baseSha256": "9dbe944236ecbe6dd52c5e9a2ff60e634fe7d11b28146cc70be026eb8209bb58"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/catalogue.css",
+      "sourceSha256": "302f7de69f543e5cf4ced0c796dfe7c41b65510f2c2686b3d0c18c165861b4cb",
+      "baseSha256": "fd35c2967ec8a2a5d165f91887b6dae6771257eba576f4667f431b86111b279e"
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioPublicGallery.tsx",
+      "sourceSha256": "742f74a682eb253b18219066ed8d8bd6dbb3576456e8051253521837a0e602ac",
+      "baseSha256": "f874fcb778d70708e574afd34510df5258296fc8798836c2b8609099381e0dda"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx",
+      "sourceSha256": "101fa53c8ac8d588ad87399a0fa92c727c7e255d4ede4d19113665ca02c9a5c4",
+      "baseSha256": "0bc7526a073c6335bc7e0870cdc2d953eec05cc0a96b8f9f674d3fad2b77841e"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/editor-workspace-native.css",
+      "sourceSha256": "9f41e245466f0835f79df15dbe27af5f0240adc149c7713c37476122b30b0f00",
+      "baseSha256": "cd0e46e8f3e4f3b51452f5b361b3ae1b5e08188976699c430bd894029e911564"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/header-controls.tsx",
+      "sourceSha256": "1ff00916009a094f43099be57c988ac7a99ff3096036d840ea25a6702f7c831c",
+      "baseSha256": "3e572ee1cd71423e2f051f70d6ed041261af0229fcee10a3714a02bb9a4aafff"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+      "sourceSha256": "1b0cb555c56379bce16f40f94d14eac742e3258b3a3cb471bf5d99d7a2db08d9",
+      "baseSha256": "9f7239401b53a33c8397dc85cea7999da1ec21d25e3eeabc5a532582911e6985"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/demo-playback.ts",
+      "sourceSha256": "2f6ba1b2f6c919ae76482eb96bbd288ec2a932f4d80b2ea4c3cdca7d9ac3ef7f",
+      "baseSha256": null
+    },
+    {
+      "path": "extensions/src/site/tests/application-preview-autoplay.test.ts",
+      "sourceSha256": "e69967032f4322cf38f23f2105c32dca1104dda11ce7b937bc97d3875310a9ee",
+      "baseSha256": null
+    }
+  ],
+  "sourceUnchanged": true,
+  "excludedGenerated": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ],
+  "inheritedEvidence": "candidate-v4 build4/4,editor2checks9screenshots; gallery acceptance timeout after23passed remains failure; new integrated acceptance pending"
+}

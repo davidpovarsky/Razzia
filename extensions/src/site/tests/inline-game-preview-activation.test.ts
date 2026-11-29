@@ -16,6 +16,38 @@ const press: PressInput = {
 afterEach(() => vi.useRealTimers())
 
 describe("inline preview cover hold", () => {
+  it("starts hover without a press and does not swallow the click that opens the viewer", () => {
+    vi.useFakeTimers()
+    const open = vi.fn()
+    const activation = createPreviewActivation(open)
+    activation.hover()
+    vi.advanceTimersByTime(349)
+    expect(open).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(open).toHaveBeenCalledTimes(1)
+    expect(activation.consumeClick()).toBe(false)
+    expect(activation.interceptContextMenu()).toBe(false)
+  })
+
+  it("cancels a passing hover on leave, scroll or a new pointer press", () => {
+    vi.useFakeTimers()
+    const open = vi.fn()
+    const activation = createPreviewActivation(open)
+    activation.hover()
+    vi.advanceTimersByTime(100)
+    activation.cancel()
+    vi.advanceTimersByTime(350)
+    expect(open).not.toHaveBeenCalled()
+    activation.hover()
+    vi.advanceTimersByTime(100)
+    activation.down(press)
+    vi.advanceTimersByTime(300)
+    expect(open).not.toHaveBeenCalled()
+    activation.up(press.pointerId)
+    vi.advanceTimersByTime(500)
+    expect(open).not.toHaveBeenCalled()
+  })
+
   it("preserves an ordinary click and the scroll threshold", () => {
     vi.useFakeTimers()
     const open = vi.fn()
