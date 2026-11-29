@@ -71,3 +71,10 @@
     flex-basis: auto;
   }
 }
+
+.pricing-currency-note {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-block: 0 0.5rem;
+}

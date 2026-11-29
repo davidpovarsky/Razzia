@@ -372,5 +372,6 @@
   "Every voice added a little magic": "Her ses biraz sihir kattı",
   "Keep your adventure. Imagine the next one.": "Maceranızı saklayın. Bir sonrakini hayal edin.",
   "{{participants}} participants": "{{participants}} katılımcı",
-  "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "Fiyatlar referans olarak GBP cinsinden gösterilir. Ödeme USD cinsinden alınır; nihai toplam ve vergiler ödeme sırasında gösterilir."
+  "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "Fiyatlar referans olarak GBP cinsinden gösterilir. Ödeme USD cinsinden alınır; nihai toplam ve vergiler ödeme sırasında gösterilir.",
+  "GBP estimate · USD at checkout": "Tahmini GBP fiyatı · Ödeme USD"
 }
