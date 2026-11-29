@@ -5,6 +5,7 @@ import {
   type LegalPolicyKind,
 } from "./legal-policies"
 import policyStyles from "./legal-policies.css?inline"
+import { ConnectedServicesPrivacy } from "./ConnectedServices"
 
 export function LegalPolicyLinks({
   policies,
@@ -93,6 +94,7 @@ export function LegalPolicyPage({
           )}
         </section>
       ))}
+      {kind === "privacy" && <ConnectedServicesPrivacy />}
       <LegalPolicyLinks policies={policies} current={kind} />
     </article>
   )

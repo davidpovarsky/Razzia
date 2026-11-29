@@ -20,6 +20,14 @@ test("real SDK discovery keeps UI absent without an actual reviewed artifact", a
       [],
     )
     for (const tool of listing.tools) {
+      assert.ok(typeof tool.title === "string" && tool.title.trim().length > 0)
+      for (const hint of ["readOnlyHint", "openWorldHint", "destructiveHint"]) {
+        assert.equal(
+          typeof tool.annotations?.[hint],
+          "boolean",
+          `${tool.name}: ${hint}`,
+        )
+      }
       assert.equal(tool.inputSchema.additionalProperties, false)
       assert.ok(tool.outputSchema)
       assert.ok(tool._meta?.securitySchemes)

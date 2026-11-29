@@ -13,6 +13,7 @@ import { sitePlatformStyle } from "../../themes/platform"
 import { ContactForm } from "./ContactForm"
 import { Pricing } from "./Pricing"
 import { LegalPolicyLinks, LegalPolicyPage } from "./LegalPolicies"
+import { ConnectedServicesPage, SupportPage } from "./ConnectedServices"
 import { resolveLegalPolicy } from "./legal-policies"
 import { publishedLegalPolicies } from "./legal-policies.public"
 import { GreatGuessOffDemo } from "./GreatGuessOffDemo"
@@ -86,6 +87,8 @@ export function MarketingSite() {
         "demo",
         "preview",
         "product",
+        "integrations",
+        "support",
       ].includes(requested) ||
         resolveLegalPolicy(requested, publishedLegalPolicies))
       ? requested
@@ -131,6 +134,8 @@ export function MarketingSite() {
             "demo",
             "preview",
             "product",
+            "integrations",
+            "support",
           ].includes(requested) ||
             resolveLegalPolicy(requested, publishedLegalPolicies))
           ? requested
@@ -343,6 +348,8 @@ export function MarketingSite() {
           )}
         </header>
         <main id="view">
+          {view === "integrations" && <ConnectedServicesPage />}
+          {view === "support" && <SupportPage />}
           {legalView && publishedLegalPolicies && (
             <LegalPolicyPage
               policies={publishedLegalPolicies}
@@ -875,6 +882,12 @@ export function MarketingSite() {
                 {t("Try a round")}
               </SiteButton>
               <SiteLink href="/studio">{t("My Studio")}</SiteLink>
+              <SiteLink href="/?view=integrations">
+                <span lang="en">AI integrations</span>
+              </SiteLink>
+              <SiteLink href="/?view=support">
+                <span lang="en">Support</span>
+              </SiteLink>
               <LegalPolicyLinks policies={publishedLegalPolicies} />
             </div>
           </div>

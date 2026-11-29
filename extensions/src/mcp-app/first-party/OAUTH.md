@@ -7,13 +7,27 @@ the existing persistent manager JWT configuration and separate deployment-owned
 Ed25519/AES keys. Production code creates no default key and reuses no manager
 JWT as an MCP token. The test keys/accounts are isolated synthetic fixtures.
 
-Clients are explicitly preregistered public clients with exact HTTPS redirect
-URIs and allowed Tadazz scopes. PKCE S256 is mandatory. There is no wildcard
-redirect, CIMD fetch, dynamic registration, client-credentials grant or ambient
-account fallback. Register the actual current ChatGPT callback shown by its
-connection settings; Claude's documented custom-client callback is
-https://claude.ai/api/mcp/auth_callback. Configuration is not proof of either
-host installation.
+Clients are explicitly preregistered with exact HTTPS redirect URIs and allowed
+Tadazz scopes. Public clients keep the default tokenEndpointAuthMethod "none";
+confidential clients declare "client_secret_post" or "client_secret_basic" and
+a clientSecretSha256 containing only the lowercase SHA-256 digest of a
+high-entropy deployment-generated secret. No raw client secret belongs in the
+runtime configuration, repository or public plugin package. Secret verification
+uses constant-time comparison. Mixed authentication methods, unknown clients
+and method downgrades fail closed before consuming a code or refresh token.
+Basic credentials use RFC 6749 form-component decoding. Client authentication
+applies to both token exchange and revocation; PKCE S256 remains mandatory for
+all clients.
+
+There is no wildcard redirect, CIMD fetch, dynamic registration,
+client-credentials grant or ambient account fallback. Register the actual
+current ChatGPT callback shown by its connection settings; Claude's documented
+web/Desktop/mobile/Cowork callback is
+https://claude.ai/api/mcp/auth_callback. Claude Code's variable loopback/CIMD
+flow is not supported by this fixed-client configuration. Discovery advertises
+only the methods actually configured. Configuration is not proof of either
+host installation. See ../submission/DEPLOYMENT-CONTRACT.md for the additive
+public-directory client contract.
 
 For issuer https://example.invalid/oauth, the fetch routes are:
 
@@ -45,8 +59,10 @@ to the returned callback. A consent page is an explicit dependency; this module
 does not invent a page or auto-approve a link. The API rejects cross-origin
 approval and returns frame-ancestor denial headers. Frontend UI must apply its
 own matching clickjacking protection and existing eight-locale i18next/Rubik
-conventions. OAuth scope consent is distinct from exact-revision native-save
-consent; native save remains unavailable without that actual adapter.
+conventions. Native save requires the actual native adapter and library-write
+scope. The current save_game contract saves the specified draft revision as a
+new private game when the user requests it; it does not require a second native
+save approval page or overwrite an existing library game.
 
 Grant/code/refresh/draft/idempotency/audit data lives only under
 CONFIG_PATH/tenants/<verified-account>/extensions/mcp-oauth/grants.sqlite.

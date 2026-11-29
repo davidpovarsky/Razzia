@@ -53,6 +53,13 @@ const schema = z.strictObject({
           .min(1)
           .max(4),
         scopes: z.array(z.string().max(128)).min(1).max(5),
+        tokenEndpointAuthMethod: z
+          .enum(["none", "client_secret_post", "client_secret_basic"])
+          .optional(),
+        clientSecretSha256: z
+          .string()
+          .regex(/^[a-f0-9]{64}$/u)
+          .optional(),
       }),
     )
     .min(1)
