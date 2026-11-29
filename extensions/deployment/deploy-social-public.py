@@ -1,5 +1,5 @@
 """Social sign-in and public integration release; preserve existing tenant and billing configuration."""
-import argparse,fcntl,importlib.util,json,os
+import argparse,fcntl,importlib.util,json,os,hashlib,re,tempfile
 from pathlib import Path
 
 spec=importlib.util.spec_from_file_location('base_operator',Path(__file__).with_name('deploy-unified-site.py'))
@@ -32,11 +32,58 @@ def provider_environment(original, filename):
     return retained+[name+'='+value for name,value in values.items()],sorted(values)
 
 
+def prepare_public_clients(runtime, filename):
+    if filename is None:
+        return None
+    path=Path(filename);stat=path.lstat()
+    if path.is_symlink() or not path.is_file() or stat.st_mode&0o077 or stat.st_size>65536:
+        raise RuntimeError('Public client patch requires a private regular file')
+    patch=json.loads(path.read_text())
+    if not isinstance(patch,dict) or set(patch)!={'expectedRuntimeSha256','clients'} or not isinstance(patch['clients'],list) or not 1<=len(patch['clients'])<=2:
+        raise RuntimeError('Invalid public client patch')
+    before=runtime.read_bytes();original=json.loads(before);owner=runtime.stat()
+    if runtime.is_symlink() or owner.st_nlink!=1 or owner.st_mode&0o777!=0o600 or hashlib.sha256(before).hexdigest()!=patch['expectedRuntimeSha256']:
+        raise RuntimeError('MCP runtime differs from inspected configuration')
+    if original.get('origin')!='https://tadazz.com' or not isinstance(original.get('clients'),list):
+        raise RuntimeError('Unexpected MCP runtime')
+    scopes={'tadazz.catalog.read','tadazz.drafts.read','tadazz.drafts.write','tadazz.library.write','tadazz.exports.read'}
+    updated=json.loads(before);added=[]
+    for client in patch['clients']:
+        expected={'clientId','redirectUris','scopes','tokenEndpointAuthMethod','clientSecretSha256'}
+        if not isinstance(client,dict) or set(client)!=expected or client['clientId']!='tadazz-claude-public-20261129' or client['redirectUris']!=['https://claude.ai/api/mcp/auth_callback'] or client['tokenEndpointAuthMethod']!='client_secret_post' or not isinstance(client['clientSecretSha256'],str) or not re.fullmatch('[a-f0-9]{64}',client['clientSecretSha256']):
+            raise RuntimeError('Unverified or unsupported directory client')
+        if not isinstance(client['scopes'],list) or len(client['scopes'])!=5 or set(client['scopes'])!=scopes:
+            raise RuntimeError('Unexpected directory scopes')
+        existing=[item for item in updated['clients'] if item.get('clientId')==client['clientId']]
+        if existing:
+            if len(existing)!=1 or existing[0]!=client:raise RuntimeError('Existing client must not be overwritten')
+        else:
+            updated['clients'].append(client);added.append(client['clientId'])
+    if len(updated['clients'])>20:raise RuntimeError('Client configuration limit exceeded')
+    after=(json.dumps(updated,indent=2)+chr(10)).encode() if added else before
+    return {'path':runtime,'before':before,'after':after,'uid':owner.st_uid,'gid':owner.st_gid,'added':added}
+
+def replace_runtime(update, content):
+    path=update['path']
+    fd,name=tempfile.mkstemp(prefix='.runtime-social-public-',dir=path.parent)
+    try:
+        with os.fdopen(fd,'wb') as output:
+            os.fchmod(output.fileno(),0o600);os.fchown(output.fileno(),update['uid'],update['gid'])
+            output.write(content);output.flush();os.fsync(output.fileno())
+        os.replace(name,path)
+        directory=os.open(path.parent,os.O_DIRECTORY)
+        try:os.fsync(directory)
+        finally:os.close(directory)
+    finally:
+        if os.path.exists(name):os.unlink(name)
+
+
 def main():
     parser=argparse.ArgumentParser()
     for key in ['revision','image','expected-image','expected-container','release-dir']:
         parser.add_argument('--'+key,required=True)
     parser.add_argument('--provider-environment-file')
+    parser.add_argument('--mcp-clients-file')
     args=parser.parse_args();os.umask(0o077)
     if os.geteuid()!=0:raise RuntimeError('Root operator required')
     lock=os.open('/run/lock/tadazz-mcp-deploy.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
@@ -48,6 +95,7 @@ def main():
     original=base.inspect('tadazz');gateway=base.inspect('tadazz-phone-gateway')
     if original['Id']!=args.expected_container or original['Image']!=args.expected_image or not original['State']['Running']:raise RuntimeError('Production identity changed')
     config=Path('/var/lib/tadazz-release-5312660/config')
+    mcp_update=prepare_public_clients(config/'extensions/mcp-service/runtime.json',args.mcp_clients_file)
     if len(original['Mounts'])!=1 or original['Mounts'][0]['Source']!=str(config) or original['Mounts'][0]['Destination']!='/app/config':raise RuntimeError('Unexpected production mount')
     image=base.docker_api('GET',f'/images/{args.image}/json')
     if image['Config']['Labels'].get('org.opencontainers.image.revision')!=args.revision:raise RuntimeError('Image revision mismatch')
@@ -78,13 +126,17 @@ def main():
     payload['Labels']={**(payload.get('Labels') or {}),'org.opencontainers.image.revision':args.revision}
     rollback='tadazz-pre-social-public-'+args.revision[:12];failed='tadazz-failed-social-public-'+args.revision[:12]
     report={'success':False,'revision':args.revision,'image':image['Id'],'previousContainer':original['Id'],'previousImage':original['Image'],'rollbackContainer':rollback,'activeGamesEvidence':base.pre_stop_game_evidence(original)}
-    stopped=renamed=created=False
+    stopped=renamed=created=mcp_changed=False
     try:
         base.docker_api('POST','/containers/tadazz/stop?t=20');stopped=True
         before=base.asset_manifest(config)
         backup=release/'production-data-private.tar.gz'
         base.command('tar','-czf',str(backup),'-C',str(config.parent),config.name)
         report.update(privateBackupSha256=base.digest(backup),privateBackupPath=str(backup))
+        if mcp_update and mcp_update['added']:
+            if mcp_update['path'].read_bytes()!=mcp_update['before']:raise RuntimeError('MCP runtime changed before cutover')
+            mcp_changed=True;replace_runtime(mcp_update,mcp_update['after'])
+            before[str(mcp_update['path'].relative_to(config))]=hashlib.sha256(mcp_update['after']).hexdigest()
         base.docker_api('POST',f'/containers/tadazz/rename?name={rollback}');renamed=True
         current=base.docker_api('POST','/containers/create?name=tadazz',payload);created=True
         base.docker_api('POST','/containers/tadazz/start');base.wait_health()
@@ -96,11 +148,18 @@ def main():
         for path in ['/api/billing','/api/accounts/me','/api/packages/capabilities']:
             base.probe('https://tadazz.com'+path,status=401)
         if base.inspect('tadazz-phone-gateway')['Id']!=gateway['Id']:raise RuntimeError('Phone gateway changed')
+        mode=json.loads(base.probe('https://tadazz.com/api/auth/mode'))
+        if mode.get('accountsEnabled') is not True or not isinstance(mode.get('socialProviders'),list):raise RuntimeError('Social provider discovery missing')
+        if mcp_changed:
+            metadata=json.loads(base.probe('https://tadazz.com/.well-known/oauth-authorization-server/oauth'))
+            if not {'none','client_secret_post'}.issubset(metadata.get('token_endpoint_auth_methods_supported',[])):raise RuntimeError('Configured OAuth authentication metadata missing')
+        report.update(oauthClientIdsAdded=mcp_update['added'] if mcp_update else [],oauthRuntimeChanged=mcp_changed,socialProviders=mode['socialProviders'])
         report.update(success=True,container=current['Id'],environmentUnchanged=not provider_keys,providerEnvironmentKeys=provider_keys,mountsUnchanged=True,hostConfigurationUnchanged=True,billingUnchanged=True,gatewayUnchanged=True,privatePayloadFilesUnchanged=len(before))
     except Exception as error:
         report['failure']=str(error)
         if created:
             base.docker_api('POST','/containers/tadazz/stop?t=10');base.docker_api('POST',f'/containers/tadazz/rename?name={failed}')
+        if mcp_changed and mcp_update['path'].read_bytes()!=mcp_update['before']:replace_runtime(mcp_update,mcp_update['before'])
         if renamed:base.docker_api('POST',f'/containers/{rollback}/rename?name=tadazz')
         if stopped:base.docker_api('POST','/containers/tadazz/start');base.wait_health()
         report['rolledBack']=True

@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "name": "add client preserves original client and issuer keys",
+      "passed": true
+    },
+    {
+      "name": "atomic apply retains private file mode and owner",
+      "passed": true
+    },
+    {
+      "name": "atomic rollback restores exact previous runtime bytes",
+      "passed": true
+    },
+    {
+      "name": "stale runtime hash rejected before mutation",
+      "passed": true
+    },
+    {
+      "name": "publicly readable patch rejected",
+      "passed": true
+    },
+    {
+      "name": "unverified callback rejected",
+      "passed": true
+    },
+    {
+      "name": "unverified client identity rejected",
+      "passed": true
+    },
+    {
+      "name": "authentication downgrade rejected",
+      "passed": true
+    },
+    {
+      "name": "raw secret field rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown scopes rejected",
+      "passed": true
+    },
+    {
+      "name": "existing client overwrite rejected",
+      "passed": true
+    },
+    {
+      "name": "identical existing registration is unchanged",
+      "passed": true
+    },
+    {
+      "name": "omitting patch preserves configuration",
+      "passed": true
+    }
+  ]
+}
