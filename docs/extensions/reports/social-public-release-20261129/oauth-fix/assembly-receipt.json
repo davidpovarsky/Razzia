@@ -1,0 +1,15 @@
+{
+  "source": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "tree": "fc3fd9c44ebe13388d5610715246529f5941d5f9",
+  "fullFiles": 502,
+  "fullBytes": 205220561,
+  "overlayFiles": 3,
+  "overlayBytes": 308067,
+  "backendFilesRetained": 4,
+  "nativeWidgetPhysicalInputsVerified": 1560,
+  "changesFromRuntimeBase": [
+    "extensions/deployment/build-production-site.mjs",
+    "extensions/package.json"
+  ],
+  "baseImage": "sha256:f7e7255591c24c14eb0cf5d6b58a075c9efd6b5cc661d47d627a78c5c92700f8"
+}

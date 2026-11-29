@@ -1,0 +1,24 @@
+{
+  "status": "PRIOR_BACKUP_RELOCATED_WITH_EXACT_VERIFIED_CUSTODY",
+  "atUTC": "2026-11-29T23:21:17.433958+00:00",
+  "originalPath": "/home/ubuntu/tadazz-social-public-c285c9be9405/production-data-private.tar.gz",
+  "retainedPriorBackup": {
+    "destinationHost": "torah-social",
+    "destination": "/var/lib/tadazz-private-release-backups/social-public-c285c9be9405-before-cutover.tar.gz",
+    "bytes": 167695945,
+    "sha256": "fb987c8706be06e850bb53bfac0abdf344513bb2ee9df99ed27c449921418ac2",
+    "mode": "0600",
+    "directoryMode": "0700",
+    "ownerUid": 0,
+    "verified": true
+  },
+  "currentProductionBackup": {
+    "path": "/home/ubuntu/tadazz-social-public-927bc4db3af2/production-data-private.tar.gz",
+    "sha256": "14a02ea560c10fd6e738c8123f633deb788070679c9164da2f337e7c6051cd76",
+    "mode": "0600"
+  },
+  "privateBytesWrittenToToolOutput": false,
+  "productionFreeBefore": 98848768,
+  "productionFreeAfter": 266559488,
+  "noCustomerDataDeleted": true
+}

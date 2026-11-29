@@ -1,0 +1,45 @@
+{
+  "status": "PASSED",
+  "kind": "ACTUAL_GOOGLE_PROVIDER_LOGIN",
+  "observedAtUTC": "2026-11-29T23:27:05.059Z",
+  "observedAtAsiaHebron": "2026-11-30T01:27:05.059+02:00",
+  "source": {
+    "nativeCodexThread": "01a2294a-9980-7f41-890c-511d4d0fe1cc",
+    "reportPath": "C:/Users/DAVID/Code/tadazz-provider-portal-20261129/PORTAL_STATUS.md",
+    "reportSha256": "4afc30a1df6e217637a1974082c2a1d8d907c79ce1db243a740d7630adeab4d4",
+    "provenance": "Non-secret projection of assigned native Codex worker report, read directly by coordinator; no raw browser capture is claimed."
+  },
+  "flow": [
+    "Tadazz official Continue with Google",
+    "Google account selection",
+    "Google identity consent",
+    "Tadazz existing-account password proof completed by owner",
+    "signed-in Studio"
+  ],
+  "observations": {
+    "accountMatch": true,
+    "cleanFinalRoute": "/studio",
+    "signedInUi": true,
+    "signOutActionVisible": true,
+    "passwordProofStillRequested": false,
+    "expired": false,
+    "providerErrorObserved": false
+  },
+  "priorAttempt": "Expired before owner proof; fresh official flow completed",
+  "googleProject": "tadazz-gameshow",
+  "googleConfiguration": {
+    "audience": "External",
+    "publishingStatus": "In production",
+    "domainOwnershipVerified": true,
+    "brandingVerifiedAndPublished": true,
+    "origin": "https://tadazz.com",
+    "callback": "https://tadazz.com/api/auth/google/callback",
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "apple": "DEFERRED_BY_OWNER_RELATED_APP_ELIGIBILITY_UNRESOLVED",
+  "secretValuesIncluded": false
+}

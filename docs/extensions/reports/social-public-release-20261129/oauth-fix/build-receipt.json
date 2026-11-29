@@ -1,0 +1,15 @@
+{
+  "source": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "siteOnly": true,
+  "publicBuildSettings": {
+    "NODE_ENV": "production",
+    "TADAZZ_SITE_ENABLED": "true",
+    "VITE_TADAZZ_OAUTH_ISSUER_PATH": "/oauth"
+  },
+  "exit": 0,
+  "seconds": 12.85,
+  "logSha256": "8c856c9175207ea5df27c01f1420a50bb43d270319364a7d5c68bb1874d7fe59",
+  "success": true,
+  "unchangedRuntimeBase": "c285c9be9405c8ee628e217c74d774705706e968",
+  "indexSha256": "571bf68ab759f048c5c56b72929e9893f3bc1a01ead26d5a54ca4bb52efff628"
+}

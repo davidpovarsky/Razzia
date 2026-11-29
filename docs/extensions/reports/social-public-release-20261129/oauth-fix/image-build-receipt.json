@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "source": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "image": "sha256:321dba1aec16bc346495aeff2ed3d59ec0471a5eaac3568a678f67d6eed3033a",
+  "baseImage": "sha256:f7e7255591c24c14eb0cf5d6b58a075c9efd6b5cc661d47d627a78c5c92700f8",
+  "imageVerification": "{\"filesVerified\":502,\"success\":true}",
+  "seconds": 3.45,
+  "logSha256": "f64791c199a46a6bf0e18215bacc10b34091d831cacd46874dae57e49b34fd5a",
+  "baseLayersPreserved": true,
+  "backendFilesInheritedUnchanged": true
+}

@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "revision": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "image": "sha256:321dba1aec16bc346495aeff2ed3d59ec0471a5eaac3568a678f67d6eed3033a",
+  "previousContainer": "24d8ee72d690b99dd555ba17e7ecfe3d072c90a735a6308503b5de04168c503d",
+  "previousImage": "sha256:f7e7255591c24c14eb0cf5d6b58a075c9efd6b5cc661d47d627a78c5c92700f8",
+  "rollbackContainer": "tadazz-pre-social-public-927bc4db3af2",
+  "activeGamesEvidence": {
+    "count": 0,
+    "source": "retained-startup-empty-registry-no-subsequent-game-events",
+    "lastCountAt": "2026-11-29T22:53:29.773888367Z",
+    "observedAt": "2026-11-29T23:17:15.014939+00:00",
+    "container": "24d8ee72d690b99dd555ba17e7ecfe3d072c90a735a6308503b5de04168c503d",
+    "logBytes": 978,
+    "logSha256": "5204f2bdf1ed3f9e3ce62e0d431a52cd966e7f785539588f2a7f323b37536e99",
+    "checkStopRaceEliminated": false
+  },
+  "privateBackupSha256": "14a02ea560c10fd6e738c8123f633deb788070679c9164da2f337e7c6051cd76",
+  "privateBackupPath": "/home/ubuntu/tadazz-social-public-927bc4db3af2/production-data-private.tar.gz",
+  "oauthClientIdsAdded": [],
+  "oauthRuntimeChanged": false,
+  "socialProviders": [
+    "google"
+  ],
+  "container": "3775a42cdeb25b0c4286c87b13e71803214a80f0eb8c25db47bbc0b8768664e2",
+  "environmentUnchanged": true,
+  "providerEnvironmentKeys": [],
+  "mountsUnchanged": true,
+  "hostConfigurationUnchanged": true,
+  "billingUnchanged": true,
+  "gatewayUnchanged": true,
+  "privatePayloadFilesUnchanged": 391
+}

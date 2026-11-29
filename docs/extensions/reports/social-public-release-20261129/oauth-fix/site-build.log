@@ -1,0 +1,126 @@
+{"publicBuildSettings":{"NODE_ENV":"production","TADAZZ_SITE_ENABLED":"true","VITE_TADAZZ_OAUTH_ISSUER_PATH":"/oauth"},"outputDirectory":"/var/tmp/tadazz-social-public-20261129/oauth-fix/web"}
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "../packages/web/vite.config" without a file extension (../../extensions/site.vite.config.ts:14:23). Add the file extension
+  - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.4 building client environment for production...
+transforming...
+
+new URL("../../assets/tadazz-question-background.png", import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+
+/tadazz-design-reference/studio-worlds.webp referenced in /tadazz-design-reference/studio-worlds.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/tadazz-design-reference/studio-stage.webp referenced in /tadazz-design-reference/studio-stage.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/tadazz-design-reference/studio-questions.webp referenced in /tadazz-design-reference/studio-questions.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 3486 modules transformed.
+
+(!) outDir /var/tmp/tadazz-social-public-20261129/oauth-fix/web is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/index.html                                                3.64 kB │ gzip:   1.09 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2            9.34 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2     12.38 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rubik-cyrillic-wght-normal-DveCct9I.woff2         15.11 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2        19.40 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2           32.46 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rubik-latin-wght-normal-CnQIisVs.woff2            35.34 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/background-CMjhDDHd.png                        2,777.38 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/AccountGateway-BWlVvo9m.css                        1.15 kB │ gzip:   0.43 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/route-BgPdUAJq.css                                10.76 kB │ gzip:   2.45 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/index-P7EUPT6J.css                               125.31 kB │ gzip:  20.50 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/native-question-BYmyGIcQ.css                     187.90 kB │ gzip:  39.21 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/createStatus-CIc0TTXH.js                           0.04 kB │ gzip:   0.06 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/PackageManager-CkjQcejP.js                         0.06 kB │ gzip:   0.07 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/plus-BxtczjF5.js                                   0.18 kB │ gzip:   0.16 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/useRouterState-CedZbhQm.js                         0.20 kB │ gzip:   0.17 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/tv-tihZ71eG.js                                     0.21 kB │ gzip:   0.19 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/SiteButton-BJROmn2w.js                             0.22 kB │ gzip:   0.18 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/useParams-CN7q9zMR.js                              0.25 kB │ gzip:   0.19 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/log-out-Cf76b3_B.js                                0.26 kB │ gzip:   0.21 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/link-DbizAk2t.js                                   0.28 kB │ gzip:   0.21 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/status-DodRXIfn.js                                 0.30 kB │ gzip:   0.17 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/pencil-CVJWFEd3.js                                 0.30 kB │ gzip:   0.24 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/refresh-cw-Bsy7H5NI.js                             0.35 kB │ gzip:   0.24 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/Card-DpHf41oy.js                                   0.36 kB │ gzip:   0.27 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/clsx-DB0hHKMi.js                                   0.36 kB │ gzip:   0.23 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/list-checks-CJkIlemU.js                            0.41 kB │ gzip:   0.25 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/QueryClientProvider-Ej-ttKxh.js                    0.42 kB │ gzip:   0.29 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/circle-x-BeEz6was.js                               0.48 kB │ gzip:   0.33 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/palette-CAuXTD26.js                                0.54 kB │ gzip:   0.29 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/SiteLink-C1QsCEIo.js                               0.56 kB │ gzip:   0.39 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/Dialog-1pLUbkAS.js                                 0.61 kB │ gzip:   0.38 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/rolldown-runtime-hePW80VL.js                       0.71 kB │ gzip:   0.42 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/LegacyTools-VlYkvhpy.js                            0.71 kB │ gzip:   0.45 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/settings-2-B_cU5SP6.js                             0.82 kB │ gzip:   0.41 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/MediaThumbnail-yQ_4AaI-.js                         0.86 kB │ gzip:   0.51 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/manager-DI3KGim8.js                                0.88 kB │ gzip:   0.53 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/branding-BVUY1OO2.js                               1.14 kB │ gzip:   0.60 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/public-provider-CXuj9jNy.js                        1.28 kB │ gzip:   0.67 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/login-handoff-BWg7jZ9T.js                          1.42 kB │ gzip:   0.71 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/useMatch-BhuY0MTt.js                               1.59 kB │ gzip:   0.83 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/NativeGameLayout-n6TWnhMU.js                       1.72 kB │ gzip:   0.86 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/EditorCanvasFrame-Bsq0IQZu.js                      1.82 kB │ gzip:   0.88 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/useMutation-B_VOrgO0.js                            2.46 kB │ gzip:   1.02 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/TadazzAnswerPad-hmz2GOHT.js                        2.49 kB │ gzip:   1.10 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/GamePoster-JSmWnWCw.js                             2.86 kB │ gzip:   1.59 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/useTadazzLabels-B2-jj9FR.js                        2.89 kB │ gzip:   1.07 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/StudioThemes-CdP63Ila.js                           3.28 kB │ gzip:   1.38 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/managed-clients-Cri4l14M.js                        3.36 kB │ gzip:   0.98 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/mutation-BEvf_tNk.js                               3.44 kB │ gzip:   1.14 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/StudioPublicGallery-8B37zW38.js                    4.00 kB │ gzip:   1.65 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ui-strings-DxtaqksQ.js                             4.03 kB │ gzip:   2.01 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/billing-BMU1G77i.js                                4.71 kB │ gzip:   2.15 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/Events-Dxzf_ty7.js                                 6.00 kB │ gzip:   2.32 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/platform-BmzDZnz3.js                               6.25 kB │ gzip:   1.74 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ManagedClients-BolvsdVh.js                         6.90 kB │ gzip:   2.53 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/Catalogue-B3dC7GOa.js                              7.16 kB │ gzip:   3.16 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/projection-5ZUzWqXS.js                             7.81 kB │ gzip:   2.72 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/useQuery-DIJ029KT.js                               8.04 kB │ gzip:   2.97 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/api-Dowj0iTN.js                                    8.22 kB │ gzip:   3.37 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ManagedClientPortal-BF4EgRfs.js                    8.72 kB │ gzip:   3.26 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/StudioPackagePreview-SbjkZt0H.js                   9.52 kB │ gzip:   3.47 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/QuestionLivePreview-3u1hk91I.js                    9.85 kB │ gzip:   3.74 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ResultModal-0vhwaWY4.js                           10.64 kB │ gzip:   3.13 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/catalogue-4p7wy3he.js                             11.35 kB │ gzip:   2.93 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/dist-CKxTAT4H.js                                  11.61 kB │ gzip:   4.66 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ShowImportModal-BQ-fOnZc.js                       11.85 kB │ gzip:   3.66 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/MyGames-BR58Mh6m.js                               11.90 kB │ gzip:   4.26 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/OAuthConsentPage-DNoYrRsH.js                      12.49 kB │ gzip:   5.43 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/AccountGateway-C0dscocH.js                        13.96 kB │ gzip:   5.18 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/query-glhT793E.js                                 14.58 kB │ gzip:   4.98 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ManagerAuthBackground-7Vuq20NY.js                 14.72 kB │ gzip:   4.53 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/legal-policies.public-BfRDzD5W.js                 15.50 kB │ gzip:   5.77 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/__root-xz9ek19J.js                                17.46 kB │ gzip:   5.73 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/NativeSaveConsentPage-zHMJSzBd.js                 20.77 kB │ gzip:   8.47 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/dist-DJmhr6IG.js                                  23.92 kB │ gzip:   9.35 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/PackageManager-D6X9Gqyo.js                        25.99 kB │ gzip:   9.72 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/platform-controls-CKlkUJYv.js                     28.23 kB │ gzip:   9.09 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/application-preview-stage-CeSzU6ey.js             30.53 kB │ gzip:  10.19 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/account-provider-B5-rTY7B.js                      32.02 kB │ gzip:  13.71 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/game-CVoFqKF0.js                                  33.57 kB │ gzip:  11.98 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/howler-DvpfHRP7.js                                35.94 kB │ gzip:   9.60 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/locales-BQm-sbzi.js                               38.17 kB │ gzip:  13.61 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/clients-K6al1mp8.js                               41.30 kB │ gzip:  14.56 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/i18next-CKBcTAyQ.js                               43.06 kB │ gzip:  13.66 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/socket-context-Djq2S78q.js                        43.37 kB │ gzip:  13.73 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/StudioThemeBuilder-BdD2hEC0.js                    46.55 kB │ gzip:  14.38 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/link-DumMhAux.js                                  59.45 kB │ gzip:  21.43 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/Studio-DJJWDj7f.js                                79.87 kB │ gzip:  21.80 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/ReferenceCanvas-DQUIWxF0.js                       89.78 kB │ gzip:  14.62 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/schemas-CtUkspTL.js                               94.63 kB │ gzip:  26.52 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/preload-helper-BLrcQwBh.js                       120.98 kB │ gzip:  35.46 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/react-Bd0lX9Xz.js                                128.50 kB │ gzip:  42.16 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/choice-results-view-CWMa9nPw.js                  139.60 kB │ gzip:  39.74 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/application-session-k5B8tS0H.js                  200.39 kB │ gzip:  50.54 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/index-b66U8EuN.js                                224.54 kB │ gzip:  72.04 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/MarketingSite-oyMGa2Wu.js                        242.83 kB │ gzip:  61.09 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/client-DhO0o343.js                               258.84 kB │ gzip:  85.88 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/route.gen-BwLdzofH.js                            327.59 kB │ gzip:  92.35 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/locales-DiZ7Mp90.js                              354.80 kB │ gzip:  89.64 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/extensions-DvV64vvk.js                           412.34 kB │ gzip: 143.65 kB
+../../../../../../var/tmp/tadazz-social-public-20261129/oauth-fix/web/assets/native-question-Cz0zNRaO.js                    1,269.87 kB │ gzip: 255.39 kB
+
+✓ built in 10.55s

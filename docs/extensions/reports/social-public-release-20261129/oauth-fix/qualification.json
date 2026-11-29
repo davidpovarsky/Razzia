@@ -1,0 +1,79 @@
+{
+  "revision": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "tree": "fc3fd9c44ebe13388d5610715246529f5941d5f9",
+  "baseRevision": "c285c9be9405c8ee628e217c74d774705706e968",
+  "baseImage": "sha256:f7e7255591c24c14eb0cf5d6b58a075c9efd6b5cc661d47d627a78c5c92700f8",
+  "baseContainer": "24d8ee72d690b99dd555ba17e7ecfe3d072c90a735a6308503b5de04168c503d",
+  "indexSha256": "571bf68ab759f048c5c56b72929e9893f3bc1a01ead26d5a54ca4bb52efff628",
+  "checks": {
+    "auth-security": {
+      "status": "passed",
+      "evidence": "auth-corrected-receipt.json + auth-initial-receipt.json + source-qualification.json",
+      "behaviorChecksPassedOrReused": 89,
+      "sourceFilesVerified": 34,
+      "liveProviderLoginClaimed": false
+    },
+    "mcp-confidential-auth": {
+      "status": "passed",
+      "evidence": "mcp-validation.md + mcp-linux-validation.md",
+      "oauthSdkChecks": 23,
+      "siteMetadataChecks": 30
+    },
+    "integration-regressions": {
+      "status": "passed",
+      "evidence": "integration-audit.md; live GBP-only source1ecd integrated fromd2f; browser-receipt.json",
+      "phoneTests": 10,
+      "pricingPriorTests": 19
+    },
+    "browser-candidate": {
+      "status": "passed",
+      "evidence": "consent-browser-receipt.json sha256:0ccfd549d56bd5ac32e2e6d36e6c0e1de6f9cf45b001fe644b292788b049ed97",
+      "scope": "Actual compiled consent readiness with declared synthetic native-account/issuer fixtures; no approval. Prior unchanged public-page/auth UI evidence reused from reused-browser-receipt.json."
+    },
+    "build-application-preview": {
+      "status": "passed",
+      "evidence": "reused-build-receipt.json step application-preview logSHA256:6089306d5f7bfce0859a9221f36a033b26a9bed1a25ec44c700e66d20c0b1fba; unchanged backend/widget physical inputs verified in assembly-receipt.json"
+    },
+    "build-site": {
+      "status": "passed",
+      "evidence": "site-build-receipt.json",
+      "trustedIssuerBuildPath": "/oauth"
+    },
+    "build-native": {
+      "status": "passed",
+      "evidence": "reused-build-receipt.json step native logSHA256:da72fb8379d40d8e86cd80c5756c6500b12867bf0deaa5e72065af879bbf7d89; unchanged backend/widget physical inputs verified in assembly-receipt.json"
+    },
+    "build-widget": {
+      "status": "passed",
+      "evidence": "reused-build-receipt.json step full-show-widget logSHA256:3a6455d61e5ebe2e171d13d2c575f1712f76ffced373effe8a64c4e535d4c6e8; unchanged backend/widget physical inputs verified in assembly-receipt.json"
+    },
+    "types-no-new-errors": {
+      "status": "passed",
+      "evidence": "reused-build-receipt.json; no TypeScript or dependency change, new JS wrapper node --check passed",
+      "preExistingErrors": 4,
+      "unqualifiedTypeCheckPass": false
+    },
+    "ux-excluded": {
+      "status": "passed",
+      "evidence": "reused-browser-receipt.json exact source blobs + assembly-receipt.json restricting follow-up to production build wrapper and package script"
+    }
+  },
+  "providerConfiguration": {
+    "googlePrivatelyConfigured": true,
+    "appleConfigured": false,
+    "providerValuesIncluded": false
+  },
+  "directoryPublicationClaimed": false,
+  "launcherUmask": "0077 ensures private backup/archive and result files",
+  "reusedNativeAndWidgetPhysicalInputsVerified": 1560,
+  "correction": {
+    "cause": "Missing trusted build-time OAuth issuer path made first-party consent unavailable before inspect/approval",
+    "applicationSourceChanged": false,
+    "providerConfigurationChanged": false,
+    "mcpRuntimeChanged": false,
+    "sourceChanges": [
+      "extensions/deployment/build-production-site.mjs",
+      "extensions/package.json"
+    ]
+  }
+}

@@ -1,12 +1,19 @@
 {
-  "deployedSource": "c285c9be9405c8ee628e217c74d774705706e968",
+  "deployedSource": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
   "deployment": "PASSED",
+  "consentProductionBuildCorrection": "PASSED",
   "googleConfiguration": "PASSED",
-  "googleLiveProviderLogin": "IN_PROGRESS",
-  "appleConfiguration": "BLOCKED_RELATED_APP_ELIGIBILITY",
-  "reviewerMcpAcceptance": "IN_PROGRESS",
-  "chatgptDirectorySubmission": "BLOCKED_PUBLISHER_SIGN_IN",
-  "claudeDirectorySubmission": "BLOCKED_PUBLISHER_SIGN_IN",
+  "googleLiveProviderLogin": "PASSED",
+  "googleObservedAtUTC": "2026-11-29T23:27:05.059Z",
+  "appleConfiguration": "DEFERRED_BY_OWNER_RELATED_APP_ELIGIBILITY_UNRESOLVED",
+  "reviewerMcpAcceptance": "CORE_WORKFLOW_AND_NATIVE_READBACK_PASSED",
+  "chatgptDirectorySubmission": "BLOCKED_OWNER_PUBLISHER_SIGN_IN",
+  "claudeDirectorySubmission": "BLOCKED_OWNER_PUBLISHER_SIGN_IN",
   "activeUxExcluded": true,
-  "privatePluginPreserved": true
+  "privatePluginPreserved": true,
+  "reviewerSettledCaptures": "IN_PROGRESS",
+  "publisherNativeCodexThread": "01a2294a-9980-7f41-890c-511d4d0fe1cc",
+  "publisherPortalObservedAtUTC": "2026-11-29T23:39:41Z",
+  "actualAiHostAcceptance": "NOT_YET_PERFORMED",
+  "publicPackageCommit": "549f7adf9d861533c91bf8fd839ec6d3ab236541"
 }
