@@ -12,6 +12,15 @@ export const accountStyle = `
 .account-lead{font-size:15px;color:#cfc1db;line-height:1.6;margin:0 0 26px}
 .account-fields{display:grid;gap:var(--tds-space-5)}
 .account-submit{width:100%}
+.account-social{display:grid;gap:10px;margin-bottom:18px}
+.account-social-button{width:100%;height:44px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:10px;padding:0 12px;cursor:pointer;box-sizing:border-box}
+.account-social-google{font:500 14px/20px 'Google Sans',sans-serif}
+.account-social-apple{font:500 19px/1.15 system-ui,sans-serif;gap:0;color:#000;border-color:#fff}
+.account-social-google img{width:20px;height:20px;object-fit:contain;flex:none}
+.account-social-apple img{width:44px;height:44px;object-fit:contain;flex:none}
+.account-social-button:disabled{opacity:.65;cursor:wait}
+.account-social-button:focus-visible{outline:3px solid #e7ff37;outline-offset:3px}
+.account-social-divider{text-align:center;margin:4px 0 0;color:#cfc1db;font-size:12px}
 .account-links .account-link{padding-inline:0;justify-content:flex-start}
 .account-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;margin-top:22px}
 .account-error{color:#ffc5d5;font-size:13px;background:rgba(194,26,75,.2);padding:12px;border-radius:10px}

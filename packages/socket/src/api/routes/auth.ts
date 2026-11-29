@@ -1,4 +1,6 @@
 import { accountsEnabled } from "@razzia/socket/services/account-scope"
+import { availableSocialProviders } from "@razzia/socket/services/social-identity"
+import { socialAuth } from "./social-auth"
 import {
   canRefreshAsPlayer,
   retireManagerClaims,
@@ -84,7 +86,13 @@ const readLogoutClaims = async (
 }
 
 const routes = new Hono()
-  .get("/mode", (c) => c.json({ accountsEnabled: accountsEnabled() }))
+  .get("/mode", (c) =>
+    c.json({
+      accountsEnabled: accountsEnabled(),
+      socialProviders: availableSocialProviders(),
+    }),
+  )
+  .route("/", socialAuth)
   .post("/session", async (c) => {
     if (isManagedClientRequest(c)) {
       return c.json({ error: "client-session-expired" }, 401)

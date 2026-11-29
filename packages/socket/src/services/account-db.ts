@@ -546,6 +546,36 @@ export function getAccountDb(): DatabaseSync {
       period_at INTEGER NOT NULL,
       attempts INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS social_identities (
+      issuer TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      user_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY(issuer,subject)
+    );
+    CREATE INDEX IF NOT EXISTS social_identities_user ON social_identities(user_id);
+    CREATE TABLE IF NOT EXISTS social_login_flows (
+      digest TEXT PRIMARY KEY,
+      browser_digest TEXT NOT NULL,
+      provider TEXT NOT NULL CHECK(provider IN ('google','apple')),
+      nonce TEXT NOT NULL,
+      verifier TEXT NOT NULL,
+      return_path TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS social_flows_expiry ON social_login_flows(expires_at);
+    CREATE TABLE IF NOT EXISTS social_login_handoffs (
+      digest TEXT PRIMARY KEY,
+      browser_digest TEXT NOT NULL,
+      provider TEXT NOT NULL CHECK(provider IN ('google','apple')),
+      subject TEXT NOT NULL,
+      email TEXT,
+      return_path TEXT NOT NULL,
+      expires_at INTEGER NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX IF NOT EXISTS social_handoffs_expiry ON social_login_handoffs(expires_at);
     CREATE TABLE IF NOT EXISTS managed_clients (
       id TEXT PRIMARY KEY,
       owner_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

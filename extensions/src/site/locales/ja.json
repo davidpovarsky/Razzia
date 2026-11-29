@@ -373,5 +373,18 @@
   "Keep your adventure. Imagine the next one.": "この冒険を大切に。次の物語を想像しましょう。",
   "{{participants}} participants": "{{participants}}人の参加者",
   "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "価格は参考としてGBPで表示しています。お支払いはUSDで請求され、最終的な合計金額と税金は決済画面に表示されます。",
-  "GBP estimate · USD at checkout": "GBP参考価格 · 決済はUSD"
+  "GBP estimate · USD at checkout": "GBP参考価格 · 決済はUSD",
+  "Continue with Google": "Google で続行",
+  "Continue with Apple": "Apple で続行",
+  "Or use your email": "またはメールでログイン",
+  "Connect account": "アカウントを連携",
+  "Cancel and use email": "キャンセルしてメールを使う",
+  "Confirm your existing password to connect this sign-in method to your account.": "このログイン方法をアカウントに連携するには、現在のパスワードを確認してください。",
+  "Your sign-in attempt expired. Please start again.": "ログインの有効期限が切れました。最初からやり直してください。",
+  "This sign-in method is unavailable. Please use email.": "このログイン方法は利用できません。メールを使用してください。",
+  "A verified email address is required. Please use email sign-in.": "確認済みのメールアドレスが必要です。メールでログインしてください。",
+  "Please verify your existing account or contact support before connecting it.": "連携する前に既存のアカウントを確認するか、サポートにお問い合わせください。",
+  "Please try again and confirm your existing account password.": "もう一度試し、既存のアカウントのパスワードを確認してください。",
+  "Unable to complete sign-in. Please try again.": "ログインを完了できませんでした。もう一度お試しください。",
+  "Sign-in was cancelled. You can try again or use email.": "ログインがキャンセルされました。もう一度試すか、メールを使用してください。"
 }
