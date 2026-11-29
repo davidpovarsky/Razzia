@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "name": "missing file preserves environment",
+      "passed": true
+    },
+    {
+      "name": "empty configuration preserves environment",
+      "passed": true
+    },
+    {
+      "name": "complete Google preserves unrelated environment",
+      "passed": true
+    },
+    {
+      "name": "partial provider rejected",
+      "passed": true
+    },
+    {
+      "name": "unrelated secret replacement rejected",
+      "passed": true
+    },
+    {
+      "name": "broadly readable file rejected",
+      "passed": true
+    },
+    {
+      "name": "symbolic link rejected",
+      "passed": true
+    },
+    {
+      "name": "different origin rejected",
+      "passed": true
+    },
+    {
+      "name": "actual newline rejected",
+      "passed": true
+    },
+    {
+      "name": "complete mounted Apple configuration",
+      "passed": true
+    },
+    {
+      "name": "nonmounted Apple key rejected",
+      "passed": true
+    }
+  ]
+}
