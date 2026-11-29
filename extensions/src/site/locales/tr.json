@@ -476,5 +476,6 @@
   "Players join using the game code or QR link.": "Oyuncular oyun kodu veya QR bağlantısıyla katılır.",
   "A licence may be required for your group size.": "Grup büyüklüğüne göre lisans gerekebilir.",
   "{{participants}} participants": "{{participants}} katılımcı",
-  "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "Fiyatlar referans olarak GBP cinsinden gösterilir. Ödeme USD cinsinden alınır; nihai toplam ve vergiler ödeme sırasında gösterilir."
+  "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "Fiyatlar referans olarak GBP cinsinden gösterilir. Ödeme USD cinsinden alınır; nihai toplam ve vergiler ödeme sırasında gösterilir.",
+  "GBP estimate · USD at checkout": "Tahmini GBP fiyatı · Ödeme USD"
 }

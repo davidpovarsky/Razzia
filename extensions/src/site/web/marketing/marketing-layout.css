@@ -115,3 +115,5 @@
     display: inline-flex;
   }
 }
+
+.pricing-currency-note { display:block; font-size:.75rem; opacity:.8; margin-block:0 .5rem; }

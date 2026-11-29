@@ -476,5 +476,6 @@
   "Players join using the game code or QR link.": "プレイヤーはゲームコードまたはQRリンクで参加します。",
   "A licence may be required for your group size.": "グループの人数によってはライセンスが必要です。",
   "{{participants}} participants": "{{participants}}人の参加者",
-  "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "価格は参考としてGBPで表示しています。お支払いはUSDで請求され、最終的な合計金額と税金は決済画面に表示されます。"
+  "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.": "価格は参考としてGBPで表示しています。お支払いはUSDで請求され、最終的な合計金額と税金は決済画面に表示されます。",
+  "GBP estimate · USD at checkout": "GBP参考価格 · 決済はUSD"
 }

@@ -63,9 +63,6 @@ export function Pricing({ custom }: { custom: () => void }) {
   const purchasesOpen = Boolean(data?.enabled && data.configured)
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
-  const indicative = plans?.some(
-    (plan) => sterlingPrice(plan.prices)?.indicative,
-  )
 
   return (
     <div className="wrap">
@@ -142,6 +139,7 @@ export function Pricing({ custom }: { custom: () => void }) {
                       }).format(price.amountMinor / 100)}
                     </bdi>
                   </p>
+                  {price.indicative && <small className="pricing-currency-note">{t("GBP estimate · USD at checkout")}</small>}
                   <p className="note">
                     {t(
                       plan.kind === "monthly"
@@ -153,20 +151,6 @@ export function Pricing({ custom }: { custom: () => void }) {
               )
             })}
           </div>
-          {indicative && (
-            <p className="note" style={{ marginBlock: 24 }}>
-              {t(
-                "Prices are shown in GBP for reference. Payment is collected in USD; the final total and tax are shown at checkout.",
-              )}
-            </p>
-          )}
-          {purchasesOpen && (
-            <p className="note" style={{ marginBlock: 24 }}>
-              {t(
-                "Final tax is shown at checkout.",
-              )}
-            </p>
-          )}
           <SiteLink
             className={purchasesOpen ? "btn btn-primary" : "btn btn-outline"}
             href="/studio/account"
