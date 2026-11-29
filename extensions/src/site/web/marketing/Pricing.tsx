@@ -60,6 +60,9 @@ export function Pricing({ custom }: { custom: () => void }) {
     (plan) => sterlingPrice(plan.prices) !== null,
   )
   const available = Boolean(plans?.length)
+  const indicative = plans?.some(
+    (plan) => sterlingPrice(plan.prices)?.indicative,
+  )
   const purchasesOpen = Boolean(data?.enabled && data.configured)
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
@@ -133,11 +136,6 @@ export function Pricing({ custom }: { custom: () => void }) {
                   >
                     <bdi>{formatSterlingPrice(price.amountMinor, locale)}</bdi>
                   </p>
-                  {price.indicative && (
-                    <small className="pricing-currency-note">
-                      {t("GBP estimate · USD at checkout")}
-                    </small>
-                  )}
                   <p className="note">
                     {t(
                       plan.kind === "monthly"
@@ -159,6 +157,14 @@ export function Pricing({ custom }: { custom: () => void }) {
                 : "Account & licences",
             )}
           </SiteLink>
+          {indicative && (
+            <small
+              className="pricing-currency-note"
+              data-pricing-currency-disclosure
+            >
+              {t("GBP estimate · USD at checkout")}
+            </small>
+          )}
         </>
       )}
       <div className="full-cta" style={{ margin: "54px 0" }}>
