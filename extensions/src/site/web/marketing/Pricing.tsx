@@ -140,7 +140,10 @@ export function Pricing({ custom }: { custom: () => void }) {
                       participants: number(plan.participants),
                     })}
                   </h2>
-                  <p className="section-title" style={{ marginBlock: 20 }}>
+                  <p
+                    className="section-title pricing-amount"
+                    style={{ marginBlock: 20 }}
+                  >
                     <bdi>
                       {new Intl.NumberFormat(locale, {
                         style: "currency",

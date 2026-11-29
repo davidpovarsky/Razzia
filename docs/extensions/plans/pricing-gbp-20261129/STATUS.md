@@ -37,3 +37,12 @@ Rollback container: tadazz-pre-pricing-55358bd89a87. A fresh private full data
 backup and operator receipt remain under /home/ubuntu/tadazz-pricing-gbp-55358bd89a87/
 on the production host. No active rooms were observed at cutover. No payment,
 product, key or bank-setting mutation was part of this correction.
+
+Colour follow-up: use the existing --tds-action token for price text only.
+The live purchase CTA resolved to #e7ff37 / rgb(231, 255, 55), and the built
+candidate's four GBP prices resolved to that identical value. Scoped format/lint
+and site build passed; browser screenshot checked. The previously accepted 19
+display/locale tests remain applicable; no pricing logic or locale changed.
+An older full backup was archived byte-for-byte to the owner's private vault
+with its SHA256 verified, while retaining the newer production backup, to make
+room for a fresh backup at this cutover.
