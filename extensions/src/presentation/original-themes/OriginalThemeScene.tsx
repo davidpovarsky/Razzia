@@ -1,3 +1,5 @@
+import { useAnswerImageLayout } from "../answer-image-layout"
+import { StageFitText } from "../stage-fit-text"
 import type { CSSProperties, ReactNode } from "react"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { FamilyMixupScene } from "../family-mixup/FamilyMixupScene"
@@ -288,13 +290,12 @@ function Question({ data }: { data: TadazzV4Data }) {
       data-answer-count={data.answerCount ?? data.answers?.length}
     >
       <div className="og-question-rule" aria-hidden="true" />
-      <h2
+      <StageFitText
+        as="h2"
         className="og-question-text q-text"
-        dir="auto"
+        text={question}
         style={{ "--og-question-size": `${textSize}px` } as CSSProperties}
-      >
-        {question}
-      </h2>
+      />
       {data.questionImage ? (
         <img
           className="og-question-image photo-question-img"
@@ -321,6 +322,7 @@ function Answers({
   const page = Math.max(0, data.page ?? 0)
   const offset = recap ? page * 6 : 0
   const answers = recap ? source.slice(offset, offset + 6) : source.slice(0, 5)
+  const { allImages, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const results =
     !recap &&
@@ -360,7 +362,7 @@ function Answers({
         { "--og-answer-count": Math.max(1, answers.length) } as CSSProperties
       }
       data-count={answers.length}
-      data-images={answers.some((answer) => answer.imageUrl) ? "true" : "false"}
+      data-images={allImages ? "true" : "false"}
       data-v4="answer-cards"
       role={interactive ? "group" : undefined}
     >
@@ -427,17 +429,20 @@ function Answers({
               {pad(offset + index + 1)}
             </span>
             <span className="og-choice-body answer-card">
-              {answer.imageUrl ? (
+              {allImages && answer.imageUrl ? (
                 <img
                   className="og-choice-image answer-image"
                   src={answer.imageUrl}
                   style={answerImageTreatmentStyle(answer.imageTreatment)}
                   alt={answer.alt ?? label}
+                  onError={() => fail(answer.imageUrl)}
                   loading="eager"
                   decoding="async"
                 />
               ) : null}
-              {answer.display === "image" && answer.imageUrl ? null : (
+              {allImages &&
+              answer.display === "image" &&
+              answer.imageUrl ? null : (
                 <span
                   className="og-choice-title answer-title"
                   dir="auto"

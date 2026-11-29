@@ -69,12 +69,6 @@ export function StudioThemes({
       `}</style>
       <header>
         <h1>{t("extensions:themes.libraryTitle", "Game themes")}</h1>
-        <p>
-          {t(
-            "extensions:themes.libraryDescription",
-            "Choose a game to change or import its theme in the editor. Your questions and players stay with the game.",
-          )}
-        </p>
       </header>
       {pending && <p role="status">{t("common:loading")}</p>}
       {!pending && failed && (

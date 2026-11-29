@@ -14,7 +14,7 @@ import {
 import ToggleGroup from "./GroupedToggleGroup"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import clsx from "clsx"
-import { Rocket, Settings, Users } from "lucide-react"
+import { Palette, Settings } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 export function StudioHeaderNavigation() {
@@ -23,7 +23,7 @@ export function StudioHeaderNavigation() {
 
   return (
     <div className="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 sm:order-none sm:w-auto">
-      <div className="editor-screen-tabs bg-accent/80 order-3 grid w-full max-w-full shrink-0 grid-cols-2 items-center gap-0.5 rounded-lg p-0.5 sm:order-none sm:flex sm:h-8 sm:w-auto sm:gap-0">
+      <div className="editor-screen-tabs bg-accent/80 order-3 grid w-full max-w-full shrink-0 grid-cols-3 items-center gap-0.5 rounded-full p-0.5 sm:order-none sm:flex sm:h-8 sm:w-auto sm:gap-0">
         <NativeButton
           size="sm"
           type="button"
@@ -32,7 +32,7 @@ export function StudioHeaderNavigation() {
           aria-controls="studio-content"
           onClick={() => setActiveTab("questions")}
           className={clsx(
-            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-md bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
+            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-full bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
             activeTab === "questions"
               ? "bg-background text-foreground shadow-xs"
               : "text-muted-foreground hover:text-foreground",
@@ -43,19 +43,19 @@ export function StudioHeaderNavigation() {
         <NativeButton
           size="sm"
           type="button"
-          data-testid="studio-tab-participants"
-          aria-pressed={activeTab === "participants"}
+          data-testid="studio-tab-design"
+          aria-pressed={activeTab === "design"}
           aria-controls="studio-content"
-          onClick={() => setActiveTab("participants")}
+          onClick={() => setActiveTab("design")}
           className={clsx(
-            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-md bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
-            activeTab === "participants"
-              ? "bg-background text-foreground shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
+            "h-8 rounded-full px-3 text-xs",
+            activeTab === "design"
+              ? "bg-background text-foreground"
+              : "text-muted-foreground bg-transparent",
           )}
         >
-          <Users className="size-3.5" />
-          {t("extensions:studio.tabs.participants", "Participants")}
+          <Palette className="size-3.5" />
+          {t("Design", { ns: "tadazzSite" })}
         </NativeButton>
         <NativeButton
           size="sm"
@@ -65,31 +65,14 @@ export function StudioHeaderNavigation() {
           aria-controls="studio-content"
           onClick={() => setActiveTab("settings")}
           className={clsx(
-            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-md bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
+            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-full bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
             activeTab === "settings"
               ? "bg-background text-foreground shadow-xs"
               : "text-muted-foreground hover:text-foreground",
           )}
         >
           <Settings className="size-3.5" />
-          {t("extensions:studio.tabs.settings", "Settings")}
-        </NativeButton>
-        <NativeButton
-          size="sm"
-          type="button"
-          data-testid="studio-tab-launch"
-          aria-pressed={activeTab === "launch"}
-          aria-controls="studio-content"
-          onClick={() => setActiveTab("launch")}
-          className={clsx(
-            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-md bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
-            activeTab === "launch"
-              ? "bg-primary text-white shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <Rocket className="size-3.5" />
-          {t("extensions:studio.tabs.launch", "Launch")}
+          {t("Game settings", { ns: "tadazzSite" })}
         </NativeButton>
       </div>
       {activeTab === "questions" && <EditorEditingModeControl />}
@@ -129,6 +112,13 @@ export function StudioCardKindBar({
           }
         : item,
     )
+    .map((item) =>
+      item.value === "quiz"
+        ? { ...item, label: t("Quiz question", { ns: "tadazzSite" }) }
+        : item.value === "survey"
+          ? { ...item, label: t("Poll", { ns: "tadazzSite" }) }
+          : item,
+    )
     .filter(
       (item) =>
         advanced ||
@@ -166,7 +156,7 @@ export function StudioCardKindBar({
               )}
             >
               <span className="font-medium">
-                {t("extensions:studio.cardKindLabel", "Card Type")}:
+                {t("Screen type", { ns: "tadazzSite" })}:
               </span>
               <span className="text-foreground font-semibold capitalize">
                 {

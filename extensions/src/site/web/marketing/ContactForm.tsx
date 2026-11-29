@@ -55,7 +55,15 @@ export function ContactForm() {
     const values = {
       eventType: field("eventType").trim(),
       email: field("email").trim().toLowerCase(),
-      message: field("message").trim(),
+      message: [
+        field("message").trim(),
+        field("eventDate") &&
+          `${t("Event date (optional)")}: ${field("eventDate")}`,
+        field("audience") &&
+          `${t("Audience (optional)")}: ${field("audience").trim()}`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
       website: field("website"),
     }
     const body = JSON.stringify(values)
@@ -137,7 +145,19 @@ export function ContactForm() {
         name="message"
         required
         rows={5}
-        maxLength={4000}
+        maxLength={3600}
+        disabled={busy}
+      />
+      <Input
+        label={t("Event date (optional)")}
+        name="eventDate"
+        type="date"
+        disabled={busy}
+      />
+      <Input
+        label={t("Audience (optional)")}
+        name="audience"
+        maxLength={180}
         disabled={busy}
       />
       <div hidden aria-hidden="true">

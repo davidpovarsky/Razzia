@@ -106,6 +106,8 @@ export const TimelineSceneCard = ({
   return (
     <div
       data-testid="editor-scene-card"
+      data-editor-selected={isActive}
+      style={isActive ? { borderColor: "#e5ff37" } : undefined}
       data-scene-kind={kind}
       data-scene-role={presentation.semanticKind}
       data-scene-preset={scene?.preset}
@@ -132,7 +134,12 @@ export const TimelineSceneCard = ({
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 pt-4">
-          <Icon aria-hidden="true" className="text-primary size-6" />
+          <span
+            className="editor-scene-kind-icon inline-flex size-9 shrink-0 items-center justify-center rounded-full"
+            style={{ backgroundColor: "#322144", color: "#e5ff37" }}
+          >
+            <Icon aria-hidden="true" className="size-5" />
+          </span>
           <p className="text-foreground line-clamp-2 w-full text-center text-xs font-semibold">
             {cardTitle}
           </p>

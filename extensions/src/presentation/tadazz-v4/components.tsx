@@ -1,7 +1,9 @@
+import { useAnswerImageLayout } from "../answer-image-layout"
+import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
 import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
-import type { CSSProperties } from "react"
+import { useState, type CSSProperties } from "react"
 import { CountdownValue } from "./countdown-value"
 import { presentationNote } from "./presentation-note"
 import { themeAdapterAsset, useOptionalShowTheme } from "../show-themes/context"
@@ -88,6 +90,14 @@ export function QuestionFrameV4({
   const question = data.question ?? ""
   const note = presentationNote(data.note)
   const hasResultNote = results && Boolean(note)
+  const eyebrow =
+    data.eyebrow &&
+    data.eyebrow !== tx.nextQuestion &&
+    data.eyebrow !== TADAZZ_V4_LABELS.nextQuestion
+      ? data.eyebrow
+      : results
+        ? resultLabelFor(data)
+        : undefined
   const size = (() => {
     if (hasResultNote) {
       return 42
@@ -111,23 +121,13 @@ export function QuestionFrameV4({
       data-v4="question-frame"
       data-testid="tadazz-question-panel"
     >
-      <div className="eyebrow">
-        {data.eyebrow || (results ? resultLabelFor(data) : tx.nextQuestion)}
-      </div>
-      <div
+      {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+      <StageFitText
         className="q-text"
-        dir="auto"
+        text={question}
         tabIndex={hasResultNote ? 0 : undefined}
-        style={
-          size
-            ? {
-                fontSize: size,
-              }
-            : undefined
-        }
-      >
-        {question}
-      </div>
+        style={size ? { fontSize: size } : undefined}
+      />
       {note && results && (
         <div
           className="q-note"
@@ -158,6 +158,8 @@ export interface AnswerSlotProps {
   showPercentages?: boolean
   recap?: boolean
   assetBase?: string
+  textOnly?: boolean
+  onImageError?: (url: string) => void
   labels?: Partial<TadazzV4Labels>
 }
 
@@ -175,7 +177,8 @@ export function AnswerSlotV4({
   multiSelect,
   onSelect,
   showPercentages = true,
-  recap = false,
+  textOnly = false,
+  onImageError,
   labels = {},
 }: AnswerSlotProps) {
   const tx = {
@@ -190,10 +193,14 @@ export function AnswerSlotV4({
         label?: string
       }
     ).label ||
-    (recap ? `${tx.choiceLabel} ${index + 1}` : "")
+    `${tx.choiceLabel} ${index + 1}`
+  const [failedImage, setFailedImage] = useState<string | null>(null)
+  const hasImage =
+    !textOnly && Boolean(answer.imageUrl && failedImage !== answer.imageUrl)
   const slotClasses = [
     "choice-slot",
     "tz-card",
+    !hasImage && "is-text-answer",
     !result && "is-vote-open",
     favourite && "is-favourite",
     correct && "is-correct",
@@ -229,6 +236,8 @@ export function AnswerSlotV4({
       data-index={index}
       data-testid={`tadazz-card-${index}`}
       data-multi={multiSelect ? "true" : undefined}
+      data-answer-layout={hasImage ? "image" : "text"}
+      data-result={result ? "true" : "false"}
       aria-pressed={interactive ? Boolean(selected) : undefined}
       aria-label={
         interactive
@@ -239,63 +248,31 @@ export function AnswerSlotV4({
     >
       <article className="answer-card">
         <figure className="answer-figure">
-          <div
-            className={["tz-photo-frame", !answer.imageUrl && "tz-photo-empty"]
-              .filter(Boolean)
-              .join(" ")}
-          >
-            {answer.imageUrl ? (
+          {hasImage && (
+            <div className="tz-photo-frame">
               <img
                 className="answer-image"
-                src={answer.imageUrl}
+                src={answer.imageUrl ?? undefined}
                 style={answerImageTreatmentStyle(answer.imageTreatment)}
                 alt={answer.alt ?? displayTitle}
                 loading="eager"
                 decoding="async"
+                onError={() => {
+                  setFailedImage(answer.imageUrl ?? null)
+                  if (answer.imageUrl) onImageError?.(answer.imageUrl)
+                }}
               />
-            ) : (
-              <div
-                className="answer-image answer-image-empty"
-                aria-label={answer.alt ?? displayTitle}
-              >
-                <span className="answer-monogram" aria-hidden="true">
-                  {index + 1}
-                </span>
-              </div>
-            )}
-          </div>
-          <figcaption
-            className="answer-title"
-            style={(() => {
-              if (answer.display === "image") {
-                return { display: "none" }
-              }
-
-              if (displayTitle.length > 28) {
-                return {
-                  fontSize: 21,
-                }
-              }
-
-              if (displayTitle.length > 16) {
-                return {
-                  fontSize: 25,
-                }
-              }
-
-              return undefined
-            })()}
-            data-has-caption={
-              answer.display !== "image" && displayTitle ? "true" : "false"
-            }
-            dir="auto"
-          >
-            {displayTitle || (
-              <span className="answer-title-empty" aria-hidden="true">
-                &nbsp;
-              </span>
-            )}
-          </figcaption>
+            </div>
+          )}
+          {(!hasImage || answer.display !== "image") && (
+            <figcaption
+              className="answer-title"
+              data-has-caption="true"
+              dir="auto"
+            >
+              <StageFitText className="answer-text-fit" text={displayTitle} />
+            </figcaption>
+          )}
         </figure>
         <div
           className="result-percentage tz-result-number"
@@ -356,6 +333,7 @@ export function FivePictureAnswersV4({
     recap && rawAnswers.length > 5
       ? rawAnswers.slice(page * 5, (page + 1) * 5)
       : rawAnswers.slice(0, 5)
+  const { allImages, fail } = useAnswerImageLayout(answers)
   const isQuiz =
     results &&
     data.mode === "quiz" &&
@@ -396,10 +374,18 @@ export function FivePictureAnswersV4({
 
   return (
     <div
-      className={["answers", recap && "recap-answers"]
+      className={[
+        "answers",
+        !allImages && "text-answers",
+        recap && "recap-answers",
+      ]
         .filter(Boolean)
         .join(" ")}
-      style={recap && answers.length === 5 ? undefined : dynamicStyle}
+      style={
+        !allImages || (recap && answers.length === 5) ? undefined : dynamicStyle
+      }
+      data-answer-layout={allImages ? "image" : "text"}
+      data-count={answers.length}
       data-v4="answer-cards"
       role={canSelect ? "group" : undefined}
     >
@@ -424,6 +410,8 @@ export function FivePictureAnswersV4({
             showPercentages={data.showPercentages !== false}
             labels={data.labels}
             recap={recap}
+            textOnly={!allImages}
+            onImageError={fail}
           />
         )
       })}
@@ -514,38 +502,36 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
       ? [data.topIndex]
       : topIndicesFor(data, answers.length)
   const winner = top.length === 1 ? answers[top[0]] : null
+  const [failedImage, setFailedImage] = useState<string | null>(null)
+  const hasImage = Boolean(winner?.imageUrl && winner.imageUrl !== failedImage)
 
   return (
     <>
       <div className="spotlight-top">{tx.mostChosenAnswer}</div>
       <div className="spotlight-plate" />
       {(() => {
-        if (winner?.imageUrl) {
+        if (hasImage && winner?.imageUrl) {
           return (
             <img
               className="spotlight-portrait"
               src={winner.imageUrl}
-              alt={winner.alt ?? winner.title}
+              alt={
+                winner.alt ??
+                (winner.title ||
+                  winner.alt ||
+                  `${tx.choiceLabel} ${(top[0] ?? 0) + 1}`)
+              }
+              onError={() => setFailedImage(winner.imageUrl ?? null)}
             />
-          )
-        }
-
-        if (winner) {
-          return (
-            <div
-              className="spotlight-portrait answer-image-empty"
-              aria-label={winner.alt ?? winner.title}
-            >
-              <span className="answer-monogram" aria-hidden="true">
-                {(top[0] ?? 0) + 1}
-              </span>
-            </div>
           )
         }
 
         return null
       })()}
-      <div className="spotlight-name" data-testid="tadazz-top-pick-name">
+      <div
+        className={`spotlight-name ${hasImage ? "" : "spotlight-text-only"}`}
+        data-testid="tadazz-top-pick-name"
+      >
         {winner
           ? winner.title
           : (data.emptyMessage ??
@@ -558,24 +544,44 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
 export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
   const canSelect = Boolean(data.interactive)
-  const options = data.questionOptions ?? []
-  const rows = Math.max(1, Math.ceil(options.length / 2))
-  const selectedSet = new Set<number>(
-    (() => {
-      if (Array.isArray(data.selectedIndices)) {
-        return data.selectedIndices
-      }
-
-      if (typeof data.selectedIndex === "number" && data.selectedIndex >= 0) {
-        return [data.selectedIndex]
-      }
-
-      return []
-    })(),
+  const options: TadazzV4Answer[] = data.answers?.length
+    ? data.answers
+    : (data.questionOptions ?? []).map((o) => ({
+        title: typeof o === "string" ? o : o.title,
+      }))
+  const { allImages, fail } = useAnswerImageLayout(options)
+  const rows = Math.max(
+    1,
+    allImages ? Math.ceil(options.length / 2) : options.length,
   )
-
+  const selected = new Set(
+    data.selectedIndices ??
+      (typeof data.selectedIndex === "number" && data.selectedIndex >= 0
+        ? [data.selectedIndex]
+        : []),
+  )
+  const result = Boolean(
+    data.counts?.length || data.percentages?.length || data.solutions?.length,
+  )
+  const winners = result ? topIndicesFor(data, options.length) : []
+  const quiz = result && data.mode === "quiz" && Boolean(data.solutions?.length)
+  const percentages = percentagesFor(data, options.length)
   return (
-    <div className="photo-question" data-testid="tadazz-question-image-scene">
+    <div
+      className="photo-question"
+      data-testid="tadazz-question-image-scene"
+      data-photo-count={options.length}
+    >
+      <div
+        className="photo-question-panel"
+        data-testid="tadazz-question-panel"
+        data-v4="question-frame"
+      >
+        <StageFitText
+          className="photo-question-head q-text"
+          text={data.questionImageText ?? data.question ?? ""}
+        />
+      </div>
       {data.questionImage ? (
         <img
           className="photo-question-img"
@@ -585,31 +591,29 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
       ) : (
         <div className="photo-question-img answer-image-empty" />
       )}
-      <div className="photo-question-panel" data-testid="tadazz-question-panel">
-        <div className="eyebrow">{tx.lookClosely}</div>
-        <div className="photo-question-head">
-          {data.questionImageText ?? data.question ?? ""}
-        </div>
-      </div>
       <div
         className="photo-options"
+        data-v4="answer-cards"
+        data-count={options.length}
+        data-answer-layout={allImages ? "image" : "text"}
         role={canSelect ? "group" : undefined}
-        style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+        style={{ gridTemplateRows: `repeat(${rows}, minmax(0,1fr))` }}
       >
-        {options.map((o, i) => {
-          const title = typeof o === "string" ? o : o.title
-          const isSelected = selectedSet.has(i)
+        {options.map((answer, i) => {
+          const title =
+            answer.title || answer.alt || `${tx.choiceLabel} ${i + 1}`
+          const winner = winners.includes(i)
           const cls = [
             "photo-option",
             "tz-card",
-            "is-vote-open",
             canSelect && "is-selectable",
-            isSelected && "is-selected",
-            data.solutions?.includes(i) && "is-correct",
+            selected.has(i) && "is-selected",
+            winner && "is-favourite",
+            quiz && winner && "is-correct",
+            quiz && !winner && "is-incorrect",
           ]
             .filter(Boolean)
             .join(" ")
-
           return (
             <PlatformButton
               type="button"
@@ -617,25 +621,41 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
               classNameContent="contents"
               disabled={!canSelect}
               key={i}
-              className={`border-0 bg-transparent p-0 disabled:opacity-100 ${cls}`}
+              className={cls}
               data-v4-choice={i}
               data-index={i}
               data-testid={`tadazz-card-${i}`}
-              aria-pressed={canSelect ? isSelected : undefined}
-              aria-label={
-                canSelect
-                  ? `${String.fromCharCode(65 + i)} ${title}`
-                  : undefined
-              }
+              aria-pressed={canSelect ? selected.has(i) : undefined}
+              aria-label={title}
               onClick={canSelect ? () => data.onSelectOption?.(i) : undefined}
             >
-              <span className="photo-option-label">
-                {`${String.fromCharCode(65 + i)}  ·  ${title}`}
-                {data.showPercentages !== false &&
-                  data.percentages?.[i] !== undefined && (
-                    <span className="ml-2">{`${data.percentages[i]}%`}</span>
-                  )}
+              <span className="photo-choice-label">
+                {String.fromCharCode(65 + i)}
               </span>
+              {allImages && answer.imageUrl && (
+                <img
+                  className="photo-answer-image answer-image"
+                  src={answer.imageUrl ?? undefined}
+                  style={answerImageTreatmentStyle(answer.imageTreatment)}
+                  alt={answer.alt ?? title}
+                  onError={() => fail(answer.imageUrl)}
+                />
+              )}
+              {!(
+                allImages &&
+                answer.display === "image" &&
+                answer.imageUrl
+              ) && <span className="photo-option-label">{title}</span>}
+              {result && (
+                <span className="photo-choice-result">
+                  {data.showPercentages !== false
+                    ? Math.round(percentages[i]) + "%"
+                    : ""}
+                  {winner
+                    ? ` ${quiz ? tx.correctAnswer : tx.audienceFavourite}`
+                    : ""}
+                </span>
+              )}
             </PlatformButton>
           )
         })}
@@ -802,6 +822,9 @@ export function StageSceneV4({
     ],
   ].includes(scene)
 
+  const usePhotoLayout =
+    scene === "question-image" || Boolean(data.photoLayout && showFrame)
+
   return (
     <>
       <StageIdentityV4
@@ -816,7 +839,7 @@ export function StageSceneV4({
         }
         assetBase={assetBase}
       />
-      {showFrame && !data.photoLayout && (
+      {showFrame && !usePhotoLayout && (
         <QuestionFrameV4
           data={data}
           results={
@@ -826,7 +849,7 @@ export function StageSceneV4({
           }
         />
       )}
-      {hasCards && !data.photoLayout && (
+      {hasCards && !usePhotoLayout && (
         <FivePictureAnswersV4
           data={data}
           results={
@@ -869,9 +892,7 @@ export function StageSceneV4({
         />
       )}
       {scene === "top-pick" && <TopPickV4 data={data} />}
-      {(scene === "question-image" || (data.photoLayout && showFrame)) && (
-        <QuestionImageV4 data={data} />
-      )}
+      {usePhotoLayout && <QuestionImageV4 data={data} />}
       {scene === "leaderboard" && <LeaderboardV4 data={data} />}
       {scene === "round-recap" && <RoundRecapV4 data={data} />}
       {scene === "interlude" && <InterludeV4 data={data} />}

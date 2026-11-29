@@ -95,9 +95,6 @@ export function Cover({ game }: { game: Game }) {
           </div>
         </>
       )}
-      <span className="cover-kicker" dir="auto">
-        {t(game.themeName)}
-      </span>
       {!composedArtwork && (
         <span className="catalogue-cover-brand" aria-hidden="true">
           TADAZZ!
@@ -116,10 +113,14 @@ export function GameCard({
   game,
   open,
   preview,
+  useGame,
+  busy = false,
 }: {
   game: Game
   open: () => void
   preview: () => void
+  useGame?: () => void
+  busy?: boolean
 }) {
   const [active, setActive] = useState(false)
 
@@ -132,6 +133,7 @@ export function GameCard({
           inlineTeaser
           onOpen={open}
           onActiveChange={setActive}
+          showTrigger={false}
         >
           <Cover game={game} />
         </GamePreviewSurface>
@@ -141,7 +143,6 @@ export function GameCard({
               {t(game.title)}
             </SiteButton>
           </h3>
-          <p dir="auto">{t(game.desc)}</p>
           <div className="game-meta">
             <span>{t(game.category)}</span>
             <span>{catalogueCountLabel(game)}</span>
@@ -149,14 +150,9 @@ export function GameCard({
               {t("{{range}} min", { range: game.time.replace(" min", "") })}
             </span>
           </div>
-          <div className="catalogue-audiences">
-            {game.audience.map((audience) => (
-              <span key={audience}>{t(audience)}</span>
-            ))}
-          </div>
           <div className="game-actions">
             <SiteButton
-              className="link muted"
+              className="link muted catalogue-preview-action"
               onClick={preview}
               data-catalogue-preview={game.id}
             >
@@ -164,11 +160,12 @@ export function GameCard({
               {t("Preview")}
             </SiteButton>
             <SiteButton
-              className="link"
-              onClick={open}
+              className="link catalogue-use-action"
+              onClick={useGame ?? open}
+              disabled={busy}
               data-catalogue-open={game.id}
             >
-              {t("View game")}
+              {t("Use this game")}
               <ArrowRight
                 className="site-directional-icon"
                 aria-hidden="true"

@@ -2,15 +2,20 @@ import { Input } from "@razzia/extensions/platform-ui"
 import { SiteLink } from "../shared/SiteLink"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { SiteButton } from "../shared/SiteButton"
-import { useEffect, useState, type SubmitEvent } from "react"
+import { useEffect, useRef, useState, type SubmitEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { setToken } from "@razzia/web/lib/session"
 import { leaveManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
 import { accountStyle } from "../../themes/account"
-import { safeReturnTo, SiteApiError } from "../../adapters/client"
+import {
+  catalogueEditSelection,
+  installCatalogueCopy,
+  safeReturnTo,
+  SiteApiError,
+} from "../../adapters/client"
 import { useSiteText } from "../../locales"
 import {
   browserConsentLoginHandoff,
@@ -42,7 +47,7 @@ const titles: Record<Step, string> = {
 }
 const actions: Record<Step, string> = {
   login: "Log in",
-  register: "Create account",
+  register: "Create free account",
   verify: "Verify email",
   forgot: "Send reset code",
   reset: "Reset password",
@@ -77,6 +82,25 @@ export function AccountGateway() {
   const returnTo = safeReturnTo(
     new URLSearchParams(window.location.search).get("returnTo"),
   )
+
+  const selectedGame = catalogueEditSelection(returnTo)
+  const creating = returnTo === "/studio/create"
+  const contextual = creating || Boolean(selectedGame)
+  const submitting = useRef(false)
+  const title =
+    step === "register"
+      ? selectedGame
+        ? "Make this game yours."
+        : creating
+          ? "Let's create your first game."
+          : titles[step]
+      : titles[step]
+  const description = descriptions[step]
+  const action =
+    step === "login" && contextual ? "Log in and continue" : actions[step]
+  const backTo = selectedGame
+    ? "/?view=product&game=" + encodeURIComponent(selectedGame.id)
+    : "/"
 
   useEffect(() => {
     const handoff = browserConsentLoginHandoff()
@@ -160,13 +184,40 @@ export function AccountGateway() {
 
     return body
   }
+  const finishLogin = async (token: string) => {
+    await queryClient.cancelQueries()
+    queryClient.clear()
+    socketClient.disconnect()
+    useManagerStore.getState().resetManager()
+    setToken(token)
+    leaveManagedClientMode()
+    const pending = browserConsentLoginHandoff().resume({
+      pathname: returnTo,
+      searchStr: "",
+    })
+    if (pending) {
+      window.location.assign(returnTo + "?" + new URLSearchParams(pending))
+      return
+    }
+    if (selectedGame) {
+      try {
+        window.location.assign(await installCatalogueCopy(selectedGame.id))
+      } catch {
+        // A failed or interrupted install can safely be retried from the same game.
+        window.location.assign(returnTo)
+      }
+      return
+    }
+    window.location.assign(returnTo)
+  }
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (busy || !available) {
+    if (submitting.current || busy || !available) {
       return
     }
 
+    submitting.current = true
     setBusy(true)
     setError("")
     setNotice("")
@@ -191,22 +242,24 @@ export function AccountGateway() {
           throw new Error("missing-token")
         }
 
-        await queryClient.cancelQueries()
-        queryClient.clear()
-        socketClient.disconnect()
-        useManagerStore.getState().resetManager()
-        setToken(result.token)
-        leaveManagedClientMode()
-        const pending = browserConsentLoginHandoff().resume({
-          pathname: returnTo,
-          searchStr: "",
-        })
-        window.location.assign(
-          pending ? `${returnTo}?${new URLSearchParams(pending)}` : returnTo,
-        )
+        await finishLogin(result.token)
       } else if (step === "register") {
         switchTo("verify", "Check your email for a six-digit code.")
       } else if (step === "verify") {
+        if (contextual) {
+          // Use the normal login endpoint only after successful verification.
+          try {
+            const login = await request("login", {
+              email: fields.email,
+              password,
+            })
+            if (!login.token) throw new Error("missing-token")
+            await finishLogin(login.token)
+            return
+          } catch {
+            // A verified account can still use normal login with the same destination.
+          }
+        }
         setPassword("")
         switchTo("login", "Email verified. You can now log in.")
       } else if (step === "forgot") {
@@ -224,6 +277,7 @@ export function AccountGateway() {
           "Your request could not be completed. Please try again.",
       )
     } finally {
+      submitting.current = false
       setBusy(false)
     }
   }
@@ -258,7 +312,7 @@ export function AccountGateway() {
               alt="Tadazz"
             />
           </SiteLink>
-          <SiteLink className="account-back" href="/">
+          <SiteLink className="account-back" href={backTo}>
             <ArrowLeft
               size={18}
               className="site-directional-icon"
@@ -269,139 +323,170 @@ export function AccountGateway() {
         </header>
         <main className="account-main">
           <section className="account-card">
-            <span className="account-kicker">{t("Your TADAZZ Studio")}</span>
-            <h1>{t(titles[step])}</h1>
-            <p className="account-lead">{t(descriptions[step])}</p>
-            <form
-              className="account-fields"
-              onSubmit={(event) => void submit(event)}
-            >
-              <Input
-                label={t("Email address")}
-                type="email"
-                required
-                maxLength={254}
-                autoComplete="email"
-                value={email}
-                disabled={busy}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-              {step !== "forgot" && (
-                <Input
-                  label={t(step === "reset" ? "New password" : "Password")}
-                  type="password"
-                  required
-                  minLength={12}
-                  maxLength={128}
-                  autoComplete={
-                    step === "login" || step === "verify"
-                      ? "current-password"
-                      : "new-password"
-                  }
-                  value={password}
-                  disabled={busy}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              )}
-              {(step === "verify" || step === "reset") && (
-                <Input
-                  label={t("Six-digit code")}
-                  required
-                  inputMode="numeric"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
-                  autoComplete="one-time-code"
-                  value={code}
-                  disabled={busy}
-                  onChange={(event) =>
-                    setCode(event.target.value.replace(/\D/gu, "").slice(0, 6))
-                  }
-                />
-              )}
-              {error && (
-                <p className="account-error" role="alert">
-                  {t(error)}
-                </p>
-              )}
-              {notice && (
-                <p className="account-notice" role="status">
-                  {t(notice)}
-                </p>
-              )}
-              {available === false && (
-                <p className="account-error" role="alert">
-                  {t("Account service is unavailable.")}
-                </p>
-              )}
-              <SiteButton
-                type="submit"
-                variant="primary"
-                className="account-submit"
-                disabled={busy || available !== true}
-              >
-                {t(busy ? "Please wait…" : actions[step])}
-                <ArrowRight
-                  size={16}
-                  className="site-directional-icon"
-                  aria-hidden="true"
-                />
-              </SiteButton>
-            </form>
-            <div className="account-links">
-              {step === "login" ? (
-                <>
-                  <SiteButton
+            {selectedGame && (
+              <div className="account-selected-game">
+                <img src={selectedGame.coverUrl} alt="" />
+                <div>
+                  <strong dir="auto">{t(selectedGame.title)}</strong>
+                  <small>
+                    {t("{{count}} questions", {
+                      count: selectedGame.questionCount,
+                    })}
+                  </small>
+                </div>
+              </div>
+            )}
+            <h1>{t(title)}</h1>
+                {step !== "register" && step !== "login" && (
+                  <p className="account-lead">{t(description)}</p>
+                )}
+                <form
+                  className="account-fields"
+                  onSubmit={(event) => void submit(event)}
+                >
+                  <Input
+                    label={t("Email address")}
+                    type="email"
+                    required
+                    maxLength={254}
+                    autoComplete="email"
+                    value={email}
                     disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("register")}
-                  >
-                    {t("Create account")}
-                  </SiteButton>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("forgot")}
-                  >
-                    {t("Forgot password?")}
-                  </SiteButton>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("verify")}
-                  >
-                    {t("Verify email")}
-                  </SiteButton>
-                </>
-              ) : (
-                <>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("login")}
-                  >
-                    {t("Back to login")}
-                  </SiteButton>
-                  {step === "verify" && (
-                    <SiteButton
-                      disabled={busy || !email.trim()}
-                      variant="ghost"
-                      className="account-link"
-                      onClick={() => void resend()}
-                    >
-                      {t("Resend code")}
-                    </SiteButton>
+                    onChange={(event) => setEmail(event.target.value)}
+                  />
+                  {step !== "forgot" && (
+                    <Input
+                      label={t(step === "reset" ? "New password" : "Password")}
+                      type="password"
+                      required
+                      minLength={12}
+                      maxLength={128}
+                      autoComplete={
+                        step === "login" || step === "verify"
+                          ? "current-password"
+                          : "new-password"
+                      }
+                      value={password}
+                      disabled={busy}
+                      onChange={(event) => setPassword(event.target.value)}
+                    />
                   )}
-                </>
-              )}
-            </div>
-            <p className="account-private">
-              <ShieldCheck size={14} />
-              {t("One account for your games and live shows.")}
-            </p>
+                  {(step === "verify" || step === "reset") && (
+                    <Input
+                      label={t("Six-digit code")}
+                      required
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      maxLength={6}
+                      autoComplete="one-time-code"
+                      value={code}
+                      disabled={busy}
+                      onChange={(event) =>
+                        setCode(
+                          event.target.value.replace(/\D/gu, "").slice(0, 6),
+                        )
+                      }
+                    />
+                  )}
+                  {error && (
+                    <p className="account-error" role="alert">
+                      {t(error)}
+                    </p>
+                  )}
+                  {notice && (
+                    <p className="account-notice" role="status">
+                      {t(notice)}
+                    </p>
+                  )}
+                  {available === false && (
+                    <p className="account-error" role="alert">
+                      {t("Account service is unavailable.")}
+                    </p>
+                  )}
+                  <SiteButton
+                    type="submit"
+                    variant="primary"
+                    className="account-submit"
+                    disabled={busy || available !== true}
+                  >
+                    {t(busy ? "Please wait…" : action)}
+                    <ArrowRight
+                      size={16}
+                      className="site-directional-icon"
+                      aria-hidden="true"
+                    />
+                  </SiteButton>
+                </form>
+                <div className="account-links">
+                  {step === "login" ? (
+                    <>
+                      <div className="account-switch">
+                        <span>{t("New to Tadazz?")}</span>
+                        <SiteButton
+                          disabled={busy}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => switchTo("register")}
+                        >
+                          {t("Sign up free")}
+                        </SiteButton>
+                      </div>
+                      <SiteButton
+                        disabled={busy}
+                        variant="ghost"
+                        className="account-link"
+                        onClick={() => switchTo("forgot")}
+                      >
+                        {t("Forgot password?")}
+                      </SiteButton>
+                      {error === errorCopy["invalid-credentials"] && (
+                        <SiteButton
+                          disabled={busy}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => switchTo("verify")}
+                        >
+                          {t("Verify email")}
+                        </SiteButton>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {step === "register" ? (
+                        <div className="account-switch">
+                          <span>{t("Already have an account?")}</span>
+                          <SiteButton
+                            disabled={busy}
+                            variant="ghost"
+                            className="account-link"
+                            onClick={() => switchTo("login")}
+                          >
+                            {t("Log in")}
+                          </SiteButton>
+                        </div>
+                      ) : (
+                        <SiteButton
+                          disabled={busy}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => switchTo("login")}
+                        >
+                          {t("Back to login")}
+                        </SiteButton>
+                      )}
+                      {step === "verify" && (
+                        <SiteButton
+                          disabled={busy || !email.trim()}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => void resend()}
+                        >
+                          {t("Resend code")}
+                        </SiteButton>
+                      )}
+                    </>
+                  )}
+                </div>
           </section>
         </main>
       </div>

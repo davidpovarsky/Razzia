@@ -44,7 +44,8 @@ import { StudioSelect } from "./studio-select"
 
 export const StudioSettingsPage = () => {
   const { t } = useTranslation()
-  const { defaults, updateDefaults, bulkApplyQuestionMode } = useStudioEditor()
+  const { defaults, updateDefaults, bulkApplyQuestionMode, setActiveTab } =
+    useStudioEditor()
   const { extras, setExtras } = useQuizzEditor()
   const leaderboardIntervalId = useId()
   const legacyExtras =
@@ -235,6 +236,9 @@ export const StudioSettingsPage = () => {
 
   return (
     <div className="bg-muted flex min-w-0 flex-1 flex-col overflow-y-auto p-6 md:p-10">
+      <Button type="button" onClick={() => setActiveTab("participants")}>
+        {t("Registered players", { ns: "tadazzSite" })}
+      </Button>
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
         <div className="border-accent flex items-center gap-3 border-b pb-4">
           <div className="bg-primary/10 text-primary rounded-lg p-2">
@@ -242,17 +246,8 @@ export const StudioSettingsPage = () => {
           </div>
           <div>
             <h1 className="text-foreground text-2xl font-bold tracking-tight">
-              {t(
-                "extensions:studio.settings.globalTitle",
-                "Studio Settings & Defaults",
-              )}
+              {t("Game settings", { ns: "tadazzSite" })}
             </h1>
-            <p className="text-muted-foreground text-sm">
-              {t(
-                "extensions:studio.settings.subtitle",
-                "Configure timeline show defaults, card creation behaviors, and global presentation policies.",
-              )}
-            </p>
           </div>
         </div>
 
@@ -267,12 +262,6 @@ export const StudioSettingsPage = () => {
                 "Default Mode for New Cards",
               )}
             />
-            <ConfigField.Description>
-              {t(
-                "extensions:studio.settings.newCardsDescription",
-                "New question cards added to the timeline will automatically use this mode.",
-              )}
-            </ConfigField.Description>
             <ToggleGroup
               aria-label={t("extensions:studio.settings.newQuestionMode")}
               className="h-auto [&>button]:min-h-10 [&>button]:flex-1 [&>button]:justify-center [&>button]:text-center [&>button]:whitespace-normal"
@@ -335,10 +324,7 @@ export const StudioSettingsPage = () => {
             <ConfigField>
               <ConfigField.Label
                 icon={<Trophy className="text-primary size-4" />}
-                label={t(
-                  "extensions:studio.settings.leaderboardPolicy",
-                  "Leaderboard Policy",
-                )}
+                label={t("When to show scores", { ns: "tadazzSite" })}
               />
               <ConfigField.Description>
                 {t(
@@ -399,10 +385,7 @@ export const StudioSettingsPage = () => {
           <ConfigField>
             <ConfigField.Label
               icon={<Timer className="text-primary size-4" />}
-              label={t(
-                "extensions:studio.settings.advanceMode",
-                "Advance Mode",
-              )}
+              label={t("Next screen", { ns: "tadazzSite" })}
             />
             <ConfigField.Description>
               {t(

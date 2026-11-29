@@ -4,16 +4,8 @@ import type { SceneConfig, TimelineItemKind } from "@razzia/extensions/core"
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { useStudioEditor } from "./studio-editor-context"
-import { useEditorEditingMode } from "./editor-editing-mode"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import Button from "@razzia/web/components/Button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@razzia/web/components/Select"
 import {
   useQuizzEditor,
   type QuizzFormValues,
@@ -114,8 +106,7 @@ export function useStudioTimelineSidebar({
   isDragging: { current: boolean }
   QuestionItem: ComponentType<SortableItemProps>
 }) {
-  const { questions, questionIds, addQuestion } = useQuizzEditor()
-  const { advanced, setAdvanced } = useEditorEditingMode()
+  const { questions, questionIds } = useQuizzEditor()
   const {
     timeline,
     selectedTimelineId,
@@ -125,20 +116,17 @@ export function useStudioTimelineSidebar({
     duplicateTimelineCard,
     reorderTimelineCards,
     scenes,
-    defaults,
   } = useStudioEditor()
 
   const {
     formState: { errors },
   } = useFormContext<QuizzFormValues>()
   const { t } = useTranslation()
-  const [cardKindToAdd, setCardKindToAdd] = useState<TimelineItemKind>(
-    defaults.newQuestionMode,
-  )
+  const [addOpen, setAddOpen] = useState(false)
 
   const timelineKinds: Array<{ value: TimelineItemKind; label: string }> = [
-    { value: "quiz", label: t("extensions:timeline.quiz", "Quiz") },
-    { value: "survey", label: t("extensions:timeline.survey", "Survey") },
+    { value: "quiz", label: t("Quiz question", { ns: "tadazzSite" }) },
+    { value: "survey", label: t("Poll", { ns: "tadazzSite" }) },
     { value: "media", label: t("extensions:timeline.media", "Media") },
     {
       value: "animation",
@@ -168,16 +156,16 @@ export function useStudioTimelineSidebar({
     },
   ]
 
-  const visibleKinds = advanced
-    ? timelineKinds
-    : timelineKinds.filter(
-        (item) => item.value === "quiz" || item.value === "survey",
-      )
-  const effectiveCardKind =
-    advanced || cardKindToAdd === "quiz" || cardKindToAdd === "survey"
-      ? cardKindToAdd
-      : defaults.newQuestionMode
-
+  const basicKinds = timelineKinds.filter((item) =>
+    ["quiz", "survey", "opening", "leaderboard", "closing"].includes(
+      item.value,
+    ),
+  )
+  const moreKinds = timelineKinds.filter((item) => !basicKinds.includes(item))
+  const add = (kind: TimelineItemKind) => {
+    addTimelineCard(kind)
+    setAddOpen(false)
+  }
   const items =
     timeline.length > 0
       ? timeline.map((item, index) => {
@@ -256,60 +244,47 @@ export function useStudioTimelineSidebar({
         })
       : null
   const addControls = (
-    <div className="mt-1 mb-8 flex flex-col gap-2">
-      <div className="flex items-center gap-1.5">
-        <div className="min-w-0 flex-1">
-          <Select
-            value={effectiveCardKind}
-            onValueChange={(val) => setCardKindToAdd(val as TimelineItemKind)}
-          >
-            <SelectTrigger
-              className="h-10 text-xs font-medium"
-              data-testid="studio-card-kind-select"
+    <div className="ux-add-screen flex flex-col gap-2 pb-2">
+      <Button
+        type="button"
+        data-testid="studio-add-card-btn"
+        aria-expanded={addOpen}
+        onClick={() => setAddOpen(!addOpen)}
+        className="ux-editor-primary w-full justify-center gap-2"
+      >
+        <Plus className="size-4" />
+        {t("Add screen", { ns: "tadazzSite" })}
+      </Button>
+      {addOpen && (
+        <div className="ux-screen-menu">
+          {basicKinds.map((item) => (
+            <Button
+              key={item.value}
+              type="button"
+              className="ux-editor-menu-item"
+              data-testid={`studio-add-kind-${item.value}`}
+              onClick={() => add(item.value)}
             >
-              <SelectValue
-                placeholder={t("extensions:studio.cardKindLabel", "Card Type")}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {visibleKinds.map((item) => (
-                <SelectItem
+              {item.label}
+            </Button>
+          ))}
+          {
+            <details>
+              <summary>{t("More screen types", { ns: "tadazzSite" })}</summary>
+              {moreKinds.map((item) => (
+                <Button
                   key={item.value}
-                  value={item.value}
-                  className="text-xs"
+                  type="button"
+                  className="ux-editor-menu-item"
+                  data-testid={`studio-add-kind-${item.value}`}
+                  onClick={() => add(item.value)}
                 >
                   {item.label}
-                </SelectItem>
+                </Button>
               ))}
-            </SelectContent>
-          </Select>
+            </details>
+          }
         </div>
-        <Button
-          type="button"
-          data-testid="studio-add-card-btn"
-          onClick={() => {
-            if (timeline.length > 0) {
-              addTimelineCard(effectiveCardKind)
-            } else {
-              addQuestion()
-            }
-          }}
-          className="bg-accent text-accent-foreground flex h-10 shrink-0 items-center justify-center gap-1 px-3 text-xs font-semibold"
-        >
-          <Plus className="size-4" />
-          {t("extensions:studio.addCard", "Add card")}
-        </Button>
-      </div>
-      {!advanced && (
-        <Button
-          type="button"
-          size="sm"
-          data-testid="editor-add-more-card-types"
-          className="text-muted-foreground w-full justify-center bg-transparent text-xs"
-          onClick={() => setAdvanced(true)}
-        >
-          {t("extensions:studio.editing.moreCardTypes")}
-        </Button>
       )}
     </div>
   )

@@ -13,15 +13,21 @@ import { StudioSceneEditor } from "./studio-scene-editor"
 import { StudioSettingsPage } from "./studio-settings-page"
 import { InstalledThemeCatalogProvider } from "./installed-theme-catalog"
 import { EditorWorkspace } from "@razzia/extensions/presentation"
+import { EditorReadonlyPreview } from "@razzia/extensions/presentation"
+import { ShowThemeSettings } from "./show-theme-settings"
 import { List } from "lucide-react"
 import { EditorGameBackdrop } from "./EditorGameBackdrop"
 import { EditorEditingModeProvider } from "./editor-editing-mode"
 import "./editor-workspace-native.css"
 
 const StudioContent = () => {
-  const { activeTab, selectedTimelineItem } = useStudioEditor()
+  const { activeTab, selectedTimelineItem, setActiveTab } = useStudioEditor()
   const { extrasStatus, retryExtras } = useQuizzEditor()
   const { t } = useTranslation()
+  const { getValues } =
+    useFormContext<
+      import("@razzia/web/features/quizz/contexts/quizz-editor-context").QuizzFormValues
+    >()
 
   if (extrasStatus !== "ready") {
     return (
@@ -48,6 +54,24 @@ const StudioContent = () => {
       </div>
     )
   }
+
+  if (activeTab === "design")
+    return (
+      <div className="min-h-0 flex-1 overflow-auto p-4">
+        <ShowThemeSettings />
+      </div>
+    )
+  if (activeTab === "preview")
+    return (
+      <div className="min-h-0 flex-1 overflow-auto p-4">
+        <EditorReadonlyPreview
+          subject={getValues("subject")}
+          readQuizz={getValues}
+          initiallyOpen
+          onClose={() => setActiveTab("questions")}
+        />
+      </div>
+    )
 
   if (activeTab === "participants") {
     return <StudioParticipantsPage />

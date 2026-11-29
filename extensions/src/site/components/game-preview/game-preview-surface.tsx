@@ -9,6 +9,7 @@ import { SiteButton } from "../../web/shared/SiteButton"
 import { canSeekChapter, type PreviewSelection } from "./contracts"
 import { useGamePreview } from "./use-game-preview"
 import { usePreviewActivation } from "./use-preview-activation"
+import { quickPreviewChapters } from "./quick-preview"
 import { PreviewTimeline } from "./preview-timeline"
 import { previewNavigation } from "./timeline-input"
 import { gamePreviewCss } from "./styles"
@@ -32,6 +33,10 @@ export function GamePreviewSurface({
   dismissOnOutside = true,
   initiallyOpen = false,
   inlineTeaser = false,
+  onClose,
+  quick = false,
+  showTrigger = true,
+  primaryAction,
 }: {
   selection: PreviewSelection
   children: ReactNode
@@ -54,6 +59,10 @@ export function GamePreviewSurface({
   initiallyOpen?: boolean
   /** Muted hover/hold playback in a gallery tile. A click opens the full viewer. */
   inlineTeaser?: boolean
+  onClose?: () => void
+  showTrigger?: boolean
+  quick?: boolean
+  primaryAction?: { label: string; onClick: () => void }
 }) {
   const controller = useGamePreview(selection, disabled)
   const root = useRef<HTMLDivElement>(null)
@@ -125,14 +134,16 @@ export function GamePreviewSurface({
     }
   }, [initiallyOpen, initialSelectionKey, controller.enabled, controller.open])
   const [soundEnabled, setSoundEnabled] = useState(false)
+  const [quickRunning, setQuickRunning] = useState(quick)
   const [auditionEvent, setAuditionEvent] =
     useState<ShowThemeAudioEvent>("opening")
   const canvasIntent = useRef<string | null>(null)
   useEffect(() => {
     setSoundEnabled(false)
+    setQuickRunning(quick)
     canvasIntent.current = null
     soundStarted.current = false
-  }, [session])
+  }, [session, quick])
   useEffect(() => {
     if (session) {
       void controller.run(async (s, signal) => {
@@ -257,8 +268,48 @@ export function GamePreviewSurface({
     controller.close()
   }
   const teaser = inlineTeaser && active && mode === "teaser"
+  const wasActive = useRef(false)
+  useEffect(() => {
+    if (active) wasActive.current = true
+    else if (wasActive.current) {
+      wasActive.current = false
+      onClose?.()
+    }
+  }, [active, onClose])
 
   const snapshot = state.status === "ready" ? state.snapshot : null
+  useEffect(() => {
+    if (!quickRunning || !active || !session || !snapshot || controller.pending || mode === "teaser" || !snapshot.clock.paused)
+      return
+    const tour = quickPreviewChapters(session.chapters)
+    const currentIndex = session.chapters.findIndex(
+      (chapter) => chapter.id === snapshot.chapterId,
+    )
+    const nextStop = tour.find(
+      (chapter) =>
+        session.chapters.indexOf(chapter) > currentIndex &&
+        canSeekChapter(session, chapter),
+    )
+    if (!nextStop) {
+      setQuickRunning(false)
+      return
+    }
+    const timer = window.setTimeout(
+      () =>
+        void controller.run((current, signal) =>
+          current.seekChapter(nextStop.id, signal),
+        ),
+      2500,
+    )
+    return () => window.clearTimeout(timer)
+  }, [
+    quickRunning,
+    active,
+    session,
+    snapshot?.chapterId,
+    controller.pending,
+    controller.run,
+  ])
   const publishedDemo = session?.source.kind === "published-demo"
   const stops = session ? previewNavigation(session).stops : []
   // Previous and Next choose the first useful stop for each authored card.
@@ -302,6 +353,7 @@ export function GamePreviewSurface({
       ? "start"
       : "paused"
   const seek = (chapter: typeof previous) => {
+    setQuickRunning(false)
     if (session && chapter && canSeekChapter(session, chapter)) {
       void controller.run(async (current, signal) => {
         await current.seekChapter(chapter.id, signal)
@@ -342,7 +394,7 @@ export function GamePreviewSurface({
           <div data-preview-cover-action>{children}</div>
         )}
       </div>
-      {controller.enabled && text && (!active || teaser) && (
+      {controller.enabled && text && showTrigger && (!active || teaser) && (
         <SiteButton
           ref={controller.triggerRef}
           className="game-preview-trigger"
@@ -402,13 +454,14 @@ export function GamePreviewSurface({
                     snapshot.ended
                       ? undefined
                       : {
-                          state: snapshot.clock.paused
+                          state: quickRunning ? "playing" : snapshot.clock.paused
                             ? pausedState
                             : "playing",
                           disabled:
                             controller.pending ||
                             snapshot.screenPhase === "lobby",
                           onClick: () => {
+                            if (quickRunning) { setQuickRunning(false); void controller.run((s) => s.pause()); return }
                             if (snapshot.clock.paused) {
                               startPlayback()
                             } else {
@@ -438,6 +491,7 @@ export function GamePreviewSurface({
                             controller.pending ||
                             snapshot.screenPhase === "lobby",
                           onClick: () => {
+                            setQuickRunning(false)
                             if (publishedDemo) {
                               startPlayback()
                             } else {
@@ -485,7 +539,20 @@ export function GamePreviewSurface({
                       : undefined
                   }
                 />
-                <PreviewTimeline controller={controller} />
+                <div onPointerDownCapture={() => setQuickRunning(false)} onKeyDownCapture={() => setQuickRunning(false)}><PreviewTimeline controller={controller} /></div>
+                {primaryAction && (
+                  <SiteButton
+                    variant="primary"
+                    data-testid="catalogue-play-sample"
+                    onClick={() => {
+                      controller.close(false)
+                      primaryAction.onClick()
+                    }}
+                  >
+                    <Play size={16} aria-hidden="true" />
+                    {primaryAction.label}
+                  </SiteButton>
+                )}
               </div>
             )
           }

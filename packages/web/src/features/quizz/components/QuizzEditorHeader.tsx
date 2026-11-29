@@ -1,8 +1,5 @@
-import {
-  StudioHeaderNavigation,
-  StudioCardKindBar,
-  StudioConversionDialog,
-} from "./studio/header-controls"
+import { StudioConversionDialog } from "./studio/header-controls"
+import { useState } from "react"
 import { useCompositeQuizzSave } from "./studio/use-composite-quizz-save"
 import { StudioDraftDialog } from "./studio/studio-draft-dialog"
 import { StudioHistoryControls } from "./studio/studio-history-controls"
@@ -19,6 +16,10 @@ import { useTranslation } from "react-i18next"
 const QuizzEditorHeader = () => {
   const {
     control,
+    hasUnsavedChanges,
+    saveFailed,
+    isNew,
+    savedQuizId,
     isSaving,
     canSave,
     navigationBlocked,
@@ -31,17 +32,30 @@ const QuizzEditorHeader = () => {
     handleReloadConflict,
     handleForceOverwriteConflict,
   } = useCompositeQuizzSave()
-  const { storageIssue } = useStudioEditor()
+  const { storageIssue, activeTab, setActiveTab } = useStudioEditor()
+  const [advancedMenu, setAdvancedMenu] = useState(false)
+  const needsSave =
+    hasUnsavedChanges || isNew || saveFailed || Boolean(conflict)
   const { t } = useTranslation()
+
+  const ux = (key: string) =>
+    t(key, { ns: "tadazzSite", keySeparator: false, nsSeparator: false })
 
   return (
     <header
-      inert={isSaving}
       aria-busy={isSaving}
-      className="bg-background border-border z-20 flex w-full max-w-full flex-col overflow-x-hidden border-b shadow-sm"
+      className="ux-editor-header bg-background border-border z-20 flex w-full max-w-full flex-col overflow-x-hidden border-b shadow-sm"
     >
       {/* Row 1 / Top: Quiz Title + Studio Navigation Tabs + Exit / Save */}
       <div className="editor-primary-row flex min-h-14 w-full flex-wrap items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4">
+        <Button
+          type="button"
+          className="ux-editor-secondary px-3 py-2 text-sm"
+          onClick={handleExit}
+          data-testid="editor-exit-btn"
+        >
+          {ux("Back to my games")}
+        </Button>
         {/* Title input */}
         <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-4">
           <Controller
@@ -52,6 +66,9 @@ const QuizzEditorHeader = () => {
                 <Input
                   {...field}
                   variant="sm"
+                  id="game-title"
+                  aria-label={ux("Game title")}
+                  autoFocus={window.location.hash === "#title"}
                   dir="auto"
                   disabled={isSaving || !canSave}
                   aria-invalid={fieldState.invalid}
@@ -73,23 +90,77 @@ const QuizzEditorHeader = () => {
           />
         </div>
 
-        {/* Center: Studio Screen Navigation Tabs */}
-        <StudioHeaderNavigation />
-
-        {/* Right: Exit and Save Buttons */}
-        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:ms-0 sm:gap-2">
-          <StudioHistoryControls disabled={isSaving || !canSave} />
+        <div className="flex flex-wrap items-center gap-1.5">
+          {activeTab !== "questions" && (
+            <Button
+              type="button"
+              className="ux-editor-secondary"
+              onClick={() => setActiveTab("questions")}
+            >
+              {ux("Back to editing")}
+            </Button>
+          )}
           <Button
             type="button"
-            className="bg-accent text-accent-foreground sm:text-md px-2.5 py-1.5 text-sm font-semibold sm:px-4 sm:py-2"
-            onClick={handleExit}
-            data-testid="editor-exit-btn"
+            className="ux-editor-secondary"
+            onClick={() =>
+              setActiveTab(activeTab === "design" ? "questions" : "design")
+            }
           >
-            {t("common:exit")}
+            {ux("Design")}
           </Button>
           <Button
             type="button"
-            className="bg-primary sm:text-md px-2.5 py-1.5 text-sm sm:px-4 sm:py-2"
+            className="ux-editor-secondary"
+            aria-expanded={advancedMenu}
+            onClick={() => setAdvancedMenu(!advancedMenu)}
+          >
+            {ux("Advanced options")}
+          </Button>
+        </div>
+
+        {/* Right: Exit and Save Buttons */}
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-1.5 sm:ms-auto sm:w-auto sm:gap-2">
+          <StudioHistoryControls disabled={isSaving || !canSave} />
+          <span
+            role="status"
+            data-testid="editor-save-status"
+            className="text-muted-foreground text-xs"
+          >
+            {ux(
+              isSaving
+                ? "Saving…"
+                : saveFailed || conflict
+                  ? "Save failed. Try again."
+                  : hasUnsavedChanges || isNew
+                    ? "Unsaved changes"
+                    : "Saved",
+            )}
+          </span>
+          <Button
+            type="button"
+            className="ux-editor-secondary"
+            disabled={isSaving || !canSave}
+            onClick={() => setActiveTab("preview")}
+          >
+            {ux("Preview")}
+          </Button>
+          <Button
+            type="button"
+            className={needsSave ? "ux-editor-secondary" : "ux-editor-primary"}
+            disabled={isSaving || !canSave || hasUnsavedChanges || !savedQuizId}
+            onClick={() =>
+              savedQuizId &&
+              window.location.assign(
+                `/studio/prepare?quiz=${encodeURIComponent(savedQuizId)}`,
+              )
+            }
+          >
+            {ux("Host")}
+          </Button>
+          <Button
+            type="button"
+            className={needsSave ? "ux-editor-primary" : "ux-editor-secondary"}
             onClick={handleSave}
             disabled={isSaving || !canSave}
             aria-busy={isSaving}
@@ -100,8 +171,23 @@ const QuizzEditorHeader = () => {
         </div>
       </div>
 
-      {/* Row 2 / Directly below: contextual card-type ToggleGroup (Questions screen only) */}
-      <StudioCardKindBar />
+      {advancedMenu && (
+        <div className="ux-editor-advanced-menu">
+          {(["settings", "participants", "launch"] as const).map((tab) => (
+            <Button
+              key={tab}
+              type="button"
+              className="ux-editor-secondary"
+              onClick={() => {
+                setActiveTab(tab)
+                setAdvancedMenu(false)
+              }}
+            >
+              {t(`extensions:studio.tabs.${tab}`)}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <ConflictDialog
         open={Boolean(conflict)}
@@ -118,7 +204,7 @@ const QuizzEditorHeader = () => {
       {storageIssue && (
         <p
           role="status"
-          className="px-4 py-2 text-sm text-amber-700 dark:text-amber-300"
+          className="px-4 py-2 text-sm text-[#536100] dark:text-[#e5ff37]"
           data-testid="studio-draft-warning"
         >
           {t("extensions:editor.draftStorageUnavailable")}

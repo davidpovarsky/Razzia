@@ -33,7 +33,7 @@ async function register(page: Page, address: string) {
   await page.getByLabel("Email address", { exact: true }).fill(address)
   await page.getByLabel("Password", { exact: true }).fill(password)
   await page
-    .getByRole("button", { name: "Create account", exact: true })
+    .getByRole("button", { name: "Create free account", exact: true })
     .click()
   await expect(
     page.getByRole("heading", { name: "Check your inbox." }),
@@ -46,7 +46,9 @@ async function register(page: Page, address: string) {
   await page.getByLabel("Password", { exact: true }).fill(password)
   await page.getByRole("button", { name: "Log in", exact: true }).click()
   await expect(page).toHaveURL(/\/studio$/u)
-  await expect(page.getByRole("heading", { name: "Your shows." })).toBeVisible()
+  await expect(
+    page.getByRole("heading", { name: "My Games", exact: true }),
+  ).toBeVisible()
 }
 
 test.beforeAll(() => mkdirSync(evidence, { recursive: true }))
@@ -282,7 +284,7 @@ test("split native entry reconnects a real host, display and PIN player and acce
   const { id } = (await saved.json()) as { id: string }
   await page.goto(`/studio/prepare?quiz=${encodeURIComponent(id)}`)
   await page
-    .getByRole("button", { name: "Open show room", exact: true })
+    .getByRole("button", { name: "Open waiting room", exact: true })
     .click()
   await expect(page).toHaveURL(/\/party\/manager\//u)
   const pin = page.getByText(/^\d{6}$/u)
@@ -427,7 +429,7 @@ test("public routes, catalogue, demo, history, responsive navigation and screens
   await page.getByRole("button", { name: "Toggle navigation" }).click()
   await page
     .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("button", { name: "Games", exact: true })
+    .getByRole("button", { name: "Ready-made games", exact: true })
     .click()
   await page.getByRole("searchbox", { name: "Search games" }).fill("not-a-game")
   await expect(page.getByText("No games found", { exact: true })).toBeVisible()
@@ -466,7 +468,7 @@ test("real account → original editor save/edit → duplicate/export/delete →
     await page.setViewportSize({ width, height })
     await page.goto("/studio")
     await expect(
-      page.getByRole("heading", { name: "Your shows." }),
+      page.getByRole("heading", { name: "My Games", exact: true }),
     ).toBeVisible()
     expect(
       await page.evaluate(
@@ -483,6 +485,8 @@ test("real account → original editor save/edit → duplicate/export/delete →
     .getByRole("link", { name: "Create game", exact: true })
     .first()
     .click()
+  await expect(page).toHaveURL(/\/studio\/create$/u)
+  await page.getByRole("link", { name: /Blank game/u }).click()
   await expect(page).toHaveURL(/\/manager\/quizz\/?$/u)
   await expect(page.locator("[data-tadazz-site]")).toHaveCount(0)
   await page.getByPlaceholder("Quizz title...").fill("Real Studio round")
@@ -496,6 +500,8 @@ test("real account → original editor save/edit → duplicate/export/delete →
     fullPage: true,
   })
   await page.getByTestId("editor-save-btn").click()
+  await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
+  await page.getByTestId("editor-exit-btn").click()
   await expect(page).toHaveURL(/\/studio\/games$/u)
   await expect(
     page.getByRole("heading", { name: "Real Studio round", exact: true }),
@@ -508,6 +514,8 @@ test("real account → original editor save/edit → duplicate/export/delete →
   )
   await page.getByPlaceholder("Quizz title...").fill("Real Studio edited")
   await page.getByTestId("editor-save-btn").click()
+  await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
+  await page.getByTestId("editor-exit-btn").click()
   await expect(page).toHaveURL(/\/studio\/games$/u)
   await expect(
     page.getByRole("heading", { name: "Real Studio edited", exact: true }),
@@ -596,7 +604,7 @@ test("real account → original editor save/edit → duplicate/export/delete →
     .getByRole("combobox", { name: "My Games", exact: true })
     .selectOption({ label: "Real Studio edited" })
   await page
-    .getByRole("button", { name: "Open show room", exact: true })
+    .getByRole("button", { name: "Open waiting room", exact: true })
     .click()
   await expect(page).toHaveURL(/\/party\/manager\//u)
   await page.goto("/studio")

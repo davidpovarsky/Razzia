@@ -1,3 +1,4 @@
+import { useEditorEditingMode } from "../studio/editor-editing-mode"
 import { useAnswerVisualEditor } from "./use-answer-visual-editor"
 import { AnswerVisualControls } from "./AnswerVisualControls"
 import { resolveQuestionPlayMode } from "@razzia/extensions/core"
@@ -28,6 +29,7 @@ const QuestionEditorAnswers = () => {
   } = useQuizzEditor()
   const { control } = useFormContext<QuizzFormValues>()
   const { t } = useTranslation()
+  const { advanced } = useEditorEditingMode()
 
   const questionType = currentQuestion.type
   const { SolutionPicker } = QUESTION_REGISTRY[questionType]
@@ -65,7 +67,12 @@ const QuestionEditorAnswers = () => {
 
     updateQuestion(currentIndex, {
       answers: next,
-      solutions: nextSolution.length > 0 ? nextSolution : [0],
+      solutions:
+        resolveQuestionPlayMode(currentQuestion, gameMode) === "survey"
+          ? []
+          : nextSolution.length > 0
+            ? nextSolution
+            : [0],
     })
 
     trimAnswerVisuals(maxIndex)
@@ -73,33 +80,21 @@ const QuestionEditorAnswers = () => {
 
   return (
     <div className="z-10 flex flex-col gap-3">
-      <div className="flex items-center justify-between px-1">
-        <div className="text-muted-foreground bg-background rounded-lg px-2 py-1 text-sm font-semibold">
-          {answers.length}
-          {t("quizz:answersCountSuffix")}
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={removeAnswer}
-            aria-label={t("quizz:removeAnswer")}
-            disabled={answers.length <= MIN_ANSWERS}
-            className="bg-accent text-accent-foreground hover:bg-accent flex size-7 items-center justify-center rounded-lg disabled:opacity-40"
-          >
-            <Minus className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={addAnswer}
-            aria-label={t("quizz:addAnswer")}
-            disabled={answers.length >= MAX_ANSWERS}
-            className="bg-accent text-accent-foreground hover:bg-accent flex size-7 items-center justify-center rounded-lg disabled:opacity-40"
-          >
-            <Plus className="size-4" />
-          </button>
-        </div>
+      <div className="flex flex-col gap-1">
+        <h3 className="text-sm font-semibold">
+          {t("Answers", { ns: "tadazzSite" })}
+        </h3>
+        {resolveQuestionPlayMode(currentQuestion, gameMode) !== "survey" && (
+          <p className="text-muted-foreground text-xs">
+            {t(
+              currentQuestion.type === "multi"
+                ? "Select the correct answers."
+                : "Select the correct answer.",
+              { ns: "tadazzSite" },
+            )}
+          </p>
+        )}
       </div>
-
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {answers.map((_, i) => {
           const isSelected = currentQuestion.solutions?.includes(i) ?? false
@@ -149,14 +144,16 @@ const QuestionEditorAnswers = () => {
                       </div>
                     </div>
 
-                    <AnswerVisualControls
-                      i={i}
-                      visual={visual}
-                      handleDisplayModeChange={handleDisplayModeChange}
-                      setPickingAnswerIdx={setPickingAnswerIdx}
-                      handleRemoveAnswerImage={handleRemoveAnswerImage}
-                      handleAltChange={handleAltChange}
-                    />
+                    {(advanced || Boolean(visual?.url)) && (
+                      <AnswerVisualControls
+                        i={i}
+                        visual={visual}
+                        handleDisplayModeChange={handleDisplayModeChange}
+                        setPickingAnswerIdx={setPickingAnswerIdx}
+                        handleRemoveAnswerImage={handleRemoveAnswerImage}
+                        handleAltChange={handleAltChange}
+                      />
+                    )}
                   </div>
                   <FieldError
                     id={`${field.name}-error`}
@@ -170,6 +167,27 @@ const QuestionEditorAnswers = () => {
         })}
       </div>
 
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={addAnswer}
+          disabled={answers.length >= MAX_ANSWERS}
+          className="ux-editor-primary flex items-center gap-2 px-4 py-2 text-sm disabled:opacity-40"
+        >
+          <Plus className="size-4" />
+          {t("quizz:addAnswer")}
+        </button>
+        {answers.length > MIN_ANSWERS && (
+          <button
+            type="button"
+            onClick={removeAnswer}
+            className="border-accent flex items-center gap-1 rounded-full border px-3 py-2 text-xs"
+          >
+            <Minus className="size-4" />
+            {t("Remove last answer", { ns: "tadazzSite" })}
+          </button>
+        )}
+      </div>
       <MediaLibrary
         open={pickingAnswerIdx !== null}
         onOpenChange={(nextOpen) => {

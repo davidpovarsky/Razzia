@@ -71,34 +71,36 @@ const BaseConfig = () => {
 
   return (
     <>
-      <ConfigSection title={t("quizz:question.config.timings")}>
-        <ConfigField>
-          <ConfigField.Label
-            icon={<Timer className="size-4" />}
-            label={t("quizz:question.config.answerTime")}
-            unit={isTimeLimitEnabled ? t("common:seconds") : undefined}
-            action={
-              <Switch
-                aria-label={t("quizz:question.config.answerTime")}
-                checked={isTimeLimitEnabled}
-                onCheckedChange={handleToggleTimeLimit}
-              />
-            }
-          />
-          {isTimeLimitEnabled && (
-            <ConfigNumberInput
-              name="time"
+      <div className="ux-config-duplicate-timer">
+        <ConfigSection title={t("quizz:question.config.timings")}>
+          <ConfigField>
+            <ConfigField.Label
+              icon={<Timer className="size-4" />}
               label={t("quizz:question.config.answerTime")}
-              min={5}
+              unit={isTimeLimitEnabled ? t("common:seconds") : undefined}
+              action={
+                <Switch
+                  aria-label={t("quizz:question.config.answerTime")}
+                  checked={isTimeLimitEnabled}
+                  onCheckedChange={handleToggleTimeLimit}
+                />
+              }
             />
-          )}
-          <ConfigField.Description>
-            {isTimeLimitEnabled
-              ? t("quizz:question.config.answerTimeHint")
-              : t("quizz:question.config.noTimeLimitHint")}
-          </ConfigField.Description>
-        </ConfigField>
-      </ConfigSection>
+            {isTimeLimitEnabled && (
+              <ConfigNumberInput
+                name="time"
+                label={t("quizz:question.config.answerTime")}
+                min={5}
+              />
+            )}
+            <ConfigField.Description>
+              {isTimeLimitEnabled
+                ? t("quizz:question.config.answerTimeHint")
+                : t("quizz:question.config.noTimeLimitHint")}
+            </ConfigField.Description>
+          </ConfigField>
+        </ConfigSection>
+      </div>
 
       <div className="flex flex-col gap-2">
         <Button

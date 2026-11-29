@@ -10,7 +10,7 @@ export const accountStyle = `
 .account-kicker{color:#e7ff37;text-transform:uppercase;font-weight:800;letter-spacing:.1em;font-size:11px}
 .account-card h1{font-size:clamp(32px,5vw,50px);font-weight:900;letter-spacing:-.025em;line-height:1.1;margin:14px 0}
 .account-lead{font-size:15px;color:#cfc1db;line-height:1.6;margin:0 0 26px}
-.account-fields{display:grid;gap:var(--tds-space-5)}
+.account-selected-game{display:flex;gap:14px;align-items:center;border:1px solid #58426e;background:#201432;border-radius:12px;padding:12px;margin-top:18px;min-width:0}.account-selected-game img{width:92px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.account-selected-game>div{display:grid;gap:5px;min-width:0}.account-selected-game span,.account-selected-game small{font-size:12px;color:#cfc1db}.account-selected-game strong{font-size:16px;overflow-wrap:anywhere}.account-payment-note{color:#cfc1db;font-size:12px;text-align:center;margin-top:12px}.account-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:#cfc1db}.account-switch .account-link{color:#e7ff37;font-weight:700}.account-fields{display:grid;gap:var(--tds-space-5)}
 .account-submit{width:100%}
 .account-links .account-link{padding-inline:0;justify-content:flex-start}
 .account-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;margin-top:22px}

@@ -49,7 +49,7 @@ const Room = () => {
         <p className="mb-2 text-lg font-semibold">{t("game:pinLabel")}</p>
         <PinInput value={invitation} onChange={setInvitation} />
         <Button type="submit" className="mt-4" disabled={isPending}>
-          {t("common:submit")}
+          {t("Join game", { ns: "tadazzSite", defaultValue: "Join game" })}
         </Button>
       </form>
     </Card>

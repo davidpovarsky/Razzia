@@ -229,6 +229,7 @@ describe("quizz storage", () => {
 
     expect(getQuizzMeta().find((quiz) => quiz.id === "edited")).toMatchObject({
       updatedAt: editedAt.toISOString(),
+      questionCount: 1,
     })
     expect(getResultsMeta()[0]?.quizId).toBe("edited")
   })

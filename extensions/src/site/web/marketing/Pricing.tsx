@@ -72,12 +72,7 @@ export function Pricing({ custom }: { custom: () => void }) {
   return (
     <div className="wrap">
       <section className="page-intro">
-        <h1 className="h1">{t("Choose a licence for your show.")}</h1>
-        <p className="prose">
-          {t(
-            "Explore available licences and manage purchases in your account.",
-          )}
-        </p>
+        <h1 className="h1">{t("Pricing")}</h1>
       </section>
       {catalog.status === "loading" && (
         <p className="prose" role="status">
@@ -105,12 +100,7 @@ export function Pricing({ custom }: { custom: () => void }) {
           className="compare-card"
           aria-label={t("Licence availability")}
         >
-          <h2>{t("New licences are not available yet.")}</h2>
-          <p className="prose">
-            {t(
-              "Available plans will appear here when purchases open. You can review existing licences in your account.",
-            )}
-          </p>
+          <h2>{t("Online purchases are currently unavailable.")}</h2>
           <SiteLink className="btn btn-outline" href="/studio/account">
             {t("Account & licences")}
           </SiteLink>
@@ -120,25 +110,27 @@ export function Pricing({ custom }: { custom: () => void }) {
         <>
           {!purchasesOpen && (
             <p className="prose" role="status">
-              {t("Billing is disabled. No purchases are available.")}
+              {t("Online purchases are currently unavailable.")}
             </p>
           )}
-          <div style={{ maxWidth: 280, marginBlockEnd: 24 }}>
-            <Select
-              id="site-billing-currency"
-              label={t("Currency")}
-              value={selectedCurrency}
-              onChange={(event) =>
-                setCurrency(event.target.value as BillingCurrency)
-              }
-            >
-              {data?.currencies.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </Select>
-          </div>
+          {(data?.currencies.length ?? 0) > 1 && (
+            <div style={{ maxWidth: 280, marginBlockEnd: 24 }}>
+              <Select
+                id="site-billing-currency"
+                label={t("Currency")}
+                value={selectedCurrency}
+                onChange={(event) =>
+                  setCurrency(event.target.value as BillingCurrency)
+                }
+              >
+                {data?.currencies.map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          )}
           <div className="comparison" aria-label={t("Available licences")}>
             {plans?.map((plan) => {
               const price = plan.prices.find(
@@ -170,19 +162,12 @@ export function Pricing({ custom }: { custom: () => void }) {
                       }).format(price.amountMinor / 100)}
                     </bdi>
                   </p>
-                  <p className="note">
-                    {t(
-                      plan.kind === "monthly"
-                        ? "Billed monthly"
-                        : "One-time payment",
-                    )}
-                  </p>
                   <ul>
                     <li>
                       {t(
                         plan.kind === "monthly"
-                          ? "Games per paid month"
-                          : "Games per purchase",
+                          ? "Games per month"
+                          : "Games included",
                       )}
                       :{" "}
                       <strong>
@@ -190,17 +175,19 @@ export function Pricing({ custom }: { custom: () => void }) {
                       </strong>
                     </li>
                     <li>
-                      {t("Participants per game")}:{" "}
+                      {t("Players per game")}:{" "}
                       <strong>
                         <bdi>{number(plan.participants)}</bdi>
                       </strong>
                     </li>
-                    <li>
-                      {t("Phone minutes per game")}:{" "}
-                      <strong>
-                        <bdi>{number(plan.phoneMinutes)}</bdi>
-                      </strong>
-                    </li>
+                    {plan.phoneMinutes > 0 && (
+                      <li>
+                        {t("Phone minutes per game")}:{" "}
+                        <strong>
+                          <bdi>{number(plan.phoneMinutes)}</bdi>
+                        </strong>
+                      </li>
+                    )}
                   </ul>
                 </article>
               )
@@ -208,9 +195,7 @@ export function Pricing({ custom }: { custom: () => void }) {
           </div>
           {purchasesOpen && (
             <p className="note" style={{ marginBlock: 24 }}>
-              {t(
-                "Select and purchase a licence in your account. Final tax is shown at checkout.",
-              )}
+              {t("Final tax is shown at checkout.")}
             </p>
           )}
           <SiteLink
@@ -226,9 +211,8 @@ export function Pricing({ custom }: { custom: () => void }) {
         </>
       )}
       <div className="full-cta" style={{ margin: "54px 0" }}>
-        <h3>{t("Something one of a kind?")}</h3>
         <SiteButton className="btn btn-outline" onClick={custom}>
-          {t("Explore custom shows")}
+          {t("Enquire about booking")}
         </SiteButton>
       </div>
     </div>

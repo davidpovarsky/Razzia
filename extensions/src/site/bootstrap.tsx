@@ -179,7 +179,7 @@ const routes = pages.map((path) =>
           browserConsentLoginHandoff().capture(location)
 
           return redirect({
-            to: "/login",
+            to: location.pathname === "/studio/create" ? "/signup" : "/login",
             search: () => ({ returnTo: location.pathname }),
             replace: true,
             throw: true,

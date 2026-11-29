@@ -1,3 +1,5 @@
+import { useAnswerImageLayout } from "../answer-image-layout"
+import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import type { CSSProperties, ReactNode } from "react"
 import {
@@ -125,6 +127,7 @@ function FamilyAnswers({
   scene: TadazzV4Scene
 }) {
   const answers = (data.answers ?? []).slice(0, 5)
+  const { allImages, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const result =
     scene === "survey-results" ||
@@ -152,7 +155,7 @@ function FamilyAnswers({
       className={`fm-answers answers ${data.questionImage ? "photo-options" : ""}`}
       data-v4="answer-cards"
       data-count={answers.length}
-      data-images={answers.some((a) => a.imageUrl) ? "true" : "false"}
+      data-images={allImages ? "true" : "false"}
       data-results={result ? "true" : "false"}
       role={interactive ? "group" : undefined}
     >
@@ -190,16 +193,21 @@ function FamilyAnswers({
               {index + 1}
             </span>
             <span className="fm-choice-body answer-card">
-              {answer.imageUrl && (
+              {allImages && answer.imageUrl && (
                 <img
                   className="fm-answer-image answer-image"
                   src={answer.imageUrl}
                   style={answerImageTreatmentStyle(answer.imageTreatment)}
                   alt={answer.alt ?? label}
+                  onError={() => fail(answer.imageUrl)}
                   decoding="async"
                 />
               )}
-              {!(answer.display === "image" && answer.imageUrl) && (
+              {!(
+                allImages &&
+                answer.display === "image" &&
+                answer.imageUrl
+              ) && (
                 <span
                   className="fm-answer-title answer-title"
                   dir="auto"
@@ -266,7 +274,9 @@ function FamilyQuestion({
   motionOwned: boolean
 }) {
   const question = data.questionImageText ?? data.question ?? ""
-  const images = (data.answers ?? []).some((a) => a.imageUrl)
+  const images = Boolean(
+    data.answers?.length && data.answers.every((a) => a.imageUrl),
+  )
   const hasPicture = Boolean(data.questionImage)
   const results = scene === "survey-results"
   const labels = labelsFor(data)
@@ -320,21 +330,20 @@ function FamilyQuestion({
         data-has-picture={hasPicture ? "true" : "false"}
         data-answer-count={data.answerCount ?? data.answers?.length}
       >
-        <h2
+        <StageFitText
+          as="h2"
           className="fm-question-text q-text"
-          dir="auto"
+          text={question}
           style={{ "--fm-question-size": `${size}px` } as CSSProperties}
-        >
-          {question}
-        </h2>
-        {data.questionImage && (
-          <img
-            className="fm-question-image photo-question-img"
-            src={data.questionImage}
-            alt={data.photoAlt ?? "Question illustration"}
-          />
-        )}
+        />
       </section>
+      {data.questionImage && (
+        <img
+          className="fm-question-image photo-question-img"
+          src={data.questionImage}
+          alt={data.photoAlt ?? "Question illustration"}
+        />
+      )}
       {scene !== "question" && <FamilyAnswers data={data} scene={scene} />}
       <FamilyEmblem />
       <div className="fm-buzzer" aria-hidden="true">

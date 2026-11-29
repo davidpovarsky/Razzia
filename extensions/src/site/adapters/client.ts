@@ -106,12 +106,22 @@ export function safeReturnTo(value: string | null): string {
   // Extra parameters, duplicate keys and unknown identifiers remain rejected.
   if (
     url.pathname === "/" &&
-    url.searchParams.size === 2 &&
+    (url.searchParams.size === 2 ||
+      (url.searchParams.size === 3 &&
+        url.searchParams.get("intent") === "edit")) &&
     url.searchParams.get("view") === "product" &&
     catalogueId !== null &&
     publicDemoCatalogue.some((game) => game.id === catalogueId)
   ) {
-    return `/?view=product&game=${encodeURIComponent(catalogueId)}`
+    return `/?view=product&game=${encodeURIComponent(catalogueId)}${url.searchParams.get("intent") === "edit" ? "&intent=edit" : ""}`
+  }
+
+  if (
+    url.pathname === "/studio/prepare" &&
+    url.searchParams.size === 1 &&
+    /^[A-Za-z0-9_-]+$/u.test(url.searchParams.get("quiz") ?? "")
+  ) {
+    return `/studio/prepare?quiz=${encodeURIComponent(url.searchParams.get("quiz")!)}`
   }
 
   if (url.search) {
@@ -134,9 +144,37 @@ export function safeReturnTo(value: string | null): string {
     return value
   }
 
-  return /^\/(?:studio(?:\/(?:games|events|account|explore|prepare|clients|oauth-consent))?|manager\/quizz(?:\/[a-zA-Z0-9_-]+)?)\/?$/u.test(
+  return /^\/(?:studio(?:\/(?:games|events|account|explore|prepare|create|clients|oauth-consent))?|manager\/quizz(?:\/[a-zA-Z0-9_-]+)?)\/?$/u.test(
     url.pathname,
   )
     ? url.pathname
     : "/studio"
+}
+
+/** A selected catalogue game is recognised only after the redirect allowlist checks it. */
+export function catalogueEditSelection(value: string | null) {
+  const target = new URL(safeReturnTo(value), "https://tadazz.invalid")
+  if (target.pathname !== "/" || target.searchParams.get("intent") !== "edit") {
+    return undefined
+  }
+  return publicDemoCatalogue.find(
+    (game) => game.id === target.searchParams.get("game"),
+  )
+}
+
+/** The account-scoped installation receipt prevents duplicate copies. */
+export async function installCatalogueCopy(
+  catalogueId: string,
+): Promise<string> {
+  if (!publicDemoCatalogue.some((game) => game.id === catalogueId)) {
+    throw new Error("Invalid catalogue selection")
+  }
+  const result = await siteRequest<{ quizzId: string }>(
+    "/api/extensions/catalogue/" + encodeURIComponent(catalogueId) + "/install",
+    { method: "POST", body: "{}", signal: AbortSignal.timeout(30_000) },
+  )
+  if (!/^[A-Za-z0-9_-]{1,160}$/u.test(result.quizzId)) {
+    throw new Error("Invalid installed game")
+  }
+  return "/manager/quizz/" + encodeURIComponent(result.quizzId)
 }

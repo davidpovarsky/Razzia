@@ -19,9 +19,9 @@ export function EditorStageFitNotice({ question }: { question: Question }) {
       {stageFitWarnings.length > 0 && (
         <div
           data-testid="stage-fit-warning-banner"
-          className="z-10 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs text-amber-900 shadow-xs dark:text-amber-200"
+          className="z-10 flex items-start gap-2 rounded-xl border border-[#b0c600]/40 bg-[#e5ff37]/15 px-3 py-2 text-xs text-[#536100] shadow-xs dark:text-[#e5ff37]"
         >
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#536100]" />
           <div className="flex flex-col gap-0.5">
             <span className="font-bold">
               {t("extensions:stageFit.warningTitle", "Stage Fit Notice")}
