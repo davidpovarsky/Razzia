@@ -16,6 +16,18 @@ const resolve = (path: string, search = "", brand?: string) =>
 
 describe("site metadata policy", () => {
   it.each([
+    ["integrations", "AI integrations"],
+    ["support", "Support"],
+  ])(
+    "gives the public %s page a distinct title and clean canonical URL",
+    (view, title) => {
+      const result = resolve("/", `?view=${view}&token=private`)
+      expect(result.titleKey).toBe(title)
+      expect(result.isHome).toBe(false)
+      expect(result.canonical).toBe(`https://example.test/?view=${view}`)
+    },
+  )
+  it.each([
     ["/", "Home"],
     ["/login", "Log in"],
     ["/signup", "Create account"],

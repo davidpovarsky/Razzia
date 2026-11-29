@@ -108,7 +108,13 @@ export function assertCurrentToolDiscovery(
     )
     assert.deepEqual(tool.annotations, {
       readOnlyHint: !mutates,
-      destructiveHint: tool.name === "delete_package_draft",
+      destructiveHint: [
+        "apply_game_edit",
+        "undo_game_edit",
+        "update_game_draft",
+        "update_game_title",
+        "delete_package_draft",
+      ].includes(tool.name),
       idempotentHint: tool.name !== "update_game_title",
       openWorldHint: false,
     })

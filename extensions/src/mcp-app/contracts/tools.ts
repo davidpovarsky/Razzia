@@ -188,7 +188,15 @@ export const mutations = new Set<ToolName>([
   ...packageMutations,
 ])
 
-export const destructiveTools = new Set<ToolName>(["delete_package_draft"])
+// These operations replace or remove existing user content. Reversibility is
+// not a reason to describe an overwrite as an additive write.
+export const destructiveTools = new Set<ToolName>([
+  "apply_game_edit",
+  "undo_game_edit",
+  "update_game_draft",
+  "update_game_title",
+  "delete_package_draft",
+])
 
 export const outputs = Object.fromEntries(
   toolNames.map((name) => [name, outputSchema(dataSchemas[name])]),

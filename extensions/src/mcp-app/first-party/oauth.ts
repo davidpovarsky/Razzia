@@ -121,7 +121,7 @@ const uniqueParameters = (parameters: URLSearchParams) => {
 
   return values
 }
-function failure(error: unknown) {
+function failure(error: unknown, authorization: string | null = null) {
   if (error instanceof HttpRejection) {
     return Response.json(
       { error: "invalid_request" },
@@ -147,8 +147,14 @@ function failure(error: unknown) {
   return Response.json(
     { error: code },
     {
-      status: getFailureStatus(),
-      headers,
+      status:
+        code === "invalid_client" && authorization !== null
+          ? 401
+          : getFailureStatus(),
+      headers:
+        code === "invalid_client" && authorization !== null
+          ? { ...headers, "www-authenticate": 'Basic realm="Tadazz OAuth"' }
+          : headers,
     },
   )
 }
@@ -511,16 +517,28 @@ export async function createFirstPartyOAuth(options: FirstPartyOAuthOptions) {
         if (
           !/^application\/x-www-form-urlencoded(?:\s*;\s*charset=utf-8)?$/iu.test(
             contentType,
-          ) ||
-          request.headers.has("authorization")
+          )
         ) {
           throw new OAuthError("invalid_client")
         }
 
-        const fields = uniqueParameters(
+        const submitted = uniqueParameters(
           new URLSearchParams(await bodyText(request)),
         )
         active(request.signal)
+
+        if (
+          url.pathname !== endpoint("token") &&
+          url.pathname !== endpoint("revoke")
+        ) {
+          return new Response(null, { status: 404, headers })
+        }
+        // Authenticate before touching codes, rotating credentials or revoking
+        // grants. Confidential clients retain mandatory PKCE and exact binding.
+        const fields = protocol.authenticateClient(
+          submitted,
+          request.headers.get("authorization"),
+        )
 
         if (url.pathname === endpoint("token")) {
           let result: unknown = undefined
@@ -552,6 +570,7 @@ export async function createFirstPartyOAuth(options: FirstPartyOAuthOptions) {
           error instanceof z.ZodError || error instanceof SyntaxError
             ? new OAuthError("invalid_request")
             : error,
+          request.headers.get("authorization"),
         )
       } finally {
         release?.()

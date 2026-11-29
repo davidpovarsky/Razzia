@@ -406,6 +406,199 @@ test("exact client/redirect/resource/PKCE/scope admission rejects unsafe authori
   assert.equal(response.status, 400)
   assert.equal(response.headers.get("location"), null)
 })
+
+test("confidential client configuration rejects missing, malformed and public-client secrets", () => {
+  const base = requireInitializedOptions()
+  const original = base.clients[0]
+  for (const client of [
+    { ...original, tokenEndpointAuthMethod: "client_secret_post" as const },
+    {
+      ...original,
+      tokenEndpointAuthMethod: "client_secret_basic" as const,
+      clientSecretSha256: "not-a-digest",
+    },
+    { ...original, clientSecretSha256: "0".repeat(64) },
+    {
+      ...original,
+      tokenEndpointAuthMethod: "none" as const,
+      clientSecretSha256: "0".repeat(64),
+    },
+  ]) {
+    assert.throws(
+      () => createOAuthProtocol({ ...base, clients: [client] }),
+      /Invalid OAuth client configuration/u,
+    )
+  }
+})
+
+test("client authentication decodes OAuth Basic components and never accepts a second method or downgrade", () => {
+  const base = requireInitializedOptions()
+  const id = "synthetic+client:one"
+  const secret = "synthetic secret+with:encoded/components-for-test-only"
+  const protocol = createOAuthProtocol({
+    ...base,
+    clients: [
+      {
+        ...base.clients[0],
+        clientId: id,
+        tokenEndpointAuthMethod: "client_secret_basic",
+        clientSecretSha256: tokenDigest(secret),
+      },
+    ],
+  })
+  const header = `Basic ${Buffer.from(`${encodeURIComponent(id)}:${encodeURIComponent(secret)}`).toString("base64")}`
+  const fields = { grant_type: "refresh_token" }
+  assert.deepEqual(protocol.authenticateClient(fields, header), {
+    ...fields,
+    client_id: id,
+  })
+  assert.deepEqual(fields, { grant_type: "refresh_token" })
+  for (const [body, auth] of [
+    [{ client_id: id }, null],
+    [{ client_id: id, client_secret: secret }, null],
+    [{ client_secret: "" }, header],
+    [{ client_id: "wrong" }, header],
+    [{}, "Bearer synthetic"],
+    [{}, "Basic YTo="],
+    [{}, `Basic ${Buffer.from("bad%encoding:secret").toString("base64")}`],
+  ] as Array<[Record<string, string>, string | null]>) {
+    assert.throws(
+      () => protocol.authenticateClient(body, auth),
+      /invalid_client/u,
+    )
+  }
+  const publicProtocol = createOAuthProtocol(base)
+  assert.deepEqual(
+    publicProtocol.authenticateClient({ client_id: clientId }, null),
+    { client_id: clientId },
+  )
+  assert.throws(
+    () =>
+      publicProtocol.authenticateClient(
+        { client_id: clientId, client_secret: secret },
+        null,
+      ),
+    /invalid_client/u,
+  )
+  assert.throws(
+    () => publicProtocol.authenticateClient({}, header),
+    /invalid_client/u,
+  )
+  assert.ok(!JSON.stringify(protocol.metadata()).includes(tokenDigest(secret)))
+})
+
+for (const method of ["client_secret_post", "client_secret_basic"] as const) {
+  test(`confidential ${method} authenticates code, refresh and revocation without consuming invalid attempts`, async () => {
+    const secret = randomBytes(32).toString("base64url")
+    const base = requireInitializedOptions()
+    const instance = await createFirstPartyOAuth({
+      ...base,
+      clients: [
+        {
+          ...base.clients[0],
+          tokenEndpointAuthMethod: method,
+          clientSecretSha256: tokenDigest(secret),
+        },
+      ],
+    })
+    const authFields = (value: string): Record<string, string> =>
+      method === "client_secret_post" ? { client_secret: value } : {}
+    const authHeaders = (value: string): Record<string, string> =>
+      method === "client_secret_basic"
+        ? {
+            authorization: `Basic ${Buffer.from(`${encodeURIComponent(clientId)}:${encodeURIComponent(value)}`).toString("base64")}`,
+          }
+        : {}
+    const post = (path: string, body: Record<string, string>, value = secret) =>
+      request(
+        path,
+        "POST",
+        { ...body, ...authFields(value) },
+        undefined,
+        authHeaders(value),
+        instance,
+      )
+    const metadata = await (
+      await request(
+        "/.well-known/oauth-authorization-server/oauth",
+        "GET",
+        undefined,
+        undefined,
+        {},
+        instance,
+      )
+    ).json()
+    assert.deepEqual(metadata.token_endpoint_auth_methods_supported, [method])
+    const grant = await approve(requireInitializedF().sessions[0], instance)
+    const code = {
+      grant_type: "authorization_code",
+      client_id: clientId,
+      code: grant.code,
+      code_verifier: grant.verifier,
+      redirect_uri: redirectUri,
+      resource: config.resource,
+    }
+    const missing = await request(
+      "/oauth/token",
+      "POST",
+      code,
+      undefined,
+      {},
+      instance,
+    )
+    assert.equal((await missing.json()).error, "invalid_client")
+    const wrong = await post("/oauth/token", code, "wrong-secret")
+    assert.equal(wrong.status, method === "client_secret_basic" ? 401 : 400)
+    assert.equal((await wrong.json()).error, "invalid_client")
+    if (method === "client_secret_basic")
+      assert.equal(
+        wrong.headers.get("www-authenticate"),
+        'Basic realm="Tadazz OAuth"',
+      )
+    const badPkce = await post("/oauth/token", {
+      ...code,
+      code_verifier: "X".repeat(43),
+    })
+    assert.equal((await badPkce.json()).error, "invalid_grant")
+    const response = await post("/oauth/token", code)
+    assert.equal(response.status, 200, await response.clone().text())
+    const tokens = tokenResponseSchema.parse(await response.json())
+    await instance.verifyAccessToken(tokens.access_token)
+    const refresh = {
+      grant_type: "refresh_token",
+      client_id: clientId,
+      refresh_token: tokens.refresh_token,
+      resource: config.resource,
+    }
+    const invalidRefresh = await post("/oauth/token", refresh, "wrong-secret")
+    assert.equal((await invalidRefresh.json()).error, "invalid_client")
+    const rotatedResponse = await post("/oauth/token", refresh)
+    assert.equal(rotatedResponse.status, 200)
+    const rotated = tokenResponseSchema.parse(await rotatedResponse.json())
+    const invalidRevoke = await post(
+      "/oauth/revoke",
+      { client_id: clientId, token: rotated.refresh_token },
+      "wrong-secret",
+    )
+    assert.equal((await invalidRevoke.json()).error, "invalid_client")
+    await instance.verifyAccessToken(rotated.access_token)
+    assert.equal(
+      (
+        await post("/oauth/revoke", {
+          client_id: clientId,
+          token: rotated.refresh_token,
+        })
+      ).status,
+      200,
+    )
+    await assert.rejects(instance.verifyAccessToken(rotated.access_token))
+    assert.ok(
+      !readFileSync(file(requireInitializedF().sessions[0].owner)).includes(
+        Buffer.from(secret),
+      ),
+    )
+  })
+}
 test("ChatGPT authorization hints are ignored without altering exact client, PKCE, scopes or grant", async () => {
   const hint = "synthetic-user@example.invalid"
   const extras = {

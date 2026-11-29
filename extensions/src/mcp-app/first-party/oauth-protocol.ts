@@ -62,6 +62,11 @@ export interface OAuthClient {
   clientId: string
   redirectUris: readonly string[]
   scopes: readonly string[]
+  /** Omission retains the existing public-client + PKCE contract. */
+  tokenEndpointAuthMethod?:
+    "none" | "client_secret_post" | "client_secret_basic"
+  /** SHA-256 of a deployment-generated high-entropy secret; never the secret. */
+  clientSecretSha256?: string
 }
 
 export interface OAuthCryptoOptions {
@@ -158,7 +163,7 @@ export const pkceChallenge = (verifier: string) => {
 export const randomOpaque = () => randomBytes(24).toString("base64url")
 
 /**
- * Explicit preregistered public clients + PKCE. No caller-controlled metadata
+ * Explicit preregistered public/confidential clients + PKCE. No metadata
  * fetch/DCR, redirect wildcard, signing-key fallback or manager-token reuse.
  */
 
@@ -188,13 +193,19 @@ export function createOAuthProtocol(options: OAuthCryptoOptions) {
   }
 
   for (const client of options.clients) {
+    const method = client.tokenEndpointAuthMethod ?? "none"
     if (
       !bounded.safeParse(client.clientId).success ||
       clients.has(client.clientId) ||
       !client.redirectUris.length ||
       client.redirectUris.length > 4 ||
       !client.scopes.length ||
-      client.scopes.some((scope) => !knownScopes.has(scope))
+      client.scopes.some((scope) => !knownScopes.has(scope)) ||
+      !["none", "client_secret_post", "client_secret_basic"].includes(method) ||
+      (method === "none"
+        ? client.clientSecretSha256 !== undefined
+        : typeof client.clientSecretSha256 !== "string" ||
+          !/^[a-f0-9]{64}$/u.test(client.clientSecretSha256))
     ) {
       throw new Error("Invalid OAuth client configuration")
     }
@@ -340,6 +351,63 @@ export function createOAuthProtocol(options: OAuthCryptoOptions) {
   return Object.freeze({
     config,
     client,
+    authenticateClient(
+      fields: Readonly<Record<string, string>>,
+      authorization: string | null,
+    ): Record<string, string> {
+      let id = fields.client_id
+      let secret: string | undefined
+      let method: "none" | "client_secret_post" | "client_secret_basic" = "none"
+      if (authorization !== null) {
+        // RFC 6749: one client-authentication method per request. Reject even
+        // an empty body secret rather than choosing between credentials.
+        if (Object.hasOwn(fields, "client_secret"))
+          return fail("invalid_client")
+        const match = /^Basic ([A-Za-z0-9+/]+={0,2})$/iu.exec(authorization)
+        if (!match || match[1].length > 4096) return fail("invalid_client")
+        const encoded = match[1]
+        const decoded = Buffer.from(encoded, "base64")
+        if (decoded.toString("base64") !== encoded)
+          return fail("invalid_client")
+        const text = decoded.toString("utf8")
+        if (!Buffer.from(text, "utf8").equals(decoded))
+          return fail("invalid_client")
+        const colon = text.indexOf(":")
+        if (colon < 1) return fail("invalid_client")
+        try {
+          // OAuth Basic encodes each component with application/x-www-form-urlencoded.
+          id = decodeURIComponent(text.slice(0, colon).replace(/\+/gu, " "))
+          secret = decodeURIComponent(
+            text.slice(colon + 1).replace(/\+/gu, " "),
+          )
+        } catch {
+          return fail("invalid_client")
+        }
+        if (Object.hasOwn(fields, "client_id") && fields.client_id !== id) {
+          return fail("invalid_client")
+        }
+        method = "client_secret_basic"
+      } else if (Object.hasOwn(fields, "client_secret")) {
+        secret = fields.client_secret
+        method = "client_secret_post"
+      }
+      if (!bounded.safeParse(id).success) return fail("invalid_client")
+      const selected = client(id)
+      if ((selected.tokenEndpointAuthMethod ?? "none") !== method) {
+        return fail("invalid_client")
+      }
+      if (method !== "none") {
+        if (!secret || secret.length > 1024 || !selected.clientSecretSha256) {
+          return fail("invalid_client")
+        }
+        const actual = createHash("sha256").update(secret, "utf8").digest()
+        const expected = Buffer.from(selected.clientSecretSha256, "hex")
+        if (!timingSafeEqual(actual, expected)) return fail("invalid_client")
+      }
+      const authenticated: Record<string, string> = { ...fields, client_id: id }
+      delete authenticated.client_secret
+      return authenticated
+    },
     readTicket,
     catalogCursorProof(value: unknown) {
       return createHmac("sha256", encryptionKey)
@@ -586,7 +654,20 @@ export function createOAuthProtocol(options: OAuthCryptoOptions) {
         jwks_uri: endpoint("/jwks.json"),
         response_types_supported: ["code"],
         grant_types_supported: ["authorization_code", "refresh_token"],
-        token_endpoint_auth_methods_supported: ["none"],
+        token_endpoint_auth_methods_supported: [
+          ...new Set(
+            [...clients.values()].map(
+              (value) => value.tokenEndpointAuthMethod ?? "none",
+            ),
+          ),
+        ],
+        revocation_endpoint_auth_methods_supported: [
+          ...new Set(
+            [...clients.values()].map(
+              (value) => value.tokenEndpointAuthMethod ?? "none",
+            ),
+          ),
+        ],
         code_challenge_methods_supported: ["S256"],
         authorization_response_iss_parameter_supported: true,
         scopes_supported: [...knownScopes],

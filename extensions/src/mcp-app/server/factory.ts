@@ -133,6 +133,10 @@ function registeredServer(
       visibility,
     }
     const settings = {
+      title: name
+        .split("_")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" "),
       description: descriptions[name],
       inputSchema: inputs[name],
       outputSchema: outputs[name],

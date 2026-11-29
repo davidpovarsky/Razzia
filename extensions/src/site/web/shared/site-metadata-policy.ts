@@ -32,9 +32,16 @@ export function resolveSiteMetadata({
   const view =
     legalView ??
     (requestedView &&
-    ["store", "how", "pricing", "custom", "demo", "product"].includes(
-      requestedView,
-    )
+    [
+      "store",
+      "how",
+      "pricing",
+      "custom",
+      "demo",
+      "product",
+      "integrations",
+      "support",
+    ].includes(requestedView)
       ? requestedView
       : "home")
   const native = /^\/(?:manager|party|display|game)(?:\/|$)/u.test(path)
@@ -48,6 +55,8 @@ export function resolveSiteMetadata({
     how: "How it works",
     pricing: "Pricing",
     custom: "Custom shows",
+    integrations: "AI integrations",
+    support: "Support",
     demo: "Try a round",
     login: "Log in",
     signup: "Create account",
