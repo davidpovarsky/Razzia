@@ -8,7 +8,7 @@ export type BillingCurrency = z.infer<typeof billingCurrencySchema>
 
 export const billingPriceSchema = z.strictObject({
   currency: billingCurrencySchema,
-  priceId: z.string().regex(/^pri_[a-z0-9]{26}$/u),
+  priceId: z.string().regex(/^(?:pri_[a-z0-9]{26}|prod_[A-Za-z0-9]{10,64})$/u),
   amountMinor: z.number().int().positive().max(100_000_000),
 })
 
@@ -113,6 +113,7 @@ export interface BillingUsage {
 }
 
 export interface BillingSnapshot {
+  legacyAccess?: boolean
   enabled: boolean
   configured: boolean
   environment: "sandbox" | "live"

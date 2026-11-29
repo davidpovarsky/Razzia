@@ -3,6 +3,7 @@ import { billingCatalogSchema, type BillingPlan } from "../../core/billing"
 import { BillingError } from "./errors"
 
 export interface BillingConfig {
+  provider?: "paddle" | "creem"
   enabled: boolean
   publishPricing?: boolean
   environment: "sandbox" | "live"
@@ -15,7 +16,15 @@ export interface BillingConfig {
 
 export function readBillingConfig(env = process.env): BillingConfig {
   const enabled = env.TADAZZ_BILLING_ENABLED === "true"
-  const environment = env.PADDLE_ENVIRONMENT ?? "sandbox"
+  const provider = env.TADAZZ_BILLING_PROVIDER ?? "paddle"
+
+  if (provider !== "paddle" && provider !== "creem") {
+    throw new BillingError("configuration", 503)
+  }
+
+  const environment =
+    (provider === "creem" ? env.CREEM_ENVIRONMENT : env.PADDLE_ENVIRONMENT) ??
+    "sandbox"
 
   if (environment !== "sandbox" && environment !== "live") {
     throw new BillingError("configuration", 503)
@@ -42,14 +51,19 @@ export function readBillingConfig(env = process.env): BillingConfig {
   }
 
   return {
+    provider,
     enabled,
     publishPricing,
     environment,
     catalog,
     graceMs: graceHours * 3_600_000,
-    apiKey: env.PADDLE_API_KEY ?? "",
+    apiKey:
+      (provider === "creem" ? env.CREEM_API_KEY : env.PADDLE_API_KEY) ?? "",
     clientToken: env.PADDLE_CLIENT_TOKEN ?? "",
-    webhookSecret: env.PADDLE_WEBHOOK_SECRET ?? "",
+    webhookSecret:
+      (provider === "creem"
+        ? env.CREEM_WEBHOOK_SECRET
+        : env.PADDLE_WEBHOOK_SECRET) ?? "",
   }
 }
 
@@ -61,6 +75,28 @@ export function hasBillingClientToken(config: BillingConfig): boolean {
 
 /** Local readiness only; provider prices are still verified at checkout. */
 export function isBillingCheckoutConfigured(config: BillingConfig): boolean {
+  if (config.provider === "creem") {
+    return Boolean(
+      config.enabled &&
+      config.webhookSecret.trim() &&
+      (config.environment === "live"
+        ? /^creem_(?!test_)[A-Za-z0-9]+$/u
+        : /^creem_test_[A-Za-z0-9]+$/u
+      ).test(config.apiKey) &&
+      config.catalog.length &&
+      config.catalog.every(
+        (plan) =>
+          plan.kind === "single" &&
+          plan.games === 1 &&
+          plan.prices.every(
+            (price) =>
+              /^prod_[A-Za-z0-9]{10,64}$/u.test(price.priceId) &&
+              ["USD", "EUR"].includes(price.currency),
+          ),
+      ),
+    )
+  }
+
   return Boolean(
     config.enabled &&
     config.apiKey.trim() &&

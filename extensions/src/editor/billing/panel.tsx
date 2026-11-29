@@ -1,4 +1,4 @@
-import { billingCurrencies, type BillingCurrency } from "../../core/billing"
+import type { BillingCurrency } from "../../core/billing"
 import type { BillingPanelProps } from "./types"
 import { BillingPlanList } from "./plan-list"
 
@@ -31,11 +31,12 @@ export function BillingPanel(props: BillingPanelProps) {
           {!data.configured && (
             <p className="text-muted-foreground text-sm">{t("notReady")}</p>
           )}
+          {data.legacyAccess && <p role="status">{t("legacyAccess")}</p>}
           <ui.Select
             label={t("currency")}
             value={props.currency}
             onChange={(value) => props.onCurrency(value as BillingCurrency)}
-            options={billingCurrencies.map((currency) => ({
+            options={data.currencies.map((currency) => ({
               value: currency,
               label: t(`currencies.${currency}`),
             }))}
@@ -74,7 +75,7 @@ export function BillingPanel(props: BillingPanelProps) {
               )}
             </p>
           ))}
-          <BillingPlanList {...props} />
+          {!data.legacyAccess && <BillingPlanList {...props} />}
           {data.games.length > 0 && (
             <>
               <h3 className="font-semibold">{t("usage")}</h3>
