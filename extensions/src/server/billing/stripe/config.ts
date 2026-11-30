@@ -17,6 +17,7 @@ export interface StripeBillingConfig {
   accountId: string
   merchantApproved: boolean
   readinessVerified: boolean
+  automaticTax?: boolean
   catalog: BillingPlan[]
   products: Record<string, string>
 }
@@ -55,6 +56,9 @@ export function readStripeBillingConfig(
     accountId: env.STRIPE_ACCOUNT_ID ?? "",
     merchantApproved: env.TADAZZ_STRIPE_MERCHANT_APPROVED === "true",
     readinessVerified: env.TADAZZ_STRIPE_LIVE_READY === "true",
+    automaticTax:
+      z.enum(["true", "false"]).parse(env.STRIPE_AUTOMATIC_TAX ?? "true") ===
+      "true",
     catalog: catalog.plans,
     products: catalog.products,
   }

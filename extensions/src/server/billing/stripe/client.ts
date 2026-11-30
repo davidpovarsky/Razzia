@@ -44,7 +44,7 @@ export const stripeSessionSchema = z.object({
     data: z.array(z.object({ quantity: z.literal(1), price })).length(1),
   }),
   automatic_tax: z.object({
-    enabled: z.literal(true),
+    enabled: z.boolean(),
     status: z.string().nullable(),
   }),
   adaptive_pricing: z.object({ enabled: z.literal(false) }),

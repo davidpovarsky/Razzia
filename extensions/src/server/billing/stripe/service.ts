@@ -57,7 +57,18 @@ export class StripeBilling {
       id TEXT PRIMARY KEY, payload TEXT NOT NULL, processed INTEGER NOT NULL DEFAULT 0,
       attempts INTEGER NOT NULL DEFAULT 0, received_at INTEGER NOT NULL);`)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_stripe_intents (
-      intent_id TEXT PRIMARY KEY REFERENCES billing_intents(id), product_id TEXT NOT NULL);`)
+      intent_id TEXT PRIMARY KEY REFERENCES billing_intents(id), product_id TEXT NOT NULL,
+      automatic_tax INTEGER NOT NULL DEFAULT 1);`)
+    const columns = db.sql
+      .prepare("PRAGMA table_info(billing_stripe_intents)")
+      .all() as unknown as Array<{ name: string }>
+
+    if (!columns.some((column) => column.name === "automatic_tax")) {
+      // Existing orders used automatic tax. Preserve that policy across deployment.
+      db.sql.exec(
+        "ALTER TABLE billing_stripe_intents ADD COLUMN automatic_tax INTEGER NOT NULL DEFAULT 1",
+      )
+    }
   }
   private static requestId(tenantId: string, requestId: string) {
     return createHash("sha256")
@@ -181,6 +192,7 @@ export class StripeBilling {
       throw new BillingError("configuration", 503)
     }
 
+    const automaticTax = this.config.automaticTax !== false
     this.db.transaction(() => {
       if (
         this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
@@ -202,9 +214,9 @@ export class StripeBilling {
         )
       this.db.sql
         .prepare(
-          "INSERT INTO billing_stripe_intents(intent_id,product_id) VALUES (?,?)",
+          "INSERT INTO billing_stripe_intents(intent_id,product_id,automatic_tax) VALUES (?,?,?)",
         )
-        .run(id, product.id)
+        .run(id, product.id, automaticTax ? 1 : 0)
     })
     // Persist first; uncertain network responses cannot create a second purchase.
     const session = stripeSessionSchema.parse(
@@ -217,7 +229,7 @@ export class StripeBilling {
           client_reference_id: id,
           metadata: { tadazz_intent_id: id },
           payment_intent_data: { metadata: { tadazz_intent_id: id } },
-          automatic_tax: { enabled: true },
+          automatic_tax: { enabled: automaticTax },
           adaptive_pricing: { enabled: false },
           billing_address_collection: "required",
           allow_promotion_codes: false,
@@ -258,13 +270,18 @@ export class StripeBilling {
     const [item] = session.line_items.data
     const storedProduct = this.db.sql
       .prepare(
-        "SELECT product_id FROM billing_stripe_intents WHERE intent_id=?",
+        "SELECT product_id,automatic_tax FROM billing_stripe_intents WHERE intent_id=?",
       )
-      .get(intent.id) as { product_id: string } | undefined
+      .get(intent.id) as
+      { product_id: string; automatic_tax: number } | undefined
 
     if (
       !offer ||
       !storedProduct ||
+      session.automatic_tax.enabled !== (storedProduct.automatic_tax === 1) ||
+      (!session.automatic_tax.enabled &&
+        (session.total_details.amount_tax !== 0 ||
+          session.automatic_tax.status !== null)) ||
       session.metadata.tadazz_intent_id !== intent.id ||
       session.livemode !== (this.config.environment === "live") ||
       (intent.transaction_id && intent.transaction_id !== session.id) ||
@@ -317,7 +334,11 @@ export class StripeBilling {
     const pi = this.requiredRow(session.id).payment_intent_id
 
     if (session.status === "complete" && session.payment_status === "paid") {
-      if (!pi || session.automatic_tax.status !== "complete") {
+      if (
+        !pi ||
+        (session.automatic_tax.enabled &&
+          session.automatic_tax.status !== "complete")
+      ) {
         throw new BillingError("invalidEvent", 400)
       }
 

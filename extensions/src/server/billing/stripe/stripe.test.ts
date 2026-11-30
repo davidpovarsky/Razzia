@@ -7,8 +7,14 @@ import { BillingService } from "../service"
 import { config as paddleConfig } from "../test-fixture"
 import { publicBillingCatalog } from "../public-catalog"
 import { compatibleStripeConfig, type BillingConfig } from "../config"
-import { stripeCheckoutConfigured, type StripeBillingConfig } from "./config"
+import {
+  readStripeBillingConfig,
+  stripeCheckoutConfigured,
+  type StripeBillingConfig,
+} from "./config"
 import { stripeCheckoutUrl } from "./client"
+import { StripeBilling } from "./service"
+import { BillingDatabase } from "../database"
 
 const participants = [20, 50, 100, 250],
   amounts = [4500, 6500, 8000, 12500]
@@ -103,7 +109,10 @@ function mockSession(
     payment_intent: `pi_ExamplePayment000${counter}`,
     total_details: { amount_discount: 0, amount_shipping: 0, amount_tax: 0 },
     line_items: { has_more: false, data: [{ quantity: 1, price }] },
-    automatic_tax: { enabled: true, status: null as string | null },
+    automatic_tax: {
+      enabled: body.get("automatic_tax[enabled]") === "true",
+      status: null as string | null,
+    },
     adaptive_pricing: { enabled: false },
   }
 }
@@ -305,7 +314,7 @@ function fixture(
     const s = sessions.get(id)!
     s.status = "complete"
     s.payment_status = "paid"
-    s.automatic_tax.status = "complete"
+    s.automatic_tax.status = s.automatic_tax.enabled ? "complete" : null
 
     return s
   }
@@ -330,6 +339,131 @@ function fixture(
 }
 
 describe("additional fixed GBP Stripe provider", () => {
+  it("reads explicit no-tax configuration and preserves the legacy default", () => {
+    expect(
+      readStripeBillingConfig({
+        TADAZZ_STRIPE_ENABLED: "true",
+        STRIPE_AUTOMATIC_TAX: "false",
+      })?.automaticTax,
+    ).toBe(false)
+    expect(
+      readStripeBillingConfig({ TADAZZ_STRIPE_ENABLED: "true" })?.automaticTax,
+    ).toBe(true)
+    expect(() =>
+      readStripeBillingConfig({
+        TADAZZ_STRIPE_ENABLED: "true",
+        STRIPE_AUTOMATIC_TAX: "invalid",
+      }),
+    ).toThrow()
+  })
+  it.each([0, 1, 2, 3])(
+    "settles fixed GBP package %i with no tax, even after configuration changes",
+    async (index) => {
+      const f = fixture({
+        config: { ...config, stripe: { ...stripe, automaticTax: false } },
+      })
+
+      try {
+        const checkout = await f.service.createCheckout(
+          "tenant-a",
+          f.input(index),
+        )
+        expect(f.last()["automatic_tax[enabled]"]).toBe("false")
+        expect(f.last()["adaptive_pricing[enabled]"]).toBe("false")
+        f.service.stripe!.config.automaticTax = true
+        const session = f.paid(checkout.transactionId)
+        expect(session.amount_total).toBe(amounts[index])
+        expect(session.total_details.amount_tax).toBe(0)
+        expect(session.automatic_tax.status).toBeNull()
+        const event = f.event(
+          "checkout.session.completed",
+          checkout.transactionId,
+        )
+        f.deliver(event)
+        f.deliver(event)
+        await f.service.stripe!.drain()
+        expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
+        expect(
+          (await f.service.stripe!.status("tenant-a", checkout.transactionId))
+            .completed,
+        ).toBe(true)
+      } finally {
+        f.service.close()
+      }
+    },
+  )
+  it.each(["enabled", "positive-tax", "unexpected-status"])(
+    "rejects changed no-tax checkout policy: %s",
+    async (mutation) => {
+      const f = fixture({
+        config: { ...config, stripe: { ...stripe, automaticTax: false } },
+      })
+
+      try {
+        const checkout = await f.service.createCheckout("tenant-a", f.input())
+        const session = f.paid(checkout.transactionId)
+
+        if (mutation === "enabled") {
+          session.automatic_tax.enabled = true
+        }
+
+        if (mutation === "positive-tax") {
+          session.total_details.amount_tax = 750
+        }
+
+        if (mutation === "unexpected-status") {
+          session.automatic_tax.status = "complete"
+        }
+
+        f.deliver(f.event("checkout.session.completed", checkout.transactionId))
+        await f.service.stripe!.drain()
+        expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+      } finally {
+        f.service.close()
+      }
+    },
+  )
+  it("preserves automatic tax on existing orders after new orders disable it", async () => {
+    const f = fixture()
+
+    try {
+      const checkout = await f.service.createCheckout("tenant-a", f.input())
+      f.service.stripe!.config.automaticTax = false
+      const session = f.paid(checkout.transactionId)
+      session.total_details.amount_tax = 750
+      f.deliver(f.event("checkout.session.completed", checkout.transactionId))
+      await f.service.stripe!.drain()
+      expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
+    } finally {
+      f.service.close()
+    }
+  })
+  it("migrates existing product bindings with the original automatic-tax policy", () => {
+    const db = new BillingDatabase(":memory:")
+
+    try {
+      db.sql.exec(
+        "CREATE TABLE billing_stripe_intents (intent_id TEXT PRIMARY KEY, product_id TEXT NOT NULL); INSERT INTO billing_stripe_intents VALUES ('legacy-intent','prod_LegacyExample')",
+      )
+      expect(
+        new StripeBilling(db, { ...stripe, automaticTax: false }).config
+          .automaticTax,
+      ).toBe(false)
+      expect(
+        new StripeBilling(db, { ...stripe, automaticTax: false }).config
+          .automaticTax,
+      ).toBe(false)
+      expect(
+        db.sql
+          .prepare(
+            "SELECT product_id,automatic_tax FROM billing_stripe_intents",
+          )
+          .get(),
+      ).toEqual({ product_id: "prod_LegacyExample", automatic_tax: 1 })
+    } finally {
+      db.close()
+    }
+  })
   it("fulfils the exact inclusive GBP amount when the provider reports positive tax", async () => {
     const f = fixture()
 
