@@ -5,9 +5,9 @@ type PublicPrice = BillingPublicCatalog["plans"][number]["prices"][number]
 // Same BOI reference used to set the live catalog (27 November 2026).
 // This is a display quote; the provider's checkout currency stays unchanged.
 const usdToGbp = 3.293 / 4.3227
-// Preserve the latest approved whole-pound display; checkout amounts stay exact.
+// Round indicative quotes to the nearest £5. Provider amounts stay exact.
 function roundedSterlingQuote(amountMinor: number) {
-  return Math.round((amountMinor * usdToGbp) / 100) * 100
+  return Math.round((amountMinor * usdToGbp) / 500) * 500
 }
 
 export function formatSterlingPrice(amountMinor: number, locale?: string) {
