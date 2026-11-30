@@ -419,6 +419,7 @@ body:has(.native-editor-shell)
 .native-editor-shell
   :is(.native-editor-fields, [data-testid="editor-timeline"]) {
   --color-answer-1: #e5ff37;
+  --color-answer-1-foreground: #21152d;
 }
 
 /* Shared editor selection states: explicitly override the legacy utility palette. */
@@ -458,7 +459,7 @@ body:has(.native-editor-shell)
 }
 .native-editor-shell
   :is(.editor-workspace-panel, .ux-editor-header)
-  .bg-primary {
+  .bg-primary:not(.ux-editor-secondary) {
   background-color: #e5ff37 !important;
   color: #21152d;
 }
@@ -484,10 +485,7 @@ body:has(.native-editor-shell)
   filter: saturate(0.35);
 }
 
-/* Native answer fields use readable ink on their bright answer palette. */
-.native-editor-fields [data-answer-display] {
-  color: #21152d;
-}
-.native-editor-fields [data-answer-index="4"] {
-  color: #fff;
+/* Correct-answer marks remain visible against their white control surface. */
+.native-editor-fields {
+  --color-correct: var(--color-green-700);
 }

@@ -110,6 +110,7 @@ const QuestionEditorAnswers = () => {
                   <div
                     data-answer-display={visual?.display ?? "text"}
                     data-answer-index={i}
+                    style={{ color: `var(--color-answer-${i + 1}-foreground)` }}
                     className={clsx(
                       "flex flex-col gap-2.5 rounded-2xl px-4 py-4",
                       ANSWERS_COLORS[i],
