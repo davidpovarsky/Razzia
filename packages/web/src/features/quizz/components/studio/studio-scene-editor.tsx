@@ -239,7 +239,7 @@ export const StudioSceneEditor = () => {
   )
   const hasTimedPreview = Boolean(
     scene &&
-    !["leaderboard", "interimResults", "answerRecap"].includes(scene.kind),
+    !["leaderboard", "interimResults"].includes(scene.kind),
   )
   const configuredDurationMs = (() => {
     if (scene && "durationSeconds" in scene) {
