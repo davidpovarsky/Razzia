@@ -1,0 +1,18 @@
+
+Running 13 tests using 1 worker
+
+  ✓   1 .ux-integration/oauth-login.spec.ts:109:1 › expired pending ticket is not restored by a successful native login (3.2s)
+  ✓   2 .ux-integration/oauth-login.spec.ts:128:1 › a replacement request supersedes the old ticket before native login (3.1s)
+  ✓   3 .ux-integration/oauth-login.spec.ts:139:1 › a real cross-tab native session replacement cancels the pending handoff (4.8s)
+  ✓   4 .ux-integration/oauth-login.spec.ts:162:3 › small iPhone account access › the primary login action fits the initial viewport and completes the real consent handoff (3.4s)
+  ✓   5 .ux-integration/oauth-login.spec.ts:182:3 › small iPhone account access › Hebrew login keeps its action visible without horizontal overflow (1.3s)
+  ✓   6 .ux-integration/oauth-login.spec.ts:207:3 › small iPhone account access › focused fields and all account actions remain reachable in a keyboard-sized viewport (5.9s)
+  ✓   7 .ux-integration/social-login.spec.ts:38:1 › unconfigured providers preserve email login without dead buttons (1.3s)
+  ✓   8 .ux-integration/social-login.spec.ts:48:1 › Windows prefers Google, retains Apple, and starts only the chosen method (2.1s)
+  ✓   9 .ux-integration/social-login.spec.ts:85:1 › compiled callback completes once and preserves first-party MCP consent without approving it (5.5s)
+  ✓  10 .ux-integration/social-login.spec.ts:126:1 › existing-account linking requires a password and keeps the provider email read-only (1.7s)
+  ✓  11 .ux-integration/social-login.spec.ts:175:1 › cancelled and expired callbacks retain a usable email fallback (1.3s)
+  ✓  12 .ux-integration/social-login.spec.ts:193:1 › external Google mailbox guidance is localized and preserves MCP consent through email registration (3.9s)
+  ✓  13 .ux-integration/social-login.spec.ts:260:3 › Apple device and Hebrew layout › Apple comes first, both buttons are reachable and branded assets load without overflow (1.2s)
+
+  13 passed (43.9s)

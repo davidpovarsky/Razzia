@@ -1,0 +1,34 @@
+{
+  "baseImage": "sha256:321dba1aec16bc346495aeff2ed3d59ec0471a5eaac3568a678f67d6eed3033a",
+  "baseLayersPreserved": true,
+  "baseMediaVerification": {
+    "bytes": 181188490,
+    "files": 318,
+    "ok": true
+  },
+  "candidateCompleteImageVerification": {
+    "bytes": 205349214,
+    "files": 499,
+    "ok": true
+  },
+  "diskAdmission": {
+    "backupAllowanceFactor": 1.15,
+    "configBytes": 179291690,
+    "configFiles": 466,
+    "freeBytes": 311492608,
+    "operatingMarginBytes": 20000000,
+    "requiredBytes": 254949881,
+    "twoLayerBytes": 28764438
+  },
+  "failure": "Isolated candidate health timeout",
+  "finished": 1796039293.2628446,
+  "image": "sha256:ac6e4fb5f19efcb795392f3b319f994438bb3b2d4309b1e30e74c95ff1e79d0c",
+  "imageBuildLogSha256": "677256dc3e872737379334e2f492dc9d25f5ac418c12bb1779584f40775b7797",
+  "isolatedCandidateRemoved": true,
+  "manifestSha256": "1bbf70901ac18ba9656c9b1938789483f3ddc16d65a5d10fec45d5d961a13ab7",
+  "productionChanged": false,
+  "releaseDir": "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb",
+  "revision": "50f6c8debefb269b0dd5aff6db6754849407835b",
+  "started": 1796039240.7035775,
+  "success": false
+}

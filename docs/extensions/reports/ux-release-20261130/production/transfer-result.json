@@ -1,0 +1,16 @@
+{
+  "action": "stage",
+  "archiveBytes": 5117705,
+  "archiveSha256": "5204e32f212c7339ddebf45c75014dc8ff91af4a62fd2fd851a25c5e0c695697",
+  "freeBytesAfter": 311513088,
+  "freeBytesBefore": 327380992,
+  "fullExpectedFiles": 519,
+  "ok": true,
+  "productionContainersChanged": false,
+  "providedFiles": 100,
+  "releaseDir": "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb",
+  "releaseManifestSha256": "1bbf70901ac18ba9656c9b1938789483f3ddc16d65a5d10fec45d5d961a13ab7",
+  "revision": "50f6c8debefb269b0dd5aff6db6754849407835b",
+  "transport": "authenticated-ssh-binary-stdin",
+  "verifiedTransferArchiveRemoved": true
+}

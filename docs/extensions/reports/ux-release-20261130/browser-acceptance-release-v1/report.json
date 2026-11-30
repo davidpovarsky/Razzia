@@ -1,0 +1,53 @@
+{
+  "run": "release-v1",
+  "started": "2026-11-30T11:41:41.450Z",
+  "buildReceiptSha256": "951560b98c8f6e382e30d6a373e224a68afeee9a58787902f4a66bb762a59dd2",
+  "candidateIndexSha256": "a08175f112403ba28d18fa4f83362c223d83ff21f04ab7c18ce38a29eb9924d0",
+  "checks": [
+    {
+      "name": "19 game gallery, single audience filter, search",
+      "passed": true
+    },
+    {
+      "name": "mobile gallery no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "silent hover real stage",
+      "passed": true
+    },
+    {
+      "name": "click preview and close",
+      "passed": true
+    },
+    {
+      "name": "duck illustration contained, four visible answers, yellow selection",
+      "passed": true,
+      "choices": 4,
+      "contain": "contain",
+      "underlay": false
+    },
+    {
+      "name": "theme selection returns to same question",
+      "passed": true
+    },
+    {
+      "name": "upgraded royal theme opens with answers",
+      "passed": true
+    },
+    {
+      "name": "pricing cleanup with actual public catalogue snapshot",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "gallery-desktop.jpg",
+    "gallery-phone.jpg",
+    "duck-editor.jpg",
+    "royal-editor.jpg",
+    "pricing.jpg"
+  ],
+  "success": true,
+  "finished": "2026-11-30T11:41:56.576Z"
+}

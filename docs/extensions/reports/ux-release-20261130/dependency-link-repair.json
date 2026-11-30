@@ -1,0 +1,10 @@
+{
+  "reason": "pnpm exec triggered automatic install; restore task-local links to accepted cached dependencies without shared changes",
+  "changed": [
+    {
+      "path": "packages/web/node_modules/@hookform/resolvers",
+      "from": "/mnt/development/projects/tadazz-explore-preview-90c839d-20261126/node_modules/.pnpm/@hookform+resolvers@5.9.1_react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0__zod@4.6.6/node_modules/@hookform/resolvers",
+      "to": "/mnt/development/projects/tadazz-explore-preview-90c839d-20261126/node_modules/.pnpm/@hookform+resolvers@5.9.1_@standard-schema+spec@1.1.0_react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0__zod@4.6.6/node_modules/@hookform/resolvers"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "status": "PASSED",
+  "observedAtUTC": "2026-11-30T11:55:10.291590+00:00",
+  "deployedSource": "50f6c8debefb269b0dd5aff6db6754849407835b",
+  "container": {
+    "id": "2a20c83b0c60f378aee02b626c7bc6ec9f63ddce60189f9db65e4af95ecefb33",
+    "image": "sha256:ac6e4fb5f19efcb795392f3b319f994438bb3b2d4309b1e30e74c95ff1e79d0c",
+    "running": true
+  },
+  "publicIndex": {
+    "status": 200,
+    "sha256": "a08175f112403ba28d18fa4f83362c223d83ff21f04ab7c18ce38a29eb9924d0",
+    "bytes": 3641
+  },
+  "accountMode": {
+    "status": 200,
+    "sha256": "766a409f3893ab7b2cbb0c2473a42e8192b992d268e722c87debe780e7b03f8b",
+    "bytes": 53,
+    "body": {
+      "accountsEnabled": true,
+      "socialProviders": [
+        "google"
+      ]
+    }
+  },
+  "billingConfig": {
+    "status": 200,
+    "sha256": "c727f1e38a4c4fbebbe3c5285b255344a345f92518c678d2ab3106ad02decb75",
+    "bytes": 79,
+    "body": {
+      "enabled": true,
+      "configured": true,
+      "environment": "live",
+      "catalogAvailable": true
+    }
+  },
+  "catalog": {
+    "status": 200,
+    "sha256": "bf62c1c9fcd87ea6796846ab11136cfdd3da90c41adacfceb28a34c44ab1e6ad",
+    "bytes": 680,
+    "body": {
+      "enabled": true,
+      "configured": true,
+      "pricingPublished": true,
+      "environment": "live",
+      "currencies": [
+        "USD"
+      ],
+      "plans": [
+        {
+          "id": "single-20",
+          "version": 1,
+          "kind": "single",
+          "games": 1,
+          "participants": 20,
+          "phoneMinutes": 0,
+          "prices": [
+            {
+              "currency": "USD",
+              "amountMinor": 6013
+            }
+          ]
+        },
+        {
+          "id": "single-50",
+          "version": 1,
+          "kind": "single",
+          "games": 1,
+          "participants": 50,
+          "phoneMinutes": 0,
+          "prices": [
+            {
+              "currency": "USD",
+              "amountMinor": 8351
+            }
+          ]
+        },
+        {
+          "id": "single-100",
+          "version": 1,
+          "kind": "single",
+          "games": 1,
+          "participants": 100,
+          "phoneMinutes": 0,
+          "prices": [
+            {
+              "currency": "USD",
+              "amountMinor": 10689
+            }
+          ]
+        },
+        {
+          "id": "single-250",
+          "version": 1,
+          "kind": "single",
+          "games": 1,
+          "participants": 250,
+          "phoneMinutes": 0,
+          "prices": [
+            {
+              "currency": "USD",
+              "amountMinor": 16702
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "oauthMetadata": {
+    "status": 200,
+    "sha256": "41293600795f9ae35ecbe0b979901b95b0513ebd0ae4fbd59104f2c7e39c0a4b",
+    "bytes": 726,
+    "body": {
+      "issuer": "https://tadazz.com/oauth",
+      "authorization_endpoint": "https://tadazz.com/oauth/authorize",
+      "token_endpoint": "https://tadazz.com/oauth/token",
+      "revocation_endpoint": "https://tadazz.com/oauth/revoke",
+      "jwks_uri": "https://tadazz.com/oauth/jwks.json",
+      "response_types_supported": [
+        "code"
+      ],
+      "grant_types_supported": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "token_endpoint_auth_methods_supported": [
+        "none",
+        "client_secret_post"
+      ],
+      "revocation_endpoint_auth_methods_supported": [
+        "none",
+        "client_secret_post"
+      ],
+      "code_challenge_methods_supported": [
+        "S256"
+      ],
+      "authorization_response_iss_parameter_supported": true,
+      "scopes_supported": [
+        "tadazz.catalog.read",
+        "tadazz.drafts.write",
+        "tadazz.drafts.read",
+        "tadazz.library.write",
+        "tadazz.exports.read"
+      ]
+    }
+  },
+  "health": {
+    "status": 200,
+    "sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+    "bytes": 15,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "publicRenderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 2988927,
+      "sha256": "0d67de63bae8144469d34dcac6d223c0bfbcceb3a09d942fb81546464f10f757",
+      "status": 200
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 474567,
+      "sha256": "5ee36d622f23731c93e4bd04bc4417f5225c4237dc81c3876c2e449f316c931b",
+      "status": 200
+    }
+  ],
+  "phoneGateway": {
+    "id": "c29ea46f10ff6da76428b2f296ff1468c512ec9e2af76eba552d7a144766b202",
+    "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+    "running": true
+  },
+  "rollbackContainer": "tadazz-pre-ux-50f6c8debefb",
+  "privateBackup": {
+    "path": "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb/production-data-private.tar.gz",
+    "bytes": 169455855,
+    "sha256": "95b5e779f4f941dc5cef6960c04552c7d1cfb9f64ddaa3f918d762047315b833",
+    "mode": "0600",
+    "archiveVerifiedAtCutover": true
+  },
+  "preservation": {
+    "environmentUnchanged": true,
+    "mountsUnchanged": true,
+    "hostConfigurationUnchanged": true,
+    "billingUnchanged": true,
+    "gatewayUnchanged": true,
+    "privatePayloadFilesUnchanged": 454
+  },
+  "freeBytes": 123248640,
+  "realPurchases": false
+}

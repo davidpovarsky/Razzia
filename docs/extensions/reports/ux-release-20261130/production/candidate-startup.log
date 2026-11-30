@@ -1,0 +1,8 @@
+2026-11-30 11:50:30,172 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2026-11-30 11:50:30,174 INFO supervisord started with pid 26
+2026-11-30 11:50:31,177 INFO spawned: 'nginx' with pid 39
+2026-11-30 11:50:31,180 INFO spawned: 'socket' with pid 40
+2026-11-30 11:50:32,191 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-30 11:50:32,192 INFO success: socket entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+Game cleanup task started
+Tadazz protected native host listening on loopback

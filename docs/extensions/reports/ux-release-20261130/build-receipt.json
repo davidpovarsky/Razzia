@@ -1,0 +1,91 @@
+{
+  "artifactManifest": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/artifacts.json",
+  "artifactManifestSha256": "671e5d9f37599d2a8cb8609597659efacdc8851277a555113a494d589e815789",
+  "candidateIndexSha256": "a08175f112403ba28d18fa4f83362c223d83ff21f04ab7c18ce38a29eb9924d0",
+  "changedDuringBuild": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ],
+  "commands": [
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "qa/build-application-preview.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-ux-release-20261130/extensions",
+      "exit": 0,
+      "finished": 1796038822.709105,
+      "log": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/application-preview.log",
+      "name": "application-preview",
+      "started": 1796038817.7220914
+    },
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-production-site.mjs",
+        "--out-dir",
+        "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/web"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-ux-release-20261130",
+      "exit": 0,
+      "finished": 1796038831.197281,
+      "log": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/site.log",
+      "name": "site",
+      "started": 1796038822.7091613
+    },
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "extensions/src/mcp-app/widget/build-full-show.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-ux-release-20261130",
+      "exit": 0,
+      "finished": 1796038841.614851,
+      "log": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/widget.log",
+      "name": "widget",
+      "started": 1796038831.1973412
+    },
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-native-host.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-ux-release-20261130",
+      "exit": 0,
+      "finished": 1796038846.4308355,
+      "log": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/native-host.log",
+      "name": "native-host",
+      "started": 1796038841.6150668
+    }
+  ],
+  "finished": 1796038847.819986,
+  "head": "302c888d8a3980fc8d57c8957c22aa71ff634a19",
+  "nativeArtifactSha256": "749fff9b20e4effe9837d9da31fc61532495298b71d2fac56e03abf4ec5a1a07",
+  "nativeHostSha256": "96ff2bca6132f37ce40db8a640a285241bdc931f3f1dfeae4b295c30530002ef",
+  "nativeOutput": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/native",
+  "output": "/mnt/development/projects/tadazz-ux-release-20261130/.ux-integration/release-v1/web",
+  "productionChanged": false,
+  "resourcesAfter": {
+    "MemAvailableBytes": 3459510272,
+    "SwapFreeBytes": 172032,
+    "at": 1796038847.820112,
+    "developmentFreeBytes": 981950464,
+    "rootFreeBytes": 913555456
+  },
+  "resourcesBefore": {
+    "MemAvailableBytes": 3529428992,
+    "SwapFreeBytes": 172032,
+    "at": 1796038817.7218254,
+    "developmentFreeBytes": 1198608384,
+    "rootFreeBytes": 918327296
+  },
+  "root": "/mnt/development/projects/tadazz-ux-release-20261130",
+  "run": "release-v1",
+  "sourceAfterSha256": "e5c9a0092c60c9de84df6bf41118fe3581758ab8915aa13728fe96e4eaa9cd50",
+  "sourceBeforeSha256": "03465f7991cec3943ebd7c3ca5c0d2bafbb0d86ff21d5838c0fb9c7bc34367ba",
+  "sourceCount": 2488,
+  "sourceFreeze": true,
+  "sourceStableExceptGeneratedManifest": true,
+  "started": 1796038817.7194226,
+  "success": true,
+  "widgetArtifactSha256": "5085c83d5f42b322dd5b13f6297935085cc22cd452768b652fb14646216ccec7"
+}

@@ -1,0 +1,129 @@
+{
+  "baseImage": "sha256:321dba1aec16bc346495aeff2ed3d59ec0471a5eaac3568a678f67d6eed3033a",
+  "baseLayersPreserved": true,
+  "baseMediaVerification": {
+    "bytes": 181188490,
+    "files": 318,
+    "ok": true
+  },
+  "candidateCompleteImageVerification": {
+    "bytes": 205349214,
+    "files": 499,
+    "ok": true
+  },
+  "correctedSyntheticBootstrap": [
+    "TADAZZ_MCP_SERVICE_ENABLED=true",
+    "TADAZZ_AUTH_EMAIL_FROM=fixture@example.invalid"
+  ],
+  "diskAdmission": {
+    "backupAllowanceFactor": 1.15,
+    "configBytes": 179291690,
+    "configFiles": 466,
+    "freeBytes": 311492608,
+    "operatingMarginBytes": 20000000,
+    "requiredBytes": 254949881,
+    "twoLayerBytes": 28764438
+  },
+  "finished": 1796039434.6581044,
+  "image": "sha256:ac6e4fb5f19efcb795392f3b319f994438bb3b2d4309b1e30e74c95ff1e79d0c",
+  "imageBuildLogSha256": "677256dc3e872737379334e2f492dc9d25f5ac418c12bb1779584f40775b7797",
+  "isolatedCandidate": {
+    "authRequired": true,
+    "checks": [
+      {
+        "bytes": 3641,
+        "path": "/",
+        "sha256": "a08175f112403ba28d18fa4f83362c223d83ff21f04ab7c18ce38a29eb9924d0",
+        "status": 200
+      },
+      {
+        "bytes": 3641,
+        "path": "/studio",
+        "sha256": "a08175f112403ba28d18fa4f83362c223d83ff21f04ab7c18ce38a29eb9924d0",
+        "status": 200
+      },
+      {
+        "bytes": 3641,
+        "path": "/games",
+        "sha256": "a08175f112403ba28d18fa4f83362c223d83ff21f04ab7c18ce38a29eb9924d0",
+        "status": 200
+      },
+      {
+        "bytes": 45,
+        "path": "/api/auth/mode",
+        "sha256": "63fc7e1bec5002b8b99a2ad29566d8919ba3cac8db476e30910b74157cca58bd",
+        "status": 200
+      },
+      {
+        "bytes": 79,
+        "path": "/api/billing/config",
+        "sha256": "c727f1e38a4c4fbebbe3c5285b255344a345f92518c678d2ab3106ad02decb75",
+        "status": 200
+      },
+      {
+        "bytes": 680,
+        "path": "/api/billing/catalog",
+        "sha256": "bf62c1c9fcd87ea6796846ab11136cfdd3da90c41adacfceb28a34c44ab1e6ad",
+        "status": 200
+      },
+      {
+        "bytes": 36,
+        "path": "/api/billing",
+        "sha256": "cef60fa1c35e3c795959202a39dc0e62571d723237026c1d5653929ba8458c49",
+        "status": 401
+      },
+      {
+        "bytes": 36,
+        "path": "/api/quizz",
+        "sha256": "cef60fa1c35e3c795959202a39dc0e62571d723237026c1d5653929ba8458c49",
+        "status": 401
+      },
+      {
+        "bytes": 36,
+        "path": "/api/results",
+        "sha256": "cef60fa1c35e3c795959202a39dc0e62571d723237026c1d5653929ba8458c49",
+        "status": 401
+      },
+      {
+        "bytes": 36,
+        "path": "/api/accounts/me",
+        "sha256": "cef60fa1c35e3c795959202a39dc0e62571d723237026c1d5653929ba8458c49",
+        "status": 401
+      },
+      {
+        "bytes": 36,
+        "path": "/api/packages/capabilities",
+        "sha256": "cef60fa1c35e3c795959202a39dc0e62571d723237026c1d5653929ba8458c49",
+        "status": 401
+      },
+      {
+        "bytes": 2988927,
+        "path": "/api/extensions/preview/public-runtime/0d67de63bae8144469d34dcac6d223c0bfbcceb3a09d942fb81546464f10f757/renderer.mjs",
+        "sha256": "0d67de63bae8144469d34dcac6d223c0bfbcceb3a09d942fb81546464f10f757",
+        "status": 200
+      },
+      {
+        "bytes": 474567,
+        "path": "/api/extensions/preview/public-runtime/5ee36d622f23731c93e4bd04bc4417f5225c4237dc81c3876c2e449f316c931b/renderer.css",
+        "sha256": "5ee36d622f23731c93e4bd04bc4417f5225c4237dc81c3876c2e449f316c931b",
+        "status": 200
+      }
+    ],
+    "isolatedCreemReady": true
+  },
+  "isolatedCandidateRemoved": true,
+  "isolatedLiveBillingShape": true,
+  "liveContainerUnchanged": true,
+  "manifestSha256": "1bbf70901ac18ba9656c9b1938789483f3ddc16d65a5d10fec45d5d961a13ab7",
+  "networkDisabled": true,
+  "productionChanged": false,
+  "productionDataMounted": false,
+  "qualificationResumeStarted": 1796039429.490546,
+  "realPurchases": false,
+  "releaseDir": "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb",
+  "reusedBuildAndCompleteImageProof": true,
+  "revision": "50f6c8debefb269b0dd5aff6db6754849407835b",
+  "started": 1796039240.7035775,
+  "success": true,
+  "syntheticProviderCredentials": true
+}

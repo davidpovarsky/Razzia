@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "revision": "50f6c8debefb269b0dd5aff6db6754849407835b",
+  "image": "sha256:ac6e4fb5f19efcb795392f3b319f994438bb3b2d4309b1e30e74c95ff1e79d0c",
+  "previousContainer": "3775a42cdeb25b0c4286c87b13e71803214a80f0eb8c25db47bbc0b8768664e2",
+  "previousImage": "sha256:321dba1aec16bc346495aeff2ed3d59ec0471a5eaac3568a678f67d6eed3033a",
+  "rollbackContainer": "tadazz-pre-ux-50f6c8debefb",
+  "activeGamesEvidence": {
+    "count": 0,
+    "source": "retained-startup-empty-registry-no-subsequent-game-events",
+    "lastCountAt": "2026-11-29T23:17:23.153504965Z",
+    "observedAt": "2026-11-30T11:51:40.271020+00:00",
+    "container": "3775a42cdeb25b0c4286c87b13e71803214a80f0eb8c25db47bbc0b8768664e2",
+    "logBytes": 26232,
+    "logSha256": "458d0a686cdcac148739acc5971bf94bc437d04f86bd7245c49c7c65db7d46d6",
+    "checkStopRaceEliminated": false
+  },
+  "privateBackupSha256": "95b5e779f4f941dc5cef6960c04552c7d1cfb9f64ddaa3f918d762047315b833",
+  "privateBackupPath": "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb/production-data-private.tar.gz",
+  "privateBackupArchiveVerified": true,
+  "container": "2a20c83b0c60f378aee02b626c7bc6ec9f63ddce60189f9db65e4af95ecefb33",
+  "environmentUnchanged": true,
+  "mountsUnchanged": true,
+  "hostConfigurationUnchanged": true,
+  "billingUnchanged": true,
+  "gatewayUnchanged": true,
+  "privatePayloadFilesUnchanged": 454
+}

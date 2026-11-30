@@ -1,0 +1,45 @@
+{
+  "fullArtifactCount": 519,
+  "inheritedFilesVerifiedAtImageGate": 419,
+  "operatorSha256": "803eb31f11f9beeaf6f65549a7d7e4dcc7367975004a1690bea7032db9b85c6a",
+  "overlayApplicationBytes": 14382219,
+  "providedFiles": 100,
+  "request": {
+    "archiveBytes": 5117705,
+    "archiveSha256": "5204e32f212c7339ddebf45c75014dc8ff91af4a62fd2fd851a25c5e0c695697",
+    "releaseDir": "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb",
+    "releaseManifestSha256": "1bbf70901ac18ba9656c9b1938789483f3ddc16d65a5d10fec45d5d961a13ab7",
+    "revision": "50f6c8debefb269b0dd5aff6db6754849407835b",
+    "unpackedBytes": 15605084
+  },
+  "reusedEvidence": {
+    "compiledMergedAuthChecksPassed": 13,
+    "compiledMergedUxChecksPassed": 8,
+    "developmentStrictModeReplay": "REUSED from accepted social source; compiled run does not claim replay",
+    "noRealPurchase": true,
+    "priorUxFocusedTests": 119,
+    "priorUxSource": "c8194d7d89bd0c506ae368da5dc174c4d29c9613",
+    "source": "50f6c8debefb269b0dd5aff6db6754849407835b",
+    "testHarnessAdaptations": [
+      "Copied existing auth tests to task-owned QA, pointed imports/mail to isolated config",
+      "Used approved renamed registration switch; no authentication assertions removed",
+      "Excluded one test explicitly requiring development StrictMode; retained accepted evidence"
+    ],
+    "unchangedAuthAndMcpFilesVerified": [
+      "packages/socket/src/api/routes/auth.ts",
+      "packages/socket/src/api/routes/social-auth.ts",
+      "packages/socket/src/services/social-identity.ts",
+      "packages/socket/src/services/social-login-store.ts",
+      "packages/socket/src/services/account-db.ts",
+      "extensions/src/mcp-app/first-party/oauth-protocol.ts",
+      "extensions/src/mcp-app/first-party/oauth.ts",
+      "extensions/src/mcp-app/server/factory.ts"
+    ],
+    "updatedPricingChecksPassed": 3,
+    "visualReview": [
+      "gallery-desktop",
+      "duck-editor",
+      "pricing"
+    ]
+  }
+}

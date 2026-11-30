@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb/deploy-approved-ux-live.py", line 86, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ubuntu/tadazz-ux-release-20261130-50f6c8debefb/deploy-approved-ux-live.py", line 32, in main
+    if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(release) or path.stat().st_size!=pin['bytes'] or base.digest(path)!=pin['sha256']:raise RuntimeError('Artifact changed')
+                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Artifact changed

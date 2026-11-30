@@ -1,0 +1,54 @@
+{
+  "source": "50f6c8debefb269b0dd5aff6db6754849407835b",
+  "started": "2026-11-30T11:54:31.281Z",
+  "origin": "https://tadazz.com",
+  "checks": [
+    {
+      "name": "Actual public gallery, search, hover and click preview",
+      "passed": true
+    },
+    {
+      "name": "Actual public mobile gallery width",
+      "passed": true
+    },
+    {
+      "name": "Actual catalogue prices and one disclosure",
+      "passed": true
+    },
+    {
+      "name": "Real purchase action requires login; Google and password access retained",
+      "passed": true
+    },
+    {
+      "name": "Actual dedicated verified reviewer login",
+      "passed": true
+    },
+    {
+      "name": "Actual existing fixture editor and four-answer native preview",
+      "passed": true,
+      "fixtureId": "KIoYcReC39-G6W4Om2FRg",
+      "questions": 5
+    },
+    {
+      "name": "Existing original fixture bytes unchanged",
+      "passed": true,
+      "fixtureId": "KIoYcReC39-G6W4Om2FRg",
+      "sha256": "98883043783f22e73d28c92028a69b14059d754a077572dccea317cd8617a274"
+    },
+    {
+      "name": "Actual native logout",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "forbiddenWrites": [],
+  "screenshots": [
+    "public-gallery.jpg",
+    "public-pricing.jpg",
+    "public-login.jpg",
+    "live-fixture-editor.jpg"
+  ],
+  "success": true,
+  "realPurchases": false,
+  "finished": "2026-11-30T11:54:45.334Z"
+}

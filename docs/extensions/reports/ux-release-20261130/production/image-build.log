@@ -1,0 +1,28 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  14.45MB
+Step 1/8 : ARG TADAZZ_BASE_IMAGE
+Step 2/8 : FROM ${TADAZZ_BASE_IMAGE}
+ ---> 321dba1aec16
+Step 3/8 : ARG TADAZZ_SOURCE_REVISION
+ ---> Running in a69f968a104e
+ ---> Removed intermediate container a69f968a104e
+ ---> c269212546c8
+Step 4/8 : LABEL org.opencontainers.image.revision=${TADAZZ_SOURCE_REVISION}
+ ---> Running in 78a36321fe53
+ ---> Removed intermediate container 78a36321fe53
+ ---> 26bc52f7538c
+Step 5/8 : LABEL com.tadazz.site.enabled="true"
+ ---> Running in c3f3af78890d
+ ---> Removed intermediate container c3f3af78890d
+ ---> fd4440eb78ea
+Step 6/8 : COPY web/ /app/web/
+ ---> d3ea399a39c1
+Step 7/8 : COPY socket/ /app/socket/
+ ---> 3b4476f150b3
+Step 8/8 : COPY mcp/ /app/mcp/
+ ---> ac6e4fb5f19e
+Successfully built ac6e4fb5f19e
+Successfully tagged tadazz-approved-ux:50f6c8debefb

@@ -1,0 +1,170 @@
+{
+  "README.md": {
+    "bytes": 8073,
+    "sha256": "531be211aba89fc30a3244705b0eaf68e73350d66e1457523e42597943e19e63"
+  },
+  "artifacts.json": {
+    "bytes": 82140,
+    "sha256": "671e5d9f37599d2a8cb8609597659efacdc8851277a555113a494d589e815789"
+  },
+  "assembly-receipt.json": {
+    "bytes": 1957,
+    "sha256": "52eec787fa76054609d1865637348242bd7a6cced1b809f6094c776e5cd51c48"
+  },
+  "auth-browser-results.json": {
+    "bytes": 18090,
+    "sha256": "7ffe4ab91a3a490de784ba9485c706e5c180dce12eae24ef02df770a692d53b9"
+  },
+  "auth-browser.log": {
+    "bytes": 2021,
+    "sha256": "492a0793e3f7f993abfd5f8ce605d9172bc78b22aab0d0d91ad59fe51b0c5827"
+  },
+  "browser-acceptance-release-v1/duck-editor.jpg": {
+    "bytes": 155642,
+    "sha256": "319ef1bfbb0abba8bffc2514a410eb6893c442a5d1766189eb5818606ccc46db"
+  },
+  "browser-acceptance-release-v1/gallery-desktop.jpg": {
+    "bytes": 153349,
+    "sha256": "31f525071e1d23cfec1654e0513a6ed3404b659b1dfeea4916a49991ce004c81"
+  },
+  "browser-acceptance-release-v1/gallery-phone.jpg": {
+    "bytes": 42095,
+    "sha256": "46323065da02eb6a5cd0944c19fa11daa3351edcfb6380c8388c3c945b0ec656"
+  },
+  "browser-acceptance-release-v1/pricing.jpg": {
+    "bytes": 54912,
+    "sha256": "6ee09f5095e84f41d1a1e0ce599061f211a8f72dc59d1ae5e6c3629a9b2a08b2"
+  },
+  "browser-acceptance-release-v1/report.json": {
+    "bytes": 1306,
+    "sha256": "984e878b428fc9e186b8d27a5424e52540c015940988b141dba94249d06890a3"
+  },
+  "browser-acceptance-release-v1/royal-editor.jpg": {
+    "bytes": 221470,
+    "sha256": "e471f81a3a3921f9a3bdf9073200b78cd0d8de7ea3c24796609e6bd1f3e43887"
+  },
+  "build-receipt.json": {
+    "bytes": 3652,
+    "sha256": "951560b98c8f6e382e30d6a373e224a68afeee9a58787902f4a66bb762a59dd2"
+  },
+  "combined-browser.mjs": {
+    "bytes": 6920,
+    "sha256": "488a6dc77e08c5cd3c8be3ee1fe947fd589ffa2b21f01fe5f1ac191290e49ab3"
+  },
+  "dependency-link-repair.json": {
+    "bytes": 713,
+    "sha256": "875401330beb015cd7293152e2b71df51e6d950a61fa3d3451e81fa969d83554"
+  },
+  "evidence-reuse.json": {
+    "bytes": 1253,
+    "sha256": "3c43d12803eaacfde75508da07074922b0e7c16c1632ccaab45c68029482b8ae"
+  },
+  "ext-types.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-browser.mjs": {
+    "bytes": 7163,
+    "sha256": "8e55aac1cb730dbdaa184e0f60d955c8ab4d5d34b95b5d7be06ff46ea934f442"
+  },
+  "live-browser/live-fixture-editor.jpg": {
+    "bytes": 158487,
+    "sha256": "351165769ffae79458bf81aa536543cdfc52be5d79408adc226cc30e784c5e01"
+  },
+  "live-browser/public-gallery.jpg": {
+    "bytes": 199008,
+    "sha256": "10b6a110564a54b868c22678d7fa525efb8d551830379e12fcc08986a7ee774c"
+  },
+  "live-browser/public-login.jpg": {
+    "bytes": 42877,
+    "sha256": "6528d0cd3f6ce511344aaf8fc8980cad37f4cddc12914b6521f7db32f300f57f"
+  },
+  "live-browser/public-pricing.jpg": {
+    "bytes": 71190,
+    "sha256": "bd38c6edc845a5807a308cd6fe047508ba43d63e6ce40c6b7b7317cf6e8c9fdc"
+  },
+  "live-browser/report.attempt1.json": {
+    "bytes": 1561,
+    "sha256": "b5316754b733c29c1be19b300e7ba78791978ea2eb8cc8787855a421cf188e28"
+  },
+  "live-browser/report.json": {
+    "bytes": 1384,
+    "sha256": "c6e8afac54677ca874c8149b88e30f112724eccb4d2b0a98de22dfb022f5a8c6"
+  },
+  "pricing-tests.log": {
+    "bytes": 491,
+    "sha256": "dacd18c4922ef5b497f2a4a0ddc8944653b69ede57535ffabebf57aa5ed84858"
+  },
+  "production-release.py": {
+    "bytes": 25874,
+    "sha256": "803eb31f11f9beeaf6f65549a7d7e4dcc7367975004a1690bea7032db9b85c6a"
+  },
+  "production/application-preview-build.json": {
+    "bytes": 1754,
+    "sha256": "3605bd917b4a75758b67442886708d34e24506bc2008d53570ac88c307258166"
+  },
+  "production/candidate-startup.attempt2.log": {
+    "bytes": 733,
+    "sha256": "1468289cc37de998b77840b4f1e2418be51c6a07575b312d131564bb123640df"
+  },
+  "production/candidate-startup.log": {
+    "bytes": 733,
+    "sha256": "e14d3291bb864532c5ecd36d5668996d31d074b59a94ef218e1f86f0fd04393b"
+  },
+  "production/deploy-approved-ux-live.py": {
+    "bytes": 7640,
+    "sha256": "614caf94ca16c63e6227b56f39531701888a8d64372ffb12efb5a7bda79f46fa"
+  },
+  "production/deploy-approved-ux-overlay.py": {
+    "bytes": 8132,
+    "sha256": "ecd881c8b97ad537082c2141790a38f60ec499f223b54b7e8b27e619eec1c7bb"
+  },
+  "production/deployment-result.json": {
+    "bytes": 1382,
+    "sha256": "cd74e6722aacb08b658bca82aa7a81f971c21d655b9627c1bf170366c62ed9c8"
+  },
+  "production/deployment-run.log": {
+    "bytes": 764,
+    "sha256": "7c2c30dd1930371abd1ab4449df6b9e0a0fe1e6b47d087fde36ebf9d17735ee9"
+  },
+  "production/final-steady-state.json": {
+    "bytes": 5126,
+    "sha256": "5cb645072a791d081f0524ca4b1ff8123235435f5d0b14fa9f9720e6290064d1"
+  },
+  "production/image-build.log": {
+    "bytes": 1048,
+    "sha256": "677256dc3e872737379334e2f492dc9d25f5ac418c12bb1779584f40775b7797"
+  },
+  "production/image-candidate-receipt.attempt1.json": {
+    "bytes": 1162,
+    "sha256": "d3ec20ff93be22e4729749b3af1cafefe37518a7ea01a6c384c0a6a66f548734"
+  },
+  "production/image-candidate-receipt.attempt2.json": {
+    "bytes": 1397,
+    "sha256": "e6805de3606fcbd00e338485608a14c23ee59322636b1829cbf7818ff3c3dfb0"
+  },
+  "production/image-candidate-receipt.json": {
+    "bytes": 4193,
+    "sha256": "017eb8909214a9f47f94f7910fb95576c245da4ceb1a9901aece265a14d2bf19"
+  },
+  "production/release-manifest.json": {
+    "bytes": 116799,
+    "sha256": "1bbf70901ac18ba9656c9b1938789483f3ddc16d65a5d10fec45d5d961a13ab7"
+  },
+  "production/transfer-result.json": {
+    "bytes": 623,
+    "sha256": "c82e46cf964d369f18d9bf106363d38b22ca30755c63a30996840b63e75ae148"
+  },
+  "qualification-resume.py": {
+    "bytes": 9497,
+    "sha256": "53e613d816c9e035539389959ef07c8b30612ad54c075dd89992eb5ff1ce6f64"
+  },
+  "source-after.json": {
+    "bytes": 313863,
+    "sha256": "e5c9a0092c60c9de84df6bf41118fe3581758ab8915aa13728fe96e4eaa9cd50"
+  },
+  "web-types.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
