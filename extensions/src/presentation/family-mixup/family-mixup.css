@@ -595,7 +595,7 @@
   .fm-world
   .fm-answers[data-images="true"]
   .fm-choice-body {
-  padding: 14px 14px 24px;
+  padding: 14px 14px 64px;
   justify-content: flex-start;
 }
 .tzv4-stage[data-original-family="family-mixup"]
