@@ -343,7 +343,7 @@ const Answers = ({
             : "min-h-0 overflow-y-auto overscroll-contain",
           {
             "flex-1": showAnswersOnly || Boolean(currentVisuals),
-            "justify-end":
+            "[justify-content:safe_flex-end]":
               !isUltraCompact && (showAnswersOnly || Boolean(currentVisuals)),
           },
         )}

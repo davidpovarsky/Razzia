@@ -178,10 +178,10 @@ export function ChoiceResultsView({
               if (isRevealed && !isSurvey) {
                 if (isSolution) {
                   cardColorClass =
-                    "bg-emerald-600 ring-4 ring-emerald-400 text-white shadow-xl"
+                    "bg-emerald-700 ring-4 ring-emerald-400 text-white shadow-xl"
                   isCorrectForButton = true
                 } else {
-                  cardColorClass = "bg-red-700/80 opacity-65 text-white/90"
+                  cardColorClass = "bg-red-800 text-white saturate-50"
                   isCorrectForButton = false
                 }
               }

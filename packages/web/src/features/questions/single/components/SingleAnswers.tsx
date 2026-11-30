@@ -64,7 +64,9 @@ const SingleAnswers = ({
           animationEpochKey={animationEpochKey}
           className={clsx(
             ANSWERS_COLORS[key],
-            answers.length === 5 && key === 4 && "col-span-2",
+            answers.length === 5 &&
+              key === 4 &&
+              (fill ? "sm:col-span-2" : "col-span-2"),
           )}
           label={ANSWERS_LABELS[key]}
           onClick={() => handleSubmit(key)}

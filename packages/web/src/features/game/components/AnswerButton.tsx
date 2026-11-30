@@ -81,7 +81,7 @@ const AnswerButton = ({
           data-tada-entrance={badgePreset !== "none" ? badgePreset : undefined}
           style={badgeStyle}
           className={clsx(
-            "col-start-1 row-start-1 flex shrink-0 items-center justify-center bg-black/20 font-bold",
+            "col-start-1 row-start-1 flex shrink-0 items-center justify-center border border-current font-bold",
             badgePreset !== "none" && `tada-entrance-${badgePreset}`,
             large
               ? "size-9 rounded-lg text-xl sm:size-11 sm:text-2xl md:size-14 md:text-3xl"
@@ -105,9 +105,9 @@ const AnswerButton = ({
         {selected !== undefined && correct === undefined && (
           <span
             className={clsx(
-              "text-foreground col-start-3 row-start-1 flex shrink-0 items-center justify-center rounded-md",
+              "col-start-3 row-start-1 flex shrink-0 items-center justify-center rounded-md",
               large ? "size-6 md:size-8" : "size-5 md:size-6",
-              selected ? "bg-white" : "bg-white/20",
+              selected ? "bg-white text-slate-950" : "bg-white/20",
             )}
           >
             {selected && (
