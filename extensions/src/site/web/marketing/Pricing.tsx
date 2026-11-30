@@ -7,7 +7,7 @@ import {
 import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
-import { formatSterlingPrice, sterlingPrice } from "./pricing-display"
+import { formatBillingPrice, billingDisplayPrice } from "./pricing-display"
 
 type CatalogState =
   | { status: "loading" | "error" }
@@ -57,12 +57,9 @@ export function Pricing({ custom }: { custom: () => void }) {
 
   const data = catalog.status === "ready" ? catalog.data : undefined
   const plans = data?.plans.filter(
-    (plan) => sterlingPrice(plan.prices) !== null,
+    (plan) => billingDisplayPrice(plan.prices) !== null,
   )
   const available = Boolean(plans?.length)
-  const indicative = plans?.some(
-    (plan) => sterlingPrice(plan.prices)?.indicative,
-  )
   const purchasesOpen = Boolean(data?.enabled && data.configured)
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
@@ -113,7 +110,7 @@ export function Pricing({ custom }: { custom: () => void }) {
           )}
           <div className="comparison" aria-label={t("Available licences")}>
             {plans?.map((plan) => {
-              const price = sterlingPrice(plan.prices)
+              const price = billingDisplayPrice(plan.prices)
 
               if (!price) {
                 return null
@@ -134,7 +131,7 @@ export function Pricing({ custom }: { custom: () => void }) {
                     className="section-title pricing-amount"
                     style={{ marginBlock: 20 }}
                   >
-                    <bdi>{formatSterlingPrice(price.amountMinor, locale)}</bdi>
+                    <bdi>{formatBillingPrice(price, locale)}</bdi>
                   </p>
                   <p className="note">
                     {t(
@@ -157,14 +154,6 @@ export function Pricing({ custom }: { custom: () => void }) {
                 : "Account & licences",
             )}
           </SiteLink>
-          {indicative && (
-            <small
-              className="pricing-currency-note"
-              data-pricing-currency-disclosure
-            >
-              {t("GBP estimate · USD at checkout")}
-            </small>
-          )}
         </>
       )}
       <div className="full-cta" style={{ margin: "54px 0" }}>

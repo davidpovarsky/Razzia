@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs"
 import { billingCatalogSchema, type BillingPlan } from "../../core/billing"
 import { BillingError } from "./errors"
+import {
+  readStripeBillingConfig,
+  stripeCheckoutConfigured,
+  withStripePlans,
+  type StripeBillingConfig,
+} from "./stripe/config"
 
 export interface BillingConfig {
   provider?: "paddle" | "creem"
@@ -12,6 +18,7 @@ export interface BillingConfig {
   webhookSecret: string
   catalog: BillingPlan[]
   graceMs: number
+  stripe?: StripeBillingConfig
 }
 
 export function readBillingConfig(env = process.env): BillingConfig {
@@ -50,6 +57,8 @@ export function readBillingConfig(env = process.env): BillingConfig {
     throw new BillingError("configuration", 503)
   }
 
+  const stripe = readStripeBillingConfig(env)
+
   return {
     provider,
     enabled,
@@ -57,6 +66,7 @@ export function readBillingConfig(env = process.env): BillingConfig {
     environment,
     catalog,
     graceMs: graceHours * 3_600_000,
+    ...(stripe ? { stripe } : {}),
     apiKey:
       (provider === "creem" ? env.CREEM_API_KEY : env.PADDLE_API_KEY) ?? "",
     clientToken: env.PADDLE_CLIENT_TOKEN ?? "",
@@ -74,7 +84,9 @@ export function hasBillingClientToken(config: BillingConfig): boolean {
 }
 
 /** Local readiness only; provider prices are still verified at checkout. */
-export function isBillingCheckoutConfigured(config: BillingConfig): boolean {
+export function isPrimaryBillingCheckoutConfigured(
+  config: BillingConfig,
+): boolean {
   if (config.provider === "creem") {
     return Boolean(
       config.enabled &&
@@ -104,4 +116,29 @@ export function isBillingCheckoutConfigured(config: BillingConfig): boolean {
     config.catalog.length &&
     hasBillingClientToken(config),
   )
+}
+
+export function compatibleStripeConfig(config: BillingConfig) {
+  return config.stripe?.environment === config.environment
+    ? config.stripe
+    : undefined
+}
+
+export function isBillingCheckoutConfigured(config: BillingConfig): boolean {
+  return (
+    config.enabled &&
+    (isPrimaryBillingCheckoutConfigured(config) ||
+      stripeCheckoutConfigured(compatibleStripeConfig(config)))
+  )
+}
+
+export function billingOfferPlans(config: BillingConfig): BillingPlan[] {
+  const stripe = compatibleStripeConfig(config)
+
+  return stripeCheckoutConfigured(stripe)
+    ? withStripePlans(
+        isPrimaryBillingCheckoutConfigured(config) ? config.catalog : [],
+        stripe,
+      )
+    : config.catalog
 }

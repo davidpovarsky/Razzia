@@ -2,7 +2,11 @@ import {
   billingCurrencies,
   type BillingPublicCatalog,
 } from "../../core/billing"
-import { isBillingCheckoutConfigured, type BillingConfig } from "./config"
+import {
+  billingOfferPlans,
+  isBillingCheckoutConfigured,
+  type BillingConfig,
+} from "./config"
 
 /** Only explicitly configured live catalog offers are published publicly. */
 export function publicBillingCatalog(
@@ -15,7 +19,7 @@ export function publicBillingCatalog(
     config.catalog.length > 0
   const plans: BillingPublicCatalog["plans"] =
     (configured || pricingPublished) && config.environment === "live"
-      ? config.catalog
+      ? billingOfferPlans(config)
           .filter((plan) => plan.kind !== "upgrade")
           .map((plan) => ({
             id: plan.id,

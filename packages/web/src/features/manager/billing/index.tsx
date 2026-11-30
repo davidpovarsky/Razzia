@@ -39,7 +39,11 @@ export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
     const id =
       new URLSearchParams(window.location.search).get("checkout_id") ?? ""
 
-    return /^ch_[A-Za-z0-9]{10,64}$/u.test(id) ? id : ""
+    return /^(?:ch_[A-Za-z0-9]{10,64}|cs_(?:test|live)_[A-Za-z0-9]{8,200})$/u.test(
+      id,
+    )
+      ? id
+      : ""
   })
   const confirmation = useQuery({
     queryKey: ["billing-checkout", getClientId(), pendingTransactionId],
@@ -104,6 +108,11 @@ export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
           refresh()
 
           return
+        }
+
+        if (checkout.provider === "stripe" && checkout.status === "cancelled") {
+          intent.clear()
+          throw new Error("extensions:billing.errors.invalidRequest")
         }
 
         await openBillingCheckout(checkout, (completed) => {
