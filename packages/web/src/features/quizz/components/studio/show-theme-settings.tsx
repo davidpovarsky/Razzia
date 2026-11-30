@@ -37,7 +37,7 @@ const ThemePackageImporter = lazy(() =>
 
 export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
   const { t, i18n } = useTranslation()
-  const { defaults, updateDefaults } = useStudioEditor()
+  const { defaults, updateDefaults, setActiveTab } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
   const available = useAvailableShowThemes()
   const catalog = useThemeCatalogStatus()
@@ -102,6 +102,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
         : history,
     })
     setPending(null)
+    setActiveTab("questions")
 
     return true
   }
@@ -139,50 +140,55 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
             </Button>
           </div>
         )}
-        <Button
-          type="button"
-          size="sm"
-          className="bg-accent text-accent-foreground min-h-11"
-          onClick={() => {
-            setImportStarted(true)
-            setImporting((value) => !value)
-          }}
-          aria-expanded={importing}
-          data-testid="editor-import-theme-toggle"
-        >
-          {t("extensions:themes.importTheme", "Import theme")}
-        </Button>
-        {importStarted && (
-          <div hidden={!importing}>
-            <Suspense fallback={<p role="status">{t("common:loading")}</p>}>
-              <ThemePackageImporter
-                file={null}
-                themesOnly
-                onFileConsumed={() => undefined}
-                onImported={() => setImported(true)}
-              />
-            </Suspense>
-          </div>
-        )}
-        {imported && (
-          <p role="status" className="text-muted-foreground text-sm">
-            {t(
-              "extensions:themes.imported",
-              "Theme installed. Choose it below, then save your game.",
+        <details className="ux-advanced-options">
+          <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
+          <div className="ux-advanced-content">
+            <Button
+              type="button"
+              size="sm"
+              className="bg-accent text-accent-foreground min-h-11"
+              onClick={() => {
+                setImportStarted(true)
+                setImporting((value) => !value)
+              }}
+              aria-expanded={importing}
+              data-testid="editor-import-theme-toggle"
+            >
+              {t("extensions:themes.importTheme", "Import theme")}
+            </Button>
+            {importStarted && (
+              <div hidden={!importing}>
+                <Suspense fallback={<p role="status">{t("common:loading")}</p>}>
+                  <ThemePackageImporter
+                    file={null}
+                    themesOnly
+                    onFileConsumed={() => undefined}
+                    onImported={() => setImported(true)}
+                  />
+                </Suspense>
+              </div>
             )}
-          </p>
-        )}
-        <PublishedCompositionSelect
-          hideWhenEmpty={compact}
-          pin={defaults.showComposition}
-          onSelect={(value) => {
-            if (!value) {
-              updateDefaults({ showComposition: undefined })
-            } else {
-              choose(value.selection, value.pin)
-            }
-          }}
-        />
+            {imported && (
+              <p role="status" className="text-muted-foreground text-sm">
+                {t(
+                  "extensions:themes.imported",
+                  "Theme installed. Choose it below, then save your game.",
+                )}
+              </p>
+            )}
+            <PublishedCompositionSelect
+              hideWhenEmpty={compact}
+              pin={defaults.showComposition}
+              onSelect={(value) => {
+                if (!value) {
+                  updateDefaults({ showComposition: undefined })
+                } else {
+                  choose(value.selection, value.pin)
+                }
+              }}
+            />
+          </div>
+        </details>
         {theme.diagnostics.length > 0 && (
           <p role="status" className="text-muted-foreground text-sm">
             {t("extensions:themes.unknownTheme")}
@@ -193,95 +199,100 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
             {t("extensions:themes.archiveFull")}
           </p>
         )}
-        {choices.map((definition) => {
-          const poster = definition.assets.find(
-            (asset) => asset.id === definition.posterAssetId,
-          )
-          const active =
-            !isLegacyShowRollback(defaults) &&
-            selected.id === definition.id &&
-            selected.version === definition.version
+        <div className={compact ? "flex flex-col gap-3" : "ux-theme-grid"}>
+          {choices.map((definition) => {
+            const poster = definition.assets.find(
+              (asset) => asset.id === definition.posterAssetId,
+            )
+            const active =
+              !isLegacyShowRollback(defaults) &&
+              selected.id === definition.id &&
+              selected.version === definition.version
 
-          return (
-            <div
-              key={`${definition.id}@${definition.version}`}
-              className={
-                compact
-                  ? "border-accent grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 rounded-xl border p-3"
-                  : "border-accent flex flex-col items-stretch gap-4 rounded-xl border p-4 sm:flex-row sm:flex-wrap sm:items-center"
-              }
-              data-testid={`show-theme-${definition.id}`}
-            >
-              <img
-                src={poster?.url}
-                alt=""
-                className={
-                  compact
-                    ? "aspect-video w-20 rounded-lg object-cover"
-                    : "aspect-video w-full shrink-0 rounded-lg object-cover sm:w-36"
-                }
-                loading="lazy"
-              />
+            return (
               <div
+                key={`${definition.id}@${definition.version}`}
                 className={
                   compact
-                    ? "flex min-w-0 flex-col gap-1"
-                    : "flex min-w-0 flex-1 flex-col gap-1 sm:min-w-40"
+                    ? "border-accent grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 rounded-xl border p-3"
+                    : "border-accent flex flex-col items-stretch gap-3 rounded-xl border p-4"
                 }
+                data-testid={`show-theme-${definition.id}`}
               >
-                <p className="text-foreground font-semibold">
-                  {showThemeText(
-                    definition,
-                    definition.nameKey,
-                    i18n.language,
-                    (key) => t(key),
-                  )}{" "}
-                  · {definition.version}
-                </p>
-                <p className="text-muted-foreground text-xs">
-                  {showThemeText(
-                    definition,
-                    definition.descriptionKey,
-                    i18n.language,
-                    (key) => t(key),
-                  )}
-                </p>
-              </div>
-              <Button
-                type="button"
-                size="sm"
-                disabled={active}
-                className={compact ? "col-span-2 min-h-11" : undefined}
-                onClick={() => {
-                  const previous = defaults.themeHistory?.find(
-                    (item) =>
-                      item.id === definition.id &&
-                      item.version === definition.version,
-                  )
-                  const next = previous ?? {
-                    id: definition.id,
-                    version: definition.version,
-                    overrides: {},
+                <img
+                  src={poster?.url}
+                  alt=""
+                  className={
+                    compact
+                      ? "aspect-video w-20 rounded-lg object-cover"
+                      : "aspect-video w-full shrink-0 rounded-lg object-cover"
                   }
+                  loading="lazy"
+                />
+                <div
+                  className={
+                    compact
+                      ? "flex min-w-0 flex-col gap-1"
+                      : "flex min-w-0 flex-1 flex-col gap-1 sm:min-w-40"
+                  }
+                >
+                  <p className="text-foreground font-semibold">
+                    {showThemeText(
+                      definition,
+                      definition.nameKey,
+                      i18n.language,
+                      (key) => t(key),
+                    )}
+                  </p>
+                  <p className="text-muted-foreground text-xs">
+                    {showThemeText(
+                      definition,
+                      definition.descriptionKey,
+                      i18n.language,
+                      (key) => t(key),
+                    )}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={active}
+                  className={
+                    active
+                      ? "ux-editor-secondary min-h-11"
+                      : "ux-editor-primary min-h-11"
+                  }
+                  onClick={() => {
+                    const previous = defaults.themeHistory?.find(
+                      (item) =>
+                        item.id === definition.id &&
+                        item.version === definition.version,
+                    )
+                    const next = previous ?? {
+                      id: definition.id,
+                      version: definition.version,
+                      overrides: {},
+                    }
 
-                  if (
-                    defaults.showTheme &&
-                    (Object.keys(selected.overrides).length > 0 ||
-                      selected.id !== next.id)
-                  ) {
-                    setPending(next)
-                  } else {
-                    choose(next)
-                  }
-                }}
-              >
-                {active
-                  ? t("extensions:themes.active")
-                  : t("extensions:themes.select")}
-              </Button>
-            </div>
-          )
-        })}
+                    if (
+                      defaults.showTheme &&
+                      (Object.keys(selected.overrides).length > 0 ||
+                        selected.id !== next.id)
+                    ) {
+                      setPending(next)
+                    } else {
+                      choose(next)
+                    }
+                  }}
+                >
+                  {active
+                    ? t("extensions:themes.active")
+                    : t("extensions:themes.select")}
+                </Button>
+              </div>
+            )
+          })}
+        </div>
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"

@@ -48,7 +48,7 @@ const ToggleGroup = <T extends string>({
     }}
     className={twMerge(
       clsx(
-        "bg-accent flex h-10 items-center gap-0.5 rounded-lg p-0.5",
+        "bg-accent flex h-10 items-center gap-0.5 rounded-full p-0.5",
         className,
       ),
     )}
@@ -62,7 +62,7 @@ const ToggleGroup = <T extends string>({
           value={itemValue}
           aria-label={iconOnly ? label : undefined}
           className={clsx(
-            "text-muted-foreground data-[state=on]:bg-background data-[state=on]:text-foreground focus-visible:outline-primary flex h-full cursor-pointer items-center gap-1.5 rounded-md text-sm font-semibold focus-visible:outline-2",
+            "text-muted-foreground data-[state=on]:bg-background data-[state=on]:text-foreground focus-visible:outline-primary flex h-full cursor-pointer items-center gap-1.5 rounded-full text-sm font-semibold focus-visible:outline-2",
             iconOnly ? "px-2.5" : "px-3",
           )}
         >

@@ -15,6 +15,7 @@ import { SiteLink } from "../shared/SiteLink"
 import type { QuizMeta } from "./MyGames"
 import { GamePoster } from "./GamePoster"
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
+import { SiteButton } from "../shared/SiteButton"
 
 export interface GameCardProps {
   game: QuizMeta
@@ -43,6 +44,8 @@ export function GameCard({
   const reduceMotion = useReducedMotion()
   const [removal, setRemoval] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
+  const previewTrigger = useRef<HTMLButtonElement>(null)
+  const [previewOpen, setPreviewOpen] = useState(false)
 
   return (
     <motion.article
@@ -88,6 +91,16 @@ export function GameCard({
                 </IconButton>
               }
             >
+              <MenuItem
+                disabled={busy}
+                onSelect={() =>
+                  window.location.assign(
+                    `/manager/quizz/${encodeURIComponent(game.id)}#title`,
+                  )
+                }
+              >
+                {t("Rename")}
+              </MenuItem>
               <MenuItem disabled={busy} onSelect={onDuplicate}>
                 {t("Duplicate")}
               </MenuItem>
@@ -116,7 +129,20 @@ export function GameCard({
             </Menu>
           )}
         </div>
-        <p className="muted">{t("Account-owned game")}</p>
+        <p className="muted">
+          {game.updatedAt && Number.isFinite(Date.parse(game.updatedAt)) && (
+            <span>
+              {t("Last edited")} ·{" "}
+              {new Date(game.updatedAt).toLocaleDateString()}{" "}
+            </span>
+          )}
+          {game.questionCount !== undefined && (
+            <span>
+              {" "}
+              · {t("{{count}} questions", { count: game.questionCount })}
+            </span>
+          )}
+        </p>
         <div className="button-row">
           <SiteLink
             className="btn primary"
@@ -124,14 +150,40 @@ export function GameCard({
           >
             {t("Edit game")}
           </SiteLink>
+          <SiteButton
+            ref={previewTrigger}
+            className="btn ghost"
+            disabled={busy}
+            onClick={() => setPreviewOpen(true)}
+          >
+            {t("Preview")}
+          </SiteButton>
           <SiteLink
             className="btn ghost"
             href={`/studio/prepare?quiz=${encodeURIComponent(game.id)}`}
           >
-            {t("Prepare show")}
+            {t("Host")}
           </SiteLink>
         </div>
       </div>
+      {previewOpen && (
+        <div className="ux-owned-preview">
+          <GamePreviewSurface
+            selection={{ kind: "account-owned", quizId: game.id }}
+            label={game.subject}
+            initiallyOpen
+            dismissOnOutside={false}
+            onClose={() => {
+              setPreviewOpen(false)
+              previewTrigger.current?.focus()
+            }}
+          >
+            <span className="sr-only">
+              {t("Rehearsal only. No live room or licence is used.")}
+            </span>
+          </GamePreviewSurface>
+        </div>
+      )}
       <AlertDialog
         open={removal}
         onOpenChange={setRemoval}

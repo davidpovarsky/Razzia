@@ -28,7 +28,7 @@ describe("six complete approved public games", () => {
       expect(scored).toHaveLength(id === "magic-storybook" ? 6 : 15)
       expect(votes).toHaveLength(id === "magic-storybook" ? 12 : 3)
       expect(rounds[0].kind).toBe("quiz")
-      expect(rounds[0].answers[rounds[0].correctAnswers[0] - 1].text).toBe(
+      expect(rounds[0].answers[(rounds[0].correctAnswers?.[0] ?? 0) - 1].text).toBe(
         firstAnswer,
       )
       expect(show.cards[0].kind).toBe("opening")

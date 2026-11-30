@@ -156,7 +156,7 @@ export const COMPONENT_TOKENS = {
   button: {
     minHeight: "2.75rem",
     gap: PRIMITIVE_TOKENS.space[2],
-    radius: PRIMITIVE_TOKENS.radius.control,
+    radius: PRIMITIVE_TOKENS.radius.round,
   },
   input: { minHeight: "2.75rem", radius: PRIMITIVE_TOKENS.radius.control },
   dialog: {

@@ -6,7 +6,13 @@ vi.mock("@razzia/web/lib/session", () => ({
   getToken: vi.fn(() => "secret-test-token"),
 }))
 import { clearToken, getToken } from "@razzia/web/lib/session"
-import { safeReturnTo, siteKey, siteRequest } from "../adapters/client"
+import {
+  catalogueEditSelection,
+  installCatalogueCopy,
+  safeReturnTo,
+  siteKey,
+  siteRequest,
+} from "../adapters/client"
 
 beforeEach(() => {
   vi.restoreAllMocks()
@@ -18,6 +24,7 @@ describe("site security boundaries", () => {
     for (const path of [
       "/studio",
       "/studio/games",
+      "/studio/create",
       "/manager/quizz",
       "/manager/quizz/quiz-123",
     ]) {
@@ -35,6 +42,22 @@ describe("site security boundaries", () => {
     ]) {
       expect(safeReturnTo(path)).toBe("/studio")
     }
+  })
+  it("retains only an editable-copy intent and a single safe prepare selection", () => {
+    expect(safeReturnTo("/?view=product&game=quiz&intent=edit")).toBe(
+      "/?view=product&game=quiz&intent=edit",
+    )
+    expect(safeReturnTo("/studio/prepare?quiz=quiz-123")).toBe(
+      "/studio/prepare?quiz=quiz-123",
+    )
+    for (const value of [
+      "/?view=product&game=quiz&intent=pay",
+      "/studio/prepare?quiz=a&quiz=b",
+      "/studio/prepare?quiz=a&token=secret",
+      "/studio/prepare?quiz=//evil.test",
+      "/?view=product&game=quiz&intent=edit&intent=edit",
+    ])
+      expect(safeReturnTo(value)).toBe("/studio")
   })
   it("preserves only exact public catalogue product selections after sign-in", () => {
     expect(safeReturnTo("/?view=product&game=quiz")).toBe(
@@ -54,6 +77,44 @@ describe("site security boundaries", () => {
     ]) {
       expect(safeReturnTo(path)).toBe("/studio")
     }
+  })
+  it("recognises only validated selected-game edit intents", () => {
+    expect(
+      catalogueEditSelection("/?view=product&game=family-mixup&intent=edit")
+        ?.id,
+    ).toBe("family-mixup")
+    for (const target of [
+      "/?view=product&game=family-mixup",
+      "/studio/create",
+      "/?view=product&game=unknown&intent=edit",
+      "//evil.test/?view=product&game=quiz&intent=edit",
+      "/?view=product&game=quiz&intent=edit&token=x",
+    ]) {
+      expect(catalogueEditSelection(target)).toBeUndefined()
+    }
+  })
+  it("installs the verified selected copy and accepts only a valid local editor identity", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ quizzId: "safe-quiz" })))
+    vi.stubGlobal("fetch", fetch)
+    await expect(installCatalogueCopy("family-mixup")).resolves.toBe(
+      "/manager/quizz/safe-quiz",
+    )
+    expect(fetch.mock.calls[0][0]).toBe(
+      "/api/extensions/catalogue/family-mixup/install",
+    )
+    await expect(installCatalogueCopy("unknown")).rejects.toThrow(
+      "Invalid catalogue selection",
+    )
+    expect(fetch).toHaveBeenCalledTimes(1)
+    fetch.mockResolvedValue(
+      new Response(JSON.stringify({ quizzId: "//evil.test" })),
+    )
+    await expect(installCatalogueCopy("family-mixup")).rejects.toThrow(
+      "Invalid installed game",
+    )
+    vi.unstubAllGlobals()
   })
   it("partitions every private resource by account", () => {
     expect(siteKey("alice", "games")).not.toEqual(siteKey("bob", "games"))

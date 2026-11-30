@@ -11,4 +11,12 @@ export const studioStyle = `
 .tds-scope .sidebar{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .tds-scope .sidebar-close{position:absolute;inset-inline-end:var(--tds-space-3);inset-block-start:var(--tds-space-3);z-index:1}
 @media(max-width:480px){.tds-scope .pagehead{display:flex;flex-direction:column;align-items:stretch}.tds-scope .pagehead>.btn{align-self:flex-start;margin-top:0}}
+
+.tds-scope .ux-continue{display:grid;grid-template-columns:minmax(220px,40%) 1fr;gap:var(--tds-space-6);align-items:center;padding:var(--tds-space-5);border:1px solid var(--tds-border);border-radius:var(--tds-radius-card);background:var(--tds-surface)}
+.tds-scope .ux-create-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tds-space-5);margin-block:var(--tds-space-6)}
+.tds-scope .ux-create-grid>.editor-panel{display:block;text-align:start;text-decoration:none;color:var(--tds-text);background:var(--tds-surface);border:1px solid var(--tds-border);border-radius:var(--tds-radius-card);padding:var(--tds-space-5);cursor:pointer;font:inherit}
+.tds-scope .ux-preflight{max-width:800px;margin-block:var(--tds-space-5)}
+.tds-scope .ux-preflight .game-preview-surface{max-width:640px}
+.tds-scope .ux-owned-preview .game-preview-poster{display:none}
+@media(max-width:760px){.tds-scope .ux-continue,.tds-scope .ux-create-grid{grid-template-columns:1fr}}
 `

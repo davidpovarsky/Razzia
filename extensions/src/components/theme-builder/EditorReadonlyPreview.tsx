@@ -21,8 +21,12 @@ import type { PreviewLocale } from "../../presentation/show-library-preview/i18n
 export function EditorReadonlyPreview({
   subject,
   readQuizz,
+  initiallyOpen = false,
+  onClose,
 }: {
   subject: string
+  initiallyOpen?: boolean
+  onClose?: () => void
   readQuizz: () => QuizzFormValues
 }) {
   const { i18n } = useTranslation(),
@@ -107,6 +111,8 @@ export function EditorReadonlyPreview({
             previewRole="manager"
             initialAuthoredKey={selectedKey}
             dismissOnOutside={false}
+            initiallyOpen={initiallyOpen}
+            onClose={onClose}
           >
             <div className="flex aspect-video w-full items-center justify-center">
               {text("nativePreview")}

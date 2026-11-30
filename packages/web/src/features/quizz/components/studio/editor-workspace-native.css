@@ -174,3 +174,288 @@
     flex-wrap: nowrap;
   }
 }
+
+/* Action controls are pills; cards, inputs and canvas retain their own shapes. */
+.native-editor-shell .editor-primary-row button,
+.native-editor-shell .native-question-preview-tools button,
+.native-editor-shell .native-question-preview-footer button {
+  border-radius: 999px;
+}
+
+/* A quiet, branded workspace; stage content is independent of editor chrome. */
+.native-editor-shell .ux-editor-header {
+  background: #1b112d;
+  color: #f9f5ff;
+  border-color: #49385c;
+}
+.native-editor-shell .ux-editor-header .editor-primary-row {
+  min-height: 60px;
+  gap: 10px;
+}
+.native-editor-shell .ux-editor-header #game-title {
+  background: #2c1e40;
+  color: #fff;
+  border: 1px solid #59456c;
+}
+.native-editor-shell .ux-editor-header [data-testid="editor-save-status"] {
+  color: #cfbfdc;
+}
+.native-editor-shell .ux-editor-primary {
+  background: #e5ff37 !important;
+  color: #21152d !important;
+  border: 1px solid #e5ff37 !important;
+  border-radius: 999px !important;
+  font-weight: 700;
+}
+.native-editor-shell .ux-editor-secondary {
+  background: #35234a !important;
+  color: #f9f5ff !important;
+  border: 1px solid #59466f;
+  border-radius: 999px !important;
+}
+.native-editor-shell .ux-editor-advanced-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 16px 12px;
+}
+.native-editor-workspace {
+  --workspace-surface: #faf8ff;
+  --workspace-ink: #332640;
+  --workspace-muted: #e9e2f1;
+  --workspace-action: #8f6bb8;
+}
+.native-editor-workspace[data-layout="wide"] {
+  --workspace-rail: 0px !important;
+}
+.native-editor-workspace[data-layout="wide"] .editor-workspace-rail {
+  display: none;
+}
+.native-editor-workspace .editor-workspace-panel {
+  border-radius: 0;
+  box-shadow: none;
+}
+.native-editor-workspace .editor-workspace-panel-heading {
+  font-size: 14px;
+  font-weight: 700;
+}
+.native-editor-workspace .editor-workspace-toggle {
+  border-radius: 999px;
+}
+.native-editor-workspace .editor-workspace-panel-body button.bg-primary {
+  background: #e5ff37;
+  color: #201429;
+}
+.native-editor-workspace .editor-workspace-panel-body button.bg-accent {
+  background: #eee8f6;
+  color: #342645;
+}
+.native-editor-workspace
+  .editor-workspace-panel-body
+  button:not([role="radio"]):not([role="checkbox"]) {
+  max-width: 100%;
+}
+.native-editor-workspace .scene-config-panel,
+.native-editor-workspace .native-editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.native-editor-workspace .ux-advanced-options {
+  border-top: 1px solid #ddd4e8;
+  min-width: 0;
+}
+.native-editor-workspace .ux-advanced-options > summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #49345d;
+}
+.native-editor-workspace .ux-advanced-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.native-editor-workspace .ux-advanced-content [data-testid="question-config"] {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.native-editor-workspace
+  .ux-advanced-content
+  [data-testid="question-advanced-settings-toggle"] {
+  display: none;
+}
+.native-editor-workspace .ux-question-timer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #ddd4e8;
+  padding-top: 14px;
+}
+.native-editor-workspace .ux-add-screen {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #faf8ff;
+  padding-bottom: 10px;
+}
+.native-editor-workspace .ux-screen-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e1d8ec;
+  border-radius: 12px;
+}
+.native-editor-workspace .ux-editor-menu-item {
+  width: 100%;
+  justify-content: flex-start;
+  background: #f1ebf8;
+  color: #342645;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.native-editor-workspace .ux-screen-menu summary {
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.native-editor-workspace [data-testid="studio-card-type-bar"] {
+  padding: 0;
+  border: 0;
+  height: auto;
+  background: transparent;
+}
+
+.native-editor-workspace .ux-advanced-content .ux-config-duplicate-timer {
+  display: none;
+}
+.native-editor-workspace [data-answer-display] {
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.native-editor-shell .ux-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 16px;
+}
+.native-editor-shell .ux-advanced-options > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.native-editor-shell .ux-advanced-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.native-editor-workspace .ux-scene-preview-transport {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border: 1px solid #e1d8ec;
+  border-radius: 14px;
+  background: #faf8ff;
+}
+.native-editor-workspace .ux-scene-preview-transport input[type="range"] {
+  accent-color: #79609c;
+}
+
+/* Editor chrome uses Tadazz's brand accent, never the legacy orange. */
+.native-editor-shell {
+  --color-primary: #e5ff37;
+  --color-primary-foreground: #21152d;
+  --workspace-action: #e5ff37;
+}
+.native-editor-shell .native-editor-workspace {
+  --workspace-action: #e5ff37;
+}
+.native-editor-shell .text-primary {
+  color: #536100;
+}
+.native-editor-shell .bg-primary {
+  color: #21152d;
+}
+.native-editor-shell :is(.border-primary, .ring-primary) {
+  --color-primary: #e5ff37;
+}
+body:has(.native-editor-shell) [role="dialog"]:not(.game-viewer-dialog) {
+  --color-primary: #e5ff37;
+  --color-primary-foreground: #21152d;
+}
+body:has(.native-editor-shell)
+  [role="dialog"]:not(.game-viewer-dialog)
+  .bg-primary {
+  color: #21152d;
+}
+
+.native-editor-shell
+  :is(.native-editor-fields, [data-testid="editor-timeline"]) {
+  --color-answer-1: #e5ff37;
+}
+
+/* Shared editor selection states: explicitly override the legacy utility palette. */
+.native-editor-shell [data-testid="editor-timeline"] {
+  --color-primary: #e5ff37;
+  --workspace-action: #e5ff37;
+}
+.native-editor-shell
+  [data-testid="editor-timeline"]
+  [data-editor-selected="true"]:not([data-editor-invalid="true"]) {
+  border-color: #e5ff37 !important;
+  box-shadow: 0 0 0 1px #e5ff37;
+}
+.native-editor-shell
+  [data-testid="editor-timeline"]
+  [data-editor-invalid="true"] {
+  border-color: #ef4444 !important;
+}
+.native-editor-shell [data-testid="editor-timeline"] .editor-scene-kind-icon {
+  color: #e5ff37 !important;
+  background: #322144;
+}
+.native-editor-shell
+  :is(.editor-workspace-panel, .ux-editor-header)
+  .border-primary {
+  border-color: #e5ff37 !important;
+}
+.native-editor-shell
+  :is(.editor-workspace-panel, .ux-editor-header)
+  .ring-primary {
+  --tw-ring-color: #e5ff37;
+}
+.native-editor-shell
+  :is(.editor-workspace-panel, .ux-editor-header)
+  .focus\:ring-primary:focus {
+  --tw-ring-color: #e5ff37;
+}
+.native-editor-shell
+  :is(.editor-workspace-panel, .ux-editor-header)
+  .bg-primary {
+  background-color: #e5ff37 !important;
+  color: #21152d;
+}
+.native-editor-shell
+  :is(.editor-workspace-panel, .ux-editor-header)
+  svg.text-primary {
+  color: #e5ff37 !important;
+  filter: drop-shadow(0 0 0.5px #665a28);
+}

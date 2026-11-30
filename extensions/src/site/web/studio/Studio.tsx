@@ -38,6 +38,8 @@ import { useSiteText } from "../../locales"
 import { useManagedClientText } from "../../locales/clients"
 import { AccountPanel } from "./AccountPanel"
 import { GamePoster } from "./GamePoster"
+import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
+import { CreateGame } from "./CreateGame"
 import { recentStudioGames } from "./recent-games"
 import type { QuizMeta } from "./MyGames"
 import type { ResultMeta } from "./Events"
@@ -89,8 +91,8 @@ const navigation = [
   ["dashboard", "Dashboard", House],
   ["games", "My Games", List],
   ["themes", "Game themes", Palette],
-  ["explore", "Explore Games", Store],
-  ["events", "My Events", CalendarDays],
+  ["explore", "Ready-made games", Store],
+  ["events", "Past events", CalendarDays],
   ["clients", "Client accounts", Users],
   ["account", "Account & licences", Settings2],
 ] as const
@@ -130,7 +132,7 @@ export function Studio() {
         queryClient.clear()
         void router.navigate({
           to: "/login",
-          search: () => ({ returnTo: path }),
+          search: () => ({ returnTo: `${path}${search}` }),
           replace: true,
         })
       })
@@ -241,9 +243,11 @@ function StudioWorkspace({ account }: { account: Account }) {
       new URLSearchParams(state.location.searchStr).get("quiz") ?? "",
   })
   const requested = path.split("/").filter(Boolean).at(1) ?? "dashboard"
-  const section = [...navigation.map(([id]) => id), "prepare"].includes(
-    requested,
-  )
+  const section = [
+    ...navigation.map(([id]) => id),
+    "prepare",
+    "create",
+  ].includes(requested)
     ? requested
     : "dashboard"
   const [search, setSearch] = useState("")
@@ -327,7 +331,7 @@ function StudioWorkspace({ account }: { account: Account }) {
     queryFn: ({ signal }) =>
       siteRequest<{ results: ResultMeta[] }>("/api/results", { signal }),
     refetchOnWindowFocus: true,
-    enabled: ["dashboard", "events"].includes(section),
+    enabled: section === "events",
   })
   const refreshGames = () =>
     queryClient.invalidateQueries({ queryKey: siteKey(account.id, "games") })
@@ -335,9 +339,7 @@ function StudioWorkspace({ account }: { account: Account }) {
     queryClient.invalidateQueries({ queryKey: siteKey(account.id, "results") })
   const games = quizzes.data?.quizz ?? []
   const dashboardGames =
-    section === "dashboard"
-      ? recentStudioGames(games, results.data?.results ?? [])
-      : games
+    section === "dashboard" ? recentStudioGames(games) : games
   const recentGame = dashboardGames.at(0)
   useEffect(() => {
     const check = () => {
@@ -346,7 +348,7 @@ function StudioWorkspace({ account }: { account: Account }) {
         void queryClient.cancelQueries()
         queryClient.clear()
         window.location.replace(
-          `/login?returnTo=${encodeURIComponent(window.location.pathname)}`,
+          `/login?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`,
         )
       }
     }
@@ -415,7 +417,9 @@ function StudioWorkspace({ account }: { account: Account }) {
     return <StudioLoading />
   }
 
-  const title = navigation.find(([id]) => id === section)?.[1] ?? "Prepare show"
+  const title =
+    navigation.find(([id]) => id === section)?.[1] ??
+    (section === "create" ? "Create a game" : "Prepare show")
 
   return (
     <InlineGamePreviewBoundary
@@ -457,20 +461,44 @@ function StudioWorkspace({ account }: { account: Account }) {
               />
             </SiteLink>
             <nav className="side-nav">
-              {navigation.map(([id, label, Icon]) => (
-                <SiteLink
-                  key={id}
-                  href={studioPath(id)}
-                  exact
-                  onClick={() => setMenu(false)}
-                  className={`nav-btn ${section === id ? "active" : ""}`}
-                  aria-current={section === id ? "page" : undefined}
-                >
-                  <Icon size={18} />
-                  {id === "clients" ? clientText("ownerTitle") : t(label)}
-                </SiteLink>
-              ))}
+              {navigation
+                .filter(([id]) => !["themes", "clients"].includes(id))
+                .map(([id, label, Icon]) => (
+                  <SiteLink
+                    key={id}
+                    href={studioPath(id)}
+                    exact
+                    onClick={() => setMenu(false)}
+                    className={`nav-btn ${section === id ? "active" : ""}`}
+                    aria-current={section === id ? "page" : undefined}
+                  >
+                    <Icon size={18} />
+                    {id === "clients" ? clientText("ownerTitle") : t(label)}
+                  </SiteLink>
+                ))}
             </nav>
+            <details
+              className="side-advanced"
+              open={
+                section === "themes" || section === "clients" ? true : undefined
+              }
+            >
+              <summary>{t("Advanced tools")}</summary>
+              {navigation
+                .filter(([id]) => ["themes", "clients"].includes(id))
+                .map(([id, label, Icon]) => (
+                  <SiteLink
+                    key={id}
+                    href={studioPath(id)}
+                    className="nav-btn"
+                    onClick={() => setMenu(false)}
+                    aria-current={section === id ? "page" : undefined}
+                  >
+                    <Icon size={18} />
+                    {id === "clients" ? clientText("ownerTitle") : t(label)}
+                  </SiteLink>
+                ))}
+            </details>
             <div className="side-bottom">
               <div className="side-identity">
                 <span className="avatar">
@@ -508,12 +536,16 @@ function StudioWorkspace({ account }: { account: Account }) {
                 >
                   <Menu />
                 </SiteButton>
-                <strong>
-                  {section === "clients" ? clientText("ownerTitle") : t(title)}
-                </strong>
+                {compactNavigation && (
+                  <strong>
+                    {section === "clients"
+                      ? clientText("ownerTitle")
+                      : t(title)}
+                  </strong>
+                )}
               </div>
               <div className="top-actions">
-                {section !== "clients" && (
+                {["games", "dashboard", "themes"].includes(section) && (
                   <label className="search-mini">
                     <Search size={16} />
                     <input
@@ -532,7 +564,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                 >
                   <HelpCircle size={18} />
                 </SiteButton>
-                <SiteLink className="btn primary" href="/manager/quizz">
+                <SiteLink className="btn primary" href="/studio/create">
                   <Plus size={16} />
                   {t("Create game")}
                 </SiteLink>
@@ -557,88 +589,74 @@ function StudioWorkspace({ account }: { account: Account }) {
               >
                 {section === "dashboard" && (
                   <>
-                    <section className="welcome">
-                      <div className="welcome-copy">
-                        <h1>
-                          {t("Your")} <span>{t("shows.")}</span>
-                        </h1>
-                        <SiteLink
-                          className="welcome-link"
-                          href="/studio/explore"
+                    <div className="section-head">
+                      <h1>{t("My Games")}</h1>
+                      <SiteLink className="btn ghost" href="/studio/explore">
+                        {t("Browse games")}
+                      </SiteLink>
+                    </div>
+                    {recentGame && (
+                      <section
+                        className="ux-continue editor-panel"
+                        aria-label={t("Continue editing")}
+                      >
+                        <GamePreviewSurface
+                          selection={{
+                            kind: "account-owned",
+                            quizId: recentGame.id,
+                          }}
+                          label={recentGame.subject}
                         >
-                          {t("Explore Games")} →
-                        </SiteLink>
-                      </div>
-                      <div className="welcome-art" aria-hidden="true">
-                        <div className="zz-floor" />
-                        <img
-                          className="blue"
-                          src="/tadazz-design-reference/marketing-zb.webp"
-                          alt=""
-                        />
-                        <img
-                          className="lime"
-                          src="/tadazz-design-reference/marketing-zl.webp"
-                          alt=""
-                        />
-                      </div>
-                    </section>
-                    <section className="spotlight-grid">
-                      <article className="spotlight">
-                        <div className="thumb">
-                          <img
-                            src="/tadazz-design-reference/marketing-worlds.webp"
-                            alt=""
+                          <GamePoster
+                            game={recentGame}
+                            className="site-game-cover"
                           />
-                        </div>
-                        <div className="spotlight-info">
-                          <h3>
-                            {t("Welcome, {{name}}", {
-                              name: account.email.split("@")[0],
-                            })}
-                          </h3>
-                          <p>
-                            {t("{{games}} games · {{events}} past events", {
-                              games: quizzes.isSuccess ? games.length : "—",
-                              events: results.isSuccess
-                                ? results.data.results.length
-                                : "—",
-                            })}
-                          </p>
-                          <SiteLink
-                            className="spotlight-action"
-                            href="/studio/prepare"
-                          >
-                            {t("Prepare show")} →
-                          </SiteLink>
-                        </div>
-                      </article>
-                      {recentGame && (
-                        <article className="spotlight editing">
-                          <div className="thumb">
-                            <GamePoster game={recentGame} />
-                          </div>
-                          <div className="spotlight-info">
-                            <h3>{recentGame.subject}</h3>
-                            <p>{t("Pick up where you left off")}</p>
+                        </GamePreviewSurface>
+                        <div>
+                          <h2 dir="auto">{recentGame.subject}</h2>
+                          {recentGame.updatedAt && (
+                            <p>
+                              {t("Last edited")} ·{" "}
+                              {new Date(
+                                recentGame.updatedAt,
+                              ).toLocaleDateString()}
+                            </p>
+                          )}
+                          {recentGame.questionCount !== undefined && (
+                            <p>
+                              {t("{{count}} questions", {
+                                count: recentGame.questionCount,
+                              })}
+                            </p>
+                          )}
+                          <div className="button-row">
                             <SiteLink
-                              className="spotlight-action"
+                              className="btn primary"
                               href={`/manager/quizz/${encodeURIComponent(recentGame.id)}`}
                             >
-                              {t("Continue editing")} →
+                              {t("Continue editing")}
+                            </SiteLink>
+                            <SiteLink
+                              className="btn ghost"
+                              href={`/studio/prepare?quiz=${encodeURIComponent(recentGame.id)}`}
+                            >
+                              {t("Host")}
                             </SiteLink>
                           </div>
-                        </article>
-                      )}
-                    </section>
+                        </div>
+                      </section>
+                    )}
                     <div className="section-head">
-                      <h2>{t("My Games")}</h2>
-                      <SiteLink className="text-link" href="/studio/games">
-                        {t("View all")} →
-                      </SiteLink>
+                      <h2>{t("Recent games")}</h2>
+                      {dashboardGames.length > 3 && (
+                        <SiteLink className="text-link" href="/studio/games">
+                          {t("View all")} →
+                        </SiteLink>
+                      )}
                     </div>
                   </>
                 )}
+                {section === "create" && <CreateGame refresh={refreshGames} />}
                 {section === "themes" && (
                   <StudioThemes
                     accountId={account.id}
@@ -742,6 +760,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                     return (
                       <Prepare
                         key={requestedQuizId}
+                        accountId={account.id}
                         games={games}
                         requestedId={requestedQuizId}
                       />

@@ -52,7 +52,8 @@ import {
   withQuestionPlayMode,
 } from "./studio-question-mutations"
 
-export type StudioTab = "questions" | "participants" | "settings" | "launch"
+export type StudioTab =
+  "questions" | "design" | "preview" | "participants" | "settings" | "launch"
 
 interface StudioEditorContextType extends StudioDraftState {
   canUndo: boolean
@@ -145,7 +146,11 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     control,
     name: "gameMode",
   })
-  const [activeTab, setActiveTab] = useState<StudioTab>("questions")
+  const [activeTab, setActiveTab] = useState<StudioTab>(() =>
+    typeof window !== "undefined" && window.location.hash === "#themes"
+      ? "design"
+      : "questions",
+  )
   const [timeline, setTimeline] = useState<TimelineItem[]>([])
   const [scenes, setScenes] = useState<Record<string, SceneConfig>>({})
   const [defaults, setDefaults] = useState<StudioDefaults>({

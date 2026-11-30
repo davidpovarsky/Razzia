@@ -24,26 +24,26 @@ describe("native preview question image ownership", () => {
     },
   )
 
-  it("retains the classic four-text-answer photo layout and its question-phase underlay", () => {
-    const card = question("family-q28")
-    expect(
-      stageOwnsQuestionImage({ card, phase: "voting", originalFamily: false }),
-    ).toBe(true)
-    expect(
-      stageOwnsQuestionImage({
-        card,
-        phase: "question",
-        originalFamily: false,
-      }),
-    ).toBe(false)
-    expect(
-      stageOwnsQuestionImage({
-        card: question("family-q06"),
-        phase: "voting",
-        originalFamily: false,
-      }),
-    ).toBe(false)
-  })
+  it.each([
+    "question",
+    "answerCards",
+    "voting",
+    "voteLocked",
+    "results",
+  ] as const)(
+    "keeps classic static illustrations out of the background in %s",
+    (phase) => {
+      for (const key of ["family-q06", "family-q28"]) {
+        expect(
+          stageOwnsQuestionImage({
+            card: question(key),
+            phase,
+            originalFamily: false,
+          }),
+        ).toBe(true)
+      }
+    },
+  )
 
   it.each(["blur", "pixelate", "tiles", "zoom"] as const)(
     "leaves the %s reveal with the existing native media owner",

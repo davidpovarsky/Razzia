@@ -180,14 +180,20 @@ const subjectCollator = new Intl.Collator(undefined, {
 
 export const getQuizzMeta = () =>
   readQuizzEntries()
-    .map(({ quiz: { id, subject }, updatedAt }) => {
+    .map(({ quiz: { id, subject, questions }, updatedAt }) => {
       const extras = readSidecar(getPath, id, { readOnly: true })
       const posterUrl =
         extras?.schemaVersion === 2 && extras.quizId === id
           ? extras.authoring?.posterUrl
           : undefined
 
-      return { id, subject, updatedAt, ...(posterUrl ? { posterUrl } : {}) }
+      return {
+        id,
+        subject,
+        updatedAt,
+        questionCount: questions.length,
+        ...(posterUrl ? { posterUrl } : {}),
+      }
     })
     .sort((a, b) => subjectCollator.compare(a.subject, b.subject))
 

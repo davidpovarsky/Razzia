@@ -4,13 +4,18 @@ import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { SiteButton } from "../shared/SiteButton"
 import { useEffect, useRef, useState, type SubmitEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { setToken } from "@razzia/web/lib/session"
 import { leaveManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
 import { accountStyle } from "../../themes/account"
-import { safeReturnTo, SiteApiError } from "../../adapters/client"
+import {
+  catalogueEditSelection,
+  installCatalogueCopy,
+  safeReturnTo,
+  SiteApiError,
+} from "../../adapters/client"
 import { useSiteText } from "../../locales"
 import {
   browserConsentLoginHandoff,
@@ -49,7 +54,7 @@ const titles: Record<Step, string> = {
 }
 const actions: Record<Step, string> = {
   login: "Log in",
-  register: "Create account",
+  register: "Create free account",
   verify: "Verify email",
   forgot: "Send reset code",
   reset: "Reset password",
@@ -98,6 +103,25 @@ export function AccountGateway() {
   const returnTo = safeReturnTo(
     new URLSearchParams(window.location.search).get("returnTo"),
   )
+
+  const selectedGame = catalogueEditSelection(returnTo)
+  const creating = returnTo === "/studio/create"
+  const contextual = creating || Boolean(selectedGame)
+  const submitting = useRef(false)
+  const title =
+    step === "register"
+      ? selectedGame
+        ? "Make this game yours."
+        : creating
+          ? "Let's create your first game."
+          : titles[step]
+      : titles[step]
+  const description = descriptions[step]
+  const action =
+    step === "login" && contextual ? "Log in and continue" : actions[step]
+  const backTo = selectedGame
+    ? "/?view=product&game=" + encodeURIComponent(selectedGame.id)
+    : "/"
 
   useEffect(() => {
     let active = true
@@ -232,9 +256,20 @@ export function AccountGateway() {
       pathname: destination,
       searchStr: "",
     })
-    window.location.assign(
-      pending ? `${destination}?${new URLSearchParams(pending)}` : destination,
-    )
+    if (pending) {
+      window.location.assign(`${destination}?${new URLSearchParams(pending)}`)
+      return
+    }
+    const selection = catalogueEditSelection(destination)
+    if (selection) {
+      try {
+        window.location.assign(await installCatalogueCopy(selection.id))
+      } catch {
+        window.location.assign(destination)
+      }
+      return
+    }
+    window.location.assign(destination)
   }
   const beginSocial = async (provider: SocialProvider) => {
     if (busy || !available) return
@@ -285,10 +320,11 @@ export function AccountGateway() {
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (busy || !available) {
+    if (submitting.current || busy || !available) {
       return
     }
 
+    submitting.current = true
     setBusy(true)
     setError("")
     setNotice("")
@@ -326,6 +362,20 @@ export function AccountGateway() {
       } else if (step === "register") {
         switchTo("verify", "Check your email for a six-digit code.")
       } else if (step === "verify") {
+        if (contextual) {
+          // Use the normal login endpoint only after successful verification.
+          try {
+            const login = await request("login", {
+              email: fields.email,
+              password,
+            })
+            if (!login.token) throw new Error("missing-token")
+            await finishLogin(login.token)
+            return
+          } catch {
+            // A verified account can still use normal login with the same destination.
+          }
+        }
         setPassword("")
         switchTo("login", "Email verified. You can now log in.")
       } else if (step === "forgot") {
@@ -343,6 +393,7 @@ export function AccountGateway() {
           "Your request could not be completed. Please try again.",
       )
     } finally {
+      submitting.current = false
       setBusy(false)
     }
   }
@@ -377,7 +428,7 @@ export function AccountGateway() {
               alt="Tadazz"
             />
           </SiteLink>
-          <SiteLink className="account-back" href="/">
+          <SiteLink className="account-back" href={backTo}>
             <ArrowLeft
               size={18}
               className="site-directional-icon"
@@ -388,9 +439,23 @@ export function AccountGateway() {
         </header>
         <main className="account-main">
           <section className="account-card">
-            <span className="account-kicker">{t("Your TADAZZ Studio")}</span>
-            <h1>{t(titles[step])}</h1>
-            <p className="account-lead">{t(descriptions[step])}</p>
+            {selectedGame && (
+              <div className="account-selected-game">
+                <img src={selectedGame.coverUrl} alt="" />
+                <div>
+                  <strong dir="auto">{t(selectedGame.title)}</strong>
+                  <small>
+                    {t("{{count}} questions", {
+                      count: selectedGame.questionCount,
+                    })}
+                  </small>
+                </div>
+              </div>
+            )}
+            <h1>{t(title)}</h1>
+            {step !== "register" && step !== "login" && (
+              <p className="account-lead">{t(description)}</p>
+            )}
             {(step === "login" || step === "register") &&
               !linkProvider &&
               providers.length > 0 && (
@@ -495,7 +560,7 @@ export function AccountGateway() {
                     ? "Please wait…"
                     : linkProvider
                       ? "Connect account"
-                      : actions[step],
+                      : action,
                 )}
                 <ArrowRight
                   size={16}
@@ -516,14 +581,17 @@ export function AccountGateway() {
                 </SiteButton>
               ) : step === "login" ? (
                 <>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("register")}
-                  >
-                    {t("Create account")}
-                  </SiteButton>
+                  <div className="account-switch">
+                    <span>{t("New to Tadazz?")}</span>
+                    <SiteButton
+                      disabled={busy}
+                      variant="ghost"
+                      className="account-link"
+                      onClick={() => switchTo("register")}
+                    >
+                      {t("Sign up free")}
+                    </SiteButton>
+                  </div>
                   <SiteButton
                     disabled={busy}
                     variant="ghost"
@@ -532,25 +600,41 @@ export function AccountGateway() {
                   >
                     {t("Forgot password?")}
                   </SiteButton>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("verify")}
-                  >
-                    {t("Verify email")}
-                  </SiteButton>
+                  {error === errorCopy["invalid-credentials"] && (
+                    <SiteButton
+                      disabled={busy}
+                      variant="ghost"
+                      className="account-link"
+                      onClick={() => switchTo("verify")}
+                    >
+                      {t("Verify email")}
+                    </SiteButton>
+                  )}
                 </>
               ) : (
                 <>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("login")}
-                  >
-                    {t("Back to login")}
-                  </SiteButton>
+                  {step === "register" ? (
+                    <div className="account-switch">
+                      <span>{t("Already have an account?")}</span>
+                      <SiteButton
+                        disabled={busy}
+                        variant="ghost"
+                        className="account-link"
+                        onClick={() => switchTo("login")}
+                      >
+                        {t("Log in")}
+                      </SiteButton>
+                    </div>
+                  ) : (
+                    <SiteButton
+                      disabled={busy}
+                      variant="ghost"
+                      className="account-link"
+                      onClick={() => switchTo("login")}
+                    >
+                      {t("Back to login")}
+                    </SiteButton>
+                  )}
                   {step === "verify" && (
                     <SiteButton
                       disabled={busy || !email.trim()}
@@ -564,10 +648,6 @@ export function AccountGateway() {
                 </>
               )}
             </div>
-            <p className="account-private">
-              <ShieldCheck size={14} />
-              {t("One account for your games and live shows.")}
-            </p>
           </section>
         </main>
       </div>

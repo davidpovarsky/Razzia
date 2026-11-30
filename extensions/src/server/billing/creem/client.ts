@@ -69,10 +69,13 @@ export function creemCheckoutUrl(value: string): string {
 }
 
 export class CreemClient {
-  constructor(
-    private readonly config: BillingConfig,
-    private readonly request: typeof fetch = fetch,
-  ) {}
+  private readonly config: BillingConfig
+  private readonly request: typeof fetch
+
+  constructor(config: BillingConfig, request: typeof fetch = fetch) {
+    this.config = config
+    this.request = request
+  }
   validMode(value: string) {
     return this.config.environment === "live"
       ? value === "prod"

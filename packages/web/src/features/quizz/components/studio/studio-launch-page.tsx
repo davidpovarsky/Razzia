@@ -1,12 +1,6 @@
-import { STATUS } from "@razzia/common/types/game/status"
 import Button from "@razzia/web/components/Button"
 import Card from "@razzia/web/components/Card"
-import { useManagerStore } from "@razzia/web/features/game/stores/manager"
-import { createStatus } from "@razzia/web/features/game/utils/createStatus"
-import { createGame } from "@razzia/web/features/manager/queries"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
-import { ApiError } from "@razzia/web/lib/api"
-import { useMutation } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import {
   AlertTriangle,
@@ -17,14 +11,12 @@ import {
   Users,
 } from "lucide-react"
 import { useFormContext } from "react-hook-form"
-import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { useStudioEditor } from "./studio-editor-context"
 
 export const StudioLaunchPage = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { updateManager } = useManagerStore()
   const { quizzId, extras, isExtrasDirty, extrasStatus } = useQuizzEditor()
   const { timeline, scenes } = useStudioEditor()
   const {
@@ -53,7 +45,12 @@ export const StudioLaunchPage = () => {
     : 0
 
   const hasUnsavedChanges = isDirty || isExtrasDirty
-  const isNew = !quizzId
+  const savedId =
+    quizzId ??
+    (extras && !["temp-quiz", "temp-new"].includes(extras.quizId)
+      ? extras.quizId
+      : null)
+  const isNew = !savedId
   const isReadyToLaunch =
     !isNew &&
     hasQuestions &&
@@ -61,74 +58,11 @@ export const StudioLaunchPage = () => {
     !missingMedia &&
     extrasStatus === "ready"
 
-  const { mutate: launch, isPending } = useMutation({
-    mutationFn: createGame,
-    onSuccess: ({ gameId, inviteCode }) => {
-      updateManager({
-        gameId,
-        inviteCode,
-        status: createStatus(STATUS.SHOW_ROOM, {
-          text: "game:waitingForPlayers",
-          inviteCode,
-        }),
-      })
-      toast.success(
-        t("extensions:studio.launch.success", "Game created successfully!"),
-      )
-      navigate({ to: "/party/manager/$gameId", params: { gameId } })
-    },
-    onError: (error) => {
-      toast.error(
-        t(error instanceof ApiError ? error.key : "errors:quizz.notFound"),
-      )
-    },
-  })
-
   const handleLaunch = () => {
-    if (extrasStatus !== "ready") {
-      return
-    }
-
-    if (!quizzId) {
-      toast.error(
-        t(
-          "extensions:studio.launch.saveFirst",
-          "Please save the quiz before launching a live session.",
-        ),
-      )
-
-      return
-    }
-
-    if (hasUnsavedChanges) {
-      toast.error(
-        t(
-          "extensions:studio.launch.unsavedWarning",
-          "Unsaved changes detected. Please save the quiz before launching.",
-        ),
-      )
-
-      return
-    }
-
-    if (missingMedia) {
-      toast.error(
-        t(
-          "extensions:studio.launch.missingMediaWarning",
-          "Some media cards have empty URLs",
-        ),
-      )
-
-      return
-    }
-
-    if (!hasQuestions) {
-      toast.error(t("extensions:studio.launch.noQuestionsWarning"))
-
-      return
-    }
-
-    launch(quizzId)
+    if (isReadyToLaunch && savedId)
+      void navigate({
+        href: `/studio/prepare?quiz=${encodeURIComponent(savedId)}`,
+      })
   }
 
   return (
@@ -140,14 +74,8 @@ export const StudioLaunchPage = () => {
           </div>
           <div>
             <h1 className="text-foreground text-2xl font-bold tracking-tight">
-              {t("extensions:studio.launch.readyTitle", "Launch Live Show")}
+              {t("Prepare show", { ns: "tadazzSite" })}
             </h1>
-            <p className="text-muted-foreground text-sm">
-              {t(
-                "extensions:studio.launch.subtitle",
-                "Review timeline readiness, participant counts, and initiate the live presenter session.",
-              )}
-            </p>
           </div>
         </div>
 
@@ -193,7 +121,7 @@ export const StudioLaunchPage = () => {
         {missingMedia && (
           <div className="flex items-center gap-3 rounded-lg border border-yellow-500/40 bg-yellow-500/10 p-4 text-sm font-semibold text-yellow-700">
             <AlertTriangle className="size-5 shrink-0" />
-            <span>{t("extensions:studio.launch.missingMediaWarning")}</span>
+            <span>{t("Missing image or video", { ns: "tadazzSite" })}</span>
           </div>
         )}
 
@@ -275,8 +203,8 @@ export const StudioLaunchPage = () => {
             <p className="text-muted-foreground max-w-md text-sm">
               {isReadyToLaunch
                 ? t(
-                    "extensions:studio.launch.launchNotice",
-                    "Launching creates an active game session with an invite code and opens the host presenter interface.",
+                    "Check your game, screen and sound before opening the waiting room. Players can join there; the show starts only when you choose.",
+                    { ns: "tadazzSite", keySeparator: false },
                   )
                 : t(
                     "extensions:studio.launch.unsavedDesc",
@@ -289,14 +217,12 @@ export const StudioLaunchPage = () => {
             type="button"
             size="lg"
             data-testid="studio-launch-btn"
-            disabled={!isReadyToLaunch || isPending}
+            disabled={!isReadyToLaunch}
             onClick={handleLaunch}
             className="bg-primary flex items-center gap-2 rounded-xl px-8 py-6 text-lg font-bold text-white shadow-md hover:opacity-90 disabled:opacity-50"
           >
             <Rocket className="size-5" />
-            {isPending
-              ? t("extensions:studio.launch.launching", "Launching...")
-              : t("extensions:studio.launch.launchButton", "Launch Live Show")}
+            {t("Prepare show", { ns: "tadazzSite" })}
           </Button>
         </Card>
       </div>

@@ -30,7 +30,7 @@ export function StudioDraftDialog() {
           </Dialog.Description>
           {pendingDraftStale && (
             <p
-              className="mt-3 text-sm text-amber-700 dark:text-amber-300"
+              className="mt-3 text-sm text-[#536100] dark:text-[#e5ff37]"
               data-testid="studio-draft-stale"
             >
               {t("extensions:editor.draftServerChanged")}

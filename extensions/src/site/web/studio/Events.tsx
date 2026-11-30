@@ -4,6 +4,7 @@ import { SiteButton } from "../shared/SiteButton"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Select } from "@razzia/extensions/platform-ui"
 import { useQuery } from "@tanstack/react-query"
+import type { AnyQuizExtras } from "@razzia/extensions/core"
 import type { GameResult } from "@razzia/common/types/game"
 import { STATUS } from "@razzia/common/types/game/status"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
@@ -13,6 +14,8 @@ import { siteKey, siteRequest } from "../../adapters/client"
 import { SiteDialog, ResultDialog } from "../shared/Dialog"
 import { useSiteText } from "../../locales"
 import type { QuizMeta } from "./MyGames"
+import { GamePoster } from "./GamePoster"
+import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
 
 export interface ResultMeta {
   id: string
@@ -45,44 +48,15 @@ export function Events({
       }),
     enabled: Boolean(selected),
   })
-  const { gameId } = useManagerStore()
 
   return (
     <>
       <div className="section-head">
-        <h1>{t("My Events")}</h1>
+        <h1>{t("Past events")}</h1>
         <SiteLink className="btn primary" href="/studio/prepare">
           {t("Prepare show")}
         </SiteLink>
       </div>
-      {gameId && (
-        <section className="editor-panel">
-          <h2>{t("Last opened session")}</h2>
-          <p>
-            {t(
-              "Sessions live in memory. The host verifies availability when you reopen one.",
-            )}
-          </p>
-          <SiteLink
-            className="btn ghost"
-            href={`/party/manager/${encodeURIComponent(gameId)}`}
-          >
-            {t("Open host")}
-          </SiteLink>
-          <SiteLink
-            className="btn ghost"
-            href={`/display/${encodeURIComponent(gameId)}`}
-          >
-            {t("Open presenter")}
-          </SiteLink>
-        </section>
-      )}
-      <h2>{t("Past events")}</h2>
-      <p className="muted">
-        {t(
-          "Saved results from completed shows. Scheduled events are not supported yet.",
-        )}
-      </p>
       <div className="site-results">
         {[...results]
           .sort((a, b) => b.date.localeCompare(a.date))
@@ -96,6 +70,14 @@ export function Events({
                 })}
               </p>
               <div className="button-row">
+                {event.quizId && (
+                  <SiteLink
+                    className="btn ghost"
+                    href={`/studio/prepare?quiz=${encodeURIComponent(event.quizId)}`}
+                  >
+                    {t("Host again")}
+                  </SiteLink>
+                )}
                 <SiteButton
                   className="btn ghost"
                   onClick={() => setSelected(event.id)}
@@ -174,15 +156,28 @@ export function Events({
 }
 
 export function Prepare({
+  accountId,
   games,
   requestedId,
 }: {
+  accountId: string
   games: QuizMeta[]
   requestedId: string
 }) {
   const t = useSiteText()
   const [selection, setSelection] = useState(requestedId)
   const selected = games.some((game) => game.id === selection) ? selection : ""
+  const details = useQuery({
+    queryKey: siteKey(accountId, "preflight", selected),
+    queryFn: ({ signal }) =>
+      siteRequest<{ extras: AnyQuizExtras | null }>(
+        `/api/extensions/quizzes/${encodeURIComponent(selected)}`,
+        { signal },
+      ),
+    enabled: Boolean(selected),
+    retry: false,
+    staleTime: 0,
+  })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const pending = useRef<AbortController | null>(null)
@@ -191,7 +186,6 @@ export function Prepare({
     quizId: string
     requestId: string
   } | null>(null)
-  const automaticAttempted = useRef(false)
   const [openedQuizId, setOpenedQuizId] = useState("")
   const { updateManager } = useManagerStore()
   const requestedGame = games.find((game) => game.id === requestedId)
@@ -210,7 +204,7 @@ export function Prepare({
         // state. Restore the controls; never POST another room automatically.
         cancelPending()
         setBusy(false)
-        setError(automaticAttempted.current && !opened.current)
+        setError(Boolean(launchRequest.current && !opened.current))
       }
     }
     window.addEventListener("pagehide", onPageHide)
@@ -301,22 +295,7 @@ export function Prepare({
     }
   }, [selected, updateManager])
 
-  useEffect(() => {
-    if (!direct || automaticAttempted.current) {
-      return
-    }
-
-    // Defer one task so StrictMode's setup/cleanup cycle cannot send a POST
-    // from an abandoned effect. A failed request stays available for retry.
-    const timer = window.setTimeout(() => {
-      automaticAttempted.current = true
-      void start()
-    }, 0)
-
-    return () => window.clearTimeout(timer)
-  }, [direct, start])
-
-  let openLabel = t("Open show room")
+  let openLabel = t("Open waiting room")
 
   if (busy) {
     openLabel = t("Please wait…")
@@ -324,16 +303,12 @@ export function Prepare({
     openLabel = t("Open host")
   }
 
+  const selectedGame = games.find((game) => game.id === selected)
+
   return (
     <>
       <h1>{t("Prepare show")}</h1>
       <section className="editor-panel">
-        <h2>{direct ? requestedGame?.subject : t("Choose your game")}</h2>
-        <p>
-          {t(
-            "Open a real room, then configure participants, audio and presentation in the existing host.",
-          )}
-        </p>
         <div className="site-prepare-fields" aria-busy={busy}>
           {!direct && (
             <Select
@@ -353,8 +328,37 @@ export function Prepare({
               ))}
             </Select>
           )}
-          {direct && !error && <p role="status">{t("Opening your show…")}</p>}
-          {(!direct || error || openedQuizId === selected) && (
+          {selectedGame && (
+            <div className="ux-preflight">
+              <GamePreviewSurface
+                selection={{ kind: "account-owned", quizId: selected }}
+                label={selectedGame.subject}
+              >
+                <GamePoster game={selectedGame} className="site-game-cover" />
+              </GamePreviewSurface>
+              <h3 dir="auto">{selectedGame.subject}</h3>
+              {selectedGame.questionCount !== undefined && (
+                <p>
+                  {t("{{count}} questions", {
+                    count: selectedGame.questionCount,
+                  })}
+                </p>
+              )}
+              <p>{t("Preview to test your screen and sound.")}</p>
+              {details.data?.extras?.roster && (
+                <p>
+                  {t("{{count}} registered players", {
+                    count: details.data.extras.roster.participants.length,
+                  })}
+                </p>
+              )}
+              <p>{t("Players join using the game code or QR link.")}</p>
+              <p role="note">
+                {t("A licence may be required for your group size.")}
+              </p>
+            </div>
+          )}
+          {
             <SiteButton
               disabled={!selected || busy}
               className="btn primary"
@@ -362,10 +366,13 @@ export function Prepare({
             >
               {openLabel}
             </SiteButton>
-          )}
+          }
           {direct && (
-            <SiteLink className="btn ghost" href="/studio/games">
-              {t("Back to My Games")}
+            <SiteLink
+              className="btn ghost"
+              href={`/manager/quizz/${encodeURIComponent(selected)}`}
+            >
+              {t("Back to editing")}
             </SiteLink>
           )}
           {error && (
@@ -376,7 +383,7 @@ export function Prepare({
             </p>
           )}
           {!games.length && (
-            <SiteLink className="btn ghost" href="/manager/quizz">
+            <SiteLink className="btn ghost" href="/studio/create">
               {t("Create game")}
             </SiteLink>
           )}

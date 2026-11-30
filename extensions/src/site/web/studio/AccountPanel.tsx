@@ -28,15 +28,14 @@ export function AccountPanel({ account }: { account: Account }) {
   const availableCapacity =
     billingEnabled && capacity.data?.configured ? capacity.data : undefined
   const failed = config.isError || (billingEnabled && capacity.isError)
-  let notice = "Billing is disabled. No purchases are available."
+  let notice = "Online purchases are currently unavailable."
 
   if (config.isPending || (billingEnabled && capacity.isPending)) {
     notice = "Please wait…"
   } else if (failed) {
-    notice = "Capacity information is unavailable."
+    notice = "Could not load your plans."
   } else if (availableCapacity) {
-    notice =
-      "Billing is configured. Existing account management is available below."
+    notice = "Manage your plans below."
   }
 
   return (
@@ -61,10 +60,11 @@ export function AccountPanel({ account }: { account: Account }) {
       <div className="site-account-grid">
         <Card className="site-account-card">
           <h2>{t("My account")}</h2>
-          <p>{account.email}</p>
-          <Badge tone={account.verified ? "success" : "warning"}>
-            {t(account.verified ? "Email verified" : "Email unverified")}
-          </Badge>
+          <>
+              <p>{account.email}</p>
+              <Badge tone={account.verified ? "success" : "warning"}>
+                {t(account.verified ? "Email verified" : "Email unverified")}
+              </Badge></>
           <Select
             label={t("Language")}
             value={i18n.resolvedLanguage?.split("-")[0] ?? "en"}
@@ -77,8 +77,8 @@ export function AccountPanel({ account }: { account: Account }) {
             ))}
           </Select>
           <SiteLink className="btn ghost" href="/forgot">
-            {t("Reset password")}
-          </SiteLink>
+              {t("Reset password")}
+            </SiteLink>
         </Card>
         <Card className="site-account-card">
           <h2>{t("Licences & capacity")}</h2>
@@ -106,11 +106,6 @@ export function AccountPanel({ account }: { account: Account }) {
               {t("Existing account management")}
             </SiteLink>
           )}
-          <p className="muted">
-            {t(
-              "Capacity is checked by the server when a show starts. No illustrative quota is shown.",
-            )}
-          </p>
         </Card>
       </div>
     </>

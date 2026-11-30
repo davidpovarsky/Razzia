@@ -57,6 +57,15 @@ const QuizzEditorCard = ({
   return (
     <div
       data-testid={`editor-question-card-${index}`}
+      data-editor-selected={isActive}
+      data-editor-invalid={isInvalid}
+      style={
+        isInvalid
+          ? { borderColor: "#ef4444" }
+          : isActive
+            ? { borderColor: "#e5ff37" }
+            : undefined
+      }
       onClick={onClick}
       className={twMerge(
         clsx(

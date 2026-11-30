@@ -29,7 +29,7 @@ import {
   resolveThemeAnimationPreset,
 } from "@razzia/extensions/presentation"
 import { EditorPreviewViewport } from "../QuestionEditor/EditorPreviewViewport"
-import Tooltip from "@razzia/web/components/Tooltip"
+import { PresentationControls } from "@razzia/extensions/platform-ui"
 import Button from "@razzia/web/components/Button"
 import Input from "@razzia/web/components/Input"
 import ToggleGroup from "@razzia/web/components/ToggleGroup"
@@ -59,10 +59,6 @@ import {
   Upload,
   List,
   Pencil,
-  Palette,
-  Play,
-  Pause,
-  RotateCcw,
 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useFormContext, useWatch } from "react-hook-form"
@@ -73,7 +69,6 @@ import { StudioSelect } from "./studio-select"
 import { EditorCanvasFrame } from "./EditorCanvasFrame"
 import QuizzEditorSidebar from "../QuizzEditorSidebar"
 import { StudioCardKindBar } from "./header-controls"
-import { ShowThemeSettings } from "./show-theme-settings"
 const EMPTY_QUESTIONS: Question[] = []
 
 interface CatalogLottieAsset {
@@ -632,15 +627,12 @@ export const StudioSceneEditor = () => {
     subtitleOrDesc = scene.description
   }
 
-  const animationPreset = (() => {
-    if (scene.kind !== "animation") {
-      return "spotlight" as const
-    }
-
-    return isLegacyShowRollback(defaults)
-      ? scene.preset
-      : resolveThemeAnimationPreset(scene.preset, activeTheme)
-  })()
+  const animationPreset =
+    scene.kind === "animation"
+      ? isLegacyShowRollback(defaults)
+        ? scene.preset
+        : resolveThemeAnimationPreset(scene.preset, activeTheme)
+      : "spotlight"
   const durationMs = "durationMs" in scene ? scene.durationMs : 5000
   const advanceMode = "advance" in scene ? scene.advance : "auto"
   const mediaUrl = "mediaUrl" in scene ? (scene.mediaUrl ?? "") : ""
@@ -1150,9 +1142,7 @@ export const StudioSceneEditor = () => {
       correct && question?.type !== "estimation"
         ? (question?.solutions ?? []).map((index) => {
             const visual = perQuestion?.answerVisuals?.find(
-              (answerVisual) =>
-                answerVisual.answerIndex === index &&
-                answerVisual.display !== "text",
+              (item) => item.answerIndex === index && item.display !== "text",
             )
 
             return {
@@ -1240,28 +1230,18 @@ export const StudioSceneEditor = () => {
     return "all"
   })()
   const overlayTrackColors = [
-    "bg-amber-400/80 border-amber-300",
+    "bg-[#e5ff37]/80 border-[#b0c600]",
     "bg-sky-400/80 border-sky-300",
     "bg-emerald-400/80 border-emerald-300",
     "bg-pink-400/80 border-pink-300",
     "bg-purple-400/80 border-purple-300",
-    "bg-orange-400/80 border-orange-300",
+    "bg-[#d6f000]/80 border-[#b0c600]",
     "bg-teal-400/80 border-teal-300",
     "bg-indigo-400/80 border-indigo-300",
   ]
 
-  const sceneConfiguration = (
+  const sceneConfiguration = () => (
     <div className="scene-config-panel">
-      <StudioCardKindBar embedded />
-      <div className="border-accent flex items-center gap-2 border-b pb-3">
-        <span className="text-muted-foreground text-sm font-bold tracking-wider uppercase">
-          {t("extensions:studio.scene.kindSettings", {
-            kind: t(`extensions:timeline.${scene.kind}`, scene.kind),
-            defaultValue: `${scene.kind} Settings`,
-          })}
-        </span>
-      </div>
-
       {/* Title Field */}
       <div className="flex flex-col gap-1.5">
         <label className="text-foreground text-xs font-bold">
@@ -1331,1442 +1311,6 @@ export const StudioSceneEditor = () => {
           </div>
         )}
 
-      {/* Answer Recap Settings */}
-      {scene.kind === "answerRecap" && (
-        <div
-          data-testid="answer-recap-settings"
-          className="border-accent flex flex-col gap-3 rounded-lg border p-2.5"
-        >
-          <div className="flex flex-col gap-1.5">
-            <label className="text-foreground text-xs font-bold">
-              {t(
-                "extensions:studio.scene.recapStartQuestionLabel",
-                "Start From Question",
-              )}
-            </label>
-            <select
-              data-testid="recap-start-question-select"
-              value={
-                scene.startQuestionId ?? precedingQuestions[0]?.questionId ?? ""
-              }
-              onChange={(e) =>
-                updateSceneConfig(sceneId, {
-                  startQuestionId: e.target.value || undefined,
-                })
-              }
-              disabled={precedingQuestions.length === 0}
-              className="bg-background border-input text-foreground rounded-md border px-2 py-1.5 text-xs font-medium"
-            >
-              {precedingQuestions.length === 0 ? (
-                <option value="">
-                  {t(
-                    "extensions:studio.scene.recapNoPrecedingWarning",
-                    "Place at least one question before this recap card in the timeline.",
-                  )}
-                </option>
-              ) : (
-                precedingQuestions.map((q) => (
-                  <option key={q.questionId} value={q.questionId}>
-                    {t("extensions:tadazzShow.v4.questionLabel", "Question")}{" "}
-                    {q.questionNumber}: {q.title}
-                  </option>
-                ))
-              )}
-            </select>
-            {recapQuestionRange.length > 0 && (
-              <p
-                data-testid="recap-range-helper"
-                className="text-muted-foreground text-[11px]"
-              >
-                {t("extensions:studio.scene.recapRangeSummary", {
-                  start: recapQuestionRange[0].questionNumber,
-                  count: recapQuestionRange.length,
-                  defaultValue: `Recaps from Question ${recapQuestionRange[0].questionNumber} up to this recap card (${recapQuestionRange.length} questions)`,
-                })}
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-foreground text-xs font-bold">
-              {t("extensions:studio.scene.recapModeLabel", "Highlight Mode")}
-            </label>
-            <StudioSelect
-              value={scene.mode ?? "mostSelected"}
-              onChange={(val: string) =>
-                updateSceneConfig(sceneId, {
-                  mode: val as "mostSelected" | "correctAnswer",
-                })
-              }
-              items={[
-                {
-                  value: "mostSelected",
-                  label: t(
-                    "extensions:studio.scene.recapModeMostSelected",
-                    "Most Selected Answer",
-                  ),
-                },
-                {
-                  value: "correctAnswer",
-                  label: t(
-                    "extensions:studio.scene.recapModeCorrectAnswer",
-                    "Correct Answer (for Quiz cards)",
-                  ),
-                },
-              ]}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-foreground text-xs font-bold">
-              {t("extensions:studio.scene.recapMaxItemsPerPage", {
-                max: maxRecapItems,
-                defaultValue: "Questions Per Page (1–{{max}})",
-              })}
-            </label>
-            <Input
-              data-testid="recap-max-items-input"
-              type="number"
-              min={1}
-              max={maxRecapItems}
-              value={recapPageSize(
-                scene.maxItemsPerPage,
-                activeTheme.definition.rendererId,
-              )}
-              onChange={(e) =>
-                updateSceneConfig(sceneId, {
-                  maxItemsPerPage: recapPageSize(
-                    Number(e.target.value),
-                    activeTheme.definition.rendererId,
-                  ),
-                })
-              }
-              variant="sm"
-            />
-          </div>
-
-          <div className="flex items-center gap-4 pt-1">
-            <label className="text-foreground flex items-center gap-1.5 text-xs font-medium">
-              <input
-                type="checkbox"
-                checked={scene.showCounts ?? true}
-                onChange={(e) =>
-                  updateSceneConfig(sceneId, {
-                    showCounts: e.target.checked,
-                  })
-                }
-              />
-              {t("extensions:studio.scene.recapShowCounts", "Show Vote Counts")}
-            </label>
-            <label className="text-foreground flex items-center gap-1.5 text-xs font-medium">
-              <input
-                type="checkbox"
-                checked={scene.showPercentages ?? true}
-                onChange={(e) =>
-                  updateSceneConfig(sceneId, {
-                    showPercentages: e.target.checked,
-                  })
-                }
-              />
-              {t(
-                "extensions:studio.scene.recapShowPercentages",
-                "Show Percentages",
-              )}
-            </label>
-          </div>
-        </div>
-      )}
-
-      {/* Media Type & Asset Selection for Media & Opening/Closing */}
-      {"mediaUrl" in scene && (
-        <div className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5">
-          <div className="flex flex-col gap-1">
-            <label className="text-foreground text-xs font-bold">
-              {t("extensions:studio.scene.mediaTypeLabel", "Media Type")}
-            </label>
-            <StudioSelect
-              value={scene.mediaType ?? "image"}
-              onChange={(val: string) =>
-                updateSceneConfig(sceneId, {
-                  mediaType: val as "image" | "video" | "audio",
-                })
-              }
-              items={mediaTypeItems}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label className="text-foreground text-xs font-bold">
-              {t("extensions:studio.scene.mediaAsset", "Media Asset")}
-            </label>
-            <div className="flex gap-2">
-              <Input
-                data-testid="scene-media-url-input"
-                value={mediaUrl}
-                onChange={(e) =>
-                  updateSceneConfig(sceneId, {
-                    mediaUrl: e.target.value,
-                  })
-                }
-                placeholder={t(
-                  "extensions:studio.scene.mediaPlaceholder",
-                  "/media/image.png or https://...",
-                )}
-                variant="sm"
-                className="min-w-0 flex-1"
-              />
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => setMediaPickerOpen(true)}
-                className="bg-accent text-accent-foreground shrink-0 px-2"
-                title={t(
-                  "extensions:studio.scene.mediaLibraryTitle",
-                  "Select from Media Library",
-                )}
-              >
-                <Upload className="size-4" />
-              </Button>
-            </div>
-          </div>
-
-          {scene.mediaType !== "audio" && (
-            <div className="flex flex-col gap-1">
-              <label className="text-foreground text-xs font-bold">
-                {t("extensions:studio.scene.mediaFitLabel", "Media Fit")}
-              </label>
-              <StudioSelect
-                value={scene.mediaFit ?? "contain"}
-                onChange={(val: string) =>
-                  updateSceneConfig(sceneId, {
-                    mediaFit: val as "cover" | "contain",
-                  })
-                }
-                items={mediaFitItems}
-              />
-            </div>
-          )}
-
-          {scene.kind === "media" && (
-            <div className="flex flex-col gap-1">
-              <label className="text-foreground text-xs font-bold">
-                {t("extensions:studio.scene.stageLayoutLabel", "Stage Layout")}
-              </label>
-              <StudioSelect
-                value={scene.stageLayout ?? "card"}
-                onChange={(val: string) =>
-                  updateSceneConfig(sceneId, {
-                    stageLayout: val as "cinema" | "card",
-                  })
-                }
-                items={stageLayoutItems}
-              />
-            </div>
-          )}
-
-          {(scene.mediaType === "video" || scene.mediaType === "audio") && (
-            <div className="flex flex-col gap-2 pt-1">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-foreground font-semibold">
-                  {t("extensions:audio.volume", "Volume")}
-                </span>
-                <span className="text-muted-foreground">
-                  {Math.round((scene.volume ?? 1) * 100)}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={scene.volume ?? 1}
-                onChange={(e) =>
-                  updateSceneConfig(sceneId, {
-                    volume: Number(e.target.value),
-                  })
-                }
-                className="w-full"
-              />
-              <div className="flex flex-wrap items-center gap-3">
-                <label className="flex items-center gap-1 text-xs">
-                  <input
-                    type="checkbox"
-                    checked={scene.loop ?? false}
-                    onChange={(e) =>
-                      updateSceneConfig(sceneId, {
-                        loop: e.target.checked,
-                      })
-                    }
-                  />
-                  {t(
-                    "extensions:studio.scene.lottieLoopLabel",
-                    "Loop playback",
-                  )}
-                </label>
-                <label className="flex items-center gap-1 text-xs">
-                  <input
-                    type="checkbox"
-                    checked={scene.muted ?? false}
-                    onChange={(e) =>
-                      updateSceneConfig(sceneId, {
-                        muted: e.target.checked,
-                      })
-                    }
-                  />
-                  {t("extensions:studio.scene.mutedLabel", "Start Muted")}
-                </label>
-                <label className="flex items-center gap-1 text-xs">
-                  <input
-                    type="checkbox"
-                    checked={scene.showControls ?? true}
-                    onChange={(e) =>
-                      updateSceneConfig(sceneId, {
-                        showControls: e.target.checked,
-                      })
-                    }
-                  />
-                  {t(
-                    "extensions:studio.scene.showControlsLabel",
-                    "Show Player Controls",
-                  )}
-                </label>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Cinematic Stage Controls for Opening & Closing */}
-      {(scene.kind === "opening" || scene.kind === "closing") && (
-        <div
-          data-testid="cinema-scene-controls"
-          className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5"
-        >
-          <div className="flex flex-col gap-1">
-            <label className="text-foreground text-xs font-bold">
-              {t("extensions:studio.scene.stageLayoutLabel", "Stage Layout")}
-            </label>
-            <StudioSelect
-              value={scene.stageLayout ?? "cinema"}
-              onChange={(val: string) =>
-                updateSceneConfig(sceneId, {
-                  stageLayout: val as "cinema" | "card",
-                })
-              }
-              items={stageLayoutItems}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label className="text-foreground text-xs font-bold">
-              {t(
-                "extensions:studio.scene.logoPositionLabel",
-                "Brand Logo Position",
-              )}
-            </label>
-            <StudioSelect
-              value={scene.logoPosition ?? "center"}
-              onChange={(val: string) =>
-                updateSceneConfig(sceneId, {
-                  logoPosition: val as "top" | "center" | "bottom" | "hidden",
-                })
-              }
-              items={logoPositionItems}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label className="text-foreground text-xs font-bold">
-              {t("extensions:studio.scene.endBehaviorLabel", "When Media Ends")}
-            </label>
-            <StudioSelect
-              value={scene.endBehavior ?? "holdFrame"}
-              onChange={(val: string) =>
-                updateSceneConfig(sceneId, {
-                  endBehavior: val as
-                    "holdFrame" | "advanceNext" | "fadeToTitle",
-                })
-              }
-              items={endBehaviorItems}
-            />
-          </div>
-
-          <label className="text-foreground flex items-center gap-1.5 text-xs font-medium">
-            <input
-              type="checkbox"
-              checked={scene.textOverlay ?? true}
-              onChange={(e) =>
-                updateSceneConfig(sceneId, {
-                  textOverlay: e.target.checked,
-                })
-              }
-            />
-            {t(
-              "extensions:studio.scene.textOverlayLabel",
-              "Show Title & Subtitle Overlay",
-            )}
-          </label>
-        </div>
-      )}
-
-      {/* Collapsible OVERLAY ANIMATIONS Section for Opening, Closing, and Media Cinema */}
-      {isCinemaMode && (
-        <div
-          data-testid="studio-overlay-animations-section"
-          className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Button
-              size="sm"
-              type="button"
-              data-testid="studio-overlay-section-toggle"
-              onClick={() => setOverlaysSectionOpen((prev) => !prev)}
-              className="text-foreground flex items-center gap-1.5 text-left text-xs font-bold"
-            >
-              {overlaysSectionOpen ? (
-                <ChevronDown className="text-muted-foreground size-4" />
-              ) : (
-                <ChevronRight className="text-muted-foreground size-4" />
-              )}
-              <Sparkles className="text-primary size-3.5" />
-              <span>
-                {t(
-                  "extensions:studio.scene.overlays.sectionTitle",
-                  "Overlay Animations",
-                )}
-              </span>
-              <span className="bg-accent text-muted-foreground rounded-full px-1.5 py-0.5 text-[10px] font-bold">
-                {resolvedOverlays.length}/{MAX_CINEMATIC_OVERLAY_ANIMATIONS}
-              </span>
-            </Button>
-
-            <div className="flex items-center gap-1">
-              <Button
-                type="button"
-                size="sm"
-                data-testid="studio-overlay-open-catalog-btn"
-                onClick={() => {
-                  setCatalogTargetOverlayId(null)
-                  setLottieCatalogOpen((prev) => !prev)
-                  refreshLottieCatalog()
-                }}
-                className="bg-accent text-accent-foreground px-2 py-1 text-[11px]"
-                title={t(
-                  "extensions:studio.scene.overlays.chooseCatalog",
-                  "Choose from Library",
-                )}
-              >
-                <FolderOpen className="size-3.5" />
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                data-testid="studio-overlay-add-btn"
-                disabled={
-                  resolvedOverlays.length >= MAX_CINEMATIC_OVERLAY_ANIMATIONS
-                }
-                onClick={() => handleAddOverlayLayer()}
-                className="bg-primary text-primary-foreground inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold"
-              >
-                <Plus className="size-3.5" />
-                <span>
-                  {t(
-                    "extensions:studio.scene.overlays.addButton",
-                    "Add animation",
-                  )}
-                </span>
-              </Button>
-            </div>
-          </div>
-
-          <input
-            ref={overlayFileInputRef}
-            data-testid="studio-overlay-file-input"
-            type="file"
-            accept=".json,.lottie,.zip,application/json,application/zip"
-            className="hidden"
-            onChange={handleOverlayFileSelected}
-          />
-
-          {lottieUploadError && (
-            <div
-              data-testid="studio-overlay-upload-error"
-              className="rounded-md border border-red-500/40 bg-red-500/10 px-2.5 py-1.5 text-[11px] font-medium text-red-600 dark:text-red-300"
-            >
-              {lottieUploadError}
-            </div>
-          )}
-
-          {cinematicWarnings.length > 0 && (
-            <div
-              data-testid="studio-cinematic-warnings"
-              className="flex flex-col gap-1 rounded-md border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] text-amber-900 dark:text-amber-200"
-            >
-              {cinematicWarnings.map((w, idx) => (
-                <div key={idx} className="flex items-start gap-1.5">
-                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
-                  <span>{w.message}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Shared Lottie Catalog Picker & Reference-Safe Delete Panel */}
-          {lottieCatalogOpen && (
-            <div
-              data-testid="studio-lottie-catalog-panel"
-              className="border-accent bg-accent/30 flex flex-col gap-2 rounded-md border p-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-foreground text-[11px] font-bold">
-                  {t(
-                    "extensions:studio.scene.overlays.chooseCatalog",
-                    "Choose from Library",
-                  )}
-                </span>
-                <Button
-                  type="button"
-                  size="sm"
-                  data-testid="studio-overlay-upload-new-btn"
-                  onClick={() => {
-                    uploadTargetOverlayIdRef.current = catalogTargetOverlayId
-                    overlayFileInputRef.current?.click()
-                  }}
-                  className="bg-accent text-accent-foreground inline-flex items-center gap-1 px-2 py-0.5 text-[11px]"
-                >
-                  <Upload className="size-3" />
-                  <span>
-                    {t(
-                      "extensions:studio.scene.overlays.uploadNew",
-                      "Upload (.json / .lottie / .zip)",
-                    )}
-                  </span>
-                </Button>
-              </div>
-
-              {lottieCatalog.length === 0 ? (
-                <p className="text-muted-foreground text-[11px]">
-                  {t("extensions:studio.scene.overlays.catalogEmpty")}
-                </p>
-              ) : (
-                <div className="flex max-h-40 flex-col gap-1 overflow-y-auto">
-                  {lottieCatalog.map((item) => (
-                    <div
-                      key={item.name}
-                      data-testid={`studio-lottie-catalog-item-${item.name}`}
-                      className="bg-background flex items-center justify-between gap-2 rounded px-2 py-1 text-[11px]"
-                    >
-                      <Button
-                        size="sm"
-                        type="button"
-                        data-testid={`studio-lottie-catalog-select-${item.name}`}
-                        onClick={() => {
-                          if (catalogTargetOverlayId) {
-                            handleUpdateOverlay(catalogTargetOverlayId, {
-                              assetUrl: item.url,
-                            })
-                          } else {
-                            const cleanLabel = item.name.replace(
-                              /\.(json|lottie)$/iu,
-                              "",
-                            )
-                            handleAddOverlayLayer(item.url, cleanLabel)
-                          }
-
-                          setLottieCatalogOpen(false)
-                          setCatalogTargetOverlayId(null)
-                        }}
-                        className="text-foreground hover:text-primary min-w-0 flex-1 truncate text-left font-semibold"
-                      >
-                        {item.name}
-                        {typeof item.referenceCount === "number" &&
-                          item.referenceCount > 0 && (
-                            <span className="text-muted-foreground ml-1.5 text-[10px] font-normal">
-                              (
-                              {t(
-                                "extensions:studio.scene.overlays.catalogInUse",
-                                {
-                                  count: item.referenceCount,
-                                },
-                              )}
-                              )
-                            </span>
-                          )}
-                      </Button>
-                      <Button
-                        size="sm"
-                        type="button"
-                        data-testid={`studio-lottie-catalog-delete-${item.name}`}
-                        onClick={() => handleDeleteLottieFromCatalog(item)}
-                        title={t(
-                          "extensions:studio.scene.overlays.deleteFile",
-                          "Delete File from Library",
-                        )}
-                        className="text-muted-foreground hover:text-red-500"
-                      >
-                        <Trash2 className="size-3.5" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {pendingDeleteConflict && (
-                <div
-                  data-testid="studio-lottie-delete-conflict-modal"
-                  className="flex flex-col gap-1.5 rounded border border-red-500/40 bg-red-500/10 p-2 text-[11px]"
-                >
-                  <p className="font-bold text-red-600 dark:text-red-300">
-                    {t("extensions:mediaLibrary.inUseWarning", {
-                      name: pendingDeleteConflict.name,
-                      defaultValue: `"${pendingDeleteConflict.name}" is currently referenced by ${pendingDeleteConflict.references.length} scene(s).`,
-                    })}
-                  </p>
-                  <div className="flex items-center justify-end gap-1.5">
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => setPendingDeleteConflict(null)}
-                      className="bg-accent text-accent-foreground px-2 py-0.5 text-[10px]"
-                    >
-                      {t("extensions:conflict.cancel", "Cancel")}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      data-testid="studio-lottie-confirm-detach-delete"
-                      onClick={() =>
-                        handleDeleteLottieFromCatalog(
-                          {
-                            name: pendingDeleteConflict.name,
-                            url: pendingDeleteConflict.url,
-                            type: "lottie",
-                          },
-                          true,
-                        )
-                      }
-                      className="bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white"
-                    >
-                      {t(
-                        "extensions:mediaLibrary.detachAndDelete",
-                        "Detach & Delete",
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {overlaysSectionOpen && (
-            <div className="flex flex-col gap-2">
-              {resolvedOverlays.length === 0 ? (
-                <p
-                  data-testid="studio-overlay-empty-state"
-                  className="text-muted-foreground text-[11px]"
-                >
-                  {t(
-                    "extensions:studio.scene.overlays.emptyState",
-                    'No overlay animations yet. Click "+ Add animation" to place a transparent Lottie layer on stage.',
-                  )}
-                </p>
-              ) : (
-                resolvedOverlays.map((ov, idx) => {
-                  const isExpanded = expandedOverlayId === ov.id
-                  const isSelected = selectedOverlayId === ov.id
-                  const overlayLabel =
-                    ov.label ||
-                    t("extensions:studio.scene.overlays.layerDefaultLabel", {
-                      num: idx + 1,
-                      defaultValue: `Overlay ${idx + 1}`,
-                    })
-
-                  return (
-                    <div
-                      key={ov.id}
-                      data-testid={`studio-overlay-row-${ov.id}`}
-                      className={clsx(
-                        "flex flex-col gap-2 rounded-lg border p-2 transition",
-                        isSelected
-                          ? "border-primary bg-primary/5"
-                          : "border-accent bg-background",
-                      )}
-                    >
-                      {/* Compact Layer Row Header */}
-                      <div className="flex items-center justify-between gap-1.5">
-                        <div className="flex min-w-0 flex-1 items-center gap-1.5">
-                          <input
-                            type="checkbox"
-                            data-testid={`studio-overlay-enabled-${ov.id}`}
-                            checked={ov.enabled}
-                            onChange={(e) =>
-                              handleUpdateOverlay(ov.id, {
-                                enabled: e.target.checked,
-                              })
-                            }
-                            title={t(
-                              "extensions:studio.scene.overlays.enabled",
-                              "Enabled",
-                            )}
-                          />
-                          <Button
-                            size="sm"
-                            type="button"
-                            data-testid={`studio-overlay-expand-${ov.id}`}
-                            onClick={() => {
-                              setSelectedOverlayId(ov.id)
-                              setExpandedOverlayId(isExpanded ? null : ov.id)
-                            }}
-                            className="text-foreground flex min-w-0 flex-1 items-center gap-1 text-left text-xs font-bold"
-                            classNameContent="min-w-0 flex-1 justify-start gap-1"
-                            title={overlayLabel}
-                            aria-expanded={isExpanded}
-                          >
-                            {isExpanded ? (
-                              <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
-                            ) : (
-                              <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
-                            )}
-                            <span className="min-w-0 flex-1 truncate">
-                              {overlayLabel}
-                            </span>
-                          </Button>
-                        </div>
-
-                        <div className="flex shrink-0 items-center gap-1">
-                          <span className="bg-accent text-muted-foreground rounded px-1.5 py-0.5 text-[10px] font-semibold">
-                            {(ov.startMs / 1000).toFixed(1)}s
-                          </span>
-                          <Button
-                            size="sm"
-                            type="button"
-                            data-testid={`studio-overlay-up-${ov.id}`}
-                            disabled={idx === 0}
-                            onClick={() => handleMoveOverlay(ov.id, -1)}
-                            title={t(
-                              "extensions:studio.scene.overlays.moveUp",
-                              "Move Up",
-                            )}
-                            className="text-muted-foreground hover:bg-accent hover:text-foreground rounded p-1 disabled:opacity-30"
-                          >
-                            <ArrowUp className="size-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            type="button"
-                            data-testid={`studio-overlay-down-${ov.id}`}
-                            disabled={idx === resolvedOverlays.length - 1}
-                            onClick={() => handleMoveOverlay(ov.id, 1)}
-                            title={t(
-                              "extensions:studio.scene.overlays.moveDown",
-                              "Move Down",
-                            )}
-                            className="text-muted-foreground hover:bg-accent hover:text-foreground rounded p-1 disabled:opacity-30"
-                          >
-                            <ArrowDown className="size-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            type="button"
-                            data-testid={`studio-overlay-duplicate-${ov.id}`}
-                            onClick={() => handleDuplicateOverlay(ov.id)}
-                            title={t(
-                              "extensions:studio.scene.overlays.duplicate",
-                              "Duplicate Layer",
-                            )}
-                            className="text-muted-foreground hover:bg-accent hover:text-foreground rounded p-1"
-                          >
-                            <Copy className="size-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            type="button"
-                            data-testid={`studio-overlay-remove-${ov.id}`}
-                            onClick={() => handleRemoveOverlay(ov.id)}
-                            title={t(
-                              "extensions:studio.scene.overlays.removeLayer",
-                              "Remove from Scene",
-                            )}
-                            className="text-muted-foreground rounded p-1 hover:bg-red-500/15 hover:text-red-500"
-                          >
-                            <Trash2 className="size-3.5" />
-                          </Button>
-                        </div>
-                      </div>
-
-                      {/* Expanded Layer Inspector */}
-                      {isExpanded && (
-                        <div
-                          data-testid={`studio-overlay-inspector-${ov.id}`}
-                          className="border-accent flex flex-col gap-2.5 border-t pt-2 text-xs"
-                        >
-                          {/* Layer Label */}
-                          <div className="flex flex-col gap-1">
-                            <label className="text-foreground text-[11px] font-bold">
-                              {t(
-                                "extensions:studio.scene.overlays.label",
-                                "Layer Label",
-                              )}
-                            </label>
-                            <Input
-                              data-testid={`studio-overlay-label-${ov.id}`}
-                              value={ov.label ?? ""}
-                              onChange={(e) =>
-                                handleUpdateOverlay(ov.id, {
-                                  label: e.target.value || undefined,
-                                })
-                              }
-                              placeholder={t(
-                                "extensions:studio.scene.overlays.labelPlaceholder",
-                                "e.g. Opening Emblem...",
-                              )}
-                              variant="sm"
-                            />
-                          </div>
-
-                          {/* Lottie Asset URL + Upload / Library */}
-                          <div className="flex flex-col gap-1">
-                            <label className="text-foreground text-[11px] font-bold">
-                              {t(
-                                "extensions:studio.scene.overlays.asset",
-                                "Lottie Asset",
-                              )}
-                            </label>
-                            <div className="flex gap-1.5">
-                              <Input
-                                data-testid={`studio-overlay-asset-${ov.id}`}
-                                value={ov.assetUrl}
-                                onChange={(e) =>
-                                  handleUpdateOverlay(ov.id, {
-                                    assetUrl: e.target.value,
-                                  })
-                                }
-                                placeholder="/media/animation.json"
-                                variant="sm"
-                                className="min-w-0 flex-1"
-                              />
-                              <Button
-                                type="button"
-                                size="sm"
-                                data-testid={`studio-overlay-catalog-btn-${ov.id}`}
-                                onClick={() => {
-                                  setCatalogTargetOverlayId(ov.id)
-                                  setLottieCatalogOpen(true)
-                                  refreshLottieCatalog()
-                                }}
-                                className="bg-accent text-accent-foreground shrink-0 px-2"
-                                title={t(
-                                  "extensions:studio.scene.overlays.chooseCatalog",
-                                  "Choose from Library",
-                                )}
-                              >
-                                <FolderOpen className="size-3.5" />
-                              </Button>
-                              <Button
-                                type="button"
-                                size="sm"
-                                data-testid={`studio-overlay-upload-btn-${ov.id}`}
-                                onClick={() => {
-                                  uploadTargetOverlayIdRef.current = ov.id
-                                  overlayFileInputRef.current?.click()
-                                }}
-                                className="bg-accent text-accent-foreground shrink-0 px-2"
-                                title={t(
-                                  "extensions:studio.scene.overlays.uploadNew",
-                                  "Upload (.json / .lottie / .zip)",
-                                )}
-                              >
-                                <Upload className="size-3.5" />
-                              </Button>
-                            </div>
-                          </div>
-
-                          {/* Stage Z-Order (behindTitle vs aboveTitle) */}
-                          <div className="flex flex-col gap-1">
-                            <label className="text-foreground text-[11px] font-bold">
-                              {t(
-                                "extensions:studio.scene.overlays.layerOrder",
-                                "Stage Z-Order",
-                              )}
-                            </label>
-                            <select
-                              data-testid={`studio-overlay-layer-${ov.id}`}
-                              value={ov.layer}
-                              onChange={(e) =>
-                                handleUpdateOverlay(ov.id, {
-                                  layer: e.target.value as
-                                    "behindTitle" | "aboveTitle",
-                                })
-                              }
-                              className="bg-background border-input text-foreground rounded-md border px-2 py-1 text-xs font-medium"
-                            >
-                              <option value="aboveTitle">
-                                {t(
-                                  "extensions:studio.scene.overlays.aboveTitle",
-                                  "Above Title & Logo",
-                                )}
-                              </option>
-                              <option value="behindTitle">
-                                {t(
-                                  "extensions:studio.scene.overlays.behindTitle",
-                                  "Behind Title & Logo",
-                                )}
-                              </option>
-                            </select>
-                          </div>
-
-                          {/* Position X/Y (%) & Width (%) */}
-                          <div className="grid grid-cols-3 gap-2">
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.positionX",
-                                  "X (%)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-x-${ov.id}`}
-                                min={0}
-                                max={100}
-                                step={1}
-                                value={Math.round(ov.position.x * 100)}
-                                onChange={(e) => {
-                                  const pct = Math.max(
-                                    0,
-                                    Math.min(100, Number(e.target.value) || 0),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    position: {
-                                      ...ov.position,
-                                      x: Number((pct / 100).toFixed(4)),
-                                    },
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.positionY",
-                                  "Y (%)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-y-${ov.id}`}
-                                min={0}
-                                max={100}
-                                step={1}
-                                value={Math.round(ov.position.y * 100)}
-                                onChange={(e) => {
-                                  const pct = Math.max(
-                                    0,
-                                    Math.min(100, Number(e.target.value) || 0),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    position: {
-                                      ...ov.position,
-                                      y: Number((pct / 100).toFixed(4)),
-                                    },
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.widthPct",
-                                  "Width (%)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-width-${ov.id}`}
-                                min={1}
-                                max={100}
-                                step={1}
-                                value={Math.round(ov.widthPct)}
-                                onChange={(e) => {
-                                  const w = Math.max(
-                                    1,
-                                    Math.min(100, Number(e.target.value) || 28),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    widthPct: w,
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Size Presets & Reset to Center */}
-                          <div className="flex flex-wrap items-center gap-1">
-                            <Button
-                              size="sm"
-                              type="button"
-                              data-testid={`studio-overlay-preset-sm-${ov.id}`}
-                              onClick={() =>
-                                handleUpdateOverlay(ov.id, {
-                                  widthPct: 20,
-                                })
-                              }
-                              className="bg-accent text-accent-foreground rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
-                            >
-                              {t(
-                                "extensions:studio.scene.overlays.sizeSmall",
-                                "Small (20%)",
-                              )}
-                            </Button>
-                            <Button
-                              size="sm"
-                              type="button"
-                              data-testid={`studio-overlay-preset-md-${ov.id}`}
-                              onClick={() =>
-                                handleUpdateOverlay(ov.id, {
-                                  widthPct: 35,
-                                })
-                              }
-                              className="bg-accent text-accent-foreground rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
-                            >
-                              {t(
-                                "extensions:studio.scene.overlays.sizeMedium",
-                                "Medium (35%)",
-                              )}
-                            </Button>
-                            <Button
-                              size="sm"
-                              type="button"
-                              data-testid={`studio-overlay-preset-lg-${ov.id}`}
-                              onClick={() =>
-                                handleUpdateOverlay(ov.id, {
-                                  widthPct: 55,
-                                })
-                              }
-                              className="bg-accent text-accent-foreground rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
-                            >
-                              {t(
-                                "extensions:studio.scene.overlays.sizeLarge",
-                                "Large (55%)",
-                              )}
-                            </Button>
-                            <Button
-                              size="sm"
-                              type="button"
-                              data-testid={`studio-overlay-reset-center-${ov.id}`}
-                              onClick={() =>
-                                handleUpdateOverlay(ov.id, {
-                                  position: {
-                                    x: 0.5,
-                                    y: 0.5,
-                                  },
-                                  rotationDeg: 0,
-                                })
-                              }
-                              className="bg-accent text-accent-foreground ml-auto rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
-                            >
-                              {t(
-                                "extensions:studio.scene.overlays.resetCenter",
-                                "Reset to Center",
-                              )}
-                            </Button>
-                          </div>
-
-                          {/* Fit, Opacity, Rotation */}
-                          <div className="grid grid-cols-3 gap-2">
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.fit",
-                                  "Fit",
-                                )}
-                              </label>
-                              <select
-                                data-testid={`studio-overlay-fit-${ov.id}`}
-                                value={ov.fit}
-                                onChange={(e) =>
-                                  handleUpdateOverlay(ov.id, {
-                                    fit: e.target.value as "contain" | "cover",
-                                  })
-                                }
-                                className="bg-background border-input text-foreground rounded-md border px-1.5 py-1 text-xs"
-                              >
-                                <option value="contain">
-                                  {t(
-                                    "extensions:studio.scene.overlays.fitContain",
-                                    "Contain",
-                                  )}
-                                </option>
-                                <option value="cover">
-                                  {t(
-                                    "extensions:studio.scene.overlays.fitCover",
-                                    "Cover",
-                                  )}
-                                </option>
-                              </select>
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.opacity",
-                                  "Opacity (%)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-opacity-${ov.id}`}
-                                min={0}
-                                max={100}
-                                step={5}
-                                value={Math.round(ov.opacity * 100)}
-                                onChange={(e) => {
-                                  const pct = Math.max(
-                                    0,
-                                    Math.min(
-                                      100,
-                                      Number(e.target.value) || 100,
-                                    ),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    opacity: Number((pct / 100).toFixed(2)),
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.rotation",
-                                  "Rotation (°)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-rotation-${ov.id}`}
-                                min={-180}
-                                max={180}
-                                step={5}
-                                value={ov.rotationDeg}
-                                onChange={(e) => {
-                                  const deg = Math.max(
-                                    -180,
-                                    Math.min(180, Number(e.target.value) || 0),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    rotationDeg: deg,
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Timing Controls: TimeBase, Start (s), Duration (s) */}
-                          <div className="grid grid-cols-3 gap-2">
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.timeBase",
-                                  "Timing Clock",
-                                )}
-                              </label>
-                              <select
-                                data-testid={`studio-overlay-timebase-${ov.id}`}
-                                value={ov.timeBase}
-                                onChange={(e) =>
-                                  handleUpdateOverlay(ov.id, {
-                                    timeBase: e.target.value as
-                                      "video" | "scene",
-                                  })
-                                }
-                                className="bg-background border-input text-foreground rounded-md border px-1.5 py-1 text-xs"
-                              >
-                                <option value="video">
-                                  {t(
-                                    "extensions:studio.scene.overlays.timeBaseVideo",
-                                    "Video Time",
-                                  )}
-                                </option>
-                                <option value="scene">
-                                  {t(
-                                    "extensions:studio.scene.overlays.timeBaseScene",
-                                    "Scene Time",
-                                  )}
-                                </option>
-                              </select>
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.startSec",
-                                  "Start (s)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-start-${ov.id}`}
-                                min={0}
-                                max={300}
-                                step={0.1}
-                                value={Number((ov.startMs / 1000).toFixed(2))}
-                                onChange={(e) => {
-                                  const sec = Math.max(
-                                    0,
-                                    Math.min(300, Number(e.target.value) || 0),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    startMs: Math.round(sec * 1000),
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.durationSec",
-                                  "Duration (s)",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-duration-${ov.id}`}
-                                min={0.1}
-                                max={300}
-                                step={0.1}
-                                value={
-                                  ov.durationMs !== undefined
-                                    ? Number((ov.durationMs / 1000).toFixed(2))
-                                    : ""
-                                }
-                                placeholder={t(
-                                  "extensions:studio.scene.overlays.durationNaturalPlaceholder",
-                                  "Auto",
-                                )}
-                                onChange={(e) => {
-                                  const raw = e.target.value.trim()
-
-                                  if (!raw) {
-                                    handleUpdateOverlay(ov.id, {
-                                      durationMs: undefined,
-                                    })
-
-                                    return
-                                  }
-
-                                  const sec = Math.max(
-                                    0.1,
-                                    Math.min(300, Number(raw) || 1),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    durationMs: Math.round(sec * 1000),
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Speed, Finish Mode, Loop */}
-                          <div className="grid grid-cols-3 items-end gap-2">
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.speed",
-                                  "Speed",
-                                )}
-                              </label>
-                              <Input
-                                type="number"
-                                data-testid={`studio-overlay-speed-${ov.id}`}
-                                min={0.25}
-                                max={3}
-                                step={0.25}
-                                value={ov.speed}
-                                onChange={(e) => {
-                                  const sp = Math.max(
-                                    0.25,
-                                    Math.min(3, Number(e.target.value) || 1),
-                                  )
-                                  handleUpdateOverlay(ov.id, {
-                                    speed: sp,
-                                  })
-                                }}
-                                variant="sm"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1">
-                              <label className="text-muted-foreground text-[10px] font-bold">
-                                {t(
-                                  "extensions:studio.scene.overlays.finishMode",
-                                  "When Done",
-                                )}
-                              </label>
-                              <select
-                                data-testid={`studio-overlay-finish-${ov.id}`}
-                                value={ov.finish}
-                                onChange={(e) =>
-                                  handleUpdateOverlay(ov.id, {
-                                    finish: e.target.value as
-                                      "hide" | "holdLastFrame",
-                                  })
-                                }
-                                className="bg-background border-input text-foreground rounded-md border px-1.5 py-1 text-xs"
-                              >
-                                <option value="hide">
-                                  {t(
-                                    "extensions:studio.scene.overlays.finishHide",
-                                    "Hide Layer",
-                                  )}
-                                </option>
-                                <option value="holdLastFrame">
-                                  {t(
-                                    "extensions:studio.scene.overlays.finishHoldLastFrame",
-                                    "Hold Last Frame",
-                                  )}
-                                </option>
-                              </select>
-                            </div>
-                            <label className="text-foreground flex items-center gap-1.5 pb-1.5 text-xs font-medium">
-                              <input
-                                type="checkbox"
-                                data-testid={`studio-overlay-loop-${ov.id}`}
-                                checked={ov.loop}
-                                onChange={(e) =>
-                                  handleUpdateOverlay(ov.id, {
-                                    loop: e.target.checked,
-                                  })
-                                }
-                              />
-                              {t(
-                                "extensions:studio.scene.overlays.loop",
-                                "Loop",
-                              )}
-                            </label>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )
-                })
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Animation Preset (for standalone Animation scene) */}
-      {scene.kind === "animation" && (
-        <div className="flex flex-col gap-1.5">
-          <label className="text-foreground text-xs font-bold">
-            {t("extensions:studio.scene.animationPreset", "Animation Preset")}
-          </label>
-          <StudioSelect
-            value={animationPreset}
-            onChange={(val: string) =>
-              updateSceneConfig(sceneId, {
-                preset: val,
-              })
-            }
-            items={presetItems}
-          />
-        </div>
-      )}
-
-      {/* Single Lottie Animation Config for standalone Animation scene */}
-      {scene.kind === "animation" && (
-        <div
-          data-testid="scene-lottie-config"
-          className="border-accent flex flex-col gap-2 rounded-lg border p-2.5"
-        >
-          <label className="text-foreground text-xs font-bold">
-            {t(
-              "extensions:studio.scene.lottieTitle",
-              "Custom Lottie Animation (Optional)",
-            )}
-          </label>
-          <div className="flex gap-2">
-            <Input
-              data-testid="scene-lottie-url-input"
-              value={scene.lottieUrl ?? ""}
-              onChange={(e) =>
-                updateSceneConfig(sceneId, {
-                  lottieUrl: e.target.value || undefined,
-                })
-              }
-              placeholder="/media/animation.json"
-              variant="sm"
-              className="min-w-0 flex-1"
-            />
-            <input
-              ref={lottieInputRef}
-              type="file"
-              accept=".json,.lottie,.zip,application/json,application/zip"
-              className="hidden"
-              onChange={handleLottieUpload}
-            />
-            <Button
-              type="button"
-              size="sm"
-              data-testid="scene-lottie-upload-btn"
-              onClick={() => lottieInputRef.current?.click()}
-              className="bg-accent text-accent-foreground shrink-0 px-2"
-              title={t(
-                "extensions:studio.scene.lottieUploadButton",
-                "Upload Lottie (.json)",
-              )}
-            >
-              <Upload className="size-4" />
-            </Button>
-          </div>
-          {!scene.lottieUrl ? (
-            <p
-              data-testid="scene-lottie-empty-state"
-              className="text-muted-foreground text-[11px]"
-            >
-              {t(
-                "extensions:studio.scene.lottieEmptyState",
-                "No custom Lottie animation selected. Upload a user-supplied .json file to preview.",
-              )}
-            </p>
-          ) : (
-            <div className="flex items-center justify-between gap-2 pt-1 text-xs">
-              <label className="flex items-center gap-1">
-                <input
-                  type="checkbox"
-                  checked={scene.lottieLoop ?? true}
-                  onChange={(e) =>
-                    updateSceneConfig(sceneId, {
-                      lottieLoop: e.target.checked,
-                    })
-                  }
-                />
-                {t("extensions:studio.scene.lottieLoopLabel", "Loop Animation")}
-              </label>
-              <Button
-                type="button"
-                size="sm"
-                onClick={() =>
-                  updateSceneConfig(sceneId, {
-                    lottieUrl: undefined,
-                  })
-                }
-                className="bg-accent text-accent-foreground px-2 py-0.5 text-[11px]"
-              >
-                {t(
-                  "extensions:studio.scene.lottieClearButton",
-                  "Remove Lottie",
-                )}
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
-
       {/* Duration */}
       {isCountdown ? (
         <div className="flex flex-col gap-1.5">
@@ -2819,108 +1363,1625 @@ export const StudioSceneEditor = () => {
         </div>
       )}
 
-      {/* Advance Mode */}
-      <div className="flex flex-col gap-1.5">
-        <label className="text-foreground text-xs font-bold">
-          {t("extensions:studio.scene.advance", "Advance")}
-        </label>
-        <StudioSelect
-          value={advanceMode}
-          onChange={(val: string) =>
-            updateSceneConfig(sceneId, {
-              advance: val as "auto" | "manual" | "onMediaEnd",
-            })
-          }
-          items={advanceItems}
-        />
-      </div>
-
-      {/* Media End Safety Fallback Timeout (when advance === "onMediaEnd") */}
-      {advanceMode === "onMediaEnd" && isCinemaCapableScene && (
+      {/* Animation Preset (for standalone Animation scene) */}
+      {scene.kind === "animation" && (
         <div className="flex flex-col gap-1.5">
           <label className="text-foreground text-xs font-bold">
-            {t(
-              "extensions:studio.scene.mediaEndFallbackSeconds",
-              "Media End Safety Timeout (5–300s)",
-            )}
+            {t("extensions:studio.scene.animationPreset", "Animation Preset")}
           </label>
-          <Input
-            data-testid="scene-media-end-fallback-input"
-            type="number"
-            min={5}
-            max={300}
-            value={
-              "mediaEndFallbackMs" in scene &&
-              typeof scene.mediaEndFallbackMs === "number"
-                ? Math.round(scene.mediaEndFallbackMs / 1000)
-                : ""
-            }
-            placeholder="30"
-            onChange={(e) => {
-              const raw = e.target.value.trim()
-
-              if (!raw) {
-                updateSceneConfig(sceneId, {
-                  mediaEndFallbackMs: undefined,
-                })
-
-                return
-              }
-
-              const sec = Math.max(5, Math.min(300, Number(raw) || 30))
+          <StudioSelect
+            value={animationPreset}
+            onChange={(val: string) =>
               updateSceneConfig(sceneId, {
-                mediaEndFallbackMs: Math.round(sec * 1000),
+                preset: val,
               })
-            }}
-            variant="sm"
+            }
+            items={presetItems}
           />
         </div>
       )}
 
-      {/* Scene Card Background Override (Distinct from foreground mediaUrl) */}
-      <CardBackgroundConfig
-        backgroundOverride={scene.background}
-        onBackgroundChange={(next) =>
-          updateSceneConfig(sceneId, {
-            background: next,
-          })
-        }
-      />
+      {scene.kind === "media" && (
+        <div className="flex flex-col gap-2">
+          <label className="text-sm font-semibold">
+            {t("extensions:studio.scene.mediaAsset", "Media")}
+          </label>
+          {mediaUrl && (
+            <span className="text-muted-foreground truncate text-xs">
+              {mediaUrl.split("/").at(-1)}
+            </span>
+          )}
+          <Button
+            type="button"
+            className="ux-editor-secondary"
+            onClick={() => setMediaPickerOpen(true)}
+          >
+            <FolderOpen className="size-4" />{" "}
+            {t(
+              "extensions:studio.scene.mediaLibraryTitle",
+              "Select from Media Library",
+            )}
+          </Button>
+        </div>
+      )}
+      <details key={scene.id} className="ux-advanced-options">
+        <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
+        <div className="ux-advanced-content">
+          <StudioCardKindBar embedded />
+          {/* Answer Recap Settings */}
+          {scene.kind === "answerRecap" && (
+            <div
+              data-testid="answer-recap-settings"
+              className="border-accent flex flex-col gap-3 rounded-lg border p-2.5"
+            >
+              <div className="flex flex-col gap-1.5">
+                <label className="text-foreground text-xs font-bold">
+                  {t(
+                    "extensions:studio.scene.recapStartQuestionLabel",
+                    "Start From Question",
+                  )}
+                </label>
+                <select
+                  data-testid="recap-start-question-select"
+                  value={
+                    scene.startQuestionId ??
+                    precedingQuestions[0]?.questionId ??
+                    ""
+                  }
+                  onChange={(e) =>
+                    updateSceneConfig(sceneId, {
+                      startQuestionId: e.target.value || undefined,
+                    })
+                  }
+                  disabled={precedingQuestions.length === 0}
+                  className="bg-background border-input text-foreground rounded-md border px-2 py-1.5 text-xs font-medium"
+                >
+                  {precedingQuestions.length === 0 ? (
+                    <option value="">
+                      {t(
+                        "extensions:studio.scene.recapNoPrecedingWarning",
+                        "Place at least one question before this recap card in the timeline.",
+                      )}
+                    </option>
+                  ) : (
+                    precedingQuestions.map((q) => (
+                      <option key={q.questionId} value={q.questionId}>
+                        {t(
+                          "extensions:tadazzShow.v4.questionLabel",
+                          "Question",
+                        )}{" "}
+                        {q.questionNumber}: {q.title}
+                      </option>
+                    ))
+                  )}
+                </select>
+                {recapQuestionRange.length > 0 && (
+                  <p
+                    data-testid="recap-range-helper"
+                    className="text-muted-foreground text-[11px]"
+                  >
+                    {t("extensions:studio.scene.recapRangeSummary", {
+                      start: recapQuestionRange[0].questionNumber,
+                      count: recapQuestionRange.length,
+                      defaultValue: `Recaps from Question ${recapQuestionRange[0].questionNumber} up to this recap card (${recapQuestionRange.length} questions)`,
+                    })}
+                  </p>
+                )}
+              </div>
 
-      {/* Scene Card Audio Override */}
-      <CardAudioConfig
-        kind="scene"
-        sceneAudio={scene.audio}
-        onSceneAudioChange={(next) =>
-          updateSceneConfig(sceneId, {
-            audio: next,
-          })
-        }
-      />
+              <div className="flex flex-col gap-1.5">
+                <label className="text-foreground text-xs font-bold">
+                  {t(
+                    "extensions:studio.scene.recapModeLabel",
+                    "Highlight Mode",
+                  )}
+                </label>
+                <StudioSelect
+                  value={scene.mode ?? "mostSelected"}
+                  onChange={(val: string) =>
+                    updateSceneConfig(sceneId, {
+                      mode: val as "mostSelected" | "correctAnswer",
+                    })
+                  }
+                  items={[
+                    {
+                      value: "mostSelected",
+                      label: t(
+                        "extensions:studio.scene.recapModeMostSelected",
+                        "Most Selected Answer",
+                      ),
+                    },
+                    {
+                      value: "correctAnswer",
+                      label: t(
+                        "extensions:studio.scene.recapModeCorrectAnswer",
+                        "Correct Answer (for Quiz cards)",
+                      ),
+                    },
+                  ]}
+                />
+              </div>
 
-      {/* Scene Entrance Animation */}
-      <QuestionEntranceConfig
-        kind="scene"
-        sceneStageAnimations={scene.stageAnimations}
-        onSceneStageAnimationsChange={(next) =>
-          updateSceneConfig(sceneId, {
-            stageAnimations: next,
-          })
-        }
-      />
+              <div className="flex flex-col gap-1.5">
+                <label className="text-foreground text-xs font-bold">
+                  {t("extensions:studio.scene.recapMaxItemsPerPage", {
+                    max: maxRecapItems,
+                    defaultValue: "Questions Per Page (1–{{max}})",
+                  })}
+                </label>
+                <Input
+                  data-testid="recap-max-items-input"
+                  type="number"
+                  min={1}
+                  max={maxRecapItems}
+                  value={recapPageSize(
+                    scene.maxItemsPerPage,
+                    activeTheme.definition.rendererId,
+                  )}
+                  onChange={(e) =>
+                    updateSceneConfig(sceneId, {
+                      maxItemsPerPage: recapPageSize(
+                        Number(e.target.value),
+                        activeTheme.definition.rendererId,
+                      ),
+                    })
+                  }
+                  variant="sm"
+                />
+              </div>
+
+              <div className="flex items-center gap-4 pt-1">
+                <label className="text-foreground flex items-center gap-1.5 text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={scene.showCounts ?? true}
+                    onChange={(e) =>
+                      updateSceneConfig(sceneId, {
+                        showCounts: e.target.checked,
+                      })
+                    }
+                  />
+                  {t(
+                    "extensions:studio.scene.recapShowCounts",
+                    "Show Vote Counts",
+                  )}
+                </label>
+                <label className="text-foreground flex items-center gap-1.5 text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={scene.showPercentages ?? true}
+                    onChange={(e) =>
+                      updateSceneConfig(sceneId, {
+                        showPercentages: e.target.checked,
+                      })
+                    }
+                  />
+                  {t(
+                    "extensions:studio.scene.recapShowPercentages",
+                    "Show Percentages",
+                  )}
+                </label>
+              </div>
+            </div>
+          )}
+
+          {/* Media Type & Asset Selection for Media & Opening/Closing */}
+          {"mediaUrl" in scene && (
+            <div className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5">
+              <div className="flex flex-col gap-1">
+                <label className="text-foreground text-xs font-bold">
+                  {t("extensions:studio.scene.mediaTypeLabel", "Media Type")}
+                </label>
+                <StudioSelect
+                  value={scene.mediaType ?? "image"}
+                  onChange={(val: string) =>
+                    updateSceneConfig(sceneId, {
+                      mediaType: val as "image" | "video" | "audio",
+                    })
+                  }
+                  items={mediaTypeItems}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-foreground text-xs font-bold">
+                  {t("extensions:studio.scene.mediaAsset", "Media Asset")}
+                </label>
+                <div className="flex gap-2">
+                  <Input
+                    data-testid="scene-media-url-input"
+                    value={mediaUrl}
+                    onChange={(e) =>
+                      updateSceneConfig(sceneId, {
+                        mediaUrl: e.target.value,
+                      })
+                    }
+                    placeholder={t(
+                      "extensions:studio.scene.mediaPlaceholder",
+                      "/media/image.png or https://...",
+                    )}
+                    variant="sm"
+                    className="min-w-0 flex-1"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => setMediaPickerOpen(true)}
+                    className="bg-accent text-accent-foreground shrink-0 px-2"
+                    title={t(
+                      "extensions:studio.scene.mediaLibraryTitle",
+                      "Select from Media Library",
+                    )}
+                  >
+                    <Upload className="size-4" />
+                  </Button>
+                </div>
+              </div>
+
+              {scene.mediaType !== "audio" && (
+                <div className="flex flex-col gap-1">
+                  <label className="text-foreground text-xs font-bold">
+                    {t("extensions:studio.scene.mediaFitLabel", "Media Fit")}
+                  </label>
+                  <StudioSelect
+                    value={scene.mediaFit ?? "contain"}
+                    onChange={(val: string) =>
+                      updateSceneConfig(sceneId, {
+                        mediaFit: val as "cover" | "contain",
+                      })
+                    }
+                    items={mediaFitItems}
+                  />
+                </div>
+              )}
+
+              {scene.kind === "media" && (
+                <div className="flex flex-col gap-1">
+                  <label className="text-foreground text-xs font-bold">
+                    {t(
+                      "extensions:studio.scene.stageLayoutLabel",
+                      "Stage Layout",
+                    )}
+                  </label>
+                  <StudioSelect
+                    value={scene.stageLayout ?? "card"}
+                    onChange={(val: string) =>
+                      updateSceneConfig(sceneId, {
+                        stageLayout: val as "cinema" | "card",
+                      })
+                    }
+                    items={stageLayoutItems}
+                  />
+                </div>
+              )}
+
+              {(scene.mediaType === "video" || scene.mediaType === "audio") && (
+                <div className="flex flex-col gap-2 pt-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-foreground font-semibold">
+                      {t("extensions:audio.volume", "Volume")}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {Math.round((scene.volume ?? 1) * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={scene.volume ?? 1}
+                    onChange={(e) =>
+                      updateSceneConfig(sceneId, {
+                        volume: Number(e.target.value),
+                      })
+                    }
+                    className="w-full"
+                  />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="flex items-center gap-1 text-xs">
+                      <input
+                        type="checkbox"
+                        checked={scene.loop ?? false}
+                        onChange={(e) =>
+                          updateSceneConfig(sceneId, {
+                            loop: e.target.checked,
+                          })
+                        }
+                      />
+                      {t(
+                        "extensions:studio.scene.lottieLoopLabel",
+                        "Loop playback",
+                      )}
+                    </label>
+                    <label className="flex items-center gap-1 text-xs">
+                      <input
+                        type="checkbox"
+                        checked={scene.muted ?? false}
+                        onChange={(e) =>
+                          updateSceneConfig(sceneId, {
+                            muted: e.target.checked,
+                          })
+                        }
+                      />
+                      {t("extensions:studio.scene.mutedLabel", "Start Muted")}
+                    </label>
+                    <label className="flex items-center gap-1 text-xs">
+                      <input
+                        type="checkbox"
+                        checked={scene.showControls ?? true}
+                        onChange={(e) =>
+                          updateSceneConfig(sceneId, {
+                            showControls: e.target.checked,
+                          })
+                        }
+                      />
+                      {t(
+                        "extensions:studio.scene.showControlsLabel",
+                        "Show Player Controls",
+                      )}
+                    </label>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Cinematic Stage Controls for Opening & Closing */}
+          {(scene.kind === "opening" || scene.kind === "closing") && (
+            <div
+              data-testid="cinema-scene-controls"
+              className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5"
+            >
+              <div className="flex flex-col gap-1">
+                <label className="text-foreground text-xs font-bold">
+                  {t(
+                    "extensions:studio.scene.stageLayoutLabel",
+                    "Stage Layout",
+                  )}
+                </label>
+                <StudioSelect
+                  value={scene.stageLayout ?? "cinema"}
+                  onChange={(val: string) =>
+                    updateSceneConfig(sceneId, {
+                      stageLayout: val as "cinema" | "card",
+                    })
+                  }
+                  items={stageLayoutItems}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-foreground text-xs font-bold">
+                  {t(
+                    "extensions:studio.scene.logoPositionLabel",
+                    "Brand Logo Position",
+                  )}
+                </label>
+                <StudioSelect
+                  value={scene.logoPosition ?? "center"}
+                  onChange={(val: string) =>
+                    updateSceneConfig(sceneId, {
+                      logoPosition: val as
+                        "top" | "center" | "bottom" | "hidden",
+                    })
+                  }
+                  items={logoPositionItems}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-foreground text-xs font-bold">
+                  {t(
+                    "extensions:studio.scene.endBehaviorLabel",
+                    "When Media Ends",
+                  )}
+                </label>
+                <StudioSelect
+                  value={scene.endBehavior ?? "holdFrame"}
+                  onChange={(val: string) =>
+                    updateSceneConfig(sceneId, {
+                      endBehavior: val as
+                        "holdFrame" | "advanceNext" | "fadeToTitle",
+                    })
+                  }
+                  items={endBehaviorItems}
+                />
+              </div>
+
+              <label className="text-foreground flex items-center gap-1.5 text-xs font-medium">
+                <input
+                  type="checkbox"
+                  checked={scene.textOverlay ?? true}
+                  onChange={(e) =>
+                    updateSceneConfig(sceneId, {
+                      textOverlay: e.target.checked,
+                    })
+                  }
+                />
+                {t(
+                  "extensions:studio.scene.textOverlayLabel",
+                  "Show Title & Subtitle Overlay",
+                )}
+              </label>
+            </div>
+          )}
+
+          {/* Collapsible OVERLAY ANIMATIONS Section for Opening, Closing, and Media Cinema */}
+          {isCinemaMode && (
+            <div
+              data-testid="studio-overlay-animations-section"
+              className="border-accent flex flex-col gap-2.5 rounded-lg border p-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Button
+                  size="sm"
+                  type="button"
+                  data-testid="studio-overlay-section-toggle"
+                  onClick={() => setOverlaysSectionOpen((prev) => !prev)}
+                  className="text-foreground flex items-center gap-1.5 text-left text-xs font-bold"
+                >
+                  {overlaysSectionOpen ? (
+                    <ChevronDown className="text-muted-foreground size-4" />
+                  ) : (
+                    <ChevronRight className="text-muted-foreground size-4" />
+                  )}
+                  <Sparkles className="text-primary size-3.5" />
+                  <span>
+                    {t(
+                      "extensions:studio.scene.overlays.sectionTitle",
+                      "Overlay Animations",
+                    )}
+                  </span>
+                  <span className="bg-accent text-muted-foreground rounded-full px-1.5 py-0.5 text-[10px] font-bold">
+                    {resolvedOverlays.length}/{MAX_CINEMATIC_OVERLAY_ANIMATIONS}
+                  </span>
+                </Button>
+
+                <div className="flex items-center gap-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    data-testid="studio-overlay-open-catalog-btn"
+                    onClick={() => {
+                      setCatalogTargetOverlayId(null)
+                      setLottieCatalogOpen((prev) => !prev)
+                      refreshLottieCatalog()
+                    }}
+                    className="bg-accent text-accent-foreground px-2 py-1 text-[11px]"
+                    title={t(
+                      "extensions:studio.scene.overlays.chooseCatalog",
+                      "Choose from Library",
+                    )}
+                  >
+                    <FolderOpen className="size-3.5" />
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    data-testid="studio-overlay-add-btn"
+                    disabled={
+                      resolvedOverlays.length >=
+                      MAX_CINEMATIC_OVERLAY_ANIMATIONS
+                    }
+                    onClick={() => handleAddOverlayLayer()}
+                    className="bg-primary text-primary-foreground inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold"
+                  >
+                    <Plus className="size-3.5" />
+                    <span>
+                      {t(
+                        "extensions:studio.scene.overlays.addButton",
+                        "Add animation",
+                      )}
+                    </span>
+                  </Button>
+                </div>
+              </div>
+
+              <input
+                ref={overlayFileInputRef}
+                data-testid="studio-overlay-file-input"
+                type="file"
+                accept=".json,.lottie,.zip,application/json,application/zip"
+                className="hidden"
+                onChange={handleOverlayFileSelected}
+              />
+
+              {lottieUploadError && (
+                <div
+                  data-testid="studio-overlay-upload-error"
+                  className="rounded-md border border-red-500/40 bg-red-500/10 px-2.5 py-1.5 text-[11px] font-medium text-red-600 dark:text-red-300"
+                >
+                  {lottieUploadError}
+                </div>
+              )}
+
+              {cinematicWarnings.length > 0 && (
+                <div
+                  data-testid="studio-cinematic-warnings"
+                  className="flex flex-col gap-1 rounded-md border border-[#b0c600]/40 bg-[#e5ff37]/15 px-2.5 py-1.5 text-[11px] text-[#536100] dark:text-[#e5ff37]"
+                >
+                  {cinematicWarnings.map((w, idx) => (
+                    <div key={idx} className="flex items-start gap-1.5">
+                      <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-[#536100]" />
+                      <span>{w.message}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Shared Lottie Catalog Picker & Reference-Safe Delete Panel */}
+              {lottieCatalogOpen && (
+                <div
+                  data-testid="studio-lottie-catalog-panel"
+                  className="border-accent bg-accent/30 flex flex-col gap-2 rounded-md border p-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-foreground text-[11px] font-bold">
+                      {t(
+                        "extensions:studio.scene.overlays.chooseCatalog",
+                        "Choose from Library",
+                      )}
+                    </span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      data-testid="studio-overlay-upload-new-btn"
+                      onClick={() => {
+                        uploadTargetOverlayIdRef.current =
+                          catalogTargetOverlayId
+                        overlayFileInputRef.current?.click()
+                      }}
+                      className="bg-accent text-accent-foreground inline-flex items-center gap-1 px-2 py-0.5 text-[11px]"
+                    >
+                      <Upload className="size-3" />
+                      <span>
+                        {t(
+                          "extensions:studio.scene.overlays.uploadNew",
+                          "Upload (.json / .lottie / .zip)",
+                        )}
+                      </span>
+                    </Button>
+                  </div>
+
+                  {lottieCatalog.length === 0 ? (
+                    <p className="text-muted-foreground text-[11px]">
+                      {t("extensions:studio.scene.overlays.catalogEmpty")}
+                    </p>
+                  ) : (
+                    <div className="flex max-h-40 flex-col gap-1 overflow-y-auto">
+                      {lottieCatalog.map((item) => (
+                        <div
+                          key={item.name}
+                          data-testid={`studio-lottie-catalog-item-${item.name}`}
+                          className="bg-background flex items-center justify-between gap-2 rounded px-2 py-1 text-[11px]"
+                        >
+                          <Button
+                            size="sm"
+                            type="button"
+                            data-testid={`studio-lottie-catalog-select-${item.name}`}
+                            onClick={() => {
+                              if (catalogTargetOverlayId) {
+                                handleUpdateOverlay(catalogTargetOverlayId, {
+                                  assetUrl: item.url,
+                                })
+                              } else {
+                                const cleanLabel = item.name.replace(
+                                  /\.(json|lottie)$/iu,
+                                  "",
+                                )
+                                handleAddOverlayLayer(item.url, cleanLabel)
+                              }
+
+                              setLottieCatalogOpen(false)
+                              setCatalogTargetOverlayId(null)
+                            }}
+                            className="text-foreground hover:text-primary min-w-0 flex-1 truncate text-left font-semibold"
+                          >
+                            {item.name}
+                            {typeof item.referenceCount === "number" &&
+                              item.referenceCount > 0 && (
+                                <span className="text-muted-foreground ml-1.5 text-[10px] font-normal">
+                                  (
+                                  {t(
+                                    "extensions:studio.scene.overlays.catalogInUse",
+                                    {
+                                      count: item.referenceCount,
+                                    },
+                                  )}
+                                  )
+                                </span>
+                              )}
+                          </Button>
+                          <Button
+                            size="sm"
+                            type="button"
+                            data-testid={`studio-lottie-catalog-delete-${item.name}`}
+                            onClick={() => handleDeleteLottieFromCatalog(item)}
+                            title={t(
+                              "extensions:studio.scene.overlays.deleteFile",
+                              "Delete File from Library",
+                            )}
+                            className="text-muted-foreground hover:text-red-500"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {pendingDeleteConflict && (
+                    <div
+                      data-testid="studio-lottie-delete-conflict-modal"
+                      className="flex flex-col gap-1.5 rounded border border-red-500/40 bg-red-500/10 p-2 text-[11px]"
+                    >
+                      <p className="font-bold text-red-600 dark:text-red-300">
+                        {t("extensions:mediaLibrary.inUseWarning", {
+                          name: pendingDeleteConflict.name,
+                          defaultValue: `"${pendingDeleteConflict.name}" is currently referenced by ${pendingDeleteConflict.references.length} scene(s).`,
+                        })}
+                      </p>
+                      <div className="flex items-center justify-end gap-1.5">
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => setPendingDeleteConflict(null)}
+                          className="bg-accent text-accent-foreground px-2 py-0.5 text-[10px]"
+                        >
+                          {t("extensions:conflict.cancel", "Cancel")}
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          data-testid="studio-lottie-confirm-detach-delete"
+                          onClick={() =>
+                            handleDeleteLottieFromCatalog(
+                              {
+                                name: pendingDeleteConflict.name,
+                                url: pendingDeleteConflict.url,
+                                type: "lottie",
+                              },
+                              true,
+                            )
+                          }
+                          className="bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white"
+                        >
+                          {t(
+                            "extensions:mediaLibrary.detachAndDelete",
+                            "Detach & Delete",
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {overlaysSectionOpen && (
+                <div className="flex flex-col gap-2">
+                  {resolvedOverlays.length === 0 ? (
+                    <p
+                      data-testid="studio-overlay-empty-state"
+                      className="text-muted-foreground text-[11px]"
+                    >
+                      {t(
+                        "extensions:studio.scene.overlays.emptyState",
+                        'No overlay animations yet. Click "+ Add animation" to place a transparent Lottie layer on stage.',
+                      )}
+                    </p>
+                  ) : (
+                    resolvedOverlays.map((ov, idx) => {
+                      const isExpanded = expandedOverlayId === ov.id
+                      const isSelected = selectedOverlayId === ov.id
+                      const overlayLabel =
+                        ov.label ||
+                        t(
+                          "extensions:studio.scene.overlays.layerDefaultLabel",
+                          {
+                            num: idx + 1,
+                            defaultValue: `Overlay ${idx + 1}`,
+                          },
+                        )
+
+                      return (
+                        <div
+                          key={ov.id}
+                          data-testid={`studio-overlay-row-${ov.id}`}
+                          className={clsx(
+                            "flex flex-col gap-2 rounded-lg border p-2 transition",
+                            isSelected
+                              ? "border-primary bg-primary/5"
+                              : "border-accent bg-background",
+                          )}
+                        >
+                          {/* Compact Layer Row Header */}
+                          <div className="flex items-center justify-between gap-1.5">
+                            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                              <input
+                                type="checkbox"
+                                data-testid={`studio-overlay-enabled-${ov.id}`}
+                                checked={ov.enabled}
+                                onChange={(e) =>
+                                  handleUpdateOverlay(ov.id, {
+                                    enabled: e.target.checked,
+                                  })
+                                }
+                                title={t(
+                                  "extensions:studio.scene.overlays.enabled",
+                                  "Enabled",
+                                )}
+                              />
+                              <Button
+                                size="sm"
+                                type="button"
+                                data-testid={`studio-overlay-expand-${ov.id}`}
+                                onClick={() => {
+                                  setSelectedOverlayId(ov.id)
+                                  setExpandedOverlayId(
+                                    isExpanded ? null : ov.id,
+                                  )
+                                }}
+                                className="text-foreground flex min-w-0 flex-1 items-center gap-1 text-left text-xs font-bold"
+                                classNameContent="min-w-0 flex-1 justify-start gap-1"
+                                title={overlayLabel}
+                                aria-expanded={isExpanded}
+                              >
+                                {isExpanded ? (
+                                  <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
+                                ) : (
+                                  <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
+                                )}
+                                <span className="min-w-0 flex-1 truncate">
+                                  {overlayLabel}
+                                </span>
+                              </Button>
+                            </div>
+
+                            <div className="flex shrink-0 items-center gap-1">
+                              <span className="bg-accent text-muted-foreground rounded px-1.5 py-0.5 text-[10px] font-semibold">
+                                {(ov.startMs / 1000).toFixed(1)}s
+                              </span>
+                              <Button
+                                size="sm"
+                                type="button"
+                                data-testid={`studio-overlay-up-${ov.id}`}
+                                disabled={idx === 0}
+                                onClick={() => handleMoveOverlay(ov.id, -1)}
+                                title={t(
+                                  "extensions:studio.scene.overlays.moveUp",
+                                  "Move Up",
+                                )}
+                                className="text-muted-foreground hover:bg-accent hover:text-foreground rounded p-1 disabled:opacity-30"
+                              >
+                                <ArrowUp className="size-3.5" />
+                              </Button>
+                              <Button
+                                size="sm"
+                                type="button"
+                                data-testid={`studio-overlay-down-${ov.id}`}
+                                disabled={idx === resolvedOverlays.length - 1}
+                                onClick={() => handleMoveOverlay(ov.id, 1)}
+                                title={t(
+                                  "extensions:studio.scene.overlays.moveDown",
+                                  "Move Down",
+                                )}
+                                className="text-muted-foreground hover:bg-accent hover:text-foreground rounded p-1 disabled:opacity-30"
+                              >
+                                <ArrowDown className="size-3.5" />
+                              </Button>
+                              <Button
+                                size="sm"
+                                type="button"
+                                data-testid={`studio-overlay-duplicate-${ov.id}`}
+                                onClick={() => handleDuplicateOverlay(ov.id)}
+                                title={t(
+                                  "extensions:studio.scene.overlays.duplicate",
+                                  "Duplicate Layer",
+                                )}
+                                className="text-muted-foreground hover:bg-accent hover:text-foreground rounded p-1"
+                              >
+                                <Copy className="size-3.5" />
+                              </Button>
+                              <Button
+                                size="sm"
+                                type="button"
+                                data-testid={`studio-overlay-remove-${ov.id}`}
+                                onClick={() => handleRemoveOverlay(ov.id)}
+                                title={t(
+                                  "extensions:studio.scene.overlays.removeLayer",
+                                  "Remove from Scene",
+                                )}
+                                className="text-muted-foreground rounded p-1 hover:bg-red-500/15 hover:text-red-500"
+                              >
+                                <Trash2 className="size-3.5" />
+                              </Button>
+                            </div>
+                          </div>
+
+                          {/* Expanded Layer Inspector */}
+                          {isExpanded && (
+                            <div
+                              data-testid={`studio-overlay-inspector-${ov.id}`}
+                              className="border-accent flex flex-col gap-2.5 border-t pt-2 text-xs"
+                            >
+                              {/* Layer Label */}
+                              <div className="flex flex-col gap-1">
+                                <label className="text-foreground text-[11px] font-bold">
+                                  {t(
+                                    "extensions:studio.scene.overlays.label",
+                                    "Layer Label",
+                                  )}
+                                </label>
+                                <Input
+                                  data-testid={`studio-overlay-label-${ov.id}`}
+                                  value={ov.label ?? ""}
+                                  onChange={(e) =>
+                                    handleUpdateOverlay(ov.id, {
+                                      label: e.target.value || undefined,
+                                    })
+                                  }
+                                  placeholder={t(
+                                    "extensions:studio.scene.overlays.labelPlaceholder",
+                                    "e.g. Opening Emblem...",
+                                  )}
+                                  variant="sm"
+                                />
+                              </div>
+
+                              {/* Lottie Asset URL + Upload / Library */}
+                              <div className="flex flex-col gap-1">
+                                <label className="text-foreground text-[11px] font-bold">
+                                  {t(
+                                    "extensions:studio.scene.overlays.asset",
+                                    "Lottie Asset",
+                                  )}
+                                </label>
+                                <div className="flex gap-1.5">
+                                  <Input
+                                    data-testid={`studio-overlay-asset-${ov.id}`}
+                                    value={ov.assetUrl}
+                                    onChange={(e) =>
+                                      handleUpdateOverlay(ov.id, {
+                                        assetUrl: e.target.value,
+                                      })
+                                    }
+                                    placeholder="/media/animation.json"
+                                    variant="sm"
+                                    className="min-w-0 flex-1"
+                                  />
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    data-testid={`studio-overlay-catalog-btn-${ov.id}`}
+                                    onClick={() => {
+                                      setCatalogTargetOverlayId(ov.id)
+                                      setLottieCatalogOpen(true)
+                                      refreshLottieCatalog()
+                                    }}
+                                    className="bg-accent text-accent-foreground shrink-0 px-2"
+                                    title={t(
+                                      "extensions:studio.scene.overlays.chooseCatalog",
+                                      "Choose from Library",
+                                    )}
+                                  >
+                                    <FolderOpen className="size-3.5" />
+                                  </Button>
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    data-testid={`studio-overlay-upload-btn-${ov.id}`}
+                                    onClick={() => {
+                                      uploadTargetOverlayIdRef.current = ov.id
+                                      overlayFileInputRef.current?.click()
+                                    }}
+                                    className="bg-accent text-accent-foreground shrink-0 px-2"
+                                    title={t(
+                                      "extensions:studio.scene.overlays.uploadNew",
+                                      "Upload (.json / .lottie / .zip)",
+                                    )}
+                                  >
+                                    <Upload className="size-3.5" />
+                                  </Button>
+                                </div>
+                              </div>
+
+                              {/* Stage Z-Order (behindTitle vs aboveTitle) */}
+                              <div className="flex flex-col gap-1">
+                                <label className="text-foreground text-[11px] font-bold">
+                                  {t(
+                                    "extensions:studio.scene.overlays.layerOrder",
+                                    "Stage Z-Order",
+                                  )}
+                                </label>
+                                <select
+                                  data-testid={`studio-overlay-layer-${ov.id}`}
+                                  value={ov.layer}
+                                  onChange={(e) =>
+                                    handleUpdateOverlay(ov.id, {
+                                      layer: e.target.value as
+                                        "behindTitle" | "aboveTitle",
+                                    })
+                                  }
+                                  className="bg-background border-input text-foreground rounded-md border px-2 py-1 text-xs font-medium"
+                                >
+                                  <option value="aboveTitle">
+                                    {t(
+                                      "extensions:studio.scene.overlays.aboveTitle",
+                                      "Above Title & Logo",
+                                    )}
+                                  </option>
+                                  <option value="behindTitle">
+                                    {t(
+                                      "extensions:studio.scene.overlays.behindTitle",
+                                      "Behind Title & Logo",
+                                    )}
+                                  </option>
+                                </select>
+                              </div>
+
+                              {/* Position X/Y (%) & Width (%) */}
+                              <div className="grid grid-cols-3 gap-2">
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.positionX",
+                                      "X (%)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-x-${ov.id}`}
+                                    min={0}
+                                    max={100}
+                                    step={1}
+                                    value={Math.round(ov.position.x * 100)}
+                                    onChange={(e) => {
+                                      const pct = Math.max(
+                                        0,
+                                        Math.min(
+                                          100,
+                                          Number(e.target.value) || 0,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        position: {
+                                          ...ov.position,
+                                          x: Number((pct / 100).toFixed(4)),
+                                        },
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.positionY",
+                                      "Y (%)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-y-${ov.id}`}
+                                    min={0}
+                                    max={100}
+                                    step={1}
+                                    value={Math.round(ov.position.y * 100)}
+                                    onChange={(e) => {
+                                      const pct = Math.max(
+                                        0,
+                                        Math.min(
+                                          100,
+                                          Number(e.target.value) || 0,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        position: {
+                                          ...ov.position,
+                                          y: Number((pct / 100).toFixed(4)),
+                                        },
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.widthPct",
+                                      "Width (%)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-width-${ov.id}`}
+                                    min={1}
+                                    max={100}
+                                    step={1}
+                                    value={Math.round(ov.widthPct)}
+                                    onChange={(e) => {
+                                      const w = Math.max(
+                                        1,
+                                        Math.min(
+                                          100,
+                                          Number(e.target.value) || 28,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        widthPct: w,
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Size Presets & Reset to Center */}
+                              <div className="flex flex-wrap items-center gap-1">
+                                <Button
+                                  size="sm"
+                                  type="button"
+                                  data-testid={`studio-overlay-preset-sm-${ov.id}`}
+                                  onClick={() =>
+                                    handleUpdateOverlay(ov.id, {
+                                      widthPct: 20,
+                                    })
+                                  }
+                                  className="bg-accent text-accent-foreground rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
+                                >
+                                  {t(
+                                    "extensions:studio.scene.overlays.sizeSmall",
+                                    "Small (20%)",
+                                  )}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  type="button"
+                                  data-testid={`studio-overlay-preset-md-${ov.id}`}
+                                  onClick={() =>
+                                    handleUpdateOverlay(ov.id, {
+                                      widthPct: 35,
+                                    })
+                                  }
+                                  className="bg-accent text-accent-foreground rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
+                                >
+                                  {t(
+                                    "extensions:studio.scene.overlays.sizeMedium",
+                                    "Medium (35%)",
+                                  )}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  type="button"
+                                  data-testid={`studio-overlay-preset-lg-${ov.id}`}
+                                  onClick={() =>
+                                    handleUpdateOverlay(ov.id, {
+                                      widthPct: 55,
+                                    })
+                                  }
+                                  className="bg-accent text-accent-foreground rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
+                                >
+                                  {t(
+                                    "extensions:studio.scene.overlays.sizeLarge",
+                                    "Large (55%)",
+                                  )}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  type="button"
+                                  data-testid={`studio-overlay-reset-center-${ov.id}`}
+                                  onClick={() =>
+                                    handleUpdateOverlay(ov.id, {
+                                      position: {
+                                        x: 0.5,
+                                        y: 0.5,
+                                      },
+                                      rotationDeg: 0,
+                                    })
+                                  }
+                                  className="bg-accent text-accent-foreground ml-auto rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
+                                >
+                                  {t(
+                                    "extensions:studio.scene.overlays.resetCenter",
+                                    "Reset to Center",
+                                  )}
+                                </Button>
+                              </div>
+
+                              {/* Fit, Opacity, Rotation */}
+                              <div className="grid grid-cols-3 gap-2">
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.fit",
+                                      "Fit",
+                                    )}
+                                  </label>
+                                  <select
+                                    data-testid={`studio-overlay-fit-${ov.id}`}
+                                    value={ov.fit}
+                                    onChange={(e) =>
+                                      handleUpdateOverlay(ov.id, {
+                                        fit: e.target.value as
+                                          "contain" | "cover",
+                                      })
+                                    }
+                                    className="bg-background border-input text-foreground rounded-md border px-1.5 py-1 text-xs"
+                                  >
+                                    <option value="contain">
+                                      {t(
+                                        "extensions:studio.scene.overlays.fitContain",
+                                        "Contain",
+                                      )}
+                                    </option>
+                                    <option value="cover">
+                                      {t(
+                                        "extensions:studio.scene.overlays.fitCover",
+                                        "Cover",
+                                      )}
+                                    </option>
+                                  </select>
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.opacity",
+                                      "Opacity (%)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-opacity-${ov.id}`}
+                                    min={0}
+                                    max={100}
+                                    step={5}
+                                    value={Math.round(ov.opacity * 100)}
+                                    onChange={(e) => {
+                                      const pct = Math.max(
+                                        0,
+                                        Math.min(
+                                          100,
+                                          Number(e.target.value) || 100,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        opacity: Number((pct / 100).toFixed(2)),
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.rotation",
+                                      "Rotation (°)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-rotation-${ov.id}`}
+                                    min={-180}
+                                    max={180}
+                                    step={5}
+                                    value={ov.rotationDeg}
+                                    onChange={(e) => {
+                                      const deg = Math.max(
+                                        -180,
+                                        Math.min(
+                                          180,
+                                          Number(e.target.value) || 0,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        rotationDeg: deg,
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Timing Controls: TimeBase, Start (s), Duration (s) */}
+                              <div className="grid grid-cols-3 gap-2">
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.timeBase",
+                                      "Timing Clock",
+                                    )}
+                                  </label>
+                                  <select
+                                    data-testid={`studio-overlay-timebase-${ov.id}`}
+                                    value={ov.timeBase}
+                                    onChange={(e) =>
+                                      handleUpdateOverlay(ov.id, {
+                                        timeBase: e.target.value as
+                                          "video" | "scene",
+                                      })
+                                    }
+                                    className="bg-background border-input text-foreground rounded-md border px-1.5 py-1 text-xs"
+                                  >
+                                    <option value="video">
+                                      {t(
+                                        "extensions:studio.scene.overlays.timeBaseVideo",
+                                        "Video Time",
+                                      )}
+                                    </option>
+                                    <option value="scene">
+                                      {t(
+                                        "extensions:studio.scene.overlays.timeBaseScene",
+                                        "Scene Time",
+                                      )}
+                                    </option>
+                                  </select>
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.startSec",
+                                      "Start (s)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-start-${ov.id}`}
+                                    min={0}
+                                    max={300}
+                                    step={0.1}
+                                    value={Number(
+                                      (ov.startMs / 1000).toFixed(2),
+                                    )}
+                                    onChange={(e) => {
+                                      const sec = Math.max(
+                                        0,
+                                        Math.min(
+                                          300,
+                                          Number(e.target.value) || 0,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        startMs: Math.round(sec * 1000),
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.durationSec",
+                                      "Duration (s)",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-duration-${ov.id}`}
+                                    min={0.1}
+                                    max={300}
+                                    step={0.1}
+                                    value={
+                                      ov.durationMs !== undefined
+                                        ? Number(
+                                            (ov.durationMs / 1000).toFixed(2),
+                                          )
+                                        : ""
+                                    }
+                                    placeholder={t(
+                                      "extensions:studio.scene.overlays.durationNaturalPlaceholder",
+                                      "Auto",
+                                    )}
+                                    onChange={(e) => {
+                                      const raw = e.target.value.trim()
+
+                                      if (!raw) {
+                                        handleUpdateOverlay(ov.id, {
+                                          durationMs: undefined,
+                                        })
+
+                                        return
+                                      }
+
+                                      const sec = Math.max(
+                                        0.1,
+                                        Math.min(300, Number(raw) || 1),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        durationMs: Math.round(sec * 1000),
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Speed, Finish Mode, Loop */}
+                              <div className="grid grid-cols-3 items-end gap-2">
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.speed",
+                                      "Speed",
+                                    )}
+                                  </label>
+                                  <Input
+                                    type="number"
+                                    data-testid={`studio-overlay-speed-${ov.id}`}
+                                    min={0.25}
+                                    max={3}
+                                    step={0.25}
+                                    value={ov.speed}
+                                    onChange={(e) => {
+                                      const sp = Math.max(
+                                        0.25,
+                                        Math.min(
+                                          3,
+                                          Number(e.target.value) || 1,
+                                        ),
+                                      )
+                                      handleUpdateOverlay(ov.id, {
+                                        speed: sp,
+                                      })
+                                    }}
+                                    variant="sm"
+                                  />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-muted-foreground text-[10px] font-bold">
+                                    {t(
+                                      "extensions:studio.scene.overlays.finishMode",
+                                      "When Done",
+                                    )}
+                                  </label>
+                                  <select
+                                    data-testid={`studio-overlay-finish-${ov.id}`}
+                                    value={ov.finish}
+                                    onChange={(e) =>
+                                      handleUpdateOverlay(ov.id, {
+                                        finish: e.target.value as
+                                          "hide" | "holdLastFrame",
+                                      })
+                                    }
+                                    className="bg-background border-input text-foreground rounded-md border px-1.5 py-1 text-xs"
+                                  >
+                                    <option value="hide">
+                                      {t(
+                                        "extensions:studio.scene.overlays.finishHide",
+                                        "Hide Layer",
+                                      )}
+                                    </option>
+                                    <option value="holdLastFrame">
+                                      {t(
+                                        "extensions:studio.scene.overlays.finishHoldLastFrame",
+                                        "Hold Last Frame",
+                                      )}
+                                    </option>
+                                  </select>
+                                </div>
+                                <label className="text-foreground flex items-center gap-1.5 pb-1.5 text-xs font-medium">
+                                  <input
+                                    type="checkbox"
+                                    data-testid={`studio-overlay-loop-${ov.id}`}
+                                    checked={ov.loop}
+                                    onChange={(e) =>
+                                      handleUpdateOverlay(ov.id, {
+                                        loop: e.target.checked,
+                                      })
+                                    }
+                                  />
+                                  {t(
+                                    "extensions:studio.scene.overlays.loop",
+                                    "Loop",
+                                  )}
+                                </label>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Single Lottie Animation Config for standalone Animation scene */}
+          {scene.kind === "animation" && (
+            <div
+              data-testid="scene-lottie-config"
+              className="border-accent flex flex-col gap-2 rounded-lg border p-2.5"
+            >
+              <label className="text-foreground text-xs font-bold">
+                {t(
+                  "extensions:studio.scene.lottieTitle",
+                  "Custom Lottie Animation (Optional)",
+                )}
+              </label>
+              <div className="flex gap-2">
+                <Input
+                  data-testid="scene-lottie-url-input"
+                  value={scene.lottieUrl ?? ""}
+                  onChange={(e) =>
+                    updateSceneConfig(sceneId, {
+                      lottieUrl: e.target.value || undefined,
+                    })
+                  }
+                  placeholder="/media/animation.json"
+                  variant="sm"
+                  className="min-w-0 flex-1"
+                />
+                <input
+                  ref={lottieInputRef}
+                  type="file"
+                  accept=".json,.lottie,.zip,application/json,application/zip"
+                  className="hidden"
+                  onChange={handleLottieUpload}
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  data-testid="scene-lottie-upload-btn"
+                  onClick={() => lottieInputRef.current?.click()}
+                  className="bg-accent text-accent-foreground shrink-0 px-2"
+                  title={t(
+                    "extensions:studio.scene.lottieUploadButton",
+                    "Upload Lottie (.json)",
+                  )}
+                >
+                  <Upload className="size-4" />
+                </Button>
+              </div>
+              {!scene.lottieUrl ? (
+                <p
+                  data-testid="scene-lottie-empty-state"
+                  className="text-muted-foreground text-[11px]"
+                >
+                  {t(
+                    "extensions:studio.scene.lottieEmptyState",
+                    "No custom Lottie animation selected. Upload a user-supplied .json file to preview.",
+                  )}
+                </p>
+              ) : (
+                <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                  <label className="flex items-center gap-1">
+                    <input
+                      type="checkbox"
+                      checked={scene.lottieLoop ?? true}
+                      onChange={(e) =>
+                        updateSceneConfig(sceneId, {
+                          lottieLoop: e.target.checked,
+                        })
+                      }
+                    />
+                    {t(
+                      "extensions:studio.scene.lottieLoopLabel",
+                      "Loop Animation",
+                    )}
+                  </label>
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() =>
+                      updateSceneConfig(sceneId, {
+                        lottieUrl: undefined,
+                      })
+                    }
+                    className="bg-accent text-accent-foreground px-2 py-0.5 text-[11px]"
+                  >
+                    {t(
+                      "extensions:studio.scene.lottieClearButton",
+                      "Remove Lottie",
+                    )}
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Advance Mode */}
+          <div className="flex flex-col gap-1.5">
+            <label className="text-foreground text-xs font-bold">
+              {t("extensions:studio.scene.advance", "Advance")}
+            </label>
+            <StudioSelect
+              value={advanceMode}
+              onChange={(val: string) =>
+                updateSceneConfig(sceneId, {
+                  advance: val as "auto" | "manual" | "onMediaEnd",
+                })
+              }
+              items={advanceItems}
+            />
+          </div>
+
+          {/* Media End Safety Fallback Timeout (when advance === "onMediaEnd") */}
+          {advanceMode === "onMediaEnd" && isCinemaCapableScene && (
+            <div className="flex flex-col gap-1.5">
+              <label className="text-foreground text-xs font-bold">
+                {t(
+                  "extensions:studio.scene.mediaEndFallbackSeconds",
+                  "Media End Safety Timeout (5–300s)",
+                )}
+              </label>
+              <Input
+                data-testid="scene-media-end-fallback-input"
+                type="number"
+                min={5}
+                max={300}
+                value={
+                  "mediaEndFallbackMs" in scene &&
+                  typeof scene.mediaEndFallbackMs === "number"
+                    ? Math.round(scene.mediaEndFallbackMs / 1000)
+                    : ""
+                }
+                placeholder="30"
+                onChange={(e) => {
+                  const raw = e.target.value.trim()
+
+                  if (!raw) {
+                    updateSceneConfig(sceneId, {
+                      mediaEndFallbackMs: undefined,
+                    })
+
+                    return
+                  }
+
+                  const sec = Math.max(5, Math.min(300, Number(raw) || 30))
+                  updateSceneConfig(sceneId, {
+                    mediaEndFallbackMs: Math.round(sec * 1000),
+                  })
+                }}
+                variant="sm"
+              />
+            </div>
+          )}
+
+          {/* Scene Card Background Override (Distinct from foreground mediaUrl) */}
+          <CardBackgroundConfig
+            backgroundOverride={scene.background}
+            onBackgroundChange={(next) =>
+              updateSceneConfig(sceneId, {
+                background: next,
+              })
+            }
+          />
+
+          {/* Scene Card Audio Override */}
+          <CardAudioConfig
+            kind="scene"
+            sceneAudio={scene.audio}
+            onSceneAudioChange={(next) =>
+              updateSceneConfig(sceneId, {
+                audio: next,
+              })
+            }
+          />
+
+          {/* Scene Entrance Animation */}
+          <QuestionEntranceConfig
+            kind="scene"
+            sceneStageAnimations={scene.stageAnimations}
+            onSceneStageAnimationsChange={(next) =>
+              updateSceneConfig(sceneId, {
+                stageAnimations: next,
+              })
+            }
+          />
+          {previewControls}
+        </div>
+      </details>
     </div>
   )
   const previewControls = (
-    <div
-      data-testid="studio-scene-preview-controls"
-      className="scene-preview-panel"
-    >
+    <div data-testid="studio-scene-preview-controls" className="scene-preview-panel">
       {stageFitWarnings.length > 0 && (
         <div
           data-testid="stage-fit-warning-banner"
-          className="flex w-full max-w-3xl items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs text-amber-900 shadow-xs dark:text-amber-200"
+          className="flex w-full max-w-3xl items-start gap-2 rounded-xl border border-[#b0c600]/40 bg-[#e5ff37]/15 px-3 py-2 text-xs text-[#536100] shadow-xs dark:text-[#e5ff37]"
         >
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#536100]" />
           <div className="flex flex-col gap-0.5">
             <span className="font-bold">
               {t("extensions:stageFit.warningTitle", "Stage Fit Notice")}
@@ -3002,69 +3063,6 @@ export const StudioSceneEditor = () => {
               })}
             />
           )}
-
-          {hasTimedPreview && (
-            <div className="flex flex-wrap items-center gap-2">
-              <Tooltip
-                content={t(
-                  isPreviewPlaying
-                    ? "extensions:studio.scene.overlays.pause"
-                    : "extensions:studio.scene.overlays.play",
-                )}
-              >
-                <Button
-                  type="button"
-                  size="sm"
-                  className="bg-accent text-foreground focus-visible:outline-primary h-9 w-9 shrink-0 p-0 focus-visible:outline-2"
-                  aria-label={t(
-                    isPreviewPlaying
-                      ? "extensions:studio.scene.overlays.pause"
-                      : "extensions:studio.scene.overlays.play",
-                  )}
-                  data-testid="studio-preview-play-pause"
-                  onClick={() => {
-                    if (
-                      !isPreviewPlaying &&
-                      previewTimeMs >= effectivePreviewDurationMs
-                    ) {
-                      setPreviewTimeMs(0)
-                    }
-
-                    setIsPreviewPlaying((previous) => !previous)
-                  }}
-                >
-                  {isPreviewPlaying ? (
-                    <Pause className="size-4" aria-hidden="true" />
-                  ) : (
-                    <Play className="size-4" aria-hidden="true" />
-                  )}
-                </Button>
-              </Tooltip>
-              <Tooltip content={t("extensions:studio.scene.overlays.replay")}>
-                <Button
-                  type="button"
-                  size="sm"
-                  className="bg-accent text-foreground focus-visible:outline-primary h-9 w-9 shrink-0 p-0 focus-visible:outline-2"
-                  aria-label={t("extensions:studio.scene.overlays.replay")}
-                  data-testid="studio-preview-replay"
-                  onClick={() => {
-                    setIsPreviewPlaying(false)
-                    setPreviewTimeMs(0)
-                  }}
-                >
-                  <RotateCcw className="size-4" aria-hidden="true" />
-                </Button>
-              </Tooltip>
-              <span
-                data-testid="studio-preview-time-readout"
-                dir="ltr"
-                className="text-muted-foreground font-mono text-[11px] font-bold"
-              >
-                {formatMsReadout(previewTimeMs)} /{" "}
-                {formatMsReadout(effectivePreviewDurationMs)}
-              </span>
-            </div>
-          )}
         </div>
       }
 
@@ -3102,81 +3100,75 @@ export const StudioSceneEditor = () => {
           </div>
 
           {resolvedOverlays.length > 0 && (
-            <details data-testid="studio-preview-overlay-tracks">
-              <summary className="text-muted-foreground cursor-pointer py-1 text-[11px] font-bold">
-                {t("extensions:studio.scene.overlays.sectionTitle")} (
-                {resolvedOverlays.length})
-              </summary>
-              <div className="flex flex-col gap-1 pt-0.5">
-                {resolvedOverlays.map((ov, idx) => {
-                  const startPct = Math.max(
-                    0,
-                    Math.min(
-                      100,
-                      (ov.startMs / effectivePreviewDurationMs) * 100,
-                    ),
-                  )
-                  const endMs =
-                    ov.durationMs !== undefined
-                      ? ov.startMs + ov.durationMs
-                      : effectivePreviewDurationMs
-                  const widthPct = Math.max(
-                    3,
-                    Math.min(
-                      100 - startPct,
-                      ((endMs - ov.startMs) / effectivePreviewDurationMs) * 100,
-                    ),
-                  )
-                  const colorCls =
-                    overlayTrackColors[idx % overlayTrackColors.length]
+            <div className="flex flex-col gap-1 pt-0.5">
+              {resolvedOverlays.map((ov, idx) => {
+                const startPct = Math.max(
+                  0,
+                  Math.min(
+                    100,
+                    (ov.startMs / effectivePreviewDurationMs) * 100,
+                  ),
+                )
+                const endMs =
+                  ov.durationMs !== undefined
+                    ? ov.startMs + ov.durationMs
+                    : effectivePreviewDurationMs
+                const widthPct = Math.max(
+                  3,
+                  Math.min(
+                    100 - startPct,
+                    ((endMs - ov.startMs) / effectivePreviewDurationMs) * 100,
+                  ),
+                )
+                const colorCls =
+                  overlayTrackColors[idx % overlayTrackColors.length]
 
-                  return (
-                    <Button
-                      type="button"
-                      size="sm"
-                      classNameContent="contents"
-                      key={ov.id}
-                      data-testid={`studio-preview-track-${ov.id}`}
-                      onClick={() => {
-                        setSelectedOverlayId(ov.id)
-                        setExpandedOverlayId(ov.id)
-                        setOverlaysSectionOpen(true)
+                return (
+                  <Button
+                    type="button"
+                    size="sm"
+                    classNameContent="contents"
+                    key={ov.id}
+                    data-testid={`studio-preview-track-${ov.id}`}
+                    onClick={() => {
+                      setSelectedOverlayId(ov.id)
+                      setExpandedOverlayId(ov.id)
+                      setOverlaysSectionOpen(true)
+                    }}
+                    className={`bg-accent/50 relative h-4 w-full cursor-pointer overflow-hidden rounded border-0 bg-transparent p-0 disabled:opacity-100`}
+                    title={`${ov.label || t("extensions:studio.scene.overlays.layerDefaultLabel", { num: idx + 1 })}: ${(ov.startMs / 1000).toFixed(1)} ${t("common:seconds")} – ${(endMs / 1000).toFixed(1)} ${t("common:seconds")}`}
+                  >
+                    <div
+                      className={clsx(
+                        "absolute top-0 bottom-0 flex items-center truncate rounded border px-1.5 text-[10px] font-bold text-slate-950 transition",
+                        colorCls,
+                        !ov.enabled && "opacity-35",
+                        selectedOverlayId === ov.id &&
+                          "ring-primary ring-2 ring-offset-1",
+                      )}
+                      style={{
+                        left: `${startPct}%`,
+                        width: `${widthPct}%`,
                       }}
-                      className={`bg-accent/50 relative h-4 w-full cursor-pointer overflow-hidden rounded border-0 bg-transparent p-0 disabled:opacity-100`}
-                      title={`${ov.label || t("extensions:studio.scene.overlays.layerDefaultLabel", { num: idx + 1 })}: ${(ov.startMs / 1000).toFixed(1)} ${t("common:seconds")} – ${(endMs / 1000).toFixed(1)} ${t("common:seconds")}`}
                     >
-                      <div
-                        className={clsx(
-                          "absolute top-0 bottom-0 flex items-center truncate rounded border px-1.5 text-[10px] font-bold text-slate-950 transition",
-                          colorCls,
-                          !ov.enabled && "opacity-35",
-                          selectedOverlayId === ov.id &&
-                            "ring-primary ring-2 ring-offset-1",
-                        )}
-                        style={{
-                          left: `${startPct}%`,
-                          width: `${widthPct}%`,
-                        }}
-                      >
-                        <span className="truncate">
-                          {ov.label ||
-                            t(
-                              "extensions:studio.scene.overlays.layerDefaultLabel",
-                              { num: idx + 1 },
-                            )}
-                        </span>
-                      </div>
-                    </Button>
-                  )
-                })}
-                <p className="text-muted-foreground text-[10px]">
-                  {t(
-                    "extensions:studio.scene.overlays.dragHint",
-                    "Tip: Click or drag any overlay directly on the stage preview (Arrow keys nudge 1%, Shift+Arrow 5%).",
-                  )}
-                </p>
-              </div>
-            </details>
+                      <span className="truncate">
+                        {ov.label ||
+                          t(
+                            "extensions:studio.scene.overlays.layerDefaultLabel",
+                            { num: idx + 1 },
+                          )}
+                      </span>
+                    </div>
+                  </Button>
+                )
+              })}
+              <p className="text-muted-foreground text-[10px]">
+                {t(
+                  "extensions:studio.scene.overlays.dragHint",
+                  "Tip: Click or drag any overlay directly on the stage preview (Arrow keys nudge 1%, Shift+Arrow 5%).",
+                )}
+              </p>
+            </div>
           )}
         </div>
       )}
@@ -3189,7 +3181,6 @@ export const StudioSceneEditor = () => {
         className="native-editor-workspace"
         ariaLabel={t("extensions:editorPreview.title", "Live preview")}
         closeLabel={t("common:close", "Close")}
-        defaultPanel={window.location.hash === "#themes" ? "themes" : undefined}
         panels={[
           {
             id: "timeline",
@@ -3204,17 +3195,10 @@ export const StudioSceneEditor = () => {
             label: t("common:edit", "Edit"),
             icon: <Pencil size={19} />,
             dock: true,
-            content: sceneConfiguration,
-          },
-          {
-            id: "themes",
-            label: t("extensions:themes.title"),
-            icon: <Palette size={19} />,
-            content: <ShowThemeSettings compact />,
+            content: sceneConfiguration(),
           },
         ]}
       >
-        {previewControls}
         <EditorCanvasFrame aspect={previewAspect}>
           {/* Stage Preview Container */}
           <div
@@ -3413,6 +3397,65 @@ export const StudioSceneEditor = () => {
             </LiveEditorStagePreview>
           </div>
         </EditorCanvasFrame>
+        {hasTimedPreview && (
+          <div
+            className="ux-scene-preview-transport"
+            data-testid="scene-basic-preview-controls"
+          >
+            {hasTimedPreview && (
+              <div className="flex flex-wrap items-center gap-2">
+                <PresentationControls
+                  playback={{
+                    state: isPreviewPlaying ? "playing" : "paused",
+                    testId: "studio-preview-play-pause",
+                    onClick: () => {
+                      if (
+                        !isPreviewPlaying &&
+                        previewTimeMs >= effectivePreviewDurationMs
+                      ) {
+                        setPreviewTimeMs(0)
+                      }
+
+                      setIsPreviewPlaying((previous) => !previous)
+                    },
+                  }}
+                  replay={{
+                    testId: "studio-preview-replay",
+                    onClick: () => {
+                      setPreviewTimeMs(0)
+                      setIsPreviewPlaying(true)
+                    },
+                  }}
+                />
+                <span
+                  data-testid="studio-preview-time-readout"
+                  dir="ltr"
+                  className="text-muted-foreground font-mono text-[11px] font-bold"
+                >
+                  {formatMsReadout(previewTimeMs)} /{" "}
+                  {formatMsReadout(effectivePreviewDurationMs)}
+                </span>
+              </div>
+            )}
+            <input
+              type="range"
+              dir="ltr"
+              min={0}
+              max={effectivePreviewDurationMs}
+              step={50}
+              aria-label={t(
+                "extensions:studio.scene.overlays.scrubTimeline",
+                "Timeline",
+              )}
+              value={Math.min(previewTimeMs, effectivePreviewDurationMs)}
+              onChange={(e) => {
+                setIsPreviewPlaying(false)
+                setPreviewTimeMs(Number(e.target.value))
+              }}
+              className="min-w-16 flex-1 cursor-pointer"
+            />
+          </div>
+        )}
         <div
           data-testid="studio-scene-preview-meta"
           className="border-accent bg-background text-muted-foreground mt-2 flex shrink-0 flex-wrap items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold"

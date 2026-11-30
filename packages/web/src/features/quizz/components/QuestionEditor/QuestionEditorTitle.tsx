@@ -18,7 +18,15 @@ const QuestionEditorTitle = () => {
       name={questionPath("question")}
       render={({ field, fieldState }) => (
         <div className="z-10 flex flex-col gap-1">
-          <input
+          <label
+            className="text-sm font-semibold"
+            htmlFor="editor-question-text"
+          >
+            {t("extensions:editorPreview.question", "Question")}
+          </label>
+          <textarea
+            id="editor-question-text"
+            rows={3}
             {...field}
             dir="auto"
             aria-label={t("quizz:question.placeholder")}
@@ -27,7 +35,7 @@ const QuestionEditorTitle = () => {
               fieldState.invalid ? `${field.name}-error` : undefined
             }
             className={clsx(
-              "bg-background placeholder:text-muted-foreground text-foreground w-full rounded-xl p-4 text-center text-xl font-semibold shadow-sm outline-none",
+              "bg-background placeholder:text-muted-foreground text-foreground border-accent w-full resize-y rounded-xl border p-3 text-start text-sm font-medium outline-none",
               fieldState.invalid && "ring-2 ring-red-500",
             )}
             placeholder={t("quizz:question.placeholder")}

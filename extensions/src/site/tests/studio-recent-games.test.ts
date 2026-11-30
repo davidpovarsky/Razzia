@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { recentStudioGames } from "../web/studio/recent-games"
 
 describe("Studio dashboard games", () => {
-  it("ranks the most recent save or completed play using the stored quiz ID", () => {
+  it("ranks actual edit time even when another game was hosted more recently", () => {
     const games = [
       { id: "1", subject: "Alpha", updatedAt: "2026-11-21T10:00:00Z" },
       { id: "2", subject: "Beta", updatedAt: "2026-11-24T10:00:00Z" },
@@ -26,14 +26,14 @@ describe("Studio dashboard games", () => {
     ]
 
     expect(recentStudioGames(games, results).map(({ id }) => id)).toEqual([
-      "3",
       "2",
+      "3",
       "1",
     ])
     expect(games.map(({ id }) => id)).toEqual(["1", "2", "3"])
   })
 
-  it("matches a legacy result only when its title identifies a single game", () => {
+  it("keeps the incoming order when edit times are unknown, ignoring hosting history", () => {
     const games = [
       { id: "one", subject: "Duplicate" },
       { id: "two", subject: "Duplicate" },
@@ -55,9 +55,20 @@ describe("Studio dashboard games", () => {
     ]
 
     expect(recentStudioGames(games, results).map(({ id }) => id)).toEqual([
-      "known",
       "one",
       "two",
+      "known",
     ])
+  })
+  it("handles invalid dates without mutating the source", () => {
+    const games = [
+      { id: "unknown", subject: "Unknown", updatedAt: "bad date" },
+      { id: "saved", subject: "Saved", updatedAt: "2026-11-29T10:00:00Z" },
+    ]
+    expect(recentStudioGames(games).map((game) => game.id)).toEqual([
+      "saved",
+      "unknown",
+    ])
+    expect(games[0].id).toBe("unknown")
   })
 })

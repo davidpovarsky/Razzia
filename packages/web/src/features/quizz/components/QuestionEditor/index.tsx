@@ -1,12 +1,13 @@
 import { EditorStageFitNotice } from "./extension-adornments"
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, useEffect } from "react"
+import { NO_TIME_LIMIT } from "@razzia/common/constants"
+import ConfigNumberInput from "./QuestionEditorConfig/ConfigNumberInput"
 import { EditorWorkspace } from "@razzia/extensions/presentation"
-import { Image, List, Palette, Pencil, Settings2 } from "lucide-react"
+import { List, Pencil } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import QuizzEditorSidebar from "../QuizzEditorSidebar"
-import { ShowThemeSettings } from "../studio/show-theme-settings"
 import { StudioCardKindBar } from "../studio/header-controls"
-import { QuestionEditingGuide } from "../studio/editor-editing-mode"
+import { useEditorEditingMode } from "../studio/editor-editing-mode"
 import QuestionEditorAnswers from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorAnswers"
 import QuestionEditorConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig"
 import QuestionEditorMedia from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorMedia"
@@ -20,9 +21,20 @@ const QuestionLivePreview = lazy(async () => ({
 }))
 
 const QuestionEditor = () => {
-  const { currentQuestion, currentQuestionId, isRemoving, hasCurrentQuestion } =
-    useQuizzEditor()
+  const {
+    currentQuestion,
+    currentQuestionId,
+    isRemoving,
+    hasCurrentQuestion,
+    currentIndex,
+    updateQuestion,
+  } = useQuizzEditor()
   const { t } = useTranslation()
+  const { setAdvanced } = useEditorEditingMode()
+  useEffect(() => {
+    setAdvanced(false)
+    return () => setAdvanced(false)
+  }, [currentQuestionId, setAdvanced])
 
   if (isRemoving || !hasCurrentQuestion) {
     return null
@@ -37,7 +49,7 @@ const QuestionEditor = () => {
       className="native-editor-workspace"
       ariaLabel={t("extensions:studio.tabs.questions", "Questions")}
       closeLabel={t("common:close", "Close")}
-      defaultPanel={window.location.hash === "#themes" ? "themes" : "edit"}
+      defaultPanel="edit"
       panels={[
         {
           id: "timeline",
@@ -55,32 +67,55 @@ const QuestionEditor = () => {
           dock: true,
           content: (
             <div className="native-editor-fields">
-              <QuestionEditingGuide />
               <StudioCardKindBar embedded />
               <EditorStageFitNotice question={currentQuestion} />
               <QuestionEditorTitle />
-              <QuestionEditorNote />
               <AnswersEditor key={currentQuestionId} />
+              <div className="ux-question-timer">
+                <label className="flex items-center justify-between gap-2 text-sm font-semibold">
+                  {t("quizz:question.config.answerTime")}
+                  <input
+                    type="checkbox"
+                    checked={currentQuestion.time !== NO_TIME_LIMIT}
+                    onChange={(e) =>
+                      updateQuestion(currentIndex, {
+                        time: e.target.checked ? 20 : NO_TIME_LIMIT,
+                      })
+                    }
+                  />
+                </label>
+                {currentQuestion.time !== NO_TIME_LIMIT && (
+                  <div className="flex items-center gap-2">
+                    <ConfigNumberInput
+                      key={currentQuestionId}
+                      name="time"
+                      label={t("quizz:question.config.answerTime")}
+                      min={5}
+                    />
+                    <span className="text-xs">{t("common:seconds")}</span>
+                  </div>
+                )}
+              </div>
+              <details
+                key={currentQuestionId + "-media"}
+                className="ux-advanced-options"
+              >
+                <summary>{t("Add media", { ns: "tadazzSite" })}</summary>
+                <QuestionEditorMedia />
+              </details>
+              <details
+                key={currentQuestionId + "-advanced"}
+                className="ux-advanced-options"
+                onToggle={(e) => setAdvanced(e.currentTarget.open)}
+              >
+                <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
+                <div className="ux-advanced-content">
+                  <QuestionEditorNote />
+                  <QuestionEditorConfig />
+                </div>
+              </details>
             </div>
           ),
-        },
-        {
-          id: "media",
-          label: t("quizz:media.library", "Media"),
-          icon: <Image size={19} />,
-          content: <QuestionEditorMedia />,
-        },
-        {
-          id: "themes",
-          label: t("extensions:themes.title"),
-          icon: <Palette size={19} />,
-          content: <ShowThemeSettings compact />,
-        },
-        {
-          id: "settings",
-          label: t("extensions:studio.tabs.settings", "Settings"),
-          icon: <Settings2 size={19} />,
-          content: <QuestionEditorConfig />,
         },
       ]}
     >

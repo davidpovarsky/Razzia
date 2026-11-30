@@ -53,6 +53,7 @@ export function ReferenceCanvas({
             <style>{native}</style>
             <style>{`.tadazz-site-button{padding:0;background:transparent;color:inherit;font:inherit;border:0;border-radius:0;text-align:inherit}.tadazz-site-button>div{display:contents}`}</style>
             <style>{styles}</style>
+            <style>{`.tds-scope :is(button.tds-button:not([data-variant="unstyled"]),button.btn,a.btn,button.account-submit,button.circle-btn,button.game-preview-trigger){border-radius:var(--tds-radius-round,999px)!important}`}</style>
             <PlatformScope id="app" context={`platform.${variant}`}>
               {children}
             </PlatformScope>

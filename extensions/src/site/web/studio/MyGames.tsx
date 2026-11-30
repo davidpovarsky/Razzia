@@ -9,12 +9,14 @@ import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
 import { GameCard } from "./GameCard"
 import { PackageTools } from "./PackageTools"
+import { recentStudioGames } from "./recent-games"
 
 export interface QuizMeta {
   id: string
   subject: string
   updatedAt?: string
   posterUrl?: string
+  questionCount?: number
 }
 
 export function MyGames({
@@ -22,14 +24,16 @@ export function MyGames({
   search,
   limit,
   refresh,
+  importOnly = false,
 }: {
   games: QuizMeta[]
   search: string
   limit?: number
   refresh: () => Promise<unknown>
+  importOnly?: boolean
 }) {
   const t = useSiteText()
-  const [sort, setSort] = useState("asc"),
+  const [sort, setSort] = useState("edited"),
     [layout, setLayout] = useState("grid")
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("")
@@ -64,11 +68,11 @@ export function MyGames({
       setBusy(false)
     }
   }
-  const filtered = games.filter((game) =>
+  const filtered = recentStudioGames(games).filter((game) =>
     game.subject.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
   )
 
-  if (limit === undefined) {
+  if (limit === undefined && sort !== "edited") {
     filtered.sort(
       (a, b) => (sort === "asc" ? 1 : -1) * a.subject.localeCompare(b.subject),
     )
@@ -87,33 +91,45 @@ export function MyGames({
       {!limit && (
         <div className="list-toolbar">
           <div className="button-row">
-            <SiteButton
-              className="btn ghost"
-              onClick={() => files.fileInputRef.current?.click()}
-            >
-              {t("Import")}
-            </SiteButton>
-            <SiteButton
-              className="btn ghost"
-              onClick={files.handleDownloadTemplate}
-            >
-              {t("Download template")}
-            </SiteButton>
-            <Select
-              aria-label={t("Sort")}
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-            >
-              <option value="asc">{t("Name A–Z")}</option>
-              <option value="desc">{t("Name Z–A")}</option>
-            </Select>
-            <SiteButton
-              className="btn ghost"
-              aria-pressed={layout === "list"}
-              onClick={() => setLayout(layout === "grid" ? "list" : "grid")}
-            >
-              {t(layout === "grid" ? "List view" : "Gallery view")}
-            </SiteButton>
+            {importOnly && (
+              <>
+                <SiteButton
+                  className="btn ghost"
+                  onClick={() => files.fileInputRef.current?.click()}
+                >
+                  {t("Import")}
+                </SiteButton>
+                <SiteButton
+                  className="btn ghost"
+                  onClick={files.handleDownloadTemplate}
+                >
+                  {t("Download template")}
+                </SiteButton>
+              </>
+            )}
+            {!importOnly && (
+              <>
+                <SiteLink className="btn ghost" href="/studio/create?import=1">
+                  {t("Import")}
+                </SiteLink>
+                <Select
+                  aria-label={t("Sort")}
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                >
+                  <option value="edited">{t("Last edited")}</option>
+                  <option value="asc">{t("Name A–Z")}</option>
+                  <option value="desc">{t("Name Z–A")}</option>
+                </Select>
+                <SiteButton
+                  className="btn ghost"
+                  aria-pressed={layout === "list"}
+                  onClick={() => setLayout(layout === "grid" ? "list" : "grid")}
+                >
+                  {t(layout === "grid" ? "List view" : "Gallery view")}
+                </SiteButton>
+              </>
+            )}
           </div>
         </div>
       )}
@@ -139,71 +155,78 @@ export function MyGames({
           {t(error)}
         </p>
       )}
-      <div
-        ref={grid}
-        tabIndex={-1}
-        role="region"
-        aria-label={t("My Games")}
-        className={`games-grid ${layout === "list" ? "site-game-list" : ""}`}
-        aria-busy={busy}
-      >
-        <AnimatePresence
-          initial={false}
-          onExitComplete={() => {
-            if (focusAfterDeletion.current) {
-              focusAfterDeletion.current = false
-              grid.current?.focus({ preventScroll: true })
-            }
-          }}
+      {!importOnly && (
+        <div
+          ref={grid}
+          tabIndex={-1}
+          role="region"
+          aria-label={t("My Games")}
+          className={`games-grid ${layout === "list" ? "site-game-list" : ""}`}
+          aria-busy={busy}
         >
-          {filtered.slice(0, limit).map((game) => (
-            <GameCard
-              key={game.id}
-              game={game}
-              busy={busy}
-              showActions={!limit}
-              onDuplicate={() => void duplicate(game)}
-              onDelete={async () => {
-                focusAfterDeletion.current = true
-                const success = await run(() =>
-                  new CompositeApiClient().deleteQuizComposite(game.id),
-                )
+          <AnimatePresence
+            initial={false}
+            onExitComplete={() => {
+              if (focusAfterDeletion.current) {
+                focusAfterDeletion.current = false
+                grid.current?.focus({ preventScroll: true })
+              }
+            }}
+          >
+            {filtered.slice(0, limit).map((game) => (
+              <GameCard
+                key={game.id}
+                game={game}
+                busy={busy}
+                showActions={!limit}
+                onDuplicate={() => void duplicate(game)}
+                onDelete={async () => {
+                  focusAfterDeletion.current = true
+                  const success = await run(() =>
+                    new CompositeApiClient().deleteQuizComposite(game.id),
+                  )
 
-                if (!success) {
-                  focusAfterDeletion.current = false
-                  throw new Error("Composite deletion did not complete")
-                }
-              }}
-              exports={{
-                legacy: () => void files.handleExportLegacy(game.id)(),
-                enhanced: () => void files.handleExportEnhanced(game.id)(),
-                xlsx: () =>
-                  void files.handleExportXlsx(game.id, game.subject)(),
-                authored: () =>
-                  void files.handleExportTadaJson(game.id, game.subject)(),
-              }}
-            />
-          ))}
-        </AnimatePresence>
-        {filtered.length === 0 && (
-          <div className="site-games-empty">
-            <EmptyState
-              title={t(search ? "No games found" : "Your shows start here.")}
-              description={t(
-                search
-                  ? "Try another search."
-                  : "Create a game or import an existing show.",
-              )}
-            />
-          </div>
-        )}
-        {games.length === 0 && !search && (
-          <SiteLink className="game-card new-card" href="/manager/quizz">
-            <div className="newicon">+</div>
-            <h3>{t("Create game")}</h3>
-          </SiteLink>
-        )}
-      </div>
+                  if (!success) {
+                    focusAfterDeletion.current = false
+                    throw new Error("Composite deletion did not complete")
+                  }
+                }}
+                exports={{
+                  legacy: () => void files.handleExportLegacy(game.id)(),
+                  enhanced: () => void files.handleExportEnhanced(game.id)(),
+                  xlsx: () =>
+                    void files.handleExportXlsx(game.id, game.subject)(),
+                  authored: () =>
+                    void files.handleExportTadaJson(game.id, game.subject)(),
+                }}
+              />
+            ))}
+          </AnimatePresence>
+          {filtered.length === 0 && (
+            <div className="site-games-empty">
+              <EmptyState
+                title={t(search ? "No games found" : "Your shows start here.")}
+                description={t(
+                  search
+                    ? "Try another search."
+                    : "Create a game or import an existing show.",
+                )}
+              />
+            </div>
+          )}
+          {games.length === 0 && !search && (
+            <SiteLink className="game-card new-card" href="/studio/create">
+              <div className="newicon">+</div>
+              <h3>{t("Create game")}</h3>
+            </SiteLink>
+          )}
+          {games.length === 0 && !search && (
+            <SiteLink className="btn ghost" href="/studio/explore">
+              {t("Browse games")}
+            </SiteLink>
+          )}
+        </div>
+      )}
       {!limit && (
         <PackageTools
           file={packageFile}

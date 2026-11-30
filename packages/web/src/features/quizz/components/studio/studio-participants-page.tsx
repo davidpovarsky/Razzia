@@ -81,12 +81,6 @@ export const StudioParticipantsPage = () => {
                   "Participants & Phone Roster",
                 )}
               </h1>
-              <p className="text-muted-foreground text-sm">
-                {t(
-                  "extensions:studio.participants.subtitle",
-                  "Manage registered attendees, telephone numbers, spreadsheet imports, and admission policies.",
-                )}
-              </p>
             </div>
           </div>
         </div>

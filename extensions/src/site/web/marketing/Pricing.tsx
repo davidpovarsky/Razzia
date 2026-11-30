@@ -7,7 +7,7 @@ import {
 import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
-import { sterlingPrice } from "./pricing-display"
+import { formatSterlingPrice, sterlingPrice } from "./pricing-display"
 
 type CatalogState =
   | { status: "loading" | "error" }
@@ -60,6 +60,9 @@ export function Pricing({ custom }: { custom: () => void }) {
     (plan) => sterlingPrice(plan.prices) !== null,
   )
   const available = Boolean(plans?.length)
+  const indicative = plans?.some(
+    (plan) => sterlingPrice(plan.prices)?.indicative,
+  )
   const purchasesOpen = Boolean(data?.enabled && data.configured)
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
@@ -67,7 +70,7 @@ export function Pricing({ custom }: { custom: () => void }) {
   return (
     <div className="wrap">
       <section className="page-intro">
-        <h1 className="h1">{t("Choose a licence for your show.")}</h1>
+        <h1 className="h1">{t("Pricing")}</h1>
       </section>
       {catalog.status === "loading" && (
         <p className="prose" role="status">
@@ -96,11 +99,6 @@ export function Pricing({ custom }: { custom: () => void }) {
           aria-label={t("Licence availability")}
         >
           <h2>{t("New licences are not available yet.")}</h2>
-          <p className="prose">
-            {t(
-              "Available plans will appear here when purchases open. You can review existing licences in your account.",
-            )}
-          </p>
           <SiteLink className="btn btn-outline" href="/studio/account">
             {t("Account & licences")}
           </SiteLink>
@@ -110,7 +108,7 @@ export function Pricing({ custom }: { custom: () => void }) {
         <>
           {!purchasesOpen && (
             <p className="prose" role="status">
-              {t("Billing is disabled. No purchases are available.")}
+              {t("Online purchases are currently unavailable.")}
             </p>
           )}
           <div className="comparison" aria-label={t("Available licences")}>
@@ -136,21 +134,8 @@ export function Pricing({ custom }: { custom: () => void }) {
                     className="section-title pricing-amount"
                     style={{ marginBlock: 20 }}
                   >
-                    <bdi>
-                      {new Intl.NumberFormat(locale, {
-                        style: "currency",
-                        currency: "GBP",
-                        currencyDisplay: "narrowSymbol",
-                        minimumFractionDigits: 0,
-                        maximumFractionDigits: 0,
-                      }).format(price.amountMinor / 100)}
-                    </bdi>
+                    <bdi>{formatSterlingPrice(price.amountMinor, locale)}</bdi>
                   </p>
-                  {price.indicative && (
-                    <small className="pricing-currency-note">
-                      {t("GBP estimate · USD at checkout")}
-                    </small>
-                  )}
                   <p className="note">
                     {t(
                       plan.kind === "monthly"
@@ -172,12 +157,19 @@ export function Pricing({ custom }: { custom: () => void }) {
                 : "Account & licences",
             )}
           </SiteLink>
+          {indicative && (
+            <small
+              className="pricing-currency-note"
+              data-pricing-currency-disclosure
+            >
+              {t("GBP estimate · USD at checkout")}
+            </small>
+          )}
         </>
       )}
       <div className="full-cta" style={{ margin: "54px 0" }}>
-        <h3>{t("Something one of a kind?")}</h3>
         <SiteButton className="btn btn-outline" onClick={custom}>
-          {t("Explore custom shows")}
+          {t("Enquire about booking")}
         </SiteButton>
       </div>
     </div>

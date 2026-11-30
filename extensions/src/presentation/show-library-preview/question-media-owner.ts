@@ -12,8 +12,6 @@ type QuestionMediaCard = Pick<
 /** The original-family panel renders static question art itself, even beside image answers. */
 export function stageOwnsQuestionImage({
   card,
-  phase,
-  originalFamily,
 }: {
   card: QuestionMediaCard | undefined
   phase: PreviewPhase
@@ -26,10 +24,5 @@ export function stageOwnsQuestionImage({
     return false
   }
 
-  return (
-    originalFamily ||
-    (phase !== "question" &&
-      card.answers.length === 4 &&
-      card.answers.every((answer) => !answer.imageUrl))
-  )
+  return true
 }

@@ -1,0 +1,77 @@
+import { createElement } from "react"
+import { renderToString } from "react-dom/server"
+import { describe, it, expect } from "vitest"
+import { FivePictureAnswersV4, QuestionImageV4, TopPickV4 } from "./components"
+const answers = [
+  "Just one more thing…",
+  "Technical problems",
+  "Off-topic conversations",
+  "Someone arriving late",
+].map((title) => ({ title }))
+const images = answers.map((a, i) => ({
+  ...a,
+  imageUrl: "/image-" + i + ".png",
+}))
+describe("answer layout uses real content, never numeral artwork", () => {
+  it("uses text cards without image placeholders", () => {
+    const html = renderToString(
+      createElement(FivePictureAnswersV4, { data: { answers } }),
+    )
+    expect(html).toContain('data-answer-layout="text"')
+    expect(html).not.toContain("answer-monogram")
+    expect(html).not.toContain("tz-photo-frame")
+    for (const answer of answers) expect(html).toContain(answer.title)
+  })
+  it("uses image cards only for a complete image set", () => {
+    const html = renderToString(
+      createElement(FivePictureAnswersV4, { data: { answers: images } }),
+    )
+    expect(html).toContain('data-answer-layout="image"')
+    expect(html.match(/class="answer-image"/g)).toHaveLength(4)
+    expect(html).not.toContain("answer-monogram")
+  })
+  it("falls back to text for mixed or absent images", () => {
+    for (const list of [
+      [...images.slice(0, 3), answers[3]],
+      [...images.slice(0, 3), { ...images[3], imageUrl: null }],
+    ]) {
+      const html = renderToString(
+        createElement(FivePictureAnswersV4, { data: { answers: list } }),
+      )
+      expect(html).toContain('data-answer-layout="text"')
+      expect(html).not.toContain("tz-photo-frame")
+    }
+  })
+  it("retains result semantics on text cards", () => {
+    const html = renderToString(
+      createElement(FivePictureAnswersV4, {
+        data: { answers, mode: "quiz", solutions: [2], counts: [0, 1, 3, 0] },
+        results: true,
+      }),
+    )
+    expect(html).toContain("is-correct")
+    expect(html).toContain("is-incorrect")
+    expect(html).toContain('data-result="true"')
+  })
+  it("keeps question illustrations independent from text answers", () => {
+    const html = renderToString(
+      createElement(QuestionImageV4, {
+        data: {
+          answers,
+          question: "Which one?",
+          questionImage: "/question.png",
+        },
+      }),
+    )
+    expect(html).toContain('data-answer-layout="text"')
+    expect(html).toContain('src="/question.png"')
+    expect(html).not.toContain("photo-answer-image")
+  })
+  it("does not replace a text winner with a giant number", () => {
+    const html = renderToString(
+      createElement(TopPickV4, { data: { answers, topIndex: 0 } }),
+    )
+    expect(html).toContain("spotlight-text-only")
+    expect(html).not.toContain("answer-monogram")
+  })
+})

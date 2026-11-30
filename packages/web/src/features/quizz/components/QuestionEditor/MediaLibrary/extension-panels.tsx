@@ -96,10 +96,10 @@ export function MediaDeleteBanner({
   return (
     <div
       data-testid="media-delete-in-use-banner"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-xs"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#b0c600]/40 bg-[#e5ff37]/10 px-3 py-2.5 text-xs"
     >
-      <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200">
-        <AlertTriangle className="size-4 shrink-0 text-amber-600" />
+      <div className="flex items-center gap-2 text-[#536100] dark:text-[#e5ff37]">
+        <AlertTriangle className="size-4 shrink-0 text-[#536100]" />
         <span className="font-medium">
           {t("extensions:mediaLibrary.inUseWarning", {
             name: pendingForceDeleteItem.name,

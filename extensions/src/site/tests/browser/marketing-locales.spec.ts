@@ -12,7 +12,7 @@ for (const language of ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]) {
       ),
     ) as Record<string, string>
     await page.goto(`/?lng=${language}`)
-    for (const key of ["Ready to play", "Make it yours", "Start fresh"]) {
+    for (const key of ["Ready to play", "Create your own"]) {
       await expect(
         page
           .getByRole("heading", { name: dictionary[key], exact: true })

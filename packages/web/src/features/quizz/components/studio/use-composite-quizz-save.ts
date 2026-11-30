@@ -24,8 +24,8 @@ import {
 import { ApiError, api, unwrap } from "@razzia/web/lib/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
-import { useRef, type BaseSyntheticEvent } from "react"
-import { useFormContext } from "react-hook-form"
+import { useEffect, useRef, useState, type BaseSyntheticEvent } from "react"
+import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 
@@ -65,6 +65,11 @@ export function useCompositeQuizzSave() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const [saveFailed, setSaveFailed] = useState(false)
+  const autoSaving = useRef(false)
+  const saveInFlight = useRef(false)
+  const lastAutoAttempt = useRef("")
+  const watchedValues = useWatch({ control })
   const allowNavigation = useRef(false)
   const hasUnsavedChanges = isDirty || isExtrasDirty
   const targetQuizId =
@@ -79,10 +84,11 @@ export function useCompositeQuizzSave() {
   })
 
   const handleExit = () => {
-    navigate({ to: "/manager/config" })
+    navigate({ href: "/studio/games" })
   }
 
   const onError = (error: Error) => {
+    setSaveFailed(true)
     toast.error(
       t(error instanceof ApiError ? error.key : "errors:quizz.failedToSave"),
     )
@@ -93,7 +99,7 @@ export function useCompositeQuizzSave() {
     submitted: StudioSnapshot | null,
     receipt?: SaveCompositeResult,
   ) => {
-    clearStudioHistory()
+    setSaveFailed(false)
 
     if (submitted) {
       const saved = receipt
@@ -116,12 +122,16 @@ export function useCompositeQuizzSave() {
 
         return
       }
+      reset(saved.values)
+      acceptReloadedDraft(saved)
     }
 
     queryClient.invalidateQueries({ queryKey: quizzKeys.all })
-    toast.success(t(messageKey))
-    allowNavigation.current = true
-    handleExit()
+    queryClient.invalidateQueries({
+      predicate: (query) =>
+        query.queryKey[0] === "tadazz-site" && query.queryKey[2] === "games",
+    })
+    if (!autoSaving.current) toast.success(t(messageKey))
   }
 
   const { mutateAsync: create, isPending: isCreating } = useMutation({
@@ -134,9 +144,10 @@ export function useCompositeQuizzSave() {
     onError,
   })
 
-  const handleSave = (event?: BaseSyntheticEvent) =>
+  const submitSave = (event?: BaseSyntheticEvent) =>
     handleSubmit(
       async (values) => {
+        setSaveFailed(false)
         if (extrasStatus !== "ready" || pendingDraft) {
           toast.error(
             t(
@@ -188,6 +199,7 @@ export function useCompositeQuizzSave() {
             return
           } catch (err: unknown) {
             if (err instanceof RevisionConflictError) {
+              setSaveFailed(true)
               setConflict({
                 serverRevision: err.currentRevision,
                 expectedRevision: err.expectedRevision,
@@ -250,6 +262,7 @@ export function useCompositeQuizzSave() {
         }
       },
       (invalid) => {
+        setSaveFailed(true)
         if (!Array.isArray(invalid.questions)) {
           return
         }
@@ -273,6 +286,52 @@ export function useCompositeQuizzSave() {
         }
       },
     )(event)
+
+  const handleSave = async (event?: BaseSyntheticEvent) => {
+    if (saveInFlight.current) return
+    saveInFlight.current = true
+    try {
+      await submitSave(event)
+    } finally {
+      saveInFlight.current = false
+    }
+  }
+
+  // Autosave only an existing identity, through the same revision/conflict path.
+  // Recovery decisions and conflicts always require the user's existing dialog.
+  const saveRef = useRef(handleSave)
+  saveRef.current = handleSave
+  const content = JSON.stringify([watchedValues, extras])
+  useEffect(() => {
+    if (
+      !targetQuizId ||
+      !hasUnsavedChanges ||
+      extrasStatus !== "ready" ||
+      pendingDraft ||
+      draftConflict ||
+      conflict ||
+      isSubmitting ||
+      content === lastAutoAttempt.current
+    )
+      return
+    const timer = window.setTimeout(() => {
+      lastAutoAttempt.current = content
+      autoSaving.current = true
+      void saveRef.current().finally(() => {
+        autoSaving.current = false
+      })
+    }, 1400)
+    return () => window.clearTimeout(timer)
+  }, [
+    content,
+    targetQuizId,
+    hasUnsavedChanges,
+    extrasStatus,
+    pendingDraft,
+    draftConflict,
+    conflict,
+    isSubmitting,
+  ])
 
   const handleReloadConflict = async () => {
     if (!targetQuizId) {
@@ -321,6 +380,7 @@ export function useCompositeQuizzSave() {
       })
 
       setConflict(null)
+      setSaveFailed(false)
       toast.success(
         t(
           "extensions:errors.loadQuizSuccess",
@@ -375,6 +435,10 @@ export function useCompositeQuizzSave() {
 
   return {
     control,
+    hasUnsavedChanges,
+    saveFailed,
+    isNew: !targetQuizId,
+    savedQuizId: targetQuizId,
     isSaving: isSubmitting || isCreating || isUpdating,
     canSave: extrasStatus === "ready" && !pendingDraft,
     navigationBlocked: navigationBlocker.status === "blocked",
