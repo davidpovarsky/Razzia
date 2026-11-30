@@ -251,5 +251,11 @@
     "newStripeLiveEnabled": false,
     "fullMonorepoTerminalEvidence": "unavailable after Oracle development host disconnected"
   },
-  "sourceCommit": "d67ade522dfca86bcbba62767b05cb4b4d0721a7"
+  "sourceCommit": "d67ade522dfca86bcbba62767b05cb4b4d0721a7",
+  "rawLogSHA256": {
+    "windows-billing-final.log": "45d070548f2788be86b9b30a9b851f4ff61ba4b7feae8ce8be6efbb1f81f8b0d",
+    "web-checkout-tests.log": "6d03768fffc415049c31c24e34ec0559766fc630846c274110de3e3e4b013d2e",
+    "backend-lint-final.json": "303730f3a191992e552925f2d99973fc291578dcd681ca41e78d1fc06bddd9c7"
+  },
+  "publishedLogNormalization": "LF newlines and trailing blank lines trimmed; raw logs retained in owner staging directory."
 }
