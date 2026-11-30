@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "kind": "sanitized-public-recovery-and-archive-summary",
+  "status": "confirmed-custody-and-historical-partial-cloud-state",
+  "provenance": "Derived explicit allowlist from the accepted handoff; original host paths, member lists, private backups and account identifiers are excluded.",
+  "windowsPublicCustody": {
+    "closedObjects": 6,
+    "retainedArchiveBytes": 249847735,
+    "physicallyRestoredFiles": 399,
+    "handoffSha256": "4e314dd190773de1c8697a63b920273e9616326e51f7011f8a734781ac280372",
+    "entries": [
+      {
+        "logicalId": "closed-public-archive-01",
+        "archiveBytes": 61281933,
+        "archiveSha256": "f6277612b7d0098ecb0a5a3e5616180234c0a88105dfd2e751736e76b25ef853",
+        "custodyReceiptSha256": "5763eb9d64f788ce9e2ba0f50a50fdf44059288887151c9bbd57ed6e7b26c035",
+        "restoreProofSha256": "3c86fbf381322595c9b2e34e8a36a361b43248b645957355d703e7d5f4a20e98",
+        "physicallyRestoredFiles": 112,
+        "temporaryVerificationCopyRemoved": true,
+        "retainedOriginalArchive": true
+      },
+      {
+        "logicalId": "closed-public-archive-02",
+        "archiveBytes": 38087110,
+        "archiveSha256": "89948a23f29c25e79f9de1ab53a1c7a4f83823363c25220d7e6475d8cb650817",
+        "custodyReceiptSha256": "93b02d64741535eab27c8866e5298b2bdda4b7122f575fba12be29206cafa91f",
+        "restoreProofSha256": "6a8ee48017e87c67ce068b5853509422c256f5dc26bd3ab87abc2e60c0d1fe91",
+        "physicallyRestoredFiles": 57,
+        "temporaryVerificationCopyRemoved": true,
+        "retainedOriginalArchive": true
+      },
+      {
+        "logicalId": "closed-public-archive-03",
+        "archiveBytes": 38087174,
+        "archiveSha256": "cefa9b049efb007fceb3eb803aec5b8e732f69ea80794d2eb481d6857ef8b4a5",
+        "custodyReceiptSha256": "ea518adfd5a246bf015d4b5b09e08929c90fb651ef552f2e8416d9c9f94c37ff",
+        "restoreProofSha256": "400de496b0e3c89f50c9961b23df9eb83483ee186a3bf2b9294bcadef7108a25",
+        "physicallyRestoredFiles": 57,
+        "temporaryVerificationCopyRemoved": true,
+        "retainedOriginalArchive": true
+      },
+      {
+        "logicalId": "closed-public-archive-04",
+        "archiveBytes": 37031200,
+        "archiveSha256": "91602c2ca9ed6943dd6a85a492d8520f4b80a73ec9f2fe15ca1078fdf793e945",
+        "custodyReceiptSha256": "ed9eae947d6df57446b4327b0a786d2655069bd56813b24c1f63e5a71effacc9",
+        "restoreProofSha256": "6a5a42488bd26e94be9fab615fc4f119ac1784ebef6b5cafe34688bf5c22b66b",
+        "physicallyRestoredFiles": 57,
+        "temporaryVerificationCopyRemoved": true,
+        "retainedOriginalArchive": true
+      },
+      {
+        "logicalId": "closed-public-archive-05",
+        "archiveBytes": 37029753,
+        "archiveSha256": "d5886523bd09fac49ce4d6fb17c9ece86cb7a12d1d146373a1bbb12ecb142401",
+        "custodyReceiptSha256": "7d6768ce0281bbb8eca6499bec383f616cea27aae951d7808362274120ac91bd",
+        "restoreProofSha256": "1ba23a007d990773bb28459ce64ef5231bc8be3d92623e52f9a6f31c42b2ac7a",
+        "physicallyRestoredFiles": 57,
+        "temporaryVerificationCopyRemoved": true,
+        "retainedOriginalArchive": true
+      },
+      {
+        "logicalId": "closed-public-archive-06",
+        "archiveBytes": 38330565,
+        "archiveSha256": "a92ee8caefb8690dd2b7c063fe08280b7e06705e3086e1f49cd4275bf4aab859",
+        "custodyReceiptSha256": "783ab2ae14e49a8d2f7c0593fee85c8aadc178a8ca8d3b339e44e427169b7185",
+        "restoreProofSha256": "4f01d48cac115a846877c16110150836f9434151445169d0201cc20b93a50600",
+        "physicallyRestoredFiles": 59,
+        "temporaryVerificationCopyRemoved": true,
+        "retainedOriginalArchive": true
+      }
+    ],
+    "metadataQualification": "Original tar bytes remain retained. Windows temporary extraction proves file contents, not Linux ownership/mode/xattr restoration.",
+    "originalRetirementAuthorized": false,
+    "cloudUploadedByThisCustodyLane": false
+  },
+  "productionDuplicateRetirement": {
+    "operations": [
+      {
+        "logicalId": "production-public-duplicate-retirement-01",
+        "custodySummarySha256": "d5611dbe494d6288a91c1566c47f6070ed0f02e08b7d812570a25e9d17a36799",
+        "providerCompletionSha256": "f137b8af925f7e371db7e33fb96e34b1b7e23c0b9e52e7fc7dc6d8163915f5c6",
+        "retirementReceiptSha256": "7c645300c6e191698e9fd488d80e5d3f1943efe16ec97820c2a1ac02d3a5665d",
+        "observedNetRecoveryBytes": 211488768,
+        "retainedWindowsOriginals": true,
+        "completedAtUtc": "2026-11-30T16:58:42Z",
+        "executedGuardLimitation": "The executed reference scan broadly suppressed some /proc inspection errors. The later strict audit is retrospective, not a pre-retirement gate.",
+        "strictRetrospectiveAuditSha256": "989f9a7833cda3fec64982c9b80b47b5d0bb56ab6b287b0bb11715f28ae4a32e",
+        "retrospectiveAudit": {
+          "references": 0,
+          "unexpectedAccessOrIoErrors": 0,
+          "containersInspected": 649,
+          "mountsInspected": 8110,
+          "processesInspected": 246,
+          "fdLinksInspected": 1885,
+          "configurationsInspected": 661,
+          "recordedDisappearanceRaces": 51,
+          "allowedDisappearanceCodes": [
+            "ENOENT",
+            "ESRCH"
+          ]
+        }
+      },
+      {
+        "logicalId": "production-public-duplicate-retirement-02",
+        "custodySummarySha256": "17f83cbec8e176d9f0aee0766e3f0077a38d812d185f2e1835bd187b48ee0136",
+        "providerCompletionSha256": "0b6c68e310938f2b157d2fc81fd3d85d179db544135721345d98f2bf0c1383a5",
+        "retirementReceiptSha256": "d3cf45edcf48a43d890d1fce82afb1f2f05f885800a1a06b651bd2d53d719abb",
+        "observedNetRecoveryBytes": 38313984,
+        "retainedWindowsOriginals": true,
+        "completedAtUtc": "2026-11-30T17:34:10Z",
+        "preRetirementPolicy": "Ignore only ENOENT/ESRCH disappearance races; fail on any other access/I/O error before unlink."
+      }
+    ],
+    "measuredNetFreeSpaceIncreaseBytes": 249802752,
+    "measuredGainIsNotCompressedArchiveSize": true,
+    "currentFreeBytesClaimed": false,
+    "privateBackupsContainersAndImagesRetained": true,
+    "failedCopyAttemptPreserved": true
+  },
+  "originalCloudArchiveSet": {
+    "totalObjects": 8,
+    "totalBytes": 291376075,
+    "verifiedObjects": 3,
+    "verifiedBytes": 26762788,
+    "pendingObjects": 5,
+    "pendingBytes": 264613287,
+    "verification": "Upload, remote readback and independent restore proved for the three completed objects only.",
+    "progressReceiptSha256": "7bb9d264cc9fe8dd735128db328ae3bb843c851dd6bcd8c8eec2764a578a2b73",
+    "blockedObjectReceiptSha256": "6f5bfebb3d6434473dc929e877fb54bd034b44dde94669fcab1d4a223b508ee2",
+    "blockerObserved": "HTTP403 provider request-rate quota during an existence query; no successful transfer is inferred.",
+    "transferState": "held",
+    "originalLocalCopiesRetained": true,
+    "localRetirementBytesByCloudLane": 0,
+    "sixWindowsObjectsAreSeparateLocalCustody": true
+  },
+  "lastArchiveStatusLookup": {
+    "status": "READY",
+    "observedAtUtc": "2026-11-30T16:57:37.360396Z",
+    "operation": "status-only",
+    "transferDuringLookup": false,
+    "remainingUploadQuotaMeasured": false,
+    "storageQuotaMeasured": false,
+    "currentAvailabilityClaimed": false
+  },
+  "evidenceBindings": [
+    {
+      "id": "closed-six-object-handoff",
+      "kind": "original-receipt",
+      "sha256": "4e314dd190773de1c8697a63b920273e9616326e51f7011f8a734781ac280372"
+    },
+    {
+      "id": "historical-cloud-progress",
+      "kind": "original-receipt",
+      "sha256": "7bb9d264cc9fe8dd735128db328ae3bb843c851dd6bcd8c8eec2764a578a2b73"
+    },
+    {
+      "id": "blocked-cloud-object",
+      "kind": "original-receipt",
+      "sha256": "6f5bfebb3d6434473dc929e877fb54bd034b44dde94669fcab1d4a223b508ee2"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-custodySummarySha256",
+      "kind": "original-receipt",
+      "sha256": "d5611dbe494d6288a91c1566c47f6070ed0f02e08b7d812570a25e9d17a36799"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-providerCompletionSha256",
+      "kind": "original-receipt",
+      "sha256": "f137b8af925f7e371db7e33fb96e34b1b7e23c0b9e52e7fc7dc6d8163915f5c6"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-retirementReceiptSha256",
+      "kind": "original-receipt",
+      "sha256": "7c645300c6e191698e9fd488d80e5d3f1943efe16ec97820c2a1ac02d3a5665d"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-strictRetrospectiveAuditSha256",
+      "kind": "original-receipt",
+      "sha256": "989f9a7833cda3fec64982c9b80b47b5d0bb56ab6b287b0bb11715f28ae4a32e"
+    },
+    {
+      "id": "production-public-duplicate-retirement-02-custodySummarySha256",
+      "kind": "original-receipt",
+      "sha256": "17f83cbec8e176d9f0aee0766e3f0077a38d812d185f2e1835bd187b48ee0136"
+    },
+    {
+      "id": "production-public-duplicate-retirement-02-providerCompletionSha256",
+      "kind": "original-receipt",
+      "sha256": "0b6c68e310938f2b157d2fc81fd3d85d179db544135721345d98f2bf0c1383a5"
+    },
+    {
+      "id": "production-public-duplicate-retirement-02-retirementReceiptSha256",
+      "kind": "original-receipt",
+      "sha256": "d3cf45edcf48a43d890d1fce82afb1f2f05f885800a1a06b651bd2d53d719abb"
+    },
+    {
+      "id": "closed-public-wave2-package-handoff",
+      "kind": "original-receipt",
+      "sha256": "4fbbf4d7394eddaa8e46df87f749b63f5cda7dd9ea99a9bad4479a2ac7376a5f"
+    }
+  ],
+  "additionalClosedPublicReleasePackage": {
+    "sourceRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+    "archiveBytes": 10215483,
+    "archiveSha256": "699ec1f13062ad3fb6ff99e51636c4f476a55880308844885123ad794f6baa95",
+    "manifestSha256": "1eb95fb19912f3285d7579feee99e7bab9cbd1a778b62e13e4f99c7dc330eb2f",
+    "packageReportSha256": "98116d6e7f80cbdba22f5d0e13b5ac877878ddbad0720721521aba8e6350a882",
+    "custodyHandoffSha256": "4fbbf4d7394eddaa8e46df87f749b63f5cda7dd9ea99a9bad4479a2ac7376a5f",
+    "closedAtUtc": "2026-11-30T19:08:42.185545+00:00",
+    "mode": "overlay",
+    "requiresPinnedBaseImage": "sha256:ac7d6223bf28f2246791f69ad48f067042676a67b3da44090e0008924e2ebaff",
+    "originalRetainedOnWindows": true,
+    "cloudUploadStatus": "held-not-uploaded",
+    "localOriginalRetirementAuthorized": false,
+    "privateBackupConfigAuthContentIncluded": false,
+    "separateFromSixHistoricalRecoveryArchivesAndOriginalEightCloudObjects": true,
+    "laterPublicLiveAcceptanceSha256": "019ae5a7119b16054560c94ede7f0b811427f21bf1186c5905a345ead663e673",
+    "historicalHandoffKeptImmutable": true
+  }
+}
