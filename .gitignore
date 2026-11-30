@@ -14,3 +14,6 @@ docs/extensions/qa-evidence/unified-site-20261110/traces/
 
 # Isolated catalogue/media acceptance data and synthetic accounts.
 /.gallery-theme-qa/
+
+# Isolated Studio review build and local QA data.
+/.studio-next-qa/

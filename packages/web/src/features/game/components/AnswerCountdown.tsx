@@ -31,6 +31,7 @@ export const AnswerCountdown = ({
   return (
     <div
       role="timer"
+      data-studio-element="timer"
       aria-live="polite"
       aria-atomic="true"
       aria-label={`${t("game:hud.time")}: ${safeSeconds}s`}

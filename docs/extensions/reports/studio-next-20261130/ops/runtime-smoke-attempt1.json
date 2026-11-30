@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-11-30T15:08:30.727Z",
+  "scope": "review-runtime-only",
+  "siteDist": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/web",
+  "reusedSiteIndexSha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705",
+  "launcherSha256": "66d54802981b92797389d8dc6439abd12664e4f047d324f5e540282faa8a20e8",
+  "siteBuildPerformed": false,
+  "publicDeploymentPerformed": false,
+  "checks": [],
+  "success": false,
+  "failure": "Review child exited before readiness: {\"ready\":false,\"error\":\"MCP built-in asset policy rejected\"}\n",
+  "finishedAt": "2026-11-30T15:08:32.094Z",
+  "childStopped": true
+}

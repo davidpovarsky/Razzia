@@ -22,8 +22,8 @@ export function StudioHeaderNavigation() {
   const { t } = useTranslation()
 
   return (
-    <div className="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 sm:order-none sm:w-auto">
-      <div className="editor-screen-tabs bg-accent/80 order-3 grid w-full max-w-full shrink-0 grid-cols-3 items-center gap-0.5 rounded-full p-0.5 sm:order-none sm:flex sm:h-8 sm:w-auto sm:gap-0">
+    <div className="studio-next-navigation flex min-w-0 flex-wrap items-center gap-2">
+      <div className="editor-screen-tabs studio-next-tabs">
         <NativeButton
           size="sm"
           type="button"

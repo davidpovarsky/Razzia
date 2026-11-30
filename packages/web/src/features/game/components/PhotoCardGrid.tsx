@@ -225,6 +225,7 @@ export const PhotoCardGrid = ({
           className,
         )}
         data-testid="photo-card-grid"
+        data-studio-element="answers"
         data-answers-count={answers.length}
         data-revealed="true"
       >
@@ -252,6 +253,7 @@ export const PhotoCardGrid = ({
               <div
                 key={`${animationEpochKey}-winner-${index}`}
                 data-testid={`photo-card-choice-${index}`}
+                data-studio-element={`answer:${index}`}
                 data-answer-index={index}
                 data-winner="true"
                 data-tada-entrance={
@@ -280,6 +282,7 @@ export const PhotoCardGrid = ({
                       badgePreset !== "none" ? badgePreset : undefined
                     }
                     data-testid={`photo-card-label-${index}`}
+                    data-studio-element={`answer-badge:${index}`}
                   >
                     {label}
                   </span>
@@ -344,6 +347,7 @@ export const PhotoCardGrid = ({
                   <div
                     className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-1 text-center sm:p-1.5"
                     data-testid={`photo-card-overlay-${index}`}
+                    data-studio-element="results"
                   >
                     <div className="flex items-baseline justify-center gap-1.5 text-white">
                       <span className="text-base font-black drop-shadow-md sm:text-xl md:text-2xl">
@@ -378,6 +382,7 @@ export const PhotoCardGrid = ({
                       width: `${Math.min(100, Math.max(0, winner.percentage))}%`,
                     }}
                     data-testid={`photo-card-bar-${index}`}
+                    data-studio-element="results"
                   />
                 </div>
               </div>
@@ -411,6 +416,7 @@ export const PhotoCardGrid = ({
                 <div
                   key={`${animationEpochKey}-runner-${index}`}
                   data-testid={`photo-card-choice-${index}`}
+                  data-studio-element={`answer:${index}`}
                   data-answer-index={index}
                   data-winner="false"
                   data-tada-entrance={
@@ -437,6 +443,7 @@ export const PhotoCardGrid = ({
                         badgePreset !== "none" ? badgePreset : undefined
                       }
                       data-testid={`photo-card-label-${index}`}
+                      data-studio-element={`answer-badge:${index}`}
                     >
                       {label}
                     </span>
@@ -484,6 +491,7 @@ export const PhotoCardGrid = ({
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-0.5 text-center"
                       data-testid={`photo-card-overlay-${index}`}
+                      data-studio-element="results"
                     >
                       <span className="text-xs font-black text-white drop-shadow-md sm:text-sm">
                         {runner.percentage}%
@@ -513,6 +521,7 @@ export const PhotoCardGrid = ({
                         width: `${Math.min(100, Math.max(0, runner.percentage))}%`,
                       }}
                       data-testid={`photo-card-bar-${index}`}
+                      data-studio-element="results"
                     />
                   </div>
                 </div>
@@ -549,6 +558,7 @@ export const PhotoCardGrid = ({
           className,
         )}
         data-testid="photo-card-grid"
+        data-studio-element="answers"
         data-answers-count={answers.length}
       >
         {answers.map((answer, index) => {
@@ -586,6 +596,7 @@ export const PhotoCardGrid = ({
                 onClick={() => !readOnly && onSubmit?.(index)}
                 aria-label={`${label}: ${answer}${visual?.alt ? ` (${visual.alt})` : ""}`}
                 data-testid={`photo-card-choice-${index}`}
+                data-studio-element={`answer:${index}`}
                 data-answer-index={index}
                 data-winner="false"
                 data-tada-entrance={
@@ -616,6 +627,7 @@ export const PhotoCardGrid = ({
                       badgePreset !== "none" ? badgePreset : undefined
                     }
                     data-testid={`photo-card-label-${index}`}
+                    data-studio-element={`answer-badge:${index}`}
                   >
                     {label}
                   </span>
@@ -665,6 +677,7 @@ export const PhotoCardGrid = ({
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1 text-center sm:p-1.5"
                       data-testid={`photo-card-overlay-${index}`}
+                      data-studio-element="results"
                     >
                       <div className="flex items-baseline justify-center gap-1 text-white">
                         <span className="text-sm font-black drop-shadow-md sm:text-lg md:text-xl">
@@ -703,6 +716,7 @@ export const PhotoCardGrid = ({
                         width: `${Math.min(100, Math.max(0, pct))}%`,
                       }}
                       data-testid={`photo-card-bar-${index}`}
+                      data-studio-element="results"
                     />
                   </div>
                 )}

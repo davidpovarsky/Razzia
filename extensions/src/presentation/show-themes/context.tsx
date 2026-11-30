@@ -1,8 +1,10 @@
+import { elementStyleCss } from "./element-style"
 import {
   createContext,
   createElement,
   useContext,
   useMemo,
+  useId,
   type ComponentType,
   type CSSProperties,
   type PropsWithChildren,
@@ -106,9 +108,21 @@ export function ShowThemeScope({
   theme,
   children,
 }: PropsWithChildren<{ theme: ResolvedShowTheme }>) {
+  const scope = useId().replace(/[^a-zA-Z0-9_-]/gu, "")
+  const css = useMemo(
+    () => elementStyleCss(scope, theme.elements),
+    [scope, theme.elements],
+  )
   return (
     <ShowThemeContext.Provider value={theme}>
-      {children}
+      {css ? (
+        <div data-studio-theme-scope={scope} style={{ display: "contents" }}>
+          <style>{css}</style>
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </ShowThemeContext.Provider>
   )
 }
@@ -133,9 +147,9 @@ export function ShowThemeRenderer<Props extends object>({
   const Renderer = renderers[rendererId ?? theme.definition.rendererId]
 
   return (
-    <ShowThemeContext.Provider value={theme}>
+    <ShowThemeScope theme={theme}>
       {createElement(Renderer, viewProps)}
-    </ShowThemeContext.Provider>
+    </ShowThemeScope>
   )
 }
 

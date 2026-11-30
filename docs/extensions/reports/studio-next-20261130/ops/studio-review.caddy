@@ -1,0 +1,10 @@
+# Append as ONE new top-level block only after localhost/auth checks.
+# Existing Caddy global policy/bind settings remain unchanged.
+studio-review-130-110-238-163.nip.io {
+	header X-Robots-Tag "noindex, nofollow, noarchive"
+	header X-Tadazz-Environment "review"
+	request_body {
+		max_size 101MB
+	}
+	reverse_proxy 127.0.0.1:4390
+}

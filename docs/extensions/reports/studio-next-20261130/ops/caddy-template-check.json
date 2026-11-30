@@ -1,0 +1,11 @@
+{
+  "scope": "isolated-vhost-template-adaptation-only",
+  "finishedAt": "2026-11-30T15:18:40.060920+00:00",
+  "exitCode": 0,
+  "templateSha256": "52ac35bc34ff0d89beaaea9f29e63084a1b9e34c9d55bc5cbfd6b2068b77c03a",
+  "adaptedJsonSha256": "4fbaa597c7b7c43c55abc34d81e07175d6e9e05f4cc4cb52d4d89046bbe0368b",
+  "diagnostics": "",
+  "activationPerformed": false,
+  "mergedProductionConfigValidated": false,
+  "certificateVerified": false
+}

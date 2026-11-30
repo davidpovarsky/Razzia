@@ -7,6 +7,7 @@ import clsx from "clsx"
 import { CircleAlert, Music, Video } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { twMerge } from "tailwind-merge"
+import type { ReactNode } from "react"
 
 const SlideMedia = ({ media }: { media?: QuestionMedia }) => {
   if (media?.type === MEDIA_TYPES.IMAGE) {
@@ -32,6 +33,7 @@ const SlideMedia = ({ media }: { media?: QuestionMedia }) => {
 
 interface Props {
   question: Question
+  preview?: ReactNode
   index: number
   isActive: boolean
   isInvalid: boolean
@@ -43,6 +45,7 @@ interface Props {
 
 const QuizzEditorCard = ({
   question,
+  preview,
   index,
   isActive,
   isInvalid,
@@ -59,17 +62,12 @@ const QuizzEditorCard = ({
       data-testid={`editor-question-card-${index}`}
       data-editor-selected={isActive}
       data-editor-invalid={isInvalid}
-      style={
-        isInvalid
-          ? { borderColor: "#ef4444" }
-          : isActive
-            ? { borderColor: "#e5ff37" }
-            : undefined
-      }
+      data-has-live-preview={Boolean(preview)}
       onClick={onClick}
       className={twMerge(
         clsx(
           "group border-accent bg-background relative flex h-36 cursor-pointer flex-col justify-between gap-1 rounded-lg border-2 px-6 py-2",
+          preview && "studio-next-timeline-card",
           {
             "border-primary": isActive,
             "border-red-500": isInvalid,
@@ -89,32 +87,54 @@ const QuizzEditorCard = ({
           />
         )}
       </div>
-      <p className="text-foreground truncate px-3 text-center text-xs font-semibold">
-        {question.question || t("quizz:noQuestionYet")}
-      </p>
-
-      <SlideMedia media={question.media} />
-
-      {question.type === QUESTION_TYPES.ESTIMATION ? (
-        <div className="border-accent flex h-4 items-center rounded-md border px-1.5">
-          <div className="bg-accent relative h-1 w-full rounded-full">
-            <div className="bg-correct absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full" />
+      {preview ? (
+        <>
+          <div
+            className="studio-next-timeline-preview"
+            aria-hidden="true"
+            inert
+          >
+            {preview}
           </div>
-        </div>
+          <div className="studio-next-card-caption">
+            <p dir="auto">{question.question || t("quizz:noQuestionYet")}</p>
+            <span>
+              {resolveQuestionPlayMode(question, gameMode) === "survey"
+                ? t("Poll", { ns: "tadazzSite" })
+                : t("Quiz question", { ns: "tadazzSite" })}
+            </span>
+          </div>
+        </>
       ) : (
-        <div className="grid grid-cols-2 gap-1">
-          {question.answers.map((_, i) => (
-            <div
-              key={i}
-              className="border-accent flex h-4 flex-1 items-center rounded-md border px-0.5"
-            >
-              {resolveQuestionPlayMode(question, gameMode) !== "survey" &&
-                question.solutions?.includes(i) && (
-                  <div className="bg-correct ms-auto size-1.5 rounded-full" />
-                )}
+        <>
+          <p className="text-foreground truncate px-3 text-center text-xs font-semibold">
+            {question.question || t("quizz:noQuestionYet")}
+          </p>
+
+          <SlideMedia media={question.media} />
+
+          {question.type === QUESTION_TYPES.ESTIMATION ? (
+            <div className="border-accent flex h-4 items-center rounded-md border px-1.5">
+              <div className="bg-accent relative h-1 w-full rounded-full">
+                <div className="bg-correct absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full" />
+              </div>
             </div>
-          ))}
-        </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-1">
+              {question.answers.map((_, i) => (
+                <div
+                  key={i}
+                  className="border-accent flex h-4 flex-1 items-center rounded-md border px-0.5"
+                >
+                  {resolveQuestionPlayMode(question, gameMode) !== "survey" &&
+                    question.solutions?.includes(i) && (
+                      <div className="bg-correct ms-auto size-1.5 rounded-full" />
+                    )}
+                </div>
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       <QuestionCardActions

@@ -272,6 +272,7 @@ export const RevealMedia = ({
       )}
       style={containerStyle}
       data-testid="reveal-media-container"
+      data-studio-element="media"
       data-effect={effect}
       data-progress={progress.toFixed(3)}
       data-revealed={String(isFullyRevealed)}

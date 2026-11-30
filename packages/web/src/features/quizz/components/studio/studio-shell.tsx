@@ -16,9 +16,10 @@ import { EditorWorkspace } from "@razzia/extensions/presentation"
 import { EditorReadonlyPreview } from "@razzia/extensions/presentation"
 import { ShowThemeSettings } from "./show-theme-settings"
 import { List } from "lucide-react"
-import { EditorGameBackdrop } from "./EditorGameBackdrop"
 import { EditorEditingModeProvider } from "./editor-editing-mode"
-import "./editor-workspace-native.css"
+import "./studio-next.css"
+import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
+import { StudioNextCatalogue } from "./studio-next-catalogue"
 
 const StudioContent = () => {
   const { activeTab, selectedTimelineItem, setActiveTab } = useStudioEditor()
@@ -57,7 +58,7 @@ const StudioContent = () => {
 
   if (activeTab === "design")
     return (
-      <div className="min-h-0 flex-1 overflow-auto p-4">
+      <div className="studio-next-page min-h-0 flex-1 overflow-auto p-4">
         <ShowThemeSettings />
       </div>
     )
@@ -74,15 +75,27 @@ const StudioContent = () => {
     )
 
   if (activeTab === "participants") {
-    return <StudioParticipantsPage />
+    return (
+      <div className="studio-next-page min-h-0 flex-1 overflow-auto">
+        <StudioParticipantsPage />
+      </div>
+    )
   }
 
   if (activeTab === "settings") {
-    return <StudioSettingsPage />
+    return (
+      <div className="studio-next-page min-h-0 flex-1 overflow-auto">
+        <StudioSettingsPage />
+      </div>
+    )
   }
 
   if (activeTab === "launch") {
-    return <StudioLaunchPage />
+    return (
+      <div className="studio-next-page min-h-0 flex-1 overflow-auto">
+        <StudioLaunchPage />
+      </div>
+    )
   }
 
   if (!selectedTimelineItem) {
@@ -122,25 +135,28 @@ export const StudioShell = () => {
   return (
     <InstalledThemeCatalogProvider>
       <StudioEditorProvider>
-        <EditorEditingModeProvider>
-          <div className="native-editor-shell bg-muted relative flex max-w-full flex-col">
-            <EditorGameBackdrop />
-            <QuizzEditorHeader />
-            {isSubmitting && (
-              <p role="status" className="sr-only">
-                {t("common:loading")}
-              </p>
-            )}
-            <div
-              id="studio-content"
-              inert={isSubmitting}
-              aria-busy={isSubmitting}
-              className="flex min-h-0 min-w-0 flex-1 flex-col"
-            >
-              <StudioContent />
+        <StudioNextUiProvider>
+          <EditorEditingModeProvider>
+            <div className="native-editor-shell studio-next relative flex max-w-full flex-col">
+              <StudioNextReviewNotice />
+              <QuizzEditorHeader />
+              {isSubmitting && (
+                <p role="status" className="sr-only">
+                  {t("common:loading")}
+                </p>
+              )}
+              <div
+                id="studio-content"
+                inert={isSubmitting}
+                aria-busy={isSubmitting}
+                className="flex min-h-0 min-w-0 flex-1 flex-col"
+              >
+                <StudioContent />
+              </div>
+              <StudioNextCatalogue />
             </div>
-          </div>
-        </EditorEditingModeProvider>
+          </EditorEditingModeProvider>
+        </StudioNextUiProvider>
       </StudioEditorProvider>
     </InstalledThemeCatalogProvider>
   )

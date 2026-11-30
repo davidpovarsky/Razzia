@@ -26,6 +26,7 @@ export interface ThemeDiagnostic {
 export interface ResolvedShowTheme {
   role: ShowThemeRole
   scopeOverrides: ThemeOverrides
+  elements?: NonNullable<ThemeOverrides["elements"]>
   audioSelections: NonNullable<ThemeOverrides["audio"]>
   definition: ShowThemeDefinition
   requested: ShowThemeSelection
@@ -201,7 +202,20 @@ export function resolveShowTheme(input: {
     }),
   ) as ResolvedShowTheme["audio"]
 
+  const elements: NonNullable<ThemeOverrides["elements"]> = {}
+  for (const group of [
+    show.elements,
+    show.roles?.[input.role]?.elements,
+    scope.elements,
+    scope.roles?.[input.role]?.elements,
+  ]) {
+    for (const [id, style] of Object.entries(group ?? {})) {
+      elements[id] = { ...elements[id], ...style }
+    }
+  }
+
   return {
+    elements,
     definition,
     requested,
     diagnostics,

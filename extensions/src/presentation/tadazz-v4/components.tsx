@@ -120,6 +120,7 @@ export function QuestionFrameV4({
       data-has-result-note={hasResultNote ? "true" : undefined}
       data-v4="question-frame"
       data-testid="tadazz-question-panel"
+      data-studio-element="title"
     >
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
       <StageFitText
@@ -177,6 +178,7 @@ export function AnswerSlotV4({
   multiSelect,
   onSelect,
   showPercentages = true,
+  recap = false,
   textOnly = false,
   onImageError,
   labels = {},
@@ -233,6 +235,7 @@ export function AnswerSlotV4({
       disabled={!interactive}
       className={`border-0 bg-transparent p-0 disabled:opacity-100 ${slotClasses}`}
       data-v4-choice={index}
+      data-studio-element={recap ? "results" : `answer:${index}`}
       data-index={index}
       data-testid={`tadazz-card-${index}`}
       data-multi={multiSelect ? "true" : undefined}
@@ -280,6 +283,7 @@ export function AnswerSlotV4({
         </figure>
         <div
           className="result-percentage tz-result-number"
+          data-studio-element="results"
           data-target-percentage={roundedPct}
           style={{
             visibility: isResultActive ? "visible" : "hidden",
@@ -317,7 +321,12 @@ export function AnswerSlotV4({
           />
         </div>
       </article>
-      <div className="answer-index">{id2(index + 1)}</div>
+      <div
+        className="answer-index"
+        data-studio-element={recap ? "results" : `answer-badge:${index}`}
+      >
+        {id2(index + 1)}
+      </div>
     </PlatformButton>
   )
 }
@@ -392,6 +401,7 @@ export function FivePictureAnswersV4({
       data-answer-layout={hasImages ? "image" : "text"}
       data-count={answers.length}
       data-v4="answer-cards"
+      data-studio-element={recap ? "results" : "answers"}
       role={canSelect ? "group" : undefined}
     >
       {answers.map((answer, i) => {
@@ -465,7 +475,11 @@ export function VoteStatusV4({
     >
       <i className="vote-dot" aria-hidden="true" />
       <strong>{text}</strong>
-      {time && <span data-testid="tadazz-timer">• {time}</span>}
+      {time && (
+        <span data-testid="tadazz-timer" data-studio-element="timer">
+          • {time}
+        </span>
+      )}
     </div>
   )
 }
@@ -482,7 +496,11 @@ export function CountdownFloaterV4({
   const value = id2(Math.ceil(total))
 
   return (
-    <div className="countdown-floater" data-v4="countdown-floater">
+    <div
+      className="countdown-floater"
+      data-v4="countdown-floater"
+      data-studio-element="timer"
+    >
       <div className="countdown-label">{tx.timeLeft}</div>
       <div className="countdown-ring">
         <svg viewBox="0 0 170 170" aria-hidden="true">
@@ -580,6 +598,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
       <div
         className="photo-question-panel"
         data-testid="tadazz-question-panel"
+        data-studio-element="title"
         data-v4="question-frame"
       >
         <StageFitText
@@ -590,6 +609,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
       {data.questionImage ? (
         <img
           className="photo-question-img"
+          data-studio-element="media"
           src={data.questionImage}
           alt={data.photoAlt ?? ""}
         />
@@ -598,6 +618,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
       )}
       <div
         className="photo-options"
+        data-studio-element="answers"
         data-v4="answer-cards"
         data-count={options.length}
         data-answer-layout={hasImages ? "image" : "text"}
@@ -628,13 +649,17 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
               key={i}
               className={cls}
               data-v4-choice={i}
+              data-studio-element={`answer:${i}`}
               data-index={i}
               data-testid={`tadazz-card-${i}`}
               aria-pressed={canSelect ? selected.has(i) : undefined}
               aria-label={title}
               onClick={canSelect ? () => data.onSelectOption?.(i) : undefined}
             >
-              <span className="photo-choice-label">
+              <span
+                className="photo-choice-label"
+                data-studio-element={`answer-badge:${i}`}
+              >
                 {String.fromCharCode(65 + i)}
               </span>
               {hasImage(answer) && answer.imageUrl && (
@@ -659,7 +684,10 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
                 />
               )}
               {result && (
-                <span className="photo-choice-result">
+                <span
+                  className="photo-choice-result"
+                  data-studio-element="results"
+                >
                   {data.showPercentages !== false
                     ? Math.round(percentages[i]) + "%"
                     : ""}
@@ -687,12 +715,13 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   return (
     <div
       data-testid="tadazz-leaderboard-screen"
+      data-studio-element="leaderboard"
       className="is-visible"
       data-total-entries={allTeams.length}
     >
       <header className="leader-head">
         <div className="scene-kicker">{tx.liveStandings}</div>
-        <h2>
+        <h2 data-studio-element="title">
           {data.title ||
             (data.teamMode === false ? tx.leaderboard : tx.teamLeaderboard)}
         </h2>
@@ -744,13 +773,19 @@ export function RoundRecapV4({ data }: { data: TadazzV4Data }) {
       <FivePictureAnswersV4 data={data} recap />
       <div className="story-connection" />
       <div className="story-finale">
-        <h2 className="story-title" data-testid="tadazz-recap-title" dir="auto">
+        <h2
+          className="story-title"
+          data-testid="tadazz-recap-title"
+          data-studio-element="title"
+          dir="auto"
+        >
           {title}
         </h2>
         {subtitle && (
           <p
             className="story-subtitle"
             data-testid="tadazz-recap-subtitle"
+            data-studio-element="subtitle"
             dir="auto"
           >
             {subtitle}
@@ -776,11 +811,19 @@ export function InterludeV4({ data }: { data: TadazzV4Data }) {
     <div className="interlude-panel" data-testid="tadazz-screen-interlude">
       <div className="interlude-ray" />
       <div className="interlude-mini">{tx.upNext}</div>
-      <div className="interlude-title" style={{ fontSize: titleFontSize }}>
+      <div
+        className="interlude-title"
+        data-studio-element="title"
+        style={{ fontSize: titleFontSize }}
+      >
         {data.title ?? ""}
       </div>
       <div className="interlude-rule" />
-      {data.subtitle && <div className="interlude-sub">{data.subtitle}</div>}
+      {data.subtitle && (
+        <div className="interlude-sub" data-studio-element="subtitle">
+          {data.subtitle}
+        </div>
+      )}
     </div>
   )
 }
@@ -807,7 +850,11 @@ export function StageSceneV4({
 }) {
   if (isFullShowScene(scene)) {
     return (
-      <div className="full-show-root" data-full-show-scene={scene}>
+      <div
+        className="full-show-root"
+        data-full-show-scene={scene}
+        data-studio-element="animation"
+      >
         <FullShowSceneView scene={scene} data={data} />
       </div>
     )
@@ -933,6 +980,7 @@ export function StageBackdropV4({
     <div
       className="stage-bg"
       data-testid="tadazz-backdrop"
+      data-studio-element="background"
       style={{
         backgroundImage: [
           data.backgroundOverlayOpacity && data.backgroundOverlayOpacity > 0

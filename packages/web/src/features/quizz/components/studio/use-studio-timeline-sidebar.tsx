@@ -1,4 +1,7 @@
-import { TimelineSceneCard } from "@razzia/extensions/editor"
+import {
+  getTimelineKindOptions,
+  TimelineSceneCard,
+} from "@razzia/extensions/editor"
 import type { Question } from "@razzia/common/types/game"
 import type { SceneConfig, TimelineItemKind } from "@razzia/extensions/core"
 import { useSortable } from "@dnd-kit/sortable"
@@ -11,14 +14,28 @@ import {
   type QuizzFormValues,
 } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import clsx from "clsx"
-import { Plus } from "lucide-react"
-import { useState, type ComponentType } from "react"
+import { Check, Plus } from "lucide-react"
+import { Select as RadixSelect } from "radix-ui"
+import {
+  Select,
+  SelectContent,
+  SelectTrigger,
+  SelectValue,
+} from "@razzia/web/components/Select"
+import { useStudioNextUi } from "./studio-next-ui"
+import {
+  useStudioPreviewSource,
+  useStudioCatalogueSource,
+} from "./studio-preview-source"
+import { StudioThemeThumbnail } from "./studio-theme-thumbnail"
+import { useId, type ComponentType, type ReactNode } from "react"
 import { useFormContext } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 export interface SortableItemProps {
   id: string
   question: Question
+  preview?: ReactNode
   index: number
   isActive: boolean
   isInvalid: boolean
@@ -32,6 +49,7 @@ interface SortableSceneItemProps {
   id: string
   kind: string
   scene?: SceneConfig
+  preview?: ReactNode
   title?: string
   durationText: string
   isActive: boolean
@@ -44,6 +62,7 @@ const SortableSceneItem = ({
   id,
   kind,
   scene,
+  preview,
   title,
   durationText,
   isActive,
@@ -88,6 +107,7 @@ const SortableSceneItem = ({
         }
         kind={kind}
         scene={scene}
+        preview={preview}
         title={title}
         durationText={durationText}
         isActive={isActive}
@@ -122,7 +142,10 @@ export function useStudioTimelineSidebar({
     formState: { errors },
   } = useFormContext<QuizzFormValues>()
   const { t } = useTranslation()
-  const [addOpen, setAddOpen] = useState(false)
+  const { addKind, setAddKind } = useStudioNextUi()
+  const addLabelId = useId()
+  const previewSource = useStudioPreviewSource()
+  const catalogueSource = useStudioCatalogueSource()
 
   const timelineKinds: Array<{ value: TimelineItemKind; label: string }> = [
     { value: "quiz", label: t("Quiz question", { ns: "tadazzSite" }) },
@@ -156,16 +179,25 @@ export function useStudioTimelineSidebar({
     },
   ]
 
-  const basicKinds = timelineKinds.filter((item) =>
-    ["quiz", "survey", "opening", "leaderboard", "closing"].includes(
-      item.value,
-    ),
-  )
-  const moreKinds = timelineKinds.filter((item) => !basicKinds.includes(item))
-  const add = (kind: TimelineItemKind) => {
-    addTimelineCard(kind)
-    setAddOpen(false)
-  }
+  const selectedAddLabel =
+    timelineKinds.find((item) => item.value === addKind)?.label ??
+    timelineKinds[0].label
+  const kindIcons = getTimelineKindOptions(t)
+  const thumbnail = (index: number, kind: TimelineItemKind, title?: string) =>
+    previewSource.keys[index] ? (
+      <StudioThemeThumbnail
+        source={previewSource.source}
+        authoredKey={previewSource.keys[index]}
+        kind={kind}
+        locale={previewSource.locale}
+        timeline={previewSource.timeline}
+        themeRegistry={previewSource.themeRegistry}
+        appearance={previewSource.appearance}
+        packageContext={previewSource.packageContext}
+        admission={previewSource.admission}
+        title={title}
+      />
+    ) : undefined
   const items =
     timeline.length > 0
       ? timeline.map((item, index) => {
@@ -198,6 +230,11 @@ export function useStudioTimelineSidebar({
                 key={item.id}
                 id={item.id}
                 question={question}
+                preview={thumbnail(
+                  index,
+                  question.playMode === "survey" ? "survey" : "quiz",
+                  question.question,
+                )}
                 index={questionOrdinal - 1}
                 isActive={selectedTimelineId === item.id}
                 isInvalid={Boolean(errors.questions?.[qIndex])}
@@ -229,6 +266,7 @@ export function useStudioTimelineSidebar({
               id={item.id}
               kind={item.kind}
               scene={scene}
+              preview={thumbnail(index, item.kind, scene?.title)}
               title={scene?.title}
               durationText={durationText}
               isActive={selectedTimelineId === item.id}
@@ -244,48 +282,89 @@ export function useStudioTimelineSidebar({
         })
       : null
   const addControls = (
-    <div className="ux-add-screen flex flex-col gap-2 pb-2">
-      <Button
-        type="button"
-        data-testid="studio-add-card-btn"
-        aria-expanded={addOpen}
-        onClick={() => setAddOpen(!addOpen)}
-        className="ux-editor-primary w-full justify-center gap-2"
-      >
-        <Plus className="size-4" />
+    <div
+      className="ux-add-screen studio-next-add-screen"
+      data-testid="studio-add-controls"
+    >
+      <span className="studio-next-field-label" id={addLabelId}>
         {t("Add screen", { ns: "tadazzSite" })}
-      </Button>
-      {addOpen && (
-        <div className="ux-screen-menu">
-          {basicKinds.map((item) => (
-            <Button
-              key={item.value}
-              type="button"
-              className="ux-editor-menu-item"
-              data-testid={`studio-add-kind-${item.value}`}
-              onClick={() => add(item.value)}
-            >
-              {item.label}
-            </Button>
-          ))}
-          {
-            <details>
-              <summary>{t("More screen types", { ns: "tadazzSite" })}</summary>
-              {moreKinds.map((item) => (
-                <Button
+      </span>
+      <div
+        className="studio-next-add-group"
+        role="group"
+        aria-labelledby={addLabelId}
+      >
+        <Select
+          value={addKind}
+          onValueChange={(kind) => setAddKind(kind as TimelineItemKind)}
+        >
+          <SelectTrigger
+            data-testid="studio-add-kind-select"
+            className="studio-next-add-select"
+            aria-label={t("Screen type", { ns: "tadazzSite" })}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent
+            className="studio-next-select-menu"
+            collisionPadding={12}
+          >
+            {timelineKinds.map((item) => {
+              const Icon = kindIcons.find(
+                (option) => option.value === item.value,
+              )?.icon
+              return (
+                <RadixSelect.Item
                   key={item.value}
-                  type="button"
-                  className="ux-editor-menu-item"
+                  value={item.value}
+                  textValue={item.label}
                   data-testid={`studio-add-kind-${item.value}`}
-                  onClick={() => add(item.value)}
+                  className="studio-next-add-option"
                 >
-                  {item.label}
-                </Button>
-              ))}
-            </details>
-          }
-        </div>
-      )}
+                  <div
+                    className="studio-next-add-option-preview"
+                    aria-hidden="true"
+                    inert
+                  >
+                    <StudioThemeThumbnail
+                      source={catalogueSource.source}
+                      authoredKey={
+                        catalogueSource.source.cards.find(
+                          (card) => card.kind === item.value,
+                        )?.key ?? ""
+                      }
+                      kind={item.value}
+                      locale={catalogueSource.locale}
+                      themeRegistry={catalogueSource.themeRegistry}
+                      appearance={catalogueSource.appearance}
+                      packageContext={catalogueSource.packageContext}
+                      admission={catalogueSource.admission}
+                      title={item.label}
+                    />
+                  </div>
+                  <span className="studio-next-select-item-label">
+                    {Icon && <Icon size={16} aria-hidden="true" />}
+                    <RadixSelect.ItemText>{item.label}</RadixSelect.ItemText>
+                  </span>
+                  <RadixSelect.ItemIndicator>
+                    <Check size={16} aria-hidden="true" />
+                  </RadixSelect.ItemIndicator>
+                </RadixSelect.Item>
+              )
+            })}
+          </SelectContent>
+        </Select>
+        <Button
+          type="button"
+          data-testid="studio-add-card-btn"
+          className="ux-editor-primary studio-next-add-button"
+          aria-label={`${t("Add screen", { ns: "tadazzSite" })}: ${selectedAddLabel}`}
+          title={`${t("Add screen", { ns: "tadazzSite" })}: ${selectedAddLabel}`}
+          onClick={() => addTimelineCard(addKind)}
+        >
+          <Plus size={20} aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   )
 

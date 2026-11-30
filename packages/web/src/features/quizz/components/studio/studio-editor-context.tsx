@@ -62,6 +62,14 @@ interface StudioEditorContextType extends StudioDraftState {
   redo: () => void
   clearStudioHistory: () => void
   captureStudioSnapshot: () => StudioSnapshot | null
+  editStudioContent: (change: (draft: StudioSnapshot) => void) => void
+  canvasElements: string[]
+  setCanvasElements: (elements: string[]) => void
+  selectedElement: string | null
+  selectElement: (id: string | null) => void
+  inspectorRequest: { id: string; sequence: number } | undefined
+  canvasEditing: boolean
+  setCanvasEditing: (editing: boolean) => void
   activeTab: StudioTab
   setActiveTab: (tab: StudioTab) => void
   timeline: TimelineItem[]
@@ -130,6 +138,33 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const [history, setHistory] = useState(createStudioHistory)
   const historyRef = useRef(history)
   const lastHistoryContent = useRef("")
+  const lastObservedSnapshot = useRef<StudioSnapshot | null>(null)
+  const lastTyping = useRef({ key: "", at: 0 })
+  const [canvasElements, setCanvasElementsState] = useState<string[]>([])
+  const setCanvasElements = useCallback(
+    (elements: string[]) =>
+      setCanvasElementsState((previous) =>
+        previous.length === elements.length &&
+        previous.every((id, i) => id === elements[i])
+          ? previous
+          : elements,
+      ),
+    [],
+  )
+  const [selectedElement, setSelectedElement] = useState<string | null>(null)
+  const [inspectorRequest, setInspectorRequest] = useState<{
+    id: string
+    sequence: number
+  }>()
+  const [canvasEditing, setCanvasEditing] = useState(true)
+  const selectElement = useCallback((id: string | null) => {
+    setSelectedElement(id)
+    if (id)
+      setInspectorRequest((previous) => ({
+        id: "edit",
+        sequence: (previous?.sequence ?? 0) + 1,
+      }))
+  }, [])
   const updateHistory = useCallback((next: StudioHistory) => {
     historyRef.current = next
     setHistory(next)
@@ -137,6 +172,8 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const clearStudioHistory = useCallback(() => {
     updateHistory(createStudioHistory())
     lastHistoryContent.current = ""
+    lastObservedSnapshot.current = null
+    lastTyping.current = { key: "", at: 0 }
   }, [updateHistory])
   const questions = useWatch({
     control,
@@ -616,7 +653,24 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
         return
       }
 
-      if (replaceQuestions) {
+      const currentQuestions = getValues("questions")
+      const sameQuestionIdentity =
+        questionIds.length === restored.questionIds.length &&
+        currentQuestions.length === restored.values.questions.length &&
+        questionIds.every((id, index) => id === restored.questionIds[index])
+
+      if (sameQuestionIdentity) {
+        // RHF publishes a field-array replacement for setValue("questions").
+        // Updating only changed indexed values preserves controllers and canvas focus.
+        restored.values.questions.forEach((question, index) => {
+          if (
+            JSON.stringify(currentQuestions[index]) !== JSON.stringify(question)
+          ) {
+            setValue(`questions.${index}`, question, { shouldDirty: true })
+          }
+        })
+      } else if (replaceQuestions) {
+        // Structural undo/redo still unmounts indexed controllers before paths move.
         replaceQuestions(restored.values.questions, restored.questionIds)
       } else {
         setValue("questions", restored.values.questions, { shouldDirty: true })
@@ -638,8 +692,35 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       )
       setPendingConversion(null)
       lastHistoryContent.current = studioContent(restored)
+      lastObservedSnapshot.current = restored
+      lastTyping.current = { key: "", at: 0 }
     },
-    [replaceQuestions, setQuestionIds, setValue, setExtras, setCurrentIndex],
+    [
+      getValues,
+      questionIds,
+      replaceQuestions,
+      setQuestionIds,
+      setValue,
+      setExtras,
+      setCurrentIndex,
+    ],
+  )
+
+  const editStudioContent = useCallback(
+    (change: (draft: StudioSnapshot) => void) => {
+      const before = captureStudioSnapshot()
+      if (!before) return
+      const after = structuredClone(before)
+      change(after)
+      if (
+        !isStudioSnapshot(after) ||
+        studioContent(before) === studioContent(after)
+      )
+        return
+      updateHistory(recordStudioEdit(historyRef.current, before, after))
+      restoreStudioSnapshot(after)
+    },
+    [captureStudioSnapshot, updateHistory, restoreStudioSnapshot],
   )
 
   const restoreDraftSnapshot = useCallback(
@@ -689,7 +770,10 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   /* oxlint-disable react/set-state-in-effect -- Clear local history at accepted server/document boundaries. */
   useEffect(() => {
     clearStudioHistory()
-  }, [quizzId, extras?.revision, clearStudioHistory])
+  }, [quizzId, clearStudioHistory])
+  useEffect(() => {
+    setSelectedElement(null)
+  }, [selectedTimelineId])
   useEffect(() => {
     const snapshot = captureStudioSnapshot()
 
@@ -699,15 +783,42 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
 
     const content = studioContent(snapshot)
 
-    if (
-      content !== lastHistoryContent.current &&
-      historyRef.current.future.length
-    ) {
-      updateHistory({ ...historyRef.current, future: [] })
+    const before = lastObservedSnapshot.current
+    if (before && content !== lastHistoryContent.current) {
+      const focused =
+        typeof document === "undefined" ? null : document.activeElement
+      const field =
+        focused instanceof HTMLInputElement ||
+        focused instanceof HTMLTextAreaElement
+          ? focused.name ||
+            focused.id ||
+            focused.getAttribute("data-history-key") ||
+            "typing"
+          : ""
+      const key = field ? `${selectedTimelineId}:${field}` : ""
+      const now = Date.now()
+      const current = historyRef.current
+      const previous = current.past.at(-1)
+      const coalesce =
+        key &&
+        lastTyping.current.key === key &&
+        now - lastTyping.current.at < 900 &&
+        previous &&
+        studioContent(previous.after) === studioContent(before)
+      updateHistory(
+        coalesce
+          ? recordStudioEdit(
+              { past: current.past.slice(0, -1), future: [] },
+              previous.before,
+              snapshot,
+            )
+          : recordStudioEdit(current, before, snapshot),
+      )
+      lastTyping.current = { key, at: now }
     }
-
+    lastObservedSnapshot.current = snapshot
     lastHistoryContent.current = content
-  }, [formValues, captureStudioSnapshot, updateHistory])
+  }, [formValues, captureStudioSnapshot, updateHistory, selectedTimelineId])
   /* oxlint-enable react/set-state-in-effect */
 
   const applyStudioMutation = useCallback(
@@ -766,6 +877,8 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           currentIndex: result.nextCurrentIndex,
         }
         lastHistoryContent.current = studioContent(after)
+        lastObservedSnapshot.current = after
+        lastTyping.current = { key: "", at: 0 }
         updateHistory(recordStudioEdit(historyRef.current, before, after))
       }
     },
@@ -1545,6 +1658,14 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       redo,
       clearStudioHistory,
       captureStudioSnapshot,
+      editStudioContent,
+      canvasElements,
+      setCanvasElements,
+      selectedElement,
+      selectElement,
+      inspectorRequest,
+      canvasEditing,
+      setCanvasEditing,
       activeTab,
       setActiveTab,
       timeline,
@@ -1574,6 +1695,14 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       redo,
       clearStudioHistory,
       captureStudioSnapshot,
+      editStudioContent,
+      canvasElements,
+      setCanvasElements,
+      selectedElement,
+      selectElement,
+      inspectorRequest,
+      canvasEditing,
+      setCanvasEditing,
       activeTab,
       timeline,
       selectedTimelineId,

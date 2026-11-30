@@ -1,0 +1,9 @@
+{
+  "scope": "service-template-syntax-only",
+  "finishedAt": "2026-11-30T15:18:01.280482+00:00",
+  "exitCode": 0,
+  "templateSha256": "bb0a20e7f05328260f700829108d05f37ea72fc272cf1d721437782c60135f86",
+  "output": "Configuration file /usr/lib/systemd/system/unified-monitoring-agent_restarter.path is marked executable. Please remove executable permission bits. Proceeding anyway.\nConfiguration file /usr/lib/systemd/system/unified-monitoring-agent_restarter.service is marked executable. Please remove executable permission bits. Proceeding anyway.\nConfiguration file /usr/lib/systemd/system/unified-monitoring-agent_config_downloader.service is marked executable. Please remove executable permission bits. Proceeding anyway.\nproject-heartbeat-dashboard.service: Failed to open /etc/systemd/system/project-heartbeat-dashboard.service: Permission denied\nConfiguration file /usr/lib/systemd/system/unified-monitoring-agent_config_downloader.timer is marked executable. Please remove executable permission bits. Proceeding anyway.\nproject-heartbeat.timer: Failed to open /etc/systemd/system/project-heartbeat.timer: Permission denied\n",
+  "activationPerformed": false,
+  "hardenedServiceExecutionChecked": false
+}

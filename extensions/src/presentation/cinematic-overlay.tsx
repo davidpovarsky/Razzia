@@ -77,6 +77,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
       disabled={!interactiveEditorMode}
       data-testid={`cinematic-overlay-${overlay.id}`}
       data-overlay-id={overlay.id}
+      data-studio-element={`overlay:${overlay.id}`}
       data-overlay-layer={overlay.layer}
       data-overlay-order={String(overlay.order)}
       data-overlay-timebase={overlay.timeBase}

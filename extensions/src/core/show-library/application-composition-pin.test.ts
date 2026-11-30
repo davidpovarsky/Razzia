@@ -174,4 +174,52 @@ describe("private immutable composition pins", () => {
     expect(applicationCardThemeScope(source, "other-card", card)).toBe(card)
     expect(JSON.stringify({ source, card })).toBe(before)
   })
+  it("merges local element properties over published card and role defaults", () => {
+    const source = appearance()
+    source.document.scopes = [
+      {
+        scopeId: "native-card-id",
+        selection: {
+          themeId: "tadazz-classic",
+          themeVersion: "1.0.0",
+          overrides: {
+            elements: {
+              title: { color: "#111111", fontSize: 40 },
+              timer: { backgroundColor: "#222222" },
+            },
+            roles: {
+              manager: {
+                elements: { title: { color: "#333333", fontWeight: "700" } },
+              },
+            },
+          },
+        },
+      },
+    ]
+    const card = {
+      themeId: "tadazz-classic",
+      themeVersion: "1.0.0",
+      overrides: {
+        elements: { title: { color: "#abcdef" }, subtitle: { fontSize: 24 } },
+        roles: { manager: { elements: { title: { fontSize: 48 } } } },
+      },
+    }
+    const before = JSON.stringify({ source, card })
+    const merged = applicationCardThemeScope(
+      source,
+      "native-card-id",
+      card,
+    ) as (typeof source.document.scopes)[number]["selection"]
+    expect(merged.overrides.elements).toEqual({
+      title: { color: "#abcdef", fontSize: 40 },
+      timer: { backgroundColor: "#222222" },
+      subtitle: { fontSize: 24 },
+    })
+    expect(merged.overrides.roles?.manager?.elements?.title).toEqual({
+      color: "#333333",
+      fontWeight: "700",
+      fontSize: 48,
+    })
+    expect(JSON.stringify({ source, card })).toBe(before)
+  })
 })

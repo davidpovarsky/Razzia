@@ -1,0 +1,14 @@
+{
+  "scope": "review-runtime-typecheck",
+  "finishedAt": "2026-11-30T15:16:47.468720+00:00",
+  "command": [
+    "/mnt/development/projects/tadazz-studio-next-20261130/node_modules/.bin/tsc",
+    "-p",
+    "docs/extensions/reports/studio-next-20261130/ops/tsconfig.json",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": 0,
+  "launcherSha256": "cbdf7925b90420aa4ca729eb8ecb60d8d61227baa689b50ce3ef02a3ab3f704e",
+  "output": ""
+}

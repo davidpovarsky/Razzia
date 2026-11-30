@@ -1,0 +1,290 @@
+import { useMemo } from "react"
+import { useFormContext, useWatch } from "react-hook-form"
+import { useTranslation } from "react-i18next"
+import { useQuery } from "@tanstack/react-query"
+import {
+  createDefaultShowTheme,
+  isQuizExtrasV2,
+  nativeBundleToAuthoredShow,
+  resolveShowTheme,
+  showThemeSelectionSchema,
+  tadaShowV1Schema,
+} from "@razzia/extensions/core"
+import {
+  loadStudioPreviewAdmission,
+  studioPreviewMediaUrls,
+} from "@razzia/extensions/presentation"
+import { getClientId } from "@razzia/web/lib/session"
+import {
+  useQuizzEditor,
+  type QuizzFormValues,
+} from "../../contexts/quizz-editor-context"
+import { useStudioEditor } from "./studio-editor-context"
+import { useInstalledThemeCatalog } from "./installed-theme-catalog"
+
+function useStudioThemeAdmission(
+  source: ReturnType<typeof nativeBundleToAuthoredShow> | null,
+) {
+  const themeRegistry = useInstalledThemeCatalog()
+  const accountId = getClientId() ?? ""
+  const selection = useMemo(
+    () =>
+      showThemeSelectionSchema.parse(
+        source?.defaults?.showTheme ?? createDefaultShowTheme(),
+      ),
+    [source?.defaults?.showTheme],
+  )
+  const pin = source?.defaults?.showComposition
+  const theme = useMemo(
+    () =>
+      resolveShowTheme({ selection, registry: themeRegistry, role: "manager" }),
+    [selection, themeRegistry],
+  )
+  const mediaUrls = useMemo(() => studioPreviewMediaUrls(source), [source])
+  const required = Boolean(pin) || theme.definition.kind === "sandboxed-react"
+  const query = useQuery({
+    queryKey: [
+      "studio-preview-admission",
+      accountId,
+      selection.id,
+      selection.version,
+      pin,
+      theme.definition,
+      mediaUrls,
+    ],
+    enabled: Boolean(
+      source && accountId && required && !theme.diagnostics.length,
+    ),
+    queryFn: ({ signal }) =>
+      loadStudioPreviewAdmission({
+        accountId,
+        selection,
+        pin,
+        registry: themeRegistry,
+        mediaUrls,
+        signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
+      }),
+    staleTime: 180_000,
+    gcTime: 0,
+    retry: false,
+    // Package runtime grants expire after five minutes; renew through the owner.
+    refetchInterval: required ? 240_000 : false,
+  })
+  const appearance = useMemo(
+    () =>
+      query.data?.appearance
+        ? {
+            ...query.data.appearance,
+            document: { ...query.data.appearance.document, selection },
+          }
+        : undefined,
+    [query.data?.appearance, selection],
+  )
+  const admission = theme.diagnostics.length
+    ? { status: "unavailable" as const, reason: "preview-theme-unavailable" }
+    : required && (!accountId || query.isError)
+      ? {
+          status: "unavailable" as const,
+          reason: !accountId
+            ? "preview-account-unavailable"
+            : query.error instanceof Error
+              ? query.error.message
+              : "preview-admission-unavailable",
+        }
+      : required && !query.data
+        ? { status: "loading" as const }
+        : { status: "ready" as const }
+  return {
+    themeRegistry,
+    appearance: admission.status === "ready" ? appearance : undefined,
+    packageContext:
+      admission.status === "ready" ? query.data?.packageContext : undefined,
+    admission,
+  }
+}
+
+/** A provisional view of incomplete drafts. Placeholders never enter saved content. */
+export function provisionalStudioSource<
+  T extends ReturnType<typeof nativeBundleToAuthoredShow>,
+>(input: T, locale = "en"): T {
+  const source = structuredClone(input)
+  const hebrew = locale.startsWith("he")
+  source.title ||= hebrew ? "המופע שלי" : "My show"
+  for (const card of source.cards) {
+    if (card.kind === "quiz" || card.kind === "survey") {
+      card.question ||= hebrew ? "השאלה שלך כאן" : "Your question here"
+      card.answers = card.answers.map((answer, index) => ({
+        ...answer,
+        text:
+          answer.text ||
+          (hebrew ? `תשובה ${index + 1}` : `Answer ${index + 1}`),
+        ...(answer.imageUrl && !answer.alt
+          ? { alt: hebrew ? "תמונת תשובה" : "Answer image" }
+          : {}),
+      }))
+    } else if (card.kind === "opening" || card.kind === "closing") {
+      card.title ||= hebrew
+        ? card.kind === "opening"
+          ? "ברוכים הבאים"
+          : "תודה שהשתתפתם"
+        : card.kind === "opening"
+          ? "Welcome"
+          : "Thanks for playing"
+    }
+  }
+  return source
+}
+
+export function useStudioPreviewSource() {
+  const { i18n } = useTranslation()
+  const { extras, questionIds, gameMode } = useQuizzEditor()
+  const { timeline, scenes, defaults } = useStudioEditor()
+  const { control } = useFormContext<QuizzFormValues>()
+  const questions = useWatch({ control, name: "questions" })
+  const subject = useWatch({ control, name: "subject" })
+  const locale = defaults.presentationLocale ?? i18n.language
+  const source = useMemo(() => {
+    if (!extras) return null
+    try {
+      return provisionalStudioSource(
+        nativeBundleToAuthoredShow(
+          {
+            quizz: { subject, questions, gameMode },
+            extras: isQuizExtrasV2(extras)
+              ? { ...extras, timeline, scenes, defaults, questionIds }
+              : extras,
+          },
+          { includePrivateRoster: false },
+        ),
+        locale,
+      )
+    } catch {
+      return null
+    }
+  }, [
+    extras,
+    questionIds,
+    gameMode,
+    timeline,
+    scenes,
+    defaults,
+    questions,
+    subject,
+    locale,
+  ])
+  const keys = useMemo(() => {
+    let question = 0,
+      scene = 0
+    return timeline.map((item) =>
+      item.kind === "question"
+        ? `Q${String(++question).padStart(2, "0")}`
+        : `${item.kind.toUpperCase()}_${String(++scene).padStart(2, "0")}`,
+    )
+  }, [timeline])
+  const admission = useStudioThemeAdmission(source)
+  return { source, keys, locale, timeline, ...admission }
+}
+
+/** Complete catalogue fixtures, kept separate from the author's game. */
+export function useStudioCatalogueSource() {
+  const { defaults } = useStudioEditor()
+  const { i18n } = useTranslation()
+  const locale = defaults.presentationLocale ?? i18n.language
+  const source = useMemo(() => {
+    const he = locale.startsWith("he")
+    const words = he
+      ? ["ירושלים", "חיפה", "תל אביב", "באר שבע"]
+      : ["Jerusalem", "Haifa", "Tel Aviv", "Beersheba"]
+    const question = {
+      question: he
+        ? "איזו עיר הכי מסקרנת אתכם?"
+        : "Which city would you explore?",
+      answers: words.map((text) => ({ text, display: "text" })),
+      timeSeconds: 20,
+    }
+    return tadaShowV1Schema.parse({
+      format: "tada-show",
+      version: 1,
+      title: he ? "קטלוג רכיבים חיים" : "Live component catalogue",
+      defaults: {
+        showTheme: defaults.showTheme,
+        showComposition: defaults.showComposition,
+        presentationLocale: defaults.presentationLocale,
+      },
+      cards: [
+        { ...question, key: "CAT_QUIZ", kind: "quiz", correctAnswers: [1] },
+        { ...question, key: "CAT_SURVEY", kind: "survey" },
+        {
+          key: "CAT_MEDIA",
+          kind: "media",
+          mediaType: "image",
+          mediaUrl: "/tadazz-show/v4/creating-worlds-intro.png",
+          title: he ? "תמונה שמספרת סיפור" : "A picture tells a story",
+        },
+        {
+          key: "CAT_ANIMATION",
+          kind: "animation",
+          preset: "spotlight",
+          title: he ? "מוכנים לסיבוב הבא?" : "Ready for the next round?",
+        },
+        {
+          key: "CAT_TRANSITION",
+          kind: "transition",
+          title: he ? "סיבוב שני" : "Round two",
+          description: he
+            ? "מגלים דברים חדשים יחד"
+            : "Discover something new together",
+        },
+        {
+          key: "CAT_OPENING",
+          kind: "opening",
+          title: he ? "ברוכים הבאים למופע" : "Welcome to the show",
+          subtitle: he
+            ? "רגעים גדולים מתחילים כאן"
+            : "Great moments start here",
+        },
+        {
+          key: "CAT_CLOSING",
+          kind: "closing",
+          title: he ? "הייתם נהדרים!" : "You were wonderful!",
+          subtitle: he ? "נתראה במופע הבא" : "See you at the next show",
+        },
+        {
+          key: "CAT_COUNTDOWN",
+          kind: "countdown",
+          durationSeconds: 10,
+          title: he ? "מתחילים בעוד רגע" : "Starting soon",
+        },
+        {
+          key: "CAT_LEADERBOARD",
+          kind: "leaderboard",
+          title: he ? "טבלת המובילים" : "Leaderboard",
+        },
+        {
+          key: "CAT_INTERIM",
+          kind: "interimResults",
+          title: he ? "תמונת המצב" : "The scores so far",
+        },
+        {
+          key: "CAT_RECAP",
+          kind: "answerRecap",
+          startQuestionKey: "CAT_QUIZ",
+          title: he ? "מה גילינו?" : "What did we discover?",
+        },
+      ],
+    })
+  }, [
+    defaults.showTheme,
+    defaults.showComposition,
+    defaults.presentationLocale,
+    locale,
+  ])
+  const admission = useStudioThemeAdmission(source)
+  return {
+    source,
+    keys: source.cards.map((card) => card.key),
+    locale,
+    timeline: undefined,
+    ...admission,
+  }
+}

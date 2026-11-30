@@ -44,6 +44,7 @@ const QuestionMedia = ({
 
     return (
       <img
+        data-studio-element="media"
         alt={alt}
         src={media.url}
         className="max-h-36 w-auto max-w-full rounded-md object-contain sm:max-h-56 md:max-h-72"
@@ -54,6 +55,7 @@ const QuestionMedia = ({
   if (media?.type === MEDIA_TYPES.VIDEO) {
     return (
       <video
+        data-studio-element="media"
         className="m-1 aspect-video max-h-36 w-auto max-w-full rounded-md object-contain px-2 sm:m-2 sm:max-h-56 md:max-h-72"
         src={media.url}
         autoPlay={autoPlay}
@@ -65,6 +67,7 @@ const QuestionMedia = ({
   if (media?.type === MEDIA_TYPES.AUDIO) {
     return (
       <audio
+        data-studio-element="media"
         className="m-1 w-full max-w-md rounded-md sm:m-2"
         src={media.url}
         autoPlay={autoPlay}

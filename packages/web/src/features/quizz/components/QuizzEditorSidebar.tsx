@@ -35,6 +35,7 @@ import { useTranslation } from "react-i18next"
 const SortableItem = ({
   id,
   question,
+  preview,
   index,
   isActive,
   isInvalid,
@@ -74,6 +75,7 @@ const SortableItem = ({
     >
       <QuizzEditorCard
         question={question}
+        preview={preview}
         index={index}
         isActive={isActive}
         isInvalid={isInvalid}

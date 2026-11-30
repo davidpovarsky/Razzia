@@ -31,6 +31,7 @@ const MultiAnswers = ({
 
   return (
     <div
+      data-studio-element="answers"
       className={clsx(
         "mx-auto mb-2 flex w-full max-w-7xl flex-col gap-2 px-2 sm:mb-4",
         {

@@ -571,7 +571,10 @@ export const ScenePresenter = ({
               <span>{getKindLabel("opening", "Show Opening")}</span>
             </div>
           )}
-          <h1 className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl">
+          <h1
+            data-studio-element="title"
+            className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl"
+          >
             {"title" in (activeScene ?? {})
               ? (
                   activeScene as {
@@ -588,7 +591,10 @@ export const ScenePresenter = ({
                 subtitle?: string
               }
             ).subtitle && (
-              <p className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg">
+              <p
+                data-studio-element="subtitle"
+                className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg"
+              >
                 {
                   (
                     activeScene as {
@@ -618,7 +624,10 @@ export const ScenePresenter = ({
               <span>{getKindLabel("closing", "Show Closing")}</span>
             </div>
           )}
-          <h1 className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl">
+          <h1
+            data-studio-element="title"
+            className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl"
+          >
             {"title" in (activeScene ?? {})
               ? (
                   activeScene as {
@@ -635,7 +644,10 @@ export const ScenePresenter = ({
                 subtitle?: string
               }
             ).subtitle && (
-              <p className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg">
+              <p
+                data-studio-element="subtitle"
+                className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg"
+              >
                 {
                   (
                     activeScene as {
@@ -665,7 +677,10 @@ export const ScenePresenter = ({
                 title?: string
               }
             ).title && (
-              <h2 className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl">
+              <h2
+                data-studio-element="title"
+                className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl"
+              >
                 {
                   (
                     activeScene as {
@@ -681,7 +696,10 @@ export const ScenePresenter = ({
                 subtitle?: string
               }
             ).subtitle && (
-              <p className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg">
+              <p
+                data-studio-element="subtitle"
+                className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg"
+              >
                 {
                   (
                     activeScene as {
@@ -869,7 +887,10 @@ export const ScenePresenter = ({
                   <span>{getKindLabel("opening", "Show Opening")}</span>
                 </div>
               )}
-              <h1 className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl">
+              <h1
+                data-studio-element="title"
+                className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl"
+              >
                 {"title" in (activeScene ?? {})
                   ? (
                       activeScene as {
@@ -886,7 +907,10 @@ export const ScenePresenter = ({
                     subtitle?: string
                   }
                 ).subtitle && (
-                  <p className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg">
+                  <p
+                    data-studio-element="subtitle"
+                    className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg"
+                  >
                     {
                       (
                         activeScene as {
@@ -911,7 +935,10 @@ export const ScenePresenter = ({
                   <span>{getKindLabel("closing", "Show Closing")}</span>
                 </div>
               )}
-              <h1 className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl">
+              <h1
+                data-studio-element="title"
+                className="mt-1 line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-4xl md:text-5xl"
+              >
                 {"title" in (activeScene ?? {})
                   ? (
                       activeScene as {
@@ -928,7 +955,10 @@ export const ScenePresenter = ({
                     subtitle?: string
                   }
                 ).subtitle && (
-                  <p className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg">
+                  <p
+                    data-studio-element="subtitle"
+                    className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-lg"
+                  >
                     {
                       (
                         activeScene as {
@@ -947,7 +977,10 @@ export const ScenePresenter = ({
                 <ListChecks className="text-primary size-3.5 sm:size-4" />
                 <span>{getKindLabel("answerRecap", "Answer Recap")}</span>
               </div>
-              <h2 className="mt-0.5 line-clamp-1 text-lg font-black tracking-tight text-white drop-shadow-2xl sm:mt-1 sm:text-2xl md:text-3xl">
+              <h2
+                data-studio-element="title"
+                className="mt-0.5 line-clamp-1 text-lg font-black tracking-tight text-white drop-shadow-2xl sm:mt-1 sm:text-2xl md:text-3xl"
+              >
                 {answerRecap?.title ??
                   ("title" in (activeScene ?? {})
                     ? (
@@ -967,7 +1000,10 @@ export const ScenePresenter = ({
                       subtitle?: string
                     }
                   ).subtitle)) && (
-                <p className="line-clamp-1 max-w-2xl text-xs font-medium text-white/75 sm:text-sm">
+                <p
+                  data-studio-element="subtitle"
+                  className="line-clamp-1 max-w-2xl text-xs font-medium text-white/75 sm:text-sm"
+                >
                   {answerRecap?.subtitle ??
                     (
                       activeScene as {
@@ -985,7 +1021,10 @@ export const ScenePresenter = ({
                 <Layers className="text-primary size-3.5 sm:size-4" />
                 <span>{getKindLabel("transition", "Transition")}</span>
               </div>
-              <h2 className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl">
+              <h2
+                data-studio-element="title"
+                className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl"
+              >
                 {"title" in (activeScene ?? {})
                   ? ((
                       activeScene as {
@@ -1005,7 +1044,10 @@ export const ScenePresenter = ({
                     description?: string
                   }
                 ).description && (
-                  <p className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-base">
+                  <p
+                    data-studio-element="subtitle"
+                    className="line-clamp-2 max-w-2xl text-sm font-medium text-white/80 sm:text-base"
+                  >
                     {
                       (
                         activeScene as {
@@ -1024,7 +1066,10 @@ export const ScenePresenter = ({
                 <Trophy className="text-primary size-3.5 sm:size-4" />
                 <span>{getKindLabel("leaderboard", "Leaderboard")}</span>
               </div>
-              <h2 className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl">
+              <h2
+                data-studio-element="title"
+                className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl"
+              >
                 {"title" in (activeScene ?? {})
                   ? ((
                       activeScene as {
@@ -1052,7 +1097,10 @@ export const ScenePresenter = ({
                 <BarChart3 className="text-primary size-3.5 sm:size-4" />
                 <span>{getKindLabel("interimResults", "Interim Results")}</span>
               </div>
-              <h2 className="mt-0.5 line-clamp-1 text-lg font-black tracking-tight text-white drop-shadow-2xl sm:mt-1 sm:text-2xl md:text-3xl">
+              <h2
+                data-studio-element="title"
+                className="mt-0.5 line-clamp-1 text-lg font-black tracking-tight text-white drop-shadow-2xl sm:mt-1 sm:text-2xl md:text-3xl"
+              >
                 {"title" in (activeScene ?? {})
                   ? ((
                       activeScene as {
@@ -1075,7 +1123,10 @@ export const ScenePresenter = ({
                 <Sparkles className="text-primary size-3.5 sm:size-4" />
                 <span>{getKindLabel("animation", "Animation")}</span>
               </div>
-              <h2 className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl">
+              <h2
+                data-studio-element="title"
+                className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl"
+              >
                 {"title" in (activeScene ?? {})
                   ? ((
                       activeScene as {
@@ -1104,7 +1155,10 @@ export const ScenePresenter = ({
                     title?: string
                   }
                 ).title && (
-                  <h2 className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl">
+                  <h2
+                    data-studio-element="title"
+                    className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl"
+                  >
                     {
                       (
                         activeScene as {
@@ -1129,7 +1183,10 @@ export const ScenePresenter = ({
                     title?: string
                   }
                 ).title && (
-                  <h2 className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl">
+                  <h2
+                    data-studio-element="title"
+                    className="mt-1 line-clamp-2 text-xl font-black tracking-tight text-white drop-shadow-2xl sm:mt-2 sm:text-3xl md:text-4xl"
+                  >
                     {
                       (
                         activeScene as {
@@ -1168,6 +1225,7 @@ export const ScenePresenter = ({
               <div
                 className="border-primary/60 flex size-32 items-center justify-center rounded-full border-8 bg-black/60 text-6xl font-black text-white tabular-nums shadow-2xl backdrop-blur-md transition-transform duration-200 sm:size-44 sm:text-7xl md:size-56 md:text-8xl"
                 data-testid="scene-countdown-circle"
+                data-studio-element="timer"
               >
                 {remainingSeconds}
               </div>
@@ -1182,6 +1240,7 @@ export const ScenePresenter = ({
               ov.enabled ? (
                 <div
                   key={ov.id}
+                  data-studio-element={`overlay:${ov.id}`}
                   className="my-2 flex items-center justify-center"
                 >
                   <LottiePlayer
@@ -1206,6 +1265,7 @@ export const ScenePresenter = ({
 
           {kind === "animation" && (
             <div
+              data-studio-element="animation"
               data-testid={`scene-animation-preset-${activeScene && "preset" in activeScene ? activeScene.preset : "spotlight"}`}
               className="relative flex flex-col items-center justify-center gap-3"
             >
@@ -1462,6 +1522,7 @@ export const ScenePresenter = ({
                               Text keeps its size; photo frames absorb any height reduction. */}
                           <div
                             data-testid="results-hero-section"
+                            data-studio-element="results"
                             className={clsx(
                               "grid min-h-0 w-full max-w-4xl auto-rows-fr items-stretch justify-items-center",
                               useCompactRows && "shrink-0",
@@ -1676,6 +1737,7 @@ export const ScenePresenter = ({
                           {runnersUp.length > 0 && (
                             <div
                               data-testid="results-runners-up-section"
+                              data-studio-element="results"
                               className={clsx(
                                 "grid min-h-0 w-full max-w-4xl auto-rows-fr grid-cols-2 sm:grid-cols-4",
                                 useCompactRows && "shrink-0",
@@ -1972,6 +2034,7 @@ export const ScenePresenter = ({
           {kind === "answerRecap" && (
             <div
               data-testid="scene-answer-recap"
+              data-studio-element="results"
               className="flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center gap-2 overflow-hidden"
             >
               {visibleRecapItems.length > 0 ? (
@@ -2242,6 +2305,7 @@ export const ScenePresenter = ({
                   <div
                     className="text-muted-foreground flex flex-col items-center justify-center rounded-2xl border border-white/20 bg-black/40 p-6 shadow-2xl sm:p-10"
                     data-testid="scene-media-placeholder"
+                    data-studio-element="media"
                   >
                     <AlertTriangle className="size-10 text-yellow-400 sm:size-14" />
                     <p className="mt-2 text-sm font-semibold text-white/80 sm:text-base">
@@ -2263,6 +2327,7 @@ export const ScenePresenter = ({
                 return (
                   <div
                     data-testid="scene-audio-container"
+                    data-studio-element="media"
                     className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-white/20 bg-black/50 px-8 py-6 shadow-2xl backdrop-blur-md"
                   >
                     <div className="bg-primary/25 text-primary flex size-20 items-center justify-center rounded-full shadow-inner sm:size-24">
@@ -2312,6 +2377,7 @@ export const ScenePresenter = ({
                           : "object-contain",
                       )}
                       data-testid="scene-video"
+                      data-studio-element="media"
                     />
                   </div>
                 )
@@ -2341,6 +2407,7 @@ export const ScenePresenter = ({
                       mediaFit === "cover" ? "object-cover" : "object-contain",
                     )}
                     data-testid="scene-image"
+                    data-studio-element="media"
                   />
                 </div>
               )

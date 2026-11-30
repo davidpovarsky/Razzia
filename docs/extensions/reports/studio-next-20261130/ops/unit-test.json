@@ -1,0 +1,15 @@
+{
+  "scope": "review-runtime-unit",
+  "finishedAt": "2026-11-30T15:16:51.898884+00:00",
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-studio-next-20261130/packages/socket/node_modules/tsx/dist/cli.mjs",
+    "--tsconfig",
+    "/mnt/development/projects/tadazz-studio-next-20261130/tsconfig.json",
+    "--test",
+    "docs/extensions/reports/studio-next-20261130/ops/studio-review-server.test.ts"
+  ],
+  "exitCode": 0,
+  "launcherSha256": "cbdf7925b90420aa4ca729eb8ecb60d8d61227baa689b50ce3ef02a3ab3f704e",
+  "output": "\u2714 preview rejects production origin, mixed private/public storage, noncanonical paths and bad ports (3.865143ms)\n\u2714 state secrets are random, private, persistent and bound to the chosen origin (4.493106ms)\n\u2714 initialization refuses unknown existing data and credential-less retained config (2.701496ms)\n\u2714 review configuration clears inherited integrations and uses only new isolated secrets (1.911811ms)\n\u2714 mail/account-enrollment/provider routes are closed while normal login/save/upload remain available (0.458922ms)\n\u2714 review headers identify the environment without exposing credentials (28.019284ms)\n\u2714 six original-theme sample payloads validate and contain all eleven authored screen types (306.626755ms)\n\u2714 launcher arguments are explicit and duplicate flags fail closed (1.407288ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 738.836206\n"
+}

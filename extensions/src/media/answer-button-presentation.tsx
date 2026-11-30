@@ -125,6 +125,7 @@ export function AnswerPercentageBar({ percentage }: { percentage?: number }) {
           className="pointer-events-none absolute inset-y-0 left-0 bg-white/20 transition-[width] duration-150 ease-out"
           style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }}
           data-testid="answer-horizontal-bar"
+          data-studio-element="results"
         />
       )}
     </>
@@ -142,7 +143,10 @@ export function AnswerPercentageLabel({
     <>
       {" "}
       {percentage !== undefined && (
-        <div className="flex flex-col items-end text-right leading-tight">
+        <div
+          data-studio-element="results"
+          className="flex flex-col items-end text-right leading-tight"
+        >
           <span className="text-base font-extrabold drop-shadow-md md:text-xl">
             {percentage}%
           </span>

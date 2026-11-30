@@ -1,3 +1,13 @@
+import {
+  StudioCanvasEditor,
+  StudioCanvasToolbar,
+  StudioPreviewAdmission,
+} from "./studio-canvas-editor"
+import { StudioElementInspector } from "./studio-element-inspector"
+import {
+  provisionalStudioSource,
+  useStudioPreviewSource,
+} from "./studio-preview-source"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import {
   isLegacyShowRollback,
@@ -129,8 +139,14 @@ function getManagerAuthHeaders(
 export const StudioSceneEditor = () => {
   const { t, i18n } = useTranslation()
   const registry = useInstalledThemeCatalog()
+  const { themeRegistry, appearance, packageContext, admission } =
+    useStudioPreviewSource()
   const {
     selectedTimelineItem,
+    selectedElement,
+    selectElement,
+    inspectorRequest,
+    canvasEditing,
     selectedTimelineIndex,
     timeline,
     scenes,
@@ -167,6 +183,17 @@ export const StudioSceneEditor = () => {
   const [expandedOverlayId, setExpandedOverlayId] = useState<string | null>(
     null,
   )
+  useEffect(() => {
+    if (selectedElement?.startsWith("overlay:")) {
+      const id = selectedElement.slice(8)
+      setSelectedOverlayId(id)
+      setExpandedOverlayId(id)
+      setOverlaysSectionOpen(true)
+    }
+  }, [selectedElement])
+  useEffect(() => {
+    if (canvasEditing) setIsPreviewPlaying(false)
+  }, [canvasEditing])
   const [lottieCatalogOpen, setLottieCatalogOpen] = useState(false)
   const [catalogTargetOverlayId, setCatalogTargetOverlayId] = useState<
     string | null
@@ -238,8 +265,7 @@ export const StudioSceneEditor = () => {
       /\.(mp4|webm|mov|m4v)$/iu.test(scene.mediaUrl)),
   )
   const hasTimedPreview = Boolean(
-    scene &&
-    !["leaderboard", "interimResults"].includes(scene.kind),
+    scene && !["leaderboard", "interimResults"].includes(scene.kind),
   )
   const configuredDurationMs = (() => {
     if (scene && "durationSeconds" in scene) {
@@ -431,20 +457,23 @@ export const StudioSceneEditor = () => {
             ]),
           )
 
-      return nativeBundleToAuthoredShow(
-        {
-          quizz: { subject, questions, gameMode },
-          extras: isQuizExtrasV2(extras)
-            ? {
-                ...extras,
-                timeline,
-                scenes: previewScenes,
-                defaults,
-                questionIds,
-              }
-            : extras,
-        },
-        { includePrivateRoster: false },
+      return provisionalStudioSource(
+        nativeBundleToAuthoredShow(
+          {
+            quizz: { subject, questions, gameMode },
+            extras: isQuizExtrasV2(extras)
+              ? {
+                  ...extras,
+                  timeline,
+                  scenes: previewScenes,
+                  defaults,
+                  questionIds,
+                }
+              : extras,
+          },
+          { includePrivateRoster: false },
+        ),
+        i18n.language,
       )
     } catch {
       return null
@@ -2975,7 +3004,10 @@ export const StudioSceneEditor = () => {
     </div>
   )
   const previewControls = (
-    <div data-testid="studio-scene-preview-controls" className="scene-preview-panel">
+    <div
+      data-testid="studio-scene-preview-controls"
+      className="scene-preview-panel"
+    >
       {stageFitWarnings.length > 0 && (
         <div
           data-testid="stage-fit-warning-banner"
@@ -3179,6 +3211,7 @@ export const StudioSceneEditor = () => {
     <>
       <EditorWorkspace
         className="native-editor-workspace"
+        panelRequest={inspectorRequest}
         ariaLabel={t("extensions:editorPreview.title", "Live preview")}
         closeLabel={t("common:close", "Close")}
         panels={[
@@ -3195,207 +3228,232 @@ export const StudioSceneEditor = () => {
             label: t("common:edit", "Edit"),
             icon: <Pencil size={19} />,
             dock: true,
-            content: sceneConfiguration(),
+            content: (
+              <StudioElementInspector>
+                {sceneConfiguration()}
+              </StudioElementInspector>
+            ),
           },
         ]}
       >
+        <StudioCanvasToolbar />
         <EditorCanvasFrame aspect={previewAspect}>
-          {/* Stage Preview Container */}
-          <div
-            data-testid="studio-scene-preview-stage"
-            data-preview-aspect={previewAspect}
-            className={clsx(
-              "border-accent bg-secondary/90 relative flex w-full flex-col items-center justify-center overflow-hidden rounded-2xl border-2 text-center text-white shadow-xl",
-              previewAspect === "4:3"
-                ? "aspect-[4/3] max-w-2xl"
-                : "aspect-video max-w-3xl",
-            )}
-          >
-            {/* Scene Custom Background Preview (Distinct from foreground mediaUrl) */}
-            {scene.background?.url && (
-              <div
-                data-testid="scene-preview-background"
-                className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-              >
-                <img
-                  src={scene.background.url}
-                  alt=""
-                  style={{
-                    objectPosition: scene.background.position ?? "center",
-                  }}
-                  className={clsx(
-                    "h-full w-full",
-                    scene.background.fit === "contain"
-                      ? "object-contain"
-                      : "object-cover",
-                  )}
-                />
-                <div
-                  className="absolute inset-0 bg-black"
-                  style={{
-                    opacity: scene.background.overlayOpacity ?? 0.35,
-                  }}
-                />
-              </div>
-            )}
-
-            <LiveEditorStagePreview
-              source={authoredSource}
-              authoredKey={authoredKey}
-              phase={scene.kind}
-              locale={i18n.language}
-              timeline={timeline}
-              activeSceneData={scenePreviewData}
-              elapsedMs={previewTimeMs}
-              paused={!isPreviewPlaying}
-              enabled={!isCinemaMode || !previewEditingLayers}
+          <StudioCanvasEditor disabled={previewEditingLayers}>
+            {/* Stage Preview Container */}
+            <div
+              data-testid="studio-scene-preview-stage"
+              data-preview-aspect={previewAspect}
+              className={clsx(
+                "border-accent bg-secondary/90 relative flex w-full flex-col items-center justify-center overflow-hidden rounded-2xl border-2 text-center text-white shadow-xl",
+                previewAspect === "4:3"
+                  ? "aspect-[4/3] max-w-2xl"
+                  : "aspect-video max-w-3xl",
+              )}
             >
-              {/* Unified CinematicLayerStack for Opening, Closing, and Media Cinema Mode */}
-              {isCinemaMode ? (
+              {/* Scene Custom Background Preview (Distinct from foreground mediaUrl) */}
+              {scene.background?.url && (
                 <div
-                  data-testid={`scene-preview-${scene.kind}`}
-                  className="relative flex h-full w-full flex-1"
+                  data-testid="scene-preview-background"
+                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
                 >
-                  <CinematicLayerStack
-                    sceneId={scene.id}
-                    sceneKind={scene.kind}
-                    mediaUrl={"mediaUrl" in scene ? scene.mediaUrl : undefined}
-                    mediaType={
-                      "mediaType" in scene ? scene.mediaType : undefined
-                    }
-                    mediaFit={
-                      "mediaFit" in scene
-                        ? (scene.mediaFit ??
-                          (scene.kind === "media" ? "contain" : "cover"))
-                        : "cover"
-                    }
-                    volume={0}
-                    loop={"loop" in scene ? (scene.loop ?? false) : false}
-                    muted
-                    showControls={false}
-                    endBehavior={
-                      "endBehavior" in scene
-                        ? (scene.endBehavior ?? "holdFrame")
-                        : "holdFrame"
-                    }
-                    lottieUrl={
-                      "lottieUrl" in scene ? scene.lottieUrl : undefined
-                    }
-                    lottieFit={
-                      "lottieFit" in scene
-                        ? (scene.lottieFit ?? "contain")
-                        : "contain"
-                    }
-                    lottieLoop={
-                      "lottieLoop" in scene ? (scene.lottieLoop ?? true) : true
-                    }
-                    lottieSpeed={
-                      "lottieSpeed" in scene ? (scene.lottieSpeed ?? 1) : 1
-                    }
-                    overlayAnimations={
-                      "overlayAnimations" in scene
-                        ? scene.overlayAnimations
-                        : undefined
-                    }
-                    interactiveEditorMode={true}
-                    controlledPaused={!isPreviewPlaying}
-                    controlledTimeMs={
-                      isPreviewPlaying && hasForegroundVideo
-                        ? undefined
-                        : previewTimeMs
-                    }
-                    selectedOverlayId={selectedOverlayId}
-                    onSelectOverlay={(id) => {
-                      setSelectedOverlayId(id)
-
-                      if (id) {
-                        setExpandedOverlayId(id)
-                        setOverlaysSectionOpen(true)
-                      }
+                  <img
+                    src={scene.background.url}
+                    alt=""
+                    style={{
+                      objectPosition: scene.background.position ?? "center",
                     }}
-                    onUpdateOverlayPosition={handleUpdateOverlayPosition}
-                    onVideoDurationDetected={(ms) =>
-                      setDetectedVideoDurationMs(ms)
-                    }
-                    onClockTick={(ms) => setPreviewTimeMs(ms)}
-                    onEditorMediaEnded={() => setIsPreviewPlaying(false)}
-                    titleSlot={
-                      <div
-                        className={clsx(
-                          "flex h-full w-full flex-col items-center justify-center gap-3 p-4",
-                          "logoPosition" in scene &&
-                            scene.logoPosition === "top" &&
-                            "justify-start pt-4",
-                          "logoPosition" in scene &&
-                            scene.logoPosition === "bottom" &&
-                            "justify-end pb-8",
-                        )}
-                      >
-                        {(scene.kind === "opening" ||
-                          scene.kind === "closing") &&
-                          (scene.logoPosition ?? "center") !== "hidden" && (
-                            <div className="bg-primary/20 text-primary rounded-full p-4">
-                              {scene.kind === "opening" ? (
-                                <DoorOpen className="size-10 sm:size-12" />
-                              ) : (
-                                <Flag className="size-10 sm:size-12" />
-                              )}
-                            </div>
-                          )}
-
-                        {"mediaUrl" in scene &&
-                          scene.mediaUrl &&
-                          scene.mediaType === "audio" && (
-                            <audio
-                              data-testid="scene-preview-audio"
-                              src={scene.mediaUrl}
-                              controls
-                              autoPlay={false}
-                              muted
-                              className="pointer-events-auto w-60 max-w-full"
-                            />
-                          )}
-
-                        {(("textOverlay" in scene ? scene.textOverlay : true) ??
-                          true) && (
-                          <>
-                            {scene.title && (
-                              <h1 className="text-2xl font-extrabold tracking-tight drop-shadow-md sm:text-4xl">
-                                {scene.title}
-                              </h1>
-                            )}
-                            {"subtitle" in scene && scene.subtitle && (
-                              <p className="text-base text-white/85 drop-shadow-xs sm:text-xl">
-                                {scene.subtitle}
-                              </p>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    }
+                    className={clsx(
+                      "h-full w-full",
+                      scene.background.fit === "contain"
+                        ? "object-contain"
+                        : "object-cover",
+                    )}
+                  />
+                  <div
+                    className="absolute inset-0 bg-black"
+                    style={{
+                      opacity: scene.background.overlayOpacity ?? 0.35,
+                    }}
                   />
                 </div>
-              ) : (
-                <EditorPreviewViewport
-                  aspect={previewAspect}
-                  animate={isPreviewPlaying}
-                >
-                  <div className="relative z-10 flex h-full w-full flex-1 items-center justify-center p-4">
-                    <ScenePresenter
-                      scene={previewScene}
-                      activeSceneData={scenePreviewData}
-                      globalStageAnimations={defaults.stageAnimations}
-                      tadazzEnabled={false}
-                      controlledTimeMs={previewTimeMs}
-                      controlledPaused={!isPreviewPlaying}
-                      labels={scenePreviewLabels}
-                      epoch={scene.id}
-                    />
-                  </div>
-                </EditorPreviewViewport>
               )}
-            </LiveEditorStagePreview>
-          </div>
+
+              <StudioPreviewAdmission admission={admission}>
+                <LiveEditorStagePreview
+                  source={authoredSource}
+                  themeRegistry={themeRegistry}
+                  appearance={appearance}
+                  packageContext={packageContext}
+                  authoredKey={authoredKey}
+                  phase={scene.kind}
+                  locale={defaults.presentationLocale ?? i18n.language}
+                  timeline={timeline}
+                  activeSceneData={scenePreviewData}
+                  elapsedMs={previewTimeMs}
+                  paused={!isPreviewPlaying}
+                  enabled={!isCinemaMode || !previewEditingLayers}
+                >
+                  {/* Unified CinematicLayerStack for Opening, Closing, and Media Cinema Mode */}
+                  {isCinemaMode ? (
+                    <div
+                      data-testid={`scene-preview-${scene.kind}`}
+                      className="relative flex h-full w-full flex-1"
+                    >
+                      <CinematicLayerStack
+                        sceneId={scene.id}
+                        sceneKind={scene.kind}
+                        mediaUrl={
+                          "mediaUrl" in scene ? scene.mediaUrl : undefined
+                        }
+                        mediaType={
+                          "mediaType" in scene ? scene.mediaType : undefined
+                        }
+                        mediaFit={
+                          "mediaFit" in scene
+                            ? (scene.mediaFit ??
+                              (scene.kind === "media" ? "contain" : "cover"))
+                            : "cover"
+                        }
+                        volume={0}
+                        loop={"loop" in scene ? (scene.loop ?? false) : false}
+                        muted
+                        showControls={false}
+                        endBehavior={
+                          "endBehavior" in scene
+                            ? (scene.endBehavior ?? "holdFrame")
+                            : "holdFrame"
+                        }
+                        lottieUrl={
+                          "lottieUrl" in scene ? scene.lottieUrl : undefined
+                        }
+                        lottieFit={
+                          "lottieFit" in scene
+                            ? (scene.lottieFit ?? "contain")
+                            : "contain"
+                        }
+                        lottieLoop={
+                          "lottieLoop" in scene
+                            ? (scene.lottieLoop ?? true)
+                            : true
+                        }
+                        lottieSpeed={
+                          "lottieSpeed" in scene ? (scene.lottieSpeed ?? 1) : 1
+                        }
+                        overlayAnimations={
+                          "overlayAnimations" in scene
+                            ? scene.overlayAnimations
+                            : undefined
+                        }
+                        interactiveEditorMode={true}
+                        controlledPaused={!isPreviewPlaying}
+                        controlledTimeMs={
+                          isPreviewPlaying && hasForegroundVideo
+                            ? undefined
+                            : previewTimeMs
+                        }
+                        selectedOverlayId={selectedOverlayId}
+                        onSelectOverlay={(id) => {
+                          setSelectedOverlayId(id)
+                          selectElement(id ? `overlay:${id}` : null)
+
+                          if (id) {
+                            setExpandedOverlayId(id)
+                            setOverlaysSectionOpen(true)
+                          }
+                        }}
+                        onUpdateOverlayPosition={handleUpdateOverlayPosition}
+                        onVideoDurationDetected={(ms) =>
+                          setDetectedVideoDurationMs(ms)
+                        }
+                        onClockTick={(ms) => setPreviewTimeMs(ms)}
+                        onEditorMediaEnded={() => setIsPreviewPlaying(false)}
+                        titleSlot={
+                          <div
+                            className={clsx(
+                              "flex h-full w-full flex-col items-center justify-center gap-3 p-4",
+                              "logoPosition" in scene &&
+                                scene.logoPosition === "top" &&
+                                "justify-start pt-4",
+                              "logoPosition" in scene &&
+                                scene.logoPosition === "bottom" &&
+                                "justify-end pb-8",
+                            )}
+                          >
+                            {(scene.kind === "opening" ||
+                              scene.kind === "closing") &&
+                              (scene.logoPosition ?? "center") !== "hidden" && (
+                                <div className="bg-primary/20 text-primary rounded-full p-4">
+                                  {scene.kind === "opening" ? (
+                                    <DoorOpen className="size-10 sm:size-12" />
+                                  ) : (
+                                    <Flag className="size-10 sm:size-12" />
+                                  )}
+                                </div>
+                              )}
+
+                            {"mediaUrl" in scene &&
+                              scene.mediaUrl &&
+                              scene.mediaType === "audio" && (
+                                <audio
+                                  data-testid="scene-preview-audio"
+                                  src={scene.mediaUrl}
+                                  controls
+                                  autoPlay={false}
+                                  muted
+                                  className="pointer-events-auto w-60 max-w-full"
+                                />
+                              )}
+
+                            {(("textOverlay" in scene
+                              ? scene.textOverlay
+                              : true) ??
+                              true) && (
+                              <>
+                                {scene.title && (
+                                  <h1
+                                    data-studio-element="title"
+                                    className="text-2xl font-extrabold tracking-tight drop-shadow-md sm:text-4xl"
+                                  >
+                                    {scene.title}
+                                  </h1>
+                                )}
+                                {"subtitle" in scene && scene.subtitle && (
+                                  <p
+                                    data-studio-element="subtitle"
+                                    className="text-base text-white/85 drop-shadow-xs sm:text-xl"
+                                  >
+                                    {scene.subtitle}
+                                  </p>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        }
+                      />
+                    </div>
+                  ) : (
+                    <EditorPreviewViewport
+                      aspect={previewAspect}
+                      animate={isPreviewPlaying}
+                    >
+                      <div className="relative z-10 flex h-full w-full flex-1 items-center justify-center p-4">
+                        <ScenePresenter
+                          scene={previewScene}
+                          activeSceneData={scenePreviewData}
+                          globalStageAnimations={defaults.stageAnimations}
+                          tadazzEnabled={false}
+                          controlledTimeMs={previewTimeMs}
+                          controlledPaused={!isPreviewPlaying}
+                          labels={scenePreviewLabels}
+                          epoch={scene.id}
+                        />
+                      </div>
+                    </EditorPreviewViewport>
+                  )}
+                </LiveEditorStagePreview>
+              </StudioPreviewAdmission>
+            </div>
+          </StudioCanvasEditor>
         </EditorCanvasFrame>
         {hasTimedPreview && (
           <div

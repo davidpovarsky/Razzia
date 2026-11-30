@@ -57,7 +57,10 @@ import type { CueId } from "../../core/constants"
 import { NativeQuestionMedia } from "../tadazz-show/native-question-media"
 import { stageOwnsQuestionImage } from "./question-media-owner"
 import { createPreviewStageContinuity } from "./preview-stage-continuity"
-import { createShowThemeRegistry } from "../../core/show-themes/registry"
+import {
+  createShowThemeRegistry,
+  type ShowThemeRegistry,
+} from "../../core/show-themes/registry"
 import { PackageApplicationPreviewStage } from "./package-application-stage"
 import { observeQuestionPresentation } from "../question-lead-in"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
@@ -67,6 +70,8 @@ import { isOriginalThemeId } from "../../core/show-themes/original-theme-familie
 //
 interface ApplicationPreviewStageProps {
   frame: ApplicationPreviewFrame
+  /** Account catalog for trusted native adapters; executable themes still need a package receipt. */
+  themeRegistry?: ShowThemeRegistry
   questionPosition?: { number: number; total: number }
   activeSceneData?: ScenePresenterProps["activeSceneData"]
   onCommitted: () => void
@@ -88,6 +93,7 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
 
 function NativeApplicationPreviewStage({
   frame,
+  themeRegistry,
   questionPosition,
   activeSceneData,
   onCommitted,
@@ -126,8 +132,11 @@ function NativeApplicationPreviewStage({
     (node) => node.nodeId === template.rootNodeId,
   )?.props.fit
   const registry = useMemo(
-    () => createShowThemeRegistry(frame.packageContext?.definitions),
-    [frame.packageContext?.definitions],
+    () =>
+      frame.packageContext
+        ? createShowThemeRegistry(frame.packageContext.definitions)
+        : (themeRegistry ?? createShowThemeRegistry()),
+    [frame.packageContext, themeRegistry],
   )
   const theme = useMemo(
     () =>
@@ -293,7 +302,9 @@ function NativeApplicationPreviewStage({
     [card, key, sceneIdentity],
   )
   // Editor scrubs keep sequence stable; only recap paging needs elapsed updates.
-  const recapPreviewTimeMs = scenePlan.some((step) => step.op === "showRoundRecap")
+  const recapPreviewTimeMs = scenePlan.some(
+    (step) => step.op === "showRoundRecap",
+  )
     ? frame.clock.elapsedMs
     : undefined
   const audioPolicy = resolveTadazzAudioPolicy({
