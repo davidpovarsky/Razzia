@@ -1,0 +1,47 @@
+{
+  "productionRevision": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "artifactFiles": [
+    {
+      "path": "acceptance-projection.json",
+      "bytes": 18424,
+      "sha256": "7c2ceac450243dda5f189cc3e7cb1ff8b05b18015e06ebc2d8137b7ed43d7d1c"
+    },
+    {
+      "path": "revision-3-answer-cards.png",
+      "bytes": 767725,
+      "sha256": "68d46dce48582e9303d59d4a5c084ddda3bf1d7bc41f7d3f2b091b604f54a89c"
+    },
+    {
+      "path": "revision-3-question.png",
+      "bytes": 769650,
+      "sha256": "6e1edeffc541c3848dfa0d50adee1258f7c4d914b6ccc032c58041c5c44b33b4"
+    },
+    {
+      "path": "revision-3-voting.png",
+      "bytes": 769862,
+      "sha256": "3f843cd47e03b4f9dacf215e8601a6f824a5671e0f801091fb21ff3d1bb2517e"
+    },
+    {
+      "path": "SCREENSHOT-CAPTIONS.md",
+      "bytes": 1982,
+      "sha256": "a0624ce74ccbf033b5f5b6cf274582afe0ae23027171f8682af22a2d7b78bac6"
+    },
+    {
+      "path": "screenshots.json",
+      "bytes": 2142,
+      "sha256": "73b4ea78a16db9ccf8d1f41e1dfdb59726a68084ea7d5c843dd64c9c2ced5f0c"
+    },
+    {
+      "path": "tool-coverage.json",
+      "bytes": 6545,
+      "sha256": "52ec0d6abd38922e30f756eeb215455d89bc5406c381728d6960947fac1da822"
+    }
+  ],
+  "sourceReceiptSha256": {
+    "core": "62b24b49ccce09c38b12aba8e3f07fbefe68927281054b41a4dc4ff9d28bd23a",
+    "settled": "390e1c2893e871306d3da485f53a1b4e272e0f0a92b597204907abd91e4a1302",
+    "capabilities": "ad3cc4ed33c4d3c0cd73daafefd399e175ce8c49a40521e9e3a54499d47874bf",
+    "coverage": "0fc1967a2594d3623a0eb44e982a7181bb9f99ef17447ae74a089ef050d6bfde",
+    "delete": "b612dec381873ae09b3cb8a0d1916059227cdada713aa148f1b2c1540f08b70a"
+  }
+}

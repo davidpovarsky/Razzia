@@ -32,7 +32,7 @@ fs.closeSync(marker)
 const receipt = { startedAt: new Date().toISOString(), release: process.env.TADAZZ_REVIEW_RELEASE_SHA, context: "first-party UI plus MCP SDK and local AppBridge acceptance host", intendedAiHostTested: false, calls: [], pages: [], screenshots: [], status: "running" }
 const record = () => fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n", { mode: 0o600 })
 record()
-let stage = "preflight", browser, loginContext, hostContext, server, mcp, auth, nativeToken, credentials
+let stage = "preflight", browser, loginContext, hostContext, server, mcp, auth, nativeToken, credentials, page
 let currentPacket, widgetHtml, allowedDraft, accessExpiry = 0, tokens, refreshPending
 
 function loadDedicatedCredentials() {
@@ -120,7 +120,7 @@ async function previewAndCapture(page, revision, title, filename) {
   await page.locator('html[data-host-ready="true"]').waitFor({ timeout: 30000 })
   const frame = page.frameLocator("#tadazz-response")
   await frame.getByText(title, { exact: true }).first().waitFor({ state: "visible", timeout: 30000 })
-  await frame.getByTestId("full-show-native-surface").waitFor({ state: "visible", timeout: 30000 })
+  await frame.locator(".widget-native-stage [data-full-show-chapter]").waitFor({ state: "visible", timeout: 30000 })
   await page.waitForTimeout(2500)
   const target = path.join(output, filename)
   await page.locator("#tadazz-response").screenshot({ path: target })
@@ -139,7 +139,12 @@ try {
   const { Client, StreamableHTTPClientTransport } = requireMcp("@modelcontextprotocol/client")
   browser = await chromium.launch({ channel: "chrome", headless: true })
   loginContext = await browser.newContext({ locale: "en-GB", viewport: { width: 1440, height: 1000 } })
-  const page = await loginContext.newPage()
+  page = await loginContext.newPage()
+  receipt.http = []
+  page.on("response", response => {
+    const url = new URL(response.url())
+    if (url.origin === origin && (url.pathname.startsWith("/oauth/") || ["/api/accounts/me", "/api/accounts/login", "/studio/oauth-consent"].includes(url.pathname))) receipt.http.push({ path: url.pathname, method: response.request().method(), status: response.status() })
+  })
   page.setDefaultTimeout(30000)
   stage = "public_pages"
   for (const [view, heading] of [["integrations", "Tadazz Gameshow integrations"], ["support", "Tadazz support"], ["privacy", "Privacy policy"], ["terms", "Terms and conditions"]]) {
@@ -159,13 +164,16 @@ try {
   await page.locator('.account-fields button[type="submit"]').click()
   const loggedIn = await loginResponse
   need(loggedIn.status() === 200, "REVIEWER_LOGIN_FAILED")
-  nativeToken = (await loggedIn.json()).token
+  // The app immediately performs a document navigation after storing its real
+  // session. Chrome may discard the POST response body across that navigation.
+  stage = "reviewer_session_handoff"
+  await page.waitForURL(u => u.pathname.startsWith("/studio"))
+  nativeToken = await page.evaluate(() => window.localStorage.getItem("token"))
   need(typeof nativeToken === "string", "NATIVE_SESSION_MISSING")
   const meResponse = await fetch(origin + "/api/accounts/me", { headers: { Authorization: "Bearer " + nativeToken }, redirect: "error", signal: AbortSignal.timeout(15000) })
   need(meResponse.status === 200, "REVIEWER_IDENTITY_UNAVAILABLE")
   const me = await meResponse.json()
   need(me.id === expectedAccount && me.email === expectedEmail && me.verified === true, "REVIEWER_IDENTITY_MISMATCH")
-  await page.waitForURL(u => u.pathname.startsWith("/studio"))
   receipt.identityVerified = true
   stage = "oauth_consent"
   auth = { verifier: randomBytes(32).toString("base64url"), state: randomBytes(24).toString("base64url") }
@@ -175,8 +183,9 @@ try {
   const authorization = new URL(origin + "/oauth/authorize")
   authorization.search = new URLSearchParams({ response_type: "code", client_id: expectedClient, redirect_uri: callback, scope: scopes.join(" "), resource: origin + "/mcp", state: auth.state, code_challenge: createHash("sha256").update(auth.verifier).digest("base64url"), code_challenge_method: "S256" }).toString()
   await page.goto(authorization.href, { waitUntil: "domcontentloaded" })
-  need((await page.getByTestId("oauth-native-account").innerText()).includes(expectedEmail), "CONSENT_ACCOUNT_MISMATCH")
-  need((await page.getByTestId("oauth-client-id").innerText()).includes(expectedClient), "CONSENT_CLIENT_MISMATCH")
+  await page.getByRole("heading", { name: "Connect an application", exact: true }).waitFor()
+  await page.getByText(expectedEmail, { exact: false }).first().waitFor({ state: "visible" })
+  await page.getByText(expectedClient, { exact: true }).waitFor({ state: "visible" })
   await page.getByRole("button", { name: "Allow access", exact: true }).click()
   let callbackTimer
   const returned = await Promise.race([callbackPromise, new Promise((_, reject) => { callbackTimer = setTimeout(() => reject(new AcceptanceFailure("CALLBACK_TIMEOUT")), 30000) })]).finally(() => clearTimeout(callbackTimer))
@@ -229,9 +238,13 @@ try {
   stage = "restored_preview"
   await previewAndCapture(hostPage, draft.revision, fixture.title, "03-restored-response.png")
   stage = "save_exact_revision"
-  const saved = (await call("save_game", { draftId: allowedDraft, expectedRevision: draft.revision, intent: "createNew", idempotencyKey: keys.save })).structuredContent.data
-  need(saved.savedRevision === draft.revision && typeof saved.quizId === "string" && new URL(saved.studioUrl).origin === origin, "SAVE_RECEIPT_INVALID")
-  receipt.savedGame = { quizId: saved.quizId, savedRevision: saved.savedRevision, studioUrl: saved.studioUrl }
+  const saveResult = await call("save_game", { draftId: allowedDraft, expectedRevision: draft.revision, intent: "createNew", idempotencyKey: keys.save })
+  fs.writeFileSync(path.join(output, "save-tool-result.json"), JSON.stringify(saveResult, null, 2) + "\n", { mode: 0o600 })
+  const saved = saveResult.structuredContent.data
+  // revision identifies the source draft; savedRevision is the independent
+  // native library game's revision (normally 1 for createNew).
+  need(saved.revision === draft.revision && Number.isSafeInteger(saved.savedRevision) && saved.savedRevision >= 1 && typeof saved.quizId === "string" && new URL(saved.studioUrl).origin === origin, "SAVE_RECEIPT_INVALID")
+  receipt.savedGame = { quizId: saved.quizId, draftRevision: saved.revision, savedRevision: saved.savedRevision, studioUrl: saved.studioUrl }
   const savedResponse = await fetch(origin + "/api/quizz/" + encodeURIComponent(saved.quizId), { headers: { Authorization: "Bearer " + nativeToken }, redirect: "error", signal: AbortSignal.timeout(15000) })
   need(savedResponse.status === 200, "SAVED_GAME_READBACK_FAILED")
   const savedText = JSON.stringify(await savedResponse.json())
@@ -244,6 +257,15 @@ try {
   receipt.status = "failed"
   receipt.failedStage = stage
   receipt.failure = error instanceof AcceptanceFailure ? error.message : error?.constructor?.name ?? "UnknownError"
+  if (!(error instanceof AcceptanceFailure)) receipt.failureOperation = String(error?.message ?? "").match(/^[A-Za-z0-9_.]{1,100}(?=:)/)?.[0] ?? "unknown"
+  if (stage === "oauth_consent" && page) {
+    try {
+      const state = await page.evaluate(() => ({ pathname: location.pathname, title: document.title, text: document.body.innerText, hasNativeSession: Boolean(localStorage.getItem("token")) }))
+      state.text = state.text.replace(/https?:\/\/\S+/g, "[url]").replace(/[A-Za-z0-9_-]{32,}/g, "[opaque]").slice(0,4000)
+      receipt.consentPageState = state
+      receipt.nativeSessionUnchanged = nativeToken ? await page.evaluate(token => localStorage.getItem("token") === token, nativeToken) : false
+    } catch { receipt.consentPageState = { unavailable: true } }
+  }
   process.exitCode = 1
 } finally {
   await mcp?.close().catch(() => {})

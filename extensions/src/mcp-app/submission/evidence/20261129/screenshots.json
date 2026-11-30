@@ -1,0 +1,47 @@
+{
+  "sourceReceiptSha256": "390e1c2893e871306d3da485f53a1b4e272e0f0a92b597204907abd91e4a1302",
+  "productionRevision": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "intendedAiHostTested": false,
+  "appResponseOnly": true,
+  "screenshots": [
+    {
+      "filename": "revision-3-question.png",
+      "width": 1440,
+      "height": 1120,
+      "sha256": "6e1edeffc541c3848dfa0d50adee1258f7c4d914b6ccc032c58041c5c44b33b4",
+      "revision": 3,
+      "selectedChapterId": "preview-card-d3a0ebdc269cdb8e1c7f48a67cc96533997d0fac89848659775cd690950a3252:question",
+      "source": "actual server response in local SDK AppBridge host",
+      "originalFilename": "01-settled-question-1.png",
+      "phase": "question",
+      "visuallyInspected": true,
+      "caption": "Actual Tadazz SDK AppBridge response, first question, revision 3; not a Claude or ChatGPT conversation"
+    },
+    {
+      "filename": "revision-3-answer-cards.png",
+      "width": 1440,
+      "height": 1120,
+      "sha256": "68d46dce48582e9303d59d4a5c084ddda3bf1d7bc41f7d3f2b091b604f54a89c",
+      "revision": 3,
+      "selectedChapterId": "preview-card-d3a0ebdc269cdb8e1c7f48a67cc96533997d0fac89848659775cd690950a3252:answerCards",
+      "source": "actual server response in local SDK AppBridge host",
+      "originalFilename": "02-settled-question-2.png",
+      "phase": "answer-cards",
+      "visuallyInspected": true,
+      "caption": "Actual Tadazz SDK AppBridge response, first question, revision 3; not a Claude or ChatGPT conversation"
+    },
+    {
+      "filename": "revision-3-voting.png",
+      "width": 1440,
+      "height": 1120,
+      "sha256": "3f843cd47e03b4f9dacf215e8601a6f824a5671e0f801091fb21ff3d1bb2517e",
+      "revision": 3,
+      "selectedChapterId": "preview-card-d3a0ebdc269cdb8e1c7f48a67cc96533997d0fac89848659775cd690950a3252:voting",
+      "source": "actual server response in local SDK AppBridge host",
+      "originalFilename": "03-settled-question-3.png",
+      "phase": "voting",
+      "visuallyInspected": true,
+      "caption": "Actual Tadazz SDK AppBridge response, first question, revision 3; not a Claude or ChatGPT conversation"
+    }
+  ]
+}
