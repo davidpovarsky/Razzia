@@ -330,7 +330,7 @@
   font-size: 27px;
   line-height: 1;
   font-weight: 750;
-  color: var(--fm-blue);
+  color: var(--fm-cream);
   transform: none;
 }
 .tzv4-stage[data-original-family="family-mixup"]
@@ -587,15 +587,23 @@
   top: 445px;
   left: 220px;
   right: 220px;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-rows: 390px;
   gap: 28px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-with-answer-images:not(.fm-with-picture)
+  .fm-answers[data-images="true"]
+  .fm-choice:last-child {
+  grid-column: auto;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
   .fm-answers[data-images="true"]
   .fm-choice-body {
-  padding: 14px 14px 24px;
+  padding: 14px 14px 64px;
   justify-content: flex-start;
 }
 .tzv4-stage[data-original-family="family-mixup"]
@@ -1174,11 +1182,72 @@
   box-sizing: border-box;
   object-fit: contain;
 }
+/* Compact media answers keep a full caption row beside their image and results. */
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture
   .fm-answers[data-images="true"][data-count="5"] {
-  grid-auto-rows: 148px;
-  gap: 20px;
+  top: 390px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  grid-auto-rows: 96px;
+  gap: 15px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"]
+  .fm-choice-body {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 132px;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 8px 14px 8px 90px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"]
+  .fm-choice-number {
+  top: 10px;
+  bottom: 10px;
+  left: -24px;
+  right: auto;
+  height: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"]
+  .fm-answer-image {
+  grid-column: 1;
+  grid-row: 1;
+  width: 64px;
+  height: 100%;
+  margin-bottom: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"]
+  .fm-answer-title {
+  grid-column: 2;
+  grid-row: 1;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"]
+  .fm-result-line {
+  grid-column: 3;
+  grid-row: 1;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 0;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"]
+  .fm-result-line
+  .result-percentage {
+  padding: 2px 6px;
 }
 
 /* Image and result slots retain their own space while captions fit the remainder. */
@@ -1223,4 +1292,34 @@
   top: 410px;
   bottom: 145px;
   grid-auto-rows: minmax(0, 1fr);
+}
+
+/* Short recap cards give captions the full height beside their thumbnail. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-choice-body {
+  flex-direction: row;
+  gap: 16px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-answer-image {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 100%;
+  margin: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-answer-title {
+  min-width: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-result-line {
+  display: none;
 }

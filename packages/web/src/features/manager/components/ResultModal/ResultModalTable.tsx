@@ -41,11 +41,11 @@ const ResultModalTableRow = ({ playerAnswer }: RowProps) => {
               <span
                 key={id}
                 className={clsx(
-                  "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white",
-                  ANSWERS_COLORS[id % 4],
+                  "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs",
+                  ANSWERS_COLORS[id % ANSWERS_COLORS.length],
                 )}
               >
-                <span className="font-bold">{ANSWERS_LABELS[id % 4]}</span>
+                <span className="font-bold">{ANSWERS_LABELS[id % ANSWERS_LABELS.length]}</span>
                 <span className="max-w-30 truncate">
                   {questionResult.answers[id]}
                 </span>
@@ -58,12 +58,12 @@ const ResultModalTableRow = ({ playerAnswer }: RowProps) => {
       {result.gameMode !== QUIZZ_MODES.SURVEY && (
         <td className="px-4 py-2.5">
           {isCorrect ? (
-            <span className="text-correct flex items-center gap-1">
+            <span className="text-emerald-700 flex items-center gap-1">
               <Check className="size-4 stroke-4" />
               {t("manager:result.table.correct")}
             </span>
           ) : (
-            <span className="flex items-center gap-1 text-red-500">
+            <span className="flex items-center gap-1 text-red-700">
               <X className="size-4 stroke-4" />
               {t("manager:result.table.incorrect")}
             </span>

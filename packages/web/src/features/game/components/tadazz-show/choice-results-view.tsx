@@ -178,10 +178,10 @@ export function ChoiceResultsView({
               if (isRevealed && !isSurvey) {
                 if (isSolution) {
                   cardColorClass =
-                    "bg-emerald-600 ring-4 ring-emerald-400 text-white shadow-xl"
+                    "bg-emerald-700 ring-4 ring-emerald-400 text-white shadow-xl"
                   isCorrectForButton = true
                 } else {
-                  cardColorClass = "bg-red-700/80 opacity-65 text-white/90"
+                  cardColorClass = "bg-red-800 text-white saturate-50"
                   isCorrectForButton = false
                 }
               }
@@ -195,7 +195,7 @@ export function ChoiceResultsView({
                   animationEpochKey={animationEpochKey}
                   label={ANSWERS_LABELS[key]}
                   className={clsx(
-                    "text-white transition-all duration-300",
+                    "transition-all duration-300",
                     cardColorClass,
                     answers.length === 5 && key === 4 && "md:col-span-2",
                   )}
