@@ -129,13 +129,16 @@ const QuestionEditorAnswers = () => {
                             index: i + 1,
                           })}
                           data-testid={`answer-text-${i}`}
+                          style={{
+                            color: `var(--color-answer-${i + 1}-foreground)`,
+                          }}
                           aria-invalid={fieldState.invalid}
                           aria-describedby={
                             fieldState.invalid
                               ? `${field.name}-error`
                               : undefined
                           }
-                          className="min-w-0 flex-1 bg-transparent font-semibold text-inherit outline-none placeholder:text-current placeholder:opacity-70"
+                          className="min-w-0 flex-1 bg-transparent font-semibold text-inherit outline-none placeholder:text-current placeholder:opacity-100"
                           placeholder={t("quizz:addAnswerPlaceholder")}
                         />
                         {resolveQuestionPlayMode(currentQuestion, gameMode) !==

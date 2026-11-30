@@ -85,7 +85,7 @@ export const applyBranding = (theme: BrandingTheme | null): void => {
   theme.answerColors?.forEach((color, index) => {
     root.style.setProperty(`--color-answer-${index + 1}`, color)
     const foreground = readableForeground(color)
-    if (foreground)
+    if (foreground && !theme.colors?.[`answer-${index + 1}-foreground`])
       root.style.setProperty(
         `--color-answer-${index + 1}-foreground`,
         foreground,
