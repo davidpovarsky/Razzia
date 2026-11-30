@@ -11,3 +11,6 @@ docs/extensions/qa-evidence/unified-site-20261110/traces/
 
 # Isolated readability QA and synthetic accounts.
 /.readability-qa/
+
+# Isolated catalogue/media acceptance data and synthetic accounts.
+/.gallery-theme-qa/

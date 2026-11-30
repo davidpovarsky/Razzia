@@ -1,0 +1,300 @@
+{
+  "run": "candidate-v7",
+  "source": "3e825293c7dfb8b97e347a55b8c2c4b275ad767af545708d32ca04f99e67dde2",
+  "buildReceiptSha256": "6fcaf95744e288b0653d1648843e945ba006b5a71e633588246377128cacae09",
+  "candidateIndexSha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705",
+  "screenshots": [
+    "mystery-pending-image-results.jpg",
+    "mystery-real-image-results.jpg"
+  ],
+  "checks": [
+    {
+      "name": "Shared gallery title, metadata and actions align at five widths without clipping",
+      "passed": true,
+      "gallery": [
+        {
+          "width": 1440,
+          "rows": [
+            [
+              "great-guessoff",
+              "crowd",
+              "quiz"
+            ],
+            [
+              "story",
+              "picture",
+              "truth"
+            ],
+            [
+              "finale",
+              "family",
+              "classroom"
+            ],
+            [
+              "team",
+              "family-mixup",
+              "royal-quiz"
+            ],
+            [
+              "neon-arcade",
+              "retro-tv",
+              "magic-storybook"
+            ],
+            [
+              "crystal-future",
+              "carnival-pop",
+              "sports-arena"
+            ],
+            [
+              "mystery-noir"
+            ]
+          ],
+          "aligned": true
+        },
+        {
+          "width": 1280,
+          "rows": [
+            [
+              "great-guessoff",
+              "crowd",
+              "quiz"
+            ],
+            [
+              "story",
+              "picture",
+              "truth"
+            ],
+            [
+              "finale",
+              "family",
+              "classroom"
+            ],
+            [
+              "team",
+              "family-mixup",
+              "royal-quiz"
+            ],
+            [
+              "neon-arcade",
+              "retro-tv",
+              "magic-storybook"
+            ],
+            [
+              "crystal-future",
+              "carnival-pop",
+              "sports-arena"
+            ],
+            [
+              "mystery-noir"
+            ]
+          ],
+          "aligned": true
+        },
+        {
+          "width": 1024,
+          "rows": [
+            [
+              "great-guessoff",
+              "crowd"
+            ],
+            [
+              "quiz",
+              "story"
+            ],
+            [
+              "picture",
+              "truth"
+            ],
+            [
+              "finale",
+              "family"
+            ],
+            [
+              "classroom",
+              "team"
+            ],
+            [
+              "family-mixup",
+              "royal-quiz"
+            ],
+            [
+              "neon-arcade",
+              "retro-tv"
+            ],
+            [
+              "magic-storybook",
+              "crystal-future"
+            ],
+            [
+              "carnival-pop",
+              "sports-arena"
+            ],
+            [
+              "mystery-noir"
+            ]
+          ],
+          "aligned": true
+        },
+        {
+          "width": 768,
+          "rows": [
+            [
+              "great-guessoff"
+            ],
+            [
+              "crowd"
+            ],
+            [
+              "quiz"
+            ],
+            [
+              "story"
+            ],
+            [
+              "picture"
+            ],
+            [
+              "truth"
+            ],
+            [
+              "finale"
+            ],
+            [
+              "family"
+            ],
+            [
+              "classroom"
+            ],
+            [
+              "team"
+            ],
+            [
+              "family-mixup"
+            ],
+            [
+              "royal-quiz"
+            ],
+            [
+              "neon-arcade"
+            ],
+            [
+              "retro-tv"
+            ],
+            [
+              "magic-storybook"
+            ],
+            [
+              "crystal-future"
+            ],
+            [
+              "carnival-pop"
+            ],
+            [
+              "sports-arena"
+            ],
+            [
+              "mystery-noir"
+            ]
+          ],
+          "aligned": true
+        },
+        {
+          "width": 390,
+          "rows": [
+            [
+              "great-guessoff"
+            ],
+            [
+              "crowd"
+            ],
+            [
+              "quiz"
+            ],
+            [
+              "story"
+            ],
+            [
+              "picture"
+            ],
+            [
+              "truth"
+            ],
+            [
+              "finale"
+            ],
+            [
+              "family"
+            ],
+            [
+              "classroom"
+            ],
+            [
+              "team"
+            ],
+            [
+              "family-mixup"
+            ],
+            [
+              "royal-quiz"
+            ],
+            [
+              "neon-arcade"
+            ],
+            [
+              "retro-tv"
+            ],
+            [
+              "magic-storybook"
+            ],
+            [
+              "crystal-future"
+            ],
+            [
+              "carnival-pop"
+            ],
+            [
+              "sports-arena"
+            ],
+            [
+              "mystery-noir"
+            ]
+          ],
+          "aligned": true
+        }
+      ],
+      "reusedFrom": "browser-v1/report.json"
+    },
+    {
+      "name": "Pending media modes retain mystery-noir native answers and results",
+      "passed": true
+    },
+    {
+      "name": "Pending media modes retain royal-quiz native answers and results",
+      "passed": true
+    },
+    {
+      "name": "Pending media modes retain neon-arcade native answers and results",
+      "passed": true
+    },
+    {
+      "name": "Pending media modes retain family-mixup native answers and results",
+      "passed": true
+    },
+    {
+      "name": "Saving while image selection is pending succeeds and preserves theme",
+      "passed": true
+    },
+    {
+      "name": "Actual image selection and save keep the Mystery Noir renderer",
+      "passed": true
+    },
+    {
+      "name": "Saved image mode survives reload; removing media remains valid and themed",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "productionWrites": false,
+  "finished": "2026-11-30T14:30:14.387Z"
+}

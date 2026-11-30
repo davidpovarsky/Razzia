@@ -1,0 +1,91 @@
+{
+  "artifactManifest": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/artifacts.json",
+  "artifactManifestSha256": "7dd0d5ba80da4a01a904dc7398a679af2d9e8892d40478247ef22f9430444feb",
+  "candidateIndexSha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705",
+  "changedDuringBuild": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ],
+  "commands": [
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "qa/build-application-preview.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/extensions",
+      "exit": 0,
+      "finished": 1796048852.5347123,
+      "log": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/application-preview.log",
+      "name": "application-preview",
+      "started": 1796048848.1590357
+    },
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-production-site.mjs",
+        "--out-dir",
+        "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/web"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130",
+      "exit": 0,
+      "finished": 1796048861.4118752,
+      "log": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/site.log",
+      "name": "site",
+      "started": 1796048852.5347738
+    },
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "extensions/src/mcp-app/widget/build-full-show.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130",
+      "exit": 0,
+      "finished": 1796048872.3334606,
+      "log": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/widget.log",
+      "name": "widget",
+      "started": 1796048861.411931
+    },
+    {
+      "args": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-native-host.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130",
+      "exit": 0,
+      "finished": 1796048873.899116,
+      "log": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/native-host.log",
+      "name": "native-host",
+      "started": 1796048872.333515
+    }
+  ],
+  "finished": 1796048879.0910685,
+  "head": "bd7b329fbc312e3e7e73d3fa75ac6de5f6daa47a",
+  "nativeArtifactSha256": "7abb6e2d6016f264f1da06d71367f40aba5243d88abfb0c8a1c12813e84b814f",
+  "nativeHostSha256": "d5fe1f55b8da30af5098b1394832583e926a8821c2b9854dcc87d924ac314644",
+  "nativeOutput": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/native",
+  "output": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/web",
+  "productionChanged": false,
+  "resourcesAfter": {
+    "MemAvailableBytes": 2765496320,
+    "SwapFreeBytes": 12288,
+    "at": 1796048879.0911832,
+    "developmentFreeBytes": 181293056,
+    "rootFreeBytes": 283484160
+  },
+  "resourcesBefore": {
+    "MemAvailableBytes": 3030188032,
+    "SwapFreeBytes": 12288,
+    "at": 1796048848.1587768,
+    "developmentFreeBytes": 389890048,
+    "rootFreeBytes": 284770304
+  },
+  "root": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130",
+  "run": "candidate-v7",
+  "sourceAfterSha256": "3e825293c7dfb8b97e347a55b8c2c4b275ad767af545708d32ca04f99e67dde2",
+  "sourceBeforeSha256": "e9ee534074a4a202e03bd056101337c2d42addbb98e31d7c800e772ea611e3de",
+  "sourceCount": 2504,
+  "sourceFreeze": true,
+  "sourceStableExceptGeneratedManifest": true,
+  "started": 1796048848.1560833,
+  "success": true,
+  "widgetArtifactSha256": "4d5e11d12203825ab7984366b6456b094d551f5b71ff7bad4fa2f9b0cf0cd9e6"
+}

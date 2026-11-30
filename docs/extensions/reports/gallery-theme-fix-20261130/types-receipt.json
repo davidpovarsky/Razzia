@@ -1,0 +1,42 @@
+{
+  "buildReceiptSha256": "6fcaf95744e288b0653d1648843e945ba006b5a71e633588246377128cacae09",
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/packages/web/tsconfig.app.json"
+      ],
+      "exit": 0,
+      "finished": 1796048918.4898365,
+      "log": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/web-types.log",
+      "name": "web",
+      "started": 1796048905.461397
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/extensions/tsconfig.json"
+      ],
+      "exit": 0,
+      "finished": 1796048934.750139,
+      "log": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/extensions-types.log",
+      "name": "extensions",
+      "started": 1796048918.4912212
+    }
+  ],
+  "extensions": 0,
+  "finished": 1796048941.375229,
+  "head": "bd7b329fbc312e3e7e73d3fa75ac6de5f6daa47a",
+  "run": "candidate-v7",
+  "sourceAfterSha256": "3e825293c7dfb8b97e347a55b8c2c4b275ad767af545708d32ca04f99e67dde2",
+  "sourceStable": true,
+  "started": 1796048905.4606934,
+  "success": true,
+  "web": 0
+}

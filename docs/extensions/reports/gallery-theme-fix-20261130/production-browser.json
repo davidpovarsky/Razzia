@@ -1,0 +1,38 @@
+{
+  "source": "f049b4fab46f3fc04e321fd1dff7f60117f1160c",
+  "origin": "https://tadazz.com",
+  "started": "2026-11-30T14:33:41.547Z",
+  "checks": [
+    {
+      "name": "Live HTML, site script and renderer match the qualified release",
+      "passed": true,
+      "files": 4
+    },
+    {
+      "name": "Production health and authentication discovery retained",
+      "passed": true
+    },
+    {
+      "name": "Live catalogue controls align in each row, including the long Family Mix-Up title",
+      "passed": true,
+      "cards": 19,
+      "rows": 5
+    },
+    {
+      "name": "Live shared catalogue search retained",
+      "passed": true
+    },
+    {
+      "name": "Live mobile gallery has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Live Family Mix-Up artwork loaded before final visual capture",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "productionWrites": false,
+  "success": true,
+  "finished": "2026-11-30T14:33:47.846Z"
+}

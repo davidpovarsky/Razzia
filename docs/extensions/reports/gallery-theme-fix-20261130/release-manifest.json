@@ -1,0 +1,2638 @@
+{
+  "acceptance": {
+    "browserReportSha256": "f7ac40a7d96609029243d9e31a2b290f77828fbd00b5866ce29b8f6b68f86723",
+    "requiredBrowserChecks": [
+      "Shared gallery title, metadata and actions align at five widths without clipping",
+      "Pending media modes retain mystery-noir native answers and results",
+      "Pending media modes retain royal-quiz native answers and results",
+      "Pending media modes retain neon-arcade native answers and results",
+      "Pending media modes retain family-mixup native answers and results",
+      "Saving while image selection is pending succeeds and preserves theme",
+      "Actual image selection and save keep the Mystery Noir renderer",
+      "Saved image mode survives reload; removing media remains valid and themed"
+    ],
+    "run": "candidate-v7",
+    "screenshots": [
+      "evidence/screenshots/0-mystery-pending-image-results.jpg",
+      "evidence/screenshots/1-mystery-real-image-results.jpg"
+    ]
+  },
+  "applicationBuildRevision": "bd7b329fbc312e3e7e73d3fa75ac6de5f6daa47a",
+  "baseImage": "sha256:3a4e6aadc1f8508bc672c01309fdf02af1648bd20bd104a5a6aec5efd52b836d",
+  "baseRevision": "36f4cc3900440b92d8ba2a7c9b1398f54bab04fa",
+  "created": 1796049023.5207956,
+  "expectedContainer": "39104b5590f585e1c4a664f5a4ee4c6c99858bc706a1f0af967c7e69d63591d9",
+  "files": {
+    ".dockerignore": {
+      "bytes": 63,
+      "sha256": "47cffd26788f29077b3a14f8af5482a8e315be4be00a6bf467770e9c02115f81"
+    },
+    "Dockerfile": {
+      "bytes": 244,
+      "sha256": "0fc57c8dc970a2956c2ac6d309beef48386220adfeb495ca904213e630d9f43a"
+    },
+    "application-preview-build.json": {
+      "bytes": 1754,
+      "sha256": "2d681c067a91ff626d06522c9d0280e919e6b7c2d84d3effc32170208da4d523"
+    },
+    "deploy-gallery-theme.py": {
+      "bytes": 8736,
+      "sha256": "3c7b696d6edf19528f1f46c1854b7c7dc697fe527376139ec5c9ad4dc0cb172e"
+    },
+    "deploy-unified-site.py": {
+      "bytes": 15484,
+      "sha256": "01252187e3262ed7476cf917971882a0fc224bde1abbaf3b8890495e220881cf"
+    },
+    "evidence/acceptance-contract.json": {
+      "bytes": 2206,
+      "sha256": "e22c0dff33b7c15d443cc81b9bdb3c2955efcbf1a46b9d9b1b6eeed11c0e4176"
+    },
+    "evidence/artifacts.json": {
+      "bytes": 82310,
+      "sha256": "7dd0d5ba80da4a01a904dc7398a679af2d9e8892d40478247ef22f9430444feb"
+    },
+    "evidence/browser-acceptance.json": {
+      "bytes": 6371,
+      "sha256": "f7ac40a7d96609029243d9e31a2b290f77828fbd00b5866ce29b8f6b68f86723"
+    },
+    "evidence/build-receipt.json": {
+      "bytes": 3776,
+      "sha256": "6fcaf95744e288b0653d1648843e945ba006b5a71e633588246377128cacae09"
+    },
+    "evidence/checks/0-types-receipt.json": {
+      "bytes": 1525,
+      "sha256": "3a75c81ddb1b62ab65c48983787bd9ea7d6a57c4de5f4cd90db2e914a9f07f60"
+    },
+    "evidence/checks/1-mixed-image-unit.log": {
+      "bytes": 638,
+      "sha256": "de60d32b476bd982564664618b433e983015b20e285598d7f65ef16ace2b3540"
+    },
+    "evidence/checks/2-report.json": {
+      "bytes": 6371,
+      "sha256": "f7ac40a7d96609029243d9e31a2b290f77828fbd00b5866ce29b8f6b68f86723"
+    },
+    "evidence/checks/3-build-receipt.json": {
+      "bytes": 3776,
+      "sha256": "6fcaf95744e288b0653d1648843e945ba006b5a71e633588246377128cacae09"
+    },
+    "evidence/screenshots/0-mystery-pending-image-results.jpg": {
+      "bytes": 252918,
+      "sha256": "c65b218ed28db32d2411c10ebe0dce89a604fb991e15ec846a6afd810f111d92"
+    },
+    "evidence/screenshots/1-mystery-real-image-results.jpg": {
+      "bytes": 255380,
+      "sha256": "8fcaa385157ddc04a9a63b7b5ceb00ac8466e8febe221977d2dbe24cdf9cb24f"
+    },
+    "evidence/source-after.json": {
+      "bytes": 317460,
+      "sha256": "3e825293c7dfb8b97e347a55b8c2c4b275ad767af545708d32ca04f99e67dde2"
+    },
+    "mcp/full-show-artifact.json": {
+      "bytes": 235293,
+      "sha256": "4d5e11d12203825ab7984366b6456b094d551f5b71ff7bad4fa2f9b0cf0cd9e6"
+    },
+    "mcp/full-show-entry-inputs.json": {
+      "bytes": 832848,
+      "sha256": "ba0ec070a7866e73c4d92f88324670953b9ef178286238ed2af7b7fdadcffeae"
+    },
+    "mcp/full-show.css": {
+      "bytes": 494606,
+      "sha256": "63f67fc9ad313c2cd121dec18f95dd8a37b52882af0ef159bc34734ebc5b31e0"
+    },
+    "mcp/full-show.html": {
+      "bytes": 3477520,
+      "sha256": "bbac60564c77e2dfcd93d781394bd4d92bcd940144b1fb67d8bd9ee0c35f9466"
+    },
+    "mcp/full-show.js": {
+      "bytes": 2982676,
+      "sha256": "d730a220443f51c753957f16884e935d93006a6203fc4b42c61e804e88642aed"
+    },
+    "socket/artifact.json": {
+      "bytes": 149794,
+      "sha256": "7abb6e2d6016f264f1da06d71367f40aba5243d88abfb0c8a1c12813e84b814f"
+    },
+    "socket/index.cjs": {
+      "bytes": 2624132,
+      "sha256": "d5fe1f55b8da30af5098b1394832583e926a8821c2b9854dcc87d924ac314644"
+    },
+    "web/assets/AccountGateway-BV9W1oWT.js": {
+      "bytes": 15452,
+      "sha256": "09f4127448ef29b9ffd424cc9dfbe5cdaedf6a5e8b16c4f123069d9257aab3e9"
+    },
+    "web/assets/AccountGateway-BWlVvo9m.css": {
+      "bytes": 1151,
+      "sha256": "0d4333fb93a101e9e3b7a1504961b5ced93c9689bfed1e3c791f52cbe7c4f2b8"
+    },
+    "web/assets/Card-DikCw1y6.js": {
+      "bytes": 363,
+      "sha256": "4bb97f6ce880848b5a6b119b05ed4aa5da3afea8d71d95e0b95bf70709ef658c"
+    },
+    "web/assets/Catalogue-guNDtxPk.js": {
+      "bytes": 7052,
+      "sha256": "a16e61988440b3d9661f69738380d17a89a0cf8d799480531b71cc57f0807aaa"
+    },
+    "web/assets/Dialog-DFM0oshV.js": {
+      "bytes": 617,
+      "sha256": "ab4e94962b18d50df7b896af254b2482be16f2e36a7eecfdf1686f926bf6bf94"
+    },
+    "web/assets/EditorCanvasFrame-CMmj7jzx.js": {
+      "bytes": 1820,
+      "sha256": "b02fffe1bb5c09c0d189ffe6d28de280ba41d91917d50fd006522c6db1792ad7"
+    },
+    "web/assets/Events-47Dtk67_.js": {
+      "bytes": 6109,
+      "sha256": "ce2b7e2508ae93d88299ab6351a2529c56e9fcd977f923fcfdb3d371c952b92b"
+    },
+    "web/assets/GamePoster-CndQu-kZ.js": {
+      "bytes": 2860,
+      "sha256": "58ced989c2654d5ea00b0bbba904dc1f5eea4907843e49d2e884776c9a3179dc"
+    },
+    "web/assets/LegacyTools-CbYIHRGm.js": {
+      "bytes": 718,
+      "sha256": "02dcb9769a46aee51bffae60e1ae131627f07dc5333ba0135da5c402267f052f"
+    },
+    "web/assets/ManagedClientPortal-IThjG2jz.js": {
+      "bytes": 8722,
+      "sha256": "07f175a1af14892c578a0afa3374a2644f229aba894720e8ec183721b3ec7466"
+    },
+    "web/assets/ManagedClients-BH-YvjDk.js": {
+      "bytes": 6904,
+      "sha256": "b5d8f59e0bd98f92d7240cfe601539cc7a9219ce28dc341fcef732284b17f8c5"
+    },
+    "web/assets/ManagerAuthBackground-eQL_4A1Q.js": {
+      "bytes": 14697,
+      "sha256": "a8ef56bcf147a74cde8374a542899431388ae270625995a084adc9722d02afa1"
+    },
+    "web/assets/MarketingSite-DFgbpGo9.js": {
+      "bytes": 246718,
+      "sha256": "c9d054bf66c961e8c77b936ee5f952122e706bf7e39b84d6c71773f92904ebe9"
+    },
+    "web/assets/MediaThumbnail-B-Ipn7Xg.js": {
+      "bytes": 868,
+      "sha256": "a0f9ef7f279d05d01d0bad0b323442cf75b120dff3dca617a073ba74e3c457e8"
+    },
+    "web/assets/MyGames-DaqKYDry.js": {
+      "bytes": 13239,
+      "sha256": "7bcd1e4be7a3d40203075076ba9fa9eed4c8d0cbce1848a7acf673ed500ad6bd"
+    },
+    "web/assets/MyGames-Jsfht6XD.js": {
+      "bytes": 48,
+      "sha256": "6212b8e2891c30323f1182b1cf14d46b9f6dadb8fd54543bee73d1e63164ee6f"
+    },
+    "web/assets/NativeGameLayout-CHa3LZ3l.js": {
+      "bytes": 1724,
+      "sha256": "79b319f7c309005b27be8cda0573fcebb95c5623752f8bec2cb2e2fa61e324a6"
+    },
+    "web/assets/NativeSaveConsentPage-B-WoQ5CH.js": {
+      "bytes": 20772,
+      "sha256": "9055c3180f66c1c1622815a1304fde24e4389ea66e1986cbde6e293759061f8f"
+    },
+    "web/assets/OAuthConsentPage-Bd9KrIm7.js": {
+      "bytes": 12497,
+      "sha256": "23b19a9abd6652ecef69bcc737f44b6106dd2e86114dbfc3a17557c14babad9e"
+    },
+    "web/assets/PackageManager-BKMuCOsS.js": {
+      "bytes": 25994,
+      "sha256": "4a5ca32938ecb22e6f722e88f4f68c2cbd1a2c394f48a73e7a6e10aad7154b8d"
+    },
+    "web/assets/PackageManager-Dt0Fl2gt.js": {
+      "bytes": 62,
+      "sha256": "0dfaac2bce141a79dc61ffea82b19ceae949bc99d6fad33e6c416bcd1b836c35"
+    },
+    "web/assets/QueryClientProvider-BUf6e1Ov.js": {
+      "bytes": 421,
+      "sha256": "46e2ff50a8f97d97a14a72946d6d4df7c064a98c15e598b7db7911b259013c14"
+    },
+    "web/assets/QuestionLivePreview-BkduvV3d.js": {
+      "bytes": 9972,
+      "sha256": "c055b3b56606bfaa7c439562f34ddcdec2929fd462a893c2c4229641ded495b5"
+    },
+    "web/assets/ReadyMadeGames-C1ESyKzX.js": {
+      "bytes": 18857,
+      "sha256": "13692c02fc329c7fc5200d03e8fde8e6c8065c15f71c3049a4bffe522da26662"
+    },
+    "web/assets/ReferenceCanvas-BdiNvGTG.js": {
+      "bytes": 87765,
+      "sha256": "cc8cc2fdbd4e306d5d65218cbe24d3f7b4ea21ba9656c641c19d9583a1f83274"
+    },
+    "web/assets/ResultModal-B5Rfy7dW.js": {
+      "bytes": 10646,
+      "sha256": "066c13a6f6860e2eedd307c455d0bf099b2e9f65e2c74749e2767f38f6dab479"
+    },
+    "web/assets/ShowImportModal-h42AL3nc.js": {
+      "bytes": 11813,
+      "sha256": "45c34436eccb3560f4193cf45f7bc0f6d0b313ee44100394f5aa265a098f3c8b"
+    },
+    "web/assets/SiteButton-FiKgSxpe.js": {
+      "bytes": 229,
+      "sha256": "541748760c78dd5fe33b2a04fdc3aee60e9215298bff4f034a1b9fa2c94c32eb"
+    },
+    "web/assets/SiteLink-D-dO37NA.js": {
+      "bytes": 567,
+      "sha256": "8db5b3ce718d181cc1d2dde823d89f83097b1defe92f30e2138b4e05a523dbc3"
+    },
+    "web/assets/Studio-d9JOcEim.js": {
+      "bytes": 80562,
+      "sha256": "ca4d6ef4ac8137a2aee43519c72e6adf0d064fa03c306d6062c1f6b6964e7c18"
+    },
+    "web/assets/StudioPackagePreview-SfHrJlN9.js": {
+      "bytes": 9526,
+      "sha256": "81fc636b7e6705ce859942b07feb3ec323c1428c2a02add6bd267ad5d534fc48"
+    },
+    "web/assets/StudioPublicGallery-CIFuCZ_v.js": {
+      "bytes": 1391,
+      "sha256": "0939c213b769fadfb8e975d4c0b7cd21203ca8204ec59418faa0c43d7e709446"
+    },
+    "web/assets/StudioThemeBuilder-BA6zvGNO.js": {
+      "bytes": 50492,
+      "sha256": "4d1359ed524541e4d01c5824b63269d7d4eced60bbb31bcbcdc70ae5cc14f494"
+    },
+    "web/assets/StudioThemes-DqTJ_BWj.js": {
+      "bytes": 3105,
+      "sha256": "6b8dff02776492e5dfeb3b2c4364eb244b377d46c6aefe1f572d84f15c3404a0"
+    },
+    "web/assets/TadazzAnswerPad-D-p_VMC4.js": {
+      "bytes": 2491,
+      "sha256": "bda167a374e40f5d727909d1540f2ec98c0dd665d33eb50f9cc14bb5a48385d6"
+    },
+    "web/assets/__root-hHlQ7KCo.js": {
+      "bytes": 17459,
+      "sha256": "0bfea8970420c335bf64330e9ec4d8d439411d6bf307dbf7d72d3550f03a2c45"
+    },
+    "web/assets/account-provider-DdhI3APw.js": {
+      "bytes": 32016,
+      "sha256": "32dd8b2bf2e7aafcad70a696dd753b88947cd0ecf64f522aa414b973d2bb7859"
+    },
+    "web/assets/api-B0QmRjL1.js": {
+      "bytes": 10648,
+      "sha256": "78b7927244639cb359966019ff4e0acdc5d57273d3345c723c9eb0a27804e66d"
+    },
+    "web/assets/application-preview-stage-qlYwon5h.js": {
+      "bytes": 30667,
+      "sha256": "dd9c2fa38eaf9186ea2823473d034b9d18916860925f645c1cef381f0ba34208"
+    },
+    "web/assets/application-session-BfA5wVB6.js": {
+      "bytes": 200400,
+      "sha256": "1589abe41166f677173172162917573b7e3f6fe435505b733a69ff3bcbd8483b"
+    },
+    "web/assets/background-CMjhDDHd.png": {
+      "bytes": 2777381,
+      "sha256": "39615d76461d456e303bdb4c90d7a1c0ec38c3beb7d679ea66b8d28c91bf6085"
+    },
+    "web/assets/billing-CdPWD1oU.js": {
+      "bytes": 4702,
+      "sha256": "649b05b63f5082b35c9f1b82f6cbac50a64d87299a499d71ff46df7513f20d03"
+    },
+    "web/assets/branding-DVIJ5W7k.js": {
+      "bytes": 1884,
+      "sha256": "3b354c06a94e2168bfac8ae33f5a91d791a5fc72bc74534b73541c1f366736c8"
+    },
+    "web/assets/choice-results-view-DpD6r2tl.js": {
+      "bytes": 138637,
+      "sha256": "bf91d49bc2e7b6d7577746498a8eba3e904699e1f2d99ea037ce5a488223cba7"
+    },
+    "web/assets/circle-x-CbHkQw0h.js": {
+      "bytes": 480,
+      "sha256": "95bda5748550896d7233ad3df2b2e2e815b099781dee7ea0774336e39f4da213"
+    },
+    "web/assets/client-BmE0JvGS.js": {
+      "bytes": 259712,
+      "sha256": "bc83fe3293b8cb29b4b5acf477cd6b97331ffe953c5e47fd32166b8764cb5577"
+    },
+    "web/assets/clients-CLAUHjcz.js": {
+      "bytes": 41305,
+      "sha256": "aca9de9199963de83856d8a95943eb86e0fbc7d158405bddb83137307d0560ce"
+    },
+    "web/assets/clsx-DB0hHKMi.js": {
+      "bytes": 369,
+      "sha256": "c02db88e233e8727170f389eded16d86931efa576b4c1b0591df806eb7f24789"
+    },
+    "web/assets/createStatus-CIc0TTXH.js": {
+      "bytes": 46,
+      "sha256": "d3f891c76015e749bdfe87cde87ecfea8736fca7c472a2bb3a526b208bab369b"
+    },
+    "web/assets/dist-C9tf_ZOp.js": {
+      "bytes": 11611,
+      "sha256": "a7ef9adebbc0664ac6cd3e88377eed35b8822f7fc4451b648e8246848bfc8363"
+    },
+    "web/assets/dist-DJmhr6IG.js": {
+      "bytes": 23928,
+      "sha256": "1931771d4f6b460af4b779c3014d4719b7329a3aba235843f4f3f02c29ffc97e"
+    },
+    "web/assets/extensions-DvV64vvk.js": {
+      "bytes": 412341,
+      "sha256": "b1a67f36a99ca7457818c692dc38c89dc52fc030cbb13f482c9cdb7e975f1d34"
+    },
+    "web/assets/game-CVoFqKF0.js": {
+      "bytes": 33576,
+      "sha256": "10af5b4668f8bc63b8d9212047463ee373a7ab17b5d3c0eafbf5ab35deba43a5"
+    },
+    "web/assets/howler-DvpfHRP7.js": {
+      "bytes": 35943,
+      "sha256": "6bde5a81ee3770a016e796c84ceee7a092a991817c6d56210afba780b59e3074"
+    },
+    "web/assets/i18next-CKBcTAyQ.js": {
+      "bytes": 43065,
+      "sha256": "73b1436d24795ee217514393107daeee241cd5f881aba575a1039503ca910a94"
+    },
+    "web/assets/index-Bb6nuqLD.js": {
+      "bytes": 224471,
+      "sha256": "ef681457ac65cd34cb69d72d34f96715fb0753b99321b46412d3d47ea01886f7"
+    },
+    "web/assets/index-JcaTX3u7.css": {
+      "bytes": 124476,
+      "sha256": "53d0bc9cbcaa67a0aa061b91b1c28344a78e9fa6e31835a484082678448457ab"
+    },
+    "web/assets/legal-policies.public-BfRDzD5W.js": {
+      "bytes": 15508,
+      "sha256": "0b9e8776d7e4398a041bea01ce7cd99165d1a15a466f692557dbacfafd814645"
+    },
+    "web/assets/link-BdhiqoaR.js": {
+      "bytes": 59459,
+      "sha256": "d4df096f2f925cea5578d4b84283b0c6dcdc64ad871db26dc21e4ff1baea622f"
+    },
+    "web/assets/link-C_kTO_HK.js": {
+      "bytes": 287,
+      "sha256": "38d4a7c845ad1a03fce008eba376ed6ab4aaa64f31ea0ea5214a36a0854e5b40"
+    },
+    "web/assets/locales-BQm-sbzi.js": {
+      "bytes": 38179,
+      "sha256": "eb32f9ad3f8d4e411c5cd69beb533aeb70a63d6b8678c2b9a939e6bfd8a37f62"
+    },
+    "web/assets/locales-DUsq6IFg.js": {
+      "bytes": 434619,
+      "sha256": "b4655f1fee5fd3a71acc79980a38a4930e455e98f6b95387ac80a4ed6f44803b"
+    },
+    "web/assets/log-out-B8BoMXEl.js": {
+      "bytes": 261,
+      "sha256": "e87454fdecfca36f3228500565cd5f0e96bed8139fc12fa7e52b9c8e0c055d2c"
+    },
+    "web/assets/login-handoff-BWg7jZ9T.js": {
+      "bytes": 1428,
+      "sha256": "9d8e4006c265fa5cdca0b0082d7cba1fb152f2bc3b787101e3862572a7bafec0"
+    },
+    "web/assets/managed-clients-Cri4l14M.js": {
+      "bytes": 3366,
+      "sha256": "dfc92c9c35e22f8826575e7e8c63efdf1e757cacfba15ab34bb5c3ad3d7ceb15"
+    },
+    "web/assets/manager-Lpbdzw8I.js": {
+      "bytes": 883,
+      "sha256": "94400b0bbd83829e9ee55a10290e581034f101e676386bc29d995444386008e0"
+    },
+    "web/assets/mutation-BEvf_tNk.js": {
+      "bytes": 3441,
+      "sha256": "8602c78b98d4caaba01ad57b9bac027a42334c2d6fb95ffeb6ccd4e77e430ab5"
+    },
+    "web/assets/native-question-0EYMZZg1.js": {
+      "bytes": 1280148,
+      "sha256": "cf2fbe9fc42740bcdd0a1dc2f259bf676dbbcbcdd397321c3ecfbaaca58240e4"
+    },
+    "web/assets/native-question-cqsmeNX-.css": {
+      "bytes": 193692,
+      "sha256": "349e1b676cbb2d38e9511229c780bd23ffe96c68d43fad9659ae85b3680f6c04"
+    },
+    "web/assets/palette-BO9ZPcOF.js": {
+      "bytes": 541,
+      "sha256": "d14afc6d5e83ce603f83c8f7b8e103873ddd5145e985ce6851b6c42ff95ed5ff"
+    },
+    "web/assets/platform-Dr_YWjc4.js": {
+      "bytes": 6255,
+      "sha256": "01724c1f41cdfed5d41ad5632141fc2c798648644f96a52e83fbcd399da5e252"
+    },
+    "web/assets/platform-controls-C44c9IPV.js": {
+      "bytes": 28248,
+      "sha256": "b51ab993f07215d508a20263e3ad39b6c5fe4e30e3f6942a7de6c0600056f818"
+    },
+    "web/assets/plus-DS7Try0n.js": {
+      "bytes": 184,
+      "sha256": "3ea60245e314fc4556c97d38a0a2efe9c5772f149f4f55b2b986c18d7dc9826c"
+    },
+    "web/assets/preload-helper-BhtqzNHL.js": {
+      "bytes": 122135,
+      "sha256": "d6426c2b543e228af3e285827f197610a2552028a6c7de24dba728c6062a8ea5"
+    },
+    "web/assets/projection-BNwk_ZoW.js": {
+      "bytes": 7818,
+      "sha256": "ed6e5dd878567e47806880014bd96c2543cc7185758e2cf469731094f1f131ff"
+    },
+    "web/assets/public-provider-B8g365Sn.js": {
+      "bytes": 1285,
+      "sha256": "440a374387efb6544cfcc01a68e860ca07d6b7007ab7f5eeedef7d427179b07e"
+    },
+    "web/assets/query-glhT793E.js": {
+      "bytes": 14587,
+      "sha256": "78d6c8d2bec961d03f56c19721a2c6673d43fe75d2796c4fc826b9198cfb4b56"
+    },
+    "web/assets/react-DH7EKiPt.js": {
+      "bytes": 128502,
+      "sha256": "ba10b74a4b167ee5c7e7844575cbd92afb7741f4ee8853320a130b1476b43716"
+    },
+    "web/assets/refresh-cw-B-AhhwO4.js": {
+      "bytes": 352,
+      "sha256": "2e6247025fd4ae3a7128c788ed271913f1b22bf43959f089122487435a214fcc"
+    },
+    "web/assets/rolldown-runtime-hePW80VL.js": {
+      "bytes": 716,
+      "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+    },
+    "web/assets/route-CCIp6499.css": {
+      "bytes": 17292,
+      "sha256": "23a42fa25217459f3710f746905918a376029ede12341984fa6d3d277a667920"
+    },
+    "web/assets/route.gen-DS4GVrlM.js": {
+      "bytes": 327312,
+      "sha256": "ef1ec760ccdab4a756b7037b1816155d15263daf9b59d5da5199c9f4a8e9159e"
+    },
+    "web/assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2": {
+      "bytes": 32468,
+      "sha256": "f5052e4870bf211fc22df5b85e791a292a77b9baef8cef1dc5a8e62a783ea1e0"
+    },
+    "web/assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2": {
+      "bytes": 12388,
+      "sha256": "35e30483bb79be6fd8de0fec4e038fda9e637fc7337f6ff61418c7d08077878b"
+    },
+    "web/assets/rubik-cyrillic-wght-normal-DveCct9I.woff2": {
+      "bytes": 15112,
+      "sha256": "bdb2b33ab916e9e7b42edb61f8aea5f5dd83ad773d6ee4e9b55665daf8954ce8"
+    },
+    "web/assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2": {
+      "bytes": 9348,
+      "sha256": "197b6dbe5c6bec7276c59b02d70a16ee6acd44322fc2f8d0226c07f8d57976c2"
+    },
+    "web/assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2": {
+      "bytes": 19400,
+      "sha256": "09472f217ad1ebb61a7669cf532f9f2f80685e07652ee862fde9a79665aef479"
+    },
+    "web/assets/rubik-latin-wght-normal-CnQIisVs.woff2": {
+      "bytes": 35348,
+      "sha256": "691cd1d9b4c0cdf31a1dcf04259c86f92c85e69f6622abab7964d81e36890691"
+    },
+    "web/assets/schemas-CtUkspTL.js": {
+      "bytes": 94631,
+      "sha256": "c7b1736825ba66786b37f7623d92c498f50a75037954972b37ce63719b96ab92"
+    },
+    "web/assets/settings-2-B_BqdUmP.js": {
+      "bytes": 825,
+      "sha256": "eb69d08b23faa54e5cd8f012ce469dbbfb4bdd4c2eb1af41477a65a972cb7544"
+    },
+    "web/assets/socket-context-DwFoYG13.js": {
+      "bytes": 43374,
+      "sha256": "0192c847e411987e54eee527b86777963c230b720cd69459c498a69568a15055"
+    },
+    "web/assets/status-DodRXIfn.js": {
+      "bytes": 303,
+      "sha256": "acf12b02106ac185e5faca3157ff334bc92508bacea1f3306c35853d38402c12"
+    },
+    "web/assets/tadazz-question-background-BnsH8I8M.png": {
+      "bytes": 1610338,
+      "sha256": "fb3dba4bc8587abf8e10165f02191c649610923f4c6bc8625218065965c3a31c"
+    },
+    "web/assets/tv-CDsfgdGy.js": {
+      "bytes": 216,
+      "sha256": "0a6109ca367b11d75ea3a5bafbfc1bdc9eb6b53cc6aa87bca1cb4bf714bef50f"
+    },
+    "web/assets/useMatch-qkz3w0-N.js": {
+      "bytes": 1595,
+      "sha256": "2655160750e7b3f2b797e62fa059f94f58c94f8ed034543c88a12a6ae2fd9d60"
+    },
+    "web/assets/useParams-ClOkLuFf.js": {
+      "bytes": 258,
+      "sha256": "15e18a95713fe1206f9a76bd41157821e30e4d6ad245055c0c6bcade1f1271c0"
+    },
+    "web/assets/useQuery-C-jUzRxv.js": {
+      "bytes": 8042,
+      "sha256": "42a1768c09fdd168aae2d4efd319c00704f25c3f4555595f6e19feddf42d040f"
+    },
+    "web/assets/useRouterState-rWZskNhK.js": {
+      "bytes": 202,
+      "sha256": "822a9ee50408723bc3b018d8671839bb47aaa675284771313891507f921689c1"
+    },
+    "web/assets/useTadazzLabels-DnsWQMb1.js": {
+      "bytes": 2891,
+      "sha256": "6b9becc8a88af7e5faeac13a6b68b59ae4d596ed0b457a735b086bc1526342a7"
+    },
+    "web/auth-providers/Google-Sans-OFL.txt": {
+      "bytes": 4488,
+      "sha256": "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958"
+    },
+    "web/auth-providers/apple.png": {
+      "bytes": 902,
+      "sha256": "a66d1973508ed37be676c7446411ed14eb0ebefe6f89465fe13c5b8638f31b0e"
+    },
+    "web/auth-providers/google-sans-hebrew.woff2": {
+      "bytes": 8420,
+      "sha256": "89d1d651155c60390cf8e7b9716293a383e2d70f83a91825e6fca204111c1fd8"
+    },
+    "web/auth-providers/google-sans-latin-ext.woff2": {
+      "bytes": 13780,
+      "sha256": "06002e05f779e57d9e7df97e4e41c65fdea3465189b9555a100fa51d16e5993b"
+    },
+    "web/auth-providers/google-sans-latin.woff2": {
+      "bytes": 23264,
+      "sha256": "d3b4783117b6edbed5844c88de043af44045bb6c9975e1c53d0da82f27fe9640"
+    },
+    "web/auth-providers/google-sans-vietnamese.woff2": {
+      "bytes": 5752,
+      "sha256": "f2b5aecdd8abe106241835c92aad7cb238e0d361231b31011c684acde9d5095d"
+    },
+    "web/auth-providers/google.png": {
+      "bytes": 33661,
+      "sha256": "d1ce9c2af0b10a7333abc99bc706f9a6a199e5b65bf3e3009624f076b8638e6a"
+    },
+    "web/icon.svg": {
+      "bytes": 988,
+      "sha256": "7594a69ec11c73e9f8c04d189bd3ac6d5533bfe00f65dedb4d420478ea4bcadb"
+    },
+    "web/index.html": {
+      "bytes": 3641,
+      "sha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705"
+    },
+    "web/media/blue-sky.png": {
+      "bytes": 70,
+      "sha256": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77"
+    },
+    "web/motion/tadazz-motion-runtime.html": {
+      "bytes": 992496,
+      "sha256": "d5980f1d673271274eba650ed00a9d62284d48fd4607e8cd83d5ef1f05aba8b6"
+    },
+    "web/sounds/answersMusic.mp3": {
+      "bytes": 1246763,
+      "sha256": "d1ebc0f3046aa0916ba5f2604df4f1f8f4087402d4d237ce75fa21f0a1de3cc6"
+    },
+    "web/sounds/answersSound.mp3": {
+      "bytes": 28212,
+      "sha256": "14a1a33ddf0b7b1a5b45cf3c6e4f87892ae6bc09ca06c4a12df43b0ba2972d5b"
+    },
+    "web/sounds/boump.mp3": {
+      "bytes": 5878,
+      "sha256": "4569d220e4dfd88a61390ea3139806021dd015eabac73fa23dac311295c63224"
+    },
+    "web/sounds/first.mp3": {
+      "bytes": 164093,
+      "sha256": "9fcd09708b798984a0d2ad7edb46efaad5cc4bda7123ee06133fa99c476f6e90"
+    },
+    "web/sounds/results.mp3": {
+      "bytes": 52845,
+      "sha256": "851de7da474e2bd62978bcde5ef4f3fbca67eb4fdb4396751d6e95d0b5695382"
+    },
+    "web/sounds/second.mp3": {
+      "bytes": 77750,
+      "sha256": "75e490e301325354d62fb2f44876a90999e3da322e064961876fe9973a9f1cdb"
+    },
+    "web/sounds/show.mp3": {
+      "bytes": 7941,
+      "sha256": "e3e2d6b871982ffcef21d2329109fc477103fa6e6243fb2958432e7225757649"
+    },
+    "web/sounds/snearRoll.mp3": {
+      "bytes": 390765,
+      "sha256": "0928c8cf6063808a14e674a04aa370a29941c802c41c4e31e471e00ca3701212"
+    },
+    "web/sounds/tadazz-confirm-20261108.mp3": {
+      "bytes": 8193,
+      "sha256": "2d9152323b9061b99512b8876da2d26dac250ce17c3c7f132c62a6fbcba7da94"
+    },
+    "web/sounds/tadazz-reveal-bright-20261108.mp3": {
+      "bytes": 28255,
+      "sha256": "f264ded0b6135806df49240840de23054d936c0bf0c3c0b26c6efb2d4d234823"
+    },
+    "web/sounds/tadazz-silky-transition-20261108.mp3": {
+      "bytes": 18476,
+      "sha256": "4c3c0a5b880c5a1eae787c3895fae6a4cab4b4b7538eadb3b0b66955ce87e104"
+    },
+    "web/sounds/tadazz-soft-reveal-20261108.mp3": {
+      "bytes": 17647,
+      "sha256": "0b7f14b455819166fa3576b92c2a2f5c1271a6aaba3cd7e1231ab46abb7ec427"
+    },
+    "web/sounds/tadazz-timer-end-368edc1d9522.mp3": {
+      "bytes": 25974,
+      "sha256": "368edc1d95220e8255c853850f02b447a128c06b59e1a8756fb02b6b9f4ab8e4"
+    },
+    "web/sounds/tadazz-timer-final-20261108.mp3": {
+      "bytes": 9447,
+      "sha256": "623deeb6e312c17f6feeb4d2fad8482d4c967055f7a5df975a84f8962e03630e"
+    },
+    "web/sounds/tadazz-timer-tick-20261108.mp3": {
+      "bytes": 5058,
+      "sha256": "efcd6b041fc7f13e565e30a6ee878965d5caab7d29aa6ad86b657dbf3444c275"
+    },
+    "web/sounds/tadazz-timer-urgent-20261108.mp3": {
+      "bytes": 5685,
+      "sha256": "dcb2f17e811e0107cd324b541fecdd1334fd2dd19b8a9f8fed7feb0302960047"
+    },
+    "web/sounds/three.mp3": {
+      "bytes": 61238,
+      "sha256": "374b3a93f05832dd1544e645d69413b82272fdf8f88416ffc23c3a30686ea997"
+    },
+    "web/tadazz-application-runtime/renderer.css": {
+      "bytes": 474520,
+      "sha256": "412eefdf8864b1b3c747fc72790e2a4bbe16399311a29f0dfdf60d68f0e12fef"
+    },
+    "web/tadazz-application-runtime/renderer.mjs": {
+      "bytes": 2993069,
+      "sha256": "880a42114bed82106ce31d9d361d84d9bf5c96d215e9a2cb82b8943d745a429a"
+    },
+    "web/tadazz-design-reference/favicon-z-64-20261110.png": {
+      "bytes": 6331,
+      "sha256": "368e3b274765d2fdd564065f38d3c2c137964d01cc062569827ebc112657ccf8"
+    },
+    "web/tadazz-design-reference/gallery/classroom-backdrop.svg": {
+      "bytes": 3170,
+      "sha256": "c3f05fc4b2e605845dc2ba05769fa42dba2573ad7309b8f1c5610c9065e41c90"
+    },
+    "web/tadazz-design-reference/gallery/crowd-backdrop.svg": {
+      "bytes": 2311,
+      "sha256": "d124b32437faf59fef1ff8dd6cc6c0a8f9946d90f6b673919d974bf922e83cd0"
+    },
+    "web/tadazz-design-reference/gallery/family-backdrop.svg": {
+      "bytes": 4548,
+      "sha256": "e7fd4710e60733eddf2bab7ca7ef28ef6a96f06599f72d9398fb83a256b8778e"
+    },
+    "web/tadazz-design-reference/gallery/finale-backdrop.svg": {
+      "bytes": 7919,
+      "sha256": "e82dbcc54efe5f8f6c4d1ae1deec2fae36b9c47108050ff2a23a1f80ef351172"
+    },
+    "web/tadazz-design-reference/gallery/generate-art.mjs": {
+      "bytes": 17369,
+      "sha256": "69541b0a1093e3c5e0c67112439c7d046854779bd83e54f1fe90cc28c6a3f2d0"
+    },
+    "web/tadazz-design-reference/gallery/picture-backdrop.svg": {
+      "bytes": 1967,
+      "sha256": "a9f1a0cc5e4d7fcef3a36788d312b9886fb37725dd51dbd71446f70c7c09a5a6"
+    },
+    "web/tadazz-design-reference/gallery/picture-balloon.svg": {
+      "bytes": 583,
+      "sha256": "bff541b51115f731aaa855aef54b7bc286f77ed4eb971f3074dcfcb68ff40566"
+    },
+    "web/tadazz-design-reference/gallery/picture-bicycle.svg": {
+      "bytes": 809,
+      "sha256": "b9a2275e3f77b13d37b7e41b8ff694b50ea95169cc206da79ea4bc7072bd78a3"
+    },
+    "web/tadazz-design-reference/gallery/picture-boat.svg": {
+      "bytes": 730,
+      "sha256": "32f14f4619cd1946a4066a56b6042143d477f0cc1daea2b5049b022a5c0025c3"
+    },
+    "web/tadazz-design-reference/gallery/picture-circle.svg": {
+      "bytes": 368,
+      "sha256": "e13601e87f5f2e2ecd6c03252c076127d5924e264afc1932a79b1ab73dd51241"
+    },
+    "web/tadazz-design-reference/gallery/picture-cloud.svg": {
+      "bytes": 496,
+      "sha256": "f6f1eb7db32143e3750cb3eb312a8613a14d28cbedbf81bc844e6ac97d4afd30"
+    },
+    "web/tadazz-design-reference/gallery/picture-leaf.svg": {
+      "bytes": 489,
+      "sha256": "feaf2458dfe0a5703e1a2bfbfc470824e361b164811fa44d6fc7ef91a25f033c"
+    },
+    "web/tadazz-design-reference/gallery/picture-rocket.svg": {
+      "bytes": 774,
+      "sha256": "d3ec6dd7de4260dfab461308dbb4bc6d472c151d57a8b7cf03de3ed86b8a0d01"
+    },
+    "web/tadazz-design-reference/gallery/picture-square.svg": {
+      "bytes": 318,
+      "sha256": "0bf66106e3b06a393155fe733e5a7e22faa9f0dbb53a18d2ef6d31a8593de408"
+    },
+    "web/tadazz-design-reference/gallery/picture-star.svg": {
+      "bytes": 726,
+      "sha256": "b319e68ce4b2644a5669563d8afbc6d1ca7ebe7f69a68909828330247e2a8d72"
+    },
+    "web/tadazz-design-reference/gallery/picture-sun.svg": {
+      "bytes": 1892,
+      "sha256": "a65bfc756a3fdaacb6da67baf9df3bfe461ab1b2b8884902730e037d85318ba9"
+    },
+    "web/tadazz-design-reference/gallery/picture-train.svg": {
+      "bytes": 761,
+      "sha256": "f2da95ddf936653587a354f1c401cb1e532864df7b2a794ec9be1be4c7d2e23c"
+    },
+    "web/tadazz-design-reference/gallery/picture-triangle.svg": {
+      "bytes": 318,
+      "sha256": "8f95700039371efdd11c53d12694260f83b5c68a8a3b05dce7c690f3ee39da1c"
+    },
+    "web/tadazz-design-reference/gallery/picture-umbrella.svg": {
+      "bytes": 559,
+      "sha256": "d34045388ee2a6c470d16f6d1301ebc968cc5bc057e4d8c3b7a77c9ab6863262"
+    },
+    "web/tadazz-design-reference/gallery/quiz-backdrop.svg": {
+      "bytes": 2079,
+      "sha256": "cdd233da9a51ab0cefe116ab5102a04876dd5c5473fb462286d879ef3d6cd427"
+    },
+    "web/tadazz-design-reference/gallery/story-backdrop.svg": {
+      "bytes": 8737,
+      "sha256": "81600fcd2e03025875e1bd14d013bb8399afc4aa3646ece4457ce4c2463a43de"
+    },
+    "web/tadazz-design-reference/gallery/team-backdrop.svg": {
+      "bytes": 1822,
+      "sha256": "271bd9068fd9e8bcd79081b270af243c739c25bed090459131c1fffe57f634e5"
+    },
+    "web/tadazz-design-reference/gallery/truth-backdrop.svg": {
+      "bytes": 1904,
+      "sha256": "e6efca4ebf4fca1fd25f58a92f6b0bdd2ebac47874639e9948db9b7027b63b20"
+    },
+    "web/tadazz-design-reference/great-guessoff-banana.webp": {
+      "bytes": 12420,
+      "sha256": "4604c875bc307e336e9ce18a301253e3a1b7c75b19c0133d77a6e1ac614ab4bb"
+    },
+    "web/tadazz-design-reference/great-guessoff-cherry.webp": {
+      "bytes": 32168,
+      "sha256": "fe6f1e7256b5de2af83a0a808a8ba7ef6432cbb1357c2b1e8b28f99b9b1925a0"
+    },
+    "web/tadazz-design-reference/great-guessoff-entertainer.webp": {
+      "bytes": 32970,
+      "sha256": "93d977d292e42d8296f142697fd259c088abd34c040468e9c5be291d72b0ec2b"
+    },
+    "web/tadazz-design-reference/great-guessoff-organiser.webp": {
+      "bytes": 32036,
+      "sha256": "3f6ed8780300337ad3ff2016da46f7c1e6a2f71c16d0578d8f17774e17db9252"
+    },
+    "web/tadazz-design-reference/great-guessoff-photographer.webp": {
+      "bytes": 29198,
+      "sha256": "929e5dbced727bda7a6a468ee5a44b1d7589626490221b8fda521883758ef111"
+    },
+    "web/tadazz-design-reference/great-guessoff-raspberry.webp": {
+      "bytes": 51472,
+      "sha256": "c94526300de9f959c608ddb400da04346b7918c2b3ac8d2971971ac5ae64236d"
+    },
+    "web/tadazz-design-reference/great-guessoff-snack-hunter.webp": {
+      "bytes": 37924,
+      "sha256": "8a84622c45c2c925b01b601af5e47434c7a5c01100d782e3e9d8e7040333ab68"
+    },
+    "web/tadazz-design-reference/great-guessoff-strawberry.webp": {
+      "bytes": 49502,
+      "sha256": "e116de706f74cc29b42ec0c08ddc9634f083171306f539f41faafa515e378b6f"
+    },
+    "web/tadazz-design-reference/marketing-exclaim.webp": {
+      "bytes": 19460,
+      "sha256": "090b7d7ac46428834537a19286167631b600ea72914b05c4fac7416ee59b6df1"
+    },
+    "web/tadazz-design-reference/marketing-icons.svg": {
+      "bytes": 3571,
+      "sha256": "bca131a95be247ba5789580406e85bc70ee8859e2268fd0d48052083a14d9b9a"
+    },
+    "web/tadazz-design-reference/marketing-logo.webp": {
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    "web/tadazz-design-reference/marketing-questions.webp": {
+      "bytes": 79910,
+      "sha256": "c0661f2e193d37758a315973990c5205c480fdd56b4c64eec4724cad6a867574"
+    },
+    "web/tadazz-design-reference/marketing-rays.webp": {
+      "bytes": 35080,
+      "sha256": "d1dbd3dbf6f9219a04fb5d162056e204d68e6c023ffffa1d898b41a87b10d3d4"
+    },
+    "web/tadazz-design-reference/marketing-stage.webp": {
+      "bytes": 242306,
+      "sha256": "cc754716cb22677b88e80bf7535e62647096d71275f2c95ec15fd15725fe8116"
+    },
+    "web/tadazz-design-reference/marketing-worlds.webp": {
+      "bytes": 56520,
+      "sha256": "cff8fe590f8a60c5aac67c859784101879215be7ba77b8d75c3b5d121cb573af"
+    },
+    "web/tadazz-design-reference/marketing-zb.webp": {
+      "bytes": 53972,
+      "sha256": "d3b8626a274c9f00cc12524e85e17eaea8fa7f7aeaa48248510f267e6ce56322"
+    },
+    "web/tadazz-design-reference/marketing-zl.webp": {
+      "bytes": 48894,
+      "sha256": "e478114cbfec416ca2135e8ab683461484da382e46be1334bcbe8cb4f3264271"
+    },
+    "web/tadazz-design-reference/marketing.css": {
+      "bytes": 72036,
+      "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309"
+    },
+    "web/tadazz-design-reference/originals/carnival-pop-backdrop.svg": {
+      "bytes": 6876,
+      "sha256": "b98e1b2eb6d9e889caf568e01e1c16a0dfbc19691486324767a40d2b51ab872a"
+    },
+    "web/tadazz-design-reference/originals/carnival-pop-poster.svg": {
+      "bytes": 7896,
+      "sha256": "5ee55320da6aa3791d0ac67e58fc2f81bf7f80d8ccbb86cddd25298ad51c3712"
+    },
+    "web/tadazz-design-reference/originals/crystal-future-backdrop.svg": {
+      "bytes": 7082,
+      "sha256": "b8d3f51357176be0a6285728d4481c80a3dc883f7c82a76cc39316d40a0dc31e"
+    },
+    "web/tadazz-design-reference/originals/crystal-future-poster.svg": {
+      "bytes": 8103,
+      "sha256": "562bc88c889092527cfffba937ba8b1ace1ad2b84fa8403d2d8d9cfa1366dc69"
+    },
+    "web/tadazz-design-reference/originals/magic-storybook-backdrop.svg": {
+      "bytes": 9442,
+      "sha256": "c3d7c170ded471a7aad7d392517dc515c57cb8e07b27897a6c03582ec3d7ce02"
+    },
+    "web/tadazz-design-reference/originals/magic-storybook-poster.svg": {
+      "bytes": 10468,
+      "sha256": "6586a4e080e2a756989e5083446e9c568b0f52a3f16f4f41cf185ccf6f1648a2"
+    },
+    "web/tadazz-design-reference/originals/mystery-noir-backdrop.svg": {
+      "bytes": 5227,
+      "sha256": "b5eb683888fdf42ae5b775db8d3ea5e5661d7fd4163dd12761cabdf83bedb9d4"
+    },
+    "web/tadazz-design-reference/originals/mystery-noir-poster.svg": {
+      "bytes": 6247,
+      "sha256": "86ef56e8e834bbf0bbac674f9324d7098e4b600e5ad7852f6ec62cddc4a4f747"
+    },
+    "web/tadazz-design-reference/originals/neon-arcade-backdrop.svg": {
+      "bytes": 7390,
+      "sha256": "29b0f2d19ebf8b552ce27c56ed31ebddcd7995652ee1d8d376e4bc4fe43ec861"
+    },
+    "web/tadazz-design-reference/originals/neon-arcade-poster.svg": {
+      "bytes": 8404,
+      "sha256": "c07a9a298f7816b65106a65c765e5c8165c38166224f55ab51dad20b8943a5c3"
+    },
+    "web/tadazz-design-reference/originals/retro-tv-backdrop.svg": {
+      "bytes": 2427,
+      "sha256": "fcae6b471845d8f694b931d441d0e4a001dbb3c2b93cd30bef2b3a139a6b9a24"
+    },
+    "web/tadazz-design-reference/originals/retro-tv-poster.svg": {
+      "bytes": 3439,
+      "sha256": "b9731256d35251c74145c7d33bb97a41d9315c206e03899b09e20fefa268cf8e"
+    },
+    "web/tadazz-design-reference/originals/royal-quiz-backdrop.svg": {
+      "bytes": 5006,
+      "sha256": "fc5568f6a045b94a2f9a403c423745cebcec29c35fe6b26715459d930e8eb6e1"
+    },
+    "web/tadazz-design-reference/originals/royal-quiz-poster.svg": {
+      "bytes": 6022,
+      "sha256": "837b97043a67b4f0e6cdfe9012e7d807fdd2e033afe727bbbc70f757f7141a10"
+    },
+    "web/tadazz-design-reference/originals/sports-arena-backdrop.svg": {
+      "bytes": 3278,
+      "sha256": "1f9cc91ce90d8c6d05444399e657c92521b512514d94f7397f9c8e4716ab738f"
+    },
+    "web/tadazz-design-reference/originals/sports-arena-poster.svg": {
+      "bytes": 4295,
+      "sha256": "563e22fc285beba6ba53a7b25016c0d058285ac1c709043d192bb448c39ac64a"
+    },
+    "web/tadazz-design-reference/studio-blue.webp": {
+      "bytes": 53972,
+      "sha256": "d3b8626a274c9f00cc12524e85e17eaea8fa7f7aeaa48248510f267e6ce56322"
+    },
+    "web/tadazz-design-reference/studio-icons.svg": {
+      "bytes": 3352,
+      "sha256": "f51ebefd4edfc2cd3cf4854b6257e76d9b4ece1ff4a9b75f56c555a51d9e807e"
+    },
+    "web/tadazz-design-reference/studio-lime.webp": {
+      "bytes": 48894,
+      "sha256": "e478114cbfec416ca2135e8ab683461484da382e46be1334bcbe8cb4f3264271"
+    },
+    "web/tadazz-design-reference/studio-logo.webp": {
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    "web/tadazz-design-reference/studio-questions.webp": {
+      "bytes": 79910,
+      "sha256": "c0661f2e193d37758a315973990c5205c480fdd56b4c64eec4724cad6a867574"
+    },
+    "web/tadazz-design-reference/studio-stage.webp": {
+      "bytes": 242306,
+      "sha256": "cc754716cb22677b88e80bf7535e62647096d71275f2c95ec15fd15725fe8116"
+    },
+    "web/tadazz-design-reference/studio-worlds.webp": {
+      "bytes": 56520,
+      "sha256": "cff8fe590f8a60c5aac67c859784101879215be7ba77b8d75c3b5d121cb573af"
+    },
+    "web/tadazz-design-reference/studio.css": {
+      "bytes": 1927702,
+      "sha256": "119e2a3edc6050f778e7db424bb9242bb3e0815f2535f0d3e42c01c32b7acea4"
+    },
+    "web/tadazz-favicon-z-20261108.png": {
+      "bytes": 1223522,
+      "sha256": "0773459d325e1903f56fdc8542560a98c9021e2a26e8b4c1ccfa5ae61b2a410f"
+    },
+    "web/tadazz-show/demos/cosmic/v1/backdrop.png": {
+      "bytes": 2228060,
+      "sha256": "7a613b3b59e2c6f89f081ca2b5cf4cd84e4f54e94341212a45da726b36446fe7"
+    },
+    "web/tadazz-show/demos/cosmic/v1/logo.png": {
+      "bytes": 11791,
+      "sha256": "9057bad3a21e098f26494c056fa725b05943d2ed53a4df67116ae16fe7f9007a"
+    },
+    "web/tadazz-show/demos/cosmic/v1/opening.json": {
+      "bytes": 1121,
+      "sha256": "4ec6b0de97a844b7f46ae1190d806fe90f7cda7f18f773e65c3e0dca51ad136b"
+    },
+    "web/tadazz-show/demos/cosmic/v1/opening.webm": {
+      "bytes": 145492,
+      "sha256": "a517338c881a4f1b674a862839d03f849e770a3ee27a35356c0aa0d7a4d338a0"
+    },
+    "web/tadazz-show/demos/cosmic/v2/backdrop.png": {
+      "bytes": 2228060,
+      "sha256": "7a613b3b59e2c6f89f081ca2b5cf4cd84e4f54e94341212a45da726b36446fe7"
+    },
+    "web/tadazz-show/demos/cosmic/v2/opening.json": {
+      "bytes": 574,
+      "sha256": "e02fddf90cafac0427d291fa658b3b6dcd4e8af76e45fe4cc8b369cbdabd7697"
+    },
+    "web/tadazz-show/demos/cosmic/v2/opening.webm": {
+      "bytes": 151150,
+      "sha256": "09919adec55d6463e8bb532b98abe20a5d0ff9e3334b2486e0eff7d9537a7304"
+    },
+    "web/tadazz-show/demos/jade/v1/backdrop.png": {
+      "bytes": 2183148,
+      "sha256": "4ea30988916082f5600ec49ae27472fa90490b21e160bc34a828add0c07baebd"
+    },
+    "web/tadazz-show/demos/jade/v1/logo.png": {
+      "bytes": 11217,
+      "sha256": "ef6eb964850cd2992416104dbf161a1d369acb5413f60fcee810c7635460ed1e"
+    },
+    "web/tadazz-show/demos/jade/v1/opening.json": {
+      "bytes": 1120,
+      "sha256": "2232e53b589b83df629dcc772c4996af010750ba37b0e6582662424d08ee048c"
+    },
+    "web/tadazz-show/demos/jade/v1/opening.webm": {
+      "bytes": 158881,
+      "sha256": "2f570937511660da009fa1dcc65fd406d461bc7e027b34a99d84b0445b2bc485"
+    },
+    "web/tadazz-show/demos/jade/v2/backdrop.png": {
+      "bytes": 2183148,
+      "sha256": "4ea30988916082f5600ec49ae27472fa90490b21e160bc34a828add0c07baebd"
+    },
+    "web/tadazz-show/demos/jade/v2/opening.json": {
+      "bytes": 573,
+      "sha256": "ea3bc7bba8f09cd73b98bee3c49e7fdae1852766c93723ec2203c377b1e9d107"
+    },
+    "web/tadazz-show/demos/jade/v2/opening.webm": {
+      "bytes": 157352,
+      "sha256": "e9d119aeb6b20b8a74c3bf5b9da6f56a056198375acd21a2b7f03b14c6ee3894"
+    },
+    "web/tadazz-show/family-mixup/family-emblem.webp": {
+      "bytes": 149322,
+      "sha256": "b05ba0081c4e7b4ba736725279545f85f5504827d581fba76fdfec4091ce352a"
+    },
+    "web/tadazz-show/family-mixup/media/biscuit-observe-poster.png": {
+      "bytes": 23977,
+      "sha256": "c247377acc89af3d494d760c0da7aae685a9c4b9354b39427cbda9eb896ef97e"
+    },
+    "web/tadazz-show/family-mixup/media/biscuit-observe.mp4": {
+      "bytes": 68555,
+      "sha256": "65f7f50c461cb010d634da0b73ff2795ad67cf2f98bfde5a0d124db983ac1201"
+    },
+    "web/tadazz-show/family-mixup/media/breakfast-observe-poster.png": {
+      "bytes": 1498064,
+      "sha256": "8196df1ac11d3594d86ce8b4b793a97d7cfd42663edb3c80c090e892f07ecd1a"
+    },
+    "web/tadazz-show/family-mixup/media/breakfast-observe.mp4": {
+      "bytes": 166472,
+      "sha256": "6f3c641f16ece75e7feb6c9ef119e1a2199d26b93efd69f676538969354040c0"
+    },
+    "web/tadazz-show/family-mixup/media/breakfast.png": {
+      "bytes": 2058578,
+      "sha256": "0731676838803b7333962eeba42c326fa5b2b3601755ec0d29463d174f67e1b4"
+    },
+    "web/tadazz-show/family-mixup/media/cake-boxes.png": {
+      "bytes": 106903,
+      "sha256": "d1d1ee1f97ab63ac5bff1e9e2a9fbb81e9a462ab33b1deb156cbc9466015d231"
+    },
+    "web/tadazz-show/family-mixup/media/cake-boxes.svg": {
+      "bytes": 2812,
+      "sha256": "0f83c722b074757d8ed93d16ff2c9245a5b3d3be19d6b6d77d2ffcdc33f0f52f"
+    },
+    "web/tadazz-show/family-mixup/media/car-observe-poster.png": {
+      "bytes": 22971,
+      "sha256": "05f15f3c6c6e07da15069e21a2148929722dce393734b48d95d59e5338fcfdb8"
+    },
+    "web/tadazz-show/family-mixup/media/car-observe.mp4": {
+      "bytes": 85239,
+      "sha256": "fea28205d7c462921e6b6ac2e59d2977aa4ebe9c8ad0a63ddbcf2fde66b28625"
+    },
+    "web/tadazz-show/family-mixup/media/cups-observe-poster.png": {
+      "bytes": 24605,
+      "sha256": "0d8edda00723f949476d0fa1847721ed39860c5277a5a784d0a7dbdf3dedb865"
+    },
+    "web/tadazz-show/family-mixup/media/cups-observe.mp4": {
+      "bytes": 106114,
+      "sha256": "af7dc8db637440423a0c3c4b933c443aaaffbe00173fe3e212ddb0be8564908d"
+    },
+    "web/tadazz-show/family-mixup/media/duck-question.png": {
+      "bytes": 81913,
+      "sha256": "90f65a22b9874965074a16687eac6025b75b595e133892a1e5c6c8c789a46fbf"
+    },
+    "web/tadazz-show/family-mixup/media/duck-question.svg": {
+      "bytes": 2396,
+      "sha256": "7aa87f4033a076384277641b4a701ed966e061ec5580f59a7f3c7e4cf4e42541"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-1.png": {
+      "bytes": 15205,
+      "sha256": "3a6977140db160ec730503491205e9e9ddede022057d79e3327ecfa4bd868499"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-1.svg": {
+      "bytes": 1842,
+      "sha256": "1f5b2706dbf0aca90339e0c8978fde2e7d28981d84de72630f4aca81bc82178c"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-2.png": {
+      "bytes": 15497,
+      "sha256": "98f344d6d5b33e231f58280b4b8aa1fac4dfeec118c74c143bfa8686f6c546ad"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-2.svg": {
+      "bytes": 1842,
+      "sha256": "5d86f2a41f298b3232629638b068505bfdb6ed5819f2babe17f76e02cdc46174"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-3.png": {
+      "bytes": 15286,
+      "sha256": "db408892209d20843e437e1ad10746795c918dd1c634c109dd1f9a7cf03826a4"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-3.svg": {
+      "bytes": 1842,
+      "sha256": "a14ccb67a793fde71db8c2d1941a6bb0e1768d7810a702369f2aa66333f81064"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-4.png": {
+      "bytes": 15363,
+      "sha256": "c26f2be826a21b5e5dc37e2b48d3ebd5e5fd77bffbc74d466246bce6cd4f0a86"
+    },
+    "web/tadazz-show/family-mixup/media/duck-shadow-4.svg": {
+      "bytes": 1842,
+      "sha256": "39c8a9f974203f2870a816f4806f6863eb351739d8767f64e46af2d06d21854e"
+    },
+    "web/tadazz-show/family-mixup/media/duck.png": {
+      "bytes": 1542771,
+      "sha256": "51c7ea0eb41e02cdb55474caa9c7005cedbf07a48e7a72fd331f2798cece2367"
+    },
+    "web/tadazz-show/family-mixup/media/elephant.png": {
+      "bytes": 2986588,
+      "sha256": "d9c0b0e1776cd626ba43afc35912f1e5f7382da7ff239b9d1a5ef230b70f4467"
+    },
+    "web/tadazz-show/family-mixup/media/fox.png": {
+      "bytes": 2826099,
+      "sha256": "5523d443ef4a5a4276b8bccb0f04d4bf303d5282be8f526f8c967fdfa5fff162"
+    },
+    "web/tadazz-show/family-mixup/media/hidden-ducks.png": {
+      "bytes": 90006,
+      "sha256": "0228a20072fe9cb167670ac3d96346c7889733617d8e1d138b5530c4334c89ad"
+    },
+    "web/tadazz-show/family-mixup/media/hidden-ducks.svg": {
+      "bytes": 5914,
+      "sha256": "2330845e462131f32919d6b08d0adb6ede5220b4dd005363115f46feeaba1057"
+    },
+    "web/tadazz-show/family-mixup/media/kangaroo.png": {
+      "bytes": 2452501,
+      "sha256": "882909bc2bab316cbef4ddf6693c34d25aa0d9b04848aaee1a046f17b92ae76b"
+    },
+    "web/tadazz-show/family-mixup/media/manifest.json": {
+      "bytes": 32702,
+      "sha256": "5205ad36d9fc18f54386194c48a4664f8bf7bfb338b34e68ac391d2438b9cf19"
+    },
+    "web/tadazz-show/family-mixup/media/missing-piece.png": {
+      "bytes": 77757,
+      "sha256": "eac68606364b9cda0c435faee1e19ba34122aece3359e0d2f75d99bced7d0dd9"
+    },
+    "web/tadazz-show/family-mixup/media/missing-piece.svg": {
+      "bytes": 1532,
+      "sha256": "dc5488189cfe7e543e7156fc944b2bc6b13adcd7d8880280c08df1a7603d5bca"
+    },
+    "web/tadazz-show/family-mixup/media/objects-observe-poster.png": {
+      "bytes": 17705,
+      "sha256": "949202da3a9c64269e6d9f3802711863d4a703750a43d27bdbf92f5f74cdd213"
+    },
+    "web/tadazz-show/family-mixup/media/objects-observe.mp4": {
+      "bytes": 79811,
+      "sha256": "5a47335e8a9245543ef8dadf62b00074e8962651d8c6943d213e57cdf603023f"
+    },
+    "web/tadazz-show/family-mixup/media/octopus.png": {
+      "bytes": 2849048,
+      "sha256": "42202dda2abdf40be98a6a8852a5cd558fb7bc1cff769b89b8b88525d4316aa2"
+    },
+    "web/tadazz-show/family-mixup/media/penguin.png": {
+      "bytes": 2270075,
+      "sha256": "f9154088c11aefca8164e42da13f5eb5b8dc87b16e2446c5e19062e6bf98d288"
+    },
+    "web/tadazz-show/family-mixup/media/piece-a.png": {
+      "bytes": 37850,
+      "sha256": "7d2e53c05509e83f14ce8c0497b495db271c0929dc6d3c6584339c712af10775"
+    },
+    "web/tadazz-show/family-mixup/media/piece-a.svg": {
+      "bytes": 1263,
+      "sha256": "18ef27c4fcf4fbd6b909e38438dcd38c40bb894bec6e90532dba965a1925c3cc"
+    },
+    "web/tadazz-show/family-mixup/media/piece-b.png": {
+      "bytes": 37975,
+      "sha256": "8dc205ed5b0eb7f0b76e3a976916edde1a789cc4f35de7613586189824e5938a"
+    },
+    "web/tadazz-show/family-mixup/media/piece-b.svg": {
+      "bytes": 1261,
+      "sha256": "639c51b0ee71e71df74259f414827e0610cb220be4f56a36f4e6f5330aaa51ff"
+    },
+    "web/tadazz-show/family-mixup/media/piece-c.png": {
+      "bytes": 37557,
+      "sha256": "3519e4e5a6c6306e90ae4ee9dab171ba7fb8d832cb2ef27c9bfef32005420f45"
+    },
+    "web/tadazz-show/family-mixup/media/piece-c.svg": {
+      "bytes": 1263,
+      "sha256": "a9c6466e3c4ae7cac09376eae6e8bbaa02535bf6ab40ee7a3d2b5cf5b7d955b7"
+    },
+    "web/tadazz-show/family-mixup/media/piece-d.png": {
+      "bytes": 37727,
+      "sha256": "6cc88d6c48f3d0d99519b34f1b4b4d543b6a1f245364a6c7e82a92f7b214aa91"
+    },
+    "web/tadazz-show/family-mixup/media/piece-d.svg": {
+      "bytes": 1263,
+      "sha256": "6c482daa6287771fcf8a3cdbb85a9835e57d1ab758c29245b608c5769ae5d35b"
+    },
+    "web/tadazz-show/family-mixup/media/polar-bear.png": {
+      "bytes": 2376817,
+      "sha256": "d3d43993ceb1fef638321eb54fd57c001b9206b0ceb9ceb2d59a3419a265223a"
+    },
+    "web/tadazz-show/family-mixup/media/rabbit.png": {
+      "bytes": 2749593,
+      "sha256": "d73038398e294979969a71a235f5dfee9c93b2ee8da53ac71e619ccc65e6990d"
+    },
+    "web/tadazz-show/family-mixup/media/race-observe-poster.png": {
+      "bytes": 25721,
+      "sha256": "dd60a30cc4a7f066007ef3892c4cbf4f733bc91b215724f7b2c18ca8e0628e42"
+    },
+    "web/tadazz-show/family-mixup/media/race-observe.mp4": {
+      "bytes": 75144,
+      "sha256": "c377cd52f057ec5c541bc03c5a2dc89ba3f78fcc5e463cc5e5eff41a1683fb15"
+    },
+    "web/tadazz-show/family-mixup/media/race-reveal-poster.png": {
+      "bytes": 20435,
+      "sha256": "16bf987cb6452776eff604b052cf4606afaa06f49de1f21172f1ea179cbdbef1"
+    },
+    "web/tadazz-show/family-mixup/media/race-reveal.mp4": {
+      "bytes": 51432,
+      "sha256": "f10f941e744f2dd25dc4ae935c34316c75379b2f5a98395d4a6b2802a833f9d5"
+    },
+    "web/tadazz-show/family-mixup/media/rebus-man-overboard.png": {
+      "bytes": 73039,
+      "sha256": "94fd22d7c5486c1aac9928d0addab6eff4aad9d1d5511bc8cded8cae7513ed45"
+    },
+    "web/tadazz-show/family-mixup/media/rebus-man-overboard.svg": {
+      "bytes": 1301,
+      "sha256": "b642f197d21a1a20374dc71f00e011d71241c4272bf3eebea1b5e742831946c0"
+    },
+    "web/tadazz-show/family-mixup/media/rotation.png": {
+      "bytes": 104183,
+      "sha256": "ea48aa38eb5e2a38e4806df3361510f674039c3a4f56fcb3d93a1a48081e414f"
+    },
+    "web/tadazz-show/family-mixup/media/rotation.svg": {
+      "bytes": 3180,
+      "sha256": "d2c1fa5d1d3b61400f20c4326015f357bdd44ae514ee7091a80d5170dbad0f80"
+    },
+    "web/tadazz-show/family-mixup/media/shape-circle.png": {
+      "bytes": 31570,
+      "sha256": "b06f73805a6cf523d6f5bfc049e340eb8566d3a8625091b5cd056e9aee1b63d5"
+    },
+    "web/tadazz-show/family-mixup/media/shape-circle.svg": {
+      "bytes": 1069,
+      "sha256": "c23dd20c5a199aa99604c6fb6caa15f5a90293e524442cffb903520bea030c15"
+    },
+    "web/tadazz-show/family-mixup/media/shape-pattern.png": {
+      "bytes": 63814,
+      "sha256": "fd5b9704540b8dd0fbd1e0723fee2248fc40cf7c9f2c64369fe1fa1f4b1df5b0"
+    },
+    "web/tadazz-show/family-mixup/media/shape-pattern.svg": {
+      "bytes": 1520,
+      "sha256": "2463e87fc60c4adf621aed3eb00c8e914e06abee2ff441b992b97388cbbf7815"
+    },
+    "web/tadazz-show/family-mixup/media/shape-square.png": {
+      "bytes": 27272,
+      "sha256": "3e38574f5834f328e5865dcf487c948987eba23a1a8ec3a13a035b75d06bf7f9"
+    },
+    "web/tadazz-show/family-mixup/media/shape-square.svg": {
+      "bytes": 1090,
+      "sha256": "08d77bc76c12f84b4747fc1c9709b242d8b7ee5529536b5533bac10e55564099"
+    },
+    "web/tadazz-show/family-mixup/media/shape-star.png": {
+      "bytes": 31973,
+      "sha256": "d9f3d13e07199a8398cf6826ae9f828bef58674b981b3b7c91c9a5a31e42297c"
+    },
+    "web/tadazz-show/family-mixup/media/shape-star.svg": {
+      "bytes": 1193,
+      "sha256": "e8eca04f987f2276c23e777082f0ee0542b3153998246feb51ab08e41beea32f"
+    },
+    "web/tadazz-show/family-mixup/media/shape-triangle.png": {
+      "bytes": 29238,
+      "sha256": "03249eea9bc5d64669533037bdd2d974bafc99022bf96f7df2f7f044694a56b7"
+    },
+    "web/tadazz-show/family-mixup/media/shape-triangle.svg": {
+      "bytes": 1067,
+      "sha256": "973091d2dcd7465c8522eff53deb5a606c17363dea01e6de43abf7416e352da8"
+    },
+    "web/tadazz-show/family-mixup/media/square-grid.png": {
+      "bytes": 52277,
+      "sha256": "961e5d2a68fcdc7be454a78e264ded7326d358468da7050f7813a9b7ce72cb1c"
+    },
+    "web/tadazz-show/family-mixup/media/square-grid.svg": {
+      "bytes": 1220,
+      "sha256": "4d218541c4f7f8a0118b30c74b833c6cc53610d30bdfae1f8947f2e7764b981d"
+    },
+    "web/tadazz-show/family-mixup/media/suitcases.png": {
+      "bytes": 168500,
+      "sha256": "af31229ed34611449629cb9624aa9a169a6d9ebd8ae90bd57f1c0cde5550c0c1"
+    },
+    "web/tadazz-show/family-mixup/media/suitcases.svg": {
+      "bytes": 4251,
+      "sha256": "aacebff49ef9051dd297f132fef812098da894c3dbc4e80afbd964d3966b8d1e"
+    },
+    "web/tadazz-show/family-mixup/media/toothbrush-full.png": {
+      "bytes": 1727275,
+      "sha256": "9f3c98540e880a00466ac6b7095daebdce9cef33223101b1b87814769c21e1cc"
+    },
+    "web/tadazz-show/family-mixup/media/toothbrush-macro.png": {
+      "bytes": 1846886,
+      "sha256": "e3e62459f0b338405abd181302f17e5937be13fa58a2f0f8384cb7d675e4b9fe"
+    },
+    "web/tadazz-show/family-mixup/media/treasure-routes.png": {
+      "bytes": 75760,
+      "sha256": "f7374ecc389a3c72d8469e53cb52dc6c5e448103b1f23c61bfabb3d40d9c6dc3"
+    },
+    "web/tadazz-show/family-mixup/media/treasure-routes.svg": {
+      "bytes": 3913,
+      "sha256": "090ad91b0d24002f8ec10c98cbeb9b4b0e6a0d4e113b30c553f8aeadb1fa11f0"
+    },
+    "web/tadazz-show/family-mixup/media/validation.json": {
+      "bytes": 1731,
+      "sha256": "9cd0b6b0d1b737a9776c462f3251db03d74c75199fbc8cad4b05141b54d99dea"
+    },
+    "web/tadazz-show/family-mixup/media/vault-closed.png": {
+      "bytes": 104405,
+      "sha256": "8fbecbaa88e2352a967f7bbd207950e73fa22491d8b4f595890d931eeb486fad"
+    },
+    "web/tadazz-show/family-mixup/media/vault-closed.svg": {
+      "bytes": 2567,
+      "sha256": "ebaac8cbf800cc38bdc2e08aa9ea1a1fdb9df9fdd37d6247dc69acacebd7aee2"
+    },
+    "web/tadazz-show/family-mixup/media/whisk-observe-poster.png": {
+      "bytes": 25731,
+      "sha256": "991c85a4a090ff27356df2934e1981de0aa4bfad55cd5e2ec8dcc799baa84e86"
+    },
+    "web/tadazz-show/family-mixup/media/whisk-observe.mp4": {
+      "bytes": 177683,
+      "sha256": "19a6def4fd7cdbab40a8f4230d6a4f5da7270decf0450ad9117ed437c04207dd"
+    },
+    "web/tadazz-show/family-mixup/media/whisk-reveal-poster.png": {
+      "bytes": 26666,
+      "sha256": "b03ffb2725cbdd02851f06e975d53ff613733fde1c9c9a62d7a93ef1b6efc542"
+    },
+    "web/tadazz-show/family-mixup/media/whisk-reveal.mp4": {
+      "bytes": 40166,
+      "sha256": "4861b01e2ba60147ae4e1c768be8e6a0d0f6b24355c1a5ec61e96cf224ee3f97"
+    },
+    "web/tadazz-show/family-mixup/media/wombat.png": {
+      "bytes": 3185794,
+      "sha256": "849ab236212013f604ce780049e9ddf41356e6764b19e2548de5025d059f79a4"
+    },
+    "web/tadazz-show/family-mixup/poster.webp": {
+      "bytes": 140836,
+      "sha256": "bdd10ed3f5307eeb8e7345eafa274ece6b98cf77f4c8b126eea464afe498244e"
+    },
+    "web/tadazz-show/family-mixup/stage-bright.webp": {
+      "bytes": 46084,
+      "sha256": "37e9919a1a900822c8b359eab473fc6102c9b007147639031b469448f4184b81"
+    },
+    "web/tadazz-show/family-mixup/stage-finale.webp": {
+      "bytes": 84312,
+      "sha256": "383f1156c0d35dceb3a6171aa1fc16a46804b20b8a73779754429778ed099422"
+    },
+    "web/tadazz-show/gallery/classroom-backdrop.png": {
+      "bytes": 940184,
+      "sha256": "84c60d60ddc6705014f4076988cbc4fdb5d30fbd056bda8c07355ea00502d8f2"
+    },
+    "web/tadazz-show/gallery/crowd-backdrop.png": {
+      "bytes": 835183,
+      "sha256": "cfcf740185d8ea3fceb6aec1ab41cd5e610eb8047577f07ab74ad08a32458a61"
+    },
+    "web/tadazz-show/gallery/family-backdrop.png": {
+      "bytes": 749007,
+      "sha256": "81661db1335b650938936bf8702c98192101b6e2d946504e74530f02a5676d23"
+    },
+    "web/tadazz-show/gallery/finale-backdrop.png": {
+      "bytes": 768508,
+      "sha256": "ef1d48e912d19dd1421b3a77ef77eb9221f1c5fd8880fcba8aecea00c21b6d7e"
+    },
+    "web/tadazz-show/gallery/picture-backdrop.png": {
+      "bytes": 749990,
+      "sha256": "b074c5cbcb9fe6ade519b2bab7ad3017a2ef3d51fdb6e4adb441de9dbf9c9e40"
+    },
+    "web/tadazz-show/gallery/picture-balloon.png": {
+      "bytes": 20407,
+      "sha256": "f6a94336a4b886a88a4536917fbaa75b75851b89d78b9ae47922e7632a864939"
+    },
+    "web/tadazz-show/gallery/picture-bicycle.png": {
+      "bytes": 26444,
+      "sha256": "17412045e0b555ced3c10161484737890bba70edd1def4fc12599b2be2d7c436"
+    },
+    "web/tadazz-show/gallery/picture-boat.png": {
+      "bytes": 19555,
+      "sha256": "f6ac0b8e71804d9a875944a39e16af2e4e2ef2f1a3cabdf8f8e6e96fdddb5be7"
+    },
+    "web/tadazz-show/gallery/picture-circle.png": {
+      "bytes": 19152,
+      "sha256": "156c276eed8103a31d394db26813e3a4f0dd0ee164fe3f453dd5c24b62632563"
+    },
+    "web/tadazz-show/gallery/picture-cloud.png": {
+      "bytes": 20139,
+      "sha256": "796dfd8f3dcc5dff7a1f596c01d2eaf62a7c41b5b118f3286fcce9aad0a1e65f"
+    },
+    "web/tadazz-show/gallery/picture-leaf.png": {
+      "bytes": 26881,
+      "sha256": "8ca834a1151c1e56176dbcbc77f416434bff4b3959400a055a203ce331cdf3c0"
+    },
+    "web/tadazz-show/gallery/picture-rocket.png": {
+      "bytes": 25318,
+      "sha256": "91a8ad9028260c992f7ab580456ca28c7159bea15fa613456da5263f743aad2b"
+    },
+    "web/tadazz-show/gallery/picture-square.png": {
+      "bytes": 10223,
+      "sha256": "46bdc7dc816164bd5e4acc5abf025ad1deeea4cf6f328ebd71f74ab0de6cdb8e"
+    },
+    "web/tadazz-show/gallery/picture-star.png": {
+      "bytes": 23708,
+      "sha256": "75af93d0b4f9ae4e9fb4bd247a71bf05c3e424ade0d4286e32521bebca4bb249"
+    },
+    "web/tadazz-show/gallery/picture-sun.png": {
+      "bytes": 23324,
+      "sha256": "65ab4fab47cc04dd648d707dd647a69ee2dcb3c97103003d446defc424f64684"
+    },
+    "web/tadazz-show/gallery/picture-train.png": {
+      "bytes": 17211,
+      "sha256": "a747cefc8431f62e9c98529cd2f4fb2e507e8798bd4478fc24f908b4f984fbd9"
+    },
+    "web/tadazz-show/gallery/picture-triangle.png": {
+      "bytes": 17220,
+      "sha256": "836ff9ffe35a7b87e29585a83ccf0a526f4f8c233ed3cd0895f5a064f21c6cc3"
+    },
+    "web/tadazz-show/gallery/picture-umbrella.png": {
+      "bytes": 24010,
+      "sha256": "6bdd09cf2131b0b12b773a1839f08edeac660860911cf77f2756d3f34a7899b6"
+    },
+    "web/tadazz-show/gallery/quiz-backdrop.png": {
+      "bytes": 734295,
+      "sha256": "7ab696a8198b8e7e81c964cf311dd45d2989a24e99dcc685156cc932a58ff03d"
+    },
+    "web/tadazz-show/gallery/story-backdrop.png": {
+      "bytes": 901875,
+      "sha256": "25dcb1b0fbf29a3704cebdf3bde28b2d1303f4dab402dc44274660ff0f6ffad8"
+    },
+    "web/tadazz-show/gallery/team-backdrop.png": {
+      "bytes": 722035,
+      "sha256": "d25d1daa7fa72f142186961f0fcd0ad4f25d854b489e84d7e98d6d2aa4330cd2"
+    },
+    "web/tadazz-show/gallery/truth-backdrop.png": {
+      "bytes": 686251,
+      "sha256": "2cbc4b2a003c008fef54642023bc48d464d89695be24b2acbeb38267f5a22821"
+    },
+    "web/tadazz-show/great-guessoff/banana.webp": {
+      "bytes": 14294,
+      "sha256": "e44f8561d297021b8a94dc39d3c439fa0aaee59f190e2fbf754b4d992eec3097"
+    },
+    "web/tadazz-show/great-guessoff/cherry.webp": {
+      "bytes": 36770,
+      "sha256": "4650312d662191d34760e42ed1fb0be2174995a69759511a17653bcdc3fa69cc"
+    },
+    "web/tadazz-show/great-guessoff/entertainer.webp": {
+      "bytes": 36614,
+      "sha256": "fd0481ec67574c24ccd148686a4b4fe93bbd979b6a56c6fc943f6375d53772db"
+    },
+    "web/tadazz-show/great-guessoff/organiser.webp": {
+      "bytes": 35640,
+      "sha256": "e44111b0850900cb3b3a8b18505ebf818f1449a5b7e94c320d4bb7a37d10f03e"
+    },
+    "web/tadazz-show/great-guessoff/photographer.webp": {
+      "bytes": 32198,
+      "sha256": "76e319d433c653bf998a1de812f39b8e37d15a88fefbc10005d7a13f6ee835a9"
+    },
+    "web/tadazz-show/great-guessoff/raspberry.webp": {
+      "bytes": 60670,
+      "sha256": "27f7d9f54361b86dd573c53d5752f33c1df7f8b528df1f2f30a542e614ef78ca"
+    },
+    "web/tadazz-show/great-guessoff/snack-hunter.webp": {
+      "bytes": 41866,
+      "sha256": "88d90d5463b4e399f133b1a9d618a115ed7c22cb8f409b05dc87977e04b80f41"
+    },
+    "web/tadazz-show/great-guessoff/strawberry.webp": {
+      "bytes": 56568,
+      "sha256": "e83e15aea67e1a93091a9536b336fe26ed79518819f92b07302e05b0e99e9574"
+    },
+    "web/tadazz-show/motion/backdrop.webp": {
+      "bytes": 94502,
+      "sha256": "a76a50432f43313d29e78f625302a256e7e7b71db322612c4b66ee3aef0cf37e"
+    },
+    "web/tadazz-show/motion/logo.webp": {
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672"
+    },
+    "web/tadazz-show/music/balloons-forever.ogg": {
+      "bytes": 2962473,
+      "sha256": "63c963f6f90fe9aec17061089271038833dc161f9e08a3f40109eeb58f552b5a"
+    },
+    "web/tadazz-show/music/credits.html": {
+      "bytes": 1125,
+      "sha256": "3bf75206f9b0728ab5a6ff13d303f138d1d873e838ca7656c1c266fc759814ed"
+    },
+    "web/tadazz-show/music/cutie-patootie.mp3": {
+      "bytes": 784914,
+      "sha256": "1c3cafcf431726d25105ed8346271a9e69e35bdb09d40e418c55d46b6272f80c"
+    },
+    "web/tadazz-show/music/epic-main-menu.mp3": {
+      "bytes": 839514,
+      "sha256": "36377deb75d643232d583e509126919ec8feeb14a16dee734b1a9cbc778adf36"
+    },
+    "web/tadazz-show/music/platform/tadazz-boss-battle-20261106.mp3": {
+      "bytes": 3046160,
+      "sha256": "84cb8fc344ae1d52a9c8d25d38a633137994a9632c8a68568f38418a5a3f1960"
+    },
+    "web/tadazz-show/music/platform/tadazz-determination-20261106.mp3": {
+      "bytes": 5231002,
+      "sha256": "6a9821e5320933dd0b4445847911287563ec794cf0162291b882ffbb07fa1ebc"
+    },
+    "web/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3": {
+      "bytes": 2156220,
+      "sha256": "b0ae9562d2c9c8e3a5d445789ed9e1f6f0b201bdc2b57f07897eac9a03a66c36"
+    },
+    "web/tadazz-show/music/platform/tadazz-exploration-20261106.mp3": {
+      "bytes": 2553620,
+      "sha256": "432f9dc04fbbcffe9f14e5559e2d17a9167d7a2ca5fb5bc887543200ad6248a8"
+    },
+    "web/tadazz-show/music/platform/tadazz-fantasy-orchestral-20261106.mp3": {
+      "bytes": 3914876,
+      "sha256": "8bc3c4df066c16916bd6a44008bcbd571e06396f4b335013e9c11c81d6239c15"
+    },
+    "web/tadazz-show/music/platform/tadazz-prepare-to-fight-20261106.mp3": {
+      "bytes": 2426921,
+      "sha256": "755aa38c6583016480671354bde7aabf2f1ada789eb2c99b3e2504e507cf4ed6"
+    },
+    "web/tadazz-show/music/platform/tadazz-production-intro-20261106.wav": {
+      "bytes": 2116310,
+      "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07"
+    },
+    "web/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3": {
+      "bytes": 2161415,
+      "sha256": "bbd4db307419437e490b9285e594a0c15a30c29de87a384c36567e0c36201f3d"
+    },
+    "web/tadazz-show/opening/Animate_gameshow_stage_loop_c01e8a8a_1080p.mp4": {
+      "bytes": 5028530,
+      "sha256": "74e5f1d1114053ea55805af1d4b327eedab8092ef5ac088321220251175d4fac"
+    },
+    "web/tadazz-show/opening/Scene-1.json": {
+      "bytes": 1354334,
+      "sha256": "7da27b375f06da524a04fd51fadd651f91fb6a54a04a4f1b6dc39353fbdfe06b"
+    },
+    "web/tadazz-show/opening/TADAZZ-Opening-4-5s.json": {
+      "bytes": 1212173,
+      "sha256": "48037458d5aedef5055d6ca85f167b8fc079aa91e109b540eb81c554fa266f78"
+    },
+    "web/tadazz-show/originals/carnival-pop/backdrop.png": {
+      "bytes": 525426,
+      "sha256": "df0bb818ea6cfdec8f1d83bdee246bd003679c7b6ed8da4afa2bc6881520f815"
+    },
+    "web/tadazz-show/originals/carnival-pop/closing.wav": {
+      "bytes": 846764,
+      "sha256": "3d1cd6b7a0ae9b108ef93cb82cbd7fae95b2d68e16ba9845703fc01d7d23b0f2"
+    },
+    "web/tadazz-show/originals/carnival-pop/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "859504a36618071c1bc335e29e9379fcbe6856dcf01bd6039be429b2f34f0fc2"
+    },
+    "web/tadazz-show/originals/carnival-pop/final.wav": {
+      "bytes": 40616,
+      "sha256": "0c1a3d726d44096405c42ac861a7110d171f28d02c025f966787bdae312d0c9e"
+    },
+    "web/tadazz-show/originals/carnival-pop/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "70b34c5f032fe18ef9275d258316e5da0cb23027d5b997778b7e4c4be44b01d2"
+    },
+    "web/tadazz-show/originals/carnival-pop/lock.wav": {
+      "bytes": 88244,
+      "sha256": "2be59a52363c80a7b4795129f65c77311e9ec50f2d97ded95c4c250e98076ea6"
+    },
+    "web/tadazz-show/originals/carnival-pop/podium.wav": {
+      "bytes": 670364,
+      "sha256": "2a58b01a2a2ad8d77d4e957a6fb37567704929213b606a562982da392f88aa6d"
+    },
+    "web/tadazz-show/originals/carnival-pop/poster.png": {
+      "bytes": 478743,
+      "sha256": "aca9637b25090608db243562d612994e40b08a0e8b8ee796ba612b3c248d0afd"
+    },
+    "web/tadazz-show/originals/carnival-pop/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "d342ddae4fd735f27afcd015c954e6c30f09a94f23f2f437cd8a12774b52f3c2"
+    },
+    "web/tadazz-show/originals/carnival-pop/tick.wav": {
+      "bytes": 21212,
+      "sha256": "3041466c7977dcdad62af136822243e4347b5a736ba21e0c41e355007ebf6281"
+    },
+    "web/tadazz-show/originals/carnival-pop/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "4df52cc3f6105adcd089619a8132aa6be0b1253c8a0750723329f59d8e01e474"
+    },
+    "web/tadazz-show/originals/carnival-pop/transition.wav": {
+      "bytes": 132344,
+      "sha256": "05311c1b871c3b98846c6e97e1f3014ee0060d828a909f74a791c76261a4e1a2"
+    },
+    "web/tadazz-show/originals/carnival-pop/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "aeb01d3a385ed79e8825b4c3ea791d36c9e37f497d8a2427ea710de64b240c7c"
+    },
+    "web/tadazz-show/originals/carnival-pop/voting-bed.wav": {
+      "bytes": 3136044,
+      "sha256": "47c4e2ef2f880bf7499a9b8fc0d5e130369de161d0c2588c4ee2290aeeca4f1e"
+    },
+    "web/tadazz-show/originals/crystal-future/backdrop.png": {
+      "bytes": 775296,
+      "sha256": "e3144117a6605907a8cc875dcff0bdcc10143fe82153cf58eff99feaf94429f0"
+    },
+    "web/tadazz-show/originals/crystal-future/closing.wav": {
+      "bytes": 846764,
+      "sha256": "5322ed3ecedd9bb5686a15eac37406a0b28aeba997e85f060563344eeba18641"
+    },
+    "web/tadazz-show/originals/crystal-future/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "2441858b03752c84b5e029aebf15775b6e709d0fa8501d0650fa56fc939cb648"
+    },
+    "web/tadazz-show/originals/crystal-future/final.wav": {
+      "bytes": 40616,
+      "sha256": "fb7f0d8a1676139f979c88674ec103073b3e2a78ff1940ffeaf94031894d9c2f"
+    },
+    "web/tadazz-show/originals/crystal-future/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "b03d7cbea0b1b6035e87350734b69ed9a09635a496c946783aea53de46ecb4fc"
+    },
+    "web/tadazz-show/originals/crystal-future/lock.wav": {
+      "bytes": 88244,
+      "sha256": "7693cf82cc39d4d652c52e7978c46aee40c60db6497145da4746284842e0ad3f"
+    },
+    "web/tadazz-show/originals/crystal-future/podium.wav": {
+      "bytes": 670364,
+      "sha256": "2b203d8743beaaf2a16cface35fdf0ea75766c55297bdc566143353f871dc3d5"
+    },
+    "web/tadazz-show/originals/crystal-future/poster.png": {
+      "bytes": 690468,
+      "sha256": "1e0ce70c91b9447e4a6ca99f3bf70857173e02e8806a8f0e601c84d36f78b355"
+    },
+    "web/tadazz-show/originals/crystal-future/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "bd19b4c17e3d27b66797dc026d9b37034104cbc011e6fc6f228e3477475f39c8"
+    },
+    "web/tadazz-show/originals/crystal-future/tick.wav": {
+      "bytes": 21212,
+      "sha256": "96e7c8edbe37cc557e9eed9a6046436afe6601e901b40a44280397d94ea4efa2"
+    },
+    "web/tadazz-show/originals/crystal-future/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "4cfab8e521061f271101c0ce76668e4b4838a66b25986143a27e39e08e1405a0"
+    },
+    "web/tadazz-show/originals/crystal-future/transition.wav": {
+      "bytes": 132344,
+      "sha256": "4be02a7bce643025f003119bc118c308727627da1c19134a69794b0739f2e8d4"
+    },
+    "web/tadazz-show/originals/crystal-future/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "d6981597679528c3dfbc6cbe8bfbccf6d032bc61212622655630e932d9d5b0a0"
+    },
+    "web/tadazz-show/originals/crystal-future/voting-bed.wav": {
+      "bytes": 4233644,
+      "sha256": "1218a114752cb3dfdc758942ec3725747f3b952a1654feb4fee04ebc87e3f97a"
+    },
+    "web/tadazz-show/originals/magic-storybook/1.1.0/backdrop.webp": {
+      "bytes": 407310,
+      "sha256": "b753bd7f19f26d1de60f7f47370078ed7bfbc600e0d5bd8ee3868644072b6cc7"
+    },
+    "web/tadazz-show/originals/magic-storybook/1.1.0/poster.webp": {
+      "bytes": 471430,
+      "sha256": "c1cf7b4c25bf1ae7b8127f90bc53be6b2b22ee7a0637a3ee45a07a9a67d0a170"
+    },
+    "web/tadazz-show/originals/magic-storybook/backdrop.png": {
+      "bytes": 566857,
+      "sha256": "4d804e6222a6a42cd945dd7e0bc771570964b085cc366d88af79bf2c15bbd22f"
+    },
+    "web/tadazz-show/originals/magic-storybook/closing.wav": {
+      "bytes": 846764,
+      "sha256": "38c8a0efe1bb911194867cae4161e884fbb49dc2222ef9f62cfbcee53f17f13b"
+    },
+    "web/tadazz-show/originals/magic-storybook/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "8d4da399ca5d0a684301b8615828eb1d7d3dd6d92d0ef06217e7b3429287d40a"
+    },
+    "web/tadazz-show/originals/magic-storybook/final.wav": {
+      "bytes": 40616,
+      "sha256": "997321f3f18f0ccb986db0803f67a76cc81426161210712feed285ff20f23e73"
+    },
+    "web/tadazz-show/originals/magic-storybook/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "864a44711a1d3a8af4fa1a5614f79204d587b4e642b00564ac73902b707f032f"
+    },
+    "web/tadazz-show/originals/magic-storybook/lock.wav": {
+      "bytes": 88244,
+      "sha256": "29d2c91aa2b88e6614dea8bb849d94c4e89aa4f68523275df9fa6d6d1208756d"
+    },
+    "web/tadazz-show/originals/magic-storybook/podium.wav": {
+      "bytes": 670364,
+      "sha256": "f3a2306433768f52271f8829a6c8923480c0fb3bec25c0c0a1defb2b675b8d5f"
+    },
+    "web/tadazz-show/originals/magic-storybook/poster.png": {
+      "bytes": 481791,
+      "sha256": "f5b8a2ad2e6142df5bd350de40058ee152b932ad32f14cbe9b447397a3467ffd"
+    },
+    "web/tadazz-show/originals/magic-storybook/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "493b512bf5e0fc752d8b114eafa81e69353a18611ebfc6a52db57e496497e114"
+    },
+    "web/tadazz-show/originals/magic-storybook/tick.wav": {
+      "bytes": 21212,
+      "sha256": "debe2efa90bc1ee78eb2341bd05472815ded39a4977bf8f4eb4696b26727abac"
+    },
+    "web/tadazz-show/originals/magic-storybook/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "b928d99f1d49922e03f40b52399e4b373bca311bf31f4c3bf2ea41f54e6686f2"
+    },
+    "web/tadazz-show/originals/magic-storybook/transition.wav": {
+      "bytes": 132344,
+      "sha256": "60cd8041bba4e9486625612f6141799ecb4a45da29b029de5daee6ed8ca68f79"
+    },
+    "web/tadazz-show/originals/magic-storybook/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "b7d8fc05f906d1252a4240df8a6e3692d21dc804459240bf2e74b031b2a798a5"
+    },
+    "web/tadazz-show/originals/magic-storybook/voting-bed.wav": {
+      "bytes": 4704044,
+      "sha256": "7eed15bb7b0870973e5b8c8624328b5a69de5842839e70bf450f7743a0b08c45"
+    },
+    "web/tadazz-show/originals/mystery-noir/1.1.0/backdrop.webp": {
+      "bytes": 231656,
+      "sha256": "116176ad43fd2fd7b8446839553f55e8fa0bf2e20e188aba0e024dd9e154ab4d"
+    },
+    "web/tadazz-show/originals/mystery-noir/1.1.0/poster.webp": {
+      "bytes": 266940,
+      "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a"
+    },
+    "web/tadazz-show/originals/mystery-noir/backdrop.png": {
+      "bytes": 588421,
+      "sha256": "ac36a7fd5537a4c5c50c9782d548b98dfe73886796bd5571de97568057dd43b5"
+    },
+    "web/tadazz-show/originals/mystery-noir/closing.wav": {
+      "bytes": 846764,
+      "sha256": "a5c9519a0533964f24c17d83a7e35952957c67e1778f7f281520e6fc3059d228"
+    },
+    "web/tadazz-show/originals/mystery-noir/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "646240679dcbc5326b8585a8354a49825002cf8b04c3d635a7cbd219f12a0a42"
+    },
+    "web/tadazz-show/originals/mystery-noir/final.wav": {
+      "bytes": 40616,
+      "sha256": "cce4012fe25d8cd32804f3510c09d935f6dcf7685b82cb35dc2f314335ad15fd"
+    },
+    "web/tadazz-show/originals/mystery-noir/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "04924998782cec6ad5ac09bd68631f82ae67f1e0b9d26041dff9a7f566cdfa11"
+    },
+    "web/tadazz-show/originals/mystery-noir/lock.wav": {
+      "bytes": 88244,
+      "sha256": "85293bf50992a0b995ec45a9b7b12e6e94089437691648529cf8765648910293"
+    },
+    "web/tadazz-show/originals/mystery-noir/podium.wav": {
+      "bytes": 670364,
+      "sha256": "9ca81fa686721d12de1ac44442cc5c62843e7ec5dea33c76903c992e6620b6f7"
+    },
+    "web/tadazz-show/originals/mystery-noir/poster.png": {
+      "bytes": 525537,
+      "sha256": "032346a08b2970f6ae60bb34d711ad7070e91c7885d7ed1eaa9f4fdeb16b2f7e"
+    },
+    "web/tadazz-show/originals/mystery-noir/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "e7e81e415c5c5803c5e62c340588580f3144c76ff100df25c09691fe2aa3a84f"
+    },
+    "web/tadazz-show/originals/mystery-noir/tick.wav": {
+      "bytes": 21212,
+      "sha256": "6fb0d5e6d2b15c41ea1406010d4d93a8b33d888b62f1bb6d6a7fa847ff414748"
+    },
+    "web/tadazz-show/originals/mystery-noir/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "c8c8473bb217cf455abd0da2505904089df62d93c6a001d5e85db4fe4f79770b"
+    },
+    "web/tadazz-show/originals/mystery-noir/transition.wav": {
+      "bytes": 132344,
+      "sha256": "a84a419f17db1dcd0c3dbfc6606796eff76d3c819e4445aae0f80cc5bb72e8fe"
+    },
+    "web/tadazz-show/originals/mystery-noir/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "229aecd00ccbbd9bac81c871d81b55e84469913170633cf9e04c3cbc23d930eb"
+    },
+    "web/tadazz-show/originals/mystery-noir/voting-bed.wav": {
+      "bytes": 4838444,
+      "sha256": "5ee3f05bab720a670bed53a2d5c0d88994314cf7891fc237f52c4f0f27efc00a"
+    },
+    "web/tadazz-show/originals/neon-arcade/1.1.0/backdrop.webp": {
+      "bytes": 213658,
+      "sha256": "813f2fff3a359db1f8cb4e15eada82a375a69568d16f15e7dd6fba870f0ed55d"
+    },
+    "web/tadazz-show/originals/neon-arcade/1.1.0/poster.webp": {
+      "bytes": 249324,
+      "sha256": "36faf72d877da447095fded7ba29b93ff7cefd5bc5bbf0328c0fc389a2833512"
+    },
+    "web/tadazz-show/originals/neon-arcade/backdrop.png": {
+      "bytes": 606339,
+      "sha256": "c77b05374b4aa4ce71ee9d458439291a22628e101ca03df97db18095a5dfaf15"
+    },
+    "web/tadazz-show/originals/neon-arcade/closing.wav": {
+      "bytes": 846764,
+      "sha256": "c18ddd684e77174f2ccc825708db7fb3506bb8485b17ceb0cdfb11e747120f7e"
+    },
+    "web/tadazz-show/originals/neon-arcade/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "14516c75d63229cc57e6450286a576df3022ff95ecc758b5d592e3220884ee29"
+    },
+    "web/tadazz-show/originals/neon-arcade/final.wav": {
+      "bytes": 40616,
+      "sha256": "4c1ead6756e7d52be621b997c1f759cb3f1f966659f9c9b6c53ca9799b6ad0b4"
+    },
+    "web/tadazz-show/originals/neon-arcade/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "42dc45f04a23a81f1fa57b5593507a40e08dd8a54588ecb6ec45ee734d2163b1"
+    },
+    "web/tadazz-show/originals/neon-arcade/lock.wav": {
+      "bytes": 88244,
+      "sha256": "1196455d3e76f55119d770b0b2c24cb12cdaac3292082183cb0f84da45992bee"
+    },
+    "web/tadazz-show/originals/neon-arcade/podium.wav": {
+      "bytes": 670364,
+      "sha256": "1651c3ccd893d69eba37fc23ea320bbb75856008124b8f8a46dde364db80eeaa"
+    },
+    "web/tadazz-show/originals/neon-arcade/poster.png": {
+      "bytes": 530669,
+      "sha256": "baac844166e47c092bb5c8e475b2fbb926ae62436bbd94089ef9f842e7ff8122"
+    },
+    "web/tadazz-show/originals/neon-arcade/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "d3bcc98ed85dd1b0babe8a60a9046651368ba3ca264526d55655d8c428ccaac9"
+    },
+    "web/tadazz-show/originals/neon-arcade/tick.wav": {
+      "bytes": 21212,
+      "sha256": "6062bf7714866bfdd6f8d95d08de15a57f4cf64739b041ea70327acf26b7f85e"
+    },
+    "web/tadazz-show/originals/neon-arcade/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "19b3afd3e784c331a0a15bef9f83beb86ea8a2830ef72c1a239d573982104954"
+    },
+    "web/tadazz-show/originals/neon-arcade/transition.wav": {
+      "bytes": 132344,
+      "sha256": "676846cf3ad90240bc938651d6884881281c2f40d491f11f135072abb99d8dd1"
+    },
+    "web/tadazz-show/originals/neon-arcade/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "cf5d78ddda62c2e1cb8d3c0ead51b98fa18b16182e2137a6f21da6438937b24e"
+    },
+    "web/tadazz-show/originals/neon-arcade/voting-bed.wav": {
+      "bytes": 3024044,
+      "sha256": "5065e072b6f140131f0b8bf3fea3fc3d62bb47d1af6889fb6c6301da0d271022"
+    },
+    "web/tadazz-show/originals/retro-tv/1.1.0/backdrop.webp": {
+      "bytes": 411808,
+      "sha256": "620d3862d0a3ff19a58a14b75ec86f55a457bc901bc6f545cb8d1ceeb425949a"
+    },
+    "web/tadazz-show/originals/retro-tv/1.1.0/poster.webp": {
+      "bytes": 413922,
+      "sha256": "6e01824d7172dcd4526343f9dd63b40f17d9a069117a95f20ea2e17d1046391b"
+    },
+    "web/tadazz-show/originals/retro-tv/backdrop.png": {
+      "bytes": 456962,
+      "sha256": "6ca77ceb52622fe770026ffc88eb512018f2198960c94a3c264a94ad1d5549f5"
+    },
+    "web/tadazz-show/originals/retro-tv/closing.wav": {
+      "bytes": 846764,
+      "sha256": "3d8823b633c9a21bad6d94177ea8207f8ea78d7f00cc6ca2d6da7911e4abaaee"
+    },
+    "web/tadazz-show/originals/retro-tv/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "4f3cdcb1e00d49eb7cf2b020ac280a65d1e7cd7e2684e951dc35e6620b860b70"
+    },
+    "web/tadazz-show/originals/retro-tv/final.wav": {
+      "bytes": 40616,
+      "sha256": "310e4d5ee5c177531a0775c83acbe377e3796f0453784335a622bafcdf7dc16d"
+    },
+    "web/tadazz-show/originals/retro-tv/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "b219a97d59c19712b09890d4c763e9afd1648b5b468d7a09f82fcba00b9010d9"
+    },
+    "web/tadazz-show/originals/retro-tv/lock.wav": {
+      "bytes": 88244,
+      "sha256": "e769c135f9ee803582304facd4e423bcb98d3f04aa9ef6e70224068ff173cabf"
+    },
+    "web/tadazz-show/originals/retro-tv/podium.wav": {
+      "bytes": 670364,
+      "sha256": "00bc2d651b11ee8f48fad477c298381b9af534b8b68a5a4a38517d314b45269f"
+    },
+    "web/tadazz-show/originals/retro-tv/poster.png": {
+      "bytes": 405065,
+      "sha256": "560caceca5814a2efa9b5d892cf1774c6d13bf7a130417fce1fc8e6e56ddc8f9"
+    },
+    "web/tadazz-show/originals/retro-tv/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "32fe780121a18bdfd9ea3f8b68abf5a40b58ecad08f85d7dea2e509ab8cd5cb2"
+    },
+    "web/tadazz-show/originals/retro-tv/tick.wav": {
+      "bytes": 21212,
+      "sha256": "1430b8c2268a9476e466c7c9519258db334f530f16af4aa33e0c4fb3f3827184"
+    },
+    "web/tadazz-show/originals/retro-tv/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "0a4e5c7b73ce3671f863c60cc9cbc872ba0a6e67f327efc6a2554d3d0a3dbbe9"
+    },
+    "web/tadazz-show/originals/retro-tv/transition.wav": {
+      "bytes": 132344,
+      "sha256": "f1dc9a2bb0c5a8dec7010cf99c966f1fa9289d9a7220280a79266b18d6570f2f"
+    },
+    "web/tadazz-show/originals/retro-tv/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "0ab54808d3c36e18e7fb35b875536e5df37dc60717e86f05adce115766e0d931"
+    },
+    "web/tadazz-show/originals/retro-tv/voting-bed.wav": {
+      "bytes": 3386924,
+      "sha256": "82ca6fc5bcec14199fb56bbe8147af801f3392014b9e86f1f3256395ff5e8b39"
+    },
+    "web/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp": {
+      "bytes": 211350,
+      "sha256": "eec406248c253adbbaf5cd44b91abf4883daa7417cf7bd90835bb3b9712016cd"
+    },
+    "web/tadazz-show/originals/royal-quiz/1.1.0/poster.webp": {
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    "web/tadazz-show/originals/royal-quiz/backdrop.png": {
+      "bytes": 809860,
+      "sha256": "de6b0789fab788d78dae61ea44f490b35500099ee592b5929fcae074ad588f68"
+    },
+    "web/tadazz-show/originals/royal-quiz/closing.wav": {
+      "bytes": 846764,
+      "sha256": "f1b6a07691cef91513781da209315487b11f28edafb8d5516de4105488726a5c"
+    },
+    "web/tadazz-show/originals/royal-quiz/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "27c9381a3fab0072aebbc41851080649da2babc4bc1f7bef649171a5a3dc8ced"
+    },
+    "web/tadazz-show/originals/royal-quiz/final.wav": {
+      "bytes": 40616,
+      "sha256": "f9ae91e68b1dd4c145792134bc539e87b6515a3eb334052051dbb17707546767"
+    },
+    "web/tadazz-show/originals/royal-quiz/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "99630ea453519e5c755c18faa677a8ba5572d503513325f5742761b4ec6ec57d"
+    },
+    "web/tadazz-show/originals/royal-quiz/lock.wav": {
+      "bytes": 88244,
+      "sha256": "9b2c15a8a2ac8035de01e1221738d6644ca4635dd077382cfcb877dd8a3dfd97"
+    },
+    "web/tadazz-show/originals/royal-quiz/podium.wav": {
+      "bytes": 670364,
+      "sha256": "bb386f56bb426537c6321096ed1f81435f0749bea1515c1eddb69fb04f2b2d32"
+    },
+    "web/tadazz-show/originals/royal-quiz/poster.png": {
+      "bytes": 665028,
+      "sha256": "ac56aa628bfc0c9526732030462830ecf3f27b9628d8c6a58c605f1f0022cf50"
+    },
+    "web/tadazz-show/originals/royal-quiz/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "00d81a0031aace27927bb6ce166a494def7961a38aa0dfc5a496366165d3d17f"
+    },
+    "web/tadazz-show/originals/royal-quiz/tick.wav": {
+      "bytes": 21212,
+      "sha256": "1d31b72174afa03c125b27a6e29f68dd51506a1e425b9c1702d07a3cd3b69cab"
+    },
+    "web/tadazz-show/originals/royal-quiz/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "1bd840e813495ae4b0117e409b42c4483903ec30e9bc878a458a82537b209131"
+    },
+    "web/tadazz-show/originals/royal-quiz/transition.wav": {
+      "bytes": 132344,
+      "sha256": "6084c8956d384409c5f1589e1f2d384a8bd68abf89235191dbe3ddb42b29ecd5"
+    },
+    "web/tadazz-show/originals/royal-quiz/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "18fa66452c713fce66a2508fac434c37198bd95515a011d27a1a7d17e17b644b"
+    },
+    "web/tadazz-show/originals/royal-quiz/voting-bed.wav": {
+      "bytes": 4032044,
+      "sha256": "56dd2eaa69186e3430580f4f6e6127348cd91a2f2bcfcb19083da23b7d5b2029"
+    },
+    "web/tadazz-show/originals/sports-arena/1.1.0/backdrop.webp": {
+      "bytes": 312884,
+      "sha256": "2ebfdae1fa7a8813336b51f588acb323b6732d387a934326d5e6a9cfe1fde970"
+    },
+    "web/tadazz-show/originals/sports-arena/1.1.0/poster.webp": {
+      "bytes": 340662,
+      "sha256": "95210d17c47ec112b99f02e30d2dd8e84b18298587c2d2e8c380ae1eb4afb8bc"
+    },
+    "web/tadazz-show/originals/sports-arena/backdrop.png": {
+      "bytes": 609856,
+      "sha256": "605ad7762d48b407707e1d94be94f2fdac047356ce89ebbd3d0d325221733e1c"
+    },
+    "web/tadazz-show/originals/sports-arena/closing.wav": {
+      "bytes": 846764,
+      "sha256": "69f2b22ff06d133b18c0f0fc084e73beb0deabc35b180d0e1eff81574fa0daa8"
+    },
+    "web/tadazz-show/originals/sports-arena/confirm.wav": {
+      "bytes": 60020,
+      "sha256": "a39a03e221a8676e81ad61ac015b92160e2d15f7fb7249fc8a5ed63e65e5b5e9"
+    },
+    "web/tadazz-show/originals/sports-arena/final.wav": {
+      "bytes": 40616,
+      "sha256": "518c9bd0ab2c37724b5e0930a29bffae0ac1ceae447e2f209f8600e85874c134"
+    },
+    "web/tadazz-show/originals/sports-arena/leaderboard.wav": {
+      "bytes": 458684,
+      "sha256": "2cb7fcc5ae7d3bf54a17f822abcd6592ffaef274b687c420218abd43213930f9"
+    },
+    "web/tadazz-show/originals/sports-arena/lock.wav": {
+      "bytes": 88244,
+      "sha256": "3b6fe417bfdb4788a294e6d7173c4cd396d619e40bee74f00907caf6f7828bc7"
+    },
+    "web/tadazz-show/originals/sports-arena/podium.wav": {
+      "bytes": 670364,
+      "sha256": "c3b76eee4b6d8122742f218fd7953ab1f9976465dde171d52a767643472e6374"
+    },
+    "web/tadazz-show/originals/sports-arena/poster.png": {
+      "bytes": 543216,
+      "sha256": "8e7b85d816656f3cf2df917ce58c3b04c9449f99f6769af3abde5234545394c8"
+    },
+    "web/tadazz-show/originals/sports-arena/reveal.wav": {
+      "bytes": 291104,
+      "sha256": "f8ca5669177c94261f6f72a5558d37e07cb7140e8c4e479ea29a2b64b0d02d9c"
+    },
+    "web/tadazz-show/originals/sports-arena/tick.wav": {
+      "bytes": 21212,
+      "sha256": "d81e0887d3158b385c5c7d9f7ff0f2961e1a747d7b941c7ebd0070f5c5ad200b"
+    },
+    "web/tadazz-show/originals/sports-arena/timer-end.wav": {
+      "bytes": 149984,
+      "sha256": "93efcb32e53dd4ca1a847d5974f37a816bc5cc7eecf2ec588e8668fb43c8d594"
+    },
+    "web/tadazz-show/originals/sports-arena/transition.wav": {
+      "bytes": 132344,
+      "sha256": "2924f6d13472fe399c45e75365c607d49517540fd7b070d2791e0e67ef45f0d3"
+    },
+    "web/tadazz-show/originals/sports-arena/urgent.wav": {
+      "bytes": 28268,
+      "sha256": "a197783811b277f219ee974efb3730063c1bb233714d990b0a42172d2897bd1f"
+    },
+    "web/tadazz-show/originals/sports-arena/voting-bed.wav": {
+      "bytes": 2919768,
+      "sha256": "671791c6ff070aff2272b6d2890af594f2fead79ad520e53de2703599621b277"
+    },
+    "web/tadazz-show/razzia-original/background.png": {
+      "bytes": 2777381,
+      "sha256": "39615d76461d456e303bdb4c90d7a1c0ec38c3beb7d679ea66b8d28c91bf6085"
+    },
+    "web/tadazz-show/second-library/cards/dog.svg": {
+      "bytes": 1962,
+      "sha256": "e7c59ed107687236ca2975b6c63150ddb53d6d0e38295d69f079d383a377fa5a"
+    },
+    "web/tadazz-show/second-library/cards/lamplighter.svg": {
+      "bytes": 2039,
+      "sha256": "64347234d0627c91643abdbcab2073d30837a7ca45f20163de0c6d7f39a87b3b"
+    },
+    "web/tadazz-show/second-library/cards/pirate.svg": {
+      "bytes": 1923,
+      "sha256": "686c5abfdfa22e39d44347725bd2b67555f7b9b0f22b09b96c90270b488a16bb"
+    },
+    "web/tadazz-show/second-library/cards/shadchan.svg": {
+      "bytes": 1932,
+      "sha256": "0fb4004f0f9e8cfac27f12bc67f49eb9bc84fdb99308d18243d6992e935bd564"
+    },
+    "web/tadazz-show/second-library/cards/therapist.svg": {
+      "bytes": 1847,
+      "sha256": "3f6cbb9afac04b7728b7d8ac31d2bde7a1649ccc08c7db6477e32415f0461bbe"
+    },
+    "web/tadazz-show/second-library/creating-worlds-intro.png": {
+      "bytes": 2410686,
+      "sha256": "2a9b5838016d41442079a2c3c533df6c1565a5e3f4ed40c1c8a4175640b7bbfd"
+    },
+    "web/tadazz-show/second-library/curtain-left.png": {
+      "bytes": 1132717,
+      "sha256": "429ab6d5f360406bb22be1f4a833359543fd09f1f415583a20f0a319968df060"
+    },
+    "web/tadazz-show/second-library/curtain-right.png": {
+      "bytes": 1132143,
+      "sha256": "9a46bb396bbbb104f0b398f0f9b52c38e6915d7013b010a8830404f85cf408fa"
+    },
+    "web/tadazz-show/second-library/question-bg.webp": {
+      "bytes": 87904,
+      "sha256": "2f6912d851d8600e08d9a47d58e73dd40144fe30a908b82d10b3ba4036554321"
+    },
+    "web/tadazz-show/second-library/show-stage.webp": {
+      "bytes": 261066,
+      "sha256": "9f3d1fe8d4458e98441303e728bba996b9a314295bbf5108f581c229f6db2d20"
+    },
+    "web/tadazz-show/second-library/tadazz-brand-logo.png": {
+      "bytes": 1976726,
+      "sha256": "e50aaf5f62f60a83b5a84ea1d55a8068c2e754df5c917681da553771756ebabd"
+    },
+    "web/tadazz-show/second-library/teaser-screen-source.jpg": {
+      "bytes": 266631,
+      "sha256": "eaef71e6f2b59595eca49a5fb72df70e45f47a80351ea4d35e03d91f28851c17"
+    },
+    "web/tadazz-show/second-library/teaser-screen.jpg": {
+      "bytes": 3780431,
+      "sha256": "77b4214d75bbb2c3f61af285b0aca09678bbc78d217c47c904fb5e082eddf34d"
+    },
+    "web/tadazz-show/story/672dd07f229b8c36.mp3": {
+      "bytes": 1222052,
+      "sha256": "672dd07f229b8c36f9c56484975fad7e28bedff9623fea049d2ca475022e84f8"
+    },
+    "web/tadazz-show/story/7ff12046cb1aac7b.png": {
+      "bytes": 412633,
+      "sha256": "7ff12046cb1aac7be6fbdd3131bc8e5854a96f34b5560446f3183170731de037"
+    },
+    "web/tadazz-show/story/84acdb923677d591.webp": {
+      "bytes": 134540,
+      "sha256": "84acdb923677d591d7641d8452eb185aad360b4b990d6e0879905ad0494dbdc6"
+    },
+    "web/tadazz-show/story/9db4acdc6c4e411c.mp3": {
+      "bytes": 91052,
+      "sha256": "9db4acdc6c4e411ced75f9c85b31b136a775a9ea43543f867a2976da1f1fd36b"
+    },
+    "web/tadazz-show/story/b789ffb48c74e55d.webp": {
+      "bytes": 60174,
+      "sha256": "b789ffb48c74e55dad7cee0275c9e1ad32edc19b45e9ef7c84a99d979f30f748"
+    },
+    "web/tadazz-show/story/fef87578b7d57eae.webp": {
+      "bytes": 178706,
+      "sha256": "fef87578b7d57eae4b94709ff8fa909ed566a3336c84b7b041b795cba3007371"
+    },
+    "web/tadazz-show/v4/cards/dog.svg": {
+      "bytes": 1962,
+      "sha256": "e7c59ed107687236ca2975b6c63150ddb53d6d0e38295d69f079d383a377fa5a"
+    },
+    "web/tadazz-show/v4/cards/lamplighter.svg": {
+      "bytes": 2039,
+      "sha256": "64347234d0627c91643abdbcab2073d30837a7ca45f20163de0c6d7f39a87b3b"
+    },
+    "web/tadazz-show/v4/cards/pirate.svg": {
+      "bytes": 1923,
+      "sha256": "686c5abfdfa22e39d44347725bd2b67555f7b9b0f22b09b96c90270b488a16bb"
+    },
+    "web/tadazz-show/v4/cards/shadchan.svg": {
+      "bytes": 1932,
+      "sha256": "0fb4004f0f9e8cfac27f12bc67f49eb9bc84fdb99308d18243d6992e935bd564"
+    },
+    "web/tadazz-show/v4/cards/therapist.svg": {
+      "bytes": 1847,
+      "sha256": "3f6cbb9afac04b7728b7d8ac31d2bde7a1649ccc08c7db6477e32415f0461bbe"
+    },
+    "web/tadazz-show/v4/creating-worlds-intro.png": {
+      "bytes": 2410686,
+      "sha256": "2a9b5838016d41442079a2c3c533df6c1565a5e3f4ed40c1c8a4175640b7bbfd"
+    },
+    "web/tadazz-show/v4/curtain-left.png": {
+      "bytes": 1132717,
+      "sha256": "429ab6d5f360406bb22be1f4a833359543fd09f1f415583a20f0a319968df060"
+    },
+    "web/tadazz-show/v4/curtain-right.png": {
+      "bytes": 1132143,
+      "sha256": "9a46bb396bbbb104f0b398f0f9b52c38e6915d7013b010a8830404f85cf408fa"
+    },
+    "web/tadazz-show/v4/question-bg.webp": {
+      "bytes": 87904,
+      "sha256": "2f6912d851d8600e08d9a47d58e73dd40144fe30a908b82d10b3ba4036554321"
+    },
+    "web/tadazz-show/v4/show-stage.webp": {
+      "bytes": 261066,
+      "sha256": "9f3d1fe8d4458e98441303e728bba996b9a314295bbf5108f581c229f6db2d20"
+    },
+    "web/tadazz-show/v4/tadazz-brand-logo.png": {
+      "bytes": 1976726,
+      "sha256": "e50aaf5f62f60a83b5a84ea1d55a8068c2e754df5c917681da553771756ebabd"
+    },
+    "web/tadazz-show/v4/teaser-screen-source.jpg": {
+      "bytes": 266631,
+      "sha256": "eaef71e6f2b59595eca49a5fb72df70e45f47a80351ea4d35e03d91f28851c17"
+    },
+    "web/tadazz-show/v4/teaser-screen.jpg": {
+      "bytes": 3780431,
+      "sha256": "77b4214d75bbb2c3f61af285b0aca09678bbc78d217c47c904fb5e082eddf34d"
+    }
+  },
+  "format": "tadazz-gallery-theme-release",
+  "nativeHostSha256": "d5fe1f55b8da30af5098b1394832583e926a8821c2b9854dcc87d924ac314644",
+  "operatorSha256": "3ec58924d3e0ba2b4cb4736f7bd4fd704709f7ff277f60bae7189bee3d70e2bc",
+  "releaseSourceSnapshotSha256": "3e825293c7dfb8b97e347a55b8c2c4b275ad767af545708d32ca04f99e67dde2",
+  "revision": "f049b4fab46f3fc04e321fd1dff7f60117f1160c",
+  "siteIndexSha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705",
+  "sourceBuildReceiptSha256": "6fcaf95744e288b0653d1648843e945ba006b5a71e633588246377128cacae09",
+  "transport": {
+    "mode": "overlay",
+    "provided": [
+      ".dockerignore",
+      "Dockerfile",
+      "application-preview-build.json",
+      "deploy-gallery-theme.py",
+      "deploy-unified-site.py",
+      "evidence/acceptance-contract.json",
+      "evidence/artifacts.json",
+      "evidence/browser-acceptance.json",
+      "evidence/build-receipt.json",
+      "evidence/checks/0-types-receipt.json",
+      "evidence/checks/1-mixed-image-unit.log",
+      "evidence/checks/2-report.json",
+      "evidence/checks/3-build-receipt.json",
+      "evidence/screenshots/0-mystery-pending-image-results.jpg",
+      "evidence/screenshots/1-mystery-real-image-results.jpg",
+      "evidence/source-after.json",
+      "mcp/full-show-artifact.json",
+      "mcp/full-show-entry-inputs.json",
+      "mcp/full-show.css",
+      "mcp/full-show.html",
+      "mcp/full-show.js",
+      "socket/artifact.json",
+      "socket/index.cjs",
+      "web/assets/AccountGateway-BV9W1oWT.js",
+      "web/assets/Catalogue-guNDtxPk.js",
+      "web/assets/EditorCanvasFrame-CMmj7jzx.js",
+      "web/assets/Events-47Dtk67_.js",
+      "web/assets/GamePoster-CndQu-kZ.js",
+      "web/assets/LegacyTools-CbYIHRGm.js",
+      "web/assets/ManagedClientPortal-IThjG2jz.js",
+      "web/assets/ManagerAuthBackground-eQL_4A1Q.js",
+      "web/assets/MarketingSite-DFgbpGo9.js",
+      "web/assets/MediaThumbnail-B-Ipn7Xg.js",
+      "web/assets/MyGames-DaqKYDry.js",
+      "web/assets/MyGames-Jsfht6XD.js",
+      "web/assets/NativeGameLayout-CHa3LZ3l.js",
+      "web/assets/PackageManager-BKMuCOsS.js",
+      "web/assets/PackageManager-Dt0Fl2gt.js",
+      "web/assets/QuestionLivePreview-BkduvV3d.js",
+      "web/assets/ReadyMadeGames-C1ESyKzX.js",
+      "web/assets/ReferenceCanvas-BdiNvGTG.js",
+      "web/assets/ResultModal-B5Rfy7dW.js",
+      "web/assets/ShowImportModal-h42AL3nc.js",
+      "web/assets/Studio-d9JOcEim.js",
+      "web/assets/StudioPackagePreview-SfHrJlN9.js",
+      "web/assets/StudioPublicGallery-CIFuCZ_v.js",
+      "web/assets/StudioThemeBuilder-BA6zvGNO.js",
+      "web/assets/TadazzAnswerPad-D-p_VMC4.js",
+      "web/assets/account-provider-DdhI3APw.js",
+      "web/assets/application-preview-stage-qlYwon5h.js",
+      "web/assets/application-session-BfA5wVB6.js",
+      "web/assets/billing-CdPWD1oU.js",
+      "web/assets/choice-results-view-DpD6r2tl.js",
+      "web/assets/index-Bb6nuqLD.js",
+      "web/assets/index-JcaTX3u7.css",
+      "web/assets/native-question-0EYMZZg1.js",
+      "web/assets/native-question-cqsmeNX-.css",
+      "web/assets/projection-BNwk_ZoW.js",
+      "web/assets/public-provider-B8g365Sn.js",
+      "web/assets/route.gen-DS4GVrlM.js",
+      "web/assets/tadazz-question-background-BnsH8I8M.png",
+      "web/assets/useTadazzLabels-DnsWQMb1.js",
+      "web/index.html",
+      "web/tadazz-application-runtime/renderer.css",
+      "web/tadazz-application-runtime/renderer.mjs"
+    ],
+    "reusedFromPinnedImage": [
+      "web/assets/AccountGateway-BWlVvo9m.css",
+      "web/assets/Card-DikCw1y6.js",
+      "web/assets/Dialog-DFM0oshV.js",
+      "web/assets/ManagedClients-BH-YvjDk.js",
+      "web/assets/NativeSaveConsentPage-B-WoQ5CH.js",
+      "web/assets/OAuthConsentPage-Bd9KrIm7.js",
+      "web/assets/QueryClientProvider-BUf6e1Ov.js",
+      "web/assets/SiteButton-FiKgSxpe.js",
+      "web/assets/SiteLink-D-dO37NA.js",
+      "web/assets/StudioThemes-DqTJ_BWj.js",
+      "web/assets/__root-hHlQ7KCo.js",
+      "web/assets/api-B0QmRjL1.js",
+      "web/assets/background-CMjhDDHd.png",
+      "web/assets/branding-DVIJ5W7k.js",
+      "web/assets/circle-x-CbHkQw0h.js",
+      "web/assets/client-BmE0JvGS.js",
+      "web/assets/clients-CLAUHjcz.js",
+      "web/assets/clsx-DB0hHKMi.js",
+      "web/assets/createStatus-CIc0TTXH.js",
+      "web/assets/dist-C9tf_ZOp.js",
+      "web/assets/dist-DJmhr6IG.js",
+      "web/assets/extensions-DvV64vvk.js",
+      "web/assets/game-CVoFqKF0.js",
+      "web/assets/howler-DvpfHRP7.js",
+      "web/assets/i18next-CKBcTAyQ.js",
+      "web/assets/legal-policies.public-BfRDzD5W.js",
+      "web/assets/link-BdhiqoaR.js",
+      "web/assets/link-C_kTO_HK.js",
+      "web/assets/locales-BQm-sbzi.js",
+      "web/assets/locales-DUsq6IFg.js",
+      "web/assets/log-out-B8BoMXEl.js",
+      "web/assets/login-handoff-BWg7jZ9T.js",
+      "web/assets/managed-clients-Cri4l14M.js",
+      "web/assets/manager-Lpbdzw8I.js",
+      "web/assets/mutation-BEvf_tNk.js",
+      "web/assets/palette-BO9ZPcOF.js",
+      "web/assets/platform-Dr_YWjc4.js",
+      "web/assets/platform-controls-C44c9IPV.js",
+      "web/assets/plus-DS7Try0n.js",
+      "web/assets/preload-helper-BhtqzNHL.js",
+      "web/assets/query-glhT793E.js",
+      "web/assets/react-DH7EKiPt.js",
+      "web/assets/refresh-cw-B-AhhwO4.js",
+      "web/assets/rolldown-runtime-hePW80VL.js",
+      "web/assets/route-CCIp6499.css",
+      "web/assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2",
+      "web/assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2",
+      "web/assets/rubik-cyrillic-wght-normal-DveCct9I.woff2",
+      "web/assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2",
+      "web/assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2",
+      "web/assets/rubik-latin-wght-normal-CnQIisVs.woff2",
+      "web/assets/schemas-CtUkspTL.js",
+      "web/assets/settings-2-B_BqdUmP.js",
+      "web/assets/socket-context-DwFoYG13.js",
+      "web/assets/status-DodRXIfn.js",
+      "web/assets/tv-CDsfgdGy.js",
+      "web/assets/useMatch-qkz3w0-N.js",
+      "web/assets/useParams-ClOkLuFf.js",
+      "web/assets/useQuery-C-jUzRxv.js",
+      "web/assets/useRouterState-rWZskNhK.js",
+      "web/auth-providers/Google-Sans-OFL.txt",
+      "web/auth-providers/apple.png",
+      "web/auth-providers/google-sans-hebrew.woff2",
+      "web/auth-providers/google-sans-latin-ext.woff2",
+      "web/auth-providers/google-sans-latin.woff2",
+      "web/auth-providers/google-sans-vietnamese.woff2",
+      "web/auth-providers/google.png",
+      "web/icon.svg",
+      "web/media/blue-sky.png",
+      "web/motion/tadazz-motion-runtime.html",
+      "web/sounds/answersMusic.mp3",
+      "web/sounds/answersSound.mp3",
+      "web/sounds/boump.mp3",
+      "web/sounds/first.mp3",
+      "web/sounds/results.mp3",
+      "web/sounds/second.mp3",
+      "web/sounds/show.mp3",
+      "web/sounds/snearRoll.mp3",
+      "web/sounds/tadazz-confirm-20261108.mp3",
+      "web/sounds/tadazz-reveal-bright-20261108.mp3",
+      "web/sounds/tadazz-silky-transition-20261108.mp3",
+      "web/sounds/tadazz-soft-reveal-20261108.mp3",
+      "web/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "web/sounds/tadazz-timer-final-20261108.mp3",
+      "web/sounds/tadazz-timer-tick-20261108.mp3",
+      "web/sounds/tadazz-timer-urgent-20261108.mp3",
+      "web/sounds/three.mp3",
+      "web/tadazz-design-reference/favicon-z-64-20261110.png",
+      "web/tadazz-design-reference/gallery/classroom-backdrop.svg",
+      "web/tadazz-design-reference/gallery/crowd-backdrop.svg",
+      "web/tadazz-design-reference/gallery/family-backdrop.svg",
+      "web/tadazz-design-reference/gallery/finale-backdrop.svg",
+      "web/tadazz-design-reference/gallery/generate-art.mjs",
+      "web/tadazz-design-reference/gallery/picture-backdrop.svg",
+      "web/tadazz-design-reference/gallery/picture-balloon.svg",
+      "web/tadazz-design-reference/gallery/picture-bicycle.svg",
+      "web/tadazz-design-reference/gallery/picture-boat.svg",
+      "web/tadazz-design-reference/gallery/picture-circle.svg",
+      "web/tadazz-design-reference/gallery/picture-cloud.svg",
+      "web/tadazz-design-reference/gallery/picture-leaf.svg",
+      "web/tadazz-design-reference/gallery/picture-rocket.svg",
+      "web/tadazz-design-reference/gallery/picture-square.svg",
+      "web/tadazz-design-reference/gallery/picture-star.svg",
+      "web/tadazz-design-reference/gallery/picture-sun.svg",
+      "web/tadazz-design-reference/gallery/picture-train.svg",
+      "web/tadazz-design-reference/gallery/picture-triangle.svg",
+      "web/tadazz-design-reference/gallery/picture-umbrella.svg",
+      "web/tadazz-design-reference/gallery/quiz-backdrop.svg",
+      "web/tadazz-design-reference/gallery/story-backdrop.svg",
+      "web/tadazz-design-reference/gallery/team-backdrop.svg",
+      "web/tadazz-design-reference/gallery/truth-backdrop.svg",
+      "web/tadazz-design-reference/great-guessoff-banana.webp",
+      "web/tadazz-design-reference/great-guessoff-cherry.webp",
+      "web/tadazz-design-reference/great-guessoff-entertainer.webp",
+      "web/tadazz-design-reference/great-guessoff-organiser.webp",
+      "web/tadazz-design-reference/great-guessoff-photographer.webp",
+      "web/tadazz-design-reference/great-guessoff-raspberry.webp",
+      "web/tadazz-design-reference/great-guessoff-snack-hunter.webp",
+      "web/tadazz-design-reference/great-guessoff-strawberry.webp",
+      "web/tadazz-design-reference/marketing-exclaim.webp",
+      "web/tadazz-design-reference/marketing-icons.svg",
+      "web/tadazz-design-reference/marketing-logo.webp",
+      "web/tadazz-design-reference/marketing-questions.webp",
+      "web/tadazz-design-reference/marketing-rays.webp",
+      "web/tadazz-design-reference/marketing-stage.webp",
+      "web/tadazz-design-reference/marketing-worlds.webp",
+      "web/tadazz-design-reference/marketing-zb.webp",
+      "web/tadazz-design-reference/marketing-zl.webp",
+      "web/tadazz-design-reference/marketing.css",
+      "web/tadazz-design-reference/originals/carnival-pop-backdrop.svg",
+      "web/tadazz-design-reference/originals/carnival-pop-poster.svg",
+      "web/tadazz-design-reference/originals/crystal-future-backdrop.svg",
+      "web/tadazz-design-reference/originals/crystal-future-poster.svg",
+      "web/tadazz-design-reference/originals/magic-storybook-backdrop.svg",
+      "web/tadazz-design-reference/originals/magic-storybook-poster.svg",
+      "web/tadazz-design-reference/originals/mystery-noir-backdrop.svg",
+      "web/tadazz-design-reference/originals/mystery-noir-poster.svg",
+      "web/tadazz-design-reference/originals/neon-arcade-backdrop.svg",
+      "web/tadazz-design-reference/originals/neon-arcade-poster.svg",
+      "web/tadazz-design-reference/originals/retro-tv-backdrop.svg",
+      "web/tadazz-design-reference/originals/retro-tv-poster.svg",
+      "web/tadazz-design-reference/originals/royal-quiz-backdrop.svg",
+      "web/tadazz-design-reference/originals/royal-quiz-poster.svg",
+      "web/tadazz-design-reference/originals/sports-arena-backdrop.svg",
+      "web/tadazz-design-reference/originals/sports-arena-poster.svg",
+      "web/tadazz-design-reference/studio-blue.webp",
+      "web/tadazz-design-reference/studio-icons.svg",
+      "web/tadazz-design-reference/studio-lime.webp",
+      "web/tadazz-design-reference/studio-logo.webp",
+      "web/tadazz-design-reference/studio-questions.webp",
+      "web/tadazz-design-reference/studio-stage.webp",
+      "web/tadazz-design-reference/studio-worlds.webp",
+      "web/tadazz-design-reference/studio.css",
+      "web/tadazz-favicon-z-20261108.png",
+      "web/tadazz-show/demos/cosmic/v1/backdrop.png",
+      "web/tadazz-show/demos/cosmic/v1/logo.png",
+      "web/tadazz-show/demos/cosmic/v1/opening.json",
+      "web/tadazz-show/demos/cosmic/v1/opening.webm",
+      "web/tadazz-show/demos/cosmic/v2/backdrop.png",
+      "web/tadazz-show/demos/cosmic/v2/opening.json",
+      "web/tadazz-show/demos/cosmic/v2/opening.webm",
+      "web/tadazz-show/demos/jade/v1/backdrop.png",
+      "web/tadazz-show/demos/jade/v1/logo.png",
+      "web/tadazz-show/demos/jade/v1/opening.json",
+      "web/tadazz-show/demos/jade/v1/opening.webm",
+      "web/tadazz-show/demos/jade/v2/backdrop.png",
+      "web/tadazz-show/demos/jade/v2/opening.json",
+      "web/tadazz-show/demos/jade/v2/opening.webm",
+      "web/tadazz-show/family-mixup/family-emblem.webp",
+      "web/tadazz-show/family-mixup/media/biscuit-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/biscuit-observe.mp4",
+      "web/tadazz-show/family-mixup/media/breakfast-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/breakfast-observe.mp4",
+      "web/tadazz-show/family-mixup/media/breakfast.png",
+      "web/tadazz-show/family-mixup/media/cake-boxes.png",
+      "web/tadazz-show/family-mixup/media/cake-boxes.svg",
+      "web/tadazz-show/family-mixup/media/car-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/car-observe.mp4",
+      "web/tadazz-show/family-mixup/media/cups-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/cups-observe.mp4",
+      "web/tadazz-show/family-mixup/media/duck-question.png",
+      "web/tadazz-show/family-mixup/media/duck-question.svg",
+      "web/tadazz-show/family-mixup/media/duck-shadow-1.png",
+      "web/tadazz-show/family-mixup/media/duck-shadow-1.svg",
+      "web/tadazz-show/family-mixup/media/duck-shadow-2.png",
+      "web/tadazz-show/family-mixup/media/duck-shadow-2.svg",
+      "web/tadazz-show/family-mixup/media/duck-shadow-3.png",
+      "web/tadazz-show/family-mixup/media/duck-shadow-3.svg",
+      "web/tadazz-show/family-mixup/media/duck-shadow-4.png",
+      "web/tadazz-show/family-mixup/media/duck-shadow-4.svg",
+      "web/tadazz-show/family-mixup/media/duck.png",
+      "web/tadazz-show/family-mixup/media/elephant.png",
+      "web/tadazz-show/family-mixup/media/fox.png",
+      "web/tadazz-show/family-mixup/media/hidden-ducks.png",
+      "web/tadazz-show/family-mixup/media/hidden-ducks.svg",
+      "web/tadazz-show/family-mixup/media/kangaroo.png",
+      "web/tadazz-show/family-mixup/media/manifest.json",
+      "web/tadazz-show/family-mixup/media/missing-piece.png",
+      "web/tadazz-show/family-mixup/media/missing-piece.svg",
+      "web/tadazz-show/family-mixup/media/objects-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/objects-observe.mp4",
+      "web/tadazz-show/family-mixup/media/octopus.png",
+      "web/tadazz-show/family-mixup/media/penguin.png",
+      "web/tadazz-show/family-mixup/media/piece-a.png",
+      "web/tadazz-show/family-mixup/media/piece-a.svg",
+      "web/tadazz-show/family-mixup/media/piece-b.png",
+      "web/tadazz-show/family-mixup/media/piece-b.svg",
+      "web/tadazz-show/family-mixup/media/piece-c.png",
+      "web/tadazz-show/family-mixup/media/piece-c.svg",
+      "web/tadazz-show/family-mixup/media/piece-d.png",
+      "web/tadazz-show/family-mixup/media/piece-d.svg",
+      "web/tadazz-show/family-mixup/media/polar-bear.png",
+      "web/tadazz-show/family-mixup/media/rabbit.png",
+      "web/tadazz-show/family-mixup/media/race-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/race-observe.mp4",
+      "web/tadazz-show/family-mixup/media/race-reveal-poster.png",
+      "web/tadazz-show/family-mixup/media/race-reveal.mp4",
+      "web/tadazz-show/family-mixup/media/rebus-man-overboard.png",
+      "web/tadazz-show/family-mixup/media/rebus-man-overboard.svg",
+      "web/tadazz-show/family-mixup/media/rotation.png",
+      "web/tadazz-show/family-mixup/media/rotation.svg",
+      "web/tadazz-show/family-mixup/media/shape-circle.png",
+      "web/tadazz-show/family-mixup/media/shape-circle.svg",
+      "web/tadazz-show/family-mixup/media/shape-pattern.png",
+      "web/tadazz-show/family-mixup/media/shape-pattern.svg",
+      "web/tadazz-show/family-mixup/media/shape-square.png",
+      "web/tadazz-show/family-mixup/media/shape-square.svg",
+      "web/tadazz-show/family-mixup/media/shape-star.png",
+      "web/tadazz-show/family-mixup/media/shape-star.svg",
+      "web/tadazz-show/family-mixup/media/shape-triangle.png",
+      "web/tadazz-show/family-mixup/media/shape-triangle.svg",
+      "web/tadazz-show/family-mixup/media/square-grid.png",
+      "web/tadazz-show/family-mixup/media/square-grid.svg",
+      "web/tadazz-show/family-mixup/media/suitcases.png",
+      "web/tadazz-show/family-mixup/media/suitcases.svg",
+      "web/tadazz-show/family-mixup/media/toothbrush-full.png",
+      "web/tadazz-show/family-mixup/media/toothbrush-macro.png",
+      "web/tadazz-show/family-mixup/media/treasure-routes.png",
+      "web/tadazz-show/family-mixup/media/treasure-routes.svg",
+      "web/tadazz-show/family-mixup/media/validation.json",
+      "web/tadazz-show/family-mixup/media/vault-closed.png",
+      "web/tadazz-show/family-mixup/media/vault-closed.svg",
+      "web/tadazz-show/family-mixup/media/whisk-observe-poster.png",
+      "web/tadazz-show/family-mixup/media/whisk-observe.mp4",
+      "web/tadazz-show/family-mixup/media/whisk-reveal-poster.png",
+      "web/tadazz-show/family-mixup/media/whisk-reveal.mp4",
+      "web/tadazz-show/family-mixup/media/wombat.png",
+      "web/tadazz-show/family-mixup/poster.webp",
+      "web/tadazz-show/family-mixup/stage-bright.webp",
+      "web/tadazz-show/family-mixup/stage-finale.webp",
+      "web/tadazz-show/gallery/classroom-backdrop.png",
+      "web/tadazz-show/gallery/crowd-backdrop.png",
+      "web/tadazz-show/gallery/family-backdrop.png",
+      "web/tadazz-show/gallery/finale-backdrop.png",
+      "web/tadazz-show/gallery/picture-backdrop.png",
+      "web/tadazz-show/gallery/picture-balloon.png",
+      "web/tadazz-show/gallery/picture-bicycle.png",
+      "web/tadazz-show/gallery/picture-boat.png",
+      "web/tadazz-show/gallery/picture-circle.png",
+      "web/tadazz-show/gallery/picture-cloud.png",
+      "web/tadazz-show/gallery/picture-leaf.png",
+      "web/tadazz-show/gallery/picture-rocket.png",
+      "web/tadazz-show/gallery/picture-square.png",
+      "web/tadazz-show/gallery/picture-star.png",
+      "web/tadazz-show/gallery/picture-sun.png",
+      "web/tadazz-show/gallery/picture-train.png",
+      "web/tadazz-show/gallery/picture-triangle.png",
+      "web/tadazz-show/gallery/picture-umbrella.png",
+      "web/tadazz-show/gallery/quiz-backdrop.png",
+      "web/tadazz-show/gallery/story-backdrop.png",
+      "web/tadazz-show/gallery/team-backdrop.png",
+      "web/tadazz-show/gallery/truth-backdrop.png",
+      "web/tadazz-show/great-guessoff/banana.webp",
+      "web/tadazz-show/great-guessoff/cherry.webp",
+      "web/tadazz-show/great-guessoff/entertainer.webp",
+      "web/tadazz-show/great-guessoff/organiser.webp",
+      "web/tadazz-show/great-guessoff/photographer.webp",
+      "web/tadazz-show/great-guessoff/raspberry.webp",
+      "web/tadazz-show/great-guessoff/snack-hunter.webp",
+      "web/tadazz-show/great-guessoff/strawberry.webp",
+      "web/tadazz-show/motion/backdrop.webp",
+      "web/tadazz-show/motion/logo.webp",
+      "web/tadazz-show/music/balloons-forever.ogg",
+      "web/tadazz-show/music/credits.html",
+      "web/tadazz-show/music/cutie-patootie.mp3",
+      "web/tadazz-show/music/epic-main-menu.mp3",
+      "web/tadazz-show/music/platform/tadazz-boss-battle-20261106.mp3",
+      "web/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "web/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "web/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+      "web/tadazz-show/music/platform/tadazz-fantasy-orchestral-20261106.mp3",
+      "web/tadazz-show/music/platform/tadazz-prepare-to-fight-20261106.mp3",
+      "web/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "web/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+      "web/tadazz-show/opening/Animate_gameshow_stage_loop_c01e8a8a_1080p.mp4",
+      "web/tadazz-show/opening/Scene-1.json",
+      "web/tadazz-show/opening/TADAZZ-Opening-4-5s.json",
+      "web/tadazz-show/originals/carnival-pop/backdrop.png",
+      "web/tadazz-show/originals/carnival-pop/closing.wav",
+      "web/tadazz-show/originals/carnival-pop/confirm.wav",
+      "web/tadazz-show/originals/carnival-pop/final.wav",
+      "web/tadazz-show/originals/carnival-pop/leaderboard.wav",
+      "web/tadazz-show/originals/carnival-pop/lock.wav",
+      "web/tadazz-show/originals/carnival-pop/podium.wav",
+      "web/tadazz-show/originals/carnival-pop/poster.png",
+      "web/tadazz-show/originals/carnival-pop/reveal.wav",
+      "web/tadazz-show/originals/carnival-pop/tick.wav",
+      "web/tadazz-show/originals/carnival-pop/timer-end.wav",
+      "web/tadazz-show/originals/carnival-pop/transition.wav",
+      "web/tadazz-show/originals/carnival-pop/urgent.wav",
+      "web/tadazz-show/originals/carnival-pop/voting-bed.wav",
+      "web/tadazz-show/originals/crystal-future/backdrop.png",
+      "web/tadazz-show/originals/crystal-future/closing.wav",
+      "web/tadazz-show/originals/crystal-future/confirm.wav",
+      "web/tadazz-show/originals/crystal-future/final.wav",
+      "web/tadazz-show/originals/crystal-future/leaderboard.wav",
+      "web/tadazz-show/originals/crystal-future/lock.wav",
+      "web/tadazz-show/originals/crystal-future/podium.wav",
+      "web/tadazz-show/originals/crystal-future/poster.png",
+      "web/tadazz-show/originals/crystal-future/reveal.wav",
+      "web/tadazz-show/originals/crystal-future/tick.wav",
+      "web/tadazz-show/originals/crystal-future/timer-end.wav",
+      "web/tadazz-show/originals/crystal-future/transition.wav",
+      "web/tadazz-show/originals/crystal-future/urgent.wav",
+      "web/tadazz-show/originals/crystal-future/voting-bed.wav",
+      "web/tadazz-show/originals/magic-storybook/1.1.0/backdrop.webp",
+      "web/tadazz-show/originals/magic-storybook/1.1.0/poster.webp",
+      "web/tadazz-show/originals/magic-storybook/backdrop.png",
+      "web/tadazz-show/originals/magic-storybook/closing.wav",
+      "web/tadazz-show/originals/magic-storybook/confirm.wav",
+      "web/tadazz-show/originals/magic-storybook/final.wav",
+      "web/tadazz-show/originals/magic-storybook/leaderboard.wav",
+      "web/tadazz-show/originals/magic-storybook/lock.wav",
+      "web/tadazz-show/originals/magic-storybook/podium.wav",
+      "web/tadazz-show/originals/magic-storybook/poster.png",
+      "web/tadazz-show/originals/magic-storybook/reveal.wav",
+      "web/tadazz-show/originals/magic-storybook/tick.wav",
+      "web/tadazz-show/originals/magic-storybook/timer-end.wav",
+      "web/tadazz-show/originals/magic-storybook/transition.wav",
+      "web/tadazz-show/originals/magic-storybook/urgent.wav",
+      "web/tadazz-show/originals/magic-storybook/voting-bed.wav",
+      "web/tadazz-show/originals/mystery-noir/1.1.0/backdrop.webp",
+      "web/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "web/tadazz-show/originals/mystery-noir/backdrop.png",
+      "web/tadazz-show/originals/mystery-noir/closing.wav",
+      "web/tadazz-show/originals/mystery-noir/confirm.wav",
+      "web/tadazz-show/originals/mystery-noir/final.wav",
+      "web/tadazz-show/originals/mystery-noir/leaderboard.wav",
+      "web/tadazz-show/originals/mystery-noir/lock.wav",
+      "web/tadazz-show/originals/mystery-noir/podium.wav",
+      "web/tadazz-show/originals/mystery-noir/poster.png",
+      "web/tadazz-show/originals/mystery-noir/reveal.wav",
+      "web/tadazz-show/originals/mystery-noir/tick.wav",
+      "web/tadazz-show/originals/mystery-noir/timer-end.wav",
+      "web/tadazz-show/originals/mystery-noir/transition.wav",
+      "web/tadazz-show/originals/mystery-noir/urgent.wav",
+      "web/tadazz-show/originals/mystery-noir/voting-bed.wav",
+      "web/tadazz-show/originals/neon-arcade/1.1.0/backdrop.webp",
+      "web/tadazz-show/originals/neon-arcade/1.1.0/poster.webp",
+      "web/tadazz-show/originals/neon-arcade/backdrop.png",
+      "web/tadazz-show/originals/neon-arcade/closing.wav",
+      "web/tadazz-show/originals/neon-arcade/confirm.wav",
+      "web/tadazz-show/originals/neon-arcade/final.wav",
+      "web/tadazz-show/originals/neon-arcade/leaderboard.wav",
+      "web/tadazz-show/originals/neon-arcade/lock.wav",
+      "web/tadazz-show/originals/neon-arcade/podium.wav",
+      "web/tadazz-show/originals/neon-arcade/poster.png",
+      "web/tadazz-show/originals/neon-arcade/reveal.wav",
+      "web/tadazz-show/originals/neon-arcade/tick.wav",
+      "web/tadazz-show/originals/neon-arcade/timer-end.wav",
+      "web/tadazz-show/originals/neon-arcade/transition.wav",
+      "web/tadazz-show/originals/neon-arcade/urgent.wav",
+      "web/tadazz-show/originals/neon-arcade/voting-bed.wav",
+      "web/tadazz-show/originals/retro-tv/1.1.0/backdrop.webp",
+      "web/tadazz-show/originals/retro-tv/1.1.0/poster.webp",
+      "web/tadazz-show/originals/retro-tv/backdrop.png",
+      "web/tadazz-show/originals/retro-tv/closing.wav",
+      "web/tadazz-show/originals/retro-tv/confirm.wav",
+      "web/tadazz-show/originals/retro-tv/final.wav",
+      "web/tadazz-show/originals/retro-tv/leaderboard.wav",
+      "web/tadazz-show/originals/retro-tv/lock.wav",
+      "web/tadazz-show/originals/retro-tv/podium.wav",
+      "web/tadazz-show/originals/retro-tv/poster.png",
+      "web/tadazz-show/originals/retro-tv/reveal.wav",
+      "web/tadazz-show/originals/retro-tv/tick.wav",
+      "web/tadazz-show/originals/retro-tv/timer-end.wav",
+      "web/tadazz-show/originals/retro-tv/transition.wav",
+      "web/tadazz-show/originals/retro-tv/urgent.wav",
+      "web/tadazz-show/originals/retro-tv/voting-bed.wav",
+      "web/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+      "web/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "web/tadazz-show/originals/royal-quiz/backdrop.png",
+      "web/tadazz-show/originals/royal-quiz/closing.wav",
+      "web/tadazz-show/originals/royal-quiz/confirm.wav",
+      "web/tadazz-show/originals/royal-quiz/final.wav",
+      "web/tadazz-show/originals/royal-quiz/leaderboard.wav",
+      "web/tadazz-show/originals/royal-quiz/lock.wav",
+      "web/tadazz-show/originals/royal-quiz/podium.wav",
+      "web/tadazz-show/originals/royal-quiz/poster.png",
+      "web/tadazz-show/originals/royal-quiz/reveal.wav",
+      "web/tadazz-show/originals/royal-quiz/tick.wav",
+      "web/tadazz-show/originals/royal-quiz/timer-end.wav",
+      "web/tadazz-show/originals/royal-quiz/transition.wav",
+      "web/tadazz-show/originals/royal-quiz/urgent.wav",
+      "web/tadazz-show/originals/royal-quiz/voting-bed.wav",
+      "web/tadazz-show/originals/sports-arena/1.1.0/backdrop.webp",
+      "web/tadazz-show/originals/sports-arena/1.1.0/poster.webp",
+      "web/tadazz-show/originals/sports-arena/backdrop.png",
+      "web/tadazz-show/originals/sports-arena/closing.wav",
+      "web/tadazz-show/originals/sports-arena/confirm.wav",
+      "web/tadazz-show/originals/sports-arena/final.wav",
+      "web/tadazz-show/originals/sports-arena/leaderboard.wav",
+      "web/tadazz-show/originals/sports-arena/lock.wav",
+      "web/tadazz-show/originals/sports-arena/podium.wav",
+      "web/tadazz-show/originals/sports-arena/poster.png",
+      "web/tadazz-show/originals/sports-arena/reveal.wav",
+      "web/tadazz-show/originals/sports-arena/tick.wav",
+      "web/tadazz-show/originals/sports-arena/timer-end.wav",
+      "web/tadazz-show/originals/sports-arena/transition.wav",
+      "web/tadazz-show/originals/sports-arena/urgent.wav",
+      "web/tadazz-show/originals/sports-arena/voting-bed.wav",
+      "web/tadazz-show/razzia-original/background.png",
+      "web/tadazz-show/second-library/cards/dog.svg",
+      "web/tadazz-show/second-library/cards/lamplighter.svg",
+      "web/tadazz-show/second-library/cards/pirate.svg",
+      "web/tadazz-show/second-library/cards/shadchan.svg",
+      "web/tadazz-show/second-library/cards/therapist.svg",
+      "web/tadazz-show/second-library/creating-worlds-intro.png",
+      "web/tadazz-show/second-library/curtain-left.png",
+      "web/tadazz-show/second-library/curtain-right.png",
+      "web/tadazz-show/second-library/question-bg.webp",
+      "web/tadazz-show/second-library/show-stage.webp",
+      "web/tadazz-show/second-library/tadazz-brand-logo.png",
+      "web/tadazz-show/second-library/teaser-screen-source.jpg",
+      "web/tadazz-show/second-library/teaser-screen.jpg",
+      "web/tadazz-show/story/672dd07f229b8c36.mp3",
+      "web/tadazz-show/story/7ff12046cb1aac7b.png",
+      "web/tadazz-show/story/84acdb923677d591.webp",
+      "web/tadazz-show/story/9db4acdc6c4e411c.mp3",
+      "web/tadazz-show/story/b789ffb48c74e55d.webp",
+      "web/tadazz-show/story/fef87578b7d57eae.webp",
+      "web/tadazz-show/v4/cards/dog.svg",
+      "web/tadazz-show/v4/cards/lamplighter.svg",
+      "web/tadazz-show/v4/cards/pirate.svg",
+      "web/tadazz-show/v4/cards/shadchan.svg",
+      "web/tadazz-show/v4/cards/therapist.svg",
+      "web/tadazz-show/v4/creating-worlds-intro.png",
+      "web/tadazz-show/v4/curtain-left.png",
+      "web/tadazz-show/v4/curtain-right.png",
+      "web/tadazz-show/v4/question-bg.webp",
+      "web/tadazz-show/v4/show-stage.webp",
+      "web/tadazz-show/v4/tadazz-brand-logo.png",
+      "web/tadazz-show/v4/teaser-screen-source.jpg",
+      "web/tadazz-show/v4/teaser-screen.jpg"
+    ]
+  },
+  "version": 1,
+  "widgetArtifactSha256": "4d5e11d12203825ab7984366b6456b094d551f5b71ff7bad4fa2f9b0cf0cd9e6"
+}
