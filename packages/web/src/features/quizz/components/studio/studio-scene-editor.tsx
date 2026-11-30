@@ -147,6 +147,7 @@ export const StudioSceneEditor = () => {
     selectElement,
     inspectorRequest,
     canvasEditing,
+    setCanvasEditing,
     selectedTimelineIndex,
     timeline,
     scenes,
@@ -3467,6 +3468,7 @@ export const StudioSceneEditor = () => {
                     state: isPreviewPlaying ? "playing" : "paused",
                     testId: "studio-preview-play-pause",
                     onClick: () => {
+                      if (!isPreviewPlaying) setCanvasEditing(false)
                       if (
                         !isPreviewPlaying &&
                         previewTimeMs >= effectivePreviewDurationMs
@@ -3480,6 +3482,7 @@ export const StudioSceneEditor = () => {
                   replay={{
                     testId: "studio-preview-replay",
                     onClick: () => {
+                      setCanvasEditing(false)
                       setPreviewTimeMs(0)
                       setIsPreviewPlaying(true)
                     },

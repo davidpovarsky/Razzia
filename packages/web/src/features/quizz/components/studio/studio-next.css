@@ -4,7 +4,7 @@
   --sn-surface: #ffffff;
   --sn-muted: #f0edf6;
   --sn-ink: #272231;
-  --sn-subtle: #746c80;
+  --sn-subtle: #675d72;
   --sn-line: #e4deec;
   --sn-violet: #7151d3;
   --sn-violet-hover: #6041bc;
@@ -45,6 +45,7 @@
 .studio-next-select-menu,
 body:has(.studio-next)
   :is(
+    dialog,
     [role="dialog"],
     [role="alertdialog"],
     [data-radix-popper-content-wrapper]
@@ -52,7 +53,7 @@ body:has(.studio-next)
   --color-background: #ffffff;
   --color-foreground: #272231;
   --color-muted: #f7f7fb;
-  --color-muted-foreground: #746c80;
+  --color-muted-foreground: #675d72;
   --color-accent: #eeebf5;
   --color-accent-foreground: #4e4265;
   --color-primary: #7151d3;
@@ -193,7 +194,7 @@ body:has(.studio-next)
     )
   ),
 body:has(.studio-next)
-  :is([role="dialog"], [role="alertdialog"]):not(.game-viewer-dialog)
+  :is(dialog, [role="dialog"], [role="alertdialog"]):not(.game-viewer-dialog)
   button:not(
     :where(
       .studio-next-timeline-preview *,
@@ -788,13 +789,13 @@ body:has(.studio-next)
 }
 
 /* Live catalogue; imported product controls and theme components, with sample state. */
-.studio-next-catalogue {
+.tds-scope .tds-dialog-surface.studio-next-catalogue {
   --sn-violet: #7151d3;
   --sn-violet-hover: #6041bc;
   --sn-line: #e4deec;
   --sn-workspace: #f7f7fb;
   --sn-ink: #272231;
-  --sn-subtle: #746c80;
+  --sn-subtle: #675d72;
   --sn-danger: #b42344;
   width: min(1060px, calc(100vw - 32px));
   max-width: none;
@@ -820,7 +821,7 @@ body:has(.studio-next)
 }
 .studio-next-catalogue .tds-dialog-description {
   margin: 0 0 20px;
-  color: #746c80;
+  color: #675d72;
   max-width: 740px;
   font-size: 13px;
   line-height: 1.7;
@@ -861,7 +862,7 @@ body:has(.studio-next)
 }
 .studio-next-catalogue-heading p {
   font-size: 11px;
-  color: #746c80;
+  color: #675d72;
   margin: 0;
 }
 .studio-next-catalogue-stage {
@@ -930,7 +931,7 @@ body:has(.studio-next)
 .studio-next-sample-card p {
   font-size: 12px;
   line-height: 1.7;
-  color: #746c80;
+  color: #675d72;
   margin: 0;
 }
 .studio-next-sample-actions {
@@ -940,7 +941,7 @@ body:has(.studio-next)
 }
 .studio-next-sample-card output {
   font-size: 11px;
-  color: #746c80;
+  color: #675d72;
 }
 .studio-next-sample-field {
   display: flex;
@@ -1077,7 +1078,7 @@ body:has(.studio-next)
     max-height: 88px;
     justify-content: flex-start;
   }
-  .studio-next-catalogue {
+  .tds-scope .tds-dialog-surface.studio-next-catalogue {
     width: calc(100vw - 16px);
     max-height: calc(100dvh - 16px);
     padding: 18px 14px;
@@ -1115,4 +1116,49 @@ body:has(.studio-next)
     :is(.ux-editor-primary, .ux-editor-secondary, .studio-next-timeline-card) {
     transition: none;
   }
+}
+
+/* Portals retain the Studio palette on their own surface. */
+body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
+  --tds-surface:#fff;
+  --tds-elevated:#f7f7fb;
+  --tds-border:#e4deec;
+  --tds-text:#272231;
+  --tds-muted-text:#675d72;
+  --tds-action:#7151d3;
+  --tds-action-text:#fff;
+  --tds-focus:#7151d3;
+  --tds-button-radius:8px;
+  --tds-radius-dialog:12px;
+  --tds-font-family:"Rubik Variable",sans-serif;
+  color-scheme:light;
+}
+.studio-next [data-testid="editor-editing-mode"] > [role="group"],
+.studio-next-catalogue .tds-dialog-body > [role="group"],
+.studio-next-catalogue-heading > [role="group"] {
+  border:1px solid #e4deec;
+  border-radius:8px;
+  background:#f7f7fb;
+  padding:3px;
+}
+.studio-next-catalogue [role="group"] > button { border-radius:6px; }
+@media (max-width:700px) {
+  .studio-next .studio-next-compact-label { display:none; }
+  .studio-next .editor-primary-row { padding-block:6px; }
+  .studio-next .editor-primary-row > div:last-child { flex-wrap:nowrap; }
+  .studio-next .studio-next-navigation-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:6px;
+    padding-bottom:7px;
+  }
+  .studio-next .studio-next-navigation { display:contents; }
+  .studio-next .studio-next-tabs { grid-column:1 / -1; width:100%; }
+  .studio-next .studio-next-navigation [data-testid="editor-editing-mode"] {
+    grid-column:1;
+    width:100%;
+    max-width:232px;
+  }
+  .studio-next .studio-next-navigation-actions { grid-column:2; margin:0; gap:5px; }
+  .studio-next .studio-next-navigation-actions button { width:34px; min-width:34px; padding:6px; }
 }

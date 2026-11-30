@@ -17,6 +17,7 @@ import {
   type ReactNode,
 } from "react"
 import { MotionEngine } from "./motion-engine"
+import { StageSceneCaption, type StageSceneText } from "./stage-scene-caption"
 import {
   CARD_ENTER,
   CARD_LOCK,
@@ -132,7 +133,7 @@ export interface TadazzStageHandle {
   updateFullShowData?(
     patch: Partial<import("../tadazz-v4/FullShowScenes").FullShowInput>,
   ): void
-  showIntro(): Promise<void>
+  showIntro(text?: StageSceneText): Promise<void>
   showQuestion(data: StageQuestion): Promise<void>
   /** Patch only public totals while the matching question is being read. */
   updateQuestionTeams?(questionKey: string, teams: StageQuestion["teams"]): void
@@ -156,7 +157,7 @@ export interface TadazzStageHandle {
   ): Promise<StageLeaderEntry[]>
   nextQuestion(data: StageQuestion): Promise<void>
   playZZWipe(onCovered?: () => void | Promise<void>): Promise<void>
-  showFinale(winner: StageWinner | null): Promise<void>
+  showFinale(winner: StageWinner | null, text?: StageSceneText): Promise<void>
   showCustomScreen(): Promise<void>
   /** V4 extensions: spotlight single top-pick winner, round story recap, and round interlude. */
   showTopPick?(data: {
@@ -164,6 +165,8 @@ export interface TadazzStageHandle {
     counts?: number[]
     topIndex?: number | null
     emptyMessage?: string
+    title?: string
+    subtitle?: string
   }): Promise<void>
   showRoundRecap?(data: {
     winners: StageOption[]
@@ -213,6 +216,7 @@ interface StageModel {
   screen: "none" | "leader" | "win" | "intro" | "custom"
   rows: StageLeaderEntry[]
   leaderboardTitle?: string
+  screenText?: StageSceneText
   winner: StageWinner | null
   confettiKey: number
   wipeVisible: boolean
@@ -655,12 +659,13 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
         get questionKey() {
           return modelRef.current.question?.key ?? null
         },
-        async showIntro() {
+        async showIntro(text) {
           stopTimer()
           engine.reset()
           setMode("intro")
           await commit({
             screen: "intro",
+            screenText: text ?? {},
           })
           const logo = introLogoRef.current
 
@@ -1062,12 +1067,13 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
           engine.reset()
           await playWipe(onCovered)
         },
-        async showFinale(winner) {
+        async showFinale(winner, text) {
           stopTimer()
           engine.reset()
           setMode("finale")
           await commit((m) => ({
             screen: "win",
+            screenText: text ?? {},
             winner,
             confettiKey: m.confettiKey + 1,
           }))
@@ -1367,12 +1373,13 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
           <div
             className={`tz-screen${model.screen === "leader" ? "is-visible" : ""}`}
             data-testid="tadazz-leaderboard-screen"
+            data-studio-element="leaderboard"
           >
             <div className="tz-screen-inner">
               <div className="tz-screen-eyebrow">
                 {labels.leaderboardEyebrow}
               </div>
-              <div className="tz-leader-title">
+              <div className="tz-leader-title" data-studio-element="title">
                 {model.leaderboardTitle || (
                   <>
                     {labels.leaderboardTitlePrefix}
@@ -1462,9 +1469,12 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                 src={TADAZZ_LOGO_URL}
                 alt="TADAZZ!"
               />
-              <div ref={winHeadlineRef} className="tz-win-headline">
-                {model.winner ? labels.champion : labels.finaleNoWinner}
-              </div>
+              <StageSceneCaption
+                text={model.screenText}
+                variant="finale"
+                fallbackTitle={model.winner ? labels.champion : labels.finaleNoWinner}
+                titleRef={winHeadlineRef}
+              />
               <div
                 ref={winNameRef}
                 className="tz-win-name"
@@ -1490,7 +1500,7 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                 src={TADAZZ_LOGO_URL}
                 alt="TADAZZ!"
               />
-              <div className="tz-intro-caption">{labels.introCaption}</div>
+              <StageSceneCaption text={model.screenText} variant="intro" fallbackTitle={labels.introCaption} />
             </div>
           </div>
 

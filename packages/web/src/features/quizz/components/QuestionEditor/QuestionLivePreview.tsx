@@ -78,6 +78,7 @@ export function QuestionLivePreview({
     selectedTimelineIndex,
     selectedElement,
     canvasEditing,
+    setCanvasEditing,
   } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
   const reducedMotion = useReducedMotion()
@@ -190,6 +191,7 @@ export function QuestionLivePreview({
     [animatedQuestion, phase, previewClock, question, replay, visible],
   )
   const replayQuestion = () => {
+    setCanvasEditing(false)
     cancelPresentation.current()
     setPresentedReplay(null)
     previewClock.replay()

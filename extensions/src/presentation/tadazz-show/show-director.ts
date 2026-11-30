@@ -2,6 +2,7 @@
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
 import type { AnswerImageTreatment } from "../../core/media"
 import type { RecapPlayback } from "./recap-playback"
+import type { StageSceneText } from "./stage-scene-caption"
 import {
   isFullShowScene,
   type FullShowInput,
@@ -46,6 +47,7 @@ export function usesSharedScenePresenter(scene: SceneDescriptor): boolean {
 export type StageStep =
   | {
       op: "showIntro"
+      text?: StageSceneText
     }
   | {
       op: "showQuestion"
@@ -93,6 +95,7 @@ export type StageStep =
   | {
       op: "showFinale"
       winner: StageWinner | null
+      text?: StageSceneText
     }
   | {
       op: "showFullShowScene"
@@ -105,6 +108,8 @@ export type StageStep =
       counts?: number[]
       topIndex?: number | null
       emptyMessage?: string
+      title?: string
+      subtitle?: string
     }
   | {
       op: "showRoundRecap"
@@ -858,6 +863,8 @@ function planScene(
             counts,
             topIndex,
             emptyMessage: scene.subtitle ?? scene.description,
+            ...(scene.title ? { title: scene.title } : {}),
+            ...(scene.subtitle ? { subtitle: scene.subtitle } : {}),
           },
         ]
       }
@@ -896,6 +903,9 @@ function planScene(
         return [
           {
             op: "showIntro",
+            ...(scene.title || scene.subtitle
+              ? { text: { title: scene.title, subtitle: scene.subtitle } }
+              : {}),
           },
         ]
       }
@@ -907,6 +917,9 @@ function planScene(
           {
             op: "showFinale",
             winner,
+            ...(scene.title || scene.subtitle
+              ? { text: { title: scene.title, subtitle: scene.subtitle } }
+              : {}),
           },
         ]
       }
@@ -1038,7 +1051,7 @@ export async function runSteps(
 
     switch (step.op) {
       case "showIntro":
-        await handle.showIntro()
+        await handle.showIntro(step.text)
 
         break
 
@@ -1100,7 +1113,7 @@ export async function runSteps(
       }
 
       case "showFinale":
-        await handle.showFinale(step.winner)
+        await handle.showFinale(step.winner, step.text)
 
         break
 

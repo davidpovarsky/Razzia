@@ -1139,6 +1139,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         if (s.kind === "interimResults" || s.kind === "leaderboard") {
           return (
             <TadazzMessageScreen
+              element={s.kind === "interimResults" ? "results" : "leaderboard"}
               headline={s.title}
               sub={tx("noResponses", "No responses recorded yet.")}
             />

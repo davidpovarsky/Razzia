@@ -1,3 +1,4 @@
+import { PlatformThemeProvider, usePlatformContext } from "@razzia/extensions/platform-ui"
 import Button from "@razzia/web/components/Button"
 import Loader from "@razzia/web/components/Loader"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
@@ -127,17 +128,19 @@ const StudioContent = () => {
 }
 
 export const StudioShell = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const platformContext = usePlatformContext()
   const {
     formState: { isSubmitting },
   } = useFormContext()
 
   return (
+    <PlatformThemeProvider context={platformContext} appearance="light" dir={i18n.dir()}>
     <InstalledThemeCatalogProvider>
       <StudioEditorProvider>
         <StudioNextUiProvider>
           <EditorEditingModeProvider>
-            <div className="native-editor-shell studio-next relative flex max-w-full flex-col">
+            <div dir={i18n.dir()} className="native-editor-shell studio-next relative flex max-w-full flex-col">
               <StudioNextReviewNotice />
               <QuizzEditorHeader />
               {isSubmitting && (
@@ -159,5 +162,6 @@ export const StudioShell = () => {
         </StudioNextUiProvider>
       </StudioEditorProvider>
     </InstalledThemeCatalogProvider>
+    </PlatformThemeProvider>
   )
 }

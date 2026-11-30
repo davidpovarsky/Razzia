@@ -387,6 +387,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 <label className="studio-property-field">
                   <span>{say("החלת העיצוב", "Apply design to")}</span>
                   <select
+                    aria-label={say("החלת העיצוב", "Apply design to")}
                     value={scope}
                     onChange={(event) =>
                       setScope(event.target.value as StudioStyleScope)
@@ -480,6 +481,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                   <label className="studio-property-field">
                     <span>{say("משקל", "Weight")}</span>
                     <select
+                      aria-label={say("משקל", "Weight")}
                       value={style.fontWeight ?? ""}
                       onChange={(event) =>
                         appearance({
@@ -501,6 +503,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                   <label className="studio-property-field">
                     <span>{say("יישור", "Alignment")}</span>
                     <select
+                      aria-label={say("יישור", "Alignment")}
                       value={style.textAlign ?? ""}
                       onChange={(event) =>
                         appearance({

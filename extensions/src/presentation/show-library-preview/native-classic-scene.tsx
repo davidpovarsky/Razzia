@@ -72,6 +72,7 @@ export function NativeClassicScene({
   } else if (scene.kind === "interimResults" || scene.kind === "leaderboard") {
     content = (
       <TadazzMessageScreen
+        element={scene.kind === "interimResults" ? "results" : "leaderboard"}
         headline={scene.title}
         sub={t(
           "extensions:tadazzShow.noResponses",

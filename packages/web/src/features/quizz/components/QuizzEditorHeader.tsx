@@ -120,10 +120,12 @@ const QuizzEditorHeader = () => {
             type="button"
             className="ux-editor-secondary"
             disabled={isSaving || !canSave}
+            aria-label={ux("Preview")}
+            title={ux("Preview")}
             onClick={() => setActiveTab("preview")}
           >
             <Play size={15} aria-hidden="true" />
-            {ux("Preview")}
+            <span className="studio-next-compact-label">{ux("Preview")}</span>
           </Button>
           <Button
             type="button"
@@ -160,22 +162,26 @@ const QuizzEditorHeader = () => {
             size="sm"
             className="ux-editor-secondary"
             data-testid="studio-catalogue-open"
+            aria-label={catalogueLabel}
+            title={catalogueLabel}
             aria-haspopup="dialog"
             aria-expanded={catalogueOpen}
             onClick={() => setCatalogueOpen(true)}
           >
             <Grid2X2 size={15} aria-hidden="true" />
-            {catalogueLabel}
+            <span className="studio-next-compact-label">{catalogueLabel}</span>
           </Button>
           <Button
             type="button"
             size="sm"
             className="ux-editor-secondary"
+            aria-label={ux("Advanced options")}
+            title={ux("Advanced options")}
             aria-expanded={advancedMenu}
             onClick={() => setAdvancedMenu(!advancedMenu)}
           >
             <MoreHorizontal size={17} aria-hidden="true" />
-            {ux("Advanced options")}
+            <span className="studio-next-compact-label">{ux("Advanced options")}</span>
           </Button>
         </div>
       </div>

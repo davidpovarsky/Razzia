@@ -23,6 +23,7 @@ import {
 } from "../tadazz-v4"
 import { DEFAULT_TADAZZ_STAGE_LABELS, type TadazzStageLabels } from "./labels"
 import { MotionEngine } from "./motion-engine"
+import { StageSceneCaption, type StageSceneText } from "./stage-scene-caption"
 import { createRecapPager, type RecapPager } from "./recap-playback"
 import { votingPresentation } from "./voting-presentation"
 import type { TadazzV4LivePlayback } from "../tadazz-v4/types"
@@ -166,6 +167,7 @@ export const TadazzV4StageAdapter = forwardRef<
     }
   }, [customScreen])
   const [winner, setWinner] = useState<StageWinner | null>(null)
+  const [screenText, setScreenText] = useState<StageSceneText>({})
   const [confettiKey, setConfettiKey] = useState(0)
   const introLogoRef = useRef<HTMLImageElement>(null)
   const shockRef = useRef<HTMLDivElement>(null)
@@ -294,7 +296,8 @@ export const TadazzV4StageAdapter = forwardRef<
       get questionKey() {
         return questionRef.current?.key ?? null
       },
-      async showIntro() {
+      async showIntro(text) {
+        setScreenText(text ?? {})
         auxEngine.reset()
         v4Ref.current?.clear()
         cardsOnStageKeyRef.current = null
@@ -640,7 +643,8 @@ export const TadazzV4StageAdapter = forwardRef<
           }
         })
       },
-      async showFinale(win) {
+      async showFinale(win, text) {
+        setScreenText(text ?? {})
         auxEngine.reset()
         v4Ref.current?.clear()
         cardsOnStageKeyRef.current = null
@@ -709,7 +713,7 @@ export const TadazzV4StageAdapter = forwardRef<
       updateFullShowData(patch) {
         v4Ref.current?.patchData(patch)
       },
-      async showTopPick({ question, counts, topIndex, emptyMessage }) {
+      async showTopPick({ question, counts, topIndex, emptyMessage, title, subtitle }) {
         setScreenMode("none")
         setMode("custom")
         cardsOnStageKeyRef.current = null
@@ -721,6 +725,8 @@ export const TadazzV4StageAdapter = forwardRef<
           counts,
           topIndex,
           emptyMessage,
+          title,
+          subtitle,
           round: q?.round ?? 1,
           number: q?.number ?? 1,
           totalQuestions: q?.totalQuestions ?? null,
@@ -854,7 +860,7 @@ export const TadazzV4StageAdapter = forwardRef<
             src={TADAZZ_LOGO_URL}
             alt="TADAZZ!"
           />
-          <div className="tz-intro-caption">{stageLabels.introCaption}</div>
+          <StageSceneCaption text={screenText} variant="intro" fallbackTitle={stageLabels.introCaption} />
         </div>
       </div>
 
@@ -869,7 +875,8 @@ export const TadazzV4StageAdapter = forwardRef<
             <FamilyMixupWinner
               name={winner?.name}
               score={winner?.score}
-              title={winner ? stageLabels.champion : stageLabels.finaleNoWinner}
+              title={screenText.title || (winner ? stageLabels.champion : stageLabels.finaleNoWinner)}
+              subtitle={screenText.subtitle}
             />
           ) : (
             <>
@@ -907,9 +914,12 @@ export const TadazzV4StageAdapter = forwardRef<
                 src={TADAZZ_LOGO_URL}
                 alt="TADAZZ!"
               />
-              <div ref={winHeadlineRef} className="tz-win-headline">
-                {winner ? stageLabels.champion : stageLabels.finaleNoWinner}
-              </div>
+              <StageSceneCaption
+                text={screenText}
+                variant="finale"
+                fallbackTitle={winner ? stageLabels.champion : stageLabels.finaleNoWinner}
+                titleRef={winHeadlineRef}
+              />
               <div
                 ref={winNameRef}
                 className="tz-win-name"

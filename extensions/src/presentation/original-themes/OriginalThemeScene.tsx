@@ -653,10 +653,16 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
       ? [data.topIndex]
       : topIndicesFor(data, answers.length)
   const winner = indices.length === 1 ? answers[indices[0]] : null
+  const emptyMessage = data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
 
   return (
     <section className="og-spotlight" data-studio-element="results">
-      <span className="spotlight-top">{labels.mostChosenAnswer}</span>
+      <span
+        className="spotlight-top"
+        data-studio-element="title"
+        dir="auto"
+        style={data.title ? { fontSize: data.title.length > 70 ? 32 : 42, letterSpacing: "normal", lineHeight: 1.2 } : undefined}
+      >{data.title || labels.mostChosenAnswer}</span>
       {winner?.imageUrl ? (
         <img
           className="og-spotlight-image spotlight-portrait"
@@ -674,9 +680,10 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
         dir="auto"
       >
         {winner?.title ||
-          data.emptyMessage ||
+          emptyMessage ||
           (indices.length > 1 ? labels.jointAudienceFavourite : labels.noVotes)}
       </h2>
+      {data.subtitle ? <p data-studio-element="subtitle" dir="auto" style={{ fontSize: 28, lineHeight: 1.25, margin: 0 }}>{data.subtitle}</p> : null}
     </section>
   )
 }

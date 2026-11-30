@@ -64,6 +64,7 @@ import {
 import { PackageApplicationPreviewStage } from "./package-application-stage"
 import { observeQuestionPresentation } from "../question-lead-in"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
+import { previewCountdownRemainingMs } from "./preview-clock"
 
 // First-party native stage only. The host admits exact built bytes and account assets
 // before mounting. This component has no room/socket/score/telephone transport.
@@ -307,6 +308,18 @@ function NativeApplicationPreviewStage({
   )
     ? frame.clock.elapsedMs
     : undefined
+  const countdownRemainingMs =
+    chapter?.phase === "voting" &&
+    card &&
+    (card.kind === "quiz" || card.kind === "survey")
+      ? previewCountdownRemainingMs(
+          frame.clock,
+          card.timeSeconds > 0 ? card.timeSeconds : null,
+        )
+      : undefined
+  const pausedCountdownRemainingMs = frame.clock.paused
+    ? countdownRemainingMs
+    : undefined
   const audioPolicy = resolveTadazzAudioPolicy({
     sceneKind:
       chapter?.phase === "answerCards" || chapter?.phase === "voteLocked"
@@ -480,6 +493,14 @@ function NativeApplicationPreviewStage({
     }
 
     const run = async () => {
+      if (frame.clock.paused) {
+        // Seed the explicit hold before a new countdown engine commits. Merely
+        // pausing its wall-clock animation can retain a stale finished value.
+        handle.pauseAnimations?.(countdownRemainingMs)
+      } else {
+        handle.resumeAnimations?.()
+      }
+
       const plan =
         frame.clock.paused && chapter.phase !== "voteLocked"
           ? collapseForResume(steps)
@@ -516,7 +537,7 @@ function NativeApplicationPreviewStage({
         }
 
         if (frame.clock.paused) {
-          handle.pauseAnimations?.()
+          handle.pauseAnimations?.(countdownRemainingMs)
         }
 
         publish()
@@ -525,7 +546,7 @@ function NativeApplicationPreviewStage({
           return
         }
 
-        handle.pauseAnimations?.()
+        handle.pauseAnimations?.(countdownRemainingMs)
         publish()
       } else {
         void runSteps(handle, plan, () => current).catch(() => {
@@ -547,7 +568,14 @@ function NativeApplicationPreviewStage({
 
     return () => {
       current = false
-      handle.finishAnimations()
+      if (chapter.phase === "voting") {
+        // A source/layout refresh reuses this question's native countdown.
+        // Finishing it paints 00 and cancels its digit updates before the next
+        // same-question patch; hold its snapshot instead. Unmount disposes it.
+        handle.pauseAnimations?.(countdownRemainingMs)
+      } else {
+        handle.finishAnimations()
+      }
     }
     // Elapsed display updates stay with the single preview clock and existing native timer.
   }, [
@@ -593,6 +621,10 @@ function NativeApplicationPreviewStage({
       return
     }
 
+    if (!frame.clock.paused) {
+      handle.resumeAnimations?.()
+    }
+
     if (
       chapter?.phase === "voting" &&
       card &&
@@ -621,15 +653,14 @@ function NativeApplicationPreviewStage({
       }
     }
     if (frame.clock.paused) {
-      handle.pauseAnimations?.()
-    } else {
-      handle.resumeAnimations?.()
+      handle.pauseAnimations?.(countdownRemainingMs)
     }
   }, [
     key,
     committed,
     frame.clock.sequence,
     frame.clock.paused,
+    pausedCountdownRemainingMs,
     recapPreviewTimeMs,
   ])
 

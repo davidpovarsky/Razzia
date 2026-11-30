@@ -14,13 +14,15 @@ export function TadazzMessageScreen({
   eyebrow,
   headline,
   sub,
+  element,
 }: {
   eyebrow?: string
   headline?: string
   sub?: string
+  element?: "results" | "leaderboard"
 }) {
   return (
-    <div className="tz-x-center" data-testid="tadazz-screen-message">
+    <div className="tz-x-center" data-testid="tadazz-screen-message" data-studio-element={element}>
       {eyebrow && <div className="tz-x-sub">{eyebrow}</div>}
       {headline && (
         <div className="tz-x-headline" data-studio-element="title">

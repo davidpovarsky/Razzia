@@ -131,7 +131,12 @@ export function EditorWorkspace({
             button.getAttribute("aria-controls") === `${id}-${active}`,
         ) ?? trigger.current)
     setActive(null)
-    returnTo?.focus({ preventScroll: true })
+    // The canvas remains inert until the closed state commits.
+    requestAnimationFrame(() => {
+      if (returnTo?.isConnected && !returnTo.closest("[inert]")) {
+        returnTo.focus({ preventScroll: true })
+      }
+    })
   }
 
   useEffect(() => {

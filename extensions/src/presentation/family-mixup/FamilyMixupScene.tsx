@@ -591,17 +591,20 @@ export function FamilyMixupWinner({
   name,
   score,
   title,
+  subtitle,
   points,
 }: {
   name?: string
   score?: number
   title: string
+  subtitle?: string
   points?: string
 }) {
   return (
     <FamilyFrame dark className="fm-champion">
       <section className="fm-event-copy">
-        <span className="fm-event-eyebrow">{title}</span>
+        <span className="fm-event-eyebrow" data-studio-element="title" dir="auto">{title}</span>
+        {subtitle ? <p className="fm-event-sub" data-studio-element="subtitle" dir="auto">{subtitle}</p> : null}
         <h1
           className="fm-event-title"
           data-testid="tadazz-winner-name"

@@ -525,12 +525,18 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
       ? [data.topIndex]
       : topIndicesFor(data, answers.length)
   const winner = top.length === 1 ? answers[top[0]] : null
+  const emptyMessage = data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
   const [failedImage, setFailedImage] = useState<string | null>(null)
   const hasImage = Boolean(winner?.imageUrl && winner.imageUrl !== failedImage)
 
   return (
     <>
-      <div className="spotlight-top">{tx.mostChosenAnswer}</div>
+      <div
+        className="spotlight-top"
+        data-studio-element="title"
+        dir="auto"
+        style={data.title ? { fontSize: data.title.length > 70 ? 32 : 42, letterSpacing: "normal", lineHeight: 1.2, paddingInline: 120 } : undefined}
+      >{data.title || tx.mostChosenAnswer}</div>
       <div className="spotlight-plate" />
       {(() => {
         if (hasImage && winner?.imageUrl) {
@@ -554,12 +560,17 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
       <div
         className={`spotlight-name ${hasImage ? "" : "spotlight-text-only"}`}
         data-testid="tadazz-top-pick-name"
+        data-studio-element="results"
+        dir="auto"
       >
         {winner
           ? winner.title
-          : (data.emptyMessage ??
+          : (emptyMessage ??
             (top.length > 1 ? tx.jointAudienceFavourite : tx.noVotes))}
       </div>
+      {data.subtitle ? (
+        <div data-studio-element="subtitle" dir="auto" style={{ position: "absolute", left: 220, right: 220, bottom: 82, textAlign: "center", fontSize: 30, lineHeight: 1.25 }}>{data.subtitle}</div>
+      ) : null}
     </>
   )
 }
@@ -717,6 +728,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-testid="tadazz-leaderboard-screen"
       data-studio-element="leaderboard"
       className="is-visible"
+      style={{ position: "absolute", inset: 0 }}
       data-total-entries={allTeams.length}
     >
       <header className="leader-head">
