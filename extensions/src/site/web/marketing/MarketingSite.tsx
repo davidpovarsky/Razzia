@@ -17,6 +17,7 @@ import { ConnectedServicesPage, SupportPage } from "./ConnectedServices"
 import { resolveLegalPolicy } from "./legal-policies"
 import { publishedLegalPolicies } from "./legal-policies.public"
 import { GreatGuessOffDemo } from "./GreatGuessOffDemo"
+import { HomepageShowPreview } from "./HomepageShowPreview"
 import { CatalogueGameDemo } from "./CatalogueGameDemo"
 import catalogueStyles from "./catalogue.css?inline"
 import marketingLayoutStyles from "./marketing-layout.css?inline"
@@ -364,22 +365,13 @@ export function MarketingSite() {
                       {t("Try a free demo")}
                     </SiteButton>
                   </div>
-                  <div
-                    className="cinema-stage"
-                    role="img"
-                    aria-label={t(
-                      "The TADAZZ theatrical stage and interlocking blue and lime Zs",
-                    )}
-                  >
+                  <div className="cinema-stage">
                     <img
                       className="cinema-stage-bg"
                       src={asset("stage")}
                       alt=""
                     />
-                    <div className="hero-z-set" aria-hidden="true">
-                      <img src={asset("zb")} alt="" />
-                      <img src={asset("zl")} alt="" />
-                    </div>
+                    <HomepageShowPreview />
                     <div className="stage-sweep" />
                     <div className="stage-line" />
                     <BorderBeam
