@@ -22,7 +22,7 @@ describe("answer layout uses real content, never numeral artwork", () => {
     expect(html).not.toContain("tz-photo-frame")
     for (const answer of answers) expect(html).toContain(answer.title)
   })
-  it("uses image cards only for a complete image set", () => {
+  it("uses image cards for a complete image set", () => {
     const html = renderToString(
       createElement(FivePictureAnswersV4, { data: { answers: images } }),
     )
@@ -30,7 +30,7 @@ describe("answer layout uses real content, never numeral artwork", () => {
     expect(html.match(/class="answer-image"/g)).toHaveLength(4)
     expect(html).not.toContain("answer-monogram")
   })
-  it("falls back to text for mixed or absent images", () => {
+  it("keeps real images and text fallbacks together in mixed answer sets", () => {
     for (const list of [
       [...images.slice(0, 3), answers[3]],
       [...images.slice(0, 3), { ...images[3], imageUrl: null }],
@@ -38,9 +38,22 @@ describe("answer layout uses real content, never numeral artwork", () => {
       const html = renderToString(
         createElement(FivePictureAnswersV4, { data: { answers: list } }),
       )
+      expect(html).toContain('data-answer-layout="image"')
+      expect(html.match(/class="answer-image"/g)).toHaveLength(3)
       expect(html).toContain('data-answer-layout="text"')
-      expect(html).not.toContain("tz-photo-frame")
+      expect(html).toContain(answers[3].title)
     }
+  })
+  it("honours text-only display even when an earlier image is retained", () => {
+    const html = renderToString(
+      createElement(FivePictureAnswersV4, {
+        data: {
+          answers: images.map((a) => ({ ...a, display: "text" as const })),
+        },
+      }),
+    )
+    expect(html).not.toContain("tz-photo-frame")
+    for (const answer of answers) expect(html).toContain(answer.title)
   })
   it("retains result semantics on text cards", () => {
     const html = renderToString(

@@ -338,7 +338,7 @@ export function FivePictureAnswersV4({
     recap ? page * pageSize : 0,
     recap ? (page + 1) * pageSize : 5,
   )
-  const { allImages, fail } = useAnswerImageLayout(answers)
+  const { hasImages, hasImage, fail } = useAnswerImageLayout(answers)
   const isQuiz =
     results &&
     data.mode === "quiz" &&
@@ -381,15 +381,15 @@ export function FivePictureAnswersV4({
     <div
       className={[
         "answers",
-        !allImages && "text-answers",
+        !hasImages && "text-answers",
         recap && "recap-answers",
       ]
         .filter(Boolean)
         .join(" ")}
       style={
-        !allImages || (recap && answers.length === 5) ? undefined : dynamicStyle
+        !hasImages || (recap && answers.length === 5) ? undefined : dynamicStyle
       }
-      data-answer-layout={allImages ? "image" : "text"}
+      data-answer-layout={hasImages ? "image" : "text"}
       data-count={answers.length}
       data-v4="answer-cards"
       role={canSelect ? "group" : undefined}
@@ -415,7 +415,7 @@ export function FivePictureAnswersV4({
             showPercentages={data.showPercentages !== false}
             labels={data.labels}
             recap={recap}
-            textOnly={!allImages}
+            textOnly={!hasImage(answer)}
             onImageError={fail}
           />
         )
@@ -554,10 +554,10 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
     : (data.questionOptions ?? []).map((o) => ({
         title: typeof o === "string" ? o : o.title,
       }))
-  const { allImages, fail } = useAnswerImageLayout(options)
+  const { hasImages, hasImage, fail } = useAnswerImageLayout(options)
   const rows = Math.max(
     1,
-    allImages ? Math.ceil(options.length / 2) : options.length,
+    hasImages ? Math.ceil(options.length / 2) : options.length,
   )
   const selected = new Set(
     data.selectedIndices ??
@@ -600,7 +600,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
         className="photo-options"
         data-v4="answer-cards"
         data-count={options.length}
-        data-answer-layout={allImages ? "image" : "text"}
+        data-answer-layout={hasImages ? "image" : "text"}
         role={canSelect ? "group" : undefined}
         style={{ gridTemplateRows: `repeat(${rows}, minmax(0,1fr))` }}
       >
@@ -637,7 +637,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
               <span className="photo-choice-label">
                 {String.fromCharCode(65 + i)}
               </span>
-              {allImages && answer.imageUrl && (
+              {hasImage(answer) && answer.imageUrl && (
                 <img
                   className="photo-answer-image answer-image"
                   src={answer.imageUrl ?? undefined}
@@ -647,7 +647,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
                 />
               )}
               {!(
-                allImages &&
+                hasImage(answer) &&
                 answer.display === "image" &&
                 answer.imageUrl
               ) && (

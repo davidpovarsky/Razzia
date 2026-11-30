@@ -323,7 +323,7 @@ function Answers({
   const answers = recap
     ? source.slice(offset, offset + pageSize)
     : source.slice(0, 5)
-  const { allImages, fail } = useAnswerImageLayout(answers)
+  const { hasImages, hasImage, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const results =
     !recap &&
@@ -363,7 +363,7 @@ function Answers({
         { "--og-answer-count": Math.max(1, answers.length) } as CSSProperties
       }
       data-count={answers.length}
-      data-images={allImages ? "true" : "false"}
+      data-images={hasImages ? "true" : "false"}
       data-results={results ? "true" : "false"}
       data-v4="answer-cards"
       role={interactive ? "group" : undefined}
@@ -415,7 +415,7 @@ function Answers({
               {pad(offset + index + 1)}
             </span>
             <span className="og-choice-body answer-card">
-              {allImages && answer.imageUrl ? (
+              {hasImage(answer) && answer.imageUrl ? (
                 <img
                   className="og-choice-image answer-image"
                   src={answer.imageUrl}
@@ -426,7 +426,7 @@ function Answers({
                   decoding="async"
                 />
               ) : null}
-              {allImages &&
+              {hasImage(answer) &&
               answer.display === "image" &&
               answer.imageUrl ? null : (
                 <StageFitText

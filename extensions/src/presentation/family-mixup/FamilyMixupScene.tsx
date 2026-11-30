@@ -132,7 +132,7 @@ function FamilyAnswers({
   const pageSize = recap ? (data.recapPageSize ?? 5) : 5
   const offset = recap ? Math.max(0, data.page ?? 0) * pageSize : 0
   const answers = source.slice(offset, offset + pageSize)
-  const { allImages, fail } = useAnswerImageLayout(answers)
+  const { hasImages, hasImage, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const result =
     scene === "survey-results" ||
@@ -163,7 +163,7 @@ function FamilyAnswers({
       className={`fm-answers answers ${data.questionImage ? "photo-options" : ""}`}
       data-v4="answer-cards"
       data-count={answers.length}
-      data-images={allImages ? "true" : "false"}
+      data-images={hasImages ? "true" : "false"}
       data-results={result ? "true" : "false"}
       role={interactive ? "group" : undefined}
     >
@@ -201,7 +201,7 @@ function FamilyAnswers({
               {offset + index + 1}
             </span>
             <span className="fm-choice-body answer-card">
-              {allImages && answer.imageUrl && (
+              {hasImage(answer) && answer.imageUrl && (
                 <img
                   className="fm-answer-image answer-image"
                   src={answer.imageUrl}
@@ -212,7 +212,7 @@ function FamilyAnswers({
                 />
               )}
               {!(
-                allImages &&
+                hasImage(answer) &&
                 answer.display === "image" &&
                 answer.imageUrl
               ) && (

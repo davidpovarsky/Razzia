@@ -17,6 +17,21 @@ export function useAnswerVisualEditor() {
   } = useQuizzEditor()
   const { answers } = currentQuestion
   const [pickingAnswerIdx, setPickingAnswerIdx] = useState<number | null>(null)
+  // A display choice without media is an editor interaction, not a valid
+  // persisted answer. Keep it out of extras until the image is selected so
+  // saving and the theme's native preview always receive complete answers.
+  const [pendingVisuals, setPendingVisuals] = useState<
+    Record<string, Record<number, AnswerVisual>>
+  >({})
+  const setPendingVisual = (idx: number, visual: AnswerVisual | null) => {
+    if (!currentQuestionId) return
+    setPendingVisuals((prev) => {
+      const question = { ...prev[currentQuestionId] }
+      if (visual) question[idx] = visual
+      else delete question[idx]
+      return { ...prev, [currentQuestionId]: question }
+    })
+  }
   const currentPerQ =
     currentQuestionId && extras?.perQuestion
       ? extras.perQuestion[currentQuestionId]
@@ -24,7 +39,9 @@ export function useAnswerVisualEditor() {
   const answerVisuals: AnswerVisual[] = currentPerQ?.answerVisuals ?? []
 
   const getVisualForAnswer = (idx: number): AnswerVisual | undefined =>
-    answerVisuals.find((v) => v.answerIndex === idx)
+    (currentQuestionId
+      ? pendingVisuals[currentQuestionId]?.[idx]
+      : undefined) ?? answerVisuals.find((v) => v.answerIndex === idx)
 
   const upsertAnswerVisual = (
     idx: number,
@@ -102,16 +119,35 @@ export function useAnswerVisualEditor() {
       updateQuestion(currentIndex, { answers: nextAnswers })
     }
 
+    const requested = getVisualForAnswer(idx)
     upsertAnswerVisual(idx, (prev) => ({
+      ...prev,
       answerIndex: idx,
-      display: prev.display === "text" ? "both" : prev.display,
+      display:
+        requested?.display && requested.display !== "text"
+          ? requested.display
+          : "both",
       url: item.url,
-      alt: prev.alt?.trim() ? prev.alt : fallbackLabel,
+      alt: requested?.alt?.trim() ? requested.alt : fallbackLabel,
     }))
+    setPendingVisual(idx, null)
     setPickingAnswerIdx(null)
   }
 
   const handleDisplayModeChange = (idx: number, mode: AnswerDisplay) => {
+    const visual = getVisualForAnswer(idx)
+    if (mode !== "text" && !visual?.url) {
+      setPendingVisual(idx, {
+        answerIndex: idx,
+        display: mode,
+        alt:
+          visual?.alt?.trim() ||
+          answers[idx]?.trim() ||
+          t("extensions:visuals.optionLabel", { index: idx + 1 }),
+      })
+      return
+    }
+    setPendingVisual(idx, null)
     if (mode === "image" && !(answers[idx] ?? "").trim()) {
       const visual = getVisualForAnswer(idx)
       // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- Blank alt text must fall back to the option label.
@@ -135,10 +171,21 @@ export function useAnswerVisualEditor() {
   }
 
   const handleRemoveAnswerImage = (idx: number) => {
-    upsertAnswerVisual(idx, (prev) => ({ ...prev, url: undefined }))
+    const visual = getVisualForAnswer(idx)
+    setPendingVisual(idx, visual ? { ...visual, url: undefined } : null)
+    upsertAnswerVisual(idx, (prev) => ({
+      ...prev,
+      display: "text",
+      url: undefined,
+    }))
   }
 
   const handleAltChange = (idx: number, nextAlt: string) => {
+    const visual = getVisualForAnswer(idx)
+    if (visual && !visual.url && visual.display !== "text") {
+      setPendingVisual(idx, { ...visual, alt: nextAlt })
+      return
+    }
     upsertAnswerVisual(idx, (prev) => ({
       ...prev,
       alt: nextAlt,
@@ -146,6 +193,16 @@ export function useAnswerVisualEditor() {
   }
 
   const trimAnswerVisuals = (maxIndex: number) => {
+    if (currentQuestionId) {
+      setPendingVisuals((prev) => ({
+        ...prev,
+        [currentQuestionId]: Object.fromEntries(
+          Object.entries(prev[currentQuestionId] ?? {}).filter(
+            ([index]) => Number(index) <= maxIndex,
+          ),
+        ),
+      }))
+    }
     if (currentQuestionId && extras?.perQuestion?.[currentQuestionId]) {
       setExtras((prev) => {
         if (!prev?.perQuestion?.[currentQuestionId]) {
