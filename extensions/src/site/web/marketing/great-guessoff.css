@@ -320,7 +320,8 @@
   .tzv4-stage
   .choice-slot.is-text-answer
   .answer-card {
-  padding-bottom: 88px;
+  /* Native adapters may supply an important padding shorthand. */
+  padding-bottom: 88px !important;
 }
 .ggo-native[data-ggo-phase="results"]
   .tzv4-stage
