@@ -339,6 +339,61 @@ function fixture(
 }
 
 describe("additional fixed GBP Stripe provider", () => {
+  it.each([
+    "checkout.session.async_payment_failed",
+    "checkout.session.expired",
+  ])(
+    "never grants an untaxed unpaid purchase after duplicate %s events",
+    async (type) => {
+      const f = fixture({
+        config: { ...config, stripe: { ...stripe, automaticTax: false } },
+      })
+
+      try {
+        const checkout = await f.service.createCheckout("tenant-a", f.input())
+
+        if (type === "checkout.session.expired") {
+          f.sessions.get(checkout.transactionId)!.status = "expired"
+        }
+
+        const event = f.event(type, checkout.transactionId)
+        f.deliver(event)
+        f.deliver(event)
+        await f.service.stripe!.drain()
+        expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+        expect(
+          (await f.service.stripe!.status("tenant-a", checkout.transactionId))
+            .status,
+        ).toBe(type.endsWith("expired") ? "cancelled" : "failed")
+      } finally {
+        f.service.close()
+      }
+    },
+  )
+  it("retains partial-refund access and revokes a fully refunded untaxed GBP licence once", async () => {
+    const f = fixture({
+      config: { ...config, stripe: { ...stripe, automaticTax: false } },
+    })
+
+    try {
+      const checkout = await f.service.createCheckout("tenant-a", f.input())
+      f.paid(checkout.transactionId)
+      f.deliver(f.event("checkout.session.completed", checkout.transactionId))
+      await f.service.stripe!.drain()
+      f.setRefund(1000)
+      f.deliver(f.event("charge.refunded", "ch_ExampleStripeCharge0001"))
+      await f.service.stripe!.drain()
+      expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
+      f.setRefund(5000)
+      const event = f.event("charge.refunded", "ch_ExampleStripeCharge0001")
+      f.deliver(event)
+      f.deliver(event)
+      await f.service.stripe!.drain()
+      expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+    } finally {
+      f.service.close()
+    }
+  })
   it("reads explicit no-tax configuration and preserves the legacy default", () => {
     expect(
       readStripeBillingConfig({
