@@ -330,7 +330,7 @@
   font-size: 27px;
   line-height: 1;
   font-weight: 750;
-  color: var(--fm-blue);
+  color: var(--fm-cream);
   transform: none;
 }
 .tzv4-stage[data-original-family="family-mixup"]
@@ -587,9 +587,17 @@
   top: 445px;
   left: 220px;
   right: 220px;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-rows: 390px;
   gap: 28px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-with-answer-images:not(.fm-with-picture)
+  .fm-answers[data-images="true"]
+  .fm-choice:last-child {
+  grid-column: auto;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
