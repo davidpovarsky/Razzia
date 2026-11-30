@@ -69,14 +69,32 @@ the test logs in this directory. No signing/API secrets or customer/card data
 are included. Sandbox tax settings are fixtures (GB, inclusive, general
 electronically supplied services); they are not live merchant tax approval.
 
-Verification: 110 billing/core/display tests passed on portable Node 24.22.0
-and 10 web redirect/provider regressions passed. This includes existing
-Creem and Paddle tests. Scoped typed lint covers the new backend/provider
-modules and redirect boundary. Full application build/release evidence is
-still required before deployment. A broader Oracle run was started on an
-earlier source revision, but no terminal result is claimed: both pinned
-Tailscale SSH and host-key-verified public SSH became unavailable; SentinelX
-reported agent_disconnected. Reuse its logs if the host returns.
+Final scoped verification: 114 billing/core/display tests passed on portable
+Node 24.22.0, plus 10 web redirect/provider regressions (124 total). Existing
+Creem and Paddle regressions are included. Scoped typed lint reports zero
+diagnostics for 11 files / 233 rules. The final follow-up preserves primary
+provider error identity when Stripe is absent and restores resolved disputes
+without undoing full-refund revocation. The positive-inclusive-tax fixture is
+backed by an actual sandbox API quote: GBP 45 subtotal/total with GBP 7.50 tax,
+Adaptive Pricing disabled. That unpaid session was explicitly expired; this
+tax quote is not claimed as an additional settled transaction.
+
+GitHub CI on 6a1c832770622d4aa6d507b5bf3fb63cffc5e184 built the ordinary
+server and frontend successfully. All six dedicated billing E2E cases passed,
+and the unchanged 153-case discovery ledger passed. Full CI is not green:
+two demo-catalog unit assertions fail (589/591 passed), 44 formatting warnings
+are in files identical to deployed da7774cf (see baseline-format-proof.json),
+and the platform raw-control guard reports two unchanged interface files.
+Other UI/media suites fail and the required trusted operator result is absent.
+These are release blockers, not waived checks. See ci-verification.json for
+the exact run/jobs and observed failures; final-head CI remains separately
+required. No unapproved UX or CI guard was modified to conceal these results.
+
+A broader Oracle run was started on an earlier source revision, but no
+terminal result is claimed: both pinned Tailscale SSH and host-key-verified
+public SSH became unavailable; SentinelX reported agent_disconnected. Reuse
+its logs if the host returns. Windows free space was freshly measured at
+26,010,378,240 bytes; no cleanup of active data was performed by this task.
 
 Production was freshly inspected: da7774cf85f49ff80c034182a94f4f9f7c6dd084,
 image sha256:ac7d6223bf28f2246791f69ad48f067042676a67b3da44090e0008924e2ebaff,
@@ -92,4 +110,8 @@ products/credentials through the secure channel. Live routing stays OFF until
 that and release readiness are proven. A manual owner request is pending in
 the pricing chat. No real-money transaction is authorized.
 
-Implementation commit: d67ade522dfca86bcbba62767b05cb4b4d0721a7.
+Original sandbox implementation: d67ade522dfca86bcbba62767b05cb4b4d0721a7.
+The original settlement receipt retains its actual source provenance. Final
+follow-up source fingerprints and scoped test log hashes are recorded in
+final-verification.json. Draft PR: https://github.com/davidpovarsky/Razzia/pull/19
+against the deployed-source base; no merge or new deployment has occurred.

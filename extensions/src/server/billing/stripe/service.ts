@@ -611,7 +611,7 @@ export class StripeBilling {
       }
 
       chargeId = dispute.charge
-      disputed = dispute.status === "won" ? 0 : 1
+      disputed = ["won", "warning_closed"].includes(dispute.status) ? 0 : 1
     }
 
     const charge = z

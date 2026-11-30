@@ -1,0 +1,44 @@
+{
+  "sandboxOnly": true,
+  "testRegistration": {
+    "id": "taxreg_1UhY3bJmwltIFN1uUskBBxGU",
+    "country": "GB",
+    "status": "active",
+    "livemode": false,
+    "expires_at": 1796058602,
+    "createdTemporary": true
+  },
+  "session": {
+    "id": "cs_test_a0ifLNyJNYyd19NTzdATeg1NzALAFDwNN9Px2KtLI17ozb0MsTHQIAgfCs",
+    "currency": "gbp",
+    "amount_subtotal": 4500,
+    "amount_total": 4500,
+    "total_details": {
+      "amount_discount": 0,
+      "amount_shipping": 0,
+      "amount_tax": 750
+    },
+    "automatic_tax": {
+      "address_collection_precision": null,
+      "enabled": true,
+      "liability": {
+        "type": "self"
+      },
+      "provider": "stripe",
+      "status": "complete"
+    },
+    "adaptive_pricing": {
+      "enabled": false
+    }
+  },
+  "lineAmountSubtotal": 4500,
+  "lineAmountTotal": 4500,
+  "verifiedAfterProbe": {
+    "registrationStatus": "expired",
+    "sessionStatus": "expired",
+    "paymentStatus": "unpaid",
+    "livemode": false,
+    "recordedUTC": "2026-11-30T17:16:37.392060+00:00",
+    "noPaymentAttempted": true
+  }
+}

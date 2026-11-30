@@ -92,11 +92,24 @@ export class BillingService {
     }
   }
   async reconcile(tenantId: string) {
+    if (!this.stripe) {
+      if (this.creem) {
+        return this.creem.reconcile(tenantId)
+      }
+
+      return reconcileBilling(
+        this.database,
+        this.provider,
+        this.inbox,
+        tenantId,
+      )
+    }
+
     const results = await Promise.allSettled([
       this.creem
         ? this.creem.reconcile(tenantId)
         : reconcileBilling(this.database, this.provider, this.inbox, tenantId),
-      ...(this.stripe ? [this.stripe.reconcile(tenantId)] : []),
+      this.stripe.reconcile(tenantId),
     ])
 
     if (results.some((result) => result.status === "rejected")) {

@@ -330,6 +330,32 @@ function fixture(
 }
 
 describe("additional fixed GBP Stripe provider", () => {
+  it("fulfils the exact inclusive GBP amount when the provider reports positive tax", async () => {
+    const f = fixture()
+
+    try {
+      const checkout = await f.service.createCheckout("tenant-a", f.input())
+      const session = f.paid(checkout.transactionId)
+      session.total_details.amount_tax = 750
+      f.deliver(f.event("checkout.session.completed", checkout.transactionId))
+      await f.service.stripe!.drain()
+      expect(session.amount_total).toBe(4500)
+      expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
+    } finally {
+      f.service.close()
+    }
+  })
+  it("preserves the existing primary provider error when Stripe is absent", async () => {
+    const f = fixture({ config: { ...config, stripe: undefined } })
+    const original = new Error("Existing primary provider failure")
+
+    try {
+      vi.spyOn(f.service.creem!, "reconcile").mockRejectedValue(original)
+      await expect(f.service.reconcile("tenant-a")).rejects.toBe(original)
+    } finally {
+      f.service.close()
+    }
+  })
   it("retains the existing Paddle GBP route while Stripe is gated", async () => {
     const f = fixture({
       config: { ...paddleConfig, stripe: { ...stripe, enabled: false } },
@@ -723,6 +749,39 @@ describe("additional fixed GBP Stripe provider", () => {
       f.service.close()
     }
   })
+  it.each(["won", "warning_closed"])(
+    "restores a resolved dispute (%s), while retaining full refund revocation",
+    async (status) => {
+      const f = fixture()
+
+      try {
+        const checkout = await f.service.createCheckout("tenant-a", f.input())
+        f.paid(checkout.transactionId)
+        await f.service.stripe!.status("tenant-a", checkout.transactionId)
+        f.deliver(
+          f.event("charge.dispute.created", "dp_ExampleStripeDispute0001"),
+        )
+        await f.service.stripe!.drain()
+        expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+        f.setDispute(status)
+        f.deliver(
+          f.event("charge.dispute.closed", "dp_ExampleStripeDispute0001"),
+        )
+        await f.service.stripe!.drain()
+        expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
+        f.setRefund(4500)
+        f.deliver(f.event("charge.refunded", "ch_ExampleStripeCharge0001"))
+        await f.service.stripe!.drain()
+        f.deliver(
+          f.event("charge.dispute.closed", "dp_ExampleStripeDispute0001"),
+        )
+        await f.service.stripe!.drain()
+        expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+      } finally {
+        f.service.close()
+      }
+    },
+  )
   it("requires live approval/readiness, hides gated GBP and isolates sandbox from live production", () => {
     expect(stripeCheckoutConfigured(stripe)).toBe(true)
     const live = {
