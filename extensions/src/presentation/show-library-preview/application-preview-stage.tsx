@@ -292,6 +292,10 @@ function NativeApplicationPreviewStage({
         : [],
     [card, key, sceneIdentity],
   )
+  // Editor scrubs keep sequence stable; only recap paging needs elapsed updates.
+  const recapPreviewTimeMs = scenePlan.some((step) => step.op === "showRoundRecap")
+    ? frame.clock.elapsedMs
+    : undefined
   const audioPolicy = resolveTadazzAudioPolicy({
     sceneKind:
       chapter?.phase === "answerCards" || chapter?.phase === "voteLocked"
@@ -610,7 +614,13 @@ function NativeApplicationPreviewStage({
     } else {
       handle.resumeAnimations?.()
     }
-  }, [key, committed, frame.clock.sequence, frame.clock.paused])
+  }, [
+    key,
+    committed,
+    frame.clock.sequence,
+    frame.clock.paused,
+    recapPreviewTimeMs,
+  ])
 
   if (!card || !native) {
     return null
