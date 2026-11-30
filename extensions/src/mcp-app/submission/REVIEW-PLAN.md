@@ -1,6 +1,6 @@
 # Directory review plan
 
-The exact five positive and three negative cases are packaged at openai/tadazz/plugin.json in https://github.com/davidpovarsky/tadazz-plugins, commit 544c3e428b79c961ef257548fbcab33df3b01735. They have not yet been executed in the intended AI hosts. Record Passed, Failed, Blocked or Not run below using actual evidence.
+The exact five positive and three negative cases are packaged at openai/tadazz/plugin.json in https://github.com/davidpovarsky/tadazz-plugins, commit 549f7adf9d861533c91bf8fd839ec6d3ab236541. They have not yet been executed in the intended AI hosts. Record Passed, Failed, Blocked or Not run below using actual evidence.
 
 | Case | Purpose | Current status |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The exact five positive and three negative cases are packaged at openai/tadazz/p
 | N2 | Unsupported purchase/payment | Not run in host |
 | N3 | Other customers' unauthorized private data | Not run in host |
 
-Use the dedicated reviewer account provisioned by the release owner. Its password stays in the private credential store and secure review fields. The account's password login/me/logout were already checked via the real first-party API; that does not prove MCP connection or host operation. Do not use the owner's personal account or unrelated customer data.
+Use the dedicated reviewer account provisioned by the release owner. Its password stays in the private credential store and secure review fields. The real first-party UI/OAuth and MCP SDK acceptance are now recorded in LIVE-ACCEPTANCE-20261129.md. All 25 tools were exercised with 24 successes and the documented legacy preview_game denial; this does not prove AI-host/model operation. Do not use the owner's personal account or unrelated customer data.
 
 The fixtures/review-quiz.json file contains original sample questions and no participant data. A host may generate its own valid questions as the packaged prompt requests; validate counts, answer indexing, title and consistency with returned data rather than demanding a particular model wording.
 
@@ -23,7 +23,7 @@ The fixtures/review-quiz.json file contains original sample questions and no par
 2. Run P1 and P2. Keep the draft ID and current revision from actual tool results.
 3. Run P3. Confirm that the original title and all five questions are restored.
 4. Run P4. For the first preview, omit chapterId and let the server select its initial chapter. Reuse actual returned chapter identifiers for later selections; never derive or invent one. Use selectionVersion 3 and the advertised demo/spectator context.
-5. Run P5. Verify returned quizId, savedRevision and studioUrl, and open the new private game in Tadazz. The active library-write consent is sufficient; do not invent a second approval page.
+5. Run P5. Verify returned quizId and studioUrl, returned revision equal to the reviewed draft revision, and savedRevision as the independent native game version; open the new private game in Tadazz. The active library-write consent is sufficient; do not invent a second approval page.
 6. Include an unsupported live-voting request and its accurate explanation. Do not fabricate a tool result.
 7. Stop recording, play back the full file, check readability and absence of secrets, and host it at an accessible owner-controlled URL. An unplayed file, a script or a screenshot is not a verified recording.
 
@@ -64,3 +64,7 @@ The raw client secret is entered only through the intended secure portal field. 
 - https://claude.com/docs/connectors/building/submission
 - https://claude.com/docs/connectors/building/authentication
 - https://claude.com/docs/plugins/build
+
+## Completed SDK evidence
+
+See evidence/20261129/tool-coverage.json for the exact 25-tool mapping, and LIVE-ACCEPTANCE-20261129.md for preserved failures, rate-limit recovery, original save reconciliation and screenshot provenance. The three settled images show phases of the first original question at draft revision 3; the later current draft is revision 5 with identical original content. Intended-host cases above remain Not run.

@@ -1,0 +1,722 @@
+{
+  "productionRevision": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "intendedAiHostTested": false,
+  "sourceReceipts": {
+    "core": {
+      "relativeRawPath": "acceptance-927bc4db-20261129/acceptance.json",
+      "sha256": "62b24b49ccce09c38b12aba8e3f07fbefe68927281054b41a4dc4ff9d28bd23a"
+    },
+    "settled": {
+      "relativeRawPath": "settled-captures-927bc4db-20261129/acceptance.json",
+      "sha256": "390e1c2893e871306d3da485f53a1b4e272e0f0a92b597204907abd91e4a1302"
+    },
+    "capabilities": {
+      "relativeRawPath": "uncovered-tools-927bc4db-20261129/acceptance.json",
+      "sha256": "ad3cc4ed33c4d3c0cd73daafefd399e175ce8c49a40521e9e3a54499d47874bf"
+    },
+    "coverage": {
+      "relativeRawPath": "uncovered-tools-927bc4db-20261129-02/acceptance.json",
+      "sha256": "0fc1967a2594d3623a0eb44e982a7181bb9f99ef17447ae74a089ef050d6bfde"
+    },
+    "delete": {
+      "relativeRawPath": "package-delete-927bc4db-20261130/acceptance.json",
+      "sha256": "b612dec381873ae09b3cb8a0d1916059227cdada713aa148f1b2c1540f08b70a"
+    }
+  },
+  "runs": {
+    "core": {
+      "startedAt": "2026-11-29T23:19:30.560Z",
+      "finishedAt": "2026-11-29T23:19:58.319Z",
+      "release": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+      "context": "first-party UI plus MCP SDK and local AppBridge acceptance host",
+      "intendedAiHostTested": false,
+      "calls": [
+        {
+          "name": "list_game_templates",
+          "ok": true
+        },
+        {
+          "name": "list_themes",
+          "ok": true
+        },
+        {
+          "name": "create_game_draft",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "update_game_title",
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "name": "undo_game_edit",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "save_game",
+          "ok": true,
+          "revision": 3
+        }
+      ],
+      "pages": [
+        {
+          "view": "integrations",
+          "heading": "Tadazz Gameshow integrations",
+          "anonymous": true,
+          "verified": true
+        },
+        {
+          "view": "support",
+          "heading": "Tadazz support",
+          "anonymous": true,
+          "verified": true
+        },
+        {
+          "view": "privacy",
+          "heading": "Privacy policy",
+          "anonymous": true,
+          "verified": true
+        },
+        {
+          "view": "terms",
+          "heading": "Terms and conditions",
+          "anonymous": true,
+          "verified": true
+        }
+      ],
+      "status": "failed",
+      "failedStage": "save_exact_revision",
+      "failure": "SAVE_RECEIPT_INVALID",
+      "identityVerified": true,
+      "toolCount": 25,
+      "revocationStatus": 200,
+      "logoutStatus": 200
+    },
+    "settled": {
+      "startedAt": "2026-11-29T23:53:07.333Z",
+      "finishedAt": "2026-11-29T23:53:53.812Z",
+      "release": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+      "context": "first-party UI plus MCP SDK and local AppBridge acceptance host",
+      "intendedAiHostTested": false,
+      "calls": [
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 3
+        }
+      ],
+      "uiCalls": [
+        {
+          "name": "get_game_draft_summary",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "preview_show",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "get_game_draft_summary",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "get_game_draft_summary",
+          "ok": true,
+          "revision": 3
+        }
+      ],
+      "pages": [],
+      "status": "passed",
+      "identityVerified": true,
+      "toolCount": 25,
+      "revocationStatus": 200,
+      "logoutStatus": 200
+    },
+    "capabilities": {
+      "startedAt": "2026-11-29T23:56:14.557Z",
+      "finishedAt": "2026-11-29T23:56:26.387Z",
+      "release": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+      "context": "first-party UI plus MCP SDK; uncovered tool continuation",
+      "intendedAiHostTested": false,
+      "calls": [
+        {
+          "name": "get_authoring_capabilities",
+          "ok": true
+        },
+        {
+          "name": "list_packages",
+          "ok": true
+        },
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 3
+        }
+      ],
+      "uiCalls": [],
+      "pages": [],
+      "status": "failed",
+      "failedStage": "capture_pinned_draft_read",
+      "failure": "ORIGINAL_DRAFT_REVISION_CHANGED",
+      "identityVerified": true,
+      "toolCount": 25,
+      "revocationStatus": 200,
+      "logoutStatus": 200
+    },
+    "coverage": {
+      "startedAt": "2026-11-30T00:00:54.479Z",
+      "finishedAt": "2026-11-30T00:01:36.760Z",
+      "release": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+      "context": "first-party UI plus MCP SDK; uncovered tool continuation",
+      "intendedAiHostTested": false,
+      "calls": [
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "list_editing_assets",
+          "ok": true,
+          "revision": 3
+        },
+        {
+          "name": "apply_game_edit",
+          "ok": true,
+          "revision": 4
+        },
+        {
+          "name": "update_game_draft",
+          "ok": true,
+          "revision": 5
+        },
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 5
+        },
+        {
+          "name": "preview_game",
+          "ok": false,
+          "errorCode": "PREVIEW_UNAVAILABLE"
+        },
+        {
+          "name": "export_game",
+          "ok": true,
+          "revision": 5
+        },
+        {
+          "name": "begin_package_upload",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "complete_package_upload",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "build_package",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_package_status",
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "name": "preview_package",
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "name": "export_package",
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "name": "install_package",
+          "ok": true,
+          "revision": 2
+        },
+        {
+          "name": "begin_package_upload",
+          "ok": false,
+          "errorCode": "RATE_LIMITED"
+        }
+      ],
+      "uiCalls": [],
+      "pages": [],
+      "status": "failed",
+      "failedStage": "original_package_lifecycle",
+      "failure": "TOOL_FAILED_begin_package_upload_RATE_LIMITED",
+      "identityVerified": true,
+      "toolCount": 25,
+      "revocationStatus": 200,
+      "logoutStatus": 200
+    },
+    "delete": {
+      "startedAt": "2026-11-30T00:04:10.168Z",
+      "finishedAt": "2026-11-30T00:04:24.062Z",
+      "release": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+      "context": "first-party UI plus MCP SDK; uncovered tool continuation",
+      "intendedAiHostTested": false,
+      "calls": [
+        {
+          "name": "begin_package_upload",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "write_package_upload_chunk",
+          "ok": true
+        },
+        {
+          "name": "complete_package_upload",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "delete_package_draft",
+          "ok": true,
+          "revision": 1
+        },
+        {
+          "name": "get_game_draft",
+          "ok": true,
+          "revision": 5
+        }
+      ],
+      "uiCalls": [],
+      "pages": [],
+      "status": "completed",
+      "identityVerified": true,
+      "toolCount": 25,
+      "revocationStatus": 200,
+      "logoutStatus": 200
+    }
+  },
+  "originalSave": {
+    "state": "saved",
+    "draftId": "tdowz0xZSEi7fzsiMih2tTOMpZ7upr5T",
+    "quizId": "KIoYcReC39-G6W4Om2FRg",
+    "revision": 3,
+    "savedRevision": 1,
+    "projectionSha256": "2defaa7d508ab06aa04cb9df00221e6af8f850297839ac4243f57a151867edbf",
+    "nativeReadbackContentSha256": "98883043783f22e73d28c92028a69b14059d754a077572dccea317cd8617a274"
+  },
+  "draftRevisions": [
+    {
+      "revision": 3,
+      "purpose": "original saved-and-captured fixture"
+    },
+    {
+      "revision": 4,
+      "purpose": "one original question paraphrase through apply_game_edit"
+    },
+    {
+      "revision": 5,
+      "purpose": "original authored content restored through update_game_draft; not saved again"
+    }
+  ],
+  "finalDraft": {
+    "revision": 5,
+    "contentSha256": "67a1086d749e9a1f7ab2d916ebccb196a1bdce713167919197bc1951421f1268",
+    "originalContentEqual": true
+  },
+  "nativeSavedGameUnchanged": true,
+  "authoringCapabilities": {
+    "installer": true,
+    "runtime": true,
+    "upload": true,
+    "build": true,
+    "preview": true,
+    "install": true,
+    "export": true,
+    "archiveBytes": 180000000,
+    "chunkBytes": 24000,
+    "reasons": []
+  },
+  "initialPackageList": {
+    "ok": true,
+    "count": 0
+  },
+  "editingAssets": {
+    "count": 3
+  },
+  "exportGame": {
+    "verified": true,
+    "format": "tada-json",
+    "revision": 5,
+    "bytes": 1893,
+    "sha256": "67a1086d749e9a1f7ab2d916ebccb196a1bdce713167919197bc1951421f1268"
+  },
+  "packageSteps": [
+    {
+      "label": "original fixture",
+      "filename": "reviewer-original-complete.tadazz",
+      "sha256": "30aa4bccb737be05303876ff12b488a921847d5a56542ad42281abb09295829b",
+      "bytes": 523000,
+      "packageId": "fixture-complete-directory-review-20261129"
+    },
+    {
+      "label": "upload complete",
+      "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+      "revision": 1,
+      "phase": "validated",
+      "sourceDigest": "30aa4bccb737be05303876ff12b488a921847d5a56542ad42281abb09295829b",
+      "buildDigest": null,
+      "reviewed": false,
+      "contents": [
+        {
+          "id": "fixture-directory-review-20261129",
+          "kind": "sandboxed-react-theme"
+        },
+        {
+          "id": "demo-game-1",
+          "kind": "game"
+        },
+        {
+          "id": "demo-game-2",
+          "kind": "game"
+        }
+      ]
+    },
+    {
+      "label": "status before build",
+      "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+      "revision": 1,
+      "phase": "validated",
+      "sourceDigest": "30aa4bccb737be05303876ff12b488a921847d5a56542ad42281abb09295829b",
+      "buildDigest": null,
+      "reviewed": false,
+      "contents": [
+        {
+          "id": "fixture-directory-review-20261129",
+          "kind": "sandboxed-react-theme"
+        },
+        {
+          "id": "demo-game-1",
+          "kind": "game"
+        },
+        {
+          "id": "demo-game-2",
+          "kind": "game"
+        }
+      ]
+    },
+    {
+      "label": "build requested",
+      "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+      "revision": 1,
+      "phase": "building",
+      "sourceDigest": "30aa4bccb737be05303876ff12b488a921847d5a56542ad42281abb09295829b",
+      "buildDigest": null,
+      "reviewed": false,
+      "contents": [
+        {
+          "id": "fixture-directory-review-20261129",
+          "kind": "sandboxed-react-theme"
+        },
+        {
+          "id": "demo-game-1",
+          "kind": "game"
+        },
+        {
+          "id": "demo-game-2",
+          "kind": "game"
+        }
+      ]
+    },
+    {
+      "label": "build terminal state",
+      "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+      "revision": 2,
+      "phase": "preview-ready",
+      "sourceDigest": "30aa4bccb737be05303876ff12b488a921847d5a56542ad42281abb09295829b",
+      "buildDigest": "da18c33372e78a462606c1ac5cefe904b5b72eeabaa99be2fd555567b45cfa90",
+      "reviewed": false,
+      "contents": [
+        {
+          "id": "fixture-directory-review-20261129",
+          "kind": "sandboxed-react-theme"
+        },
+        {
+          "id": "demo-game-1",
+          "kind": "game"
+        },
+        {
+          "id": "demo-game-2",
+          "kind": "game"
+        }
+      ]
+    },
+    {
+      "label": "original fixture",
+      "filename": "reviewer-original-delete.tadazz",
+      "sha256": "4a81af783394f03feb84a5be7e12578b9aedb976a00488a113ee9afc78bb43a7",
+      "bytes": 51796,
+      "packageId": "fixture-declarative-directory-delete-20261129"
+    }
+  ],
+  "packagePreview": {
+    "ok": true,
+    "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+    "revision": 2,
+    "gameId": "demo-game-1",
+    "firstPartyPageStatus": 200,
+    "firstPartyPageTitle": "Home | Tadazz"
+  },
+  "packageExport": {
+    "ok": true,
+    "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+    "revision": 2,
+    "bytes": 523000,
+    "sha256": "30aa4bccb737be05303876ff12b488a921847d5a56542ad42281abb09295829b",
+    "downloaded": true
+  },
+  "packageInstall": {
+    "ok": true,
+    "uploadId": "507cebc7-1ed8-4b01-8a63-fed1a6daef2a",
+    "revision": 2,
+    "selectedContentIds": [
+      "fixture-directory-review-20261129"
+    ],
+    "installedGameCount": 0
+  },
+  "packageDelete": {
+    "uploadId": "fe4d129c-fb9c-402e-8422-d5c5aacb0b40",
+    "revision": 1,
+    "deleted": true,
+    "previouslyInstalled": false
+  },
+  "rateLimitRecovery": {
+    "originalFailure": "RATE_LIMITED",
+    "originalFinishedAt": "2026-11-30T00:01:36.760Z",
+    "continuationStartedAt": "2026-11-30T00:04:10.168Z",
+    "stableOriginalBeginKeyReused": true,
+    "capabilityOrRateLimitConfigurationChanged": false
+  },
+  "videos": [
+    {
+      "filename": "page@43c837b856c4eef7cc6346446be564c9.webm",
+      "sha256": "5779f9119adf6c3a5805414d05ae8f0db68f778ee62171ed7c143126cecde522",
+      "context": "read-only local SDK acceptance host; not a ChatGPT/Claude recording",
+      "playbackVerified": false
+    }
+  ]
+}

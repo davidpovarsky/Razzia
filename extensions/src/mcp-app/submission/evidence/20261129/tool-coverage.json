@@ -1,0 +1,281 @@
+{
+  "totalDiscovered": 25,
+  "totalExercised": 25,
+  "positiveSuccessTools": 24,
+  "documentedUnavailableTools": 1,
+  "intendedAiHostTested": false,
+  "sourceReceiptSha256": {
+    "core": "62b24b49ccce09c38b12aba8e3f07fbefe68927281054b41a4dc4ff9d28bd23a",
+    "settled": "390e1c2893e871306d3da485f53a1b4e272e0f0a92b597204907abd91e4a1302",
+    "capabilities": "ad3cc4ed33c4d3c0cd73daafefd399e175ce8c49a40521e9e3a54499d47874bf",
+    "coverage": "0fc1967a2594d3623a0eb44e982a7181bb9f99ef17447ae74a089ef050d6bfde",
+    "delete": "b612dec381873ae09b3cb8a0d1916059227cdada713aa148f1b2c1540f08b70a"
+  },
+  "tools": [
+    {
+      "name": "list_game_templates",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core"
+      ]
+    },
+    {
+      "name": "list_themes",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core"
+      ]
+    },
+    {
+      "name": "create_game_draft",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core"
+      ]
+    },
+    {
+      "name": "get_game_draft",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 8,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core",
+        "settled",
+        "capabilities",
+        "coverage",
+        "delete"
+      ]
+    },
+    {
+      "name": "get_game_draft_summary",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 3,
+      "errorCodes": [],
+      "evidenceSources": [
+        "settled"
+      ]
+    },
+    {
+      "name": "apply_game_edit",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "undo_game_edit",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core"
+      ]
+    },
+    {
+      "name": "list_editing_assets",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "update_game_draft",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "preview_game",
+      "exercised": true,
+      "successObserved": false,
+      "successfulCallCount": 0,
+      "errorCodes": [
+        "PREVIEW_UNAVAILABLE"
+      ],
+      "evidenceSources": [
+        "coverage"
+      ],
+      "disposition": "Documented optional legacy renderer unavailable; use supported preview_show. Not a positive success."
+    },
+    {
+      "name": "preview_show",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 7,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core",
+        "settled"
+      ]
+    },
+    {
+      "name": "update_game_title",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core"
+      ]
+    },
+    {
+      "name": "save_game",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "core"
+      ],
+      "disposition": "Original revision-3 success reconciled with durable saved outcome and native revision-1 readback; no save replay."
+    },
+    {
+      "name": "export_game",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "get_authoring_capabilities",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "capabilities"
+      ]
+    },
+    {
+      "name": "list_packages",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "capabilities"
+      ]
+    },
+    {
+      "name": "begin_package_upload",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 2,
+      "errorCodes": [
+        "RATE_LIMITED"
+      ],
+      "evidenceSources": [
+        "coverage",
+        "delete"
+      ],
+      "disposition": "Required second delete fixture initially rate-limited; same begin key succeeded after normal elapsed window."
+    },
+    {
+      "name": "write_package_upload_chunk",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 25,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage",
+        "delete"
+      ]
+    },
+    {
+      "name": "complete_package_upload",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 2,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage",
+        "delete"
+      ]
+    },
+    {
+      "name": "get_package_status",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 15,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "build_package",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "preview_package",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "delete_package_draft",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "delete"
+      ]
+    },
+    {
+      "name": "install_package",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    },
+    {
+      "name": "export_package",
+      "exercised": true,
+      "successObserved": true,
+      "successfulCallCount": 1,
+      "errorCodes": [],
+      "evidenceSources": [
+        "coverage"
+      ]
+    }
+  ]
+}

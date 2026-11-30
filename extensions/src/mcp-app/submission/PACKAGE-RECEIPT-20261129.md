@@ -5,11 +5,12 @@ Prepared and publicly pushed only the sanitized distribution source:
 - Repository: https://github.com/davidpovarsky/tadazz-plugins
 - Visibility: PUBLIC, verified after push.
 - Branch: main.
-- Commit: 544c3e428b79c961ef257548fbcab33df3b01735.
+- Commit: 549f7adf9d861533c91bf8fd839ec6d3ab236541.
 - Version: 0.2.0.
 - ChatGPT source directory: openai/tadazz.
 - Claude source directory: claude/tadazz.
-- Publication receipt: SentinelX job_0595e56a43dd.
+- Initial publication receipt: SentinelX job_0595e56a43dd.
+- Save-contract correction/validation/package refresh: job_99e5d983daa5.
 
 This source publication does not mean that either directory submission has been made or approved. The main application repository and existing private plugin binding were not changed by packaging.
 
@@ -31,19 +32,24 @@ C:\Users\DAVID\Code\tadazz-public-submission-draft-20261129\prepared-0.2.0
 
 | Archive | Bytes | SHA-256 |
 | --- | --- | --- |
-| tadazz-openai-0.2.0-pre-review.zip | 878149 | c67c3f51b1b3d47220ebabab595be1fcfc6f8d26a759a7cddfebeea2625d954d |
-| tadazz-claude-0.2.0-pre-review.zip | 873875 | 049864282372df30be1c678403a09428911272ffadc9cd1077be3673e606ca39 |
+| tadazz-openai-0.2.0-pre-review.zip | 878250 | 200616997c8253ddcbdb94f9209a314ab473561ba8fdf4a4549570e6ff96fd63 |
+| tadazz-claude-0.2.0-pre-review.zip | 873920 | be3e0cf20b45e5819c0c032b25ac4aaf07474f7d0666ddfb40e7c112e16194de |
 
 PACKAGE-VALIDATION.json beside the archives records the full contained paths. Hidden compatibility manifests are included. No fabricated demo URL appears in either archive.
 
+## Production preparation completed
+
+The exact public pages passed anonymous browser checks on deployed 927bc4db. The Claude confidential client is live. Real first-party consent/PKCE and all 25 discovered MCP tools were exercised: 24 success results and one documented legacy preview_game unavailability. Supported preview_show passed, with three settled 1440x1120 response PNGs. Draft revision 3 was saved once as native revision 1; later draft revision 5 restores the same original content without another save. See LIVE-ACCEPTANCE-20261129.md and evidence/20261129.
+
 ## Remaining publication gates
 
-1. Deploy and inspect the new integration/support pages and the privacy supplement at their exact query-based URLs.
-2. Verify the actual OpenAI management callback and register the distinct public client; the Claude confidential client is prepared privately for atomic release configuration.
-3. Run the review cases in the intended hosts with the dedicated reviewer account and record actual outcomes.
-4. Record, play back and host the genuine ChatGPT walkthrough; add its verified URL to the OpenAI manifest and rebuild the ZIP.
-5. Capture 3–5 real Claude app-response PNGs at least 1000 pixels wide, with prompts provided separately, if the server is submitted as an MCP App.
-6. Sign in to the publisher portals, verify the selected publisher identity and any country settings, complete connection/domain checks and inspect imported metadata.
-7. Complete only truthful portal attestations, submit, resolve returned findings, and publish when approved.
+1. Return through the owner's real publisher sign-in/account-selection handoff in the retained native browser tabs. No draft/submission IDs or verified publisher identity are available yet.
+2. Verify the actual OpenAI callback/authentication contract and domain challenge, then let the release owner register its distinct public client and deploy the challenge.
+3. Execute the five positive and three negative cases in the intended AI hosts. SDK execution is not model-behavior acceptance.
+4. Record, play back and host a real OpenAI walkthrough; add only its actual URL to the manifest and rebuild that ZIP.
+5. Use the three actual local AppBridge response PNGs with accurate provenance, or re-capture in the intended host if requested by the portal. No host-native screenshot or video is claimed.
+6. Complete only truthful declarations, submit, resolve actual review findings, and publish after approval. Disclose the optional legacy preview limitation; do not claim 25/25 positive success.
 
-The cloud browser currently shows ordinary sign-in pages for both publisher portals. No credentials were entered, no legal attestations were accepted, and no successful submission or publication is inferred.
+OpenAI publication.countries is optional: omission preserves current portal targeting and [] removes restrictions. Inspect the imported values after login, preserving an existing owner choice. Omission in these ZIPs is not itself a blocker.
+
+The sole native Codex publisher worker observed both official portals at sign-in walls and retained the owner handoff. Neither repository publication nor the SDK evidence is directory approval.
