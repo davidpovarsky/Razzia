@@ -644,17 +644,21 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneIdentity, pump])
   useLayoutEffect(() => {
-    if (scene.kind !== "scene" || scene.scene.kind !== "animation") {
+    if (scene.kind !== "scene") {
       return
     }
 
-    const step = planTransition(null, scene, {
+    const steps = planTransition(null, scene, {
       questionKey: stageRef.current?.questionKey ?? null,
       mode: stageRef.current?.mode ?? "idle",
-    }).find((stepValue) => stepValue.op === "showFullShowScene")
-
-    if (step?.op === "showFullShowScene") {
-      stageRef.current?.updateFullShowData?.(step.data)
+    })
+    const fullShow = steps.find((step) => step.op === "showFullShowScene")
+    if (fullShow?.op === "showFullShowScene") {
+      stageRef.current?.updateFullShowData?.(fullShow.data)
+    }
+    const recap = steps.find((step) => step.op === "showRoundRecap")
+    if (recap?.op === "showRoundRecap") {
+      stageRef.current?.updateRoundRecapPlayback?.(recap.playback)
     }
   }, [extensionState?.seq, scene])
 

@@ -596,6 +596,15 @@ function NativeApplicationPreviewStage({
         .catch(() => callbacks.current.onUnavailable())
     }
 
+    if (previewScene) {
+      const recap = planTransition(null, previewScene, {
+        questionKey: handle.questionKey,
+        mode: handle.mode,
+      }).find((step) => step.op === "showRoundRecap")
+      if (recap?.op === "showRoundRecap") {
+        handle.updateRoundRecapPlayback?.(recap.playback)
+      }
+    }
     if (frame.clock.paused) {
       handle.pauseAnimations?.()
     } else {

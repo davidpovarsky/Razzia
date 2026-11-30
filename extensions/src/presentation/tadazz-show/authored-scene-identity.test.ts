@@ -92,7 +92,7 @@ describe("authored scene transition identity", () => {
     expect(showSceneTransitionIdentity(tick)).toBe(key)
     expect(
       planTransition(null, scene, { mode: "idle", questionKey: null }),
-    ).toEqual([
+    ).toMatchObject([
       {
         op: "showRoundRecap",
         title: "Authored recap title",

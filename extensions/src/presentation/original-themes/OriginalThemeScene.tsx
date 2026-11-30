@@ -318,8 +318,11 @@ function Answers({
 }) {
   const source = recap ? (data.winners ?? []) : (data.answers ?? [])
   const page = Math.max(0, data.page ?? 0)
-  const offset = recap ? page * 6 : 0
-  const answers = recap ? source.slice(offset, offset + 6) : source.slice(0, 5)
+  const pageSize = data.recapPageSize ?? 6
+  const offset = recap ? page * pageSize : 0
+  const answers = recap
+    ? source.slice(offset, offset + pageSize)
+    : source.slice(0, 5)
   const { allImages, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const results =

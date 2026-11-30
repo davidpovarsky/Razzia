@@ -115,6 +115,9 @@ export interface TadazzV4Data {
   floaterAlreadyOnStage?: boolean
   /** Current page index (0-based) when displaying >4 leaderboard teams or >5 recap items. */
   page?: number
+  /** Adapter-resolved recap capacity and authored time allocated to one page. */
+  recapPageSize?: number
+  recapPageDurationMs?: number
   /** Winners of a real question-range, in chronological order (not demo fixtures). */
   winners?: TadazzV4Answer[]
   topIndex?: number | null

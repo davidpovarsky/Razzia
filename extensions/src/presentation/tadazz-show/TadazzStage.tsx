@@ -1,5 +1,6 @@
 import type { BackgroundPosition } from "../../core/card-appearance"
 import type { AnswerImageTreatment } from "../../core/media"
+import type { RecapPlayback } from "./recap-playback"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
@@ -166,10 +167,15 @@ export interface TadazzStageHandle {
   }): Promise<void>
   showRoundRecap?(data: {
     winners: StageOption[]
+    page?: number
+    maxItemsPerPage?: number
+    playback?: RecapPlayback
     round?: number | null
     title?: string
     subtitle?: string
   }): Promise<void>
+  /** Re-anchor the active recap without replaying its entrance or changing winners. */
+  updateRoundRecapPlayback?(playback: RecapPlayback): void
   showInterlude?(data: {
     title: string
     subtitle?: string

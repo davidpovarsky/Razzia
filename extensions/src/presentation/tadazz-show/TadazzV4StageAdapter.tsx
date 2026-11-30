@@ -23,6 +23,7 @@ import {
 } from "../tadazz-v4"
 import { DEFAULT_TADAZZ_STAGE_LABELS, type TadazzStageLabels } from "./labels"
 import { MotionEngine } from "./motion-engine"
+import { createRecapPager, type RecapPager } from "./recap-playback"
 import { votingPresentation } from "./voting-presentation"
 import type { TadazzV4LivePlayback } from "../tadazz-v4/types"
 import { FINALE, INTRO, confettiBit } from "./motion-spec"
@@ -185,9 +186,22 @@ export const TadazzV4StageAdapter = forwardRef<
     },
     [auxEngine],
   )
+  const recapPagerRef = useRef<RecapPager | null>(null)
+  const recapCapacityRef = useRef(5)
+  recapCapacityRef.current =
+    theme?.definition.rendererId === "tadazz-original-stage" && !familyMixup
+      ? 6
+      : 5
+  useEffect(() => () => recapPagerRef.current?.dispose(), [])
+  useEffect(() => {
+    if (livePlayback?.paused === true) recapPagerRef.current?.pause()
+    else if (livePlayback?.paused === false) recapPagerRef.current?.resume()
+  }, [livePlayback?.paused])
   const onModeChangeRef = useRef(onModeChange)
   onModeChangeRef.current = onModeChange
   const setMode = useCallback((m: StageMode) => {
+    recapPagerRef.current?.dispose()
+    recapPagerRef.current = null
     modeRef.current = m
     onModeChangeRef.current?.(m)
   }, [])
@@ -717,13 +731,40 @@ export const TadazzV4StageAdapter = forwardRef<
           labels: v4LabelsRef.current,
         })
       },
-      async showRoundRecap({ winners, round, title, subtitle }) {
+      async showRoundRecap({
+        winners,
+        round,
+        title,
+        subtitle,
+        page,
+        maxItemsPerPage,
+        playback,
+      }) {
         setScreenMode("none")
         setMode("custom")
         cardsOnStageKeyRef.current = null
         const p = interactivePropsRef.current
+        const pageSize = Math.max(
+          1,
+          Math.min(
+            recapCapacityRef.current,
+            Math.floor(maxItemsPerPage ?? recapCapacityRef.current),
+          ),
+        )
+        const pages = Math.max(1, Math.ceil(winners.length / pageSize))
+        const pager = playback
+          ? createRecapPager(playback, pages, (nextPage) => {
+              v4Ref.current?.patchData({ page: nextPage })
+            })
+          : null
+        recapPagerRef.current = pager
         await v4Ref.current?.play("round-recap", {
           winners: toV4Answers(winners),
+          page: page ?? pager?.page ?? 0,
+          recapPageSize: pageSize,
+          recapPageDurationMs: playback
+            ? playback.durationMs / pages
+            : undefined,
           round: round ?? questionRef.current?.round ?? 1,
           title,
           subtitle,
@@ -734,6 +775,9 @@ export const TadazzV4StageAdapter = forwardRef<
           backgroundOverlayOpacity: p.backdropOverlayOpacity,
           labels: v4LabelsRef.current,
         })
+      },
+      updateRoundRecapPlayback(playback) {
+        recapPagerRef.current?.update(playback)
       },
       async showInterlude({ title, subtitle, eyebrow }) {
         setScreenMode("none")
@@ -761,9 +805,11 @@ export const TadazzV4StageAdapter = forwardRef<
         return Promise.resolve()
       },
       pauseAnimations(countdownRemainingMs) {
+        recapPagerRef.current?.pause()
         v4Ref.current?.pause(countdownRemainingMs)
       },
       resumeAnimations() {
+        recapPagerRef.current?.resume()
         v4Ref.current?.resume()
       },
       setPercentagesVisible(visible: boolean) {

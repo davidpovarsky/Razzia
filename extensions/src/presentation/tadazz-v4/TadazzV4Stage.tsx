@@ -415,7 +415,12 @@ export const TadazzV4Stage = forwardRef<
     })
     const engine = new TadazzV4Motion(el, {
       motionScale: motionScaleRef.current,
-      reducedMotion: playback.reducedMotion,
+      reducedMotion:
+        playback.reducedMotion ||
+        (view.scene === "round-recap" &&
+          ((view.data.page ?? 0) > 0 ||
+            (view.data.recapPageDurationMs !== undefined &&
+              view.data.recapPageDurationMs < 3000))),
       originalFamily,
       onCue: cueHandler,
     })

@@ -559,6 +559,14 @@ function CataloguePlayer({
               winners,
               round: Math.floor(index / 2) + 1,
               title: t(scene.title ?? "Your story choices"),
+              subtitle: scene.subtitle ? t(scene.subtitle) : undefined,
+              maxItemsPerPage: scene.maxItemsPerPage,
+              playback: {
+                key: scene.key,
+                durationMs: scene.durationMs,
+                startedAt: Date.now(),
+                repeat: scene.advance === "manual",
+              },
             })
           } else {
             await stage.current?.showInterlude?.({

@@ -129,8 +129,9 @@ function FamilyAnswers({
   recap?: boolean
 }) {
   const source = (recap ? data.winners : data.answers) ?? []
-  const offset = recap ? Math.max(0, data.page ?? 0) * 5 : 0
-  const answers = source.slice(offset, offset + 5)
+  const pageSize = recap ? (data.recapPageSize ?? 5) : 5
+  const offset = recap ? Math.max(0, data.page ?? 0) * pageSize : 0
+  const answers = source.slice(offset, offset + pageSize)
   const { allImages, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const result =

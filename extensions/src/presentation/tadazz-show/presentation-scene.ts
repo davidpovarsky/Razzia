@@ -81,6 +81,7 @@ export interface SceneDescriptor {
   loop?: boolean
   volume?: number
   durationMs?: number
+  maxItemsPerPage?: number
   durationSeconds?: number
   advance?: string
   lottieUrl?: string

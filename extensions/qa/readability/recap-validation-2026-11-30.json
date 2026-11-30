@@ -1,0 +1,95 @@
+{
+  "scope": "Real recap winner propagation and authored-clock pagination",
+  "sourceParent": "19c6c2804f29f19ae5791d92525448ff763810ee",
+  "validatedAt": "2026-11-30T13:57:03.892203+00:00",
+  "runtimeSourceSha256": {
+    "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx": "a4cc5fd6fa6da5c287bff7f533600448ca8833a602f96dae81171e9ae0235335",
+    "extensions/src/presentation/original-themes/OriginalThemeScene.tsx": "f72deb03d88ef0e3398efd34efcdc2fbd96976fcae227bf809080b5758e9bd39",
+    "extensions/src/presentation/show-library-preview/application-preview-stage.tsx": "00b028efd63496793e56ac02b524550e034d3bfb2c9cad5bcc4380d7cf4ef5a5",
+    "extensions/src/presentation/tadazz-show/TadazzStage.tsx": "766744c38dcf5f85402c7d78424474aef257ac55b4a73e8dd5e7be05ea85903d",
+    "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx": "09f5a918d853d49e4e1d27ee465d5e4e767d856111ba1aa432c85300e59ebcdf",
+    "extensions/src/presentation/tadazz-show/presentation-scene.ts": "43fb0a4f12f55a6d15b48ee4162e15af176dde857569d8f2b7faad749ff2028b",
+    "extensions/src/presentation/tadazz-show/show-director.ts": "88a41eea1309dba2264c0ee7bd4cb8b790bc8da32eac1095f5057af131b29748",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "947f568ded92d7d41d3f86585202ae67882e185936843b310d88ce4bac8da67b",
+    "extensions/src/presentation/tadazz-v4/components.tsx": "56270757391d2b0784fb57730f9f8a8acd1f01cfa1fa82f755e0cfef44a3cbea",
+    "extensions/src/presentation/tadazz-v4/types.ts": "5cc7ec4836edcb9040e312cb7c1ec82d924ad3bd9fd7ba89b7499fe4cd1ef4d4",
+    "extensions/src/site/web/marketing/CatalogueGameDemo.tsx": "33ee12a2afe02921e7432bc992589377694e0e91f89bbdb84b15032099973367",
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": "d4e0919567ae1d9e6e44cfaae1f5795ad8b18fe7caacd9d070e681bf93c477ea",
+    "extensions/src/presentation/tadazz-show/recap-playback.ts": "a83b6aa189efa0db13ee188cdc71e328e7eebbb7c187d529b753353a457208e1"
+  },
+  "testSourceSha256": {
+    "extensions/src/presentation/tadazz-show/authored-scene-identity.test.ts": "81ad0a09e9f3a03032cf25d4f533dce5207a2946390a02d576a8ef9670cc80ed",
+    "extensions/src/presentation/tadazz-show/presentation-scene.test.ts": "d07ad50b4d08159702bb0fa20844dc819aee44d497b0d55189d079853d6f1d39",
+    "extensions/src/presentation/tadazz-show/recap-playback.test.ts": "9871c0ef781b7b3359f774519ac5826dffb4bfaff16391531abd510c76ea87e9"
+  },
+  "focusedTests": {
+    "status": "passed",
+    "total": 109,
+    "files": {
+      "recap-playback.test.ts": 10,
+      "presentation-scene.test.ts": 94,
+      "authored-scene-identity.test.ts": 5
+    },
+    "log": "/mnt/development/projects/tadazz-answer-readability-20261130/.readability-qa/recap-final-vitest.log",
+    "logSha256": "74f881be7fb04b6c3c062226a6f0b8b62b089da5f8f354d6fb33f076ef2b4ef6",
+    "command": [
+      "sudo",
+      "-n",
+      "-H",
+      "-u",
+      "ubuntu",
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "src/presentation/tadazz-show/recap-playback.test.ts",
+      "src/presentation/tadazz-show/authored-scene-identity.test.ts",
+      "src/presentation/tadazz-show/presentation-scene.test.ts",
+      "--maxWorkers=1"
+    ],
+    "coverage": [
+      "7 winners and full image metadata forwarded by both answerRecap and animation round-recap director paths",
+      "7 winners at page size5: page2 within 4s of existing8s lifetime",
+      "500ms authored lifetime with3pages",
+      "pause and resume without elapsed drift",
+      "paused reconnect and resumed server clock re-anchoring",
+      "controlled preview seek and stale scene-key rejection",
+      "phase cancellation, disposal and fresh recap reset",
+      "manual cycling versus automatic final-page hold",
+      "stable scene identity across page/clock changes and resume-plan continuity"
+    ]
+  },
+  "productionCallSites": {
+    "directorAnswerRecap": "All winners, page-size and scene playback clock forwarded.",
+    "directorAnimationRoundRecap": "Removed first-five truncation; all winners and clock forwarded.",
+    "CatalogueGameDemo": "Direct recap now forwards authored page-size/duration/start clock and subtitle. Existing checkpoint exits only on explicit Next, so no shorter automatic timer cuts off later pages.",
+    "liveAndPreview": "Matching active recap clock is patched without replay; mode changes/unmount dispose pager."
+  },
+  "schemaConstraints": "Authored and native answerRecap durationMs integer min500 default8000; animation durationMs integer min500 default3000. Manual advance retains bounds; no legal zero duration.",
+  "priorGeometryReuse": {
+    "historicalReceipt": "extensions/qa/readability/validation-2026-11-30.json",
+    "distinctCases": 298,
+    "themeVersions": 25,
+    "byteIdenticalTypographyPaths": [
+      "extensions/src/media/answer-button-presentation.tsx",
+      "extensions/src/presentation/family-mixup/family-mixup.css",
+      "extensions/src/presentation/original-themes/approved-theme.css",
+      "extensions/src/presentation/original-themes/original-themes.css",
+      "extensions/src/presentation/stage-fit-text.tsx",
+      "extensions/src/presentation/tadazz-show/guess-off-stage.css",
+      "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+      "packages/web/src/features/game/components/AnswerButton.tsx"
+    ],
+    "changedRendererPaths": [
+      "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+      "extensions/src/presentation/original-themes/OriginalThemeScene.tsx",
+      "extensions/src/presentation/tadazz-v4/components.tsx"
+    ],
+    "rationale": "The original fixture calls TadazzV4Stage directly, sets reducedMotion=true, and supplies neither recapPageSize nor recapPageDurationMs. Default capacities remain Family/Classic5, Original6; question branches and text/number fitting/CSS are unchanged. All historical geometry cases remain behaviorally equivalent for their actual inputs, including explicit Family page2. The new adapter clock path was never covered by those fixtures and requires separate compiled QA."
+  },
+  "remainingValidation": [
+    "Root four compiled builds and type gate",
+    "Editor QA actual compiled Family authored recap with >5 real projected winners, page2 text/indices, persistent mount, pause/resume/seek and next-scene cancellation",
+    "Public compiled generic recap wrapper smoke as selected by QA"
+  ],
+  "productionStatus": "Source implementation only; this receipt does not claim runtime deployment."
+}

@@ -1308,7 +1308,7 @@ describe("planTransition — the ten reference methods are driven by real events
       },
       { questionKey: null, mode: "idle" },
     )
-    expect(answerSteps).toEqual([
+    expect(answerSteps).toMatchObject([
       {
         op: "showRoundRecap",
         ...authored,
@@ -1354,7 +1354,13 @@ describe("planTransition — the ten reference methods are driven by real events
       },
       { questionKey: null, mode: "idle" },
     )
-    expect(previewSteps).toEqual(answerSteps)
+    expect(previewSteps).toMatchObject([
+      {
+        op: "showRoundRecap",
+        ...authored,
+        winners: [{ label: "Choice A", image: "/imgA.png", alt: "Choice A" }],
+      },
+    ])
     expect(
       planTransition(
         null,
@@ -1376,7 +1382,7 @@ describe("planTransition — the ten reference methods are driven by real events
       },
       { questionKey: null, mode: "idle" },
     )
-    expect(presetSteps).toEqual([
+    expect(presetSteps).toMatchObject([
       { op: "showRoundRecap", ...authored, round: undefined, winners: [] },
     ])
   })
@@ -1398,7 +1404,7 @@ describe("planTransition — the ten reference methods are driven by real events
       { questionKey: null, mode: "idle" },
     )
     expect(ops(recapStep)).toEqual(["showRoundRecap"])
-    expect(recapStep).toEqual([
+    expect(recapStep).toMatchObject([
       {
         op: "showRoundRecap",
         title: "Authored Recap Title",

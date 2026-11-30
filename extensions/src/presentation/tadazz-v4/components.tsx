@@ -333,10 +333,11 @@ export function FivePictureAnswersV4({
 }) {
   const rawAnswers = (recap ? data.winners : data.answers) ?? []
   const page = Math.max(0, data.page ?? 0)
-  const answers =
-    recap && rawAnswers.length > 5
-      ? rawAnswers.slice(page * 5, (page + 1) * 5)
-      : rawAnswers.slice(0, 5)
+  const pageSize = recap ? (data.recapPageSize ?? 5) : 5
+  const answers = rawAnswers.slice(
+    recap ? page * pageSize : 0,
+    recap ? (page + 1) * pageSize : 5,
+  )
   const { allImages, fail } = useAnswerImageLayout(answers)
   const isQuiz =
     results &&
@@ -400,7 +401,7 @@ export function FivePictureAnswersV4({
           <AnswerSlotV4
             key={i}
             answer={answer}
-            index={recap && rawAnswers.length > 5 ? page * 5 + i : i}
+            index={recap ? page * pageSize + i : i}
             result={results}
             percentage={percentages[i]}
             favourite={isTop}
