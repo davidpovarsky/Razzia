@@ -641,6 +641,12 @@
   margin-block: var(--tds-space-5);
 }
 .tds-scope .ready-made-gallery .game-card {
+  /* Share cover, title, metadata and action tracks across each gallery row.
+     Long titles grow their track without moving neighbouring card controls. */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: 0;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -648,7 +654,18 @@
   border-radius: var(--tds-radius-card);
   background: var(--tds-surface);
 }
+.tds-scope .ready-made-gallery .catalogue-card-layout {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: 0;
+  min-width: 0;
+}
 .tds-scope .ready-made-gallery .game-card-body {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
   padding: var(--tds-space-5);
 }
 .tds-scope .ready-made-gallery .game-card-body h3 {

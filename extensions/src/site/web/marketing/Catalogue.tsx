@@ -126,7 +126,7 @@ export function GameCard({
 
   return (
     <HoverDevTiltCard suspended={active}>
-      <div data-catalogue-card={game.id}>
+      <div className="catalogue-card-layout" data-catalogue-card={game.id}>
         <GamePreviewSurface
           selection={{ kind: "published-demo", catalogueId: game.id }}
           label={t("View {{name}}", { name: t(game.title) })}
