@@ -15,7 +15,7 @@ const PreparedAnswers = ({ totalAnswers }: PreparedComponentProps) => (
           ANSWERS_COLORS[key],
         )}
       >
-        <span className="text-2xl font-bold text-white md:text-3xl">
+        <span className="text-2xl font-bold md:text-3xl">
           {ANSWERS_LABELS[key]}
         </span>
       </div>

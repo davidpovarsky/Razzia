@@ -41,11 +41,11 @@ const ResultModalTableRow = ({ playerAnswer }: RowProps) => {
               <span
                 key={id}
                 className={clsx(
-                  "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white",
-                  ANSWERS_COLORS[id % 4],
+                  "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs",
+                  ANSWERS_COLORS[id % ANSWERS_COLORS.length],
                 )}
               >
-                <span className="font-bold">{ANSWERS_LABELS[id % 4]}</span>
+                <span className="font-bold">{ANSWERS_LABELS[id % ANSWERS_LABELS.length]}</span>
                 <span className="max-w-30 truncate">
                   {questionResult.answers[id]}
                 </span>
