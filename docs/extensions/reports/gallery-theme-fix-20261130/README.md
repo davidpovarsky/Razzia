@@ -64,3 +64,19 @@ Final receipt files and captures are adjacent. Detailed failed/intermediate
 harness/build receipts remain in ignored `.gallery-theme-qa`; they are not
 reported as passing. This documentation-only follow-up does not change the
 deployed application revision above.
+
+## Completed custody and storage follow-up
+
+The bounded retry succeeded at 14:37:31 UTC. The encrypted Development Archive
+read-back is verified: 959886 bytes, SHA256
+`de74d978920d3e7258ccfd06b873e214c5a514cf19709c6d7b66532dac71843c`.
+Logical object: `evidence/tadazz/gallery-theme-f049b4fa/completed-evidence-f049b4fa.tar.gz`.
+It contains the complete source bundle and completion evidence. Local copies
+remain retained; the first failed upload is not counted as a successful backup.
+
+After checking image identity, every staged file hash, all container mounts and
+open process references, only this release's generated web/socket/mcp staging
+directories were retired. This reclaimed 19076550 bytes. Production free space
+rose from 82759680 to 101957632 bytes. The live immutable image, rollback,
+private backup, full release package on Oracle/Windows and all evidence remain.
+The production disk remains tight; no unrelated data was removed.

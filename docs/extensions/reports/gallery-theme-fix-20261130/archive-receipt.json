@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T14:37:31.861418+00:00",
+  "host": "torah-social",
+  "status": "VERIFIED_OFFLOAD_OK",
+  "source": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/completed-evidence-f049b4fa.tar.gz",
+  "remote": "dev_archive_crypt:evidence/tadazz/gallery-theme-f049b4fa/completed-evidence-f049b4fa.tar.gz",
+  "bytes": 959886,
+  "sha256": "de74d978920d3e7258ccfd06b873e214c5a514cf19709c6d7b66532dac71843c",
+  "local_deleted": false
+}
