@@ -1286,7 +1286,7 @@
 }
 .tzv4-stage .answer-card .answer-title {
   height: 103px;
-  font-size: 31px;
+  font-size: 44px;
   padding: 10px 4px 4px;
   line-height: 1.1;
   letter-spacing: -0.022em;
@@ -2145,15 +2145,34 @@
   border: 0;
 }
 .tzv4-stage:not([data-original-family]) .photo-choice-label {
-  font-size: 25px;
+  font-size: 42px;
   font-weight: 800;
   flex-shrink: 0;
+
+  min-width: 54px;
+
+  line-height: 1;
 }
 .tzv4-stage:not([data-original-family]) .photo-option-label {
-  font-size: 28px;
+  font-size: 42px;
   line-height: 1.2;
   overflow-wrap: anywhere;
   flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 0;
+
+  min-width: 0;
+
+  align-self: stretch;
+
+  flex: 0 0 80px;
+
+  text-align: center;
 }
 .tzv4-stage:not([data-original-family]) .photo-choice-result {
   font-size: 20px;
@@ -2168,7 +2187,9 @@
 .tzv4-stage:not([data-original-family])
   .photo-options[data-count="5"]
   .photo-option-label {
-  font-size: 24px;
+  font-size: 38px;
+
+  flex-basis: 56px;
 }
 
 /* A missing image is not artwork. Text options occupy wide horizontal rows. */
@@ -2222,7 +2243,7 @@
   height: 100%;
   min-height: 0;
   width: 100%;
-  padding: 18px 24px 18px 86px;
+  padding: 18px 24px 18px 130px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2240,10 +2261,10 @@
 .tzv4-stage:not([data-original-family])
   .choice-slot.is-text-answer
   .answer-title {
-  font-size: 42px;
+  font-size: 72px;
   height: 100%;
   min-height: 0;
-  padding: 6px 14px;
+  padding: 6px 10px;
   line-height: 1.16;
   box-sizing: border-box;
 }
@@ -2260,15 +2281,15 @@
   .choice-slot.is-text-answer
   .answer-index {
   position: absolute;
-  left: 20px;
+  left: 18px;
   top: 50%;
   transform: translateY(-50%);
   margin: 0;
-  width: 46px;
-  height: 46px;
-  font-size: 24px;
+  width: 92px;
+  height: 84px;
+  font-size: 52px;
   line-height: 1;
-  border-radius: 12px;
+  border-radius: 18px;
   background: #20113c;
   z-index: 7;
   box-sizing: border-box;
@@ -2293,7 +2314,7 @@
   .winner-tag {
   top: auto;
   bottom: 20px;
-  left: 86px;
+  left: 130px;
   right: 110px;
   font-size: 15px;
   padding: 5px 6px;
@@ -2321,9 +2342,10 @@
 .tzv4-stage:not([data-original-family])
   .photo-options[data-answer-layout="text"]
   .photo-option-label {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
-  font-size: 30px;
+  font-size: 58px;
+  height: 100%;
 }
 .tzv4-stage:not([data-original-family])
   .photo-options[data-answer-layout="text"]

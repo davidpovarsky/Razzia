@@ -1,0 +1,33 @@
+@import "../../../packages/web/src/index.css";
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #10132b;
+}
+.readability-fixture {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.native-fixture {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .native-fixture {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100%;
+    padding: 12px;
+    gap: 12px;
+  }
+}

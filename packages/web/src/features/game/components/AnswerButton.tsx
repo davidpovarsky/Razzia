@@ -75,7 +75,7 @@ const AnswerButton = ({
     >
       <AnswerPercentageBar percentage={percentage} />
 
-      <div className="relative z-10 grid w-full grid-cols-[auto_1fr_auto] content-start items-center gap-x-2.5 gap-y-1.5 sm:content-center sm:gap-x-3">
+      <div className="relative z-10 grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] content-start items-center gap-x-2.5 gap-y-1.5 sm:content-center sm:gap-x-3">
         <span
           data-testid={`answer-badge-${answerIndex}`}
           data-tada-entrance={badgePreset !== "none" ? badgePreset : undefined}
@@ -84,8 +84,8 @@ const AnswerButton = ({
             "col-start-1 row-start-1 flex shrink-0 items-center justify-center bg-black/20 font-bold",
             badgePreset !== "none" && `tada-entrance-${badgePreset}`,
             large
-              ? "size-6 rounded-md text-sm sm:size-7 sm:text-base md:size-9 md:text-lg"
-              : "size-5 rounded text-xs sm:size-7 sm:rounded-md sm:text-sm md:size-8 md:text-base",
+              ? "size-9 rounded-lg text-xl sm:size-11 sm:text-2xl md:size-14 md:text-3xl"
+              : "size-8 rounded-md text-base sm:size-9 sm:text-xl md:size-11 md:text-2xl",
           )}
         >
           {label}

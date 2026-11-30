@@ -270,7 +270,11 @@ export function AnswerSlotV4({
               data-has-caption="true"
               dir="auto"
             >
-              <StageFitText className="answer-text-fit" text={displayTitle} />
+              <StageFitText
+                className="answer-text-fit"
+                text={displayTitle}
+                minFontSize={12}
+              />
             </figcaption>
           )}
         </figure>
@@ -645,7 +649,14 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
                 allImages &&
                 answer.display === "image" &&
                 answer.imageUrl
-              ) && <span className="photo-option-label">{title}</span>}
+              ) && (
+                <StageFitText
+                  as="span"
+                  className="photo-option-label"
+                  text={title}
+                  minFontSize={12}
+                />
+              )}
               {result && (
                 <span className="photo-choice-result">
                   {data.showPercentages !== false

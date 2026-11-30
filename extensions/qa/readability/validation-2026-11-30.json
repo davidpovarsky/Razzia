@@ -1,0 +1,1380 @@
+{
+  "date": "2026-11-30",
+  "scope": "answer typography and related content preservation",
+  "base": "fea5915292bb88018a0f0278a753c96f5840ba16",
+  "source": "/mnt/development/projects/tadazz-answer-readability-20261130",
+  "uniqueBrowserScenarios": 298,
+  "allGeometryChecksPassed": true,
+  "pageErrors": [],
+  "themeVersions": [
+    {
+      "id": "tadazz-classic",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "tadazz-electric-social",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-midnight-club",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-storybook-grove",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-colour-pop",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-curiosity-lab",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-golden-hour",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-family-fiesta",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-discovery-lab",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "tadazz-team-together",
+      "version": "1.0.0",
+      "renderer": "tadazz-classic-stage"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "crystal-future",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "carnival-pop",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.0.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.1.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.1.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.1.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.1.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.1.0",
+      "renderer": "tadazz-original-stage"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.1.0",
+      "renderer": "tadazz-original-stage"
+    }
+  ],
+  "runs": [
+    {
+      "path": "/mnt/development/projects/tadazz-answer-readability-20261130/.readability-qa/browser-v3-full/report.json",
+      "checks": 282,
+      "geometryFailures": 0,
+      "completion": "Stopped at a screenshot timeout during transient host load; all preceding geometry passed."
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-answer-readability-20261130/.readability-qa/browser-v4-remaining/report.json",
+      "checks": 122,
+      "passed": true,
+      "scope": "All affected original1.0.0 families, all viewport/native checks, Family recap paging."
+    }
+  ],
+  "sourceHashes": {
+    "extensions/src/presentation/stage-fit-text.tsx": "5750dacf8dc291c2694bd984a9b9d7b8b7dbaf47d86d5d934efe8aadf1e30adb",
+    "extensions/src/presentation/tadazz-v4/components.tsx": "3065edba766f9d5b033e72cc547f68d7e9b7420f017c36829d17a6f263537d73",
+    "extensions/src/presentation/tadazz-v4/tadazz-v4.css": "b769f2476ff91a3e61b10904773fb3fb46f1e1b4a8a42fc6fe75cdb8d7a340f8",
+    "extensions/src/presentation/original-themes/OriginalThemeScene.tsx": "9bf40af0ecc8cc3a16f029937245203d928f2c11f020295d0530d04380b27ccf",
+    "extensions/src/presentation/original-themes/original-themes.css": "a2203309e240377bc0f4d3acd7f3926b7dafa4c5cfb518005560b504369b0cdb",
+    "extensions/src/presentation/original-themes/approved-theme.css": "f0533278bfdbbe0950703cf6a1122bf2c269202a4f12860643089109c892858b",
+    "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx": "a8fc844d13700b5e13f54e0eb2648bdbe742c75e31081a9e4e494a0c8bbd4b2c",
+    "extensions/src/presentation/family-mixup/family-mixup.css": "c8f9652d8e5de6fc458f6d6c2dde3e24fc66f8b0e8d647af58ffd1d79c4b25d5",
+    "extensions/src/presentation/tadazz-show/guess-off-stage.css": "b8361ead2ddac9b2c3e9fde7d622f83a2ef82d95a6cbc76d58b3420336a48a07",
+    "extensions/src/media/answer-button-presentation.tsx": "36893ef4f2f1cd15cf921a189bcc513b71c7944a7111cb8dfbdcf660cffa147d",
+    "packages/web/src/features/game/components/AnswerButton.tsx": "99d19dc45621aa0696afd76e3bba95f1655a15d79cda1b89d95c0fd6cb2aa5f2"
+  },
+  "focusedVitest": {
+    "files": 4,
+    "tests": 73,
+    "passed": true,
+    "path": "/mnt/development/projects/tadazz-answer-readability-20261130/.readability-qa/focused-vitest.log"
+  },
+  "screenshotsInspected": [
+    "browser-v1/tadazz-classic-1.0.0-short-vote.png",
+    "browser-v2/family-mixup-1.0.0-short-vote.png",
+    "browser-v2/native-390-text.png",
+    "browser-v4-remaining/retro-tv-1.0.0-short-vote.png",
+    "browser-v4-remaining/family-recap-page2.png",
+    "browser-v4-remaining/native-390-long.png"
+  ],
+  "dependencyLinkfarm": {
+    "verified": true,
+    "links": 155,
+    "workspaceAliases": 35,
+    "lockInputsUnchanged": true,
+    "restoredOwnLinks": 1,
+    "receipt": "/mnt/development/projects/tadazz-answer-readability-20261130/.readability-qa/dependency-restoration-receipt.json"
+  },
+  "postBrowserChanges": "Formatting and braces only after final affected-family browser run. Runtime build/export and production smoke belong to integration owner.",
+  "scenarios": [
+    {
+      "name": "carnival-pop-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "carnival-pop-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "crystal-future-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-viewport-1024",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-viewport-2560",
+      "passed": true
+    },
+    {
+      "name": "family-mixup-viewport-390",
+      "passed": true
+    },
+    {
+      "name": "family-recap-real-winners-page2",
+      "passed": true
+    },
+    {
+      "name": "guess-off",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-recap",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "magic-storybook-1.1.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-recap",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "mystery-noir-1.1.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "native-1024-hebrew",
+      "passed": true
+    },
+    {
+      "name": "native-1024-images",
+      "passed": true
+    },
+    {
+      "name": "native-1024-long",
+      "passed": true
+    },
+    {
+      "name": "native-1024-text",
+      "passed": true
+    },
+    {
+      "name": "native-1920-hebrew",
+      "passed": true
+    },
+    {
+      "name": "native-1920-images",
+      "passed": true
+    },
+    {
+      "name": "native-1920-long",
+      "passed": true
+    },
+    {
+      "name": "native-1920-text",
+      "passed": true
+    },
+    {
+      "name": "native-390-hebrew",
+      "passed": true
+    },
+    {
+      "name": "native-390-images",
+      "passed": true
+    },
+    {
+      "name": "native-390-long",
+      "passed": true
+    },
+    {
+      "name": "native-390-text",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-recap",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "neon-arcade-1.1.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-recap",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "retro-tv-1.1.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-recap",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-1.1.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-viewport-1024",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-viewport-2560",
+      "passed": true
+    },
+    {
+      "name": "royal-quiz-viewport-390",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-recap",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "sports-arena-1.1.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-viewport-1024",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-viewport-2560",
+      "passed": true
+    },
+    {
+      "name": "tadazz-classic-viewport-390",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-colour-pop-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-curiosity-lab-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-discovery-lab-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-electric-social-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-family-fiesta-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-golden-hour-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-midnight-club-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-storybook-grove-1.0.0-two-answers",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-five-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-five-text",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-hebrew",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-image-captions",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-image-fallback",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-long-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-question-image",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-recap",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-short-vote",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-three-quiz-results",
+      "passed": true
+    },
+    {
+      "name": "tadazz-team-together-1.0.0-two-answers",
+      "passed": true
+    }
+  ]
+}

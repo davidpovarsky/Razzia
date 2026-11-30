@@ -122,11 +122,15 @@ function FamilyClock({
 function FamilyAnswers({
   data,
   scene,
+  recap = false,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
+  recap?: boolean
 }) {
-  const answers = (data.answers ?? []).slice(0, 5)
+  const source = (recap ? data.winners : data.answers) ?? []
+  const offset = recap ? Math.max(0, data.page ?? 0) * 5 : 0
+  const answers = source.slice(offset, offset + 5)
   const { allImages, fail } = useAnswerImageLayout(answers)
   const labels = labelsFor(data)
   const result =
@@ -143,7 +147,10 @@ function FamilyAnswers({
         : [data.selectedIndex]),
   )
   const interactive = Boolean(
-    data.interactive && !result && !["chosen", "vote-locked"].includes(scene),
+    !recap &&
+    data.interactive &&
+    !result &&
+    !["chosen", "vote-locked"].includes(scene),
   )
   const tag = quiz
     ? labels.correctAnswer
@@ -171,14 +178,14 @@ function FamilyAnswers({
             size="sm"
             classNameContent="contents"
             disabled={!interactive}
-            className={`fm-choice choice-slot tz-card ${interactive ? "is-selectable" : ""} ${data.questionImage ? "photo-option" : ""} ${winner ? "is-favourite" : ""} ${quiz && winner ? "is-correct" : ""} ${quiz && !winner ? "is-incorrect" : ""} ${selected.has(index) ? "is-selected" : ""}`}
+            className={`fm-choice choice-slot tz-card ${interactive ? "is-selectable" : ""} ${data.questionImage ? "photo-option" : ""} ${winner ? "is-favourite" : ""} ${quiz && winner ? "is-correct" : ""} ${quiz && !winner ? "is-incorrect" : ""} ${!recap && selected.has(index) ? "is-selected" : ""}`}
             data-v4-choice={index}
             data-index={index}
             data-testid={`tadazz-card-${index}`}
             data-multi={data.multiSelect ? "true" : undefined}
             aria-label={[
               label,
-              selected.has(index) ? labels.choiceSelected : "",
+              !recap && selected.has(index) ? labels.choiceSelected : "",
               winner ? tag : "",
               result && data.showPercentages !== false ? `${percent}%` : "",
             ]
@@ -190,7 +197,7 @@ function FamilyAnswers({
             }
           >
             <span className="fm-choice-number answer-index" aria-hidden="true">
-              {index + 1}
+              {offset + index + 1}
             </span>
             <span className="fm-choice-body answer-card">
               {allImages && answer.imageUrl && (
@@ -208,17 +215,12 @@ function FamilyAnswers({
                 answer.display === "image" &&
                 answer.imageUrl
               ) && (
-                <span
+                <StageFitText
+                  as="span"
                   className="fm-answer-title answer-title"
-                  dir="auto"
-                  style={
-                    {
-                      "--fm-answer-size": `${label.length > 90 ? 24 : label.length > 50 ? 28 : 34}px`,
-                    } as CSSProperties
-                  }
-                >
-                  {label}
-                </span>
+                  text={label}
+                  minFontSize={12}
+                />
               )}
               <span className="fm-result-line">
                 <span
@@ -497,6 +499,29 @@ export function FamilyMixupScene({
         motionOwned={motionOwnsCountdownText}
       />
     )
+
+  if (scene === "round-recap") {
+    return (
+      <FamilyFrame className="fm-recap-world">
+        <section className="fm-recap" data-testid="tadazz-screen-recap">
+          <header className="fm-question q-frame">
+            <StageFitText
+              as="h2"
+              className="fm-question-text q-text"
+              text={data.title || labelsFor(data).roundRecap}
+            />
+            {data.subtitle && (
+              <p className="fm-recap-subtitle" dir="auto">
+                {data.subtitle}
+              </p>
+            )}
+          </header>
+          <FamilyAnswers data={data} scene={scene} recap />
+        </section>
+      </FamilyFrame>
+    )
+  }
+
   if (scene === "leaderboard") return <FamilyLeaderboard data={data} />
   if (scene === "interlude")
     return (

@@ -82,7 +82,7 @@
   .tzv4-stage
   .answer-card
   .answer-title {
-  height: auto !important;
+  height: 100% !important;
   min-height: 0 !important;
   width: 100%;
   max-width: 100%;
@@ -130,10 +130,10 @@
   .tzv4-stage
   .answer-card
   .answer-title {
-  font-size: 39px !important;
+  font-size: 66px !important;
   font-weight: 760 !important;
   letter-spacing: -0.012em !important;
-  padding: 26px 142px 12px 26px !important;
+  padding: 10px 116px 10px 10px !important;
 }
 :is(
     .ggo-native[data-ggo-media="text"],

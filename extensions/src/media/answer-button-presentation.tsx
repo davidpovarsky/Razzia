@@ -83,7 +83,7 @@ export function AnswerVisualContent({
   children: ReactNode
 }) {
   return (
-    <div className="col-span-3 row-start-2 flex flex-col items-start gap-1.5 wrap-break-word drop-shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-2">
+    <div className="col-span-3 row-start-2 flex min-w-0 flex-col items-start gap-1.5 wrap-break-word drop-shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-2">
       {image && (
         <div className="relative max-h-20 w-auto overflow-hidden rounded-lg bg-black/10 sm:max-h-28 md:max-h-32">
           <img
@@ -101,8 +101,8 @@ export function AnswerVisualContent({
         <p
           className={
             large
-              ? "text-sm leading-tight break-words sm:text-lg md:text-xl"
-              : "text-xs leading-tight break-words sm:text-sm md:text-lg"
+              ? "w-full max-w-full min-w-0 text-lg leading-tight font-semibold [overflow-wrap:anywhere] break-words sm:text-2xl md:text-3xl xl:text-4xl"
+              : "w-full max-w-full min-w-0 text-base leading-tight [overflow-wrap:anywhere] break-words sm:text-lg md:text-2xl"
           }
         >
           {children}

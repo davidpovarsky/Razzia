@@ -7,12 +7,15 @@ export function StageFitText({
   className,
   style,
   tabIndex,
+  minFontSize = 24,
 }: {
-  as?: "div" | "h2"
+  as?: "div" | "h2" | "span"
   text: string
   className: string
   style?: CSSProperties
   tabIndex?: number
+  /** Logical stage pixels; answer captions may use smaller sizes for long copy. */
+  minFontSize?: number
 }) {
   const frame = useRef<HTMLElement | null>(null)
   const content = useRef<HTMLSpanElement>(null)
@@ -38,7 +41,7 @@ export function StageFitText({
         child.scrollHeight <= h + 1 && child.scrollWidth <= w + 1
       child.style.fontSize = max + "px"
       if (!fits()) {
-        let low = Math.min(24, max),
+        let low = Math.min(minFontSize, max),
           high = max
         for (let i = 0; i < 9; i++) {
           const mid = (low + high) / 2
@@ -54,11 +57,13 @@ export function StageFitText({
     const observer = new ResizeObserver(fit)
     observer.observe(box)
     void document.fonts.ready.then(fit)
+    document.fonts.addEventListener("loadingdone", fit)
     return () => {
       stopped = true
       observer.disconnect()
+      document.fonts.removeEventListener("loadingdone", fit)
     }
-  }, [text, className, style?.fontSize])
+  }, [text, className, style?.fontSize, minFontSize])
   return (
     <Tag
       ref={(node) => {
@@ -76,6 +81,11 @@ export function StageFitText({
           display: "block",
           width: "100%",
           minWidth: 0,
+          flexShrink: 0,
+          // Tight theme line heights can leave font ascenders outside the line box.
+          // Reserve their ink before measuring so a fitted label is never clipped.
+          paddingBlock: "0.1em",
+          boxSizing: "border-box",
           overflowWrap: "anywhere",
         }}
       >

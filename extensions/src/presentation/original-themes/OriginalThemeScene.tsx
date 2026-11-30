@@ -311,12 +311,10 @@ function Answers({
   data,
   scene,
   recap = false,
-  approved = false,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
   recap?: boolean
-  approved?: boolean
 }) {
   const source = recap ? (data.winners ?? []) : (data.answers ?? [])
   const page = Math.max(0, data.page ?? 0)
@@ -363,6 +361,7 @@ function Answers({
       }
       data-count={answers.length}
       data-images={allImages ? "true" : "false"}
+      data-results={results ? "true" : "false"}
       data-v4="answer-cards"
       role={interactive ? "group" : undefined}
     >
@@ -370,22 +369,6 @@ function Answers({
         const winner = winners.includes(index)
         const label =
           answer.title || answer.alt || `${labels.choiceLabel} ${index + 1}`
-        let textSize = approved ? 46 : 33
-
-        if (label.length > 90) {
-          textSize = approved ? 27 : 23
-        } else if (label.length > 50) {
-          textSize = approved ? 34 : 27
-        }
-
-        if (approved && !answer.imageUrl) {
-          if (label.length > 100) textSize = 21
-          else if (label.length > 60) textSize = 26
-          else if (label.length > 30) textSize = 34
-
-          if (answers.length === 5 && label.length > 45) textSize = 22
-        }
-
         const accessibleLabel = [
           label,
           selected.has(index) ? labels.choiceSelected : "",
@@ -443,17 +426,12 @@ function Answers({
               {allImages &&
               answer.display === "image" &&
               answer.imageUrl ? null : (
-                <span
+                <StageFitText
+                  as="span"
                   className="og-choice-title answer-title"
-                  dir="auto"
-                  style={
-                    {
-                      "--og-answer-size": `${textSize}px`,
-                    } as CSSProperties
-                  }
-                >
-                  {label}
-                </span>
+                  text={label}
+                  minFontSize={12}
+                />
               )}
               <span className="og-choice-result">
                 <span
@@ -686,7 +664,7 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
   )
 }
 
-function OriginalRecap({ data, approved = false }: { data: TadazzV4Data; approved?: boolean }) {
+function OriginalRecap({ data }: { data: TadazzV4Data }) {
   const title = data.title || labelsFor(data).roundRecap
   let titleSize = data.subtitle ? 48 : 66
 
@@ -716,7 +694,7 @@ function OriginalRecap({ data, approved = false }: { data: TadazzV4Data; approve
           </p>
         ) : null}
       </header>
-      <Answers data={data} scene="round-recap" recap approved={approved} />
+      <Answers data={data} scene="round-recap" recap />
       <div className="story-connection" />
     </section>
   )
@@ -733,7 +711,10 @@ export function OriginalThemeAtmosphere({
     return (
       <>
         <style data-approved-theme-styles>{approvedThemeCss}</style>
-        <div className={`ap-atmosphere ap-atmosphere-${family}`} aria-hidden="true" />
+        <div
+          className={`ap-atmosphere ap-atmosphere-${family}`}
+          aria-hidden="true"
+        />
       </>
     )
   }
@@ -768,8 +749,16 @@ export function OriginalThemeScene({
           scene={scene}
           data={data}
           question={<Question data={data} />}
-          answers={scene === "question" ? null : <Answers data={data} scene={scene} approved />}
-          clock={<Clock data={data} scene={scene} motionOwnsCountdownText={motionOwnsCountdownText} />}
+          answers={
+            scene === "question" ? null : <Answers data={data} scene={scene} />
+          }
+          clock={
+            <Clock
+              data={data}
+              scene={scene}
+              motionOwnsCountdownText={motionOwnsCountdownText}
+            />
+          }
           status={<Status data={data} scene={scene} />}
         />
       )
@@ -783,7 +772,11 @@ export function OriginalThemeScene({
           data-full-show-scene={scene}
         >
           <FullShowSceneView scene={scene} data={data} />
-          {scene === "grand-finale" && data.title ? <h2 className="ap-finale-caption" dir="auto">{data.title}</h2> : null}
+          {scene === "grand-finale" && data.title ? (
+            <h2 className="ap-finale-caption" dir="auto">
+              {data.title}
+            </h2>
+          ) : null}
         </div>
       )
     }
@@ -795,11 +788,18 @@ export function OriginalThemeScene({
         data={data}
         event={
           <>
-            {scene === "leaderboard" ? <OriginalLeaderboard data={data} /> : null}
+            {scene === "leaderboard" ? (
+              <OriginalLeaderboard data={data} />
+            ) : null}
             {scene === "top-pick" ? <OriginalTopPick data={data} /> : null}
             {scene === "interlude" ? <OriginalInterlude data={data} /> : null}
-            {scene === "round-recap" ? <OriginalRecap data={data} approved /> : null}
-            {scene === "z-wipe" ? <><div className="wipe" /><div className="wipe second" /></> : null}
+            {scene === "round-recap" ? <OriginalRecap data={data} /> : null}
+            {scene === "z-wipe" ? (
+              <>
+                <div className="wipe" />
+                <div className="wipe second" />
+              </>
+            ) : null}
           </>
         }
       />
@@ -873,4 +873,3 @@ export function OriginalThemeScene({
     </div>
   )
 }
-

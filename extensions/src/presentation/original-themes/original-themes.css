@@ -331,18 +331,18 @@
 .tzv4-stage[data-original-family] .og-choice-number {
   position: relative;
   inset: auto;
-  flex: 0 0 76px;
+  flex: 0 0 104px;
   min-width: 0;
-  width: 76px;
+  width: 104px;
   height: auto;
   margin: 0;
-  padding: 25px 0;
+  padding: 10px 0;
   border: 0;
   border-inline-end: 1px solid var(--og-border);
   border-radius: 0;
   background: transparent;
   color: var(--og-accent);
-  font-size: 32px;
+  font-size: 56px;
   font-weight: 700;
   line-height: 1;
   display: flex;
@@ -358,37 +358,41 @@
   width: auto;
   height: auto;
   min-width: 0;
-  padding: 22px 24px;
+  padding: 14px 22px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   border: 0;
   border-radius: 0;
   background: none;
   box-shadow: none;
   overflow: hidden;
+  min-height: 0;
 }
 .tzv4-stage[data-original-family] .og-choice-title {
   position: relative;
   inset: auto;
   flex: 1;
   width: auto;
-  height: auto;
+  height: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
-  display: block;
+  display: flex;
   white-space: normal;
   color: inherit;
   font-family: inherit;
-  font-size: var(--og-answer-size, 33px);
+  font-size: 64px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.12;
   letter-spacing: 0;
   text-align: inherit;
   text-shadow: none;
-  overflow: visible;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
 }
 .tzv4-stage[data-original-family] .og-choice-image {
   position: relative;
@@ -877,15 +881,15 @@
   color: #251d17;
   border: 0;
   border-radius: 15px 0 0 15px;
-  flex-basis: 66px;
-  width: 66px;
+  flex-basis: 96px;
+  width: 96px;
 }
 .tzv4-stage[data-original-family] .og-retro .og-choice-body {
   padding: 12px 20px;
   gap: 16px;
 }
 .tzv4-stage[data-original-family] .og-retro .og-choice-title {
-  font-size: min(var(--og-answer-size, 33px), 31px);
+  font-size: 60px;
 }
 .tzv4-stage[data-original-family] .og-tv-controls {
   display: flex;
@@ -1009,8 +1013,8 @@
   --og-choice-number-border: #d2bc8f;
   color: #4e6446;
   border-color: #d2bc8f;
-  flex-basis: 62px;
-  width: 62px;
+  flex-basis: 96px;
+  width: 96px;
   font-family: Georgia, serif;
 }
 .tzv4-stage[data-original-family] .og-book .og-choice-body {
@@ -1018,7 +1022,7 @@
   gap: 12px;
 }
 .tzv4-stage[data-original-family] .og-book .og-choice-title {
-  font-size: min(var(--og-answer-size, 33px), 30px);
+  font-size: 60px;
 }
 .tzv4-stage[data-original-family] .og-book .og-choice .result-percentage,
 .tzv4-stage[data-original-family] .og-book .og-choice .winner-tag {
@@ -1348,7 +1352,7 @@
   background: #ffffff0a;
   font-family: Impact, system-ui, sans-serif;
   font-weight: 400;
-  font-size: 39px;
+  font-size: 56px;
 }
 .tzv4-stage[data-original-family] .og-arena-ticker {
   position: absolute;
@@ -2189,7 +2193,7 @@
 .tzv4-stage[data-original-family]
   .og-answers[data-images="true"]
   .og-choice-title {
-  font-size: min(var(--og-answer-size, 33px), 28px);
+  font-size: 44px;
 }
 .tzv4-stage[data-original-family]
   .og-answers[data-images="true"]
@@ -2203,7 +2207,7 @@
   max-height: 280px;
 }
 
-/* Keep dense captions and result labels at their authored font sizes. */
+/* Keep result labels separate while dense captions fit their available space. */
 .tzv4-stage[data-original-family]
   :is(.og-royal, .og-retro, .og-book, .og-crystal, .og-carnival, .og-noir)
   .og-answers[data-count="5"][data-images="true"]

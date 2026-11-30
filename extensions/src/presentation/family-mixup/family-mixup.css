@@ -202,9 +202,9 @@
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-choice-number {
   position: absolute;
   inset-inline-start: -24px;
-  top: 24px;
-  bottom: 24px;
-  width: 79px;
+  top: 14px;
+  bottom: 14px;
+  width: 96px;
   background: linear-gradient(145deg, #4669df, #2848bd);
   border: 2px solid #fff9e9;
   border-radius: 17px;
@@ -212,7 +212,7 @@
   align-items: center;
   justify-content: center;
   transform: skew(-7deg);
-  font-size: 40px;
+  font-size: 56px;
   font-weight: 800;
   color: #fff;
   box-shadow: 0 4px 0 #173a9b;
@@ -254,7 +254,7 @@
   justify-content: center;
   flex-direction: column;
   min-width: 0;
-  padding: 18px 25px 18px 68px;
+  padding: 12px 20px 12px 90px;
   background: none;
   border: none;
   box-shadow: none;
@@ -263,12 +263,14 @@
   height: 100%;
   color: inherit;
   overflow: hidden;
+  box-sizing: border-box;
+  min-height: 0;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-answer-title {
   position: static;
   display: block;
   max-width: 100%;
-  font-size: var(--fm-answer-size, 34px);
+  font-size: 62px;
   font-weight: 650;
   line-height: 1.18;
   text-align: center;
@@ -563,15 +565,15 @@
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-with-picture
   .fm-choice-number {
-  top: 18px;
-  bottom: 18px;
-  width: 69px;
-  font-size: 35px;
+  top: 10px;
+  bottom: 10px;
+  width: 90px;
+  font-size: 48px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-with-picture
   .fm-answer-title {
-  font-size: min(var(--fm-answer-size), 31px);
+  font-size: 52px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-with-answer-images:not(.fm-with-picture)
@@ -601,11 +603,11 @@
   .fm-answers[data-images="true"]
   .fm-choice-number {
   top: auto;
-  bottom: -22px;
-  left: calc(50% - 30px);
-  width: 60px;
-  height: 55px;
-  font-size: 29px;
+  bottom: -27px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 72px;
+  font-size: 46px;
   border-radius: 12px;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-answer-image {
@@ -638,7 +640,7 @@
   .fm-with-picture
   .fm-answers[data-images="true"]
   .fm-answer-title {
-  font-size: 24px;
+  font-size: 38px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
@@ -1106,11 +1108,15 @@
   display: none;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-answer-title {
-  height: auto;
+  height: 100%;
   min-height: 0;
   padding: 0;
-  overflow: visible;
-  flex-shrink: 0;
+  overflow: hidden;
+  flex: 1 1 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
@@ -1173,4 +1179,48 @@
   .fm-answers[data-images="true"][data-count="5"] {
   grid-auto-rows: 148px;
   gap: 20px;
+}
+
+/* Image and result slots retain their own space while captions fit the remainder. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-answers[data-images="true"]
+  .fm-answer-title {
+  flex: 1 1 0;
+  font-size: 44px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-answers[data-images="true"]
+  .fm-answer-image {
+  flex: 1.6 1 0;
+  height: 0;
+  margin-bottom: 8px;
+}
+
+/* Recaps reuse the fitted cards and the server-provided winners. */
+.tzv4-stage[data-original-family="family-mixup"] .fm-recap-world .fm-question {
+  top: 180px;
+  height: 170px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-recap-world
+  .fm-question-text {
+  height: 120px;
+  font-size: 70px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-recap-world
+  .fm-recap-subtitle {
+  margin: 0;
+  text-align: center;
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-count] {
+  top: 410px;
+  bottom: 145px;
+  grid-auto-rows: minmax(0, 1fr);
 }
