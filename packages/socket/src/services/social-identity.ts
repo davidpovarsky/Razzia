@@ -222,10 +222,13 @@ interface CachedKeys {
 
 export class SocialIdentityVerifier {
   private readonly cache = new Map<SocialProvider, CachedKeys>()
-  constructor(
-    private readonly request: typeof fetch = fetch,
-    private readonly now: () => number = Date.now,
-  ) {}
+  private readonly request: typeof fetch
+  private readonly now: () => number
+
+  constructor(request: typeof fetch = fetch, now: () => number = Date.now) {
+    this.request = request
+    this.now = now
+  }
 
   private async key(provider: SocialProvider, kid: string): Promise<KeyObject> {
     const now = this.now()
