@@ -1293,3 +1293,33 @@
   bottom: 145px;
   grid-auto-rows: minmax(0, 1fr);
 }
+
+/* Short recap cards give captions the full height beside their thumbnail. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-choice-body {
+  flex-direction: row;
+  gap: 16px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-answer-image {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 100%;
+  margin: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-answer-title {
+  min-width: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-recap-world
+  .fm-answers[data-images="true"]
+  .fm-result-line {
+  display: none;
+}
