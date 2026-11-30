@@ -58,12 +58,12 @@ const ResultModalTableRow = ({ playerAnswer }: RowProps) => {
       {result.gameMode !== QUIZZ_MODES.SURVEY && (
         <td className="px-4 py-2.5">
           {isCorrect ? (
-            <span className="text-correct flex items-center gap-1">
+            <span className="text-emerald-700 flex items-center gap-1">
               <Check className="size-4 stroke-4" />
               {t("manager:result.table.correct")}
             </span>
           ) : (
-            <span className="flex items-center gap-1 text-red-500">
+            <span className="flex items-center gap-1 text-red-700">
               <X className="size-4 stroke-4" />
               {t("manager:result.table.incorrect")}
             </span>

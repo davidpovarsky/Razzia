@@ -1,8 +1,10 @@
 @import "tailwindcss/theme.css";
 @import "tailwindcss/utilities.css";
 @source "../../../../../packages/web/src/features/manager";
+@source "../../../../../packages/web/src/features/game/utils/answer-style.ts";
 @theme {
   --color-primary: #ff9900;
+  --color-primary-foreground: #21152d;
   --color-secondary: #1a140b;
   --color-answer-1: #e69f00;
   --color-answer-2: #56b4e9;
@@ -22,6 +24,15 @@
   --font-display: "Rubik Variable", sans-serif;
 
   --animate-fade: fade 150ms ease both;
+}
+
+/* The result viewer lives in a ShadowRoot and needs its own palette utilities. */
+@theme static {
+  --color-answer-1-foreground: #21152d;
+  --color-answer-2-foreground: #21152d;
+  --color-answer-3-foreground: #21152d;
+  --color-answer-4-foreground: #21152d;
+  --color-answer-5-foreground: #fff;
 }
 
 /* Mirror logical navigation only; artwork and media controls keep their orientation. */

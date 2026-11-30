@@ -90,7 +90,7 @@ const ResultModalAnswers = () => {
           label: t("manager:result.estimation.answered"),
           count: answeredCount,
           isCorrect: false,
-          color: "bg-primary",
+          color: "bg-primary text-primary-foreground",
           answerLabel: "≈",
         },
       ]
@@ -104,14 +104,14 @@ const ResultModalAnswers = () => {
         }),
         count: correctCount,
         isCorrect: true,
-        color: "bg-correct text-white",
+        color: "bg-emerald-700 text-white",
         answerLabel: "≈",
       },
       {
         label: t("manager:result.estimation.outsideMargin"),
         count: answeredCount - correctCount,
         isCorrect: false,
-        color: "bg-red-500 text-white",
+        color: "bg-red-700 text-white",
         answerLabel: "≠",
       },
     ]
@@ -213,14 +213,9 @@ const ResultModalAnswers = () => {
               {result.gameMode !== QUIZZ_MODES.SURVEY && (
                 <div className="shrink-0">
                   {row.isCorrect ? (
-                    <Check className="text-correct size-5 stroke-4" />
+                    <Check className="text-emerald-700 size-5 stroke-4" />
                   ) : (
-                    <X
-                      className={clsx(
-                        "size-5 stroke-4",
-                        row.color ? "text-red-500" : "text-red-400",
-                      )}
-                    />
+                    <X className="size-5 stroke-4 text-red-700" />
                   )}
                 </div>
               )}
