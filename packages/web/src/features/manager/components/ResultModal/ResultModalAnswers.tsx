@@ -104,14 +104,14 @@ const ResultModalAnswers = () => {
         }),
         count: correctCount,
         isCorrect: true,
-        color: "bg-correct",
+        color: "bg-correct text-white",
         answerLabel: "≈",
       },
       {
         label: t("manager:result.estimation.outsideMargin"),
         count: answeredCount - correctCount,
         isCorrect: false,
-        color: "bg-red-500",
+        color: "bg-red-500 text-white",
         answerLabel: "≠",
       },
     ]
@@ -128,8 +128,8 @@ const ResultModalAnswers = () => {
         pa.answerIds?.includes(ai),
       ).length,
       isCorrect: questionResult.solutions?.includes(ai) ?? false,
-      color: ANSWERS_COLORS[ai % 4],
-      answerLabel: ANSWERS_LABELS[ai % 4],
+      color: ANSWERS_COLORS[ai % ANSWERS_COLORS.length],
+      answerLabel: ANSWERS_LABELS[ai % ANSWERS_LABELS.length],
     }))
   })()
 
@@ -190,7 +190,7 @@ const ResultModalAnswers = () => {
               {row.color && row.answerLabel ? (
                 <div
                   className={clsx(
-                    "flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold text-white",
+                    "flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold",
                     row.color,
                   )}
                 >

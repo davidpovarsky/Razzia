@@ -195,7 +195,7 @@ export function ChoiceResultsView({
                   animationEpochKey={animationEpochKey}
                   label={ANSWERS_LABELS[key]}
                   className={clsx(
-                    "text-white transition-all duration-300",
+                    "transition-all duration-300",
                     cardColorClass,
                     answers.length === 5 && key === 4 && "md:col-span-2",
                   )}
