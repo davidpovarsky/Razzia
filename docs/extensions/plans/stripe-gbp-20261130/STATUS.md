@@ -18,6 +18,12 @@ Before upstream edits, scoped touch ledger:
   transactions. No live activation until merchant/account readiness is proven.
 - packages/web/src/features/manager/billing/open-checkout.test.ts: focused
   provider redirect acceptance, session binding and Creem/Paddle regressions.
+- Release packaging follow-up: extensions/package.json must expose the existing
+  media/answer-image-treatment module already imported by the ordinary frontend.
+  No implementation/UX change. Refresh
+  docs/extensions/plans/tds-tokens.json using the existing generator and unchanged
+  production tokens to satisfy its deterministic registry check. These two
+  packaging/generated-data corrections are required by the fresh CI build.
 
 Account: the owner completed registration/sign-in. The dashboard's sandbox
 switch links the tested sandbox acct_1UgqJ1JmwltIFN1u to the exact live account

@@ -24,6 +24,7 @@
     "./gameplay": "./src/gameplay/index.ts",
     "./media": "./src/media/index.ts",
     "./media/answer-button": "./src/media/answer-button.tsx",
+    "./media/answer-image-treatment": "./src/media/answer-image-treatment.ts",
     "./presentation": "./src/presentation/index.ts",
     "./presentation/platform-controls": "./src/presentation/platform-controls.tsx",
     "./presentation/room-join": "./src/presentation/room-join/index.ts",
