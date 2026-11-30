@@ -86,6 +86,26 @@ describe("approved theme version boundary and live content", () => {
     }
   })
 
+  it.each(APPROVED_THEME_IDS)("preserves %s artwork and individual media choices in a mixed question", (family) => {
+    const answers = [
+      { title: "Text answer", display: "text" as const },
+      { title: "Image-only caption", display: "image" as const, imageUrl: "/one.png", alt: "Authored image" },
+      { title: "Combined caption", display: "both" as const, imageUrl: "/two.png", alt: "Second image" },
+      { title: "Retained text", display: "text" as const, imageUrl: "/hidden.png" },
+    ]
+    for (const scene of ["voting-open", "survey-results"] as const) {
+      const html = render(family, scene, { ...sample, answers })
+      expect(html.match(/class="og-choice-image answer-image"/g)).toHaveLength(2)
+      expect(html).toContain('src="/one.png"')
+      expect(html).toContain('src="/two.png"')
+      expect(html).not.toContain('src="/hidden.png"')
+      expect(html).toContain("Text answer")
+      expect(html).toContain("Combined caption")
+      expect(html).toContain("Retained text")
+      expect(html.match(/data-testid="tadazz-card-\d"/g)).toHaveLength(4)
+    }
+  })
+
   it.each(APPROVED_THEME_IDS)("retains truthful quiz, survey tie and zero-vote results for %s", (family) => {
     const quiz = render(family, "survey-results")
     expect(quiz.match(/is-correct/g)).toHaveLength(1)
