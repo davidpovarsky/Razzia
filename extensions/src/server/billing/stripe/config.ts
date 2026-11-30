@@ -3,10 +3,10 @@ import { z } from "zod"
 import { billingCatalogSchema, type BillingPlan } from "../../../core/billing"
 
 export const approvedSterlingAmounts = new Map([
-  [20, 4500],
-  [50, 6500],
-  [100, 8000],
-  [250, 12500],
+  [20, 5000],
+  [50, 7000],
+  [100, 8500],
+  [250, 13000],
 ])
 
 export interface StripeBillingConfig {

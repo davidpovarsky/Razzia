@@ -22,10 +22,10 @@ describe("actual checkout price display", () => {
   })
   it("shows whole-pound quotes without unnecessary decimal places", () => {
     expect(
-      [4500, 6500, 8000, 12500].map((amount) =>
+      [5000, 7000, 8500, 13000].map((amount) =>
         formatBillingPrice({ currency: "GBP", amountMinor: amount }, "en-GB"),
       ),
-    ).toEqual(["£45", "£65", "£80", "£125"])
+    ).toEqual(["£50", "£70", "£85", "£130"])
     expect(
       formatBillingPrice({ currency: "GBP", amountMinor: 4580 }, "en-GB"),
     ).toBe("£45.80")

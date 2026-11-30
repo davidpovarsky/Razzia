@@ -17,7 +17,7 @@ import { StripeBilling } from "./service"
 import { BillingDatabase } from "../database"
 
 const participants = [20, 50, 100, 250],
-  amounts = [4500, 6500, 8000, 12500]
+  amounts = [5000, 7000, 8500, 13000]
 const plans = participants.map((n, i) => ({
   id: `single-${n}`,
   version: 1,
@@ -473,7 +473,7 @@ describe("additional fixed GBP Stripe provider", () => {
       session.total_details.amount_tax = 750
       f.deliver(f.event("checkout.session.completed", checkout.transactionId))
       await f.service.stripe!.drain()
-      expect(session.amount_total).toBe(4500)
+      expect(session.amount_total).toBe(5000)
       expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
     } finally {
       f.service.close()
@@ -850,7 +850,7 @@ describe("additional fixed GBP Stripe provider", () => {
       f.deliver(f.event("checkout.session.completed", c.transactionId))
       await f.service.stripe!.drain()
       expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
-      f.setRefund(4500)
+      f.setRefund(5000)
       const refund = f.event("charge.refunded", "ch_ExampleStripeCharge0001")
       f.deliver(refund)
       f.deliver(refund)
@@ -903,7 +903,7 @@ describe("additional fixed GBP Stripe provider", () => {
         )
         await f.service.stripe!.drain()
         expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
-        f.setRefund(4500)
+        f.setRefund(5000)
         f.deliver(f.event("charge.refunded", "ch_ExampleStripeCharge0001"))
         await f.service.stripe!.drain()
         f.deliver(
