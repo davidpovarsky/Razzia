@@ -1,0 +1,89 @@
+# Stripe GBP addition â€” single owner 30 November 2026
+
+Owner explicitly selected creation of Goldy's UK Stripe account and completion
+of the additional provider. Creem and Paddle remain preserved. Base product
+revision da7774cf85f49ff80c034182a94f4f9f7c6dd084; preceding documentation-only
+selection receipt 68af47416d00440a0410c1e3aaf7d17dfb12f214. Single owner chat
+01a22d09-af12-7b43-b55f-79dc072ae9ff. No duplicate agent. Unapproved Studio UX
+is excluded. No real charge is authorized.
+
+Before upstream edits, scoped touch ledger:
+
+- packages/socket/src/api/extensions/billing-routes.ts: add signed Stripe
+  webhook and provider-specific owned checkout status; preserve Creem/Paddle.
+- packages/web/src/features/manager/billing/open-checkout.ts and index.tsx:
+  accept only validated Stripe-hosted checkout redirects and owned return IDs.
+  Validation: focused new adapter/routing/security tests, all package tests,
+  existing Creem regressions, API and browser acceptance, then genuine sandbox
+  transactions. No live activation until merchant/account readiness is proven.
+- packages/web/src/features/manager/billing/open-checkout.test.ts: focused
+  provider redirect acceptance, session binding and Creem/Paddle regressions.
+
+Account: the owner completed registration/sign-in. The dashboard's sandbox
+switch links the tested sandbox acct_1UgqJ1JmwltIFN1u to the exact live account
+provided by the owner, acct_1UhX2jR1HBLZM2JL. Sandbox country GB was verified
+through the official API. The sandbox's business email is billing@tadazz.com.
+No live approval, real charge, live key, or live price creation is claimed.
+
+Implemented: four fixed one-time GBP prices, separate provider/product routing,
+frozen intent/product bindings, canonical Checkout and settled PaymentIntent
+amount/currency verification, signed durable event inbox, one-time fulfilment,
+refund/dispute processing, tenant ownership and sandbox/live isolation. Both
+merchant approval and readiness flags are required for new live Stripe sales.
+Existing Stripe orders remain recoverable when new routing is disabled;
+Creem and Paddle retain their routes. Providers reconcile independently.
+
+Actual provider acceptance on 30 November 2026:
+
+| Participants | Exact sandbox charge | Licence after signed webhook |
+| ------------ | -------------------- | ---------------------------- |
+| 20           | GBP 45.00            | One                          |
+| 50           | GBP 65.00            | One                          |
+| 100          | GBP 80.00            | One                          |
+| 250          | GBP 125.00           | One                          |
+
+All four hosted checkouts were submitted through the browser with Stripe's
+published test card. PaymentIntents were read back from the official API:
+livemode=false, GBP, exact amount_received, succeeded. The application adapter
+received eight genuine CLI-forwarded signed events (four completions, one
+decline, one expiration, two refunds). The harness submitted each received
+signed payload twice; each event persisted/processed once. A declined card
+and browser cancellation granted nothing; retry after decline succeeded.
+GBP 10 partial refund retained the 20-participant licence; refund of the
+remaining GBP 35 revoked it. Unsigned webhook returned HTTP 400.
+
+The real provider exposed two compatibility issues that are now covered:
+Stripe can return /g/pay as well as /c/pay hosted URLs; both require the exact
+Stripe host and bound session ID. Adaptive Pricing offered ILS initially;
+it is explicitly disabled per session and validated in canonical responses.
+The displayed and settled amounts were GBP after this correction.
+
+Evidence: sandbox-evidence.json, exact harness sources (*.source.txt), and
+the test logs in this directory. No signing/API secrets or customer/card data
+are included. Sandbox tax settings are fixtures (GB, inclusive, general
+electronically supplied services); they are not live merchant tax approval.
+
+Verification: 110 billing/core/display tests passed on portable Node 24.22.0
+and 10 web redirect/provider regressions passed. This includes existing
+Creem and Paddle tests. Scoped typed lint covers the new backend/provider
+modules and redirect boundary. Full application build/release evidence is
+still required before deployment. A broader Oracle run was started on an
+earlier source revision, but no terminal result is claimed: both pinned
+Tailscale SSH and host-key-verified public SSH became unavailable; SentinelX
+reported agent_disconnected. Reuse its logs if the host returns.
+
+Production was freshly inspected: da7774cf85f49ff80c034182a94f4f9f7c6dd084,
+image sha256:ac7d6223bf28f2246791f69ad48f067042676a67b3da44090e0008924e2ebaff,
+primary Creem, no TADAZZ_STRIPE_ENABLED. No new deployment. Last measured root
+free space 57,872,384 bytes; no heavy build or destructive cleanup was started
+there. The existing encrypted Development Archive receipt for the preceding
+pricing release remains retained; it is not a Stripe build receipt.
+
+Owner steps: finish merchant onboarding/identity, bank and final financial
+account confirmation at the live account onboarding page; then approve the
+real tax setup, verify live account eligibility and create separate live GBP
+products/credentials through the secure channel. Live routing stays OFF until
+that and release readiness are proven. A manual owner request is pending in
+the pricing chat. No real-money transaction is authorized.
+
+Implementation commit: d67ade522dfca86bcbba62767b05cb4b4d0721a7.

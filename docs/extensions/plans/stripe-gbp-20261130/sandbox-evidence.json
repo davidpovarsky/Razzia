@@ -1,0 +1,255 @@
+{
+  "recordedUTC": "2026-11-30T16:45:28.480838+00:00",
+  "ownerChat": "01a22d09-af12-7b43-b55f-79dc072ae9ff",
+  "liveAccountLinkedInDashboard": "acct_1UhX2jR1HBLZM2JL",
+  "sandboxAccount": "acct_1UgqJ1JmwltIFN1u",
+  "realMoneyMoved": false,
+  "settlements": [
+    {
+      "participants": 20,
+      "session": "cs_test_a0Njxl5ELHNc7sgLRArqvfmntcmq3643eXUekWSte0A1sSD3NJ1iUcis8x",
+      "sessionStatus": "complete",
+      "automaticTax": {
+        "address_collection_precision": null,
+        "enabled": true,
+        "liability": {
+          "type": "self"
+        },
+        "provider": "stripe",
+        "status": "complete"
+      },
+      "adaptivePricing": {
+        "enabled": false
+      },
+      "payment": {
+        "id": "pi_3UhXLlJmwltIFN1u19Q017GI",
+        "currency": "gbp",
+        "amount": 4500,
+        "amount_received": 4500,
+        "status": "succeeded",
+        "livemode": false
+      }
+    },
+    {
+      "participants": 50,
+      "session": "cs_test_a08TsOLzGMwmBSA3nI23N4JkSuM7pp13PicELYZ6utIFPYAOVfadBO4n48",
+      "sessionStatus": "complete",
+      "automaticTax": {
+        "address_collection_precision": null,
+        "enabled": true,
+        "liability": {
+          "type": "self"
+        },
+        "provider": "stripe",
+        "status": "complete"
+      },
+      "adaptivePricing": {
+        "enabled": false
+      },
+      "payment": {
+        "id": "pi_3UhXOBJmwltIFN1u0AXqafTD",
+        "currency": "gbp",
+        "amount": 6500,
+        "amount_received": 6500,
+        "status": "succeeded",
+        "livemode": false
+      }
+    },
+    {
+      "participants": 100,
+      "session": "cs_test_a0gBpFPmUz1B12QqCxZHZsOGvKXGZ5lYedu3fx0q6PSC0JvCElhcSpavnW",
+      "sessionStatus": "complete",
+      "automaticTax": {
+        "address_collection_precision": null,
+        "enabled": true,
+        "liability": {
+          "type": "self"
+        },
+        "provider": "stripe",
+        "status": "complete"
+      },
+      "adaptivePricing": {
+        "enabled": false
+      },
+      "payment": {
+        "id": "pi_3UhXQYJmwltIFN1u1ijmMMn8",
+        "currency": "gbp",
+        "amount": 8000,
+        "amount_received": 8000,
+        "status": "succeeded",
+        "livemode": false
+      }
+    },
+    {
+      "participants": 250,
+      "session": "cs_test_a0q3TW53OriON18p3xUyDiq65EE7s4EGg2Nw8YmRQ7w2NHFkpYQzXLTF71",
+      "sessionStatus": "complete",
+      "automaticTax": {
+        "address_collection_precision": null,
+        "enabled": true,
+        "liability": {
+          "type": "self"
+        },
+        "provider": "stripe",
+        "status": "complete"
+      },
+      "adaptivePricing": {
+        "enabled": false
+      },
+      "payment": {
+        "id": "pi_3UhXS5JmwltIFN1u1jpqJb0g",
+        "currency": "gbp",
+        "amount": 12500,
+        "amount_received": 12500,
+        "status": "succeeded",
+        "livemode": false
+      }
+    }
+  ],
+  "afterRefund": {
+    "sessions": [
+      {
+        "session_id": "cs_test_a0xLj7k4GCnreNGR3GBYoQAyaYlzrs2eMKFhMHB5GU2UqBqskS0v0d6rj5",
+        "intent_id": "de27c3053df66f1b1ed05a17af21bd58afba62d1e413a2c211bacde57b0e2b70",
+        "state": "pending",
+        "refunded_minor": 0,
+        "disputed": 0
+      },
+      {
+        "session_id": "cs_test_a0Njxl5ELHNc7sgLRArqvfmntcmq3643eXUekWSte0A1sSD3NJ1iUcis8x",
+        "intent_id": "509e8d8c18746fb97246df7f60183fdb290884a212475b9c2e7fbef462f3d991",
+        "state": "completed",
+        "refunded_minor": 4500,
+        "disputed": 0
+      },
+      {
+        "session_id": "cs_test_a08TsOLzGMwmBSA3nI23N4JkSuM7pp13PicELYZ6utIFPYAOVfadBO4n48",
+        "intent_id": "6b4621a0241fbfe61476c4ca25a3f9fbbc2f54badbdc541c60229e034850b4a4",
+        "state": "completed",
+        "refunded_minor": 0,
+        "disputed": 0
+      },
+      {
+        "session_id": "cs_test_a0pjIExfuAykXgVb5rgHrzVXBT2wK2TO84v0mCctTMiSlEjFnVjF3DkJS9",
+        "intent_id": "886d04c0151dabc96fd366f914e52df6853ac50d0760c5cedd596824d6dde1db",
+        "state": "cancelled",
+        "refunded_minor": 0,
+        "disputed": 0
+      },
+      {
+        "session_id": "cs_test_a0gBpFPmUz1B12QqCxZHZsOGvKXGZ5lYedu3fx0q6PSC0JvCElhcSpavnW",
+        "intent_id": "90d2055f91f31cbe81384d654c3a818a55a56e15bb2546df2586514cb021ea77",
+        "state": "completed",
+        "refunded_minor": 0,
+        "disputed": 0
+      },
+      {
+        "session_id": "cs_test_a0q3TW53OriON18p3xUyDiq65EE7s4EGg2Nw8YmRQ7w2NHFkpYQzXLTF71",
+        "intent_id": "3d167334ec1244af501b5f22679467a8dfbafc817f1907e47fe6e5a00c0fc3b4",
+        "state": "completed",
+        "refunded_minor": 0,
+        "disputed": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_1UhXLmJmwltIFN1uqMhh125q",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_3UhXOBJmwltIFN1u0ZvWpZPZ",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_1UhXOgJmwltIFN1uLMSgu08o",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_1UhXPhJmwltIFN1u4KgAfQeG",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_1UhXQZJmwltIFN1uRLDRqClW",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_1UhXS6JmwltIFN1uhNia4Uay",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_3UhXLlJmwltIFN1u1iQJcYDw",
+        "processed": 1,
+        "attempts": 1
+      },
+      {
+        "id": "evt_3UhXLlJmwltIFN1u1JFX8xwG",
+        "processed": 1,
+        "attempts": 1
+      }
+    ],
+    "grants": [
+      {
+        "participants": 20,
+        "active": 0
+      },
+      {
+        "participants": 50,
+        "active": 1
+      },
+      {
+        "participants": 100,
+        "active": 1
+      },
+      {
+        "participants": 250,
+        "active": 1
+      }
+    ],
+    "deliveries": {
+      "evt_3UhXOBJmwltIFN1u0ZvWpZPZ": 1,
+      "evt_1UhXOgJmwltIFN1uLMSgu08o": 1,
+      "evt_1UhXPhJmwltIFN1u4KgAfQeG": 1,
+      "evt_1UhXQZJmwltIFN1uRLDRqClW": 1,
+      "evt_1UhXS6JmwltIFN1uhNia4Uay": 1,
+      "evt_3UhXLlJmwltIFN1u1iQJcYDw": 1,
+      "evt_3UhXLlJmwltIFN1u1JFX8xwG": 1
+    }
+  },
+  "sourceSHA256": {
+    "extensions/src/core/billing/contracts.ts": "a59353201c024bda6fa75a868dbaa493cec135ddebc57930d7eacfe235fb76ff",
+    "extensions/src/server/billing/config.ts": "8a1ec0a49cdddfbd07ba9c944fd2ba6875f70df46a0bc9442ef11cf34e2b2ea7",
+    "extensions/src/server/billing/maintenance.ts": "a8a3daeab90bbbea37f6008d5b3acdfc00663a0772731fbf317f672ac97970fb",
+    "extensions/src/server/billing/public-catalog.ts": "58f1037485bd5c5aa33c2b9965853f140125c68b3e9d61d69edd0952657259db",
+    "extensions/src/server/billing/service.ts": "2f228c73eb27cb315874bc40138217ec27ce5b7e921267816c66a5869bec9cc3",
+    "extensions/src/server/billing/stripe/client.ts": "8f65270ada3c53dc056f2b990ed5a0f1f8f19ad93ae715704eb37829d777ecda",
+    "extensions/src/server/billing/stripe/config.ts": "91d27f0e8b82ca611002b0326f19570d1a22d999bdb4e281e66d553d1ea7aca7",
+    "extensions/src/server/billing/stripe/service.ts": "ff97ef541922a3df1f5b6c6fcce1e2464c8357449bbffbb6899c018cb78e8f10",
+    "extensions/src/server/billing/stripe/stripe.test.ts": "736464aef1c0062a900b3972b77841fa8f29d55746de57a8bc3baa4934f551ad",
+    "extensions/src/site/tests/pricing-display.test.ts": "736df84c7ebd0ae673daccf617001b0c0baa5e33e2deef01d5dd72e97a62a0c2",
+    "extensions/src/site/web/marketing/Pricing.tsx": "bb57285971b09aaf5ec3203565a394f033bd21c9ac03e41da5c47d867c9dd4ba",
+    "extensions/src/site/web/marketing/pricing-display.ts": "c687ce3b3ca0fa16e16a8641862e76d996073f8f03b0db1c35b1c0158016809e",
+    "packages/socket/src/api/extensions/billing-routes.ts": "3ce3c72a83dfc35bdfa1531597ba9785b4aeb0f199ef6610c6e4bda8f7d4ed93",
+    "packages/web/src/features/manager/billing/index.tsx": "b8de6895fc64303f4bcf50424f5ab8058cb7795123edab370df04733da96f3d3",
+    "packages/web/src/features/manager/billing/open-checkout.test.ts": "9c9666c1adc6fb8579378173f33af699332e266f4b7c6e27edfa5ccee678f459",
+    "packages/web/src/features/manager/billing/open-checkout.ts": "21c50b092eba386f5291b64940d4c121b35c9244ad5803ce4d5c96ee4cc69c34"
+  },
+  "verification": {
+    "billingTests": 110,
+    "webCheckoutTests": 10,
+    "signedWebhookInboxEvents": 8,
+    "eachReceivedPayloadSubmittedTwice": true,
+    "unsignedWebhookHTTPStatus": 400,
+    "partialRefundMinor": 1000,
+    "remainingRefundMinor": 3500,
+    "fullRefundRevokesLicence": true,
+    "newStripeLiveEnabled": false,
+    "fullMonorepoTerminalEvidence": "unavailable after Oracle development host disconnected"
+  },
+  "sourceCommit": "d67ade522dfca86bcbba62767b05cb4b4d0721a7"
+}
