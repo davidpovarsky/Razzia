@@ -301,6 +301,33 @@
   line-height: 1.1;
   white-space: normal;
 }
+/* Text cards reserve their bottom band for the result metadata. Reset the
+   opposite anchor: top + bottom with auto height otherwise stretches the
+   winner marker across the answer and its percentage. */
+.ggo-native[data-ggo-phase="results"]
+  .tzv4-stage
+  .choice-slot.is-text-answer:is(.is-favourite, .is-correct)
+  .winner-tag {
+  top: auto;
+  bottom: 20px;
+  left: 130px;
+  right: 154px;
+  height: auto;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.ggo-native[data-ggo-phase="results"]
+  .tzv4-stage
+  .choice-slot.is-text-answer
+  .answer-card {
+  padding-bottom: 88px;
+}
+.ggo-native[data-ggo-phase="results"]
+  .tzv4-stage
+  .choice-slot.is-text-answer
+  .answer-title {
+  min-height: 0;
+}
 .ggo-native[data-ggo-phase="results"] .tzv4-stage .choice-slot {
   opacity: 1 !important;
   transform: none !important;
