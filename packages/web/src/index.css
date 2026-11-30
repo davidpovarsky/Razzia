@@ -12,11 +12,6 @@
   --color-answer-3: #3dbfa0;
   --color-answer-4: #cc79a7;
   --color-answer-5: #0072b2;
-  --color-answer-1-foreground: #21152d;
-  --color-answer-2-foreground: #21152d;
-  --color-answer-3-foreground: #21152d;
-  --color-answer-4-foreground: #21152d;
-  --color-answer-5-foreground: #fff;
   --color-correct: var(--color-green-500);
 
   --color-background: var(--color-white);
@@ -30,6 +25,15 @@
   --font-display: "Rubik Variable", sans-serif;
 
   --animate-fade: fade 150ms ease both;
+}
+
+/* Answer colours are selected dynamically by index at runtime. */
+@theme static {
+  --color-answer-1-foreground: #21152d;
+  --color-answer-2-foreground: #21152d;
+  --color-answer-3-foreground: #21152d;
+  --color-answer-4-foreground: #21152d;
+  --color-answer-5-foreground: #fff;
 }
 
 @layer base {
