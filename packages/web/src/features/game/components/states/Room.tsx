@@ -81,7 +81,7 @@ const Room = ({ data: { text, inviteCode }, readOnly = false }: Props) => {
             {playerList.map((player) => (
               <div
                 key={player.id}
-                className="bg-primary has-[[data-lost]]:bg-primary/50 relative rounded-xl px-4 py-3 font-bold text-white has-[[data-lost]]:text-white/60"
+                className="bg-primary has-[[data-lost]]:bg-primary/50 text-primary-foreground has-[[data-lost]]:text-primary-foreground/60 relative rounded-xl px-4 py-3 font-bold"
                 onClick={handleKick(player.id)}
               >
                 <span className="cursor-pointer text-3xl drop-shadow-sm hover:line-through hover:decoration-3">

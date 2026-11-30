@@ -115,7 +115,7 @@ const MediaLibraryToolbar = ({
         }))}
       />
 
-      <label className="bg-primary focus-within:ring-primary flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-white focus-within:ring-2 focus-within:ring-offset-2 hover:brightness-[1.05] active:brightness-[0.95]">
+      <label className="bg-primary focus-within:ring-primary text-primary-foreground flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-semibold focus-within:ring-2 focus-within:ring-offset-2 hover:brightness-[1.05] active:brightness-[0.95]">
         <Upload className="size-4" />
         {t("quizz:media.upload")}
         <input

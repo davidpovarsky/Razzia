@@ -31,7 +31,7 @@ export function AnswerVisualControls({
   return (
     <div
       data-testid={`answer-visual-controls-${i}`}
-      className="flex min-w-0 flex-col gap-2 border-t border-white/15 pt-2 text-xs text-white"
+      className="flex min-w-0 flex-col gap-2 border-t border-current/20 pt-2 text-xs text-inherit"
     >
       <div data-testid={`answer-display-mode-${i}`}>
         <ToggleGroup
@@ -51,7 +51,7 @@ export function AnswerVisualControls({
           itemMetadata={(mode) => ({
             "data-testid": `answer-mode-${i}-${mode}`,
           })}
-          className="h-auto flex-wrap bg-black/20 [&>button]:min-h-8 [&>button]:min-w-0 [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2 [&>button]:text-xs [&>button]:text-white/80 [&>button[data-state=on]]:bg-white [&>button[data-state=on]]:text-black"
+          className="h-auto flex-wrap [&>button]:min-h-8 [&>button]:min-w-0 [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2 [&>button]:text-xs"
         />
       </div>
 
@@ -63,7 +63,7 @@ export function AnswerVisualControls({
               type="button"
               data-testid={`answer-pick-image-${i}`}
               onClick={() => setPickingAnswerIdx(i)}
-              className="min-w-0 flex-1 bg-black/25 px-2.5 py-1.5 text-xs text-white hover:bg-black/40"
+              className="bg-background text-foreground hover:bg-muted min-w-0 flex-1 px-2.5 py-1.5 text-xs"
             >
               <ImageIcon className="size-4 shrink-0" aria-hidden="true" />
               {hasImage
@@ -78,7 +78,7 @@ export function AnswerVisualControls({
                 onClick={() => handleRemoveAnswerImage(i)}
                 aria-label={t("extensions:visuals.removeMedia")}
                 title={t("extensions:visuals.removeMedia")}
-                className="flex size-8 shrink-0 items-center justify-center bg-black/25 p-1.5 text-white hover:bg-red-500/80"
+                className="bg-background text-foreground flex size-8 shrink-0 items-center justify-center p-1.5 hover:bg-red-100 hover:text-red-800"
               >
                 <Trash2 className="size-4" aria-hidden="true" />
               </Button>
@@ -107,7 +107,7 @@ export function AnswerVisualControls({
                   value={visual.alt}
                   onChange={(event) => handleAltChange(i, event.target.value)}
                   placeholder={t("extensions:visuals.altPlaceholder")}
-                  className="w-full min-w-0 rounded-md bg-black/20 px-2 py-1 text-xs font-medium text-white outline-none placeholder:text-white/60 focus-visible:ring-2 focus-visible:ring-white/70"
+                  className="bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-primary w-full min-w-0 rounded-md px-2 py-1 text-xs font-medium outline-none focus-visible:ring-2"
                 />
               </div>
             </div>

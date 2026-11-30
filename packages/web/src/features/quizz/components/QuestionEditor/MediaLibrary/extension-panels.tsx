@@ -30,7 +30,7 @@ export function MediaLibraryScopeTabs({
         className={clsx(
           "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
           scopeTab === "all"
-            ? "bg-primary text-white shadow-xs"
+            ? "bg-primary text-primary-foreground shadow-xs"
             : "bg-muted text-muted-foreground hover:text-foreground",
         )}
       >
@@ -47,7 +47,7 @@ export function MediaLibraryScopeTabs({
         className={clsx(
           "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
           scopeTab === "show"
-            ? "bg-primary text-white shadow-xs"
+            ? "bg-primary text-primary-foreground shadow-xs"
             : "bg-muted text-muted-foreground hover:text-foreground",
         )}
       >
@@ -65,7 +65,7 @@ export function MediaLibraryScopeTabs({
           className={clsx(
             "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
             scopeTab === "builtin"
-              ? "bg-primary text-white shadow-xs"
+              ? "bg-primary text-primary-foreground shadow-xs"
               : "bg-muted text-muted-foreground hover:text-foreground",
           )}
         >
@@ -182,7 +182,7 @@ export function BuiltinSoundList({
             type="button"
             data-testid={`builtin-sound-select-${sound.name}`}
             onClick={handleSelect(sound)}
-            className="bg-primary shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold text-white hover:brightness-105"
+            className="bg-primary text-primary-foreground shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold hover:brightness-105"
           >
             {t("quizz:media.use")}
           </NativeButton>

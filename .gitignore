@@ -8,3 +8,6 @@ release.json
 extensions/.site-test-config/
 extensions/site-*.log
 docs/extensions/qa-evidence/unified-site-20261110/traces/
+
+# Isolated readability QA and synthetic accounts.
+/.readability-qa/

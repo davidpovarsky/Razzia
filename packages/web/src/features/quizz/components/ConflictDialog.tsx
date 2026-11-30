@@ -153,7 +153,7 @@ export const ConflictDialog = ({
               type="button"
               disabled={busy}
               onClick={onReload}
-              className="bg-primary hover:bg-primary/90 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white shadow-sm"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold shadow-sm"
               data-testid="conflict-reload-button"
             >
               <RefreshCw className="size-4" />

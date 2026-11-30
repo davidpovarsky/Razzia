@@ -762,7 +762,7 @@ const LegacyQuestionEntranceConfig = ({
                     >
                       <span
                         className={clsx(
-                          "bg-primary inline-flex size-4 items-center justify-center rounded text-[9px] font-bold text-white",
+                          "bg-primary text-primary-foreground inline-flex size-4 items-center justify-center rounded text-[9px] font-bold",
                           resolved.answerBadgeEntrance.preset !== "none" &&
                             `tada-entrance-${resolved.answerBadgeEntrance.preset}`,
                         )}

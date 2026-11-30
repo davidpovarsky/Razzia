@@ -740,7 +740,7 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
                         onClick={handleApproveImport}
                         variant="primary"
                         disabled={isBusy}
-                        className="bg-primary rounded px-3 py-1 text-xs font-bold text-white"
+                        className="bg-primary text-primary-foreground rounded px-3 py-1 text-xs font-bold"
                         data-testid="host-modal-import-approve-btn"
                       >
                         {t("extensions:roster.approveImport", {

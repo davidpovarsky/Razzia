@@ -104,10 +104,10 @@ const QuestionEditorMedia = () => {
           <div className="flex flex-wrap justify-center gap-2">
             <label
               aria-disabled={isUploading}
-              className="bg-primary focus-within:ring-primary flex cursor-pointer items-center gap-1.5 rounded-lg p-2 text-lg font-semibold text-white focus-within:ring-2 focus-within:ring-offset-2 hover:brightness-[1.05] active:brightness-[0.95] aria-disabled:cursor-wait aria-disabled:opacity-50"
+              className="bg-primary focus-within:ring-primary text-primary-foreground flex cursor-pointer items-center gap-1.5 rounded-lg p-2 text-lg font-semibold focus-within:ring-2 focus-within:ring-offset-2 hover:brightness-[1.05] active:brightness-[0.95] aria-disabled:cursor-wait aria-disabled:opacity-50"
             >
               {isUploading ? (
-                <Loader className="size-6 text-white" />
+                <Loader className="size-6" />
               ) : (
                 <Upload className="size-6" />
               )}

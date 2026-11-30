@@ -66,7 +66,7 @@ export const HistoryDialog = ({
                 className={clsx(
                   "focus:ring-primary shrink-0 rounded-lg px-3 py-1.5 text-sm font-bold transition-colors focus:ring-2 focus:outline-none",
                   selectedHistoryIndex === idx
-                    ? "bg-primary text-white shadow-sm"
+                    ? "bg-primary text-primary-foreground shadow-sm"
                     : "bg-accent/50 text-foreground hover:bg-accent",
                 )}
                 data-testid={`history-tab-${idx}`}

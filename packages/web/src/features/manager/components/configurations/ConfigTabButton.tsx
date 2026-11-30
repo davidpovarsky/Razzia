@@ -10,7 +10,7 @@ const ConfigTabButton = ({
   <button
     className={clsx(
       "text-accent-foreground hover:bg-accent flex-1 rounded-lg px-4 py-2 font-semibold",
-      active && "bg-primary hover:bg-primary/90 text-white",
+      active && "bg-primary hover:bg-primary/90 text-primary-foreground",
     )}
     {...otherProps}
   >

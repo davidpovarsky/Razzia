@@ -92,7 +92,7 @@ const Leaderboard = ({ data: { oldLeaderboard, leaderboard } }: Props) => {
                   damping: 25,
                 },
               }}
-              className="bg-primary flex w-full justify-between rounded-xl p-2 text-xl font-bold text-white sm:p-3 sm:text-2xl md:text-3xl"
+              className="bg-primary text-primary-foreground flex w-full justify-between rounded-xl p-2 text-xl font-bold sm:p-3 sm:text-2xl md:text-3xl"
             >
               <span className="flex items-center gap-2 truncate drop-shadow-md">
                 {username}

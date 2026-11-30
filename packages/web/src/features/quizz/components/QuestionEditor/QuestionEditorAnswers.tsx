@@ -109,6 +109,7 @@ const QuestionEditorAnswers = () => {
                 <div className="flex flex-col gap-1">
                   <div
                     data-answer-display={visual?.display ?? "text"}
+                    data-answer-index={i}
                     className={clsx(
                       "flex flex-col gap-2.5 rounded-2xl px-4 py-4",
                       ANSWERS_COLORS[i],
@@ -116,10 +117,10 @@ const QuestionEditorAnswers = () => {
                     )}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-black/20 text-sm font-bold text-white md:size-8 md:text-base">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-black/10 text-sm font-bold text-inherit md:size-8 md:text-base">
                         {ANSWERS_LABELS[i]}
                       </span>
-                      <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5 drop-shadow-md">
+                      <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5">
                         <input
                           {...field}
                           dir="auto"
@@ -133,7 +134,7 @@ const QuestionEditorAnswers = () => {
                               ? `${field.name}-error`
                               : undefined
                           }
-                          className="min-w-0 flex-1 bg-transparent font-semibold text-white placeholder-white/70 outline-none"
+                          className="min-w-0 flex-1 bg-transparent font-semibold text-inherit outline-none placeholder:text-current placeholder:opacity-70"
                           placeholder={t("quizz:addAnswerPlaceholder")}
                         />
                         {resolveQuestionPlayMode(currentQuestion, gameMode) !==

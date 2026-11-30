@@ -219,7 +219,7 @@ export const StudioLaunchPage = () => {
             data-testid="studio-launch-btn"
             disabled={!isReadyToLaunch}
             onClick={handleLaunch}
-            className="bg-primary flex items-center gap-2 rounded-xl px-8 py-6 text-lg font-bold text-white shadow-md hover:opacity-90 disabled:opacity-50"
+            className="bg-primary text-primary-foreground flex items-center gap-2 rounded-xl px-8 py-6 text-lg font-bold shadow-md hover:opacity-90 disabled:opacity-50"
           >
             <Rocket className="size-5" />
             {t("Prepare show", { ns: "tadazzSite" })}

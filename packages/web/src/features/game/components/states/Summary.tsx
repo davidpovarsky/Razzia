@@ -56,7 +56,7 @@ const Summary = ({
               damping: 24,
               delay: 0.15 + index * 0.1,
             }}
-            className="bg-primary flex items-center gap-4 rounded-xl p-5 text-white"
+            className="bg-primary text-primary-foreground flex items-center gap-4 rounded-xl p-5"
           >
             <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-black/15">
               <Icon className="size-6" />

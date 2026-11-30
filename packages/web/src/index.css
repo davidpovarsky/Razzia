@@ -5,6 +5,7 @@
 
 @theme {
   --color-primary: #ff9900;
+  --color-primary-foreground: #21152d;
   --color-secondary: #1a140b;
   --color-answer-1: #e69f00;
   --color-answer-2: #56b4e9;
