@@ -1,0 +1,90 @@
+{
+  "observedAtUTC": "2026-11-30T00:12:39.668985+00:00",
+  "acceptedWorkerSource": "2fedebc5c5079398ff6228a2a51f6e2189f9af20",
+  "previousWorkerSource": "2a76252d47d93cb1980ea06ae2f4347309c28922",
+  "changedPaths": [
+    "extensions/src/mcp-app/submission/LIVE-ACCEPTANCE-20261129.md",
+    "extensions/src/mcp-app/submission/PACKAGE-RECEIPT-20261129.md",
+    "extensions/src/mcp-app/submission/PUBLISHER-HANDOFF-20261129.md",
+    "extensions/src/mcp-app/submission/REVIEW-PLAN.md",
+    "extensions/src/mcp-app/submission/evidence/20261129/SCREENSHOT-CAPTIONS.md",
+    "extensions/src/mcp-app/submission/evidence/20261129/acceptance-projection.json",
+    "extensions/src/mcp-app/submission/evidence/20261129/manifest.json",
+    "extensions/src/mcp-app/submission/evidence/20261129/revision-3-answer-cards.png",
+    "extensions/src/mcp-app/submission/evidence/20261129/revision-3-question.png",
+    "extensions/src/mcp-app/submission/evidence/20261129/revision-3-voting.png",
+    "extensions/src/mcp-app/submission/evidence/20261129/screenshots.json",
+    "extensions/src/mcp-app/submission/evidence/20261129/tool-coverage.json",
+    "extensions/src/mcp-app/submission/qa/README.md",
+    "extensions/src/mcp-app/submission/qa/generate-package-fixtures.mts",
+    "extensions/src/mcp-app/submission/qa/production-acceptance.mjs",
+    "extensions/src/mcp-app/submission/qa/production-coverage.mjs",
+    "extensions/src/mcp-app/submission/qa/production-package-delete.mjs",
+    "extensions/src/mcp-app/submission/qa/production-readback.mjs"
+  ],
+  "allChangesWithinSubmissionScope": true,
+  "runtimeRebuildRequired": false,
+  "manifestSha256": "c70e3b0a699eefdff0845da72db7cec2e408987770877749cb3f5c9d259751f1",
+  "verifiedArtifacts": [
+    {
+      "path": "acceptance-projection.json",
+      "bytes": 18424,
+      "sha256": "7c2ceac450243dda5f189cc3e7cb1ff8b05b18015e06ebc2d8137b7ed43d7d1c"
+    },
+    {
+      "path": "revision-3-answer-cards.png",
+      "bytes": 767725,
+      "sha256": "68d46dce48582e9303d59d4a5c084ddda3bf1d7bc41f7d3f2b091b604f54a89c",
+      "dimensions": [
+        1440,
+        1120
+      ]
+    },
+    {
+      "path": "revision-3-question.png",
+      "bytes": 769650,
+      "sha256": "6e1edeffc541c3848dfa0d50adee1258f7c4d914b6ccc032c58041c5c44b33b4",
+      "dimensions": [
+        1440,
+        1120
+      ]
+    },
+    {
+      "path": "revision-3-voting.png",
+      "bytes": 769862,
+      "sha256": "3f843cd47e03b4f9dacf215e8601a6f824a5671e0f801091fb21ff3d1bb2517e",
+      "dimensions": [
+        1440,
+        1120
+      ]
+    },
+    {
+      "path": "SCREENSHOT-CAPTIONS.md",
+      "bytes": 1982,
+      "sha256": "a0624ce74ccbf033b5f5b6cf274582afe0ae23027171f8682af22a2d7b78bac6"
+    },
+    {
+      "path": "screenshots.json",
+      "bytes": 2142,
+      "sha256": "73b4ea78a16db9ccf8d1f41e1dfdb59726a68084ea7d5c843dd64c9c2ced5f0c"
+    },
+    {
+      "path": "tool-coverage.json",
+      "bytes": 6545,
+      "sha256": "52ec0d6abd38922e30f756eeb215455d89bc5406c381728d6960947fac1da822"
+    }
+  ],
+  "toolCoverage": {
+    "exercised": 25,
+    "success": 24,
+    "documentedUnavailable": [
+      "preview_game"
+    ]
+  },
+  "originalNativeGameUnchanged": true,
+  "finalDraftRevision": 5,
+  "originalDraftContentRestored": true,
+  "rawAuthOrSignedTransferFieldsInProjection": false,
+  "intendedAiHostTested": false,
+  "method": "Mechanical source-scope and artifact/hash reconciliation; behavior tests reused, not repeated."
+}

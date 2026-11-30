@@ -1,0 +1,29 @@
+{
+  "status": "PASSED",
+  "observedAtUTC": "2026-11-30T00:02:06.130625+00:00",
+  "deployedSource": "927bc4db3af222a8330a0cb590c1dbfd00720ee3",
+  "container": {
+    "id": "3775a42cdeb25b0c4286c87b13e71803214a80f0eb8c25db47bbc0b8768664e2",
+    "image": "sha256:321dba1aec16bc346495aeff2ed3d59ec0471a5eaac3568a678f67d6eed3033a",
+    "running": true
+  },
+  "publicIndex": {
+    "status": 200,
+    "sha256": "571bf68ab759f048c5c56b72929e9893f3bc1a01ead26d5a54ca4bb52efff628"
+  },
+  "accountMode": {
+    "status": 200,
+    "body": {
+      "accountsEnabled": true,
+      "socialProviders": [
+        "google"
+      ]
+    }
+  },
+  "phoneGateway": {
+    "id": "c29ea46f10ff6da76428b2f296ff1468c512ec9e2af76eba552d7a144766b202",
+    "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+    "running": true
+  },
+  "checkScope": "Read-only steady-state identity/public configuration check; no repeated behavioral suite or customer writes."
+}

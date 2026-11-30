@@ -11,9 +11,26 @@
   "claudeDirectorySubmission": "BLOCKED_OWNER_PUBLISHER_SIGN_IN",
   "activeUxExcluded": true,
   "privatePluginPreserved": true,
-  "reviewerSettledCaptures": "IN_PROGRESS",
+  "reviewerSettledCaptures": "PASSED_3_ACTUAL_APPBRIDGE_PHASES",
   "publisherNativeCodexThread": "01a2294a-9980-7f41-890c-511d4d0fe1cc",
   "publisherPortalObservedAtUTC": "2026-11-29T23:39:41Z",
   "actualAiHostAcceptance": "NOT_YET_PERFORMED",
-  "publicPackageCommit": "549f7adf9d861533c91bf8fd839ec6d3ab236541"
+  "publicPackageCommit": "549f7adf9d861533c91bf8fd839ec6d3ab236541",
+  "reviewerTools": {
+    "discovered": 25,
+    "exercised": 25,
+    "successful": 24,
+    "documentedUnavailable": {
+      "preview_game": "PREVIEW_UNAVAILABLE"
+    },
+    "supportedFullShowPreview": "PASSED",
+    "actualAiHostTested": false
+  },
+  "reviewerFinalDraftRevision": 5,
+  "reviewerSavedNativeRevision": 1,
+  "reviewerOriginalContentRestored": true,
+  "reviewerInstalledNativeGames": 0,
+  "finalSteadyStateObservedAtUTC": "2026-11-30T00:02:06.130625+00:00",
+  "finalQaSource": "2fedebc5c5079398ff6228a2a51f6e2189f9af20",
+  "qaEvidenceReconciled": true
 }
