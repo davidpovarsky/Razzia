@@ -63,7 +63,6 @@ const QuizzEditorCard = ({
       data-editor-selected={isActive}
       data-editor-invalid={isInvalid}
       data-has-live-preview={Boolean(preview)}
-      onClick={onClick}
       className={twMerge(
         clsx(
           "group border-accent bg-background relative flex h-36 cursor-pointer flex-col justify-between gap-1 rounded-lg border-2 px-6 py-2",
@@ -75,7 +74,19 @@ const QuizzEditorCard = ({
         ),
       )}
     >
-      <div className="absolute start-2 top-2 flex items-center gap-1">
+      <button
+        type="button"
+        data-testid="editor-question-select"
+        aria-label={question.question || t("quizz:noQuestionYet")}
+        aria-pressed={isActive}
+        onClick={onClick}
+        className="studio-next-card-hitarea absolute inset-0 z-2 h-full w-full cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 text-inherit focus-visible:outline-2 focus-visible:outline-offset-[-3px]"
+      >
+        <span className="sr-only">
+          {question.question || t("quizz:noQuestionYet")}
+        </span>
+      </button>
+      <div className="pointer-events-none absolute start-2 top-2 flex items-center gap-1">
         <span className="text-muted-foreground text-xs font-semibold">
           {index + 1}
         </span>
