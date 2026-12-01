@@ -512,5 +512,13 @@
   "{count} seconds remaining": "残り{count}秒",
   "LEADERBOARD": "ランキング",
   "POINTS": "ポイント",
-  "AND THE WINNER IS…": "優勝者は…"
+  "AND THE WINNER IS…": "優勝者は…",
+  "Tadazz Support": "Tadazz サポート",
+  "Live support chat": "サポートチャット",
+  "Close support chat": "サポートチャットを閉じる",
+  "Open live support chat": "サポートチャットを開く",
+  "Open chat separately": "別のウィンドウで開く",
+  "Email us": "メールで連絡",
+  "Support": "サポート",
+  "See pricing": "料金を見る"
 }

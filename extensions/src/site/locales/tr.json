@@ -512,5 +512,13 @@
   "{count} seconds remaining": "{count} saniye kaldı",
   "LEADERBOARD": "PUAN TABLOSU",
   "POINTS": "PUAN",
-  "AND THE WINNER IS…": "VE KAZANAN…"
+  "AND THE WINNER IS…": "VE KAZANAN…",
+  "Tadazz Support": "Tadazz Destek",
+  "Live support chat": "Canlı destek sohbeti",
+  "Close support chat": "Destek sohbetini kapat",
+  "Open live support chat": "Canlı destek sohbetini aç",
+  "Open chat separately": "Sohbeti ayrı aç",
+  "Email us": "Bize e-posta gönder",
+  "Support": "Destek",
+  "See pricing": "Fiyatları gör"
 }
