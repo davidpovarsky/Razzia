@@ -188,16 +188,22 @@ export const StudioSceneEditor = () => {
   useEffect(() => {
     if (selectedElement?.startsWith("overlay:")) {
       const id = selectedElement.slice(8)
+      // oxlint-disable-next-line react/set-state-in-effect -- Shared canvas selection opens this editor's local overlay controls.
       setSelectedOverlayId(id)
       setExpandedOverlayId(id)
       setOverlaysSectionOpen(true)
     }
   }, [selectedElement])
   useEffect(() => {
-    if (canvasEditing) setIsPreviewPlaying(false)
+    if (canvasEditing) {
+      // oxlint-disable-next-line react/set-state-in-effect -- Shared canvas editing pauses the local preview without resetting its clock.
+      setIsPreviewPlaying(false)
+    }
   }, [canvasEditing])
   useEffect(() => {
-    if (!isPreviewPlaying) setCanvasEditing(true)
+    if (!isPreviewPlaying) {
+      setCanvasEditing(true)
+    }
   }, [isPreviewPlaying, setCanvasEditing])
   const [lottieCatalogOpen, setLottieCatalogOpen] = useState(false)
   const [catalogTargetOverlayId, setCatalogTargetOverlayId] = useState<
@@ -493,6 +499,7 @@ export const StudioSceneEditor = () => {
     timeline,
     scenes,
     registry,
+    i18n.language,
   ])
 
   if (!selectedTimelineItem || selectedTimelineItem.kind === "question") {
@@ -661,12 +668,17 @@ export const StudioSceneEditor = () => {
     subtitleOrDesc = scene.description
   }
 
-  const animationPreset =
-    scene.kind === "animation"
-      ? isLegacyShowRollback(defaults)
-        ? scene.preset
-        : resolveThemeAnimationPreset(scene.preset, activeTheme)
-      : "spotlight"
+  const animationPreset = (() => {
+    if (scene.kind !== "animation") {
+      return "spotlight"
+    }
+
+    if (isLegacyShowRollback(defaults)) {
+      return scene.preset
+    }
+
+    return resolveThemeAnimationPreset(scene.preset, activeTheme)
+  })()
   const durationMs = "durationMs" in scene ? scene.durationMs : 5000
   const advanceMode = "advance" in scene ? scene.advance : "auto"
   const mediaUrl = "mediaUrl" in scene ? (scene.mediaUrl ?? "") : ""
@@ -3341,12 +3353,17 @@ export const StudioSceneEditor = () => {
                           : t("extensions:studio.scene.overlays.play", "Play")
                       }
                       onClick={() => {
-                        if (!isPreviewPlaying) setCanvasEditing(false)
+                        if (!isPreviewPlaying) {
+                          setCanvasEditing(false)
+                        }
+
                         if (
                           !isPreviewPlaying &&
                           previewTimeMs >= effectivePreviewDurationMs
-                        )
+                        ) {
                           setPreviewTimeMs(0)
+                        }
+
                         setIsPreviewPlaying((previous) => !previous)
                       }}
                     >

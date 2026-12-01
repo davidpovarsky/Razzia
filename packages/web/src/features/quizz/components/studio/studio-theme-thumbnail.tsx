@@ -46,7 +46,9 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
   admission,
 }: StudioThemeThumbnailProps) {
   const viewport = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  )
   const [scale, setScale] = useState(0)
   const timing = studioThumbnailFrame(source, authoredKey, kind, phase)
   const hebrew = locale.split("-")[0] === "he"
@@ -54,7 +56,11 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
 
   useEffect(() => {
     const element = viewport.current
-    if (!element) return
+
+    if (!element) {
+      return
+    }
+
     const measure = () => setScale(element.clientWidth / 1280)
     measure()
     const resize = new ResizeObserver(measure)
@@ -63,16 +69,22 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
       typeof IntersectionObserver === "undefined"
         ? null
         : new IntersectionObserver(
-            ([entry]) => setVisible(entry?.isIntersecting ?? false),
+            (entries) => setVisible(entries.at(0)?.isIntersecting ?? false),
             { rootMargin: "160px 0px", threshold: 0 },
           )
-    if (observer) observer.observe(element)
-    else setVisible(true)
+
+    if (observer) {
+      observer.observe(element)
+    }
+
     return () => {
       resize.disconnect()
       observer?.disconnect()
     }
   }, [])
+
+  const loadingMessage = hebrew ? "טוען את ערכת הנושא…" : "Loading the theme…"
+  const unavailableMessage = hebrew ? "תצוגת ערכת הנושא אינה זמינה" : "Theme preview is unavailable"
 
   const unavailable = (
     <div
@@ -92,15 +104,7 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
       }}
     >
       <strong>{title || (hebrew ? "מסך חדש" : "New screen")}</strong>
-      <span>
-        {admissionPending
-          ? hebrew
-            ? "טוען את ערכת הנושא…"
-            : "Loading the theme…"
-          : hebrew
-            ? "תצוגת ערכת הנושא אינה זמינה"
-            : "Theme preview is unavailable"}
-      </span>
+      <span>{admissionPending ? loadingMessage : unavailableMessage}</span>
     </div>
   )
 
