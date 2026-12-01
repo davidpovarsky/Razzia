@@ -491,5 +491,18 @@
   "Please try again and confirm your existing account password.": "Inténtalo de nuevo y confirma la contraseña de tu cuenta existente.",
   "Unable to complete sign-in. Please try again.": "No se pudo completar el acceso. Inténtalo de nuevo.",
   "Sign-in was cancelled. You can try again or use email.": "Se canceló el acceso. Puedes intentarlo de nuevo o usar tu correo electrónico.",
-  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Para esta dirección de Google, crea primero una cuenta de Tadazz con tu correo y verifica la dirección. Después, elige Google de nuevo y confirma tu contraseña de Tadazz para vincular las cuentas."
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Para esta dirección de Google, crea primero una cuenta de Tadazz con tu correo y verifica la dirección. Después, elige Google de nuevo y confirma tu contraseña de Tadazz para vincular las cuentas.",
+  "Pick a ready-made game or create your own.": "Elige un juego listo para usar o crea el tuyo.",
+  "Show it to everyone": "Muéstraselo a todos",
+  "Display the game on a projector. You control it from your computer.": "Proyecta el juego. Lo controlas desde tu ordenador.",
+  "Call in and play": "Llama y juega",
+  "Players call the number on screen from a regular phone to join and answer — or scan the QR code with a smartphone.": "Los jugadores llaman al número de la pantalla desde un teléfono normal para participar y responder, o escanean el código QR con un smartphone.",
+  "Can people play without smartphones?": "¿Se puede jugar sin smartphone?",
+  "Yes! Players can call the number on the screen from a regular phone to join and answer. Anyone with a smartphone can scan the QR code instead. Players don’t need an account.": "¡Sí! Los jugadores llaman al número de la pantalla desde un teléfono normal para participar y responder. Quien tenga un smartphone puede escanear el código QR. No necesitan una cuenta.",
+  "Yes. Choose a ready-made game and click “Use this game” to make your own copy. You can change the questions without affecting the original.": "Sí. Elige un juego listo para usar y pulsa «Usar este juego» para hacer tu copia. Puedes cambiar las preguntas sin afectar al original.",
+  "Yes. Open your game in My Games and select “Preview” to try it out before the real event.": "Sí. Abre tu juego en Mis juegos y selecciona «Vista previa» para probarlo antes del evento.",
+  "What do I need to host a game?": "¿Qué necesito para dirigir un juego?",
+  "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "Un ordenador, un proyector y conexión a Internet. Los jugadores pueden usar teléfonos normales; no necesitan smartphones. Comprueba que tu juego admite suficientes participantes.",
+  "How do I create my own game?": "¿Cómo creo mi propio juego?",
+  "Click “Create a game”, add your questions and answers, then save it.": "Pulsa «Crear un juego», añade tus preguntas y respuestas y guárdalo."
 }
