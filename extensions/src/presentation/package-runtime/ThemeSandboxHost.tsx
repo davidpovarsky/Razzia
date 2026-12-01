@@ -216,7 +216,10 @@ export function ThemeSandboxHost({
       // five-second watchdog when the document loads (or authenticates READY),
       // and keep a separate bounded network admission deadline.
       const timeout = connectionState.loaded ? 5000 : 15000
-      const since = connectionState.loaded ? connectionState.lastHealth : createdAt
+      const since = connectionState.loaded
+        ? connectionState.lastHealth
+        : createdAt
+
       if (Date.now() - since > timeout) {
         fail("HANDSHAKE_OR_HEARTBEAT_TIMEOUT")
       }
@@ -239,7 +242,9 @@ export function ThemeSandboxHost({
       <div
         data-testid="package-runtime-fallback"
         data-runtime-error={failureCode}
-        data-runtime-connection={connection.current?.ready ? "ready" : "booting"}
+        data-runtime-connection={
+          connection.current?.ready ? "ready" : "booting"
+        }
         className="h-full w-full"
       >
         {fallback}
@@ -258,10 +263,12 @@ export function ThemeSandboxHost({
         title={title}
         onLoad={() => {
           const state = connection.current
+
           if (state) {
             state.loaded = true
             state.lastHealth = Date.now()
           }
+
           send(true)
         }}
         onError={() => fail("FRAME_LOAD_FAILED")}

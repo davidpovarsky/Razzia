@@ -39,6 +39,7 @@ export function createPackageSceneContinuity() {
         current.questionId === next.questionId
       ) {
         current = { ...next, scene: current.scene }
+
         return { presentation: current, holding: true }
       }
 
