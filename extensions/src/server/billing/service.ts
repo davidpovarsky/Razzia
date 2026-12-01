@@ -1,5 +1,10 @@
 import { billingCurrencies, type BillingSnapshot } from "../../core/billing"
-import { isBillingCheckoutConfigured, type BillingConfig } from "./config"
+import {
+  billingOfferPlans,
+  compatibleStripeConfig,
+  isBillingCheckoutConfigured,
+  type BillingConfig,
+} from "./config"
 import { BillingDatabase } from "./database"
 import { Entitlements } from "./entitlements"
 import { activeGrants, remainingGames } from "./grants"
@@ -8,6 +13,9 @@ import { PaddleClient } from "./paddle/client"
 import { PaddleInbox } from "./paddle/inbox"
 import { reconcileBilling } from "./reconcile"
 import { CreemBilling } from "./creem/service"
+import { StripeBilling } from "./stripe/service"
+import { stripeCheckoutConfigured } from "./stripe/config"
+import { BillingError } from "./errors"
 
 export class BillingService {
   readonly database: BillingDatabase
@@ -15,6 +23,7 @@ export class BillingService {
   readonly checkout: BillingCheckout
   readonly inbox: PaddleInbox
   readonly creem?: CreemBilling
+  readonly stripe?: StripeBilling
   private readonly provider: PaddleClient
   readonly config: BillingConfig
   constructor(
@@ -37,22 +46,29 @@ export class BillingService {
     if (config.provider === "creem") {
       this.creem = new CreemBilling(this.database, config, request)
     }
+
+    const stripe = compatibleStripeConfig(config)
+
+    if (stripe) {
+      this.stripe = new StripeBilling(this.database, stripe, request)
+    }
   }
   snapshot(tenantId: string): BillingSnapshot {
+    const catalog = billingOfferPlans(this.config)
+
     return {
       enabled: this.config.enabled,
       configured: isBillingCheckoutConfigured(this.config),
       environment: this.config.environment,
-      currencies: this.creem
-        ? [
-            ...new Set(
-              this.config.catalog.flatMap((p) =>
-                p.prices.map((price) => price.currency),
+      currencies:
+        this.creem || this.stripe
+          ? [
+              ...new Set(
+                catalog.flatMap((p) => p.prices.map((price) => price.currency)),
               ),
-            ),
-          ]
-        : billingCurrencies,
-      plans: this.config.catalog,
+            ]
+          : billingCurrencies,
+      plans: catalog,
       hasCustomer:
         !this.creem &&
         Boolean(
@@ -76,13 +92,43 @@ export class BillingService {
     }
   }
   async reconcile(tenantId: string) {
-    if (this.creem) {
-      await this.creem.reconcile(tenantId)
-    } else {
-      await reconcileBilling(this.database, this.provider, this.inbox, tenantId)
+    if (!this.stripe) {
+      if (this.creem) {
+        return this.creem.reconcile(tenantId)
+      }
+
+      return reconcileBilling(
+        this.database,
+        this.provider,
+        this.inbox,
+        tenantId,
+      )
+    }
+
+    const results = await Promise.allSettled([
+      this.creem
+        ? this.creem.reconcile(tenantId)
+        : reconcileBilling(this.database, this.provider, this.inbox, tenantId),
+      this.stripe.reconcile(tenantId),
+    ])
+
+    if (results.some((result) => result.status === "rejected")) {
+      throw new BillingError("providerUnavailable", 502)
     }
   }
   async createCheckout(tenantId: string, request: CheckoutRequest) {
+    if (
+      this.stripe &&
+      (this.stripe.ownsRequest(tenantId, request) ||
+        (request.currency === "GBP" &&
+          stripeCheckoutConfigured(this.stripe.config) &&
+          this.stripe.config.catalog.some(
+            (plan) => plan.id === request.planId,
+          )))
+    ) {
+      return this.stripe.create(tenantId, request)
+    }
+
     if (this.creem) {
       return this.creem.create(tenantId, request)
     }

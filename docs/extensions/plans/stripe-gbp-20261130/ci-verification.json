@@ -1,0 +1,137 @@
+{
+  "head": "6a1c832770622d4aa6d507b5bf3fb63cffc5e184",
+  "run": "https://github.com/davidpovarsky/Razzia/actions/runs/46467282816",
+  "recordedUTC": "2026-11-30T17:16:19.716Z",
+  "fullCI": "not-green",
+  "jobs": [
+    {
+      "id": 142019540658,
+      "name": "Lint & Format",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check formatting"
+      ]
+    },
+    {
+      "id": 142019541214,
+      "name": "E2E identity ledger (153 original cases)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": []
+    },
+    {
+      "id": 142019541353,
+      "name": "Tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run tests"
+      ]
+    },
+    {
+      "id": 142020246421,
+      "name": "Operator E2E / 8 required original cases",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Require trusted same-head operator result"
+      ]
+    },
+    {
+      "id": 142020246665,
+      "name": "E2E / tadazz-show",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246718,
+      "name": "E2E / p0-media-tzila",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246735,
+      "name": "E2E / next-native",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246768,
+      "name": "E2E / answers-only-normal",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246791,
+      "name": "E2E / ui-fidelity",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246793,
+      "name": "E2E / billing",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": []
+    },
+    {
+      "id": 142020246818,
+      "name": "E2E / cleanup",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246835,
+      "name": "E2E / branch-sync",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run exact dedicated cases",
+        "Verify exact actual results"
+      ]
+    },
+    {
+      "id": 142020246850,
+      "name": "E2E / ordinary",
+      "status": "in_progress",
+      "conclusion": null,
+      "failedSteps": []
+    }
+  ],
+  "observations": {
+    "build": "server and ordinary frontend passed",
+    "billingE2E": "6 passed",
+    "units": "589 passed, 2 demo-catalog assertions failed",
+    "formatting": "44 unchanged baseline files; blob proof retained",
+    "platform": "design/token checks pass; 35/36 units pass; two unchanged raw controls",
+    "p0Media": "global setup assertion expected accountsEnabled=false",
+    "nextNative": "2 locator visibility failures",
+    "operator": "trusted same-head operator status absent",
+    "scope": "No claim that every UI failure is caused by the baseline; full release remains blocked."
+  }
+}

@@ -27,8 +27,34 @@ production image. No purchase was performed. Initial test invocation used the
 root config, which excludes extensions; corrected extensions config passed.
 Initial build needed the existing third-party Vite link; corrected build passed.
 
-Deployment: pending guarded web overlay. Preserve environment, mounts, billing,
-phone gateway, private payloads and exact native renderer bytes. Use the
-retained complete private backup plus a verified stopped-service delta because
-a duplicate full backup cannot fit the measured production disk. Retain the
-previous container for rollback; do not automatically restore private data.
+Display release PASSED at 2026-11-30 15:37 UTC (17:37 Asia/Hebron).
+Runtime revision: da7774cf85f49ff80c034182a94f4f9f7c6dd084.
+Image: sha256:ac7d6223bf28f2246791f69ad48f067042676a67b3da44090e0008924e2ebaff.
+Container: 0f56c2c21c3feb6114ee157585ba451060751263e855479cbc204f6845735d94.
+Rollback: tadazz-pre-pricing-five-da7774cf85f4 (retained stopped).
+Live browser verified all four corrected prices and the existing USD disclosure.
+All 167 generated public files passed actual nginx HTTP byte/hash checks in an
+isolated image before cutover; the deployed entry module also returned HTTP 200.
+The overlay contains 25 changed files, 2,456,422 bytes. Six backend/native
+fingerprints, environment, mounts, host configuration, billing, phone gateway
+and 463 private payload files were unchanged. Zero active rooms were observed.
+
+An initial attempt exposed safe tar extraction's umask-dependent directory mode
+0700, so nginx returned 404 for existing files. The prior production container
+was immediately restored. Public staging directories now explicitly use 0755
+and files 0644; qualification reads every file as nginx and over actual HTTP.
+A full-copy rebuild ran out of temporary Docker layer space without changing
+production. The final overlay reuses unchanged files from the pinned base.
+The invalid stopped task container/image were retired only after preserving
+their startup log, exact release archive and reproduction evidence; 24,563,712
+bytes were recovered. No customer data was deleted.
+
+The stopped-service backup contains five changed files (69,067 compressed bytes)
+plus the retained complete backup; a logical restore of the combined inventories
+matches all 471 current files. Private backup contents remain only on production.
+Do not automatically restore over later customer writes. Operator and sanitized
+receipts are retained under /home/ubuntu/tadazz-pricing-five-da7774cf85f4/.
+
+Overall: DISPLAY PASSED; MATCHING_GBP_CHECKOUT BLOCKED_EXTERNAL. Resolving the
+latter requires a payment provider that accepts GBP; no silent currency or
+provider switch, real purchase, email or Asana mutation was performed.
