@@ -1,0 +1,22 @@
+{
+  "revision": "639d81874c94f02a7cdf099bde0ff898358defd3",
+  "observedUTC": "2026-12-01T13:38:56.142Z",
+  "success": true,
+  "checks": [
+    "exact deployed HTML and changed assets",
+    "live exact GBP catalogue and preserved USD offers",
+    "Google authentication unchanged",
+    "protected account APIs and Stripe webhook signature gate",
+    "actual desktop and mobile GBP price cards",
+    "account purchase navigation",
+    "existing homepage animation and localized FAQs preserved"
+  ],
+  "realCharge": false,
+  "changedPublicAssetsVerified": 34,
+  "GBP": [
+    5000,
+    7000,
+    8500,
+    13000
+  ]
+}

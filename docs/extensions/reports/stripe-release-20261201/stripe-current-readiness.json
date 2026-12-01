@@ -1,0 +1,59 @@
+{
+  "observedUTC": "2026-12-01T13:39:08.238Z",
+  "merchantReady": true,
+  "GBP": [
+    {
+      "participants": 20,
+      "amountMinor": 5000,
+      "priceId": "price_1Uhe3CR1HBLZM2JLC7zO0EhC"
+    },
+    {
+      "participants": 50,
+      "amountMinor": 7000,
+      "priceId": "price_1Uhe3ER1HBLZM2JLL1eo48oe"
+    },
+    {
+      "participants": 100,
+      "amountMinor": 8500,
+      "priceId": "price_1Uhe3FR1HBLZM2JLCc3lGv4d"
+    },
+    {
+      "participants": 250,
+      "amountMinor": 13000,
+      "priceId": "price_1Uhe3GR1HBLZM2JLk6VmYVR0"
+    }
+  ],
+  "realCharge": false,
+  "webhookStatus": "enabled",
+  "automaticTax": false,
+  "unpaidCheckouts": [
+    {
+      "participants": 20,
+      "amountMinor": 5000,
+      "currency": "gbp",
+      "unpaid": true,
+      "expired": true
+    },
+    {
+      "participants": 50,
+      "amountMinor": 7000,
+      "currency": "gbp",
+      "unpaid": true,
+      "expired": true
+    },
+    {
+      "participants": 100,
+      "amountMinor": 8500,
+      "currency": "gbp",
+      "unpaid": true,
+      "expired": true
+    },
+    {
+      "participants": 250,
+      "amountMinor": 13000,
+      "currency": "gbp",
+      "unpaid": true,
+      "expired": true
+    }
+  ]
+}

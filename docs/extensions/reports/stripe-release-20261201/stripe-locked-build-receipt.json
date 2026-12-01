@@ -1,0 +1,42 @@
+{
+  "revision": "639d81874c94f02a7cdf099bde0ff898358defd3",
+  "completedUTC": "2026-12-01T13:23:36.906309+00:00",
+  "steps": [
+    {
+      "name": "preview",
+      "exitCode": 0,
+      "logSha256": "81b0ec3d35fc962de92de1f0ef84046af81a09565dc3c94e0dbd4732cf678793"
+    },
+    {
+      "name": "site",
+      "exitCode": 0,
+      "logSha256": "78e990932be6716e0d68f521a268acf06f37065fd70b084d51fdc4a8db350919"
+    },
+    {
+      "name": "widget",
+      "exitCode": 0,
+      "logSha256": "02546ba7427a426028b895d5a5441d87ac2ca6dc5d79b18e7d3ded7d388d97b3"
+    },
+    {
+      "name": "native",
+      "exitCode": 0,
+      "logSha256": "4f8d6226bf121c6656f5bd3dd18e9f1cb7895528fb50a2205ddd2788c2dc8a26"
+    },
+    {
+      "name": "web-types",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "extension-types",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-web",
+      "exitCode": 0,
+      "logSha256": "3a02937936dfb0ab20ac86413a38a1081c26afb708f96921fd2000ec89e137d3"
+    }
+  ],
+  "allPassed": true
+}

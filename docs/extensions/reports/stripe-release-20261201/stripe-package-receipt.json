@@ -1,0 +1,10 @@
+{
+  "revision": "639d81874c94f02a7cdf099bde0ff898358defd3",
+  "archive": "/mnt/development/projects/tadazz-integrated-release-20261201/.integration-qa/stripe-release-639d81874c94.tar.gz",
+  "bytes": 4679477,
+  "sha256": "963319688979e4975751c5e8599f0e800a10365ee07db37c9ad3ad1df6673307",
+  "manifestSha256": "cfd10390e6fff49d4656d5acc28515dd1a204dcd84350f207322ec5e674243f6",
+  "providedFiles": 50,
+  "providedBytes": 17084387,
+  "inheritedFiles": 1630
+}

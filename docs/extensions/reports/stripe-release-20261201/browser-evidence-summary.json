@@ -1,0 +1,220 @@
+[
+  {
+    "run": "runtime-final4-chromium",
+    "source": "3e48325d8c2a464a566eee6311ae8b54db57db4b",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-01T13:14:00.574Z",
+      "duration": 531187.843,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "managed client code opens only assigned canonical games with the native custom host and display",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "concurrent package displays keep authoritative pause, results and reconnect",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "declarative package previews decoded private assets before installation",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "one-file complete React installation without review, independent layouts, live core and sandbox boundary",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "networkless builder rejects unapproved dependencies and executable import tricks",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "runtime-locked-final-chromium",
+    "source": "639d81874c94f02a7cdf099bde0ff898358defd3",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-01T13:24:49.381Z",
+      "duration": 174755.218,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "one-file complete React installation without review, independent layouts, live core and sandbox boundary",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "runtime-final5-webkit",
+    "source": "639d81874c94f02a7cdf099bde0ff898358defd3",
+    "exitCode": 1,
+    "stats": {
+      "startTime": "2026-12-01T13:24:42.027Z",
+      "duration": 579736.652,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "managed client code opens only assigned canonical games with the native custom host and display",
+        "project": "webkit",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "concurrent package displays keep authoritative pause, results and reconnect",
+        "project": "webkit",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room",
+        "project": "webkit",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "declarative package previews decoded private assets before installation",
+        "project": "webkit",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "one-file complete React installation without review, independent layouts, live core and sandbox boundary",
+        "project": "webkit",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "networkless builder rejects unapproved dependencies and executable import tricks",
+        "project": "webkit",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "sequence-final4",
+    "source": "3e48325d8c2a464a566eee6311ae8b54db57db4b",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-01T13:18:56.416Z",
+      "duration": 86963.335,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "package question sequence, persistent iframe and real SDK failure recovery",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "sequence-final5",
+    "source": "639d81874c94f02a7cdf099bde0ff898358defd3",
+    "exitCode": 1,
+    "stats": {
+      "startTime": "2026-12-01T13:25:51.552Z",
+      "duration": 92789.80399999999,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "package question sequence, persistent iframe and real SDK failure recovery",
+        "project": "chromium",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      }
+    ]
+  },
+  {
+    "run": "staged-final4",
+    "source": "3e48325d8c2a464a566eee6311ae8b54db57db4b",
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-01T13:20:30.203Z",
+      "duration": 29874.362,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "staged Tzila release has exact media, QR, roster, soundtrack and same-window presentation",
+        "project": "chromium",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  }
+]

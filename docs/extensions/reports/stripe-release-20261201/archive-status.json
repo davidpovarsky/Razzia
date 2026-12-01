@@ -1,0 +1,7 @@
+{
+  "artifactSHA256": "963319688979e4975751c5e8599f0e800a10365ee07db37c9ad3ad1df6673307",
+  "localWindowsGCPProductionCopiesVerified": true,
+  "remote": "dev_archive_crypt:builds/tadazz-stripe/639d81874c94f02a7cdf099bde0ff898358defd3/stripe-release-639d81874c94-963319688979.tar.gz",
+  "restorationVerified": false,
+  "reason": "Google Drive shared API rateLimitExceeded, then directory not found on final readback; do not claim verified archive restoration"
+}
