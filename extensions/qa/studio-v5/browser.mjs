@@ -156,6 +156,24 @@ let browser = undefined,
   seedGames = [],
   themeIds = []
 await fs.mkdir(out, { recursive: true, mode: 0o700 })
+
+let prototypeCss = undefined
+
+if (args.has("prototype-css-file")) {
+  assert(
+    groups.every((group) => ["short", "profile"].includes(group)),
+    "CSS prototypes cannot be used as compiled acceptance or full matrix evidence",
+  )
+  prototypeCss = await fs.readFile(args.get("prototype-css-file"), "utf8")
+  report.prototype = {
+    purpose: "diagnostic CSS injection; not compiled product acceptance",
+    cssSha256: hash(prototypeCss),
+  }
+  await fs.writeFile(path.join(out, "prototype.css"), prototypeCss, {
+    mode: 0o600,
+  })
+}
+
 await fs.copyFile(
   fileURLToPath(import.meta.url),
   path.join(out, "harness-browser.mjs"),
@@ -2461,6 +2479,203 @@ async function keyboard() {
       },
     )
   }
+
+  await check(
+    "Advanced question child actions remain independent native controls",
+    async () => {
+      await openPanel("timeline")
+      const cards = page.locator('[data-testid^="editor-question-card-"]')
+      const initialCount = await cards.count()
+      const card = page.getByTestId("editor-question-card-0")
+      await card.getByTestId("editor-question-select").focus()
+      await page.keyboard.press("Enter")
+      const duplicate = card
+        .locator('button:not([data-testid="editor-question-select"])')
+        .first()
+      const receivesPointer = await duplicate.evaluate((node) => {
+        const r = node.getBoundingClientRect()
+        const hit = document.elementFromPoint(
+          (r.left + r.right) / 2,
+          (r.top + r.bottom) / 2,
+        )
+
+        return hit === node || node.contains(hit)
+      })
+      assert(
+        receivesPointer,
+        "Duplicate action is above the card selection hit area",
+      )
+      await duplicate.click()
+      await expect(cards).toHaveCount(initialCount + 1)
+      const selected = page.locator(
+        '[data-testid^="editor-question-card-"][data-editor-selected="true"]',
+      )
+      const remove = selected
+        .locator('button:not([data-testid="editor-question-select"])')
+        .last()
+      await remove.focus()
+      await page.keyboard.press("Enter")
+      const dialog = page.getByRole("alertdialog")
+      await expect(dialog).toBeVisible()
+      await dialog.getByRole("button").first().click()
+      await expect(dialog).toBeHidden()
+      await expect(cards).toHaveCount(initialCount + 1)
+      await remove.focus()
+      await page.keyboard.press("Enter")
+      await expect(dialog).toBeVisible()
+      await dialog.getByRole("button").last().focus()
+      await page.keyboard.press("Enter")
+      await expect(dialog).toBeHidden()
+      await expect(cards).toHaveCount(initialCount)
+      await save(id)
+
+      return {
+        nativeDuplicateHit: true,
+        keyboardDelete: true,
+        cancelPreserved: true,
+        confirmationRemovedOnlyClone: true,
+      }
+    },
+  )
+}
+
+async function shortGestures(mode, viewport) {
+  const shell = page.locator(".native-editor-shell.studio-next")
+  const fields =
+    mode === "simple"
+      ? '[data-testid="simple-card-fields"]'
+      : '[data-testid="editor-panel-edit"]'
+  const startControl =
+    mode === "simple"
+      ? page.getByTestId("editor-save-btn")
+      : page.getByTestId("editor-panel-close-edit")
+  await startControl.focus()
+  await shell.evaluate((node) => {
+    node.scrollTop = 0
+  })
+
+  if (mode === "advanced") {
+    await page
+      .getByTestId("editor-panel-edit")
+      .locator(".editor-workspace-panel-body")
+      .evaluate((node) => {
+        node.scrollTop = 0
+      })
+  }
+
+  const initial = await shell.evaluate((node) => ({
+    top: node.scrollTop,
+    overflowY: getComputedStyle(node).overflowY,
+    headerTop: document
+      .querySelector("[data-testid=studio-header]")
+      .getBoundingClientRect().top,
+  }))
+  assert(
+    ["auto", "scroll"].includes(initial.overflowY),
+    "Short-height shell must be user scrollable",
+  )
+  await page.mouse.move(viewport.width / 2, viewport.height - 10)
+  const wheelTrace = []
+  const scrollState = () =>
+    page.evaluate(() => ({
+      outer: document.querySelector(".native-editor-shell.studio-next")
+        .scrollTop,
+      inner:
+        document.querySelector(
+          '[data-testid="editor-panel-edit"] .editor-workspace-panel-body',
+        )?.scrollTop || 0,
+    }))
+  for (let gesture = 0; gesture < 4; gesture += 1) {
+    const prior = await scrollState()
+    await page.mouse.wheel(0, viewport.height * 2)
+    await expect
+      .poll(async () => {
+        const next = await scrollState()
+
+        return next.outer + next.inner
+      })
+      .toBeGreaterThan(prior.outer + prior.inner)
+    const next = await scrollState()
+    wheelTrace.push({ gesture, prior, next })
+
+    if (next.outer > 0) {
+      break
+    }
+  }
+  const afterWheel = await shell.evaluate((node) => node.scrollTop)
+  assert(
+    afterWheel > 0,
+    "Wheel chains from panel boundary into the surrounding shell",
+  )
+  await startControl.focus()
+  await shell.evaluate((node) => {
+    node.scrollTop = 0
+  })
+
+  if (mode === "advanced") {
+    await page
+      .getByTestId("editor-panel-edit")
+      .locator(".editor-workspace-panel-body")
+      .evaluate((node) => {
+        node.scrollTop = 0
+      })
+  }
+
+  let focused = undefined
+  let tabCount = 0
+
+  while (tabCount < 100) {
+    await page.keyboard.press("Tab")
+    tabCount += 1
+    focused = await page.evaluate((selector) => {
+      const node = document.activeElement
+
+      if (
+        !(node instanceof HTMLElement) ||
+        !node.closest(selector) ||
+        !["INPUT", "TEXTAREA", "SELECT"].includes(node.tagName)
+      ) {
+        return null
+      }
+
+      const r = node.getBoundingClientRect()
+      const hit = document.elementFromPoint(
+        (r.left + r.right) / 2,
+        (r.top + r.bottom) / 2,
+      )
+
+      return {
+        testid: node.getAttribute("data-testid"),
+        name: node.getAttribute("name"),
+        top: r.top,
+        bottom: r.bottom,
+        viewportHeight: innerHeight,
+        receivesPointer: hit === node || node.contains(hit),
+      }
+    }, fields)
+
+    if (focused) {
+      break
+    }
+  }
+
+  assert(focused, "Native Tab must reach a real card field")
+  assert(
+    focused.top >= -1 &&
+      focused.bottom <= viewport.height + 1 &&
+      focused.receivesPointer,
+    JSON.stringify(focused),
+  )
+
+  return {
+    initial,
+    afterWheel,
+    wheelTrace,
+    nativeWheel: true,
+    nativeTab: true,
+    tabCount,
+    focused,
+  }
 }
 
 async function short() {
@@ -2487,6 +2702,10 @@ async function short() {
             await openPanel("edit", settleLayout)
           }
 
+          const gestures = await shortGestures(mode, viewport)
+          report.shortGestureDiagnostics ||= []
+          report.shortGestureDiagnostics.push({ mode, viewport, ...gestures })
+          await write()
           const measurement = await measureGeometry(page, {
             mode,
             kind: "quiz",
@@ -2654,6 +2873,29 @@ try {
     (l) => localStorage.setItem("i18nextLng", l),
     locale,
   )
+
+  if (prototypeCss) {
+    await context.addInitScript(
+      ({ css, expectedOrigin }) => {
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => {
+            if (location.origin !== expectedOrigin) {
+              return
+            }
+
+            const style = document.createElement("style")
+            style.dataset.v5DiagnosticPrototype = "true"
+            style.textContent = css
+            document.head.append(style)
+          },
+          { once: true },
+        )
+      },
+      { css: prototypeCss, expectedOrigin: origin },
+    )
+  }
+
   page = await context.newPage()
   page.setDefaultTimeout(15000)
   page.on("pageerror", (e) =>

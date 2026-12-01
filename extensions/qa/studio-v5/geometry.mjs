@@ -170,10 +170,7 @@ export function measureGeometry(
         })
       }
 
-      const reachability = []
-      for (const node of [
-        ...new Set([textFields[0], textFields.at(-1)].filter(Boolean)),
-      ]) {
+      const reachElement = (node) => {
         const scrollers = new Set([document.scrollingElement])
         for (
           let ancestor = node.parentElement;
@@ -283,16 +280,21 @@ export function measureGeometry(
             hiddenScrollChanges,
             hit: hit?.getAttribute("data-testid") || hit?.tagName,
           }
-          reachability.push(info)
 
-          if (!usable) {
-            problems.push({ code: "critical-field-unreachable", ...info })
-          }
+          return info
         } finally {
           for (const position of positions) {
             position.element.scrollTop = position.top
             position.element.scrollLeft = position.left
           }
+        }
+      }
+      const reachability = [
+        ...new Set([textFields[0], textFields.at(-1)].filter(Boolean)),
+      ].map(reachElement)
+      for (const info of reachability) {
+        if (!info.usable) {
+          problems.push({ code: "critical-field-unreachable", ...info })
         }
       }
 
@@ -322,16 +324,47 @@ export function measureGeometry(
 
         if (
           controls[id] &&
-          (controls[id].left < -1 ||
-            controls[id].right > innerWidth + 1 ||
-            controls[id].top < -1 ||
-            controls[id].bottom > innerHeight + 1)
+          (controls[id].left < -1 || controls[id].right > innerWidth + 1)
         ) {
           problems.push({
             code: "primary-control-outside-viewport",
             id,
             ...controls[id],
           })
+        }
+
+        if (
+          n &&
+          controls[id] &&
+          [
+            "editor-save-btn",
+            "editor-exit-btn",
+            "studio-mode-simple",
+            "studio-mode-advanced",
+          ].includes(id)
+        ) {
+          const bounds = controls[id]
+          const hit = document.elementFromPoint(
+            (bounds.left + bounds.right) / 2,
+            (bounds.top + bounds.bottom) / 2,
+          )
+          const directlyUsable =
+            bounds.top >= -1 &&
+            bounds.bottom <= innerHeight + 1 &&
+            (hit === n || n.contains(hit))
+
+          if (!directlyUsable) {
+            const reachable = reachElement(n)
+            controls[id] = { ...bounds, reachedByScroll: reachable }
+
+            if (!reachable.usable) {
+              problems.push({
+                code: "primary-control-unreachable",
+                id,
+                ...reachable,
+              })
+            }
+          }
         }
       }
       let center = null
