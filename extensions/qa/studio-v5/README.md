@@ -70,3 +70,24 @@ The pointer group uses actual browser mouse clicks after recording target bounds
 Every geometry case now also scrolls its first and last actual input into view, checks its clipped visible area and pointer hit, and restores all original scroll positions. A probe cannot pass by programmatically scrolling an overflow:hidden ancestor. Header bounds include both axes. These operations run in the same browser evaluation as the horizontal measurements.
 
 Use --account-ready true for release jobs: it observes the ordinary account HTTP200 and populated native game library before the next navigation. The side effect guard intercepts external origins only and blocks their non-GET requests. --intercept-local true exists solely for a labeled interception comparison. Reports retain account transport metadata, navigation failures, runtime errors, source/index hashes and an exact executing harness copy. No account token is written to these reports.
+
+### Save and navigation lifecycle evidence
+
+The focus group checks Cancel, keyboard Escape, and Confirm on a larger authored
+fixture, then requires the correct surviving control to retain focus through the
+real native PUT acknowledgement. A first restored frame alone does not pass.
+
+Short-height keyboard checks observe the focused field until native browser
+scrolling commits; they do not synthesize a scroll for that assertion. Field and
+header reachability still reject movement of hidden or clipped ancestors.
+
+The --lifecycle true option records same-origin preview requests and main-frame
+navigation without credentials or request bodies. The --library-settle true
+option is an explicitly labelled diagnostic comparison only. It does not
+suppress page errors and does not establish acceptance of quick library
+navigation. Normal acceptance omits this option.
+
+Import checks retain the real HTTP 201 response and derive the new native game ID
+from the actual editor navigation, followed by full authoritative authored-show
+comparison. They do not depend on an outgoing browser document retaining the
+import response body after navigation.

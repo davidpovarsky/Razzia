@@ -1667,7 +1667,12 @@ async function files() {
           waitUntil: "domcontentloaded",
         })
         const card = page.locator(`article[data-game-id="${id}"]`)
-        await expect(card).toBeVisible()
+        await expect(card).toBeVisible({ timeout: 30000 })
+
+        if (args.get("library-settle") === "true") {
+          await page.waitForLoadState("networkidle", { timeout: 30000 })
+        }
+
         await card.locator(".site-game-heading button").click()
         await page
           .getByRole("menuitem", { name: labels.Export, exact: true })
@@ -1702,11 +1707,13 @@ async function files() {
         await page.getByTestId("show-import-commit").click()
         const importedResponse = await response
         assert.equal(importedResponse.status(), 201)
-        const imported = await importedResponse.json()
-        const importedId = imported.quizId
+        // The successful native import navigates immediately. Its HTTP body may
+        // be released by the browser during navigation; the actual destination
+        // identifies the imported game, whose authoritative content is read below.
+        await page.waitForURL(/\/manager\/quizz\/[^/?#]+(?:\?[^#]*)?$/u)
+        const importedId = new URL(page.url()).pathname.split("/").at(-1)
         assert(importedId && importedId !== id && !seedIds.includes(importedId))
         createdIds.push(importedId)
-        await page.waitForURL(`**/manager/quizz/${importedId}`)
         const nativeAfter = await readGame(importedId)
 
         if (format.label === "Enhanced bundle") {
@@ -2343,102 +2350,159 @@ async function focus() {
   await save(id)
   report.focusDiagnostics = []
   for (let cycle = 0; cycle < 3; cycle += 1) {
-    await check(`Delete Cancel focus trace cycle ${cycle}`, async () => {
-      const card = await pickCard("quiz", "simple")
-      const count = await page.getByTestId("simple-card").count()
-      await card.getByTestId("simple-card-duplicate").click()
-      await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
-      await page.getByTestId("studio-undo").click()
-      await expect(page.getByTestId("simple-card")).toHaveCount(count)
-      await page.getByTestId("studio-redo").click()
-      await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
-      const selected = page.locator(
-        '[data-testid="simple-card"][data-expanded="true"]',
-      )
-      const selectedId = await selected.getAttribute("data-screen-id")
-      await page.evaluate(() => {
-        const history = []
-        const describe = (node) => ({
-          at: performance.now(),
-          tag: node?.tagName,
-          testid: node?.getAttribute?.("data-testid"),
-          connected: node?.isConnected,
-          cardId: node
-            ?.closest?.("[data-screen-id]")
-            ?.getAttribute("data-screen-id"),
-        })
-        const onFocus = (event) =>
-          history.push({
-            event: event.type,
-            ...describe(event.target),
-            related: describe(event.relatedTarget),
-          })
-        document.addEventListener("focusin", onFocus)
-        document.addEventListener("focusout", onFocus)
-        const frames = []
-        let active = true
-        const frame = (time) => {
-          frames.push(time)
-
-          if (active) {
-            requestAnimationFrame(frame)
-          }
-        }
-        requestAnimationFrame(frame)
-        window.__v5FocusObservation = {
-          history,
-          frames,
-          finish() {
-            active = false
-            document.removeEventListener("focusin", onFocus)
-            document.removeEventListener("focusout", onFocus)
-
-            return { history, frames, active: describe(document.activeElement) }
-          },
-        }
-      })
-      let observation = undefined
-
-      try {
-        await selected.getByTestId("simple-card-delete").click()
-        const dialog = page.getByRole("alertdialog")
-        await expect(dialog).toBeVisible()
-        await dialog.getByRole("button").first().click()
-        await expect(dialog).toBeHidden()
-        await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
-        await selected.getByTestId("simple-card-delete").press("Enter")
-        await expect(dialog).toBeVisible()
-        await page.keyboard.press("Escape")
-        await expect(dialog).toBeHidden()
-        await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
-      } finally {
-        observation = await page.evaluate(() =>
-          window.__v5FocusObservation.finish(),
+    await check(
+      `Delete Cancel, Escape and Confirm focus trace cycle ${cycle}`,
+      async () => {
+        await save(id)
+        const card = await pickCard("quiz", "simple")
+        const count = await page.getByTestId("simple-card").count()
+        const autosaveAck = page
+          .waitForResponse(
+            (response) =>
+              new URL(response.url()).pathname ===
+                `/api/extensions/quizzes/${id}` &&
+              response.request().method() === "PUT",
+            { timeout: 15000 },
+          )
+          .then(
+            (response) => ({ status: response.status(), at: Date.now() }),
+            (error) => ({ failure: scrub(error) }),
+          )
+        await card.getByTestId("simple-card-duplicate").click()
+        await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
+        await page.getByTestId("studio-undo").click()
+        await expect(page.getByTestId("simple-card")).toHaveCount(count)
+        await page.getByTestId("studio-redo").click()
+        await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
+        const selected = page.locator(
+          '[data-testid="simple-card"][data-expanded="true"]',
         )
-        report.focusDiagnostics.push({
-          cycle,
-          selectedId,
-          expandedId: await selected.getAttribute("data-screen-id"),
-          ...observation,
+        const selectedId = await selected.getAttribute("data-screen-id")
+        await page.evaluate(() => {
+          const history = []
+          const describe = (node) => ({
+            at: performance.now(),
+            tag: node?.tagName,
+            testid: node?.getAttribute?.("data-testid"),
+            connected: node?.isConnected,
+            cardId: node
+              ?.closest?.("[data-screen-id]")
+              ?.getAttribute("data-screen-id"),
+          })
+          const onFocus = (event) =>
+            history.push({
+              event: event.type,
+              ...describe(event.target),
+              related: describe(event.relatedTarget),
+            })
+          document.addEventListener("focusin", onFocus)
+          document.addEventListener("focusout", onFocus)
+          const frames = []
+          let active = true
+          const frame = (time) => {
+            frames.push(time)
+
+            if (active) {
+              requestAnimationFrame(frame)
+            }
+          }
+          requestAnimationFrame(frame)
+          window.__v5FocusObservation = {
+            history,
+            frames,
+            finish() {
+              active = false
+              document.removeEventListener("focusin", onFocus)
+              document.removeEventListener("focusout", onFocus)
+
+              return {
+                history,
+                frames,
+                active: describe(document.activeElement),
+              }
+            },
+          }
         })
-        await write()
-      }
+        let observation = undefined
+        let phase = "cancel"
+        let acknowledgement = undefined
 
-      await selected.getByTestId("simple-card-delete").click()
-      await page.getByTestId("simple-card-delete-confirm").click()
-      await expect(page.getByTestId("simple-card")).toHaveCount(count)
-      await expect(
-        page
+        try {
+          await selected.getByTestId("simple-card-delete").click()
+          const dialog = page.getByRole("alertdialog")
+          await expect(dialog).toBeVisible()
+          await dialog.getByRole("button").first().click()
+          await expect(dialog).toBeHidden()
+          await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
+          phase = "escape"
+          await selected.getByTestId("simple-card-delete").press("Enter")
+          await expect(dialog).toBeVisible()
+          await page.keyboard.press("Escape")
+          await expect(dialog).toBeHidden()
+          await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
+          phase = "focus-through-autosave"
+          acknowledgement = await autosaveAck
+          assert.equal(
+            acknowledgement.status,
+            200,
+            JSON.stringify(acknowledgement),
+          )
+          await settle()
+          await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
+          phase = "cancel-and-escape-survived-save"
+        } finally {
+          observation = await page.evaluate(() =>
+            window.__v5FocusObservation.finish(),
+          )
+          report.focusDiagnostics.push({
+            cycle,
+            phase,
+            acknowledgement,
+            selectedId,
+            expandedId: await selected.getAttribute("data-screen-id"),
+            ...observation,
+          })
+          await write()
+        }
+
+        const deletionAck = page
+          .waitForResponse(
+            (response) =>
+              new URL(response.url()).pathname ===
+                `/api/extensions/quizzes/${id}` &&
+              response.request().method() === "PUT",
+            { timeout: 15000 },
+          )
+          .then(
+            (response) => ({ status: response.status(), at: Date.now() }),
+            (error) => ({ failure: scrub(error) }),
+          )
+        await selected.getByTestId("simple-card-delete").click()
+        await page.getByTestId("simple-card-delete-confirm").click()
+        await expect(page.getByTestId("simple-card")).toHaveCount(count)
+        const survivingHeader = page
           .locator('[data-testid="simple-card"][data-expanded="true"]')
-          .getByTestId("simple-card-open"),
-      ).toBeFocused()
+          .getByTestId("simple-card-open")
+        await expect(survivingHeader).toBeFocused()
+        const deletionAcknowledgement = await deletionAck
+        assert.equal(
+          deletionAcknowledgement.status,
+          200,
+          JSON.stringify(deletionAcknowledgement),
+        )
+        await settle()
+        await expect(survivingHeader).toBeFocused()
 
-      return {
-        selectedId,
-        frameCount: observation.frames.length,
-        focusEvents: observation.history.length,
-      }
-    })
+        return {
+          selectedId,
+          acknowledgement,
+          deletionAcknowledgement,
+          focusSurvivedBothAutosaves: true,
+          frameCount: observation.frames.length,
+          focusEvents: observation.history.length,
+        }
+      },
+    )
   }
 }
 
@@ -2489,9 +2553,11 @@ async function keyboard() {
       const card = page.getByTestId("editor-question-card-0")
       await card.getByTestId("editor-question-select").focus()
       await page.keyboard.press("Enter")
+      await expect(card).toHaveAttribute("data-editor-selected", "true")
       const duplicate = card
         .locator('button:not([data-testid="editor-question-select"])')
         .first()
+      await duplicate.scrollIntoViewIfNeeded()
       const receivesPointer = await duplicate.evaluate((node) => {
         const r = node.getBoundingClientRect()
         const hit = document.elementFromPoint(
@@ -2660,12 +2726,47 @@ async function shortGestures(mode, viewport) {
   }
 
   assert(focused, "Native Tab must reach a real card field")
-  assert(
-    focused.top >= -1 &&
-      focused.bottom <= viewport.height + 1 &&
-      focused.receivesPointer,
-    JSON.stringify(focused),
-  )
+  const immediateFocusGeometry = focused
+  // Native WebKit focus scrolling can commit after the key acknowledgement.
+  // Observe that natural reveal; never synthesize a scroll for this assertion.
+  await expect
+    .poll(
+      async () => {
+        focused = await page.evaluate(() => {
+          const node = document.activeElement
+
+          if (!(node instanceof HTMLElement)) {
+            return null
+          }
+
+          const r = node.getBoundingClientRect()
+          const hit = document.elementFromPoint(
+            (r.left + r.right) / 2,
+            (r.top + r.bottom) / 2,
+          )
+
+          return {
+            testid: node.getAttribute("data-testid"),
+            name: node.getAttribute("name"),
+            top: r.top,
+            bottom: r.bottom,
+            viewportHeight: innerHeight,
+            receivesPointer: hit === node || node.contains(hit),
+          }
+        })
+
+        return Boolean(
+          focused &&
+          focused.testid === immediateFocusGeometry.testid &&
+          focused.name === immediateFocusGeometry.name &&
+          focused.top >= -1 &&
+          focused.bottom <= viewport.height + 1 &&
+          focused.receivesPointer,
+        )
+      },
+      { message: JSON.stringify(immediateFocusGeometry), timeout: 5000 },
+    )
+    .toBe(true)
 
   return {
     initial,
@@ -2673,6 +2774,7 @@ async function shortGestures(mode, viewport) {
     wheelTrace,
     nativeWheel: true,
     nativeTab: true,
+    immediateFocusGeometry,
     tabCount,
     focused,
   }
@@ -2898,6 +3000,90 @@ try {
 
   page = await context.newPage()
   page.setDefaultTimeout(15000)
+
+  if (args.get("lifecycle") === "true") {
+    report.navigationLifecycle = []
+    report.previewTransport = []
+    const observed = (request) => {
+      const u = new URL(request.url())
+
+      return (
+        u.origin === origin &&
+        (u.pathname.startsWith("/api/extensions/preview/") ||
+          u.protocol === "blob:" ||
+          request.isNavigationRequest())
+      )
+    }
+    const describeRequest = (request) => {
+      let frameUrl = null
+
+      try {
+        frameUrl = request.frame().url()
+      } catch {
+        /* A finished frame can be unavailable. */
+      }
+
+      return {
+        at: new Date().toISOString(),
+        path: new URL(request.url()).pathname,
+        resourceType: request.resourceType(),
+        navigation: request.isNavigationRequest(),
+        frameUrl,
+        documentUrl: page.url(),
+        group: report.activeGroup,
+        phase: report.diagnosticPhase,
+      }
+    }
+    page.on("framenavigated", (frame) =>
+      report.navigationLifecycle.push({
+        at: new Date().toISOString(),
+        url: frame.url(),
+        main: frame === page.mainFrame(),
+        group: report.activeGroup,
+        phase: report.diagnosticPhase,
+      }),
+    )
+    page.on("request", (request) => {
+      if (observed(request)) {
+        report.previewTransport.push({
+          event: "request",
+          ...describeRequest(request),
+        })
+      }
+    })
+    page.on("requestfinished", (request) => {
+      if (observed(request)) {
+        report.previewTransport.push({
+          event: "finished",
+          ...describeRequest(request),
+        })
+      }
+    })
+    page.on("requestfailed", (request) => {
+      if (observed(request)) {
+        report.previewTransport.push({
+          event: "failed",
+          ...describeRequest(request),
+          failure: request.failure()?.errorText,
+        })
+      }
+    })
+    page.on("response", (response) => {
+      if (observed(response.request())) {
+        report.previewTransport.push({
+          event: "response",
+          status: response.status(),
+          ...describeRequest(response.request()),
+        })
+      }
+    })
+  }
+
+  report.libraryDeparture =
+    args.get("library-settle") === "true"
+      ? "diagnostic network-settled departure; not acceptance of fast navigation"
+      : "normal departure after visible library and account"
+
   page.on("pageerror", (e) =>
     report.errors.push({
       type: "pageerror",
@@ -3046,6 +3232,10 @@ try {
         await expect(page.locator("article.game-card").first()).toBeVisible({
           timeout: 30000,
         })
+
+        if (args.get("library-settle") === "true") {
+          await page.waitForLoadState("networkidle", { timeout: 30000 })
+        }
       }
 
       return { seedCount: seedIds.length, loginRequired: false }
