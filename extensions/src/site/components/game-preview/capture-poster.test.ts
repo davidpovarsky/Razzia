@@ -29,7 +29,7 @@ describe("poster capture document lifecycle", () => {
     "cancels active and queued captures on %s, then permits a fresh capture",
     async (event) => {
       const activeSignals: AbortSignal[] = []
-      const active: GamePreviewProvider = {
+      const active = {
         open: vi.fn<GamePreviewProvider["open"]>((_selection, signal) => {
           activeSignals.push(signal)
 
@@ -40,7 +40,7 @@ describe("poster capture document lifecycle", () => {
           })
         }),
       }
-      const queued: GamePreviewProvider = {
+      const queued = {
         open: vi.fn<GamePreviewProvider["open"]>(() =>
           Promise.resolve(unavailable),
         ),
@@ -61,7 +61,7 @@ describe("poster capture document lifecycle", () => {
       expect(caller.signal.aborted).toBe(false)
       expect(queued.open).not.toHaveBeenCalled()
 
-      const fresh: GamePreviewProvider = {
+      const fresh = {
         open: vi.fn<GamePreviewProvider["open"]>(() =>
           Promise.resolve(unavailable),
         ),
@@ -77,7 +77,7 @@ describe("poster capture document lifecycle", () => {
     let finish: (value: typeof unavailable) => void = () => {
       throw new Error("Provider has not started")
     }
-    const provider: GamePreviewProvider = {
+    const provider = {
       open: vi.fn<GamePreviewProvider["open"]>(
         () =>
           new Promise((resolve) => {
@@ -107,7 +107,7 @@ describe("poster capture document lifecycle", () => {
     ) => void = () => {
       throw new Error("Provider has not started")
     }
-    const provider: GamePreviewProvider = {
+    const provider = {
       open: vi.fn<GamePreviewProvider["open"]>(
         () =>
           new Promise((resolve) => {
@@ -150,7 +150,7 @@ describe("poster capture document lifecycle", () => {
   it("preserves caller cancellation and removes completed lifecycle listeners", async () => {
     const remove = vi.spyOn(window, "removeEventListener")
     const caller = new AbortController()
-    const provider: GamePreviewProvider = {
+    const provider = {
       open: vi.fn<GamePreviewProvider["open"]>(() =>
         Promise.resolve(unavailable),
       ),
