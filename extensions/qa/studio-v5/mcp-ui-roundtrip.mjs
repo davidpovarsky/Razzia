@@ -14,7 +14,7 @@ const out = process.env.STUDIO_ROUNDTRIP_OUT
 const caPath = process.env.NODE_EXTRA_CA_CERTS
 const phase = process.env.STUDIO_UI_ROUNDTRIP_PHASE
 assert(fixturePath && out && caPath)
-assert(["ui-edit", "ui-advanced", "ui-refresh"].includes(phase))
+assert(["ui-save-ack", "ui-edit", "ui-advanced", "ui-refresh"].includes(phase))
 assert.equal((await fs.stat(fixturePath)).mode & 0o777, 0o600)
 const fixture = JSON.parse(await fs.readFile(fixturePath, "utf8"))
 const { origin, quizId, nativeToken } = fixture
@@ -185,6 +185,155 @@ async function openEditor(mode) {
   await setMode(mode)
   await pickQuiz(mode)
 }
+
+async function verifySaveAcknowledgement() {
+  stage = "edit while an older real autosave acknowledgement is held"
+  await openEditor("advanced")
+  const timer = page.locator('input[name="questions.0.time"]:visible')
+  await expect(timer).toHaveValue("20")
+  const routePattern = `**/api/extensions/quizzes/${quizId}`
+  let captureResolve = undefined
+  let captureReject = undefined
+  let captureTimer = undefined
+  let releaseOldSave = undefined
+  let heldOnce = false
+  const captured = new Promise((resolve, reject) => {
+    captureResolve = resolve
+    captureReject = reject
+    captureTimer = setTimeout(
+      () => reject(Error("No normal autosave acknowledgement captured")),
+      15000,
+    )
+  })
+  await page.route(routePattern, async (route) => {
+    const request = route.request()
+
+    if (request.method() !== "PUT" || heldOnce) {
+      await route.continue()
+
+      return
+    }
+
+    const body = request.postDataJSON()
+
+    if (body.quizz?.questions?.[0]?.time !== 21) {
+      await route.continue()
+
+      return
+    }
+
+    heldOnce = true
+
+    try {
+      const response = await route.fetch()
+      const receipt = await response.json()
+      const gate = new Promise((resolve) => {
+        releaseOldSave = resolve
+      })
+      clearTimeout(captureTimer)
+      captureResolve({
+        status: response.status(),
+        expectedRevision: body.expectedRevision,
+        revision: receipt.revision,
+        requestTime: body.quizz.questions[0].time,
+      })
+      await gate
+      await route.fulfill({ response })
+    } catch (error) {
+      captureReject(error)
+      await route.abort().catch(() => undefined)
+    }
+  })
+
+  try {
+    await timer.fill("21")
+    await page.keyboard.press("Tab")
+    const older = await captured
+    report.saveAcknowledgement = { older }
+    await check(
+      "Held older autosave uses the normal successful API",
+      older.status,
+      200,
+    )
+    await check(
+      "Saving keeps the existing editor content interactive",
+      await page.locator("#studio-content").evaluate((node) => node.inert),
+      false,
+    )
+    await timer.evaluate((node) => {
+      globalThis.__studioSaveAckObservedInput = []
+      node.addEventListener("input", () => {
+        globalThis.__studioSaveAckObservedInput.push(node.value)
+      })
+    })
+    const newer = page.waitForResponse(
+      (response) => {
+        const request = response.request()
+
+        return (
+          new URL(response.url()).pathname ===
+            `/api/extensions/quizzes/${quizId}` &&
+          request.method() === "PUT" &&
+          request.postDataJSON()?.quizz?.questions?.[0]?.time === 23
+        )
+      },
+      { timeout: 15000 },
+    )
+    await timer.fill("23")
+    await check(
+      "New input is visible before the older acknowledgement",
+      await timer.inputValue(),
+      "23",
+    )
+    await check(
+      "A real input event reaches the field during saving",
+      await page.evaluate(() =>
+        globalThis.__studioSaveAckObservedInput.includes("23"),
+      ),
+      true,
+    )
+    releaseOldSave()
+    await page.keyboard.press("Tab")
+    await expect(timer).toHaveValue("23")
+    const newerResponse = await newer
+    await check(
+      "Newer input is saved through the normal API",
+      newerResponse.status(),
+      200,
+    )
+    const newerReceipt = await newerResponse.json()
+    await check(
+      "Newer save uses the acknowledged next revision",
+      newerReceipt.revision,
+      older.revision + 1,
+    )
+    await expect(page.getByTestId("editor-save-status")).toHaveText("Saved", {
+      timeout: 20000,
+    })
+    await check(
+      "Acknowledgements preserve the newer visible input",
+      await timer.inputValue(),
+      "23",
+    )
+    const observed = await observeNative("Held-ack edit")
+    await check(
+      "Independent native readback contains the newer input",
+      observed.question.timeSeconds,
+      23,
+    )
+    report.saveAcknowledgement.newerRevision = newerReceipt.revision
+    await screenshot("newer-input-saved")
+  } finally {
+    clearTimeout(captureTimer)
+
+    if (releaseOldSave) {
+      releaseOldSave()
+    }
+
+    await page.unrouteAll({ behavior: "wait" })
+  }
+}
+
 const questionField = () =>
   page.locator('[data-testid="editor-question-text"],#editor-question-text')
 async function saveUi(label) {
@@ -289,7 +438,9 @@ try {
     return route.continue()
   })
 
-  if (phase === "ui-edit" || phase === "ui-advanced") {
+  if (phase === "ui-save-ack") {
+    await verifySaveAcknowledgement()
+  } else if (phase === "ui-edit" || phase === "ui-advanced") {
     stage = "open MCP-created game in Simple"
     await openEditor("simple")
     await check(

@@ -31,7 +31,7 @@ written with mode0600 and must remain on the approved development host. Exclude
 it from every archive, chat message and public report. Reports and screenshots
 contain synthetic content, IDs, revisions, digests and verifier hashes.
 
-## Four ordered phases
+## Five ordered phases
 
 Run the scripts with the checkout's Node runtime. Use one browser job at a time
 and coordinate with the release matrix owner.
@@ -42,7 +42,19 @@ and coordinate with the release matrix owner.
    advanced title override and records the native/public identity baseline.
    Keep its output directory as the MCP evidence directory.
 
-2. Set `STUDIO_UI_ROUNDTRIP_PHASE=ui-edit`, change
+2. Set `STUDIO_UI_ROUNDTRIP_PHASE=ui-save-ack`, change
+   `STUDIO_ROUNDTRIP_OUT` to a dedicated browser evidence subdirectory and run
+   `node extensions/qa/studio-v5/mcp-ui-roundtrip.mjs`.
+   On this fresh game, the script changes the timer20 to21, holds the real
+   successful autosave response, and requires the editor to remain interactive.
+   It then observes a real input23 before releasing the older response, checks
+   the next normal save/revision and independently reads back23. It does not
+   remove `inert`, alter styles or bypass a field handler. The following editor
+   phase still makes a distinct Advanced timer change from23 to29.
+   This explicit network scheduling is a regression for edits made while a
+   previous save is awaiting acknowledgement. It writes `ui-save-ack.json`.
+
+3. Set `STUDIO_UI_ROUNDTRIP_PHASE=ui-edit`, change
    `STUDIO_ROUNDTRIP_OUT` to a dedicated browser evidence subdirectory and run
    `node extensions/qa/studio-v5/mcp-ui-roundtrip.mjs`.
    The script opens the exact saved game, edits the question/first answer in
@@ -52,7 +64,7 @@ and coordinate with the release matrix owner.
    save and verifies that saved content before the Advanced edit; it preserves
    the original partial report.
 
-3. Restore the MCP evidence output directory. Set
+4. Restore the MCP evidence output directory. Set
    `STUDIO_ROUNDTRIP_PHASE=mcp-return` and `STUDIO_UI_RECEIPT` to the absolute
    successful UI receipt, then run `mcp-roundtrip.mjs`.
    Real MCP reads both UI edits, compares all native/public identities and full
@@ -60,7 +72,7 @@ and coordinate with the release matrix owner.
    using the returned native revision. It checks an exact single revision
    advance and writes `mcp-ui-roundtrip-mcp-return.json`.
 
-4. Restore the browser output directory. Set
+5. Restore the browser output directory. Set
    `STUDIO_UI_ROUNDTRIP_PHASE=ui-refresh` and
    `STUDIO_MCP_RETURN_RECEIPT` to the absolute successful MCP return receipt,
    then run `mcp-ui-roundtrip.mjs`.
