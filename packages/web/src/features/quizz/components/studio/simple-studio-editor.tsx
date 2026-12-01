@@ -622,10 +622,21 @@ export function SimpleStudioEditor() {
   const [collapsedId, setCollapsedId] = useState<string | null>(null)
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const deleteFocus = useRef<{ id: string; confirmed: boolean } | null>(null)
+  const deleteFocusFrame = useRef<number | null>(null)
   const container = useRef<HTMLDivElement>(null)
   const initializedIds = useRef(timeline.length > 0)
   const previousIds = useRef(new Set(timeline.map((item) => item.id)))
   const pendingFocusIds = useRef(new Set<string>())
+
+  useEffect(
+    () => () => {
+      if (deleteFocusFrame.current !== null) {
+        cancelAnimationFrame(deleteFocusFrame.current)
+      }
+    },
+    [],
+  )
+
   const cards = useMemo(
     () =>
       describeSimpleStudioCards({
@@ -824,6 +835,11 @@ export function SimpleStudioEditor() {
                       }
                     }}
                     onDelete={() => {
+                      if (deleteFocusFrame.current !== null) {
+                        cancelAnimationFrame(deleteFocusFrame.current)
+                        deleteFocusFrame.current = null
+                      }
+
                       deleteFocus.current = { id: card.id, confirmed: false }
                       setDeleteId(card.id)
                     }}
@@ -863,7 +879,12 @@ export function SimpleStudioEditor() {
             }
 
             event.preventDefault()
-            requestAnimationFrame(() => {
+
+            if (deleteFocusFrame.current !== null) {
+              cancelAnimationFrame(deleteFocusFrame.current)
+            }
+
+            const restoreNow = () => {
               const preferredId = restore.confirmed
                 ? selectedTimelineId
                 : restore.id
@@ -884,8 +905,36 @@ export function SimpleStudioEditor() {
                 container.current?.querySelector<HTMLElement>(
                   '[data-testid="simple-card-open"]',
                 )
-              target?.focus({ preventScroll: true })
-              target?.scrollIntoView({ block: "nearest" })
+
+              if (!target?.isConnected) {
+                return false
+              }
+
+              target.focus({ preventScroll: true })
+
+              const restored = document.activeElement === target
+
+              if (restored) {
+                target.scrollIntoView({ block: "nearest" })
+              }
+
+              return restored
+            }
+
+            // A busy or background tab may delay animation frames.
+            const restored = restoreNow()
+            const activeAfterRestore = document.activeElement
+            deleteFocusFrame.current = requestAnimationFrame(() => {
+              deleteFocusFrame.current = null
+
+              const active = document.activeElement
+
+              if (
+                active === document.body ||
+                (!restored && active === activeAfterRestore)
+              ) {
+                restoreNow()
+              }
             })
           }}
           title={label("Delete this screen?", "למחוק את המסך?")}
