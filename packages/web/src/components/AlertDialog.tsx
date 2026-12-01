@@ -1,12 +1,15 @@
 import Button from "@razzia/web/components/Button"
 import { AlertDialog as RadixAlertDialog } from "radix-ui"
-import type { ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
 interface Props {
   trigger?: ReactNode
   open?: boolean
   onOpenChange?: (_open: boolean) => void
+  onCloseAutoFocus?: ComponentProps<
+    typeof RadixAlertDialog.Content
+  >["onCloseAutoFocus"]
   title: string
   description: string
   confirmLabel?: string
@@ -18,6 +21,7 @@ const AlertDialog = ({
   trigger,
   open,
   onOpenChange,
+  onCloseAutoFocus,
   title,
   description,
   confirmLabel,
@@ -36,6 +40,7 @@ const AlertDialog = ({
         <RadixAlertDialog.Overlay className="data-[state=open]:animate-fade fixed inset-0 z-50 bg-black/40" />
 
         <RadixAlertDialog.Content
+          onCloseAutoFocus={onCloseAutoFocus}
           onClick={(e) => e.stopPropagation()}
           className="bg-background fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl p-6 shadow-xl"
         >

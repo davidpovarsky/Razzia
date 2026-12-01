@@ -51,6 +51,7 @@ import { useStudioPreviewSource } from "./studio-preview-source"
 import { StudioThemeThumbnail } from "./studio-theme-thumbnail"
 import {
   describeSimpleStudioCards,
+  normalizeSimpleNumber,
   simpleSceneDurationLimits,
   type SimpleStudioCard,
 } from "./simple-studio-model"
@@ -106,14 +107,14 @@ function SimpleNumberInput({
         const next = event.currentTarget.valueAsNumber
 
         if (raw !== "" && Number.isFinite(next) && next >= min && next <= max) {
-          onChange(next)
+          onChange(normalizeSimpleNumber(next, { min, max, step }))
         }
       }}
       onBlur={() => {
         const parsed = Number(draft)
         const next =
           draft.trim() && Number.isFinite(parsed)
-            ? Math.max(min, Math.min(max, parsed))
+            ? normalizeSimpleNumber(parsed, { min, max, step })
             : value
         setDraft(String(next))
 
@@ -171,9 +172,7 @@ function SimpleQuestionFields() {
               label={t("quizz:question.config.answerTime")}
               testId="simple-question-time"
               value={currentQuestion.time}
-              onChange={(time) =>
-                updateQuestion(currentIndex, { time: Math.round(time) })
-              }
+              onChange={(time) => updateQuestion(currentIndex, { time })}
             />
             <span>{t("common:seconds")}</span>
           </label>
@@ -587,6 +586,7 @@ export function SimpleStudioEditor() {
   const { t, label } = useSimpleLabels()
   const [collapsedId, setCollapsedId] = useState<string | null>(null)
   const [deleteId, setDeleteId] = useState<string | null>(null)
+  const deleteFocus = useRef<{ id: string; confirmed: boolean } | null>(null)
   const container = useRef<HTMLDivElement>(null)
   const initializedIds = useRef(timeline.length > 0)
   const previousIds = useRef(new Set(timeline.map((item) => item.id)))
@@ -788,7 +788,10 @@ export function SimpleStudioEditor() {
                         selectTimelineItem(card.id)
                       }
                     }}
-                    onDelete={() => setDeleteId(card.id)}
+                    onDelete={() => {
+                      deleteFocus.current = { id: card.id, confirmed: false }
+                      setDeleteId(card.id)
+                    }}
                     onDuplicate={() => duplicateTimelineCard(card.index)}
                     onMove={(to) => reorderTimelineCards(card.index, to)}
                   >
@@ -813,30 +816,42 @@ export function SimpleStudioEditor() {
           open={deleteId !== null}
           onOpenChange={(open) => {
             if (!open) {
-              const returnFocusId = deleteId
               setDeleteId(null)
-              requestAnimationFrame(() => {
-                // Cancel/Escape returns to its action; confirmed deletion focuses
-                // the surviving selection after the removed card leaves the DOM.
-                const originalCard = Array.from(
-                  container.current?.querySelectorAll<HTMLElement>(
-                    "[data-screen-id]",
-                  ) ?? [],
-                ).find((element) => element.dataset.screenId === returnFocusId)
-                const target =
-                  originalCard?.querySelector<HTMLElement>(
-                    '[data-testid="simple-card-delete"]',
-                  ) ??
-                  container.current?.querySelector<HTMLElement>(
-                    '[data-expanded="true"] [data-testid="simple-card-open"]',
-                  ) ??
-                  container.current?.querySelector<HTMLElement>(
-                    '[data-testid="simple-card-open"]',
-                  )
-                target?.focus({ preventScroll: true })
-                target?.scrollIntoView({ block: "nearest" })
-              })
             }
+          }}
+          onCloseAutoFocus={(event) => {
+            const restore = deleteFocus.current
+            deleteFocus.current = null
+
+            if (!restore) {
+              return
+            }
+
+            event.preventDefault()
+            requestAnimationFrame(() => {
+              const preferredId = restore.confirmed
+                ? selectedTimelineId
+                : restore.id
+              const preferredCard = Array.from(
+                container.current?.querySelectorAll<HTMLElement>(
+                  "[data-screen-id]",
+                ) ?? [],
+              ).find((element) => element.dataset.screenId === preferredId)
+              const target =
+                preferredCard?.querySelector<HTMLElement>(
+                  restore.confirmed
+                    ? '[data-testid="simple-card-open"]'
+                    : '[data-testid="simple-card-delete"]',
+                ) ??
+                container.current?.querySelector<HTMLElement>(
+                  '[data-expanded="true"] [data-testid="simple-card-open"]',
+                ) ??
+                container.current?.querySelector<HTMLElement>(
+                  '[data-testid="simple-card-open"]',
+                )
+              target?.focus({ preventScroll: true })
+              target?.scrollIntoView({ block: "nearest" })
+            })
           }}
           title={label("Delete this screen?", "למחוק את המסך?")}
           description={label(
@@ -849,6 +864,7 @@ export function SimpleStudioEditor() {
             const index = timeline.findIndex((item) => item.id === deleteId)
 
             if (index >= 0) {
+              deleteFocus.current = { id: timeline[index].id, confirmed: true }
               removeTimelineCard(index)
             }
 

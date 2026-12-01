@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest"
 import {
   advancedEditorPreference,
   describeSimpleStudioCards,
+  normalizeSimpleNumber,
   simpleSceneDurationLimits,
 } from "./simple-studio-model"
 
@@ -199,5 +200,27 @@ describe("Simple scene duration contracts", () => {
     expect(parse(limits.min)).toBe(true)
     expect(parse(limits.max)).toBe(true)
     expect(parse(limits.max + limits.step)).toBe(false)
+  })
+})
+
+describe("Simple numeric draft normalization", () => {
+  it.each([
+    [12.5, 13],
+    [12.2, 12],
+    [4.5, 5],
+    [3600.5, 3600],
+  ])("keeps question time %s an integer in bounds", (entered, expected) => {
+    const committed = normalizeSimpleNumber(entered, {
+      min: 5,
+      max: 3600,
+      step: 1,
+    })
+    expect(committed).toBe(expected)
+    expect(Number.isInteger(committed)).toBe(true)
+  })
+  it("preserves valid half-second scene durations while normalizing off-step drafts", () => {
+    const limits = simpleSceneDurationLimits("opening")
+    expect(normalizeSimpleNumber(12.5, limits)).toBe(12.5)
+    expect(normalizeSimpleNumber(12.2, limits)).toBe(12)
   })
 })

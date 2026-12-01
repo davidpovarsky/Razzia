@@ -95,3 +95,16 @@ export function simpleSceneDurationLimits(kind: SceneConfig["kind"]) {
 
   return { min: 0.5, max, step: 0.5 }
 }
+
+/** Match committed numeric values and their visible drafts to the input step. */
+export function normalizeSimpleNumber(
+  value: number,
+  { min, max, step }: { min: number; max: number; step: number },
+): number {
+  const bounded = Math.max(min, Math.min(max, value))
+
+  return Math.max(
+    min,
+    Math.min(max, min + Math.round((bounded - min) / step) * step),
+  )
+}
