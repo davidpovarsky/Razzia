@@ -42,4 +42,3 @@ AssertionError: expected [ '£50', '£70', '£85', '£130' ] to deeply equal [ '
 
     Isolate  10 workers spawned · ~197ms startup each (spawn + environment, per file)
              at least ~1.77s faster with isolate: false — reuses workers across files instead of one per file
-

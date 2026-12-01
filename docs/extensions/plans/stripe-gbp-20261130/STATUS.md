@@ -71,8 +71,9 @@ See `live-webhook-prepared.json`; do not enable it before readiness is proven.
 137 focused cases are supported by evidence composition: 58 current Stripe
 cases, 66 unchanged billing/core cases, corrected display 3/3, and 10 unchanged
 web redirect/provider regressions. This is not a fresh single 137-case invocation.
-Original logs, the one corrected display-fixture encoding failure and the
-successful rerun provenance are retained. Scoped typed lint reports zero
+The corrected display-fixture encoding failure and successful rerun provenance
+are retained. Public log copies use normalized line endings and whitespace; raw
+and published SHA-256 hashes are recorded. Original raw logs remain private. Scoped typed lint reports zero
 errors; `git diff --check` passed. See `verification-20261201.json`.
 
 [Candidate CI](https://github.com/davidpovarsky/Razzia/actions/runs/46539849496)

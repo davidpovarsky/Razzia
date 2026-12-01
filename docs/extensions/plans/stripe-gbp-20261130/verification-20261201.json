@@ -32,13 +32,19 @@
   },
   "logs": {
     "no-tax-controls-tests.log": {
-      "rawSHA256": "8823552ef9a32366a0f95a1780987151990894630d9dd5c7519b609b36c301b5"
+      "rawSHA256": "8823552ef9a32366a0f95a1780987151990894630d9dd5c7519b609b36c301b5",
+      "publishedSHA256": "8e39530fb883ca9dc2e39793ae839811159b3a7e6b66e31c27f58f0fe0af0a40",
+      "publishedNormalization": "Normalized public transcript, including line endings and trailing whitespace; original private raw file hash independently checked."
     },
     "no-tax-lint-final.json": {
-      "rawSHA256": "75cc29461f70d5e4fe9eb44049c85b193c5fca59c76740f24b5375cab3990e42"
+      "rawSHA256": "75cc29461f70d5e4fe9eb44049c85b193c5fca59c76740f24b5375cab3990e42",
+      "publishedSHA256": "1e9e7dab3802a5a85d72b71840834db5e38592952257548408284ecc73be1bd5",
+      "publishedNormalization": "Normalized public transcript, including line endings and trailing whitespace; original private raw file hash independently checked."
     },
     "approved-v2-billing.log": {
-      "rawSHA256": "798e88efa926e9d1dd140a2a176e8cb29b55597281adb234f8d93ddcba804de0"
+      "rawSHA256": "798e88efa926e9d1dd140a2a176e8cb29b55597281adb234f8d93ddcba804de0",
+      "publishedSHA256": "462506d954e08f578db14bb833253102ac72af83c87f7528ef380e9baf4611b8",
+      "publishedNormalization": "Normalized public transcript, including line endings and trailing whitespace; original private raw file hash independently checked."
     }
   },
   "fullCI": "not-green",
