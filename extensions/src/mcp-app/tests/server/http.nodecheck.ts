@@ -100,7 +100,7 @@ function setup(overrides: Dependencies = {}, responseTimeoutMs?: number) {
   return { app, a, b, tokens, request, connect }
 }
 const list = { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }
-test("official HTTP client discovers twenty-five strict tools without a missing UI artifact", async () => {
+test("official HTTP client discovers twenty-eight strict tools without a missing UI artifact", async () => {
   const h = setup()
   const client = await h.connect()
 
