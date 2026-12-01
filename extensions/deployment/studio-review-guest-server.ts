@@ -96,7 +96,7 @@ export function validateReviewTarget(
     options.stateDir === "/mnt/development/runtime/studio-review-public-guest-20261201"
   ) return "public-guest"
   if (
-    options.origin === "http://127.0.0.1:4391" &&
+    options.origin === "https://127.0.0.1:4391" &&
     options.port === 4391 &&
     options.stateDir === "/mnt/development/runtime/studio-review-v5-qa-20261201"
   ) return "loopback-qa"
@@ -104,11 +104,11 @@ export function validateReviewTarget(
 }
 
 export function validateReviewOptions(options: ReviewOptions): ReviewOptions {
-  const target = validateReviewTarget(options)
+  validateReviewTarget(options)
   const origin = new URL(options.origin)
   const hostname = origin.hostname.replace(/\.$/u, "")
   if (
-    (origin.protocol !== "https:" && target !== "loopback-qa") ||
+    origin.protocol !== "https:" ||
     origin.origin !== options.origin ||
     origin.username ||
     origin.password ||
@@ -819,6 +819,12 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
       host: "127.0.0.1",
       port: options.port,
       attachSocketServer: true,
+      ...(validateReviewTarget(options) === "loopback-qa"
+        ? { tls: {
+          key: privateFile(join(options.stateDir, "loopback-key.pem")),
+          cert: privateFile(join(options.stateDir, "loopback-cert.pem")),
+        } }
+        : {}),
     })
     writePrivate(join(options.stateDir, "runtime.json"), {
       format: REVIEW_FORMAT,

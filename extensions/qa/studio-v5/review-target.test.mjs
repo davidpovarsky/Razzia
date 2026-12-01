@@ -8,7 +8,7 @@ const publicTarget = {
   port: 4390,
 }
 const localTarget = {
-  origin: "http://127.0.0.1:4391",
+  origin: "https://127.0.0.1:4391",
   stateDir: "/mnt/development/runtime/studio-review-v5-qa-20261201",
   port: 4391,
 }
@@ -25,7 +25,7 @@ for (const [name, target] of [
   ["local origin with another port", { ...localTarget, port: 4392 }],
   ["localhost alias", { ...localTarget, origin: "http://localhost:4391" }],
   ["all-interface URL", { ...localTarget, origin: "http://0.0.0.0:4391" }],
-  ["HTTPS loopback alias", { ...localTarget, origin: "https://127.0.0.1:4391" }],
+  ["plain HTTP loopback", { ...localTarget, origin: "http://127.0.0.1:4391" }],
   ["production apex", { ...publicTarget, origin: "https://tadazz.com" }],
   ["production subdomain", { ...publicTarget, origin: "https://www.tadazz.com" }],
   ["unregistered public origin", { ...publicTarget, origin: "https://example.invalid" }],

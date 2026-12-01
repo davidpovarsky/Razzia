@@ -22,13 +22,16 @@ const repo = path.resolve(
   args.get("repo") ||
     path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.."),
 )
-const origin = new URL(args.get("origin") || "http://127.0.0.1:4391").origin
+const origin = new URL(args.get("origin") || "https://127.0.0.1:4391").origin
 assert(
   ["localhost", "127.0.0.1", "studio-review-130-110-238-163.nip.io"].includes(
     new URL(origin).hostname,
   ),
   "Only assigned isolated review runtime",
 )
+const localTls = origin === "https://127.0.0.1:4391"
+assert(!args.has("local-ca-file") || localTls, "Local certificate allowance cannot target public review")
+if (localTls) assert(args.has("local-ca-file"), "Loopback certificate receipt required")
 const candidate = args.get("candidate-index"),
   receipt = args.get("build-receipt")
 assert(candidate && receipt, "Exact candidate index and build receipt required")
@@ -111,6 +114,8 @@ const report = {
   sourceCommit: null,
   candidateIndexSha256: hash(await fs.readFile(candidate)),
   buildReceiptSha256: hash(await fs.readFile(receipt)),
+  localCertificateSha256: localTls ? hash(await fs.readFile(args.get("local-ca-file"))) : null,
+  tlsValidation: localTls ? "Node validates explicit local CA; browser isolated local certificate allowance" : "normal public certificate validation",
   groups,
   checks: [],
   errors: [],
@@ -926,6 +931,7 @@ try {
     locale: locale === "he" ? "he-IL" : "en-GB",
     reducedMotion: "reduce",
     hasTouch: args.get("touch") === "true",
+    ignoreHTTPSErrors: localTls,
   })
   await context.addInitScript(
     (l) => localStorage.setItem("i18nextLng", l),
@@ -964,6 +970,12 @@ try {
   const pinned = await check(
     "Review marker and exact compiled asset hashes",
     async () => {
+      // Node must trust the explicit local certificate through NODE_EXTRA_CA_CERTS.
+      // The browser-only allowance is never applied to the public review origin.
+      if (localTls) {
+        const trusted = await fetch(origin + "/api/review-environment")
+        assert.equal(trusted.status, 200)
+      }
       const env = await context.request.get(origin + "/api/review-environment")
       assert.equal(env.status(), 200)
       assert.equal((await env.json()).review, true)
