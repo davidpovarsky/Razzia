@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { Pause, Play, Trophy } from "lucide-react"
+import { Pause, Play } from "lucide-react"
+import { HomepageGoldTrophy } from "./HomepageGoldTrophy"
 import styles from "./homepage-show-preview.css?inline"
 import { useSiteText } from "../../locales"
 
@@ -254,11 +255,7 @@ export function HomepageShowPreview() {
           <FitText className="homepage-show-winner-intro" limit={44}>
             {t("AND THE WINNER IS…")}
           </FitText>
-          <Trophy
-            className="homepage-show-trophy"
-            aria-hidden="true"
-            strokeWidth={1.4}
-          />
+          <HomepageGoldTrophy paused={paused} />
           <FitText className="homepage-show-winner-name" limit={100}>
             CHARNA BAYLA SCHNITZELOWITZ!
           </FitText>
