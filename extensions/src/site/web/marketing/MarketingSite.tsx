@@ -183,8 +183,23 @@ export function MarketingSite() {
   const useGameLabel = installing ? "Adding your game…" : "Use this game"
   const nav = (
     <>
+      <SiteButton
+        className="text-btn"
+        onClick={() => go("store")}
+        aria-current={currentNavView === "store" ? "page" : undefined}
+      >
+        {t("Ready-made games")}
+      </SiteButton>
+      <SiteButton
+        className="text-btn"
+        onClick={() => {
+          setMenu(false)
+          createGame()
+        }}
+      >
+        {t("Create a game")}
+      </SiteButton>
       {[
-        ["store", "Ready-made games"],
         ["how", "How it works"],
         ["pricing", "Pricing"],
         ["custom", "Custom shows"],

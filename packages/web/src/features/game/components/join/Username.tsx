@@ -1,7 +1,4 @@
 import { STATUS } from "@razzia/common/types/game/status"
-import Button from "@razzia/web/components/Button"
-import Card from "@razzia/web/components/Card"
-import Input from "@razzia/web/components/Input"
 import { joinGame } from "@razzia/web/features/game/queries"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { createStatus } from "@razzia/web/features/game/utils/createStatus"
@@ -9,9 +6,13 @@ import { ApiError } from "@razzia/web/lib/api"
 import { useMutation } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { StatusCodes } from "http-status-codes"
+import { ArrowRight } from "lucide-react"
 import { type KeyboardEvent, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
+
+const CARD_BG =
+  "radial-gradient(circle at top right, #381b65 0%, #211038 43%, #1a102d 100%)"
 
 const Username = () => {
   const { inviteCode, generatedUsernames, updatePlayer } = usePlayerStore()
@@ -66,29 +67,52 @@ const Username = () => {
 
   if (generatedUsernames) {
     return (
-      <Card>
-        <p className="mb-4 text-center text-lg font-semibold">
+      <section
+        className="w-full max-w-[520px] rounded-[28px] border border-[#b57ff2]/35 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.42)] sm:p-11"
+        style={{ background: CARD_BG }}
+      >
+        <p className="mb-6 text-center text-lg font-semibold text-white">
           {t("game:generatedUsernameNotice")}
         </p>
-        <Button onClick={handleLogin} disabled={isPending}>
-          {t("common:submit")}
-        </Button>
-      </Card>
+        <button
+          type="button"
+          onClick={handleLogin}
+          disabled={isPending}
+          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e7ff37] px-6 text-base font-extrabold text-[#10091e] shadow-[0_10px_28px_rgba(231,255,55,0.2)] transition hover:bg-[#f1ff6e] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e7ff37] disabled:cursor-wait disabled:opacity-60"
+        >
+          <span>{t("common:submit")}</span>
+          <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
+        </button>
+      </section>
     )
   }
 
   return (
-    <Card>
-      <Input
-        className="text-center"
+    <section
+      className="w-full max-w-[520px] rounded-[28px] border border-[#b57ff2]/35 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.42)] sm:p-11"
+      style={{ background: CARD_BG }}
+    >
+      <h1 className="text-[clamp(28px,5vw,40px)] leading-[1.1] font-black tracking-[-0.025em] text-white">
+        {t("Join a game", { ns: "tadazzSite", defaultValue: "Join a game" })}
+      </h1>
+      <input
+        type="text"
+        value={username}
+        className="mt-6 h-13 w-full rounded-xl border-2 border-[#b57ff2]/35 bg-[#120a24]/90 px-4 text-center text-lg font-semibold text-white outline-none transition placeholder:text-[#ab9abf] focus:border-[#e7ff37] focus:ring-2 focus:ring-[#e7ff37]/30"
         onChange={(e) => setUsername(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("game:usernamePlaceholder")}
       />
-      <Button className="mt-4" onClick={handleLogin} disabled={isPending}>
-        {t("common:submit")}
-      </Button>
-    </Card>
+      <button
+        type="button"
+        className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e7ff37] px-6 text-base font-extrabold text-[#10091e] shadow-[0_10px_28px_rgba(231,255,55,0.2)] transition hover:bg-[#f1ff6e] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e7ff37] disabled:cursor-wait disabled:opacity-60"
+        onClick={handleLogin}
+        disabled={isPending}
+      >
+        <span>{t("common:submit")}</span>
+        <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
+      </button>
+    </section>
   )
 }
 

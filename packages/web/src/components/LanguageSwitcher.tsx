@@ -7,6 +7,7 @@ import {
 } from "@razzia/web/components/Select"
 import { Globe } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { twMerge } from "tailwind-merge"
 
 const LANGUAGES = [
   { code: "de", label: "common:language.de" },
@@ -20,7 +21,12 @@ const LANGUAGES = [
   { code: "vi", label: "common:language.vi" },
 ]
 
-const LanguageSwitcher = () => {
+interface Props {
+  triggerClassName?: string
+  iconClassName?: string
+}
+
+const LanguageSwitcher = ({ triggerClassName, iconClassName }: Props = {}) => {
   const { t, i18n } = useTranslation()
   const normalizedLanguage = (i18n.resolvedLanguage ?? i18n.language).slice(
     0,
@@ -35,9 +41,14 @@ const LanguageSwitcher = () => {
       <SelectTrigger
         aria-label={t("common:changeLanguage")}
         hideChevron
-        className="text-accent-foreground w-auto gap-1.5 border px-2 py-1.5"
+        className={twMerge(
+          "text-accent-foreground w-auto gap-1.5 border px-2 py-1.5",
+          triggerClassName,
+        )}
       >
-        <Globe className="text-muted-foreground size-4" />
+        <Globe
+          className={twMerge("text-muted-foreground size-4", iconClassName)}
+        />
         <SelectValue>{normalizedLanguage.toUpperCase()}</SelectValue>
       </SelectTrigger>
       <SelectContent className="w-auto min-w-32">

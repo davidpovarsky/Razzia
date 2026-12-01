@@ -6,15 +6,23 @@ import {
   type KeyboardEvent,
 } from "react"
 import { useTranslation } from "react-i18next"
+import { twMerge } from "tailwind-merge"
 
 interface Props {
   value: string
   onChange: (_value: string) => void
   length?: number
   className?: string
+  inputClassName?: string
 }
 
-const PinInput = ({ value, onChange, length = 6, className }: Props) => {
+const PinInput = ({
+  value,
+  onChange,
+  length = 6,
+  className,
+  inputClassName,
+}: Props) => {
   const { t } = useTranslation()
   const refs = useRef<Array<HTMLInputElement | null>>([])
 
@@ -79,7 +87,7 @@ const PinInput = ({ value, onChange, length = 6, className }: Props) => {
   }
 
   return (
-    <div className={clsx("flex gap-2", className)}>
+    <div dir="ltr" className={clsx("flex gap-2", className)}>
       {digits.map((digit, i) => (
         <input
           key={i}
@@ -94,7 +102,10 @@ const PinInput = ({ value, onChange, length = 6, className }: Props) => {
           onChange={handleChange(i)}
           onKeyDown={handleKeyDown(i)}
           onPaste={handlePaste}
-          className="focus:border-primary border-accent w-10 flex-1 rounded-lg border-2 p-2 text-center text-lg font-semibold outline-none"
+          className={twMerge(
+            "focus:border-primary border-accent w-10 flex-1 rounded-lg border-2 p-2 text-center text-lg font-semibold outline-none",
+            inputClassName,
+          )}
         />
       ))}
     </div>

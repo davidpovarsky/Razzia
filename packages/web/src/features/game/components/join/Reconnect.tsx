@@ -1,5 +1,3 @@
-import Button from "@razzia/web/components/Button"
-import Card from "@razzia/web/components/Card"
 import { inviteCodeQuery } from "@razzia/web/features/game/queries"
 import { ApiError } from "@razzia/web/lib/api"
 import { useQuery } from "@tanstack/react-query"
@@ -53,16 +51,26 @@ const Reconnect = () => {
   }
 
   return (
-    <Card className="relative mt-4 gap-3">
+    <section className="relative mt-4 flex w-full max-w-[520px] flex-col gap-3 rounded-[22px] border border-[#b57ff2]/35 bg-[#1a102d]/95 p-5 shadow-[0_16px_45px_rgba(0,0,0,0.35)] sm:p-6">
       <button
-        className="absolute top-3 right-3 opacity-40 hover:opacity-100"
+        type="button"
+        aria-label={t("common:close", { defaultValue: "Close" })}
+        className="absolute top-4 end-4 cursor-pointer rounded-full p-1 text-[#cfc1db] transition hover:text-[#e7ff37]"
         onClick={handleDismiss}
       >
-        <X className="size-6" />
+        <X className="size-5" />
       </button>
-      <p className="font-semibold">{t("game:reconnectTitle")}</p>
-      <Button onClick={handleReconnect}>{t("game:reconnect")}</Button>
-    </Card>
+      <p className="pe-8 text-base font-semibold text-white">
+        {t("game:reconnectTitle")}
+      </p>
+      <button
+        type="button"
+        onClick={handleReconnect}
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full border border-[#e7ff37]/60 bg-transparent px-5 text-sm font-bold text-[#e7ff37] transition hover:bg-[#e7ff37]/10 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e7ff37]"
+      >
+        {t("game:reconnect")}
+      </button>
+    </section>
   )
 }
 

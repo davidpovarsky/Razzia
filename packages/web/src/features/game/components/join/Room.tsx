@@ -1,14 +1,16 @@
-import Button from "@razzia/web/components/Button"
-import Card from "@razzia/web/components/Card"
 import PinInput from "@razzia/web/components/PinInput"
 import { checkInviteCode } from "@razzia/web/features/game/queries"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { ApiError } from "@razzia/web/lib/api"
 import { useMutation } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
+import { ArrowRight } from "lucide-react"
 import { type SubmitEvent, useEffect, useRef, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
+
+const CARD_BG =
+  "radial-gradient(circle at top right, #381b65 0%, #211038 43%, #1a102d 100%)"
 
 const Room = () => {
   const { updatePlayer } = usePlayerStore()
@@ -44,15 +46,35 @@ const Room = () => {
   }, [pin, check])
 
   return (
-    <Card>
+    <section
+      className="w-full max-w-[520px] rounded-[28px] border border-[#b57ff2]/35 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.42)] sm:p-11"
+      style={{ background: CARD_BG }}
+    >
       <form onSubmit={handleJoin} className="flex flex-col">
-        <p className="mb-2 text-lg font-semibold">{t("game:pinLabel")}</p>
-        <PinInput value={invitation} onChange={setInvitation} />
-        <Button type="submit" className="mt-4" disabled={isPending}>
-          {t("Join game", { ns: "tadazzSite", defaultValue: "Join game" })}
-        </Button>
+        <h1 className="text-[clamp(30px,5vw,44px)] leading-[1.1] font-black tracking-[-0.025em] text-white">
+          {t("Join a game", { ns: "tadazzSite", defaultValue: "Join a game" })}
+        </h1>
+        <p className="mt-5 mb-3 text-sm font-semibold text-[#cfc1db]">
+          {t("game:pinLabel")}
+        </p>
+        <PinInput
+          value={invitation}
+          onChange={setInvitation}
+          className="gap-2 sm:gap-2.5"
+          inputClassName="h-14 w-auto min-w-0 rounded-xl border-2 border-[#b57ff2]/35 bg-[#120a24]/90 p-0 text-center text-2xl font-extrabold text-white transition focus:border-[#e7ff37] focus:ring-2 focus:ring-[#e7ff37]/30 sm:h-16"
+        />
+        <button
+          type="submit"
+          disabled={isPending}
+          className="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e7ff37] px-6 text-base font-extrabold text-[#10091e] shadow-[0_10px_28px_rgba(231,255,55,0.2)] transition hover:bg-[#f1ff6e] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e7ff37] disabled:cursor-wait disabled:opacity-60"
+        >
+          <span>
+            {t("Join game", { ns: "tadazzSite", defaultValue: "Join game" })}
+          </span>
+          <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
+        </button>
       </form>
-    </Card>
+    </section>
   )
 }
 
