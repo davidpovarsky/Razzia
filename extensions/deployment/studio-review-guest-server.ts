@@ -757,7 +757,15 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         {
           clientId: "studio-review-local",
           redirectUris: [options.origin + "/oauth/callback"],
-          scopes: ["tadazz.drafts.read", "tadazz.drafts.write"],
+          // Extra consent choices belong only to the isolated local V5 QA client.
+          // Issued tokens still require the normal OAuth consent and scope checks.
+          scopes: [
+            "tadazz.drafts.read",
+            "tadazz.drafts.write",
+            ...(validateReviewTarget(options) === "loopback-qa"
+              ? ["tadazz.catalog.read", "tadazz.library.write"]
+              : []),
+          ],
         },
       ],
       consentPageUrl: options.origin + "/studio/oauth-consent",
