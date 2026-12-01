@@ -12,7 +12,7 @@ import {
 } from "./studio-history-controls"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import { useTranslation } from "react-i18next"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { DropdownMenu } from "radix-ui"
 import { MoreHorizontal } from "lucide-react"
 
@@ -24,16 +24,25 @@ export function StudioHeaderNavigation({
   const { activeTab, setActiveTab } = useStudioEditor()
   useStudioHistoryShortcuts(disabled)
   const { t, i18n } = useTranslation()
+  const navigationRef = useRef<HTMLDivElement>(null)
   const [compact, setCompact] = useState(
     () => window.matchMedia("(max-width: 1279px)").matches,
   )
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 1279px)")
-    const update = () => setCompact(query.matches)
-    update()
-    query.addEventListener("change", update)
+    const header = navigationRef.current?.closest<HTMLElement>(
+      "[data-testid='studio-header']",
+    )
 
-    return () => query.removeEventListener("change", update)
+    if (!header) {
+      return
+    }
+
+    const update = () => setCompact(header.clientWidth < 1280)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(header)
+
+    return () => observer.disconnect()
   }, [])
   const tabs = [
     ["questions", t("extensions:studio.tabs.questions", "Questions")],
@@ -58,7 +67,7 @@ export function StudioHeaderNavigation({
   )
 
   return (
-    <div className="studio-header-navigation">
+    <div ref={navigationRef} className="studio-header-navigation">
       <nav className="studio-main-nav" aria-label="Studio">
         {compact ? (
           <>

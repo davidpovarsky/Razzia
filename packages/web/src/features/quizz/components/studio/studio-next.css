@@ -1977,3 +1977,83 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
     min-block-size: 44px;
   }
 }
+
+/* Measure the available header space in embedded surfaces and zoomed layouts. */
+.studio-next .ux-editor-header {
+  container-name: studio-header;
+  container-type: inline-size;
+}
+@container studio-header (max-width: 1279px) {
+  .studio-next .studio-main-toolbar .studio-next-document-title {
+    max-inline-size: none;
+  }
+  .studio-next .studio-header-navigation {
+    flex: 0 0 auto;
+  }
+}
+@container studio-header (max-width: 899px) {
+  .studio-next .editor-primary-row.studio-main-toolbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 72px;
+    grid-template-rows: auto auto auto;
+    gap: 6px;
+    padding-block: max(6px, env(safe-area-inset-top)) 6px;
+  }
+  .studio-next .studio-header-exit {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .studio-next .studio-main-toolbar .studio-next-document-title {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    inline-size: 100%;
+    max-inline-size: none;
+    min-inline-size: 0;
+  }
+  .studio-next .studio-main-actions {
+    display: contents;
+  }
+  .studio-next .studio-header-save {
+    grid-column: 4;
+    grid-row: 1;
+    inline-size: 100%;
+  }
+  .studio-next .studio-header-save svg {
+    display: none;
+  }
+  .studio-next .studio-header-mode {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .studio-next .studio-header-mode [data-testid="editor-editing-mode"] {
+    inline-size: 100%;
+    max-inline-size: 270px;
+  }
+  .studio-next .studio-header-add {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .studio-next .studio-header-preview {
+    grid-column: 4;
+    grid-row: 2;
+    inline-size: 100%;
+  }
+  .studio-next .studio-header-navigation {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    inline-size: 100%;
+  }
+  .studio-next .studio-main-nav {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio-next .studio-main-nav button {
+    inline-size: 100%;
+    min-inline-size: 0;
+    white-space: normal;
+  }
+  .studio-next .studio-stage-transport {
+    flex-wrap: wrap;
+  }
+}
