@@ -60,11 +60,13 @@ const SortableItem = ({
       {...attributes}
       {...listeners}
       onKeyDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          event.key === "Enter" &&
-          !isDragging
-        ) {
+        // Nested native controls own Enter/Space; only the sortable wrapper
+        // may start keyboard dragging or select the card from its own focus.
+        if (event.target !== event.currentTarget) {
+          return
+        }
+
+        if (event.key === "Enter" && !isDragging) {
           event.preventDefault()
           onClick()
         } else {
