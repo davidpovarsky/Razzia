@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { before, after, test } from "node:test"
+import { after as afterAll, test } from "node:test"
 import fs from "node:fs"
 import { fixture, origin, key } from "../first-party/fixtures.ts"
 import { createFirstPartyOAuth } from "../../first-party/oauth.ts"
@@ -22,10 +22,7 @@ import {
   studioGameMutationData,
 } from "../../contracts/studio-authoring.ts"
 import type { SemanticPatch } from "../../contracts/semantic-edit.ts"
-import type {
-  DraftRecord,
-  VerifiedPrincipal,
-} from "../../server/dependencies.ts"
+import type { DraftRecord } from "../../server/dependencies.ts"
 import {
   authoredShowToNativeBundleDraft,
   tadaShowV1Schema,
@@ -33,7 +30,6 @@ import {
 } from "../../../core/index.ts"
 import { createStudioNativeAuthoring } from "../../../server/storage/studio-authoring.ts"
 import { writeSidecar } from "../../../server/storage/sidecar.ts"
-import type { createNativeStudioGameAuthoring } from "../../native-host/studio-games.ts"
 
 const authoring = { allowedPublicAssetUrls: new Set<string>(), semantic: {} }
 const scopes = [
@@ -89,19 +85,10 @@ const style = {
   themeVersion: "1.0.0",
   overrides: { elements: { title: { color: "#aa33ff", offsetX: 5 } } },
 }
-let f: Awaited<ReturnType<typeof fixture>>
-let issuer: Awaited<ReturnType<typeof createFirstPartyOAuth>>
-let repo: ReturnType<typeof issuer.draftRepository>
-let semantic: ReturnType<typeof issuer.semanticDraftRepository>
-let native: typeof import("@razzia/socket/services/config")
-let bridge: ReturnType<typeof createNativeStudioGameAuthoring>
-let authorizedBridge: ReturnType<typeof issuer.studioGames>
-let a: VerifiedPrincipal, b: VerifiedPrincipal, readOnly: VerifiedPrincipal
-let tokenA: string
 const config = {
-  issuer: origin + "/oauth",
-  resource: origin + "/mcp",
-  resourceMetadataUrl: origin + "/.well-known/oauth-protected-resource",
+  issuer: `${origin}/oauth`,
+  resource: `${origin}/mcp`,
+  resourceMetadataUrl: `${origin}/.well-known/oauth-protected-resource`,
   firstPartyOrigins: [origin],
 }
 
@@ -114,37 +101,37 @@ async function linked(index: number, required = scopes) {
     fetchImpl: async (input, init) => {
       const request = new Request(input, init)
       request.headers.set("host", new URL(origin).host)
+
       return issuer.fetch(request)
     },
   })
+
   return {
     principal: await issuer.verifyAccessToken(grant.accessToken),
     token: grant.accessToken,
   }
 }
-before(async () => {
-  f = await fixture()
-  issuer = await createFirstPartyOAuth({
-    ...buildMcpOptions({ origin, keys: createEphemeralOAuthKeys() }),
-    configRoot: f.root,
-    nativeSave: undefined,
-  })
-  repo = issuer.draftRepository(authoring)
-  semantic = issuer.semanticDraftRepository(authoring)
-  const own = await linked(0)
-  a = own.principal
-  tokenA = own.token
-  b = (await linked(1)).principal
-  readOnly = (await linked(0, ["tadazz.drafts.read"])).principal
-  native = await import("@razzia/socket/services/config")
-  bridge = (
-    await import("../../native-host/studio-games.ts")
-  ).createNativeStudioGameAuthoring()
-  authorizedBridge = issuer.studioGames(bridge)
+const f = await fixture()
+const issuer = await createFirstPartyOAuth({
+  ...buildMcpOptions({ origin, keys: createEphemeralOAuthKeys() }),
+  configRoot: f.root,
+  nativeSave: undefined,
 })
-after(() => f.close())
+const repo = issuer.draftRepository(authoring)
+const semantic = issuer.semanticDraftRepository(authoring)
+const own = await linked(0)
+const { principal: a, token: tokenA } = own
+const { principal: b } = await linked(1)
+const { principal: readOnly } = await linked(0, ["tadazz.drafts.read"])
+const native = await import("@razzia/socket/services/config")
+const bridge = (
+  await import("../../native-host/studio-games.ts")
+).createNativeStudioGameAuthoring()
+const authorizedBridge = issuer.studioGames(bridge)
+afterAll(() => f.close())
 function identity(value: { authoredShowJson: string }) {
   const idempotencyKey = key()
+
   return {
     idempotencyKey,
     correlationId: key(),
@@ -157,11 +144,13 @@ function identity(value: { authoredShowJson: string }) {
 }
 async function draft() {
   const value = normalizeDraft(canonicalJson(allKinds()), authoring)
+
   return repo.create(a, value, identity(value))
 }
-async function current(id: string) {
+async function loadDraft(id: string) {
   const value = await repo.get(a, id)
   assert(value)
+
   return value
 }
 function command(record: DraftRecord, patch: SemanticPatch) {
@@ -183,13 +172,16 @@ const nativeRead = async (quizId: string, principal = a) => {
   )
   const parsed = outputs.get_studio_game.parse(result.structuredContent)
   assert(parsed.ok, JSON.stringify(parsed))
+
   return studioGameData.parse(parsed.data)
 }
 const nativeEdit = async (
-  quizId: string,
-  revision: number,
-  patch: SemanticPatch,
-  idempotencyKey = key(),
+  ...[quizId, revision, patch, idempotencyKey = key()]: [
+    string,
+    number,
+    SemanticPatch,
+    string?,
+  ]
 ) => {
   const result = await dispatch(
     "apply_studio_game_edit",
@@ -206,19 +198,22 @@ const nativeEdit = async (
   )
   const parsed = outputs.apply_studio_game_edit.parse(result.structuredContent)
   assert(parsed.ok, JSON.stringify(parsed))
+
   return studioGameMutationData.parse(parsed.data)
 }
 function createNative(source: unknown = allKinds()) {
   const converted = authoredShowToNativeBundleDraft({
     ...tadaShowV1Schema.parse(source),
-    title: "studio-v5-" + key().slice(0, 8),
+    title: `studio-v5-${key().slice(0, 8)}`,
   })
   assert(converted.ok && converted.bundleDraft)
   const bundle = converted.bundleDraft
+
   return f.scope.withAccount(f.sessions[0].owner, () => {
     fs.mkdirSync(native.getPath("quizz"), { recursive: true })
     const { id } = native.saveQuizz(bundle.quizz)
     writeSidecar(native.getPath, id, { ...bundle.extras, quizId: id })
+
     return id
   })
 }
@@ -227,7 +222,7 @@ function nativeSnapshot(quizId: string) {
     quizz: native.getQuizzById(quizId),
     extras: JSON.parse(
       fs.readFileSync(
-        native.getPath("extensions/quizzes/" + quizId + ".json"),
+        native.getPath(`extensions/quizzes/${quizId}.json`),
         "utf8",
       ),
     ) as Record<string, unknown>,
@@ -267,7 +262,7 @@ test("all eleven draft kinds, card style, text and timer use real atomic semanti
     }),
   })
   const result = await semantic.patch(a, request, { correlationId: key() })
-  const changed = await current(original.draftId)
+  const changed = await loadDraft(original.draftId)
   const show = tadaShowV1Schema.parse(JSON.parse(changed.authoredShowJson))
   assert.equal(show.cards[0].kind, "quiz")
   assert.equal(Reflect.get(show.cards[0], "question"), "Edited")
@@ -286,7 +281,7 @@ test("all eleven draft kinds, card style, text and timer use real atomic semanti
     { correlationId: key() },
   )
   assert.equal(
-    (await current(original.draftId)).authoredShowJson,
+    (await loadDraft(original.draftId)).authoredShowJson,
     original.authoredShowJson,
   )
 })
@@ -305,7 +300,7 @@ test("draft structural commands preserve stable identities, reject dangling reca
     await semantic.patch(a, duplicate, { correlationId: key() }),
     first,
   )
-  let now = await current(initial.draftId)
+  let now = await loadDraft(initial.draftId)
   const show = tadaShowV1Schema.parse(JSON.parse(now.authoredShowJson))
   assert.equal(show.cards[1].key, "copy")
   const reordered = [
@@ -318,22 +313,23 @@ test("draft structural commands preserve stable identities, reject dangling reca
     command(now, { kind: "reorder-cards", cardKeys: reordered }),
     { correlationId: key() },
   )
-  now = await current(initial.draftId)
+  now = await loadDraft(initial.draftId)
   const finalRefs = studioCardRefs(
     tadaShowV1Schema.parse(JSON.parse(now.authoredShowJson)),
   )
-  for (const ref of refs)
+  for (const ref of refs) {
     assert.equal(
       finalRefs.find((card) => card.cardKey === ref.cardKey)?.publicCardId,
       ref.publicCardId,
     )
+  }
   await assert.rejects(
     semantic.patch(a, command(now, { kind: "delete-card", cardKey: "q1" }), {
       correlationId: key(),
     }),
   )
   assert.equal(
-    (await current(initial.draftId)).authoredShowJson,
+    (await loadDraft(initial.draftId)).authoredShowJson,
     now.authoredShowJson,
   )
   await assert.rejects(
@@ -362,8 +358,8 @@ test("raw same-document updates retain advanced styles; changed styles require s
     }),
     { correlationId: key() },
   )
-  const enhanced = await current(initial.draftId)
-  const show = JSON.parse(enhanced.authoredShowJson)
+  const enhanced = await loadDraft(initial.draftId)
+  const show = tadaShowV1Schema.parse(JSON.parse(enhanced.authoredShowJson))
   show.title = "Full UI document"
   const response = await dispatch(
     "update_game_draft",
@@ -381,8 +377,9 @@ test("raw same-document updates retain advanced styles; changed styles require s
   const result = outputs.update_game_draft.parse(response.structuredContent)
   assert(result.ok, JSON.stringify(result))
   assert.deepEqual(
-    JSON.parse((await current(initial.draftId)).authoredShowJson).cards[0]
-      .themeOverrides,
+    tadaShowV1Schema.parse(
+      JSON.parse((await loadDraft(initial.draftId)).authoredShowJson),
+    ).cards[0].themeOverrides,
     style,
   )
 })
@@ -404,7 +401,10 @@ test("invalid correctness, unknown fields and unowned media cannot create a draf
         { correlationId: key() },
       ),
     )
-    assert.equal((await current(original.draftId)).revision, original.revision)
+    assert.equal(
+      (await loadDraft(original.draftId)).revision,
+      original.revision,
+    )
   }
 })
 test("existing UI game to MCP edit to native readback keeps real IDs, styles and native-only settings", async () => {
@@ -412,14 +412,14 @@ test("existing UI game to MCP edit to native readback keeps real IDs, styles and
   Object.assign(source.cards[0], { themeOverrides: style })
   const quizId = await createNative(source)
   await f.scope.withAccount(f.sessions[0].owner, () => {
-    const file = native.getPath("extensions/quizzes/" + quizId + ".json")
+    const file = native.getPath(`extensions/quizzes/${quizId}.json`)
     const extras = quizExtrasV2Schema.parse(
       JSON.parse(fs.readFileSync(file, "utf8")),
     )
     const scene = Object.values(extras.scenes).find(
       (value) => value.kind === "animation",
     )
-    assert(scene && scene.kind === "animation")
+    assert(scene?.kind === "animation")
     scene.round = 3
     scene.connectedTables = [1, 4]
     scene.storyRoles = ["host", "audience"]
@@ -535,8 +535,9 @@ test("native reorder/duplicate/add/delete preserve existing IDs and validate the
   })
   read = await nativeRead(quizId)
   assert.equal(read.cardRefs.length, original.length + 1)
-  for (const card of original)
+  for (const card of original) {
     assert(read.cardRefs.some((current) => current.cardKey === card.cardKey))
+  }
   const duplicate = read.cardRefs[1].cardKey
   await nativeEdit(quizId, read.revision, {
     kind: "delete-card",
@@ -566,7 +567,9 @@ test("native media mutations accept this account's uploads and reject foreign UR
     )
   })
   const read = await nativeRead(quizId)
-  const cardKey = read.cardRefs.find((card) => card.kind === "media")!.cardKey
+  const mediaCard = read.cardRefs.find((card) => card.kind === "media")
+  assert(mediaCard)
+  const { cardKey } = mediaCard
   await nativeEdit(quizId, read.revision, {
     kind: "update-card",
     cardKey,
@@ -609,13 +612,13 @@ test("actual issuer prevents cross-account, forged-principal and missing-library
   assert.equal((await issuer.verifyAccessToken(tokenA)).accountId, a.accountId)
 })
 test("100 native cards remain bounded and retain all ordered stable identities", async () => {
-  const first = allKinds().cards[0]
+  const [first] = allKinds().cards
   const source = {
     ...allKinds(),
     cards: Array.from({ length: 100 }, (_, index) => ({
       ...first,
-      key: "q" + index,
-      question: "Question " + index,
+      key: `q${index}`,
+      question: `Question ${index}`,
     })),
   }
   const quizId = await createNative(source)
@@ -630,7 +633,10 @@ test("100 native cards remain bounded and retain all ordered stable identities",
   const reread = await nativeRead(quizId)
   assert.deepEqual(reread.cardRefs, read.cardRefs)
   assert.equal(
-    JSON.parse(reread.authoredShowJson).cards[99].question,
+    Reflect.get(
+      tadaShowV1Schema.parse(JSON.parse(reread.authoredShowJson)).cards[99],
+      "question",
+    ),
     "Last of one hundred",
   )
 })
@@ -638,7 +644,7 @@ test("100 native cards remain bounded and retain all ordered stable identities",
 test("legacy native read is stable and read-only; explicit virtual revision CAS advances once", async () => {
   const quizId = await createNative()
   await f.scope.withAccount(f.sessions[0].owner, () =>
-    fs.unlinkSync(native.getPath("extensions/quizzes/" + quizId + ".json")),
+    fs.unlinkSync(native.getPath(`extensions/quizzes/${quizId}.json`)),
   )
   const first = await nativeRead(quizId),
     second = await nativeRead(quizId)
@@ -646,7 +652,7 @@ test("legacy native read is stable and read-only; explicit virtual revision CAS 
   assert.equal(first.revision, 1)
   await f.scope.withAccount(f.sessions[0].owner, () =>
     assert.equal(
-      fs.existsSync(native.getPath("extensions/quizzes/" + quizId + ".json")),
+      fs.existsSync(native.getPath(`extensions/quizzes/${quizId}.json`)),
       false,
     ),
   )
@@ -679,6 +685,7 @@ test("a pre-write failure retries the same deterministic new IDs and final recei
           fail = false
           throw new Error("synthetic failure before native base write")
         }
+
         return native.updateQuizz(id, value)
       },
     })
@@ -713,11 +720,13 @@ test("lost final acknowledgement reconciles committed bytes and stale-process lo
     idempotencyKey,
   )
   await f.scope.withAccount(f.sessions[0].owner, () => {
-    const authorityKey = "oauth:" + a.grantId
+    const authorityKey = `oauth:${a.grantId}`
     const file = native.getPath(
-      "extensions/studio-authoring-operations/" +
-        hashJson({ quizId, authorityKey, key: idempotencyKey }) +
-        ".json",
+      `extensions/studio-authoring-operations/${hashJson({
+        quizId,
+        authorityKey,
+        key: idempotencyKey,
+      })}.json`,
     )
     const receipt = JSON.parse(fs.readFileSync(file, "utf8")) as Record<
       string,
@@ -726,7 +735,7 @@ test("lost final acknowledgement reconciles committed bytes and stale-process lo
     const extras = quizExtrasV2Schema.parse(
       JSON.parse(
         fs.readFileSync(
-          native.getPath("extensions/quizzes/" + quizId + ".json"),
+          native.getPath(`extensions/quizzes/${quizId}.json`),
           "utf8",
         ),
       ),
@@ -744,9 +753,7 @@ test("lost final acknowledgement reconciles committed bytes and stale-process lo
       }),
     )
     const lock = native.getPath(
-      "extensions/studio-authoring-operations/" +
-        hashJson({ quizId }) +
-        ".lock",
+      `extensions/studio-authoring-operations/${hashJson({ quizId })}.lock`,
     )
     fs.writeFileSync(
       lock,
@@ -758,4 +765,51 @@ test("lost final acknowledgement reconciles committed bytes and stale-process lo
     result,
   )
   assert.equal((await nativeRead(quizId)).revision, result.revision)
+})
+
+test("native remapping preserves key-like content and duplicates native-only scene configuration", async () => {
+  const source = allKinds()
+  Object.assign(source.cards[0], {
+    question: "Q01",
+    answers: [{ text: "Q01" }, { text: "B" }],
+  })
+  const quizId = await createNative(source)
+  await f.scope.withAccount(f.sessions[0].owner, () => {
+    const extrasFile = native.getPath(`extensions/quizzes/${quizId}.json`)
+    const extras = quizExtrasV2Schema.parse(
+      JSON.parse(fs.readFileSync(extrasFile, "utf8")),
+    )
+    const animation = Object.values(extras.scenes).find(
+      (scene) => scene.kind === "animation",
+    )
+    assert(animation)
+    animation.round = 4
+    animation.connectedTables = [2, 7]
+    animation.storyRoles = ["Q01"]
+    writeSidecar(native.getPath, quizId, extras)
+  })
+  const read = await nativeRead(quizId)
+  const currentShow = tadaShowV1Schema.parse(JSON.parse(read.authoredShowJson))
+  const [question] = currentShow.cards
+  assert(question.kind === "quiz")
+  assert.equal(question.question, "Q01")
+  assert.equal(question.answers[0].text, "Q01")
+  const animation = read.cardRefs.find((card) => card.kind === "animation")
+  assert(animation)
+  await nativeEdit(quizId, read.revision, {
+    kind: "duplicate-card",
+    cardKey: animation.cardKey,
+    newCardKey: "animation-copy",
+  })
+  const stored = await nativeSnapshot(quizId)
+  const extras = quizExtrasV2Schema.parse(stored.extras)
+  const animations = Object.values(extras.scenes).filter(
+    (scene) => scene.kind === "animation",
+  )
+  assert.equal(animations.length, 2)
+  for (const scene of animations) {
+    assert.equal(scene.round, 4)
+    assert.deepEqual(scene.connectedTables, [2, 7])
+    assert.deepEqual(scene.storyRoles, ["Q01"])
+  }
 })

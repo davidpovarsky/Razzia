@@ -6,14 +6,18 @@ import {
 import { baseInput, revision, opaqueId, digest } from "./schemas.ts"
 
 export const STUDIO_AUTHORING_VERSION = 5 as const
+
 export const studioCardKey = z.string().min(1).max(160)
+
 export const studioScreenKind = z.enum(
   authoredCardSchema.options.map((schema) => schema.shape.kind.value) as [
     AuthoredCard["kind"],
-    ...AuthoredCard["kind"][],
+    ...Array<AuthoredCard["kind"]>,
   ],
 )
+
 const boundedJson = z.string().min(2).max(32_768)
+
 export const studioPatchSchemas = [
   z.strictObject({
     kind: z.literal("add-card"),
@@ -46,10 +50,12 @@ export const studioPatchSchemas = [
     cardKey: studioCardKey,
   }),
 ] as const
+
 export const studioPatchSchema = z.discriminatedUnion(
   "kind",
   studioPatchSchemas,
 )
+
 export type StudioPatch = z.infer<typeof studioPatchSchema>
 
 export const studioCardRefSchema = z.strictObject({
@@ -62,6 +68,7 @@ export const studioCardRefSchema = z.strictObject({
     .regex(/^preview-question-[a-f0-9]{64}$/u)
     .optional(),
 })
+
 export const studioCapabilitiesSchema = z.strictObject({
   studioVersion: z.literal(STUDIO_AUTHORING_VERSION),
   documentFormat: z.literal("tada-show"),
@@ -97,12 +104,15 @@ export const studioCapabilitiesSchema = z.strictObject({
     nativeCards: z.number().int().positive(),
   }),
 })
+
 export const studioGameId = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/u)
+
 export const studioGameSelection = z.strictObject({
   ...baseInput,
   quizId: studioGameId,
   expectedRevision: revision.optional(),
 })
+
 export const studioGameData = z.strictObject({
   quizId: studioGameId,
   revision,
@@ -110,9 +120,11 @@ export const studioGameData = z.strictObject({
   cardRefs: z.array(studioCardRefSchema).min(1).max(128),
   baseDigest: digest,
 })
+
 export const studioGameMutationData = studioGameData.omit({
   authoredShowJson: true,
 })
+
 export const studioGameMutationBase = {
   ...baseInput,
   quizId: studioGameId,

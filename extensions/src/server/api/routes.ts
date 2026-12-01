@@ -198,16 +198,27 @@ export const createExtensionRoutes = (
   const studioAuthoring = createStudioNativeAuthoring(injections)
   const studioError = (error: unknown) => {
     const code = error instanceof ToolError ? error.code : "VALIDATION_FAILED"
-    const status =
-      code === "NOT_FOUND"
-        ? 404
-        : code === "REVISION_CONFLICT" || code === "REQUEST_KEY_REUSED"
-          ? 409
-          : code === "SCOPE_REQUIRED"
-            ? 403
-            : code === "DEPENDENCY_UNAVAILABLE"
-              ? 503
-              : 422
+    const status = (() => {
+      switch (code) {
+        case "NOT_FOUND":
+          return 404
+
+        case "REVISION_CONFLICT":
+
+        case "REQUEST_KEY_REUSED":
+          return 409
+
+        case "SCOPE_REQUIRED":
+          return 403
+
+        case "DEPENDENCY_UNAVAILABLE":
+          return 503
+
+        default:
+          return 422
+      }
+    })()
+
     return {
       body: {
         error: code,
@@ -218,23 +229,31 @@ export const createExtensionRoutes = (
   }
   app.get("/studio-capabilities", (c) => {
     c.header("Cache-Control", "private, no-store")
-    if (!requireManagerMiddleware)
+
+    if (!requireManagerMiddleware) {
       return c.json({ error: "Authentication required" }, 401)
+    }
+
     return c.json(studioCapabilities(true))
   })
   app.get("/studio-games/:id", (c) => {
     c.header("Cache-Control", "private, no-store")
-    if (!requireManagerMiddleware)
+
+    if (!requireManagerMiddleware) {
       return c.json({ error: "Authentication required" }, 401)
+    }
+
     try {
       const expected = c.req.query("expectedRevision")
       const revision =
         expected === undefined
           ? undefined
           : z.number().int().positive().parse(Number(expected))
+
       return c.json(studioAuthoring.get(c.req.param("id"), revision))
     } catch (error) {
       const failure = studioError(error)
+
       return c.json(failure.body, failure.status as ContentfulStatusCode)
     }
   })
@@ -244,8 +263,11 @@ export const createExtensionRoutes = (
     zValidator("json", studioNativeEditSchema),
     (c) => {
       c.header("Cache-Control", "private, no-store")
-      if (!requireManagerMiddleware)
+
+      if (!requireManagerMiddleware) {
         return c.json({ error: "Authentication required" }, 401)
+      }
+
       try {
         return c.json(
           studioAuthoring.edit(
@@ -256,6 +278,7 @@ export const createExtensionRoutes = (
         )
       } catch (error) {
         const failure = studioError(error)
+
         return c.json(failure.body, failure.status as ContentfulStatusCode)
       }
     },

@@ -174,11 +174,18 @@ export async function dispatch(
             Boolean(deps.studioGames),
             Boolean(deps.authoring?.semantic?.assets),
           )
+
           break
+
         case "get_studio_game":
+
         case "apply_studio_game_edit": {
-          if (!deps.studioGames) throw unavailable()
+          if (!deps.studioGames) {
+            throw unavailable()
+          }
+
           data = await deps.studioGames.call(p, name, inputs[name].parse(raw))
+
           break
         }
 

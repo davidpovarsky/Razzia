@@ -39,13 +39,20 @@ export const STUDIO_STYLE_FIELDS = [
 function jsonObject(raw: string): Record<string, unknown> {
   const value: unknown = JSON.parse(raw)
   finiteJson(value)
-  if (!value || typeof value !== "object" || Array.isArray(value))
+
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new ToolError("VALIDATION_FAILED")
+  }
+
   return value as Record<string, unknown>
 }
 function indexOf(show: TadaShowV1, key: string) {
   const index = show.cards.findIndex((card) => card.key === key)
-  if (index < 0) throw new ToolError("VALIDATION_FAILED")
+
+  if (index < 0) {
+    throw new ToolError("VALIDATION_FAILED")
+  }
+
   return index
 }
 function insert(
@@ -53,8 +60,10 @@ function insert(
   card: TadaShowV1["cards"][number],
   afterKey?: string,
 ) {
-  if (show.cards.some((item) => item.key === card.key))
+  if (show.cards.some((item) => item.key === card.key)) {
     throw new ToolError("VALIDATION_FAILED")
+  }
+
   const index =
     afterKey === undefined ? show.cards.length : indexOf(show, afterKey) + 1
   show.cards.splice(index, 0, card)
@@ -69,40 +78,56 @@ export function applyStudioPatch(show: TadaShowV1, patch: StudioPatch): void {
         authoredCardSchema.parse(jsonObject(patch.cardJson)),
         patch.afterCardKey,
       )
+
       break
+
     case "update-card": {
       const index = indexOf(show, patch.cardKey)
       const changes = jsonObject(patch.changesJson)
+
       if (
         ["key", "kind", "extraJson"].some((key) => Object.hasOwn(changes, key))
-      )
+      ) {
         throw new ToolError("VALIDATION_FAILED")
+      }
+
       show.cards[index] = authoredCardSchema.parse({
         ...show.cards[index],
         ...changes,
       })
+
       break
     }
+
     case "delete-card":
       show.cards.splice(indexOf(show, patch.cardKey), 1)
+
       break
+
     case "duplicate-card": {
       const copy = structuredClone(show.cards[indexOf(show, patch.cardKey)])
       copy.key = patch.newCardKey
       insert(show, copy, patch.afterCardKey ?? patch.cardKey)
+
       break
     }
+
     case "reorder-cards": {
       if (
         patch.cardKeys.length !== show.cards.length ||
         new Set(patch.cardKeys).size !== show.cards.length
-      )
+      ) {
         throw new ToolError("VALIDATION_FAILED")
+      }
+
       show.cards = patch.cardKeys.map((key) => show.cards[indexOf(show, key)])
+
       break
     }
+
     case "set-theme-overrides": {
       const input = jsonObject(patch.overridesJson)
+
       if (patch.cardKey) {
         show.cards[indexOf(show, patch.cardKey)].themeOverrides =
           scopedThemeOverridesSchema.parse(input)
@@ -116,20 +141,27 @@ export function applyStudioPatch(show: TadaShowV1, patch: StudioPatch): void {
           overrides: input,
         })
       }
+
       break
     }
+
     case "reset-card-style": {
       const card = show.cards[indexOf(show, patch.cardKey)]
-      for (const field of STUDIO_STYLE_FIELDS)
+      for (const field of STUDIO_STYLE_FIELDS) {
         Reflect.deleteProperty(card, field)
+      }
+
       break
     }
   }
+
   // References, quiz correctness and per-kind fields are checked before atomic write.
   tadaShowV1Schema.parse(show)
 }
+
 export function studioCardRefs(show: TadaShowV1) {
   const identities = deriveAuthoredShowPreviewIdentityMap(show)
+
   return show.cards.map((card, index) => ({
     cardNumber: index + 1,
     cardKey: card.key,
@@ -146,6 +178,7 @@ export function studioCardRefs(show: TadaShowV1) {
       : {}),
   }))
 }
+
 export function studioCapabilities(
   nativeLibrary: boolean,
   assetReferenceEdits = false,
@@ -203,27 +236,44 @@ export function stripPreservedStudioFields(
 ): string {
   const current = tadaShowV1Schema.parse(JSON.parse(currentRaw))
   const next = jsonObject(nextRaw)
-  if (!Array.isArray(next.cards)) throw new ToolError("VALIDATION_FAILED")
+
+  if (!Array.isArray(next.cards)) {
+    throw new ToolError("VALIDATION_FAILED")
+  }
+
   if (next.defaults !== undefined) {
-    if (canonicalJson(next.defaults) !== canonicalJson(current.defaults ?? {}))
+    if (
+      canonicalJson(next.defaults) !== canonicalJson(current.defaults ?? {})
+    ) {
       throw new ToolError("VALIDATION_FAILED")
+    }
+
     Reflect.deleteProperty(next, "defaults")
   }
+
   for (const rawCard of next.cards) {
-    if (!rawCard || typeof rawCard !== "object" || Array.isArray(rawCard))
+    if (!rawCard || typeof rawCard !== "object" || Array.isArray(rawCard)) {
       throw new ToolError("VALIDATION_FAILED")
+    }
+
     const card = rawCard as Record<string, unknown>
     const original = current.cards.find((item) => item.key === card.key)
     for (const field of STUDIO_STYLE_FIELDS) {
-      if (!Object.hasOwn(card, field)) continue
+      if (!Object.hasOwn(card, field)) {
+        continue
+      }
+
       if (
         !original ||
         canonicalJson(Reflect.get(original, field) ?? null) !==
           canonicalJson(card[field])
-      )
+      ) {
         throw new ToolError("VALIDATION_FAILED")
+      }
+
       Reflect.deleteProperty(card, field)
     }
+
     if (
       original &&
       (original.kind === "quiz" || original.kind === "survey") &&
@@ -234,22 +284,34 @@ export function stripPreservedStudioFields(
           !rawAnswer ||
           typeof rawAnswer !== "object" ||
           Array.isArray(rawAnswer)
-        )
+        ) {
           continue
-        const prior = original.answers[index]
-        if (!prior?.imageUrl) continue
+        }
+
+        const prior = original.answers.at(index)
+
+        if (!prior?.imageUrl) {
+          continue
+        }
+
         const answer = rawAnswer as Record<string, unknown>
         for (const field of ["imageUrl", "display", "alt", "imageTreatment"]) {
-          if (!Object.hasOwn(answer, field)) continue
+          if (!Object.hasOwn(answer, field)) {
+            continue
+          }
+
           if (
             canonicalJson(Reflect.get(prior, field) ?? null) !==
             canonicalJson(answer[field])
-          )
+          ) {
             throw new ToolError("VALIDATION_FAILED")
+          }
+
           Reflect.deleteProperty(answer, field)
         }
       }
     }
   }
+
   return canonicalJson(next)
 }

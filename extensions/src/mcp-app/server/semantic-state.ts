@@ -227,31 +227,49 @@ export function storedSemanticAdmission(
 
   const allowed = new Map<string, string>()
   const inspectAssets = (value: unknown, path: string[]): void => {
-    if (!value || typeof value !== "object") return
+    if (!value || typeof value !== "object") {
+      return
+    }
+
     for (const [key, child] of Object.entries(value)) {
       const next = [...path, key]
+
       if (
         typeof child === "string" &&
         /(?:url|image|src)$/iu.test(key) &&
         child
       ) {
-        if (policy.allowedPublicAssetUrls.has(child)) continue
-        const purpose = next.some((part) => /audio|music/iu.test(part))
-          ? "audio"
-          : next.includes("answers")
-            ? "answer-image"
-            : "background"
+        if (policy.allowedPublicAssetUrls.has(child)) {
+          continue
+        }
+
+        let purpose: SemanticAssetPurpose = "background"
+
+        if (next.includes("answers")) {
+          purpose = "answer-image"
+        }
+
+        if (next.some((part) => /audio|music/iu.test(part))) {
+          purpose = "audio"
+        }
+
         resolveStored(policy, child, contextFor(show, purpose, operation))
         allowed.set(JSON.stringify(next), child)
-      } else inspectAssets(child, next)
+      } else {
+        inspectAssets(child, next)
+      }
     }
   }
   // The full native schemas already validate style and animation values. Media
   // still needs the same per-purpose rights checks at read, preview and export.
-  for (const [index, card] of show.cards.entries())
+  for (const [index, card] of show.cards.entries()) {
     inspectAssets(card, ["cards", String(index)])
-  if (show.defaults?.showTheme && !same(actual, baseline))
+  }
+
+  if (show.defaults?.showTheme && !same(actual, baseline)) {
     inspectAssets(show.defaults.showTheme, ["defaults", "showTheme"])
+  }
+
   for (const [cardIndex, card] of show.cards.entries()) {
     if (card.kind !== "quiz" && card.kind !== "survey") {
       continue
@@ -326,8 +344,10 @@ export function applySemanticPatch(
 
   const show = readSemanticShow(raw)
   const studio = studioPatchSchema.safeParse(patch)
+
   if (studio.success) {
     applyStudioPatch(show, studio.data)
+
     return canonicalJson(show)
   }
 
@@ -469,7 +489,10 @@ export function reverseSemanticPatch(
 ): string {
   const current = readSemanticShow(currentRaw)
   const before = readSemanticShow(beforeRaw)
-  if (studioPatchSchema.safeParse(patch).success) return canonicalJson(before)
+
+  if (studioPatchSchema.safeParse(patch).success) {
+    return canonicalJson(before)
+  }
 
   switch (patch.kind) {
     case "set-title":
@@ -548,13 +571,21 @@ export function preserveSemanticState(
 
   for (const card of current.cards) {
     const sameCard = next.cards.find((item) => item.key === card.key)
+
     if (sameCard) {
       for (const field of STUDIO_STYLE_FIELDS) {
-        if (!Object.hasOwn(card, field)) continue
-        if (sameCard.kind !== card.kind) throw reject()
+        if (!Object.hasOwn(card, field)) {
+          continue
+        }
+
+        if (sameCard.kind !== card.kind) {
+          throw reject()
+        }
+
         Reflect.set(sameCard, field, structuredClone(Reflect.get(card, field)))
       }
     }
+
     if (
       (card.kind !== "quiz" && card.kind !== "survey") ||
       !card.answers.some((answer) => Boolean(answer.imageUrl))
