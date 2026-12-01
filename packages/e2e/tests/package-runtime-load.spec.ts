@@ -20,16 +20,16 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   test.setTimeout(420_000)
   const style = `${browserName}-load-${Date.now()}`
   const installed = await installRuntimeFixture(request, style)
-  await page.addInitScript(
-    (token) => {
-      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
-        return
-      }
+  await page.addInitScript((token) => {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
+      return
+    }
 
-      localStorage.setItem("token", token)
-    },
-    installed.token,
-  )
+    localStorage.setItem("token", token)
+  }, installed.token)
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
@@ -178,16 +178,16 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
 }, info) => {
   const style = `${browserName}-heavy-${Date.now()}`
   const installed = await installRuntimeFixture(request, style, true)
-  await page.addInitScript(
-    (token) => {
-      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
-        return
-      }
+  await page.addInitScript((token) => {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
+      return
+    }
 
-      localStorage.setItem("token", token)
-    },
-    installed.token,
-  )
+    localStorage.setItem("token", token)
+  }, installed.token)
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()

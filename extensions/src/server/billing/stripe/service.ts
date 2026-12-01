@@ -43,11 +43,16 @@ type SessionRow = IntentRow & {
 export class StripeBilling {
   readonly client: StripeBillingClient
   private draining = false
+  private readonly db: BillingDatabase
+  readonly config: StripeBillingConfig
+
   constructor(
-    private readonly db: BillingDatabase,
-    readonly config: StripeBillingConfig,
+    db: BillingDatabase,
+    config: StripeBillingConfig,
     request: typeof fetch = fetch,
   ) {
+    this.db = db
+    this.config = config
     this.client = new StripeBillingClient(config, request)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_stripe_sessions (
       session_id TEXT PRIMARY KEY, intent_id TEXT UNIQUE NOT NULL REFERENCES billing_intents(id),

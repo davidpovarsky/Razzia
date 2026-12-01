@@ -91,10 +91,13 @@ function append(form: URLSearchParams, key: string, value: unknown) {
 }
 
 export class StripeBillingClient {
-  constructor(
-    readonly config: StripeBillingConfig,
-    private readonly request: typeof fetch = fetch,
-  ) {}
+  readonly config: StripeBillingConfig
+  private readonly request: typeof fetch
+
+  constructor(config: StripeBillingConfig, request: typeof fetch = fetch) {
+    this.config = config
+    this.request = request
+  }
   async call(
     path: string,
     body?: Record<string, unknown>,

@@ -39,16 +39,16 @@ test("declarative package previews decoded private assets before installation", 
   const author = await login(page.request, "author")
   const stranger = await login(request, "stranger")
   const headers = { Authorization: `Bearer ${author.token}` }
-  await page.addInitScript(
-    (token) => {
-      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
-        return
-      }
+  await page.addInitScript((token) => {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
+      return
+    }
 
-      localStorage.setItem("token", token)
-    },
-    author.token,
-  )
+    localStorage.setItem("token", token)
+  }, author.token)
   const fixture = createPackageFixture(
     "declarative",
     `${browserName}-declarative`,
@@ -125,16 +125,16 @@ test("declarative package previews decoded private assets before installation", 
   try {
     const reviewerPage = await context.newPage()
     const reviewer = await login(reviewerPage.request, "reviewer")
-    await reviewerPage.addInitScript(
-      (token) => {
-        if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
-          return
-        }
+    await reviewerPage.addInitScript((token) => {
+      if (
+        window !== window.top ||
+        window.location.origin !== "http://127.0.0.1:3190"
+      ) {
+        return
+      }
 
-        localStorage.setItem("token", token)
-      },
-      reviewer.token,
-    )
+      localStorage.setItem("token", token)
+    }, reviewer.token)
     await reviewerPage.goto(
       `/manager/config?packageUpload=${encodeURIComponent(draft.uploadId)}&packageWorkspace=${encodeURIComponent(author.clientId)}`,
     )
@@ -166,16 +166,16 @@ test("one-file complete React installation without review, independent layouts, 
   const author = await login(page.request, "author"),
     stranger = await login(request, "stranger")
   const headers = { Authorization: `Bearer ${author.token}` }
-  await page.addInitScript(
-    (token) => {
-      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
-        return
-      }
+  await page.addInitScript((token) => {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
+      return
+    }
 
-      localStorage.setItem("token", token)
-    },
-    author.token,
-  )
+    localStorage.setItem("token", token)
+  }, author.token)
   const version = `1.0.${Math.floor(Date.now() / 1000)}`
   const style = `${browserName}-arcade`,
     fixture = createPackageFixture("complete", style, version)

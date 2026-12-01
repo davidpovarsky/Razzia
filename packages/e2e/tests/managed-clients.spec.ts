@@ -122,7 +122,10 @@ test("managed client code opens only assigned canonical games with the native cu
 }, info) => {
   const author = await login(page.request)
   await page.addInitScript((token) => {
-    if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
       return
     }
 
@@ -228,16 +231,16 @@ test("managed client code opens only assigned canonical games with the native cu
     // An existing owner's credential must remain stored but never be sent by
     // the separate client context, including after logout and back navigation.
     const existingOwner = await login(clientContext.request)
-    await clientContext.addInitScript(
-      (token) => {
-        if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
-          return
-        }
+    await clientContext.addInitScript((token) => {
+      if (
+        window !== window.top ||
+        window.location.origin !== "http://127.0.0.1:3190"
+      ) {
+        return
+      }
 
-        localStorage.setItem("token", token)
-      },
-      existingOwner.token,
-    )
+      localStorage.setItem("token", token)
+    }, existingOwner.token)
     const client = await clientContext.newPage()
     const credentialLeaks: string[] = []
     clientContext.on("request", (req) => {

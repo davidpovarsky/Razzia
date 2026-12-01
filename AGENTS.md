@@ -44,4 +44,4 @@ role assignments and approval requirements in older project documents.
 ## Design references
 
 Use docs/extensions/DESIGN_LANGUAGE.md for editor conventions and
- docs/extensions/plans/TDS_CATALOG.md for shared platform components.
+docs/extensions/plans/TDS_CATALOG.md for shared platform components.
