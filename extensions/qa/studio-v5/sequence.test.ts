@@ -20,7 +20,7 @@ describe("Studio V5 sequence acceptance", () => {
         time: 20,
       }),
     )
-    const { game, sockets, start, reachAnswers, lastStatus } = setup(
+    const { game, sockets, start, lastStatus } = setup(
       createQuizz(questions),
       ["Alice", "Bob"],
     )
@@ -28,7 +28,13 @@ describe("Studio V5 sequence acceptance", () => {
     try {
       await start()
       for (let i = 0; i < questions.length; i++) {
-        if (i > 0) await reachAnswers(questions[i], false)
+        if (i > 0) {
+          // Wait for the actual phase; previous advance ticks may already have
+          // consumed part of the next question's lead-in.
+          for (let tick = 0; tick < 60 && !game.roundManager.isCurrentlyAcceptingAnswers; tick += 1) {
+            await vi.advanceTimersByTimeAsync(250)
+          }
+        }
         expect(game.roundManager.currentQuestionIndex).toBe(i)
         expect(game.roundManager.isCurrentlyAcceptingAnswers).toBe(true)
         observed.push(game.roundManager.currentQuestionIndex)
@@ -101,7 +107,7 @@ describe("Studio V5 sequence acceptance", () => {
         advanceMode: "manual",
       },
       callbacks: {
-        onStartQuestion: (i) => observed.push(i),
+        onStartQuestion: (i) => { observed.push(i) },
         onFinish: finished,
         onBroadcastState: () => undefined,
       },

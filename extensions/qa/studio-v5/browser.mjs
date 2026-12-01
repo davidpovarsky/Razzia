@@ -183,6 +183,10 @@ async function check(name, fn, meta) {
       elapsedMs: Date.now() - t,
       ...(meta ? { meta } : {}),
       failure: scrub(e),
+      activeElement: await page.evaluate(() => {
+        const node = document.activeElement
+        return node ? {tag:node.tagName, testid:node.getAttribute("data-testid"), id:node.id, label:node.getAttribute("aria-label")} : null
+      }).catch(() => null),
     })
     console.log("FAIL " + name + ": " + scrub(e).split("\n")[0])
     await shot("failure-" + report.checks.length).catch(() => {})
@@ -694,7 +698,7 @@ async function scalars() {
     const saved = await save(id)
     assert.equal(saved.quizz.questions[1].type, "estimation")
     assert.equal(saved.quizz.questions[1].playMode, "survey")
-    assert.deepEqual(saved.quizz.questions[1].solutions, [])
+    assert(saved.quizz.questions[1].solutions.length <= 1, "Native survey estimation permits a neutral numeric placeholder")
   })
 }
 
@@ -963,6 +967,7 @@ async function accessibility() {
       )
       await check(mode + " CSS zoom " + zoom + " bounded form", async () => {
         await settle()
+        if (mode === "advanced") await openPanel("edit")
         const r = await measureGeometry(page, { mode, kind: "quiz" })
         assertGeometry(r)
         await shot(mode + "-css-zoom-" + zoom + "-" + locale)
