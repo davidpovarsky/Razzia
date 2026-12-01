@@ -1443,7 +1443,9 @@ async function forms() {
               )
               .click()
             await form
-              .locator("details.studio-simple-disclosure")
+              .locator(
+                ".studio-simple-fields > details.studio-simple-disclosure",
+              )
               .scrollIntoViewIfNeeded()
             await shot(
               `form-media-${mode}-${themeIds[0]}-${kind}-${locale}-${engine}-${width}-${height}`,
