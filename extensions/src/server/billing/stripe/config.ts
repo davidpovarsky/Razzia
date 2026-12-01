@@ -5,8 +5,8 @@ import { billingCatalogSchema, type BillingPlan } from "../../../core/billing"
 export const approvedSterlingAmounts = new Map([
   [20, 5000],
   [50, 7000],
-  [100, 8500],
-  [250, 13000],
+  [100, 10000],
+  [250, 20000],
 ])
 
 export interface StripeBillingConfig {

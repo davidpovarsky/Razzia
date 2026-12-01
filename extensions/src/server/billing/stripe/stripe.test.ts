@@ -17,7 +17,7 @@ import { StripeBilling } from "./service"
 import { BillingDatabase } from "../database"
 
 const participants = [20, 50, 100, 250],
-  amounts = [5000, 7000, 8500, 13000]
+  amounts = [5000, 7000, 10000, 20000]
 const plans = participants.map((n, i) => ({
   id: `single-${n}`,
   version: 1,
