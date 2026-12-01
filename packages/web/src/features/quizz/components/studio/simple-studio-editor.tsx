@@ -811,7 +811,29 @@ export function SimpleStudioEditor() {
           open={deleteId !== null}
           onOpenChange={(open) => {
             if (!open) {
+              const returnFocusId = deleteId
               setDeleteId(null)
+              requestAnimationFrame(() => {
+                // Cancel/Escape returns to its action; confirmed deletion focuses
+                // the surviving selection after the removed card leaves the DOM.
+                const originalCard = Array.from(
+                  container.current?.querySelectorAll<HTMLElement>(
+                    "[data-screen-id]",
+                  ) ?? [],
+                ).find((element) => element.dataset.screenId === returnFocusId)
+                const target =
+                  originalCard?.querySelector<HTMLElement>(
+                    '[data-testid="simple-card-delete"]',
+                  ) ??
+                  container.current?.querySelector<HTMLElement>(
+                    '[data-expanded="true"] [data-testid="simple-card-open"]',
+                  ) ??
+                  container.current?.querySelector<HTMLElement>(
+                    '[data-testid="simple-card-open"]',
+                  )
+                target?.focus({ preventScroll: true })
+                target?.scrollIntoView({ block: "nearest" })
+              })
             }
           }}
           title={label("Delete this screen?", "למחוק את המסך?")}
@@ -829,17 +851,6 @@ export function SimpleStudioEditor() {
             }
 
             setDeleteId(null)
-            requestAnimationFrame(() => {
-              const target =
-                container.current?.querySelector<HTMLElement>(
-                  '[data-expanded="true"] [data-testid="simple-card-open"]',
-                ) ??
-                container.current?.querySelector<HTMLElement>(
-                  '[data-testid="simple-card-open"]',
-                )
-              target?.focus({ preventScroll: true })
-              target?.scrollIntoView({ block: "nearest" })
-            })
           }}
         />
       </div>
