@@ -277,7 +277,7 @@ body:has(.studio-next)
   border-radius: 7px;
   background: #fff;
   color: var(--sn-ink);
-  font-size: 13px;
+  font-size: var(--studio-field-font-size, 13px);
   font-weight: 450;
   line-height: 1.55;
   padding: 9px 11px;
@@ -1374,7 +1374,7 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   input[data-testid^="answer-text-"] {
   color: inherit;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--studio-field-font-size, 15px);
   border: 0;
   background: transparent;
   padding: 5px 0;
@@ -1857,6 +1857,9 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   max-inline-size: 100%;
 }
 @media (max-width: 1279px) {
+  .studio-next {
+    --studio-field-font-size: 16px;
+  }
   .studio-next .studio-main-toolbar .studio-next-document-title {
     max-inline-size: none;
   }
@@ -1962,6 +1965,9 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   }
 }
 @media (pointer: coarse) {
+  .studio-next {
+    --studio-field-font-size: 16px;
+  }
   .studio-next
     :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
     :is(input, textarea, select) {
