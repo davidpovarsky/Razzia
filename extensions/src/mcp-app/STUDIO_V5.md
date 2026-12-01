@@ -54,6 +54,21 @@ scopes before and after invoking the native adapter. No production OAuth
 permission policy is broadened. Native tools are model-only; the existing widget
 allowlist is unchanged.
 
+The isolated temporary launcher permits the `studio-review-local` client to
+request four existing scopes for its validated **public-guest** and
+**loopback-qa** targets: `tadazz.catalog.read`, `tadazz.drafts.read`,
+`tadazz.drafts.write`, and `tadazz.library.write`. A permitted scope is not an
+issued grant: the ordinary OAuth consent, PKCE exchange, live account/grant,
+subject, audience, tenant ownership and per-tool checks still apply. A token
+that has only draft-read/write cannot use the three Studio tools above;
+discovery alone never grants permission. Existing legacy/private launcher
+clients and production OAuth policy remain unchanged.
+
+This four-scope configuration is limited to the authorized temporary review
+integration. The connected production Tadazz Gameshow Manual continues to expose
+its separately deployed legacy 25-tool metadata until a distinct production
+release and connector refresh are authorized.
+
 ## Shared commands
 
 `apply_game_edit` edits a private draft. `apply_studio_game_edit` edits an existing
@@ -276,7 +291,7 @@ the product commit, verifier hash, artifact hash, timestamps and actual checks.
 A valid MCP scope denial is a tool-error envelope with `SCOPE_REQUIRED` and
 `mcp/www_authenticate`; do not mistake it for a required HTTP 403.
 
-The final review product `cfe71dc4de34434beac779fd8690d7384f500ec3`
+The recorded review candidate `cfe71dc4de34434beac779fd8690d7384f500ec3`
 passed **67 transport assertions** on 2026-12-01. Its compiled index SHA256 was
 `8929bbf6e7660308ef2468b9f1430d21becd167372113eaee208631841fd0633`.
 The complete secretless report SHA256 was
