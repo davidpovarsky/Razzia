@@ -1,12 +1,12 @@
 import Button from "@razzia/web/components/Button"
 import { Redo2, Undo2 } from "lucide-react"
 import { useEffect } from "react"
+import { DropdownMenu } from "radix-ui"
 import { useTranslation } from "react-i18next"
 import { useStudioEditor } from "./studio-editor-context"
 
-export function StudioHistoryControls({ disabled }: { disabled: boolean }) {
+export function useStudioHistoryShortcuts(disabled: boolean) {
   const { canUndo, canRedo, undo, redo } = useStudioEditor()
-  const { t } = useTranslation()
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (
@@ -45,33 +45,76 @@ export function StudioHistoryControls({ disabled }: { disabled: boolean }) {
 
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [disabled, canUndo, canRedo, undo, redo])
+}
+
+export function StudioHistoryControls({
+  disabled,
+  menu = false,
+}: {
+  disabled: boolean
+  menu?: boolean
+}) {
+  const { canUndo, canRedo, undo, redo } = useStudioEditor()
+  const { t } = useTranslation()
+  const actions = [
+    {
+      id: "undo",
+      label: t("extensions:editor.undo"),
+      icon: Undo2,
+      enabled: canUndo,
+      run: undo,
+    },
+    {
+      id: "redo",
+      label: t("extensions:editor.redo"),
+      icon: Redo2,
+      enabled: canRedo,
+      run: redo,
+    },
+  ]
 
   return (
-    <div className="flex shrink-0 items-center gap-1">
-      <Button
-        type="button"
-        size="sm"
-        disabled={disabled || !canUndo}
-        className="bg-accent text-accent-foreground p-2"
-        aria-label={t("extensions:editor.undo")}
-        title={t("extensions:editor.undo")}
-        onClick={undo}
-        data-testid="studio-undo"
-      >
-        <Undo2 className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-      </Button>
-      <Button
-        type="button"
-        size="sm"
-        disabled={disabled || !canRedo}
-        className="bg-accent text-accent-foreground p-2"
-        aria-label={t("extensions:editor.redo")}
-        title={t("extensions:editor.redo")}
-        onClick={redo}
-        data-testid="studio-redo"
-      >
-        <Redo2 className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-      </Button>
+    <div
+      className={
+        menu ? "flex w-full flex-col gap-1" : "flex shrink-0 items-center gap-1"
+      }
+    >
+      {actions.map(({ id, label, icon: Icon, enabled, run }) => {
+        const unavailable = disabled || !enabled
+        const button = (
+          <Button
+            key={id}
+            type="button"
+            size="sm"
+            disabled={unavailable}
+            className={
+              menu
+                ? "ux-editor-secondary w-full justify-start gap-2"
+                : "bg-accent text-accent-foreground p-2"
+            }
+            aria-label={label}
+            title={label}
+            onClick={menu ? undefined : run}
+            data-testid={`studio-${id}`}
+          >
+            <Icon className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            {menu && <span>{label}</span>}
+          </Button>
+        )
+
+        return menu ? (
+          <DropdownMenu.Item
+            key={id}
+            asChild
+            disabled={unavailable}
+            onSelect={run}
+          >
+            {button}
+          </DropdownMenu.Item>
+        ) : (
+          button
+        )
+      })}
     </div>
   )
 }

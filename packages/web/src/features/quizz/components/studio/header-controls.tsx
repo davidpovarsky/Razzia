@@ -6,7 +6,10 @@ import {
   getTimelineKindOptions,
 } from "@razzia/extensions/editor"
 import { useStudioEditor } from "./studio-editor-context"
-import { StudioHistoryControls } from "./studio-history-controls"
+import {
+  StudioHistoryControls,
+  useStudioHistoryShortcuts,
+} from "./studio-history-controls"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import { useTranslation } from "react-i18next"
 import { useEffect, useState } from "react"
@@ -19,6 +22,7 @@ export function StudioHeaderNavigation({
   disabled?: boolean
 }) {
   const { activeTab, setActiveTab } = useStudioEditor()
+  useStudioHistoryShortcuts(disabled)
   const { t, i18n } = useTranslation()
   const [compact, setCompact] = useState(
     () => window.matchMedia("(max-width: 1279px)").matches,
@@ -88,7 +92,7 @@ export function StudioHeaderNavigation({
                   ))}
                   <DropdownMenu.Separator className="studio-header-menu-separator" />
                   <div className="studio-header-history">
-                    <StudioHistoryControls disabled={disabled} />
+                    <StudioHistoryControls disabled={disabled} menu />
                   </div>
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>

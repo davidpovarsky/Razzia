@@ -5,6 +5,7 @@ import {
 import { ArrowLeft, Play, Plus, Save } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { EditorEditingModeControl } from "./studio/editor-editing-mode"
+import { useStudioNextUi } from "./studio/studio-next-ui"
 import { useCompositeQuizzSave } from "./studio/use-composite-quizz-save"
 import { StudioDraftDialog } from "./studio/studio-draft-dialog"
 import { useStudioEditor } from "./studio/studio-editor-context"
@@ -35,8 +36,8 @@ const QuizzEditorHeader = () => {
     handleReloadConflict,
     handleForceOverwriteConflict,
   } = useCompositeQuizzSave()
-  const { storageIssue, setActiveTab, selectedKind, addTimelineCard } =
-    useStudioEditor()
+  const { storageIssue, setActiveTab, addTimelineCard } = useStudioEditor()
+  const { addKind } = useStudioNextUi()
   const headerRef = useRef<HTMLElement>(null)
   const { t } = useTranslation()
 
@@ -161,7 +162,7 @@ const QuizzEditorHeader = () => {
             data-testid="editor-add-screen-btn"
             onClick={() => {
               setActiveTab("questions")
-              addTimelineCard(selectedKind)
+              addTimelineCard(addKind)
             }}
           >
             <Plus size={18} aria-hidden="true" />
