@@ -1,0 +1,17 @@
+{
+  "recordedUTC": "2026-11-30T23:20:59.973152+00:00",
+  "country": "GB",
+  "chargesEnabled": true,
+  "payoutsEnabled": true,
+  "detailsSubmitted": true,
+  "cardPayments": "active",
+  "currentlyDue": null,
+  "pastDue": null,
+  "disabledReason": null,
+  "merchantAccountReady": true,
+  "getRequestsOnly": true,
+  "realCharge": false,
+  "exactOwnerAccountVerified": true,
+  "keyReceivedAndVerified": true,
+  "secretValuesIncluded": false
+}

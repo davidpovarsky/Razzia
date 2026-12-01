@@ -1,0 +1,20 @@
+{
+  "recordedUTC": "2026-11-30T23:42:39.731814+00:00",
+  "id": "we_1UheDTR1HBLZM2JLWcgvxG0x",
+  "url": "https://tadazz.com/api/billing/webhooks/stripe",
+  "livemode": true,
+  "status": "disabled",
+  "events": [
+    "checkout.session.completed",
+    "checkout.session.async_payment_succeeded",
+    "checkout.session.async_payment_failed",
+    "checkout.session.expired",
+    "payment_intent.payment_failed",
+    "charge.refunded",
+    "charge.dispute.created",
+    "charge.dispute.closed"
+  ],
+  "signingSecretStoredPrivately": true,
+  "realCharge": false,
+  "activation": "Only after qualified app receiver/config deployment"
+}

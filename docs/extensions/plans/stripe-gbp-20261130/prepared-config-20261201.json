@@ -1,0 +1,14 @@
+{
+  "source": "b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac",
+  "actualConfigReaderAccepted": true,
+  "preparedEnabled": false,
+  "preparedLiveReady": false,
+  "automaticTax": false,
+  "catalogPlans": 4,
+  "bothRoutingGatesRequired": true,
+  "productionCatalogSHA256": "47d45b2467175f05be5566781177290146f91ff62956add22b5864edfc9a1a9c",
+  "externalRequests": 0,
+  "productionModified": false,
+  "realCharge": false,
+  "verificationToolChunk": "7e3e17"
+}

@@ -1,0 +1,86 @@
+{
+  "source": "a8a0833d2ac6529880c2b4691279cb4cf881d33e",
+  "offers": [
+    {
+      "session": "cs_test_a0pkpFmhBeomQQ7cyZEaYAUgL3vtkUquJrVOmcnjO1QH68aamiOunh5HRB",
+      "price": "price_1Uhe4NJmwltIFN1uaPJQrIuH",
+      "paymentIntent": "pi_3Uhe7IJmwltIFN1u0HLlJJmb",
+      "currency": "GBP",
+      "amountReceivedMinor": 5000,
+      "taxMinor": 0,
+      "livemode": false
+    },
+    {
+      "session": "cs_test_a0Gnd0TwMdSbloEcuVffo1Mv3ezNswKA8voeTLn1XYcpyZRMvc3qxXEXSb",
+      "price": "price_1Uhe4NJmwltIFN1uOJRk74dY",
+      "paymentIntent": "pi_3Uhe7mJmwltIFN1u0T1sxV9j",
+      "currency": "GBP",
+      "amountReceivedMinor": 7000,
+      "taxMinor": 0,
+      "livemode": false
+    },
+    {
+      "session": "cs_test_a0uMGYf6DaDD7XkXSsRHpwx7xMpEgCUHbpPYtFNctT4vMWcFFf1OfYQU1A",
+      "price": "price_1Uhe4NJmwltIFN1u00OsiZ6T",
+      "paymentIntent": "pi_3Uhe8CJmwltIFN1u0r4UoxBZ",
+      "currency": "GBP",
+      "amountReceivedMinor": 8500,
+      "taxMinor": 0,
+      "livemode": false
+    },
+    {
+      "session": "cs_test_a0hqRfs5wFnniUpB4X3oW7qJXyJyxmlHuYUfXjzHWsGAeA5OYvP4LMow8k",
+      "price": "price_1Uhe4OJmwltIFN1u1VGfDmOI",
+      "paymentIntent": "pi_3Uhe8oJmwltIFN1u0xphCpLk",
+      "currency": "GBP",
+      "amountReceivedMinor": 13000,
+      "taxMinor": 0,
+      "livemode": false
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_1Uhe7JJmwltIFN1ucHM4vNa7",
+      "processed": 1,
+      "attempts": 1
+    },
+    {
+      "id": "evt_1Uhe7nJmwltIFN1u9EaLbKig",
+      "processed": 1,
+      "attempts": 1
+    },
+    {
+      "id": "evt_1Uhe8DJmwltIFN1ubFW1kB70",
+      "processed": 1,
+      "attempts": 1
+    },
+    {
+      "id": "evt_1Uhe8pJmwltIFN1uSYc69PhP",
+      "processed": 1,
+      "attempts": 1
+    }
+  ],
+  "grants": [
+    {
+      "participants": 20,
+      "active": 1
+    },
+    {
+      "participants": 50,
+      "active": 1
+    },
+    {
+      "participants": 100,
+      "active": 1
+    },
+    {
+      "participants": 250,
+      "active": 1
+    }
+  ],
+  "signedPayloadsSubmittedEach": 2,
+  "realCharge": false,
+  "liveRoutingEnabled": false,
+  "reusedAtSource": "b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac",
+  "reuseReason": "Runtime source unchanged; follow-up adds three no-tax control tests only."
+}

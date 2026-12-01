@@ -1,0 +1,62 @@
+{
+  "recordedUTC": "2026-11-30T23:34:26.108Z",
+  "source": "a8a0833d2ac6529880c2b4691279cb4cf881d33e",
+  "realCharge": false,
+  "productionRoutingEnabled": false,
+  "quotes": [
+    {
+      "participants": 20,
+      "product": "prod_Vj68ny4B0LK31h",
+      "price": "price_1Uhe3CR1HBLZM2JLC7zO0EhC",
+      "currency": "gbp",
+      "amountMinor": 5000,
+      "taxMinor": 0,
+      "automaticTax": false,
+      "adaptivePricing": false,
+      "paymentStatus": "unpaid",
+      "expired": true,
+      "sessionSHA256": "950eba5fdb9dce2f5f1969ea9b94d789ac7e3fc2e0d91dce6333eddfea8fcff2"
+    },
+    {
+      "participants": 50,
+      "product": "prod_Vj684A0hiWUT7a",
+      "price": "price_1Uhe3ER1HBLZM2JLL1eo48oe",
+      "currency": "gbp",
+      "amountMinor": 7000,
+      "taxMinor": 0,
+      "automaticTax": false,
+      "adaptivePricing": false,
+      "paymentStatus": "unpaid",
+      "expired": true,
+      "sessionSHA256": "d4b1bcb906ebbe051590b27ca1446c7f21fac9fe1ec0f5726f280cc8b366959b"
+    },
+    {
+      "participants": 100,
+      "product": "prod_Vj687gxSVN7KnP",
+      "price": "price_1Uhe3FR1HBLZM2JLCc3lGv4d",
+      "currency": "gbp",
+      "amountMinor": 8500,
+      "taxMinor": 0,
+      "automaticTax": false,
+      "adaptivePricing": false,
+      "paymentStatus": "unpaid",
+      "expired": true,
+      "sessionSHA256": "0adc06f560293b261ed7c63cc9d28141fc9559fd68df4e8070ea2bdd2eac6e93"
+    },
+    {
+      "participants": 250,
+      "product": "prod_Vj68P6PIiVdqfv",
+      "price": "price_1Uhe3GR1HBLZM2JLk6VmYVR0",
+      "currency": "gbp",
+      "amountMinor": 13000,
+      "taxMinor": 0,
+      "automaticTax": false,
+      "adaptivePricing": false,
+      "paymentStatus": "unpaid",
+      "expired": true,
+      "sessionSHA256": "982125f01dc4d0b98772b10460dce051867fe93784d80e6748272e20d751c2ee"
+    }
+  ],
+  "reusedAtSource": "b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac",
+  "reuseReason": "Only additional Stripe test cases changed; adapter/runtime/config inputs are identical."
+}

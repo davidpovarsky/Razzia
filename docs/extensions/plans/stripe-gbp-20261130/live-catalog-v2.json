@@ -1,0 +1,42 @@
+{
+  "recordedUTC": "2026-11-30T23:32:02.209533+00:00",
+  "catalogTag": "gbp-v2-20261201",
+  "realCharge": false,
+  "taxSettingsChanged": false,
+  "routingEnabled": false,
+  "offers": [
+    {
+      "plan": "single-20",
+      "product": "prod_Vj68ny4B0LK31h",
+      "price": "price_1Uhe3CR1HBLZM2JLC7zO0EhC",
+      "currency": "GBP",
+      "amountMinor": 5000,
+      "livemode": true
+    },
+    {
+      "plan": "single-50",
+      "product": "prod_Vj684A0hiWUT7a",
+      "price": "price_1Uhe3ER1HBLZM2JLL1eo48oe",
+      "currency": "GBP",
+      "amountMinor": 7000,
+      "livemode": true
+    },
+    {
+      "plan": "single-100",
+      "product": "prod_Vj687gxSVN7KnP",
+      "price": "price_1Uhe3FR1HBLZM2JLCc3lGv4d",
+      "currency": "GBP",
+      "amountMinor": 8500,
+      "livemode": true
+    },
+    {
+      "plan": "single-250",
+      "product": "prod_Vj68P6PIiVdqfv",
+      "price": "price_1Uhe3GR1HBLZM2JLk6VmYVR0",
+      "currency": "GBP",
+      "amountMinor": 13000,
+      "livemode": true
+    }
+  ],
+  "commercialApproval": "Later owner updates in Asana1221024190438728 supersede the earlier sandbox amounts."
+}

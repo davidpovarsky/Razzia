@@ -1,0 +1,80 @@
+{
+  "recordedUTC": "2026-12-01T00:39:10.660728+00:00",
+  "source": "b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac",
+  "requiredOriginalCaseIdentities": 8,
+  "requiredBrowserInstances": 14,
+  "observedPassed": 3,
+  "observedFailed": 11,
+  "skipped": 0,
+  "flaky": 0,
+  "qualified": false,
+  "trustedSuccessStatusPosted": false,
+  "productionModified": false,
+  "lanes": [
+    {
+      "lane": "package-runtime",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T00:09:22.888Z",
+        "duration": 586252.8269999999,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 9,
+        "flaky": 0
+      },
+      "reportSHA256": "1c2dc45134e1e40381d154721edfd3cc9bd7d604a21c067f580750d164ae5076",
+      "qaImage": "sha256:c8b04d7941b44f7d26f1e42eda3c15e7e5f712bc85769802e9e2fddc3e907677",
+      "workerImage": "sha256:1f8c67c6f49a8f5b48398c836bb447f69842580ff1100269f1bb5ba72901be45"
+    },
+    {
+      "lane": "package-sequence",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T00:19:11.505Z",
+        "duration": 67607.462,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "00772cf5481d148d1ed0d32d19d0747f58cd97ed8c86d88f8ebe63a4dfefa2f1",
+      "qaImage": "sha256:c8b04d7941b44f7d26f1e42eda3c15e7e5f712bc85769802e9e2fddc3e907677",
+      "workerImage": "sha256:1f8c67c6f49a8f5b48398c836bb447f69842580ff1100269f1bb5ba72901be45"
+    },
+    {
+      "lane": "staged-release",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T00:20:21.787Z",
+        "duration": 611216.791,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "fd6518bb629196fbdd95ff67cfbc51fc1c2c6824ba76d7cda2e94bee60a7c71a",
+      "qaImage": "sha256:c8b04d7941b44f7d26f1e42eda3c15e7e5f712bc85769802e9e2fddc3e907677",
+      "workerImage": "sha256:1f8c67c6f49a8f5b48398c836bb447f69842580ff1100269f1bb5ba72901be45"
+    }
+  ],
+  "diagnostic": {
+    "case": "managed client code opens only assigned canonical games with the native custom host and display",
+    "project": "chromium",
+    "result": "failed",
+    "runtimeDocumentHTTPStatus": 200,
+    "finalFallbackCode": "HANDSHAKE_OR_HEARTBEAT_TIMEOUT",
+    "authInitScriptErrors": "localStorage access in opaque sandbox frames",
+    "soleCauseEstablished": false,
+    "additionalStaticMismatch": "An empty lobby joinUrl is rejected by runtimeSnapshotSchema; causal relationship to this run is not established.",
+    "proposedCorrectionApplied": false,
+    "scopeExceptionRequestedFor": [
+      "packages/e2e/tests/managed-clients.spec.ts",
+      "packages/e2e/tests/package-runtime.spec.ts",
+      "packages/e2e/tests/package-runtime-load.spec.ts"
+    ],
+    "scopeApproval": "pending",
+    "sandboxIsolationWeakened": false,
+    "assertionsModified": false,
+    "privateArtifactsPublished": false
+  }
+}

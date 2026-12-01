@@ -1,117 +1,127 @@
-# Stripe GBP addition â€” single owner 30 November 2026
+# Stripe GBP provider — verified status, 1 December 2026
 
-Owner explicitly selected creation of Goldy's UK Stripe account and completion
-of the additional provider. Creem and Paddle remain preserved. Base product
-revision da7774cf85f49ff80c034182a94f4f9f7c6dd084; preceding documentation-only
-selection receipt 68af47416d00440a0410c1e3aaf7d17dfb12f214. Single owner chat
-01a22d09-af12-7b43-b55f-79dc072ae9ff. No duplicate agent. Unapproved Studio UX
-is excluded. No real charge is authorized.
+Stripe is prepared as an additional provider for fixed one-time GBP licences.
+Public production routing remains OFF. No real-money charge was authorized or
+performed. Creem remains the existing primary provider; its orders, credentials,
+webhooks and refund paths and the existing Paddle integration are preserved.
+Paddle is still awaiting approval. The later owner choice of Stripe superseded
+Dodo. This pricing chat remains the only writer.
 
-Before upstream edits, scoped touch ledger:
+## Current source and approved prices
 
-- packages/socket/src/api/extensions/billing-routes.ts: add signed Stripe
-  webhook and provider-specific owned checkout status; preserve Creem/Paddle.
-- packages/web/src/features/manager/billing/open-checkout.ts and index.tsx:
-  accept only validated Stripe-hosted checkout redirects and owned return IDs.
-  Validation: focused new adapter/routing/security tests, all package tests,
-  existing Creem regressions, API and browser acceptance, then genuine sandbox
-  transactions. No live activation until merchant/account readiness is proven.
-- packages/web/src/features/manager/billing/open-checkout.test.ts: focused
-  provider redirect acceptance, session binding and Creem/Paddle regressions.
-- Release packaging follow-up: extensions/package.json must expose the existing
-  media/answer-image-treatment module already imported by the ordinary frontend.
-  No implementation/UX change. Refresh
-  docs/extensions/plans/tds-tokens.json using the existing generator and unchanged
-  production tokens to satisfy its deterministic registry check. These two
-  packaging/generated-data corrections are required by the fresh CI build.
+Application candidate: `b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac`.
+Draft [PR 19](https://github.com/davidpovarsky/Razzia/pull/19) targets the exact
+deployed base `27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c`; the already deployed
+readability changes are preserved. No main merge or new deployment occurred.
+This evidence branch records results without changing the application candidate.
 
-Account: the owner completed registration/sign-in. The dashboard's sandbox
-switch links the tested sandbox acct_1UgqJ1JmwltIFN1u to the exact live account
-provided by the owner, acct_1UhX2jR1HBLZM2JL. Sandbox country GB was verified
-through the official API. The sandbox's business email is billing@tadazz.com.
-No live approval, real charge, live key, or live price creation is claimed.
+Later owner comments supersede the November 30 £45/65/80/125 catalog:
 
-Implemented: four fixed one-time GBP prices, separate provider/product routing,
-frozen intent/product bindings, canonical Checkout and settled PaymentIntent
-amount/currency verification, signed durable event inbox, one-time fulfilment,
-refund/dispute processing, tenant ownership and sandbox/live isolation. Both
-merchant approval and readiness flags are required for new live Stripe sales.
-Existing Stripe orders remain recoverable when new routing is disabled;
-Creem and Paddle retain their routes. Providers reconcile independently.
+| Participants | Exact one-time GBP total | Minor units |
+| ------------ | ------------------------ | ----------- |
+| 20           | £50                      | 5000        |
+| 50           | £70                      | 7000        |
+| 100          | £85                      | 8500        |
+| 250          | £130                     | 13000       |
 
-Actual provider acceptance on 30 November 2026:
+All four v2 live prices are active one-time GBP prices with fixed amounts.
+Earlier v1 prices are retained but excluded from the intended production mapping.
+No FX estimates, Adaptive Pricing, discounts or shipping modify these totals.
 
-| Participants | Exact sandbox charge | Licence after signed webhook |
-| ------------ | -------------------- | ---------------------------- |
-| 20           | GBP 45.00            | One                          |
-| 50           | GBP 65.00            | One                          |
-| 100          | GBP 80.00            | One                          |
-| 250          | GBP 125.00           | One                          |
+## Credential, merchant and tax readiness
 
-All four hosted checkouts were submitted through the browser with Stripe's
-published test card. PaymentIntents were read back from the official API:
-livemode=false, GBP, exact amount_received, succeeded. The application adapter
-received eight genuine CLI-forwarded signed events (four completions, one
-decline, one expiration, two refunds). The harness submitted each received
-signed payload twice; each event persisted/processed once. A declined card
-and browser cancellation granted nothing; retry after decline succeeded.
-GBP 10 partial refund retained the 20-participant licence; refund of the
-remaining GBP 35 revoked it. Unsigned webhook returned HTTP 400.
+The existing replacement restricted key was received and stored outside Git in
+the protected credential directory. It successfully read canonical payment,
+refund, dispute and webhook data and created products, prices and unpaid
+Checkout sessions. No additional key was created, rotated or deleted.
+The exact owner-provided GB account has payments/payouts enabled, active card
+payments and no currently/past-due requirements or disabled reason.
+See `live-readiness-20261201.json`.
 
-The real provider exposed two compatibility issues that are now covered:
-Stripe can return /g/pay as well as /c/pay hosted URLs; both require the exact
-Stripe host and bound session ID. Adaptive Pricing offered ILS initially;
-it is explicitly disabled per session and validated in canonical responses.
-The displayed and settled amounts were GBP after this correction.
+Automatic tax collection is configurable using `STRIPE_AUTOMATIC_TAX=false`.
+The approved configuration uses that value. The tax policy is frozen per intent;
+legacy orders retain their original policy. No tax registrations or live tax
+settings were invented. Canonical server checks still require exact product,
+price, currency, amount and succeeded PaymentIntent before fulfilment.
 
-Evidence: sandbox-evidence.json, exact harness sources (*.source.txt), and
-the test logs in this directory. No signing/API secrets or customer/card data
-are included. Sandbox tax settings are fixtures (GB, inclusive, general
-electronically supplied services); they are not live merchant tax approval.
+## Actual payment evidence
 
-Final scoped verification: 114 billing/core/display tests passed on portable
-Node 24.22.0, plus 10 web redirect/provider regressions (124 total). Existing
-Creem and Paddle regressions are included. Scoped typed lint reports zero
-diagnostics for 11 files / 233 rules. The final follow-up preserves primary
-provider error identity when Stripe is absent and restores resolved disputes
-without undoing full-refund revocation. The positive-inclusive-tax fixture is
-backed by an actual sandbox API quote: GBP 45 subtotal/total with GBP 7.50 tax,
-Adaptive Pricing disabled. That unpaid session was explicitly expired; this
-tax quote is not claimed as an additional settled transaction.
+All four revised sandbox hosted checkouts settled GBP 50/70/85/130 using Stripe's
+published test card. Four genuine signed completion events were each delivered
+twice to the adapter; each was processed once and granted exactly one licence.
+See `sandbox-v2-settlement.json`. These transactions ran on `a8a0833`; `b88900b`
+changes tests only, so the runtime evidence is explicitly reused with provenance.
 
-GitHub CI on 6a1c832770622d4aa6d507b5bf3fb63cffc5e184 built the ordinary
-server and frontend successfully. All six dedicated billing E2E cases passed,
-and the unchanged 153-case discovery ledger passed. Full CI is not green:
-two demo-catalog unit assertions fail (589/591 passed), 44 formatting warnings
-are in files identical to deployed da7774cf (see baseline-format-proof.json),
-and the platform raw-control guard reports two unchanged interface files.
-Other UI/media suites fail and the required trusted operator result is absent.
-These are release blockers, not waived checks. See ci-verification.json for
-the exact run/jobs and observed failures; final-head CI remains separately
-required. No unapproved UX or CI guard was modified to conceal these results.
+The actual adapter also created all four live v2 sessions. Each was read back as
+unpaid, exact GBP total, tax zero, automatic/adaptive pricing disabled and no
+PaymentIntent. Each was explicitly expired and granted no licence.
+See `live-unpaid-v2.json`. No live card was entered or payment submitted.
 
-A broader Oracle run was started on an earlier source revision, but no
-terminal result is claimed: both pinned Tailscale SSH and host-key-verified
-public SSH became unavailable; SentinelX reported agent_disconnected. Reuse
-its logs if the host returns. Windows free space was freshly measured at
-26,010,378,240 bytes; no cleanup of active data was performed by this task.
+Earlier genuine sandbox decline, cancellation and partial/full refund evidence
+remains in `sandbox-evidence.json` at its original source and earlier amounts.
+It is not presented as a new v2 transaction. Current no-tax failure, cancellation,
+duplicate event and refund controls are covered by the updated Stripe tests.
 
-Production was freshly inspected: da7774cf85f49ff80c034182a94f4f9f7c6dd084,
-image sha256:ac7d6223bf28f2246791f69ad48f067042676a67b3da44090e0008924e2ebaff,
-primary Creem, no TADAZZ_STRIPE_ENABLED. No new deployment. Last measured root
-free space 57,872,384 bytes; no heavy build or destructive cleanup was started
-there. The existing encrypted Development Archive receipt for the preceding
-pricing release remains retained; it is not a Stripe build receipt.
+The signed live webhook is provisioned but DISABLED pending a qualified app
+receiver/config deployment. Its signing secret is stored privately.
+See `live-webhook-prepared.json`; do not enable it before readiness is proven.
 
-Owner steps: finish merchant onboarding/identity, bank and final financial
-account confirmation at the live account onboarding page; then approve the
-real tax setup, verify live account eligibility and create separate live GBP
-products/credentials through the secure channel. Live routing stays OFF until
-that and release readiness are proven. A manual owner request is pending in
-the pricing chat. No real-money transaction is authorized.
+## Verification and release gate
 
-Original sandbox implementation: d67ade522dfca86bcbba62767b05cb4b4d0721a7.
-The original settlement receipt retains its actual source provenance. Final
-follow-up source fingerprints and scoped test log hashes are recorded in
-final-verification.json. Draft PR: https://github.com/davidpovarsky/Razzia/pull/19
-against the deployed-source base; no merge or new deployment has occurred.
+137 focused cases are supported by evidence composition: 58 current Stripe
+cases, 66 unchanged billing/core cases, corrected display 3/3, and 10 unchanged
+web redirect/provider regressions. This is not a fresh single 137-case invocation.
+Original logs, the one corrected display-fixture encoding failure and the
+successful rerun provenance are retained. Scoped typed lint reports zero
+errors; `git diff --check` passed. See `verification-20261201.json`.
+
+[Candidate CI](https://github.com/davidpovarsky/Razzia/actions/runs/46539849496)
+passed billing E2E 6/6, the original 153-case identity ledger and ordinary package
+compilation. General CI is not green: unchanged demo-catalog assertions,
+formatting/raw-control failures and other UI/media failures remain. No waiver
+or trusted operator success status was posted.
+
+The mandatory operator contract retains eight original case identities across
+14 browser instances. Isolated GCP execution on the exact candidate passed 3,
+failed 11, skipped 0 and reported no flaky cases. The runtime HTML returned HTTP
+200, but the managed-client game frame reached a handshake/heartbeat timeout.
+Auth init scripts also access localStorage in opaque frames. That is a concrete
+harness error, but it is not established as the sole cause: the sequence case
+already guards top-frame auth and still fails. A separate empty-lobby-URL schema
+mismatch is inherited. See `operator-qualification-20261201.json`.
+
+A seven-initializer auth-frame correction is prepared for review in three E2E
+files (`proposed-e2e-auth-frame-scope.patch`). It changes no assertions, case identities or sandbox policy. It has not
+been applied: the repository's permitted upstream path list excludes
+`packages/e2e`, so an explicit path-scope exception was requested in this chat.
+Unapproved UX and the required operator gate remain unchanged.
+
+## Artifact and production state
+
+The production site, full-show widget and full native host were built on the
+primary x86_64 GCP development server with rebuilt dependencies. The exact
+current production renderer JS/CSS pins are preserved. The native-host entry is
+included; the ordinary socket build is not substituted for that entry.
+The overlay contains 33 files / 9,193,843 bytes and preserves 498 inherited files.
+Archive SHA-256:
+`84c3e516abc48dd7dd285586ab68f675a8686b727ae6622bc7b25cea39491c49`.
+The existing encrypted Development Archive upload, readback and restoration to
+a new path all verified the same hash. No active data was deleted.
+See `release-package-20261201.json`.
+
+London production is unchanged at `27acc92e`, image
+`sha256:f2e15049b6b45ba6b3e7b671495c1b234c948eda7c93e6cd85007269fa7026ab`.
+Creem remains primary and the public catalog remains USD-only. Stripe routing
+is OFF. Last measured London free space was 88,621,056 bytes; no heavy build or
+active-data cleanup ran there. The existing complete private backup is retained;
+it contains credentials and is not uploaded as public build evidence.
+
+Next: obtain the scoped test-path exception, diagnose and qualify the unchanged
+operator acceptance contract, resolve remaining required release checks, stage
+an incremental image with verified disk fit and rollback, install protected v2
+config, enable the ready receiver, then verify public GBP routing and Creem
+regression without charging a real card. The task stays open until that succeeds.
+
+Original implementation/history is retained in Git and the earlier receipts.
+Official references: [Checkout](https://docs.stripe.com/api/checkout/sessions/create),
+[webhooks](https://docs.stripe.com/webhooks), [testing](https://docs.stripe.com/testing).

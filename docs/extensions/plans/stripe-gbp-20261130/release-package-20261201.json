@@ -1,0 +1,20 @@
+{
+  "revision": "b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac",
+  "archive": "stripe-release-b88900b.tar.gz",
+  "bytes": 2792139,
+  "sha256": "84c3e516abc48dd7dd285586ab68f675a8686b727ae6622bc7b25cea39491c49",
+  "manifestSha256": "0c522d4b8a75da5cd9d0c3cc8e0decd0a5d77b21c9eaaaed5eec81d74af899ca",
+  "providedFiles": 33,
+  "providedBytes": 9193843,
+  "inheritedFiles": 498,
+  "noSecretsIncluded": true,
+  "nativeRendererPreserved": true,
+  "releaseQualified": false,
+  "encryptedArchive": {
+    "remote": "dev_archive_crypt:builds/tadazz-stripe/b88900b2dbcf39d34cb9c6c67be5acf3d8e7d9ac/stripe-release-b88900b.tar.gz",
+    "uploadReadbackVerified": true,
+    "restoreToNewPathVerified": true,
+    "restoredSHA256": "84c3e516abc48dd7dd285586ab68f675a8686b727ae6622bc7b25cea39491c49",
+    "localCopiesDeleted": false
+  }
+}

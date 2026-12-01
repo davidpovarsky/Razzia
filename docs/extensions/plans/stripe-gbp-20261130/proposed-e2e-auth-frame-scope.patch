@@ -1,0 +1,107 @@
+--- a/packages/e2e/tests/managed-clients.spec.ts
++++ b/packages/e2e/tests/managed-clients.spec.ts
+@@ -122,6 +122,10 @@
+ }, info) => {
+   const author = await login(page.request)
+   await page.addInitScript((token) => {
++    if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++      return
++    }
++
+     localStorage.setItem("token", token)
+     localStorage.setItem("i18nextLng", "en")
+   }, author.token)
+@@ -225,7 +229,13 @@
+     // the separate client context, including after logout and back navigation.
+     const existingOwner = await login(clientContext.request)
+     await clientContext.addInitScript(
+-      (token) => localStorage.setItem("token", token),
++      (token) => {
++        if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++          return
++        }
++
++        localStorage.setItem("token", token)
++      },
+       existingOwner.token,
+     )
+     const client = await clientContext.newPage()
+--- a/packages/e2e/tests/package-runtime.spec.ts
++++ b/packages/e2e/tests/package-runtime.spec.ts
+@@ -40,7 +40,13 @@
+   const stranger = await login(request, "stranger")
+   const headers = { Authorization: `Bearer ${author.token}` }
+   await page.addInitScript(
+-    (token) => localStorage.setItem("token", token),
++    (token) => {
++      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++        return
++      }
++
++      localStorage.setItem("token", token)
++    },
+     author.token,
+   )
+   const fixture = createPackageFixture(
+@@ -120,7 +126,13 @@
+     const reviewerPage = await context.newPage()
+     const reviewer = await login(reviewerPage.request, "reviewer")
+     await reviewerPage.addInitScript(
+-      (token) => localStorage.setItem("token", token),
++      (token) => {
++        if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++          return
++        }
++
++        localStorage.setItem("token", token)
++      },
+       reviewer.token,
+     )
+     await reviewerPage.goto(
+@@ -155,7 +167,13 @@
+     stranger = await login(request, "stranger")
+   const headers = { Authorization: `Bearer ${author.token}` }
+   await page.addInitScript(
+-    (token) => localStorage.setItem("token", token),
++    (token) => {
++      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++        return
++      }
++
++      localStorage.setItem("token", token)
++    },
+     author.token,
+   )
+   const version = `1.0.${Math.floor(Date.now() / 1000)}`
+--- a/packages/e2e/tests/package-runtime-load.spec.ts
++++ b/packages/e2e/tests/package-runtime-load.spec.ts
+@@ -21,7 +21,13 @@
+   const style = `${browserName}-load-${Date.now()}`
+   const installed = await installRuntimeFixture(request, style)
+   await page.addInitScript(
+-    (token) => localStorage.setItem("token", token),
++    (token) => {
++      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++        return
++      }
++
++      localStorage.setItem("token", token)
++    },
+     installed.token,
+   )
+   await page.goto(`/party/manager/${installed.gameId}`)
+@@ -173,7 +179,13 @@
+   const style = `${browserName}-heavy-${Date.now()}`
+   const installed = await installRuntimeFixture(request, style, true)
+   await page.addInitScript(
+-    (token) => localStorage.setItem("token", token),
++    (token) => {
++      if (window !== window.top || window.location.origin !== "http://127.0.0.1:3190") {
++        return
++      }
++
++      localStorage.setItem("token", token)
++    },
+     installed.token,
+   )
+   await page.goto(`/party/manager/${installed.gameId}`)

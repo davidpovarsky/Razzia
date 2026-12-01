@@ -1,0 +1,27 @@
+{
+  "proposalInitializers": 7,
+  "syntheticGuardChecks": [
+    {
+      "name": "application",
+      "passed": true,
+      "writes": 2
+    },
+    {
+      "name": "opaque-child",
+      "passed": true,
+      "writes": 0
+    },
+    {
+      "name": "about-blank",
+      "passed": true,
+      "writes": 0
+    },
+    {
+      "name": "other-origin",
+      "passed": true,
+      "writes": 0
+    }
+  ],
+  "repositoryPatchApplied": false,
+  "e2ePassedClaim": false
+}
