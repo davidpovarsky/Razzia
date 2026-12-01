@@ -108,14 +108,39 @@ def live_index():
     }
 
 
+def terminate_owned_group(process):
+    if process.poll() is not None:
+        return None
+    assert os.getpgid(process.pid) == process.pid
+    os.killpg(process.pid, signal.SIGTERM)
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.wait(timeout=5)
+    return {
+        "pid": process.pid, "exit": process.returncode,
+        "processGroupTerminatedAndReaped": True,
+    }
+
+
 def command(arguments, timeout, filename):
     started = time.monotonic()
     with (out / filename).open("w") as log:
-        result = subprocess.run(
+        process = subprocess.Popen(
             arguments, cwd=source, stdout=log, stderr=subprocess.STDOUT,
-            text=True, timeout=timeout,
+            text=True, start_new_session=True,
         )
-    return {"exit": result.returncode, "seconds": round(time.monotonic() - started, 2)}
+        receipt["buildPid"] = process.pid
+        save()
+        try:
+            code = process.wait(timeout=timeout)
+        finally:
+            cleanup = terminate_owned_group(process)
+            if cleanup:
+                receipt["ownedBuildProcessCleanup"] = cleanup
+                save()
+    return {"exit": code, "seconds": round(time.monotonic() - started, 2)}
 
 
 def resolve_testroot(value, testroot):
@@ -259,6 +284,17 @@ try:
     assert receipt["liveIndexAfter"]["sha256"] == config["indexSha256"], (
         "Candidate changed during native test"
     )
+    if receipt["testExit"] == 0:
+        captured_phases = [int(item["phase"].split("-")[1])
+                           for item in receipt["captures"]]
+        assert len(captured_phases) == len(phase_names), (
+            "A zero test exit is insufficient without every native screenshot acknowledgement"
+        )
+        assert sorted(captured_phases) == list(range(1, len(phase_names) + 1)), (
+            "Native capture phases are missing, duplicated or unexpected"
+        )
+        assert all(item["independentIndexAssetMatch"] for item in receipt["captures"])
+        receipt["allRequiredCapturesAcknowledged"] = True
     receipt["status"] = "passed" if receipt["testExit"] == 0 else "failed"
     receipt["endedAt"] = now()
     save()
@@ -270,19 +306,11 @@ except Exception as error:
     save()
     raise
 finally:
-    if process is not None and process.poll() is None:
-        assert os.getpgid(process.pid) == process.pid
-        os.killpg(process.pid, signal.SIGTERM)
-        try:
-            process.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL)
-            process.wait(timeout=5)
-        receipt["ownedProcessCleanup"] = {
-            "pid": process.pid, "exit": process.returncode,
-            "processGroupTerminatedAndReaped": True,
-        }
-        save()
+    if process is not None:
+        cleanup = terminate_owned_group(process)
+        if cleanup:
+            receipt["ownedProcessCleanup"] = cleanup
+            save()
     print(json.dumps(receipt), flush=True)
 if receipt["status"] != "passed":
     raise SystemExit(1)

@@ -25,7 +25,11 @@ final class StudioNativeTests: XCTestCase {
     private func entry(testid:String) -> [String:Any]? { entries().first { $0["testid"] as? String == testid } }
     private func visible(_ item:[String:Any]) -> Bool {
         guard let r=item["rect"] as? [String:Double],let viewport=state()["visualViewport"] as? [String:Double] else { return false }
-        return (r["width"] ?? 0)>0 && (r["height"] ?? 0)>0 && (r["y"] ?? -999)>=(viewport["offsetTop"] ?? 0) && (r["y"] ?? 999)+(r["height"] ?? 0)<=(viewport["offsetTop"] ?? 0)+(viewport["height"] ?? 0)
+        return (r["width"] ?? 0)>0 && (r["height"] ?? 0)>0 &&
+            (r["x"] ?? -999)>=(viewport["offsetLeft"] ?? 0) &&
+            (r["x"] ?? 999)+(r["width"] ?? 0)<=(viewport["offsetLeft"] ?? 0)+(viewport["width"] ?? 0) &&
+            (r["y"] ?? -999)>=(viewport["offsetTop"] ?? 0) &&
+            (r["y"] ?? 999)+(r["height"] ?? 0)<=(viewport["offsetTop"] ?? 0)+(viewport["height"] ?? 0)
     }
     private func tap(_ item:[String:Any]) {
         guard visible(item) else { XCTFail("Observed DOM target must be visible before native tap");return }
@@ -111,7 +115,9 @@ final class StudioNativeTests: XCTestCase {
         record("04-simple-landscape-keyboard")
         dismissKeyboard()
         app.webViews.firstMatch.pinch(withScale:1.25,velocity:1)
-        Thread.sleep(forTimeInterval:3)
+        wait("Native pinch changes the observed visual viewport scale",timeout:15) {
+            (($0["visualViewport"] as? [String:Double])?["scale"] ?? 1)>1.05
+        }
         record("05-simple-landscape-native-pinch")
         if ((state()["visualViewport"] as? [String:Double])?["scale"] ?? 1)>1.02 {
             app.webViews.firstMatch.pinch(withScale:0.8,velocity:-1)
