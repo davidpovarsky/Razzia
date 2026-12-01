@@ -1,3 +1,4 @@
+import { projectPackageLobbyAccess } from "../../../../../../../../extensions/src/presentation/package-runtime/lobby-access"
 import {
   useEffect,
   useLayoutEffect,
@@ -423,16 +424,12 @@ export function PackageStage({
       }),
       ...(scene.kind === "lobby"
         ? {
-            joinCode:
-              (lobbyData?.showPin ??
-              (lobbyData?.joinMode !== undefined &&
-                lobbyData.joinMode !== "phone-only"))
-                ? (scene.inviteCode ?? "")
-                : "",
-            joinUrl:
-              lobbyData?.joinMode && lobbyData.joinMode !== "phone-only"
-                ? `${window.location.origin}/game`
-                : "",
+            ...projectPackageLobbyAccess({
+              inviteCode: scene.inviteCode,
+              joinMode: lobbyData?.joinMode,
+              showPin: lobbyData?.showPin,
+              origin: window.location.origin,
+            }),
           }
         : {}),
       locale: i18n.language,
