@@ -19,7 +19,7 @@ assert(
 const hash = (x) => createHash("sha256").update(x).digest("hex")
 const report = {
   schema: 1,
-  run: "studio-v5-api-" + randomUUID(),
+  run: `studio-v5-api-${randomUUID()}`,
   origin,
   started: new Date().toISOString(),
   indexSha256: indexHash,
@@ -27,13 +27,18 @@ const report = {
   cleanup: [],
   success: false,
 }
-let tokenA, tokenB, gameId, mediaName, seedId
+let tokenA = undefined,
+  tokenB = undefined,
+  gameId = undefined,
+  mediaName = undefined,
+  seedId = undefined
 await fs.mkdir(out, { recursive: true, mode: 0o700 })
-async function request(p, token, body, method) {
+// oxlint-disable-next-line max-params -- Explicit HTTP fixture tuple preserves existing caller order.
+function request(p, token, body, method) {
   return fetch(origin + p, {
     method: method || (body === undefined ? "GET" : "POST"),
     headers: {
-      ...(token ? { Authorization: "Bearer " + token } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -44,12 +49,16 @@ async function check(name, fn) {
   try {
     const detail = await fn()
     report.checks.push({ name, passed: true, detail })
-    console.log("PASS " + name)
+    console.log(`PASS ${name}`)
   } catch (e) {
     let s = String(e)
-    for (const t of [tokenA, tokenB]) if (t) s = s.split(t).join("[redacted]")
+    for (const t of [tokenA, tokenB]) {
+      if (t) {
+        s = s.split(t).join("[redacted]")
+      }
+    }
     report.checks.push({ name, passed: false, failure: s })
-    console.log("FAIL " + name + ": " + s)
+    console.log(`FAIL ${name}: ${s}`)
     throw e
   } finally {
     await fs.writeFile(
@@ -62,27 +71,30 @@ async function check(name, fn) {
 async function json(p, token = tokenA) {
   const r = await request(p, token)
   assert.equal(r.status, 200, p)
+
   return r.json()
 }
 async function bundle(id, token = tokenA) {
   const [q, e] = await Promise.all([
-    json("/api/quizz/" + id, token),
-    json("/api/extensions/quizzes/" + id, token),
+    json(`/api/quizz/${id}`, token),
+    json(`/api/extensions/quizzes/${id}`, token),
   ])
   const { id: _, ...quizz } = q
+
   return { quizz, extras: e.extras }
 }
 async function guest() {
   const r = await request("/api/review-guest-session", null, {})
-  assert.equal(r.status, 201 === r.status ? 201 : 200)
+  assert.equal(r.status, r.status === 201 ? 201 : 200)
   const d = await r.json()
   assert.equal(typeof d.token, "string")
+
   return { token: d.token, cookie: r.headers.get("set-cookie") || "" }
 }
-async function websocket() {
+function websocket() {
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(
-      origin.replace(/^http/, "ws") + "/ws/?EIO=4&transport=websocket",
+      `${origin.replace(/^http/, "ws")}/ws/?EIO=4&transport=websocket`,
     )
     const timer = setTimeout(() => {
       ws.close()
@@ -98,11 +110,12 @@ async function websocket() {
     )
     ws.addEventListener(
       "message",
-      (e) => {
+      (event) => {
         clearTimeout(timer)
+
         try {
-          assert.match(String(e.data), /^0\{/)
-          const d = JSON.parse(String(e.data).slice(1))
+          assert.match(String(event.data), /^0\{/)
+          const d = JSON.parse(String(event.data).slice(1))
           assert.equal(typeof d.sid, "string")
           ws.close(1000)
           resolve({ engineProtocol: 4, openPacket: true })
@@ -115,6 +128,7 @@ async function websocket() {
     )
   })
 }
+
 try {
   await check(
     "Trusted HTTPS/review marker and exact compiled index",
@@ -129,7 +143,8 @@ try {
       assert.match(meta.headers.get("x-robots-tag") || "", /noindex/)
       assert.equal(html.status, 200)
       assert.equal(hash(Buffer.from(await html.arrayBuffer())), indexHash)
-      if (origin.startsWith("https:"))
+
+      if (origin.startsWith("https:")) {
         return await new Promise((resolve, reject) => {
           const q = https.get(origin, (r) => {
             assert(r.socket.authorized)
@@ -145,6 +160,8 @@ try {
           q.on("error", reject)
           q.setTimeout(15000, () => q.destroy(Error("TLS timeout")))
         })
+      }
+
       return { loopback: true, publicTLS: false }
     },
   )
@@ -164,15 +181,17 @@ try {
       assert(ga.quizz.length >= 6 && gb.quizz.length >= 6)
       assert(!ga.quizz.some((q) => gb.quizz.some((r) => r.id === q.id)))
       seedId = ga.quizz[0].id
-      assert.equal((await request("/api/quizz/" + seedId, tokenB)).status, 404)
+      assert.equal((await request(`/api/quizz/${seedId}`, tokenB)).status, 404)
       assert.equal(
-        (await request("/api/extensions/quizzes/" + seedId, tokenB)).status,
+        (await request(`/api/extensions/quizzes/${seedId}`, tokenB)).status,
         404,
       )
+
       if (origin.startsWith("https:")) {
         assert.match(a.cookie, /Secure/i)
         assert.match(a.cookie, /HttpOnly/i)
       }
+
       return {
         guestASeedCount: ga.quizz.length,
         guestBSeedCount: gb.quizz.length,
@@ -180,7 +199,7 @@ try {
       }
     },
   )
-  let sourceHash
+  let sourceHash = undefined
   await check(
     "Composite save, exact readback, stable IDs and stale revision atomicity",
     async () => {
@@ -196,7 +215,7 @@ try {
       gameId = (await created.json()).quizId
       assert(gameId && gameId !== seedId)
       const before = await bundle(gameId)
-      const revision = before.extras.revision
+      const { revision } = before.extras
       before.quizz.questions[0].question = "Studio V5 actual API save — בדיקה"
       before.quizz.questions[0].time = 43
       const countdown = Object.values(before.extras.scenes).find(
@@ -207,7 +226,7 @@ try {
       before.extras.baseDigest = computeCanonicalBaseDigest(before.quizz)
       const payload = { expectedRevision: revision, ...before }
       const write = await request(
-        "/api/extensions/quizzes/" + gameId,
+        `/api/extensions/quizzes/${gameId}`,
         tokenA,
         payload,
         "PUT",
@@ -222,7 +241,7 @@ try {
       assert.deepEqual(saved.extras.questionIds, before.extras.questionIds)
       assert(saved.extras.revision > revision)
       const stale = await request(
-        "/api/extensions/quizzes/" + gameId,
+        `/api/extensions/quizzes/${gameId}`,
         tokenA,
         payload,
         "PUT",
@@ -232,7 +251,7 @@ try {
       assert.equal(
         (
           await request(
-            "/api/extensions/quizzes/" + gameId,
+            `/api/extensions/quizzes/${gameId}`,
             tokenB,
             payload,
             "PUT",
@@ -240,6 +259,7 @@ try {
         ).status,
         404,
       )
+
       return { nativeSave: true, stableIds: true, staleRevisionStatus: 409 }
     },
   )
@@ -255,9 +275,9 @@ try {
         "file",
         new File([png], "studio-v5-api.png", { type: "image/png" }),
       )
-      const r = await fetch(origin + "/api/media", {
+      const r = await fetch(`${origin}/api/media`, {
         method: "POST",
-        headers: { Authorization: "Bearer " + tokenA },
+        headers: { Authorization: `Bearer ${tokenA}` },
         body: form,
         signal: AbortSignal.timeout(15000),
       })
@@ -268,16 +288,16 @@ try {
       assert(m.url.startsWith("/media/"))
       assert.equal((await request(m.url)).status, 401)
       const own = await fetch(origin + m.url, {
-        headers: { Cookie: "tdz_media_auth=" + tokenA },
+        headers: { Cookie: `tdz_media_auth=${tokenA}` },
       })
       assert.equal(own.status, 200)
       assert.equal(hash(Buffer.from(await own.arrayBuffer())), hash(png))
       const other = await fetch(origin + m.url, {
-        headers: { Cookie: "tdz_media_auth=" + tokenB },
+        headers: { Cookie: `tdz_media_auth=${tokenB}` },
       })
       assert.equal(other.status, 404)
       const ranged = await fetch(origin + m.url, {
-        headers: { Cookie: "tdz_media_auth=" + tokenA, Range: "bytes=0-7" },
+        headers: { Cookie: `tdz_media_auth=${tokenA}`, Range: "bytes=0-7" },
       })
       assert.equal(ranged.status, 206)
       assert.equal((await ranged.arrayBuffer()).byteLength, 8)
@@ -293,7 +313,7 @@ try {
       scene.mediaUrl = m.url
       b.extras.baseDigest = computeCanonicalBaseDigest(b.quizz)
       const saved = await request(
-        "/api/extensions/quizzes/" + gameId,
+        `/api/extensions/quizzes/${gameId}`,
         tokenA,
         { expectedRevision: b.extras.revision, ...b },
         "PUT",
@@ -305,6 +325,7 @@ try {
         ).mediaUrl,
         m.url,
       )
+
       return {
         exactMediaBytes: true,
         range: true,
@@ -316,21 +337,25 @@ try {
   await check("Real WebSocket Engine.IO opening", websocket)
   await check("Seed data preserved", async () => {
     assert.equal(hash(JSON.stringify(await bundle(seedId))), sourceHash)
+
     return { unchanged: true }
   })
   report.success = true
 } catch (e) {
   let message = String(e)
-  for (const t of [tokenA, tokenB])
-    if (t) message = message.split(t).join("[redacted]")
+  for (const t of [tokenA, tokenB]) {
+    if (t) {
+      message = message.split(t).join("[redacted]")
+    }
+  }
   report.failure = message
   process.exitCode = 1
 } finally {
-  if (gameId && tokenA)
+  if (gameId && tokenA) {
     try {
       assert(gameId !== seedId)
       const r = await request(
-        "/api/extensions/quizzes/" + gameId,
+        `/api/extensions/quizzes/${gameId}`,
         tokenA,
         undefined,
         "DELETE",
@@ -345,10 +370,12 @@ try {
       })
       report.success = false
     }
-  if (mediaName && tokenA)
+  }
+
+  if (mediaName && tokenA) {
     try {
       const r = await request(
-        "/api/media/" + encodeURIComponent(mediaName),
+        `/api/media/${encodeURIComponent(mediaName)}`,
         tokenA,
         undefined,
         "DELETE",
@@ -363,6 +390,8 @@ try {
       })
       report.success = false
     }
+  }
+
   report.finished = new Date().toISOString()
   await fs.writeFile(
     path.join(out, "api-report.json"),
@@ -376,5 +405,8 @@ try {
       report: path.join(out, "api-report.json"),
     }),
   )
-  if (!report.success) process.exitCode = 1
+
+  if (!report.success) {
+    process.exitCode = 1
+  }
 }

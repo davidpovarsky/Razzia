@@ -20,14 +20,35 @@ test("permits one separate loopback QA target", () => {
   assert.equal(validateReviewTarget(localTarget), "loopback-qa")
 })
 for (const [name, target] of [
-  ["local origin with retained public state", { ...localTarget, stateDir: publicTarget.stateDir }],
-  ["public origin with disposable QA state", { ...publicTarget, stateDir: localTarget.stateDir }],
+  [
+    "local origin with retained public state",
+    { ...localTarget, stateDir: publicTarget.stateDir },
+  ],
+  [
+    "public origin with disposable QA state",
+    { ...publicTarget, stateDir: localTarget.stateDir },
+  ],
   ["local origin with another port", { ...localTarget, port: 4392 }],
   ["localhost alias", { ...localTarget, origin: "http://localhost:4391" }],
   ["all-interface URL", { ...localTarget, origin: "http://0.0.0.0:4391" }],
   ["plain HTTP loopback", { ...localTarget, origin: "http://127.0.0.1:4391" }],
   ["production apex", { ...publicTarget, origin: "https://tadazz.com" }],
-  ["production subdomain", { ...publicTarget, origin: "https://www.tadazz.com" }],
-  ["unregistered public origin", { ...publicTarget, origin: "https://example.invalid" }],
-  ["private review state", { ...publicTarget, stateDir: "/mnt/development/runtime/studio-review-20261130" }],
-]) test("rejects " + name, () => assert.throws(() => validateReviewTarget(target)))
+  [
+    "production subdomain",
+    { ...publicTarget, origin: "https://www.tadazz.com" },
+  ],
+  [
+    "unregistered public origin",
+    { ...publicTarget, origin: "https://example.invalid" },
+  ],
+  [
+    "private review state",
+    {
+      ...publicTarget,
+      stateDir: "/mnt/development/runtime/studio-review-20261130",
+    },
+  ],
+]) {
+  test(`rejects ${name}`, () =>
+    assert.throws(() => validateReviewTarget(target)))
+}

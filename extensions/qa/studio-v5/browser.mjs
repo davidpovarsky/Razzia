@@ -1,3 +1,4 @@
+/* oxlint-disable no-loop-func -- Each stateful browser check is awaited before its next iteration; the shared page is intentionally serialized. */
 import assert from "node:assert/strict"
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -22,7 +23,7 @@ const repo = path.resolve(
   args.get("repo") ||
     path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.."),
 )
-const origin = new URL(args.get("origin") || "https://127.0.0.1:4391").origin
+const { origin } = new URL(args.get("origin") || "https://127.0.0.1:4391")
 assert(
   ["localhost", "127.0.0.1", "studio-review-130-110-238-163.nip.io"].includes(
     new URL(origin).hostname,
@@ -30,8 +31,15 @@ assert(
   "Only assigned isolated review runtime",
 )
 const localTls = origin === "https://127.0.0.1:4391"
-assert(!args.has("local-ca-file") || localTls, "Local certificate allowance cannot target public review")
-if (localTls) assert(args.has("local-ca-file"), "Loopback certificate receipt required")
+assert(
+  !args.has("local-ca-file") || localTls,
+  "Local certificate allowance cannot target public review",
+)
+
+if (localTls) {
+  assert(args.has("local-ca-file"), "Loopback certificate receipt required")
+}
+
 const candidate = args.get("candidate-index"),
   receipt = args.get("build-receipt")
 assert(candidate && receipt, "Exact candidate index and build receipt required")
@@ -48,7 +56,8 @@ const engine = args.get("browser") || "chromium",
 assert(["chromium", "webkit"].includes(engine))
 assert(["en", "he"].includes(locale))
 const groups = (
-  args.get("groups") || "creation,functional,scalars,mcp,geometry,stress,accessibility"
+  args.get("groups") ||
+  "creation,functional,scalars,mcp,geometry,stress,accessibility"
 ).split(",")
 const allKinds = [
   "quiz",
@@ -92,21 +101,25 @@ const viewports = sizeList
     height,
     orientation: height > width ? "portrait" : "landscape",
   }))
-if (args.get("orientations") !== "primary")
-  for (const [w, h] of sizeList.filter((s) => widths.includes(s[0])))
+
+if (args.get("orientations") !== "primary") {
+  for (const [w, h] of sizeList.filter((s) => widths.includes(s[0]))) {
     viewports.push({
       width: w,
       height: w < h ? Math.max(240, Math.round(w * 0.62)) : Math.round(w * 1.3),
       orientation: w < h ? "landscape" : "portrait",
     })
+  }
+}
+
 const pw = createRequire(
     path.join(args.get("dependencies") || repo, "packages/e2e/package.json"),
   )("@playwright/test"),
-  expect = pw.expect
+  { expect } = pw
 const hash = (b) => createHash("sha256").update(b).digest("hex")
 const report = {
   schema: 1,
-  run: "studio-v5-" + randomUUID(),
+  run: `studio-v5-${randomUUID()}`,
   engine,
   locale,
   origin,
@@ -114,8 +127,12 @@ const report = {
   sourceCommit: null,
   candidateIndexSha256: hash(await fs.readFile(candidate)),
   buildReceiptSha256: hash(await fs.readFile(receipt)),
-  localCertificateSha256: localTls ? hash(await fs.readFile(args.get("local-ca-file"))) : null,
-  tlsValidation: localTls ? "Node validates explicit local CA; browser isolated local certificate allowance" : "normal public certificate validation",
+  localCertificateSha256: localTls
+    ? hash(await fs.readFile(args.get("local-ca-file")))
+    : null,
+  tlsValidation: localTls
+    ? "Node validates explicit local CA; browser isolated local certificate allowance"
+    : "normal public certificate validation",
   groups,
   checks: [],
   errors: [],
@@ -124,12 +141,12 @@ const report = {
   blockedRequests: [],
   success: false,
 }
-let browser,
-  context,
-  page,
-  token,
+const createdIds = []
+let browser = undefined,
+  context = undefined,
+  page = undefined,
+  token = undefined,
   seedIds = [],
-  createdIds = [],
   seedGames = [],
   themeIds = []
 await fs.mkdir(out, { recursive: true, mode: 0o700 })
@@ -144,12 +161,16 @@ async function write() {
 }
 function scrub(e) {
   let s = String(e?.stack || e)
-  if (token) s = s.split(token).join("[redacted]")
+
+  if (token) {
+    s = s.split(token).join("[redacted]")
+  }
+
   return s
 }
 async function shot(name) {
   await settle()
-  const file = name.replace(/[^A-Za-z0-9._-]/g, "-") + ".png"
+  const file = `${name.replace(/[^A-Za-z0-9._-]/g, "-")}.png`
   await page.screenshot({
     path: path.join(out, file),
     animations: "allow",
@@ -165,6 +186,7 @@ async function shot(name) {
 }
 async function check(name, fn, meta) {
   const t = Date.now()
+
   try {
     const detail = await fn()
     report.checks.push({
@@ -174,7 +196,8 @@ async function check(name, fn, meta) {
       ...(meta ? { meta } : {}),
       ...(detail ? { detail } : {}),
     })
-    console.log("PASS " + name)
+    console.log(`PASS ${name}`)
+
     return true
   } catch (e) {
     report.checks.push({
@@ -183,13 +206,26 @@ async function check(name, fn, meta) {
       elapsedMs: Date.now() - t,
       ...(meta ? { meta } : {}),
       failure: scrub(e),
-      activeElement: await page.evaluate(() => {
-        const node = document.activeElement
-        return node ? {tag:node.tagName, testid:node.getAttribute("data-testid"), id:node.id, label:node.getAttribute("aria-label")} : null
-      }).catch(() => null),
+      activeElement: await page
+        .evaluate(() => {
+          const node = document.activeElement
+
+          return node
+            ? {
+                tag: node.tagName,
+                testid: node.getAttribute("data-testid"),
+                id: node.id,
+                label: node.getAttribute("aria-label"),
+              }
+            : null
+        })
+        .catch(() => null),
     })
-    console.log("FAIL " + name + ": " + scrub(e).split("\n")[0])
-    await shot("failure-" + report.checks.length).catch(() => {})
+    console.log(`FAIL ${name}: ${scrub(e).split("\n")[0]}`)
+    await shot(`failure-${report.checks.length}`).catch(() => {
+      /* Keep the primary assertion if screenshot capture fails. */
+    })
+
     return false
   } finally {
     await write()
@@ -198,60 +234,71 @@ async function check(name, fn, meta) {
 async function settle() {
   await page.evaluate(async () => {
     await document.fonts.ready
-    await new Promise((r) =>
-      requestAnimationFrame(() => requestAnimationFrame(r)),
-    )
+    await new Promise((r) => {
+      requestAnimationFrame(() => requestAnimationFrame(r))
+    })
   })
 }
-async function api(url, method = "GET", data, otherToken = token) {
+// oxlint-disable-next-line max-params -- Explicit HTTP test tuple: route, verb, body, and optional boundary token.
+function api(url, method = "GET", data = undefined, otherToken = token) {
   return context.request.fetch(origin + url, {
     method,
-    headers: otherToken ? { Authorization: "Bearer " + otherToken } : {},
+    headers: otherToken ? { Authorization: `Bearer ${otherToken}` } : {},
     ...(data === undefined ? {} : { data }),
   })
 }
 async function json(url) {
   const r = await api(url)
-  assert.equal(r.status(), 200, url + ": " + (await r.text()).slice(0, 600))
+  assert.equal(r.status(), 200, `${url}: ${(await r.text()).slice(0, 600)}`)
+
   return r.json()
 }
 async function readGame(id) {
   const [native, side] = await Promise.all([
-    json("/api/quizz/" + id),
-    json("/api/extensions/quizzes/" + id),
+    json(`/api/quizz/${id}`),
+    json(`/api/extensions/quizzes/${id}`),
   ])
   const { id: _id, ...quizz } = native
+
   return { quizz, extras: side.extras }
 }
 async function copyGame(label, transform) {
   const bundle = await readGame(seedGames[0].id)
-  bundle.quizz.subject = "Studio V5 QA " + report.run + " " + label
+  bundle.quizz.subject = `Studio V5 QA ${report.run} ${label}`
   bundle.extras.quizId = "temp-new"
   bundle.extras.revision = 1
-  if (transform) transform(bundle)
+
+  if (transform) {
+    transform(bundle)
+  }
+
   bundle.extras.baseDigest = computeCanonicalBaseDigest(bundle.quizz)
   const r = await api("/api/extensions/quizzes", "POST", bundle)
   assert.equal(r.status(), 201, (await r.text()).slice(0, 1500))
   const id = (await r.json()).quizId
   assert(id && !seedIds.includes(id))
   createdIds.push(id)
+
   return id
 }
 async function openEditor(id, mode = "simple") {
-  await page.goto(origin + "/manager/quizz/" + id + "?lng=" + locale, {
+  await page.goto(`${origin}/manager/quizz/${id}?lng=${locale}`, {
     waitUntil: "domcontentloaded",
   })
   await expect(page.getByTestId("editor-save-btn")).toBeVisible({
     timeout: 30000,
   })
   const recovery = page.getByTestId("studio-draft-recovery")
-  if (await recovery.isVisible().catch(() => false))
+
+  if (await recovery.isVisible().catch(() => false)) {
     await recovery.getByTestId("studio-draft-discard").click()
+  }
+
   await setMode(mode)
   await settle()
 }
 async function setMode(mode) {
-  const control = page.getByTestId("studio-mode-" + mode)
+  const control = page.getByTestId(`studio-mode-${mode}`)
   await expect(control).toBeVisible()
   await control.click()
   await expect(
@@ -263,57 +310,70 @@ async function openPanel(id) {
   // React breakpoint effects may still reflect the previous viewport immediately
   // after setViewportSize. Observe the committed layout before choosing a toggle.
   await settle()
-  const panel = page.getByTestId("editor-panel-" + id)
-  if (!(await panel.isVisible()))
-    await page.getByTestId("editor-panel-toggle-" + id).click()
+  const panel = page.getByTestId(`editor-panel-${id}`)
+
+  if (!(await panel.isVisible())) {
+    await page.getByTestId(`editor-panel-toggle-${id}`).click()
+  }
+
   await expect(panel).toBeVisible()
 }
 async function closePanel(id) {
-  const p = page.getByTestId("editor-panel-" + id)
+  const p = page.getByTestId(`editor-panel-${id}`)
+
   if (
     (await p.isVisible()) &&
     (await p.getAttribute("data-docked")) !== "true"
   ) {
-    await page.getByTestId("editor-panel-close-" + id).click()
+    await page.getByTestId(`editor-panel-close-${id}`).click()
     await expect(p).toBeHidden()
   }
 }
 async function pickCard(kind, mode) {
   if (mode === "simple") {
-    // data-screen-kind is on the card itself, not a descendant.
+    // Data-screen-kind is on the card itself, not a descendant.
     const target = page
-      .locator('[data-testid="simple-card"][data-screen-kind="' + kind + '"]')
+      .locator(`[data-testid="simple-card"][data-screen-kind="${kind}"]`)
       .first()
     await expect(target).toBeVisible()
     const header = target.getByTestId("simple-card-open")
-    if ((await header.getAttribute("aria-expanded")) !== "true")
+
+    if ((await header.getAttribute("aria-expanded")) !== "true") {
       await header.click()
+    }
+
     await expect(target.getByTestId("simple-card-fields")).toBeVisible()
+
     return target
   }
+
   await openPanel("timeline")
-  if (kind === "quiz" || kind === "survey")
+
+  if (kind === "quiz" || kind === "survey") {
     await page
-      .getByTestId("editor-question-card-" + (kind === "quiz" ? 0 : 1))
+      .getByTestId(`editor-question-card-${kind === "quiz" ? 0 : 1}`)
       .click()
-  else
+  } else {
     await page
       .getByTestId("editor-scene-card")
       .filter({
-        has: page.locator('[data-studio-theme-thumbnail="' + kind + '"]'),
+        has: page.locator(`[data-studio-theme-thumbnail="${kind}"]`),
       })
       .first()
       .getByTestId("editor-scene-select")
       .click()
+  }
+
   await closePanel("timeline")
   await openPanel("edit")
   await settle()
+
   return page.getByTestId("editor-panel-edit")
 }
 async function save(id) {
   const promise = page.waitForResponse(
     (r) =>
-      new URL(r.url()).pathname === "/api/extensions/quizzes/" + id &&
+      new URL(r.url()).pathname === `/api/extensions/quizzes/${id}` &&
       r.request().method() === "PUT",
   )
   await page.getByTestId("editor-save-btn").click()
@@ -323,21 +383,26 @@ async function save(id) {
     locale === "he" ? "נשמר" : "Saved",
     { timeout: 15000 },
   )
+
   return readGame(id)
 }
 async function chooseTheme(id) {
   await page.getByTestId("studio-tab-design").click()
-  const card = page.getByTestId("show-theme-" + id)
+  const card = page.getByTestId(`show-theme-${id}`)
   await expect(card).toBeVisible()
   const button = card.getByRole("button").first()
-  if (await button.isDisabled())
+
+  if (await button.isDisabled()) {
     await page.getByTestId("studio-tab-questions").click()
-  else {
+  } else {
     await button.click()
     const dialog = page.getByRole("alertdialog")
-    if (await dialog.isVisible())
+
+    if (await dialog.isVisible()) {
       await dialog.getByRole("button").last().click()
+    }
   }
+
   await expect(page.getByTestId("studio-tab-questions")).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -353,44 +418,54 @@ async function discoverThemes() {
     .locator('[data-testid^="show-theme-"]')
     .evaluateAll((ns) => ns.map((n) => n.dataset.testid.slice(11)))
   await page.getByTestId("studio-tab-questions").click()
+
   return [...new Set(ids)].filter((id) => id && !id.startsWith("preview"))
 }
 async function selectAddKind(kind) {
   const select = page.getByTestId("studio-add-kind-select")
-  if ((await select.evaluate((n) => n.tagName)) === "SELECT")
+
+  if ((await select.evaluate((n) => n.tagName)) === "SELECT") {
     await select.selectOption(kind)
-  else {
+  } else {
     await select.click()
-    await page.getByTestId("studio-add-kind-" + kind).click()
+    await page.getByTestId(`studio-add-kind-${kind}`).click()
   }
 }
 async function nameCurrent(label) {
   const title = page.locator(
     '[data-testid="editor-question-text"],#editor-question-text',
   )
-  if (await title.isVisible()) await title.fill(label)
-  else {
+
+  if (await title.isVisible()) {
+    await title.fill(label)
+  } else {
     const scene = page.locator(
       '[data-testid="scene-title-input"],[data-testid="simple-scene-title"]',
     )
-    if (await scene.isVisible()) await scene.fill(label)
+
+    if (await scene.isVisible()) {
+      await scene.fill(label)
+    }
   }
+
   const answers = page.locator('[data-testid^="answer-text-"]')
-  for (let i = 0; i < (await answers.count()); i++)
-    if (await answers.nth(i).isVisible())
+  for (let i = 0; i < (await answers.count()); i += 1) {
+    if (await answers.nth(i).isVisible()) {
       await answers
         .nth(i)
         .fill((locale === "he" ? "תשובה " : "Answer ") + (i + 1))
+    }
+  }
 }
 async function creation() {
   for (const mode of ["simple", "advanced"]) {
     await check(
-      "Create blank " +
-        mode +
-        " game, all eleven types and twenty-question sequence",
+      `Create blank ${
+        mode
+      } game, all eleven types and twenty-question sequence`,
       async () => {
         await page.setViewportSize({ width: 1440, height: 900 })
-        await page.goto(origin + "/studio/create?lng=" + locale, {
+        await page.goto(`${origin}/studio/create?lng=${locale}`, {
           waitUntil: "domcontentloaded",
         })
         await page.waitForURL((u) => /^\/manager\/quizz\/?$/.test(u.pathname), {
@@ -400,15 +475,26 @@ async function creation() {
         await setMode(mode)
         await page
           .locator('input[name="subject"]')
-          .fill("Studio V5 blank " + mode + " " + report.run)
-        if (mode === "advanced") await openPanel("edit")
+          .fill(`Studio V5 blank ${mode} ${report.run}`)
+
+        if (mode === "advanced") {
+          await openPanel("edit")
+        }
+
         await nameCurrent("First blank question")
         for (const kind of [...allKinds, ...Array(20).fill("quiz")]) {
-          if (mode === "advanced") await openPanel("timeline")
+          if (mode === "advanced") {
+            await openPanel("timeline")
+          }
+
           await selectAddKind(kind)
           await page.getByTestId("studio-add-card-btn").click()
-          if (mode === "advanced") await openPanel("edit")
-          await nameCurrent("Blank " + mode + " " + kind + " " + Date.now())
+
+          if (mode === "advanced") {
+            await openPanel("edit")
+          }
+
+          await nameCurrent(`Blank ${mode} ${kind} ${Date.now()}`)
         }
         const response = page.waitForResponse(
           (r) =>
@@ -433,11 +519,13 @@ async function creation() {
         )
         for (const kind of allKinds.filter(
           (x) => !["quiz", "survey"].includes(x),
-        ))
+        )) {
           assert(saved.extras.timeline.some((t) => t.kind === kind))
+        }
         assert(saved.quizz.questions.some((q) => q.playMode === "survey"))
         await openEditor(id, mode)
-        await shot("blank-created-" + mode + "-" + locale)
+        await shot(`blank-created-${mode}-${locale}`)
+
         return {
           questionCount: saved.quizz.questions.length,
           cardCount: saved.extras.timeline.length,
@@ -459,21 +547,22 @@ async function functional() {
       const rendered = await page
         .getByTestId("simple-card")
         .evaluateAll((ns) => ns.map((n) => n.dataset.screenKind))
-      for (const kind of allKinds)
-        assert(rendered.includes(kind), "Missing " + kind)
+      for (const kind of allKinds) {
+        assert(rendered.includes(kind), `Missing ${kind}`)
+      }
       assert.equal(await page.getByTestId("simple-card-fields").count(), 1)
       assert.equal(
         await page.getByTestId("studio-element-inspector").count(),
         0,
       )
-      await shot("simple-default-" + locale)
+      await shot(`simple-default-${locale}`)
     },
   )
   await check(
     "Editing then changing mode preserves native values, stable IDs and advanced settings",
     async () => {
       await pickCard("quiz", "simple")
-      const title = "V5 " + locale + " " + report.run
+      const title = `V5 ${locale} ${report.run}`
       await page
         .locator('[data-testid="editor-question-text"],#editor-question-text')
         .fill(title)
@@ -510,7 +599,7 @@ async function functional() {
           '[data-testid="editor-question-text"],#editor-question-text',
         ),
       ).toHaveValue(title)
-      await shot("simple-roundtrip-" + locale)
+      await shot(`simple-roundtrip-${locale}`)
     },
   )
   await check(
@@ -519,10 +608,10 @@ async function functional() {
       const count = await page.getByTestId("simple-card").count()
       await selectAddKind("survey")
       assert.equal(await page.getByTestId("simple-card").count(), count)
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 3; i += 1) {
         await page.getByTestId("studio-add-card-btn").click()
         await expect(page.getByTestId("simple-card")).toHaveCount(count + i + 1)
-        await nameCurrent("V5 poll " + i)
+        await nameCurrent(`V5 poll ${i}`)
       }
       const saved = await save(id)
       assert.equal(
@@ -538,7 +627,10 @@ async function functional() {
         .getByTestId("studio-add-kind-select")
         .inputValue()
         .catch(() => null)
-      if (selected) assert.equal(selected, "survey")
+
+      if (selected) {
+        assert.equal(selected, "survey")
+      }
     },
   )
   await check(
@@ -552,7 +644,7 @@ async function functional() {
         assert.equal(await page.getByTestId("simple-card").count(), count)
         await page.getByTestId("studio-add-card-btn").click()
         await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
-        await nameCurrent("V5 new " + kind)
+        await nameCurrent(`V5 new ${kind}`)
         const active = page.getByTestId("simple-card-fields")
         await expect(active).toBeVisible()
         assert((await active.locator("input,textarea,select").count()) > 0)
@@ -560,8 +652,9 @@ async function functional() {
       const saved = await save(id)
       for (const kind of allKinds.filter(
         (k) => !["quiz", "survey"].includes(k),
-      ))
+      )) {
         assert(saved.extras.timeline.some((t) => t.kind === kind))
+      }
     },
   )
   await check(
@@ -597,7 +690,11 @@ async function functional() {
       await selected.getByTestId("simple-card-delete").click()
       await page.getByTestId("simple-card-delete-confirm").click()
       await expect(page.getByTestId("simple-card")).toHaveCount(old.length)
-      await expect(page.locator('[data-testid="simple-card"][data-expanded="true"]').getByTestId("simple-card-open")).toBeFocused()
+      await expect(
+        page
+          .locator('[data-testid="simple-card"][data-expanded="true"]')
+          .getByTestId("simple-card-open"),
+      ).toBeFocused()
       await nameCurrent("V5 after safe deletion")
       await save(id)
     },
@@ -616,7 +713,10 @@ async function functional() {
         .getByTestId("simple-card")
         .evaluateAll((ns) => ns.map((n) => n.dataset.screenId))
       assert.equal(next.indexOf(id0), prior.indexOf(id0) + 1)
-      assert.deepEqual([...next].sort(), [...prior].sort())
+      assert.deepEqual(
+        [...next].sort((a, b) => a.localeCompare(b)),
+        [...prior].sort((a, b) => a.localeCompare(b)),
+      )
       await page.getByTestId("studio-undo").click()
       assert.deepEqual(
         await page
@@ -642,64 +742,100 @@ async function functional() {
       await chooseTheme(themeIds[0])
       await expect(page.getByTestId("editor-workspace")).toBeVisible()
       await save(id)
-      await shot("advanced-theme-return-" + locale)
+      await shot(`advanced-theme-return-${locale}`)
     },
   )
 }
 async function scalars() {
   const id = await copyGame("scalar-history")
-  await page.setViewportSize({width:1440,height:900})
+  await page.setViewportSize({ width: 1440, height: 900 })
   await openEditor(id, "simple")
-  await check("Fractional Simple time commits integer seconds across mode/save", async () => {
-    await pickCard("quiz", "simple")
-    await page.getByTestId("simple-question-timed").check()
-    await page.getByTestId("simple-question-time").fill("12.5")
-    await page.keyboard.press("Tab")
-    await expect(page.getByTestId("simple-question-time")).toHaveValue("13")
-    await setMode("advanced")
-    await pickCard("quiz","advanced")
-    await expect(page.locator('input[name="questions.0.time"]')).toHaveValue("13")
-    const saved = await save(id)
-    assert.equal(saved.quizz.questions[0].time, 13)
-  })
+  await check(
+    "Fractional Simple time commits integer seconds across mode/save",
+    async () => {
+      await pickCard("quiz", "simple")
+      await page.getByTestId("simple-question-timed").check()
+      await page.getByTestId("simple-question-time").fill("12.5")
+      await page.keyboard.press("Tab")
+      await expect(page.getByTestId("simple-question-time")).toHaveValue("13")
+      await setMode("advanced")
+      await pickCard("quiz", "advanced")
+      await expect(page.locator('input[name="questions.0.time"]')).toHaveValue(
+        "13",
+      )
+      const saved = await save(id)
+      assert.equal(saved.quizz.questions[0].time, 13)
+    },
+  )
   async function estimation(kind) {
     await setMode("advanced")
-    await pickCard(kind,"advanced")
-    const details = page.getByTestId("editor-panel-edit").locator("details").filter({has:page.getByTestId("question-config")})
-    if ((await details.getAttribute("open")) === null) await details.locator("summary").click()
+    await pickCard(kind, "advanced")
+    const details = page
+      .getByTestId("editor-panel-edit")
+      .locator("details")
+      .filter({ has: page.getByTestId("question-config") })
+
+    if ((await details.getAttribute("open")) === null) {
+      await details.locator("summary").click()
+    }
+
     await page.getByTestId("answer-type-estimation").click()
     const dialog = page.getByRole("alertdialog")
-    if (await dialog.isVisible()) await dialog.getByRole("button").last().click()
+
+    if (await dialog.isVisible()) {
+      await dialog.getByRole("button").last().click()
+    }
+
     await setMode("simple")
-    await pickCard(kind,"simple")
+    await pickCard(kind, "simple")
   }
-  await check("Estimation correct-answer bubble follows undo/redo shared state", async () => {
-    await estimation("quiz")
-    const bubble = page.getByTestId("simple-card-fields").locator('.bg-correct input[type="number"]')
-    await expect(bubble).toBeVisible()
-    const original = await bubble.inputValue()
-    const edited = original === "7" ? "8" : "7"
-    await bubble.fill(edited)
-    await page.keyboard.press("Tab")
-    await expect(bubble).toHaveValue(edited)
-    await settle()
-    await page.getByTestId("studio-undo").click()
-    await expect(bubble).toHaveValue(original)
-    await page.getByTestId("studio-redo").click()
-    await expect(bubble).toHaveValue(edited)
-    const saved = await save(id)
-    assert.equal(saved.quizz.questions[0].type, "estimation")
-    assert.equal(saved.quizz.questions[0].solutions[0], Number(edited))
-  })
-  await check("Estimation survey has numeric range and no correctness bubble", async () => {
-    await estimation("survey")
-    await expect(page.getByTestId("simple-card-fields").locator('.bg-correct input[type="number"]')).toHaveCount(0)
-    assert(await page.getByTestId("simple-card-fields").locator('input[type="number"]').count() > 0)
-    const saved = await save(id)
-    assert.equal(saved.quizz.questions[1].type, "estimation")
-    assert.equal(saved.quizz.questions[1].playMode, "survey")
-    assert(saved.quizz.questions[1].solutions.length <= 1, "Native survey estimation permits a neutral numeric placeholder")
-  })
+  await check(
+    "Estimation correct-answer bubble follows undo/redo shared state",
+    async () => {
+      await estimation("quiz")
+      const bubble = page
+        .getByTestId("simple-card-fields")
+        .locator('.bg-correct input[type="number"]')
+      await expect(bubble).toBeVisible()
+      const original = await bubble.inputValue()
+      const edited = original === "7" ? "8" : "7"
+      await bubble.fill(edited)
+      await page.keyboard.press("Tab")
+      await expect(bubble).toHaveValue(edited)
+      await settle()
+      await page.getByTestId("studio-undo").click()
+      await expect(bubble).toHaveValue(original)
+      await page.getByTestId("studio-redo").click()
+      await expect(bubble).toHaveValue(edited)
+      const saved = await save(id)
+      assert.equal(saved.quizz.questions[0].type, "estimation")
+      assert.equal(saved.quizz.questions[0].solutions[0], Number(edited))
+    },
+  )
+  await check(
+    "Estimation survey has numeric range and no correctness bubble",
+    async () => {
+      await estimation("survey")
+      await expect(
+        page
+          .getByTestId("simple-card-fields")
+          .locator('.bg-correct input[type="number"]'),
+      ).toHaveCount(0)
+      assert(
+        (await page
+          .getByTestId("simple-card-fields")
+          .locator('input[type="number"]')
+          .count()) > 0,
+      )
+      const saved = await save(id)
+      assert.equal(saved.quizz.questions[1].type, "estimation")
+      assert.equal(saved.quizz.questions[1].playMode, "survey")
+      assert(
+        saved.quizz.questions[1].solutions.length <= 1,
+        "Native survey estimation permits a neutral numeric placeholder",
+      )
+    },
+  )
 }
 
 async function mcp() {
@@ -711,27 +847,23 @@ async function mcp() {
       await pickCard("quiz", "simple")
       await page
         .locator('[data-testid="editor-question-text"],#editor-question-text')
-        .fill("V5 UI before MCP " + locale)
+        .fill(`V5 UI before MCP ${locale}`)
       const baseline = await save(id)
       const capabilities = await json("/api/extensions/studio-capabilities")
       assert(capabilities)
-      const before = await json("/api/extensions/studio-games/" + id)
+      const before = await json(`/api/extensions/studio-games/${id}`)
       const card = before.cardRefs.find((c) => c.kind === "quiz")
       assert(card?.cardKey)
-      const patched = "V5 MCP changed " + locale
-      const r = await api(
-        "/api/extensions/studio-games/" + id + "/edit",
-        "POST",
-        {
-          expectedRevision: before.revision,
-          idempotencyKey: "v5-browser-" + randomUUID(),
-          patch: {
-            kind: "update-card",
-            cardKey: card.cardKey,
-            changesJson: JSON.stringify({ question: patched, timeSeconds: 27 }),
-          },
+      const patched = `V5 MCP changed ${locale}`
+      const r = await api(`/api/extensions/studio-games/${id}/edit`, "POST", {
+        expectedRevision: before.revision,
+        idempotencyKey: `v5-browser-${randomUUID()}`,
+        patch: {
+          kind: "update-card",
+          cardKey: card.cardKey,
+          changesJson: JSON.stringify({ question: patched, timeSeconds: 27 }),
         },
-      )
+      })
       assert.equal(r.status(), 200, (await r.text()).slice(0, 1500))
       const after = await readGame(id)
       assert.equal(after.quizz.questions[0].question, patched)
@@ -756,16 +888,17 @@ async function mcp() {
       }
       await page
         .locator('[data-testid="editor-question-text"],#editor-question-text')
-        .fill("V5 UI after MCP " + locale)
+        .fill(`V5 UI after MCP ${locale}`)
       await save(id)
-      const readback = await json("/api/extensions/studio-games/" + id)
+      const readback = await json(`/api/extensions/studio-games/${id}`)
       assert(readback.revision > before.revision)
       assert(
         JSON.stringify(readback.authoredShowJson).includes(
-          "V5 UI after MCP " + locale,
+          `V5 UI after MCP ${locale}`,
         ),
       )
-      await shot("mcp-roundtrip-" + locale)
+      await shot(`mcp-roundtrip-${locale}`)
+
       return {
         nativeQuizIdStable: true,
         cardKey: card.cardKey,
@@ -776,40 +909,83 @@ async function mcp() {
 }
 
 async function verifyRenderer(mode, theme, kind) {
-  let preview
+  let preview = undefined
+
   if (mode === "simple") {
     preview = page.getByTestId("simple-card-preview")
     await expect(preview).toBeVisible()
-    if ((await preview.getAttribute("open")) === null) await preview.locator("summary").click()
+
+    if ((await preview.getAttribute("open")) === null) {
+      await preview.locator("summary").click()
+    }
+
     await preview.scrollIntoViewIfNeeded()
-    await expect(preview.locator("[data-studio-thumbnail-mounted=true]")).toBeVisible({ timeout: 15000 })
+    await expect(
+      preview.locator("[data-studio-thumbnail-mounted=true]"),
+    ).toBeVisible({ timeout: 15000 })
   } else {
     preview = page.getByTestId("studio-stage-frame")
     await preview.scrollIntoViewIfNeeded()
   }
-  const renderer = preview.locator('[data-editor-preview-renderer="application-native"]').first()
+
+  const renderer = preview
+    .locator('[data-editor-preview-renderer="application-native"]')
+    .first()
   await expect(renderer).toBeVisible({ timeout: 15000 })
-  await expect(preview.locator("[data-editor-preview-fallback],[data-studio-thumbnail-unavailable],[data-testid=package-runtime-fallback]")).toHaveCount(0, { timeout: 15000 })
+  await expect(
+    preview.locator(
+      "[data-editor-preview-fallback],[data-studio-thumbnail-unavailable],[data-testid=package-runtime-fallback]",
+    ),
+  ).toHaveCount(0, { timeout: 15000 })
   await settle()
-  const detail = await renderer.evaluate(n => ({
+  const detail = await renderer.evaluate((n) => ({
     renderer: n.dataset.editorPreviewRenderer,
     staticPreview: n.dataset.editorPreviewStatic === "true",
     text: n.textContent?.trim().slice(0, 200),
-    loadedImages: [...n.querySelectorAll("img")].filter(i => i.complete && i.naturalWidth > 0).length,
-    viewport: { width: n.getBoundingClientRect().width, height: n.getBoundingClientRect().height },
+    loadedImages: [...n.querySelectorAll("img")].filter(
+      (i) => i.complete && i.naturalWidth > 0,
+    ).length,
+    viewport: {
+      width: n.getBoundingClientRect().width,
+      height: n.getBoundingClientRect().height,
+    },
   }))
-  assert(detail.text?.length || detail.loadedImages > 0, "Real renderer has no content")
-  if (mode === "simple") assert.equal(detail.staticPreview, true)
-  if (engine === "chromium" && locale === "he") {
-    const name = ["renderer", mode, theme, kind].join("-") + ".png"
-    await preview.screenshot({ path: path.join(out, name), animations: "allow" })
-    const bytes = await fs.readFile(path.join(out, name))
-    report.screenshots.push({file:name,sha256:hash(bytes),bytes:bytes.length,viewport:page.viewportSize(),theme,mode,kind})
+  assert(
+    detail.text?.length || detail.loadedImages > 0,
+    "Real renderer has no content",
+  )
+
+  if (mode === "simple") {
+    assert.equal(detail.staticPreview, true)
   }
+
+  if (engine === "chromium" && locale === "he") {
+    const name = `${["renderer", mode, theme, kind].join("-")}.png`
+    await preview.screenshot({
+      path: path.join(out, name),
+      animations: "allow",
+    })
+    const bytes = await fs.readFile(path.join(out, name))
+    report.screenshots.push({
+      file: name,
+      sha256: hash(bytes),
+      bytes: bytes.length,
+      viewport: page.viewportSize(),
+      theme,
+      mode,
+      kind,
+    })
+  }
+
   if (mode === "simple") {
     await preview.locator("summary").click()
-    await page.getByTestId("simple-card-fields").locator("input,textarea,select").first().scrollIntoViewIfNeeded()
+    await page
+      .getByTestId("simple-card-fields")
+      .locator("input,textarea,select")
+      .first()
+      .scrollIntoViewIfNeeded()
   }
+
   return detail
 }
 
@@ -826,12 +1002,17 @@ async function geometry() {
       for (const kind of kinds) {
         await page.setViewportSize({ width: 1440, height: 900 })
         await pickCard(kind, mode)
-        await check("Real paused preview " + theme + " " + mode + " " + kind,
-          () => verifyRenderer(mode, theme, kind))
+        await check(`Real paused preview ${theme} ${mode} ${kind}`, () =>
+          verifyRenderer(mode, theme, kind),
+        )
         for (const v of viewports) {
           await page.setViewportSize({ width: v.width, height: v.height })
           await settle()
-          if (mode === "advanced") await openPanel("edit")
+
+          if (mode === "advanced") {
+            await openPanel("edit")
+          }
+
           await settle()
           const result = await measureGeometry(page, { mode, kind })
           const item = {
@@ -846,39 +1027,46 @@ async function geometry() {
             problems: result.problems,
           }
           report.matrix.push(item)
+
           if (!item.passed) {
-            console.log("GEOMETRY_FAIL " + JSON.stringify(item))
+            console.log(`GEOMETRY_FAIL ${JSON.stringify(item)}`)
+
             if (
               report.screenshots.filter((s) =>
                 s.file.startsWith("geometry-fail"),
               ).length < 50
-            )
-              await shot("geometry-fail-" + report.matrix.length)
+            ) {
+              await shot(`geometry-fail-${report.matrix.length}`)
+            }
           } else if (
             theme === themes[0] &&
             [320, 768, 1180, 1440].includes(v.width) &&
             sizeList.some((s) => s[0] === v.width && s[1] === v.height)
-          )
+          ) {
             await shot(
               [mode, kind, locale, engine, v.width, v.height].join("-"),
             )
+          }
+
           if (report.matrix.length % 100 === 0) {
             console.log(
-              "MATRIX " +
-                report.matrix.length +
-                " failures=" +
-                report.matrix.filter((x) => !x.passed).length,
+              `MATRIX ${report.matrix.length} failures=${
+                report.matrix.filter((x) => !x.passed).length
+              }`,
             )
             await write()
           }
         }
-        if (mode === "advanced") await closePanel("edit")
+
+        if (mode === "advanced") {
+          await closePanel("edit")
+        }
       }
     }
   }
   await check(
     "Full requested mode/language/kind/theme/viewport geometry matrix",
-    async () => {
+    () => {
       assert.equal(
         report.matrix.length,
         themes.length * 2 * kinds.length * viewports.length,
@@ -887,8 +1075,9 @@ async function geometry() {
       assert.equal(
         failures.length,
         0,
-        failures.length + " geometry cases failed",
+        `${failures.length} geometry cases failed`,
       )
+
       return { cases: report.matrix.length, themes, kinds, viewports }
     },
   )
@@ -906,7 +1095,7 @@ async function accessibility() {
       await page.setViewportSize({ width, height })
       await pickCard("quiz", mode)
       await check(
-        mode + " " + width + " all fields reachable, labels and focus",
+        `${mode} ${width} all fields reachable, labels and focus`,
         async () => {
           const selector =
             mode === "simple"
@@ -932,6 +1121,7 @@ async function accessibility() {
               .map((n) => n.name || n.type),
           )
           assert.deepEqual(unlabeled, [])
+
           if (
             mode === "advanced" &&
             (await page
@@ -939,7 +1129,7 @@ async function accessibility() {
               .getAttribute("data-docked")) !== "true"
           ) {
             await page.getByTestId("editor-panel-close-edit").focus()
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 20; i += 1) {
               await page.keyboard.press(i % 3 === 0 ? "Shift+Tab" : "Tab")
               assert(
                 await page
@@ -954,6 +1144,7 @@ async function accessibility() {
               page.getByTestId("editor-panel-toggle-edit"),
             ).toBeFocused()
           }
+
           return { reachable }
         },
       )
@@ -961,35 +1152,38 @@ async function accessibility() {
     for (const zoom of [1.25, 2]) {
       await page.setViewportSize({ width: 1180, height: 820 })
       await pickCard("quiz", mode)
-      await page.evaluate(
-        (z) => (document.documentElement.style.zoom = String(z)),
-        zoom,
-      )
-      await check(mode + " CSS zoom " + zoom + " bounded form", async () => {
+      await page.evaluate((z) => {
+        document.documentElement.style.zoom = String(z)
+      }, zoom)
+      await check(`${mode} CSS zoom ${zoom} bounded form`, async () => {
         await settle()
-        if (mode === "advanced") await openPanel("edit")
+
+        if (mode === "advanced") {
+          await openPanel("edit")
+        }
+
         const r = await measureGeometry(page, { mode, kind: "quiz" })
         assertGeometry(r)
-        await shot(mode + "-css-zoom-" + zoom + "-" + locale)
+        await shot(`${mode}-css-zoom-${zoom}-${locale}`)
+
         return { emulation: "CSS zoom; not native iPad pinch/keyboard", zoom }
       })
-      await page.evaluate(() => (document.documentElement.style.zoom = ""))
+      await page.evaluate(() => {
+        document.documentElement.style.zoom = ""
+      })
     }
   }
 }
 async function stress() {
   const id = await copyGame("100-cards", (b) => {
-    const base = b.quizz.questions[0],
-      baseId = b.extras.questionIds[0]
+    const [base] = b.quizz.questions
+    const [baseId] = b.extras.questionIds
     b.quizz.questions = Array.from({ length: 100 }, (_, i) => ({
       ...structuredClone(base),
-      question: "V5 stress " + (i + 1),
+      question: `V5 stress ${i + 1}`,
     }))
-    b.extras.questionIds = Array.from(
-      { length: 100 },
-      () => randomUUID(),
-    )
-    b.extras.timeline = b.extras.questionIds.map((questionId, i) => ({
+    b.extras.questionIds = Array.from({ length: 100 }, () => randomUUID())
+    b.extras.timeline = b.extras.questionIds.map((questionId) => ({
       id: randomUUID(),
       kind: "question",
       questionId,
@@ -1010,7 +1204,7 @@ async function stress() {
       const rendered = await page.getByTestId("tadazz-stage").count()
       assert(
         rendered <= 3,
-        "Paused renderer count " + rendered + " grows with collapsed cards",
+        `Paused renderer count ${rendered} grows with collapsed cards`,
       )
       const last = page.getByTestId("simple-card").last()
       await last.getByTestId("simple-card-open").click()
@@ -1028,11 +1222,13 @@ async function stress() {
       await openEditor(id, "advanced")
       await expect(page.getByTestId("editor-question-card-99")).toHaveCount(1)
       await setMode("simple")
-      await shot("stress100-" + locale)
+      await shot(`stress100-${locale}`)
+
       return { elapsedMs: Date.now() - start, renderedPreviewCount: rendered }
     },
   )
 }
+
 try {
   browser = await pw[engine].launch({ headless: true })
   report.browserVersion = browser.version()
@@ -1054,15 +1250,18 @@ try {
   )
   page.on("response", (r) => {
     const u = new URL(r.url())
+
     if (
       u.origin === origin &&
       r.status() >= 400 &&
       !u.pathname.endsWith("/favicon.ico")
-    )
+    ) {
       report.errors.push({ type: "http", path: u.pathname, status: r.status() })
+    }
   })
   await context.route("**/*", (route) => {
     const u = new URL(route.request().url())
+
     if (
       ["http:", "https:"].includes(u.protocol) &&
       u.origin !== origin &&
@@ -1073,8 +1272,10 @@ try {
         origin: u.origin,
         path: u.pathname,
       })
+
       return route.abort("blockedbyclient")
     }
+
     return route.continue()
   })
   const pinned = await check(
@@ -1083,13 +1284,14 @@ try {
       // Node must trust the explicit local certificate through NODE_EXTRA_CA_CERTS.
       // The browser-only allowance is never applied to the public review origin.
       if (localTls) {
-        const trusted = await fetch(origin + "/api/review-environment")
+        const trusted = await fetch(`${origin}/api/review-environment`)
         assert.equal(trusted.status, 200)
       }
-      const env = await context.request.get(origin + "/api/review-environment")
+
+      const env = await context.request.get(`${origin}/api/review-environment`)
       assert.equal(env.status(), 200)
       assert.equal((await env.json()).review, true)
-      const html = await context.request.get(origin + "/studio/games")
+      const html = await context.request.get(`${origin}/studio/games`)
       assert.equal(html.status(), 200)
       assert.equal(hash(await html.body()), report.candidateIndexSha256)
       const body = await fs.readFile(candidate, "utf8"),
@@ -1107,6 +1309,7 @@ try {
           hash(await fs.readFile(path.join(path.dirname(candidate), asset))),
         )
       }
+
       return { assets: assets.length }
     },
   )
@@ -1114,7 +1317,7 @@ try {
   const guest = await check(
     "Fresh passwordless per-browser guest entry",
     async () => {
-      await page.goto(origin + "/?lng=" + locale, {
+      await page.goto(`${origin}/?lng=${locale}`, {
         waitUntil: "domcontentloaded",
       })
       await page.waitForURL("**/studio/games", { timeout: 45000 })
@@ -1124,12 +1327,13 @@ try {
       seedGames = data.quizz
       assert(seedGames.length >= 6)
       seedIds = seedGames.map((g) => g.id)
+
       return { seedCount: seedIds.length, loginRequired: false }
     },
   )
   assert(guest, "Guest entry failed")
   const first = await copyGame("theme-discovery")
-  await page.goto(origin + "/manager/quizz/" + first + "?lng=" + locale, {
+  await page.goto(`${origin}/manager/quizz/${first}?lng=${locale}`, {
     waitUntil: "domcontentloaded",
   })
   await check("Fresh session defaults to true Simple view", async () => {
@@ -1143,24 +1347,34 @@ try {
   report.installedThemes = themeIds
   for (const group of groups) {
     report.activeGroup = group
-    const task = { creation, functional, scalars, mcp, geometry, stress, accessibility }[
-      group
-    ]
-    assert(task, "Unknown group " + group)
+    const task = {
+      creation,
+      functional,
+      scalars,
+      mcp,
+      geometry,
+      stress,
+      accessibility,
+    }[group]
+    assert(task, `Unknown group ${group}`)
+
     try {
       await task()
     } catch (e) {
       report.checks.push({
-        name: group + " setup",
+        name: `${group} setup`,
         passed: false,
         failure: scrub(e),
       })
-      console.log("FAIL " + group + " setup " + scrub(e).split("\n")[0])
-      await shot(group + "-fatal").catch(() => {})
+      console.log(`FAIL ${group} setup ${scrub(e).split("\n")[0]}`)
+      await shot(`${group}-fatal`).catch(() => {
+        /* Keep the primary assertion if screenshot capture fails. */
+      })
     }
+
     await write()
   }
-  await check("No runtime or unexpected network errors", async () => {
+  await check("No runtime or unexpected network errors", () => {
     assert.deepEqual(report.errors, [])
     assert.deepEqual(report.blockedRequests, [])
   })
@@ -1168,17 +1382,22 @@ try {
     report.checks.every((c) => c.passed) && report.matrix.every((c) => c.passed)
 } catch (e) {
   report.fatal = scrub(e)
-  console.log("FATAL " + report.fatal.split("\n")[0])
+  console.log(`FATAL ${report.fatal.split("\n")[0]}`)
 } finally {
-  if (token && context)
-    for (const id of createdIds)
+  if (token && context) {
+    for (const id of createdIds) {
       try {
-        const r = await api("/api/extensions/quizzes/" + id, "DELETE")
-        if (r.status() !== 204)
+        const r = await api(`/api/extensions/quizzes/${id}`, "DELETE")
+
+        if (r.status() !== 204) {
           report.errors.push({ cleanup: id, status: r.status() })
+        }
       } catch (e) {
         report.errors.push({ cleanup: id, message: scrub(e) })
       }
+    }
+  }
+
   report.finished = new Date().toISOString()
   delete report.activeGroup
   report.disposableCopiesCreated = createdIds.length
@@ -1196,5 +1415,8 @@ try {
       report: path.join(out, "report.json"),
     }),
   )
-  if (!report.success) process.exitCode = 1
+
+  if (!report.success) {
+    process.exitCode = 1
+  }
 }
