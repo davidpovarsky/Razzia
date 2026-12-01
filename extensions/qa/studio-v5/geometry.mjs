@@ -49,7 +49,7 @@ export async function measureGeometry(
       const candidates = root
         ? [
             ...root.querySelectorAll(
-              'input:not([type="hidden"]),textarea,select,button,label,summary,[role="tab"],[role="combobox"]',
+              'input:not([type="hidden"]),textarea,select,button,label,summary,h1,h2,h3,h4,legend,[role="tab"],[role="combobox"]',
             ),
           ].filter(visible)
         : []
@@ -102,7 +102,8 @@ export async function measureGeometry(
             scrollWidth: node.scrollWidth,
           })
         if (
-          ["INPUT", "TEXTAREA", "SELECT"].includes(node.tagName) &&
+          (["TEXTAREA", "SELECT"].includes(node.tagName) ||
+            (node.tagName === "INPUT" && !["checkbox", "radio", "range", "color", "file", "button", "submit"].includes(node.type))) &&
           innerWidth <= 600 &&
           parseFloat(style.fontSize) < 15.99
         )

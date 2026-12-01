@@ -256,6 +256,9 @@ async function setMode(mode) {
   await settle()
 }
 async function openPanel(id) {
+  // React breakpoint effects may still reflect the previous viewport immediately
+  // after setViewportSize. Observe the committed layout before choosing a toggle.
+  await settle()
   const panel = page.getByTestId("editor-panel-" + id)
   if (!(await panel.isVisible()))
     await page.getByTestId("editor-panel-toggle-" + id).click()
@@ -273,9 +276,6 @@ async function closePanel(id) {
 }
 async function pickCard(kind, mode) {
   if (mode === "simple") {
-    const card = page
-      .getByTestId("simple-card")
-      .filter({ has: page.locator('[data-screen-kind="' + kind + '"]') })
     // data-screen-kind is on the card itself, not a descendant.
     const target = page
       .locator('[data-testid="simple-card"][data-screen-kind="' + kind + '"]')
@@ -585,9 +585,16 @@ async function functional() {
       await expect(dialog).toBeVisible()
       await dialog.getByRole("button").first().click()
       await expect(page.getByTestId("simple-card")).toHaveCount(old.length + 1)
+      await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
+      await selected.getByTestId("simple-card-delete").click()
+      await page.keyboard.press("Escape")
+      await expect(dialog).toBeHidden()
+      await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
       await selected.getByTestId("simple-card-delete").click()
       await page.getByTestId("simple-card-delete-confirm").click()
       await expect(page.getByTestId("simple-card")).toHaveCount(old.length)
+      await expect(page.locator('[data-testid="simple-card"][data-expanded="true"]').getByTestId("simple-card-open")).toBeFocused()
+      await nameCurrent("V5 after safe deletion")
       await save(id)
     },
   )
@@ -613,6 +620,7 @@ async function functional() {
           .evaluateAll((ns) => ns.map((n) => n.dataset.screenId)),
         prior,
       )
+      await nameCurrent("V5 after reorder undo")
       await save(id)
     },
   )
@@ -707,6 +715,44 @@ async function mcp() {
   )
 }
 
+async function verifyRenderer(mode, theme, kind) {
+  let preview
+  if (mode === "simple") {
+    preview = page.getByTestId("simple-card-preview")
+    await expect(preview).toBeVisible()
+    if (!(await preview.getAttribute("open"))) await preview.locator("summary").click()
+    await preview.scrollIntoViewIfNeeded()
+    await expect(preview.locator("[data-studio-thumbnail-mounted=true]")).toBeVisible({ timeout: 15000 })
+  } else {
+    preview = page.getByTestId("studio-stage-frame")
+    await preview.scrollIntoViewIfNeeded()
+  }
+  const renderer = preview.locator('[data-editor-preview-renderer="application-native"]').first()
+  await expect(renderer).toBeVisible({ timeout: 15000 })
+  await expect(preview.locator("[data-editor-preview-fallback],[data-studio-thumbnail-unavailable],[data-testid=package-runtime-fallback]")).toHaveCount(0, { timeout: 15000 })
+  await settle()
+  const detail = await renderer.evaluate(n => ({
+    renderer: n.dataset.editorPreviewRenderer,
+    staticPreview: n.dataset.editorPreviewStatic === "true",
+    text: n.textContent?.trim().slice(0, 200),
+    loadedImages: [...n.querySelectorAll("img")].filter(i => i.complete && i.naturalWidth > 0).length,
+    viewport: { width: n.getBoundingClientRect().width, height: n.getBoundingClientRect().height },
+  }))
+  assert(detail.text?.length || detail.loadedImages > 0, "Real renderer has no content")
+  if (mode === "simple") assert.equal(detail.staticPreview, true)
+  if (engine === "chromium" && locale === "he") {
+    const name = ["renderer", mode, theme, kind].join("-") + ".png"
+    await preview.screenshot({ path: path.join(out, name), animations: "allow" })
+    const bytes = await fs.readFile(path.join(out, name))
+    report.screenshots.push({file:name,sha256:hash(bytes),bytes:bytes.length,viewport:page.viewportSize(),theme,mode,kind})
+  }
+  if (mode === "simple") {
+    await preview.locator("summary").click()
+    await page.getByTestId("simple-card-fields").locator("input,textarea,select").first().scrollIntoViewIfNeeded()
+  }
+  return detail
+}
+
 async function geometry() {
   const id = await copyGame("geometry")
   await openEditor(id)
@@ -720,8 +766,11 @@ async function geometry() {
       for (const kind of kinds) {
         await page.setViewportSize({ width: 1440, height: 900 })
         await pickCard(kind, mode)
+        await check("Real paused preview " + theme + " " + mode + " " + kind,
+          () => verifyRenderer(mode, theme, kind))
         for (const v of viewports) {
           await page.setViewportSize({ width: v.width, height: v.height })
+          await settle()
           if (mode === "advanced") await openPanel("edit")
           await settle()
           const result = await measureGeometry(page, { mode, kind })
