@@ -25,19 +25,27 @@ export function createNativeStudioGameAuthoring(
     { getPath, getQuizzById, updateQuizz, saveQuizz, deleteQuizz, listMedia },
     authoring,
   )
+
   return Object.freeze<StudioGamePort>({
     call(principal, name, raw) {
-      if (!accountsEnabled())
+      if (!accountsEnabled()) {
         return Promise.reject(new ToolError("ACCOUNT_UNAVAILABLE"))
+      }
+
       return Promise.resolve(
         withAccount(principal.accountId, () => {
-          if (activeAccount() !== principal.accountId)
+          if (activeAccount() !== principal.accountId) {
             throw new ToolError("SCOPE_REQUIRED")
+          }
+
           if (name === "get_studio_game") {
             const input = inputs.get_studio_game.parse(raw)
+
             return native.get(input.quizId, input.expectedRevision)
           }
+
           const input = inputs.apply_studio_game_edit.parse(raw)
+
           return native.edit(
             input.quizId,
             {
@@ -45,7 +53,7 @@ export function createNativeStudioGameAuthoring(
               idempotencyKey: input.idempotencyKey,
               patch: input.patch,
             },
-            "oauth:" + principal.grantId,
+            `oauth:${principal.grantId}`,
           )
         }),
       )

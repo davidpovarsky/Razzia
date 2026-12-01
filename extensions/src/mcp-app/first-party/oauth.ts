@@ -536,6 +536,7 @@ export async function createFirstPartyOAuth(options: FirstPartyOAuthOptions) {
         ) {
           return new Response(null, { status: 404, headers })
         }
+
         // Authenticate before touching codes, rotating credentials or revoking
         // grants. Confidential clients retain mandatory PKCE and exact binding.
         const fields = protocol.authenticateClient(

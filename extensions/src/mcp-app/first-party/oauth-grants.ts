@@ -1,5 +1,4 @@
 import type { StudioGamePort } from "../server/studio-games.ts"
-import { scopes as studioToolScopes } from "../contracts/tools.ts"
 import { promiseFrom } from "../shared/promise-operation.ts"
 import {
   constants,
@@ -29,7 +28,7 @@ import type { SemanticDraftPort } from "../server/semantic-drafts.ts"
 import { createSemanticDraftPort } from "./oauth-semantic-drafts.ts"
 import { checkedDraft } from "../server/drafts.ts"
 import { canonicalJson, hashJson, utf8Bytes } from "../contracts/canonical.ts"
-import { inputs } from "../contracts/tools.ts"
+import { inputs, scopes as studioToolScopes } from "../contracts/tools.ts"
 import { packageScopes } from "../contracts/package-authoring.ts"
 import type { PackageAuthoringPort } from "../server/package-authoring.ts"
 import { CONTRACT_VERSION, digest, opaqueId } from "../contracts/schemas.ts"
