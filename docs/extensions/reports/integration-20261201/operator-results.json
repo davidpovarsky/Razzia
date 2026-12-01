@@ -1,0 +1,78 @@
+{
+  "status": "FAILED_NOT_QUALIFIED",
+  "applicationRevision": "bfce717df586be1b1c6d1341e07491be4b83f10d",
+  "operatorInstances": 14,
+  "passed": 5,
+  "failed": 9,
+  "skipped": 0,
+  "flaky": 0,
+  "receipts": [
+    {
+      "mode": "runtime",
+      "source": "eebe8e82eb30f4218b8c1bd5c47fd453c14bf58e",
+      "startedUTC": "2026-12-01T12:05:54.346690+00:00",
+      "completedUTC": "2026-12-01T12:14:51.860555+00:00",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T12:06:00.546Z",
+        "duration": 531046.535,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "reportSHA256": "486b99d7755ab20e01d8e255bd7c5016d1d13d5865ff62676ca4de210503df3c"
+    },
+    {
+      "mode": "runtime",
+      "source": "eebe8e82eb30f4218b8c1bd5c47fd453c14bf58e",
+      "startedUTC": "2026-12-01T12:05:54.622613+00:00",
+      "completedUTC": "2026-12-01T12:14:56.703186+00:00",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T12:06:00.528Z",
+        "duration": 535853.686,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 5,
+        "flaky": 0
+      },
+      "reportSHA256": "a260bf584c2a84731ce896acc179fd0ef0e935d794650faf8759bd229307fb74"
+    },
+    {
+      "mode": "sequence",
+      "source": "eebe8e82eb30f4218b8c1bd5c47fd453c14bf58e",
+      "startedUTC": "2026-12-01T12:05:54.726209+00:00",
+      "completedUTC": "2026-12-01T12:08:51.718432+00:00",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T12:06:00.496Z",
+        "duration": 170398.82499999998,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "c0eeeda9fc1d11fc0f43e05aa4909543c48ebaba794c1ca3a6e77813fa0ced51"
+    },
+    {
+      "mode": "staged",
+      "source": "bfce717df586be1b1c6d1341e07491be4b83f10d",
+      "startedUTC": "2026-12-01T12:08:22.496470+00:00",
+      "completedUTC": "2026-12-01T12:09:13.028653+00:00",
+      "exitCode": 1,
+      "stats": {
+        "startTime": "2026-12-01T12:08:30.879Z",
+        "duration": 40997.287,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "09ec18c7346382666daea0e862836bf73530d81188cac7fe562fa505a4ae3a44"
+    }
+  ],
+  "StripeLiveActivated": false,
+  "realCharge": false,
+  "note": "Prior failed attempts retained privately. The staged legacy QR scenario needs reconciliation with the later phone-only default. No assertions or sandbox isolation were removed."
+}
