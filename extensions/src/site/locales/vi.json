@@ -504,5 +504,13 @@
   "What do I need to host a game?": "Cần gì để tổ chức trò chơi?",
   "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "Máy tính, máy chiếu và kết nối Internet. Người chơi có thể dùng điện thoại thông thường; không cần điện thoại thông minh. Hãy đảm bảo trò chơi hỗ trợ đủ người tham gia.",
   "How do I create my own game?": "Làm thế nào để tạo trò chơi của riêng tôi?",
-  "Click “Create a game”, add your questions and answers, then save it.": "Nhấp “Tạo trò chơi”, thêm câu hỏi và câu trả lời, rồi lưu."
+  "Click “Create a game”, add your questions and answers, then save it.": "Nhấp “Tạo trò chơi”, thêm câu hỏi và câu trả lời, rồi lưu.",
+  "Animated Tadazz gameshow preview": "Xem trước hoạt hình chương trình Tadazz",
+  "Play gameshow preview": "Phát bản xem trước chương trình",
+  "Pause gameshow preview": "Tạm dừng bản xem trước chương trình",
+  "Time is up": "Hết giờ",
+  "{count} seconds remaining": "Còn {count} giây",
+  "LEADERBOARD": "BẢNG XẾP HẠNG",
+  "POINTS": "ĐIỂM",
+  "AND THE WINNER IS…": "VÀ NGƯỜI CHIẾN THẮNG LÀ…"
 }

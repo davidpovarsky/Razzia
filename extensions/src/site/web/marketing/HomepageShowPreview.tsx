@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Pause, Play, Trophy } from "lucide-react"
 import styles from "./homepage-show-preview.css?inline"
+import { useSiteText } from "../../locales"
 
 const answers = [
   "The toddler who got dressed over their pyjamas",
@@ -84,6 +85,7 @@ function FitText({
 }
 
 export function HomepageShowPreview() {
+  const t = useSiteText()
   const [elapsed, setElapsed] = useState(0)
   const [paused, setPaused] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -121,14 +123,16 @@ export function HomepageShowPreview() {
       data-phase={phase}
       data-paused={paused}
       dir="ltr"
-      aria-label="Animated Tadazz gameshow preview"
+      aria-label={t("Animated Tadazz gameshow preview")}
     >
       <style>{styles}</style>
       <button
         type="button"
         className="homepage-show-pause"
         onClick={() => setPaused((value) => !value)}
-        aria-label={paused ? "Play gameshow preview" : "Pause gameshow preview"}
+        aria-label={t(
+          paused ? "Play gameshow preview" : "Pause gameshow preview",
+        )}
         aria-pressed={paused}
       >
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
@@ -147,7 +151,12 @@ export function HomepageShowPreview() {
               <div
                 className="homepage-show-timer"
                 aria-label={
-                  revealed ? "Time is up" : countdown + " seconds remaining"
+                  revealed
+                    ? t("Time is up")
+                    : t("{count} seconds remaining").replace(
+                        "{count}",
+                        String(countdown),
+                      )
                 }
               >
                 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -202,7 +211,7 @@ export function HomepageShowPreview() {
           key="leaderboard"
         >
           <FitText className="homepage-show-heading" limit={70}>
-            LEADERBOARD
+            {t("LEADERBOARD")}
           </FitText>
           <div className="homepage-show-ranking">
             {players.map(({ rank, name, score }, index) => (
@@ -218,7 +227,7 @@ export function HomepageShowPreview() {
                   <strong>
                     {formatScore(Math.round(score * scoreProgress))}
                   </strong>
-                  <small>POINTS</small>
+                  <small>{t("POINTS")}</small>
                 </div>
               </div>
             ))}
@@ -243,7 +252,7 @@ export function HomepageShowPreview() {
             ))}
           </div>
           <FitText className="homepage-show-winner-intro" limit={44}>
-            AND THE WINNER IS…
+            {t("AND THE WINNER IS…")}
           </FitText>
           <Trophy
             className="homepage-show-trophy"
@@ -254,7 +263,7 @@ export function HomepageShowPreview() {
             CHARNA BAYLA SCHNITZELOWITZ!
           </FitText>
           <FitText className="homepage-show-winner-points" limit={52}>
-            1,250 POINTS
+            {formatScore(1250) + " " + t("POINTS")}
           </FitText>
         </div>
       )}

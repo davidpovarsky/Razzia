@@ -504,5 +504,13 @@
   "What do I need to host a game?": "ゲームの進行には何が必要ですか？",
   "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "パソコン、プロジェクター、インターネット接続です。一般の電話で参加でき、スマートフォンは不要です。必要な参加人数に対応しているか確認してください。",
   "How do I create my own game?": "自分のゲームを作るには？",
-  "Click “Create a game”, add your questions and answers, then save it.": "「ゲームを作成」をクリックして、問題と答えを追加し、保存します。"
+  "Click “Create a game”, add your questions and answers, then save it.": "「ゲームを作成」をクリックして、問題と答えを追加し、保存します。",
+  "Animated Tadazz gameshow preview": "Tadazzゲームショーのアニメーションプレビュー",
+  "Play gameshow preview": "ゲームショーのプレビューを再生",
+  "Pause gameshow preview": "ゲームショーのプレビューを一時停止",
+  "Time is up": "時間切れです",
+  "{count} seconds remaining": "残り{count}秒",
+  "LEADERBOARD": "ランキング",
+  "POINTS": "ポイント",
+  "AND THE WINNER IS…": "優勝者は…"
 }
