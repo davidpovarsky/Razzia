@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { useState, type CSSProperties } from "react"
+import { isApprovedThemeId } from "../../../core/show-themes/approved-theme-versions"
 import { isOriginalThemeId } from "../../../core/show-themes/original-theme-families"
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
 import {
@@ -35,6 +36,15 @@ export const asset = (name: string) =>
   `/tadazz-design-reference/marketing-${name}.webp`
 
 export const catalogue = publicDemoCatalogue
+
+export const galleryCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
+  publicDemoCatalogue.filter(
+    (game) =>
+      game.id === "great-guessoff" ||
+      game.themeId === "family-mixup" ||
+      isApprovedThemeId(game.themeId),
+  ),
+)
 
 export type Game = PublicDemoMetadata
 

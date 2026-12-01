@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { siteLanguages, useSiteText } from "../../locales"
-import { catalogue, GameCard, type Game } from "./Catalogue"
+import { galleryCatalogue, GameCard, type Game } from "./Catalogue"
 import { matchesCatalogueSearch } from "./catalogue-search"
 import { SiteButton } from "../shared/SiteButton"
 
@@ -65,7 +65,7 @@ export function ReadyMadeGames({
     }
     action(game)
   }
-  const games = catalogue.filter(
+  const games = galleryCatalogue.filter(
     (game) =>
       (filters.audience === "All" ||
         game.audience.includes(filters.audience)) &&

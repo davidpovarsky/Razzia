@@ -3,6 +3,7 @@ import { SiteLink } from "../shared/SiteLink"
 import {
   asset,
   catalogue,
+  galleryCatalogue,
   catalogueCountLabel,
   Cover,
   GameCard,
@@ -414,7 +415,7 @@ export function MarketingSite() {
                     </SiteButton>
                   </div>
                   <div className="featured-grid">
-                    {cards([catalogue[1], catalogue[3], catalogue[8]])}
+                    {cards(galleryCatalogue.slice(0, 3))}
                   </div>
                 </div>
               </section>
