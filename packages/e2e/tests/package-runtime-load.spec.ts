@@ -158,6 +158,24 @@ test("concurrent package displays keep authoritative pause, results and reconnec
       body: JSON.stringify(metrics, null, 2),
       contentType: "application/json",
     })
+  } catch (error) {
+    const states = await Promise.all(
+      [page, ...displays].map(async (surface) =>
+        surface.evaluate(() => ({
+          visible: document.visibilityState,
+          focused: document.hasFocus(),
+          failure: document.querySelector("[data-runtime-error]")?.getAttribute("data-runtime-error") ?? null,
+          connection: document.querySelector("[data-runtime-connection]")?.getAttribute("data-runtime-connection") ?? null,
+          phase: document.querySelector("[data-testid=tadazz-show]")?.getAttribute("data-show-scene") ?? null,
+          frames: document.querySelectorAll("[data-testid=package-runtime-frame]").length,
+        })).catch(() => ({ unreachable: true })),
+      ),
+    )
+    console.log("RUNTIME_LOAD_FAILURE", JSON.stringify(states))
+    await info.attach("runtime-load-failure", {
+      body: JSON.stringify(states), contentType: "application/json",
+    })
+    throw error
   } finally {
     await viewers.close()
     await participant.close()

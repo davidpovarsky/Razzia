@@ -29,6 +29,19 @@ export function createPackageSceneContinuity() {
         current = null
       }
 
+      // A player's native WAIT acknowledgement does not erase the question
+      // they just answered. Keep its public choices in the same renderer while
+      // the caller locks answer intents; accept the newest authoritative clock.
+      if (
+        next.scene.kind === "wait" &&
+        next.scene.text === "game:waitingForAnswers" &&
+        current?.scene.kind === "voting" &&
+        current.questionId === next.questionId
+      ) {
+        current = { ...next, scene: current.scene }
+        return { presentation: current, holding: true }
+      }
+
       const holding =
         next.scene.kind === "wait" && next.scene.key === "wait:question-content"
 
