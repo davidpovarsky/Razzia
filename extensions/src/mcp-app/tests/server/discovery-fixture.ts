@@ -3,6 +3,19 @@ import type { Client } from "@modelcontextprotocol/client"
 type DiscoveredTool = Awaited<ReturnType<Client["listTools"]>>["tools"][number]
 
 const expected = [
+  ["get_studio_capabilities", ["tadazz.catalog.read"], false, false],
+  [
+    "get_studio_game",
+    ["tadazz.drafts.read", "tadazz.library.write"],
+    false,
+    false,
+  ],
+  [
+    "apply_studio_game_edit",
+    ["tadazz.drafts.read", "tadazz.library.write"],
+    true,
+    false,
+  ],
   ["list_game_templates", ["tadazz.catalog.read"], false, false],
   ["list_themes", ["tadazz.catalog.read"], false, true],
   ["create_game_draft", ["tadazz.drafts.write"], true, false],
@@ -109,6 +122,7 @@ export function assertCurrentToolDiscovery(
     assert.deepEqual(tool.annotations, {
       readOnlyHint: !mutates,
       destructiveHint: [
+        "apply_studio_game_edit",
         "apply_game_edit",
         "undo_game_edit",
         "update_game_draft",
