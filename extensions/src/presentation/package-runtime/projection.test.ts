@@ -19,6 +19,26 @@ const project = (scene: ShowScene) =>
   projectPackageScene({ scene, serverTime: 18_000, paused: false })
 
 describe("public package scene projection", () => {
+  it("withholds answer content during the root-owned question reading interval", () => {
+    const result = project({ kind: "question", key: "question", question })
+    expect(result.phase).toBe("question")
+    expect(result.question).toBe(question.question)
+    expect(result.answers).toEqual([])
+  })
+
+  it("publishes the same options when voting opens", () => {
+    const result = project({ kind: "voting", key: "question", question })
+    expect(result.phase).toBe("voting")
+    expect(result.answers.map((answer) => answer.label)).toEqual([
+      "First",
+      "Second",
+      "Third",
+    ])
+    expect(result.answers.every((answer) => answer.correct === undefined)).toBe(
+      true,
+    )
+  })
+
   it("projects authored leaderboard cards with their public ranks and canonical metadata", () => {
     const result = projectPackageScene({
       scene: {
