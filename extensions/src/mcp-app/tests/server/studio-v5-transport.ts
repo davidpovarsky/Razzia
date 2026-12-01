@@ -150,7 +150,8 @@ const fetchImpl: typeof fetch = async (input, init) => {
 async function verifyIndex(label: string): Promise<void> {
   stage = label
 
-  const response = await fetchImpl(`${origin}/`)
+  // The root route is a guest entry shell with a changing CSP nonce.
+  const response = await fetchImpl(`${origin}/studio/games`)
 
   check(`${label} HTTP`, response.status, 200)
   check(
