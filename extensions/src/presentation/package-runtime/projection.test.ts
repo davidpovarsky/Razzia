@@ -27,7 +27,16 @@ describe("public package scene projection", () => {
   })
 
   it("publishes the same options when voting opens", () => {
-    const result = project({ kind: "voting", key: "question", question })
+    const result = project({
+      kind: "voting",
+      key: "question",
+      question,
+      questionType: "single",
+      seconds: 10,
+      remainingSeconds: 10,
+      totalPlayers: 1,
+      answers: [],
+    })
     expect(result.phase).toBe("voting")
     expect(result.answers.map((answer) => answer.label)).toEqual([
       "First",
