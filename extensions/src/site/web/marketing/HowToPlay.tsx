@@ -1,23 +1,50 @@
-import { Laptop, Monitor, Smartphone } from "lucide-react"
+import { Laptop, Monitor, Phone } from "lucide-react"
 import { useSiteText } from "../../locales"
+import { SiteLink } from "../shared/SiteLink"
 
 export function HowToPlay({ compact = false }: { compact?: boolean }) {
   const t = useSiteText()
   const steps = [
     {
       Icon: Laptop,
-      title: "1. Choose and prepare",
-      copy: "Pick a ready-made game or create your own. Rehearse on your computer before opening a waiting room.",
+      title: "Choose your game",
+      copy: "Pick a ready-made game or create your own.",
     },
     {
       Icon: Monitor,
-      title: "2. Share the big screen",
-      copy: "Show the stage on a projector or TV. Keep the host controls on your computer and lead the pace.",
+      title: "Show it to everyone",
+      copy: "Display the game on a projector. You control it from your computer.",
     },
     {
-      Icon: Smartphone,
-      title: "3. Let everyone join",
-      copy: "Players enter the game code or scan its QR link on their phones. Start when everyone is ready.",
+      Icon: Phone,
+      title: "Call in and play",
+      copy: "Players call the number on screen from a regular phone to join and answer — or scan the QR code with a smartphone.",
+    },
+  ]
+  const faqs = [
+    {
+      title: "Can people play without smartphones?",
+      copy: "Yes! Players can call the number on the screen from a regular phone to join and answer. Anyone with a smartphone can scan the QR code instead. Players don’t need an account.",
+    },
+    {
+      title: "Can I change a ready-made game?",
+      copy: "Yes. Choose a ready-made game and click “Use this game” to make your own copy. You can change the questions without affecting the original.",
+      link: { href: "/?view=store", label: "Browse ready-made games" },
+    },
+    {
+      title: "Can I practise before the event?",
+      copy: "Yes. Open your game in My Games and select “Preview” to try it out before the real event.",
+      link: { href: "/studio/games", label: "My Games" },
+    },
+    {
+      title: "What do I need to host a game?",
+      copy: "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.",
+      link: { href: "/?view=pricing", label: "See pricing" },
+    },
+    {
+      title: "How do I create my own game?",
+      copy: "Click “Create a game”, add your questions and answers, then save it.",
+      link: { href: "/studio/create", label: "Create a game" },
     },
   ]
   return (
@@ -34,27 +61,15 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
       </div>
       {!compact && (
         <div className="ux-faq">
-          {[
-            [
-              "Do players need an account?",
-              "Players use the join code or QR link. The host signs in to manage and host games.",
-            ],
-            [
-              "Can I change a ready-made game?",
-              "Yes. Use this game creates an editable copy in My Games. The original stays in the collection.",
-            ],
-            [
-              "Can I practise before the event?",
-              "Use Preview to rehearse and test your screen and sound. No live room or licence is used.",
-            ],
-            [
-              "What do I need to host?",
-              "A computer for the host, a shared screen and an internet connection. Check your licence and player capacity before your event.",
-            ],
-          ].map(([title, copy]) => (
+          {faqs.map(({ title, copy, link }) => (
             <details key={title}>
               <summary>{t(title)}</summary>
               <p>{t(copy)}</p>
+              {link && (
+                <p>
+                  <SiteLink href={link.href}>{t(link.label)}</SiteLink>
+                </p>
+              )}
             </details>
           ))}
         </div>
