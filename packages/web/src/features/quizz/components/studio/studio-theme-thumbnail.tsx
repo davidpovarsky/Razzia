@@ -84,7 +84,9 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
   }, [])
 
   const loadingMessage = hebrew ? "טוען את ערכת הנושא…" : "Loading the theme…"
-  const unavailableMessage = hebrew ? "תצוגת ערכת הנושא אינה זמינה" : "Theme preview is unavailable"
+  const unavailableMessage = hebrew
+    ? "תצוגת ערכת הנושא אינה זמינה"
+    : "Theme preview is unavailable"
 
   const unavailable = (
     <div
