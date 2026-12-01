@@ -504,5 +504,13 @@
   "What do I need to host a game?": "Oyun sunmak için ne gerekir?",
   "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "Bilgisayar, projektör ve internet bağlantısı. Oyuncular normal telefonla katılabilir; akıllı telefon gerekmez. Oyunun yeterli sayıda oyuncuya izin verdiğinden emin ol.",
   "How do I create my own game?": "Kendi oyunumu nasıl oluştururum?",
-  "Click “Create a game”, add your questions and answers, then save it.": "“Oyun oluştur” seçeneğine tıkla, sorularını ve cevaplarını ekle, ardından kaydet."
+  "Click “Create a game”, add your questions and answers, then save it.": "“Oyun oluştur” seçeneğine tıkla, sorularını ve cevaplarını ekle, ardından kaydet.",
+  "Animated Tadazz gameshow preview": "Animasyonlu Tadazz yarışma önizlemesi",
+  "Play gameshow preview": "Yarışma önizlemesini oynat",
+  "Pause gameshow preview": "Yarışma önizlemesini duraklat",
+  "Time is up": "Süre doldu",
+  "{count} seconds remaining": "{count} saniye kaldı",
+  "LEADERBOARD": "PUAN TABLOSU",
+  "POINTS": "PUAN",
+  "AND THE WINNER IS…": "VE KAZANAN…"
 }

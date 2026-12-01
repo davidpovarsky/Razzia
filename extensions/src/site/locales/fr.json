@@ -504,5 +504,13 @@
   "What do I need to host a game?": "Que faut-il pour animer un jeu ?",
   "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "Un ordinateur, un projecteur et une connexion Internet. Les joueurs peuvent utiliser un téléphone ordinaire ; aucun smartphone n’est nécessaire. Vérifiez que votre jeu accepte assez de participants.",
   "How do I create my own game?": "Comment créer mon propre jeu ?",
-  "Click “Create a game”, add your questions and answers, then save it.": "Cliquez sur « Créer un jeu », ajoutez vos questions et réponses, puis enregistrez."
+  "Click “Create a game”, add your questions and answers, then save it.": "Cliquez sur « Créer un jeu », ajoutez vos questions et réponses, puis enregistrez.",
+  "Animated Tadazz gameshow preview": "Aperçu animé du jeu Tadazz",
+  "Play gameshow preview": "Lancer l’aperçu du jeu",
+  "Pause gameshow preview": "Mettre l’aperçu du jeu en pause",
+  "Time is up": "Le temps est écoulé",
+  "{count} seconds remaining": "{count} secondes restantes",
+  "LEADERBOARD": "CLASSEMENT",
+  "POINTS": "POINTS",
+  "AND THE WINNER IS…": "ET LE GAGNANT EST…"
 }
