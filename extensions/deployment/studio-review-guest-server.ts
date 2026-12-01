@@ -128,6 +128,20 @@ export function validateReviewTarget(
   )
 }
 
+/** Consent remains scoped to either of the two isolated review targets. */
+export function reviewMcpScopes(
+  options: Pick<ReviewOptions, "origin" | "stateDir" | "port">,
+) {
+  validateReviewTarget(options)
+
+  return [
+    "tadazz.drafts.read",
+    "tadazz.drafts.write",
+    "tadazz.catalog.read",
+    "tadazz.library.write",
+  ] as const
+}
+
 export function validateReviewOptions(options: ReviewOptions): ReviewOptions {
   validateReviewTarget(options)
   const origin = new URL(options.origin)
@@ -953,15 +967,9 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         {
           clientId: "studio-review-local",
           redirectUris: [`${options.origin}/oauth/callback`],
-          // Extra consent choices belong only to the isolated local V5 QA client.
-          // Issued tokens still require the normal OAuth consent and scope checks.
-          scopes: [
-            "tadazz.drafts.read",
-            "tadazz.drafts.write",
-            ...(validateReviewTarget(options) === "loopback-qa"
-              ? ["tadazz.catalog.read", "tadazz.library.write"]
-              : []),
-          ],
+          // The public guest review can consent to the same Studio authoring tools
+          // as local QA. Normal consent, tenant and tool scope checks still apply.
+          scopes: [...reviewMcpScopes(options)],
         },
       ],
       consentPageUrl: `${options.origin}/studio/oauth-consent`,
