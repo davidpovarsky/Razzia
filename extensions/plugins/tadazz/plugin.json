@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tadazz",
-  "version": "0.2.0",
-  "description": "Create quiz drafts and custom theme/game packages, preview their native show, and choose when to save them to your Tadazz account.",
+  "version": "0.3.0",
+  "description": "Create and edit Studio shows across eleven native screen kinds, preview them, and continue in the Simple or Advanced editor.",
   "author": {
     "name": "Tadazz",
     "url": "https://tadazz.com"
@@ -12,8 +12,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Tadazz",
-        "shortDescription": "Create interactive quiz shows",
-        "longDescription": "Create and edit quiz drafts or complete packages with custom themes and bundled media. Check live authoring capabilities, upload a package, build it with the native isolated worker, and preview its game in Tadazz. Explicit save and install requests write directly to your account without a second confirmation or independent review for private themes. Account access, exact-version checks, validation, and isolated theme execution remain in place. Preview interactions are demonstrations and do not cast live votes.",
+        "shortDescription": "Create and edit Studio shows",
+        "longDescription": "Create and edit private Studio drafts or existing saved games with the same native authoring model used by the Simple and Advanced editors. Discover the connected server's supported screen kinds, timing, media and typed theme overrides; preserve stable identities and unrelated settings when making changes. Preview exact revisions and save new drafts to your account when requested. Existing custom package authoring remains available where configured. Normal account, scope, revision and asset checks apply; previews do not cast live votes.",
         "developerName": "Tadazz",
         "capabilities": ["Interactive"],
         "websiteURL": "https://tadazz.com",

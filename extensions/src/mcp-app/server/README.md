@@ -1,5 +1,11 @@
 # MCP foundation server
 
+For the current 28-tool Studio V5 contract, saved-game bridge and packaged
+authoring instructions, see [STUDIO_V5.md](../STUDIO_V5.md). The foundation
+architecture and historical validation below describe the original isolated
+server boundary; composed native-host capabilities are reported by the live
+capability tools.
+
 Unpublished, unmounted, feature-off by composition. Create a fresh
 createTadazzMcpServer(config, dependencies) for each request/session. It returns
 only a guarded connect/close handle around the actual pinned MCP SDK McpServer.
@@ -8,7 +14,9 @@ environment/account/global filesystem. A later authorized transport must enforce
 HTTPS, Origin policy, authentication before dispatch and <=64 KiB body size.
 Tool-level OAuth metadata/errors alone are not an HTTP OAuth implementation.
 
-Eight adopted MCP0.1 tool/result schemas and three static resources are registered.
+The current registry registers 28 MCP 0.1 tool/result schemas and the existing
+authoring/preview resources. Native full-show resources depend on configured
+renderer adapters.
 The public SDK Transport interface wraps decoded tools/call messages before SDK
 schema evaluation. A required trusted-context ingress budget runs even for invalid
 or unauthenticated calls; verified principals receive one tool budget charge.
