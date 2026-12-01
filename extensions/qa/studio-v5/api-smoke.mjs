@@ -40,6 +40,7 @@ function request(p, token, body, method) {
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      ...(p === "/api/review-guest-session" ? { Origin: origin } : {}),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(15000),

@@ -62,3 +62,11 @@ Additional groups are media (native upload, picker, Text/Image/Both, add/remove 
 Enhanced bundle imports are checked for exact native questions. Authored JSON and Excel legitimately materialize defaults; all three formats must preserve the canonical authored show after remapping card keys, and are reopened in both editors. A real MCP JSON-RPC UI roundtrip is owned by the MCP lane; the browser mcp group is labeled as the native HTTP bridge and is not a connected-plugin rollout claim.
 
 Initial viewport images may show the top of a scrolled card list. Only the separately named form-top, form-answers and form-media images prove active form readability. Original images remain available. CSS zoom and Linux WebKit are explicitly not physical iPad or native Safari evidence.
+
+## Additional release gates
+
+The pointer group uses actual browser mouse clicks after recording target bounds, the element at the click point, and scroll ancestors. The keyboard group verifies the Advanced native question selection buttons with Enter and Space. The focus group records focus events and animation frame timestamps while exercising Cancel, Escape, confirmation and keyboard continuation after a larger edited timeline. The short group checks every visible field and primary control at 320x240, 375x240 and 600x372; the short-modes and widths options permit a bounded diagnostic.
+
+Every geometry case now also scrolls its first and last actual input into view, checks its clipped visible area and pointer hit, and restores all original scroll positions. A probe cannot pass by programmatically scrolling an overflow:hidden ancestor. Header bounds include both axes. These operations run in the same browser evaluation as the horizontal measurements.
+
+Use --account-ready true for release jobs: it observes the ordinary account HTTP200 and populated native game library before the next navigation. The side effect guard intercepts external origins only and blocks their non-GET requests. --intercept-local true exists solely for a labeled interception comparison. Reports retain account transport metadata, navigation failures, runtime errors, source/index hashes and an exact executing harness copy. No account token is written to these reports.

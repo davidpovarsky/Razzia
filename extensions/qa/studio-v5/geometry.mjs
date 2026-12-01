@@ -170,6 +170,132 @@ export function measureGeometry(
         })
       }
 
+      const reachability = []
+      for (const node of [
+        ...new Set([textFields[0], textFields.at(-1)].filter(Boolean)),
+      ]) {
+        const scrollers = new Set([document.scrollingElement])
+        for (
+          let ancestor = node.parentElement;
+          ancestor;
+          ancestor = ancestor.parentElement
+        ) {
+          scrollers.add(ancestor)
+        }
+        const positions = [...scrollers].filter(Boolean).map((element) => ({
+          element,
+          top: element.scrollTop,
+          left: element.scrollLeft,
+        }))
+
+        try {
+          node.scrollIntoView({
+            behavior: "instant",
+            block: "center",
+            inline: "nearest",
+          })
+          const bounds = rect(node)
+          const clipped = {
+            left: Math.max(0, bounds.left),
+            right: Math.min(innerWidth, bounds.right),
+            top: Math.max(0, bounds.top),
+            bottom: Math.min(innerHeight, bounds.bottom),
+          }
+          for (
+            let ancestor = node.parentElement;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            const style = getComputedStyle(ancestor)
+            const ancestorBounds = rect(ancestor)
+
+            if (
+              ["hidden", "clip", "auto", "scroll"].includes(style.overflowY)
+            ) {
+              clipped.top = Math.max(
+                clipped.top,
+                ancestorBounds.top + parseFloat(style.borderTopWidth || 0),
+              )
+              clipped.bottom = Math.min(
+                clipped.bottom,
+                ancestorBounds.bottom -
+                  parseFloat(style.borderBottomWidth || 0),
+              )
+            }
+
+            if (
+              ["hidden", "clip", "auto", "scroll"].includes(style.overflowX)
+            ) {
+              clipped.left = Math.max(
+                clipped.left,
+                ancestorBounds.left + parseFloat(style.borderLeftWidth || 0),
+              )
+              clipped.right = Math.min(
+                clipped.right,
+                ancestorBounds.right - parseFloat(style.borderRightWidth || 0),
+              )
+            }
+          }
+          const hit = document.elementFromPoint(
+            (clipped.left + clipped.right) / 2,
+            (clipped.top + clipped.bottom) / 2,
+          )
+          const hiddenScrollChanges = positions.flatMap((position) => {
+            const style = getComputedStyle(position.element)
+            const vertical =
+              ["hidden", "clip"].includes(style.overflowY) &&
+              Math.abs(position.element.scrollTop - position.top) > 1
+            const horizontal =
+              ["hidden", "clip"].includes(style.overflowX) &&
+              Math.abs(position.element.scrollLeft - position.left) > 1
+
+            return vertical || horizontal
+              ? [
+                  {
+                    tag: position.element.tagName,
+                    className: String(position.element.className),
+                    overflowX: style.overflowX,
+                    overflowY: style.overflowY,
+                    priorTop: position.top,
+                    currentTop: position.element.scrollTop,
+                    priorLeft: position.left,
+                    currentLeft: position.element.scrollLeft,
+                  },
+                ]
+              : []
+          })
+          const usable =
+            hiddenScrollChanges.length === 0 &&
+            clipped.right - clipped.left >= Math.min(16, bounds.width) &&
+            clipped.bottom - clipped.top >= Math.min(24, bounds.height) &&
+            (hit === node ||
+              node.contains(hit) ||
+              hit?.closest("label")?.control === node)
+          const info = {
+            id:
+              node.getAttribute("data-testid") ||
+              node.getAttribute("name") ||
+              node.id,
+            tag: node.tagName,
+            usable,
+            bounds,
+            clipped,
+            hiddenScrollChanges,
+            hit: hit?.getAttribute("data-testid") || hit?.tagName,
+          }
+          reachability.push(info)
+
+          if (!usable) {
+            problems.push({ code: "critical-field-unreachable", ...info })
+          }
+        } finally {
+          for (const position of positions) {
+            position.element.scrollTop = position.top
+            position.element.scrollLeft = position.left
+          }
+        }
+      }
+
       const controls = {}
       for (const id of [
         "editor-save-btn",
@@ -196,7 +322,10 @@ export function measureGeometry(
 
         if (
           controls[id] &&
-          (controls[id].left < -1 || controls[id].right > innerWidth + 1)
+          (controls[id].left < -1 ||
+            controls[id].right > innerWidth + 1 ||
+            controls[id].top < -1 ||
+            controls[id].bottom > innerHeight + 1)
         ) {
           problems.push({
             code: "primary-control-outside-viewport",
@@ -239,6 +368,7 @@ export function measureGeometry(
         fieldCount: fields.length,
         inputCount: textFields.length,
         controls,
+        reachability,
         center,
         problems,
         fields,

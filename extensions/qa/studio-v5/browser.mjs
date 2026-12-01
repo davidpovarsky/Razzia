@@ -143,6 +143,7 @@ const report = {
   matrix: [],
   blockedRequests: [],
   failedRequests: [],
+  accountTransport: [],
   success: false,
 }
 const createdIds = [],
@@ -166,11 +167,9 @@ await fs.copyFile(
 const build = JSON.parse(await fs.readFile(receipt, "utf8"))
 report.sourceCommit = build.sourceCommit || build.gitHead || build.head || null
 async function write() {
-  await fs.writeFile(
-    path.join(out, "report.json"),
-    JSON.stringify(report, null, 2),
-    { mode: 0o600 },
-  )
+  const pending = path.join(out, "report.json.pending")
+  await fs.writeFile(pending, JSON.stringify(report, null, 2), { mode: 0o600 })
+  await fs.rename(pending, path.join(out, "report.json"))
 }
 function scrub(e) {
   let s = String(e?.stack || e)
@@ -230,6 +229,42 @@ async function check(name, fn, meta) {
                 testid: node.getAttribute("data-testid"),
                 id: node.id,
                 label: node.getAttribute("aria-label"),
+                connected: node.isConnected,
+                cardId: node
+                  .closest("[data-screen-id]")
+                  ?.getAttribute("data-screen-id"),
+                ancestors: Array.from(
+                  (function* ancestors() {
+                    for (let p = node.parentElement; p; p = p.parentElement) {
+                      yield {
+                        tag: p.tagName,
+                        id: p.id,
+                        testid: p.getAttribute("data-testid"),
+                        cardId: p.getAttribute("data-screen-id"),
+                      }
+                    }
+                  })(),
+                ),
+                visibleDialogs: Array.from(
+                  document.querySelectorAll(
+                    '[role="dialog"],[role="alertdialog"]',
+                  ),
+                )
+                  .filter(
+                    (element) => element.getBoundingClientRect().height > 0,
+                  )
+                  .map((element) => ({
+                    testid: element.getAttribute("data-testid"),
+                    text: element.textContent?.slice(0, 1500),
+                  })),
+                invalidFields: Array.from(
+                  document.querySelectorAll('[aria-invalid="true"]'),
+                ).map((element) => ({
+                  tag: element.tagName,
+                  name: element.getAttribute("name"),
+                  id: element.id,
+                  text: element.textContent?.slice(0, 100),
+                })),
               }
             : null
         })
@@ -381,14 +416,23 @@ async function openEditor(id, mode = "simple") {
   await setMode(mode)
   await settle()
 }
-async function setMode(mode) {
+async function setMode(mode, layoutOnly = false) {
   const control = page.getByTestId(`studio-mode-${mode}`)
   await expect(control).toBeVisible()
-  await control.click()
+
+  if ((await control.getAttribute("aria-pressed")) !== "true") {
+    if (layoutOnly) {
+      await control.focus()
+      await control.press("Enter")
+    } else {
+      await control.click()
+    }
+  }
+
   await expect(
     page.getByTestId(mode === "simple" ? "simple-editor" : "editor-workspace"),
   ).toBeVisible()
-  await settle()
+  await (layoutOnly ? settleLayout() : settle())
 }
 async function openPanel(id, waitForLayout = settle) {
   // React breakpoint effects may still reflect the previous viewport immediately
@@ -423,7 +467,7 @@ async function closePanel(id) {
     await expect(p).toBeHidden()
   }
 }
-async function pickCard(kind, mode) {
+async function pickCard(kind, mode, layoutOnly = false) {
   if (mode === "simple") {
     // Data-screen-kind is on the card itself, not a descendant.
     const target = page
@@ -433,7 +477,12 @@ async function pickCard(kind, mode) {
     const header = target.getByTestId("simple-card-open")
 
     if ((await header.getAttribute("aria-expanded")) !== "true") {
-      await header.click()
+      if (layoutOnly) {
+        await header.focus()
+        await header.press("Enter")
+      } else {
+        await header.click()
+      }
     }
 
     await expect(target.getByTestId("simple-card-fields")).toBeVisible()
@@ -441,26 +490,49 @@ async function pickCard(kind, mode) {
     return target
   }
 
-  await openPanel("timeline")
+  await openPanel("timeline", layoutOnly ? settleLayout : settle)
 
   if (kind === "quiz" || kind === "survey") {
-    await page
-      .getByTestId(`editor-question-card-${kind === "quiz" ? 0 : 1}`)
-      .click()
+    const target = page.getByTestId(
+      `editor-question-card-${kind === "quiz" ? 0 : 1}`,
+    )
+    const nativeSelect = target.getByTestId("editor-question-select")
+
+    if (await nativeSelect.count()) {
+      if (layoutOnly) {
+        await nativeSelect.focus()
+        await nativeSelect.press("Enter")
+      } else {
+        await nativeSelect.click()
+      }
+    } else {
+      await target.click()
+    }
+
+    await expect(target).toHaveAttribute("data-editor-selected", "true")
   } else {
-    await page
+    const target = page
       .getByTestId("editor-scene-card")
       .filter({
         has: page.locator(`[data-studio-theme-thumbnail="${kind}"]`),
       })
       .first()
       .getByTestId("editor-scene-select")
-      .click()
+
+    if (layoutOnly) {
+      await expect(target).toBeVisible()
+      await target.focus()
+      await target.press("Enter")
+    } else {
+      await target.click()
+    }
+
+    await expect(target).toHaveAttribute("aria-pressed", "true")
   }
 
   await closePanel("timeline")
-  await openPanel("edit")
-  await settle()
+  await openPanel("edit", layoutOnly ? settleLayout : settle)
+  await (layoutOnly ? settleLayout() : settle())
 
   return page.getByTestId("editor-panel-edit")
 }
@@ -567,7 +639,16 @@ async function creation() {
         await page.waitForURL((u) => /^\/manager\/quizz\/?$/.test(u.pathname), {
           timeout: 30000,
         })
-        await expect(page.getByTestId("editor-save-btn")).toBeVisible()
+        await expect(page.getByTestId("editor-save-btn")).toBeVisible({
+          timeout: 30000,
+        })
+        const recovery = page.getByTestId("studio-draft-recovery")
+
+        if (await recovery.isVisible().catch(() => false)) {
+          await recovery.getByTestId("studio-draft-discard").click()
+          await expect(recovery).toBeHidden()
+        }
+
         await setMode(mode)
         await page
           .locator('input[name="subject"]')
@@ -584,13 +665,53 @@ async function creation() {
           }
 
           await selectAddKind(kind)
+          const cards =
+            mode === "simple"
+              ? page.getByTestId("simple-card")
+              : page.locator(
+                  '[data-testid^="editor-question-card-"],[data-testid="editor-scene-card"]',
+                )
+          const beforeCount = await cards.count()
+          const previousSimpleId =
+            mode === "simple"
+              ? await page
+                  .locator('[data-testid="simple-card"][data-expanded="true"]')
+                  .getAttribute("data-screen-id")
+              : null
           await page.getByTestId("studio-add-card-btn").click()
+          await expect(cards).toHaveCount(beforeCount + 1)
 
-          if (mode === "advanced") {
+          if (mode === "simple") {
+            const activeCard = page.locator(
+              '[data-testid="simple-card"][data-expanded="true"]',
+            )
+            await expect(activeCard).not.toHaveAttribute(
+              "data-screen-id",
+              previousSimpleId,
+            )
+            await expect(activeCard).toHaveAttribute("data-screen-kind", kind)
+          } else {
             await openPanel("edit")
           }
 
-          await nameCurrent(`Blank ${mode} ${kind} ${Date.now()}`)
+          const field =
+            kind === "quiz" || kind === "survey"
+              ? page.locator("#editor-question-text")
+              : page.locator(
+                  '[data-testid="scene-title-input"],[data-testid="simple-scene-title"]',
+                )
+          await expect(field).toBeVisible()
+          const label = `Blank ${mode} ${kind} ${Date.now()}`
+          await nameCurrent(label)
+          await expect(field).toHaveValue(label)
+          const committedTitle =
+            mode === "simple"
+              ? page.locator(
+                  '[data-testid="simple-card"][data-expanded="true"] .studio-simple-card-summary strong',
+                )
+              : page.getByText(label, { exact: true }).first()
+
+          await expect(committedTitle).toContainText(label)
         }
         const response = page.waitForResponse(
           (r) =>
@@ -1092,10 +1213,66 @@ async function advanced() {
   await openEditor(id, "advanced")
   await pickCard("quiz", "advanced")
   const stage = page.getByTestId("studio-stage-frame")
-  const title = stage.locator('[data-studio-element="title"]').first()
+  const title = stage.locator('[data-studio-element="title"]:visible').first()
   const inspector = page.getByTestId("studio-element-inspector")
   const changed = `V5 semantic title ${locale}`
 
+  report.semanticDiagnostics ||= []
+  report.semanticDiagnostics.push(
+    await stage.evaluate((root) => {
+      const describe = (node) => {
+        const r = node.getBoundingClientRect()
+        const css = getComputedStyle(node)
+
+        return {
+          tag: node.tagName,
+          className: String(node.className),
+          semantic: node.getAttribute("data-studio-element"),
+          testid: node.getAttribute("data-testid"),
+          text: node.textContent?.slice(0, 180),
+          rect: { x: r.x, y: r.y, width: r.width, height: r.height },
+          display: css.display,
+          visibility: css.visibility,
+          opacity: css.opacity,
+          fontSize: css.fontSize,
+        }
+      }
+
+      return {
+        titleNodes: Array.from(
+          root.querySelectorAll(
+            '[data-studio-element="title"],.og-question-text',
+          ),
+        ).map((node) => ({
+          ...describe(node),
+          ancestors: Array.from(
+            (function* ancestors() {
+              for (
+                let p = node.parentElement;
+                p && p !== root;
+                p = p.parentElement
+              ) {
+                yield { ...describe(p), text: undefined }
+              }
+            })(),
+          ),
+        })),
+        previews: Array.from(
+          root.querySelectorAll(
+            "[data-native-application-preview],[data-editor-preview-renderer],[data-editor-preview-fallback]",
+          ),
+        ).map((node) => ({
+          ...describe(node),
+          attributes: Object.fromEntries(
+            Array.from(node.attributes)
+              .filter((a) => a.name.startsWith("data-"))
+              .map((a) => [a.name, a.value]),
+          ),
+        })),
+      }
+    }),
+  )
+  await write()
   await check(
     "Advanced native semantic hit, inline title edit and shared undo/redo",
     async () => {
@@ -1243,7 +1420,9 @@ async function forms() {
 
           if (mode === "simple") {
             await form
-              .locator("details.studio-simple-disclosure > summary")
+              .locator(
+                ".studio-simple-fields > details.studio-simple-disclosure > summary",
+              )
               .click()
             await form
               .locator("details.studio-simple-disclosure")
@@ -1279,7 +1458,11 @@ async function media() {
     "Simple native question image upload and answer media picker roundtrip",
     async () => {
       const form = page.getByTestId("simple-card-fields")
-      await form.locator("details.studio-simple-disclosure > summary").click()
+      await form
+        .locator(
+          ".studio-simple-fields > details.studio-simple-disclosure > summary",
+        )
+        .click()
       const uploadResponse = page.waitForResponse(
         (response) =>
           new URL(response.url()).pathname === "/api/media" &&
@@ -1625,10 +1808,10 @@ async function geometry() {
     }
 
     await page.setViewportSize({ width: 1440, height: 900 })
-    await setMode("simple")
+    await setMode("simple", true)
     await chooseTheme(theme)
     for (const mode of ["simple", "advanced"]) {
-      await setMode(mode)
+      await setMode(mode, true)
       for (const kind of kinds) {
         if (
           viewports.every((viewport) =>
@@ -1641,7 +1824,7 @@ async function geometry() {
         }
 
         await page.setViewportSize({ width: 1440, height: 900 })
-        await pickCard(kind, mode)
+        await pickCard(kind, mode, true)
         const previewName = `Real paused preview ${theme} ${mode} ${kind}`
 
         if (!previews.has(previewName)) {
@@ -1682,6 +1865,10 @@ async function geometry() {
             locale,
             passed: result.problems.length === 0,
             fieldCount: result.fieldCount,
+            criticalReachabilityChecks: result.reachability.length,
+            allCriticalFieldsReachable: result.reachability.every(
+              (field) => field.usable,
+            ),
             problems: result.problems,
           }
           report.matrix.push(item)
@@ -2000,6 +2187,404 @@ async function embedded() {
   }
 }
 
+async function pointer() {
+  const id = await copyGame("native-pointer")
+  await openEditor(id, "advanced")
+  report.pointerDiagnostics = []
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 320, height: 568 },
+    { width: 1180, height: 820 },
+  ]) {
+    await page.setViewportSize(viewport)
+    for (const kind of allKinds) {
+      await check(
+        `Actual pointer selects ${kind} at ${viewport.width}`,
+        async () => {
+          await openPanel("timeline")
+          const question = kind === "quiz" || kind === "survey"
+          const target = question
+            ? page.getByTestId(
+                `editor-question-card-${kind === "quiz" ? 0 : 1}`,
+              )
+            : page
+                .getByTestId("editor-scene-card")
+                .filter({
+                  has: page.locator(`[data-studio-theme-thumbnail="${kind}"]`),
+                })
+                .first()
+                .getByTestId("editor-scene-select")
+          await target.scrollIntoViewIfNeeded()
+          await settleLayout()
+          const detail = await target.evaluate((node) => {
+            const r = node.getBoundingClientRect()
+            const x = Math.max(
+              0,
+              Math.min(innerWidth - 1, (r.left + r.right) / 2),
+            )
+            const y = Math.max(
+              0,
+              Math.min(innerHeight - 1, (r.top + r.bottom) / 2),
+            )
+            const describe = (n) =>
+              n
+                ? {
+                    tag: n.tagName,
+                    testid: n.getAttribute("data-testid"),
+                    className: String(n.className),
+                    role: n.getAttribute("role"),
+                  }
+                : null
+            const hit = document.elementFromPoint(x, y)
+            const ancestors = []
+            for (let p = node.parentElement; p; p = p.parentElement) {
+              const css = getComputedStyle(p)
+
+              if (
+                /(auto|scroll|hidden|clip)/.test(
+                  css.overflow + css.overflowX + css.overflowY,
+                )
+              ) {
+                const bounds = p.getBoundingClientRect()
+                ancestors.push({
+                  ...describe(p),
+                  overflow: css.overflow,
+                  overflowX: css.overflowX,
+                  overflowY: css.overflowY,
+                  scrollTop: p.scrollTop,
+                  scrollLeft: p.scrollLeft,
+                  clientHeight: p.clientHeight,
+                  scrollHeight: p.scrollHeight,
+                  rect: {
+                    x: bounds.x,
+                    y: bounds.y,
+                    width: bounds.width,
+                    height: bounds.height,
+                  },
+                })
+              }
+            }
+
+            return {
+              target: describe(node),
+              hit: describe(hit),
+              hitIsTargetOrDescendant: hit === node || node.contains(hit),
+              point: { x, y },
+              rect: { x: r.x, y: r.y, width: r.width, height: r.height },
+              viewport: { width: innerWidth, height: innerHeight },
+              ancestors,
+            }
+          })
+          report.pointerDiagnostics.push({ kind, viewport, ...detail })
+          await write()
+
+          if (kind === "closing") {
+            await shot(
+              `pointer-before-closing-${engine}-${locale}-${viewport.width}`,
+              { pointerDiagnostic: true, kind },
+            )
+          }
+
+          assert(
+            detail.hitIsTargetOrDescendant,
+            `Visible card center is covered by ${JSON.stringify(detail.hit)}`,
+          )
+          await target.click()
+          await expect(target).toHaveAttribute(
+            question ? "data-editor-selected" : "aria-pressed",
+            "true",
+          )
+          await closePanel("timeline")
+          await openPanel("edit")
+          await expect(page.getByTestId("editor-panel-edit")).toBeVisible()
+          await closePanel("edit")
+
+          return { selected: true, actualMouseClick: true, pointer: detail }
+        },
+      )
+    }
+  }
+}
+
+async function focus() {
+  const id = await copyGame("delete-focus-diagnostic")
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openEditor(id, "simple")
+  for (const kind of [
+    "survey",
+    "survey",
+    "survey",
+    ...allKinds.filter((k) => !["quiz", "survey"].includes(k)),
+  ]) {
+    await selectAddKind(kind)
+    const count = await page.getByTestId("simple-card").count()
+    await page.getByTestId("studio-add-card-btn").click()
+    await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
+    await nameCurrent(`Focus fixture ${kind} ${count}`)
+  }
+  await save(id)
+  report.focusDiagnostics = []
+  for (let cycle = 0; cycle < 3; cycle += 1) {
+    await check(`Delete Cancel focus trace cycle ${cycle}`, async () => {
+      const card = await pickCard("quiz", "simple")
+      const count = await page.getByTestId("simple-card").count()
+      await card.getByTestId("simple-card-duplicate").click()
+      await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
+      await page.getByTestId("studio-undo").click()
+      await expect(page.getByTestId("simple-card")).toHaveCount(count)
+      await page.getByTestId("studio-redo").click()
+      await expect(page.getByTestId("simple-card")).toHaveCount(count + 1)
+      const selected = page.locator(
+        '[data-testid="simple-card"][data-expanded="true"]',
+      )
+      const selectedId = await selected.getAttribute("data-screen-id")
+      await page.evaluate(() => {
+        const history = []
+        const describe = (node) => ({
+          at: performance.now(),
+          tag: node?.tagName,
+          testid: node?.getAttribute?.("data-testid"),
+          connected: node?.isConnected,
+          cardId: node
+            ?.closest?.("[data-screen-id]")
+            ?.getAttribute("data-screen-id"),
+        })
+        const onFocus = (event) =>
+          history.push({
+            event: event.type,
+            ...describe(event.target),
+            related: describe(event.relatedTarget),
+          })
+        document.addEventListener("focusin", onFocus)
+        document.addEventListener("focusout", onFocus)
+        const frames = []
+        let active = true
+        const frame = (time) => {
+          frames.push(time)
+
+          if (active) {
+            requestAnimationFrame(frame)
+          }
+        }
+        requestAnimationFrame(frame)
+        window.__v5FocusObservation = {
+          history,
+          frames,
+          finish() {
+            active = false
+            document.removeEventListener("focusin", onFocus)
+            document.removeEventListener("focusout", onFocus)
+
+            return { history, frames, active: describe(document.activeElement) }
+          },
+        }
+      })
+      let observation = undefined
+
+      try {
+        await selected.getByTestId("simple-card-delete").click()
+        const dialog = page.getByRole("alertdialog")
+        await expect(dialog).toBeVisible()
+        await dialog.getByRole("button").first().click()
+        await expect(dialog).toBeHidden()
+        await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
+        await selected.getByTestId("simple-card-delete").press("Enter")
+        await expect(dialog).toBeVisible()
+        await page.keyboard.press("Escape")
+        await expect(dialog).toBeHidden()
+        await expect(selected.getByTestId("simple-card-delete")).toBeFocused()
+      } finally {
+        observation = await page.evaluate(() =>
+          window.__v5FocusObservation.finish(),
+        )
+        report.focusDiagnostics.push({
+          cycle,
+          selectedId,
+          expandedId: await selected.getAttribute("data-screen-id"),
+          ...observation,
+        })
+        await write()
+      }
+
+      await selected.getByTestId("simple-card-delete").click()
+      await page.getByTestId("simple-card-delete-confirm").click()
+      await expect(page.getByTestId("simple-card")).toHaveCount(count)
+      await expect(
+        page
+          .locator('[data-testid="simple-card"][data-expanded="true"]')
+          .getByTestId("simple-card-open"),
+      ).toBeFocused()
+
+      return {
+        selectedId,
+        frameCount: observation.frames.length,
+        focusEvents: observation.history.length,
+      }
+    })
+  }
+}
+
+async function keyboard() {
+  const id = await copyGame("advanced-native-keyboard")
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await openEditor(id, "advanced")
+  for (const [index, key] of [
+    [1, "Enter"],
+    [0, "Space"],
+    [1, "Space"],
+    [0, "Enter"],
+  ]) {
+    await check(
+      `Advanced native question selection ${index} with ${key}`,
+      async () => {
+        await openPanel("timeline")
+        const card = page.getByTestId(`editor-question-card-${index}`)
+        const control = card.getByTestId("editor-question-select")
+        await expect(control).toHaveCount(1)
+        assert.equal(await control.evaluate((node) => node.tagName), "BUTTON")
+        await control.focus()
+        await expect(control).toBeFocused()
+        await control.press(key)
+        await expect(control).toHaveAttribute("aria-pressed", "true")
+        await expect(card).toHaveAttribute("data-editor-selected", "true")
+        assert.equal(
+          await control.locator("button,input,textarea,select").count(),
+          0,
+        )
+
+        return {
+          nativeButton: true,
+          selectedIndex: index,
+          key,
+          nestedControls: false,
+        }
+      },
+    )
+  }
+}
+
+async function short() {
+  const id = await copyGame("short-landscape")
+  await openEditor(id)
+  for (const mode of (args.get("short-modes") || "simple,advanced").split(
+    ",",
+  )) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await setMode(mode)
+    await pickCard("quiz", mode)
+    for (const viewport of [
+      { width: 320, height: 240 },
+      { width: 375, height: 240 },
+      { width: 600, height: 372 },
+    ].filter((value) => widths.includes(value.width))) {
+      await check(
+        `${mode} short landscape ${viewport.width}x${viewport.height} all fields and primary actions reachable`,
+        async () => {
+          await page.setViewportSize(viewport)
+          await settleLayout()
+
+          if (mode === "advanced") {
+            await openPanel("edit", settleLayout)
+          }
+
+          const measurement = await measureGeometry(page, {
+            mode,
+            kind: "quiz",
+          })
+          const layout = await page.evaluate(() => {
+            const selectors = [
+              "[data-testid=studio-header]",
+              ".studio-next-main-row",
+              ".studio-simple-toolbar",
+              "[data-testid=editor-workspace]",
+              "[data-testid=editor-panel-edit]",
+              ".editor-workspace-panel-body",
+              "[data-testid=simple-editor]",
+              "[data-testid=simple-card-fields]",
+              "[data-testid=studio-card-type-select]",
+            ]
+            const rect = (node) => {
+              const r = node.getBoundingClientRect()
+              const style = getComputedStyle(node)
+
+              return {
+                tag: node.tagName,
+                className: String(node.className),
+                top: r.top,
+                bottom: r.bottom,
+                left: r.left,
+                right: r.right,
+                width: r.width,
+                height: r.height,
+                clientHeight: node.clientHeight,
+                scrollHeight: node.scrollHeight,
+                scrollTop: node.scrollTop,
+                overflow: style.overflow,
+                position: style.position,
+              }
+            }
+
+            return selectors.map((selector) => ({
+              selector,
+              nodes: Array.from(document.querySelectorAll(selector)).map(rect),
+            }))
+          })
+          report.shortDiagnostics ||= []
+          report.shortDiagnostics.push({ mode, viewport, measurement, layout })
+          await write()
+          assertGeometry(measurement)
+          const fieldCount = await scrollAllFields(
+            page,
+            mode === "simple"
+              ? '[data-testid="simple-card-fields"]'
+              : '[data-testid="editor-panel-edit"]',
+          )
+          const primary = []
+          for (const testid of [
+            "editor-save-btn",
+            "editor-exit-btn",
+            "studio-mode-simple",
+            "studio-mode-advanced",
+          ]) {
+            const control = page.getByTestId(testid)
+            await control.scrollIntoViewIfNeeded()
+            const measured = await control.evaluate((node) => {
+              const r = node.getBoundingClientRect()
+              const hit = document.elementFromPoint(
+                (r.left + r.right) / 2,
+                (r.top + r.bottom) / 2,
+              )
+
+              return {
+                top: r.top,
+                bottom: r.bottom,
+                left: r.left,
+                right: r.right,
+                viewportHeight: innerHeight,
+                hit: hit?.getAttribute("data-testid") || hit?.tagName,
+                receivesPointer: hit === node || node.contains(hit),
+              }
+            })
+            assert(
+              measured.top >= -1 &&
+                measured.bottom <= viewport.height + 1 &&
+                measured.receivesPointer,
+              JSON.stringify({ testid, ...measured }),
+            )
+            primary.push({ testid, ...measured })
+          }
+          await shot(
+            `short-${mode}-${engine}-${locale}-${viewport.width}-${viewport.height}`,
+            { shortLandscape: true, mode },
+          )
+
+          return { fieldCount, primary, viewport }
+        },
+      )
+    }
+  }
+}
+
 async function stress() {
   const id = await copyGame("100-cards", (b) => {
     const [base] = b.quizz.questions
@@ -2094,8 +2679,32 @@ try {
       })
     }
   })
+  page.on("request", (request) => {
+    const url = new URL(request.url())
+
+    if (url.origin === origin && url.pathname === "/api/accounts/me") {
+      const headers = request.headers()
+      report.accountTransport.push({
+        at: new Date().toISOString(),
+        event: "request",
+        documentUrl: page.url(),
+        originHeader: headers.origin,
+        authorizationPresent: Boolean(headers.authorization),
+        cookiePresent: Boolean(headers.cookie),
+      })
+    }
+  })
   page.on("response", (r) => {
     const u = new URL(r.url())
+
+    if (u.origin === origin && u.pathname === "/api/accounts/me") {
+      report.accountTransport.push({
+        at: new Date().toISOString(),
+        event: "response",
+        status: r.status(),
+        documentUrl: page.url(),
+      })
+    }
 
     if (
       u.origin === origin &&
@@ -2105,7 +2714,15 @@ try {
       report.errors.push({ type: "http", path: u.pathname, status: r.status() })
     }
   })
-  await context.route("**/*", (route) => {
+  const guardPattern =
+    args.get("intercept-local") === "true"
+      ? "**/*"
+      : (url) => url.origin !== origin
+  report.networkGuard =
+    args.get("intercept-local") === "true"
+      ? "diagnostic: all requests intercepted"
+      : "external-origin requests only; non-GET blocked"
+  await context.route(guardPattern, (route) => {
     const u = new URL(route.request().url())
 
     if (
@@ -2163,6 +2780,14 @@ try {
   const guest = await check(
     "Fresh passwordless per-browser guest entry",
     async () => {
+      const accountReady =
+        args.get("account-ready") === "true"
+          ? page.waitForResponse(
+              (response) =>
+                new URL(response.url()).pathname === "/api/accounts/me",
+              { timeout: 30000 },
+            )
+          : null
       await page.goto(`${origin}/?lng=${locale}`, {
         waitUntil: "domcontentloaded",
       })
@@ -2173,6 +2798,13 @@ try {
       seedGames = data.quizz
       assert(seedGames.length >= 6)
       seedIds = seedGames.map((g) => g.id)
+
+      if (accountReady) {
+        assert.equal((await accountReady).status(), 200)
+        await expect(page.locator("article.game-card").first()).toBeVisible({
+          timeout: 30000,
+        })
+      }
 
       return { seedCount: seedIds.length, loginRequired: false }
     },
@@ -2207,6 +2839,10 @@ try {
       accessibility,
       embedded,
       profile,
+      pointer,
+      focus,
+      keyboard,
+      short,
     }[group]
     assert(task, `Unknown group ${group}`)
 
