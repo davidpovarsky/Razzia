@@ -149,6 +149,7 @@ export function PackageStage({
   }
 
   const frameKey = JSON.stringify([frame.scope, frame.generation])
+  const mountedFrameKey = useRef<string | null>(null)
   // Keep the already loaded document and ticket through preparation and reading.
   const capabilityLifetime = frame.scene.kind === "other" ? scene.key : frameKey
   const capabilityKey = `${roomId}/${sourceDigest}/${theme.definition.id}`
@@ -341,7 +342,7 @@ export function PackageStage({
     sandboxSupported &&
     !capabilityUnavailable &&
     !assetsUnavailable &&
-    (capabilityPending || assetsPending)
+    (capabilityPending || (assetsPending && mountedFrameKey.current !== frameKey))
   const available = Boolean(
     sandboxSupported &&
     !pending &&
@@ -378,6 +379,13 @@ export function PackageStage({
         pending,
       })
     : available
+  // Project newly arriving images into the prepared document in place.
+  // Unmounting it while media loads spends the root-owned reading interval
+  // on another bootstrap and replaces the visible question. Cold admission
+  // still waits for all initial assets; failed media still uses native fallback.
+  useLayoutEffect(() => {
+    mountedFrameKey.current = usingSandbox ? frameKey : null
+  }, [usingSandbox, frameKey])
   const awaitingSandbox =
     questionFamily &&
     packageQuestionContentSupported(content) === true &&
