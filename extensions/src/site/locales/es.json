@@ -512,5 +512,13 @@
   "{count} seconds remaining": "Quedan {count} segundos",
   "LEADERBOARD": "CLASIFICACIÓN",
   "POINTS": "PUNTOS",
-  "AND THE WINNER IS…": "Y EL GANADOR ES…"
+  "AND THE WINNER IS…": "Y EL GANADOR ES…",
+  "Tadazz Support": "Soporte de Tadazz",
+  "Live support chat": "Chat de soporte",
+  "Close support chat": "Cerrar chat de soporte",
+  "Open live support chat": "Abrir chat de soporte",
+  "Open chat separately": "Abrir chat por separado",
+  "Email us": "Envíanos un correo",
+  "Support": "Soporte",
+  "See pricing": "Ver precios"
 }
