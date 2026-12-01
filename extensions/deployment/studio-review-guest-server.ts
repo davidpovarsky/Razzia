@@ -87,11 +87,28 @@ export function assertCanonicalPath(path: string, mustExist = true): string {
   return path
 }
 
+/** Each review origin is paired with its own retained or disposable state. */
+export function validateReviewTarget(
+  options: Pick<ReviewOptions, "origin" | "stateDir" | "port">,
+): "public-guest" | "loopback-qa" {
+  if (
+    options.origin === "https://studio-review-130-110-238-163.nip.io" &&
+    options.stateDir === "/mnt/development/runtime/studio-review-public-guest-20261201"
+  ) return "public-guest"
+  if (
+    options.origin === "http://127.0.0.1:4391" &&
+    options.port === 4391 &&
+    options.stateDir === "/mnt/development/runtime/studio-review-v5-qa-20261201"
+  ) return "loopback-qa"
+  throw Error("Guest review origin and state must match a dedicated review target")
+}
+
 export function validateReviewOptions(options: ReviewOptions): ReviewOptions {
+  const target = validateReviewTarget(options)
   const origin = new URL(options.origin)
   const hostname = origin.hostname.replace(/\.$/u, "")
   if (
-    origin.protocol !== "https:" ||
+    (origin.protocol !== "https:" && target !== "loopback-qa") ||
     origin.origin !== options.origin ||
     origin.username ||
     origin.password ||
@@ -644,10 +661,7 @@ async function seedReviewGames(
 export async function startStudioReview(rawOptions: ReviewOptions) {
   process.umask(0o077)
   const options = validateReviewOptions(rawOptions)
-  // Public demo is a separate process and storage boundary, never the private review.
-  if (options.origin !== "https://studio-review-130-110-238-163.nip.io" ||
-      options.stateDir !== "/mnt/development/runtime/studio-review-public-guest-20261201")
-    throw Error("Public guest mode is restricted to the dedicated demo state and origin")
+  // The validated target always uses separate review-only state.
   const secrets = initializeReviewState(options)
   const guestReceipts = join(options.stateDir, "guest-receipts")
   mkdirSync(guestReceipts, { recursive: true, mode: 0o700 })
