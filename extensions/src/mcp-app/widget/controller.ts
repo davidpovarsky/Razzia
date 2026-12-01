@@ -7,10 +7,10 @@ import {
 } from "../contracts/schemas.ts"
 import { dataSchemas, inputs } from "../contracts/tools.ts"
 
-// Whole-draft update acknowledgements do not carry model-only question references.
+// Whole-draft update acknowledgements do not carry model-only card or question references.
 export type Draft = Omit<
   z.infer<typeof dataSchemas.get_game_draft>,
-  "questionRefs"
+  "questionRefs" | "cardRefs"
 >
 
 export type Preview = z.infer<typeof dataSchemas.preview_game>
