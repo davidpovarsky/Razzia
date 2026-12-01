@@ -49,6 +49,7 @@ import { useStudioEditor } from "./studio-editor-context"
 import { useStudioNextUi } from "./studio-next-ui"
 import { useStudioPreviewSource } from "./studio-preview-source"
 import { StudioThemeThumbnail } from "./studio-theme-thumbnail"
+import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
 import {
   describeSimpleStudioCards,
   normalizeSimpleNumber,
@@ -391,7 +392,40 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
 function SelectedCardPreview({ card }: { card: SimpleStudioCard }) {
   const [open, setOpen] = useState(false)
   const preview = useStudioPreviewSource()
-  const { label } = useSimpleLabels()
+  const { scenes } = useStudioEditor()
+  const { questions, questionIds, extras, gameMode } = useQuizzEditor()
+  const { t, label } = useSimpleLabels()
+  const item = preview.timeline[card.index]
+  const scene = item.kind === "question" ? undefined : scenes[item.sceneId]
+  const scenePreview = useMemo(
+    () =>
+      scene
+        ? buildStudioScenePreviewContext({
+            scene,
+            timeline: preview.timeline,
+            selectedTimelineIndex: card.index,
+            questions,
+            questionIds,
+            extras,
+            gameMode,
+            questionLabel: (num) =>
+              t("extensions:studio.scene.questionLabel", {
+                num,
+                defaultValue: `Question ${num}`,
+              }),
+          })
+        : undefined,
+    [
+      scene,
+      preview.timeline,
+      card.index,
+      questions,
+      questionIds,
+      extras,
+      gameMode,
+      t,
+    ],
+  )
 
   return (
     <details
@@ -408,6 +442,7 @@ function SelectedCardPreview({ card }: { card: SimpleStudioCard }) {
             kind={card.kind}
             locale={preview.locale}
             timeline={preview.timeline}
+            activeSceneData={scenePreview?.scenePreviewData}
             themeRegistry={preview.themeRegistry}
             appearance={preview.appearance}
             packageContext={preview.packageContext}

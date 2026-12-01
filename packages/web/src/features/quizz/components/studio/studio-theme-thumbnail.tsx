@@ -10,6 +10,9 @@ export interface StudioThemeThumbnailProps {
   locale?: string
   timeline?: readonly TimelineItem[]
   title?: string
+  activeSceneData?: ComponentProps<
+    typeof LiveEditorStagePreview
+  >["activeSceneData"]
   phase?: string
   className?: string
   appearance?: ComponentProps<typeof LiveEditorStagePreview>["appearance"]
@@ -34,6 +37,7 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
   locale = "en",
   timeline,
   title,
+  activeSceneData,
   phase,
   className,
   appearance,
@@ -142,6 +146,7 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
               phase={timing.phase}
               locale={locale}
               timeline={timeline}
+              activeSceneData={activeSceneData}
               elapsedMs={0}
               deadlineMs={timing.deadlineMs}
               paused
