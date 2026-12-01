@@ -42,5 +42,8 @@ D's native theme families are not authored-game templates. No authoritative game
 template provider is currently attached here, so `list_game_templates` retains
 DEPENDENCY_UNAVAILABLE after real catalog-scope checks. It does not return fake
 empty completeness, synthetic QA shows or theme manifests as game templates.
-The frozen0.1 inputs/outputs, eight tools and their scope/annotation rules remain
-unchanged. Root composition and G's widget are owned separately.
+The existing theme/template catalog inputs, outputs and scope rules remain
+unchanged. Studio V5 adds schema-derived screen/theme capability discovery and
+owner-bound saved-game editing through the same issuer. See [STUDIO_V5.md](../STUDIO_V5.md)
+for the current 28-tool registry, exact commands, limits and UI/MCP roundtrip.
+The legacy widget allowlist and package capability reporting are unchanged.

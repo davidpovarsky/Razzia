@@ -1,3 +1,4 @@
+import type { StudioGamePort } from "../server/studio-games.ts"
 import { promiseFrom } from "../shared/promise-operation.ts"
 import { createPublicKey } from "node:crypto"
 import { Hono } from "hono"
@@ -240,6 +241,8 @@ export async function createFirstPartyOAuth(options: FirstPartyOAuthOptions) {
 
   return Object.freeze({
     verifyAccessToken,
+    studioGames: (adapter: StudioGamePort) =>
+      grants.studioGames(adapter, assertIssued),
     packages: (adapter: PackageAuthoringPort) =>
       grants.packages(adapter, assertIssued),
     catalog: (catalogOptions: FirstPartyCatalogOptions) =>

@@ -1,3 +1,8 @@
+import {
+  studioCapabilities,
+  studioCardRefs,
+  stripPreservedStudioFields,
+} from "./studio-authoring.ts"
 import { randomUUID } from "node:crypto"
 import {
   FULL_SHOW_META_V3,
@@ -164,6 +169,19 @@ export async function dispatch(
       ;({ meta } = result)
     } else {
       switch (name) {
+        case "get_studio_capabilities":
+          data = studioCapabilities(
+            Boolean(deps.studioGames),
+            Boolean(deps.authoring?.semantic?.assets),
+          )
+          break
+        case "get_studio_game":
+        case "apply_studio_game_edit": {
+          if (!deps.studioGames) throw unavailable()
+          data = await deps.studioGames.call(p, name, inputs[name].parse(raw))
+          break
+        }
+
         case "list_game_templates": {
           if (!deps.catalog) {
             throw unavailable()
@@ -259,6 +277,7 @@ export async function dispatch(
             ...publicDraft(record),
             authoredShowJson: record.authoredShowJson,
             questionRefs: modelQuestionRefs(record),
+            cardRefs: studioCardRefs(readSemanticShow(record.authoredShowJson)),
           }
 
           break
@@ -304,7 +323,16 @@ export async function dispatch(
           }
 
           const a = inputs[name].parse(raw)
-          const normalized = normalizeDraft(a.authoredShowJson, deps.authoring)
+          const current = await readDraft(deps, p, a.draftId)
+          const normalized = normalizeDraft(
+            deps.authoring.semantic
+              ? stripPreservedStudioFields(
+                  current.authoredShowJson,
+                  a.authoredShowJson,
+                )
+              : a.authoredShowJson,
+            deps.authoring,
+          )
           const record = checkedDraft(
             await deps.drafts.replace(
               p,
@@ -564,7 +592,10 @@ export async function dispatch(
       }),
     )
 
-    if (utf8Bytes(JSON.stringify(structuredContent)) > LIMITS.structured) {
+    if (
+      utf8Bytes(JSON.stringify(structuredContent)) >
+      (name === "get_studio_game" ? LIMITS.preview : LIMITS.structured)
+    ) {
       throw new ToolError("INTERNAL")
     }
 

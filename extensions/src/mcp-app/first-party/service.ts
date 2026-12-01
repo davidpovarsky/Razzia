@@ -1,3 +1,4 @@
+import type { StudioGamePort } from "../server/studio-games.ts"
 import { AsyncLocalStorage } from "node:async_hooks"
 import {
   createServer,
@@ -60,6 +61,7 @@ export interface ProtectedMcpServiceOptions extends OAuthCryptoOptions {
   readonly rateLimit: NonNullable<Dependencies["rateLimit"]>
   readonly catalog?: FirstPartyCatalogOptions
   readonly packages?: PackageAuthoringPort
+  readonly studioGames?: StudioGamePort
   readonly exportPolicy?: FirstPartyExportPolicy
   readonly nativeSave?: ProtectedMcpServiceNativeSaveOptions
   readonly preview?: Dependencies["preview"]
@@ -783,6 +785,16 @@ export async function createProtectedMcpService(
   const rawCatalog = options.catalog
     ? oauth.catalog(options.catalog)
     : undefined
+  const studioAdapter =
+    options.studioGames ??
+    (options.nativeSave
+      ? (
+          await import("../native-host/studio-games.ts")
+        ).createNativeStudioGameAuthoring(authoring)
+      : undefined)
+  const rawStudioGames = studioAdapter
+    ? oauth.studioGames(studioAdapter)
+    : undefined
   const rawPackages = options.packages
     ? oauth.packages(options.packages)
     : undefined
@@ -805,6 +817,9 @@ export async function createProtectedMcpService(
         }
       : {}),
     rateLimit: trackedRateLimit,
+    ...(rawStudioGames
+      ? { studioGames: wrapTrackedObject(rawStudioGames, unscopedTracker) }
+      : {}),
     ...(rawPackages
       ? { packages: wrapTrackedObject(rawPackages, unscopedTracker) }
       : {}),

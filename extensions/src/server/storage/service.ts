@@ -308,8 +308,13 @@ export class CompositeStorageService {
       }
 
       newRevision = nextRevision(existingExtras.revision)
-    } else if (expectedRevision !== null && expectedRevision !== 1) {
-      throw new RevisionConflictError(1, expectedRevision)
+    } else if (expectedRevision !== null) {
+      if (expectedRevision !== 1) {
+        throw new RevisionConflictError(1, expectedRevision)
+      }
+      // Readers of a legacy base expose virtual revision 1. An explicit CAS
+      // must advance it; an initial enhancement with null still starts at 1.
+      newRevision = 2
     }
 
     const updatedExtras: AnyQuizExtras = {
