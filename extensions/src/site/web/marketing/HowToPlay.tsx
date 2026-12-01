@@ -1,4 +1,5 @@
 import { Laptop, Monitor, Phone } from "lucide-react"
+import { hasManagerSession } from "../../adapters/client"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 
@@ -29,22 +30,28 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
     {
       title: "Can I change a ready-made game?",
       copy: "Yes. Choose a ready-made game and click “Use this game” to make your own copy. You can change the questions without affecting the original.",
-      link: { href: "/?view=store", label: "Browse ready-made games" },
+      link: "Browse ready-made games",
+      href: "/?view=store",
     },
     {
       title: "Can I practise before the event?",
       copy: "Yes. Open your game in My Games and select “Preview” to try it out before the real event.",
-      link: { href: "/studio/games", label: "My Games" },
+      link: "My Games",
+      href: "/studio/games",
     },
     {
       title: "What do I need to host a game?",
       copy: "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.",
-      link: { href: "/?view=pricing", label: "See pricing" },
+      link: "Pricing",
+      href: "/?view=pricing",
     },
     {
       title: "How do I create my own game?",
       copy: "Click “Create a game”, add your questions and answers, then save it.",
-      link: { href: "/studio/create", label: "Create a game" },
+      link: "Create a game",
+      href: hasManagerSession()
+        ? "/studio/create"
+        : "/signup?returnTo=%2Fstudio%2Fcreate",
     },
   ]
   return (
@@ -59,21 +66,21 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
           </article>
         ))}
       </div>
-      {!compact && (
-        <div className="ux-faq">
-          {faqs.map(({ title, copy, link }) => (
-            <details key={title}>
-              <summary>{t(title)}</summary>
-              <p>{t(copy)}</p>
-              {link && (
-                <p>
-                  <SiteLink href={link.href}>{t(link.label)}</SiteLink>
-                </p>
-              )}
-            </details>
-          ))}
-        </div>
-      )}
+      <div className="ux-faq">
+        {faqs.map(({ title, copy, link, href }) => (
+          <details key={title}>
+            <summary>{t(title)}</summary>
+            <p>{t(copy)}</p>
+            {link && href && (
+              <p>
+                <SiteLink className="text-btn" href={href}>
+                  {t(link)}
+                </SiteLink>
+              </p>
+            )}
+          </details>
+        ))}
+      </div>
     </section>
   )
 }

@@ -491,5 +491,18 @@
   "Please try again and confirm your existing account password.": "Versuchen Sie es erneut und bestätigen Sie das Passwort Ihres bestehenden Kontos.",
   "Unable to complete sign-in. Please try again.": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
   "Sign-in was cancelled. You can try again or use email.": "Die Anmeldung wurde abgebrochen. Versuchen Sie es erneut oder verwenden Sie E-Mail.",
-  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Erstellen Sie für diese Google-E-Mail-Adresse zuerst ein Tadazz-Konto per E-Mail und bestätigen Sie die Adresse. Wählen Sie danach erneut Google und bestätigen Sie Ihr Tadazz-Passwort, um die Konten zu verknüpfen."
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "Erstellen Sie für diese Google-E-Mail-Adresse zuerst ein Tadazz-Konto per E-Mail und bestätigen Sie die Adresse. Wählen Sie danach erneut Google und bestätigen Sie Ihr Tadazz-Passwort, um die Konten zu verknüpfen.",
+  "Pick a ready-made game or create your own.": "Wählen Sie ein fertiges Spiel oder erstellen Sie Ihr eigenes.",
+  "Show it to everyone": "Zeigen Sie es allen",
+  "Display the game on a projector. You control it from your computer.": "Zeigen Sie das Spiel über einen Projektor. Sie steuern es am Computer.",
+  "Call in and play": "Anrufen und mitspielen",
+  "Players call the number on screen from a regular phone to join and answer — or scan the QR code with a smartphone.": "Spieler rufen die Nummer auf dem Bildschirm mit einem normalen Telefon an, um teilzunehmen und zu antworten, oder scannen den QR-Code mit einem Smartphone.",
+  "Can people play without smartphones?": "Kann man ohne Smartphone spielen?",
+  "Yes! Players can call the number on the screen from a regular phone to join and answer. Anyone with a smartphone can scan the QR code instead. Players don’t need an account.": "Ja! Spieler rufen die Nummer auf dem Bildschirm mit einem normalen Telefon an. Wer ein Smartphone hat, kann den QR-Code scannen. Spieler benötigen kein Konto.",
+  "Yes. Choose a ready-made game and click “Use this game” to make your own copy. You can change the questions without affecting the original.": "Ja. Wählen Sie ein fertiges Spiel und klicken Sie auf „Dieses Spiel verwenden“, um Ihre Kopie zu erstellen. Ändern Sie die Fragen, ohne das Original zu verändern.",
+  "Yes. Open your game in My Games and select “Preview” to try it out before the real event.": "Ja. Öffnen Sie Ihr Spiel in Meine Spiele und wählen Sie „Vorschau“, um es vor der Veranstaltung auszuprobieren.",
+  "What do I need to host a game?": "Was brauche ich, um ein Spiel zu moderieren?",
+  "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "Einen Computer, einen Projektor und Internetzugang. Spieler können normale Telefone verwenden; Smartphones sind nicht erforderlich. Achten Sie auf genügend Teilnehmerplätze.",
+  "How do I create my own game?": "Wie erstelle ich mein eigenes Spiel?",
+  "Click “Create a game”, add your questions and answers, then save it.": "Klicken Sie auf „Spiel erstellen“, fügen Sie Fragen und Antworten hinzu und speichern Sie es."
 }

@@ -491,5 +491,18 @@
   "Please try again and confirm your existing account password.": "נסה שוב ואשר את הסיסמה של החשבון הקיים.",
   "Unable to complete sign-in. Please try again.": "לא ניתן להשלים את ההתחברות. נסה שוב.",
   "Sign-in was cancelled. You can try again or use email.": "ההתחברות בוטלה. אפשר לנסות שוב או להתחבר עם אימייל.",
-  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "לכתובת Google זו יש ליצור תחילה חשבון Tadazz באמצעות אימייל ולאמת את הכתובת. לאחר מכן יש לבחור שוב ב-Google ולאשר את סיסמת Tadazz כדי לקשר את החשבונות."
+  "For this Google email address, create a Tadazz account with email and verify it first. Then choose Google again and confirm your Tadazz password to connect it.": "לכתובת Google זו יש ליצור תחילה חשבון Tadazz באמצעות אימייל ולאמת את הכתובת. לאחר מכן יש לבחור שוב ב-Google ולאשר את סיסמת Tadazz כדי לקשר את החשבונות.",
+  "Pick a ready-made game or create your own.": "בחרו משחק מוכן או צרו משחק משלכם.",
+  "Show it to everyone": "הציגו לכולם",
+  "Display the game on a projector. You control it from your computer.": "הציגו את המשחק במקרן. אתם שולטים בו מהמחשב.",
+  "Call in and play": "התקשרו ושחקו",
+  "Players call the number on screen from a regular phone to join and answer — or scan the QR code with a smartphone.": "השחקנים מתקשרים למספר שעל המסך מטלפון רגיל כדי להצטרף ולענות — או סורקים את קוד ה־QR בטלפון חכם.",
+  "Can people play without smartphones?": "אפשר לשחק בלי טלפונים חכמים?",
+  "Yes! Players can call the number on the screen from a regular phone to join and answer. Anyone with a smartphone can scan the QR code instead. Players don’t need an account.": "כן! השחקנים מתקשרים למספר שעל המסך מטלפון רגיל כדי להצטרף ולענות. בעלי טלפון חכם יכולים לסרוק את קוד ה־QR. אין צורך בחשבון לשחקנים.",
+  "Yes. Choose a ready-made game and click “Use this game” to make your own copy. You can change the questions without affecting the original.": "כן. בחרו משחק מוכן ולחצו על ״השתמשו במשחק הזה״ ליצירת עותק משלכם. תוכלו לשנות שאלות בלי להשפיע על המקור.",
+  "Yes. Open your game in My Games and select “Preview” to try it out before the real event.": "כן. פתחו את המשחק ב״המשחקים שלי״ ובחרו ״תצוגה מקדימה״ כדי לנסות אותו לפני האירוע.",
+  "What do I need to host a game?": "מה צריך כדי להנחות משחק?",
+  "A computer, projector and internet connection. Players can join using ordinary phones; smartphones aren’t necessary. Make sure your game allows enough players for your event.": "מחשב, מקרן וחיבור לאינטרנט. אפשר להצטרף מטלפון רגיל; אין צורך בטלפון חכם. ודאו שהמשחק מאפשר מספיק משתתפים.",
+  "How do I create my own game?": "איך יוצרים משחק משלנו?",
+  "Click “Create a game”, add your questions and answers, then save it.": "לחצו על ״צרו משחק״, הוסיפו שאלות ותשובות ושמרו."
 }
