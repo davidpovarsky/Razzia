@@ -1,0 +1,16 @@
+{
+  "revision": "95665562b094f327e6f9e83b9b271c3a7c91d629",
+  "observedUTC": "2026-12-01T12:22:35.909Z",
+  "success": true,
+  "checks": [
+    "exact public HTML",
+    "Google sign-in and existing Creem catalogue preserved",
+    "protected APIs require authentication",
+    "live homepage animation and five FAQs",
+    "reduced motion",
+    "desktop and mobile layout"
+  ],
+  "changedPublicAssetsVerified": 19,
+  "realCharge": false,
+  "customerWrites": false
+}

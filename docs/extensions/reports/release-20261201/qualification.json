@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "revision": "95665562b094f327e6f9e83b9b271c3a7c91d629",
+  "image": "sha256:237e53fae225f46865f4a274603938a1f41986e8f62c947c762c1bedc9479016",
+  "manifestSha256": "fb61cb739d7d8972e7da873ad183ac144797b7959b1255d5b1b7aaf1e13d5711",
+  "completeImageVerification": {
+    "ok": true,
+    "files": 1640
+  },
+  "productionDataMounted": false,
+  "network": "none",
+  "syntheticCredentials": true,
+  "diskAdmission": {
+    "requiredBytes": 228092200,
+    "configBytes": 178502284
+  },
+  "isolatedCandidate": {
+    "ok": true,
+    "StripeActivated": false,
+    "USDpreserved": true,
+    "authenticationRequired": true,
+    "nativeRuntimeVerified": true
+  }
+}

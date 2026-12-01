@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "revision": "95665562b094f327e6f9e83b9b271c3a7c91d629",
+  "image": "sha256:237e53fae225f46865f4a274603938a1f41986e8f62c947c762c1bedc9479016",
+  "previousContainer": "e8b49bd7d61987a2da200b8fbd46c859068f20c072d9614af43dd7b1102475fb",
+  "previousImage": "sha256:33404f2b08c4326eebca67aef26a88e3e1432abe78e77ec5110bc54de73f8527",
+  "rollbackContainer": "tadazz-pre-site-95665562b094",
+  "startedAt": 1796127696.1556816,
+  "activeGamesEvidence": {
+    "count": 0,
+    "source": "retained-startup-empty-registry-no-subsequent-game-events",
+    "lastCountAt": "2026-12-01T11:31:44.625650124Z",
+    "observedAt": "2026-12-01T12:21:36.174338+00:00",
+    "container": "e8b49bd7d61987a2da200b8fbd46c859068f20c072d9614af43dd7b1102475fb",
+    "logBytes": 978,
+    "logSha256": "d133376eea5b600f457a6db2e1b97171ec4db357e46ce9d51e6a31c45a55dede",
+    "checkStopRaceEliminated": false
+  },
+  "StripeActivated": false,
+  "realCharge": false,
+  "privateBackupSha256": "6f6d3ea8b749dc335b9c5a766ae98fb98e7c05c598f6666221922ec589c646dd",
+  "privateBackupArchiveVerified": true,
+  "container": "e916f06522414c19e8c6ab733521561ff32366996935d22700cbf8ef04b36d60",
+  "environmentUnchanged": true,
+  "mountsUnchanged": true,
+  "gatewayUnchanged": true,
+  "billingUnchanged": true,
+  "authUnchanged": true,
+  "privatePayloadFilesUnchanged": 474,
+  "finishedAt": 1796127708.807564
+}
