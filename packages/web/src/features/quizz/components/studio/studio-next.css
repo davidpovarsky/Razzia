@@ -2057,3 +2057,35 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
     flex-wrap: wrap;
   }
 }
+
+/* Short windows and the on-screen keyboard need usable content height.
+   Let document chrome scroll away instead of squeezing or clipping the forms. */
+.studio-next[data-short-viewport="true"] {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 12px;
+}
+.studio-next[data-short-viewport="true"] #studio-content {
+  flex: 0 0 auto;
+  min-block-size: var(--studio-viewport-height, 100dvh);
+  overflow: visible;
+}
+.studio-next[data-short-viewport="true"]
+  #studio-content:has(.editor-workspace) {
+  block-size: var(--studio-viewport-height, 100dvh);
+}
+/* Allow a panel's scroll boundary to return to the surrounding page. */
+.studio-next[data-short-viewport="true"] .editor-workspace-panel-body {
+  overscroll-behavior-y: auto;
+}
+.studio-next[data-short-viewport="true"] .studio-simple-editor {
+  flex: 0 0 auto;
+  overflow: visible;
+  scroll-padding-block: 16px;
+}
+.studio-next[data-short-viewport="true"] .studio-simple-toolbar {
+  position: relative;
+}
+.studio-next[data-short-viewport="true"] .studio-simple-card {
+  scroll-margin-block: 16px;
+}

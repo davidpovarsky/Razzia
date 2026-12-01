@@ -48,29 +48,37 @@ const QuizzEditorHeader = () => {
     const root = headerRef.current?.closest<HTMLElement>(".studio-next")
     const viewport = window.visualViewport
 
-    if (!root || !viewport) {
+    if (!root) {
       return
     }
 
     const update = () => {
-      // Pinch zoom must keep its natural scroll surface; keyboard resize must not.
-      if (viewport.scale <= 1.05) {
-        root.style.setProperty(
-          "--studio-viewport-height",
-          `${viewport.height}px`,
-        )
+      const height = viewport?.height ?? window.innerHeight
+      const pinchZoomed = (viewport?.scale ?? 1) > 1.05
+
+      // A keyboard or a short window must leave a real scrolling edit surface.
+      // Pinch zoom keeps the browser's natural viewport and scroll behavior.
+      if (!pinchZoomed) {
+        root.style.setProperty("--studio-viewport-height", `${height}px`)
       } else {
         root.style.removeProperty("--studio-viewport-height")
       }
+
+      root.dataset.shortViewport = String(
+        (pinchZoomed ? window.innerHeight : height) <= 480,
+      )
     }
     update()
-    viewport.addEventListener("resize", update)
+    viewport?.addEventListener("resize", update)
+    window.addEventListener("resize", update)
     window.addEventListener("orientationchange", update)
 
     return () => {
-      viewport.removeEventListener("resize", update)
+      viewport?.removeEventListener("resize", update)
+      window.removeEventListener("resize", update)
       window.removeEventListener("orientationchange", update)
       root.style.removeProperty("--studio-viewport-height")
+      delete root.dataset.shortViewport
     }
   }, [])
 
