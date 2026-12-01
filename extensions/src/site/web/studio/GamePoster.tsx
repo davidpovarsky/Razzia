@@ -45,8 +45,11 @@ export function GamePoster({
         preferences: page.preferences,
       }
 
+      const captured = await captureGamePoster(request, signal)
+      signal.throwIfAborted()
+
       return (
-        (await captureGamePoster(request, signal)) ??
+        captured ??
         captureGamePoster(
           {
             ...request,
