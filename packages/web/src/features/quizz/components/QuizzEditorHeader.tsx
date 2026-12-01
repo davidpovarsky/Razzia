@@ -129,7 +129,7 @@ const QuizzEditorHeader = () => {
                   aria-label={ux("Game title")}
                   autoFocus={window.location.hash === "#title"}
                   dir="auto"
-                  disabled={isSaving || !canSave}
+                  disabled={!canSave}
                   aria-invalid={fieldState.invalid}
                   aria-describedby={
                     fieldState.invalid ? `${field.name}-error` : undefined
@@ -152,7 +152,7 @@ const QuizzEditorHeader = () => {
         <div className="studio-header-mode">
           <EditorEditingModeControl />
         </div>
-        <StudioHeaderNavigation disabled={isSaving || !canSave} />
+        <StudioHeaderNavigation disabled={!canSave} />
         <div className="studio-main-actions flex shrink-0 items-center gap-1.5">
           <span
             role="status"
@@ -164,7 +164,7 @@ const QuizzEditorHeader = () => {
           <Button
             type="button"
             className="ux-editor-secondary studio-header-add"
-            disabled={isSaving || !canSave}
+            disabled={!canSave}
             aria-label={ux("Add screen")}
             title={ux("Add screen")}
             data-testid="editor-add-screen-btn"
@@ -179,7 +179,7 @@ const QuizzEditorHeader = () => {
             type="button"
             className="ux-editor-secondary studio-header-preview"
             data-testid="editor-preview-btn"
-            disabled={isSaving || !canSave}
+            disabled={!canSave}
             aria-label={ux("Preview")}
             title={ux("Preview")}
             onClick={() => setActiveTab("preview")}

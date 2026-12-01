@@ -1880,7 +1880,7 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
 @media (max-width: 899px) {
   .studio-next .editor-primary-row.studio-main-toolbar {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px 72px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 60px;
     grid-template-rows: auto auto auto;
     gap: 6px;
     padding-block: max(6px, env(safe-area-inset-top)) 6px;
@@ -1994,7 +1994,7 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
 @container studio-header (max-width: 899px) {
   .studio-next .editor-primary-row.studio-main-toolbar {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px 72px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 60px;
     grid-template-rows: auto auto auto;
     gap: 6px;
     padding-block: max(6px, env(safe-area-inset-top)) 6px;
