@@ -267,7 +267,7 @@
 }
 .studio-next .studio-property-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 3px;
   border-radius: 7px;
   background: #f2eef7;
@@ -333,7 +333,7 @@
 }
 .studio-next .studio-property-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .studio-next .studio-property-toggle {
@@ -436,7 +436,7 @@
 }
 .studio-next .studio-scope-picker {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5px;
   max-height: 140px;
   overflow: auto;

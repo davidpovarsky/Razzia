@@ -11,8 +11,8 @@
   --sn-selection: #eee8fb;
   --sn-danger: #b42344;
   --sn-radius: 8px;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: var(--studio-viewport-height, 100dvh);
+  max-height: var(--studio-viewport-height, 100dvh);
   min-width: 0;
   overflow: hidden;
   isolation: isolate;
@@ -1228,17 +1228,15 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   padding: 8px 12px;
   gap: 8px;
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
+  overflow: visible;
 }
 .studio-next .studio-main-toolbar > * {
   flex-shrink: 0;
 }
 .studio-next .studio-main-toolbar .studio-next-document-title {
-  flex: 1 0 145px;
+  flex: 1 1 120px;
   max-width: 250px;
-  min-width: 145px;
+  min-width: 0;
 }
 .studio-next .studio-main-toolbar #game-title {
   font-size: 14px;
@@ -1397,7 +1395,7 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
 }
 @media (max-width: 1200px) {
   .studio-next .studio-main-toolbar .studio-next-document-title {
-    flex: 0 0 145px;
+    flex: 1 1 120px;
   }
   .studio-next .editor-primary-row.studio-main-toolbar {
     justify-content: flex-start;
@@ -1593,5 +1591,383 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   .studio-next .native-question-preview-content {
     --studio-stage-control-height: 76px;
     gap: 5px;
+  }
+}
+
+/* V5: bounded authoring controls; content fits before panel scrolling is applied. */
+.studio-next {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.studio-next
+  :is(
+    .native-editor-fields,
+    .scene-config-panel,
+    .studio-element-inspector,
+    .studio-screen-form
+  ),
+.studio-next
+  .editor-workspace-panel-body
+  :where(div, form, fieldset, section, label, details, summary) {
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+.studio-next
+  :is(
+    .native-editor-fields,
+    .scene-config-panel,
+    .studio-element-inspector,
+    .studio-screen-form
+  )
+  > *,
+.studio-next
+  :is(
+    .studio-property-field,
+    .studio-property-toggle,
+    .studio-property-tabs,
+    .studio-kind-segments,
+    .studio-card-type-field,
+    .ux-advanced-options,
+    .ux-advanced-content
+  ) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.studio-next
+  :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
+  :is(label, legend, summary, h3, h4, p, button),
+.studio-header-menu :is(button, span) {
+  overflow-wrap: anywhere;
+}
+.studio-next
+  :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
+  :is(input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.studio-next
+  :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
+  button
+  > div {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.studio-next [data-studio-segments="true"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.studio-next [data-studio-segments="true"] > button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  flex: 1 1 0%;
+}
+.studio-next .studio-property-grid,
+.studio-next .studio-scope-picker {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.studio-next .studio-scope-picker {
+  max-height: none;
+  overflow: visible;
+}
+.studio-next .studio-card-type-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+.studio-next .studio-card-type-select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-radius);
+  background: var(--sn-surface);
+  color: var(--sn-ink);
+  font: inherit;
+}
+.studio-next .editor-workspace-panel-body {
+  inline-size: 100%;
+  min-inline-size: 0;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 14px;
+}
+.studio-next .editor-workspace-panel-heading > strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.studio-next .editor-workspace-panel-heading .editor-workspace-close {
+  flex: 0 0 44px;
+  inline-size: 44px;
+  min-block-size: 44px;
+}
+.studio-next
+  :is(
+    .native-editor-fields,
+    .scene-config-panel,
+    .studio-screen-form,
+    .ux-advanced-content
+  ) {
+  max-block-size: none;
+  overflow: visible;
+}
+.studio-next .studio-header-mode {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+}
+.studio-next .studio-header-mode [data-testid="editor-editing-mode"] {
+  margin: 0;
+}
+.studio-next .editor-primary-row.studio-main-toolbar {
+  gap: 7px;
+  min-inline-size: 0;
+  min-block-size: 62px;
+  padding-inline: max(10px, env(safe-area-inset-left))
+    max(10px, env(safe-area-inset-right));
+  padding-top: max(8px, env(safe-area-inset-top));
+  overflow: visible;
+}
+.studio-next .studio-main-toolbar .studio-next-document-title {
+  min-inline-size: 0;
+  flex: 1 1 140px;
+  max-inline-size: 280px;
+}
+.studio-next .studio-main-toolbar #game-title {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 44px;
+  font-size: 16px;
+}
+.studio-next
+  .studio-main-toolbar
+  :is(.ux-editor-primary, .ux-editor-secondary) {
+  min-block-size: 44px;
+  font-size: 13px;
+  padding: 8px;
+}
+.studio-next .studio-header-navigation,
+.studio-next .studio-header-history,
+.studio-next .studio-main-nav {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 5px;
+}
+.studio-next .studio-main-actions {
+  gap: 5px;
+}
+.studio-next
+  :is(.studio-header-exit, .studio-header-add, .studio-header-preview) {
+  flex: 0 0 44px;
+  min-inline-size: 44px;
+  inline-size: 44px;
+}
+.studio-next .studio-header-save {
+  flex: 0 0 auto;
+}
+.studio-next .studio-save-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.studio-header-menu {
+  --sn-ink: #272231;
+  --sn-line: #e4deec;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  inline-size: min(280px, calc(100vw - 24px));
+  max-inline-size: calc(100vw - 24px);
+  max-block-size: var(--radix-dropdown-menu-content-available-height, 70dvh);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--sn-line);
+  border-radius: 12px;
+  background: white;
+  color: var(--sn-ink);
+  box-shadow: 0 12px 40px #27223124;
+  font-family: var(--font-display, Rubik, sans-serif);
+}
+.studio-header-menu .studio-main-tab {
+  min-block-size: 44px;
+  inline-size: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  color: #4e4265;
+  background: transparent;
+  text-align: start;
+  font-size: 15px;
+}
+.studio-header-menu .studio-main-tab > div {
+  justify-content: flex-start;
+}
+.studio-header-menu
+  .studio-main-tab:is([aria-pressed="true"], [data-highlighted]) {
+  background: #eee8fb;
+  color: #5034b3;
+  outline: none;
+}
+.studio-header-menu .studio-header-history {
+  display: flex;
+  padding: 4px;
+}
+.studio-header-menu .studio-header-history button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+.studio-header-menu-separator {
+  block-size: 1px;
+  background: #e4deec;
+}
+.studio-next-select-menu {
+  min-inline-size: 0;
+  max-inline-size: calc(100vw - 24px);
+}
+.studio-next
+  :is(
+    .studio-stage-bottom-slot,
+    .native-question-preview-tools,
+    .studio-stage-transport
+  ) {
+  min-inline-size: 0;
+}
+.studio-next .studio-transport-range {
+  max-inline-size: 100%;
+}
+@media (max-width: 1279px) {
+  .studio-next .studio-main-toolbar .studio-next-document-title {
+    max-inline-size: none;
+  }
+  .studio-next .studio-header-navigation {
+    flex: 0 0 auto;
+  }
+  .studio-next
+    :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
+    :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .studio-next
+    :is(.editor-workspace-panel, .studio-element-inspector)
+    :is(button, [role="button"]) {
+    min-block-size: 44px;
+  }
+}
+@media (max-width: 899px) {
+  .studio-next .editor-primary-row.studio-main-toolbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 72px;
+    grid-template-rows: auto auto auto;
+    gap: 6px;
+    padding-block: max(6px, env(safe-area-inset-top)) 6px;
+  }
+  .studio-next .studio-header-exit {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .studio-next .studio-main-toolbar .studio-next-document-title {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    inline-size: 100%;
+    max-inline-size: none;
+    min-inline-size: 0;
+  }
+  .studio-next .studio-main-actions {
+    display: contents;
+  }
+  .studio-next .studio-header-save {
+    grid-column: 4;
+    grid-row: 1;
+    inline-size: 100%;
+  }
+  .studio-next .studio-header-save svg {
+    display: none;
+  }
+  .studio-next .studio-header-mode {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .studio-next .studio-header-mode [data-testid="editor-editing-mode"] {
+    inline-size: 100%;
+    max-inline-size: 270px;
+  }
+  .studio-next .studio-header-add {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .studio-next .studio-header-preview {
+    grid-column: 4;
+    grid-row: 2;
+    inline-size: 100%;
+  }
+  .studio-next .studio-header-navigation {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    inline-size: 100%;
+  }
+  .studio-next .studio-main-nav {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio-next .studio-main-nav button {
+    inline-size: 100%;
+    min-inline-size: 0;
+    white-space: normal;
+  }
+  .studio-next .studio-stage-transport {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .studio-next .editor-workspace-panel:not([data-docked="true"]) {
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    border-radius: 0;
+    margin: 0;
+  }
+  .studio-next .editor-workspace-panel-body {
+    padding-inline: max(12px, env(safe-area-inset-left))
+      max(12px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .studio-next .studio-property-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-next .editor-workspace-canvas {
+    padding: 6px;
+  }
+}
+@media (pointer: coarse) {
+  .studio-next
+    :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
+    :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .studio-next .editor-workspace-panel button {
+    min-block-size: 44px;
   }
 }

@@ -128,7 +128,8 @@
   inset-block: 8px;
   display: flex;
   flex-direction: column;
-  width: min(360px, calc(100% - 32px));
+  width: min(420px, calc(100% - 16px));
+  max-inline-size: 100%;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -170,6 +171,8 @@
   min-width: 0;
   min-height: 0;
   overflow: auto;
+  inline-size: 100%;
+  max-inline-size: 100%;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   padding: 12px;
@@ -267,5 +270,27 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+/* Intrinsic control sizes must not determine a drawer's width. */
+.editor-workspace-panel-body
+  :where(form, fieldset, section, div, details, summary) {
+  min-inline-size: 0;
+}
+.editor-workspace-panel-heading strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.editor-workspace-panel-body :is(input, textarea, select) {
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .editor-workspace-panel:not([data-docked="true"]) {
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
   }
 }

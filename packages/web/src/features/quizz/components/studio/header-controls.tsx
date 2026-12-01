@@ -4,18 +4,33 @@ import type { TimelineItemKind } from "@razzia/extensions/core"
 import {
   getSceneCardPresentation,
   getTimelineKindOptions,
-  SCENE_CARD_ICONS,
 } from "@razzia/extensions/editor"
 import { useStudioEditor } from "./studio-editor-context"
-import { useEditorEditingMode } from "./editor-editing-mode"
-import ToggleGroup from "./GroupedToggleGroup"
+import { StudioHistoryControls } from "./studio-history-controls"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import { useTranslation } from "react-i18next"
+import { useEffect, useState } from "react"
+import { DropdownMenu } from "radix-ui"
+import { MoreHorizontal } from "lucide-react"
 
-export function StudioHeaderNavigation() {
+export function StudioHeaderNavigation({
+  disabled = false,
+}: {
+  disabled?: boolean
+}) {
   const { activeTab, setActiveTab } = useStudioEditor()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const [compact, setCompact] = useState(
+    () => window.matchMedia("(max-width: 1279px)").matches,
+  )
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1279px)")
+    const update = () => setCompact(query.matches)
+    update()
+    query.addEventListener("change", update)
 
+    return () => query.removeEventListener("change", update)
+  }, [])
   const tabs = [
     ["questions", t("extensions:studio.tabs.questions", "Questions")],
     ["design", t("Design", { ns: "tadazzSite" })],
@@ -23,24 +38,73 @@ export function StudioHeaderNavigation() {
     ["participants", t("extensions:studio.tabs.participants", "Participants")],
     ["launch", t("extensions:studio.tabs.launch", "Launch")],
   ] as const
+  const button = ([tab, label]: (typeof tabs)[number]) => (
+    <NativeButton
+      key={tab}
+      size="sm"
+      type="button"
+      data-testid={`studio-tab-${tab}`}
+      aria-pressed={activeTab === tab}
+      aria-controls="studio-content"
+      onClick={() => setActiveTab(tab)}
+      className="studio-main-tab ux-editor-secondary"
+    >
+      {label}
+    </NativeButton>
+  )
 
   return (
-    <nav className="studio-main-nav" aria-label="Studio">
-      {tabs.map(([tab, label]) => (
-        <NativeButton
-          key={tab}
-          size="sm"
-          type="button"
-          data-testid={"studio-tab-" + tab}
-          aria-pressed={activeTab === tab}
-          aria-controls="studio-content"
-          onClick={() => setActiveTab(tab)}
-          className="studio-main-tab ux-editor-secondary"
-        >
-          {label}
-        </NativeButton>
-      ))}
-    </nav>
+    <div className="studio-header-navigation">
+      <nav className="studio-main-nav" aria-label="Studio">
+        {compact ? (
+          <>
+            <DropdownMenu.Root dir={i18n.dir()}>
+              <DropdownMenu.Trigger asChild>
+                <NativeButton
+                  type="button"
+                  className="studio-header-more ux-editor-secondary"
+                  data-testid="studio-navigation-menu"
+                  aria-label={
+                    i18n.dir() === "rtl"
+                      ? "ניווט ופעולות נוספות"
+                      : "Navigation and more actions"
+                  }
+                >
+                  <MoreHorizontal size={18} aria-hidden="true" />
+                  <span>{i18n.dir() === "rtl" ? "עוד" : "More"}</span>
+                </NativeButton>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                  className="studio-header-menu"
+                  sideOffset={6}
+                  collisionPadding={12}
+                  align="start"
+                >
+                  {tabs.slice(0, 3).map((tab) => (
+                    <DropdownMenu.Item key={tab[0]} asChild>
+                      {button(tab)}
+                    </DropdownMenu.Item>
+                  ))}
+                  <DropdownMenu.Separator className="studio-header-menu-separator" />
+                  <div className="studio-header-history">
+                    <StudioHistoryControls disabled={disabled} />
+                  </div>
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
+            {tabs.slice(3).map(button)}
+          </>
+        ) : (
+          tabs.map(button)
+        )}
+      </nav>
+      {!compact && (
+        <div className="studio-header-history">
+          <StudioHistoryControls disabled={disabled} />
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -57,8 +121,7 @@ export function StudioCardKindBar({
     changeSelectedCardKind,
     scenes,
   } = useStudioEditor()
-  const { t } = useTranslation()
-  const { advanced } = useEditorEditingMode()
+  const { t, i18n } = useTranslation()
   const selectedScene =
     selectedTimelineItem && selectedTimelineItem.kind !== "question"
       ? scenes[selectedTimelineItem.sceneId]
@@ -66,59 +129,53 @@ export function StudioCardKindBar({
   const selectedPresentation = selectedScene
     ? getSceneCardPresentation(selectedScene.kind, selectedScene)
     : undefined
-  const timelineKinds = getTimelineKindOptions(t)
-    .map((item) =>
-      item.value === selectedKind && selectedPresentation
-        ? {
-            ...item,
-            label: t(selectedPresentation.labelKey),
-            icon: SCENE_CARD_ICONS[selectedPresentation.icon],
-          }
-        : item,
-    )
-    .map((item) =>
-      item.value === "quiz"
-        ? { ...item, label: t("Quiz question", { ns: "tadazzSite" }) }
-        : item.value === "survey"
-          ? { ...item, label: t("Poll", { ns: "tadazzSite" }) }
-          : item,
-    )
-    .filter(
-      (item) =>
-        advanced ||
-        selectedTimelineItem?.kind !== "question" ||
-        item.value === "quiz" ||
-        item.value === "survey",
-    )
+  const timelineKinds = getTimelineKindOptions(t).map((item) => {
+    let { label } = item
+
+    if (item.value === selectedKind && selectedPresentation) {
+      label = t(selectedPresentation.labelKey)
+    } else if (item.value === "quiz") {
+      label = t("Quiz question", { ns: "tadazzSite" })
+    } else if (item.value === "survey") {
+      label = t("Poll", { ns: "tadazzSite" })
+    }
+
+    return { ...item, label }
+  })
+
+  if (
+    activeTab !== "questions" ||
+    extrasStatus !== "ready" ||
+    !selectedTimelineItem
+  ) {
+    return null
+  }
+
+  const label = i18n.dir() === "rtl" ? "סוג מסך" : "Screen type"
 
   return (
-    <>
-      {" "}
-      {activeTab === "questions" &&
-        extrasStatus === "ready" &&
-        selectedTimelineItem && (
-          <div
-            data-testid="studio-card-type-bar"
-            data-embedded={embedded}
-            className="bg-muted/30 border-border/40 flex h-11 w-full items-center justify-between border-t px-4"
-          >
-            <div className="min-w-0 flex-1 scrollbar-none overflow-x-auto py-1">
-              <ToggleGroup
-                className={
-                  selectedTimelineItem.kind === "question" && !advanced
-                    ? "studio-kind-segments w-full"
-                    : "w-max"
-                }
-                value={selectedKind}
-                onChange={(next) =>
-                  changeSelectedCardKind(next as TimelineItemKind)
-                }
-                items={timelineKinds}
-              />
-            </div>
-          </div>
-        )}
-    </>
+    <label
+      data-testid="studio-card-type-bar"
+      data-embedded={embedded}
+      className="studio-card-type-field"
+    >
+      <span>{label}</span>
+      <select
+        className="studio-card-type-select"
+        data-testid="studio-card-type-select"
+        aria-label={label}
+        value={selectedKind}
+        onChange={(event) =>
+          changeSelectedCardKind(event.target.value as TimelineItemKind)
+        }
+      >
+        {timelineKinds.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
 

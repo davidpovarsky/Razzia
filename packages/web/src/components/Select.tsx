@@ -2,9 +2,17 @@ import clsx from "clsx"
 import { Check, ChevronDown } from "lucide-react"
 import { Select as RadixSelect } from "radix-ui"
 import type { ComponentProps } from "react"
+import { useTranslation } from "react-i18next"
 import { twMerge } from "tailwind-merge"
 
-export const Select = RadixSelect.Root
+export const Select = ({
+  dir,
+  ...props
+}: ComponentProps<typeof RadixSelect.Root>) => {
+  const { i18n } = useTranslation()
+
+  return <RadixSelect.Root {...props} dir={dir ?? i18n.dir()} />
+}
 
 export const SelectValue = RadixSelect.Value
 
@@ -47,9 +55,10 @@ export const SelectContent = ({
     <RadixSelect.Content
       position="popper"
       sideOffset={4}
+      collisionPadding={12}
       className={twMerge(
         clsx(
-          "border-accent bg-background z-50 w-(--radix-select-trigger-width) overflow-hidden rounded-lg border shadow-md",
+          "border-accent bg-background z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) max-w-[calc(100vw-24px)] overflow-hidden rounded-lg border shadow-md",
           className,
         ),
       )}
