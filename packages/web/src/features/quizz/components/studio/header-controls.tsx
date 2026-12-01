@@ -7,76 +7,40 @@ import {
   SCENE_CARD_ICONS,
 } from "@razzia/extensions/editor"
 import { useStudioEditor } from "./studio-editor-context"
-import {
-  EditorEditingModeControl,
-  useEditorEditingMode,
-} from "./editor-editing-mode"
+import { useEditorEditingMode } from "./editor-editing-mode"
 import ToggleGroup from "./GroupedToggleGroup"
 import AlertDialog from "@razzia/web/components/AlertDialog"
-import clsx from "clsx"
-import { Palette, Settings } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 export function StudioHeaderNavigation() {
   const { activeTab, setActiveTab } = useStudioEditor()
   const { t } = useTranslation()
 
+  const tabs = [
+    ["questions", t("extensions:studio.tabs.questions", "Questions")],
+    ["design", t("Design", { ns: "tadazzSite" })],
+    ["settings", t("Game settings", { ns: "tadazzSite" })],
+    ["participants", t("extensions:studio.tabs.participants", "Participants")],
+    ["launch", t("extensions:studio.tabs.launch", "Launch")],
+  ] as const
+
   return (
-    <div className="studio-next-navigation flex min-w-0 flex-wrap items-center gap-2">
-      <div className="editor-screen-tabs studio-next-tabs">
+    <nav className="studio-main-nav" aria-label="Studio">
+      {tabs.map(([tab, label]) => (
         <NativeButton
+          key={tab}
           size="sm"
           type="button"
-          data-testid="studio-tab-questions"
-          aria-pressed={activeTab === "questions"}
+          data-testid={"studio-tab-" + tab}
+          aria-pressed={activeTab === tab}
           aria-controls="studio-content"
-          onClick={() => setActiveTab("questions")}
-          className={clsx(
-            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-full bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
-            activeTab === "questions"
-              ? "bg-background text-foreground shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
-          )}
+          onClick={() => setActiveTab(tab)}
+          className="studio-main-tab ux-editor-secondary"
         >
-          {t("extensions:studio.tabs.questions", "Questions")}
+          {label}
         </NativeButton>
-        <NativeButton
-          size="sm"
-          type="button"
-          data-testid="studio-tab-design"
-          aria-pressed={activeTab === "design"}
-          aria-controls="studio-content"
-          onClick={() => setActiveTab("design")}
-          className={clsx(
-            "h-8 rounded-full px-3 text-xs",
-            activeTab === "design"
-              ? "bg-background text-foreground"
-              : "text-muted-foreground bg-transparent",
-          )}
-        >
-          <Palette className="size-3.5" />
-          {t("Design", { ns: "tadazzSite" })}
-        </NativeButton>
-        <NativeButton
-          size="sm"
-          type="button"
-          data-testid="studio-tab-settings"
-          aria-pressed={activeTab === "settings"}
-          aria-controls="studio-content"
-          onClick={() => setActiveTab("settings")}
-          className={clsx(
-            "flex h-8 min-w-0 items-center justify-center gap-1 rounded-full bg-transparent px-2.5 text-xs font-semibold transition-colors sm:h-full sm:shrink-0 sm:gap-1.5 sm:px-3",
-            activeTab === "settings"
-              ? "bg-background text-foreground shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <Settings className="size-3.5" />
-          {t("Game settings", { ns: "tadazzSite" })}
-        </NativeButton>
-      </div>
-      {activeTab === "questions" && <EditorEditingModeControl />}
-    </div>
+      ))}
+    </nav>
   )
 }
 
@@ -140,30 +104,17 @@ export function StudioCardKindBar({
           >
             <div className="min-w-0 flex-1 scrollbar-none overflow-x-auto py-1">
               <ToggleGroup
-                className="w-max"
+                className={
+                  selectedTimelineItem.kind === "question" && !advanced
+                    ? "studio-kind-segments w-full"
+                    : "w-max"
+                }
                 value={selectedKind}
                 onChange={(next) =>
                   changeSelectedCardKind(next as TimelineItemKind)
                 }
                 items={timelineKinds}
               />
-            </div>
-
-            <div
-              className={clsx(
-                "text-muted-foreground hidden shrink-0 items-center gap-1.5 ps-3 text-xs",
-                !embedded && "sm:flex",
-              )}
-            >
-              <span className="font-medium">
-                {t("Screen type", { ns: "tadazzSite" })}:
-              </span>
-              <span className="text-foreground font-semibold capitalize">
-                {
-                  timelineKinds.find((item) => item.value === selectedKind)
-                    ?.label
-                }
-              </span>
             </div>
           </div>
         )}

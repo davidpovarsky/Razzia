@@ -8,15 +8,7 @@ import {
   type ReactNode,
 } from "react"
 import { useTranslation } from "react-i18next"
-import {
-  Check,
-  Eye,
-  MousePointer2,
-  Move,
-  Pencil,
-  RotateCcw,
-  X,
-} from "lucide-react"
+import { Check, Move, Pencil, RotateCcw, X } from "lucide-react"
 import { useStudioEditor } from "./studio-editor-context"
 import {
   applyStudioElementStyle,
@@ -66,47 +58,6 @@ export function StudioPreviewAdmission({
   )
 }
 
-export function StudioCanvasToolbar() {
-  const { i18n } = useTranslation()
-  const he = i18n.language.startsWith("he")
-  const { canvasEditing, setCanvasEditing } = useStudioEditor()
-  return (
-    <div
-      className="studio-canvas-tools"
-      role="group"
-      aria-label={he ? "מצב הבמה" : "Stage mode"}
-    >
-      <div className="studio-mode-switch">
-        <button
-          type="button"
-          aria-pressed={canvasEditing}
-          onClick={() => setCanvasEditing(true)}
-        >
-          <MousePointer2 size={14} />
-          {he ? "עריכה" : "Edit"}
-        </button>
-        <button
-          type="button"
-          aria-pressed={!canvasEditing}
-          onClick={() => setCanvasEditing(false)}
-        >
-          <Eye size={14} />
-          {he ? "תצוגה" : "Preview"}
-        </button>
-      </div>
-      <span>
-        {canvasEditing
-          ? he
-            ? "לחיצה לבחירה · לחיצה כפולה לעריכה"
-            : "Click to select · double-click to edit"
-          : he
-            ? "תצוגת המשחק · חזרו לעריכה לשינוי רכיבים"
-            : "Game preview · return to Edit to change elements"}
-      </span>
-    </div>
-  )
-}
-
 export function StudioCanvasEditor({
   children,
   disabled = false,
@@ -127,7 +78,8 @@ export function StudioCanvasEditor({
     undo,
     redo,
   } = useStudioEditor()
-  const enabled = canvasEditing && !disabled
+  const enabled = !disabled
+  const showSelection = enabled && canvasEditing
   const root = useRef<HTMLDivElement>(null)
   const renderRoot = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<Box | null>(null)
@@ -495,7 +447,7 @@ export function StudioCanvasEditor({
       >
         {children}
       </div>
-      {enabled && hover && hover.id !== selectedElement && (
+      {showSelection && hover && hover.id !== selectedElement && (
         <div
           className="studio-element-outline is-hover"
           style={{
@@ -508,7 +460,7 @@ export function StudioCanvasEditor({
           <span>{studioElementLabel(hover.id, he)}</span>
         </div>
       )}
-      {enabled && box && selectedElement && (
+      {showSelection && box && selectedElement && (
         <div
           className="studio-element-outline is-selected"
           style={{
@@ -521,39 +473,59 @@ export function StudioCanvasEditor({
           <span>{label}</span>
         </div>
       )}
-      {enabled && selectedElement && !draft && (
-        <div className="studio-selection-actions">
-          <span>{label}</span>
-          <button
-            type="button"
-            title={he ? "עריכה" : "Edit"}
-            aria-label={he ? "עריכת הרכיב" : "Edit element"}
-            onClick={startEdit}
-          >
-            <Pencil size={15} />
-          </button>
-          <button
-            type="button"
-            aria-pressed={moving}
-            title={he ? "הזזה בגרירה או בחצים" : "Move with drag or arrow keys"}
-            aria-label={he ? "מצב הזזת רכיב" : "Move element mode"}
-            onClick={() => {
-              setMoving(!moving)
-              root.current?.focus()
+      {showSelection &&
+        selectedElement &&
+        selectedElement !== "background" &&
+        box &&
+        !draft && (
+          <div
+            className="studio-selection-actions"
+            style={{
+              left: Math.max(
+                8,
+                Math.min(box.x, (root.current?.clientWidth ?? 500) - 120),
+              ),
+              top: Math.max(
+                8,
+                Math.min(
+                  box.y + box.height + 6,
+                  (root.current?.clientHeight ?? 300) - 42,
+                ),
+              ),
             }}
           >
-            <Move size={15} />
-          </button>
-          <button
-            type="button"
-            aria-label={he ? "ביטול בחירה" : "Clear selection"}
-            onClick={() => selectElement(null)}
-          >
-            <X size={15} />
-          </button>
-        </div>
-      )}
-      {enabled && draft && field && (
+            <button
+              type="button"
+              title={he ? "עריכה" : "Edit"}
+              aria-label={he ? "עריכת הרכיב" : "Edit element"}
+              onClick={startEdit}
+            >
+              <Pencil size={15} />
+            </button>
+            <button
+              type="button"
+              aria-pressed={moving}
+              title={
+                he ? "הזזה בגרירה או בחצים" : "Move with drag or arrow keys"
+              }
+              aria-label={he ? "מצב הזזת רכיב" : "Move element mode"}
+              onClick={() => {
+                setMoving(!moving)
+                root.current?.focus()
+              }}
+            >
+              <Move size={15} />
+            </button>
+            <button
+              type="button"
+              aria-label={he ? "ביטול בחירה" : "Clear selection"}
+              onClick={() => selectElement(null)}
+            >
+              <X size={15} />
+            </button>
+          </div>
+        )}
+      {showSelection && draft && field && (
         <div
           className="studio-inline-editor"
           data-studio-inline
@@ -643,7 +615,7 @@ export function StudioCanvasEditor({
           </div>
         </div>
       )}
-      {enabled && menu && (
+      {showSelection && menu && (
         <div
           className="studio-element-menu"
           style={{ left: menu.x, top: menu.y }}
@@ -660,6 +632,20 @@ export function StudioCanvasEditor({
             <Pencil size={14} />
             {he ? "עריכת הרכיב" : "Edit element"}
           </button>
+          {selectedElement !== "background" && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setMoving(!moving)
+                setMenu(null)
+                root.current?.focus({ preventScroll: true })
+              }}
+            >
+              <Move size={14} />
+              {he ? "הזזה" : "Move"}
+            </button>
+          )}
           <button
             type="button"
             role="menuitem"

@@ -38,6 +38,7 @@ const ToggleGroup = <T extends string>({
 }: Props<T>) => (
   <RadixToggleGroup.Root
     type="single"
+    data-studio-segments="true"
     aria-label={ariaLabel}
     dir={dir}
     value={value}

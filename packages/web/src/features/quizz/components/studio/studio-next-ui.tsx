@@ -107,7 +107,7 @@ export function StudioNextReviewNotice() {
       data-testid="studio-review-notice"
     >
       <FlaskConical size={15} aria-hidden="true" />
-      <span>{reviewLabel}</span>
+      <span title={reviewLabel}>Review</span>
     </div>
   ) : null
 }

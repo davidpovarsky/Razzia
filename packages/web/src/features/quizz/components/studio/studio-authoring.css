@@ -99,8 +99,8 @@
 .studio-selection-actions {
   position: absolute;
   z-index: 45;
-  bottom: 12px;
-  inset-inline-start: 12px;
+  bottom: auto;
+  inset-inline-start: auto;
   display: flex;
   align-items: center;
   gap: 4px;

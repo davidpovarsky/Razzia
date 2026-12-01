@@ -90,9 +90,6 @@ export function QuestionCustomSettingsNotice() {
         <Settings2 aria-hidden="true" className="size-3.5 shrink-0" />
         {t("extensions:studio.editing.customSettings")}
       </p>
-      <p className="text-muted-foreground mt-1 leading-relaxed">
-        {t("extensions:studio.editing.customSettingsHint")}
-      </p>
     </div>
   )
 }

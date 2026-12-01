@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -8,7 +9,7 @@ import {
   type KeyboardEvent,
 } from "react"
 import { useTranslation } from "react-i18next"
-import { Layers, MousePointer2, RotateCcw, X, Settings2 } from "lucide-react"
+import { Layers, RotateCcw, X } from "lucide-react"
 import { isQuizExtrasV2, type ThemeElementStyle } from "@razzia/extensions/core"
 import { useStudioEditor } from "./studio-editor-context"
 import {
@@ -27,7 +28,6 @@ function DraftField({
   onCommit,
   multiline,
   label,
-  hint,
   ...attributes
 }: {
   value: string | number
@@ -40,7 +40,6 @@ function DraftField({
   step?: number
   maxLength?: number
   placeholder?: string
-  hint?: string
 }) {
   const [draft, setDraft] = useState(String(value))
   const [error, setError] = useState(false)
@@ -93,7 +92,6 @@ function DraftField({
     <label className="studio-property-field">
       <span>{label}</span>
       {multiline ? <textarea {...props} rows={3} /> : <input {...props} />}
-      {hint && <small className="studio-property-hint">{hint}</small>}
       {error && (
         <span role="alert" className="studio-property-error">
           {attributes.type === "number"
@@ -121,10 +119,27 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<"content" | "design" | "layout">("content")
   const [scope, setScope] = useState<StudioStyleScope>("card")
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  useEffect(() => {
-    setTab("content")
-  }, [id, selectedTimelineId])
+  const inspectorRef = useRef<HTMLDivElement>(null)
+  const layerPick = useRef(false)
   const snapshot = useMemo(captureStudioSnapshot, [captureStudioSnapshot])
+  const editableContent =
+    Boolean(snapshot && id && studioElementField(snapshot, id)) ||
+    id === "answers" ||
+    id === "timer"
+  useEffect(() => {
+    setTab(editableContent ? "content" : "design")
+  }, [id, selectedTimelineId, editableContent])
+  useLayoutEffect(() => {
+    const el = inspectorRef.current
+    const scroller = el?.closest<HTMLElement>(".editor-workspace-panel-body")
+    if (scroller) scroller.scrollTop = 0
+    if (layerPick.current) {
+      el?.querySelector<HTMLElement>(".studio-inspector-heading h3")?.focus({
+        preventScroll: true,
+      })
+      layerPick.current = false
+    }
+  }, [id, selectedTimelineId])
   if (!snapshot || !isQuizExtrasV2(snapshot.extras)) return <>{children}</>
   const { question, scene } = selectedStudioCard(snapshot)
   const field = id ? studioElementField(snapshot, id) : null
@@ -206,18 +221,14 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     : say("הגדרות המסך", "Screen settings")
   return (
     <div
+      ref={inspectorRef}
       className="studio-element-inspector"
       data-testid="studio-element-inspector"
       data-selected-element={id ?? ""}
     >
-      <div className="studio-inspector-heading">
-        <div>
-          <span className="studio-eyebrow">
-            {say("עריכה על הבמה", "Edit on stage")}
-          </span>
-          <h3>{label}</h3>
-        </div>
-        {id && (
+      {id && (
+        <div className="studio-inspector-heading">
+          <h3 tabIndex={-1}>{label}</h3>
           <button
             type="button"
             aria-label={say("ביטול בחירה", "Clear selection")}
@@ -225,21 +236,13 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
           >
             <X size={16} />
           </button>
-        )}
-      </div>
-      {!id && (
-        <p className="studio-inspector-help">
-          <MousePointer2 size={17} />
-          {say(
-            "בחרו רכיב בבמה כדי לערוך אותו. לחיצה כפולה או Enter לעריכת טקסט ומספרים.",
-            "Select an element on stage. Double-click or Enter to edit text and numbers.",
-          )}
-        </p>
+        </div>
       )}
       {id && (
         <>
           <div
             className="studio-property-tabs"
+            data-studio-segments="true"
             role="tablist"
             aria-label={say("מאפייני הרכיב", "Element properties")}
           >
@@ -249,17 +252,19 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 ["design", say("עיצוב", "Design")],
                 ["layout", say("מיקום", "Layout")],
               ] as const
-            ).map(([key, text]) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={tab === key}
-                onClick={() => setTab(key)}
-              >
-                {text}
-              </button>
-            ))}
+            )
+              .filter(([key]) => key !== "content" || editableContent)
+              .map(([key, text]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === key}
+                  onClick={() => setTab(key)}
+                >
+                  {text}
+                </button>
+              ))}
           </div>
           <section
             className="studio-property-section"
@@ -310,14 +315,6 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                     {say("הגבלת זמן לתשובה", "Limit answer time")}
                   </label>
                 )}
-                {id === "timer" && (
-                  <p className="studio-inspector-note">
-                    {say(
-                      "זהו משך הזמן שיישמר במשחק. הזמן הנותר בזמן משחק מחושב אוטומטית.",
-                      "This duration is saved with the game. Remaining play time is calculated automatically.",
-                    )}
-                  </p>
-                )}
                 {question &&
                   /^answer(?:-badge)?:\d+$/u.test(id) &&
                   question.playMode !== "survey" &&
@@ -367,19 +364,6 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                       }
                     />
                   ))}
-                {!field && id !== "answers" && (
-                  <p className="studio-inspector-note">
-                    {id === "results" || id === "leaderboard"
-                      ? say(
-                          "הנתונים כאן הם תצוגה מקדימה. במשחק, הניקוד והאחוזים מחושבים מתשובות המשתתפים. אפשר לעצב את הרכיב בלשוניות הבאות.",
-                          "Preview data. In a live game, scores and percentages come from participant responses. Use the next tabs to style this element.",
-                        )
-                      : say(
-                          "העיצוב והמיקום זמינים כאן. המדיה, האפקטים והשכבות זמינים בהגדרות המסך למטה.",
-                          "Design and layout are available here. Media, effects and layers are available in the screen settings below.",
-                        )}
-                  </p>
-                )}
               </>
             )}
             {tab !== "content" && (
@@ -436,28 +420,12 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                     label={say("צבע טקסט", "Text color")}
                     type="color"
                     value={style.color ?? "#ffffff"}
-                    hint={
-                      style.color
-                        ? undefined
-                        : say(
-                            "מהערכה · בחירת צבע תיצור התאמה",
-                            "Theme default · choose a color to customize",
-                          )
-                    }
                     onCommit={(value) => appearance({ color: value })}
                   />
                   <DraftField
                     label={say("צבע משטח", "Surface color")}
                     type="color"
                     value={style.backgroundColor ?? "#30244a"}
-                    hint={
-                      style.backgroundColor
-                        ? undefined
-                        : say(
-                            "מהערכה · בחירת צבע תיצור התאמה",
-                            "Theme default · choose a color to customize",
-                          )
-                    }
                     onCommit={(value) => appearance({ backgroundColor: value })}
                   />
                 </div>
@@ -533,12 +501,6 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
             )}
             {tab === "layout" && (
               <>
-                <p className="studio-inspector-note">
-                  {say(
-                    "הפריסה האוטומטית של הערכה נשמרת. ההזזה היא ביחס למיקום הרכיב; בדקו גם במסך צר.",
-                    "The theme retains its automatic layout. Offsets adjust this element from its normal position; check narrow screens too.",
-                  )}
-                </p>
                 <div className="studio-property-grid">
                   {numberStyle(
                     "offsetX",
@@ -577,11 +539,18 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
           </section>
         </>
       )}
-      <details className="studio-layer-list" open={!id}>
+      <div className="studio-screen-form" data-testid="studio-screen-form">
+        {id && (
+          <h3 className="studio-screen-form-title">
+            {say("הגדרות המסך", "Screen settings")}
+          </h3>
+        )}
+        {children}
+      </div>
+      <details className="studio-layer-list">
         <summary>
-          <Layers size={15} />
-          {say("רכיבים ושכבות", "Elements and layers")}
-          <span>{candidates.length}</span>
+          <Layers size={16} />
+          {say("שכבות", "Layers")}
         </summary>
         <div role="list" aria-label={say("רכיבי המסך", "Screen elements")}>
           {candidates.map((element) => (
@@ -589,22 +558,25 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
               key={element}
               type="button"
               aria-pressed={id === element}
-              onClick={() => selectElement(element)}
+              onClick={(event) => {
+                layerPick.current = id !== element
+                const details = event.currentTarget.closest("details")
+                if (details) details.open = false
+                selectElement(element)
+                const scroller = inspectorRef.current?.closest<HTMLElement>(
+                  ".editor-workspace-panel-body",
+                )
+                if (scroller) scroller.scrollTop = 0
+                if (id === element)
+                  inspectorRef.current
+                    ?.querySelector<HTMLElement>(".studio-inspector-heading h3")
+                    ?.focus({ preventScroll: true })
+              }}
             >
-              <span>{studioElementLabel(element, he)}</span>
-              {!canvasElements.includes(element) && (
-                <small>{say("הגדרה / שלב אחר", "Setting / other phase")}</small>
-              )}
+              {studioElementLabel(element, he)}
             </button>
           ))}
         </div>
-      </details>
-      <details className="studio-full-settings" open={!id}>
-        <summary>
-          <Settings2 size={15} />
-          {say("כל הגדרות המסך", "All screen settings")}
-        </summary>
-        {children}
       </details>
     </div>
   )

@@ -22,7 +22,7 @@ export function AnswerVisualControls({
   handleRemoveAnswerImage,
   handleAltChange,
 }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const altId = useId()
   const displayMode: AnswerDisplay = visual?.display ?? "text"
   const usesImage = displayMode !== "text"
@@ -46,12 +46,14 @@ export function AnswerVisualControls({
             ] as const
           ).map(([value, key]) => ({
             value,
-            label: t(`extensions:visuals.${key}`),
+            label: i18n.language.startsWith("en")
+              ? ({ text: "Text", image: "Image", both: "Both" } as const)[value]
+              : t(`extensions:visuals.${key}`),
           }))}
           itemMetadata={(mode) => ({
             "data-testid": `answer-mode-${i}-${mode}`,
           })}
-          className="h-auto flex-wrap [&>button]:min-h-8 [&>button]:min-w-0 [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2 [&>button]:text-xs"
+          className="studio-answer-mode"
         />
       </div>
 

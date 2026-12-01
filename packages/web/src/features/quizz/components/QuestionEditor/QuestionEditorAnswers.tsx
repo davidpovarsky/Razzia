@@ -1,4 +1,3 @@
-import { useEditorEditingMode } from "../studio/editor-editing-mode"
 import { useAnswerVisualEditor } from "./use-answer-visual-editor"
 import { AnswerVisualControls } from "./AnswerVisualControls"
 import { resolveQuestionPlayMode } from "@razzia/extensions/core"
@@ -29,7 +28,6 @@ const QuestionEditorAnswers = () => {
   } = useQuizzEditor()
   const { control } = useFormContext<QuizzFormValues>()
   const { t } = useTranslation()
-  const { advanced } = useEditorEditingMode()
 
   const questionType = currentQuestion.type
   const { SolutionPicker } = QUESTION_REGISTRY[questionType]
@@ -84,18 +82,8 @@ const QuestionEditorAnswers = () => {
         <h3 className="text-sm font-semibold">
           {t("Answers", { ns: "tadazzSite" })}
         </h3>
-        {resolveQuestionPlayMode(currentQuestion, gameMode) !== "survey" && (
-          <p className="text-muted-foreground text-xs">
-            {t(
-              currentQuestion.type === "multi"
-                ? "Select the correct answers."
-                : "Select the correct answer.",
-              { ns: "tadazzSite" },
-            )}
-          </p>
-        )}
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="studio-answer-list grid grid-cols-1 gap-3 sm:grid-cols-2">
         {answers.map((_, i) => {
           const isSelected = currentQuestion.solutions?.includes(i) ?? false
           const visual = getVisualForAnswer(i)
@@ -149,16 +137,14 @@ const QuestionEditorAnswers = () => {
                       </div>
                     </div>
 
-                    {(advanced || Boolean(visual?.url)) && (
-                      <AnswerVisualControls
-                        i={i}
-                        visual={visual}
-                        handleDisplayModeChange={handleDisplayModeChange}
-                        setPickingAnswerIdx={setPickingAnswerIdx}
-                        handleRemoveAnswerImage={handleRemoveAnswerImage}
-                        handleAltChange={handleAltChange}
-                      />
-                    )}
+                    <AnswerVisualControls
+                      i={i}
+                      visual={visual}
+                      handleDisplayModeChange={handleDisplayModeChange}
+                      setPickingAnswerIdx={setPickingAnswerIdx}
+                      handleRemoveAnswerImage={handleRemoveAnswerImage}
+                      handleAltChange={handleAltChange}
+                    />
                   </div>
                   <FieldError
                     id={`${field.name}-error`}

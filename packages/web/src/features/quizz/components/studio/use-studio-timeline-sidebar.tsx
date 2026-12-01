@@ -28,7 +28,7 @@ import {
   useStudioCatalogueSource,
 } from "./studio-preview-source"
 import { StudioThemeThumbnail } from "./studio-theme-thumbnail"
-import { useId, type ComponentType, type ReactNode } from "react"
+import { type ComponentType, type ReactNode } from "react"
 import { useFormContext } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -142,8 +142,7 @@ export function useStudioTimelineSidebar({
     formState: { errors },
   } = useFormContext<QuizzFormValues>()
   const { t } = useTranslation()
-  const { addKind, setAddKind } = useStudioNextUi()
-  const addLabelId = useId()
+  const { addKind, setAddKind, setCatalogueOpen } = useStudioNextUi()
   const previewSource = useStudioPreviewSource()
   const catalogueSource = useStudioCatalogueSource()
 
@@ -286,17 +285,17 @@ export function useStudioTimelineSidebar({
       className="ux-add-screen studio-next-add-screen"
       data-testid="studio-add-controls"
     >
-      <span className="studio-next-field-label" id={addLabelId}>
-        {t("Add screen", { ns: "tadazzSite" })}
-      </span>
       <div
         className="studio-next-add-group"
         role="group"
-        aria-labelledby={addLabelId}
+        aria-label={t("Add screen", { ns: "tadazzSite" })}
       >
         <Select
           value={addKind}
-          onValueChange={(kind) => setAddKind(kind as TimelineItemKind)}
+          onValueChange={(kind) => {
+            if (kind === "browse-catalogue") setCatalogueOpen(true)
+            else setAddKind(kind as TimelineItemKind)
+          }}
         >
           <SelectTrigger
             data-testid="studio-add-kind-select"
@@ -352,6 +351,17 @@ export function useStudioTimelineSidebar({
                 </RadixSelect.Item>
               )
             })}
+            <RadixSelect.Item
+              value="browse-catalogue"
+              className="studio-next-add-option studio-browse-catalogue"
+            >
+              <RadixSelect.ItemText>
+                {t(
+                  "extensions:studio.editing.moreCardTypes",
+                  "More card types",
+                )}
+              </RadixSelect.ItemText>
+            </RadixSelect.Item>
           </SelectContent>
         </Select>
         <Button

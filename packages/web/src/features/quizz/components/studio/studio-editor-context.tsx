@@ -159,6 +159,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const [canvasEditing, setCanvasEditing] = useState(true)
   const selectElement = useCallback((id: string | null) => {
     setSelectedElement(id)
+    if (id) setCanvasEditing(true)
     if (id)
       setInspectorRequest((previous) => ({
         id: "edit",
@@ -773,6 +774,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   }, [quizzId, clearStudioHistory])
   useEffect(() => {
     setSelectedElement(null)
+    setCanvasEditing(true)
   }, [selectedTimelineId])
   useEffect(() => {
     const snapshot = captureStudioSnapshot()

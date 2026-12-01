@@ -2,9 +2,7 @@ import {
   StudioConversionDialog,
   StudioHeaderNavigation,
 } from "./studio/header-controls"
-import { useState } from "react"
-import { ArrowLeft, Grid2X2, MoreHorizontal, Play, Save } from "lucide-react"
-import { useStudioNextUi } from "./studio/studio-next-ui"
+import { ArrowLeft, Play, Save } from "lucide-react"
 import { useCompositeQuizzSave } from "./studio/use-composite-quizz-save"
 import { StudioDraftDialog } from "./studio/studio-draft-dialog"
 import { StudioHistoryControls } from "./studio/studio-history-controls"
@@ -38,12 +36,7 @@ const QuizzEditorHeader = () => {
     handleForceOverwriteConflict,
   } = useCompositeQuizzSave()
   const { storageIssue, setActiveTab } = useStudioEditor()
-  const [advancedMenu, setAdvancedMenu] = useState(false)
-  const { catalogueOpen, setCatalogueOpen } = useStudioNextUi()
-  const { t, i18n } = useTranslation()
-  const catalogueLabel = i18n.language.startsWith("he")
-    ? "קטלוג רכיבים"
-    : "Component catalogue"
+  const { t } = useTranslation()
 
   const ux = (key: string) =>
     t(key, { ns: "tadazzSite", keySeparator: false, nsSeparator: false })
@@ -51,10 +44,9 @@ const QuizzEditorHeader = () => {
   return (
     <header
       aria-busy={isSaving}
-      className="ux-editor-header bg-background border-border z-20 flex w-full max-w-full flex-col overflow-x-hidden border-b shadow-sm"
+      className="ux-editor-header bg-background border-border z-20 flex w-full max-w-full flex-col border-b shadow-sm"
     >
-      {/* Row 1 / Top: Quiz Title + Studio Navigation Tabs + Exit / Save */}
-      <div className="editor-primary-row flex min-h-14 w-full flex-wrap items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4">
+      <div className="editor-primary-row studio-main-toolbar">
         <Button
           type="button"
           className="ux-editor-secondary px-3 py-2 text-sm"
@@ -65,7 +57,7 @@ const QuizzEditorHeader = () => {
           <span>{ux("Back to my games")}</span>
         </Button>
         {/* Title input */}
-        <div className="studio-next-document-title flex min-w-0 shrink-0 items-center gap-2 sm:gap-4">
+        <div className="studio-next-document-title flex min-w-0 items-center">
           <Controller
             control={control}
             name="subject"
@@ -98,8 +90,8 @@ const QuizzEditorHeader = () => {
           />
         </div>
 
-        {/* Right: Exit and Save Buttons */}
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-1.5 sm:ms-auto sm:w-auto sm:gap-2">
+        <StudioHeaderNavigation />
+        <div className="studio-main-actions flex shrink-0 items-center gap-1.5">
           <StudioHistoryControls disabled={isSaving || !canSave} />
           <span
             role="status"
@@ -153,56 +145,6 @@ const QuizzEditorHeader = () => {
           </Button>
         </div>
       </div>
-
-      <div className="studio-next-navigation-row">
-        <StudioHeaderNavigation />
-        <div className="studio-next-navigation-actions">
-          <Button
-            type="button"
-            size="sm"
-            className="ux-editor-secondary"
-            data-testid="studio-catalogue-open"
-            aria-label={catalogueLabel}
-            title={catalogueLabel}
-            aria-haspopup="dialog"
-            aria-expanded={catalogueOpen}
-            onClick={() => setCatalogueOpen(true)}
-          >
-            <Grid2X2 size={15} aria-hidden="true" />
-            <span className="studio-next-compact-label">{catalogueLabel}</span>
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            className="ux-editor-secondary"
-            aria-label={ux("Advanced options")}
-            title={ux("Advanced options")}
-            aria-expanded={advancedMenu}
-            onClick={() => setAdvancedMenu(!advancedMenu)}
-          >
-            <MoreHorizontal size={17} aria-hidden="true" />
-            <span className="studio-next-compact-label">{ux("Advanced options")}</span>
-          </Button>
-        </div>
-      </div>
-
-      {advancedMenu && (
-        <div className="ux-editor-advanced-menu">
-          {(["participants", "launch"] as const).map((tab) => (
-            <Button
-              key={tab}
-              type="button"
-              className="ux-editor-secondary"
-              onClick={() => {
-                setActiveTab(tab)
-                setAdvancedMenu(false)
-              }}
-            >
-              {t(`extensions:studio.tabs.${tab}`)}
-            </Button>
-          ))}
-        </div>
-      )}
 
       <ConflictDialog
         open={Boolean(conflict)}

@@ -21,7 +21,9 @@ const Label = ({ icon, label, unit, action }: LabelProps) => (
 )
 
 const Description = ({ children }: { children: string }) => (
-  <p className="text-muted-foreground text-xs">{children}</p>
+  <p className="config-field-description text-muted-foreground text-xs">
+    {children}
+  </p>
 )
 
 const ConfigField = ({ children }: PropsWithChildren) => (

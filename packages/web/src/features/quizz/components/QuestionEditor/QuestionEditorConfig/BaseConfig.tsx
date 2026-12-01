@@ -120,9 +120,6 @@ const BaseConfig = () => {
         </Button>
         {!advanced && (
           <>
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              {t("extensions:studio.editing.advancedControls")}
-            </p>
             <QuestionCustomSettingsNotice />
           </>
         )}

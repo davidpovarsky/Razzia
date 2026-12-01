@@ -1,6 +1,5 @@
 import {
   StudioCanvasEditor,
-  StudioCanvasToolbar,
   StudioPreviewAdmission,
 } from "../studio/studio-canvas-editor"
 import { useStudioPreviewSource } from "../studio/studio-preview-source"
@@ -128,6 +127,12 @@ export function QuestionLivePreview({
       }
 
       if (
+        current.deadlineMs !== null &&
+        current.elapsedMs >= current.deadlineMs
+      ) {
+        setCanvasEditing(true)
+      }
+      if (
         current.deadlineMs === null ||
         current.elapsedMs < current.deadlineMs
       ) {
@@ -146,7 +151,7 @@ export function QuestionLivePreview({
     tick()
 
     return () => clearTimeout(timer)
-  }, [animatedQuestion, question, previewClock, replay])
+  }, [animatedQuestion, question, previewClock, replay, setCanvasEditing])
   useEffect(() => () => cancelPresentation.current(), [])
   useEffect(() => {
     if (!visible) {
@@ -206,6 +211,7 @@ export function QuestionLivePreview({
     setReplay((value) => value + 1)
   }
   const selectPhase = (next: PreviewPhase) => {
+    setCanvasEditing(true)
     cancelPresentation.current()
     previewClock.pause()
     setAnimatedQuestion(null)
@@ -650,7 +656,6 @@ export function QuestionLivePreview({
               )}
             </div>
           </div>
-          <StudioCanvasToolbar />
           {workspace ? (
             <EditorCanvasFrame aspect={aspect}>
               {stageContent}
@@ -658,18 +663,6 @@ export function QuestionLivePreview({
           ) : (
             stageContent
           )}
-          {/* Keep the canvas position stable when the results note appears. */}
-          <p
-            className="text-muted-foreground text-xs"
-            role="note"
-            aria-hidden={phase !== "results"}
-            style={{ visibility: phase === "results" ? "visible" : "hidden" }}
-          >
-            {t(
-              "extensions:editorPreview.noResponses",
-              "Preview only — no responses have been collected.",
-            )}
-          </p>
         </div>
       )}
     </section>
