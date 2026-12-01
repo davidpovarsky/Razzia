@@ -50,3 +50,15 @@ Private session state, credentials and tokens must not be committed, attached or
 with visual evidence. Publish only nonsecret reports, screenshots and checksums.
 Guest runtime state and existing browser work must survive deployment; activation and
 rollback affect the assigned review service only. Do not deploy Studio V5 to tadazz.com.
+
+## Final candidate evidence additions
+
+The browser harness discovers only actual theme choices, excluding the settings container. It includes an independent case key for browser, language, theme, editor, kind, width, height, and orientation. Twenty installed themes produce 13,200 cases per browser/language and 52,800 across Chromium/WebKit and HE/EN. Theme counts remain dynamic.
+
+Geometry waits for the requested viewport, the committed workspace ResizeObserver state, and three matching samples of the essential header/panel/canvas rectangles. A 15-second deadline fails unstable layouts. It does not wait for expensive paint frames between every geometry read; renderer verification and screenshots retain paint waits. Viewports are monotonic by width to avoid redundant dock/drawer transitions. Compact drawers can be opened with the normal keyboard control during geometry; functional suites retain mouse clicks. The --resume-report option accepts only exactly matching source/index/browser/language evidence and keeps hashes, screenshots, original harness provenance and distinct case keys. It never counts duplicate cases or imports failed cases as passes. Each new run retains its actual harness and geometry source.
+
+Additional groups are media (native upload, picker, Text/Image/Both, add/remove answers, quiz/survey correctness), files (real library download and import for enhanced bundle, authored JSON and Excel), advanced (native element hit testing, inline editing, history, scoped inspector styling and reset), embedded (actual same-origin native app iframe in a wider host), and forms (visible active form screenshots at meaningful widths). The profile group is a timing diagnostic and retains normal geometry/error gates.
+
+Enhanced bundle imports are checked for exact native questions. Authored JSON and Excel legitimately materialize defaults; all three formats must preserve the canonical authored show after remapping card keys, and are reopened in both editors. A real MCP JSON-RPC UI roundtrip is owned by the MCP lane; the browser mcp group is labeled as the native HTTP bridge and is not a connected-plugin rollout claim.
+
+Initial viewport images may show the top of a scrolled card list. Only the separately named form-top, form-answers and form-media images prove active form readability. Original images remain available. CSS zoom and Linux WebKit are explicitly not physical iPad or native Safari evidence.

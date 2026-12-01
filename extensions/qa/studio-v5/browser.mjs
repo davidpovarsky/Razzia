@@ -57,7 +57,7 @@ assert(["chromium", "webkit"].includes(engine))
 assert(["en", "he"].includes(locale))
 const groups = (
   args.get("groups") ||
-  "creation,functional,scalars,mcp,geometry,stress,accessibility"
+  "creation,functional,scalars,media,files,mcp,geometry,stress,accessibility,embedded"
 ).split(",")
 const allKinds = [
   "quiz",
@@ -112,6 +112,8 @@ if (args.get("orientations") !== "primary") {
   }
 }
 
+viewports.sort((a, b) => a.width - b.width || a.height - b.height)
+
 const pw = createRequire(
     path.join(args.get("dependencies") || repo, "packages/e2e/package.json"),
   )("@playwright/test"),
@@ -125,6 +127,7 @@ const report = {
   origin,
   started: new Date().toISOString(),
   sourceCommit: null,
+  harnessSha256: hash(await fs.readFile(fileURLToPath(import.meta.url))),
   candidateIndexSha256: hash(await fs.readFile(candidate)),
   buildReceiptSha256: hash(await fs.readFile(receipt)),
   localCertificateSha256: localTls
@@ -139,9 +142,11 @@ const report = {
   screenshots: [],
   matrix: [],
   blockedRequests: [],
+  failedRequests: [],
   success: false,
 }
-const createdIds = []
+const createdIds = [],
+  createdMedia = []
 let browser = undefined,
   context = undefined,
   page = undefined,
@@ -150,6 +155,14 @@ let browser = undefined,
   seedGames = [],
   themeIds = []
 await fs.mkdir(out, { recursive: true, mode: 0o700 })
+await fs.copyFile(
+  fileURLToPath(import.meta.url),
+  path.join(out, "harness-browser.mjs"),
+)
+await fs.copyFile(
+  new URL("./geometry.mjs", import.meta.url),
+  path.join(out, "harness-geometry.mjs"),
+)
 const build = JSON.parse(await fs.readFile(receipt, "utf8"))
 report.sourceCommit = build.sourceCommit || build.gitHead || build.head || null
 async function write() {
@@ -168,7 +181,7 @@ function scrub(e) {
 
   return s
 }
-async function shot(name) {
+async function shot(name, meta = {}) {
   await settle()
   const file = `${name.replace(/[^A-Za-z0-9._-]/g, "-")}.png`
   await page.screenshot({
@@ -182,6 +195,7 @@ async function shot(name) {
     sha256: hash(bytes),
     bytes: bytes.length,
     viewport: page.viewportSize(),
+    ...meta,
   })
 }
 async function check(name, fn, meta) {
@@ -238,6 +252,76 @@ async function settle() {
       requestAnimationFrame(() => requestAnimationFrame(r))
     })
   })
+}
+async function settleLayout() {
+  const expected = page.viewportSize()
+  await page.evaluate(async (viewport) => {
+    await document.fonts.ready
+    const deadline = performance.now() + 15000
+    let prior = ""
+    let stable = 0
+
+    while (performance.now() < deadline) {
+      const workspace = document.querySelector(
+        '[data-testid="editor-workspace"]',
+      )
+      const committedWorkspace =
+        !workspace ||
+        workspace.dataset.layout ===
+          (workspace.clientWidth >= 1100 ? "wide" : "compact")
+      const nodes = [
+        ...document.querySelectorAll(
+          '[data-testid="studio-header"],.editor-primary-row,.studio-main-toolbar,[data-testid="simple-card-fields"],[data-testid="editor-workspace"],[data-testid="editor-panel-edit"],[data-testid="editor-panel-timeline"],[data-testid="editor-workspace-canvas"]',
+        ),
+      ]
+      const sample = JSON.stringify([
+        innerWidth,
+        innerHeight,
+        document.documentElement.clientWidth,
+        document.documentElement.scrollWidth,
+        nodes.map((node) => {
+          const rect = node.getBoundingClientRect()
+
+          return [
+            node.getAttribute("data-testid") || node.className,
+            node.hidden,
+            node.getAttribute("data-layout"),
+            node.getAttribute("data-docked"),
+            node.clientWidth,
+            node.scrollWidth,
+            rect.left,
+            rect.right,
+            rect.top,
+            rect.bottom,
+          ]
+        }),
+      ])
+
+      if (
+        innerWidth === viewport.width &&
+        innerHeight === viewport.height &&
+        committedWorkspace &&
+        sample === prior
+      ) {
+        stable += 1
+
+        if (stable >= 2) {
+          return
+        }
+      } else {
+        stable = 0
+      }
+
+      prior = sample
+      await new Promise((resolve) => {
+        setTimeout(resolve, 16)
+      })
+    }
+
+    throw new Error(
+      "Responsive DOM bounds did not stabilize at the requested viewport within 15 seconds",
+    )
+  }, expected)
 }
 // oxlint-disable-next-line max-params -- Explicit HTTP test tuple: route, verb, body, and optional boundary token.
 function api(url, method = "GET", data = undefined, otherToken = token) {
@@ -306,14 +390,24 @@ async function setMode(mode) {
   ).toBeVisible()
   await settle()
 }
-async function openPanel(id) {
+async function openPanel(id, waitForLayout = settle) {
   // React breakpoint effects may still reflect the previous viewport immediately
   // after setViewportSize. Observe the committed layout before choosing a toggle.
-  await settle()
+  await waitForLayout()
   const panel = page.getByTestId(`editor-panel-${id}`)
 
   if (!(await panel.isVisible())) {
-    await page.getByTestId(`editor-panel-toggle-${id}`).click()
+    const toggle = page.getByTestId(`editor-panel-toggle-${id}`)
+
+    if (waitForLayout === settleLayout) {
+      await expect(toggle).toBeVisible()
+      await toggle.focus()
+      await toggle.press("Enter")
+    } else {
+      await toggle.click()
+    }
+
+    await waitForLayout()
   }
 
   await expect(panel).toBeVisible()
@@ -419,7 +513,9 @@ async function discoverThemes() {
     .evaluateAll((ns) => ns.map((n) => n.dataset.testid.slice(11)))
   await page.getByTestId("studio-tab-questions").click()
 
-  return [...new Set(ids)].filter((id) => id && !id.startsWith("preview"))
+  return [...new Set(ids)].filter(
+    (id) => id && id !== "settings" && !id.startsWith("preview"),
+  )
 }
 async function selectAddKind(kind) {
   const select = page.getByTestId("studio-add-kind-select")
@@ -718,12 +814,13 @@ async function functional() {
         [...prior].sort((a, b) => a.localeCompare(b)),
       )
       await page.getByTestId("studio-undo").click()
-      assert.deepEqual(
-        await page
-          .getByTestId("simple-card")
-          .evaluateAll((ns) => ns.map((n) => n.dataset.screenId)),
-        prior,
-      )
+      await expect
+        .poll(() =>
+          page
+            .getByTestId("simple-card")
+            .evaluateAll((ns) => ns.map((n) => n.dataset.screenId)),
+        )
+        .toEqual(prior)
       await nameCurrent("V5 after reorder undo")
       await save(id)
     },
@@ -760,9 +857,9 @@ async function scalars() {
       await expect(page.getByTestId("simple-question-time")).toHaveValue("13")
       await setMode("advanced")
       await pickCard("quiz", "advanced")
-      await expect(page.locator('input[name="questions.0.time"]')).toHaveValue(
-        "13",
-      )
+      await expect(
+        page.locator('input[name="questions.0.time"]:visible'),
+      ).toHaveValue("13")
       const saved = await save(id)
       assert.equal(saved.quizz.questions[0].time, 13)
     },
@@ -989,33 +1086,594 @@ async function verifyRenderer(mode, theme, kind) {
   return detail
 }
 
+async function advanced() {
+  const id = await copyGame("advanced-semantic")
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openEditor(id, "advanced")
+  await pickCard("quiz", "advanced")
+  const stage = page.getByTestId("studio-stage-frame")
+  const title = stage.locator('[data-studio-element="title"]').first()
+  const inspector = page.getByTestId("studio-element-inspector")
+  const changed = `V5 semantic title ${locale}`
+
+  await check(
+    "Advanced native semantic hit, inline title edit and shared undo/redo",
+    async () => {
+      await expect(title).toBeVisible()
+      const hit = await title.evaluate((node) => {
+        const bounds = node.getBoundingClientRect()
+        const target = document.elementFromPoint(
+          (bounds.left + bounds.right) / 2,
+          (bounds.top + bounds.bottom) / 2,
+        )
+
+        return target === node || node.contains(target)
+      })
+      assert(hit, "Real native title receives the visible canvas hit")
+      await title.click()
+      await expect(inspector).toHaveAttribute("data-selected-element", "title")
+      await expect(
+        page.getByTestId("studio-screen-form").locator("#editor-question-text"),
+      ).toBeVisible()
+      const original = await page.locator("#editor-question-text").inputValue()
+      await title.dblclick()
+      const inline = page.locator("[data-studio-inline] textarea")
+      await expect(inline).toBeVisible()
+      await inline.fill(changed)
+      await inline.press("Enter")
+      await expect(page.locator("#editor-question-text")).toHaveValue(changed)
+      await page.getByTestId("studio-undo").click()
+      await expect(page.locator("#editor-question-text")).toHaveValue(original)
+      await page.getByTestId("studio-redo").click()
+      await expect(page.locator("#editor-question-text")).toHaveValue(changed)
+      await save(id)
+      await setMode("simple")
+      await pickCard("quiz", "simple")
+      await expect(page.locator("#editor-question-text")).toHaveValue(changed)
+      await openEditor(id, "advanced")
+      await pickCard("quiz", "advanced")
+      await expect(title).toContainText(changed)
+      await shot(`advanced-semantic-title-${locale}`)
+
+      return {
+        nativeHitTest: true,
+        inlineEdit: true,
+        sharedHistory: true,
+        bothModes: true,
+      }
+    },
+  )
+  await check(
+    "Advanced inspector style scope survives mode/save/reload and reset restores theme",
+    async () => {
+      await title.click()
+      await expect(inspector).toHaveAttribute("data-selected-element", "title")
+      const originalSize = await title.evaluate(
+        (node) => getComputedStyle(node).fontSize,
+      )
+      await inspector.getByRole("tab").nth(1).click()
+      await inspector.locator("select").first().selectOption("card")
+      const size = inspector.locator('input[type="number"]').first()
+      await size.fill("47")
+      await size.press("Tab")
+      await expect
+        .poll(() => title.evaluate((node) => getComputedStyle(node).fontSize))
+        .toBe("47px")
+      const saved = await save(id)
+      const [questionId] = saved.extras.questionIds
+      assert(
+        JSON.stringify(
+          saved.extras.perQuestion[questionId].themeOverrides,
+        ).includes('"fontSize":47'),
+      )
+      await setMode("simple")
+      await pickCard("quiz", "simple")
+      await setMode("advanced")
+      await pickCard("quiz", "advanced")
+      await expect
+        .poll(() => title.evaluate((node) => getComputedStyle(node).fontSize))
+        .toBe("47px")
+      await openEditor(id, "advanced")
+      await pickCard("quiz", "advanced")
+      await title.click()
+      await inspector.getByRole("tab").nth(1).click()
+      await expect(
+        inspector.locator('input[type="number"]').first(),
+      ).toHaveValue("47")
+      await shot(`advanced-inspector-style-${locale}`)
+      await inspector.locator("button.studio-reset-element").click()
+      await expect
+        .poll(() => title.evaluate((node) => getComputedStyle(node).fontSize))
+        .toBe(originalSize)
+      await save(id)
+
+      return {
+        scope: "card",
+        fontSize: 47,
+        originalFontSize: originalSize,
+        persisted: true,
+        reset: true,
+      }
+    },
+  )
+}
+
+async function forms() {
+  const id = await copyGame("visual-forms")
+  await openEditor(id)
+  await chooseTheme(themeIds[0])
+  for (const mode of ["simple", "advanced"]) {
+    for (const kind of allKinds) {
+      for (const [width, height] of [
+        [320, 568],
+        [768, 1024],
+        [1180, 820],
+        [1440, 900],
+      ]) {
+        await page.setViewportSize({ width, height })
+        await setMode(mode)
+        const form = await pickCard(kind, mode)
+        const fields = form
+          .locator(
+            'input:not([type="hidden"]):not([type="file"]),textarea,select',
+          )
+          .filter({ visible: true })
+        await fields.first().scrollIntoViewIfNeeded()
+        await settle()
+        const result = await measureGeometry(page, { mode, kind })
+        assertGeometry(result)
+        const meta = {
+          mode,
+          kind,
+          theme: themeIds[0],
+          viewport: { width, height },
+          activeFormVisible: true,
+        }
+        await shot(
+          `form-top-${mode}-${themeIds[0]}-${kind}-${locale}-${engine}-${width}-${height}`,
+          meta,
+        )
+
+        if (width === 320 && (kind === "quiz" || kind === "survey")) {
+          await form.getByTestId("answer-text-0").scrollIntoViewIfNeeded()
+          await shot(
+            `form-answers-${mode}-${themeIds[0]}-${kind}-${locale}-${engine}-${width}-${height}`,
+            meta,
+          )
+
+          if (mode === "simple") {
+            await form
+              .locator("details.studio-simple-disclosure > summary")
+              .click()
+            await form
+              .locator("details.studio-simple-disclosure")
+              .scrollIntoViewIfNeeded()
+            await shot(
+              `form-media-${mode}-${themeIds[0]}-${kind}-${locale}-${engine}-${width}-${height}`,
+              meta,
+            )
+          }
+        }
+      }
+    }
+  }
+  await check(
+    "Form-focused visual evidence captures all11 actual active kinds in both editors",
+    () => ({
+      kinds: allKinds,
+      modes: ["simple", "advanced"],
+      widths: [320, 768, 1180, 1440],
+    }),
+  )
+}
+
+async function media() {
+  const id = await copyGame("media-ui", (bundle) => {
+    delete bundle.quizz.questions[0].media
+  })
+  await openEditor(id)
+  await pickCard("quiz", "simple")
+  let uploaded = undefined
+
+  await check(
+    "Simple native question image upload and answer media picker roundtrip",
+    async () => {
+      const form = page.getByTestId("simple-card-fields")
+      await form.locator("details.studio-simple-disclosure > summary").click()
+      const uploadResponse = page.waitForResponse(
+        (response) =>
+          new URL(response.url()).pathname === "/api/media" &&
+          response.request().method() === "POST",
+      )
+      await form
+        .locator('input[type="file"][accept*="image/png"]')
+        .setInputFiles({
+          name: `studio-v5-${report.run}.png`,
+          mimeType: "image/png",
+          buffer: Buffer.from(
+            "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAEklEQVR4nGOo9X3/Hx9mGBkKAHk/rgFSu5LWAAAAAElFTkSuQmCC",
+            "base64",
+          ),
+        })
+      const response = await uploadResponse
+      assert.equal(response.status(), 201)
+      uploaded = await response.json()
+      assert(uploaded.name && uploaded.url.startsWith("/media/"))
+      createdMedia.push(uploaded.name)
+      await expect(form.locator(`img[src="${uploaded.url}"]`)).toBeVisible()
+      await expect
+        .poll(() =>
+          form
+            .locator(`img[src="${uploaded.url}"]`)
+            .evaluate((image) => image.complete && image.naturalWidth > 0),
+        )
+        .toBe(true)
+      await page.getByTestId("answer-mode-0-image").click()
+      await page.getByTestId("answer-pick-image-0").click()
+      const dialog = page.getByRole("dialog")
+      await expect(dialog).toBeVisible()
+      await dialog.getByTitle(uploaded.name, { exact: true }).click()
+      await expect(dialog).toBeHidden()
+      await expect(page.getByTestId("answer-image-preview-0")).toHaveAttribute(
+        "src",
+        uploaded.url,
+      )
+      await page
+        .getByTestId("answer-alt-input-0")
+        .fill("Studio V5 uploaded answer")
+      for (const mode of ["image", "both", "text", "both"]) {
+        await page.getByTestId(`answer-mode-0-${mode}`).click()
+        await expect(form.locator('[data-answer-index="0"]')).toHaveAttribute(
+          "data-answer-display",
+          mode,
+        )
+      }
+
+      const stored = await save(id)
+      const [questionId] = stored.extras.questionIds
+      assert.equal(stored.quizz.questions[0].media.url, uploaded.url)
+      assert.equal(stored.quizz.questions[0].media.type, "image")
+      const visual = stored.extras.perQuestion[questionId].answerVisuals.find(
+        (item) => item.answerIndex === 0,
+      )
+      assert.deepEqual(
+        { display: visual.display, url: visual.url, alt: visual.alt },
+        {
+          display: "both",
+          url: uploaded.url,
+          alt: "Studio V5 uploaded answer",
+        },
+      )
+      await openEditor(id, "advanced")
+      await pickCard("quiz", "advanced")
+      await expect(page.getByTestId("answer-image-preview-0")).toHaveAttribute(
+        "src",
+        uploaded.url,
+      )
+      await expect(page.getByTestId("answer-alt-input-0")).toHaveValue(
+        "Studio V5 uploaded answer",
+      )
+      await setMode("simple")
+      await pickCard("quiz", "simple")
+      await shot(`media-upload-both-${locale}`)
+
+      return {
+        nativeUpload: true,
+        picker: true,
+        displayModes: ["text", "image", "both"],
+        nativeMediaUrl: uploaded.url,
+        savedAndReopened: true,
+      }
+    },
+  )
+  await check(
+    "Shared answer add/remove and quiz correctness; survey suppresses correctness",
+    async () => {
+      await openEditor(id, "simple")
+      await pickCard("quiz", "simple")
+      const form = page.getByTestId("simple-card-fields")
+      const answers = form.locator('[data-testid^="answer-text-"]')
+      const count = await answers.count()
+      const actions = form.locator(".studio-answer-list + div > button")
+      await actions.first().click()
+      await expect(answers).toHaveCount(count + 1)
+      await answers.nth(count).fill("Temporary appended answer")
+      await actions.last().click()
+      await expect(answers).toHaveCount(count)
+      const correct = form.locator(
+        '[data-answer-index="1"] > div:first-child button[aria-pressed]',
+      )
+      await expect(correct).toHaveCount(1)
+      await correct.click()
+      await expect(correct).toHaveAttribute("aria-pressed", "true")
+      const stored = await save(id)
+      assert(stored.quizz.questions[0].solutions.includes(1))
+      assert.equal(stored.quizz.questions[0].answers.length, count)
+      await pickCard("survey", "simple")
+      await expect(
+        page
+          .getByTestId("simple-card-fields")
+          .locator(
+            "[data-answer-index] > div:first-child button[aria-pressed]",
+          ),
+      ).toHaveCount(0)
+      const survey = await save(id)
+      assert.equal(survey.quizz.questions[1].playMode, "survey")
+      assert.equal(survey.quizz.questions[1].solutions?.length || 0, 0)
+
+      return {
+        answerCountRestored: count,
+        quizCorrectAnswer: 1,
+        surveyCorrectnessHidden: true,
+      }
+    },
+  )
+}
+
+function normalizedAuthoredShow(source) {
+  const show = JSON.parse(source)
+  const keys = new Map(
+    show.cards.map((card, index) => [card.key, `card-${index}`]),
+  )
+  const normalize = (value) => {
+    if (typeof value === "string") {
+      return keys.get(value) || value
+    }
+
+    if (Array.isArray(value)) {
+      return value.map(normalize)
+    }
+
+    if (value && typeof value === "object") {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, item]) => [key, normalize(item)]),
+      )
+    }
+
+    return value
+  }
+
+  return normalize(show)
+}
+async function files() {
+  const id = await copyGame("file-roundtrip")
+  await openEditor(id)
+  await pickCard("quiz", "simple")
+  const text = `V5 file roundtrip ${locale}`
+  await page.locator("#editor-question-text").fill(text)
+  await page.locator('input[name="subject"]').fill(`V5 exported ${locale}`)
+  await save(id)
+  const nativeBefore = await readGame(id)
+  const authoredBefore = normalizedAuthoredShow(
+    (await json(`/api/extensions/studio-games/${id}`)).authoredShowJson,
+  )
+  const labels = JSON.parse(
+    await fs.readFile(
+      path.join(repo, "extensions/src/site/locales", `${locale}.json`),
+      "utf8",
+    ),
+  )
+
+  for (const format of [
+    { label: "Enhanced bundle", suffix: ".bundle.json" },
+    { label: "TADAZZ JSON", suffix: ".tada.json" },
+    { label: "Excel workbook", suffix: ".xlsx" },
+  ]) {
+    await check(
+      `Library UI export/import ${format.label} preserves authored show in both editors`,
+      async () => {
+        await page.goto(`${origin}/studio/games?lng=${locale}`, {
+          waitUntil: "domcontentloaded",
+        })
+        const card = page.locator(`article[data-game-id="${id}"]`)
+        await expect(card).toBeVisible()
+        await card.locator(".site-game-heading button").click()
+        await page
+          .getByRole("menuitem", { name: labels.Export, exact: true })
+          .click()
+        const downloaded = page.waitForEvent("download")
+        await page
+          .getByRole("menuitem", { name: labels[format.label], exact: true })
+          .click()
+        const download = await downloaded
+        assert(download.suggestedFilename().endsWith(format.suffix))
+        const downloadedFile = path.join(
+          out,
+          `roundtrip-${locale}${format.suffix}`,
+        )
+        await download.saveAs(downloadedFile)
+        const bytes = await fs.readFile(downloadedFile)
+        assert(bytes.length > 100)
+        await page.goto(`${origin}/studio/create?import=1&lng=${locale}`, {
+          waitUntil: "domcontentloaded",
+        })
+        await page
+          .locator('input[type="file"][accept=".json,.xlsx,.tadazz"]')
+          .setInputFiles(downloadedFile)
+        await expect(page.getByTestId("show-import-dialog")).toBeVisible()
+        await expect(page.getByTestId("show-import-errors")).toHaveCount(0)
+        await expect(page.getByTestId("show-import-commit")).toBeEnabled()
+        const response = page.waitForResponse(
+          (r) =>
+            new URL(r.url()).pathname === "/api/extensions/import" &&
+            r.request().method() === "POST",
+        )
+        await page.getByTestId("show-import-commit").click()
+        const importedResponse = await response
+        assert.equal(importedResponse.status(), 201)
+        const imported = await importedResponse.json()
+        const importedId = imported.quizId
+        assert(importedId && importedId !== id && !seedIds.includes(importedId))
+        createdIds.push(importedId)
+        await page.waitForURL(`**/manager/quizz/${importedId}`)
+        const nativeAfter = await readGame(importedId)
+
+        if (format.label === "Enhanced bundle") {
+          assert.deepEqual(
+            nativeAfter.quizz.questions,
+            nativeBefore.quizz.questions,
+          )
+        }
+
+        const authoredAfter = normalizedAuthoredShow(
+          (await json(`/api/extensions/studio-games/${importedId}`))
+            .authoredShowJson,
+        )
+        assert.deepEqual(authoredAfter, authoredBefore)
+        for (const mode of ["simple", "advanced"]) {
+          await openEditor(importedId, mode)
+          await pickCard("quiz", mode)
+          await expect(page.locator("#editor-question-text")).toHaveValue(text)
+          await shot(`imported-${format.suffix}-${mode}-${locale}`, {
+            format: format.label,
+            mode,
+          })
+        }
+
+        return {
+          bytes: bytes.length,
+          sha256: hash(bytes),
+          questions: nativeAfter.quizz.questions.length,
+          cards: authoredAfter.cards.length,
+          distinctImportedGame: true,
+        }
+      },
+    )
+  }
+}
+
+const geometryKey = (item) =>
+  [
+    item.engine,
+    item.locale,
+    item.theme,
+    item.mode,
+    item.kind,
+    item.width,
+    item.height,
+    item.orientation,
+  ].join("|")
+async function loadGeometryResume() {
+  const completed = new Set()
+  const previews = new Set()
+
+  if (!args.has("resume-report")) {
+    return { completed, previews }
+  }
+
+  const priorPath = path.resolve(args.get("resume-report"))
+  const raw = await fs.readFile(priorPath)
+  const prior = JSON.parse(raw.toString())
+  assert.equal(prior.sourceCommit, report.sourceCommit)
+  assert.equal(prior.candidateIndexSha256, report.candidateIndexSha256)
+  assert.equal(prior.engine, engine)
+  assert.equal(prior.locale, locale)
+  for (const item of prior.matrix.filter((entry) => entry.passed)) {
+    const key = geometryKey(item)
+    assert(
+      !completed.has(key),
+      "Resume report must not contain duplicate geometry keys",
+    )
+    completed.add(key)
+    report.matrix.push({
+      ...item,
+      evidenceSource: priorPath,
+      harnessSha256: item.harnessSha256 || prior.harnessSha256,
+    })
+  }
+  for (const priorCheck of prior.checks.filter(
+    (entry) => entry.passed && entry.name.startsWith("Real paused preview "),
+  )) {
+    previews.add(priorCheck.name)
+    report.checks.push({
+      ...priorCheck,
+      reusedFrom: priorPath,
+      harnessSha256: prior.harnessSha256,
+    })
+  }
+  for (const screenshot of prior.screenshots) {
+    const original = path.join(path.dirname(priorPath), screenshot.file)
+    const bytes = await fs.readFile(original)
+    assert.equal(hash(bytes), screenshot.sha256)
+    const file = `reused-${screenshot.file}`
+    await fs.writeFile(path.join(out, file), bytes)
+    report.screenshots.push({ ...screenshot, file, reusedFrom: priorPath })
+  }
+  report.reusedEvidence = {
+    report: priorPath,
+    reportSha256: hash(raw),
+    harnessSha256: prior.harnessSha256,
+    cases: completed.size,
+    previews: previews.size,
+    priorFailuresRetained: prior.matrix.filter((entry) => !entry.passed).length,
+  }
+
+  return { completed, previews }
+}
+
 async function geometry() {
+  const { completed, previews } = await loadGeometryResume()
   const id = await copyGame("geometry")
   await openEditor(id)
   const themes = args.has("themes") ? args.get("themes").split(",") : themeIds
   for (const theme of themes) {
+    if (
+      report.matrix.filter((item) => item.theme === theme).length ===
+      2 * kinds.length * viewports.length
+    ) {
+      continue
+    }
+
     await page.setViewportSize({ width: 1440, height: 900 })
     await setMode("simple")
     await chooseTheme(theme)
     for (const mode of ["simple", "advanced"]) {
       await setMode(mode)
       for (const kind of kinds) {
+        if (
+          viewports.every((viewport) =>
+            completed.has(
+              geometryKey({ engine, locale, theme, mode, kind, ...viewport }),
+            ),
+          )
+        ) {
+          continue
+        }
+
         await page.setViewportSize({ width: 1440, height: 900 })
         await pickCard(kind, mode)
-        await check(`Real paused preview ${theme} ${mode} ${kind}`, () =>
-          verifyRenderer(mode, theme, kind),
-        )
-        for (const v of viewports) {
-          await page.setViewportSize({ width: v.width, height: v.height })
-          await settle()
+        const previewName = `Real paused preview ${theme} ${mode} ${kind}`
 
-          if (mode === "advanced") {
-            await openPanel("edit")
+        if (!previews.has(previewName)) {
+          await check(previewName, () => verifyRenderer(mode, theme, kind))
+        }
+
+        for (const v of viewports) {
+          if (
+            completed.has(
+              geometryKey({ engine, locale, theme, mode, kind, ...v }),
+            )
+          ) {
+            continue
           }
 
-          await settle()
+          const started = performance.now()
+          await page.setViewportSize({ width: v.width, height: v.height })
+
+          if (mode === "advanced") {
+            await openPanel("edit", settleLayout)
+          } else {
+            await settleLayout()
+          }
+
+          const layoutSettled = performance.now()
           const result = await measureGeometry(page, { mode, kind })
           const item = {
+            harnessSha256: report.harnessSha256,
+            readiness:
+              "matching viewport, committed ResizeObserver mode, three stable essential DOM rectangles",
+            layoutMs: layoutSettled - started,
+            measurementMs: performance.now() - layoutSettled,
             theme,
             mode,
             kind,
@@ -1044,7 +1702,25 @@ async function geometry() {
             sizeList.some((s) => s[0] === v.width && s[1] === v.height)
           ) {
             await shot(
-              [mode, kind, locale, engine, v.width, v.height].join("-"),
+              [
+                mode,
+                theme,
+                kind,
+                locale,
+                engine,
+                v.orientation,
+                v.width,
+                v.height,
+              ].join("-"),
+              {
+                theme,
+                mode,
+                kind,
+                locale,
+                engine,
+                ...v,
+                representativeTheme: true,
+              },
             )
           }
 
@@ -1070,6 +1746,11 @@ async function geometry() {
       assert.equal(
         report.matrix.length,
         themes.length * 2 * kinds.length * viewports.length,
+      )
+      assert.equal(
+        new Set(report.matrix.map(geometryKey)).size,
+        themes.length * 2 * kinds.length * viewports.length,
+        "Coverage counts distinct case keys only",
       )
       const failures = report.matrix.filter((x) => !x.passed)
       assert.equal(
@@ -1174,6 +1855,151 @@ async function accessibility() {
     }
   }
 }
+async function profile() {
+  const id = await copyGame("resize-profile")
+  const timings = []
+  await openEditor(id)
+
+  for (const mode of ["simple", "advanced"]) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await setMode(mode)
+    await pickCard("quiz", mode)
+    for (const width of [320, 1180, 1440, 820, 320, 1180, 1440, 820]) {
+      const a = performance.now()
+      await page.setViewportSize({ width, height: 820 })
+      const b = performance.now()
+      await settleLayout()
+      const c = performance.now()
+
+      if (mode === "advanced") {
+        await openPanel("edit", settleLayout)
+      }
+
+      const d = performance.now()
+      const result = await measureGeometry(page, { mode, kind: "quiz" })
+      const e = performance.now()
+      assertGeometry(result)
+      const timing = {
+        mode,
+        width,
+        resizeMs: b - a,
+        settleMs: c - b,
+        panelMs: d - c,
+        measureMs: e - d,
+        totalMs: e - a,
+      }
+      timings.push(timing)
+      console.log(`PROFILE ${JSON.stringify(timing)}`)
+    }
+  }
+  await check(
+    "Resize timing diagnostic; full geometry assertions retained",
+    () => ({ timings }),
+  )
+}
+
+async function embedded() {
+  const id = await copyGame("embedded")
+  const hostPage = await context.newPage()
+  await hostPage.setViewportSize({ width: 1440, height: 1000 })
+  await hostPage.goto(`${origin}/studio/games?lng=${locale}`, {
+    waitUntil: "domcontentloaded",
+  })
+
+  try {
+    for (const width of [320, 600, 820]) {
+      const height = width === 320 ? 568 : 820
+      await hostPage.setContent(
+        `<!doctype html><html><head><title>Studio V5 same-origin embedded QA</title></head><body style="margin:0;background:#e5e7eb;padding:20px"><iframe title="Embedded Studio editor" style="display:block;border:0;width:${width}px;height:${height}px" src="${origin}/manager/quizz/${id}?lng=${locale}"></iframe></body></html>`,
+      )
+      const element = await hostPage.locator("iframe").elementHandle()
+      const frame = await element.contentFrame()
+      assert(frame, "Embedded native editor frame mounted")
+      await expect(frame.getByTestId("editor-save-btn")).toBeVisible({
+        timeout: 30000,
+      })
+
+      for (const mode of ["simple", "advanced"]) {
+        await check(
+          `${mode} embedded ${width}px form and primary actions remain reachable`,
+          async () => {
+            await frame.getByTestId(`studio-mode-${mode}`).click()
+
+            if (mode === "simple") {
+              const card = frame
+                .locator('[data-testid="simple-card"][data-screen-kind="quiz"]')
+                .first()
+              const open = card.getByTestId("simple-card-open")
+
+              if ((await open.getAttribute("aria-expanded")) !== "true") {
+                await open.click()
+              }
+
+              await expect(card.getByTestId("simple-card-fields")).toBeVisible()
+            } else {
+              await expect(frame.getByTestId("editor-workspace")).toBeVisible()
+              await frame.evaluate(
+                () =>
+                  new Promise((resolve) => {
+                    requestAnimationFrame(() => requestAnimationFrame(resolve))
+                  }),
+              )
+              const panel = frame.getByTestId("editor-panel-edit")
+
+              if (!(await panel.isVisible())) {
+                await frame.getByTestId("editor-panel-toggle-edit").click()
+              }
+
+              await expect(panel).toBeVisible()
+            }
+
+            await frame.evaluate(async () => {
+              await document.fonts.ready
+              await new Promise((resolve) => {
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+              })
+            })
+            const measured = await measureGeometry(frame, {
+              mode,
+              kind: "quiz",
+            })
+            assert.equal(measured.viewport.width, width)
+            assertGeometry(measured)
+            const reachable = await scrollAllFields(
+              frame,
+              mode === "simple"
+                ? '[data-testid="simple-card-fields"]'
+                : '[data-testid="editor-panel-edit"]',
+            )
+            const filename = `embedded-${mode}-${locale}-${engine}-${width}-${height}.png`
+            await hostPage.screenshot({ path: path.join(out, filename) })
+            const bytes = await fs.readFile(path.join(out, filename))
+            report.screenshots.push({
+              file: filename,
+              sha256: hash(bytes),
+              bytes: bytes.length,
+              mode,
+              viewport: { width, height },
+              outerViewport: hostPage.viewportSize(),
+              embedded: true,
+            })
+
+            return {
+              innerWidth: width,
+              outerWidth: 1440,
+              reachable,
+              sameOriginNativeIframe: true,
+              physicalWebView: false,
+            }
+          },
+        )
+      }
+    }
+  } finally {
+    await hostPage.close()
+  }
+}
+
 async function stress() {
   const id = await copyGame("100-cards", (b) => {
     const [base] = b.quizz.questions
@@ -1246,8 +2072,28 @@ try {
   page = await context.newPage()
   page.setDefaultTimeout(15000)
   page.on("pageerror", (e) =>
-    report.errors.push({ type: "pageerror", message: scrub(e) }),
+    report.errors.push({
+      type: "pageerror",
+      at: new Date().toISOString(),
+      documentUrl: page.url(),
+      group: report.activeGroup,
+      message: scrub(e),
+    }),
   )
+  page.on("requestfailed", (request) => {
+    const url = new URL(request.url())
+
+    if (url.origin === origin) {
+      report.failedRequests.push({
+        at: new Date().toISOString(),
+        path: url.pathname,
+        method: request.method(),
+        navigation: request.isNavigationRequest(),
+        error: request.failure()?.errorText,
+        group: report.activeGroup,
+      })
+    }
+  })
   page.on("response", (r) => {
     const u = new URL(r.url())
 
@@ -1351,10 +2197,16 @@ try {
       creation,
       functional,
       scalars,
+      media,
+      advanced,
+      forms,
+      files,
       mcp,
       geometry,
       stress,
       accessibility,
+      embedded,
+      profile,
     }[group]
     assert(task, `Unknown group ${group}`)
 
@@ -1394,6 +2246,20 @@ try {
         }
       } catch (e) {
         report.errors.push({ cleanup: id, message: scrub(e) })
+      }
+    }
+  }
+
+  if (token && context) {
+    for (const name of createdMedia) {
+      try {
+        const response = await api(
+          `/api/media/${encodeURIComponent(name)}`,
+          "DELETE",
+        )
+        assert([200, 204].includes(response.status()))
+      } catch (error) {
+        report.errors.push({ mediaCleanup: name, message: scrub(error) })
       }
     }
   }
