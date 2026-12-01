@@ -7,8 +7,12 @@ import { isManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { allowSupportChat, crispChatUrl } from "./support-chat-policy"
 import "./support-chat.css"
 
-const websiteId = import.meta.env.VITE_TADAZZ_CRISP_WEBSITE_ID
-const enabled = import.meta.env.VITE_TADAZZ_SUPPORT_CHAT_ENABLED === "true"
+// The Website ID is a public client identifier supplied by the Tadazz owner.
+const productionSite = ["tadazz.com", "www.tadazz.com"].includes(window.location.hostname)
+const websiteId = import.meta.env.VITE_TADAZZ_CRISP_WEBSITE_ID ??
+  (productionSite ? "f6d46852-8268-450a-b959-5b71f6a3db0d" : undefined)
+const setting = import.meta.env.VITE_TADAZZ_SUPPORT_CHAT_ENABLED
+const enabled = setting === undefined ? productionSite : setting === "true"
 
 function SupportPanel({ url }: { url: string }) {
   const t = useSiteText()
