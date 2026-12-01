@@ -1,3 +1,7 @@
+import {
+  TADAZZ_IMAGE_URL,
+  TadazzAnimatedBackdrop,
+} from "@razzia/extensions/presentation"
 import { getBranding, imageFallback } from "@razzia/web/branding"
 import LanguageSwitcher from "@razzia/web/components/LanguageSwitcher"
 import ManagerAuthBackground from "@razzia/web/features/manager/components/ManagerAuthBackground"
@@ -12,6 +16,16 @@ const searchSchema = z.object({
 
 const marketingLogo = "/tadazz-design-reference/marketing-logo.webp"
 const fallbackLogo = "/tadazz-show/v4/tadazz-brand-logo.png"
+
+const JOIN_BACKDROP_STATE = {
+  source: "tadazz" as const,
+  url: TADAZZ_IMAGE_URL,
+  animate: true,
+  intensity: 1,
+  fit: "cover" as const,
+  position: "center" as const,
+  overlayOpacity: 0,
+}
 
 const AuthLayout = () => {
   const { t } = useTranslation()
@@ -36,16 +50,15 @@ const AuthLayout = () => {
       className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-[#10091e] text-white"
       data-testid="tadazz-player-join-shell"
     >
+      <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+        <TadazzAnimatedBackdrop state={JOIN_BACKDROP_STATE} />
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(60% 45% at 50% 0%, rgba(114, 52, 204, 0.28) 0%, rgba(16, 9, 30, 0) 70%), radial-gradient(45% 40% at 85% 95%, rgba(84, 34, 168, 0.2) 0%, rgba(16, 9, 30, 0) 70%)",
-        }}
+        className="pointer-events-none fixed inset-0 -z-10 bg-[#10091e]/35"
       />
 
-      <header className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-5 py-5 sm:px-[26px]">
+      <header className="relative z-10 mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-5 py-5 sm:px-[26px]">
         <a
           href="/"
           aria-label={t("Home", { ns: "tadazzSite", defaultValue: "Home" })}

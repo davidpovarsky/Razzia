@@ -10,7 +10,7 @@ import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 
 const CARD_BG =
-  "radial-gradient(circle at top right, #381b65 0%, #211038 43%, #1a102d 100%)"
+  "radial-gradient(circle at top right, rgba(56, 27, 101, 0.86) 0%, rgba(33, 16, 56, 0.9) 45%, rgba(26, 16, 45, 0.92) 100%)"
 
 const Room = () => {
   const { updatePlayer } = usePlayerStore()
@@ -47,7 +47,7 @@ const Room = () => {
 
   return (
     <section
-      className="w-full max-w-[520px] rounded-[28px] border border-[#b57ff2]/35 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.42)] sm:p-11"
+      className="w-full max-w-[520px] rounded-[28px] border border-[#b57ff2]/40 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-11"
       style={{ background: CARD_BG }}
     >
       <form onSubmit={handleJoin} className="flex flex-col">
