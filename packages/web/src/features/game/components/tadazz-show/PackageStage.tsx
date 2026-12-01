@@ -1,4 +1,3 @@
-import { projectPackageLobbyAccess } from "../../../../../../../../extensions/src/presentation/package-runtime/lobby-access"
 import {
   useEffect,
   useLayoutEffect,
@@ -18,6 +17,7 @@ import {
   packageUsesSandboxForPhase,
   projectPackageClock,
   projectPackageScene,
+  projectPackageLobbyAccess,
   selectPackageFrame,
   useShowTheme,
   type ShowScene,
