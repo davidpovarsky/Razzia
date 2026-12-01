@@ -1,3 +1,4 @@
+import { STUDIO_STYLE_FIELDS } from "./studio-authoring.ts"
 import {
   tadaShowV1Schema,
   preflightShowImport,
@@ -38,6 +39,7 @@ function policyCheck(
     depth: number
     path: readonly string[]
     storedUrls: ReadonlyMap<string, string>
+    stored: boolean
   },
 ): void {
   const { key, depth } = context
@@ -89,7 +91,14 @@ function policyCheck(
       continue
     }
 
-    if (forbidden.has(k)) {
+    if (
+      forbidden.has(k) &&
+      !(
+        context.stored &&
+        context.path[0] === "cards" &&
+        (STUDIO_STYLE_FIELDS as readonly string[]).includes(k)
+      )
+    ) {
       throw new ToolError("VALIDATION_FAILED")
     }
 
@@ -186,7 +195,13 @@ function normalize(
       throw new ToolError("VALIDATION_FAILED")
     }
 
-    policyCheck(input, policy, { key: "", depth: 0, path: [], storedUrls })
+    policyCheck(input, policy, {
+      key: "",
+      depth: 0,
+      path: [],
+      storedUrls,
+      stored,
+    })
     const normalized = tadaShowV1Schema.parse({
       ...show,
       ...(policy.trustedDefaults === undefined ||

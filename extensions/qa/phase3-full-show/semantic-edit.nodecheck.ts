@@ -910,13 +910,6 @@ test("stored canonical admission rejects foreign media and unrelated native defa
     },
     {
       ...base,
-      cards: base.cards.map((card) => ({
-        ...card,
-        background: { url: assets[0].publicUrl },
-      })),
-    },
-    {
-      ...base,
       defaults: {
         tadazzBackground: {
           mode: "static",
@@ -925,6 +918,22 @@ test("stored canonical admission rejects foreign media and unrelated native defa
       },
     },
   ]
+  // V5 admits supported card presentation only through validated stored state;
+  // raw model replacement still cannot grant itself presentation permissions.
+  const approvedBackground = {
+    ...base,
+    cards: base.cards.map((card) => ({
+      ...card,
+      background: { url: assets[0].publicUrl },
+    })),
+  }
+  assert.doesNotThrow(() =>
+    normalizeStoredDraft(canonicalJson(approvedBackground), authoring),
+  )
+  assert.throws(
+    () => normalizeDraft(canonicalJson(approvedBackground), authoring),
+    /VALIDATION_FAILED/u,
+  )
   for (const candidate of invalid) {
     assert.throws(
       () => normalizeStoredDraft(canonicalJson(candidate), authoring),

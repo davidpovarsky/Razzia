@@ -1,3 +1,4 @@
+import { studioPatchSchemas } from "./studio-authoring.ts"
 import { z } from "zod"
 import { exactRefSchema } from "../../core/show-library/primitives.ts"
 import {
@@ -42,6 +43,7 @@ const picture = z.strictObject({
 })
 
 export const semanticPatchSchema = z.discriminatedUnion("kind", [
+  ...studioPatchSchemas,
   z.strictObject({
     kind: z.literal("set-title"),
     title: z.string().min(1).max(160),

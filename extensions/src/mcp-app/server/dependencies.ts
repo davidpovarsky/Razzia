@@ -1,3 +1,4 @@
+import type { StudioGamePort } from "./studio-games.ts"
 import type { SemanticDraftPort } from "./semantic-drafts.ts"
 import type { SemanticAuthoringPolicy } from "../contracts/semantic-edit.ts"
 import type { MessageExtraInfo } from "@modelcontextprotocol/server"
@@ -105,6 +106,7 @@ export interface Dependencies {
   ) => Promise<boolean>
   drafts?: DraftRepository
   semanticDrafts?: SemanticDraftPort
+  studioGames?: StudioGamePort
   authoring?: AuthoringPolicy
   catalog?: Catalog
   /** Existing native package engine; absent adapters remain unavailable. */

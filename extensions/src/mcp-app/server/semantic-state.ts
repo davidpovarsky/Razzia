@@ -1,4 +1,5 @@
-import { z } from "zod"
+import { applyStudioPatch, STUDIO_STYLE_FIELDS } from "./studio-authoring.ts"
+import { studioPatchSchema } from "../contracts/studio-authoring.ts"
 import {
   isTadaShowV1,
   type TadaShowV1,
@@ -37,23 +38,6 @@ const knownTheme = (theme: { id: string; version: string }) =>
   )
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value)
-const themeSubset = z.strictObject({
-  id: z.string(),
-  version: z.string(),
-  overrides: z.strictObject({
-    audio: z
-      .strictObject({
-        answersMusic: z
-          .strictObject({
-            volume: z.number().min(0).max(1).optional(),
-            mediaUrl: z.string().max(2048).optional(),
-          })
-          .optional(),
-      })
-      .optional(),
-  }),
-  legacyPolicy: z.enum(["preserve-saved", "theme-defaults"]).optional(),
-})
 
 export function readSemanticShow(raw: string): TadaShowV1 {
   const input: unknown = JSON.parse(raw)
@@ -206,9 +190,7 @@ export function storedSemanticAdmission(
       }
 
       if (key === "showTheme") {
-        const selected = themeSubset.parse(
-          showThemeSelectionSchema.parse(value),
-        )
+        const selected = showThemeSelectionSchema.parse(value)
 
         if (!knownTheme(selected)) {
           throw reject()
@@ -244,6 +226,32 @@ export function storedSemanticAdmission(
   }
 
   const allowed = new Map<string, string>()
+  const inspectAssets = (value: unknown, path: string[]): void => {
+    if (!value || typeof value !== "object") return
+    for (const [key, child] of Object.entries(value)) {
+      const next = [...path, key]
+      if (
+        typeof child === "string" &&
+        /(?:url|image|src)$/iu.test(key) &&
+        child
+      ) {
+        if (policy.allowedPublicAssetUrls.has(child)) continue
+        const purpose = next.some((part) => /audio|music/iu.test(part))
+          ? "audio"
+          : next.includes("answers")
+            ? "answer-image"
+            : "background"
+        resolveStored(policy, child, contextFor(show, purpose, operation))
+        allowed.set(JSON.stringify(next), child)
+      } else inspectAssets(child, next)
+    }
+  }
+  // The full native schemas already validate style and animation values. Media
+  // still needs the same per-purpose rights checks at read, preview and export.
+  for (const [index, card] of show.cards.entries())
+    inspectAssets(card, ["cards", String(index)])
+  if (show.defaults?.showTheme && !same(actual, baseline))
+    inspectAssets(show.defaults.showTheme, ["defaults", "showTheme"])
   for (const [cardIndex, card] of show.cards.entries()) {
     if (card.kind !== "quiz" && card.kind !== "survey") {
       continue
@@ -317,6 +325,11 @@ export function applySemanticPatch(
   }
 
   const show = readSemanticShow(raw)
+  const studio = studioPatchSchema.safeParse(patch)
+  if (studio.success) {
+    applyStudioPatch(show, studio.data)
+    return canonicalJson(show)
+  }
 
   switch (patch.kind) {
     case "set-title":
@@ -456,6 +469,7 @@ export function reverseSemanticPatch(
 ): string {
   const current = readSemanticShow(currentRaw)
   const before = readSemanticShow(beforeRaw)
+  if (studioPatchSchema.safeParse(patch).success) return canonicalJson(before)
 
   switch (patch.kind) {
     case "set-title":
@@ -533,6 +547,14 @@ export function preserveSemanticState(
   }
 
   for (const card of current.cards) {
+    const sameCard = next.cards.find((item) => item.key === card.key)
+    if (sameCard) {
+      for (const field of STUDIO_STYLE_FIELDS) {
+        if (!Object.hasOwn(card, field)) continue
+        if (sameCard.kind !== card.kind) throw reject()
+        Reflect.set(sameCard, field, structuredClone(Reflect.get(card, field)))
+      }
+    }
     if (
       (card.kind !== "quiz" && card.kind !== "survey") ||
       !card.answers.some((answer) => Boolean(answer.imageUrl))
@@ -565,6 +587,9 @@ export function preserveSemanticState(
         ...previous,
         display: answer.display,
         imageUrl: answer.imageUrl,
+        ...(answer.imageTreatment === undefined
+          ? {}
+          : { imageTreatment: structuredClone(answer.imageTreatment) }),
         ...(answer.alt === undefined ? {} : { alt: answer.alt }),
       }
     }

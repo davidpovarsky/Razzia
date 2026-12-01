@@ -1,3 +1,9 @@
+import {
+  createStudioNativeAuthoring,
+  studioNativeEditSchema,
+} from "../storage/studio-authoring"
+import { studioCapabilities } from "../../mcp-app/server/studio-authoring"
+import { ToolError } from "../../mcp-app/server/errors"
 import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
@@ -188,6 +194,72 @@ export const createExtensionRoutes = (
   if (requireManagerMiddleware) {
     app.use("*", requireManagerMiddleware)
   }
+
+  const studioAuthoring = createStudioNativeAuthoring(injections)
+  const studioError = (error: unknown) => {
+    const code = error instanceof ToolError ? error.code : "VALIDATION_FAILED"
+    const status =
+      code === "NOT_FOUND"
+        ? 404
+        : code === "REVISION_CONFLICT" || code === "REQUEST_KEY_REUSED"
+          ? 409
+          : code === "SCOPE_REQUIRED"
+            ? 403
+            : code === "DEPENDENCY_UNAVAILABLE"
+              ? 503
+              : 422
+    return {
+      body: {
+        error: code,
+        ...(error instanceof ToolError ? error.details : {}),
+      },
+      status,
+    }
+  }
+  app.get("/studio-capabilities", (c) => {
+    c.header("Cache-Control", "private, no-store")
+    if (!requireManagerMiddleware)
+      return c.json({ error: "Authentication required" }, 401)
+    return c.json(studioCapabilities(true))
+  })
+  app.get("/studio-games/:id", (c) => {
+    c.header("Cache-Control", "private, no-store")
+    if (!requireManagerMiddleware)
+      return c.json({ error: "Authentication required" }, 401)
+    try {
+      const expected = c.req.query("expectedRevision")
+      const revision =
+        expected === undefined
+          ? undefined
+          : z.number().int().positive().parse(Number(expected))
+      return c.json(studioAuthoring.get(c.req.param("id"), revision))
+    } catch (error) {
+      const failure = studioError(error)
+      return c.json(failure.body, failure.status as ContentfulStatusCode)
+    }
+  })
+  app.post(
+    "/studio-games/:id/edit",
+    bodyLimit({ maxSize: 65_536 }),
+    zValidator("json", studioNativeEditSchema),
+    (c) => {
+      c.header("Cache-Control", "private, no-store")
+      if (!requireManagerMiddleware)
+        return c.json({ error: "Authentication required" }, 401)
+      try {
+        return c.json(
+          studioAuthoring.edit(
+            c.req.param("id"),
+            c.req.valid("json"),
+            "authenticated-native-studio",
+          ),
+        )
+      } catch (error) {
+        const failure = studioError(error)
+        return c.json(failure.body, failure.status as ContentfulStatusCode)
+      }
+    },
+  )
 
   app.post("/catalogue/:id/install", (c) => {
     c.header("Cache-Control", "private, no-store")
