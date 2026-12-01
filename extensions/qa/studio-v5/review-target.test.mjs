@@ -1,6 +1,9 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { validateReviewTarget } from "../../deployment/studio-review-guest-server.ts"
+import {
+  validateReviewTarget,
+  reviewMcpScopes,
+} from "../../deployment/studio-review-guest-server.ts"
 
 const publicTarget = {
   origin: "https://studio-review-130-110-238-163.nip.io",
@@ -49,6 +52,23 @@ for (const [name, target] of [
     },
   ],
 ]) {
-  test(`rejects ${name}`, () =>
-    assert.throws(() => validateReviewTarget(target)))
+  test(`rejects ${name}`, () => {
+    assert.throws(() => validateReviewTarget(target))
+    assert.throws(() => reviewMcpScopes(target))
+  })
+}
+
+const fullReviewScopes = [
+  "tadazz.drafts.read",
+  "tadazz.drafts.write",
+  "tadazz.catalog.read",
+  "tadazz.library.write",
+]
+for (const [name, target] of [
+  ["public guest", publicTarget],
+  ["isolated loopback QA", localTarget],
+]) {
+  test(`${name} explicitly permits four consented Studio MCP scopes`, () => {
+    assert.deepEqual(reviewMcpScopes(target), fullReviewScopes)
+  })
 }
