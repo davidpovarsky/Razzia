@@ -147,6 +147,19 @@ test("staged Tzila release has exact media, QR, roster, soundtrack and same-wind
   await loginManager(page)
   await page.getByRole("button", { name: title, exact: true }).click()
   await page.getByRole("button", { name: "Start game", exact: true }).click()
+  // Exercise QR/PIN alongside telephone joining without rewriting the authored
+  // show, whose current default is deliberately phone-only.
+  await page.waitForURL(/\/party\/manager\/[^/]+$/u)
+  const roomId = new URL(page.url()).pathname.split("/").at(-1)
+  const roomHostToken = await page.evaluate(() => localStorage.getItem("token"))
+  expect(roomHostToken).toBeTruthy()
+  const lobbySettings = await request.patch(`/api/games/${roomId}/settings`, {
+    headers: { Authorization: `Bearer ${roomHostToken}` },
+    data: {
+      lobbyPresentation: { joinMode: "both", showPin: true, showQr: true },
+    },
+  })
+  expect(lobbySettings.ok(), await lobbySettings.text()).toBe(true)
 
   const platformOpening = page.getByTestId("platform-game-opening")
   const audio = page.getByTestId("audio-cue-player-state")

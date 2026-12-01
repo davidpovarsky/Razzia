@@ -218,7 +218,10 @@ test("one-file complete React installation without review, independent layouts, 
     headers: { Authorization: `Bearer ${stranger.token}` },
   })
   expect(other.status()).toBe(404)
-  await page.getByRole("button", { name: "Preview", exact: true }).click()
+  await page
+    .getByTestId("package-preflight")
+    .getByRole("button", { name: "Preview", exact: true })
+    .click()
   const previewFrame = page
     .getByTestId("package-preview")
     .frameLocator("iframe")
