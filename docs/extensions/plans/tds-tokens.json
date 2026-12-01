@@ -186,7 +186,7 @@
     "button": {
       "minHeight": "2.75rem",
       "gap": "0.5rem",
-      "radius": "0.75rem"
+      "radius": "999px"
     },
     "input": {
       "minHeight": "2.75rem",
@@ -289,7 +289,7 @@
       "--tds-switch-offset": "0.1875rem",
       "--tds-button-min-height": "2.75rem",
       "--tds-button-gap": "0.5rem",
-      "--tds-button-radius": "0.75rem",
+      "--tds-button-radius": "999px",
       "--tds-input-min-height": "2.75rem",
       "--tds-input-radius": "0.75rem",
       "--tds-dialog-width": "36rem",
@@ -395,7 +395,7 @@
       "--tds-switch-offset": "0.1875rem",
       "--tds-button-min-height": "2.75rem",
       "--tds-button-gap": "0.5rem",
-      "--tds-button-radius": "0.75rem",
+      "--tds-button-radius": "999px",
       "--tds-input-min-height": "2.75rem",
       "--tds-input-radius": "0.75rem",
       "--tds-dialog-width": "36rem",
@@ -501,7 +501,7 @@
       "--tds-switch-offset": "0.1875rem",
       "--tds-button-min-height": "2.75rem",
       "--tds-button-gap": "0.5rem",
-      "--tds-button-radius": "0.75rem",
+      "--tds-button-radius": "999px",
       "--tds-input-min-height": "2.75rem",
       "--tds-input-radius": "0.75rem",
       "--tds-dialog-width": "36rem",

@@ -61,6 +61,8 @@ export function ThemeSandboxHost({
     channel: string
     sequence: number
     ready: boolean
+    loaded: boolean
+    lastHealth: number
     snapshotMetadataVersion?: 1 | 2
   } | null>(null)
   useLayoutEffect(() => {
@@ -143,9 +145,11 @@ export function ThemeSandboxHost({
       channel,
       sequence: 0,
       ready: false,
+      loaded: false,
+      lastHealth: Date.now(),
     }
     connection.current = connectionState
-    let lastHealth = Date.now()
+    const createdAt = Date.now()
     const listener = (event: MessageEvent) => {
       if (
         event.source !== frame.current?.contentWindow ||
@@ -167,14 +171,16 @@ export function ThemeSandboxHost({
       if (data.type === "READY") {
         const firstReady = !connectionState.ready
         connectionState.ready = true
-        lastHealth = Date.now()
+        connectionState.loaded = true
+        connectionState.lastHealth = Date.now()
         send()
 
         if (firstReady) {
           current.current.onReady?.()
         }
       } else if (data.type === "RENDER_HEALTH") {
-        lastHealth = Date.now()
+        connectionState.loaded = true
+        connectionState.lastHealth = Date.now()
       } else if (data.type === "RUNTIME_CAPABILITIES") {
         connectionState.snapshotMetadataVersion = data.snapshotMetadataVersion
 
@@ -206,7 +212,12 @@ export function ThemeSandboxHost({
         send(true)
       }
 
-      if (Date.now() - lastHealth > 5000) {
+      // Download/parsing precedes the renderer's health contract. Start its
+      // five-second watchdog when the document loads (or authenticates READY),
+      // and keep a separate bounded network admission deadline.
+      const timeout = connectionState.loaded ? 5000 : 15000
+      const since = connectionState.loaded ? connectionState.lastHealth : createdAt
+      if (Date.now() - since > timeout) {
         fail("HANDSHAKE_OR_HEARTBEAT_TIMEOUT")
       }
     }, 1000)
@@ -228,6 +239,7 @@ export function ThemeSandboxHost({
       <div
         data-testid="package-runtime-fallback"
         data-runtime-error={failureCode}
+        data-runtime-connection={connection.current?.ready ? "ready" : "booting"}
         className="h-full w-full"
       >
         {fallback}
@@ -244,7 +256,14 @@ export function ThemeSandboxHost({
         referrerPolicy="no-referrer"
         allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-read 'none'; clipboard-write 'none'"
         title={title}
-        onLoad={() => send(true)}
+        onLoad={() => {
+          const state = connection.current
+          if (state) {
+            state.loaded = true
+            state.lastHealth = Date.now()
+          }
+          send(true)
+        }}
         onError={() => fail("FRAME_LOAD_FAILED")}
         data-testid="package-runtime-frame"
         className="h-full w-full border-0"

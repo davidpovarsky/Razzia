@@ -93,6 +93,34 @@ describe("package presentation across independent socket messages", () => {
     },
   )
 
+  it("keeps a submitted player's question and choices across WAIT acknowledgements", () => {
+    const owner = createPackageSceneContinuity()
+    const reading = question("q1")
+    if (reading.scene.kind !== "question") throw new Error("Question fixture")
+    const voting: PackageScenePresentation = {
+      ...reading,
+      scene: {
+        ...reading.scene, kind: "voting", questionType: "single",
+        seconds: 20, remainingSeconds: 20, totalPlayers: 1, answers: ["A", "B"],
+        question: { ...reading.scene.question, options: [{ label: "A" }, { label: "B" }] },
+      },
+    }
+    owner.select("room/theme/player", voting)
+    const waiting: PackageScenePresentation = {
+      ...voting, epoch: 2, sequence: 5, remainingMs: 18000,
+      scene: { kind: "wait", key: "wait:submitted", text: "game:waitingForAnswers" },
+    }
+    const locked = owner.select("room/theme/player", waiting)
+    expect(locked.holding).toBe(true)
+    expect(locked.presentation.scene).toBe(voting.scene)
+    expect(locked.presentation.remainingMs).toBe(18000)
+    expect(locked.presentation.sequence).toBe(5)
+    expect(owner.select("room/theme/player", { ...waiting, questionId: "q2" })).toEqual({
+      presentation: { ...waiting, questionId: "q2" }, holding: false,
+    })
+    expect(owner.select("other-room/theme/player", waiting)).toEqual({ presentation: waiting, holding: false })
+  })
+
   it("does not invent content for a cold pending snapshot", () => {
     const owner = createPackageSceneContinuity()
     const next = pending("q1")

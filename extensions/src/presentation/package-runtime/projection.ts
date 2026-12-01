@@ -279,7 +279,8 @@ export function projectPackageScene(
     ...(backgroundUrl && images[backgroundUrl]
       ? { backgroundImage: images[backgroundUrl] }
       : {}),
-    answers,
+    // Reading time belongs to the root; custom themes cannot expose choices early.
+    answers: scene.kind === "question" ? [] : answers,
     leaders,
     personalResult:
       scene.kind === "player-result"

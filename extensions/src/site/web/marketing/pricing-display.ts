@@ -2,38 +2,24 @@ import type { BillingPublicCatalog } from "../../../core/billing"
 
 type PublicPrice = BillingPublicCatalog["plans"][number]["prices"][number]
 
-// Same BOI reference used to set the live catalog (27 November 2026).
-// This is a display quote; the provider's checkout currency stays unchanged.
-const usdToGbp = 3.293 / 4.3227
-// Round indicative quotes to the nearest £5. Provider amounts stay exact.
-function roundedSterlingQuote(amountMinor: number) {
-  return Math.round((amountMinor * usdToGbp) / 500) * 500
+/** Display an actual available offer, without FX estimates or cosmetic rounding. */
+export function billingDisplayPrice(prices: PublicPrice[]): PublicPrice | null {
+  return (
+    prices.find((p) => p.currency === "GBP") ??
+    prices.find((p) => p.currency === "USD") ??
+    prices.at(0) ??
+    null
+  )
 }
 
-export function formatSterlingPrice(amountMinor: number, locale?: string) {
-  const digits = amountMinor % 100 === 0 ? 0 : 2
+export function formatBillingPrice(price: PublicPrice, locale?: string) {
+  const digits = price.amountMinor % 100 === 0 ? 0 : 2
+
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency: "GBP",
+    currency: price.currency,
     currencyDisplay: "narrowSymbol",
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  }).format(amountMinor / 100)
-}
-
-export function sterlingPrice(prices: PublicPrice[]) {
-  const sterling = prices.find((price) => price.currency === "GBP")
-
-  if (sterling) {
-    return { amountMinor: sterling.amountMinor, indicative: false }
-  }
-
-  const dollars = prices.find((price) => price.currency === "USD")
-
-  return dollars
-    ? {
-        amountMinor: roundedSterlingQuote(dollars.amountMinor),
-        indicative: true,
-      }
-    : null
+  }).format(price.amountMinor / 100)
 }

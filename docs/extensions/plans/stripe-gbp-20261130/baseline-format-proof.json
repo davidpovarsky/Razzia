@@ -1,0 +1,273 @@
+{
+  "runId": 46466315996,
+  "jobId": 142015850177,
+  "base": "da7774cf85f49ff80c034182a94f4f9f7c6dd084",
+  "candidate": "913c5788030981b0f88becdade18bfc85738341b",
+  "observedFormatWarnings": [
+    {
+      "path": "docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts",
+      "baseBlob": "aca92a960cb633ced64c5164d160d7646fc963b0",
+      "candidateBlob": "aca92a960cb633ced64c5164d160d7646fc963b0",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/plans/approved-themes-20261129/ops/README.md",
+      "baseBlob": "53ec06f52fd78d1dcc146ff22b99857b7cfe8cea",
+      "candidateBlob": "53ec06f52fd78d1dcc146ff22b99857b7cfe8cea",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts",
+      "baseBlob": "7cee09f39c8189549870d67f0ebea9c97d80a91d",
+      "candidateBlob": "7cee09f39c8189549870d67f0ebea9c97d80a91d",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/plans/creem-live-20261129/STATUS.md",
+      "baseBlob": "e02457c8f8a35147f8d0dd800335a7c8354c9d78",
+      "candidateBlob": "e02457c8f8a35147f8d0dd800335a7c8354c9d78",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/candidate-browser.cjs",
+      "baseBlob": "90f5bfb206b6605ffc360e357935274f5bc22cf4",
+      "candidateBlob": "90f5bfb206b6605ffc360e357935274f5bc22cf4",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/mcp-linux-validation.md",
+      "baseBlob": "4b6fb223fb7030d17cea76f2aedc97abf1ea19fb",
+      "candidateBlob": "4b6fb223fb7030d17cea76f2aedc97abf1ea19fb",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/oauth-fix/consent-browser.cjs",
+      "baseBlob": "03f23507119f151c5642ccda3d0e9c5709b0694b",
+      "candidateBlob": "03f23507119f151c5642ccda3d0e9c5709b0694b",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/README.md",
+      "baseBlob": "b82fbf53436aa06e3836f32168d69f22b3c36ffa",
+      "candidateBlob": "b82fbf53436aa06e3836f32168d69f22b3c36ffa",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/ux-release-20261130/combined-browser.mjs",
+      "baseBlob": "a4fd603ad8d291952ee6b201584440c06f8318b2",
+      "candidateBlob": "a4fd603ad8d291952ee6b201584440c06f8318b2",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/ux-release-20261130/live-browser.mjs",
+      "baseBlob": "fc3de1bad5a61d657d92cd58a7f9c1dcc402f74c",
+      "candidateBlob": "fc3de1bad5a61d657d92cd58a7f9c1dcc402f74c",
+      "identical": true
+    },
+    {
+      "path": "docs/extensions/reports/ux-release-20261130/README.md",
+      "baseBlob": "8564558dc371aedfbf3afddb14d6eac3e38c1c90",
+      "candidateBlob": "8564558dc371aedfbf3afddb14d6eac3e38c1c90",
+      "identical": true
+    },
+    {
+      "path": "extensions/qa/approved-themes/gallery-acceptance.mjs",
+      "baseBlob": "2dabcbc8ec57fd6c81056fa79b702dcb907df3b0",
+      "candidateBlob": "2dabcbc8ec57fd6c81056fa79b702dcb907df3b0",
+      "identical": true
+    },
+    {
+      "path": "extensions/qa/approved-themes/renderer-fixture.html",
+      "baseBlob": "332ad94082257278c604e2dd0f99cdc5e89d5b20",
+      "candidateBlob": "332ad94082257278c604e2dd0f99cdc5e89d5b20",
+      "identical": true
+    },
+    {
+      "path": "extensions/qa/approved-themes/renderer-fixture.tsx",
+      "baseBlob": "49d8efc2ba215e25ea3c4a46a8da788f50c4d1c0",
+      "candidateBlob": "49d8efc2ba215e25ea3c4a46a8da788f50c4d1c0",
+      "identical": true
+    },
+    {
+      "path": "extensions/qa/approved-themes/themes-acceptance.mjs",
+      "baseBlob": "0e830e1877af1f099383b511319627e865b07509",
+      "candidateBlob": "0e830e1877af1f099383b511319627e865b07509",
+      "identical": true
+    },
+    {
+      "path": "extensions/qa/build-application-preview.mjs",
+      "baseBlob": "a367e7ab96b022f91b6e7cbbe6e04597e44c4a12",
+      "candidateBlob": "a367e7ab96b022f91b6e7cbbe6e04597e44c4a12",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/core/show-library/approved-theme-games.test.ts",
+      "baseBlob": "627424df351a7377b0f507fbed0f9adb52be8c08",
+      "candidateBlob": "627424df351a7377b0f507fbed0f9adb52be8c08",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/DEPLOYMENT-CONTRACT.md",
+      "baseBlob": "d0b7791b89067d31137af526ce38177f9851ba06",
+      "candidateBlob": "d0b7791b89067d31137af526ce38177f9851ba06",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/evidence/20261129/acceptance-projection.json",
+      "baseBlob": "1568298f3856e9005238a83d63962c8e86c55e1e",
+      "candidateBlob": "1568298f3856e9005238a83d63962c8e86c55e1e",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/evidence/20261129/SCREENSHOT-CAPTIONS.md",
+      "baseBlob": "84effe9a9aae75ee86783b67874f9a7149919b76",
+      "candidateBlob": "84effe9a9aae75ee86783b67874f9a7149919b76",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/evidence/20261129/tool-coverage.json",
+      "baseBlob": "3ed3e55fcb602a917525d9c242372e6020da2922",
+      "candidateBlob": "3ed3e55fcb602a917525d9c242372e6020da2922",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/fixtures/review-quiz.json",
+      "baseBlob": "5ca2b3fbd1d56b223a4915e82a9540d1787204ab",
+      "candidateBlob": "5ca2b3fbd1d56b223a4915e82a9540d1787204ab",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/LINUX-VALIDATION-20261129.md",
+      "baseBlob": "4b6fb223fb7030d17cea76f2aedc97abf1ea19fb",
+      "candidateBlob": "4b6fb223fb7030d17cea76f2aedc97abf1ea19fb",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/PACKAGE-RECEIPT-20261129.md",
+      "baseBlob": "7ad11f6f51fc5428377d5663219220eaa12bd5bf",
+      "candidateBlob": "7ad11f6f51fc5428377d5663219220eaa12bd5bf",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/qa/generate-package-fixtures.mts",
+      "baseBlob": "53efdb84723e3844cd3a8de735a7563213452de9",
+      "candidateBlob": "53efdb84723e3844cd3a8de735a7563213452de9",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/qa/production-acceptance.mjs",
+      "baseBlob": "4ecd6750c8dde56d0f5273f037ae1bfbfbc81268",
+      "candidateBlob": "4ecd6750c8dde56d0f5273f037ae1bfbfbc81268",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/qa/production-coverage.mjs",
+      "baseBlob": "5595aba25176ed937e3254e83f544fc79333820c",
+      "candidateBlob": "5595aba25176ed937e3254e83f544fc79333820c",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/qa/production-package-delete.mjs",
+      "baseBlob": "32204fc1d60604c40c6d7d84759e3af924bb3241",
+      "candidateBlob": "32204fc1d60604c40c6d7d84759e3af924bb3241",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/qa/production-readback.mjs",
+      "baseBlob": "79fa2cd759288eb4bfb7e52c4876fd61fcdea48e",
+      "candidateBlob": "79fa2cd759288eb4bfb7e52c4876fd61fcdea48e",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/submission/REVIEW-PLAN.md",
+      "baseBlob": "a9785f7be192ed8784c2f4217f3965250ba4ddda",
+      "candidateBlob": "a9785f7be192ed8784c2f4217f3965250ba4ddda",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/mcp-app/tests/server/protocol.nodecheck.ts",
+      "baseBlob": "cfd14d3b617c1b5ff6c6afc74c410e9f4f1ac265",
+      "candidateBlob": "cfd14d3b617c1b5ff6c6afc74c410e9f4f1ac265",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/approved-theme-motion.ts",
+      "baseBlob": "31e12e22b4258d86b9cf6f03258b2b210f9d086b",
+      "candidateBlob": "31e12e22b4258d86b9cf6f03258b2b210f9d086b",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/approved-theme.css",
+      "baseBlob": "03226ce81cdb5d5b3aedd7a602dbf23fd8b3c067",
+      "candidateBlob": "03226ce81cdb5d5b3aedd7a602dbf23fd8b3c067",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/approved-theme.test.ts",
+      "baseBlob": "0f42c620e59de880aa817bb3efa295940fdba5cd",
+      "candidateBlob": "0f42c620e59de880aa817bb3efa295940fdba5cd",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/ApprovedThemeScene.tsx",
+      "baseBlob": "e9cc856899caf2faaa2adf012fc87028f96b7f24",
+      "candidateBlob": "e9cc856899caf2faaa2adf012fc87028f96b7f24",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/theme-motion.ts",
+      "baseBlob": "1092a2d3730514c476045c1cf1e36b9b6ae7fe72",
+      "candidateBlob": "1092a2d3730514c476045c1cf1e36b9b6ae7fe72",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "baseBlob": "3b3cc052d0e7934b41662f9e796e508992776e8e",
+      "candidateBlob": "3b3cc052d0e7934b41662f9e796e508992776e8e",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "baseBlob": "8e2c95b9e018cf7fb79a0140e3ef6abef0ebd854",
+      "candidateBlob": "8e2c95b9e018cf7fb79a0140e3ef6abef0ebd854",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/server/billing/creem/service.ts",
+      "baseBlob": "df6d201b77376d0e98dde6676fe6295f5c1d16dd",
+      "candidateBlob": "df6d201b77376d0e98dde6676fe6295f5c1d16dd",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/game-preview-surface.tsx",
+      "baseBlob": "e281f1d7fa763f2e6f2470ce6981a9a1ee46869f",
+      "candidateBlob": "e281f1d7fa763f2e6f2470ce6981a9a1ee46869f",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+      "baseBlob": "71ed2fa241f63acdd0b71f63f02701e7fc2a32ce",
+      "candidateBlob": "71ed2fa241f63acdd0b71f63f02701e7fc2a32ce",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "baseBlob": "5664ddabacc491c915fffcd1920f7db26762c6e1",
+      "candidateBlob": "5664ddabacc491c915fffcd1920f7db26762c6e1",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/AccountPanel.tsx",
+      "baseBlob": "e60be74281c219f13b69d2de12affd8a4ee595cb",
+      "candidateBlob": "e60be74281c219f13b69d2de12affd8a4ee595cb",
+      "identical": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+      "baseBlob": "70dd833b1f3757d4bdab9a2f961c34ea21332c3a",
+      "candidateBlob": "70dd833b1f3757d4bdab9a2f961c34ea21332c3a",
+      "identical": true
+    }
+  ],
+  "claim": "All 44 warned files are unchanged from the deployed source. No baseline files reformatted and no check bypassed."
+}

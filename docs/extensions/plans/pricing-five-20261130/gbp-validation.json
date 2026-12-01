@@ -1,0 +1,79 @@
+{
+  "scopes": [
+    "products:read",
+    "products:write"
+  ],
+  "operation": "Creem live catalog validation only; no writes",
+  "requestedCurrency": "GBP",
+  "status": 422,
+  "result": {
+    "object": "catalog_validation",
+    "valid": false,
+    "items": [
+      {
+        "kind": "product",
+        "id": "prod_5JM1skyj9RrQystxiSbhiB",
+        "valid": false,
+        "status": 400,
+        "response": null,
+        "error": {
+          "trace_id": "4014fd7f-8723-4260-a1b5-41c5fd3e5eb9",
+          "status": 400,
+          "error": "Bad Request",
+          "message": [
+            "currency must be one of the following values: EUR, USD"
+          ],
+          "timestamp": 1796052711107
+        }
+      },
+      {
+        "kind": "product",
+        "id": "prod_6aLJWhtePodMKwmuDIfT4y",
+        "valid": false,
+        "status": 400,
+        "response": null,
+        "error": {
+          "trace_id": "4014fd7f-8723-4260-a1b5-41c5fd3e5eb9",
+          "status": 400,
+          "error": "Bad Request",
+          "message": [
+            "currency must be one of the following values: EUR, USD"
+          ],
+          "timestamp": 1796052711134
+        }
+      },
+      {
+        "kind": "product",
+        "id": "prod_2UdXyxXta1tzHOLlYXp2qT",
+        "valid": false,
+        "status": 400,
+        "response": null,
+        "error": {
+          "trace_id": "4014fd7f-8723-4260-a1b5-41c5fd3e5eb9",
+          "status": 400,
+          "error": "Bad Request",
+          "message": [
+            "currency must be one of the following values: EUR, USD"
+          ],
+          "timestamp": 1796052711158
+        }
+      },
+      {
+        "kind": "product",
+        "id": "prod_3ft2bfrMnutPkgoDr5yOvP",
+        "valid": false,
+        "status": 400,
+        "response": null,
+        "error": {
+          "trace_id": "4014fd7f-8723-4260-a1b5-41c5fd3e5eb9",
+          "status": 400,
+          "error": "Bad Request",
+          "message": [
+            "currency must be one of the following values: EUR, USD"
+          ],
+          "timestamp": 1796052711182
+        }
+      }
+    ]
+  }
+}

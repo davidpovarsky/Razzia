@@ -1,0 +1,8 @@
+
+ RUN  v5.0.3 C:/Users/DAVID/Code/Razzia-worktrees/tadazz-pricing-five-20261130
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  18:33:30
+   Duration  531ms (transform 51%, import 30%, tests 11%, worker 8%, environment 1%)

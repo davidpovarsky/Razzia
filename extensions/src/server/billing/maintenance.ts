@@ -8,6 +8,9 @@ export function startBillingMaintenance(service: BillingService) {
     try {
       service.inbox.drain()
       service.creem?.drain()
+      void service.stripe
+        ?.drain()
+        .catch(() => console.error("Stripe billing inbox retry failed"))
     } catch {
       console.error("Billing inbox retry failed")
     }
@@ -15,7 +18,11 @@ export function startBillingMaintenance(service: BillingService) {
   inbox.unref()
   // Bounded round-robin reconciliation. No provider requests in the game loop.
   const reconcile = setInterval(() => {
-    if (stopped || running || !service.config.apiKey) {
+    if (
+      stopped ||
+      running ||
+      (!service.config.apiKey && !service.config.stripe?.apiKey)
+    ) {
       return
     }
 

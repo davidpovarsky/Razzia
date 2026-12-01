@@ -79,6 +79,20 @@ export const billingRoutes = new Hono<ApiEnv>()
 
     return c.json({ received: true })
   })
+  .post("/webhooks/stripe", async (c) => {
+    const billing = getBilling()
+
+    if (!billing?.stripe) {
+      return c.json({ error: "extensions:billing.errors.disabled" }, 404)
+    }
+
+    billing.stripe.receive(await c.req.text(), c.req.header("Stripe-Signature"))
+    void billing.stripe
+      .drain()
+      .catch(() => console.error("Stripe billing event processing deferred"))
+
+    return c.json({ received: true })
+  })
   .use("*", requireManager)
   .use("*", async (c, next) => {
     if (!getBilling()) {
@@ -124,9 +138,25 @@ export const billingRoutes = new Hono<ApiEnv>()
   .get("/checkout/:transactionId", async (c) => {
     const transactionId = z
       .string()
-      .regex(/^(?:txn_[a-z0-9]{26}|ch_[A-Za-z0-9]{10,64})$/u)
+      .regex(
+        /^(?:txn_[a-z0-9]{26}|ch_[A-Za-z0-9]{10,64}|cs_(?:test|live)_[A-Za-z0-9]{8,200})$/u,
+      )
       .parse(c.req.param("transactionId"))
     const billing = requireBilling()
+
+    if (transactionId.startsWith("cs_")) {
+      if (!billing.stripe) {
+        throw new BillingError("notFound", 404)
+      }
+
+      if (!limitAction(`billing-status:${c.get("claims").sub}`, 90, 60000)) {
+        throw new BillingError("tooManyRequests", 429)
+      }
+
+      return c.json(
+        await billing.stripe.status(c.get("claims").sub, transactionId),
+      )
+    }
 
     if (billing.creem) {
       if (!limitAction(`billing-status:${c.get("claims").sub}`, 90, 60000)) {

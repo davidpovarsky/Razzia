@@ -1,0 +1,27 @@
+import os
+import pathlib
+import re
+import subprocess
+
+private=pathlib.Path.home()/'.config/tadazz-stripe-20261130'
+task=pathlib.Path(__file__).parent
+env=os.environ.copy()
+env['STRIPE_API_KEY']=(private/'sandbox.key').read_text().strip()
+assert env['STRIPE_API_KEY'].startswith('sk_test_')
+env['STRIPE_DEVICE_NAME']='tadazz-sandbox-qa'
+env['STRIPE_NO_AUTO_UPDATE']='1'
+events='checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired,payment_intent.payment_failed,charge.refunded,charge.dispute.created,charge.dispute.closed'
+server=None
+cli=subprocess.Popen([str(private/'stripe.exe'),'listen','--events',events,'--forward-to','http://127.0.0.1:4601/webhooks/stripe'],env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW,text=True,encoding='utf8',errors='replace')
+try:
+    for line in cli.stdout:
+        match=re.search(r'whsec_[A-Za-z0-9]+',line)
+        if match and server is None:
+            (private/'cli-webhook.secret').write_text(match.group(0))
+            log=(task/'sandbox-adapter.log').open('a',encoding='utf8')
+            server=subprocess.Popen(['C:/Program Files/nodejs/node.exe',str(task/'sandbox-runtime/node_modules/tsx/dist/cli.mjs'),str(task/'stripe-sandbox-server.ts')],stdout=log,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
+        print(re.sub(r'whsec_[A-Za-z0-9]+','[SIGNING SECRET STORED PRIVATELY]',line).strip(),flush=True)
+finally:
+    if server:
+        server.terminate()
+    cli.terminate()

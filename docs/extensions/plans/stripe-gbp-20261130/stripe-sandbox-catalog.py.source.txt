@@ -1,0 +1,42 @@
+import json
+import pathlib
+import urllib.error
+import urllib.parse
+import urllib.request
+
+private = pathlib.Path.home()/'.config/tadazz-stripe-20261130'
+key = (private/'sandbox.key').read_text().strip()
+assert key.startswith('sk_test_')
+
+def call(path, body=None, idem=None):
+    headers={'Authorization':'Bearer '+key, 'Stripe-Version':'2026-11-18.endive', 'User-Agent':'Tadazz-Sandbox-QA/1.0'}
+    if idem:
+        headers['Idempotency-Key']=idem
+    data=None if body is None else urllib.parse.urlencode(body).encode()
+    req=urllib.request.Request('https://api.stripe.com/v1'+path,data=data,headers=headers)
+    try:
+        with urllib.request.urlopen(req,timeout=20) as r:
+            result=json.load(r)
+    except urllib.error.HTTPError as e:
+        err=json.load(e).get('error',{})
+        raise RuntimeError(json.dumps({k:err.get(k) for k in ['type','code','param','message']})) from None
+    return result
+
+if __name__=='__main__':
+    acct=call('/account')
+    assert acct['id']=='acct_1UgqJ1JmwltIFN1u' and acct['country']=='GB'
+    print(json.dumps({'account':acct['id'],'country':acct['country'],'charges_enabled':acct['charges_enabled'],'payouts_enabled':acct['payouts_enabled'],'details_submitted':acct['details_submitted']}))
+    tax=call('/tax/settings')
+    assert tax['livemode'] is False
+    print(json.dumps({'testTaxStatus':tax['status'],'testTaxMissing':tax.get('status_details',{}).get('pending')}))
+    plans=[]
+    products={}
+    for participants,amount in [(20,4500),(50,6500),(100,8000),(250,12500)]:
+        product=call('/products',{'name':f'Tadazz — one game, up to {participants} participants','description':f'One-time software licence for one interactive quiz game, up to {participants} participants. No telephone minutes, entry fees, gambling or monetary prizes.','metadata[tadazz_plan]':f'single-{participants}','metadata[tadazz_catalog]':'gbp-v1-20261130'},f'tadazz-gbp-v1-product-{participants}')
+        assert product['livemode'] is False
+        price=call('/prices',{'product':product['id'],'currency':'gbp','unit_amount':amount,'tax_behavior':'inclusive','metadata[tadazz_plan]':f'single-{participants}'},f'tadazz-gbp-v1-price-{participants}')
+        assert price['livemode'] is False and price['currency']=='gbp' and price['unit_amount']==amount and price['type']=='one_time' and price['tax_behavior']=='inclusive'
+        plans.append({'id':f'single-{participants}','version':1,'kind':'single','participants':participants,'games':1,'phoneMinutes':0,'prices':[{'currency':'GBP','priceId':price['id'],'amountMinor':amount}]})
+        products[price['id']]=product['id']
+        print(json.dumps({'plan':f'single-{participants}','product':product['id'],'price':price['id'],'amountMinor':amount,'currency':'GBP','livemode':False}))
+    (private/'sandbox-catalog.json').write_text(json.dumps({'plans':plans,'products':products},indent=2)+'\n')

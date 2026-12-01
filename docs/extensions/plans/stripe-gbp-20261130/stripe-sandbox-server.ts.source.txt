@@ -1,0 +1,79 @@
+import { createServer } from "node:http"
+import { readFileSync } from "node:fs"
+import { randomUUID } from "node:crypto"
+import { BillingDatabase } from "../Razzia-worktrees/tadazz-pricing-five-20261130/extensions/src/server/billing/database"
+import { StripeBilling } from "../Razzia-worktrees/tadazz-pricing-five-20261130/extensions/src/server/billing/stripe/service"
+import { activeGrants } from "../Razzia-worktrees/tadazz-pricing-five-20261130/extensions/src/server/billing/grants"
+
+const privateDir = "C:/Users/DAVID/.config/tadazz-stripe-20261130"
+const catalog = JSON.parse(readFileSync(`${privateDir}/sandbox-catalog.json`, "utf8"))
+const apiKey = readFileSync(`${privateDir}/sandbox.key`, "utf8").trim()
+if (!apiKey.startsWith("sk_test_")) throw new Error("Sandbox only")
+const database = new BillingDatabase(`${privateDir}/sandbox-billing.sqlite`)
+const diagnosticFetch: typeof fetch = async (input,init) => {
+  let response: Response
+  try { response = await fetch(input,init) } catch(error) { console.log(JSON.stringify({fetchFailure:error instanceof Error?error.message:"unknown"})); throw error }
+  const parsed=await response.clone().json() as {url?:string}
+  console.log(JSON.stringify({path:new URL(String(input)).pathname,status:response.status,...(parsed.url?{checkoutUrl:parsed.url}:{})}))
+  if(!response.ok) {
+    const data=await response.clone().json() as {error?:{code?:string;param?:string;message?:string}}
+    console.log(JSON.stringify({providerStatus:response.status,code:data.error?.code,param:data.error?.param,message:data.error?.message?.replace(/(?:sk|rk|whsec)_[A-Za-z0-9_]+/g,"[REDACTED]")}))
+  }
+  return response
+}
+const stripe = new StripeBilling(database, {
+  catalog:catalog.plans, products:catalog.products, enabled:true, environment:"sandbox", apiKey,
+  webhookSecret:readFileSync(`${privateDir}/cli-webhook.secret`,"utf8").trim(),
+  accountId:"acct_1UgqJ1JmwltIFN1u", merchantApproved:false, readinessVerified:false,
+},diagnosticFetch)
+const deliveryCounts = new Map<string,number>()
+const server = createServer(async (request,response) => {
+  response.setHeader("Content-Type","application/json")
+  response.setHeader("Cache-Control","no-store")
+  try {
+    const url=new URL(request.url!,"http://127.0.0.1:4601")
+    if (request.headers.host!=="127.0.0.1:4601") throw new Error("Unexpected host")
+    if(request.method==="GET" && url.pathname==="/") {
+      response.setHeader("Content-Type","text/html; charset=utf-8")
+      response.end('<!doctype html><title>Tadazz Stripe sandbox QA</title><h1>Sandbox only — no real money</h1>'+[20,50,100,250].map((n,i)=>`<form method="post" action="/open?index=${i}"><button>Test ${n} participants</button></form>`).join(''))
+    } else if(request.method==="POST" && url.pathname==="/open") {
+      if(request.headers.origin!=="http://127.0.0.1:4601")throw new Error("Invalid QA origin")
+      const index=Number(url.searchParams.get("index")??0),plan=catalog.plans[index]
+      if(!plan)throw new Error("Unknown plan")
+      const tenant=`qa-stripe-gbp-20261130-${plan.participants}`
+      const checkout=await stripe.create(tenant,{requestId:randomUUID(),planId:plan.id,currency:"GBP"})
+      response.writeHead(303,{Location:checkout.checkoutUrl!});response.end()
+    } else if(request.method==="POST" && url.pathname==="/webhooks/stripe") {
+      const chunks:Buffer[]=[];let bytes=0
+      for await(const chunk of request) {bytes+=chunk.length;if(bytes>262144)throw new Error("Too large");chunks.push(chunk)}
+      const raw=Buffer.concat(chunks).toString("utf8"),signature=request.headers["stripe-signature"] as string|undefined
+      stripe.receive(raw,signature)
+      stripe.receive(raw,signature) // Re-deliver the provider's genuine signed payload to verify idempotency.
+      const id=JSON.parse(raw).id as string
+      deliveryCounts.set(id,(deliveryCounts.get(id)??0)+1)
+      await stripe.drain()
+      response.end(JSON.stringify({received:true}))
+    } else if(request.method==="POST" && url.pathname==="/create") {
+      const index=Number(url.searchParams.get("index")??0)
+      const plan=catalog.plans[index]
+      if(!plan)throw new Error("Unknown plan")
+      const tenant=`qa-stripe-gbp-20261130-${plan.participants}`
+      const checkout=await stripe.create(tenant,{requestId:randomUUID(),planId:plan.id,currency:"GBP"})
+      response.end(JSON.stringify({...checkout,tenant,amountMinor:plan.prices[0].amountMinor}))
+    } else if(url.pathname==="/summary") {
+      const sessions=database.sql.prepare("SELECT session_id,intent_id,state,refunded_minor,disputed FROM billing_stripe_sessions").all()
+      const events=database.sql.prepare("SELECT id,processed,attempts FROM billing_stripe_events").all()
+      const grants=catalog.plans.map((p:{participants:number})=>({participants:p.participants,active:activeGrants(database,`qa-stripe-gbp-20261130-${p.participants}`,Date.now()).length}))
+      response.end(JSON.stringify({sessions,events,grants,deliveries:Object.fromEntries(deliveryCounts)}))
+    } else if(url.pathname==="/status") {
+      response.end(JSON.stringify(await stripe.status(url.searchParams.get("tenant")!,url.searchParams.get("session")!)))
+    } else {
+      response.statusCode=404;response.end(JSON.stringify({error:"notFound"}))
+    }
+  } catch(error) {
+    response.statusCode=400
+    response.end(JSON.stringify({error:error instanceof Error?error.message:"Sandbox QA error"}))
+  }
+})
+setInterval(()=>void stripe.drain(),10000).unref()
+server.listen(4601,"127.0.0.1",()=>console.log("Sandbox adapter listening on 127.0.0.1:4601"))

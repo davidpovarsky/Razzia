@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "revision": "da7774cf85f49ff80c034182a94f4f9f7c6dd084",
+  "previousContainer": "7d69c379894ffe886dccbdc86f644f9f9a7daf1f3464b0553b0f0207a13a88b2",
+  "previousImage": "sha256:46b96ff2a7f17a5d64d3ff0e83ab5f65abf6468b7361f39189923cc198c6ea2b",
+  "image": "sha256:ac7d6223bf28f2246791f69ad48f067042676a67b3da44090e0008924e2ebaff",
+  "startedAt": 1796053055.882401,
+  "backupMethod": "retained-complete-plus-verified-stopped-delta",
+  "freeBeforeStop": 34209792,
+  "activeGamesEvidence": {
+    "count": 0,
+    "source": "retained-startup-empty-registry-no-subsequent-game-events",
+    "lastCountAt": "2026-11-30T15:35:58.904309704Z",
+    "observedAt": "2026-11-30T15:37:35.904002+00:00",
+    "container": "7d69c379894ffe886dccbdc86f644f9f9a7daf1f3464b0553b0f0207a13a88b2",
+    "logBytes": 978,
+    "logSha256": "a5fd09ba8a95db1f5d80974b322c23f27f32f38ae0d0bb9e7803db916f6be2ed",
+    "checkStopRaceEliminated": false
+  },
+  "backup": {
+    "basePath": "/home/ubuntu/tadazz-readability-20261130-36f4cc390044/production-data-private.tar.gz",
+    "baseSha256": "ede1e5890ce553503ec95d2b014e4189e998247ae68fe8e3c3de8615f4f1162b",
+    "deltaPath": "/home/ubuntu/tadazz-pricing-five-da7774cf85f4/production-delta-private.tar.gz",
+    "deltaSha256": "27b69c6fbbb9377eb8176c0d8c62de1cf5f99600fcad678177ca1a9425710fbf",
+    "deltaBytes": 69067,
+    "changedFiles": 5,
+    "currentFiles": 471,
+    "logicalRestoreVerified": true
+  },
+  "container": "0f56c2c21c3feb6114ee157585ba451060751263e855479cbc204f6845735d94",
+  "rollbackContainer": "tadazz-pre-pricing-five-da7774cf85f4",
+  "environmentUnchanged": true,
+  "mountsUnchanged": true,
+  "hostConfigurationUnchanged": true,
+  "billingUnchanged": true,
+  "gatewayUnchanged": true,
+  "backendAndNativeUnchanged": true,
+  "privatePayloadFilesUnchanged": 463,
+  "indexSha256": "dc31cbcedb2e0c022c07c7ee41864b2d35fe420c2a8d04597e4fb0c96c50c468",
+  "freeAfter": 34021376,
+  "completedAt": 1796053061.1347592
+}
