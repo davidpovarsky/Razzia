@@ -1,7 +1,7 @@
 import { StudioElementInspector } from "../studio/studio-element-inspector"
 import { useStudioEditor } from "../studio/studio-editor-context"
 import { EditorStageFitNotice } from "./extension-adornments"
-import { lazy, Suspense, useEffect } from "react"
+import { lazy, Suspense } from "react"
 import { NO_TIME_LIMIT } from "@razzia/common/constants"
 import ConfigNumberInput from "./QuestionEditorConfig/ConfigNumberInput"
 import { EditorWorkspace } from "@razzia/extensions/presentation"
@@ -9,7 +9,6 @@ import { List, Pencil } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import QuizzEditorSidebar from "../QuizzEditorSidebar"
 import { StudioCardKindBar } from "../studio/header-controls"
-import { useEditorEditingMode } from "../studio/editor-editing-mode"
 import QuestionEditorAnswers from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorAnswers"
 import QuestionEditorConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig"
 import QuestionEditorMedia from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorMedia"
@@ -33,11 +32,6 @@ const QuestionEditor = () => {
   } = useQuizzEditor()
   const { t } = useTranslation()
   const { inspectorRequest } = useStudioEditor()
-  const { setAdvanced } = useEditorEditingMode()
-  useEffect(() => {
-    setAdvanced(false)
-    return () => setAdvanced(false)
-  }, [currentQuestionId, setAdvanced])
 
   if (isRemoving || !hasCurrentQuestion) {
     return null
@@ -101,16 +95,15 @@ const QuestionEditor = () => {
                   )}
                 </div>
                 <details
-                  key={currentQuestionId + "-media"}
+                  key={`${currentQuestionId}-media`}
                   className="ux-advanced-options"
                 >
                   <summary>{t("Add media", { ns: "tadazzSite" })}</summary>
                   <QuestionEditorMedia />
                 </details>
                 <details
-                  key={currentQuestionId + "-advanced"}
+                  key={`${currentQuestionId}-advanced`}
                   className="ux-advanced-options"
-                  onToggle={(e) => setAdvanced(e.currentTarget.open)}
                 >
                   <summary>
                     {t("Advanced options", { ns: "tadazzSite" })}

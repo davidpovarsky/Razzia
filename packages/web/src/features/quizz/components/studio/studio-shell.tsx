@@ -1,4 +1,7 @@
-import { PlatformThemeProvider, usePlatformContext } from "@razzia/extensions/platform-ui"
+import {
+  PlatformThemeProvider,
+  usePlatformContext,
+} from "@razzia/extensions/platform-ui"
 import Button from "@razzia/web/components/Button"
 import Loader from "@razzia/web/components/Loader"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
@@ -13,16 +16,23 @@ import { StudioParticipantsPage } from "./studio-participants-page"
 import { StudioSceneEditor } from "./studio-scene-editor"
 import { StudioSettingsPage } from "./studio-settings-page"
 import { InstalledThemeCatalogProvider } from "./installed-theme-catalog"
-import { EditorWorkspace } from "@razzia/extensions/presentation"
-import { EditorReadonlyPreview } from "@razzia/extensions/presentation"
+import {
+  EditorWorkspace,
+  EditorReadonlyPreview,
+} from "@razzia/extensions/presentation"
 import { ShowThemeSettings } from "./show-theme-settings"
 import { List } from "lucide-react"
-import { EditorEditingModeProvider } from "./editor-editing-mode"
+import {
+  EditorEditingModeProvider,
+  useEditorEditingMode,
+} from "./editor-editing-mode"
+import { SimpleStudioEditor } from "./simple-studio-editor"
 import "./studio-next.css"
 import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
 import { StudioNextCatalogue } from "./studio-next-catalogue"
 
 const StudioContent = () => {
+  const { advanced } = useEditorEditingMode()
   const { activeTab, selectedTimelineItem, setActiveTab } = useStudioEditor()
   const { extrasStatus, retryExtras } = useQuizzEditor()
   const { t } = useTranslation()
@@ -57,13 +67,15 @@ const StudioContent = () => {
     )
   }
 
-  if (activeTab === "design")
+  if (activeTab === "design") {
     return (
       <div className="studio-next-page min-h-0 flex-1 overflow-auto p-4">
         <ShowThemeSettings />
       </div>
     )
-  if (activeTab === "preview")
+  }
+
+  if (activeTab === "preview") {
     return (
       <div className="min-h-0 flex-1 overflow-auto p-4">
         <EditorReadonlyPreview
@@ -74,6 +86,7 @@ const StudioContent = () => {
         />
       </div>
     )
+  }
 
   if (activeTab === "participants") {
     return (
@@ -97,6 +110,10 @@ const StudioContent = () => {
         <StudioLaunchPage />
       </div>
     )
+  }
+
+  if (!advanced) {
+    return <SimpleStudioEditor />
   }
 
   if (!selectedTimelineItem) {
@@ -135,33 +152,40 @@ export const StudioShell = () => {
   } = useFormContext()
 
   return (
-    <PlatformThemeProvider context={platformContext} appearance="light" dir={i18n.dir()}>
-    <InstalledThemeCatalogProvider>
-      <StudioEditorProvider>
-        <StudioNextUiProvider>
-          <EditorEditingModeProvider>
-            <div dir={i18n.dir()} className="native-editor-shell studio-next relative flex max-w-full flex-col">
-              <StudioNextReviewNotice />
-              <QuizzEditorHeader />
-              {isSubmitting && (
-                <p role="status" className="sr-only">
-                  {t("common:loading")}
-                </p>
-              )}
+    <PlatformThemeProvider
+      context={platformContext}
+      appearance="light"
+      dir={i18n.dir()}
+    >
+      <InstalledThemeCatalogProvider>
+        <StudioEditorProvider>
+          <StudioNextUiProvider>
+            <EditorEditingModeProvider>
               <div
-                id="studio-content"
-                inert={isSubmitting}
-                aria-busy={isSubmitting}
-                className="flex min-h-0 min-w-0 flex-1 flex-col"
+                dir={i18n.dir()}
+                className="native-editor-shell studio-next relative flex max-w-full flex-col"
               >
-                <StudioContent />
+                <StudioNextReviewNotice />
+                <QuizzEditorHeader />
+                {isSubmitting && (
+                  <p role="status" className="sr-only">
+                    {t("common:loading")}
+                  </p>
+                )}
+                <div
+                  id="studio-content"
+                  inert={isSubmitting}
+                  aria-busy={isSubmitting}
+                  className="flex min-h-0 min-w-0 flex-1 flex-col"
+                >
+                  <StudioContent />
+                </div>
+                <StudioNextCatalogue />
               </div>
-              <StudioNextCatalogue />
-            </div>
-          </EditorEditingModeProvider>
-        </StudioNextUiProvider>
-      </StudioEditorProvider>
-    </InstalledThemeCatalogProvider>
+            </EditorEditingModeProvider>
+          </StudioNextUiProvider>
+        </StudioEditorProvider>
+      </InstalledThemeCatalogProvider>
     </PlatformThemeProvider>
   )
 }
