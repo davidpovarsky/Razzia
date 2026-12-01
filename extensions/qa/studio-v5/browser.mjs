@@ -48,7 +48,7 @@ const engine = args.get("browser") || "chromium",
 assert(["chromium", "webkit"].includes(engine))
 assert(["en", "he"].includes(locale))
 const groups = (
-  args.get("groups") || "creation,functional,mcp,geometry,stress,accessibility"
+  args.get("groups") || "creation,functional,scalars,mcp,geometry,stress,accessibility"
 ).split(",")
 const allKinds = [
   "quiz",
@@ -642,6 +642,62 @@ async function functional() {
     },
   )
 }
+async function scalars() {
+  const id = await copyGame("scalar-history")
+  await page.setViewportSize({width:1440,height:900})
+  await openEditor(id, "simple")
+  await check("Fractional Simple time commits integer seconds across mode/save", async () => {
+    await pickCard("quiz", "simple")
+    await page.getByTestId("simple-question-timed").check()
+    await page.getByTestId("simple-question-time").fill("12.5")
+    await page.keyboard.press("Tab")
+    await expect(page.getByTestId("simple-question-time")).toHaveValue("13")
+    await setMode("advanced")
+    await pickCard("quiz","advanced")
+    await expect(page.locator('input[name="questions.0.time"]')).toHaveValue("13")
+    const saved = await save(id)
+    assert.equal(saved.quizz.questions[0].time, 13)
+  })
+  async function estimation(kind) {
+    await setMode("advanced")
+    await pickCard(kind,"advanced")
+    const details = page.getByTestId("editor-panel-edit").locator("details").filter({has:page.getByTestId("question-config")})
+    if ((await details.getAttribute("open")) === null) await details.locator("summary").click()
+    await page.getByTestId("answer-type-estimation").click()
+    const dialog = page.getByRole("alertdialog")
+    if (await dialog.isVisible()) await dialog.getByRole("button").last().click()
+    await setMode("simple")
+    await pickCard(kind,"simple")
+  }
+  await check("Estimation correct-answer bubble follows undo/redo shared state", async () => {
+    await estimation("quiz")
+    const bubble = page.getByTestId("simple-card-fields").locator('.bg-correct input[type="number"]')
+    await expect(bubble).toBeVisible()
+    const original = await bubble.inputValue()
+    const edited = original === "7" ? "8" : "7"
+    await bubble.fill(edited)
+    await page.keyboard.press("Tab")
+    await expect(bubble).toHaveValue(edited)
+    await settle()
+    await page.getByTestId("studio-undo").click()
+    await expect(bubble).toHaveValue(original)
+    await page.getByTestId("studio-redo").click()
+    await expect(bubble).toHaveValue(edited)
+    const saved = await save(id)
+    assert.equal(saved.quizz.questions[0].type, "estimation")
+    assert.equal(saved.quizz.questions[0].solutions[0], Number(edited))
+  })
+  await check("Estimation survey has numeric range and no correctness bubble", async () => {
+    await estimation("survey")
+    await expect(page.getByTestId("simple-card-fields").locator('.bg-correct input[type="number"]')).toHaveCount(0)
+    assert(await page.getByTestId("simple-card-fields").locator('input[type="number"]').count() > 0)
+    const saved = await save(id)
+    assert.equal(saved.quizz.questions[1].type, "estimation")
+    assert.equal(saved.quizz.questions[1].playMode, "survey")
+    assert.deepEqual(saved.quizz.questions[1].solutions, [])
+  })
+}
+
 async function mcp() {
   const id = await copyGame("mcp-roundtrip")
   await openEditor(id, "simple")
@@ -720,7 +776,7 @@ async function verifyRenderer(mode, theme, kind) {
   if (mode === "simple") {
     preview = page.getByTestId("simple-card-preview")
     await expect(preview).toBeVisible()
-    if (!(await preview.getAttribute("open"))) await preview.locator("summary").click()
+    if ((await preview.getAttribute("open")) === null) await preview.locator("summary").click()
     await preview.scrollIntoViewIfNeeded()
     await expect(preview.locator("[data-studio-thumbnail-mounted=true]")).toBeVisible({ timeout: 15000 })
   } else {
@@ -1082,7 +1138,7 @@ try {
   report.installedThemes = themeIds
   for (const group of groups) {
     report.activeGroup = group
-    const task = { creation, functional, mcp, geometry, stress, accessibility }[
+    const task = { creation, functional, scalars, mcp, geometry, stress, accessibility }[
       group
     ]
     assert(task, "Unknown group " + group)
