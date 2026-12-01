@@ -1,0 +1,5 @@
+run-config.json
+DerivedData/
+*.xcresult/
+*.xctestrun
+__pycache__/

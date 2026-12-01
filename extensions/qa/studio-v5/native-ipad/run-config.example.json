@@ -1,0 +1,13 @@
+{
+  "url": "https://127.0.0.1:REPLACE_WITH_APPROVED_PORT/",
+  "sourceCommit": "REPLACE_WITH_40_CHARACTER_COMMIT",
+  "indexSha256": "REPLACE_WITH_64_CHARACTER_INDEX_SHA256",
+  "certificatePath": "/absolute/path/to/public-loopback-cert.pem",
+  "certificateSha256": "REPLACE_WITH_64_CHARACTER_PUBLIC_CERTIFICATE_FILE_SHA256",
+  "simulatorUDID": "REPLACE_WITH_OBSERVED_TASK_SIMULATOR_UDID",
+  "simulatorName": "REPLACE_WITH_EXACT_TASK_SIMULATOR_NAME",
+  "uiLanguage": "he",
+  "runID": "REPLACE_WITH_UNIQUE_RUN_ID",
+  "outputRoot": "/absolute/path/outside/source/native-evidence",
+  "derivedDataPath": "/absolute/path/outside/source/DerivedData"
+}
