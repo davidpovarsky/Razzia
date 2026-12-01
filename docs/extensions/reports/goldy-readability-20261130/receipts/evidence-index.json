@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "kind": "sanitized-public-evidence-index",
+  "status": "accepted",
+  "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+  "fileCountIncludingIndex": 5,
+  "provenance": "File hashes below describe the new sanitized files. Original-evidence hashes identify the original source receipts/artifacts. The index intentionally does not hash itself.",
+  "files": [
+    {
+      "relativePath": "REPORT.md",
+      "bytes": 34065,
+      "sha256": "b111cca9c82cce7a10292a3c2da2fbecfc99592ad9355fe98852f1b65472aa44"
+    },
+    {
+      "relativePath": "receipts/release-summary.json",
+      "bytes": 16743,
+      "sha256": "8f34e835a8dd03cdabf6d0bd6ee095438a51b8c7621a669c039e4ba6d2dc4736"
+    },
+    {
+      "relativePath": "receipts/validation-summary.json",
+      "bytes": 14615,
+      "sha256": "f0440a0540acfebc07a4fd3a697c85f8d4593831aeda679278c0a5a52c9cb88e"
+    },
+    {
+      "relativePath": "receipts/recovery-and-archive-summary.json",
+      "bytes": 10568,
+      "sha256": "6c25b83199b21d8e0fbe036c9cd6ebde159cf4669ab4fdbeb5643a12e011cf46"
+    }
+  ],
+  "originalEvidenceBindings": [
+    {
+      "id": "actual-config-type-acceptance",
+      "kind": "original-receipt",
+      "sha256": "a42b009457230df610d148ad7347275a496521013d7bd735110d9a2e9776f8b8"
+    },
+    {
+      "id": "blocked-cloud-object",
+      "kind": "original-receipt",
+      "sha256": "6f5bfebb3d6434473dc929e877fb54bd034b44dde94669fcab1d4a223b508ee2"
+    },
+    {
+      "id": "closed-public-wave2-package-handoff",
+      "kind": "original-receipt",
+      "sha256": "4fbbf4d7394eddaa8e46df87f749b63f5cda7dd9ea99a9bad4479a2ac7376a5f"
+    },
+    {
+      "id": "closed-r12-package-archive",
+      "kind": "archive-content",
+      "sha256": "699ec1f13062ad3fb6ff99e51636c4f476a55880308844885123ad794f6baa95"
+    },
+    {
+      "id": "closed-r12-package-manifest",
+      "kind": "original-manifest",
+      "sha256": "1eb95fb19912f3285d7579feee99e7bab9cbd1a778b62e13e4f99c7dc330eb2f"
+    },
+    {
+      "id": "closed-r12-package-report",
+      "kind": "original-receipt",
+      "sha256": "98116d6e7f80cbdba22f5d0e13b5ac877878ddbad0720721521aba8e6350a882"
+    },
+    {
+      "id": "closed-six-object-handoff",
+      "kind": "original-receipt",
+      "sha256": "4e314dd190773de1c8697a63b920273e9616326e51f7011f8a734781ac280372"
+    },
+    {
+      "id": "compact-source-rerun",
+      "kind": "original-receipt",
+      "sha256": "6ed4dd646f48c8aed7b6178af563e4ac92b1357a0cefe76664297acb703b10df"
+    },
+    {
+      "id": "exact-production-deployment-receipt",
+      "kind": "original-receipt",
+      "sha256": "80521f93a4b1562fb23994789a1de2c9e418f94d86bfbbd8fcb780802d6dcc60"
+    },
+    {
+      "id": "family-prior-playback",
+      "kind": "original-receipt",
+      "sha256": "efb4d4f99ccac5f77e39a25b20eed279d468de6dc5a8d3941b66f72a4bfec713"
+    },
+    {
+      "id": "family-source7",
+      "kind": "original-receipt",
+      "sha256": "2ebf41953914c6f15aa5ded9039267411bf10f2ef62fec02f3f884431adfb1d9"
+    },
+    {
+      "id": "final-public-live-acceptance",
+      "kind": "original-receipt",
+      "sha256": "019ae5a7119b16054560c94ede7f0b811427f21bf1186c5905a345ead663e673"
+    },
+    {
+      "id": "final-r12-accepted-aggregate",
+      "kind": "original-receipt",
+      "sha256": "acc5f694555a772c0f3f36022c9d7cbf618f5fc319c2573cb881e8b2bff19ca4"
+    },
+    {
+      "id": "final-r12-inspected-recap-capture",
+      "kind": "capture-content",
+      "sha256": "743f7783706d81e930b93bb46a2fffea60a98abed75f1d874610ae835da68bc7"
+    },
+    {
+      "id": "final-r12-raw-compiled-report",
+      "kind": "original-receipt",
+      "sha256": "78f1701790ea344c6fa6339ee6bd64ab42cc7e165106877052a60663a82009d6"
+    },
+    {
+      "id": "gallery-compiled8",
+      "kind": "original-receipt",
+      "sha256": "f7ac40a7d96609029243d9e31a2b290f77828fbd00b5866ce29b8f6b68f86723"
+    },
+    {
+      "id": "gallery52",
+      "kind": "original-receipt",
+      "sha256": "de60d32b476bd982564664618b433e983015b20e285598d7f65ef16ace2b3540"
+    },
+    {
+      "id": "guessoff-r9-gradient-proof",
+      "kind": "original-receipt",
+      "sha256": "fc166b96a5965168fe9f14abe1263ea7aa61f2667b5cd68d3f35c9e5f5b40480"
+    },
+    {
+      "id": "historical-cloud-progress",
+      "kind": "original-receipt",
+      "sha256": "7bb9d264cc9fe8dd735128db328ae3bb843c851dd6bcd8c8eec2764a578a2b73"
+    },
+    {
+      "id": "mixed-recap-inspected-source-capture",
+      "kind": "capture-content",
+      "sha256": "9fc7fa40fa181892dda8e63d405aba284020d0c4627839e9b58273a1ec081745"
+    },
+    {
+      "id": "mixed-recap-source-accepted",
+      "kind": "original-receipt",
+      "sha256": "9edb761d71e1406289e4ec42ce8d4e23dc0c646f55c5bfeae56e4a9c7fdaec5c"
+    },
+    {
+      "id": "mixed-recap-source-raw",
+      "kind": "original-receipt",
+      "sha256": "f834b131987a850e6d7af098012a35b74d32fab612e5d79820fcef1f8a714b45"
+    },
+    {
+      "id": "original-298-and-73-tracked-summary",
+      "kind": "original-receipt",
+      "sha256": "dcbc4d48f3caef310c598c7bb759de3f45a6b654ed50b4acee35af3c3cc0668c"
+    },
+    {
+      "id": "owned-local-test-server-shutdown",
+      "kind": "original-receipt",
+      "sha256": "27e86e1be373d77d7a7842b5d37316efff595b6a6e909cc06883130606e417ec"
+    },
+    {
+      "id": "prepackage-audit",
+      "kind": "original-receipt",
+      "sha256": "c19b3f76c47156cb3a31be525e91d25b3ca1c29f09dd196529aa5c0dcd156533"
+    },
+    {
+      "id": "pricing3",
+      "kind": "original-receipt",
+      "sha256": "0f3ad2c95b5bdd2f5e24844c5448e1ce6af427e866da0a4debd19724f5cb79cb"
+    },
+    {
+      "id": "production-activation",
+      "kind": "original-receipt",
+      "sha256": "a535c8e03f89497fc30648a4cb2e53846d971522b4a816fd73978610db5fc8f6"
+    },
+    {
+      "id": "production-preservation-proof",
+      "kind": "original-receipt",
+      "sha256": "c1ff9af49853e1b2e67ce1b566a1580d584ad9a5eb6851e20d4a803b32595a19"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-custodySummarySha256",
+      "kind": "original-receipt",
+      "sha256": "d5611dbe494d6288a91c1566c47f6070ed0f02e08b7d812570a25e9d17a36799"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-providerCompletionSha256",
+      "kind": "original-receipt",
+      "sha256": "f137b8af925f7e371db7e33fb96e34b1b7e23c0b9e52e7fc7dc6d8163915f5c6"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-retirementReceiptSha256",
+      "kind": "original-receipt",
+      "sha256": "7c645300c6e191698e9fd488d80e5d3f1943efe16ec97820c2a1ac02d3a5665d"
+    },
+    {
+      "id": "production-public-duplicate-retirement-01-strictRetrospectiveAuditSha256",
+      "kind": "original-receipt",
+      "sha256": "989f9a7833cda3fec64982c9b80b47b5d0bb56ab6b287b0bb11715f28ae4a32e"
+    },
+    {
+      "id": "production-public-duplicate-retirement-02-custodySummarySha256",
+      "kind": "original-receipt",
+      "sha256": "17f83cbec8e176d9f0aee0766e3f0077a38d812d185f2e1835bd187b48ee0136"
+    },
+    {
+      "id": "production-public-duplicate-retirement-02-providerCompletionSha256",
+      "kind": "original-receipt",
+      "sha256": "0b6c68e310938f2b157d2fc81fd3d85d179db544135721345d98f2bf0c1383a5"
+    },
+    {
+      "id": "production-public-duplicate-retirement-02-retirementReceiptSha256",
+      "kind": "original-receipt",
+      "sha256": "d3cf45edcf48a43d890d1fce82afb1f2f05f885800a1a06b651bd2d53d719abb"
+    },
+    {
+      "id": "production-qualification",
+      "kind": "original-receipt",
+      "sha256": "5270b0f46e00664bb4aa54fedba692895c61cc0f3aae4d02c9e6e537c0f9633d"
+    },
+    {
+      "id": "r12-four-build-receipt",
+      "kind": "original-receipt",
+      "sha256": "e2f514b681e6284dd6c8533108d5bb493d1a1fec0be7801a667b833f6fb7805c"
+    },
+    {
+      "id": "r12-html",
+      "kind": "artifact-content",
+      "sha256": "330d85abd8cade39ce6f25c386c1d987f6bddde063ecf9e7532af39e04155e78"
+    },
+    {
+      "id": "r12-integration-proof",
+      "kind": "original-receipt",
+      "sha256": "abbca318139cab7a706f025c889000af4de5f8a859604dba4ac2de39d78fd904"
+    },
+    {
+      "id": "r12-runtime-publication",
+      "kind": "original-receipt",
+      "sha256": "961694088bdf70790ca881e3153c856408382943ff1d7435a7857af8393435a5"
+    },
+    {
+      "id": "r12-source-after",
+      "kind": "source-snapshot",
+      "sha256": "6f5ecd1965446f54c9819bad00637bf80ab230a2eb80a0dd2931281bee61761e"
+    },
+    {
+      "id": "r12-synthetic-activation",
+      "kind": "original-receipt",
+      "sha256": "cb8ffca6d1efbd039e72f70914814ba5d7e6b73cfa5fd20553f1fbdbfa60cfb0"
+    },
+    {
+      "id": "r5-native-modal-prior-aggregate",
+      "kind": "original-receipt",
+      "sha256": "1fb571aac65f856ff6a9a9c93c9169fb70691437617d74ab71ad9136fa0a9f04"
+    },
+    {
+      "id": "r9-r12-equivalence",
+      "kind": "original-receipt",
+      "sha256": "db2bd2f7af64457df9a7eab438880e41cc5291cb73dee669279e89b3caa52f4e"
+    },
+    {
+      "id": "raw-public-live-report",
+      "kind": "original-receipt",
+      "sha256": "d019a13a0adc72b7d66cc41001cb17ce171b6dd2280cc128b27c4d30c1a3bd04"
+    },
+    {
+      "id": "recap109-tracked-summary",
+      "kind": "original-receipt",
+      "sha256": "ba4b9d2db27c285b81a91b258e53123e6fb212199d82f3cc40060e2dda160e09"
+    }
+  ]
+}

@@ -20,10 +20,16 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   test.setTimeout(420_000)
   const style = `${browserName}-load-${Date.now()}`
   const installed = await installRuntimeFixture(request, style)
-  await page.addInitScript(
-    (token) => localStorage.setItem("token", token),
-    installed.token,
-  )
+  await page.addInitScript((token) => {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
+      return
+    }
+
+    localStorage.setItem("token", token)
+  }, installed.token)
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
@@ -158,6 +164,24 @@ test("concurrent package displays keep authoritative pause, results and reconnec
       body: JSON.stringify(metrics, null, 2),
       contentType: "application/json",
     })
+  } catch (error) {
+    const states = await Promise.all(
+      [page, ...displays].map(async (surface) =>
+        surface.evaluate(() => ({
+          visible: document.visibilityState,
+          focused: document.hasFocus(),
+          failure: document.querySelector("[data-runtime-error]")?.getAttribute("data-runtime-error") ?? null,
+          connection: document.querySelector("[data-runtime-connection]")?.getAttribute("data-runtime-connection") ?? null,
+          phase: document.querySelector("[data-testid=tadazz-show]")?.getAttribute("data-show-scene") ?? null,
+          frames: document.querySelectorAll("[data-testid=package-runtime-frame]").length,
+        })).catch(() => ({ unreachable: true })),
+      ),
+    )
+    console.log("RUNTIME_LOAD_FAILURE", JSON.stringify(states))
+    await info.attach("runtime-load-failure", {
+      body: JSON.stringify(states), contentType: "application/json",
+    })
+    throw error
   } finally {
     await viewers.close()
     await participant.close()
@@ -172,10 +196,16 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
 }, info) => {
   const style = `${browserName}-heavy-${Date.now()}`
   const installed = await installRuntimeFixture(request, style, true)
-  await page.addInitScript(
-    (token) => localStorage.setItem("token", token),
-    installed.token,
-  )
+  await page.addInitScript((token) => {
+    if (
+      window !== window.top ||
+      window.location.origin !== "http://127.0.0.1:3190"
+    ) {
+      return
+    }
+
+    localStorage.setItem("token", token)
+  }, installed.token)
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()

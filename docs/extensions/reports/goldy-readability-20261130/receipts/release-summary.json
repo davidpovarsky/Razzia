@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "kind": "sanitized-public-release-summary",
+  "status": "accepted",
+  "project": "Tadazz Gameshow",
+  "reportDate": "2026-11-30",
+  "provenance": "Derived allowlisted public summary. Original receipt hashes identify original bytes; this file has its own separate hash in evidence-index.json.",
+  "runtime": {
+    "revision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+    "latestSourceCorrection": "6bf445f5fc0f75ec8adc2c830313ade47790cd2a",
+    "familyCssSha256": "fe72532ff848fb8a9408004d3b939aa72fd58b706ceabd48022ef8b581e69a39",
+    "sourceAfterSha256": "6f5ecd1965446f54c9819bad00637bf80ab230a2eb80a0dd2931281bee61761e",
+    "integrationProofSha256": "abbca318139cab7a706f025c889000af4de5f8a859604dba4ac2de39d78fd904",
+    "htmlSha256": "330d85abd8cade39ce6f25c386c1d987f6bddde063ecf9e7532af39e04155e78"
+  },
+  "wave1": {
+    "revision": "36f4cc3900440b92d8ba2a7c9b1398f54bab04fa",
+    "deploymentStatus": "passed",
+    "deployedAtUtc": "2026-11-30T13:34:40Z",
+    "deployedAtAsiaHebron": "2026-11-30T15:34:40+02:00",
+    "preReleaseBrowserGroups": 17,
+    "productionPublicChecks": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "preservedReleases": [
+    {
+      "revision": "f049b4fab46f3fc04e321fd1dff7f60117f1160c",
+      "scope": "Gallery/media display handling, pending editor media state and catalogue alignment"
+    },
+    {
+      "revision": "da7774cf85f49ff80c034182a94f4f9f7c6dd084",
+      "scope": "Nearest-GBP5 display estimates, unchanged USD checkout catalogue/disclosure and exact actual GBP offers"
+    }
+  ],
+  "gates": {
+    "builds": {
+      "status": "passed",
+      "run": "wave2-win-r12",
+      "elapsedSeconds": 122.5,
+      "closedAtUtc": "2026-11-30T18:51:29.666549Z",
+      "receiptSha256": "e2f514b681e6284dd6c8533108d5bb493d1a1fec0be7801a667b833f6fb7805c",
+      "outputs": [
+        {
+          "name": "application-preview",
+          "exitCode": 0
+        },
+        {
+          "name": "production-site",
+          "exitCode": 0
+        },
+        {
+          "name": "full-show-widget",
+          "exitCode": 0
+        },
+        {
+          "name": "native-host",
+          "exitCode": 0
+        }
+      ]
+    },
+    "sourcePublication": {
+      "status": "verified",
+      "revision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "branches": [
+        "codex/tadazz-readability-20261130",
+        "codex/tadazz-readability-recovery-20261130"
+      ],
+      "independentRemoteRefsVerified": true,
+      "receiptSha256": "961694088bdf70790ca881e3153c856408382943ff1d7435a7857af8393435a5",
+      "completedAtUtc": "2026-11-30T18:52:41.089023Z"
+    },
+    "strictTypes": {
+      "status": "accepted",
+      "mode": "reused-from-r9",
+      "freshRunOnR12": false,
+      "configs": [
+        "packages/web/tsconfig.app.json",
+        "extensions/tsconfig.json"
+      ],
+      "originalAcceptanceSha256": "a42b009457230df610d148ad7347275a496521013d7bd735110d9a2e9776f8b8",
+      "sourceSchemaEquivalenceSha256": "db2bd2f7af64457df9a7eab438880e41cc5291cb73dee669279e89b3caa52f4e",
+      "allNonFamilyCodeByteIdentical": true,
+      "generatedSchemaUnchanged": true
+    },
+    "developmentActivation": {
+      "status": "passed",
+      "environment": "isolated-synthetic-development",
+      "receiptSha256": "cb8ffca6d1efbd039e72f70914814ba5d7e6b73cfa5fd20553f1fbdbfa60cfb0",
+      "closedAtUtc": "2026-11-30T18:53:59.527060Z",
+      "flows": [
+        "registration",
+        "local-mail-code",
+        "verification",
+        "login",
+        "account-read",
+        "game-installation",
+        "extras-read"
+      ],
+      "externalEmailSent": false,
+      "priorSyntheticConfigRetainedAndChecked": true
+    },
+    "finalQA": {
+      "status": "accepted",
+      "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "aggregateSha256": "acc5f694555a772c0f3f36022c9d7cbf618f5fc319c2573cb881e8b2bff19ca4",
+      "rawReportSha256": "78f1701790ea344c6fa6339ee6bd64ab42cc7e165106877052a60663a82009d6",
+      "rawGateGroups": 5,
+      "aggregateScopedGroups": 16,
+      "errors": 0,
+      "closedAtUtc": "2026-11-30T18:54:55Z",
+      "sourceEvidenceBound": true,
+      "reuseEvidenceBound": true,
+      "historicalRawCustodyLimitationsPreserved": true,
+      "actualCompiledCapturesReviewed": true,
+      "currentCompiledRows": 3,
+      "reusedAggregateRows": 13,
+      "prebuildSourceProofRowsInRawDriver": 2,
+      "rawDriverGroupCountDoesNotMeanFiveNewBrowserFlows": true,
+      "acceptedScreenshotReferences": 26,
+      "distinctScreenshotPaths": 24,
+      "screenshotCountQualification": "Repeated references to the same Guess Off captures are included; 26 unique images are not claimed.",
+      "reviewerScope": {
+        "sourceRecap": {
+          "qaViewed": true,
+          "releaseOwnerIndependentlyViewed": true,
+          "captureSha256": "9fc7fa40fa181892dda8e63d405aba284020d0c4627839e9b58273a1ec081745"
+        },
+        "finalCompiledPage1": {
+          "qaViewed": true,
+          "releaseOwnerIndependentlyViewed": true,
+          "captureSha256": "743f7783706d81e930b93bb46a2fffea60a98abed75f1d874610ae835da68bc7"
+        },
+        "finalCompiledPage2": {
+          "qaViewed": true,
+          "releaseOwnerIndependentlyViewed": false,
+          "binding": "Path and content binding retained in the accepted aggregate; no independent release-owner page2 review is claimed."
+        }
+      }
+    },
+    "package": {
+      "status": "closed",
+      "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "closedAtUtc": "2026-11-30T19:08:42Z",
+      "archiveBytes": 10215483,
+      "archiveSha256": "699ec1f13062ad3fb6ff99e51636c4f476a55880308844885123ad794f6baa95",
+      "manifestSha256": "1eb95fb19912f3285d7579feee99e7bab9cbd1a778b62e13e4f99c7dc330eb2f",
+      "receiptSha256": "98116d6e7f80cbdba22f5d0e13b5ac877878ddbad0720721521aba8e6350a882",
+      "unpackedBytes": 26402058,
+      "applicationOverlayBytes": 17277187,
+      "providedFiles": 180,
+      "inheritedFiles": 458,
+      "prepackageAuditSha256": "c19b3f76c47156cb3a31be525e91d25b3ca1c29f09dd196529aa5c0dcd156533",
+      "executionCompatibility": {
+        "initialFailure": "Windows default-cp1252 decoding mismatch on a Unicode arrow",
+        "priorFailedPackageAndConfigRetained": true,
+        "pythonUtf8Mode": true,
+        "adapterSourceUnchanged": true,
+        "validatorSourceUnchanged": true
+      }
+    },
+    "productionQualification": {
+      "status": "passed",
+      "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "receiptSha256": "5270b0f46e00664bb4aa54fedba692895c61cc0f3aae4d02c9e6e537c0f9633d",
+      "completedAtUtc": "2026-11-30T19:11:00.120847Z",
+      "actualResultIndependentlyReviewed": true,
+      "candidateImageId": "sha256:f2e15049b6b45ba6b3e7b671495c1b234c948eda7c93e6cd85007269fa7026ab",
+      "physicalHashVerification": {
+        "expectedApplicationFiles": 503,
+        "expectedApplicationBytes": 211315077,
+        "inheritedMediaFiles": 318,
+        "inheritedMediaBytes": 181188490,
+        "scopeCountsNotSummedAsUniqueFiles": true,
+        "status": "passed"
+      },
+      "isolatedProbes": {
+        "passed": 13,
+        "total": 13,
+        "scopes": [
+          "runtime",
+          "authentication",
+          "billing",
+          "preview"
+        ],
+        "networkDisabled": true,
+        "syntheticCredentials": true,
+        "productionDataMounted": false
+      },
+      "qualificationContainerRemoved": true,
+      "liveReleaseUnchangedAtQualification": true,
+      "capacityAdmission": {
+        "status": "passed",
+        "observedFreeBytes": 279425024,
+        "requiredBytes": 259879511,
+        "backupAllowanceMultiplier": 1.15,
+        "marginMb": 20
+      }
+    },
+    "productionActivation": {
+      "status": "passed",
+      "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "receiptSha256": "a535c8e03f89497fc30648a4cb2e53846d971522b4a816fd73978610db5fc8f6",
+      "deployedAtUtc": "2026-11-30T19:12:45.103090126Z",
+      "deployedAtAsiaHebron": "2026-11-30T21:12:45.103090126+02:00",
+      "actualPreviousRuntimeRevision": "da7774cf85f49ff80c034182a94f4f9f7c6dd084",
+      "activationJobClosedAtUtc": "2026-11-30T19:12:49.026157Z",
+      "activationJobExitCode": 0,
+      "actualResultIndependentlyReviewed": true,
+      "liveRuntimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "liveImageId": "sha256:f2e15049b6b45ba6b3e7b671495c1b234c948eda7c93e6cd85007269fa7026ab",
+      "timingQualification": "The actual container start, health observation, deployment finish and wrapper job-close timestamps are distinct.",
+      "healthyAtUtc": "2026-11-30T19:12:48.273908Z",
+      "deploymentFinishedAtUtc": "2026-11-30T19:12:48.709423Z",
+      "deploymentReceiptSha256": "80521f93a4b1562fb23994789a1de2c9e418f94d86bfbbd8fcb780802d6dcc60",
+      "preservationReceiptSha256": "c1ff9af49853e1b2e67ce1b566a1580d584ad9a5eb6851e20d4a803b32595a19",
+      "interruptionObservation": {
+        "stopRequestToHealthUpperBoundSeconds": 11.245,
+        "stopCompletedToHealthSeconds": 10.748
+      },
+      "roomGuard": {
+        "observedPreStopRoomCount": 0,
+        "checkAndStopAtomic": false,
+        "raceEliminatedClaimed": false
+      },
+      "preservation": {
+        "status": "passed",
+        "actualResultIndependentlyReviewed": true,
+        "environmentUnchanged": true,
+        "mountsUnchanged": true,
+        "hostConfigUnchanged": true,
+        "billingUnchanged": true,
+        "gatewayUnchanged": true,
+        "byteUnchangedProtectedRegularNonSqliteFiles": 465,
+        "mutableDatabaseFilesExcludedFromEqualByteClaim": [
+          "SQLite",
+          "WAL",
+          "SHM"
+        ],
+        "completeStoppedTimeBackupVerifiedAndRetained": true,
+        "privateBackupBytesExported": false,
+        "privateBackupDetailsExcludedFromPublicSummary": true,
+        "protectedReviewerFixtureUnchanged": true,
+        "fixtureContentsPublished": false,
+        "priorContainerAndImageRetainedForRollback": true,
+        "liveConfigurationInventoryFiles": 475,
+        "liveConfigurationInventoryBytes": 178424278,
+        "observedFreeBytes": 87457792,
+        "freeSpaceMeasurementScope": "At preservation-proof observation; not a future/current capacity claim."
+      }
+    },
+    "productionLive": {
+      "status": "passed",
+      "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+      "receiptSha256": "019ae5a7119b16054560c94ede7f0b811427f21bf1186c5905a345ead663e673",
+      "checksPassed": 4,
+      "checksTotal": 4,
+      "runtimePreservationReceiptSha256": "c1ff9af49853e1b2e67ce1b566a1580d584ad9a5eb6851e20d4a803b32595a19",
+      "rawReportSha256": "d019a13a0adc72b7d66cc41001cb17ce171b6dd2280cc128b27c4d30c1a3bd04",
+      "exactServedAssetHashesVerified": 5,
+      "galleryGames": 19,
+      "galleryFeatures": [
+        "search",
+        "hover",
+        "preview",
+        "390px-mobile-layout"
+      ],
+      "priceLabelsGbp": [
+        45,
+        65,
+        80,
+        125
+      ],
+      "checkoutDisclosureVerified": true,
+      "authenticationDiscovery": [
+        "password",
+        "Google"
+      ],
+      "authenticatedProductionEditorAccessed": false,
+      "customerWrites": 0,
+      "purchases": 0,
+      "pageErrors": 0,
+      "drift": 0,
+      "screenshotsActuallyViewedByQa": 4,
+      "executionQualification": {
+        "powerShellWrapperExitCode": 1,
+        "nodeOsExitCode": null,
+        "nodeOsExitStatus": "UNKNOWN",
+        "failureQualification": "PowerShell did not capture the Node exit code; the wrapper failure is retained.",
+        "terminalSuccessAfterAwaitedBrowserClose": true,
+        "ownedNodeDirectChildrenAndRecentChromeAbsent": true,
+        "metadataSupplementExitCode": 0,
+        "metadataSupplementClosedAtUtc": "2026-11-30T19:21:48.321181Z",
+        "metadataSupplementIndependentlyVerified": true,
+        "uiRerunPerformed": false,
+        "preparedAndExecutedHarnessEqualAfterLineEndingTrailingWhitespaceNormalization": true,
+        "fabricatedNodeExitZero": false
+      }
+    }
+  },
+  "environmentDistinction": {
+    "authenticatedE2E": "Isolated synthetic accounts and authored fixtures in development",
+    "productionPublicSmoke": "Read-only verification of the actual public release and samples",
+    "customerAccountWriteTestClaimed": false
+  },
+  "heartbeat": {
+    "status": "unavailable-at-last-attempt",
+    "lastSuccessfulUpdateUtc": "2026-11-30T17:40:20Z",
+    "originalConnectionDisabledByUserAtUtc": "2026-11-30T17:49:36Z",
+    "newConnectionProbed": false
+  },
+  "documentation": {
+    "runtimeCommitRemainsSeparate": true,
+    "publicationStatus": "authorized-after-final-live-acceptance",
+    "commitReference": "The documentation commit containing these files; actual SHA is supplied in the publication handoff."
+  },
+  "evidenceBindings": [
+    {
+      "id": "r12-four-build-receipt",
+      "kind": "original-receipt",
+      "sha256": "e2f514b681e6284dd6c8533108d5bb493d1a1fec0be7801a667b833f6fb7805c"
+    },
+    {
+      "id": "r12-source-after",
+      "kind": "source-snapshot",
+      "sha256": "6f5ecd1965446f54c9819bad00637bf80ab230a2eb80a0dd2931281bee61761e"
+    },
+    {
+      "id": "r12-html",
+      "kind": "artifact-content",
+      "sha256": "330d85abd8cade39ce6f25c386c1d987f6bddde063ecf9e7532af39e04155e78"
+    },
+    {
+      "id": "r12-integration-proof",
+      "kind": "original-receipt",
+      "sha256": "abbca318139cab7a706f025c889000af4de5f8a859604dba4ac2de39d78fd904"
+    },
+    {
+      "id": "r12-runtime-publication",
+      "kind": "original-receipt",
+      "sha256": "961694088bdf70790ca881e3153c856408382943ff1d7435a7857af8393435a5"
+    },
+    {
+      "id": "r9-r12-equivalence",
+      "kind": "original-receipt",
+      "sha256": "db2bd2f7af64457df9a7eab438880e41cc5291cb73dee669279e89b3caa52f4e"
+    },
+    {
+      "id": "actual-config-type-acceptance",
+      "kind": "original-receipt",
+      "sha256": "a42b009457230df610d148ad7347275a496521013d7bd735110d9a2e9776f8b8"
+    },
+    {
+      "id": "r12-synthetic-activation",
+      "kind": "original-receipt",
+      "sha256": "cb8ffca6d1efbd039e72f70914814ba5d7e6b73cfa5fd20553f1fbdbfa60cfb0"
+    },
+    {
+      "id": "final-r12-accepted-aggregate",
+      "kind": "original-receipt",
+      "sha256": "acc5f694555a772c0f3f36022c9d7cbf618f5fc319c2573cb881e8b2bff19ca4"
+    },
+    {
+      "id": "final-r12-raw-compiled-report",
+      "kind": "original-receipt",
+      "sha256": "78f1701790ea344c6fa6339ee6bd64ab42cc7e165106877052a60663a82009d6"
+    },
+    {
+      "id": "prepackage-audit",
+      "kind": "original-receipt",
+      "sha256": "c19b3f76c47156cb3a31be525e91d25b3ca1c29f09dd196529aa5c0dcd156533"
+    },
+    {
+      "id": "closed-r12-package-report",
+      "kind": "original-receipt",
+      "sha256": "98116d6e7f80cbdba22f5d0e13b5ac877878ddbad0720721521aba8e6350a882"
+    },
+    {
+      "id": "closed-r12-package-manifest",
+      "kind": "original-manifest",
+      "sha256": "1eb95fb19912f3285d7579feee99e7bab9cbd1a778b62e13e4f99c7dc330eb2f"
+    },
+    {
+      "id": "closed-r12-package-archive",
+      "kind": "archive-content",
+      "sha256": "699ec1f13062ad3fb6ff99e51636c4f476a55880308844885123ad794f6baa95"
+    },
+    {
+      "id": "production-qualification",
+      "kind": "original-receipt",
+      "sha256": "5270b0f46e00664bb4aa54fedba692895c61cc0f3aae4d02c9e6e537c0f9633d"
+    },
+    {
+      "id": "production-activation",
+      "kind": "original-receipt",
+      "sha256": "a535c8e03f89497fc30648a4cb2e53846d971522b4a816fd73978610db5fc8f6"
+    },
+    {
+      "id": "exact-production-deployment-receipt",
+      "kind": "original-receipt",
+      "sha256": "80521f93a4b1562fb23994789a1de2c9e418f94d86bfbbd8fcb780802d6dcc60"
+    },
+    {
+      "id": "production-preservation-proof",
+      "kind": "original-receipt",
+      "sha256": "c1ff9af49853e1b2e67ce1b566a1580d584ad9a5eb6851e20d4a803b32595a19"
+    },
+    {
+      "id": "final-public-live-acceptance",
+      "kind": "original-receipt",
+      "sha256": "019ae5a7119b16054560c94ede7f0b811427f21bf1186c5905a345ead663e673"
+    },
+    {
+      "id": "raw-public-live-report",
+      "kind": "original-receipt",
+      "sha256": "d019a13a0adc72b7d66cc41001cb17ce171b6dd2280cc128b27c4d30c1a3bd04"
+    },
+    {
+      "id": "owned-local-test-server-shutdown",
+      "kind": "original-receipt",
+      "sha256": "27e86e1be373d77d7a7842b5d37316efff595b6a6e909cc06883130606e417ec"
+    }
+  ],
+  "localTestServerShutdown": {
+    "status": "completed",
+    "receiptSha256": "27e86e1be373d77d7a7842b5d37316efff595b6a6e909cc06883130606e417ec",
+    "completedAtUtc": "2026-11-30T19:22:46.570042Z",
+    "onlyVerifiedOwnedServersStopped": true,
+    "deletedFiles": 0,
+    "syntheticConfigurationsAndEvidenceRetained": true
+  }
+}

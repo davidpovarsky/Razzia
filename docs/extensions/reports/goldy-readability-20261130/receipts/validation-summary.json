@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "kind": "sanitized-public-validation-summary",
+  "status": "accepted-with-explicit-historical-reuse",
+  "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+  "provenance": "Counts refer to their actual runs. Reused, fresh and superseded scopes are separate. Overlapping suites are not added into one unique test total.",
+  "originalGeometry": {
+    "totalCases": 298,
+    "versions": 25,
+    "historical": true,
+    "receiptPath": "extensions/qa/readability/validation-2026-11-30.json",
+    "receiptSha256": "dcbc4d48f3caef310c598c7bb759de3f45a6b654ed50b4acee35af3c3cc0668c",
+    "summaryCustodyVerifiedOnFinalCheckout": true,
+    "underlyingOracleRawReportsRecoveredThisRun": false,
+    "partition": [
+      {
+        "scope": "historical-projection",
+        "count": 258,
+        "classification": "reused"
+      },
+      {
+        "scope": "r9-non-Family-image-fallback",
+        "count": 24,
+        "classification": "reused-after-fresh-r9-run"
+      },
+      {
+        "scope": "original-Family-cases",
+        "count": 4,
+        "classification": "fresh-in-focused-source-acceptance"
+      },
+      {
+        "scope": "original-native-source-fixtures",
+        "count": 12,
+        "classification": "historical-superseded-by-compiled-native-checks"
+      }
+    ],
+    "additionalCases": {
+      "normalCompactFamily": 3,
+      "mixedRecapFamily": 1,
+      "excludedFromOriginal298Total": true
+    }
+  },
+  "sourceGates": [
+    {
+      "id": "family-normal-compact-seven",
+      "status": "accepted",
+      "uniqueCases": 7,
+      "originalCases": 4,
+      "additionalCases": 3,
+      "retainedUnchangedRows": 6,
+      "correctedCompactReruns": 1,
+      "acceptedAtSourceRevision": "401ba42147e1f7dc9b2741235f02743bc2637274",
+      "receiptSha256": "2ebf41953914c6f15aa5ded9039267411bf10f2ef62fec02f3f884431adfb1d9",
+      "narrowReceiptSha256": "6ed4dd646f48c8aed7b6178af563e4ac92b1357a0cefe76664297acb703b10df",
+      "minimumPercentageContrastBound": 8.180578636,
+      "contrastMethod": "Conservative CSS/color/gradient bound; not raster sampling",
+      "currentSourceReuse": "The later recap-only selectors do not match these normal/compact cases."
+    },
+    {
+      "id": "family-mixed-recap-caption",
+      "status": "accepted",
+      "uniqueCases": 1,
+      "additionalToOriginal298": true,
+      "sourceRevision": "6bf445f5fc0f75ec8adc2c830313ade47790cd2a",
+      "cssSha256": "fe72532ff848fb8a9408004d3b939aa72fd58b706ceabd48022ef8b581e69a39",
+      "acceptedReceiptSha256": "9edb761d71e1406289e4ec42ce8d4e23dc0c646f55c5bfeae56e4a9c7fdaec5c",
+      "rawReceiptSha256": "f834b131987a850e6d7af098012a35b74d32fab612e5d79820fcef1f8a714b45",
+      "inspectedCaptureSha256": "9fc7fa40fa181892dda8e63d405aba284020d0c4627839e9b58273a1ec081745",
+      "visibleCaptions": 5,
+      "visibleIndices": 5,
+      "validImagesRetained": 3,
+      "minimumLogicalFontPx": 30.25,
+      "priorImageCaptionFontPx": 19.9375,
+      "errors": 0,
+      "actualCaptureInspected": true,
+      "scope": "Moderate synthetic captions with one failed image and one explicit-text answer retaining an image URL; source-mounted renderer, not final packaged adapter proof."
+    }
+  ],
+  "historicalSuites": [
+    {
+      "id": "renderer-semantics",
+      "count": 73,
+      "classification": "historical-reused",
+      "receiptSha256": "dcbc4d48f3caef310c598c7bb759de3f45a6b654ed50b4acee35af3c3cc0668c"
+    },
+    {
+      "id": "recap-scheduler-renderer-identity",
+      "count": 109,
+      "classification": "historical-reused",
+      "receiptPath": "extensions/qa/readability/recap-validation-2026-11-30.json",
+      "receiptSha256": "ba4b9d2db27c285b81a91b258e53123e6fb212199d82f3cc40060e2dda160e09",
+      "breakdown": {
+        "pager": 10,
+        "presentation": 94,
+        "identity": 5
+      },
+      "reuseReason": "Recap clock, paging, adapter and cancellation logic unchanged by CSS-only allocation corrections."
+    },
+    {
+      "id": "authentication-verifier",
+      "count": 33,
+      "classification": "historical-accepted",
+      "implementationRevision": "4099d420778122c38118d8ae0f0e1f2462c02998",
+      "receiptProvenance": "Accepted source-owner handoff; this public summary does not reproduce a separate raw test-log receipt."
+    },
+    {
+      "id": "gallery-focused",
+      "count": 52,
+      "classification": "historical-reused",
+      "receiptSha256": "de60d32b476bd982564664618b433e983015b20e285598d7f65ef16ace2b3540"
+    },
+    {
+      "id": "gallery-compiled",
+      "groups": 8,
+      "classification": "historical-reused",
+      "receiptSha256": "f7ac40a7d96609029243d9e31a2b290f77828fbd00b5866ce29b8f6b68f86723",
+      "scope": "Gallery alignment and pending-media/save/upload/reload/remove continuity; not evidence for mixed-image glyph geometry."
+    },
+    {
+      "id": "pricing-display",
+      "count": 3,
+      "classification": "historical-reused",
+      "receiptSha256": "0f3ad2c95b5bdd2f5e24844c5448e1ce6af427e866da0a4debd19724f5cb79cb",
+      "scope": "Nearest GBP5 estimates and preservation of exact actual GBP offers, USD checkout catalogue and disclosure; not the unrelated earlier 20-test count."
+    }
+  ],
+  "priorNativeAndModal": {
+    "classification": "prior-acceptance-and-source-equivalence-reuse",
+    "runtimeRevision": "a58f29e2a2f8cb534ee29788f7e65c7af3273073",
+    "reportSha256": "1fb571aac65f856ff6a9a9c93c9169fb70691437617d74ab71ad9136fa0a9f04",
+    "originalAggregateGroups": 12,
+    "custodyVerifiedThisRun": false,
+    "rawArtifactsRereadOrCopiedInFinalWindowsRun": false,
+    "rawArtifactLocationStatus": "Retained on the old user-disabled development host; current retrievability not claimed.",
+    "reusedScopes": [
+      "normal390 actual Start/prepared/selection/results",
+      "persisted result modal at desktop and390 widths",
+      "accepted large/five-answer player states",
+      "pure-text Classic/Royal/Retro and fitted-font checks"
+    ],
+    "excludedScope": "Original Guess Off visual acceptance, withdrawn and replaced by r9 animation-paint/gradient evidence",
+    "freshlyExecutedOnFinalRuntime": false
+  },
+  "priorRecapPlayback": {
+    "reportSha256": "efb4d4f99ccac5f77e39a25b20eed279d468de6dc5a8d3941b66f72a4bfec713",
+    "classification": "prior-acceptance-and-unchanged-logic-reuse",
+    "scope": [
+      "paused seek and hold",
+      "second page",
+      "same mounted stage",
+      "cancellation with a pending future page timeout"
+    ],
+    "rawOracleCustodyReverifiedThisRun": false
+  },
+  "guessOff": {
+    "classification": "reused-from-accepted-r9",
+    "desktopAnimationFrames": 151,
+    "mobileAnimationFrames": 180,
+    "occlusions": 0,
+    "gradientProofSha256": "fc166b96a5965168fe9f14abe1263ea7aa61f2667b5cd68d3f35c9e5f5b40480",
+    "derivedContrastBounds": {
+      "labels": 14.098258,
+      "badges": 9.172595
+    },
+    "rasterContrastProofClaimed": false,
+    "sourceSchemaEquivalenceSha256": "db2bd2f7af64457df9a7eab438880e41cc5291cb73dee669279e89b3caa52f4e",
+    "oldRangeOnlyVisualAcceptanceExcluded": true
+  },
+  "strictTypes": {
+    "classification": "reused",
+    "freshOnR12": false,
+    "receiptSha256": "a42b009457230df610d148ad7347275a496521013d7bd735110d9a2e9776f8b8",
+    "equivalenceSha256": "db2bd2f7af64457df9a7eab438880e41cc5291cb73dee669279e89b3caa52f4e",
+    "configs": [
+      "packages/web/tsconfig.app.json",
+      "extensions/tsconfig.json"
+    ]
+  },
+  "rejectedIntermediateAcceptance": [
+    {
+      "candidate": "r10",
+      "reason": "Own-card text bounds missed the fifth media card extending beyond the stage; visual review rejected it."
+    },
+    {
+      "candidate": "r11-source-before-top-correction",
+      "reason": "Stage bounds missed compact-card overlap with the footer; the explicit top390 correction and narrow source rerun resolved it."
+    },
+    {
+      "candidate": "r11-compiled",
+      "rawGatePassed": true,
+      "visualAcceptance": "rejected",
+      "reason": "Contained image-bearing recap captions remained visibly too small; the recap-only allocation correction followed."
+    }
+  ],
+  "finalCompiled": {
+    "status": "accepted",
+    "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+    "aggregateSha256": "acc5f694555a772c0f3f36022c9d7cbf618f5fc319c2573cb881e8b2bff19ca4",
+    "rawReportSha256": "78f1701790ea344c6fa6339ee6bd64ab42cc7e165106877052a60663a82009d6",
+    "rawGateGroups": 5,
+    "aggregateScopedGroups": 16,
+    "errors": 0,
+    "closedAtUtc": "2026-11-30T18:54:55Z",
+    "actualCaptureReviewAccepted": true,
+    "inspectedCompiledRecapCaptureSha256": "743f7783706d81e930b93bb46a2fffea60a98abed75f1d874610ae835da68bc7",
+    "minimumRecapLogicalFontPx": 30.25,
+    "groupCountingNote": "Five raw driver groups comprise three current compiled rows and validation of two prebuild source proofs. The 16-row aggregate comprises three current compiled rows and 13 explicitly reused rows.",
+    "currentCompiledRows": 3,
+    "reusedAggregateRows": 13,
+    "prebuildSourceProofRowsInRawDriver": 2,
+    "rawDriverGroupCountDoesNotMeanFiveNewBrowserFlows": true,
+    "acceptedScreenshotReferences": 26,
+    "distinctScreenshotPaths": 24,
+    "screenshotCountQualification": "Repeated references to the same Guess Off captures are included; 26 unique images are not claimed.",
+    "reviewerScope": {
+      "sourceRecap": {
+        "qaViewed": true,
+        "releaseOwnerIndependentlyViewed": true,
+        "captureSha256": "9fc7fa40fa181892dda8e63d405aba284020d0c4627839e9b58273a1ec081745"
+      },
+      "finalCompiledPage1": {
+        "qaViewed": true,
+        "releaseOwnerIndependentlyViewed": true,
+        "captureSha256": "743f7783706d81e930b93bb46a2fffea60a98abed75f1d874610ae835da68bc7"
+      },
+      "finalCompiledPage2": {
+        "qaViewed": true,
+        "releaseOwnerIndependentlyViewed": false,
+        "binding": "Path and content binding retained in the accepted aggregate; no independent release-owner page2 review is claimed."
+      }
+    }
+  },
+  "evidenceBindings": [
+    {
+      "id": "original-298-and-73-tracked-summary",
+      "kind": "original-receipt",
+      "sha256": "dcbc4d48f3caef310c598c7bb759de3f45a6b654ed50b4acee35af3c3cc0668c"
+    },
+    {
+      "id": "recap109-tracked-summary",
+      "kind": "original-receipt",
+      "sha256": "ba4b9d2db27c285b81a91b258e53123e6fb212199d82f3cc40060e2dda160e09"
+    },
+    {
+      "id": "family-source7",
+      "kind": "original-receipt",
+      "sha256": "2ebf41953914c6f15aa5ded9039267411bf10f2ef62fec02f3f884431adfb1d9"
+    },
+    {
+      "id": "compact-source-rerun",
+      "kind": "original-receipt",
+      "sha256": "6ed4dd646f48c8aed7b6178af563e4ac92b1357a0cefe76664297acb703b10df"
+    },
+    {
+      "id": "mixed-recap-source-accepted",
+      "kind": "original-receipt",
+      "sha256": "9edb761d71e1406289e4ec42ce8d4e23dc0c646f55c5bfeae56e4a9c7fdaec5c"
+    },
+    {
+      "id": "mixed-recap-source-raw",
+      "kind": "original-receipt",
+      "sha256": "f834b131987a850e6d7af098012a35b74d32fab612e5d79820fcef1f8a714b45"
+    },
+    {
+      "id": "mixed-recap-inspected-source-capture",
+      "kind": "capture-content",
+      "sha256": "9fc7fa40fa181892dda8e63d405aba284020d0c4627839e9b58273a1ec081745"
+    },
+    {
+      "id": "r5-native-modal-prior-aggregate",
+      "kind": "original-receipt",
+      "sha256": "1fb571aac65f856ff6a9a9c93c9169fb70691437617d74ab71ad9136fa0a9f04"
+    },
+    {
+      "id": "family-prior-playback",
+      "kind": "original-receipt",
+      "sha256": "efb4d4f99ccac5f77e39a25b20eed279d468de6dc5a8d3941b66f72a4bfec713"
+    },
+    {
+      "id": "gallery52",
+      "kind": "original-receipt",
+      "sha256": "de60d32b476bd982564664618b433e983015b20e285598d7f65ef16ace2b3540"
+    },
+    {
+      "id": "gallery-compiled8",
+      "kind": "original-receipt",
+      "sha256": "f7ac40a7d96609029243d9e31a2b290f77828fbd00b5866ce29b8f6b68f86723"
+    },
+    {
+      "id": "pricing3",
+      "kind": "original-receipt",
+      "sha256": "0f3ad2c95b5bdd2f5e24844c5448e1ce6af427e866da0a4debd19724f5cb79cb"
+    },
+    {
+      "id": "guessoff-r9-gradient-proof",
+      "kind": "original-receipt",
+      "sha256": "fc166b96a5965168fe9f14abe1263ea7aa61f2667b5cd68d3f35c9e5f5b40480"
+    },
+    {
+      "id": "final-r12-accepted-aggregate",
+      "kind": "original-receipt",
+      "sha256": "acc5f694555a772c0f3f36022c9d7cbf618f5fc319c2573cb881e8b2bff19ca4"
+    },
+    {
+      "id": "final-r12-raw-compiled-report",
+      "kind": "original-receipt",
+      "sha256": "78f1701790ea344c6fa6339ee6bd64ab42cc7e165106877052a60663a82009d6"
+    },
+    {
+      "id": "final-r12-inspected-recap-capture",
+      "kind": "capture-content",
+      "sha256": "743f7783706d81e930b93bb46a2fffea60a98abed75f1d874610ae835da68bc7"
+    },
+    {
+      "id": "final-public-live-acceptance",
+      "kind": "original-receipt",
+      "sha256": "019ae5a7119b16054560c94ede7f0b811427f21bf1186c5905a345ead663e673"
+    },
+    {
+      "id": "raw-public-live-report",
+      "kind": "original-receipt",
+      "sha256": "d019a13a0adc72b7d66cc41001cb17ce171b6dd2280cc128b27c4d30c1a3bd04"
+    }
+  ],
+  "finalFocusedSourceProof": {
+    "uniqueCases": 8,
+    "executions": 9,
+    "normalCompactCases": 7,
+    "mixedRecapCases": 1,
+    "extraExecutionReason": "One narrow compact correction rerun; earlier rejected attempts retain their own dispositions."
+  },
+  "productionPublicSmoke": {
+    "status": "accepted",
+    "runtimeRevision": "27acc92ed6ad10b882f5ab89c0cd3e741e5c0c9c",
+    "acceptanceSha256": "019ae5a7119b16054560c94ede7f0b811427f21bf1186c5905a345ead663e673",
+    "rawReportSha256": "d019a13a0adc72b7d66cc41001cb17ce171b6dd2280cc128b27c4d30c1a3bd04",
+    "actualApplicationGroupsPassed": 4,
+    "actualApplicationGroupsTotal": 4,
+    "exactServedAssetHashesVerified": 5,
+    "publicScreenshotsViewedByQa": 4,
+    "customerWrites": 0,
+    "purchases": 0,
+    "pageErrors": 0,
+    "drift": 0,
+    "authenticatedProductionEditorAccessed": false,
+    "executionQualification": {
+      "powerShellWrapperExitCode": 1,
+      "nodeOsExitCode": null,
+      "nodeOsExitStatus": "UNKNOWN",
+      "failureQualification": "PowerShell did not capture the Node exit code; the wrapper failure is retained.",
+      "terminalSuccessAfterAwaitedBrowserClose": true,
+      "ownedNodeDirectChildrenAndRecentChromeAbsent": true,
+      "metadataSupplementExitCode": 0,
+      "metadataSupplementClosedAtUtc": "2026-11-30T19:21:48.321181Z",
+      "metadataSupplementIndependentlyVerified": true,
+      "uiRerunPerformed": false,
+      "preparedAndExecutedHarnessEqualAfterLineEndingTrailingWhitespaceNormalization": true,
+      "fabricatedNodeExitZero": false
+    }
+  }
+}
