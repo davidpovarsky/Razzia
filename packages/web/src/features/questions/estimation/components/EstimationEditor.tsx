@@ -15,27 +15,46 @@ import { useController } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 const EstimationEditor = () => {
-  const { currentQuestion, gameMode, questionPath } = useQuizzEditor()
+  const { currentQuestion, currentQuestionId, gameMode, questionPath } =
+    useQuizzEditor()
   const { field, fieldState } = useController<QuizzFormValues>({
     name: questionPath("solutions"),
   })
   const { t } = useTranslation()
   const options = getEstimationOptions(currentQuestion.options)
   const solution = currentQuestion.solutions?.[0]
-  const [input, setInput] = useState(String(solution ?? ""))
+  const [draft, setDraft] = useState<{
+    questionId: string
+    name: string
+    value: number | undefined
+    text: string
+  } | null>(null)
+  const input =
+    draft?.questionId === currentQuestionId &&
+    draft.name === field.name &&
+    draft.value === solution
+      ? draft.text
+      : String(solution ?? "")
   const minId = useId()
   const maxId = useId()
 
   const handleChange = (raw: string) => {
-    setInput(raw)
-
     const num = Number(raw)
+    const hasValue = raw.trim() !== "" && Number.isFinite(num)
+    setDraft({
+      questionId: currentQuestionId,
+      name: field.name,
+      value: hasValue ? num : solution,
+      text: raw,
+    })
 
-    if (raw.trim() === "" || isNaN(num)) {
-      return
+    if (hasValue) {
+      field.onChange([num])
     }
-
-    field.onChange([num])
+  }
+  const handleBlur = () => {
+    field.onBlur()
+    setDraft(null)
   }
 
   const bounds = {
@@ -90,7 +109,7 @@ const EstimationEditor = () => {
                 step={options.step}
                 value={input}
                 onChange={(e) => handleChange(e.target.value)}
-                onBlur={field.onBlur}
+                onBlur={handleBlur}
                 aria-invalid={fieldState.invalid}
                 aria-describedby={
                   fieldState.invalid ? `${field.name}-error` : undefined

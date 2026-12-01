@@ -171,7 +171,9 @@ function SimpleQuestionFields() {
               label={t("quizz:question.config.answerTime")}
               testId="simple-question-time"
               value={currentQuestion.time}
-              onChange={(time) => updateQuestion(currentIndex, { time })}
+              onChange={(time) =>
+                updateQuestion(currentIndex, { time: Math.round(time) })
+              }
             />
             <span>{t("common:seconds")}</span>
           </label>
