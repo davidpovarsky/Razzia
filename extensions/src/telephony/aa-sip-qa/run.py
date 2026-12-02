@@ -308,7 +308,7 @@ def prompt_samples(directory):
 
 
 class Media:
-    def __init__(self, selector, prompts, calls, wait_for_window, exercise_every, duplicate, hold):
+    def __init__(self, selector, prompts, calls, wait_for_window, exercise_every, duplicate, hold, duplicate_ack_delay):
         self.selector = selector
         self.prompts = prompts
         self.calls = calls
@@ -318,6 +318,7 @@ class Media:
         self.exercise_every = exercise_every
         self.hold = hold
         self.duplicate = duplicate
+        self.duplicate_ack_delay = duplicate_ack_delay
         self.answer_ready = not wait_for_window
         self.worst_rtp_schedule_lag = 0
 
@@ -375,6 +376,8 @@ class Media:
                 self.schedule_exercise(call, now)
         cue = self.prompts.get(packet[12:])
         if cue is not None:
+            if cue == "007" and cue not in call.cues and self.duplicate_ack_delay is not None:
+                self.schedule(now + self.duplicate_ack_delay, self.repeat, call)
             call.cues.setdefault(cue, call.audio)
             call.cue_times.setdefault(cue, now)
             call.cue_packets[cue] = call.cue_packets.get(cue, 0) + 1
@@ -390,7 +393,7 @@ class Media:
         else:
             call.first_answer_at = now
             self.digit(call, call.answer, now)
-            if self.duplicate:
+            if self.duplicate and self.duplicate_ack_delay is None:
                 self.schedule(now + 2.5, self.repeat, call)
 
     def repeat(self, call):
@@ -492,12 +495,18 @@ def run_calls(stack, args, env, reconnect=False):
             identities = "+44770090" + str(i).zfill(4)
             ids.write(f"{identities};{port}\n")
     hold = 12 if reconnect else args.hold
+    duplicate_ack_delay = None
+    if args.duplicate_after_ack and not reconnect:
+        with wave.open(str(args.prompts / "007.wav"), "rb") as prompt:
+            # Allow the full cue duration after its first recognized packet.
+            duplicate_ack_delay = prompt.getnframes() / prompt.getframerate()
     media = Media(
         selector, prompt_samples(args.prompts), calls,
         wait_for_window=args.actual and not reconnect,
         exercise_every=args.exercise_every,
         duplicate=args.same_call_duplicate and not reconnect,
         hold=hold,
+        duplicate_ack_delay=duplicate_ack_delay,
     )
     scenario = args.output / f"inbound{suffix}.xml"
     write_text(scenario, (HERE / "inbound.xml").read_text(encoding="ascii").replace(
@@ -539,6 +548,7 @@ def main():
     parser.add_argument("--leading-zero", action="store_true")
     parser.add_argument("--reconnect", action="store_true")
     parser.add_argument("--same-call-duplicate", action="store_true")
+    parser.add_argument("--duplicate-after-ack", action="store_true")
     parser.add_argument("--exercise-every", default=0, type=int, metavar="SECONDS")
     args = parser.parse_args()
     if not 10 <= args.hold <= 5300 or not 1 <= args.rate <= 250:
@@ -547,6 +557,8 @@ def main():
         parser.error("--reconnect and --same-call-duplicate require the actual backend")
     if args.leading_zero and args.actual:
         parser.error("--leading-zero selects a synthetic fixture invite code")
+    if args.duplicate_after_ack and not args.same_call_duplicate:
+        parser.error("--duplicate-after-ack requires --same-call-duplicate")
     if args.exercise_every and args.exercise_every < 10:
         parser.error("--exercise-every must be at least 10 seconds")
     assert_isolated()
@@ -586,6 +598,8 @@ def main():
         "usedLeadingZeroCode": args.leading_zero,
         "peakResourcesSampled": {},
     }
+    if args.same_call_duplicate:
+        receipt["duplicateTiming"] = "detected acknowledgement" if args.duplicate_after_ack else "fixed delay from answer"
     try:
         with ExitStack() as stack:
             if args.actual:

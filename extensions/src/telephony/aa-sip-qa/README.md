@@ -39,6 +39,9 @@ sudo unshare --net sh -c '
   both games to accept answers. The hold allows the natural reveal to play
   each caller's correct or incorrect prompt. The second wave dials from the
   same synthetic identities and repeats the key after reconnect.
+  The default same-call duplicate is sent 2.5 seconds after the first key.
+  Add `--duplicate-after-ack` to run a separate profile that waits for the
+  acknowledgement audio before sending the repeat.
 - To exercise a sustained hold with recurring media, use `--calls 10
   --rate 5 --hold 1800 --exercise-every 60`. Each periodic repeat of the
   original key should receive the neutral cue and leave the accepted score
