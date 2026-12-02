@@ -110,7 +110,7 @@ process.exit(cp.spawnSync('supervisord',['-c','/etc/supervisord.conf'],{stdio:'i
 """
     smoke = "tadazz-preview-qualification-" + args.revision[:12]
     cmd = ["docker", "run", "-d", "--name", smoke, "--network=none", "--tmpfs", "/app/config:rw,nosuid,nodev,size=33554432,mode=0700", "--memory=1g", "--security-opt=no-new-privileges:true"]
-    for value in ["NODE_ENV=production", "CONFIG_PATH=/app/config", "TADAZZ_SITE_ENABLED=true", "TADAZZ_ACCOUNTS_ENABLED=true", "TADAZZ_MCP_SERVICE_ENABLED=true", "TADAZZ_PACKAGE_INSTALLER_ENABLED=true", "TADAZZ_INLINE_GAME_PREVIEW_ENABLED=true", "TADAZZ_PACKAGE_RUNTIME_ENABLED=true", "TADAZZ_AUTH_EMAIL_FROM=fixture@example.invalid", "RESEND_API_KEY=isolated-no-network", "JWT_SECRET=isolated-preview-not-live-auth", "MANAGER_PASSWORD=isolated-only", "TADAZZ_BILLING_ENABLED=false", "TADAZZ_STRIPE_ENABLED=false"]:
+    for value in ["NODE_ENV=production", "CONFIG_PATH=/app/config", "TADAZZ_SITE_ENABLED=true", "TADAZZ_ACCOUNTS_ENABLED=true", "TADAZZ_MCP_SERVICE_ENABLED=true", "TADAZZ_PACKAGE_INSTALLER_ENABLED=true", "TADAZZ_INLINE_GAME_PREVIEW_ENABLED=true", "TADAZZ_PACKAGE_RUNTIME_ENABLED=true", "TADAZZ_AUTH_EMAIL_FROM=fixture@example.invalid", "RESEND_API_KEY=isolated-no-network", "JWT_SECRET=isolated-production-image-not-live-auth", "MANAGER_PASSWORD=isolated-only", "TADAZZ_BILLING_ENABLED=false", "TADAZZ_STRIPE_ENABLED=false"]:
         cmd.extend(["-e", value])
     cmd.extend([tag, "node", "-e", boot])
     run(cmd)
