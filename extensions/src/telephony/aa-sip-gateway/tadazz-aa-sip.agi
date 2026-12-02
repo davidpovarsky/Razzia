@@ -1,0 +1,242 @@
+#!/usr/bin/python3
+"""Asterisk AGI for the inbound Tadazz SIP number."""
+
+import http.client
+import json
+import os
+import re
+import signal
+import sys
+import uuid
+from pathlib import Path
+
+DID_PATTERN = r"\+[1-9][0-9]{6,14}"
+CALLER_PATTERN = r"(?:\+[1-9][0-9]{6,14}|[0-9]{7,15})"
+TOKEN_PATTERN = r"[A-Za-z0-9._~+/=-]{32,512}"
+ADAPTER_HOST = "127.0.0.1"
+ADAPTER_PORT = 3187
+ADAPTER_PATH = "/v1/aa-sip/call"
+INBOUND_CONTEXT = "tadazz-aa-inbound"
+INPUT_DIGITS = "0123456789*#"
+PROMPTS = frozenset(("000", "001", "002", "003", "004", "005", "006", "007"))
+MAX_RESPONSE_BYTES = 4096
+
+
+class ChannelClosed(Exception):
+    pass
+
+
+class GatewayError(Exception):
+    pass
+
+
+def stop_channel(_signum, _frame):
+    raise ChannelClosed
+
+
+def expire_request(_signum, _frame):
+    raise GatewayError("adapter deadline")
+
+
+class Channel:
+    def __init__(self, reader, writer):
+        self.reader = reader
+        self.writer = writer
+
+    def environment(self):
+        environment = {}
+        for _ in range(64):
+            line = self.reader.readline(4097)
+            if not line or len(line) > 4096:
+                raise ChannelClosed
+            if line in ("\n", "\r\n"):
+                return environment
+            key, delimiter, value = line.rstrip("\r\n").partition(": ")
+            if delimiter and key.startswith("agi_"):
+                environment[key] = value
+        raise GatewayError("invalid AGI environment")
+
+    def command(self, command):
+        self.writer.write(command + "\n")
+        self.writer.flush()
+        reply = self.reader.readline(4097)
+        if not reply or reply.startswith(("HANGUP", "511 ")):
+            raise ChannelClosed
+        match = re.fullmatch(r"200 result=(-?[0-9]{1,3})(?: [^\r\n]*)?\r?\n", reply)
+        if not match:
+            raise GatewayError("invalid AGI response")
+        result = int(match[1])
+        if result < 0:
+            raise ChannelClosed
+        return result
+
+    def receive_digit(self, cues, timeout_ms):
+        digit = None
+        for cue in cues:
+            escape_digits = INPUT_DIGITS if digit is None else ""
+            result = self.command(f'STREAM FILE tadazz/aa/{cue} "{escape_digits}"')
+            if result:
+                digit = keypad_digit(result)
+                if cue in ("000", "006"):
+                    return digit
+        if digit is not None:
+            return digit
+        return keypad_digit(self.command(f"WAIT FOR DIGIT {timeout_ms}"))
+
+
+def keypad_digit(result):
+    if not result:
+        return None
+    digit = chr(result)
+    if digit not in INPUT_DIGITS:
+        raise GatewayError("unexpected DTMF event")
+    return digit
+
+
+def caller_number(environment):
+    caller = environment.get("agi_callerid", "")
+    # Asterisk's allowed presentation values are 0 through 3. Drop every other
+    # value, including an unknown policy even when Asterisk supplies digits.
+    if environment.get("agi_callingpres") in ("0", "1", "2", "3"):
+        if re.fullmatch(CALLER_PATTERN, caller):
+            return caller
+    return None
+
+
+def read_token(environment):
+    path = environment.get("TADA_AA_SIP_TOKEN_FILE")
+    if path:
+        with Path(path).open(encoding="ascii") as token_file:
+            token = token_file.read(515).rstrip("\r\n")
+    else:
+        token = environment.get("TADA_AA_SIP_TOKEN", "")
+    if not re.fullmatch(TOKEN_PATTERN, token):
+        raise GatewayError("adapter token missing or invalid")
+    return token
+
+
+class Adapter:
+    def __init__(self, token):
+        self.connection = http.client.HTTPConnection(ADAPTER_HOST, ADAPTER_PORT, timeout=5)
+        self.headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        }
+
+    def send(self, payload, deadline=5):
+        signal.setitimer(signal.ITIMER_REAL, deadline)
+        try:
+            # A keep-alive socket can close while a prompt plays. Retry once
+            # under the original deadline with the original event ID.
+            for attempt in range(2):
+                try:
+                    return self.exchange(payload)
+                except (
+                    http.client.RemoteDisconnected,
+                    BrokenPipeError,
+                    ConnectionResetError,
+                ):
+                    self.connection.close()
+                    if attempt:
+                        raise
+        except (
+            OSError, http.client.HTTPException, ValueError, GatewayError, ChannelClosed,
+        ):
+            self.connection.close()
+            raise
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+
+    def exchange(self, payload):
+        self.connection.request(
+            "POST", ADAPTER_PATH, body=json.dumps(payload), headers=self.headers
+        )
+        with self.connection.getresponse() as response:
+            if (
+                response.status != 200
+                or response.headers.get_content_type() != "application/json"
+            ):
+                raise GatewayError("adapter refused request")
+            body = response.read(MAX_RESPONSE_BYTES + 1)
+        if len(body) > MAX_RESPONSE_BYTES:
+            raise GatewayError("adapter response too large")
+        message = json.loads(body)
+        if isinstance(message, dict):
+            if message.get("action") == "hangup":
+                return None
+            cues = message.get("cues")
+            if message.get("action") == "continue" and isinstance(cues, list):
+                if len(cues) <= len(PROMPTS) and all(
+                    isinstance(cue, str) and cue in PROMPTS for cue in cues
+                ):
+                    return cues
+        raise GatewayError("invalid adapter response")
+
+
+def run_call(channel, environment):
+    channel_environment = channel.environment()
+    did = environment.get("TADA_AA_SIP_DID", "")
+    if (
+        not re.fullmatch(DID_PATTERN, did)
+        or channel_environment.get("agi_context") != INBOUND_CONTEXT
+        or channel_environment.get("agi_extension") != did
+        or not channel_environment.get("agi_channel", "").startswith(
+            f"PJSIP/{INBOUND_CONTEXT}-"
+        )
+    ):
+        return
+
+    adapter = Adapter(read_token(environment))
+    call_id = uuid.uuid4()
+    call = {
+        "callId": str(call_id),
+        "did": did,
+        "caller": caller_number(channel_environment),
+    }
+    # Spread per-call polling across a small window when many calls start together.
+    timeout_ms = 900 + call_id.int % 201
+    try:
+        cues = adapter.send({**call, "event": "start", "eventId": str(uuid.uuid4())})
+        if cues is None:
+            return
+        if channel.command("ANSWER") != 0:
+            raise GatewayError("Asterisk did not answer")
+        while cues is not None:
+            digit = channel.receive_digit(cues, timeout_ms)
+            event = {**call, "event": "poll", "eventId": str(uuid.uuid4())}
+            if digit is not None:
+                event.update(event="digit", digit=digit)
+            cues = adapter.send(event)
+    finally:
+        # A second channel signal must not interrupt disconnect cleanup. It stays
+        # bounded even when start reached the adapter but its reply was lost.
+        signal.signal(signal.SIGHUP, signal.SIG_IGN)
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        event = {**call, "event": "hangup", "eventId": str(uuid.uuid4())}
+        for _ in range(2):
+            try:
+                adapter.send(event, deadline=1.5)
+                break
+            except (OSError, http.client.HTTPException, ValueError, GatewayError):
+                continue
+        adapter.connection.close()
+
+
+def main():
+    signal.signal(signal.SIGHUP, stop_channel)
+    signal.signal(signal.SIGTERM, stop_channel)
+    signal.signal(signal.SIGALRM, expire_request)
+    try:
+        run_call(Channel(sys.stdin, sys.stdout), os.environ)
+    except ChannelClosed:
+        pass
+    except (OSError, http.client.HTTPException, ValueError, GatewayError):
+        # AGI stdout carries the protocol. Avoid caller data, tokens and raw
+        # upstream bodies in logs, including configuration and protocol errors.
+        print("Tadazz SIP AGI ended after an I/O or configuration error.", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
