@@ -69,6 +69,8 @@ def included_receipt(directory):
             room.pop("code", None)
     run["run"] = directory.name
     run["signaling"] = sip_detail(directory)
+    if "sipSuccessful" in run:
+        run["unfinishedAtStop"] = max(0, run["scheduledCalls"] - run["sipSuccessful"] - run["sipFailed"])
     if "reconnect" in run:
         run["reconnect"]["signaling"] = sip_detail(directory, reconnect=True)
     return run

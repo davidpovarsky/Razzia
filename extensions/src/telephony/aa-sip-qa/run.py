@@ -472,9 +472,7 @@ class Media:
 def run_calls(stack, args, env, reconnect=False):
     selector = stack.enter_context(selectors.DefaultSelector())
     calls = []
-    code_by_room = ["123456", "654321"]
-    if args.actual:
-        code_by_room = [room["code"] for room in get_json(3019, "/qa/receipt")["rooms"]]
+    code_by_room = [room["code"] for room in get_json(3019, "/qa/receipt")["rooms"]]
     suffix = "-reconnect" if reconnect else ""
     data = args.output / f"calls{suffix}.csv"
     with data.open("w", encoding="ascii") as ids:
@@ -538,6 +536,7 @@ def main():
     parser.add_argument("--hold", default=12, type=int)
     parser.add_argument("--rate", default=100, type=int)
     parser.add_argument("--actual", action="store_true")
+    parser.add_argument("--leading-zero", action="store_true")
     parser.add_argument("--reconnect", action="store_true")
     parser.add_argument("--same-call-duplicate", action="store_true")
     parser.add_argument("--exercise-every", default=0, type=int, metavar="SECONDS")
@@ -546,6 +545,8 @@ def main():
         parser.error("hold must be 10–5300 seconds and rate 1–250 calls/s")
     if (args.reconnect or args.same_call_duplicate) and not args.actual:
         parser.error("--reconnect and --same-call-duplicate require the actual backend")
+    if args.leading_zero and args.actual:
+        parser.error("--leading-zero selects a synthetic fixture invite code")
     if args.exercise_every and args.exercise_every < 10:
         parser.error("--exercise-every must be at least 10 seconds")
     assert_isolated()
@@ -568,6 +569,7 @@ def main():
         "TADA_PILOT_SECRET": secrets.token_hex(32),
         "TADA_RAZZIA_API_URL": "http://127.0.0.1:3019/api/games/pilot-phone",
         "TADAZZ_QA_FIXTURE": str(args.output / "game-fixture"),
+        "TADAZZ_QA_FIXTURE_CODE": "012345" if args.leading_zero else "123456",
         "TADAZZ_QA_CALLERS": str(args.calls),
     }
     if args.fastagi:
@@ -581,6 +583,7 @@ def main():
         "scheduledCalls": args.calls,
         "holdSeconds": args.hold,
         "rampCallsPerSecond": args.rate,
+        "usedLeadingZeroCode": args.leading_zero,
         "peakResourcesSampled": {},
     }
     try:

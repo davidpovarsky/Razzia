@@ -51,6 +51,8 @@ sudo unshare --net sh -c '
 - To test FastAGI when the service is available, pass `--fastagi` with its
   Python entry point. The runner substitutes the AGI URI in its temporary
   dialplan, starts the service in the namespace and gives it a distinct token.
+- Use `--leading-zero --calls 1` to exercise a synthetic six-digit access code
+  with a leading zero over RFC 4733 on the selected gateway.
 
 Only loopback is available in the namespace. The runner creates a private
 Asterisk configuration, uses a synthetic DID and caller identities, and
