@@ -58,5 +58,9 @@ the verdict. `004` is neutral feedback for a key Tadazz did not accept. The
 JSON response is `{ "action": "continue", "cues": [...] }` or
 `{ "action": "hangup" }`.
 
+The 1,000 active-call slots free as calls close. A separate in-memory replay
+cache keeps up to 16,000 closed call IDs for ten minutes. Unconfirmed hangup
+cleanup retains its room and caller binding separately for retries.
+
 Run the focused synthetic checks with
 `node --test extensions/src/telephony/pilot-runtime/aa-sip-adapter.test.cjs`.

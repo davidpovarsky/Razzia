@@ -279,6 +279,73 @@ test("rejects withheld callers and stops a conflict before accepting or sending 
   assert.equal(readCallFrame(invalid, did), null)
 })
 
+test("frees all 1,000 active slots immediately after a full call tier closes", async () => {
+  const adapter = createCallAdapter({
+    backend: async () =>
+      assert.fail("code collection must not access the backend"),
+  })
+  const firstTier = Array.from({ length: 1_000 }, () => makeFrameFactory())
+  const secondTier = Array.from({ length: 1_000 }, () => makeFrameFactory())
+  const attemptedStart = secondTier[0]("start")
+
+  const firstStarts = await Promise.all(
+    firstTier.map((frame) => adapter.handle(frame("start"))),
+  )
+  assert.ok(firstStarts.every(({ cues }) => cues?.[0] === "000"))
+  assert.deepEqual(await adapter.handle(attemptedStart), hangup)
+  await Promise.all(firstTier.map((frame) => adapter.handle(frame("hangup"))))
+  assert.deepEqual(await adapter.handle(firstTier[0]("start")), hangup)
+
+  const secondStarts = await Promise.all(
+    secondTier.map((frame) => adapter.handle(frame("start"))),
+  )
+  assert.ok(secondStarts.every(({ cues }) => cues?.[0] === "000"))
+  assert.deepEqual(await adapter.handle(firstTier[0]("poll")), hangup)
+  assert.deepEqual(await adapter.handle(firstTier[0]("hangup")), hangup)
+})
+
+test("retains pending game cleanup when replay tombstones turn over", async () => {
+  const cleanupRequests = []
+  const adapter = createCallAdapter({
+    now: () => 0,
+    backend: async (payload) => {
+      if (payload.action === "join_or_poll") return joined()
+      cleanupRequests.push(payload)
+      return cleanupRequests.length === 1
+        ? { status: 0, ok: false }
+        : success({})
+    },
+  })
+  const admitted = makeFrameFactory()
+  const firstStart = admitted("start")
+  await adapter.handle(firstStart)
+  await enterCode(adapter, admitted)
+  const end = admitted("hangup")
+  assert.equal(await adapter.handle(end), null)
+
+  let lastStart
+  for (let batch = 0; batch < 16; batch += 1) {
+    const calls = Array.from({ length: 1_000 }, () => makeFrameFactory())
+    const starts = calls.map((frame) => frame("start"))
+    lastStart = starts.at(-1)
+    const results = await Promise.all(
+      starts.map((frame) => adapter.handle(frame)),
+    )
+    assert.ok(results.every(({ cues }) => cues?.[0] === "000"))
+    await Promise.all(calls.map((frame) => adapter.handle(frame("hangup"))))
+  }
+  assert.deepEqual(await adapter.handle(lastStart), hangup)
+  assert.deepEqual(await adapter.handle(firstStart), hangup)
+  assert.deepEqual(
+    await adapter.handle({ ...end, caller: "+447700900002" }),
+    hangup,
+  )
+  assert.equal(cleanupRequests.length, 1)
+  assert.deepEqual(await adapter.handle(end), hangup)
+  assert.equal(cleanupRequests.length, 2)
+  assert.deepEqual(cleanupRequests[1], cleanupRequests[0])
+})
+
 test("requires explicit safe configuration and uses authenticated local HTTP", async (t) => {
   const configEnv = {
     TADA_AA_SIP_ENABLED: "1",

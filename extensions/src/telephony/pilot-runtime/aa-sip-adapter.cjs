@@ -18,7 +18,9 @@ const EVENT_TYPES = new Set(["start", "poll", "digit", "hangup"])
 const CODE_TIMEOUT_MS = 120_000
 const IDLE_TIMEOUT_MS = 120_000
 const CLOSED_TTL_MS = 600_000
-const MAX_CALLS = 1_000
+const MAX_ACTIVE_CALLS = 1_000
+const MAX_CLOSED_CALLS = 16_000
+const MAX_CLEANUP_TARGETS = 2 * MAX_ACTIVE_CALLS
 const MAX_ACTION_RECEIPTS = 2_048
 const MAX_CODE_ATTEMPTS = 3
 const INVALID_CODE_CUE = "006"
@@ -92,6 +94,8 @@ function callBinding(data) {
 
 function createCallAdapter({ backend, now = Date.now }) {
   const calls = new Map()
+  const closedCalls = new Map()
+  const cleanupTargets = new Map()
   const callerQueues = new Map()
   const rosterCalls = new Map()
 
@@ -107,32 +111,53 @@ function createCallAdapter({ backend, now = Date.now }) {
   }
 
   function closeCall(call) {
+    if (call.closedAt !== undefined) return HANGUP
     call.ending = true
-    call.closedAt ??= now()
-    call.receipts.clear()
-    call.pollReceipt = null
+    call.closedAt = now()
+    calls.delete(call.callId)
+    closedCalls.set(call.callId, call.closedAt)
+    if (closedCalls.size > MAX_CLOSED_CALLS) {
+      closedCalls.delete(closedCalls.keys().next().value)
+    }
+    if (call.cleanup) {
+      call.closedCleanup = {
+        callId: call.callId,
+        backendId: call.backendId,
+        caller: call.caller,
+        callerKey: call.callerKey,
+        cleanup: call.cleanup,
+        closedAt: call.closedAt,
+      }
+      cleanupTargets.set(call.callId, call.closedCleanup)
+    } else {
+      cleanupTargets.delete(call.callId)
+    }
     if (rosterCalls.get(call.rosterKey) === call)
       rosterCalls.delete(call.rosterKey)
     return HANGUP
   }
 
-  async function cleanup(call) {
-    if (!call.cleanup) return HANGUP
+  async function cleanup(target) {
+    if (cleanupTargets.get(target.callId) !== target) return HANGUP
     const res = await backend({
       action: "hangup",
-      callId: call.backendId,
-      ...call.cleanup,
+      callId: target.backendId,
+      ...target.cleanup,
     })
     if (res.status === 404 || (res.ok && res.data?.ok === true)) {
-      call.cleanup = null
+      if (cleanupTargets.get(target.callId) === target) {
+        cleanupTargets.delete(target.callId)
+      }
       return HANGUP
     }
     return null
   }
 
   async function tryInviteCode(call, inviteCode) {
-    // Retain a cleanup route if the local API commits before the response is lost.
+    // Reserve cleanup space before asking the local API to mutate a game.
+    if (cleanupTargets.size >= MAX_CLEANUP_TARGETS) return closeCall(call)
     call.cleanup = { inviteCode, phone: call.caller }
+    cleanupTargets.set(call.callId, call)
     const res = await backend({
       action: "join_or_poll",
       callId: call.backendId,
@@ -146,6 +171,7 @@ function createCallAdapter({ backend, now = Date.now }) {
         ))
     ) {
       call.cleanup = null
+      cleanupTargets.delete(call.callId)
       call.codeAttempts += 1
       if (call.ending || call.codeAttempts >= MAX_CODE_ATTEMPTS)
         return closeCall(call)
@@ -282,9 +308,21 @@ function createCallAdapter({ backend, now = Date.now }) {
     const at = now()
     let call = calls.get(frame.callId)
     if (!call) {
-      if (frame.event !== "start" || !frame.caller || calls.size >= MAX_CALLS)
+      const target = cleanupTargets.get(frame.callId)
+      if (target) {
+        return frame.event === "hangup" && frame.caller === target.caller
+          ? serialize(target, () => cleanup(target))
+          : HANGUP
+      }
+      if (
+        frame.event !== "start" ||
+        !frame.caller ||
+        closedCalls.has(frame.callId) ||
+        calls.size >= MAX_ACTIVE_CALLS
+      )
         return HANGUP
       call = {
+        callId: frame.callId,
         // The call ID namespace is separate from Yemot's raw-ID hash.
         backendId: "aa-sip:" + frame.callId,
         caller: frame.caller,
@@ -309,7 +347,7 @@ function createCallAdapter({ backend, now = Date.now }) {
     return serialize(call, async () => {
       if (frame.event === "hangup") {
         closeCall(call)
-        return cleanup(call)
+        return call.closedCleanup ? cleanup(call.closedCleanup) : HANGUP
       }
       if (call.ending) return HANGUP
       if (frame.event === "start") {
@@ -351,16 +389,19 @@ function createCallAdapter({ backend, now = Date.now }) {
 
   function reap() {
     const at = now()
-    for (const [callId, call] of calls) {
+    for (const [callId, closedAt] of closedCalls) {
+      if (at - closedAt >= CLOSED_TTL_MS) closedCalls.delete(callId)
+    }
+    for (const call of calls.values()) {
       if (callerQueues.has(call.callerKey)) continue
-      if (call.closedAt !== undefined && at - call.closedAt >= CLOSED_TTL_MS) {
-        calls.delete(callId)
-        continue
-      }
-      if (call.ending || at - call.lastSeen >= IDLE_TIMEOUT_MS) {
-        closeCall(call)
-        if (call.cleanup)
-          void serialize(call, () => cleanup(call)).catch(() => {})
+      if (call.ending || at - call.lastSeen >= IDLE_TIMEOUT_MS) closeCall(call)
+    }
+    for (const target of cleanupTargets.values()) {
+      if (target.closedAt === undefined) continue
+      if (at - target.closedAt >= CLOSED_TTL_MS) {
+        cleanupTargets.delete(target.callId)
+      } else if (!callerQueues.has(target.callerKey)) {
+        void serialize(target, () => cleanup(target)).catch(() => {})
       }
     }
   }
