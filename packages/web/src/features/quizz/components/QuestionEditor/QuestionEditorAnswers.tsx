@@ -25,6 +25,7 @@ import { useTranslation } from "react-i18next"
 
 function GrowingAnswer({
   ref: fieldRef,
+  onInput,
   ...props
 }: ComponentProps<"textarea">) {
   const ref = useRef<HTMLTextAreaElement>(null)
@@ -47,7 +48,8 @@ function GrowingAnswer({
       return
     }
 
-    node.style.height = "auto"
+    // Measure the wrapped text independently of the previously assigned height.
+    node.style.height = "0px"
     const border = node.offsetHeight - node.clientHeight
     node.style.height = `${Math.max(44, node.scrollHeight + border)}px`
   }, [])
@@ -82,7 +84,17 @@ function GrowingAnswer({
     }
   }, [fit])
 
-  return <textarea {...props} ref={attach} rows={1} />
+  return (
+    <textarea
+      {...props}
+      ref={attach}
+      rows={1}
+      onInput={(event) => {
+        fit()
+        onInput?.(event)
+      }}
+    />
+  )
 }
 
 const QuestionEditorAnswers = () => {
