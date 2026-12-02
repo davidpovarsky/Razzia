@@ -60,15 +60,7 @@ class Channel:
         self.writer.write(command + "\n")
         self.writer.flush()
         reply = self.reader.readline(4097)
-        if not reply or reply.startswith(("HANGUP", "511 ")):
-            raise ChannelClosed
-        match = re.fullmatch(r"200 result=(-?[0-9]{1,3})(?: [^\r\n]*)?\r?\n", reply)
-        if not match:
-            raise GatewayError("invalid AGI response")
-        result = int(match[1])
-        if result < 0:
-            raise ChannelClosed
-        return result
+        return command_result(reply)
 
     def receive_digit(self, cues, timeout_ms):
         digit = None
@@ -82,6 +74,18 @@ class Channel:
         if digit is not None:
             return digit
         return keypad_digit(self.command(f"WAIT FOR DIGIT {timeout_ms}"))
+
+
+def command_result(reply):
+    if not reply or reply.startswith(("HANGUP", "511 ")):
+        raise ChannelClosed
+    match = re.fullmatch(r"200 result=(-?[0-9]{1,3})(?: [^\r\n]*)?\r?\n", reply)
+    if not match:
+        raise GatewayError("invalid AGI response")
+    result = int(match[1])
+    if result < 0:
+        raise ChannelClosed
+    return result
 
 
 def keypad_digit(result):
@@ -158,24 +162,26 @@ class Adapter:
             ):
                 raise GatewayError("adapter refused request")
             body = response.read(MAX_RESPONSE_BYTES + 1)
-        if len(body) > MAX_RESPONSE_BYTES:
-            raise GatewayError("adapter response too large")
-        message = json.loads(body)
-        if isinstance(message, dict):
-            if message.get("action") == "hangup":
-                return None
-            cues = message.get("cues")
-            if message.get("action") == "continue" and isinstance(cues, list):
-                if len(cues) <= len(PROMPTS) and all(
-                    isinstance(cue, str) and cue in PROMPTS for cue in cues
-                ):
-                    return cues
-        raise GatewayError("invalid adapter response")
+        return adapter_cues(body)
 
 
-def run_call(channel, environment):
-    channel_environment = channel.environment()
-    did = environment.get("TADA_AA_SIP_DID", "")
+def adapter_cues(body):
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise GatewayError("adapter response too large")
+    message = json.loads(body)
+    if isinstance(message, dict):
+        if message.get("action") == "hangup":
+            return None
+        cues = message.get("cues")
+        if message.get("action") == "continue" and isinstance(cues, list):
+            if len(cues) <= len(PROMPTS) and all(
+                isinstance(cue, str) and cue in PROMPTS for cue in cues
+            ):
+                return cues
+    raise GatewayError("invalid adapter response")
+
+
+def make_call(channel_environment, did):
     if (
         not re.fullmatch(DID_PATTERN, did)
         or channel_environment.get("agi_context") != INBOUND_CONTEXT
@@ -184,9 +190,7 @@ def run_call(channel, environment):
             f"PJSIP/{INBOUND_CONTEXT}-"
         )
     ):
-        return
-
-    adapter = Adapter(read_token(environment))
+        return None
     call_id = uuid.uuid4()
     call = {
         "callId": str(call_id),
@@ -194,25 +198,39 @@ def run_call(channel, environment):
         "caller": caller_number(channel_environment),
     }
     # Spread per-call polling across a small window when many calls start together.
-    timeout_ms = 900 + call_id.int % 201
+    return call, 900 + call_id.int % 201
+
+
+def call_event(call, event, digit=None):
+    payload = {**call, "event": event, "eventId": str(uuid.uuid4())}
+    if digit is not None:
+        payload["digit"] = digit
+    return payload
+
+
+def run_call(channel, environment):
+    info = make_call(channel.environment(), environment.get("TADA_AA_SIP_DID", ""))
+    if info is None:
+        return
+    call, timeout_ms = info
+    adapter = Adapter(read_token(environment))
     try:
-        cues = adapter.send({**call, "event": "start", "eventId": str(uuid.uuid4())})
+        cues = adapter.send(call_event(call, "start"))
         if cues is None:
             return
         if channel.command("ANSWER") != 0:
             raise GatewayError("Asterisk did not answer")
         while cues is not None:
             digit = channel.receive_digit(cues, timeout_ms)
-            event = {**call, "event": "poll", "eventId": str(uuid.uuid4())}
-            if digit is not None:
-                event.update(event="digit", digit=digit)
-            cues = adapter.send(event)
+            cues = adapter.send(
+                call_event(call, "digit" if digit is not None else "poll", digit)
+            )
     finally:
         # A second channel signal must not interrupt disconnect cleanup. It stays
         # bounded even when start reached the adapter but its reply was lost.
         signal.signal(signal.SIGHUP, signal.SIG_IGN)
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
-        event = {**call, "event": "hangup", "eventId": str(uuid.uuid4())}
+        event = call_event(call, "hangup")
         for _ in range(2):
             try:
                 adapter.send(event, deadline=1.5)

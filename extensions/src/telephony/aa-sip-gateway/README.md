@@ -39,6 +39,34 @@ adapter owns the access-code, roster and scoring state.
   registration. Check the rendered endpoint, dialplan, module list, audio
   presence, and edge rules before changing the DID's provider destination.
 
+## Optional FastAGI process
+
+The default renderer selects the local executable. Set `--fastagi` to
+render the loopback FastAGI dialplan for an isolated capacity trial.
+Start `tadazz-aa-fastagi.py` with Python 3.12 from a directory that also
+contains `tadazz-aa-sip.agi`. The listener binds to `127.0.0.1:3188`.
+It handles each Asterisk channel asynchronously and preserves the existing
+route, prompt, DTMF and adapter semantics. The channel timeout applies.
+
+Configure `TADA_AA_SIP_DID` and the adapter token for the FastAGI process.
+Provision a distinct `TADA_AA_FASTAGI_TOKEN` of at least 32 characters for
+both Asterisk and FastAGI. The dialplan obtains it through the Asterisk
+`ENV` function, which requires `func_env.so`. Keep dialplan execution
+verbosity and AGI wire debugging disabled because they expose dialplan
+arguments. Keep both listener ports on loopback and keep the token values
+out of command-line arguments.
+
+The default maximum is 2,048 concurrent FastAGI connections. Override
+that count with `--max-connections` according to measured capacity.
+Each session uses one local Asterisk socket and typically one persistent
+socket to the adapter. Size the FastAGI service's file descriptor allowance
+for both connections per active call, plus process overhead. Inspect
+Asterisk channel and task limits independently.
+
+At a fixed call rate and fixture, compare classic AGI and FastAGI on
+process memory, first prompt latency, received DTMF, authoritative scores,
+cleanup and concurrent-call duration.
+
 ## Local adapter exchange
 
 Each JSON POST to http://127.0.0.1:3187/v1/aa-sip/call includes a bearer

@@ -1,0 +1,192 @@
+import asyncio
+import json
+import runpy
+import unittest
+from collections import deque
+from pathlib import Path
+
+from test_gateway import CALLER, CONTINUE, DID, HANGUP, TOKEN
+
+DIRECTORY = Path(__file__).resolve().parent
+FASTAGI_TOKEN = "test-fastagi-token-" * 2
+FASTAGI = runpy.run_path(str(DIRECTORY / "tadazz-aa-fastagi.py"))
+
+
+class FastAgiTest(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.events = []
+        self.adapter_connections = 0
+        self.responses = deque()
+        self.hangup_received = asyncio.Event()
+        self.request_received = asyncio.Event()
+        self.resume_adapter = asyncio.Event()
+        self.backend_tasks = set()
+        self.backend = await asyncio.start_server(self.backend_connection, "127.0.0.1", 0)
+        self.endpoint = self.backend.sockets[0].getsockname()
+        self.gateway = FASTAGI["FastGateway"](DID, FASTAGI_TOKEN, TOKEN, 32, self.endpoint)
+        self.fastagi = await asyncio.start_server(self.gateway.accept, "127.0.0.1", 0)
+        self.address = self.fastagi.sockets[0].getsockname()
+        self.open_clients = []
+
+    async def asyncTearDown(self):
+        self.fastagi.close()
+        await self.fastagi.wait_closed()
+        await self.gateway.stop()
+        for writer in self.open_clients:
+            writer.close()
+            await writer.wait_closed()
+        self.resume_adapter.set()
+        self.backend.close()
+        await self.backend.wait_closed()
+        await asyncio.gather(*self.backend_tasks)
+
+    async def backend_connection(self, reader, writer):
+        task = asyncio.current_task()
+        self.backend_tasks.add(task)
+        self.adapter_connections += 1
+        try:
+            while True:
+                raw = await reader.readuntil(b"\r\n\r\n")
+                request, *headers = raw[:-4].decode().split("\r\n")
+                self.assertEqual(request, "POST /v1/aa-sip/call HTTP/1.1")
+                headers = dict(field.split(": ", 1) for field in headers)
+                self.assertEqual(headers["Authorization"], f"Bearer {TOKEN}")
+                event = json.loads(await reader.readexactly(int(headers["Content-Length"])))
+                self.events.append(event)
+                self.request_received.set()
+                if event["event"] == "hangup":
+                    self.hangup_received.set()
+                directive = self.responses.popleft() if self.responses else HANGUP
+                if directive == "close":
+                    return
+                if directive == "stall":
+                    await self.resume_adapter.wait()
+                    return
+                if directive == "bad_chunk":
+                    writer.write(
+                        b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
+                        b"Transfer-Encoding: chunked\r\n\r\n"
+                        b"999999\r\n"
+                    )
+                    await writer.drain()
+                    continue
+                raw = json.dumps(directive).encode()
+                # Exercise the Node adapter's actual response framing, splitting
+                # the body across two chunks to also check message assembly.
+                chunks = (raw[:5], raw[5:])
+                writer.write(
+                    b"HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\n"
+                    b"Transfer-Encoding: chunked\r\nConnection: keep-alive\r\n\r\n"
+                    + b"".join(f"{len(part):x}\r\n".encode() + part + b"\r\n" for part in chunks)
+                    + b"0\r\n\r\n"
+                )
+                await writer.drain()
+        except (asyncio.IncompleteReadError, ConnectionError):
+            pass
+        finally:
+            writer.close()
+            self.backend_tasks.discard(task)
+
+    async def client(self, token=FASTAGI_TOKEN, did=DID, presentation=0):
+        reader, writer = await asyncio.open_connection(*self.address)
+        self.open_clients.append(writer)
+        writer.write(
+            (
+                "agi_network: yes\n"
+                "agi_network_script: tadazz-aa-sip\n"
+                f"agi_request: agi://127.0.0.1:{self.address[1]}/tadazz-aa-sip\n"
+                "agi_channel: PJSIP/tadazz-aa-inbound-00000001\n"
+                "agi_context: tadazz-aa-inbound\n"
+                f"agi_extension: {did}\n"
+                f"agi_callerid: {CALLER}\n"
+                f"agi_callingpres: {presentation}\n"
+                f"agi_arg_1: {token}\n\n"
+            ).encode()
+        )
+        await writer.drain()
+        return reader, writer
+
+    async def command(self, reader, expected):
+        observed = (await asyncio.wait_for(reader.readline(), 3)).decode().rstrip("\r\n")
+        if expected == "WAIT FOR DIGIT":
+            self.assertRegex(observed, r"^WAIT FOR DIGIT (9[0-9]{2}|10[0-9]{2}|1100)$")
+        else:
+            self.assertEqual(observed, expected)
+
+    async def hangup(self):
+        await asyncio.wait_for(self.hangup_received.wait(), 3)
+
+    async def test_asterisk_session_fastagi_prompt_digits_verdict_and_keepalive(self):
+        self.responses.extend([
+            {"action": "continue", "cues": ["000"]},
+            {"action": "continue", "cues": ["007", "002"]},
+            HANGUP,
+            HANGUP,
+        ])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, 'STREAM FILE tadazz/aa/000 "0123456789*#"')
+        writer.write(b"200 result=50 endpos=320\n")
+        await self.command(reader, 'STREAM FILE tadazz/aa/007 "0123456789*#"')
+        writer.write(b"200 result=51 endpos=320\n")
+        await self.command(reader, 'STREAM FILE tadazz/aa/002 ""')
+        writer.write(b"200 result=0 endpos=800\n")
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual(self.adapter_connections, 1)
+        self.assertEqual([item["event"] for item in self.events],
+                         ["start", "digit", "digit", "hangup"])
+        self.assertEqual([item["digit"] for item in self.events if "digit" in item], ["2", "3"])
+        self.assertTrue(all(item["caller"] == CALLER for item in self.events))
+
+    async def test_rejects_bad_credential_and_wrong_did_before_adapter_request(self):
+        for arguments in ({"token": "wrong"}, {"did": "+442079460003"}):
+            reader, _ = await self.client(**arguments)
+            await self.command(reader, "")
+        self.assertEqual(self.adapter_connections, 0)
+
+    async def test_hangup_while_waiting_for_start_receipt_cancels_and_cleans_up(self):
+        self.responses.extend(["stall", HANGUP])
+        reader, writer = await self.client()
+        await asyncio.wait_for(self.request_received.wait(), 3)
+        writer.write(b"HANGUP\n")
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual([item["event"] for item in self.events], ["start", "hangup"])
+        self.assertEqual(self.events[0]["callId"], self.events[1]["callId"])
+
+    async def test_retries_http_with_same_event_and_treats_peer_eof_as_hangup(self):
+        self.responses.extend(["close", CONTINUE, HANGUP])
+        reader, writer = await self.client(presentation=35)
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "WAIT FOR DIGIT")
+        writer.close()
+        await self.hangup()
+        self.assertEqual(self.events[0], self.events[1])
+        self.assertIsNone(self.events[0]["caller"])
+        self.assertEqual(self.events[2]["event"], "hangup")
+        self.assertNotEqual(self.events[0]["eventId"], self.events[2]["eventId"])
+
+    async def test_finishes_inflight_hangup_cleanup_after_peer_disconnect(self):
+        self.responses.extend([HANGUP, "stall", HANGUP])
+        reader, writer = await self.client()
+        await self.hangup()
+        writer.close()
+        async with asyncio.timeout(3):
+            while len(self.events) < 3:
+                await asyncio.sleep(0.01)
+        await self.command(reader, "")
+        self.assertEqual(self.events[1], self.events[2])
+
+    async def test_rejects_oversize_chunk_before_answering(self):
+        self.responses.extend(["bad_chunk", HANGUP])
+        reader, _ = await self.client()
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual([item["event"] for item in self.events], ["start", "hangup"])
+
+
+if __name__ == "__main__":
+    unittest.main()

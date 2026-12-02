@@ -306,6 +306,19 @@ class ConfigTest(unittest.TestCase):
             self.assertNotIn("Dial(", dialplan)
             self.assertIn("rtpstart=18000\nrtpend=22001\nstrictrtp=yes\n", (output / "rtp.conf").read_text())
 
+    def test_fastagi_mode_preserves_route_and_channel_timeout(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / "fastagi"
+            result = self.render(output, "--fastagi")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            dialplan = (output / "extensions.conf").read_text()
+            self.assertIn(f"exten => {DID},1,", dialplan)
+            self.assertIn("TIMEOUT(absolute)=5400", dialplan)
+            self.assertIn(
+                "AGI(agi://127.0.0.1:3188/tadazz-aa-sip,${ENV(TADA_AA_FASTAGI_TOKEN)})",
+                dialplan,
+            )
+
     def test_direct_render_and_invalid_input(self):
         with tempfile.TemporaryDirectory() as scratch:
             direct_output = Path(scratch) / "direct"

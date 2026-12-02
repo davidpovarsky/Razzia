@@ -18,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--did", required=True, help="exact E.164 Request-URI user")
     parser.add_argument("--bind-ip", type=unicast_address, required=True)
+    parser.add_argument("--fastagi", action="store_true", help="use the optional loopback FastAGI")
     parser.add_argument("--external-ip", type=unicast_address)
     parser.add_argument("--local-net", type=ipaddress.IPv4Network)
     parser.add_argument("--output-dir", type=Path, required=True, help="new staging directory")
@@ -41,6 +42,10 @@ def main():
             )
         )
 
+    agi_target = "/usr/share/asterisk/agi-bin/tadazz-aa-sip.agi"
+    if args.fastagi:
+        agi_target = "agi://127.0.0.1:3188/tadazz-aa-sip,${ENV(TADA_AA_FASTAGI_TOKEN)}"
+
     source = Path(__file__).resolve().parent
     configs = {
         "pjsip.conf": (source / "pjsip.conf.in")
@@ -49,7 +54,8 @@ def main():
         .replace("{{NAT_SETTINGS}}", nat_settings),
         "extensions.conf": (source / "extensions.conf.in")
         .read_text(encoding="ascii")
-        .replace("{{DID}}", args.did),
+        .replace("{{DID}}", args.did)
+        .replace("{{AGI_TARGET}}", agi_target),
         "rtp.conf": (source / "rtp.conf").read_text(encoding="ascii"),
     }
     args.output_dir.mkdir()
