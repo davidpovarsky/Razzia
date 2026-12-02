@@ -1,6 +1,7 @@
 import build from "../../../core/show-library/application-preview-build.json" with { type: "json" }
 import type { ApplicationPreviewFrame } from "../../../core/show-library/application-preview-schema"
 import { getToken } from "@razzia/web/lib/session"
+import { readRuntimeArtifact } from "./runtime-artifact"
 
 export interface ApplicationPreviewMount {
   update(frame: ApplicationPreviewFrame): Promise<void>
@@ -55,36 +56,7 @@ export async function loadApplicationPreviewRuntime(
       throw new Error("Preview unavailable")
     }
 
-    const response = await fetch(
-      `/api/extensions/preview/${publicExample ? "public-runtime" : "runtime"}/${file.sha256}/${name}`,
-      {
-        headers:
-          token && !publicExample ? { Authorization: `Bearer ${token}` } : {},
-        signal,
-        credentials: "same-origin",
-        cache: "no-store",
-        redirect: "error",
-      },
-    )
-
-    if (
-      !response.ok ||
-      Number(response.headers.get("Content-Length")) > 10_000_000
-    ) {
-      throw new Error("Preview unavailable")
-    }
-
-    const bytes = await response.arrayBuffer()
-    const digest = Array.from(
-      new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-      (n) => n.toString(16).padStart(2, "0"),
-    ).join("")
-
-    if (bytes.byteLength !== file.bytes || digest !== file.sha256) {
-      throw new Error("Preview artifact changed")
-    }
-
-    return bytes
+    return readRuntimeArtifact(file, signal, publicExample, token)
   }
   const [module, cssBytes] = await Promise.all([
     read("renderer.mjs"),

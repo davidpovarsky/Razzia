@@ -1,0 +1,68 @@
+import { describe, expect, it, vi } from "vitest"
+import { readRuntimeArtifact } from "../components/game-preview/runtime-artifact"
+
+const content = new TextEncoder().encode("verified preview")
+const sha256 = Array.from(
+  new Uint8Array(await crypto.subtle.digest("SHA-256", content)),
+  (n) => n.toString(16).padStart(2, "0"),
+).join("")
+const file = { name: "renderer.css", bytes: content.byteLength, sha256 }
+const signal = () => new AbortController().signal
+const valid = () => new Response(content)
+
+describe("preview runtime delivery", () => {
+  it("recovers a mismatched deployment via the verified public static asset", async () => {
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(valid())
+    await expect(
+      readRuntimeArtifact(file, signal(), false, "test-token", request),
+    ).resolves.toEqual(content.buffer)
+    expect(request).toHaveBeenCalledTimes(2)
+    expect(request.mock.calls[1]?.[0]).toBe(
+      "/tadazz-application-runtime/renderer.css",
+    )
+    expect(request.mock.calls[1]?.[1]?.headers).toBeUndefined()
+    expect(request.mock.calls[1]?.[1]?.credentials).toBe("omit")
+  })
+
+  it("never falls back after an authentication or authorization denial", async () => {
+    for (const status of [401, 403]) {
+      const request = vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(new Response(null, { status }))
+      await expect(
+        readRuntimeArtifact(file, signal(), false, "token", request),
+      ).rejects.toThrow()
+      expect(request).toHaveBeenCalledTimes(1)
+    }
+  })
+
+  it("rejects mismatched bytes from the fallback", async () => {
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(new Response(new Uint8Array(content.byteLength)))
+    await expect(
+      readRuntimeArtifact(file, signal(), true, undefined, request),
+    ).rejects.toThrow("Preview artifact changed")
+  })
+
+  it("recovers network errors but respects cancellation", async () => {
+    const request = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(new TypeError("network"))
+      .mockResolvedValueOnce(valid())
+    await expect(
+      readRuntimeArtifact(file, signal(), true, undefined, request),
+    ).resolves.toEqual(content.buffer)
+    const controller = new AbortController()
+    controller.abort()
+    request.mockClear()
+    await expect(
+      readRuntimeArtifact(file, controller.signal, true, undefined, request),
+    ).rejects.toThrow()
+    expect(request).not.toHaveBeenCalled()
+  })
+})
