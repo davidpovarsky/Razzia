@@ -594,6 +594,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
         !mediaError && (
           <div
             data-testid="scene-cinema-backdrop"
+            data-studio-element="media"
             className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
           >
             {effectiveMediaType === "video" ? (

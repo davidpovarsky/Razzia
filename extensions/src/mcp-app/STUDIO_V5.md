@@ -54,6 +54,21 @@ scopes before and after invoking the native adapter. No production OAuth
 permission policy is broadened. Native tools are model-only; the existing widget
 allowlist is unchanged.
 
+The isolated temporary launcher permits the `studio-review-local` client to
+request four existing scopes for its validated **public-guest** and
+**loopback-qa** targets: `tadazz.catalog.read`, `tadazz.drafts.read`,
+`tadazz.drafts.write`, and `tadazz.library.write`. A permitted scope is not an
+issued grant: the ordinary OAuth consent, PKCE exchange, live account/grant,
+subject, audience, tenant ownership and per-tool checks still apply. A token
+that has only draft-read/write cannot use the three Studio tools above;
+discovery alone never grants permission. Existing legacy/private launcher
+clients and production OAuth policy remain unchanged.
+
+This four-scope configuration is limited to the authorized temporary review
+integration. The connected production Tadazz Gameshow Manual continues to expose
+its separately deployed legacy 25-tool metadata until a distinct production
+release and connector refresh are authorized.
+
 ## Shared commands
 
 `apply_game_edit` edits a private draft. `apply_studio_game_edit` edits an existing
@@ -222,3 +237,65 @@ metadata. No live production connector URL, deployment or plugin account is
 changed by this commit. A connected plugin with cached legacy metadata must be
 refreshed only after its authorized endpoint serves the new registry. Review
 deployment and UI/HTTP browser acceptance are separate integration gates.
+
+## Packaged plugin instructions and protocol resources
+
+The owned plugin package is `extensions/plugins/tadazz`. Its V5 source metadata
+is version `0.3.0`, with the packaged `skills/studio-authoring/SKILL.md` workflow
+for discovering capabilities, selecting private drafts versus existing native
+games, preserving stable IDs and advanced overrides, handling CAS/idempotency,
+and continuing through either editor. Its existing name, display name,
+default prompt, icon, endpoint, OAuth client and scope configuration remain
+unchanged. This source update is not a publication or a live connector refresh.
+
+The protocol still exposes the existing authoring resources:
+
+- `tadazz://authoring/v1/schema.json` is generated from the actual native
+  `tadaShowV1Schema`, so its card schema already covers the eleven kinds.
+  Native schema breadth does not bypass narrower MCP admission policy.
+- `tadazz://authoring/v1/guide.md` retains the existing generic format,
+  references, semantic-edit, media-rights and demo-preview guidance.
+  V5 workflow detail is in the tool descriptions, capabilities, this document
+  and the new packaged skill.
+- Preview App resources remain controlled by their actual configured renderer
+  adapters. No MCP prompts are registered or added by Studio V5.
+
+The installed production connection named Tadazz Gameshow Manual was observed
+with its legacy 25-tool metadata during this review. The isolated V5 review
+server exposed all 28 tools through real authenticated MCP discovery.
+Production deployment and refreshing that installed connection are separate
+release actions; neither is performed by this documentation/package update.
+
+## Reproduce the actual HTTPS transport proof
+
+`tests/server/studio-v5-transport.ts` is an explicit client-only verifier. It
+uses an ordinary isolated guest, authenticated first-party consent and S256
+PKCE, the official MCP client for discovery/authoring, shared output schemas,
+native API readback and direct JSON-RPC scope-denial assertions. It retains no
+credentials. Configure the normal loopback review client with the existing
+catalog-read, draft-read/write and library-write scopes.
+
+Set `NODE_EXTRA_CA_CERTS` to the review runtime's CA certificate and provide
+`STUDIO_REVIEW_ORIGIN`, `STUDIO_REVIEW_CANDIDATE_SHA`,
+`STUDIO_REVIEW_INDEX_SHA256` and an absolute `STUDIO_REVIEW_REPORT` path.
+Then run from `extensions/src/mcp-app`:
+
+```sh
+corepack pnpm exec tsx --tsconfig tsconfig.json tests/server/studio-v5-transport.ts
+```
+
+The verifier is restricted to HTTPS loopback. It verifies the compiled
+`/studio/games` index bytes before and after the calls; `/` is intentionally
+the dynamic guest entry shell with a changing CSP nonce. The report records
+the product commit, verifier hash, artifact hash, timestamps and actual checks.
+A valid MCP scope denial is a tool-error envelope with `SCOPE_REQUIRED` and
+`mcp/www_authenticate`; do not mistake it for a required HTTP 403.
+
+The recorded review candidate `cfe71dc4de34434beac779fd8690d7384f500ec3`
+passed **67 transport assertions** on 2026-12-01. Its compiled index SHA256 was
+`8929bbf6e7660308ef2468b9f1430d21becd167372113eaee208631841fd0633`.
+The complete secretless report SHA256 was
+`25e947b63db66b46b59bac97b3e32cf5f618a10d6cfef596c551e2383ea5ac33`.
+Earlier SDK challenge-handling and guest-shell pin failures were retained as
+diagnostics. These transport assertions supplement the independent browser
+chain through both editors on the same native game; they do not substitute for it.

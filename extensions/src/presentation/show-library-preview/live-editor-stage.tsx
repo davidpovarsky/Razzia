@@ -10,6 +10,9 @@ import {
 } from "react"
 import { useReducedMotion } from "motion/react"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
+import { applicationCardThemeScope } from "../../core/show-library/application-composition-pin"
+import type { ShowThemeRegistry } from "../../core/show-themes/registry"
+import { tadaShowV1Schema } from "../../core/show-authoring-schema"
 import type { TimelineItem } from "../../core/studio-timeline-schema"
 import type { ScenePresenterProps } from "../scene-presenter"
 import { createEditorPreviewSnapshot } from "./editor-preview-snapshot"
@@ -30,6 +33,11 @@ interface StageProps {
   paused?: boolean
   replay?: number
   mediaRevealed?: boolean
+  /** Static live thumbnails never own animation, sound or a ticking clock. */
+  staticPreview?: boolean
+  appearance?: ApplicationPreviewFrame["appearance"]
+  packageContext?: ApplicationPreviewFrame["packageContext"]
+  themeRegistry?: ShowThemeRegistry
   onQuestionCommitted?: (replay: number) => void
   activeSceneData?: ScenePresenterProps["activeSceneData"]
   children: ReactNode
@@ -60,12 +68,14 @@ function ReadyEditorStage({
   questionPosition,
   activeSceneData,
   onQuestionCommitted,
+  themeRegistry,
 }: {
   frame: ApplicationPreviewFrame
   fallback: ReactNode
   questionPosition?: { number: number; total: number }
   activeSceneData?: ScenePresenterProps["activeSceneData"]
   onQuestionCommitted?: () => void
+  themeRegistry?: ShowThemeRegistry
 }) {
   const [unavailable, setUnavailable] = useState(false)
 
@@ -77,6 +87,7 @@ function ReadyEditorStage({
     <Suspense fallback={fallback}>
       <ApplicationPreviewStage
         frame={frame}
+        themeRegistry={themeRegistry}
         questionPosition={questionPosition}
         activeSceneData={activeSceneData}
         onCommitted={() => onQuestionCommitted?.()}
@@ -104,15 +115,37 @@ export function LiveEditorStagePreview({
   paused = true,
   replay = 0,
   mediaRevealed = false,
+  staticPreview = false,
+  appearance,
+  packageContext,
+  themeRegistry,
   onQuestionCommitted,
   activeSceneData,
   children,
 }: StageProps) {
   const reducedMotion = useReducedMotion()
-  const snapshot = useMemo(
-    () => createEditorPreviewSnapshot(source, timeline, authoredKey),
-    [source, timeline, authoredKey],
-  )
+  const snapshot = useMemo(() => {
+    const snapshot = createEditorPreviewSnapshot(source, timeline, authoredKey)
+    if (!snapshot || !appearance) return snapshot
+    return {
+      ...snapshot,
+      show: tadaShowV1Schema.parse({
+        ...snapshot.show,
+        defaults: {
+          ...snapshot.show.defaults,
+          showTheme: appearance.document.selection,
+        },
+        cards: snapshot.show.cards.map((card) => {
+          const scope = applicationCardThemeScope(
+            appearance,
+            snapshot.scopeIds?.[card.key] ?? card.key,
+            card.themeOverrides,
+          )
+          return scope ? { ...card, themeOverrides: scope } : card
+        }),
+      }),
+    }
+  }, [source, timeline, authoredKey, appearance])
   const chapterIndex =
     snapshot?.chapters.findIndex(
       (chapter) =>
@@ -126,14 +159,36 @@ export function LiveEditorStagePreview({
   ) as ApplicationPreviewFrame["locale"]
   // Source revision is independent of the playback clock.
   const revision = useMemo(
-    () => JSON.stringify([snapshot?.show, authoredKey, selectedLocale, replay]),
-    [snapshot, authoredKey, selectedLocale, replay],
+    () =>
+      JSON.stringify([
+        snapshot?.show,
+        authoredKey,
+        selectedLocale,
+        replay,
+        appearance,
+        packageContext,
+        staticPreview,
+        themeRegistry?.get(
+          snapshot?.show.defaults?.showTheme?.id ?? "",
+          snapshot?.show.defaults?.showTheme?.version ?? "",
+        ),
+      ]),
+    [
+      snapshot,
+      authoredKey,
+      selectedLocale,
+      replay,
+      appearance,
+      packageContext,
+      staticPreview,
+      themeRegistry,
+    ],
   )
   const usesApplicationStage = Boolean(
     enabled &&
     snapshot &&
     chapterIndex >= 0 &&
-    !snapshot.show.defaults?.showComposition,
+    (!snapshot.show.defaults?.showComposition || appearance),
   )
   const committedCallback = useRef(onQuestionCommitted)
   committedCallback.current = onQuestionCommitted
@@ -145,6 +200,13 @@ export function LiveEditorStagePreview({
   const fallback = (
     <div
       data-editor-preview-fallback
+      data-editor-preview-fallback-reason={
+        !snapshot
+          ? "incomplete-draft"
+          : snapshot.show.defaults?.showComposition && !appearance
+            ? "composition-not-admitted"
+            : "renderer-unavailable"
+      }
       className="relative flex h-full min-h-0 w-full flex-1 flex-col"
     >
       {children}
@@ -158,7 +220,7 @@ export function LiveEditorStagePreview({
   if (
     !snapshot ||
     chapterIndex < 0 ||
-    snapshot.show.defaults?.showComposition
+    (snapshot.show.defaults?.showComposition && !appearance)
   ) {
     return fallback
   }
@@ -168,17 +230,19 @@ export function LiveEditorStagePreview({
     chapterIndex,
     role: "manager",
     locale: selectedLocale,
-    reducedMotion: Boolean(reducedMotion),
+    reducedMotion: staticPreview || Boolean(reducedMotion),
     soundEnabled: false,
     mediaRevealed,
     appearanceRevision: replay,
     scopeIds: snapshot.scopeIds,
+    ...(appearance ? { appearance } : {}),
+    ...(packageContext ? { packageContext } : {}),
     clock: {
       epoch: replay,
       sequence: 0,
       elapsedMs,
       deadlineMs,
-      paused,
+      paused: staticPreview || paused,
     },
   }
 
@@ -186,6 +250,7 @@ export function LiveEditorStagePreview({
     <div
       className="relative flex h-full min-h-0 w-full flex-1 flex-col"
       data-editor-preview-renderer="application-native"
+      data-editor-preview-static={staticPreview || undefined}
       lang={selectedLocale}
       dir={selectedLocale === "he" ? "rtl" : "ltr"}
     >
@@ -200,6 +265,7 @@ export function LiveEditorStagePreview({
       >
         <ReadyEditorStage
           frame={frame}
+          themeRegistry={themeRegistry}
           fallback={fallback}
           questionPosition={snapshot.questionPosition}
           activeSceneData={activeSceneData}

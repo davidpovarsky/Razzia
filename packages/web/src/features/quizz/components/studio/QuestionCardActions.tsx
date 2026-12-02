@@ -18,7 +18,7 @@ export function QuestionCardActions({
 
   return (
     <div
-      className={`absolute end-1.5 top-1.5 flex items-center gap-1 group-focus-within:flex group-hover:flex focus-within:flex ${isActive ? "" : "lg:hidden"}`}
+      className={`absolute end-1.5 top-1.5 z-10 flex items-center gap-1 group-focus-within:flex group-hover:flex focus-within:flex ${isActive ? "" : "lg:hidden"}`}
     >
       {onDuplicate && (
         <NativeButton

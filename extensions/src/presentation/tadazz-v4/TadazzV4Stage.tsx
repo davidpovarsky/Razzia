@@ -144,13 +144,30 @@ export const TadazzV4Stage = forwardRef<
       const scale = Math.min(vw / 1920, vh / 1080)
       element.style.setProperty("--scale", String(scale > 0 ? scale : 0.0001))
     }
+    let frame = 0
+    const scheduleFit = () => {
+      if (frame !== 0) {
+        return
+      }
+
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        fit()
+      })
+    }
     fit()
     const observer =
-      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit)
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(scheduleFit)
     observer?.observe(viewport)
     window.addEventListener("resize", fit)
 
     return () => {
+      if (frame !== 0) {
+        cancelAnimationFrame(frame)
+      }
+
       observer?.disconnect()
       window.removeEventListener("resize", fit)
     }
@@ -550,7 +567,9 @@ export const TadazzV4Stage = forwardRef<
         data-theme-palette={paletteTheme?.definition.id}
         data-original-family={originalFamily}
         data-original-theme={originalFamily}
-        data-original-version={originalFamily ? theme?.definition.version : undefined}
+        data-original-version={
+          originalFamily ? theme?.definition.version : undefined
+        }
         data-v4-scene={view?.scene ?? "idle"}
         data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
         data-question-key={data.questionKey ?? ""}

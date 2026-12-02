@@ -85,11 +85,23 @@ export function applicationCardThemeScope(
   }
 
   const merge = (
-    a: Pick<ThemeOverrides, "slots" | "audio">,
-    b: Pick<ThemeOverrides, "slots" | "audio">,
+    a: Pick<ThemeOverrides, "slots" | "audio" | "elements">,
+    b: Pick<ThemeOverrides, "slots" | "audio" | "elements">,
   ) => ({
     slots: { ...a.slots, ...b.slots },
     audio: { ...a.audio, ...b.audio },
+    ...(a.elements || b.elements
+      ? {
+          elements: Object.fromEntries(
+            [
+              ...new Set([
+                ...Object.keys(a.elements ?? {}),
+                ...Object.keys(b.elements ?? {}),
+              ]),
+            ].map((id) => [id, { ...a.elements?.[id], ...b.elements?.[id] }]),
+          ),
+        }
+      : {}),
   })
   const roles: ThemeOverrides["roles"] = {}
   for (const role of ["manager", "player", "spectator"] as const) {

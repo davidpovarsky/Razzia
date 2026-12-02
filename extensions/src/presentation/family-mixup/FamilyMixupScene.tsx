@@ -112,6 +112,7 @@ function FamilyClock({
     <div
       className="fm-clock countdown-floater"
       data-v4="countdown-floater"
+      data-studio-element="timer"
       aria-label={labelsFor(data).timeLeft}
     >
       <span className="fm-clock-time">
@@ -175,6 +176,7 @@ function FamilyAnswers({
     <div
       className={`fm-answers answers ${data.questionImage ? "photo-options" : ""}`}
       data-v4="answer-cards"
+      data-studio-element={recap ? "results" : "answers"}
       data-count={answers.length}
       data-images={hasImages ? "true" : "false"}
       data-results={result ? "true" : "false"}
@@ -194,6 +196,7 @@ function FamilyAnswers({
             disabled={!interactive}
             className={`fm-choice choice-slot tz-card ${interactive ? "is-selectable" : ""} ${data.questionImage ? "photo-option" : ""} ${winner ? "is-favourite" : ""} ${quiz && winner ? "is-correct" : ""} ${quiz && !winner ? "is-incorrect" : ""} ${!recap && selected.has(index) ? "is-selected" : ""}`}
             data-v4-choice={index}
+            data-studio-element={recap ? "results" : `answer:${index}`}
             data-index={index}
             data-testid={`tadazz-card-${index}`}
             data-multi={data.multiSelect ? "true" : undefined}
@@ -210,7 +213,11 @@ function FamilyAnswers({
               interactive ? () => data.onSelectOption?.(index) : undefined
             }
           >
-            <span className="fm-choice-number answer-index" aria-hidden="true">
+            <span
+              className="fm-choice-number answer-index"
+              data-studio-element={recap ? "results" : `answer-badge:${index}`}
+              aria-hidden="true"
+            >
               {offset + index + 1}
             </span>
             <span className="fm-choice-body answer-card">
@@ -239,6 +246,7 @@ function FamilyAnswers({
               <span className="fm-result-line">
                 <span
                   className="result-percentage tz-result-number"
+                  data-studio-element="results"
                   data-target-percentage={percent}
                   style={{
                     visibility:
@@ -345,6 +353,7 @@ function FamilyQuestion({
         className={`fm-question q-frame ${hasPicture ? "photo-question-panel" : ""}`}
         data-v4="question-frame"
         data-testid="tadazz-question-panel"
+        data-studio-element="title"
         data-has-picture={hasPicture ? "true" : "false"}
         data-answer-count={data.answerCount ?? data.answers?.length}
       >
@@ -358,6 +367,7 @@ function FamilyQuestion({
       {data.questionImage && (
         <img
           className="fm-question-image photo-question-img"
+          data-studio-element="media"
           src={data.questionImage}
           alt={data.photoAlt ?? "Question illustration"}
         />
@@ -418,7 +428,11 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
                   : "FAMILY MIX-UP!"}
           </span>
         )}
-        <h1 className="fm-event-title interlude-title" dir="auto">
+        <h1
+          className="fm-event-title interlude-title"
+          data-studio-element="title"
+          dir="auto"
+        >
           {familyOpening ? (
             <>
               Family
@@ -430,7 +444,11 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
           )}
         </h1>
         {(scene.subtitle || scene.description) && (
-          <p className="fm-event-sub interlude-sub" dir="auto">
+          <p
+            className="fm-event-sub interlude-sub"
+            data-studio-element="subtitle"
+            dir="auto"
+          >
             {scene.subtitle || scene.description}
           </p>
         )}
@@ -467,11 +485,12 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
     >
       <header className="fm-board-heading leader-head">
         <span>{final ? "THE RESULTS ARE IN" : labels.liveStandings}</span>
-        <h2>{data.title || labels.leaderboard}</h2>
+        <h2 data-studio-element="title">{data.title || labels.leaderboard}</h2>
       </header>
       <section
         className="fm-board leader-board"
         data-testid="tadazz-leaderboard-screen"
+        data-studio-element="leaderboard"
         data-total-entries={entries.length}
       >
         {entries.slice(offset, offset + 4).map((entry, index) => (
@@ -526,14 +545,18 @@ export function FamilyMixupScene({
     return (
       <FamilyFrame className="fm-recap-world">
         <section className="fm-recap" data-testid="tadazz-screen-recap">
-          <header className="fm-question q-frame">
+          <header className="fm-question q-frame" data-studio-element="title">
             <StageFitText
               as="h2"
               className="fm-question-text q-text"
               text={data.title || labelsFor(data).roundRecap}
             />
             {data.subtitle && (
-              <p className="fm-recap-subtitle" dir="auto">
+              <p
+                className="fm-recap-subtitle"
+                data-studio-element="subtitle"
+                dir="auto"
+              >
                 {data.subtitle}
               </p>
             )}
@@ -589,20 +612,24 @@ export function FamilyMixupWinner({
   name,
   score,
   title,
+  subtitle,
   points,
 }: {
   name?: string
   score?: number
   title: string
+  subtitle?: string
   points?: string
 }) {
   return (
     <FamilyFrame dark className="fm-champion">
       <section className="fm-event-copy">
-        <span className="fm-event-eyebrow">{title}</span>
+        <span className="fm-event-eyebrow" data-studio-element="title" dir="auto">{title}</span>
+        {subtitle ? <p className="fm-event-sub" data-studio-element="subtitle" dir="auto">{subtitle}</p> : null}
         <h1
           className="fm-event-title"
           data-testid="tadazz-winner-name"
+          data-studio-element="leaderboard"
           dir="auto"
         >
           {name || "Thanks for playing!"}

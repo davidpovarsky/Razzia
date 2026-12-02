@@ -1,0 +1,77 @@
+{
+  "format": "tadazz-studio-review-ops-verification-v1",
+  "completedAt": "2026-11-30T15:19:33.728370+00:00",
+  "sourceRoot": "/mnt/development/projects/tadazz-studio-next-20261130",
+  "baseHead": "ae3a903102815b1d2fa318680181590aa956dd76",
+  "launcher": {
+    "path": "extensions/deployment/studio-review-server.ts",
+    "sha256": "cbdf7925b90420aa4ca729eb8ecb60d8d61227baa689b50ce3ef02a3ab3f704e"
+  },
+  "scope": "persistent isolated native review runtime and ops templates only",
+  "unitTests": {
+    "passed": 8,
+    "failed": 0,
+    "receipt": "unit-test.json"
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "receipt": "typecheck.json"
+  },
+  "runtimeSmoke": {
+    "success": true,
+    "receipt": "runtime-smoke.json",
+    "nativeAuth": true,
+    "tenantBoundary": true,
+    "realCompositeSave": true,
+    "uploadExactBytes": true,
+    "mediaRangeAndAuth": true,
+    "socketHandshake": true,
+    "restartPersistence": true
+  },
+  "compiledFixture": {
+    "reused": true,
+    "path": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/web",
+    "acceptedBuildHead": "bd7b329fbc312e3e7e73d3fa75ac6de5f6daa47a",
+    "indexSha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705",
+    "purpose": "runtime-only; not final Studio UI acceptance"
+  },
+  "templates": {
+    "serviceSyntaxExitCode": 0,
+    "caddyAdaptExitCode": 0,
+    "serviceWarning": "Pre-existing unrelated host units reported executable flags/permission denied; template verifier exited 0."
+  },
+  "deployment": {
+    "performed": false,
+    "publicRouteChanged": false,
+    "serviceChanged": false,
+    "siteBuildPerformed": false,
+    "reviewChildStopped": true,
+    "port4390ClosedAtReceipt": true
+  },
+  "retainedPrivateFailedFixtures": [
+    "/tmp/studio-review-ops-U6ahW8",
+    "/tmp/studio-review-ops-QeCNtQ"
+  ],
+  "remainingCoordinatorChecks": [
+    "Pin integrated source/build and run final browser suite",
+    "Run service with systemd hardening and confirm restart",
+    "Validate merged Caddy config, DNS and public HTTPS certificate",
+    "Verify authenticated browser save/upload and live renderer through final public URL",
+    "Archive source/evidence via coordinator without credential receipts"
+  ],
+  "artifacts": {
+    "docs/extensions/reports/studio-next-20261130/ops/README.md": "6b21a3ee69924ad278ec71af684b1fad74385a70d539a64b9f9b68c43fbda1ea",
+    "docs/extensions/reports/studio-next-20261130/ops/caddy-template-check.json": "2f87ba7bc6edf40867b17c19227140f031229b8941f05cacdae7cfdba818c0e8",
+    "docs/extensions/reports/studio-next-20261130/ops/runtime-smoke-attempt1.json": "13ddacb2250b5b569afb07c1ddd7a37e224b5547c8d6e493896281821c2a3997",
+    "docs/extensions/reports/studio-next-20261130/ops/runtime-smoke-attempt2.json": "9dcf76f466ab0a008e6fa6322de9c3aa3be69a0c76a1571aed4e648ab4aaca8a",
+    "docs/extensions/reports/studio-next-20261130/ops/runtime-smoke.json": "711223070b4d4dc1eb7a22e0590ecc2890ebd6c257c06b97ba4c2467b921d0e4",
+    "docs/extensions/reports/studio-next-20261130/ops/runtime-smoke.mjs": "46a7b03c60e04747195abc285bf1628e2f427b194a4988bd3c27e44bd90629aa",
+    "docs/extensions/reports/studio-next-20261130/ops/service-template-check.json": "626c49eaac1ef73f3591b76bbb1770f56ef089a05ddd44cf072cde94983e457a",
+    "docs/extensions/reports/studio-next-20261130/ops/studio-review-server.test.ts": "da69bada88c913328ec7feaa1f4aaca457a3924b778c4c5a0adc07317f98d803",
+    "docs/extensions/reports/studio-next-20261130/ops/studio-review.caddy": "52ac35bc34ff0d89beaaea9f29e63084a1b9e34c9d55bc5cbfd6b2068b77c03a",
+    "docs/extensions/reports/studio-next-20261130/ops/studio-review.service": "bb0a20e7f05328260f700829108d05f37ea72fc272cf1d721437782c60135f86",
+    "docs/extensions/reports/studio-next-20261130/ops/tsconfig.json": "0995065f76efee9824422a12df0db7b7d3552eb71d8851da70d192f1c48096d3",
+    "docs/extensions/reports/studio-next-20261130/ops/typecheck.json": "8a819d8fea49cf4aed550c5299941fae8148a87c33b99e875a24c28a4f77c8bb",
+    "docs/extensions/reports/studio-next-20261130/ops/unit-test.json": "aceda7c86f305a2395df3e840142b2ba9dbdae2e868207e786cbbc48540f8311"
+  }
+}

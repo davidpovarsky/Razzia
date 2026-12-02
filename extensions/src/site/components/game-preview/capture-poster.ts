@@ -39,6 +39,8 @@ async function renderPoster(
   })
 
   if (result.status !== "ready") {
+    signal.throwIfAborted()
+
     return null
   }
 
@@ -104,7 +106,20 @@ async function renderPoster(
 
 /** Render one quiet, paused game frame at a time, independently of user playback. */
 export function captureGamePoster(request: PosterRequest, signal: AbortSignal) {
-  const result = queue.then(() => renderPoster(request, signal))
+  // Full document navigation does not unmount query observers before the
+  // browser tears down their requests. Cancel both active and queued work.
+  const departure = new AbortController()
+  const cancel = () => departure.abort()
+  const combined = AbortSignal.any([signal, departure.signal])
+  window.addEventListener("beforeunload", cancel, { once: true })
+  window.addEventListener("pagehide", cancel, { once: true })
+
+  const result = queue
+    .then(() => renderPoster(request, combined))
+    .finally(() => {
+      window.removeEventListener("beforeunload", cancel)
+      window.removeEventListener("pagehide", cancel)
+    })
   queue = result.then(
     () => undefined,
     () => undefined,

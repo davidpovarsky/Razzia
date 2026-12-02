@@ -5,14 +5,21 @@ import {
 } from "../contracts/schemas.ts"
 
 export class ToolError extends Error {
+  readonly code: ErrorCode
+  readonly details: Partial<
+    Pick<ToolFailure, "currentRevision" | "consentRequestId" | "consentUrl">
+  >
+  readonly retryable: boolean
+
   constructor(
-    readonly code: ErrorCode,
-    readonly details: Partial<
-      Pick<ToolFailure, "currentRevision" | "consentRequestId" | "consentUrl">
-    > = {},
-    readonly retryable = false,
+    code: ErrorCode,
+    details: ToolError["details"] = {},
+    retryable = false,
   ) {
     super(code)
+    this.code = code
+    this.details = details
+    this.retryable = retryable
   }
 }
 

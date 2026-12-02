@@ -1,0 +1,13 @@
+{
+  "extends": "../../../../../extensions/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "typeRoots": [
+      "../../../../../packages/socket/node_modules/@types"
+    ]
+  },
+  "include": [
+    "../../../../../extensions/deployment/studio-review-server.ts",
+    "./studio-review-server.test.ts"
+  ]
+}

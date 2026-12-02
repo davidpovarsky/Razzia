@@ -78,6 +78,7 @@ export function NativeQuestionMedia({
         controls={controls}
         className="absolute bottom-3 left-1/2 z-30 w-full max-w-md -translate-x-1/2 rounded-md"
         data-testid="tadazz-question-audio"
+        data-studio-element="media"
       />
     )
   }
@@ -102,7 +103,11 @@ export function NativeQuestionMedia({
     )
 
   return (
-    <div className="tz-scene-media" data-testid="tadazz-question-media">
+    <div
+      className="tz-scene-media"
+      data-testid="tadazz-question-media"
+      data-studio-element="media"
+    >
       {media.type === "video" ? (
         <video
           ref={(node) => {

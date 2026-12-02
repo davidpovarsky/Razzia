@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react"
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 import { PanelLeft, PanelRight, X } from "lucide-react"
 import NativeButton from "../../../packages/web/src/components/Button"
 import { Button } from "../platform-ui/button"
@@ -22,6 +29,8 @@ export interface EditorWorkspaceProps {
   ariaLabel?: string
   defaultPanel?: string
   closeLabel?: string
+  /** A deliberate selection request opens its inspector on compact layouts. */
+  panelRequest?: { id: string; sequence: number }
 }
 
 /** Shared native-editor and MCP workspace. Closed panels retain their state. */
@@ -33,11 +42,13 @@ export function EditorWorkspace({
   ariaLabel,
   defaultPanel,
   closeLabel = "Close",
+  panelRequest,
 }: EditorWorkspaceProps) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const panelElements = useRef(new Map<string, HTMLElement>())
-  const trigger = useRef<HTMLButtonElement | null>(null)
+  const trigger = useRef<HTMLElement | null>(null)
+  const handledRequest = useRef<string | null>(null)
   const [wide, setWide] = useState(false)
   const [active, setActive] = useState<string | null>(defaultPanel ?? null)
   const leftDockedPanelId = panels.find(
@@ -56,7 +67,7 @@ export function EditorWorkspace({
 
   const modalPanel = active && !docked.has(active) ? active : null
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = root.current
 
     if (!element) {
@@ -82,21 +93,64 @@ export function EditorWorkspace({
     update()
     const observer = new ResizeObserver(update)
     observer.observe(element)
+    window.addEventListener("resize", update)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", update)
+    }
   }, [leftDockedPanelId, rightDockedPanelId])
 
+  useEffect(() => {
+    if (
+      !panelRequest ||
+      handledRequest.current ===
+        `${panelRequest.id}:${panelRequest.sequence}` ||
+      !panels.some((panel) => panel.id === panelRequest.id)
+    ) {
+      return
+    }
+
+    handledRequest.current = `${panelRequest.id}:${panelRequest.sequence}`
+    const requestedPanel = panelElements.current.get(panelRequest.id)
+
+    if (
+      !requestedPanel?.contains(document.activeElement) &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement !== document.body &&
+      root.current?.contains(document.activeElement)
+    ) {
+      trigger.current = document.activeElement
+    }
+
+    const requestedDock = panels.some(
+      (panel) => panel.id === panelRequest.id && panel.dock,
+    )
+    setActive(
+      (root.current?.clientWidth ?? 0) >= 1100 && requestedDock
+        ? null
+        : panelRequest.id,
+    )
+  }, [panelRequest?.id, panelRequest?.sequence, panels])
+
   const close = () => {
-    const returnTo =
-      Array.from(
-        root.current?.querySelectorAll<HTMLButtonElement>(
-          ".editor-workspace-toggle",
-        ) ?? [],
-      ).find(
-        (button) => button.getAttribute("aria-controls") === `${id}-${active}`,
-      ) ?? trigger.current
+    const returnTo = trigger.current?.isConnected
+      ? trigger.current
+      : (Array.from(
+          root.current?.querySelectorAll<HTMLButtonElement>(
+            ".editor-workspace-toggle",
+          ) ?? [],
+        ).find(
+          (button) =>
+            button.getAttribute("aria-controls") === `${id}-${active}`,
+        ) ?? trigger.current)
     setActive(null)
-    returnTo?.focus({ preventScroll: true })
+    // The canvas remains inert until the closed state commits.
+    requestAnimationFrame(() => {
+      if (returnTo?.isConnected && !returnTo.closest("[inert]")) {
+        returnTo.focus({ preventScroll: true })
+      }
+    })
   }
 
   useEffect(() => {

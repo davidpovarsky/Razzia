@@ -1,8 +1,11 @@
-import { StudioConversionDialog } from "./studio/header-controls"
-import { useState } from "react"
+import {
+  StudioConversionDialog,
+  StudioHeaderNavigation,
+} from "./studio/header-controls"
+import { ArrowLeft, Play, Save } from "lucide-react"
+import { useEffect, useRef } from "react"
 import { useCompositeQuizzSave } from "./studio/use-composite-quizz-save"
 import { StudioDraftDialog } from "./studio/studio-draft-dialog"
-import { StudioHistoryControls } from "./studio/studio-history-controls"
 import { useStudioEditor } from "./studio/studio-editor-context"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import Button from "@razzia/web/components/Button"
@@ -19,7 +22,6 @@ const QuizzEditorHeader = () => {
     hasUnsavedChanges,
     saveFailed,
     isNew,
-    savedQuizId,
     isSaving,
     canSave,
     navigationBlocked,
@@ -32,32 +34,86 @@ const QuizzEditorHeader = () => {
     handleReloadConflict,
     handleForceOverwriteConflict,
   } = useCompositeQuizzSave()
-  const { storageIssue, activeTab, setActiveTab } = useStudioEditor()
-  const [advancedMenu, setAdvancedMenu] = useState(false)
-  const needsSave =
-    hasUnsavedChanges || isNew || saveFailed || Boolean(conflict)
+  const { storageIssue, setActiveTab } = useStudioEditor()
+  const headerRef = useRef<HTMLElement>(null)
   const { t } = useTranslation()
 
   const ux = (key: string) =>
     t(key, { ns: "tadazzSite", keySeparator: false, nsSeparator: false })
 
+  useEffect(() => {
+    const root = headerRef.current?.closest<HTMLElement>(".studio-next")
+    const viewport = window.visualViewport
+
+    if (!root) {
+      return
+    }
+
+    const update = () => {
+      const height = viewport?.height ?? window.innerHeight
+      const pinchZoomed = (viewport?.scale ?? 1) > 1.05
+
+      // A keyboard or a short window must leave a real scrolling edit surface.
+      // Pinch zoom keeps the browser's natural viewport and scroll behavior.
+      if (!pinchZoomed) {
+        root.style.setProperty("--studio-viewport-height", `${height}px`)
+      } else {
+        root.style.removeProperty("--studio-viewport-height")
+      }
+
+      root.dataset.shortViewport = String(
+        (pinchZoomed ? window.innerHeight : height) <= 480,
+      )
+    }
+    update()
+    viewport?.addEventListener("resize", update)
+    window.addEventListener("resize", update)
+    window.addEventListener("orientationchange", update)
+
+    return () => {
+      viewport?.removeEventListener("resize", update)
+      window.removeEventListener("resize", update)
+      window.removeEventListener("orientationchange", update)
+      root.style.removeProperty("--studio-viewport-height")
+      delete root.dataset.shortViewport
+    }
+  }, [])
+
+  let saveStatus = "Saved"
+
+  if (hasUnsavedChanges || isNew) {
+    saveStatus = "Unsaved changes"
+  }
+
+  if (saveFailed || conflict) {
+    saveStatus = "Save failed. Try again."
+  }
+
+  if (isSaving) {
+    saveStatus = "Saving…"
+  }
+
   return (
     <header
+      ref={headerRef}
+      data-testid="studio-header"
       aria-busy={isSaving}
-      className="ux-editor-header bg-background border-border z-20 flex w-full max-w-full flex-col overflow-x-hidden border-b shadow-sm"
+      className="ux-editor-header bg-background border-border z-20 flex w-full max-w-full flex-col border-b shadow-sm"
     >
-      {/* Row 1 / Top: Quiz Title + Studio Navigation Tabs + Exit / Save */}
-      <div className="editor-primary-row flex min-h-14 w-full flex-wrap items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4">
+      <div className="editor-primary-row studio-main-toolbar">
         <Button
           type="button"
-          className="ux-editor-secondary px-3 py-2 text-sm"
+          className="ux-editor-secondary studio-header-exit"
+          aria-label={ux("Back to my games")}
+          title={ux("Back to my games")}
           onClick={handleExit}
           data-testid="editor-exit-btn"
         >
-          {ux("Back to my games")}
+          <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
+          <span className="sr-only">{ux("Back to my games")}</span>
         </Button>
         {/* Title input */}
-        <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-4">
+        <div className="studio-next-document-title flex min-w-0 items-center">
           <Controller
             control={control}
             name="subject"
@@ -70,13 +126,13 @@ const QuizzEditorHeader = () => {
                   aria-label={ux("Game title")}
                   autoFocus={window.location.hash === "#title"}
                   dir="auto"
-                  disabled={isSaving || !canSave}
+                  disabled={!canSave}
                   aria-invalid={fieldState.invalid}
                   aria-describedby={
                     fieldState.invalid ? `${field.name}-error` : undefined
                   }
                   className={clsx(
-                    "w-32 shrink-0 sm:w-48 md:w-56",
+                    "w-full min-w-0",
                     fieldState.invalid && "ring-2 ring-red-500",
                   )}
                   placeholder={t("quizz:titleQuizzPlaceholder")}
@@ -90,104 +146,40 @@ const QuizzEditorHeader = () => {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {activeTab !== "questions" && (
-            <Button
-              type="button"
-              className="ux-editor-secondary"
-              onClick={() => setActiveTab("questions")}
-            >
-              {ux("Back to editing")}
-            </Button>
-          )}
-          <Button
-            type="button"
-            className="ux-editor-secondary"
-            onClick={() =>
-              setActiveTab(activeTab === "design" ? "questions" : "design")
-            }
-          >
-            {ux("Design")}
-          </Button>
-          <Button
-            type="button"
-            className="ux-editor-secondary"
-            aria-expanded={advancedMenu}
-            onClick={() => setAdvancedMenu(!advancedMenu)}
-          >
-            {ux("Advanced options")}
-          </Button>
-        </div>
-
-        {/* Right: Exit and Save Buttons */}
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-1.5 sm:ms-auto sm:w-auto sm:gap-2">
-          <StudioHistoryControls disabled={isSaving || !canSave} />
+        <StudioHeaderNavigation disabled={!canSave} />
+        <div className="studio-main-actions flex shrink-0 items-center gap-1.5">
           <span
             role="status"
             data-testid="editor-save-status"
-            className="text-muted-foreground text-xs"
+            className="studio-save-announcement text-muted-foreground text-xs"
           >
-            {ux(
-              isSaving
-                ? "Saving…"
-                : saveFailed || conflict
-                  ? "Save failed. Try again."
-                  : hasUnsavedChanges || isNew
-                    ? "Unsaved changes"
-                    : "Saved",
-            )}
+            {ux(saveStatus)}
           </span>
           <Button
             type="button"
-            className="ux-editor-secondary"
-            disabled={isSaving || !canSave}
+            className="ux-editor-secondary studio-header-preview"
+            data-testid="editor-preview-btn"
+            disabled={!canSave}
+            aria-label={ux("Preview")}
+            title={ux("Preview")}
             onClick={() => setActiveTab("preview")}
           >
-            {ux("Preview")}
+            <Play size={15} aria-hidden="true" />
+            <span className="studio-header-preview-label">{ux("Preview")}</span>
           </Button>
           <Button
             type="button"
-            className={needsSave ? "ux-editor-secondary" : "ux-editor-primary"}
-            disabled={isSaving || !canSave || hasUnsavedChanges || !savedQuizId}
-            onClick={() =>
-              savedQuizId &&
-              window.location.assign(
-                `/studio/prepare?quiz=${encodeURIComponent(savedQuizId)}`,
-              )
-            }
-          >
-            {ux("Host")}
-          </Button>
-          <Button
-            type="button"
-            className={needsSave ? "ux-editor-primary" : "ux-editor-secondary"}
+            className="ux-editor-primary studio-header-save"
             onClick={handleSave}
             disabled={isSaving || !canSave}
             aria-busy={isSaving}
             data-testid="editor-save-btn"
           >
+            <Save size={15} aria-hidden="true" />
             {t("common:save")}
           </Button>
         </div>
       </div>
-
-      {advancedMenu && (
-        <div className="ux-editor-advanced-menu">
-          {(["settings", "participants", "launch"] as const).map((tab) => (
-            <Button
-              key={tab}
-              type="button"
-              className="ux-editor-secondary"
-              onClick={() => {
-                setActiveTab(tab)
-                setAdvancedMenu(false)
-              }}
-            >
-              {t(`extensions:studio.tabs.${tab}`)}
-            </Button>
-          ))}
-        </div>
-      )}
 
       <ConflictDialog
         open={Boolean(conflict)}

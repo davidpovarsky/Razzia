@@ -1,0 +1,389 @@
+import { MIN_ANSWERS } from "@razzia/common/constants"
+import {
+  isQuizExtrasV2,
+  resolveQuestionPlayMode,
+  isSafeThemeAssetUrl,
+  savedThemeScope,
+  updateScopedTheme,
+  createDefaultShowTheme,
+  type ThemeElementStyle,
+  type QuizExtrasV2,
+} from "@razzia/extensions/core"
+import type { StudioSnapshot } from "./studio-snapshot"
+
+export interface StudioElementField {
+  type: "text" | "number" | "url"
+  value: string | number
+  min?: number
+  max?: number
+  step?: number
+  maxLength?: number
+}
+
+export function selectedStudioCard(snapshot: StudioSnapshot) {
+  const extras = snapshot.extras as QuizExtrasV2
+  const item =
+    extras.timeline.find((entry) => entry.id === snapshot.selectedTimelineId) ??
+    extras.timeline.at(0)
+  const index =
+    item?.kind === "question"
+      ? snapshot.questionIds.indexOf(item.questionId)
+      : -1
+
+  return {
+    extras,
+    item,
+    index,
+    question: index >= 0 ? snapshot.values.questions.at(index) : undefined,
+    scene:
+      item && item.kind !== "question"
+        ? extras.scenes[item.sceneId]
+        : undefined,
+  }
+}
+
+export function studioElementField(
+  snapshot: StudioSnapshot,
+  id: string,
+): StudioElementField | null {
+  const { question, scene } = selectedStudioCard(snapshot)
+
+  if (question) {
+    if (id === "title") {
+      return { type: "text", value: question.question, maxLength: 2000 }
+    }
+    if (id === "timer") {
+      return {
+        type: "number",
+        value: question.time,
+        min: 5,
+        max: 3600,
+        step: 1,
+      }
+    }
+    const answer = /^(?:answer|answer-badge):(\d+)$/u.exec(id)
+
+    if (answer && Number(answer[1]) < question.answers.length) {
+      return {
+        type: "text",
+        value: question.answers[Number(answer[1])],
+        maxLength: 2000,
+      }
+    }
+    if (id === "media" && question.media) {
+      return { type: "url", value: question.media.url }
+    }
+  }
+
+  if (scene) {
+    if (id === "title" && "title" in scene) {
+      return { type: "text", value: scene.title ?? "", maxLength: 120 }
+    }
+    if (id === "subtitle" && "subtitle" in scene) {
+      return {
+        type: "text",
+        value: scene.subtitle ?? "",
+        maxLength: scene.kind === "answerRecap" ? 300 : 200,
+      }
+    }
+    if (id === "subtitle" && "description" in scene) {
+      return { type: "text", value: scene.description ?? "", maxLength: 500 }
+    }
+    if (id === "timer") {
+      if (scene.kind === "countdown") {
+        return {
+          type: "number",
+          value: scene.durationSeconds,
+          min: 3,
+          max: 120,
+          step: 1,
+        }
+      }
+      if ("durationMs" in scene) {
+        return {
+          type: "number",
+          value: scene.durationMs / 1000,
+          min: 0.5,
+          max:
+            scene.kind === "media"
+              ? 300
+              : scene.kind === "answerRecap"
+                ? 120
+                : 60,
+          step: 0.5,
+        }
+      }
+    }
+
+    if (id === "media" && "mediaUrl" in scene) {
+      return { type: "url", value: scene.mediaUrl ?? "" }
+    }
+  }
+
+  return null
+}
+
+/** One commit edits authored values, never live remaining-time or calculated scores. */
+export function setStudioElementValue(
+  snapshot: StudioSnapshot,
+  id: string,
+  value: string,
+): boolean {
+  const field = studioElementField(snapshot, id)
+
+  if (!field) {
+    return false
+  }
+  const { question, scene } = selectedStudioCard(snapshot)
+
+  if (field.type === "number") {
+    const number = Number(value)
+
+    if (
+      value.trim() === "" ||
+      !Number.isFinite(number) ||
+      number < (field.min ?? 0) ||
+      number > (field.max ?? Infinity) ||
+      Math.abs(
+        number / (field.step ?? 1) - Math.round(number / (field.step ?? 1)),
+      ) > 0.00001
+    ) {
+      return false
+    }
+    if (question && id === "timer") {
+      question.time = number
+    } else if (scene?.kind === "countdown") {
+      scene.durationSeconds = number
+    } else if (scene && "durationMs" in scene) {
+      scene.durationMs = Math.round(number * 1000)
+    }
+    return true
+  }
+
+  if (field.maxLength && value.length > field.maxLength) {
+    return false
+  }
+  if (field.type === "url") {
+    if (value && !isSafeThemeAssetUrl(value)) {
+      return false
+    }
+    if (question?.media) {
+      question.media.url = value
+    } else if (scene && "mediaUrl" in scene) {
+      scene.mediaUrl = value
+    }
+    return true
+  }
+
+  if (question) {
+    if (id === "title") {
+      question.question = value
+    } else {
+      const answer = /^(?:answer|answer-badge):(\d+)$/u.exec(id)
+
+      if (!answer) {
+        return false
+      }
+      question.answers[Number(answer[1])] = value
+    }
+  } else if (scene) {
+    if (id === "title" && "title" in scene) {
+      scene.title = value
+    } else if (id === "subtitle" && "subtitle" in scene) {
+      scene.subtitle = value
+    } else if (id === "subtitle" && "description" in scene) {
+      scene.description = value
+    } else {
+      return false
+    }
+  }
+
+  return true
+}
+
+// Delete one authored answer atomically, including its local media and style
+// overrides in every archived theme scope. Global per-slot theme defaults stay
+// untouched. A deleted correct answer must be explicitly chosen again.
+export function removeStudioAnswer(
+  snapshot: StudioSnapshot,
+  index: number,
+): boolean {
+  if (!isQuizExtrasV2(snapshot.extras)) {
+    return false
+  }
+  const { question, item, extras } = selectedStudioCard(snapshot)
+
+  if (
+    !question ||
+    item?.kind !== "question" ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= question.answers.length ||
+    question.answers.length <= MIN_ANSWERS
+  ) {
+    return false
+  }
+  const remap = (value: number) => (value > index ? value - 1 : value)
+  question.answers = question.answers.filter((_, i) => i !== index)
+  question.solutions =
+    resolveQuestionPlayMode(question, snapshot.values.gameMode) === "survey"
+      ? []
+      : (question.solutions ?? []).filter((value) => value !== index).map(remap)
+  const local = Object.hasOwn(extras.perQuestion, item.questionId)
+    ? extras.perQuestion[item.questionId]
+    : undefined
+
+  if (local) {
+    if (local.answerVisuals) {
+      local.answerVisuals = local.answerVisuals
+        .filter((visual) => visual.answerIndex !== index)
+        .map((visual) => ({
+          ...visual,
+          answerIndex: remap(visual.answerIndex),
+        }))
+    }
+
+    const scoped = local.themeOverrides
+
+    if (scoped) {
+      for (const entry of [scoped, ...(scoped.history ?? [])]) {
+        const { elements } = entry.overrides
+        if (!elements) {
+          continue
+        }
+        const next: Record<string, ThemeElementStyle> = {}
+        for (const [id, value] of Object.entries(elements)) {
+          const match = /^(answer|answer-badge):(\d+)$/u.exec(id)
+
+          if (!match) {
+            next[id] = value
+          } else if (Number(match[2]) !== index) {
+            next[`${match[1]}:${remap(Number(match[2]))}`] = value
+          }
+        }
+        entry.overrides.elements = next
+      }
+    }
+  }
+
+  return true
+}
+
+export function studioElementStyle(
+  snapshot: StudioSnapshot,
+  id: string,
+): ThemeElementStyle {
+  const { extras, item } = selectedStudioCard(snapshot)
+  const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const scope =
+    item?.kind === "question"
+      ? extras.perQuestion[item.questionId]?.themeOverrides
+      : item
+        ? extras.scenes[item.sceneId]?.themeOverrides
+        : undefined
+
+  return {
+    ...theme.overrides.elements?.[id],
+    ...savedThemeScope(scope, theme).elements?.[id],
+  }
+}
+
+export type StudioStyleScope = "card" | "type" | "selected" | "game"
+
+export function applyStudioElementStyle(
+  snapshot: StudioSnapshot,
+  id: string,
+  patch: Partial<ThemeElementStyle> | null,
+  scope: StudioStyleScope,
+  selectedIds: string[] = [],
+) {
+  if (!isQuizExtrasV2(snapshot.extras)) {
+    return
+  }
+  const { extras, item } = selectedStudioCard(snapshot)
+  const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const change = (elements: Record<string, ThemeElementStyle> = {}) => {
+    const next = structuredClone(elements)
+
+    if (patch === null) {
+      delete next[id]
+    } else {
+      next[id] = { ...next[id], ...patch }
+    }
+    return next
+  }
+
+  if (scope === "game") {
+    extras.defaults.showTheme = {
+      ...theme,
+      overrides: {
+        ...theme.overrides,
+        elements: change(theme.overrides.elements),
+      },
+    }
+
+    return
+  }
+
+  const effectiveKind = (entry: QuizExtrasV2["timeline"][number]) =>
+    entry.kind === "question"
+      ? (snapshot.values.questions[
+          snapshot.questionIds.indexOf(entry.questionId)
+        ]?.playMode ?? snapshot.values.gameMode)
+      : entry.kind
+  for (const entry of extras.timeline) {
+    if (scope === "card" && entry.id !== item?.id) {
+      continue
+    }
+    if (scope === "selected" && !selectedIds.includes(entry.id)) {
+      continue
+    }
+    if (
+      scope === "type" &&
+      (!item || effectiveKind(entry) !== effectiveKind(item))
+    ) {
+      continue
+    }
+    const current =
+      entry.kind === "question"
+        ? extras.perQuestion[entry.questionId]?.themeOverrides
+        : extras.scenes[entry.sceneId]?.themeOverrides
+    const overrides = savedThemeScope(current, theme)
+    const next = updateScopedTheme(current, theme, {
+      ...overrides,
+      elements: change(overrides.elements),
+    })
+
+    if (entry.kind === "question") {
+      extras.perQuestion[entry.questionId] = {
+        ...extras.perQuestion[entry.questionId],
+        themeOverrides: next,
+      }
+    } else if (extras.scenes[entry.sceneId]) {
+      extras.scenes[entry.sceneId].themeOverrides = next
+    }
+  }
+}
+
+export function studioElementLabel(id: string, he = false): string {
+  const names: Record<string, [string, string]> = {
+    title: ["כותרת", "Title"],
+    subtitle: ["כותרת משנה", "Subtitle"],
+    timer: ["טיימר", "Timer"],
+    answers: ["תשובות", "Answers"],
+    media: ["מדיה", "Media"],
+    background: ["רקע הבמה", "Stage background"],
+    results: ["תוצאות", "Results"],
+    leaderboard: ["טבלת מובילים", "Leaderboard"],
+    animation: ["אנימציה", "Animation"],
+  }
+  const answer = /^(answer|answer-badge):(\d+)$/u.exec(id)
+
+  if (answer) {
+    return `${he ? (answer[1] === "answer" ? "תשובה" : "מספר תשובה") : answer[1] === "answer" ? "Answer" : "Answer number"} ${Number(answer[2]) + 1}`
+  }
+  if (id.startsWith("overlay:")) {
+    return he ? "שכבה גרפית" : "Graphic layer"
+  }
+  return names[id]?.[he ? 0 : 1] ?? id
+}

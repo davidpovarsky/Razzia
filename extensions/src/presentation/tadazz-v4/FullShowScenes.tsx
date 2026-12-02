@@ -127,8 +127,14 @@ function Head({
       {title && (
         <div className="full-head">
           {eyebrow && <div className="full-eyebrow">{eyebrow}</div>}
-          <h2 className="full-title">{title}</h2>
-          {subtitle && <p className="full-subtitle">{subtitle}</p>}
+          <h2 className="full-title" data-studio-element="title">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="full-subtitle" data-studio-element="subtitle">
+              {subtitle}
+            </p>
+          )}
         </div>
       )}
     </>
@@ -724,7 +730,7 @@ export function GrandOpening({ data }: { data: FullShowInput }) {
       <div className="full-portal full-opening-portal portal-two" />
       <div className="full-opening-shock" />
       <BrandLogo className="full-opening-logo" />
-      <h2 className="full-opening-tag">
+      <h2 className="full-opening-tag" data-studio-element="title">
         {data.title ||
           text("fullShow.openingTitle", "THE STORY STARTS WITH YOU")}
       </h2>

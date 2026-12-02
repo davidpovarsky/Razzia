@@ -342,7 +342,8 @@ export function PackageStage({
     sandboxSupported &&
     !capabilityUnavailable &&
     !assetsUnavailable &&
-    (capabilityPending || (assetsPending && mountedFrameKey.current !== frameKey))
+    (capabilityPending ||
+      (assetsPending && mountedFrameKey.current !== frameKey))
   const available = Boolean(
     sandboxSupported &&
     !pending &&

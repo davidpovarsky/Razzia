@@ -12,7 +12,7 @@
     "resolveJsonModule": true,
     "types": ["node"],
     "typeRoots": ["../../node_modules/@types"],
-    "lib": ["ES2022", "DOM"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "paths": {
       "@razzia/socket/*": ["../../../packages/socket/src/*"],
       "@razzia/common/*": ["../../../packages/common/src/*"],
@@ -38,8 +38,10 @@
       "@razzia/socket/services/config": [
         "../../../packages/socket/src/services/config.ts"
       ],
-      "@razzia/socket/env": ["../../../packages/socket/src/env.ts"]
-    }
+      "@razzia/socket/env": ["../../../packages/socket/src/env.ts"],
+      "@razzia/extensions/server": ["../../../extensions/src/server/index.ts"]
+    },
+    "jsx": "react-jsx"
   },
   "include": [
     "contracts/**/*.ts",

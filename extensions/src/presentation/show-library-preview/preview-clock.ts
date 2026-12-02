@@ -21,3 +21,22 @@ export function previewVotingDeadline(
 
   return { remainingMs, wallDeadlineMs: wallNow + remainingMs }
 }
+
+/** Frozen native countdown input, derived only from the existing preview clock. */
+export function previewCountdownRemainingMs(
+  clock: Pick<DemoClockSnapshot, "elapsedMs" | "deadlineMs">,
+  seconds: number | null,
+): number | undefined {
+  if (seconds === null || seconds <= 0) return undefined
+
+  if (!Number.isFinite(seconds)) {
+    throw new Error("show-preview:invalid-clock")
+  }
+
+  const durationMs = seconds * 1000
+  const deadline = previewVotingDeadline(clock, 0)
+
+  // A reading lead-in may put the deadline beyond the voting duration. A
+  // missing deadline in a still editor frame displays the authored duration.
+  return Math.min(durationMs, deadline?.remainingMs ?? durationMs)
+}

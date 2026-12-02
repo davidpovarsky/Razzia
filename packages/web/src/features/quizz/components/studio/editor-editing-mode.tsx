@@ -1,11 +1,12 @@
 import { MAX_POINTS } from "@razzia/common/constants"
 import { isMultiOptions } from "@razzia/common/questions/options"
-import ToggleGroup from "@razzia/web/components/ToggleGroup"
+import { advancedEditorPreference } from "./simple-studio-model"
 import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { Settings2 } from "lucide-react"
 import {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
@@ -26,8 +27,31 @@ const EditorEditingModeContext = createContext<EditorEditingMode>({
 
 /** Presentation state only: switching modes never changes the saved game. */
 export function EditorEditingModeProvider({ children }: PropsWithChildren) {
-  const [advanced, setAdvanced] = useState(false)
-  const value = useMemo(() => ({ advanced, setAdvanced }), [advanced])
+  const [advanced, setAdvancedState] = useState(() => {
+    try {
+      return advancedEditorPreference(
+        window.localStorage.getItem("tadazz.studio.editor-mode:v5"),
+      )
+    } catch {
+      return false
+    }
+  })
+  const setAdvanced = useCallback((next: boolean) => {
+    setAdvancedState(next)
+
+    try {
+      window.localStorage.setItem(
+        "tadazz.studio.editor-mode:v5",
+        next ? "advanced" : "simple",
+      )
+    } catch {
+      // Optional view preference; the shared document is never changed.
+    }
+  }, [])
+  const value = useMemo(
+    () => ({ advanced, setAdvanced }),
+    [advanced, setAdvanced],
+  )
 
   return (
     <EditorEditingModeContext.Provider value={value}>
@@ -90,14 +114,11 @@ export function QuestionCustomSettingsNotice() {
         <Settings2 aria-hidden="true" className="size-3.5 shrink-0" />
         {t("extensions:studio.editing.customSettings")}
       </p>
-      <p className="text-muted-foreground mt-1 leading-relaxed">
-        {t("extensions:studio.editing.customSettingsHint")}
-      </p>
     </div>
   )
 }
 
-/** Available for every selected card, including an opening or existing scene. */
+/** Both editors remain available in the same navigation position for every card. */
 export function EditorEditingModeControl() {
   const { advanced, setAdvanced } = useEditorEditingMode()
   const { t, i18n } = useTranslation()
@@ -106,20 +127,23 @@ export function EditorEditingModeControl() {
     <div
       data-testid="editor-editing-mode"
       data-mode={advanced ? "advanced" : "simple"}
-      className="order-4 w-full min-w-0 sm:order-none sm:w-auto"
+      className="studio-editor-mode-control"
+      role="group"
+      aria-label={t("extensions:studio.editing.modeLabel")}
+      dir={i18n.dir()}
     >
-      <ToggleGroup
-        aria-label={t("extensions:studio.editing.modeLabel")}
-        dir={i18n.dir()}
-        value={advanced ? "advanced" : "simple"}
-        onChange={(next) => setAdvanced(next === "advanced")}
-        items={[
-          { value: "simple", label: t("extensions:studio.editing.simple") },
-          { value: "advanced", label: t("extensions:studio.editing.advanced") },
-        ]}
-        itemMetadata={(value) => ({ "data-testid": `editor-mode-${value}` })}
-        className="h-auto w-full [&>button]:min-h-8 [&>button]:flex-1 [&>button]:justify-center [&>button]:px-2.5 [&>button]:text-xs [&>button]:whitespace-normal"
-      />
+      {(["simple", "advanced"] as const).map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          data-testid={`studio-mode-${mode}`}
+          aria-pressed={(mode === "advanced") === advanced}
+          aria-controls="studio-content"
+          onClick={() => setAdvanced(mode === "advanced")}
+        >
+          {t(`extensions:studio.editing.${mode}`)}
+        </button>
+      ))}
     </div>
   )
 }

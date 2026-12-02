@@ -7,6 +7,7 @@ import {
   scopedThemeOverridesSchema,
   showThemeSelectionSchema,
   createDefaultShowTheme,
+  themeElementStyleSchema,
   SHOW_THEME_SLOTS,
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_ROLES,
@@ -216,7 +217,7 @@ export function studioCapabilities(
     nativeLibrary,
     assetReferenceEdits,
     theme: {
-      elementProperties: [],
+      elementProperties: Object.keys(themeElementStyleSchema.shape),
       slots: [...SHOW_THEME_SLOTS],
       audioEvents: [...SHOW_THEME_AUDIO_EVENTS],
       roles: [...SHOW_THEME_ROLES],

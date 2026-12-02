@@ -1,5 +1,10 @@
 # First-party draft adapter — M3A source candidate
 
+This document retains the original M3A adapter boundary and its historical
+validation record. For the composed issuer/native Studio V5 bridge and current
+28-tool contract, see [OAUTH.md](OAUTH.md) and [STUDIO_V5.md](../STUDIO_V5.md).
+Those later integration results do not rewrite the historical evidence below.
+
 Unmounted and unvalidated. `await createFirstPartyApp(options)` prepares an
 isolated Hono fetch adapter after the real account service has bootstrapped.
 Startup requires an existing regular account DB at the explicit CONFIG_PATH,

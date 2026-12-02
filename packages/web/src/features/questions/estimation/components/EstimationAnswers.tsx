@@ -51,7 +51,10 @@ const EstimationAnswers = ({
 
   if (readOnly) {
     return (
-      <div className="mx-auto mb-6 flex w-full max-w-7xl flex-col gap-3 px-2 pt-6">
+      <div
+        data-studio-element="answers"
+        className="mx-auto mb-6 flex w-full max-w-7xl flex-col gap-3 px-2 pt-6"
+      >
         <div className="relative h-4 rounded-full bg-white/90 shadow-md">
           <div className="anim-slider-fill-slow bg-primary absolute inset-y-0 left-0 rounded-full" />
           <div className="anim-slider-thumb-slow bg-primary absolute top-1/2 size-11 -translate-1/2 rounded-full border-5 border-white shadow-lg" />
@@ -70,6 +73,7 @@ const EstimationAnswers = ({
 
   return (
     <div
+      data-studio-element="answers"
       className={clsx("mx-auto mb-4 flex w-full flex-col px-2", {
         "flex-1 justify-center": fill,
         "max-w-7xl": isSlider,

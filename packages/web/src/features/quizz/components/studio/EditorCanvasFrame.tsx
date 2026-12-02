@@ -35,6 +35,8 @@ export function EditorCanvasFrame({
     <div className="editor-canvas-frame" ref={available}>
       <div
         className="editor-canvas-frame-stage"
+        data-testid="studio-stage-frame"
+        data-aspect={aspect}
         style={{
           width,
           height: width / ratio,

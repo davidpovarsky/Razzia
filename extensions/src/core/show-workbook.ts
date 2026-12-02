@@ -6,6 +6,7 @@ import {
 } from "./show-themes/selection"
 import {
   createStudioDefaults,
+  studioDefaultsSchema,
   sceneAudioSchema,
   type AnswerRecapMode,
   type SceneAdvanceMode,
@@ -1893,7 +1894,16 @@ export function parseTadaShowWorkbook(buffer: Uint8Array): TadaShowV1 {
         })
       : undefined
   const motionKit = showMap.get("motionKit")
+  const presentationLocale = showMap.get("presentationLocale")
   const preservedDefaults = createStudioDefaults({
+    ...(presentationLocale
+      ? {
+          presentationLocale:
+            studioDefaultsSchema.shape.presentationLocale.parse(
+              presentationLocale,
+            ),
+        }
+      : {}),
     ...(showMap.get("themeHistoryJson")
       ? {
           themeHistory: showThemeSelectionSchema
@@ -2028,6 +2038,10 @@ export function exportTadaShowWorkbook(
       "tadazzBackgroundJson",
       JSON.stringify(show.defaults.tadazzBackground),
     ])
+  }
+
+  if (show.defaults?.presentationLocale) {
+    showData.push(["presentationLocale", show.defaults.presentationLocale])
   }
 
   if (show.defaults?.motionKit) {

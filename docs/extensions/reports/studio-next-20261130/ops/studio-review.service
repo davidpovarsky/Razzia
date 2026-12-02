@@ -1,0 +1,24 @@
+# Coordinator-owned template. Replace RELEASE_ROOT and SITE_DIST before install.
+# Do not load any production EnvironmentFile. Activation follows local/public QA.
+[Unit]
+Description=Tadazz Studio isolated review
+After=network.target
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=RELEASE_ROOT
+ExecStart=/usr/local/bin/node RELEASE_ROOT/packages/socket/node_modules/tsx/dist/cli.mjs --tsconfig RELEASE_ROOT/tsconfig.json RELEASE_ROOT/extensions/deployment/studio-review-server.ts --state-dir /mnt/development/runtime/studio-review-20261130 --site-dist SITE_DIST --origin https://studio-review-130-110-238-163.nip.io --port 4390
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/mnt/development/runtime/studio-review-20261130
+# The service owns only this persistent review state. No shared config mounts.
+[Install]
+WantedBy=multi-user.target

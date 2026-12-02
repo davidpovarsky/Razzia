@@ -14,18 +14,25 @@ export function TadazzMessageScreen({
   eyebrow,
   headline,
   sub,
+  element,
 }: {
   eyebrow?: string
   headline?: string
   sub?: string
+  element?: "results" | "leaderboard"
 }) {
   return (
-    <div className="tz-x-center" data-testid="tadazz-screen-message">
+    <div className="tz-x-center" data-testid="tadazz-screen-message" data-studio-element={element}>
       {eyebrow && <div className="tz-x-sub">{eyebrow}</div>}
-      {headline && <div className="tz-x-headline">{headline}</div>}
+      {headline && (
+        <div className="tz-x-headline" data-studio-element="title">
+          {headline}
+        </div>
+      )}
       {sub && (
         <div
           className="tz-x-sub"
+          data-studio-element="subtitle"
           style={{ letterSpacing: ".14em", fontSize: 28 }}
         >
           {sub}
@@ -69,8 +76,14 @@ export function TadazzCountdownScreen({
 
   return (
     <div className="tz-x-center" data-testid="tadazz-screen-countdown">
-      {title && <div className="tz-x-sub">{title}</div>}
-      <div className="tz-x-big">{displayed}</div>
+      {title && (
+        <div className="tz-x-sub" data-studio-element="title">
+          {title}
+        </div>
+      )}
+      <div className="tz-x-big" data-studio-element="timer">
+        {displayed}
+      </div>
     </div>
   )
 }
@@ -95,11 +108,15 @@ export function TadazzRecapScreen({
       <div className="tz-x-eyebrow">
         {tx("recapEyebrow", "THE AUDIENCE HAS SPOKEN")}
       </div>
-      <div className="tz-x-title" style={{ fontSize: 72 }}>
+      <div
+        className="tz-x-title"
+        data-studio-element="title"
+        style={{ fontSize: 72 }}
+      >
         {title || tx("recapTitle", "ANSWER RECAP")}
       </div>
       <div className="tz-x-underline" />
-      <div className="tz-recap-rows">
+      <div className="tz-recap-rows" data-studio-element="results">
         {items.length === 0 && (
           <div className="tz-x-sub" style={{ textAlign: "center" }}>
             {tx("noResponses", "No responses recorded yet.")}

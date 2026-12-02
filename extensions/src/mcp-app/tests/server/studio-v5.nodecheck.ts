@@ -83,7 +83,7 @@ const allKinds = () => ({
 const style = {
   themeId: "family-mixup",
   themeVersion: "1.0.0",
-  overrides: {},
+  overrides: { elements: { title: { color: "#aa33ff" } } },
 }
 const config = {
   issuer: `${origin}/oauth`,

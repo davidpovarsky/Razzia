@@ -22,10 +22,19 @@ export function StageFitText({
   useLayoutEffect(() => {
     const box = frame.current,
       child = content.current
-    if (!box || !child) return
+
+    if (!box || !child) {
+      return
+    }
+
     let stopped = false
-    const fit = () => {
-      if (stopped) return
+    let rafId = 0
+    let lastSignature = ""
+    const fit = (force = false) => {
+      if (stopped) {
+        return
+      }
+
       const css = getComputedStyle(box)
       const max = parseFloat(css.fontSize)
       const w =
@@ -36,34 +45,69 @@ export function StageFitText({
         box.clientHeight -
         parseFloat(css.paddingTop) -
         parseFloat(css.paddingBottom)
-      if (!(w > 0 && h > 0 && max > 0)) return
+
+      if (!(w > 0 && h > 0 && max > 0)) {
+        return
+      }
+
+      const signature = `${Math.round(w * 10)}x${Math.round(h * 10)}@${max}`
+
+      if (!force && signature === lastSignature) {
+        return
+      }
+
+      lastSignature = signature
       const fits = () =>
         child.scrollHeight <= h + 1 && child.scrollWidth <= w + 1
-      child.style.fontSize = max + "px"
+      child.style.fontSize = `${max}px`
+
       if (!fits()) {
         let low = Math.min(minFontSize, max),
           high = max
-        for (let i = 0; i < 9; i++) {
+        for (let i = 0; i < 9; i += 1) {
           const mid = (low + high) / 2
-          child.style.fontSize = mid + "px"
-          if (fits()) low = mid
-          else high = mid
+          child.style.fontSize = `${mid}px`
+
+          if (fits()) {
+            low = mid
+          } else {
+            high = mid
+          }
         }
-        child.style.fontSize = low + "px"
+        child.style.fontSize = `${low}px`
       }
+
       box.dataset.fitOverflow = String(!fits())
     }
-    fit()
-    const observer = new ResizeObserver(fit)
+    const scheduleFit = () => {
+      if (stopped || rafId) {
+        return
+      }
+
+      rafId = requestAnimationFrame(() => {
+        rafId = 0
+        fit()
+      })
+    }
+    const forceFit = () => fit(true)
+    fit(true)
+    const observer = new ResizeObserver(scheduleFit)
     observer.observe(box)
-    void document.fonts.ready.then(fit)
-    document.fonts.addEventListener("loadingdone", fit)
+    void document.fonts.ready.then(forceFit)
+    document.fonts.addEventListener("loadingdone", forceFit)
+
     return () => {
       stopped = true
+
+      if (rafId) {
+        cancelAnimationFrame(rafId)
+      }
+
       observer.disconnect()
-      document.fonts.removeEventListener("loadingdone", fit)
+      document.fonts.removeEventListener("loadingdone", forceFit)
     }
   }, [text, className, style?.fontSize, minFontSize])
+
   return (
     <Tag
       ref={(node) => {

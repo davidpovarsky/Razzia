@@ -102,7 +102,10 @@ export function ChoiceResultsView({
     <div className="flex h-full min-h-0 w-full flex-1 flex-col justify-between overflow-hidden px-3 py-2 sm:p-4">
       <div className="mx-auto flex h-full min-h-0 w-full max-w-7xl flex-1 flex-col items-center justify-center gap-2 overflow-hidden sm:gap-4">
         {!hideHeading && (
-          <h2 className="max-w-4xl shrink-0 text-center text-lg leading-tight font-black tracking-tight break-words text-white drop-shadow-2xl sm:text-2xl md:text-3xl lg:text-4xl">
+          <h2
+            data-studio-element="title"
+            className="max-w-4xl shrink-0 text-center text-lg leading-tight font-black tracking-tight break-words text-white drop-shadow-2xl sm:text-2xl md:text-3xl lg:text-4xl"
+          >
             {question}
           </h2>
         )}

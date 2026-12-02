@@ -1,7 +1,9 @@
-import { useEditorEditingMode } from "../studio/editor-editing-mode"
 import {
-  isQuizExtrasV2,
-  nativeBundleToAuthoredShow,
+  StudioCanvasEditor,
+  StudioPreviewAdmission,
+} from "../studio/studio-canvas-editor"
+import { useStudioPreviewSource } from "../studio/studio-preview-source"
+import {
   resolveCardStageAnimations,
   resolveQuestionDecoration,
   resolveShowTheme,
@@ -33,10 +35,7 @@ import ToggleGroup from "@razzia/web/components/ToggleGroup"
 import { NativeGameSurface } from "@razzia/web/features/game/components/tadazz-show/NativeGameLayout"
 import { ChoiceResultsView } from "@razzia/web/features/game/components/tadazz-show/choice-results-view"
 import { QUESTION_PRESENTATIONS } from "@razzia/web/features/questions/presentation"
-import {
-  useQuizzEditor,
-  type QuizzFormValues,
-} from "@razzia/web/features/quizz/contexts/quizz-editor-context"
+import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useInstalledThemeCatalog } from "../studio/installed-theme-catalog"
 import { useStudioEditor } from "../studio/studio-editor-context"
 import { Eye, EyeOff, RotateCcw } from "lucide-react"
@@ -46,12 +45,10 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from "react"
 import { flushSync } from "react-dom"
-import { useFormContext, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { EditorPreviewViewport } from "./EditorPreviewViewport"
 import { EditorCanvasFrame } from "../studio/EditorCanvasFrame"
@@ -65,24 +62,25 @@ export function QuestionLivePreview({
   workspace?: boolean
 }) {
   const { t, i18n } = useTranslation()
-  const { advanced } = useEditorEditingMode()
   const id = useId()
   const {
     currentQuestion: question,
     currentQuestionId,
     extras,
     gameMode,
-    questions,
-    questionIds,
   } = useQuizzEditor()
-  const { defaults, timeline, scenes, selectedTimelineIndex } =
-    useStudioEditor()
-  const { control } = useFormContext<QuizzFormValues>()
-  const subject = useWatch({ control, name: "subject" })
+  const {
+    defaults,
+    timeline,
+    selectedTimelineIndex,
+    selectedElement,
+    canvasEditing,
+    setCanvasEditing,
+  } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
   const reducedMotion = useReducedMotion()
   const [phase, setPhase] = useState<PreviewPhase>("answers")
-  const [aspect, setAspect] = useState<"16:9" | "4:3">("16:9")
+  const aspect = "16:9" as const
   const [visible, setVisible] = useState(true)
   const [revealed, setRevealed] = useState(false)
   const [replay, setReplay] = useState(0)
@@ -127,6 +125,13 @@ export function QuestionLivePreview({
       }
 
       if (
+        current.deadlineMs !== null &&
+        current.elapsedMs >= current.deadlineMs
+      ) {
+        setCanvasEditing(true)
+      }
+
+      if (
         current.deadlineMs === null ||
         current.elapsedMs < current.deadlineMs
       ) {
@@ -145,7 +150,7 @@ export function QuestionLivePreview({
     tick()
 
     return () => clearTimeout(timer)
-  }, [animatedQuestion, question, previewClock, replay])
+  }, [animatedQuestion, question, previewClock, replay, setCanvasEditing])
   useEffect(() => () => cancelPresentation.current(), [])
   useEffect(() => {
     if (!visible) {
@@ -190,6 +195,7 @@ export function QuestionLivePreview({
     [animatedQuestion, phase, previewClock, question, replay, visible],
   )
   const replayQuestion = () => {
+    setCanvasEditing(false)
     cancelPresentation.current()
     setPresentedReplay(null)
     previewClock.replay()
@@ -204,6 +210,7 @@ export function QuestionLivePreview({
     setReplay((value) => value + 1)
   }
   const selectPhase = (next: PreviewPhase) => {
+    setCanvasEditing(true)
     cancelPresentation.current()
     previewClock.pause()
     setAnimatedQuestion(null)
@@ -266,34 +273,31 @@ export function QuestionLivePreview({
     question.media?.type === "image" ? perQuestion?.reveal : undefined
   const revealTime = revealed ? (reveal?.durationMs ?? 0) : 0
 
-  const authoredSource = useMemo(() => {
-    if (!extras) {
-      return null
+  const {
+    source: authoredSource,
+    themeRegistry,
+    appearance,
+    packageContext,
+    admission,
+  } = useStudioPreviewSource()
+  useEffect(() => {
+    if (selectedElement === "results") {
+      setPhase("results")
+    } else if (
+      selectedElement === "timer" ||
+      selectedElement === "answers" ||
+      selectedElement?.startsWith("answer")
+    ) {
+      setPhase("answers")
     }
-
-    try {
-      return nativeBundleToAuthoredShow(
-        {
-          quizz: { subject, questions, gameMode },
-          extras: isQuizExtrasV2(extras)
-            ? { ...extras, timeline, scenes, defaults, questionIds }
-            : extras,
-        },
-        { includePrivateRoster: false },
-      )
-    } catch {
-      return null
+  }, [selectedElement])
+  useEffect(() => {
+    if (canvasEditing) {
+      cancelPresentation.current()
+      previewClock.pause()
+      setAnimatedQuestion(null)
     }
-  }, [
-    extras,
-    questions,
-    questionIds,
-    gameMode,
-    subject,
-    defaults,
-    timeline,
-    scenes,
-  ])
+  }, [canvasEditing, previewClock])
   const authoredKey = `Q${String(timeline.slice(0, selectedTimelineIndex + 1).filter((item) => item.kind === "question").length).padStart(2, "0")}`
 
   let votingDeadlineMs = question.time > 0 ? question.time * 1000 : null
@@ -320,160 +324,169 @@ export function QuestionLivePreview({
   }
 
   const stageContent = (
-    <ShowThemeScope theme={theme}>
-      <div
-        ref={previewRoot}
-        data-testid="question-preview-native-stage"
-        data-show-theme={theme.definition.id}
-        style={showThemeStyle(theme)}
-        className="overflow-hidden rounded-xl"
-      >
-        <EditorPreviewViewport
-          aspect={aspect}
-          animate={!reducedMotion && animatedQuestion === question}
+    <StudioCanvasEditor>
+      <ShowThemeScope theme={theme}>
+        <div
+          ref={previewRoot}
+          data-testid="question-preview-native-stage"
+          data-show-theme={theme.definition.id}
+          style={showThemeStyle(theme)}
+          className="overflow-hidden rounded-xl"
         >
-          <div
-            className="bg-secondary absolute inset-0"
-            style={
-              fallbackBackground ?? {
-                backgroundImage: background.url
-                  ? `url(${JSON.stringify(background.url)})`
-                  : undefined,
-                backgroundSize: background.fit,
-                backgroundPosition:
-                  perQuestion?.background?.position ?? "center",
-              }
-            }
-          />
-          {background.overlayOpacity > 0 && (
-            <div
-              className="pointer-events-none absolute inset-0 bg-black"
-              style={{
-                opacity: background.overlayOpacity,
-              }}
-            />
-          )}
-          <LiveEditorStagePreview
-            source={authoredSource}
-            authoredKey={authoredKey}
-            phase={phase === "answers" ? "voting" : phase}
-            locale={i18n.language}
-            timeline={timeline}
-            paused={animatedQuestion !== question}
-            elapsedMs={animatedQuestion === question ? playback.elapsedMs : 0}
-            deadlineMs={votingDeadlineMs}
-            replay={replay}
-            mediaRevealed={revealed}
-            onQuestionCommitted={onQuestionCommitted}
+          <EditorPreviewViewport
+            aspect={aspect}
+            animate={!reducedMotion && animatedQuestion === question}
           >
-            <NativeGameSurface theme={theme}>
-              <NativeQuestionHeading
-                question={title}
-                stageAnimations={animations}
-                questionDecoration={decoration}
-                epoch={key}
-                titleTestId="question-preview-title"
-                controlledTimeMs={playback.elapsedMs}
-                controlledPaused={animatedQuestion !== question}
+            <div
+              className="bg-secondary absolute inset-0"
+              style={
+                fallbackBackground ?? {
+                  backgroundImage: background.url
+                    ? `url(${JSON.stringify(background.url)})`
+                    : undefined,
+                  backgroundSize: background.fit,
+                  backgroundPosition:
+                    perQuestion?.background?.position ?? "center",
+                }
+              }
+            />
+            {background.overlayOpacity > 0 && (
+              <div
+                className="pointer-events-none absolute inset-0 bg-black"
+                style={{
+                  opacity: background.overlayOpacity,
+                }}
               />
-              {phase === "question" && (
-                <>
-                  <NativeRazziaQuestion
-                    hideHeading
-                    data={{
-                      question: title,
-                      media: question.media,
-                      cooldown: QUESTION_LEAD_IN_SECONDS,
-                    }}
+            )}
+            <StudioPreviewAdmission admission={admission}>
+              <LiveEditorStagePreview
+                source={authoredSource}
+                themeRegistry={themeRegistry}
+                appearance={appearance}
+                packageContext={packageContext}
+                authoredKey={authoredKey}
+                phase={phase === "answers" ? "voting" : phase}
+                locale={defaults.presentationLocale ?? i18n.language}
+                timeline={timeline}
+                paused={animatedQuestion !== question}
+                elapsedMs={
+                  animatedQuestion === question ? playback.elapsedMs : 0
+                }
+                deadlineMs={votingDeadlineMs}
+                replay={replay}
+                mediaRevealed={revealed}
+                onQuestionCommitted={onQuestionCommitted}
+              >
+                <NativeGameSurface theme={theme}>
+                  <NativeQuestionHeading
+                    question={title}
                     stageAnimations={animations}
                     questionDecoration={decoration}
                     epoch={key}
-                    reveal={reveal}
-                    isManuallyRevealed={revealed}
-                    controlledTimeMs={0}
-                    controlledPaused
-                    revealTimeMs={revealTime}
+                    titleTestId="question-preview-title"
+                    controlledTimeMs={playback.elapsedMs}
+                    controlledPaused={animatedQuestion !== question}
                   />
-                  {question.media && question.media.type !== "image" && (
-                    <div className="relative z-10 mx-auto flex w-full justify-center">
-                      <QuestionMedia
-                        media={question.media}
-                        autoPlay={false}
-                        alt={title}
-                      />
-                    </div>
-                  )}
-                </>
-              )}
-              {phase === "results" &&
-                (question.type === "estimation" ? (
-                  <QUESTION_PRESENTATIONS.estimation.ResponsesComponent
-                    data={resultData}
-                  />
-                ) : (
-                  <ChoiceResultsView
-                    hideHeading
-                    data={resultData}
-                    extensionState={{
-                      epoch: replay,
-                      questionId: currentQuestionId,
-                      extras: {
-                        stageAnimations: perQuestion?.stageAnimations,
-                        questionEntrance: perQuestion?.questionEntrance,
-                        defaults,
-                      },
-                    }}
-                    reveal={{
-                      answerVisuals: visuals,
-                      isSurvey: survey,
-                      revealDistribution: undefined,
-                      targetPercentages: percentages,
-                      timelineState: calculateRevealState({
-                        timelineKey: key,
-                        targetPercentages: percentages,
-                        reducedMotion: true,
-                        isSurvey: survey,
-                      }),
-                    }}
-                  />
-                ))}
-              {phase === "answers" && (
-                <>
-                  <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 py-3">
-                    {question.media && (
-                      <QuestionMedia
-                        media={question.media}
-                        alt={title}
-                        autoPlay={false}
+                  {phase === "question" && (
+                    <>
+                      <NativeRazziaQuestion
+                        hideHeading
+                        data={{
+                          question: title,
+                          media: question.media,
+                          cooldown: QUESTION_LEAD_IN_SECONDS,
+                        }}
+                        stageAnimations={animations}
+                        questionDecoration={decoration}
+                        epoch={key}
                         reveal={reveal}
                         isManuallyRevealed={revealed}
-                        controlledTimeMs={revealTime}
-                        isManager
+                        controlledTimeMs={0}
+                        controlledPaused
+                        revealTimeMs={revealTime}
                       />
-                    )}
-                  </div>
-                  <Answer
-                    key={currentQuestionId}
-                    answers={answers}
-                    options={question.options}
-                    visuals={visuals}
-                    stageAnimations={animations}
-                    animationEpochKey={key}
-                    onSubmit={() => undefined}
-                    readOnly
-                  />
-                  <AnswerCountdown
-                    seconds={votingSeconds}
-                    totalSeconds={question.time}
-                    variant="display"
-                  />
-                </>
-              )}
-            </NativeGameSurface>
-          </LiveEditorStagePreview>
-        </EditorPreviewViewport>
-      </div>
-    </ShowThemeScope>
+                      {question.media && question.media.type !== "image" && (
+                        <div className="relative z-10 mx-auto flex w-full justify-center">
+                          <QuestionMedia
+                            media={question.media}
+                            autoPlay={false}
+                            alt={title}
+                          />
+                        </div>
+                      )}
+                    </>
+                  )}
+                  {phase === "results" &&
+                    (question.type === "estimation" ? (
+                      <QUESTION_PRESENTATIONS.estimation.ResponsesComponent
+                        data={resultData}
+                      />
+                    ) : (
+                      <ChoiceResultsView
+                        hideHeading
+                        data={resultData}
+                        extensionState={{
+                          epoch: replay,
+                          questionId: currentQuestionId,
+                          extras: {
+                            stageAnimations: perQuestion?.stageAnimations,
+                            questionEntrance: perQuestion?.questionEntrance,
+                            defaults,
+                          },
+                        }}
+                        reveal={{
+                          answerVisuals: visuals,
+                          isSurvey: survey,
+                          revealDistribution: undefined,
+                          targetPercentages: percentages,
+                          timelineState: calculateRevealState({
+                            timelineKey: key,
+                            targetPercentages: percentages,
+                            reducedMotion: true,
+                            isSurvey: survey,
+                          }),
+                        }}
+                      />
+                    ))}
+                  {phase === "answers" && (
+                    <>
+                      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 py-3">
+                        {question.media && (
+                          <QuestionMedia
+                            media={question.media}
+                            alt={title}
+                            autoPlay={false}
+                            reveal={reveal}
+                            isManuallyRevealed={revealed}
+                            controlledTimeMs={revealTime}
+                            isManager
+                          />
+                        )}
+                      </div>
+                      <Answer
+                        key={currentQuestionId}
+                        answers={answers}
+                        options={question.options}
+                        visuals={visuals}
+                        stageAnimations={animations}
+                        animationEpochKey={key}
+                        onSubmit={() => undefined}
+                        readOnly
+                      />
+                      <AnswerCountdown
+                        seconds={votingSeconds}
+                        totalSeconds={question.time}
+                        variant="display"
+                      />
+                    </>
+                  )}
+                </NativeGameSurface>
+              </LiveEditorStagePreview>
+            </StudioPreviewAdmission>
+          </EditorPreviewViewport>
+        </div>
+      </ShowThemeScope>
+    </StudioCanvasEditor>
   )
 
   return (
@@ -577,29 +590,6 @@ export function QuestionLivePreview({
                 "data-testid": `question-preview-phase-${value}`,
               })}
             />
-            {(!workspace || advanced) && (
-              <div
-                role="group"
-                aria-label={t(
-                  "extensions:editorPreview.aspectRatio",
-                  "Preview aspect ratio",
-                )}
-                dir="ltr"
-              >
-                <ToggleGroup
-                  dir="ltr"
-                  value={aspect}
-                  onChange={setAspect}
-                  items={[
-                    { value: "16:9", label: "16:9" },
-                    { value: "4:3", label: "4:3" },
-                  ]}
-                  itemMetadata={(value) => ({
-                    "data-testid": `question-preview-aspect-${value.replace(":", "-")}`,
-                  })}
-                />
-              </div>
-            )}
             <div className="ms-auto flex shrink-0 items-center gap-1">
               <Tooltip content={t("extensions:editorPreview.replay")}>
                 <Button
@@ -651,18 +641,6 @@ export function QuestionLivePreview({
           ) : (
             stageContent
           )}
-          {/* Keep the canvas position stable when the results note appears. */}
-          <p
-            className="text-muted-foreground text-xs"
-            role="note"
-            aria-hidden={phase !== "results"}
-            style={{ visibility: phase === "results" ? "visible" : "hidden" }}
-          >
-            {t(
-              "extensions:editorPreview.noResponses",
-              "Preview only — no responses have been collected.",
-            )}
-          </p>
         </div>
       )}
     </section>

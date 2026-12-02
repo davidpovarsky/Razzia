@@ -103,11 +103,28 @@ export function RazziaApplicationStage({
           : { width, height, scale },
       )
     }
+    let rafId = 0
+    const scheduleUpdate = () => {
+      if (rafId !== 0) {
+        return
+      }
+
+      rafId = requestAnimationFrame(() => {
+        rafId = 0
+        update()
+      })
+    }
     update()
-    const observer = new ResizeObserver(update)
+    const observer = new ResizeObserver(scheduleUpdate)
     observer.observe(node)
 
-    return () => observer.disconnect()
+    return () => {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId)
+      }
+
+      observer.disconnect()
+    }
   }, [])
   useLayoutEffect(() => {
     let second = 0

@@ -286,6 +286,7 @@ function Question({ data }: { data: TadazzV4Data }) {
         .join(" ")}
       data-v4="question-frame"
       data-testid="tadazz-question-panel"
+      data-studio-element="title"
       data-has-picture={data.questionImage ? "true" : "false"}
       data-answer-count={data.answerCount ?? data.answers?.length}
     >
@@ -299,6 +300,7 @@ function Question({ data }: { data: TadazzV4Data }) {
       {data.questionImage ? (
         <img
           className="og-question-image photo-question-img"
+          data-studio-element="media"
           src={data.questionImage}
           alt={data.photoAlt ?? ""}
         />
@@ -366,6 +368,7 @@ function Answers({
       data-images={hasImages ? "true" : "false"}
       data-results={results ? "true" : "false"}
       data-v4="answer-cards"
+      data-studio-element={recap ? "results" : "answers"}
       role={interactive ? "group" : undefined}
     >
       {answers.map((answer, index) => {
@@ -402,6 +405,7 @@ function Answers({
               .filter(Boolean)
               .join(" ")}
             data-v4-choice={index}
+            data-studio-element={recap ? "results" : `answer:${index}`}
             data-index={index}
             data-testid={`tadazz-card-${index}`}
             data-multi={data.multiSelect ? "true" : undefined}
@@ -411,7 +415,11 @@ function Answers({
               interactive ? () => data.onSelectOption?.(index) : undefined
             }
           >
-            <span className="og-choice-number answer-index" aria-hidden="true">
+            <span
+              className="og-choice-number answer-index"
+              data-studio-element={recap ? "results" : `answer-badge:${index}`}
+              aria-hidden="true"
+            >
               {pad(offset + index + 1)}
             </span>
             <span className="og-choice-body answer-card">
@@ -439,6 +447,7 @@ function Answers({
               <span className="og-choice-result">
                 <span
                   className="result-percentage tz-result-number"
+                  data-studio-element="results"
                   data-target-percentage={Math.round(percentages[index])}
                   style={{
                     visibility:
@@ -496,7 +505,11 @@ function Clock({
   const labels = labelsFor(data)
 
   return (
-    <div className="og-clock countdown-floater" data-v4="countdown-floater">
+    <div
+      className="og-clock countdown-floater"
+      data-v4="countdown-floater"
+      data-studio-element="timer"
+    >
       <span className="countdown-label">{labels.timeLeft}</span>
       <span className="countdown-ring">
         <svg viewBox="0 0 170 170" aria-hidden="true">
@@ -571,11 +584,12 @@ function OriginalLeaderboard({ data }: { data: TadazzV4Data }) {
     <section
       className="og-leaderboard"
       data-testid="tadazz-leaderboard-screen"
+      data-studio-element="leaderboard"
       data-total-entries={entries.length}
     >
       <header className="leader-head">
         <span>{labels.liveStandings}</span>
-        <h2>
+        <h2 data-studio-element="title">
           {data.title ||
             (data.teamMode === false
               ? labels.leaderboard
@@ -618,12 +632,12 @@ function OriginalInterlude({ data }: { data: TadazzV4Data }) {
         ✦
       </span>
       <span className="interlude-mini">{data.eyebrow ?? labels.upNext}</span>
-      <h2 className="interlude-title" dir="auto">
+      <h2 className="interlude-title" data-studio-element="title" dir="auto">
         {data.title ?? ""}
       </h2>
       <div className="interlude-rule" />
       {data.subtitle ? (
-        <p className="interlude-sub" dir="auto">
+        <p className="interlude-sub" data-studio-element="subtitle" dir="auto">
           {data.subtitle}
         </p>
       ) : null}
@@ -639,10 +653,16 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
       ? [data.topIndex]
       : topIndicesFor(data, answers.length)
   const winner = indices.length === 1 ? answers[indices[0]] : null
+  const emptyMessage = data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
 
   return (
-    <section className="og-spotlight">
-      <span className="spotlight-top">{labels.mostChosenAnswer}</span>
+    <section className="og-spotlight" data-studio-element="results">
+      <span
+        className="spotlight-top"
+        data-studio-element="title"
+        dir="auto"
+        style={data.title ? { fontSize: data.title.length > 70 ? 32 : 42, letterSpacing: "normal", lineHeight: 1.2 } : undefined}
+      >{data.title || labels.mostChosenAnswer}</span>
       {winner?.imageUrl ? (
         <img
           className="og-spotlight-image spotlight-portrait"
@@ -660,9 +680,10 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
         dir="auto"
       >
         {winner?.title ||
-          data.emptyMessage ||
+          emptyMessage ||
           (indices.length > 1 ? labels.jointAudienceFavourite : labels.noVotes)}
       </h2>
+      {data.subtitle ? <p data-studio-element="subtitle" dir="auto" style={{ fontSize: 28, lineHeight: 1.25, margin: 0 }}>{data.subtitle}</p> : null}
     </section>
   )
 }
@@ -688,11 +709,15 @@ function OriginalRecap({ data }: { data: TadazzV4Data }) {
           } as CSSProperties
         }
       >
-        <h2 className="story-finale" dir="auto">
+        <h2 className="story-finale" data-studio-element="title" dir="auto">
           {title}
         </h2>
         {data.subtitle ? (
-          <p className="og-recap-subtitle" dir="auto">
+          <p
+            className="og-recap-subtitle"
+            data-studio-element="subtitle"
+            dir="auto"
+          >
             {data.subtitle}
           </p>
         ) : null}
@@ -773,10 +798,15 @@ export function OriginalThemeScene({
           className="og-full-show ap-full-show full-show-root"
           data-original-layout={`${family}-approved-event`}
           data-full-show-scene={scene}
+          data-studio-element="animation"
         >
           <FullShowSceneView scene={scene} data={data} />
           {scene === "grand-finale" && data.title ? (
-            <h2 className="ap-finale-caption" dir="auto">
+            <h2
+              className="ap-finale-caption"
+              data-studio-element="title"
+              dir="auto"
+            >
               {data.title}
             </h2>
           ) : null}
@@ -849,6 +879,7 @@ export function OriginalThemeScene({
         className="og-full-show full-show-root"
         data-original-layout={`${family}-event`}
         data-full-show-scene={scene}
+        data-studio-element="animation"
       >
         <FullShowSceneView scene={scene} data={data} />
       </div>

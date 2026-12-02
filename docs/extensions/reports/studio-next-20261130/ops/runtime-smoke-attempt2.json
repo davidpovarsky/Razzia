@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-11-30T15:09:22.048Z",
+  "scope": "review-runtime-only",
+  "siteDist": "/mnt/development/projects/tadazz-gallery-theme-fix-20261130/.gallery-theme-qa/candidate-v7/web",
+  "reusedSiteIndexSha256": "75fc0a5cb7404c2f6a9b9db515b15abe5f5e01d1aef920cfeed6140b41595705",
+  "launcherSha256": "ecd56714ef195f63c03294b6e2b1191de067cbb1b74b8c5e74a8e6e13ca222eb",
+  "siteBuildPerformed": false,
+  "publicDeploymentPerformed": false,
+  "checks": [
+    "real native host startup with verified local artwork",
+    "metadata, anonymous private-read denial, closed enrollment and normal password authentication",
+    "six original-theme games, eleven screen types and account isolation"
+  ],
+  "success": false,
+  "failure": "native composite save\n\n409 !== 200\n",
+  "finishedAt": "2026-11-30T15:09:28.747Z",
+  "childStopped": true
+}

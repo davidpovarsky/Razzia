@@ -139,3 +139,9 @@ export { createDemoClock } from "./show-library-preview/demo-clock"
 export { observeQuestionPresentation } from "./question-lead-in"
 
 export { projectPackageLobbyAccess } from "./package-runtime/lobby-access"
+
+export {
+  loadStudioPreviewAdmission,
+  studioPreviewMediaUrls,
+  type StudioPreviewAdmission,
+} from "./show-library-preview/studio-preview-admission"

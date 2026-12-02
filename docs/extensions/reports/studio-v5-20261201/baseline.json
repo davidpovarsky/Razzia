@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "7134c1333b2bbf7b2f3b0131b524b8fca5f688fd",
+  "currentSource": "/mnt/development/projects/studio-review-build-7134c133/src",
+  "conversationId": "conv-83b2fce99aed42848b06bb3ae3266bbd",
+  "preservedV4Files": [
+    {
+      "path": "packages/web/public/branding/theme.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "packages/web/src/components/ToggleGroup.tsx",
+      "sha256": "54575a800c93d5e87456ff70d1c4a765cf5bf675ee8af66ca736aaa7d84fe2d6"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/AnswerVisualControls.tsx",
+      "sha256": "7d174095f9d61e261e37f7edf715fd4ab89ae83e9bc22a4f8ba2b62c5d315a45"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorAnswers.tsx",
+      "sha256": "168c80fe3f8995841606ed6c71302c6aff215648c9af86df1d59c28afb853888"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/BaseConfig.tsx",
+      "sha256": "39af6203df247c63ec8e0be1c55c5f585dbbeb4888618f5a6c4a8a2bdf617f64"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField.tsx",
+      "sha256": "c41c25a91340017bd8ff7f2a6b81bfa9779406206fd524b7db00c97c241507a4"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx",
+      "sha256": "f8158ff52a122420cc39dba1dcbdad7bd23f0fc280b645001c1824a967626cd9"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuizzEditorHeader.tsx",
+      "sha256": "37ed4090644a85b6aff1bf92e3a09c6146231e967bc083ccbd9b2075a2a78175"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/EditorCanvasFrame.tsx",
+      "sha256": "f821858debd9cbfdcb212e6fc9d761592c8108082a6026972665606077b39115"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/editor-editing-mode.tsx",
+      "sha256": "dcf8547564d1c2450bf0e26b08ad4239fb50ea3ebe64be0c7a73d4e40d169e7c"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/header-controls.tsx",
+      "sha256": "4749e5634598bafd71eb50f76db031a5b6cbd875ffc7fddc709cbdf634b7eabd"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-authoring.css",
+      "sha256": "403eb323bf4163294eefcb206f7d4f43cd45b70f68bd23d9b590dcd9d94f4185"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-canvas-editor.tsx",
+      "sha256": "6bbd8b455611cc451153bbaf5aa659a8e7dcf736d09605115496e9330e28b58e"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx",
+      "sha256": "4cdbb8edf8097f0bed4a3a4b926fd07c8270bb8252aaefc34b61217886c0bf9e"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-element-inspector.tsx",
+      "sha256": "852419e88f0f09ec05cdfe11c8c789e7474d9e2316649646c457ab8559139b11"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-next-ui.tsx",
+      "sha256": "3e1ad374d15824f6324e2d11a7d33f444fe9973ca89ebc02dbad8d452389f695"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-next.css",
+      "sha256": "300f244c8bf098a1df1fbc6fdbd5de9664c792dc948ac6c5eea1bd40f8e2d8af"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+      "sha256": "c17989b36114c1d98e45936ce9d29c1e0f610c7e1bcb0bcad0be3423352273af"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/use-studio-timeline-sidebar.tsx",
+      "sha256": "e4b6de6d9b760008651ac3b2a42de89de343add8669fe240e1b2323a50ca0861"
+    }
+  ],
+  "scope": "Separate preview only. V5 work pending. Preserve current V4.1 files byte-for-byte."
+}

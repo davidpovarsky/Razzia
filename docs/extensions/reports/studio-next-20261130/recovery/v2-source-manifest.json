@@ -1,0 +1,100 @@
+{
+  "format": "tadazz-studio-v2-offline-source-checkpoint",
+  "baseCommit": "d5a9a3d3348c9b1edb9101bc4ed874c7b95254e3",
+  "files": {
+    "docs/extensions/reports/studio-next-20261130/ops/studio-review.caddy": {
+      "sha256": "de48fd3ba5ad1ec9fefa1e4ac9bbecd24eff4bac66a8846d3822bee19a300358",
+      "bytes": 332
+    },
+    "extensions/src/presentation/editor-workspace.tsx": {
+      "sha256": "46abee02c07c1b4ad80384f3062d58df240db2988297089fdf59eb4594079502",
+      "bytes": 10061
+    },
+    "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx": {
+      "sha256": "e8695f182b05d576e5e7b1d6117da8cf80b59ef7852c5e0f4987a1bc975c66bb",
+      "bytes": 19315
+    },
+    "extensions/src/presentation/original-themes/OriginalThemeScene.tsx": {
+      "sha256": "586a83db41bd87aca28b2272d80d8abb6619604ae46444ac1a2e2565b6705a0c",
+      "bytes": 27852
+    },
+    "extensions/src/presentation/show-library-preview/application-preview-stage.tsx": {
+      "sha256": "f417b086902933f660e96e0d575da41331aea5231c64c90855533f8105d6db96",
+      "bytes": 29269
+    },
+    "extensions/src/presentation/show-library-preview/native-classic-scene.tsx": {
+      "sha256": "f4a0c79e23facbe3e49cdced65a2b7ff9a4afea15a5d2773e58bd071bfe2cf1c",
+      "bytes": 3849
+    },
+    "extensions/src/presentation/show-library-preview/preview-clock.test.ts": {
+      "sha256": "25cf57b09e3ef2327514c8e24ffb9168cf1423afeaf9e704287bbdc63aebb206",
+      "bytes": 5621
+    },
+    "extensions/src/presentation/show-library-preview/preview-clock.ts": {
+      "sha256": "f2b8b1815b0e8f8c4df5672b65bc513e9f292be1f0c7b65db6b7c30b10b1ffd1",
+      "bytes": 1407
+    },
+    "extensions/src/presentation/tadazz-show/TadazzStage.tsx": {
+      "sha256": "afa164dbe7448d8cfb6d487a75976530ae748c8d37e738725408ed46d40a1acf",
+      "bytes": 49794
+    },
+    "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx": {
+      "sha256": "408e4306891333bc67f72775990760d10fc968af24d8605f4e1be06ce67dfdef",
+      "bytes": 31275
+    },
+    "extensions/src/presentation/tadazz-show/authored-scene-text.test.ts": {
+      "sha256": "9801923ec3ffea67f4c97da872e508658cb515a7be5244ee2f3cd94a7a051fe1",
+      "bytes": 7278
+    },
+    "extensions/src/presentation/tadazz-show/native-scene-screens.tsx": {
+      "sha256": "dfc8027a5fcfbe6389accac58e788fc47f7d309ccaf232df1c28ee5f3854b734",
+      "bytes": 5113
+    },
+    "extensions/src/presentation/tadazz-show/show-director.ts": {
+      "sha256": "7ebd43d5b21fa83726a4fa96a38c91a8dd99c218c0cb6e37edf65170dd21dd7c",
+      "bytes": 30082
+    },
+    "extensions/src/presentation/tadazz-show/stage-scene-caption.tsx": {
+      "sha256": "0db013fcb944aabcf906b106f9809f14190a197af47075970f1bc4f79c0254d4",
+      "bytes": 1862
+    },
+    "extensions/src/presentation/tadazz-v4/components.tsx": {
+      "sha256": "3cc7cf40967924dc2b2cbb79d7260c589f4f4225bed3bbcecc1dc76802da1fbd",
+      "bytes": 29051
+    },
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": {
+      "sha256": "50929b199b8b19f647146c4ec185e4522e1a822115f8ad89e56f24eb55ea1f5e",
+      "bytes": 64138
+    },
+    "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx": {
+      "sha256": "dc1721c73caab66ae718abf866dfbc3025a7d5013bf91bd4a4f9e10aaaf6815a",
+      "bytes": 23546
+    },
+    "packages/web/src/features/quizz/components/QuizzEditorHeader.tsx": {
+      "sha256": "ae98a80a8fbb67c591903a4f82137a1a158454c78b6b4a3990771e91e0e82cab",
+      "bytes": 8543
+    },
+    "packages/web/src/features/quizz/components/studio/studio-element-inspector.tsx": {
+      "sha256": "14428626d6b99b200977f9aa49bbef4c051a40b170b63804889bb589b425c756",
+      "bytes": 22273
+    },
+    "packages/web/src/features/quizz/components/studio/studio-next.css": {
+      "sha256": "535b274cce1d1024c31c0a6c47efc6b870f04ccf42f86fc9e1bd08b4078baa67",
+      "bytes": 27718
+    },
+    "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx": {
+      "sha256": "2b8d0ddef808c77edd934bd5c9abe7ad4f6f95f79410789ec5463667ea59ba84",
+      "bytes": 136969
+    },
+    "packages/web/src/features/quizz/components/studio/studio-shell.tsx": {
+      "sha256": "ea8df45138f4c73af08144c4f7b32141f75729397afbe906fa7df84ee4820e68",
+      "bytes": 5470
+    }
+  },
+  "status": "Prepared corrections after verified v1 browser failures; Oracle unavailable. V2 full types/build/browser not run.",
+  "clockTests": {
+    "passedBeforeOutage": 8
+  },
+  "modePatchAgainstExactBase": "passed",
+  "secretsIncluded": false
+}

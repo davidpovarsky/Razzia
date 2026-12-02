@@ -48,13 +48,18 @@ export function TadazzLeaderboard({
   })
 
   if (rows.length === 0) {
-    return <div className="tdz-rank-empty">{emptyLabel ?? ""}</div>
+    return (
+      <div className="tdz-rank-empty" data-studio-element="leaderboard">
+        {emptyLabel ?? ""}
+      </div>
+    )
   }
 
   return (
     <ol
       className="tdz-rank-board"
       data-testid="tadazz-leaderboard"
+      data-studio-element="leaderboard"
       data-epoch={epochKey}
     >
       <AnimatePresence mode="popLayout" initial={!reduced}>

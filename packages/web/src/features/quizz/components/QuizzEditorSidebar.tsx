@@ -35,6 +35,7 @@ import { useTranslation } from "react-i18next"
 const SortableItem = ({
   id,
   question,
+  preview,
   index,
   isActive,
   isInvalid,
@@ -59,11 +60,13 @@ const SortableItem = ({
       {...attributes}
       {...listeners}
       onKeyDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          event.key === "Enter" &&
-          !isDragging
-        ) {
+        // Nested native controls own Enter/Space; only the sortable wrapper
+        // may start keyboard dragging or select the card from its own focus.
+        if (event.target !== event.currentTarget) {
+          return
+        }
+
+        if (event.key === "Enter" && !isDragging) {
           event.preventDefault()
           onClick()
         } else {
@@ -74,6 +77,7 @@ const SortableItem = ({
     >
       <QuizzEditorCard
         question={question}
+        preview={preview}
         index={index}
         isActive={isActive}
         isInvalid={isInvalid}
@@ -140,73 +144,79 @@ const QuizzEditorSidebar = () => {
       className="bg-background z-10 m-2 flex max-h-56 w-[calc(100%-1rem)] shrink-0 flex-col gap-2 overflow-y-auto rounded-xl p-2.5 shadow-sm lg:m-3 lg:max-h-none lg:w-64 lg:p-3 xl:w-72"
     >
       {timelineControls.addControls}
-      <DndContext
-        accessibility={{
-          screenReaderInstructions: {
-            draggable: t("extensions:studio.accessibility.dragInstructions"),
-          },
-          announcements: {
-            onDragStart: ({ active }) =>
-              t("extensions:studio.accessibility.dragStart", {
-                position: sortableIds.indexOf(String(active.id)) + 1,
-              }),
-            onDragOver: ({ over }) =>
-              over
-                ? t("extensions:studio.accessibility.dragOver", {
-                    position: sortableIds.indexOf(String(over.id)) + 1,
-                  })
-                : undefined,
-            onDragEnd: ({ over }) =>
-              over
-                ? t("extensions:studio.accessibility.dragEnd", {
-                    position: sortableIds.indexOf(String(over.id)) + 1,
-                  })
-                : t("extensions:studio.accessibility.dragCancel"),
-            onDragCancel: () => t("extensions:studio.accessibility.dragCancel"),
-          },
-        }}
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        modifiers={[restrictToVerticalAxis, restrictToFirstScrollableAncestor]}
-        onDragStart={() => {
-          isDragging.current = true
-        }}
-        onDragEnd={handleDragEnd}
-        onDragCancel={() => {
-          isDragging.current = false
-        }}
-      >
-        <SortableContext
-          items={sortableIds}
-          strategy={verticalListSortingStrategy}
+      <div className="studio-next-timeline-scroll flex min-h-0 flex-1 flex-col">
+        <DndContext
+          accessibility={{
+            screenReaderInstructions: {
+              draggable: t("extensions:studio.accessibility.dragInstructions"),
+            },
+            announcements: {
+              onDragStart: ({ active }) =>
+                t("extensions:studio.accessibility.dragStart", {
+                  position: sortableIds.indexOf(String(active.id)) + 1,
+                }),
+              onDragOver: ({ over }) =>
+                over
+                  ? t("extensions:studio.accessibility.dragOver", {
+                      position: sortableIds.indexOf(String(over.id)) + 1,
+                    })
+                  : undefined,
+              onDragEnd: ({ over }) =>
+                over
+                  ? t("extensions:studio.accessibility.dragEnd", {
+                      position: sortableIds.indexOf(String(over.id)) + 1,
+                    })
+                  : t("extensions:studio.accessibility.dragCancel"),
+              onDragCancel: () =>
+                t("extensions:studio.accessibility.dragCancel"),
+            },
+          }}
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          modifiers={[
+            restrictToVerticalAxis,
+            restrictToFirstScrollableAncestor,
+          ]}
+          onDragStart={() => {
+            isDragging.current = true
+          }}
+          onDragEnd={handleDragEnd}
+          onDragCancel={() => {
+            isDragging.current = false
+          }}
         >
-          <div className="flex flex-col gap-2">
-            {timelineControls.items ??
-              questions.map((question, index) => (
-                <SortableItem
-                  key={questionIds[index]}
-                  id={questionIds[index]}
-                  question={question}
-                  index={index}
-                  isActive={currentIndex === index}
-                  isInvalid={Boolean(errors.questions?.[index])}
-                  canDelete={questions.length > 1}
-                  onClick={() => {
-                    if (!isDragging.current) {
-                      setCurrentIndex(index)
+          <SortableContext
+            items={sortableIds}
+            strategy={verticalListSortingStrategy}
+          >
+            <div className="flex flex-col gap-2">
+              {timelineControls.items ??
+                questions.map((question, index) => (
+                  <SortableItem
+                    key={questionIds[index]}
+                    id={questionIds[index]}
+                    question={question}
+                    index={index}
+                    isActive={currentIndex === index}
+                    isInvalid={Boolean(errors.questions?.[index])}
+                    canDelete={questions.length > 1}
+                    onClick={() => {
+                      if (!isDragging.current) {
+                        setCurrentIndex(index)
+                      }
+                    }}
+                    onDelete={() => removeQuestion(index)}
+                    onDuplicate={
+                      duplicateQuestion
+                        ? () => duplicateQuestion(index)
+                        : undefined
                     }
-                  }}
-                  onDelete={() => removeQuestion(index)}
-                  onDuplicate={
-                    duplicateQuestion
-                      ? () => duplicateQuestion(index)
-                      : undefined
-                  }
-                />
-              ))}
-          </div>
-        </SortableContext>
-      </DndContext>
+                  />
+                ))}
+            </div>
+          </SortableContext>
+        </DndContext>
+      </div>
     </aside>
   )
 }

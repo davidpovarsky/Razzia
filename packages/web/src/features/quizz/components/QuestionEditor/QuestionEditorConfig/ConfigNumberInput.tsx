@@ -26,28 +26,38 @@ const ConfigNumberInput = ({ name, fallback, min, max, id, label }: Props) => {
     { name: questionPath(name) },
   )
   const value = field.value ?? fallback ?? 0
-  const [input, setInput] = useState(String(value))
+  const [draft, setDraft] = useState<{
+    name: string
+    value: number
+    text: string
+  } | null>(null)
+  const input =
+    draft?.name === field.name && draft.value === value
+      ? draft.text
+      : String(value)
 
   const handleChange = (raw: string) => {
-    setInput(raw)
-
     const num = Number(raw)
 
     if (raw === "" || isNaN(num)) {
+      setDraft({ name: field.name, value, text: raw })
+
       return
     }
 
-    field.onChange(Math.min(max ?? Infinity, Math.max(min ?? -Infinity, num)))
+    const next = Math.min(max ?? Infinity, Math.max(min ?? -Infinity, num))
+    setDraft({ name: field.name, value: next, text: raw })
+    field.onChange(next)
   }
-
   const handleBlur = () => {
     field.onBlur()
-    setInput(String(value))
+    setDraft(null)
   }
 
   return (
     <>
       <Input
+        name={field.name}
         id={id}
         aria-label={label}
         variant="sm"

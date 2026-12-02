@@ -108,12 +108,48 @@ const audioSelections = z.partialRecord(
   z.enum(SHOW_THEME_AUDIO_EVENTS),
   audioSelection,
 )
+/** Typed authoring values shared by Studio, preview and the live stage. No raw CSS. */
+export const themeElementStyleSchema = z.strictObject({
+  color: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/u)
+    .optional(),
+  backgroundColor: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/u)
+    .optional(),
+  fontSize: z.number().min(10).max(180).optional(),
+  fontWeight: z.enum(["400", "500", "600", "700", "800", "900"]).optional(),
+  textAlign: z.enum(["start", "center", "end"]).optional(),
+  borderRadius: z.number().min(0).max(80).optional(),
+  opacity: z.number().min(0.1).max(1).optional(),
+  width: z.number().min(10).max(100).optional(),
+  offsetX: z.number().min(-40).max(40).optional(),
+  offsetY: z.number().min(-40).max(40).optional(),
+})
+export type ThemeElementStyle = z.infer<typeof themeElementStyleSchema>
+const elementStyles = z
+  .record(
+    z
+      .string()
+      .regex(
+        /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|answer:[0-9]{1,2}|answer-badge:[0-9]{1,2}|overlay:[a-zA-Z0-9_-]{1,80})$/u,
+      ),
+    themeElementStyleSchema,
+  )
+  .refine(
+    (value) => Object.keys(value).length <= 128,
+    "Too many element overrides",
+  )
+
 const roleSelection = z.strictObject({
+  elements: elementStyles.optional(),
   slots: slotSelections.optional(),
   audio: audioSelections.optional(),
 })
 
 export const themeOverridesSchema = z.strictObject({
+  elements: elementStyles.optional(),
   slots: slotSelections.optional(),
   audio: audioSelections.optional(),
   roles: z.partialRecord(z.enum(SHOW_THEME_ROLES), roleSelection).optional(),

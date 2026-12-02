@@ -63,6 +63,7 @@ const AnswerButton = ({
 
   return (
     <button
+      data-studio-element={`answer:${answerIndex}`}
       className={clsx(
         "relative flex overflow-hidden rounded-xl p-2.5 text-left sm:rounded-2xl sm:p-4",
         cardPreset !== "none" && `tada-entrance-${cardPreset}`,
@@ -78,6 +79,7 @@ const AnswerButton = ({
       <div className="relative z-10 grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] content-start items-center gap-x-2.5 gap-y-1.5 sm:content-center sm:gap-x-3">
         <span
           data-testid={`answer-badge-${answerIndex}`}
+          data-studio-element={`answer-badge:${answerIndex}`}
           data-tada-entrance={badgePreset !== "none" ? badgePreset : undefined}
           style={badgeStyle}
           className={clsx(
