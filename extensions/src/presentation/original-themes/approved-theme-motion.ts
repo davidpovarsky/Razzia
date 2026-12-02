@@ -1,18 +1,22 @@
 import { cubicBezier, spring } from "motion"
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
-import { isApprovedTheme, type ApprovedThemeId } from "./approved-theme-contract"
+import {
+  isApprovedTheme,
+  type ApprovedThemeId,
+} from "./approved-theme-contract"
 
 type MotionResult = { frames: Keyframe[]; easing?: string }
 type Admission = "question" | "answer"
 
-const profiles: Record<ApprovedThemeId, { bounce: number; duration: number }> = {
-  "royal-quiz": { bounce: 0.06, duration: 850 },
-  "neon-arcade": { bounce: 0.02, duration: 600 },
-  "mystery-noir": { bounce: 0, duration: 1000 },
-  "sports-arena": { bounce: 0.08, duration: 550 },
-  "magic-storybook": { bounce: 0.1, duration: 900 },
-  "retro-tv": { bounce: 0.04, duration: 700 },
-}
+const profiles: Record<ApprovedThemeId, { bounce: number; duration: number }> =
+  {
+    "royal-quiz": { bounce: 0.06, duration: 850 },
+    "neon-arcade": { bounce: 0.02, duration: 600 },
+    "mystery-noir": { bounce: 0, duration: 1000 },
+    "sports-arena": { bounce: 0.08, duration: 550 },
+    "magic-storybook": { bounce: 0.1, duration: 900 },
+    "retro-tv": { bounce: 0.04, duration: 700 },
+  }
 
 const lightEnvelope = cubicBezier(0.15, 0.8, 0.3, 1)
 const frameCache = new Map<string, Keyframe[]>()
@@ -72,12 +76,22 @@ export function approvedAdmissionFrames(
   })
   const frames = Array.from({ length: 25 }, (_, index): Keyframe => {
     const offset = index / 24
-    const progress = index === 24 ? 1 : Math.max(0, Math.min(1.035, curve.next(offset * profile.duration).value))
+    const progress =
+      index === 24
+        ? 1
+        : Math.max(
+            0,
+            Math.min(1.035, curve.next(offset * profile.duration).value),
+          )
 
     return {
       offset,
-      opacity: index === 0 ? 0 : fixed(lightEnvelope(Math.min(1, offset * 2.2))),
-      transform: index === 24 ? "none" : transformFor(family, admission, 1 - progress, side),
+      opacity:
+        index === 0 ? 0 : fixed(lightEnvelope(Math.min(1, offset * 2.2))),
+      transform:
+        index === 24
+          ? "none"
+          : transformFor(family, admission, 1 - progress, side),
     }
   })
 
@@ -91,9 +105,15 @@ export function approvedThemeMotion(
   node: Element,
   frames: Keyframe[],
 ): MotionResult | null {
-  const stage = typeof node.closest === "function" ? node.closest(".tzv4-stage") : null
+  const stage =
+    typeof node.closest === "function" ? node.closest(".tzv4-stage") : null
 
-  if (!isApprovedTheme(family, stage?.getAttribute("data-original-version") ?? undefined)) {
+  if (
+    !isApprovedTheme(
+      family,
+      stage?.getAttribute("data-original-version") ?? undefined,
+    )
+  ) {
     return null
   }
 
@@ -104,26 +124,51 @@ export function approvedThemeMotion(
   if (entering && node.matches(".q-text")) {
     // The question panel has one admission; nested text does not disappear
     // again on a delayed generic title animation.
-    return { frames: [{ opacity: 1, transform: "none" }, { opacity: 1, transform: "none" }] }
+    return {
+      frames: [
+        { opacity: 1, transform: "none" },
+        { opacity: 1, transform: "none" },
+      ],
+    }
   }
 
-  if (entering && node.matches(".q-frame, .photo-question-panel, .interlude-title, .leader-head, .spotlight-name")) {
-    return { frames: approvedAdmissionFrames(family, "question", side), easing: "linear" }
+  if (
+    entering &&
+    node.matches(
+      ".q-frame, .photo-question-panel, .interlude-title, .leader-head, .spotlight-name",
+    )
+  ) {
+    return {
+      frames: approvedAdmissionFrames(family, "question", side),
+      easing: "linear",
+    }
   }
 
   if (entering && node.matches(".choice-slot, .photo-option, .team-row")) {
-    return { frames: approvedAdmissionFrames(family, "answer", side), easing: "linear" }
+    return {
+      frames: approvedAdmissionFrames(family, "answer", side),
+      easing: "linear",
+    }
   }
 
   if (!entering && node.matches(".choice-slot")) {
-    // Native result emphasis must never push a tile over an adjacent answer.
-    // Preserve native opacity/dimming and the actual score-fill animations.
-    return { frames: frames.map((frame) => ({ ...frame, transform: "none" })) }
+    // Keep answer numbers and artwork bright through selection and results.
+    // The existing owner still animates entry, result fills and winner badges.
+    return {
+      frames: frames.map((frame) => ({
+        ...frame,
+        transform: "none",
+        opacity: 1,
+      })),
+    }
   }
 
   if (node.matches(".countdown-floater")) {
     return {
-      frames: [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }],
+      frames: [
+        { opacity: 0, transform: "scale(.96)" },
+        { opacity: 1, transform: "none" },
+      ],
       easing: "cubic-bezier(.18,.8,.24,1)",
     }
   }

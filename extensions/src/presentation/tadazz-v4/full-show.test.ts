@@ -17,7 +17,7 @@ import {
   type FullShowInput,
 } from "./FullShowScenes"
 import { TadazzV4Motion } from "./motion"
-import { AnswerSlotV4 } from "./components"
+import { AnswerSlotV4, CountdownFloaterV4 } from "./components"
 describe("FullShowScenes: React Component Rendering & Visual Parity", () => {
   const baseInput: FullShowInput = {
     title: "Creating Worlds",
@@ -89,6 +89,27 @@ describe("FullShowScenes: React Component Rendering & Visual Parity", () => {
     expect(html).toContain("Creating Worlds")
     expect(html).toContain("Interactive Live Show")
   })
+  it("omits default promotional copy while preserving authored opening and round captions", () => {
+    const opening = renderToString(
+      React.createElement(GrandOpening, { data: { title: "Our event" } }),
+    )
+    expect(opening).toContain("Our event")
+    expect(opening).not.toContain("full-opening-footnote")
+    const round = renderToString(
+      React.createElement(RoundLaunch, {
+        scene: "round-two",
+        data: { eyebrow: "Our family memories" },
+      }),
+    )
+    expect(round).toContain("Our family memories")
+    for (const Component of [PhoneInstructions, Readiness]) {
+      const html = renderToString(
+        React.createElement(Component, { data: baseInput }),
+      )
+      expect(html).not.toContain('class="full-eyebrow"')
+      expect(html).toContain('class="full-subtitle"')
+    }
+  })
   it("renders Directory with 40 tables when groupPage is 0", () => {
     const html = renderToString(
       React.createElement(Directory, {
@@ -133,7 +154,7 @@ describe("FullShowScenes: React Component Rendering & Visual Parity", () => {
       }),
     )
     expect(html).toContain("full-table-grid")
-    expect(html).toContain("THE ROOM IS COMING ONLINE")
+    expect(html).toContain("THE TABLES ARE LIGHTING UP")
     expect(html).toContain("TABLES CONNECTED")
   })
   it("renders RoundLaunch for round 1 and round 2", () => {
@@ -145,7 +166,7 @@ describe("FullShowScenes: React Component Rendering & Visual Parity", () => {
     )
     expect(html1).toContain("ROUND")
     expect(html1).toContain("01")
-    expect(html1).toContain("THE FIRST STORY")
+    expect(html1).not.toContain("full-round-mini")
     const html2 = renderToString(
       React.createElement(RoundLaunch, {
         scene: "round-two",
@@ -154,7 +175,7 @@ describe("FullShowScenes: React Component Rendering & Visual Parity", () => {
     )
     expect(html2).toContain("ROUND")
     expect(html2).toContain("02")
-    expect(html2).toContain("A WHOLE NEW WORLD")
+    expect(html2).not.toContain("full-round-mini")
   })
   it("renders StoryCards with 5 roles, 01-05 indices, and AWAITING THE VOTE state", () => {
     const html = renderToString(
@@ -270,7 +291,7 @@ describe("AnswerSlotV4: Captions, Badges, and Result Tracks Parity", () => {
     )
     expect(html).toContain('data-has-caption="true"')
     expect(html).toContain("Option A")
-    expect(html).toContain('class="answer-index">01</div>')
+    expect(html).toMatch(/class="answer-index"[^>]*>01<\/div>/u)
     expect(html).not.toContain("answer-card-badge")
   })
   it("provides fallback label in recap mode when answer has empty title", () => {
@@ -288,8 +309,49 @@ describe("AnswerSlotV4: Captions, Badges, and Result Tracks Parity", () => {
       }),
     )
     expect(html).toContain("Choice 3")
-    expect(html).toContain('class="answer-index">03</div>')
+    expect(html).toMatch(/class="answer-index"[^>]*>03<\/div>/u)
     expect(html).not.toContain("answer-card-badge")
+  })
+})
+describe("classic result badges and stopwatch values", () => {
+  it.each([
+    [0, "00:00"],
+    [20, "00:20"],
+    [59.2, "01:00"],
+    [65, "01:05"],
+    [-1, "00:00"],
+  ])("formats %s seconds as %s before motion starts", (seconds, expected) => {
+    const html = renderToString(
+      React.createElement(CountdownFloaterV4, {
+        data: { seconds },
+      }),
+    )
+    expect(html).toContain('data-clock-format="mm:ss"')
+    expect(html).toContain(`data-testid="tadazz-timer">${expected}</div>`)
+  })
+  it("places the correct badge outside the clipped image card and retains its caption and percentage", () => {
+    const html = renderToString(
+      React.createElement(AnswerSlotV4, {
+        answer: { title: "The family photo", imageUrl: "/family.png" },
+        index: 1,
+        result: true,
+        correct: true,
+        favourite: true,
+        percentage: 75,
+      }),
+    )
+    const article = /<article class="answer-card">[\s\S]*?<\/article>/u.exec(
+      html,
+    )?.[0]
+    expect(article).toContain('src="/family.png"')
+    expect(article).toContain("The family photo")
+    expect(article).toContain('data-target-percentage="75"')
+    expect(article).not.toContain("winner-tag")
+    expect(html).toMatch(
+      /<\/article><div class="winner-tag tz-winner-tag" aria-hidden="false"/u,
+    )
+    expect(html).toContain("CORRECT ANSWER")
+    expect(html).toMatch(/class="answer-index"[^>]*>02<\/div>/u)
   })
 })
 describe("TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle", () => {

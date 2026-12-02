@@ -69,6 +69,7 @@ export function PreviewTimeline({
         !session.snapshot().clock.paused
       void run(async (s, signal) => {
         await s.seekChapter(next.id, signal)
+        signal.throwIfAborted()
 
         if (continuePlaying) {
           await s.play(signal)

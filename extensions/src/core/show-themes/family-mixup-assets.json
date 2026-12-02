@@ -568,5 +568,25 @@
     "rights": "owner-authorized",
     "provenance": "Imagegen production artwork derived from approved design references",
     "preload": "slot"
+  },
+  {
+    "id": "family-mixup.family-emblem-legacy",
+    "url": "/tadazz-show/family-mixup/family-emblem.webp",
+    "kind": "image",
+    "sha256": "b05ba0081c4e7b4ba736725279545f85f5504827d581fba76fdfec4091ce352a",
+    "bytes": 149322,
+    "rights": "owner-authorized",
+    "provenance": "Owner-approved family game-show art, generated from the approved mockups; typography and gameplay remain native React. Format conversion only. Retained as an exact public asset binding for previously saved games. Current renderers and catalogue use the December 2026 Jewish family artwork.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.poster-legacy",
+    "url": "/tadazz-show/family-mixup/poster.webp",
+    "kind": "image",
+    "sha256": "bdd10ed3f5307eeb8e7345eafa274ece6b98cf77f4c8b126eea464afe498244e",
+    "bytes": 140836,
+    "rights": "owner-authorized",
+    "provenance": "Owner-approved family game-show art, generated from the approved mockups; typography and gameplay remain native React. Format conversion only. Retained as an exact public asset binding for previously saved games. Current renderers and catalogue use the December 2026 Jewish family artwork.",
+    "preload": "slot"
   }
 ]

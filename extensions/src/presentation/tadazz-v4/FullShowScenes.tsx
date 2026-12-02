@@ -330,7 +330,6 @@ export function PhoneInstructions({ data }: { data: FullShowInput }) {
       <Head
         title={text("fullShow.phoneTitle", "JUST DIAL. THEN CHOOSE.")}
         chip={text("fullShow.keypadVoting", "KEYPAD VOTING")}
-        eyebrow={text("fullShow.phoneEyebrow", "NO APPS. NO SMARTPHONES.")}
         subtitle={text(
           "fullShow.phoneSubtitle",
           "Your table representative votes on an ordinary telephone keypad.",
@@ -419,7 +418,6 @@ export function Readiness({ data }: { data: FullShowInput }) {
       <Head
         title={text("fullShow.readinessTitle", "THE TABLES ARE LIGHTING UP")}
         chip={text("fullShow.liveConnections", "LIVE CONNECTIONS")}
-        eyebrow={text("fullShow.readinessEyebrow", "THE ROOM IS COMING ONLINE")}
         subtitle={text(
           "fullShow.readinessSubtitle",
           "A light appears for each connected table representative.",
@@ -734,13 +732,11 @@ export function GrandOpening({ data }: { data: FullShowInput }) {
         {data.title ||
           text("fullShow.openingTitle", "THE STORY STARTS WITH YOU")}
       </h2>
-      <p className="full-opening-footnote">
-        {data.subtitle ||
-          text(
-            "fullShow.openingSubtitle",
-            "A LIVE AUDIENCE-CREATED EXPERIENCE",
-          )}
-      </p>
+      {data.subtitle && (
+        <p className="full-opening-footnote" data-studio-element="subtitle">
+          {data.subtitle}
+        </p>
+      )}
     </div>
   )
 }
@@ -762,12 +758,9 @@ export function RoundLaunch({
       <Head title="" chip={`${roundLabel} ${num(isRoundOne ? 1 : 2)}`} />
       <div className="full-launch-glow" />
       <div className="full-round-plaque">
-        <small className="full-round-mini">
-          {data.eyebrow ||
-            (isRoundOne
-              ? text("fullShow.firstStory", "THE FIRST STORY")
-              : text("fullShow.newWorld", "A WHOLE NEW WORLD"))}
-        </small>
+        {data.eyebrow && (
+          <small className="full-round-mini">{data.eyebrow}</small>
+        )}
         <strong className="full-round-number">
           {data.title || (
             <>

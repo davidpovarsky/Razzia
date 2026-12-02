@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "task": "Ready-made game design cleanup: six approved original themes",
+  "createdAt": "2026-12-02T22:54:25.096384+00:00",
+  "sourceBase": "1e7a81231b5d8da2c44730287661aac921aca425",
+  "themes": [
+    "royal-quiz",
+    "neon-arcade",
+    "retro-tv",
+    "magic-storybook",
+    "sports-arena",
+    "mystery-noir"
+  ],
+  "runtimeFiles": [
+    "extensions/src/presentation/original-themes/OriginalThemeScene.tsx",
+    "extensions/src/presentation/original-themes/approved-theme.css",
+    "extensions/src/presentation/original-themes/approved-theme-motion.ts",
+    "extensions/src/core/show-library/original-theme-demos.ts"
+  ],
+  "testFiles": [
+    "extensions/src/presentation/original-themes/approved-theme.test.ts"
+  ],
+  "changes": [
+    "Physical stopwatch crowns or clock-face icons, visible shared-clock sweep rings and high-contrast mm:ss numerals.",
+    "Retained answer motion holds opacity at one; number ink is resolved per card and incorrect cards are not desaturated.",
+    "Overlapping checkmark winner badges outside the clipped answer body; correct answers retain material-specific outlines.",
+    "Text answers use a stable trailing percentage column; image answers use a centered bottom percentage baseline.",
+    "Expanded answer areas and row gaps, 24px minimum fitted caption size, upright Rubik sports typography.",
+    "Generic phase statuses remain semantic live announcements but are visually hidden; default interlude and leaderboard eyebrows removed.",
+    "Generated opening, transition and closing filler removed only in the six built-in approved game definitions."
+  ],
+  "preserved": [
+    "Question and answer data, correctness, quiz multi-answer solutions, survey ties and zero-vote behavior.",
+    "Native phase flow, shared timing owner, deadline, pause/resume and reduced-motion behavior.",
+    "Old 1.0 renderer routing and visual branches; Family renderer/source untouched.",
+    "User-authored actual questions, notes, instructions, event titles and subtitles."
+  ],
+  "validation": {
+    "focusedTests": {
+      "command": "cd extensions && node node_modules/vitest/vitest.mjs run src/presentation/original-themes/approved-theme.test.ts src/presentation/original-themes/studio-elements.test.ts src/presentation/tadazz-show/navigation-clock.test.ts src/presentation/timer-end-cue.test.ts src/core/show-library/approved-theme-games.test.ts --reporter=json",
+      "exitCode": 0,
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0,
+      "total": 90,
+      "files": [
+        {
+          "file": "extensions/src/presentation/timer-end-cue.test.ts",
+          "status": "passed",
+          "testCount": 6,
+          "names": [
+            "authoritative timer end plays once on server completion: natural deadline",
+            "authoritative timer end plays once on server completion: manual end",
+            "authoritative timer end plays once on server completion: all-connected answered",
+            "authoritative timer end does not buzz on refresh into results, a skip, or another question's history",
+            "authoritative timer end fires on the server end before a delayed visual voting status updates",
+            "authoritative timer end rearms on a real question restart and respects a paused completion"
+          ]
+        },
+        {
+          "file": "extensions/src/core/show-library/approved-theme-games.test.ts",
+          "status": "passed",
+          "testCount": 7,
+          "names": [
+            "six complete approved public games royal-quiz starts with the approved scene's real answer and contains three playable acts",
+            "six complete approved public games neon-arcade starts with the approved scene's real answer and contains three playable acts",
+            "six complete approved public games retro-tv starts with the approved scene's real answer and contains three playable acts",
+            "six complete approved public games magic-storybook starts with the approved scene's real answer and contains three playable acts",
+            "six complete approved public games sports-arena starts with the approved scene's real answer and contains three playable acts",
+            "six complete approved public games mystery-noir starts with the approved scene's real answer and contains three playable acts",
+            "six complete approved public games provides the evidence needed to answer the opening mystery, without relying on artwork"
+          ]
+        },
+        {
+          "file": "extensions/src/presentation/original-themes/approved-theme.test.ts",
+          "status": "passed",
+          "testCount": 57,
+          "names": [
+            "approved theme version boundary and live content keeps royal-quiz old immutable pins on the old renderer",
+            "approved theme version boundary and live content keeps neon-arcade old immutable pins on the old renderer",
+            "approved theme version boundary and live content keeps mystery-noir old immutable pins on the old renderer",
+            "approved theme version boundary and live content keeps sports-arena old immutable pins on the old renderer",
+            "approved theme version boundary and live content keeps magic-storybook old immutable pins on the old renderer",
+            "approved theme version boundary and live content keeps retro-tv old immutable pins on the old renderer",
+            "approved theme version boundary and live content does not route unrelated families into the new release",
+            "approved theme version boundary and live content keeps royal-quiz question content and geometry markers identical through every phase",
+            "approved theme version boundary and live content keeps neon-arcade question content and geometry markers identical through every phase",
+            "approved theme version boundary and live content keeps mystery-noir question content and geometry markers identical through every phase",
+            "approved theme version boundary and live content keeps sports-arena question content and geometry markers identical through every phase",
+            "approved theme version boundary and live content keeps magic-storybook question content and geometry markers identical through every phase",
+            "approved theme version boundary and live content keeps retro-tv question content and geometry markers identical through every phase",
+            "approved theme version boundary and live content renders all 2–5 image choices for royal-quiz without inventing options",
+            "approved theme version boundary and live content renders all 2–5 image choices for neon-arcade without inventing options",
+            "approved theme version boundary and live content renders all 2–5 image choices for mystery-noir without inventing options",
+            "approved theme version boundary and live content renders all 2–5 image choices for sports-arena without inventing options",
+            "approved theme version boundary and live content renders all 2–5 image choices for magic-storybook without inventing options",
+            "approved theme version boundary and live content renders all 2–5 image choices for retro-tv without inventing options",
+            "approved theme version boundary and live content preserves royal-quiz artwork and individual media choices in a mixed question",
+            "approved theme version boundary and live content preserves neon-arcade artwork and individual media choices in a mixed question",
+            "approved theme version boundary and live content preserves mystery-noir artwork and individual media choices in a mixed question",
+            "approved theme version boundary and live content preserves sports-arena artwork and individual media choices in a mixed question",
+            "approved theme version boundary and live content preserves magic-storybook artwork and individual media choices in a mixed question",
+            "approved theme version boundary and live content preserves retro-tv artwork and individual media choices in a mixed question",
+            "approved theme version boundary and live content retains truthful quiz, survey tie and zero-vote results for royal-quiz",
+            "approved theme version boundary and live content retains truthful quiz, survey tie and zero-vote results for neon-arcade",
+            "approved theme version boundary and live content retains truthful quiz, survey tie and zero-vote results for mystery-noir",
+            "approved theme version boundary and live content retains truthful quiz, survey tie and zero-vote results for sports-arena",
+            "approved theme version boundary and live content retains truthful quiz, survey tie and zero-vote results for magic-storybook",
+            "approved theme version boundary and live content retains truthful quiz, survey tie and zero-vote results for retro-tv",
+            "approved theme version boundary and live content routes royal-quiz complete-show surfaces without losing authored content",
+            "approved theme version boundary and live content routes neon-arcade complete-show surfaces without losing authored content",
+            "approved theme version boundary and live content routes mystery-noir complete-show surfaces without losing authored content",
+            "approved theme version boundary and live content routes sports-arena complete-show surfaces without losing authored content",
+            "approved theme version boundary and live content routes magic-storybook complete-show surfaces without losing authored content",
+            "approved theme version boundary and live content routes retro-tv complete-show surfaces without losing authored content",
+            "approved theme version boundary and live content renders royal-quiz authoritative countdown as minutes and seconds",
+            "approved theme version boundary and live content renders neon-arcade authoritative countdown as minutes and seconds",
+            "approved theme version boundary and live content renders mystery-noir authoritative countdown as minutes and seconds",
+            "approved theme version boundary and live content renders sports-arena authoritative countdown as minutes and seconds",
+            "approved theme version boundary and live content renders magic-storybook authoritative countdown as minutes and seconds",
+            "approved theme version boundary and live content renders retro-tv authoritative countdown as minutes and seconds",
+            "approved theme version boundary and live content keeps royal-quiz authored notes while removing generic presentation labels",
+            "approved theme version boundary and live content keeps neon-arcade authored notes while removing generic presentation labels",
+            "approved theme version boundary and live content keeps mystery-noir authored notes while removing generic presentation labels",
+            "approved theme version boundary and live content keeps sports-arena authored notes while removing generic presentation labels",
+            "approved theme version boundary and live content keeps magic-storybook authored notes while removing generic presentation labels",
+            "approved theme version boundary and live content keeps retro-tv authored notes while removing generic presentation labels",
+            "approved theme version boundary and live content inlines the new stylesheet only inside an approved version scope",
+            "Motion curves under the existing native animation owner samples bounded, independently reusable royal-quiz spring entrances",
+            "Motion curves under the existing native animation owner samples bounded, independently reusable neon-arcade spring entrances",
+            "Motion curves under the existing native animation owner samples bounded, independently reusable mystery-noir spring entrances",
+            "Motion curves under the existing native animation owner samples bounded, independently reusable sports-arena spring entrances",
+            "Motion curves under the existing native animation owner samples bounded, independently reusable magic-storybook spring entrances",
+            "Motion curves under the existing native animation owner samples bounded, independently reusable retro-tv spring entrances",
+            "Motion curves under the existing native animation owner preserves legacy motion and score fills while keeping approved answer artwork bright"
+          ]
+        },
+        {
+          "file": "extensions/src/presentation/original-themes/studio-elements.test.ts",
+          "status": "passed",
+          "testCount": 15,
+          "names": [
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in royal-quiz",
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in neon-arcade",
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in mystery-noir",
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in sports-arena",
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in magic-storybook",
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in retro-tv",
+            "Studio semantic selection uses authored identities selects live title, timer and original answer indices in family-mixup",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in royal-quiz",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in neon-arcade",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in mystery-noir",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in sports-arena",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in magic-storybook",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in retro-tv",
+            "Studio semantic selection uses authored identities keeps runtime recap values read-only in family-mixup",
+            "Studio semantic selection uses authored identities also marks Classic recap entries as results rather than current answers"
+          ]
+        },
+        {
+          "file": "extensions/src/presentation/tadazz-show/navigation-clock.test.ts",
+          "status": "passed",
+          "testCount": 5,
+          "names": [
+            "restored timed question keeps a circular clock when the server has 20 seconds left",
+            "restored timed question keeps a circular clock when the server has 5 seconds left",
+            "restored timed question keeps a circular clock when the server has 0 seconds left",
+            "restored timed question recovers the configured duration from authoritative deadlines after replay",
+            "restored timed question preserves explicitly unlimited voting"
+          ]
+        }
+      ],
+      "rawJson": "/tmp/tadazz-six-theme-vitest-20261203.json",
+      "log": "/tmp/tadazz-six-theme-final-20261203.log"
+    },
+    "formatting": {
+      "tool": "Prettier",
+      "filesChecked": 5,
+      "exitCode": 0
+    },
+    "whitespace": {
+      "tool": "git diff --check",
+      "exitCode": 0
+    },
+    "lint": {
+      "tool": "oxlint",
+      "sceneErrors": 0,
+      "motionErrors": 7,
+      "motionExistingRules": [
+        "typescript/consistent-type-definitions: MotionResult type alias",
+        "eslint/max-params: four transformFor parameters",
+        "stylistic/padding-line-between-statements: five switch case boundaries"
+      ],
+      "note": "Motion style findings are on pre-existing declarations and switch structure. No global repository lint-green claim.",
+      "log": "/tmp/tadazz-six-theme-lint-20261203.log"
+    },
+    "combinedCatalogueRun": {
+      "passed": 121,
+      "failed": 2,
+      "total": 123,
+      "log": "/tmp/tadazz-six-theme-focused-20261203.log",
+      "failures": [
+        {
+          "name": "published gallery games > admits great-guessoff as a complete public native preview with no customer data",
+          "error": "show-library:non-json-value",
+          "owner": "/root/asana_family_requirements",
+          "reportedFix": "Owner corrected explicit undefined filler fields to omitted keys; parent owns final combined rerun."
+        },
+        {
+          "name": "published gallery games > admits family-mixup as a complete public native preview with no customer data",
+          "error": "Unbound account preview asset",
+          "owner": "/root",
+          "statusAtHandoff": "Parent investigating versioned Family artwork binding."
+        }
+      ]
+    }
+  },
+  "scopeLimits": [
+    "Source validation only. Parent owns build artifacts, publication and browser acceptance.",
+    "No browser acceptance claim for new CSS in this report.",
+    "No private customer content or imagery retained."
+  ],
+  "runtimeSourceFrozen": true
+}

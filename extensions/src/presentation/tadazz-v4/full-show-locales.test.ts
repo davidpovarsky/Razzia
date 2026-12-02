@@ -61,8 +61,6 @@ describe("Full show scene localization", () => {
       ["story-progress", "העולם שלכם מקבל צורה"],
       ["tie-break", "הקהל חלוק בדעתו"],
       ["grand-opening", "הסיפור מתחיל בכם"],
-      ["round-one", "הסיפור הראשון"],
-      ["round-two", "עולם חדש לגמרי"],
     ]
     for (const [scene, text] of cases) {
       const html = renderScene(scene, "he", { completed: 2, voteCount: 4 })
@@ -71,6 +69,12 @@ describe("Full show scene localization", () => {
         /AWAITING THE VOTE|PHONE VOTING|KEYPAD VOTING|LIVE CONNECTIONS|EQUAL VOTES|ROUND 0[12]|Choice [12]/u,
       )
       expect(html).not.toContain("{{")
+    }
+    for (const scene of ["round-one", "round-two"] as const) {
+      const html = renderScene(scene, "he")
+      expect(html).toContain(previewNativeLabels("he").v4Labels.storyRound)
+      expect(html).toContain(scene === "round-one" ? "01" : "02")
+      expect(html).not.toContain("full-round-mini")
     }
     const phone = renderScene("phone-instructions", "he", {
       dialNumber: "+972501234567",

@@ -1,0 +1,250 @@
+{
+  "schema": "tadazz-ready-made-polish-validation/1",
+  "checkedAtUtc": "2026-12-02T23:02:36.924266+00:00",
+  "baseSource": "1e7a81231b5d8da2c44730287661aac921aca425",
+  "scope": [
+    "great-guessoff",
+    "family-mixup",
+    "royal-quiz",
+    "neon-arcade",
+    "retro-tv",
+    "magic-storybook",
+    "sports-arena",
+    "mystery-noir"
+  ],
+  "integrationTests": {
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "extensions/src/core/game-poster.test.ts",
+        "tests": [
+          "bounded game poster URLs admits the exact approved royal-quiz revision and preserves its old poster",
+          "bounded game poster URLs admits the exact approved neon-arcade revision and preserves its old poster",
+          "bounded game poster URLs admits the exact approved retro-tv revision and preserves its old poster",
+          "bounded game poster URLs admits the exact approved magic-storybook revision and preserves its old poster",
+          "bounded game poster URLs admits the exact approved sports-arena revision and preserves its old poster",
+          "bounded game poster URLs admits the exact approved mystery-noir revision and preserves its old poster",
+          "bounded game poster URLs preserves existing supported cover /media/owner_cover-1.webp",
+          "bounded game poster URLs preserves existing supported cover /tadazz-show/family-mixup/poster.webp",
+          "bounded game poster URLs preserves existing supported cover /tadazz-show/family-mixup/poster-jewish-20261203.webp",
+          "bounded game poster URLs preserves existing supported cover /tadazz-show/gallery/picture-backdrop.png",
+          "bounded game poster URLs preserves existing supported cover /tadazz-show/originals/crystal-future/poster.png",
+          "bounded game poster URLs preserves existing supported cover /tadazz-show/originals/carnival-pop/poster.png",
+          "bounded game poster URLs preserves existing supported cover /tadazz-show/v4/show-stage.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/family-mixup/poster-unreviewed.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/family-mixup/poster-jewish-20261203.webp?custom=true",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/foreign-family/1.1.0/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/family-mixup/1.1.0/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/crystal-future/1.1.0/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/1.2.0/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/1.1.0/poster.webp?custom=true",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/1.1.0/poster.webp#fragment",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/1.1.0/poster.webp\n",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/../1.1.0/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover /tadazz-show/originals/royal-quiz/%2e%2e/1.1.0/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover //untrusted.example/poster.webp",
+          "bounded game poster URLs rejects unsupported or altered cover https://untrusted.example/poster.webp"
+        ]
+      },
+      {
+        "file": "extensions/src/core/show-library/application-preview-input.test.ts",
+        "tests": [
+          "account application preview source binding preserves the exact owner audio fragment authored-recap-marker through preview normalization and native conversion",
+          "account application preview source binding preserves the exact owner audio fragment t=1.5,3 through preview normalization and native conversion",
+          "account application preview source binding preserves the exact owner audio fragment section%3Arecap through preview normalization and native conversion",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/../recap.mp3#marker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/%2e%2e.mp3#marker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3?download=1#marker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.exe#marker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#bad%escape",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#bad%1",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#two#markers",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#bad marker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#bad\nmarker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#marker\n",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3\n",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#<script>",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#\"quoted\"",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#'quoted'",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#back\\slash",
+          "account application preview source binding rejects an unsafe or unowned fragment reference https://foreign.invalid/recap.mp3#marker",
+          "account application preview source binding rejects an unsafe or unowned fragment reference /media/recap.mp3#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "account application preview source binding resolves every public catalogue game through its exact bundled theme and shared production renderer",
+          "account application preview source binding admits only a spectator public projection without notes, settings or tenant assets",
+          "account application preview source binding binds exact account URLs and immutable revision without admitting portable/MCP code",
+          "account application preview source binding refuses missing media, duplicate URL grants, traversal and made-up revisions",
+          "account application preview source binding rejects copied brands and preserves stable identity across reorder",
+          "account application preview source binding does not silently replace an unknown or unsupported requested theme"
+        ]
+      },
+      {
+        "file": "extensions/src/core/show-library/public-demo-catalogue.test.ts",
+        "tests": [
+          "published gallery games binds every gallery slot and every required audience to a real authored game",
+          "published gallery games admits great-guessoff as a complete public native preview with no customer data",
+          "published gallery games admits crowd as a complete public native preview with no customer data",
+          "published gallery games admits quiz as a complete public native preview with no customer data",
+          "published gallery games admits story as a complete public native preview with no customer data",
+          "published gallery games admits picture as a complete public native preview with no customer data",
+          "published gallery games admits truth as a complete public native preview with no customer data",
+          "published gallery games admits finale as a complete public native preview with no customer data",
+          "published gallery games admits family as a complete public native preview with no customer data",
+          "published gallery games admits classroom as a complete public native preview with no customer data",
+          "published gallery games admits team as a complete public native preview with no customer data",
+          "published gallery games admits family-mixup as a complete public native preview with no customer data",
+          "published gallery games admits royal-quiz as a complete public native preview with no customer data",
+          "published gallery games admits neon-arcade as a complete public native preview with no customer data",
+          "published gallery games admits retro-tv as a complete public native preview with no customer data",
+          "published gallery games admits magic-storybook as a complete public native preview with no customer data",
+          "published gallery games admits crystal-future as a complete public native preview with no customer data",
+          "published gallery games admits carnival-pop as a complete public native preview with no customer data",
+          "published gallery games admits sports-arena as a complete public native preview with no customer data",
+          "published gallery games admits mystery-noir as a complete public native preview with no customer data",
+          "published gallery games keeps great-guessoff demo captions concise without non-JSON undefined values",
+          "published gallery games preserves the legacy catalogue and extends exactly six original shows to eighteen rounds",
+          "published gallery games royal-quiz has real checkpoints after each third and preserves the public master",
+          "published gallery games neon-arcade has real checkpoints after each third and preserves the public master",
+          "published gallery games retro-tv has real checkpoints after each third and preserves the public master",
+          "published gallery games magic-storybook has real checkpoints after each third and preserves the public master",
+          "published gallery games crystal-future has real checkpoints after each third and preserves the public master",
+          "published gallery games carnival-pop has real checkpoints after each third and preserves the public master",
+          "published gallery games sports-arena has real checkpoints after each third and preserves the public master",
+          "published gallery games mystery-noir has real checkpoints after each third and preserves the public master",
+          "published gallery games gives each editor/import caller an independent copy of the public master",
+          "published gallery games uses labelled, real picture assets and preserves the existing Guess-off illustrations",
+          "site-wide gallery themes makes all nine distinct themes available in every account registry and every game role",
+          "site-wide gallery themes binds the original artwork to exact deployable bytes"
+        ]
+      },
+      {
+        "file": "extensions/src/core/show-themes/family-mixup-theme.test.ts",
+        "tests": [
+          "approved Family Mix-Up studio registers the bright native theme for all roles and locales",
+          "approved Family Mix-Up studio retains Tadazz music and all shared playback policies without a second audio owner",
+          "approved Family Mix-Up studio pins every new studio, illustration and video to the actual deployed bytes"
+        ]
+      },
+      {
+        "file": "extensions/src/presentation/show-library-preview/preview-clock.test.ts",
+        "tests": [
+          "Studio preview countdown projection shows the authored duration at elapsed zero, including an unstarted frame",
+          "Studio preview countdown projection derives the frozen remainder and preserves an expired zero",
+          "Studio preview countdown projection keeps the reading lead-in outside the displayed voting duration",
+          "Studio preview countdown projection retains untimed questions without inventing a zero countdown",
+          "Studio preview countdown projection uses the same existing relative clock to re-anchor running playback",
+          "Studio snapshot with the native countdown motion holds 30 through paused reconstruction and same-question patches",
+          "Studio snapshot with the native countdown motion seeks a frozen remainder and resumes the existing native clock",
+          "Studio snapshot with the native countdown motion documents why finishing a paused preview destroys its visible duration",
+          "readable stopwatch with the shared native clock crosses the minute boundary and holds the same paused remainder",
+          "readable stopwatch with the shared native clock settles the minute-second display to zero without a second timer"
+        ]
+      }
+    ]
+  },
+  "focusedEvidence": [
+    {
+      "area": "six original designs",
+      "passed": 90,
+      "evidence": "original-themes-validation.json"
+    },
+    {
+      "area": "classic rendering and navigation",
+      "passed": 56,
+      "evidenceLocation": "Google project evidence directory"
+    },
+    {
+      "area": "preview playback cancellation and adjacent clock ownership",
+      "passed": 32,
+      "note": "Includes three reproduced failures before the fix; overlaps the 56-check run."
+    },
+    {
+      "area": "shared countdown hold and deadline",
+      "passed": 22,
+      "note": "Includes 10 cases also in the integration run."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "steps": [
+      {
+        "step": "diff-check",
+        "exit": 0,
+        "seconds": 0.34,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/diff-check.log"
+      },
+      {
+        "step": "catalogue-and-clock",
+        "exit": 0,
+        "seconds": 27.59,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/catalogue-and-clock.log"
+      },
+      {
+        "step": "renderer",
+        "exit": 0,
+        "seconds": 19.99,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/renderer.log"
+      },
+      {
+        "step": "renderer-verify",
+        "exit": 0,
+        "seconds": 10.54,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/renderer-verify.log"
+      },
+      {
+        "step": "site",
+        "exit": 0,
+        "seconds": 41.61,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/site.log"
+      },
+      {
+        "step": "widget",
+        "exit": 0,
+        "seconds": 52.98,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/widget.log"
+      },
+      {
+        "step": "native-host",
+        "exit": 0,
+        "seconds": 3.12,
+        "log": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/native-host.log"
+      }
+    ],
+    "web": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/web",
+    "host": "/mnt/development/projects/tadazz-family-design-release-20261203/.git-lint-work/readymade-release/socket"
+  },
+  "rendererFiles": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3008238,
+      "sha256": "09ab5d3c5337a0fdb56daf6eed563e1b3deb52d7620e5959734f3edfb6e1006f"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 485687,
+      "sha256": "d2673cf3c949d48c4bff23bcf089eb507dbaf6ccabfdc0b16c73b5f0de1ad3ce"
+    }
+  ],
+  "independentReview": {
+    "classicCrossThemeIsolation": "no blocker",
+    "sixThemeGeometry": "no blocker",
+    "checkNotes": [
+      "New classic CSS excludes original themes.",
+      "Percentage and badge positioning survives WAAPI transforms.",
+      "Retro badge remains inside the glass panel.",
+      "Sports uses shipped upright Rubik and a fixed percentage column."
+    ]
+  },
+  "liveBrowserEvidenceBeforeSecondDeploy": {
+    "allEightDesignsInspected": true,
+    "originalCustomGame": "Photo-question results and three-answer geometry checked on original authenticated game; no customer content copied into this report.",
+    "runningCountdown": "Observed decrement and result transition; shared pause/expiry unit checks passed.",
+    "timeUpBuzzer": "Expired glow observed in paused reduced-motion state; full-motion data state observed while playing; CSS pulse and entry press covered by existing motion smoke.",
+    "privateCopyCleanup": "Removed only redundant opening tagline through Studio and verified persistence after reload."
+  },
+  "postDeploymentAcceptance": "Pending live review after deployment.",
+  "lint": "Focused newly changed clock code is clean. Existing unrelated style findings remain; no claim of a clean full-repository lint run.",
+  "initialIntegrationFailure": "Versioned Family poster URL was missing from the exact poster registry. Added the specific reviewed URL and rejection cases; final 100-check run passes."
+}

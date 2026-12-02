@@ -27,6 +27,7 @@ describe("bounded game poster URLs", () => {
   it.each([
     "/media/owner_cover-1.webp",
     "/tadazz-show/family-mixup/poster.webp",
+    "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
     "/tadazz-show/gallery/picture-backdrop.png",
     "/tadazz-show/originals/crystal-future/poster.png",
     "/tadazz-show/originals/carnival-pop/poster.png",
@@ -36,6 +37,8 @@ describe("bounded game poster URLs", () => {
   })
 
   it.each([
+    "/tadazz-show/family-mixup/poster-unreviewed.webp",
+    "/tadazz-show/family-mixup/poster-jewish-20261203.webp?custom=true",
     "/tadazz-show/originals/foreign-family/1.1.0/poster.webp",
     "/tadazz-show/originals/family-mixup/1.1.0/poster.webp",
     "/tadazz-show/originals/crystal-future/1.1.0/poster.webp",

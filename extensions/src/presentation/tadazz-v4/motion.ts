@@ -247,7 +247,8 @@ export class TadazzV4Motion {
   private paintClockValue(value: HTMLElement, seconds: number) {
     const left = Math.max(0, Math.ceil(seconds))
     value.textContent =
-      this.config.originalFamily === "family-mixup"
+      this.config.originalFamily === "family-mixup" ||
+      value.closest?.('[data-clock-format="mm:ss"]')
         ? [Math.floor(left / 60), left % 60]
             .map((part) => String(part).padStart(2, "0"))
             .join(":")
@@ -305,13 +306,24 @@ export class TadazzV4Motion {
     }
 
     const visual = originalThemeMotion(this.config.originalFamily, node, frames)
-    // Family answer numbers remain fully legible after voting locks and selection.
-    // Keep admission fades; only retained cards preserve their original opacity.
+    // Retained answer cards keep their readable colours after voting locks.
+    // Classic result cards also settle on one baseline after the reveal accent.
+    const classicCard =
+      !this.config.originalFamily &&
+      node.matches?.(".choice-slot, .photo-option")
+    const readableCard =
+      classicCard ||
+      (this.config.originalFamily === "family-mixup" &&
+        node.matches(".fm-choice"))
     const keyframes =
-      this.config.originalFamily === "family-mixup" &&
-      node.matches(".fm-choice") &&
-      frames[0]?.opacity !== 0
-        ? visual.frames.map((frame) => ({ ...frame, opacity: 1 }))
+      readableCard && frames[0]?.opacity !== 0
+        ? visual.frames.map((frame, index) => ({
+            ...frame,
+            opacity: 1,
+            ...(classicCard && index === visual.frames.length - 1
+              ? { transform: "translate3d(0,0,0) scale(1)" }
+              : {}),
+          }))
         : visual.frames
     const a = node.animate(keyframes, {
       duration: this.motionMs(options.duration || 650),

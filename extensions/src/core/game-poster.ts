@@ -7,12 +7,13 @@ import {
 const posterPath =
   /^(?:\/media\/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp|gif)|\/tadazz-show\/(?:family-mixup\/poster\.webp|gallery\/[a-z0-9-]+-backdrop\.png|originals\/[a-z0-9-]+\/poster\.png|v4\/show-stage\.webp))$/u
 
-const approvedPosterPaths = new Set(
-  APPROVED_THEME_IDS.map(
+const approvedPosterPaths = new Set([
+  "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+  ...APPROVED_THEME_IDS.map(
     (id) =>
       `/tadazz-show/originals/${id}/${APPROVED_THEME_VERSION}/poster.webp`,
   ),
-)
+])
 
 /** Game covers can use account media or the bundled catalogue artwork. */
 export const gamePosterUrlSchema = z

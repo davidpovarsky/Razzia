@@ -402,6 +402,9 @@ export function createApplicationPreviewSession(options: {
       return () => listeners.delete(listener)
     },
     async play(signal) {
+      // A superseded UI continuation must not invalidate the current request.
+      signal?.throwIfAborted()
+
       if (disposed) {
         throw new Error("Preview disposed")
       }
@@ -461,6 +464,9 @@ export function createApplicationPreviewSession(options: {
       emit()
     },
     async replay(signal) {
+      // A superseded UI continuation must not invalidate the current request.
+      signal?.throwIfAborted()
+
       if (disposed) {
         throw new Error("Preview disposed")
       }
@@ -516,6 +522,7 @@ export function createApplicationPreviewSession(options: {
       )
     },
     async seekChapter(id, signal) {
+      signal.throwIfAborted()
       const index = chapters.findIndex((chapter) => chapter.id === id)
 
       if (index < 0 || disposed) {
@@ -526,9 +533,11 @@ export function createApplicationPreviewSession(options: {
 
       const ticket = generation
       stop()
-      await revalidate(AbortSignal.any([signal, abort.signal]))
+      const combined = AbortSignal.any([signal, abort.signal])
+      await revalidate(combined)
+      combined.throwIfAborted()
 
-      if (disposed || ticket !== generation || signal.aborted) {
+      if (disposed || ticket !== generation) {
         return
       }
 

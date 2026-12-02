@@ -585,9 +585,6 @@ function makeApprovedThemeCards(
       key: "welcome",
       kind: "opening",
       title: metadata.title,
-      subtitle: story
-        ? "Three chapters. Twelve choices. Six riddles."
-        : "18 questions. Three acts. One final challenge.",
       durationMs: 4000,
       advance: "auto",
     },
@@ -597,7 +594,6 @@ function makeApprovedThemeCards(
       key: `act-${act + 1}`,
       kind: "transition",
       title: titles[act],
-      description: story ? `Chapter ${act + 1} of 3` : `Act ${act + 1} of 3`,
       durationMs: 2500,
       advance: "auto",
     })
@@ -631,9 +627,6 @@ function makeApprovedThemeCards(
     title: story
       ? "Every voice added a little magic"
       : "Thanks for playing together!",
-    subtitle: story
-      ? "Keep your adventure. Imagine the next one."
-      : "Your next challenge awaits.",
     durationMs: 5000,
     advance: "manual",
   })

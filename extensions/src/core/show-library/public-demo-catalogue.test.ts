@@ -87,6 +87,18 @@ describe("published gallery games", () => {
     },
   )
 
+  it("keeps great-guessoff demo captions concise without non-JSON undefined values", () => {
+    const show = getPublicDemo("great-guessoff")?.show
+    expect(show).toBeDefined()
+    const opening = show?.cards.find((card) => card.kind === "opening")
+    const transition = show?.cards.find((card) => card.kind === "transition")
+    const closing = show?.cards.find((card) => card.kind === "closing")
+    expect(opening).not.toHaveProperty("subtitle")
+    expect(transition).not.toHaveProperty("description")
+    expect(closing).not.toHaveProperty("subtitle")
+    expect(transition).toMatchObject({ title: "Round 2" })
+  })
+
   it("preserves the legacy catalogue and extends exactly six original shows to eighteen rounds", () => {
     expect(
       publicDemoCatalogue
@@ -97,7 +109,7 @@ describe("published gallery games", () => {
       id: "family-mixup",
       themeId: "family-mixup",
       questionCount: 48,
-      coverUrl: "/tadazz-show/family-mixup/poster.webp",
+      coverUrl: "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
     })
     expect(publicDemoCatalogue.slice(11).map((item) => item.id)).toEqual(
       originalDemoIds,

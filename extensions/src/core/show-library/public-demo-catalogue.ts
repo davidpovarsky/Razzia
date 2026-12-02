@@ -681,7 +681,7 @@ export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
     let coverUrl = `/tadazz-show/gallery/${item.id}-backdrop.png`
 
     if (item.themeId === "family-mixup") {
-      coverUrl = "/tadazz-show/family-mixup/poster.webp"
+      coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
     } else if (isApprovedThemeId(item.themeId)) {
       coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
     } else if (isOriginalThemeId(item.themeId)) {
@@ -709,6 +709,12 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   }
 
   const allSurvey = questions.every((card) => card.kind === "survey")
+  let transitionTitle =
+    metadata.id === "story" ? "The adventure continues" : "Keep the momentum"
+
+  if (metadata.id === "great-guessoff") {
+    transitionTitle = "Round 2"
+  }
 
   return {
     format: "tada-show",
@@ -734,10 +740,14 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
                 key: "welcome",
                 kind: "opening",
                 title: metadata.title,
-                subtitle:
-                  metadata.id === "story"
-                    ? "One room. Eight choices. A story made together."
-                    : "Choose your answer. Share the moment.",
+                ...(metadata.id === "great-guessoff"
+                  ? {}
+                  : {
+                      subtitle:
+                        metadata.id === "story"
+                          ? "One room. Eight choices. A story made together."
+                          : "Choose your answer. Share the moment.",
+                    }),
                 durationMs: 4000,
                 advance: "auto",
               },
@@ -745,14 +755,15 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
               {
                 key: "halfway",
                 kind: "transition",
-                title:
-                  metadata.id === "story"
-                    ? "The adventure continues"
-                    : "Keep the momentum",
-                description:
-                  metadata.id === "story"
-                    ? "Our hero needs your imagination for the next chapter."
-                    : "There is still time for a surprise.",
+                title: transitionTitle,
+                ...(metadata.id === "great-guessoff"
+                  ? {}
+                  : {
+                      description:
+                        metadata.id === "story"
+                          ? "Our hero needs your imagination for the next chapter."
+                          : "There is still time for a surprise.",
+                    }),
                 durationMs: 2500,
                 advance: "auto",
               },
@@ -778,7 +789,10 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
                     {
                       key: "final-scores",
                       kind: "leaderboard" as const,
-                      title: "Your moment to shine",
+                      title:
+                        metadata.id === "great-guessoff"
+                          ? "Final scores"
+                          : "Your moment to shine",
                       durationMs: 6000,
                       advance: "manual" as const,
                     },
@@ -790,7 +804,9 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
                   metadata.id === "story"
                     ? "Every great story starts together"
                     : "Thanks for playing together!",
-                subtitle: "Keep the laughter. Take the memories.",
+                ...(metadata.id === "great-guessoff"
+                  ? {}
+                  : { subtitle: "Keep the laughter. Take the memories." }),
                 durationMs: 5000,
                 advance: "manual",
               },

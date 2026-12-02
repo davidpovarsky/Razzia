@@ -31,12 +31,12 @@ function renderResult(mode: "quiz" | "survey", eyebrow?: string) {
 
 describe("native result label semantics", () => {
   it.each(["quiz", "survey"] as const)(
-    "uses the localized %s result label in the existing heading and accessible status",
+    "keeps localized %s result semantics without a decorative duplicate heading",
     (mode) => {
       const expected =
         mode === "quiz" ? labels.correctAnswer : labels.audienceResults
       const output = renderResult(mode)
-      expect(output).toContain(`<div class="eyebrow">${expected}</div>`)
+      expect(output).not.toContain('class="eyebrow"')
       expect(output).toContain(`data-testid="tadazz-status">${expected}</div>`)
       expect(output).toContain("A retained question")
       expect(

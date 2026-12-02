@@ -357,6 +357,7 @@ export function GamePreviewSurface({
     if (session && chapter && canSeekChapter(session, chapter)) {
       void controller.run(async (current, signal) => {
         await current.seekChapter(chapter.id, signal)
+        signal.throwIfAborted()
 
         if (current.source.kind === "published-demo") {
           await current.play(signal)

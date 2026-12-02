@@ -95,9 +95,7 @@ export function QuestionFrameV4({
     data.eyebrow !== tx.nextQuestion &&
     data.eyebrow !== TADAZZ_V4_LABELS.nextQuestion
       ? data.eyebrow
-      : results
-        ? resultLabelFor(data)
-        : undefined
+      : undefined
   const size = (() => {
     if (hasResultNote) {
       return 42
@@ -293,18 +291,6 @@ export function AnswerSlotV4({
           {pctText}
         </div>
         <div
-          className="winner-tag tz-winner-tag"
-          style={
-            favourite
-              ? {
-                  opacity: 1,
-                }
-              : undefined
-          }
-        >
-          {tagText}
-        </div>
-        <div
           className="result-track tz-result-track"
           style={{
             opacity: result ? 1 : 0,
@@ -321,6 +307,16 @@ export function AnswerSlotV4({
           />
         </div>
       </article>
+      <div
+        className="winner-tag tz-winner-tag"
+        aria-hidden={!favourite && !correct}
+        style={{ opacity: favourite || correct ? 1 : 0 }}
+      >
+        <span className="winner-tag-check" aria-hidden="true">
+          ✓
+        </span>
+        <span>{tagText}</span>
+      </div>
       <div
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
@@ -492,12 +488,16 @@ export function CountdownFloaterV4({
   motionOwnsCountdownText?: boolean
 }) {
   const tx = labelsFor(data)
-  const total = Math.max(0, data.remainingSeconds ?? data.seconds ?? 0)
-  const value = id2(Math.ceil(total))
+  const total = Math.max(
+    0,
+    Math.ceil(data.remainingSeconds ?? data.seconds ?? 0),
+  )
+  const value = `${id2(Math.floor(total / 60))}:${id2(total % 60)}`
 
   return (
     <div
       className="countdown-floater"
+      data-clock-format="mm:ss"
       data-v4="countdown-floater"
       data-studio-element="timer"
     >
@@ -525,7 +525,8 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
       ? [data.topIndex]
       : topIndicesFor(data, answers.length)
   const winner = top.length === 1 ? answers[top[0]] : null
-  const emptyMessage = data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
+  const emptyMessage =
+    data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
   const [failedImage, setFailedImage] = useState<string | null>(null)
   const hasImage = Boolean(winner?.imageUrl && winner.imageUrl !== failedImage)
 
@@ -535,8 +536,19 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
         className="spotlight-top"
         data-studio-element="title"
         dir="auto"
-        style={data.title ? { fontSize: data.title.length > 70 ? 32 : 42, letterSpacing: "normal", lineHeight: 1.2, paddingInline: 120 } : undefined}
-      >{data.title || tx.mostChosenAnswer}</div>
+        style={
+          data.title
+            ? {
+                fontSize: data.title.length > 70 ? 32 : 42,
+                letterSpacing: "normal",
+                lineHeight: 1.2,
+                paddingInline: 120,
+              }
+            : undefined
+        }
+      >
+        {data.title || tx.mostChosenAnswer}
+      </div>
       <div className="spotlight-plate" />
       {(() => {
         if (hasImage && winner?.imageUrl) {
@@ -569,7 +581,21 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
             (top.length > 1 ? tx.jointAudienceFavourite : tx.noVotes))}
       </div>
       {data.subtitle ? (
-        <div data-studio-element="subtitle" dir="auto" style={{ position: "absolute", left: 220, right: 220, bottom: 82, textAlign: "center", fontSize: 30, lineHeight: 1.25 }}>{data.subtitle}</div>
+        <div
+          data-studio-element="subtitle"
+          dir="auto"
+          style={{
+            position: "absolute",
+            left: 220,
+            right: 220,
+            bottom: 82,
+            textAlign: "center",
+            fontSize: 30,
+            lineHeight: 1.25,
+          }}
+        >
+          {data.subtitle}
+        </div>
       ) : null}
     </>
   )
@@ -629,6 +655,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
       )}
       <div
         className="photo-options"
+        data-result={result ? "true" : "false"}
         data-studio-element="answers"
         data-v4="answer-cards"
         data-count={options.length}
@@ -658,7 +685,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
               classNameContent="contents"
               disabled={!canSelect}
               key={i}
-              className={cls}
+              className={`disabled:opacity-100 ${cls}`}
               data-v4-choice={i}
               data-studio-element={`answer:${i}`}
               data-index={i}
@@ -694,17 +721,20 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
                   minFontSize={12}
                 />
               )}
-              {result && (
+              {result && data.showPercentages !== false && (
                 <span
                   className="photo-choice-result"
                   data-studio-element="results"
                 >
-                  {data.showPercentages !== false
-                    ? Math.round(percentages[i]) + "%"
-                    : ""}
-                  {winner
-                    ? ` ${quiz ? tx.correctAnswer : tx.audienceFavourite}`
-                    : ""}
+                  {Math.round(percentages[i])}%
+                </span>
+              )}
+              {winner && (
+                <span className="winner-tag photo-choice-winner">
+                  <span className="winner-tag-check" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span>{quiz ? tx.correctAnswer : tx.audienceFavourite}</span>
                 </span>
               )}
             </PlatformButton>
@@ -732,7 +762,6 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-total-entries={allTeams.length}
     >
       <header className="leader-head">
-        <div className="scene-kicker">{tx.liveStandings}</div>
         <h2 data-studio-element="title">
           {data.title ||
             (data.teamMode === false ? tx.leaderboard : tx.teamLeaderboard)}
@@ -809,7 +838,6 @@ export function RoundRecapV4({ data }: { data: TadazzV4Data }) {
 }
 
 export function InterludeV4({ data }: { data: TadazzV4Data }) {
-  const tx = labelsFor(data)
   const titleLength = data.title?.length ?? 0
   let titleFontSize: number | undefined = undefined
 
@@ -822,7 +850,6 @@ export function InterludeV4({ data }: { data: TadazzV4Data }) {
   return (
     <div className="interlude-panel" data-testid="tadazz-screen-interlude">
       <div className="interlude-ray" />
-      <div className="interlude-mini">{tx.upNext}</div>
       <div
         className="interlude-title"
         data-studio-element="title"

@@ -80,6 +80,33 @@ describe("answer layout uses real content, never numeral artwork", () => {
     expect(html).toContain('src="/question.png"')
     expect(html).not.toContain("photo-answer-image")
   })
+  it("keeps photo-question percentages separate from the correct badge, including when percentages are hidden", () => {
+    for (const showPercentages of [true, false]) {
+      const html = renderToString(
+        createElement(QuestionImageV4, {
+          data: {
+            answers,
+            questionImage: "/question.png",
+            mode: "quiz",
+            solutions: [2],
+            counts: [0, 1, 3, 0],
+            showPercentages,
+          },
+        }),
+      )
+      expect(
+        html.match(/class="winner-tag photo-choice-winner"/gu),
+      ).toHaveLength(1)
+      expect(html).toContain("CORRECT ANSWER")
+      expect(html).toContain('src="/question.png"')
+      expect(/class="photo-choice-result"/u.test(html)).toBe(showPercentages)
+      for (const result of html.matchAll(
+        /class="photo-choice-result"[^>]*>(.*?)<\/span>/gu,
+      )) {
+        expect(result[1]).not.toContain("CORRECT ANSWER")
+      }
+    }
+  })
   it("does not replace a text winner with a giant number", () => {
     const html = renderToString(
       createElement(TopPickV4, { data: { answers, topIndex: 0 } }),

@@ -313,10 +313,12 @@ function Answers({
   data,
   scene,
   recap = false,
+  approved = false,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
   recap?: boolean
+  approved?: boolean
 }) {
   const source = recap ? (data.winners ?? []) : (data.answers ?? [])
   const page = Math.max(0, data.page ?? 0)
@@ -386,6 +388,28 @@ function Answers({
           .filter(Boolean)
           .join(", ")
 
+        const winnerBadge = (
+          <span
+            className={
+              approved
+                ? "og-winner-badge winner-tag tz-winner-tag"
+                : "winner-tag tz-winner-tag"
+            }
+            data-studio-element="results"
+            style={{
+              visibility: winner ? "visible" : "hidden",
+              opacity: winner ? 1 : 0,
+            }}
+          >
+            {approved ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+            ) : null}
+            {winner ? tag : ""}
+          </span>
+        )
+
         return (
           <PlatformButton
             key={index}
@@ -441,7 +465,7 @@ function Answers({
                   as="span"
                   className="og-choice-title answer-title"
                   text={label}
-                  minFontSize={12}
+                  minFontSize={approved ? 24 : 12}
                 />
               )}
               <span className="og-choice-result">
@@ -460,15 +484,7 @@ function Answers({
                     ? `${Math.round(percentages[index])}%`
                     : ""}
                 </span>
-                <span
-                  className="winner-tag tz-winner-tag"
-                  style={{
-                    visibility: winner ? "visible" : "hidden",
-                    opacity: winner ? 1 : 0,
-                  }}
-                >
-                  {winner ? tag : ""}
-                </span>
+                {!approved ? winnerBadge : null}
               </span>
               <span
                 className="result-track tz-result-track"
@@ -482,6 +498,7 @@ function Answers({
                 />
               </span>
             </span>
+            {approved ? winnerBadge : null}
           </PlatformButton>
         )
       })}
@@ -493,23 +510,47 @@ function Clock({
   data,
   scene,
   motionOwnsCountdownText = false,
+  approved = false,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
   motionOwnsCountdownText?: boolean
+  approved?: boolean
 }) {
   if (scene !== "countdown") {
     return null
   }
 
   const labels = labelsFor(data)
+  const remaining = Math.ceil(
+    Math.max(0, data.remainingSeconds ?? data.seconds ?? 0),
+  )
+  const value = approved
+    ? [Math.floor(remaining / 60), remaining % 60].map(pad).join(":")
+    : pad(remaining)
 
   return (
     <div
       className="og-clock countdown-floater"
       data-v4="countdown-floater"
       data-studio-element="timer"
+      data-clock-format={approved ? "mm:ss" : undefined}
+      role={approved ? "timer" : undefined}
+      aria-label={approved ? labels.timeLeft : undefined}
     >
+      {approved ? (
+        <>
+          <span className="og-clock-crown" aria-hidden="true" />
+          <svg
+            className="og-clock-symbol"
+            viewBox="0 0 32 36"
+            aria-hidden="true"
+          >
+            <path d="M12 2h8M16 2v5M25 8l3 3M16 15v8l5 3" />
+            <circle cx="16" cy="22" r="12" />
+          </svg>
+        </>
+      ) : null}
       <span className="countdown-label">{labels.timeLeft}</span>
       <span className="countdown-ring">
         <svg viewBox="0 0 170 170" aria-hidden="true">
@@ -519,16 +560,22 @@ function Clock({
       </span>
       <CountdownValue
         as="span"
-        value={pad(
-          Math.ceil(Math.max(0, data.remainingSeconds ?? data.seconds ?? 0)),
-        )}
+        value={value}
         motionOwned={motionOwnsCountdownText}
       />
     </div>
   )
 }
 
-function Status({ data, scene }: { data: TadazzV4Data; scene: TadazzV4Scene }) {
+function Status({
+  data,
+  scene,
+  approved = false,
+}: {
+  data: TadazzV4Data
+  scene: TadazzV4Scene
+  approved?: boolean
+}) {
   const labels = labelsFor(data)
   let text = labels.votingOpen
 
@@ -551,7 +598,7 @@ function Status({ data, scene }: { data: TadazzV4Data; scene: TadazzV4Scene }) {
       <div
         className={[
           "og-status",
-          scene === "survey-results" && "og-status-announcement",
+          (approved || scene === "survey-results") && "og-status-announcement",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -573,7 +620,13 @@ function Status({ data, scene }: { data: TadazzV4Data; scene: TadazzV4Scene }) {
   )
 }
 
-function OriginalLeaderboard({ data }: { data: TadazzV4Data }) {
+function OriginalLeaderboard({
+  data,
+  approved = false,
+}: {
+  data: TadazzV4Data
+  approved?: boolean
+}) {
   const labels = labelsFor(data)
   const entries = data.teams ?? []
   const page = Math.max(0, data.page ?? 0)
@@ -588,7 +641,7 @@ function OriginalLeaderboard({ data }: { data: TadazzV4Data }) {
       data-total-entries={entries.length}
     >
       <header className="leader-head">
-        <span>{labels.liveStandings}</span>
+        {!approved ? <span>{labels.liveStandings}</span> : null}
         <h2 data-studio-element="title">
           {data.title ||
             (data.teamMode === false
@@ -620,7 +673,13 @@ function OriginalLeaderboard({ data }: { data: TadazzV4Data }) {
   )
 }
 
-function OriginalInterlude({ data }: { data: TadazzV4Data }) {
+function OriginalInterlude({
+  data,
+  approved = false,
+}: {
+  data: TadazzV4Data
+  approved?: boolean
+}) {
   const labels = labelsFor(data)
 
   return (
@@ -631,7 +690,9 @@ function OriginalInterlude({ data }: { data: TadazzV4Data }) {
       <span className="og-scene-symbol" aria-hidden="true">
         ✦
       </span>
-      <span className="interlude-mini">{data.eyebrow ?? labels.upNext}</span>
+      {!approved ? (
+        <span className="interlude-mini">{data.eyebrow ?? labels.upNext}</span>
+      ) : null}
       <h2 className="interlude-title" data-studio-element="title" dir="auto">
         {data.title ?? ""}
       </h2>
@@ -653,7 +714,8 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
       ? [data.topIndex]
       : topIndicesFor(data, answers.length)
   const winner = indices.length === 1 ? answers[indices[0]] : null
-  const emptyMessage = data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
+  const emptyMessage =
+    data.emptyMessage === data.subtitle ? undefined : data.emptyMessage
 
   return (
     <section className="og-spotlight" data-studio-element="results">
@@ -661,8 +723,18 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
         className="spotlight-top"
         data-studio-element="title"
         dir="auto"
-        style={data.title ? { fontSize: data.title.length > 70 ? 32 : 42, letterSpacing: "normal", lineHeight: 1.2 } : undefined}
-      >{data.title || labels.mostChosenAnswer}</span>
+        style={
+          data.title
+            ? {
+                fontSize: data.title.length > 70 ? 32 : 42,
+                letterSpacing: "normal",
+                lineHeight: 1.2,
+              }
+            : undefined
+        }
+      >
+        {data.title || labels.mostChosenAnswer}
+      </span>
       {winner?.imageUrl ? (
         <img
           className="og-spotlight-image spotlight-portrait"
@@ -683,12 +755,26 @@ function OriginalTopPick({ data }: { data: TadazzV4Data }) {
           emptyMessage ||
           (indices.length > 1 ? labels.jointAudienceFavourite : labels.noVotes)}
       </h2>
-      {data.subtitle ? <p data-studio-element="subtitle" dir="auto" style={{ fontSize: 28, lineHeight: 1.25, margin: 0 }}>{data.subtitle}</p> : null}
+      {data.subtitle ? (
+        <p
+          data-studio-element="subtitle"
+          dir="auto"
+          style={{ fontSize: 28, lineHeight: 1.25, margin: 0 }}
+        >
+          {data.subtitle}
+        </p>
+      ) : null}
     </section>
   )
 }
 
-function OriginalRecap({ data }: { data: TadazzV4Data }) {
+function OriginalRecap({
+  data,
+  approved = false,
+}: {
+  data: TadazzV4Data
+  approved?: boolean
+}) {
   const title = data.title || labelsFor(data).roundRecap
   let titleSize = data.subtitle ? 48 : 66
 
@@ -722,7 +808,7 @@ function OriginalRecap({ data }: { data: TadazzV4Data }) {
           </p>
         ) : null}
       </header>
-      <Answers data={data} scene="round-recap" recap />
+      <Answers data={data} scene="round-recap" recap approved={approved} />
       <div className="story-connection" />
     </section>
   )
@@ -778,16 +864,19 @@ export function OriginalThemeScene({
           data={data}
           question={<Question data={data} />}
           answers={
-            scene === "question" ? null : <Answers data={data} scene={scene} />
+            scene === "question" ? null : (
+              <Answers data={data} scene={scene} approved />
+            )
           }
           clock={
             <Clock
               data={data}
               scene={scene}
               motionOwnsCountdownText={motionOwnsCountdownText}
+              approved
             />
           }
-          status={<Status data={data} scene={scene} />}
+          status={<Status data={data} scene={scene} approved />}
         />
       )
     }
@@ -822,11 +911,15 @@ export function OriginalThemeScene({
         event={
           <>
             {scene === "leaderboard" ? (
-              <OriginalLeaderboard data={data} />
+              <OriginalLeaderboard data={data} approved />
             ) : null}
             {scene === "top-pick" ? <OriginalTopPick data={data} /> : null}
-            {scene === "interlude" ? <OriginalInterlude data={data} /> : null}
-            {scene === "round-recap" ? <OriginalRecap data={data} /> : null}
+            {scene === "interlude" ? (
+              <OriginalInterlude data={data} approved />
+            ) : null}
+            {scene === "round-recap" ? (
+              <OriginalRecap data={data} approved />
+            ) : null}
             {scene === "z-wipe" ? (
               <>
                 <div className="wipe" />
