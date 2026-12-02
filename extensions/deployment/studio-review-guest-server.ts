@@ -829,6 +829,84 @@ async function seedReviewGames(
   return receipt
 }
 
+type ReviewEntryLocale = "en" | "he"
+
+function reviewEntryLocale(
+  value: string | null | undefined,
+): ReviewEntryLocale | undefined {
+  const language = value?.trim().toLowerCase().split("-")[0]
+  return language === "en" || language === "he" ? language : undefined
+}
+
+/** The guest entry page keeps language selection separate from authentication. */
+export function renderReviewGuestEntry(
+  nonce: string,
+  requestedLanguage: string | null,
+  acceptLanguage?: string,
+): string {
+  const requested = reviewEntryLocale(requestedLanguage)
+  const preferred = acceptLanguage
+    ?.split(",")
+    .map((entry) => reviewEntryLocale(entry.split(";")[0]))
+    .find((entry) => entry !== undefined)
+  const initial = requested ?? preferred ?? "en"
+  return `<!doctype html>
+<html lang="${initial}" dir="${initial === "he" ? "rtl" : "ltr"}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadazz Studio</title>
+<style>
+body{font:16px system-ui,sans-serif;color:#272231;background:#f7f7fb;display:grid;place-items:center;min-height:100vh;margin:0}
+main{text-align:center;padding:24px;max-width:360px}h1{font-size:24px}p{color:#675d72}
+.languages{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{background:#7151d3;color:white;border:0;border-radius:999px;padding:12px 24px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}button:focus-visible{outline:3px solid #272231;outline-offset:3px}
+#retry{margin-top:16px}
+</style>
+<main><h1>Tadazz Studio</h1>
+<p id="status" role="status" aria-live="polite">${initial === "he" ? "בחרו שפה לפתיחת הסטודיו" : "Choose your language to open the Studio"}</p>
+<div class="languages"><button id="en" type="button" lang="en" dir="ltr">English</button><button id="he" type="button" lang="he" dir="rtl">עברית</button></div>
+<button id="retry" type="button" hidden>${initial === "he" ? "נסו שוב" : "Try again"}</button>
+</main>
+<script nonce="${nonce}">
+const requested = ${JSON.stringify(requested ?? null)};
+const status = document.getElementById("status");
+const retry = document.getElementById("retry");
+const buttons = [document.getElementById("en"), document.getElementById("he")];
+const texts = {
+  en: {choose:"Choose your language to open the Studio",opening:"Opening the Studio…",error:"Unable to open the Studio right now.",retry:"Try again"},
+  he: {choose:"בחרו שפה לפתיחת הסטודיו",opening:"פותחים את הסטודיו…",error:"לא ניתן לפתוח את הסטודיו כרגע.",retry:"נסו שוב"}
+};
+function normalize(value){const key=String(value||"").trim().toLowerCase().split("-")[0];return key==="en"||key==="he"?key:null;}
+let saved=null;
+try{saved=normalize(localStorage.getItem("i18nextLng"));}catch{}
+let language=requested||saved||(navigator.languages||[navigator.language]).map(normalize).find(Boolean)||${JSON.stringify(initial)};
+let busy=false;
+function setLanguage(next){language=next;document.documentElement.lang=next;document.documentElement.dir=next==="he"?"rtl":"ltr";retry.textContent=texts[next].retry;}
+setLanguage(language);
+status.textContent=texts[language].choose;
+async function openStudio(next){
+  if(busy)return;
+  busy=true;setLanguage(next);retry.hidden=true;buttons.forEach(button=>button.disabled=true);status.textContent=texts[language].opening;
+  try{
+    localStorage.setItem("i18nextLng",language);
+    const token=localStorage.getItem("token");
+    if(token&&localStorage.getItem("tadazz-review-guest-v1")==="1"){
+      const existing=await fetch("/api/quizz",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+      if(existing.ok){location.replace("/studio/games");return;}
+    }
+    const response=await fetch("/api/review-guest-session",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store",credentials:"same-origin"});
+    if(!response.ok)throw Error("Guest unavailable");
+    const session=await response.json();if(!session.token)throw Error("Missing session");
+    localStorage.setItem("token",session.token);localStorage.setItem("tadazz-review-guest-v1","1");location.replace("/studio/games");
+  }catch(e){status.textContent=texts[language].error;retry.hidden=false;busy=false;buttons.forEach(button=>button.disabled=false);}
+}
+buttons[0].addEventListener("click",()=>openStudio("en"));
+buttons[1].addEventListener("click",()=>openStudio("he"));
+retry.addEventListener("click",()=>openStudio(language));
+if(requested)openStudio(requested);
+</script></html>`
+}
+
 export async function startStudioReview(rawOptions: ReviewOptions) {
   process.umask(0o077)
   const options = validateReviewOptions(rawOptions)
@@ -1000,7 +1078,8 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         res.setHeader("X-Tadazz-Environment", "review")
         res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive")
         // Anonymous entry point for disposable review accounts only.
-        const entry = new URL(req.url ?? "/", options.origin).pathname
+        const entryUrl = new URL(req.url ?? "/", options.origin)
+        const entry = entryUrl.pathname
 
         if (
           req.method === "GET" &&
@@ -1016,9 +1095,11 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
             "Referrer-Policy": "no-referrer",
           })
           res.end(
-            `<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tadazz Studio</title><style>body{font:16px system-ui,sans-serif;color:#272231;background:#f7f7fb;display:grid;place-items:center;min-height:100vh;margin:0}main{text-align:center;padding:24px}h1{font-size:24px}p{color:#675d72}button{background:#7151d3;color:white;border:0;border-radius:8px;padding:12px 20px;font:inherit;cursor:pointer}</style><main><h1>Tadazz Studio</h1><p id="status">פותחים את הסטודיו...</p><button id="retry" hidden>נסה שוב</button></main><script nonce="${
-              nonce
-            }">async function openStudio(){const status=document.getElementById("status"),retry=document.getElementById("retry");retry.hidden=true;status.textContent="פותחים את הסטודיו...";try{const token=localStorage.getItem("token");if(token&&localStorage.getItem("tadazz-review-guest-v1")==="1"){const existing=await fetch("/api/quizz",{headers:{Authorization:"Bearer "+token},cache:"no-store"});if(existing.ok){location.replace("/studio/games");return;}}const response=await fetch("/api/review-guest-session",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store",credentials:"same-origin"});if(!response.ok)throw Error("Guest unavailable");const session=await response.json();if(!session.token)throw Error("Missing session");localStorage.setItem("token",session.token);localStorage.setItem("tadazz-review-guest-v1","1");location.replace("/studio/games");}catch(e){status.textContent="לא ניתן לפתוח את הסטודיו כרגע.";retry.hidden=false;}}document.getElementById("retry").addEventListener("click",openStudio);openStudio();</script></html>`,
+            renderReviewGuestEntry(
+              nonce,
+              entryUrl.searchParams.get("lng"),
+              req.headers["accept-language"],
+            ),
           )
 
           return
