@@ -93,7 +93,12 @@
   .tds-scope .routes-grid {
     grid-template-columns: 1fr;
   }
-  .tds-scope :is(.header-demo, .header-actions > .header-login) {
+  .tds-scope .header-demo {
+    display: none;
+  }
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions
+    > .header-login {
     display: none;
   }
   .tds-scope .header-actions {
