@@ -289,7 +289,8 @@
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
   .fm-choice.is-incorrect {
-  filter: saturate(0.35);
+  filter: none;
+  opacity: 1;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-result-line {
   display: flex;
@@ -327,19 +328,7 @@
   .fm-world
   .fm-result-line
   .winner-tag {
-  position: static;
-  padding: 0;
-  font-size: 17px;
-  font-weight: 650;
-  background: none;
-  color: var(--fm-blue);
-  border: 0;
-  box-shadow: none;
-  text-transform: none;
-  letter-spacing: 0;
-  white-space: normal;
-  line-height: 1.05;
-  transform: none;
+  display: none;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .result-track {
   position: absolute;
@@ -362,65 +351,87 @@
   height: 100%;
   box-shadow: none;
 }
+/* A stopwatch face gives the real shared countdown a legible physical home. */
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-clock {
   position: absolute;
-  top: 64px;
+  top: 48px;
   left: auto;
-  right: 125px;
-  width: 230px;
-  height: 85px;
+  right: 110px;
+  width: 178px;
+  height: 178px;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 15px;
-  color: var(--fm-blue);
+  display: grid;
+  place-items: center;
+  color: #173269;
   z-index: 4;
-  background: none;
-  border: 0;
-  box-shadow: none;
+  background: #fffdf4;
+  border: 4px solid #2549c7;
+  border-radius: 50%;
+  box-shadow:
+    0 5px 0 #172e80,
+    0 8px 18px #17326920;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-clock::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 24px);
+  top: -19px;
+  width: 48px;
+  height: 15px;
+  border: 3px solid #2549c7;
+  border-radius: 6px 6px 3px 3px;
+  background: #f5b34b;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-clock::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: -1px;
+  width: 28px;
+  height: 12px;
+  border: 3px solid #2549c7;
+  border-radius: 5px;
+  background: #f5b34b;
+  transform: rotate(42deg);
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-clock-time {
-  font-size: 47px;
-  font-weight: 700;
+  position: relative;
+  z-index: 2;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
   letter-spacing: -1.5px;
   font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: center;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-clock-time
-  .countdown-value {
-  position: static;
-  font-size: inherit;
-  color: inherit;
-  text-shadow: none;
-  line-height: 1;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .countdown-ring {
-  position: static;
+  position: absolute;
+  inset: 7px;
   display: block;
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
+  width: 156px;
+  height: 156px;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .countdown-ring svg {
-  width: 55px;
-  height: 55px;
+  width: 156px;
+  height: 156px;
   transform: rotate(-90deg);
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .timer-track,
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .timer-progress {
   fill: none;
-  stroke-width: 11;
+  stroke-width: 9;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .timer-track {
-  stroke: #ddd5c7;
+  stroke: #e3e8f4;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .timer-progress {
   stroke: #ed8125;
   stroke-linecap: round;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-clock:has(.timer-low) {
+  background: #fff1d8;
+  border-color: #bc5a13;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-emblem {
   position: absolute;
@@ -477,16 +488,13 @@
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-status {
   position: absolute;
-  bottom: 50px;
-  left: 270px;
-  right: 270px;
-  text-align: center;
-  text-transform: uppercase;
-  font-size: 21px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  color: #5b6178;
-  line-height: 1.25;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-result-note {
   position: absolute;
@@ -1313,4 +1321,176 @@
   .fm-answers[data-images="true"]
   .fm-result-line {
   display: none;
+}
+
+/* Stable voting identities: result emphasis belongs to the card, never its number. */
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-choice {
+  --fm-number-ink: #fff;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-choice[data-index="3"] {
+  --fm-number-ink: #5a410c;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-choice:is(.is-favourite, .is-selected, .is-correct, .is-incorrect)
+  .fm-choice-number {
+  color: var(--fm-number-ink);
+  border-color: #fff9e9;
+  text-shadow: none;
+  filter: none;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-choice:is(.is-favourite, .is-selected, .is-correct)
+  .fm-choice-body {
+  border: 0;
+  box-shadow: none;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-choice:is(.is-correct, .is-favourite) {
+  background: linear-gradient(110deg, #e8efff, #fffaf0) !important;
+  border-color: #2549c7 !important;
+  box-shadow:
+    0 0 0 3px #fffdf4,
+    0 7px 0 #9daddb,
+    0 10px 23px #17326925 !important;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-answers[data-results="true"]
+  .fm-result-line {
+  flex: 0 0 37px;
+  min-height: 37px;
+  max-height: 37px;
+  margin-top: 5px;
+  overflow: visible;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-choice
+  .fm-result-line
+  .result-percentage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 37px;
+  margin: 0;
+  padding: 3px 12px;
+  color: #fffdf4;
+  background: #173269;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 31px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-choice
+  .fm-winner-badge {
+  position: absolute;
+  top: -23px;
+  inset-inline-start: auto;
+  inset-inline-end: 18px;
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 112px);
+  min-height: 42px;
+  padding: 8px 16px;
+  color: #fffdf4;
+  background: #2549c7;
+  border: 2px solid #fffdf4;
+  border-radius: 30px;
+  box-shadow: 0 3px 0 #172e80;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  text-align: center;
+  z-index: 6;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-winner-badge
+  svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-choice
+  .fm-winner-badge,
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-answers[data-count="5"]
+  .fm-winner-badge {
+  top: -17px;
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 19px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-answers[data-images="true"]
+  .fm-winner-badge {
+  inset-inline-start: 12px;
+  inset-inline-end: 12px;
+  max-width: none;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-buzzer[data-buzzer-state="expired"]
+  i {
+  background: linear-gradient(#fff3b1, #ffb038 50%, #f58218);
+  border-color: #fff4bd;
+  box-shadow:
+    0 8px 0 #c85c12,
+    inset 0 4px 6px #fff3c4,
+    0 0 30px 10px #ffb33590;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world
+  .fm-buzzer[data-buzzer-state="expired"][data-buzzer-motion="full"]
+  i {
+  animation: fm-buzzer-finished 1.15s ease-in-out infinite;
+}
+@keyframes fm-buzzer-finished {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 0 #c85c12,
+      inset 0 4px 6px #fff3c4,
+      0 0 18px 4px #ffb33565;
+  }
+  50% {
+    box-shadow:
+      0 8px 0 #c85c12,
+      inset 0 4px 6px #fff,
+      0 0 40px 15px #ffb335c0;
+  }
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-champion-title {
+  display: block;
+  margin-bottom: 24px;
+  color: #fff1d5;
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.2;
 }

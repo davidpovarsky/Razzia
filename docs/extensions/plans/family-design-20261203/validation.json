@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "task": "Family Mix-Up design release",
+  "createdAt": "2026-12-02T22:30:20.892408+00:00",
+  "sourceBase": "b8bcae08e2a794fb53932e63e7b6507f9693cf31",
+  "productionLineageBase": "58630271963a7d8a875c856aa0bcdfd7de4969c1",
+  "runtimeFiles": [
+    "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+    "extensions/src/presentation/family-mixup/family-mixup.css",
+    "extensions/src/presentation/tadazz-v4/motion.ts"
+  ],
+  "testFiles": [
+    "extensions/src/presentation/tadazz-v4/full-show.test.ts",
+    "extensions/src/presentation/original-themes/studio-elements.test.ts",
+    "extensions/src/presentation/tadazz-show/navigation-clock.test.ts",
+    "extensions/src/presentation/timer-end-cue.test.ts",
+    "extensions/src/core/show-themes/family-mixup-theme.test.ts",
+    "extensions/src/core/show-library/family-mixup.test.ts"
+  ],
+  "focusedTests": {
+    "command": "cd extensions && node node_modules/vitest/vitest.mjs run src/presentation/tadazz-v4/full-show.test.ts src/presentation/original-themes/studio-elements.test.ts src/presentation/tadazz-show/navigation-clock.test.ts src/presentation/timer-end-cue.test.ts src/core/show-themes/family-mixup-theme.test.ts src/core/show-library/family-mixup.test.ts -t '^(?!AnswerSlotV4)' --reporter=dot",
+    "startedAt": "2026-12-02T22:28:37Z",
+    "exitCode": 0,
+    "filesPassed": 6,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 2,
+    "total": 60,
+    "warning": "React i18next NO_I18NEXT_INSTANCE warning in an existing static-render GrandOpening case; no test failure."
+  },
+  "excludedBaselineAssertions": [
+    {
+      "file": "extensions/src/presentation/tadazz-v4/full-show.test.ts",
+      "group": "AnswerSlotV4: Captions, Badges, and Result Tracks Parity",
+      "name": "renders caption with data-has-caption attribute and fallback label",
+      "reason": "Exact HTML assertion expects class=\"answer-index\">01</div>, but base component includes data-studio-element=\"answer-badge:0\"."
+    },
+    {
+      "file": "extensions/src/presentation/tadazz-v4/full-show.test.ts",
+      "group": "AnswerSlotV4: Captions, Badges, and Result Tracks Parity",
+      "name": "provides fallback label in recap mode when answer has empty title",
+      "reason": "Exact HTML assertion expects class=\"answer-index\">03</div>, but base component includes data-studio-element=\"results\"."
+    }
+  ],
+  "baselineIdentity": [
+    {
+      "file": "extensions/src/presentation/tadazz-v4/full-show.test.ts",
+      "sha256": "8608a72632e340df9cbaeab1f1169df4cf34a8761bdad7a2a3fa6244fad23240",
+      "matchesProductionLineageBase": true
+    },
+    {
+      "file": "extensions/src/presentation/tadazz-v4/components.tsx",
+      "sha256": "3cc7cf40967924dc2b2cbb79d7260c589f4f4225bed3bbcecc1dc76802da1fbd",
+      "matchesProductionLineageBase": true
+    }
+  ],
+  "expectationUpdated": {
+    "file": "extensions/src/core/show-library/family-mixup.test.ts",
+    "reason": "User requested removal of generic decorative eyebrows. Existing ROUND 01 expectation replaced by retained section-title and absence-of-eyebrow assertions; UUID/native-section sequencing checks retained.",
+    "result": "passed"
+  },
+  "formatting": {
+    "tool": "Prettier",
+    "exitCode": 0,
+    "result": "All matched files use Prettier code style.",
+    "files": [
+      "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+      "extensions/src/presentation/family-mixup/family-mixup.css",
+      "extensions/src/presentation/tadazz-v4/motion.ts",
+      "extensions/src/core/show-library/family-mixup.test.ts"
+    ]
+  },
+  "motionLint": {
+    "command": "node node_modules/oxlint/bin/oxlint extensions/src/presentation/tadazz-v4/motion.ts",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "lintLimitations": "No claim that the repository or Family component/test lint is globally green. Existing Family source/test have curly, nested-ternary and padding/style lint debt; broad cleanup is outside this first Family release. Four introduced motion spacing issues were fixed and motion lint passed.",
+  "sharedClockSmoke": {
+    "method": "Ephemeral Node/tsx process using public TadazzV4Motion.play, pause, resume and simulated WAAPI sweep; no independent app clock introduced.",
+    "exitCode": 0,
+    "result": "passed",
+    "scenarios": [
+      "65 seconds displays 01:05",
+      "Minute rollover displays 00:59",
+      "Paused countdown holds 00:42",
+      "Expiry displays 00:00 and sets buzzer expired",
+      "Replay displays 00:20 and resets buzzer idle",
+      "Reduced-motion flag propagated"
+    ],
+    "sourceWrittenIntoRepository": false
+  },
+  "scopeLimits": [
+    "This report records source-level validation; production build, deployment and live browser acceptance are parent-owned.",
+    "No private client content or photographs included."
+  ],
+  "evidenceOrigin": "Commands executed on development-server via SentinelX; stdout and exit codes captured in agent tool transcript. No standalone raw test log was persisted before this report.",
+  "runtimeSourceFrozen": true
+}

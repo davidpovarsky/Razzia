@@ -242,8 +242,24 @@ export class TadazzV4Motion {
         ? this.countdownTotal * (1 - progress)
         : this.pausedCountdownRemainingMs / 1000
     const left = Math.max(0, Math.ceil(seconds))
-    value.textContent = String(left).padStart(2, "0")
+    this.paintClockValue(value, left)
+  }
+  private paintClockValue(value: HTMLElement, seconds: number) {
+    const left = Math.max(0, Math.ceil(seconds))
+    value.textContent =
+      this.config.originalFamily === "family-mixup"
+        ? [Math.floor(left / 60), left % 60]
+            .map((part) => String(part).padStart(2, "0"))
+            .join(":")
+        : String(left).padStart(2, "0")
     value.classList.toggle("timer-low", left <= 3)
+
+    if (this.config.originalFamily === "family-mixup") {
+      query(this.root(), ".fm-buzzer")?.setAttribute(
+        "data-buzzer-state",
+        left === 0 ? "expired" : "idle",
+      )
+    }
   }
   finishAll() {
     for (const id of this.tickerFrames) {
@@ -289,7 +305,15 @@ export class TadazzV4Motion {
     }
 
     const visual = originalThemeMotion(this.config.originalFamily, node, frames)
-    const a = node.animate(visual.frames, {
+    // Family answer numbers remain fully legible after voting locks and selection.
+    // Keep admission fades; only retained cards preserve their original opacity.
+    const keyframes =
+      this.config.originalFamily === "family-mixup" &&
+      node.matches(".fm-choice") &&
+      frames[0]?.opacity !== 0
+        ? visual.frames.map((frame) => ({ ...frame, opacity: 1 }))
+        : visual.frames
+    const a = node.animate(keyframes, {
       duration: this.motionMs(options.duration || 650),
       delay: this.config.reducedMotion
         ? 0
@@ -761,8 +785,7 @@ export class TadazzV4Motion {
 
     const finalizeCountdown = () => {
       if (value) {
-        value.textContent = "00"
-        value.classList.add("timer-low")
+        this.paintClockValue(value, 0)
       }
     }
 
@@ -1543,6 +1566,31 @@ export class TadazzV4Motion {
     const { token } = this
     const root = this.root()
     const safeData = data || {}
+
+    if (this.config.originalFamily === "family-mixup") {
+      const buzzer = query(root, ".fm-buzzer")
+      buzzer?.setAttribute(
+        "data-buzzer-state",
+        scene === "vote-locked" ? "expired" : "idle",
+      )
+      buzzer?.setAttribute(
+        "data-buzzer-motion",
+        this.config.reducedMotion ? "reduce" : "full",
+      )
+
+      if (scene === "question" || scene === "question-image") {
+        this.animate(
+          query(root, ".fm-buzzer i"),
+          [
+            { transform: "translateY(-10px)" },
+            { transform: "translateY(3px)", offset: 0.38 },
+            { transform: "translateY(-10px)" },
+          ],
+          { duration: 620, delay: 90 },
+        )
+      }
+    }
+
     const duration = (
       safeData as {
         durationMs?: number

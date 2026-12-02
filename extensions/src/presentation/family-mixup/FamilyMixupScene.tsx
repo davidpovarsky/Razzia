@@ -7,11 +7,6 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react"
-import {
-  familyMixupRounds,
-  familyMixupExplanations,
-  familyMixupSections,
-} from "../../core/show-library/family-mixup"
 import { PlatformButton } from "../platform-controls"
 import { labelsFor } from "../tadazz-v4/components"
 import { CountdownValue } from "../tadazz-v4/countdown-value"
@@ -61,7 +56,7 @@ export function FamilyEmblem({ hero = false }: { hero?: boolean }) {
       className={`fm-emblem ${hero ? "fm-emblem-hero" : ""}`}
       aria-hidden="true"
     >
-      <img src={`${base}/family-emblem.webp`} alt="" />
+      <img src={`${base}/family-emblem-jewish-20261203.webp`} alt="" />
       <i className="fm-plinth" />
     </div>
   )
@@ -116,10 +111,9 @@ function FamilyClock({
       aria-label={labelsFor(data).timeLeft}
     >
       <span className="fm-clock-time">
-        <span aria-hidden="true">00:</span>
         <CountdownValue
           as="span"
-          value={pad(seconds)}
+          value={[pad(Math.floor(seconds / 60)), pad(seconds % 60)].join(":")}
           motionOwned={motionOwned}
         />
       </span>
@@ -259,15 +253,6 @@ function FamilyAnswers({
                     ? `${percent}%`
                     : ""}
                 </span>
-                <span
-                  className="winner-tag tz-winner-tag"
-                  style={{
-                    visibility: winner ? "visible" : "hidden",
-                    opacity: winner ? 1 : 0,
-                  }}
-                >
-                  {winner ? tag : ""}
-                </span>
               </span>
               <span
                 className="result-track tz-result-track"
@@ -280,6 +265,18 @@ function FamilyAnswers({
                   }}
                 />
               </span>
+            </span>
+            <span
+              className="fm-winner-badge winner-tag tz-winner-tag"
+              style={{
+                visibility: winner ? "visible" : "hidden",
+                opacity: winner ? 1 : 0,
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+              <span>{winner ? tag : ""}</span>
             </span>
           </PlatformButton>
         )
@@ -304,22 +301,8 @@ function FamilyQuestion({
   const hasPicture = Boolean(data.questionImage)
   const results = scene === "survey-results"
   const labels = labelsFor(data)
-  const showTitle = useContext(FamilyShowTitle)
-  const authoredQuestion =
-    results && (!showTitle || showTitle === demoTitle)
-      ? familyMixupRounds.find(
-          (card) =>
-            card.question === question &&
-            card.answers.every(
-              (answer, index) => answer.text === data.answers?.[index]?.title,
-            ),
-        )
-      : undefined
-  const note = results
-    ? presentationNote(data.note) ||
-      (authoredQuestion ? familyMixupExplanations[authoredQuestion.key] : "") ||
-      ""
-    : ""
+  // Explicit answer explanations remain available; generic demo filler does not.
+  const note = results ? presentationNote(data.note) : ""
   const size =
     question.length > 180
       ? 41
@@ -374,7 +357,11 @@ function FamilyQuestion({
       )}
       {scene !== "question" && <FamilyAnswers data={data} scene={scene} />}
       <FamilyEmblem />
-      <div className="fm-buzzer" aria-hidden="true">
+      <div
+        className="fm-buzzer"
+        data-buzzer-state={scene === "vote-locked" ? "expired" : "idle"}
+        aria-hidden="true"
+      >
         <i />
       </div>
       <div className="fm-status" role="status" data-testid="tadazz-status">
@@ -403,31 +390,12 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
     usesDemoCopy &&
     (scene.id?.includes("round-6") || scene.title === "The Mega Finale")
   const closing = scene.kind === "closing"
-  // Native installation replaces authored keys with UUIDs; titles persist.
-  const canonicalRound = usesDemoCopy
-    ? (familyMixupSections as readonly string[]).indexOf(scene.title ?? "") + 1
-    : 0
-  const round =
-    scene.roundNumber ??
-    scene.round ??
-    Number(scene.id?.match(/round-(\d+)/)?.[1] ?? canonicalRound)
   return (
     <FamilyFrame
       dark={finale}
       className={`fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section className="fm-event-copy interlude-panel">
-        {(familyOpening || closing || round > 0 || usesDemoCopy) && (
-          <span className="fm-event-eyebrow interlude-mini">
-            {familyOpening
-              ? "THE GREAT"
-              : closing
-                ? "THAT'S A WRAP"
-                : round
-                  ? `ROUND ${pad(round)}`
-                  : "FAMILY MIX-UP!"}
-          </span>
-        )}
         <h1
           className="fm-event-title interlude-title"
           data-studio-element="title"
@@ -443,7 +411,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
             scene.title
           )}
         </h1>
-        {(scene.subtitle || scene.description) && (
+        {!usesDemoCopy && (scene.subtitle || scene.description) && (
           <p
             className="fm-event-sub interlude-sub"
             data-studio-element="subtitle"
@@ -452,23 +420,11 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
             {scene.subtitle || scene.description}
           </p>
         )}
-        {familyOpening && (
-          <div className="fm-event-rule">
-            <span>6 rounds</span>
-            <i />
-            <span>48 questions</span>
-            <i />
-            <span>One family champion</span>
-          </div>
-        )}
       </section>
       <FamilyEmblem hero />
       <div className="fm-buzzer" aria-hidden="true">
         <i />
       </div>
-      {closing && usesDemoCopy && (
-        <div className="fm-closing-line">Same family. New bragging rights.</div>
-      )}
     </FamilyFrame>
   )
 }
@@ -484,7 +440,6 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
       className={`fm-leaderboard ${final ? "fm-winner" : ""}`}
     >
       <header className="fm-board-heading leader-head">
-        <span>{final ? "THE RESULTS ARE IN" : labels.liveStandings}</span>
         <h2 data-studio-element="title">{data.title || labels.leaderboard}</h2>
       </header>
       <section
@@ -624,8 +579,18 @@ export function FamilyMixupWinner({
   return (
     <FamilyFrame dark className="fm-champion">
       <section className="fm-event-copy">
-        <span className="fm-event-eyebrow" data-studio-element="title" dir="auto">{title}</span>
-        {subtitle ? <p className="fm-event-sub" data-studio-element="subtitle" dir="auto">{subtitle}</p> : null}
+        <span
+          className="fm-champion-title"
+          data-studio-element="title"
+          dir="auto"
+        >
+          {title}
+        </span>
+        {subtitle ? (
+          <p className="fm-event-sub" data-studio-element="subtitle" dir="auto">
+            {subtitle}
+          </p>
+        ) : null}
         <h1
           className="fm-event-title"
           data-testid="tadazz-winner-name"

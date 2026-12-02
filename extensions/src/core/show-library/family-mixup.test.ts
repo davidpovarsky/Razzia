@@ -271,7 +271,7 @@ describe("The Great Family Mix-Up public show", () => {
     }
   })
 
-  it("retains all six native round cues when installed scene IDs are UUIDs", () => {
+  it("retains all six native sections without decorative eyebrows when installed IDs are UUIDs", () => {
     const compiled = authoredShowToNativeBundleDraft(
       makeShow(),
       "family-rounds-test",
@@ -313,21 +313,25 @@ describe("The Great Family Mix-Up public show", () => {
           data: step.interlude,
         }),
       )
-      expect(html).toContain(`ROUND ${String(index + 1).padStart(2, "0")}`)
+      const expectedTitle = renderToStaticMarkup(
+        createElement("span", null, familyMixupSections[index]),
+      ).slice(6, -7)
+      expect(html).toContain(expectedTitle)
+      expect(html).not.toContain("fm-event-eyebrow")
     })
     const title = familyMixupSections[5]
-    for (const [extra, expected] of [
-      [{ roundNumber: 2, round: 3, id: "family-round-4" }, "ROUND 02"],
-      [{ round: 3, id: "family-round-4" }, "ROUND 03"],
-      [{ id: "family-round-4" }, "ROUND 04"],
+    for (const extra of [
+      { roundNumber: 2, round: 3, id: "family-round-4" },
+      { round: 3, id: "family-round-4" },
+      { id: "family-round-4" },
     ] as const) {
-      expect(
-        renderToStaticMarkup(
-          createElement(FamilyMixupEvent, {
-            scene: { kind: "transition", title, ...extra },
-          }),
-        ),
-      ).toContain(expected)
+      const html = renderToStaticMarkup(
+        createElement(FamilyMixupEvent, {
+          scene: { kind: "transition", title, ...extra },
+        }),
+      )
+      expect(html).toContain(title)
+      expect(html).not.toContain("fm-event-eyebrow")
     }
   })
 
