@@ -390,6 +390,11 @@ body:has(.studio-next)
   padding: 14px;
   scrollbar-color: #d3cadd transparent;
 }
+.studio-next
+  [data-testid="editor-panel-timeline"]
+  > .editor-workspace-panel-body {
+  scroll-padding-top: 68px;
+}
 .studio-next .editor-workspace-canvas {
   padding: clamp(12px, 1.6vw, 26px);
   background-image: radial-gradient(#ded9e9 0.7px, transparent 0.7px);
@@ -663,8 +668,10 @@ body:has(.studio-next)
 .studio-next .studio-next-timeline-card[data-editor-invalid="true"] {
   border-color: var(--sn-danger);
 }
-.studio-next .studio-next-timeline-card > .absolute {
-  z-index: 3;
+.studio-next
+  .studio-next-timeline-card
+  > .absolute:not(.studio-next-card-hitarea) {
+  z-index: 4;
 }
 .studio-next .studio-next-timeline-card > .absolute button {
   min-width: 25px;

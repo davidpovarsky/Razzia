@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react"
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 import { PanelLeft, PanelRight, X } from "lucide-react"
 import NativeButton from "../../../packages/web/src/components/Button"
 import { Button } from "../platform-ui/button"
@@ -60,7 +67,7 @@ export function EditorWorkspace({
 
   const modalPanel = active && !docked.has(active) ? active : null
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = root.current
 
     if (!element) {
@@ -86,8 +93,12 @@ export function EditorWorkspace({
     update()
     const observer = new ResizeObserver(update)
     observer.observe(element)
+    window.addEventListener("resize", update)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", update)
+    }
   }, [leftDockedPanelId, rightDockedPanelId])
 
   useEffect(() => {
@@ -99,8 +110,10 @@ export function EditorWorkspace({
     ) {
       return
     }
+
     handledRequest.current = `${panelRequest.id}:${panelRequest.sequence}`
     const requestedPanel = panelElements.current.get(panelRequest.id)
+
     if (
       !requestedPanel?.contains(document.activeElement) &&
       document.activeElement instanceof HTMLElement &&
@@ -109,6 +122,7 @@ export function EditorWorkspace({
     ) {
       trigger.current = document.activeElement
     }
+
     const requestedDock = panels.some(
       (panel) => panel.id === panelRequest.id && panel.dock,
     )

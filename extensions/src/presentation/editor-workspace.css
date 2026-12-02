@@ -27,7 +27,7 @@
   box-sizing: border-box;
 }
 .editor-workspace-rail {
-  z-index: 3;
+  z-index: 9;
   display: flex;
   min-height: 0;
   flex-direction: column;
@@ -118,7 +118,7 @@
 .editor-workspace-scrim {
   position: absolute;
   inset: 0;
-  z-index: 9;
+  z-index: 8;
   border: 0;
   background: rgb(0 0 0 / 32%);
 }

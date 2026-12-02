@@ -623,6 +623,7 @@ export function SimpleStudioEditor() {
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const deleteFocus = useRef<{ id: string; confirmed: boolean } | null>(null)
   const deleteFocusFrame = useRef<number | null>(null)
+  const deleteFocusTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const container = useRef<HTMLDivElement>(null)
   const initializedIds = useRef(timeline.length > 0)
   const previousIds = useRef(new Set(timeline.map((item) => item.id)))
@@ -632,6 +633,10 @@ export function SimpleStudioEditor() {
     () => () => {
       if (deleteFocusFrame.current !== null) {
         cancelAnimationFrame(deleteFocusFrame.current)
+      }
+
+      if (deleteFocusTimer.current !== null) {
+        clearTimeout(deleteFocusTimer.current)
       }
     },
     [],
@@ -694,6 +699,13 @@ export function SimpleStudioEditor() {
         container.current?.querySelectorAll<HTMLElement>("[data-screen-id]") ??
           [],
       ).find((element) => element.dataset.screenId === selectedTimelineId)
+
+      if (card?.contains(document.activeElement)) {
+        pendingFocusIds.current.delete(selectedTimelineId)
+
+        return
+      }
+
       const field = card?.querySelector<HTMLElement>(
         "#editor-question-text, [data-simple-first-field]",
       )
@@ -840,6 +852,11 @@ export function SimpleStudioEditor() {
                         deleteFocusFrame.current = null
                       }
 
+                      if (deleteFocusTimer.current !== null) {
+                        clearTimeout(deleteFocusTimer.current)
+                        deleteFocusTimer.current = null
+                      }
+
                       deleteFocus.current = { id: card.id, confirmed: false }
                       setDeleteId(card.id)
                     }}
@@ -884,6 +901,10 @@ export function SimpleStudioEditor() {
               cancelAnimationFrame(deleteFocusFrame.current)
             }
 
+            if (deleteFocusTimer.current !== null) {
+              clearTimeout(deleteFocusTimer.current)
+            }
+
             const restoreNow = () => {
               const preferredId = restore.confirmed
                 ? selectedTimelineId
@@ -910,6 +931,10 @@ export function SimpleStudioEditor() {
                 return false
               }
 
+              if (typeof window !== "undefined" && !document.hasFocus()) {
+                window.focus()
+              }
+
               target.focus({ preventScroll: true })
 
               const restored = document.activeElement === target
@@ -921,21 +946,28 @@ export function SimpleStudioEditor() {
               return restored
             }
 
-            // A busy or background tab may delay animation frames.
+            // A busy tab or WebKit FocusScope macrotask unmount may run after rAF.
             const restored = restoreNow()
             const activeAfterRestore = document.activeElement
-            deleteFocusFrame.current = requestAnimationFrame(() => {
-              deleteFocusFrame.current = null
-
+            const ensureRestored = () => {
               const active = document.activeElement
 
               if (
                 active === document.body ||
+                !document.hasFocus() ||
                 (!restored && active === activeAfterRestore)
               ) {
                 restoreNow()
               }
+            }
+            deleteFocusFrame.current = requestAnimationFrame(() => {
+              deleteFocusFrame.current = null
+              ensureRestored()
             })
+            deleteFocusTimer.current = setTimeout(() => {
+              deleteFocusTimer.current = null
+              ensureRestored()
+            }, 0)
           }}
           title={label("Delete this screen?", "למחוק את המסך?")}
           description={label(

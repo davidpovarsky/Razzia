@@ -12,7 +12,7 @@ import {
 } from "./studio-history-controls"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import { useTranslation } from "react-i18next"
-import { useEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { DropdownMenu } from "radix-ui"
 import { MoreHorizontal } from "lucide-react"
 
@@ -28,7 +28,7 @@ export function StudioHeaderNavigation({
   const [compact, setCompact] = useState(
     () => window.matchMedia("(max-width: 1279px)").matches,
   )
-  useEffect(() => {
+  useLayoutEffect(() => {
     const header = navigationRef.current?.closest<HTMLElement>(
       "[data-testid='studio-header']",
     )
@@ -41,8 +41,12 @@ export function StudioHeaderNavigation({
     update()
     const observer = new ResizeObserver(update)
     observer.observe(header)
+    window.addEventListener("resize", update)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", update)
+    }
   }, [])
   const tabs = [
     ["questions", t("extensions:studio.tabs.questions", "Questions")],
