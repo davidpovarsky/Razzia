@@ -16,7 +16,9 @@ firewall=tadazz-aa-sip-firewall.service
 adapter=tadazz-aa-sip-adapter.service
 asterisk=tadazz-aa-sip-asterisk.service
 adapter_user=tadazz-aa-sip
-units=("$firewall" "$adapter" "$asterisk")
+health_service=tadazz-aa-sip-health.service
+health_timer=tadazz-aa-sip-health.timer
+units=("$firewall" "$adapter" "$asterisk" "$health_service" "$health_timer")
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 
@@ -26,7 +28,7 @@ require_staged() {
 
 stop() {
     systemctl disable "$asterisk" 2>/dev/null
-    systemctl stop "$asterisk" "$adapter" "$firewall"
+    systemctl stop "$health_timer" "$health_service" "$asterisk" "$adapter" "$firewall"
     for unit in "${units[@]}"; do
         if systemctl is-active --quiet "$unit"; then
             die "Service still active: $unit"
@@ -44,7 +46,7 @@ remove_owned() {
         rm -f -- "$sounds/$clip.wav"
     done
     if [[ -d "$sounds" ]]; then rmdir -- "$sounds"; fi
-    rm -f -- "$root/credentials.py" "$root/firewall" \
+    rm -f -- "$root/credentials.py" "$root/firewall" "$root/health" \
         "$root"/asterisk-data/{documentation,sounds} \
         "$root"/adapter/{aa-sip-pilot,aa-sip-adapter,tada-audio-logic}.cjs \
         "$conf/host.env" "$conf"/keys/{agi,adapter,pilot} \
@@ -120,7 +122,7 @@ stage() {
     ln -s -- /var/lib/asterisk/sounds "$root/asterisk-data/sounds"
     install -d -o root -g asterisk -m 0750 -- "$conf" "$conf/asterisk"
     install -d -o root -g asterisk -m 0710 -- "$conf/keys"
-    install -m 0750 -- "$ops/firewall" "$root/firewall"
+    install -m 0750 -- "$ops/firewall" "$ops/health" "$root/"
     install -m 0700 -- "$ops/credentials.py" "$root/credentials.py"
     /usr/bin/python3 "$root/credentials.py" stage "$conf/keys" "$(id -g asterisk)" "$uid" "$gid"
 
@@ -143,22 +145,6 @@ stage() {
     printf 'Staged Tadazz SIP with services disabled.\n'
 }
 
-health() {
-    local unit bind_ip
-    for unit in "${units[@]}"; do systemctl is-active --quiet "$unit" || return 1; done
-    [[ "$(curl -4 --fail --silent --show-error --max-time 2 http://127.0.0.1:3187/health)" == '{"status":"ready"}' ]] || return 1
-    /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx 'pjsip show transport tadazz-aa-udp' \
-        | grep -E '^[[:space:]]*Transport:[[:space:]]+tadazz-aa-udp([[:space:]]|$)' >/dev/null || return 1
-    /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx 'pjsip show endpoint tadazz-aa-inbound' \
-        | grep -E '^[[:space:]]*Endpoint:[[:space:]]+tadazz-aa-inbound([[:space:]]|$)' >/dev/null || return 1
-    /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx 'pjsip show identify tadazz-aa-carrier-ip' \
-        | grep -E '^[[:space:]]*Identify:[[:space:]]+tadazz-aa-carrier-ip([/[:space:]]|$)' >/dev/null || return 1
-    bind_ip=$(sed -n 's/^TADA_AA_BIND_IP=//p' "$conf/host.env")
-    [[ "$(ss -H -lun 'sport = :5060' | awk '{print $4}')" == "$bind_ip:5060" ]] || return 1
-    [[ "$(ss -H -ltn 'sport = :3187' | awk '{print $4}')" == '127.0.0.1:3187' ]] || return 1
-    (set -a; . "$conf/host.env"; "$root/firewall" verify)
-}
-
 action=${1:-}
 case "$action" in
     stage)
@@ -172,13 +158,19 @@ case "$action" in
         trap 'trap - ERR; stop' ERR
         systemctl start "$asterisk"
         for attempt in {1..15}; do
-            if health; then systemctl enable "$asterisk"; trap - ERR; exit 0; fi
+            if "$root/health" >/dev/null 2>&1; then
+                systemctl enable "$asterisk"
+                trap - ERR
+                printf 'Tadazz A&A SIP is ready.\n'
+                exit 0
+            fi
             sleep 1
         done
+        "$root/health" || true
         stop
         die 'Tadazz SIP did not pass local readiness.'
         ;;
-    health) require_staged; health ;;
+    health) require_staged; "$root/health" ;;
     stop) require_staged; stop ;;
     rollback) require_staged; stop; remove_owned ;;
     *) die 'Usage: deploy stage|start|health|stop|rollback' ;;

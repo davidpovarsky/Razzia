@@ -66,6 +66,22 @@ Systemd restores these additions after the host's baseline rules on reboot.
 Repeat health after administrative firewall reloads. Confirm the existing
 Yemot gateway and web app health again.
 
+## Operational monitoring
+
+When Asterisk starts, systemd starts the local health timer. It runs after
+one minute and then every five minutes. The probe checks service state, the
+adapter's readiness, Asterisk's SIP transport and carrier endpoint, loopback
+listeners and host rules. Failures log the name of the failing check in the
+journal. A periodic probe sends no call traffic or external notification and
+makes no configuration changes. Carrier routing and live call behavior are
+verified separately during activation and recovery.
+
+```sh
+sudo systemctl list-timers tadazz-aa-sip-health.timer
+sudo journalctl -u tadazz-aa-sip-health.service -p warning --since '24 hours ago'
+sudo /opt/tadazz-aa-sip/health
+```
+
 ## OCI attachment and A&A activation
 
 Use a dedicated NSG in the existing VCN. Populate it from
@@ -97,9 +113,59 @@ sudo bash extensions/deployment/aa-sip/deploy stop
 sudo bash extensions/deployment/aa-sip/deploy rollback
 ```
 
-The first command takes the deployment offline and leaves the stage available.
+The first command stops the services and health timer and leaves the stage available.
 The second removes the pilot service files, packet rules, app code, staged
 keys, managed AGI and prompts, and adapter account. Preserve the dedicated
 Asterisk state/logs for operational review. Verify the new ports are closed,
 the prior host firewall is effective and the current app and Yemot service
-are healthy. Stage the same verified release again when restoring the pilot.
+are healthy.
+
+## Release backup and restore
+
+Keep the full deployed Git commit reachable from a release ref or a verified
+source archive. Record the prompt variant, artifact SHA-256, adapter image
+ID, netmask and bind/advertise addresses, exact DID, prior A&A routing, and
+the OCI membership and rule IDs in the protected release record. The prompt
+archive includes both rendered variants and per-variant checksums.
+
+Restore the prompt artifact with the authorized Windows archive helper to a
+new path.
+
+```powershell
+py -3 "$env:USERPROFILE\.local\bin\archive-object.py" get `
+  --remote evidence/Tadazz/aa-sip-20261202/tadazz-aa-sip-prompt-audio-d55673ee.tar.gz `
+  --sha256 5557404cd133c78c7a8f6f284952e169410b43824e06601c0ef64c18724ddaf6 `
+  --dest "$PromptArchive"
+```
+
+Verify the full Git SHA in the trusted repository. Create a new staging
+directory and extract only the deployed SIP source from that commit. Verify
+the prompt archive again after transfer and check every WAV in the chosen
+variant. Set `RELEASE_SHA` from the verified release record and set
+`PROMPT_VARIANT` to the recorded `rendered-he` or `rendered-en-gb` variant.
+
+```bash
+set -euo pipefail
+test "$(git -C "$RUNTIME_REPO" rev-parse --verify "$RELEASE_SHA^{commit}")" = "$RELEASE_SHA"
+mkdir -m 0700 -- "$VERIFIED_CHECKOUT" "$PROMPT_ROOT"
+git -C "$RUNTIME_REPO" archive "$RELEASE_SHA" -- \
+  extensions/deployment/aa-sip extensions/src/telephony/aa-sip-gateway \
+  extensions/src/telephony/pilot-runtime/aa-sip-pilot.cjs \
+  extensions/src/telephony/pilot-runtime/aa-sip-adapter.cjs \
+  extensions/src/telephony/pilot-runtime/tada-audio-logic.cjs | tar -x -C "$VERIFIED_CHECKOUT"
+printf '%s  %s\n' \
+  5557404cd133c78c7a8f6f284952e169410b43824e06601c0ef64c18724ddaf6 "$PROMPT_ARCHIVE" \
+  | sha256sum --check --strict
+case "$PROMPT_VARIANT" in rendered-he|rendered-en-gb) ;; *) exit 1 ;; esac
+tar -xzf "$PROMPT_ARCHIVE" -C "$PROMPT_ROOT" --no-same-owner --no-same-permissions "$PROMPT_VARIANT"
+VERIFIED_PROMPTS="$PROMPT_ROOT/$PROMPT_VARIANT"
+(cd "$VERIFIED_PROMPTS" && sha256sum --check --strict SHA256SUMS)
+```
+
+With the verified source and prompts in root-controlled staging on London,
+follow the staging and local readiness procedure using the saved DID and
+network settings. The installer generates a fresh AGI token and derives the
+pilot credential from the live Tadazz and Yemot services using the same
+local comparison it performs during initial deployment. Restore the dedicated
+OCI rule attachment and A&A route only after local health passes. Repeat the
+live call tests and check the existing Yemot service.

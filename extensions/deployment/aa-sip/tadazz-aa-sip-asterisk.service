@@ -4,6 +4,7 @@ After=tadazz-aa-sip-firewall.service tadazz-aa-sip-adapter.service
 BindsTo=tadazz-aa-sip-firewall.service
 PartOf=tadazz-aa-sip-firewall.service
 Requires=tadazz-aa-sip-adapter.service
+Wants=tadazz-aa-sip-health.timer
 
 [Service]
 Type=simple
