@@ -35,6 +35,9 @@ LINE_LIMIT = 4096
 HTTP_HEADER_LIMIT = 8192
 HANDSHAKE_TIMEOUT = 3
 CHANNEL_COMMAND_TIMEOUT = 30
+CODE_PROMPTS = frozenset(("000", "006"))
+CODE_LENGTH = 6
+CODE_DIGIT_TIMEOUT_MS = 4000
 
 
 class AsyncAdapter:
@@ -168,11 +171,27 @@ class FastChannel:
                 raise GatewayError("oversized AGI response")
             self.replies.put_nowait(line.decode("ascii"))
 
-    async def command(self, command):
+    async def exchange(self, command):
         async with asyncio.timeout(CHANNEL_COMMAND_TIMEOUT):
             self.writer.write((command + "\n").encode("ascii"))
             await self.writer.drain()
-            return command_result(await self.replies.get())
+            return await self.replies.get()
+
+    async def command(self, command):
+        return command_result(await self.exchange(command))
+
+    async def receive_code(self, cue, remaining):
+        filename = f"tadazz/aa/{cue}" if cue else '""'
+        reply = await self.exchange(f"GET DATA {filename} {CODE_DIGIT_TIMEOUT_MS} {remaining}")
+        if reply.rstrip("\r\n") == "200 result=-1":
+            raise ChannelClosed
+        match = re.fullmatch(r"200 result=([0-9*ABCD]*)( \(timeout\))?\r?\n", reply)
+        if not match or len(match[1]) > remaining:
+            raise GatewayError("invalid AGI code response")
+        digits, timed_out = match[1], match[2] is not None
+        if timed_out and len(digits) == remaining:
+            raise GatewayError("inconsistent AGI code timeout")
+        return digits, timed_out
 
     async def receive_digit(self, cues, timeout_ms):
         digit = None
@@ -181,11 +200,39 @@ class FastChannel:
             result = await self.command(f'STREAM FILE tadazz/aa/{cue} "{escape_digits}"')
             if result:
                 digit = keypad_digit(result)
-                if cue in ("000", "006"):
-                    return digit
         if digit is not None:
             return digit
         return keypad_digit(await self.command(f"WAIT FOR DIGIT {timeout_ms}"))
+
+
+async def collect_code(channel, adapter, call, cue):
+    code = ""
+    while len(code) < CODE_LENGTH:
+        remaining = CODE_LENGTH - len(code)
+        digits, timed_out = await channel.receive_code(cue, remaining)
+        cue = None
+        # Asterisk consumes the # terminator and returns immediately. A short
+        # response without a timeout therefore means the caller ended entry.
+        if not timed_out and len(digits) < remaining:
+            return await adapter.send(call_event(call, "digit", "#"))
+        if "*" in digits:
+            return await adapter.send(call_event(call, "digit", "*"))
+        if digits and not digits.isdigit():
+            return await adapter.send(call_event(call, "digit", "#"))
+        code += digits
+        if timed_out:
+            # Keep partial input local and let the adapter enforce expiry.
+            cues = await adapter.send(call_event(call, "poll"))
+            if cues is None or cues:
+                return cues
+
+    # Asterisk captured the full code before any digit crosses the API. Its
+    # existing per-digit contract owns code validation and room admission.
+    for digit in code:
+        cues = await adapter.send(call_event(call, "digit", digit))
+        if cues is None or cues:
+            return cues
+    raise GatewayError("adapter omitted code result")
 
 
 async def run_call(channel, adapter, call, timeout_ms):
@@ -196,6 +243,9 @@ async def run_call(channel, adapter, call, timeout_ms):
         if await channel.command("ANSWER") != 0:
             raise GatewayError("Asterisk did not answer")
         while cues is not None:
+            if len(cues) == 1 and cues[0] in CODE_PROMPTS:
+                cues = await collect_code(channel, adapter, call, cues[0])
+                continue
             digit = await channel.receive_digit(cues, timeout_ms)
             cues = await adapter.send(
                 call_event(call, "digit" if digit is not None else "poll", digit)

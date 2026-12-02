@@ -45,16 +45,19 @@ The default renderer selects the local executable. Set `--fastagi` to
 render the loopback FastAGI dialplan for an isolated capacity trial.
 Start `tadazz-aa-fastagi.py` with Python 3.12 from a directory that also
 contains `tadazz-aa-sip.agi`. The listener binds to `127.0.0.1:3188`.
-It handles each Asterisk channel asynchronously and preserves the existing
-route, prompt, DTMF and adapter semantics. The channel timeout applies.
+It handles each Asterisk channel asynchronously with the existing route,
+game adapter and channel timeout. During the welcome and code retry
+prompts, Asterisk collects the six-digit code before FastAGI forwards it
+as individual digit events. A partial timeout retains the digits locally
+and checks the adapter's entry deadline before resuming collection.
 
 Configure `TADA_AA_SIP_DID` and the adapter token for the FastAGI process.
 Provision a distinct `TADA_AA_FASTAGI_TOKEN` of at least 32 characters for
 both Asterisk and FastAGI. The dialplan obtains it through the Asterisk
 `ENV` function, which requires `func_env.so`. Keep dialplan execution
 verbosity and AGI wire debugging disabled because they expose dialplan
-arguments. Keep both listener ports on loopback and keep the token values
-out of command-line arguments.
+arguments and keypad input. Keep both listener ports on loopback and keep
+the token values out of command-line arguments.
 
 The default maximum is 2,048 concurrent FastAGI connections. Override
 that count with `--max-connections` according to measured capacity.
@@ -74,9 +77,9 @@ token, the configured DID, a per-call UUID, a per-event UUID, and a numeric
 caller ID or null. Caller-ID restrictions yield null. The AGI sends start
 before answering and requires an explicit continue from the adapter. It
 sends digit with a single keypad character or poll after a quiet wait.
-Continue responses may carry up to eight fixed cue IDs. The first digit
-during the welcome or code-retry prompt interrupts playback and goes
-directly to the adapter for access-code entry. During other prompt
+Continue responses may carry up to eight fixed cue IDs. In classic AGI,
+the first digit during the welcome or code-retry prompt interrupts
+playback and goes directly to the adapter. During other prompt
 sequences, the first digit interrupts the current cue, then waits for
 any remaining cues in that response before it goes to the adapter.
 This allows a queued correct or incorrect cue to play after the

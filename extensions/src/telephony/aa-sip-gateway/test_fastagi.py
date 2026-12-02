@@ -119,6 +119,8 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
     async def test_asterisk_session_fastagi_prompt_digits_verdict_and_keepalive(self):
         self.responses.extend([
             {"action": "continue", "cues": ["000"]},
+            *([CONTINUE] * 5),
+            {"action": "continue", "cues": ["001"]},
             {"action": "continue", "cues": ["007", "002"]},
             HANGUP,
             HANGUP,
@@ -126,8 +128,13 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
         reader, writer = await self.client()
         await self.command(reader, "ANSWER")
         writer.write(b"200 result=0\n")
-        await self.command(reader, 'STREAM FILE tadazz/aa/000 "0123456789*#"')
-        writer.write(b"200 result=50 endpos=320\n")
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        self.assertEqual([item["event"] for item in self.events], ["start"])
+        writer.write(b"200 result=001234\n")
+        await self.command(reader, 'STREAM FILE tadazz/aa/001 "0123456789*#"')
+        writer.write(b"200 result=0 endpos=320\n")
+        await self.command(reader, "WAIT FOR DIGIT")
+        writer.write(b"200 result=50\n")
         await self.command(reader, 'STREAM FILE tadazz/aa/007 "0123456789*#"')
         writer.write(b"200 result=51 endpos=320\n")
         await self.command(reader, 'STREAM FILE tadazz/aa/002 ""')
@@ -136,9 +143,80 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
         await self.hangup()
         self.assertEqual(self.adapter_connections, 1)
         self.assertEqual([item["event"] for item in self.events],
-                         ["start", "digit", "digit", "hangup"])
-        self.assertEqual([item["digit"] for item in self.events if "digit" in item], ["2", "3"])
+                         ["start", *(["digit"] * 8), "hangup"])
+        self.assertEqual("".join(item["digit"] for item in self.events if "digit" in item),
+                         "00123423")
         self.assertTrue(all(item["caller"] == CALLER for item in self.events))
+
+    async def test_timed_out_code_chunks_stay_local_and_keep_leading_zeros(self):
+        self.responses.extend([
+            {"action": "continue", "cues": ["000"]},
+            CONTINUE,
+            CONTINUE,
+            *([CONTINUE] * 5),
+            HANGUP,
+        ])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        writer.write(b"200 result=00 (timeout)\n")
+        await self.command(reader, 'GET DATA "" 4000 4')
+        writer.write(b"200 result= (timeout)\n")
+        await self.command(reader, 'GET DATA "" 4000 4')
+        self.assertEqual([item["event"] for item in self.events], ["start", "poll", "poll"])
+        writer.write(b"200 result=1234\n")
+        await self.hangup()
+        self.assertEqual("".join(item["digit"] for item in self.events if "digit" in item),
+                         "001234")
+        self.assertEqual(len({item["eventId"] for item in self.events}), len(self.events))
+
+    async def test_termination_and_nondigits_reset_the_whole_unsubmitted_code(self):
+        self.responses.extend([
+            {"action": "continue", "cues": ["000"]},
+            {"action": "continue", "cues": ["006"]},
+            {"action": "continue", "cues": ["000"]},
+            {"action": "continue", "cues": ["006"]},
+            *([CONTINUE] * 5),
+            HANGUP,
+        ])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        writer.write(b"200 result=12\n")  # Asterisk consumed a terminating #.
+        await self.command(reader, "GET DATA tadazz/aa/006 4000 6")
+        writer.write(b"200 result=34*567\n")
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        writer.write(b"200 result=12A345\n")
+        await self.command(reader, "GET DATA tadazz/aa/006 4000 6")
+        writer.write(b"200 result=098765\n")
+        await self.hangup()
+        self.assertEqual("".join(item["digit"] for item in self.events if "digit" in item),
+                         "#*#098765")
+
+    async def test_partial_code_hangup_discards_digits_and_cleans_up(self):
+        self.responses.extend([{"action": "continue", "cues": ["000"]}, CONTINUE, HANGUP])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        writer.write(b"200 result=00 (timeout)\n")
+        await self.command(reader, 'GET DATA "" 4000 4')
+        writer.write(b"200 result=-1\nHANGUP\n")
+        await self.hangup()
+        self.assertEqual([item["event"] for item in self.events], ["start", "poll", "hangup"])
+
+    async def test_poll_expiry_ends_code_collection(self):
+        self.responses.extend([{"action": "continue", "cues": ["000"]}, HANGUP, HANGUP])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        writer.write(b"200 result=00 (timeout)\n")
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual([item["event"] for item in self.events], ["start", "poll", "hangup"])
 
     async def test_rejects_bad_credential_and_wrong_did_before_adapter_request(self):
         for arguments in ({"token": "wrong"}, {"did": "+442079460003"}):
