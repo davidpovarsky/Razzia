@@ -1,0 +1,570 @@
+{
+  "release": "family-photo-polish-20261203",
+  "source": {
+    "base": "c3d59ac7ec91c636388dffe992f3899ba9c21c5e",
+    "branch": "chatgpt/family-photo-polish-20261203",
+    "utc": "2026-12-02T23:43:12.106195+00:00",
+    "sources": [
+      {
+        "path": "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+        "sha256": "8f8c5417bdba398fd95f7ca94266068f8da3e1898b30e26a2ca0b01936c5d945"
+      },
+      {
+        "path": "extensions/src/presentation/family-mixup/family-mixup.css",
+        "sha256": "ef67c3e2e9d84191e7161a70ccdf66b5d08fad0df74c71e33fa9d42aad127ca6"
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+        "sha256": "ee69368692576834a8477758879d9d2505ee41d2dcb17bfdee98700c5d62eff0"
+      },
+      {
+        "path": "extensions/src/core/show-library/family-mixup.test.ts",
+        "sha256": "2afb8e8f92bb182dad8607a0746dde9fabc0af78ba7ba07cda5cb337ca6d87d1"
+      }
+    ],
+    "patchSha256": "34b54b0e9822fac51d6a42afb487f0438979af3cd46a494174c99ae549bce733",
+    "review": {
+      "root": "approved",
+      "independent": "no blockers"
+    },
+    "postReviewAdjustment": "Three test-only string expressions use equivalent template literals to satisfy lint; runtime files unchanged."
+  },
+  "scope": [
+    "Suppress a closing caption when it repeats the displayed game/brand title or the main closing heading; retain meaningful authored titles and subtitles.",
+    "Use the existing localized finale label for the empty-winner thank-you heading.",
+    "Enlarge photo-question text captions, reserve an aligned percentage column, and enlarge the overlapping correct badge without changing scoring, phase timing, card-count geometry or authored image data.",
+    "Maximize the landscape photo within its existing left-hand area using contain fit; preserve aspect ratio and all source image pixels."
+  ],
+  "validation": {
+    "tests": {
+      "status": "passed",
+      "total": 64,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        {
+          "path": "extensions/src/core/show-library/family-mixup.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "The Great Family Mix-Up public show contains the approved 48 questions with 36 scored questions and 12 unscored surveys",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show keeps the reviewed answer key, including the corrected animal question and final code",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show places six introductions and leaderboards after precisely 16, 32 and 48 questions",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show separates finite observation clips from voting and keeps memory clues off the voting screen",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show validates and compiles through the shared native authoring pipeline with zero-based native solutions",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show keeps the approved bookends on the native authored cinematic owner after a save round trip",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show retains all six native sections without decorative eyebrows when installed IDs are UUIDs",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show references real local PNG and MP4 bytes with labelled answer pictures and useful image descriptions",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation shows a localized closing without repeating the game title as an eyebrow",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation keeps meaningful authored closing text and the actual winner",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation prints the localized fallback once when the adapter supplies it as the default title",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation retains all 3 photo-question answers and multiple correct results",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation retains all 4 photo-question answers and multiple correct results",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation retains all 5 photo-question answers and multiple correct results",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "path": "extensions/src/presentation/original-themes/studio-elements.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in royal-quiz",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in neon-arcade",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in mystery-noir",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in sports-arena",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in magic-storybook",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in retro-tv",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities selects live title, timer and original answer indices in family-mixup",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in royal-quiz",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in neon-arcade",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in mystery-noir",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in sports-arena",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in magic-storybook",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in retro-tv",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities keeps runtime recap values read-only in family-mixup",
+              "status": "passed"
+            },
+            {
+              "name": "Studio semantic selection uses authored identities also marks Classic recap entries as results rather than current answers",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "path": "extensions/src/presentation/tadazz-v4/full-show.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders BrandLogo with image and fallback title",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders CompanyOpening with brand badge and event artwork",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders GrandOpening with title, subtitle, and portal background",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity omits default promotional copy while preserving authored opening and round captions",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders Directory with 40 tables when groupPage is 0",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders Directory with 10 focused tables when groupPage is 1..4",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders PhoneInstructions with formatted dial number",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders Readiness with readiness grid",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders RoundLaunch for round 1 and round 2",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders StoryCards with 5 roles, 01-05 indices, and AWAITING THE VOTE state",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders Tie unresolved vs resolved states",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renders Finale with curtains and winner center",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity FullShowSceneView dispatches correctly to all 12 scenes",
+              "status": "passed"
+            },
+            {
+              "name": "FullShowScenes: React Component Rendering & Visual Parity renderFullShowScene helper safely dispatches to the correct scene component",
+              "status": "passed"
+            },
+            {
+              "name": "AnswerSlotV4: Captions, Badges, and Result Tracks Parity renders caption with data-has-caption attribute and fallback label",
+              "status": "passed"
+            },
+            {
+              "name": "AnswerSlotV4: Captions, Badges, and Result Tracks Parity provides fallback label in recap mode when answer has empty title",
+              "status": "passed"
+            },
+            {
+              "name": "classic result badges and stopwatch values formats 0 seconds as 00:00 before motion starts",
+              "status": "passed"
+            },
+            {
+              "name": "classic result badges and stopwatch values formats 20 seconds as 00:20 before motion starts",
+              "status": "passed"
+            },
+            {
+              "name": "classic result badges and stopwatch values formats 59.2 seconds as 01:00 before motion starts",
+              "status": "passed"
+            },
+            {
+              "name": "classic result badges and stopwatch values formats 65 seconds as 01:05 before motion starts",
+              "status": "passed"
+            },
+            {
+              "name": "classic result badges and stopwatch values formats -1 seconds as 00:00 before motion starts",
+              "status": "passed"
+            },
+            {
+              "name": "classic result badges and stopwatch values places the correct badge outside the clipped image card and retains its caption and percentage",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle emits expected cues and resolves immediately when reducedMotion is true",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle enters a question once across answers, voting, selection, and results",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle retains photo artwork while answers enter, and replays it only for a cold question",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle holds the authoritative countdown through delayed paint and stale deadline patches",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle freezes native pending pause synchronously while retaining explicit preview seeking",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle stop() cancels active state and clears pending timers",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle settles suspended finite CSS decoration only when reduced motion is enabled",
+              "status": "passed"
+            },
+            {
+              "name": "TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle does not replay an already finished entrance while resuming the stage",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "path": "extensions/src/presentation/tadazz-show/navigation-clock.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "restored timed question keeps a circular clock when the server has 20 seconds left",
+              "status": "passed"
+            },
+            {
+              "name": "restored timed question keeps a circular clock when the server has 5 seconds left",
+              "status": "passed"
+            },
+            {
+              "name": "restored timed question keeps a circular clock when the server has 0 seconds left",
+              "status": "passed"
+            },
+            {
+              "name": "restored timed question recovers the configured duration from authoritative deadlines after replay",
+              "status": "passed"
+            },
+            {
+              "name": "restored timed question preserves explicitly unlimited voting",
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "receipt": ".git-lint-work/family-photo-release/evidence/focused-tests.json"
+    },
+    "lint": {
+      "status": "pass-no-introduced-findings",
+      "currentFindings": 77,
+      "baselineFindings": 77,
+      "newFindings": [],
+      "removedFindings": [],
+      "rules": {
+        "eslint(curly)": 26,
+        "eslint(no-nested-ternary)": 3,
+        "@stylistic(padding-line-between-statements)": 41,
+        "eslint(prefer-destructuring)": 6,
+        "eslint(array-callback-return)": 1
+      },
+      "method": "Same repository oxlint configuration, type-aware and type-check enabled, same relative targets on current tree and exact c3d source snapshot; compare diagnostic path/rule/message/help and source-span text, accounting for line shifts.",
+      "exitCodes": {
+        "current": 1,
+        "baseline": 1
+      },
+      "gate": "Pass: zero introduced findings; full-file lint retains 77 identical pre-existing findings."
+    },
+    "format": {
+      "status": "passed",
+      "files": [
+        "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+        "extensions/src/presentation/family-mixup/family-mixup.css",
+        "extensions/src/core/show-library/family-mixup.test.ts"
+      ],
+      "adapter": "One prop addition only; existing whole-file formatting retained."
+    },
+    "diffCheck": "passed",
+    "productionBuild": {
+      "status": "passed",
+      "evidenceRoot": ".git-lint-work/family-photo-release",
+      "startedAt": "2026-12-02T23:46:28.173294+00:00",
+      "finishedAt": "2026-12-02T23:46:55.285106+00:00",
+      "sourceStayedFrozen": true,
+      "phases": [
+        {
+          "name": "renderer",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/qa/build-application-preview.mjs"
+          ],
+          "startedAt": "2026-12-02T23:46:28.174588+00:00",
+          "log": ".git-lint-work/family-photo-release/logs/renderer.log",
+          "exitCode": 0,
+          "seconds": 4.061
+        },
+        {
+          "name": "verify-manifest",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/qa/build-application-preview.mjs",
+            "--verify-manifest"
+          ],
+          "startedAt": "2026-12-02T23:46:32.238317+00:00",
+          "log": ".git-lint-work/family-photo-release/logs/verify-manifest.log",
+          "exitCode": 0,
+          "seconds": 3.869
+        },
+        {
+          "name": "site",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/deployment/build-production-site.mjs",
+            "--out-dir",
+            "/mnt/development/projects/tadazz-family-photo-polish-20261203/.git-lint-work/family-photo-release/web"
+          ],
+          "startedAt": "2026-12-02T23:46:36.113742+00:00",
+          "log": ".git-lint-work/family-photo-release/logs/site.log",
+          "exitCode": 0,
+          "seconds": 10.37
+        },
+        {
+          "name": "widget",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/src/mcp-app/widget/build-full-show.mjs"
+          ],
+          "startedAt": "2026-12-02T23:46:36.114488+00:00",
+          "log": ".git-lint-work/family-photo-release/logs/widget.log",
+          "exitCode": 0,
+          "seconds": 17.158
+        },
+        {
+          "name": "native-host",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/deployment/build-native-host.mjs"
+          ],
+          "startedAt": "2026-12-02T23:46:53.276902+00:00",
+          "log": ".git-lint-work/family-photo-release/logs/native-host.log",
+          "exitCode": 0,
+          "seconds": 2.006,
+          "environment": {
+            "TADAZZ_NATIVE_HOST_DIST_DIR": "/mnt/development/projects/tadazz-family-photo-polish-20261203/.git-lint-work/family-photo-release/socket"
+          }
+        }
+      ],
+      "priorAttempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "phase": "renderer",
+          "reason": "Relocating generated definitions changed Node external zod resolution; no source change.",
+          "receipt": ".git-lint-work/family-photo-release/evidence/build-attempt1.json"
+        },
+        {
+          "attempt": 2,
+          "status": "passed",
+          "reason": "Intermediate relocated-output attempt retained for evidence; superseded by default-path pipeline per release owner instruction.",
+          "receipt": ".git-lint-work/family-photo-release/evidence/build-relocated-attempt2.json"
+        }
+      ],
+      "renderer": {
+        "directory": "extensions/dist/application-preview",
+        "manifestSha256": "faf0321e4c6be5c13d67c27758f4c2b41bd46598005687690e26c7ad3a76fe54",
+        "files": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3011167,
+            "sha256": "87032602c0224f622969a6d86e9717e2c4fc684e27708b773670c1d7d8545332"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 485687,
+            "sha256": "d2673cf3c949d48c4bff23bcf089eb507dbaf6ccabfdc0b16c73b5f0de1ad3ce"
+          }
+        ],
+        "pins": [
+          {
+            "portVersion": 3,
+            "identityRuleVersion": 2,
+            "registry": {
+              "id": "tadazz-native-application",
+              "version": "1.0.0"
+            },
+            "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+            "renderer": {
+              "id": "tadazz-classic-stage",
+              "version": "1.0.0"
+            },
+            "rendererBuildSha256": "c054ba5654986b81abb9ca072f400134deb2c27f31d4d171b624096c12922b98"
+          },
+          {
+            "portVersion": 3,
+            "identityRuleVersion": 2,
+            "registry": {
+              "id": "tadazz-native-application",
+              "version": "1.0.0"
+            },
+            "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+            "renderer": {
+              "id": "razzia-native-stage",
+              "version": "1.0.0"
+            },
+            "rendererBuildSha256": "c054ba5654986b81abb9ca072f400134deb2c27f31d4d171b624096c12922b98"
+          },
+          {
+            "portVersion": 3,
+            "identityRuleVersion": 2,
+            "registry": {
+              "id": "tadazz-native-application",
+              "version": "1.0.0"
+            },
+            "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+            "renderer": {
+              "id": "tadazz-original-stage",
+              "version": "1.0.0"
+            },
+            "rendererBuildSha256": "c054ba5654986b81abb9ca072f400134deb2c27f31d4d171b624096c12922b98"
+          }
+        ],
+        "manifestVerification": {
+          "verifiedManifest": true,
+          "generatedSourceChanged": false,
+          "liveAuthorityInputs": [],
+          "inputFiles": 3884
+        },
+        "fourApprovedSourcesMatchArtifact": true
+      },
+      "site": {
+        "directory": ".git-lint-work/family-photo-release/web",
+        "fileCount": 502,
+        "totalBytes": 201055406,
+        "inventorySha256": "603d319d4473c2c0b7c7099283fd20a233a41af3d0cbf3c4b6823521535bad07",
+        "inventory": ".git-lint-work/family-photo-release/evidence/web-artifacts.json",
+        "oauthIssuerPath": "/oauth"
+      },
+      "widget": {
+        "directory": "extensions/src/mcp-app/widget/dist",
+        "resourceUri": "ui://tadazz/full-show/v3.html",
+        "rendererBuildId": "e9a283758ff64ea187b7d1c0624301f5d3bf910f9ea72edc8097ea04af98f7f6",
+        "sha256": "6ddeecd0437399a922f7bab8aeee0ff27fbcf520667136036e5688144f52e07e",
+        "bytes": 3517287,
+        "sourceFiles": 918,
+        "publicAssets": 331
+      },
+      "nativeHost": {
+        "directory": ".git-lint-work/family-photo-release/socket",
+        "sha256": "c002727dcc9c4225b5b92b1640fbc060e17e5ada723c1e8eda481f0c06e38eff",
+        "bytes": 2666883,
+        "fullShowManifestSha256": "79963d5fcca3b4d3c7067a29a23b7124528a3ed723bd53c6ff613e697ebe1276",
+        "sourceFiles": 697,
+        "deploymentPerformed": false
+      }
+    },
+    "browserAcceptance": "Pending deployment and parent-owned live review; build evidence does not claim live visual acceptance.",
+    "baselineLiveAcceptance": {
+      "source": "Parent agent report",
+      "revision": "c3d59ac7ec91c636388dffe992f3899ba9c21c5e",
+      "observedAt": "2026-12-02T23:46:00Z",
+      "scope": "All eight existing gallery previews and representative result layouts passed; Retro/Neon replay and Noir mobile interactions passed.",
+      "limit": "Existing c3d base acceptance only; does not verify this new Family photo layout."
+    }
+  },
+  "execution": {
+    "host": "Google Cloud development-server",
+    "node": "v24.22.0",
+    "platform": "Linux",
+    "availableDiskBytesAtBuildStart": 23211171840,
+    "archive": "Parent/deployment agent owns exact source packaging, artifact retention and deployment; no archive or deployment initiated by this builder.",
+    "rendererOutput": "extensions/dist/application-preview",
+    "widgetOutput": "extensions/src/mcp-app/widget/dist",
+    "availableDiskBytesAfterBuild": 22973956096
+  },
+  "privacy": "Evidence uses synthetic test data; no customer photos, private game IDs, tokens or account identifiers included.",
+  "deployment": "not performed by this builder",
+  "commitScope": [
+    "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+    "extensions/src/presentation/family-mixup/family-mixup.css",
+    "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+    "extensions/src/core/show-library/family-mixup.test.ts",
+    "extensions/src/core/show-library/application-preview-build.json",
+    "docs/extensions/plans/family-photo-polish-20261203/release-validation.json"
+  ]
+}

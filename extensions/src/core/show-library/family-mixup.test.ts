@@ -7,6 +7,8 @@ import { planTransition } from "../../presentation/tadazz-show/show-director"
 import {
   FamilyMixupEvent,
   FamilyMixupScene,
+  FamilyMixupWinner,
+  FamilyShowTitleProvider,
 } from "../../presentation/family-mixup/FamilyMixupScene"
 import {
   authoredShowToNativeBundleDraft,
@@ -371,4 +373,84 @@ describe("The Great Family Mix-Up public show", () => {
       expect(picture.alt.trim().length).toBeGreaterThan(10)
     }
   })
+})
+
+describe("Family closing and photo-result presentation", () => {
+  it("shows a localized closing without repeating the game title as an eyebrow", () => {
+    const title = "חידון קהילתי"
+    const thanksLabel = "תודה שהשתתפתם"
+    const html = renderToStaticMarkup(
+      createElement(
+        FamilyShowTitleProvider,
+        { value: title },
+        createElement(FamilyMixupWinner, {
+          title: `  ${title}  `,
+          thanksLabel,
+        }),
+      ),
+    )
+    expect(html.split(title)).toHaveLength(2)
+    expect(html).not.toContain('class="fm-champion-title"')
+    expect(html).toContain(thanksLabel)
+    expect(html).not.toContain("Thanks for playing!")
+  })
+
+  it("keeps meaningful authored closing text and the actual winner", () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        FamilyShowTitleProvider,
+        { value: "Community Quiz" },
+        createElement(FamilyMixupWinner, {
+          title: "Champions of the evening",
+          subtitle: "An authored closing message.",
+          name: "Team Cedar",
+          score: 1500,
+          thanksLabel: "Thank you for playing",
+        }),
+      ),
+    )
+    expect(html).toContain('class="fm-champion-title"')
+    expect(html).toContain("Champions of the evening")
+    expect(html).toContain("An authored closing message.")
+    expect(html).toContain("Team Cedar")
+    expect(html).not.toContain("Thank you for playing")
+  })
+
+  it("prints the localized fallback once when the adapter supplies it as the default title", () => {
+    const thanksLabel = "Gracias por jugar"
+    const html = renderToStaticMarkup(
+      createElement(FamilyMixupWinner, { title: thanksLabel, thanksLabel }),
+    )
+    expect(html.split(thanksLabel)).toHaveLength(2)
+    expect(html).not.toContain('class="fm-champion-title"')
+  })
+
+  it.each([3, 4, 5])(
+    "retains all %i photo-question answers and multiple correct results",
+    (count) => {
+      const answers = Array.from({ length: count }, (_, index) => ({
+        title: `Option ${index + 1}`,
+      }))
+      const html = renderToStaticMarkup(
+        createElement(FamilyMixupScene, {
+          scene: "survey-results",
+          data: {
+            question: "Which paths are shown in this illustration?",
+            questionImage: "/synthetic-landscape.webp",
+            photoAlt: "A synthetic landscape illustration",
+            answers,
+            mode: "quiz",
+            solutions: [0, count - 1],
+            counts: Array.from({ length: count }, () => 1),
+          },
+        }),
+      )
+      expect(html.match(/data-testid="tadazz-card-\d"/g)).toHaveLength(count)
+      expect(html.match(/is-correct/g)).toHaveLength(2)
+      expect(html).toContain(`data-count="${count}"`)
+      for (const answer of answers) {
+        expect(html).toContain(answer.title)
+      }
+    },
+  )
 })

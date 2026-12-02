@@ -234,7 +234,7 @@ function FamilyAnswers({
                   as="span"
                   className="fm-answer-title answer-title"
                   text={label}
-                  minFontSize={12}
+                  minFontSize={data.questionImage && !hasImages ? 24 : 12}
                 />
               )}
               <span className="fm-result-line">
@@ -569,23 +569,37 @@ export function FamilyMixupWinner({
   title,
   subtitle,
   points,
+  thanksLabel,
 }: {
   name?: string
   score?: number
   title: string
   subtitle?: string
   points?: string
+  thanksLabel: string
 }) {
+  const showTitle = useContext(FamilyShowTitle)
+  const brandTitle =
+    showTitle && showTitle !== demoTitle ? showTitle : "Family Mix-Up!"
+  const normalizeTitle = (value: string) =>
+    value.trim().replace(/\s+/g, " ").toLowerCase()
+  const headline = name || thanksLabel
+  const repeatsHeading = [showTitle || demoTitle, brandTitle, headline].some(
+    (candidate) => normalizeTitle(candidate) === normalizeTitle(title),
+  )
+
   return (
     <FamilyFrame dark className="fm-champion">
       <section className="fm-event-copy">
-        <span
-          className="fm-champion-title"
-          data-studio-element="title"
-          dir="auto"
-        >
-          {title}
-        </span>
+        {title && !repeatsHeading ? (
+          <span
+            className="fm-champion-title"
+            data-studio-element="title"
+            dir="auto"
+          >
+            {title}
+          </span>
+        ) : null}
         {subtitle ? (
           <p className="fm-event-sub" data-studio-element="subtitle" dir="auto">
             {subtitle}
@@ -597,7 +611,7 @@ export function FamilyMixupWinner({
           data-studio-element="leaderboard"
           dir="auto"
         >
-          {name || "Thanks for playing!"}
+          {headline}
         </h1>
         {score !== undefined && (
           <div className="fm-champion-score">

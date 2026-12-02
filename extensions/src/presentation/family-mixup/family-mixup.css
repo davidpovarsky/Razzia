@@ -1174,10 +1174,10 @@
   .fm-world.fm-with-picture
   .fm-question-image {
   top: 382px;
-  left: 220px;
-  width: 730px;
-  height: 440px;
-  padding: 12px;
+  left: 190px;
+  width: 800px;
+  height: 520px;
+  padding: 8px;
   box-sizing: border-box;
   object-fit: contain;
 }
@@ -1493,4 +1493,108 @@
   font-size: 32px;
   font-weight: 650;
   line-height: 1.2;
+}
+
+/* Question photos retain their full aspect ratio. Beside them, percentages
+   occupy a stable column so the reveal cannot halve the caption height. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-count="5"][data-images="false"] {
+  top: 390px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="false"]
+  .fm-choice-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  padding: 10px 20px 10px 90px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="false"]
+  .fm-answer-title {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 58px;
+  line-height: 1.12;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="false"]
+  .fm-result-line {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+  width: 112px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  margin-top: 0;
+  gap: 0;
+  overflow: visible;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-choice
+  .fm-result-line
+  .result-percentage {
+  min-width: 112px;
+  height: 42px;
+  padding: 3px 8px;
+  font-size: 34px;
+}
+/* Picture choices retain the same two-column slots and keep caption/result
+   space reserved even before voting finishes. Five-picture rows stay compact. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"]) {
+  grid-auto-rows: 238px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"])
+  .fm-choice-body {
+  padding: 14px 14px 52px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"])
+  .fm-answer-title {
+  flex: 0 0 54px;
+  height: 54px;
+  font-size: 38px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"])
+  .fm-result-line {
+  flex: 0 0 42px;
+  height: 42px;
+  min-height: 42px;
+  max-height: 42px;
+  margin-top: 5px;
+  overflow: visible;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-choice
+  .fm-winner-badge {
+  top: -22px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 24px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-count="5"]
+  .fm-winner-badge {
+  top: -15px;
+  min-height: 34px;
+  padding: 3px 10px;
+  font-size: 21px;
 }
