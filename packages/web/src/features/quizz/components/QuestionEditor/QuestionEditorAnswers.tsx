@@ -31,6 +31,7 @@ function GrowingAnswer({
   const attach = useCallback(
     (node: HTMLTextAreaElement | null) => {
       ref.current = node
+
       if (typeof fieldRef === "function") {
         fieldRef(node)
       } else if (fieldRef) {
@@ -45,6 +46,7 @@ function GrowingAnswer({
     if (!node?.clientWidth) {
       return
     }
+
     node.style.height = "auto"
     const border = node.offsetHeight - node.clientHeight
     node.style.height = `${Math.max(44, node.scrollHeight + border)}px`
@@ -58,6 +60,7 @@ function GrowingAnswer({
     if (!node) {
       return
     }
+
     let width = -1
     let frame = 0
     const observer = new ResizeObserver(([entry]) => {
@@ -66,6 +69,7 @@ function GrowingAnswer({
       if (next === width) {
         return
       }
+
       width = next
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(fit)
@@ -133,6 +137,7 @@ const QuestionEditorAnswers = () => {
     if (!result.removed) {
       return
     }
+
     remapPendingAnswerVisuals(index)
     const match = /^(answer|answer-badge):(\d+)$/u.exec(selectedElement ?? "")
 

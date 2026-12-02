@@ -1,6 +1,5 @@
 import {
   useCallback,
-  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -23,6 +22,8 @@ interface Box {
   y: number
   width: number
   height: number
+  viewportWidth: number
+  viewportHeight: number
 }
 
 export function StudioPreviewAdmission({
@@ -35,9 +36,15 @@ export function StudioPreviewAdmission({
   const { i18n } = useTranslation()
   const he = i18n.language.startsWith("he")
 
+  const loadingLabel = he ? "טוענים את ערכת הנושא…" : "Loading the theme…"
+  const unavailableLabel = he
+    ? "ערכת הנושא אינה זמינה לתצוגה"
+    : "This theme is unavailable for preview"
+
   if (admission.status === "ready") {
     return <>{children}</>
   }
+
   return (
     <div
       className="studio-preview-admission"
@@ -46,13 +53,7 @@ export function StudioPreviewAdmission({
       role={admission.status === "loading" ? "status" : "alert"}
     >
       <strong>
-        {admission.status === "loading"
-          ? he
-            ? "טוענים את ערכת הנושא…"
-            : "Loading the theme…"
-          : he
-            ? "ערכת הנושא אינה זמינה לתצוגה"
-            : "This theme is unavailable for preview"}
+        {admission.status === "loading" ? loadingLabel : unavailableLabel}
       </strong>
       {admission.status === "unavailable" && (
         <p>
@@ -123,6 +124,8 @@ export function StudioCanvasEditor({
           y: r.top - bounds.top,
           width: r.width,
           height: r.height,
+          viewportWidth: bounds.width,
+          viewportHeight: bounds.height,
         }
       : null
   }, [])
@@ -133,9 +136,11 @@ export function StudioCanvasEditor({
           renderRoot.current?.querySelectorAll<HTMLElement>(
             "[data-studio-element]",
           ) ?? [],
-        )
-          .map((node) => node.dataset.studioElement!)
-          .filter(Boolean),
+        ).flatMap((node) => {
+          const id = node.dataset.studioElement
+
+          return id ? [id] : []
+        }),
       ),
     )
     setCanvasElements(ids)
@@ -151,7 +156,7 @@ export function StudioCanvasEditor({
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(refresh)
     }
-    refresh()
+    schedule()
     const observer = new MutationObserver(schedule)
     const resized = new ResizeObserver(schedule)
 
@@ -164,9 +169,11 @@ export function StudioCanvasEditor({
         attributeFilter: ["data-studio-element", "class", "style"],
       })
     }
+
     if (root.current) {
       resized.observe(root.current)
     }
+
     window.addEventListener("resize", schedule)
 
     return () => {
@@ -176,11 +183,16 @@ export function StudioCanvasEditor({
       window.removeEventListener("resize", schedule)
     }
   }, [refresh])
-  useEffect(() => {
+  const resetKey = JSON.stringify([selectedTimelineId, enabled])
+  const [previousResetKey, setPreviousResetKey] = useState(resetKey)
+
+  if (resetKey !== previousResetKey) {
+    setPreviousResetKey(resetKey)
     setDraft(null)
     setHover(null)
     setMenu(null)
-  }, [selectedTimelineId, enabled])
+  }
+
   const startEdit = () => {
     const snapshot = captureStudioSnapshot()
     const field =
@@ -211,6 +223,7 @@ export function StudioCanvasEditor({
     if (!draft) {
       return
     }
+
     const snapshot = captureStudioSnapshot()
 
     if (
@@ -243,21 +256,22 @@ export function StudioCanvasEditor({
     target instanceof Element
       ? target.closest<HTMLElement>("[data-studio-element]")
       : null
-  const snapshot = useMemo(captureStudioSnapshot, [captureStudioSnapshot])
+  const snapshot = useMemo(
+    () => captureStudioSnapshot(),
+    [captureStudioSnapshot],
+  )
   const field =
     snapshot && draft ? studioElementField(snapshot, draft.id) : null
   const label = selectedElement ? studioElementLabel(selectedElement, he) : ""
+  const secondsLabel = he ? "שניות" : "seconds"
+  const newlineLabel = he
+    ? "Shift+Enter לשורה חדשה"
+    : "Shift+Enter for a new line"
   const editorStyle = box
     ? {
-        left: Math.max(
-          8,
-          Math.min(box.x, (root.current?.clientWidth ?? 500) - 180),
-        ),
+        left: Math.max(8, Math.min(box.x, box.viewportWidth - 180)),
         top: Math.max(8, box.y),
-        width: Math.min(
-          Math.max(box.width, 180),
-          (root.current?.clientWidth ?? 500) - 16,
-        ),
+        width: Math.min(Math.max(box.width, 180), box.viewportWidth - 16),
       }
     : { left: 16, top: 48, width: "min(400px, 90%)" }
 
@@ -278,12 +292,18 @@ export function StudioCanvasEditor({
         ) {
           return
         }
+
         if (
           (event.ctrlKey || event.metaKey) &&
           event.key.toLowerCase() === "z"
         ) {
           event.preventDefault()
-          event.shiftKey ? redo() : undo()
+
+          if (event.shiftKey) {
+            redo()
+          } else {
+            undo()
+          }
         }
 
         if (event.key === "Escape") {
@@ -305,6 +325,7 @@ export function StudioCanvasEditor({
           if (!enabled) {
             return
           }
+
           const node = hit(event.target)
           const id = node?.dataset.studioElement ?? "background"
           event.preventDefault()
@@ -330,6 +351,7 @@ export function StudioCanvasEditor({
           if (!enabled) {
             return
           }
+
           const node = hit(event.target)
           const bounds = node && measure(node)
           setHover(
@@ -340,11 +362,11 @@ export function StudioCanvasEditor({
         }}
         onPointerLeave={() => setHover(null)}
         onContextMenu={(event) => {
-          if (enabled) {
+          if (enabled && root.current) {
             event.preventDefault()
             const node = hit(event.target)
             selectElement(node?.dataset.studioElement ?? "background")
-            const bounds = root.current!.getBoundingClientRect()
+            const bounds = root.current.getBoundingClientRect()
             setMenu({
               x: Math.max(
                 0,
@@ -394,16 +416,10 @@ export function StudioCanvasEditor({
           <div
             className="studio-selection-actions"
             style={{
-              left: Math.max(
-                8,
-                Math.min(box.x, (root.current?.clientWidth ?? 500) - 120),
-              ),
+              left: Math.max(8, Math.min(box.x, box.viewportWidth - 120)),
               top: Math.max(
                 8,
-                Math.min(
-                  box.y + box.height + 6,
-                  (root.current?.clientHeight ?? 300) - 42,
-                ),
+                Math.min(box.y + box.height + 6, box.viewportHeight - 42),
               ),
             }}
           >
@@ -445,6 +461,7 @@ export function StudioCanvasEditor({
                 if (event.nativeEvent.isComposing) {
                   return
                 }
+
                 if (event.key === "Escape") {
                   event.stopPropagation()
                   cancel()
@@ -472,6 +489,7 @@ export function StudioCanvasEditor({
                 if (event.nativeEvent.isComposing) {
                   return
                 }
+
                 if (event.key === "Escape") {
                   event.stopPropagation()
                   cancel()
@@ -490,15 +508,7 @@ export function StudioCanvasEditor({
             </p>
           )}
           <div>
-            <span>
-              {field.type === "number"
-                ? he
-                  ? "שניות"
-                  : "seconds"
-                : he
-                  ? "Shift+Enter לשורה חדשה"
-                  : "Shift+Enter for a new line"}
-            </span>
+            <span>{field.type === "number" ? secondsLabel : newlineLabel}</span>
             <button
               type="button"
               onPointerDown={(event) => event.preventDefault()}
@@ -541,9 +551,14 @@ export function StudioCanvasEditor({
             onClick={() => {
               if (selectedElement) {
                 editStudioContent((value) =>
-                  applyStudioElementStyle(value, selectedElement, null, "card"),
+                  applyStudioElementStyle(value, {
+                    id: selectedElement,
+                    patch: null,
+                    scope: "card",
+                  }),
                 )
               }
+
               setMenu(null)
             }}
           >

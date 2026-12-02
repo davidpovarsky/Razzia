@@ -27,14 +27,16 @@ export function useAnswerVisualEditor() {
     if (!currentQuestionId) {
       return
     }
+
     setPendingVisuals((prev) => {
       const question = { ...prev[currentQuestionId] }
 
       if (visual) {
         question[idx] = visual
       } else {
-        delete question[idx]
+        Reflect.deleteProperty(question, idx)
       }
+
       return { ...prev, [currentQuestionId]: question }
     })
   }
@@ -159,7 +161,6 @@ export function useAnswerVisualEditor() {
     setPendingVisual(idx, null)
 
     if (mode === "image" && !(answers[idx] ?? "").trim()) {
-      const visual = getVisualForAnswer(idx)
       // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- Blank alt text must fall back to the option label.
       const fallback =
         visual?.alt?.trim() ||
@@ -229,6 +230,7 @@ export function useAnswerVisualEditor() {
       if (prev === null || prev === removedIndex) {
         return null
       }
+
       return prev > removedIndex ? prev - 1 : prev
     })
   }

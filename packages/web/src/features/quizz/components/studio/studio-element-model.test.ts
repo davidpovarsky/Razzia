@@ -91,6 +91,7 @@ describe("authored Studio element transactions", () => {
     if (snapshot.extras.schemaVersion !== 2) {
       throw Error("fixture")
     }
+
     snapshot.extras.scenes[sceneId] = {
       id: sceneId,
       kind: "countdown",
@@ -106,17 +107,31 @@ describe("authored Studio element transactions", () => {
   })
   it("keeps local style and show style scopes independent and resets only the chosen element", () => {
     const snapshot = fixture()
-    applyStudioElementStyle(snapshot, "title", { color: "#654321" }, "game")
-    applyStudioElementStyle(
-      snapshot,
-      "title",
-      { color: "#123456", fontSize: 48 },
-      "card",
-    )
-    applyStudioElementStyle(snapshot, "timer", { color: "#ffffff" }, "card")
+    applyStudioElementStyle(snapshot, {
+      id: "title",
+      patch: { color: "#654321" },
+      scope: "game",
+    })
+    applyStudioElementStyle(snapshot, {
+      id: "title",
+      patch: { color: "#123456", fontSize: 48, offsetX: 7 },
+      scope: "card",
+    })
+    applyStudioElementStyle(snapshot, {
+      id: "timer",
+      patch: { color: "#ffffff" },
+      scope: "card",
+    })
     expect(studioElementStyle(snapshot, "title").color).toBe("#123456")
-    applyStudioElementStyle(snapshot, "title", null, "card")
-    expect(studioElementStyle(snapshot, "title").color).toBe("#654321")
+    applyStudioElementStyle(snapshot, {
+      id: "title",
+      patch: null,
+      scope: "card",
+    })
+    expect(studioElementStyle(snapshot, "title")).toMatchObject({
+      color: "#654321",
+      offsetX: 7,
+    })
     expect(studioElementStyle(snapshot, "timer").color).toBe("#ffffff")
     snapshot.selectedTimelineId =
       snapshot.extras.schemaVersion === 2
@@ -130,14 +145,23 @@ describe("authored Studio element transactions", () => {
     if (snapshot.extras.schemaVersion !== 2) {
       throw Error("fixture")
     }
+
     const initial = createDefaultShowTheme()
-    applyStudioElementStyle(snapshot, "timer", { color: "#112233" }, "card")
+    applyStudioElementStyle(snapshot, {
+      id: "timer",
+      patch: { color: "#112233" },
+      scope: "card",
+    })
     snapshot.extras.defaults.showTheme = {
       id: "royal-quiz",
       version: "1.1.0",
       overrides: {},
     }
-    applyStudioElementStyle(snapshot, "timer", { color: "#445566" }, "card")
+    applyStudioElementStyle(snapshot, {
+      id: "timer",
+      patch: { color: "#445566" },
+      scope: "card",
+    })
     expect(
       savedThemeScope(snapshot.extras.perQuestion[q1].themeOverrides, initial)
         .elements?.timer.color,
@@ -149,9 +173,13 @@ describe("authored Studio element transactions", () => {
     if (snapshot.extras.schemaVersion !== 2) {
       throw Error("fixture")
     }
-    applyStudioElementStyle(snapshot, "timer", { opacity: 0.5 }, "selected", [
-      snapshot.extras.timeline[1].id,
-    ])
+
+    applyStudioElementStyle(snapshot, {
+      id: "timer",
+      patch: { opacity: 0.5 },
+      scope: "selected",
+      selectedIds: [snapshot.extras.timeline[1].id],
+    })
     expect(snapshot.extras.perQuestion[q1]?.themeOverrides).toBeUndefined()
     expect(
       snapshot.extras.perQuestion[q2]?.themeOverrides?.overrides.elements?.timer
@@ -185,7 +213,8 @@ describe("single-editor indexed answer removal", () => {
     if (snapshot.extras.schemaVersion !== 2) {
       throw Error("fixture")
     }
-    const q = snapshot.values.questions[0]
+
+    const [q] = snapshot.values.questions
     q.answers = ["A", "B", "C", "D"]
     q.solutions = [2]
     snapshot.extras.perQuestion[q1] = {
@@ -195,25 +224,31 @@ describe("single-editor indexed answer removal", () => {
       ],
     }
     const initial = createDefaultShowTheme()
-    applyStudioElementStyle(
-      snapshot,
-      "answer:2",
-      { color: "#112233", offsetX: 6 },
-      "card",
-    )
+    applyStudioElementStyle(snapshot, {
+      id: "answer:2",
+      patch: { color: "#112233", offsetX: 6 },
+      scope: "card",
+    })
     snapshot.extras.defaults.showTheme = {
       id: "royal-quiz",
       version: "1.1.0",
       overrides: {},
     }
-    applyStudioElementStyle(snapshot, "answer:1", { color: "#123456" }, "card")
-    applyStudioElementStyle(snapshot, "answer:2", { color: "#445566" }, "card")
-    applyStudioElementStyle(
-      snapshot,
-      "answer-badge:3",
-      { color: "#abcdef" },
-      "card",
-    )
+    applyStudioElementStyle(snapshot, {
+      id: "answer:1",
+      patch: { color: "#123456" },
+      scope: "card",
+    })
+    applyStudioElementStyle(snapshot, {
+      id: "answer:2",
+      patch: { color: "#445566" },
+      scope: "card",
+    })
+    applyStudioElementStyle(snapshot, {
+      id: "answer-badge:3",
+      patch: { color: "#abcdef" },
+      scope: "card",
+    })
     const before = structuredClone(snapshot)
     expect(removeStudioAnswer(snapshot, 1)).toBe(true)
     expect(q.answers).toEqual(["A", "C", "D"])

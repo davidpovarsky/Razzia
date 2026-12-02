@@ -96,12 +96,19 @@ export function QuestionLivePreview({
   const [presentedReplay, setPresentedReplay] = useState<number | null>(null)
   const [previewClock] = useState(() => createDemoClock())
   const [playback, setPlayback] = useState(() => previewClock.snapshot())
-  useEffect(() => {
-    cancelPresentation.current()
-    previewClock.pause()
+  const [previousQuestionId, setPreviousQuestionId] =
+    useState(currentQuestionId)
+
+  if (currentQuestionId !== previousQuestionId) {
+    setPreviousQuestionId(currentQuestionId)
     setAnimatedQuestion(null)
     setPhase("answers")
     setRevealed(false)
+  }
+
+  useEffect(() => {
+    cancelPresentation.current()
+    previewClock.pause()
   }, [currentQuestionId, previewClock])
   useEffect(() => {
     if (animatedQuestion !== question) {
@@ -280,7 +287,11 @@ export function QuestionLivePreview({
     packageContext,
     admission,
   } = useStudioPreviewSource()
-  useEffect(() => {
+  const [previousElement, setPreviousElement] = useState(selectedElement)
+
+  if (selectedElement !== previousElement) {
+    setPreviousElement(selectedElement)
+
     if (selectedElement === "results") {
       setPhase("results")
     } else if (
@@ -290,12 +301,23 @@ export function QuestionLivePreview({
     ) {
       setPhase("answers")
     }
-  }, [selectedElement])
+  }
+
+  const [previousCanvasEditing, setPreviousCanvasEditing] =
+    useState(canvasEditing)
+
+  if (canvasEditing !== previousCanvasEditing) {
+    setPreviousCanvasEditing(canvasEditing)
+
+    if (canvasEditing) {
+      setAnimatedQuestion(null)
+    }
+  }
+
   useEffect(() => {
     if (canvasEditing) {
       cancelPresentation.current()
       previewClock.pause()
-      setAnimatedQuestion(null)
     }
   }, [canvasEditing, previewClock])
   const authoredKey = `Q${String(timeline.slice(0, selectedTimelineIndex + 1).filter((item) => item.kind === "question").length).padStart(2, "0")}`

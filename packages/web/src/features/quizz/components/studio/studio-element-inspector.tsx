@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -31,7 +30,7 @@ function DraftField({
   ...attributes
 }: {
   value: string | number
-  onCommit: (value: string) => boolean | void
+  onCommit: (value: string) => unknown
   multiline?: boolean
   label: string
   type?: string
@@ -44,10 +43,14 @@ function DraftField({
   const [draft, setDraft] = useState(String(value))
   const [error, setError] = useState(false)
   const skipBlur = useRef(false)
-  useEffect(() => {
+  const [initialValue, setInitialValue] = useState(value)
+
+  if (value !== initialValue) {
+    setInitialValue(value)
     setDraft(String(value))
     setError(false)
-  }, [value])
+  }
+
   const commit = () => {
     if (skipBlur.current) {
       skipBlur.current = false
@@ -58,6 +61,7 @@ function DraftField({
     if (draft === String(value)) {
       return
     }
+
     const valid = onCommit(draft) !== false
     setError(!valid)
   }
@@ -78,6 +82,7 @@ function DraftField({
       if (event.nativeEvent.isComposing) {
         return
       }
+
       if (event.key === "Escape") {
         event.stopPropagation()
         skipBlur.current = true
@@ -130,20 +135,30 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const inspectorRef = useRef<HTMLDivElement>(null)
   const layerPick = useRef(false)
-  const snapshot = useMemo(captureStudioSnapshot, [captureStudioSnapshot])
+  const snapshot = useMemo(
+    () => captureStudioSnapshot(),
+    [captureStudioSnapshot],
+  )
+  const inspectorSequence = inspectorRequest?.sequence
   const editableContent =
     Boolean(snapshot && id && studioElementField(snapshot, id)) ||
     id === "answers" ||
     id === "timer"
-  useEffect(() => {
+  const selectionKey = JSON.stringify([id, selectedTimelineId, editableContent])
+  const [previousSelection, setPreviousSelection] = useState(selectionKey)
+
+  if (selectionKey !== previousSelection) {
+    setPreviousSelection(selectionKey)
     setTab(editableContent ? "content" : "design")
-  }, [id, selectedTimelineId, editableContent])
+  }
+
   // An explicit stage/layer selection (including repeated clicks on the same
   // element) reveals its actual form control. Do not scroll on value changes.
   useLayoutEffect(() => {
-    if (!id || !inspectorRequest) {
+    if (!id || inspectorSequence === undefined) {
       return
     }
+
     let frame = 0
     let attempts = 0
     const reveal = () => {
@@ -156,9 +171,11 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
         el.closest("[inert]")
       ) {
         attempts += 1
+
         if (attempts < 30) {
           frame = requestAnimationFrame(reveal)
         }
+
         return
       }
 
@@ -171,12 +188,14 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
         if (target instanceof HTMLDetailsElement) {
           target.open = true
         }
+
         let parent: HTMLElement | null = target.parentElement
 
         while (parent && parent !== el) {
           if (parent instanceof HTMLDetailsElement) {
             parent.open = true
           }
+
           parent = parent.parentElement
         }
       }
@@ -200,11 +219,12 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     frame = requestAnimationFrame(reveal)
 
     return () => cancelAnimationFrame(frame)
-  }, [id, selectedTimelineId, inspectorRequest?.sequence])
+  }, [id, selectedTimelineId, inspectorSequence])
 
   if (!snapshot || !isQuizExtrasV2(snapshot.extras)) {
     return <>{children}</>
   }
+
   const { question, scene } = selectedStudioCard(snapshot)
   const field = id ? studioElementField(snapshot, id) : null
   const style = id ? studioElementStyle(snapshot, id) : {}
@@ -234,11 +254,13 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     if (!id) {
       return false
     }
+
     const probe = structuredClone(snapshot)
 
     if (!setStudioElementValue(probe, id, value)) {
       return false
     }
+
     editStudioContent((draft) => {
       setStudioElementValue(draft, id, value)
     })
@@ -249,28 +271,30 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     if (!id) {
       return
     }
+
     editStudioContent((draft) =>
-      applyStudioElementStyle(draft, id, patch, scope, selectedIds),
+      applyStudioElementStyle(draft, { id, patch, scope, selectedIds }),
     )
   }
-  const numberStyle = (
-    name: keyof ThemeElementStyle,
-    label: string,
-    fallback: number,
-    min: number,
-    max: number,
+  const numberStyle = ({
+    name,
+    label,
+    min,
+    max,
     step = 1,
-  ) => (
+  }: {
+    name: "fontSize" | "borderRadius" | "opacity"
+    label: string
+    min: number
+    max: number
+    step?: number
+  }) => (
     <DraftField
       key={`${id}:${name}`}
       label={label}
       type="number"
-      value={typeof style[name] === "number" ? Number(style[name]) : ""}
-      placeholder={
-        name === "offsetX" || name === "offsetY"
-          ? String(fallback)
-          : say("מהערכה", "Theme default")
-      }
+      value={style[name] ?? ""}
+      placeholder={say("מהערכה", "Theme default")}
       min={min}
       max={max}
       step={step}
@@ -285,6 +309,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
         ) {
           return false
         }
+
         appearance({ [name]: number })
 
         return true
@@ -359,13 +384,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                           )
                         : say("תוכן הרכיב", "Element content")
                     }
-                    type={
-                      field.type === "url"
-                        ? "url"
-                        : field.type === "number"
-                          ? "number"
-                          : "text"
-                    }
+                    type={field.type}
                     multiline={field.type === "text"}
                     value={field.value}
                     min={field.min}
@@ -412,19 +431,20 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                             if (!q) {
                               return
                             }
+
                             const index = Number(id.split(":")[1])
-                            q.solutions =
-                              q.type === "multi"
-                                ? event.target.checked
-                                  ? Array.from(
-                                      new Set([...(q.solutions ?? []), index]),
-                                    )
-                                  : (q.solutions?.filter(
-                                      (value) => value !== index,
-                                    ) ?? [])
-                                : event.target.checked
-                                  ? [index]
-                                  : []
+                            const { checked } = event.target
+                            if (q.type === "multi") {
+                              const remaining = (q.solutions ?? []).filter(
+                                (solution) => solution !== index,
+                              )
+
+                              q.solutions = checked
+                                ? [...remaining, index]
+                                : remaining
+                            } else {
+                              q.solutions = checked ? [index] : []
+                            }
                           })
                         }
                       />
@@ -511,20 +531,18 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                   />
                 </div>
                 <div className="studio-property-grid">
-                  {numberStyle(
-                    "fontSize",
-                    say("גודל טקסט", "Font size"),
-                    32,
-                    10,
-                    180,
-                  )}
-                  {numberStyle(
-                    "borderRadius",
-                    say("עיגול פינות", "Corner radius"),
-                    8,
-                    0,
-                    80,
-                  )}
+                  {numberStyle({
+                    name: "fontSize",
+                    label: say("גודל טקסט", "Font size"),
+                    min: 10,
+                    max: 180,
+                  })}
+                  {numberStyle({
+                    name: "borderRadius",
+                    label: say("עיגול פינות", "Corner radius"),
+                    min: 0,
+                    max: 80,
+                  })}
                 </div>
                 <div className="studio-property-grid">
                   <label className="studio-property-field">
@@ -570,14 +588,13 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                     </select>
                   </label>
                 </div>
-                {numberStyle(
-                  "opacity",
-                  say("אטימות", "Opacity"),
-                  1,
-                  0.1,
-                  1,
-                  0.05,
-                )}
+                {numberStyle({
+                  name: "opacity",
+                  label: say("אטימות", "Opacity"),
+                  min: 0.1,
+                  max: 1,
+                  step: 0.05,
+                })}
               </>
             )}
             {tab !== "content" && (
@@ -619,6 +636,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 if (details) {
                   details.open = false
                 }
+
                 selectElement(element)
               }}
             >
