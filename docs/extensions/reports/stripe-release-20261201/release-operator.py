@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import secrets
 import sqlite3
 import socket
 import subprocess
@@ -102,8 +103,8 @@ def qualify():
         'CREEM_API_KEY':'creem_isolatedfixture','CREEM_WEBHOOK_SECRET':'whsec_isolated_fixture_secret',
         'TADAZZ_BILLING_CATALOG_PATH':'/app/config/creem.json',
         'TADAZZ_STRIPE_ENABLED':'true','STRIPE_ENVIRONMENT':'live',
-        'STRIPE_SECRET_KEY':'rk_live_isolatedfixture00000000','STRIPE_ACCOUNT_ID':'acct_Isolated00000000',
-        'STRIPE_WEBHOOK_SECRET':'whsec_isolatedfixturesecret000000',
+        'STRIPE_SECRET_KEY':('rk_live_' + secrets.token_hex(24)),'STRIPE_ACCOUNT_ID':'acct_Isolated00000000',
+        'STRIPE_WEBHOOK_SECRET':('whsec_' + secrets.token_hex(24)),
         'TADAZZ_STRIPE_MERCHANT_APPROVED':'true','TADAZZ_STRIPE_LIVE_READY':'true',
         'STRIPE_AUTOMATIC_TAX':'false','STRIPE_BILLING_CATALOG_PATH':'/app/config/stripe.json'}
     if not m['enableStripe']:
