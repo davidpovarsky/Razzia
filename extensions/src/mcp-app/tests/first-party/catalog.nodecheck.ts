@@ -115,6 +115,18 @@ const expectedThemeRefs = [
   "sports-arena",
   "mystery-noir",
 ].map((themeId) => [themeId, "1.0.0"])
+expectedThemeRefs.push(
+  ...[
+    "royal-quiz",
+    "neon-arcade",
+    "retro-tv",
+    "magic-storybook",
+    "sports-arena",
+    "mystery-noir",
+  ].map((themeId) => [themeId, "1.1.0"]),
+  ["family-mixup", "1.0.0"],
+)
+
 before(async () => {
   f = await fixture()
   await translator.init({
@@ -355,7 +367,7 @@ function body(result: Awaited<ReturnType<typeof call>>) {
   }
 }
 
-test("real issuer/SDK catalog returns two existing and eight original themes through signed continuation without private writes", async () => {
+test("real issuer/SDK catalog returns the exact bundled themes through signed continuation without private writes", async () => {
   language = "en"
   const c = await connect(await linked())
 
@@ -367,7 +379,7 @@ test("real issuer/SDK catalog returns two existing and eight original themes thr
     assert.ok(first.data.nextCursor)
     assert.ok(first.data.nextCursor.length <= 128)
     const source = getNativeShowLibrary().families
-    assert.equal(source.length, 10)
+    assert.equal(source.length, expectedThemeRefs.length)
     assert.deepEqual(
       source.map((family) => [family.ref.id, family.ref.version]),
       expectedThemeRefs,
@@ -394,11 +406,16 @@ test("real issuer/SDK catalog returns two existing and eight original themes thr
     }
 
     await appendFollowingPage(first.data.nextCursor)
-    assert.equal(all.length, 10)
-    assert.equal(cursors.size, 9)
+    assert.equal(all.length, expectedThemeRefs.length)
+    assert.equal(cursors.size, expectedThemeRefs.length - 1)
     assert.deepEqual(
       all.map((i) => [i.themeId, i.version]),
       expectedThemeRefs,
+    )
+
+    assert.equal(
+      all.find((item) => item.themeId === "family-mixup")?.title,
+      "Family Mix-Up",
     )
     for (const item of all) {
       assert.equal(item.previewAvailable, false)
@@ -550,7 +567,7 @@ test("actual revoked grant denies cached principal and its cursor; stable issuer
   const continuation = (await again.listThemes(fresh, {
     cursor: first.nextCursor,
   })) as ReturnType<typeof body>["data"]
-  assert.equal(continuation.items.length, 9)
+  assert.equal(continuation.items.length, expectedThemeRefs.length - 1)
   assert.equal(continuation.nextCursor, undefined)
   assert.deepEqual(
     [...first.items, ...continuation.items].map((item) => [

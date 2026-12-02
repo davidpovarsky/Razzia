@@ -1,7 +1,12 @@
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
-import type { CSSProperties, ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  type CSSProperties,
+  type ReactNode,
+} from "react"
 import {
   familyMixupRounds,
   familyMixupExplanations,
@@ -33,11 +38,19 @@ const questions = new Set<TadazzV4Scene>([
   "survey-results",
 ])
 
+const demoTitle = "The Great Family Mix-Up!"
+const FamilyShowTitle = createContext<string | undefined>(undefined)
+
+export const FamilyShowTitleProvider = FamilyShowTitle.Provider
+
 export function FamilyBrand() {
+  const title = useContext(FamilyShowTitle)
   return (
     <div className="fm-brand">
       <img src="/tadazz-show/v4/tadazz-brand-logo.png" alt="TADAZZ!" />
-      <span>Family Mix-Up!</span>
+      <span dir="auto">
+        {title && title !== demoTitle ? title : "Family Mix-Up!"}
+      </span>
     </div>
   )
 }
@@ -283,15 +296,17 @@ function FamilyQuestion({
   const hasPicture = Boolean(data.questionImage)
   const results = scene === "survey-results"
   const labels = labelsFor(data)
-  const authoredQuestion = results
-    ? familyMixupRounds.find(
-        (card) =>
-          card.question === question &&
-          card.answers.every(
-            (answer, index) => answer.text === data.answers?.[index]?.title,
-          ),
-      )
-    : undefined
+  const showTitle = useContext(FamilyShowTitle)
+  const authoredQuestion =
+    results && (!showTitle || showTitle === demoTitle)
+      ? familyMixupRounds.find(
+          (card) =>
+            card.question === question &&
+            card.answers.every(
+              (answer, index) => answer.text === data.answers?.[index]?.title,
+            ),
+        )
+      : undefined
   const note = results
     ? presentationNote(data.note) ||
       (authoredQuestion ? familyMixupExplanations[authoredQuestion.key] : "") ||
@@ -369,15 +384,19 @@ function FamilyQuestion({
 }
 
 export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
+  const showTitle = useContext(FamilyShowTitle)
+  const usesDemoCopy = !showTitle || showTitle === demoTitle
   const opening = scene.kind === "opening"
   const familyOpening =
-    opening && (!scene.title || scene.title === "The Great Family Mix-Up!")
+    usesDemoCopy && opening && (!scene.title || scene.title === demoTitle)
   const finale =
-    scene.id?.includes("round-6") || scene.title === "The Mega Finale"
+    usesDemoCopy &&
+    (scene.id?.includes("round-6") || scene.title === "The Mega Finale")
   const closing = scene.kind === "closing"
   // Native installation replaces authored keys with UUIDs; titles persist.
-  const canonicalRound =
-    (familyMixupSections as readonly string[]).indexOf(scene.title ?? "") + 1
+  const canonicalRound = usesDemoCopy
+    ? (familyMixupSections as readonly string[]).indexOf(scene.title ?? "") + 1
+    : 0
   const round =
     scene.roundNumber ??
     scene.round ??
@@ -388,15 +407,17 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
       className={`fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section className="fm-event-copy interlude-panel">
-        <span className="fm-event-eyebrow interlude-mini">
-          {opening
-            ? "THE GREAT"
-            : closing
-              ? "THAT'S A WRAP"
-              : round
-                ? `ROUND ${pad(round)}`
-                : "FAMILY MIX-UP!"}
-        </span>
+        {(familyOpening || closing || round > 0 || usesDemoCopy) && (
+          <span className="fm-event-eyebrow interlude-mini">
+            {familyOpening
+              ? "THE GREAT"
+              : closing
+                ? "THAT'S A WRAP"
+                : round
+                  ? `ROUND ${pad(round)}`
+                  : "FAMILY MIX-UP!"}
+          </span>
+        )}
         <h1 className="fm-event-title interlude-title" dir="auto">
           {familyOpening ? (
             <>
@@ -427,7 +448,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
       <div className="fm-buzzer" aria-hidden="true">
         <i />
       </div>
-      {closing && (
+      {closing && usesDemoCopy && (
         <div className="fm-closing-line">Same family. New bragging rights.</div>
       )}
     </FamilyFrame>

@@ -137,7 +137,9 @@ describe("independent native asset/audio metadata without new playback authority
     expect(new Set(library.events.map((entry) => entry.event)).size).toBe(16)
     expect(library.playbackOwner).toBe("existing-audio-cue-player")
     for (const event of library.events) {
-      expect(event.families).toHaveLength(16)
+      expect(event.families).toHaveLength(
+        getNativeShowLibrary().families.length,
+      )
       for (const item of event.families) {
         const family = getNativeShowLibrary().families.find(
           (value) =>

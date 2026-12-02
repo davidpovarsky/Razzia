@@ -81,9 +81,9 @@ const allKinds = () => ({
   ],
 })
 const style = {
-  themeId: "tadazz-classic",
+  themeId: "family-mixup",
   themeVersion: "1.0.0",
-  overrides: { elements: { title: { color: "#aa33ff", offsetX: 5 } } },
+  overrides: {},
 }
 const config = {
   issuer: `${origin}/oauth`,

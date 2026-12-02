@@ -3,6 +3,7 @@ import { requireLibraryValue } from "../../core/show-library/required"
 import { useMemo, type ReactNode } from "react"
 import QuestionEntrance from "../../../../packages/web/src/features/game/components/QuestionEntrance"
 import { BrandLogo } from "../tadazz-v4/FullShowScenes"
+import { FamilyShowTitleProvider } from "../family-mixup/FamilyMixupScene"
 import { resolveApplicationTemplate } from "../../core/show-library/application-library"
 import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
@@ -81,15 +82,17 @@ export function ApplicationComposition({
   )
 
   return (
-    <NativeComposition
-      template={template}
-      title={frame.show.title}
-      epoch={frame.clock.epoch}
-      paused={frame.clock.paused}
-      reducedMotion={frame.reducedMotion}
-    >
-      {children}
-    </NativeComposition>
+    <FamilyShowTitleProvider value={frame.show.title}>
+      <NativeComposition
+        template={template}
+        title={frame.show.title}
+        epoch={frame.clock.epoch}
+        paused={frame.clock.paused}
+        reducedMotion={frame.reducedMotion}
+      >
+        {children}
+      </NativeComposition>
+    </FamilyShowTitleProvider>
   )
 }
 
