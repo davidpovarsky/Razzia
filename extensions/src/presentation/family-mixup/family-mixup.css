@@ -135,19 +135,7 @@
   .fm-answers[data-count="2"] {
   top: 630px;
 }
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-answers[data-count="3"] {
-  top: 570px;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-answers[data-count="3"]
-  .fm-choice:last-child {
-  grid-column: 1/-1;
-  width: 50%;
-  justify-self: center;
-}
+/* Three choices retain the four-choice grid; the fourth slot stays empty. */
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
   .fm-answers[data-count="5"] {
@@ -215,6 +203,8 @@
   font-size: 56px;
   font-weight: 800;
   color: #fff;
+  text-shadow: none;
+  filter: none;
   box-shadow: 0 4px 0 #173a9b;
   z-index: 2;
 }
@@ -553,10 +543,6 @@
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-with-picture
-  .fm-answers[data-count="3"]
-  .fm-choice:last-child,
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-with-picture
   .fm-answers[data-count="5"]
   .fm-choice:last-child {
   grid-column: auto;
@@ -592,6 +578,11 @@
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-rows: 390px;
   gap: 28px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-with-answer-images:not(.fm-with-picture)
+  .fm-answers[data-images="true"]:is([data-count="3"], [data-count="4"]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-with-answer-images:not(.fm-with-picture)
