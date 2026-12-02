@@ -7,6 +7,19 @@ const unavailable = {
   reason: "source-unavailable",
 } as const
 
+function abortReasonAsError(signal: AbortSignal): Error {
+  const reason: unknown = signal.reason
+
+  if (reason instanceof Error) {
+    return reason
+  }
+
+  return new DOMException(
+    typeof reason === "string" ? reason : "Aborted",
+    "AbortError",
+  )
+}
+
 function request(provider: GamePreviewProvider) {
   return {
     provider,
@@ -34,9 +47,13 @@ describe("poster capture document lifecycle", () => {
           activeSignals.push(signal)
 
           return new Promise((_resolve, reject) => {
-            signal.addEventListener("abort", () => reject(signal.reason), {
-              once: true,
-            })
+            signal.addEventListener(
+              "abort",
+              () => reject(abortReasonAsError(signal)),
+              {
+                once: true,
+              },
+            )
           })
         }),
       }
