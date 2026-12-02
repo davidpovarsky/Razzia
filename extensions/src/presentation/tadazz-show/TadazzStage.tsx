@@ -67,7 +67,7 @@ export interface StageQuestion {
   number: number
   totalQuestions: number | null
   /** Current public team totals; absence clears any previous question's strip. */
-  teams?: Pick<StageLeaderEntry, "id" | "name" | "score">[]
+  teams?: Array<Pick<StageLeaderEntry, "id" | "name" | "score">>
   round?: number | null
   options: StageOption[]
   /** Layout metadata is safe before answer text is disclosed. */
@@ -417,13 +417,30 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
           String(scale > 0 ? scale : 0.0001),
         )
       }
+      let frame = 0
+      const scheduleFit = () => {
+        if (frame !== 0) {
+          return
+        }
+
+        frame = requestAnimationFrame(() => {
+          frame = 0
+          fit()
+        })
+      }
       fit()
       const observer =
-        typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(scheduleFit)
+          : null
       observer?.observe(viewport)
       window.addEventListener("resize", fit)
 
       return () => {
+        if (frame !== 0) {
+          cancelAnimationFrame(frame)
+        }
+
         observer?.disconnect()
         window.removeEventListener("resize", fit)
       }
@@ -1472,7 +1489,9 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
               <StageSceneCaption
                 text={model.screenText}
                 variant="finale"
-                fallbackTitle={model.winner ? labels.champion : labels.finaleNoWinner}
+                fallbackTitle={
+                  model.winner ? labels.champion : labels.finaleNoWinner
+                }
                 titleRef={winHeadlineRef}
               />
               <div
@@ -1500,7 +1519,11 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                 src={TADAZZ_LOGO_URL}
                 alt="TADAZZ!"
               />
-              <StageSceneCaption text={model.screenText} variant="intro" fallbackTitle={labels.introCaption} />
+              <StageSceneCaption
+                text={model.screenText}
+                variant="intro"
+                fallbackTitle={labels.introCaption}
+              />
             </div>
           </div>
 

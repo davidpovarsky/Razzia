@@ -67,8 +67,13 @@ export function useCompositeQuizzSave() {
   const { t } = useTranslation()
   const [saveFailed, setSaveFailed] = useState(false)
   const autoSaving = useRef(false)
-  const saveInFlight = useRef(false)
+  const activeSavePromise = useRef<Promise<void> | null>(null)
+  const latestRevisionRef = useRef<number | undefined>(extras?.revision)
   const lastAutoAttempt = useRef("")
+
+  useEffect(() => {
+    latestRevisionRef.current = extras?.revision
+  }, [extras?.revision])
   const watchedValues = useWatch({ control })
   const allowNavigation = useRef(false)
   const hasUnsavedChanges = isDirty || isExtrasDirty
@@ -122,6 +127,7 @@ export function useCompositeQuizzSave() {
 
         return
       }
+
       reset(saved.values)
       acceptReloadedDraft(saved)
     }
@@ -131,7 +137,10 @@ export function useCompositeQuizzSave() {
       predicate: (query) =>
         query.queryKey[0] === "tadazz-site" && query.queryKey[2] === "games",
     })
-    if (!autoSaving.current) toast.success(t(messageKey))
+
+    if (!autoSaving.current) {
+      toast.success(t(messageKey))
+    }
   }
 
   const { mutateAsync: create, isPending: isCreating } = useMutation({
@@ -148,6 +157,7 @@ export function useCompositeQuizzSave() {
     handleSubmit(
       async (values) => {
         setSaveFailed(false)
+
         if (extrasStatus !== "ready" || pendingDraft) {
           toast.error(
             t(
@@ -177,14 +187,16 @@ export function useCompositeQuizzSave() {
               getAuthToken: () => localStorage.getItem("token"),
             })
             const res = await client.saveQuizComposite(targetQuizId, {
-              expectedRevision: extras.revision,
+              expectedRevision: latestRevisionRef.current ?? extras.revision,
               quizz: values,
               extras: {
                 ...extras,
+                revision: latestRevisionRef.current ?? extras.revision,
                 baseDigest,
                 questionIds,
               },
             })
+            latestRevisionRef.current = res.revision
             setExtras((prev) =>
               prev
                 ? {
@@ -229,6 +241,7 @@ export function useCompositeQuizzSave() {
                 questionIds,
               },
             })
+            latestRevisionRef.current = res.revision
             setExtras((prev) =>
               prev
                 ? {
@@ -263,6 +276,7 @@ export function useCompositeQuizzSave() {
       },
       (invalid) => {
         setSaveFailed(true)
+
         if (!Array.isArray(invalid.questions)) {
           return
         }
@@ -288,12 +302,23 @@ export function useCompositeQuizzSave() {
     )(event)
 
   const handleSave = async (event?: BaseSyntheticEvent) => {
-    if (saveInFlight.current) return
-    saveInFlight.current = true
+    if (activeSavePromise.current) {
+      if (autoSaving.current) {
+        return
+      }
+
+      await activeSavePromise.current
+    }
+
+    const run = Promise.resolve(submitSave(event))
+    activeSavePromise.current = run
+
     try {
-      await submitSave(event)
+      await run
     } finally {
-      saveInFlight.current = false
+      if (activeSavePromise.current === run) {
+        activeSavePromise.current = null
+      }
     }
   }
 
@@ -312,15 +337,22 @@ export function useCompositeQuizzSave() {
       conflict ||
       isSubmitting ||
       content === lastAutoAttempt.current
-    )
+    ) {
       return
+    }
+
     const timer = window.setTimeout(() => {
+      if (activeSavePromise.current) {
+        return
+      }
+
       lastAutoAttempt.current = content
       autoSaving.current = true
       void saveRef.current().finally(() => {
         autoSaving.current = false
       })
     }, 1400)
+
     return () => window.clearTimeout(timer)
   }, [
     content,
@@ -361,6 +393,7 @@ export function useCompositeQuizzSave() {
               latestQuizz.questions.map(() => generateQuestionId()),
               computeCanonicalBaseDigest(latestQuizz),
             )
+      latestRevisionRef.current = loadedExtras.revision
       setExtras(loadedExtras)
       setQuestionIds?.(loadedExtras.questionIds)
       acceptExtrasBaseline(loadedExtras)

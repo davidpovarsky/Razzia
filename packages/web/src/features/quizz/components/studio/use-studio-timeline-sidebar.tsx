@@ -28,7 +28,19 @@ import {
   useStudioCatalogueSource,
 } from "./studio-preview-source"
 import { StudioThemeThumbnail } from "./studio-theme-thumbnail"
-import { type ComponentType, type ReactNode } from "react"
+import { useEffect, useState, type ComponentType, type ReactNode } from "react"
+
+function DeferredOptionThumbnail({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 120)
+
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  return ready ? children : null
+}
 import { useFormContext } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -331,21 +343,23 @@ export function useStudioTimelineSidebar({
                     aria-hidden="true"
                     inert
                   >
-                    <StudioThemeThumbnail
-                      source={catalogueSource.source}
-                      authoredKey={
-                        catalogueSource.source.cards.find(
-                          (card) => card.kind === item.value,
-                        )?.key ?? ""
-                      }
-                      kind={item.value}
-                      locale={catalogueSource.locale}
-                      themeRegistry={catalogueSource.themeRegistry}
-                      appearance={catalogueSource.appearance}
-                      packageContext={catalogueSource.packageContext}
-                      admission={catalogueSource.admission}
-                      title={item.label}
-                    />
+                    <DeferredOptionThumbnail>
+                      <StudioThemeThumbnail
+                        source={catalogueSource.source}
+                        authoredKey={
+                          catalogueSource.source.cards.find(
+                            (card) => card.kind === item.value,
+                          )?.key ?? ""
+                        }
+                        kind={item.value}
+                        locale={catalogueSource.locale}
+                        themeRegistry={catalogueSource.themeRegistry}
+                        appearance={catalogueSource.appearance}
+                        packageContext={catalogueSource.packageContext}
+                        admission={catalogueSource.admission}
+                        title={item.label}
+                      />
+                    </DeferredOptionThumbnail>
                   </div>
                   <span className="studio-next-select-item-label">
                     {Icon && <Icon size={16} aria-hidden="true" />}

@@ -62,11 +62,14 @@ export function mountPreviewCandidate(
       lifecycle.splice(0, lifecycle.length - 64)
     }
   }
+  let lastSize = ""
+  let resizeFrame = 0
   const render = () => {
     if (disposed || !current) {
       return
     }
 
+    lastSize = `${element.clientWidth}x${element.clientHeight}`
     const { frame, locale, reducedMotion } = current
     // Commit this admitted snapshot at the existing imperative host boundary.
     flushSync(() =>
@@ -84,8 +87,24 @@ export function mountPreviewCandidate(
     )
   }
   const resize = new ResizeObserver(() => {
-    revision += 1
-    render()
+    if (disposed) {
+      return
+    }
+
+    const nextSize = `${element.clientWidth}x${element.clientHeight}`
+
+    if (nextSize === lastSize || resizeFrame !== 0) {
+      return
+    }
+
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0
+
+      if (!disposed) {
+        revision += 1
+        render()
+      }
+    })
   })
   resize.observe(element)
 
@@ -105,6 +124,12 @@ export function mountPreviewCandidate(
       }
 
       disposed = true
+
+      if (resizeFrame !== 0) {
+        cancelAnimationFrame(resizeFrame)
+        resizeFrame = 0
+      }
+
       resize.disconnect()
       root.unmount()
       current = null

@@ -82,13 +82,30 @@ export function TadazzAnimatedBackdrop({
         setScale(tadazzArtScale(width, height, state.fit))
       }
     }
+    let frame = 0
+    const scheduleMeasure = () => {
+      if (frame !== 0) {
+        return
+      }
+
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        measure()
+      })
+    }
     measure()
     const observer =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleMeasure)
+        : null
     observer?.observe(root)
     window.addEventListener("resize", measure)
 
     return () => {
+      if (frame !== 0) {
+        cancelAnimationFrame(frame)
+      }
+
       observer?.disconnect()
       window.removeEventListener("resize", measure)
     }

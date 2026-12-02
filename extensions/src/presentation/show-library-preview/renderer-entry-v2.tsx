@@ -61,11 +61,14 @@ export const mountCompositionPreviewCandidateV2: NativePreviewCandidateMountV2 =
         lifecycle.splice(0, lifecycle.length - 64)
       }
     }
+    let lastSize = ""
+    let resizeFrame = 0
     const render = () => {
       if (disposed || !current || !theme) {
         return
       }
 
+      lastSize = `${element.clientWidth}x${element.clientHeight}`
       const input = current
       const resolvedTheme = theme
       const { definition } = resolvedTheme
@@ -100,9 +103,24 @@ export const mountCompositionPreviewCandidateV2: NativePreviewCandidateMountV2 =
       )
     }
     const resize = new ResizeObserver(() => {
-      fitRevision += 1
+      if (disposed) {
+        return
+      }
 
-      render()
+      const nextSize = `${element.clientWidth}x${element.clientHeight}`
+
+      if (nextSize === lastSize || resizeFrame !== 0) {
+        return
+      }
+
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0
+
+        if (!disposed) {
+          fitRevision += 1
+          render()
+        }
+      })
     })
     resize.observe(element)
 
@@ -142,6 +160,12 @@ export const mountCompositionPreviewCandidateV2: NativePreviewCandidateMountV2 =
         }
 
         disposed = true
+
+        if (resizeFrame !== 0) {
+          cancelAnimationFrame(resizeFrame)
+          resizeFrame = 0
+        }
+
         resize.disconnect()
         root.unmount()
         current = null
