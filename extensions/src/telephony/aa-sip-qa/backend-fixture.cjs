@@ -6,7 +6,9 @@ const assert = require("node:assert/strict")
 const { randomUUID } = require("node:crypto")
 
 const rooms = new Map([
-  ["123456", { id: "fixture-alpha", answer: 4, players: new Map() }],
+  [process.env.TADAZZ_QA_FIXTURE_CODE || "123456", {
+    id: "fixture-alpha", answer: 4, players: new Map(),
+  }],
   ["654321", { id: "fixture-beta", answer: 2, players: new Map() }],
 ])
 const roomById = new Map([...rooms].map(([code, room]) => [room.id, { code, room }]))
@@ -46,10 +48,11 @@ function report() {
     ...counters,
     peakActive,
     pollHistogram: { upToMs: timeBounds, counts: pollHistogram },
-    rooms: [...rooms.values()].map((room) => {
+    rooms: [...rooms].map(([code, room]) => {
       const players = [...room.players.values()]
       return {
         id: room.id,
+        code,
         roster: players.length,
         active: players.filter((player) => player.callId).length,
         answered: players.filter((player) => player.answered).length,
