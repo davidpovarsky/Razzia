@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[[ "$EUID" == 0 ]] || { echo 'Run deploy as root.' >&2; exit 1; }
+exec 9>/run/lock/tadazz-aa-sip-deploy.lock
+flock -n 9
+
+ops=$(cd -- "$(dirname -- "$0")" && pwd -P)
+root=/opt/tadazz-aa-sip
+conf=/etc/tadazz-aa-sip
+sounds=/var/lib/asterisk/sounds/tadazz/aa
+agi=/usr/share/asterisk/agi-bin/tadazz-aa-sip.agi
+unit_dir=/etc/systemd/system
+firewall=tadazz-aa-sip-firewall.service
+adapter=tadazz-aa-sip-adapter.service
+asterisk=tadazz-aa-sip-asterisk.service
+adapter_user=tadazz-aa-sip
+units=("$firewall" "$adapter" "$asterisk")
+
+die() { printf '%s\n' "$*" >&2; exit 1; }
+
+require_staged() {
+    [[ -f "$root/managed" ]] || die 'Tadazz SIP is not staged on this host.'
+}
+
+stop() {
+    systemctl disable "$asterisk" 2>/dev/null
+    systemctl stop "$asterisk" "$adapter" "$firewall"
+    for unit in "${units[@]}"; do
+        if systemctl is-active --quiet "$unit"; then
+            die "Service still active: $unit"
+        fi
+    done
+}
+
+remove_owned() {
+    local unit clip
+    for unit in "${units[@]}"; do
+        rm -f -- "$unit_dir/$unit"
+    done
+    rm -f -- "$agi"
+    for clip in {000..007}; do
+        rm -f -- "$sounds/$clip.wav"
+    done
+    if [[ -d "$sounds" ]]; then rmdir -- "$sounds"; fi
+    rm -f -- "$root/credentials.py" "$root/firewall" \
+        "$root"/asterisk-data/{documentation,sounds} \
+        "$root"/adapter/{aa-sip-pilot,aa-sip-adapter,tada-audio-logic}.cjs \
+        "$conf/host.env" "$conf"/keys/{agi,adapter,pilot} \
+        "$conf"/asterisk/{asterisk,pjsip,rtp,extensions,modules,http,ari,manager,logger}.conf
+    for directory in "$root/asterisk-data" "$root/adapter" "$conf/asterisk" "$conf/keys" "$conf"; do
+        if [[ -d "$directory" ]]; then rmdir -- "$directory"; fi
+    done
+    rm -f -- "$root/managed"
+    rmdir -- "$root"
+    if getent passwd "$adapter_user" >/dev/null; then userdel "$adapter_user"; fi
+    if getent group "$adapter_user" >/dev/null; then groupdel "$adapter_user"; fi
+    systemctl daemon-reload
+}
+
+stage() {
+    local source=$1 clips=$2 did=$3 interface=$4 bind_ip=$5 public_ip=$6 local_net=$7
+    local gateway="$source/extensions/src/telephony/aa-sip-gateway"
+    local pilot="$source/extensions/src/telephony/pilot-runtime"
+    local unit clip image uid gid ast_uid path chain modules_dir
+    [[ "$interface" =~ ^[a-zA-Z0-9_.:-]+$ ]] || die 'Invalid interface name.'
+    [[ "$did" =~ ^\+[1-9][0-9]{7,14}$ ]] || die 'Expected the exact E.164 A&A DID.'
+    [[ "$bind_ip" =~ ^[0-9.]+$ ]] || die 'Expected a local IPv4 bind address.'
+    ip -o -4 address show dev "$interface" | awk '{print $4}' | cut -d/ -f1 | grep -Fxq "$bind_ip" \
+        || die 'The requested bind address is absent from this interface.'
+    [[ "$(systemctl is-enabled asterisk.service || true)" == masked ]] \
+        || die 'Mask the stock asterisk.service before staging.'
+    [[ -x /usr/sbin/asterisk ]] || die 'Install the signed Asterisk packages first.'
+    modules_dir=$(dpkg-query -L asterisk-modules | sed -n 's@/chan_pjsip\.so$@@p')
+    [[ "$modules_dir" =~ ^/usr/lib(/[-a-z0-9]+)?/asterisk/modules$ ]] \
+        || die 'Could not locate the installed Asterisk module directory.'
+    [[ -d /usr/share/asterisk/documentation ]] || die 'Asterisk application documentation is missing.'
+    ! systemctl is-active --quiet asterisk.service || die 'The stock Asterisk service is active.'
+    getent passwd asterisk >/dev/null || die 'Asterisk package account is missing.'
+    ! getent passwd "$adapter_user" >/dev/null || die 'The adapter service account already exists.'
+    ! getent group "$adapter_user" >/dev/null || die 'The adapter service group already exists.'
+    [[ -z "$(ss -H -lunt '( sport = :5060 or sport = :3187 or ( sport >= :18000 and sport <= :22001 ) )')" ]] \
+        || die 'An existing listener uses a Tadazz SIP port.'
+    for chain in TADA_AA_SIP_IN TADA_AA_SIP_OUT; do
+        if iptables -w -S "$chain" >/dev/null 2>&1; then die "Pre-existing packet filter: $chain"; fi
+    done
+    for path in "$root" "$conf" "$agi" "$sounds"; do
+        [[ ! -e "$path" && ! -L "$path" ]] || die "Existing path: $path"
+    done
+    for unit in "${units[@]}"; do
+        ! systemctl cat "$unit" >/dev/null 2>&1 || die "Existing unit: $unit"
+    done
+
+    ! docker container inspect "$adapter_user" >/dev/null 2>&1 || die 'Adapter container name is already in use.'
+    # The local production image ships a verified Node runtime and already exists on this host.
+    # The separate adapter container overrides its entry point and uses only the staged CJS files.
+    image=$(docker inspect --format '{{.Image}}' tadazz)
+    [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]] || die 'Cannot identify the live local Node image.'
+    [[ "$(docker exec tadazz /usr/bin/node -p 'Number(process.versions.node.split(".")[0])')" -ge 22 ]] \
+        || die 'Expected Node 22 or newer in the local Tadazz image.'
+    if docker info --format '{{json .SecurityOptions}}' | grep -Eq '(name=userns|name=rootless)'; then
+        die 'Adapter requires the verified host UID mapping for credential files and packet filtering.'
+    fi
+    for clip in {000..007}; do [[ -s "$clips/$clip.wav" ]] || die "Missing prompt $clip.wav."; done
+    stage_dir=$(mktemp -d /run/tadazz-aa-sip-render.XXXXXX)
+    trap 'rm -f -- "$stage_dir/asterisk.conf" "$stage_dir/config"/{pjsip,extensions,rtp}.conf; if [[ -d "$stage_dir/config" ]]; then rmdir -- "$stage_dir/config"; fi; rmdir -- "$stage_dir"' EXIT
+    /usr/bin/python3 "$gateway/render_config.py" --did "$did" --bind-ip "$bind_ip" \
+        --external-ip "$public_ip" --local-net "$local_net" --output-dir "$stage_dir/config"
+
+    install -d -m 0755 -- "$root"
+    touch "$root/managed"
+    trap 'trap - ERR; remove_owned' ERR
+    useradd --system --user-group --no-create-home --shell /usr/sbin/nologin "$adapter_user"
+    ast_uid=$(id -u asterisk)
+    uid=$(id -u "$adapter_user")
+    gid=$(id -g "$adapter_user")
+    install -d -m 0755 -- "$root/adapter" "$root/asterisk-data"
+    ln -s -- /usr/share/asterisk/documentation "$root/asterisk-data/documentation"
+    ln -s -- /var/lib/asterisk/sounds "$root/asterisk-data/sounds"
+    install -d -o root -g asterisk -m 0750 -- "$conf" "$conf/asterisk"
+    install -d -o root -g asterisk -m 0710 -- "$conf/keys"
+    install -m 0750 -- "$ops/firewall" "$root/firewall"
+    install -m 0700 -- "$ops/credentials.py" "$root/credentials.py"
+    /usr/bin/python3 "$root/credentials.py" stage "$conf/keys" "$(id -g asterisk)" "$uid" "$gid"
+
+    umask 077
+    {
+        printf 'TADA_AA_SIP_DID=%s\nTADA_AA_INTERFACE=%s\nTADA_AA_BIND_IP=%s\n' "$did" "$interface" "$bind_ip"
+        printf 'TADA_AA_ASTERISK_UID=%s\nTADA_AA_ADAPTER_IMAGE=%s\nTADA_AA_ADAPTER_UID=%s\nTADA_AA_ADAPTER_GID=%s\n' "$ast_uid" "$image" "$uid" "$gid"
+    } > "$conf/host.env"
+    install -m 0644 -- "$pilot"/{aa-sip-pilot,aa-sip-adapter,tada-audio-logic}.cjs "$root/adapter/"
+    install -m 0755 -- "$gateway/tadazz-aa-sip.agi" "$agi"
+    install -d -m 0755 -- "$sounds"
+    for clip in {000..007}; do install -m 0644 -- "$clips/$clip.wav" "$sounds/$clip.wav"; done
+    install -g asterisk -m 0640 -- "$ops"/{modules,http,ari,manager,logger}.conf "$conf/asterisk/"
+    sed "s|@AST_MODULES@|$modules_dir|" "$ops/asterisk.conf" > "$stage_dir/asterisk.conf"
+    install -g asterisk -m 0640 -- "$stage_dir/asterisk.conf" "$conf/asterisk/"
+    install -g asterisk -m 0640 -- "$stage_dir/config"/{pjsip,extensions,rtp}.conf "$conf/asterisk/"
+    for unit in "${units[@]}"; do install -m 0644 -- "$ops/$unit" "$unit_dir/$unit"; done
+    systemctl daemon-reload
+    trap - ERR
+    printf 'Staged Tadazz SIP with services disabled.\n'
+}
+
+health() {
+    local unit bind_ip
+    for unit in "${units[@]}"; do systemctl is-active --quiet "$unit" || return 1; done
+    [[ "$(curl -4 --fail --silent --show-error --max-time 2 http://127.0.0.1:3187/health)" == '{"status":"ready"}' ]] || return 1
+    /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx 'pjsip show transport tadazz-aa-udp' \
+        | grep -E '^[[:space:]]*Transport:[[:space:]]+tadazz-aa-udp([[:space:]]|$)' >/dev/null || return 1
+    /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx 'pjsip show endpoint tadazz-aa-inbound' \
+        | grep -E '^[[:space:]]*Endpoint:[[:space:]]+tadazz-aa-inbound([[:space:]]|$)' >/dev/null || return 1
+    /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx 'pjsip show identify tadazz-aa-carrier-ip' \
+        | grep -E '^[[:space:]]*Identify:[[:space:]]+tadazz-aa-carrier-ip([/[:space:]]|$)' >/dev/null || return 1
+    bind_ip=$(sed -n 's/^TADA_AA_BIND_IP=//p' "$conf/host.env")
+    [[ "$(ss -H -lun 'sport = :5060' | awk '{print $4}')" == "$bind_ip:5060" ]] || return 1
+    [[ "$(ss -H -ltn 'sport = :3187' | awk '{print $4}')" == '127.0.0.1:3187' ]] || return 1
+    (set -a; . "$conf/host.env"; "$root/firewall" verify)
+}
+
+action=${1:-}
+case "$action" in
+    stage)
+        [[ "$#" == 8 ]] || die 'Usage: deploy stage SOURCE PROMPTS DID INTERFACE BIND_IP EXTERNAL_IP LOCAL_CIDR'
+        shift
+        stage "$@"
+        ;;
+    start)
+        require_staged
+        /usr/bin/python3 "$root/credentials.py" verify "$conf/keys"
+        trap 'trap - ERR; stop' ERR
+        systemctl start "$asterisk"
+        for attempt in {1..15}; do
+            if health; then systemctl enable "$asterisk"; trap - ERR; exit 0; fi
+            sleep 1
+        done
+        stop
+        die 'Tadazz SIP did not pass local readiness.'
+        ;;
+    health) require_staged; health ;;
+    stop) require_staged; stop ;;
+    rollback) require_staged; stop; remove_owned ;;
+    *) die 'Usage: deploy stage|start|health|stop|rollback' ;;
+esac

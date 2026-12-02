@@ -1,0 +1,18 @@
+[Unit]
+Description=Tadazz A&A SIP loopback adapter
+After=docker.service tadazz-aa-sip-firewall.service
+Requires=docker.service
+BindsTo=tadazz-aa-sip-firewall.service
+PartOf=tadazz-aa-sip-firewall.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/tadazz-aa-sip/host.env
+ExecStart=/usr/bin/docker run --rm --name tadazz-aa-sip-adapter --pull=never --network=host --user ${TADA_AA_ADAPTER_UID}:${TADA_AA_ADAPTER_GID} --read-only --cap-drop=ALL --security-opt=no-new-privileges --log-driver=journald --mount type=bind,source=/opt/tadazz-aa-sip/adapter,target=/opt/adapter,readonly --mount type=bind,source=/etc/tadazz-aa-sip/keys/adapter,target=/run/aa-sip-token,readonly --mount type=bind,source=/etc/tadazz-aa-sip/keys/pilot,target=/run/aa-sip-pilot-secret,readonly --env TADA_AA_SIP_DID --env TADA_AA_SIP_ENABLED=1 --env TADA_AA_SIP_TOKEN_FILE=/run/aa-sip-token --env TADA_PILOT_SECRET_FILE=/run/aa-sip-pilot-secret --env TADA_RAZZIA_API_URL=http://127.0.0.1:3000/api/games/pilot-phone --entrypoint /usr/bin/node ${TADA_AA_ADAPTER_IMAGE} /opt/adapter/aa-sip-pilot.cjs
+ExecStop=/usr/bin/docker stop --time 15 tadazz-aa-sip-adapter
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=25
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict

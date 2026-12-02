@@ -1,0 +1,116 @@
+{
+  "securityRules": [
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "81.187.30.110/31",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 5060,
+          "max": 5060
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "81.187.30.110/31",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 18000,
+          "max": 22001
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "81.187.30.112/29",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 5060,
+          "max": 5060
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "81.187.30.112/29",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 18000,
+          "max": 22001
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "90.155.3.0/24",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 5060,
+          "max": 5060
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "90.155.3.0/24",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 18000,
+          "max": 22001
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "90.155.103.0/24",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 5060,
+          "max": 5060
+        }
+      }
+    },
+    {
+      "description": "Tadazz A&A SIP pilot",
+      "direction": "INGRESS",
+      "protocol": "17",
+      "source": "90.155.103.0/24",
+      "sourceType": "CIDR_BLOCK",
+      "isStateless": false,
+      "udpOptions": {
+        "destinationPortRange": {
+          "min": 18000,
+          "max": 22001
+        }
+      }
+    }
+  ]
+}

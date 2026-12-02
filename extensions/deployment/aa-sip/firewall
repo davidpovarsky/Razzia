@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ipt=(/usr/sbin/iptables -w)
+ip6t=(/usr/sbin/ip6tables -w)
+incoming=TADA_AA_SIP_IN
+outgoing=TADA_AA_SIP_OUT
+cidrs=(81.187.30.110/31 81.187.30.112/29 90.155.3.0/24 90.155.103.0/24)
+in_hook=(-p udp -m multiport --dports 5060,18000:22001 -j "$incoming")
+out_asterisk=(-m owner --uid-owner "$TADA_AA_ASTERISK_UID" -j "$outgoing")
+out_adapter=(-m owner --uid-owner "$TADA_AA_ADAPTER_UID" -j "$outgoing")
+out_adapter_v6=(-m owner --uid-owner "$TADA_AA_ADAPTER_UID" -m comment --comment tadazz-aa-sip-adapter -j DROP)
+
+remove() {
+    if "${ip6t[@]}" -C OUTPUT "${out_adapter_v6[@]}" 2>/dev/null; then
+        "${ip6t[@]}" -D OUTPUT "${out_adapter_v6[@]}"
+    fi
+    if "${ipt[@]}" -C INPUT "${in_hook[@]}" 2>/dev/null; then
+        "${ipt[@]}" -D INPUT "${in_hook[@]}"
+    fi
+    for uid in "$TADA_AA_ASTERISK_UID" "$TADA_AA_ADAPTER_UID"; do
+        if "${ipt[@]}" -C OUTPUT -m owner --uid-owner "$uid" -j "$outgoing" 2>/dev/null; then
+            "${ipt[@]}" -D OUTPUT -m owner --uid-owner "$uid" -j "$outgoing"
+        fi
+    done
+    for chain in "$incoming" "$outgoing"; do
+        if "${ipt[@]}" -S "$chain" >/dev/null 2>&1; then
+            "${ipt[@]}" -F "$chain"
+            "${ipt[@]}" -X "$chain"
+        fi
+    done
+}
+
+case "${1:-}" in
+    apply)
+        if "${ipt[@]}" -S "$incoming" >/dev/null 2>&1 || "${ipt[@]}" -S "$outgoing" >/dev/null 2>&1 \
+            || "${ip6t[@]}" -C OUTPUT "${out_adapter_v6[@]}" 2>/dev/null; then
+            echo "Tadazz SIP chains already exist. Inspect them before applying rules." >&2
+            exit 1
+        fi
+        trap remove ERR
+        "${ipt[@]}" -N "$incoming"
+        "${ipt[@]}" -N "$outgoing"
+        for cidr in "${cidrs[@]}"; do
+            "${ipt[@]}" -A "$incoming" -i "$TADA_AA_INTERFACE" -s "$cidr" -d "$TADA_AA_BIND_IP" -j ACCEPT
+            "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o "$TADA_AA_INTERFACE" -d "$cidr" -p udp -j ACCEPT
+        done
+        "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o lo -p tcp -d 127.0.0.1 --dport 3187 -j ACCEPT
+        "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --dport 3000 -j ACCEPT
+        "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --sport 3187 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+        "${ipt[@]}" -A "$incoming" -j DROP
+        "${ipt[@]}" -A "$outgoing" -j DROP
+        "${ipt[@]}" -I INPUT 1 "${in_hook[@]}"
+        "${ipt[@]}" -I OUTPUT 1 "${out_asterisk[@]}"
+        "${ip6t[@]}" -I OUTPUT 1 "${out_adapter_v6[@]}"
+        "${ipt[@]}" -I OUTPUT 1 "${out_adapter[@]}"
+        ;;
+    remove) remove ;;
+    verify)
+        "${ipt[@]}" -C INPUT "${in_hook[@]}"
+        "${ipt[@]}" -C OUTPUT "${out_asterisk[@]}"
+        "${ipt[@]}" -C OUTPUT "${out_adapter[@]}"
+        "${ip6t[@]}" -C OUTPUT "${out_adapter_v6[@]}"
+        "${ipt[@]}" -S "$incoming"
+        "${ipt[@]}" -S "$outgoing"
+        ;;
+    *) echo 'Usage: firewall apply|verify|remove' >&2; exit 2 ;;
+esac
