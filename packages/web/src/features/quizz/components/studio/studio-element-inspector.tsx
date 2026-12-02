@@ -434,6 +434,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
 
                             const index = Number(id.split(":")[1])
                             const { checked } = event.target
+
                             if (q.type === "multi") {
                               const remaining = (q.solutions ?? []).filter(
                                 (solution) => solution !== index,
