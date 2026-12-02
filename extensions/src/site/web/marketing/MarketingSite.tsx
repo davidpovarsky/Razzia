@@ -182,6 +182,16 @@ export function MarketingSite() {
   }
   const legalView = resolveLegalPolicy(view, publishedLegalPolicies)
   const useGameLabel = installing ? "Adding your game…" : "Use this game"
+  let productUseGameLabel = useGameLabel
+
+  if (
+    !installing &&
+    hasManagerSession() &&
+    new URLSearchParams(searchString).get("intent") === "edit"
+  ) {
+    productUseGameLabel = "Continue with this game"
+  }
+
   const nav = (
     <>
       <SiteButton
@@ -276,7 +286,7 @@ export function MarketingSite() {
                 </>
               ) : (
                 <>
-                  <SiteLink className="text-btn" href="/login">
+                  <SiteLink className="header-login" href="/login" primary>
                     {t("Log in")}
                   </SiteLink>
                   <SiteLink className="btn btn-outline" href="/signup">
@@ -323,7 +333,7 @@ export function MarketingSite() {
                 </>
               ) : (
                 <>
-                  <SiteLink className="text-btn" href="/login">
+                  <SiteLink href="/login" primary>
                     {t("Log in")}
                   </SiteLink>
                   <SiteLink className="btn btn-primary" href="/signup">
@@ -502,16 +512,7 @@ export function MarketingSite() {
                       onClick={() => void useGame(selected)}
                       data-testid="catalogue-use-game"
                     >
-                      {t(
-                        installing
-                          ? "Adding your game…"
-                          : hasManagerSession() &&
-                              new URLSearchParams(searchString).get(
-                                "intent",
-                              ) === "edit"
-                            ? "Continue with this game"
-                            : "Use this game",
-                      )}
+                      {t(productUseGameLabel)}
                       <ArrowRight
                         className="site-directional-icon"
                         aria-hidden="true"

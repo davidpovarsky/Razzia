@@ -12,7 +12,11 @@ import { useTranslation } from "react-i18next"
 
 type AuthMode = "loading" | "accounts" | "legacy" | "error"
 
-export const ManagerAuthPage = () => {
+export const ManagerAuthPage = ({
+  accountLoginHref,
+}: {
+  accountLoginHref?: string
+}) => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
@@ -28,9 +32,17 @@ export const ManagerAuthPage = () => {
 
         const config = (await response.json()) as { accountsEnabled?: boolean }
 
-        if (alive) {
-          setMode(config.accountsEnabled ? "accounts" : "legacy")
+        if (!alive) {
+          return
         }
+
+        if (config.accountsEnabled && accountLoginHref) {
+          window.location.replace(accountLoginHref)
+
+          return
+        }
+
+        setMode(config.accountsEnabled ? "accounts" : "legacy")
       })
       .catch(() => {
         if (alive) {
@@ -41,7 +53,7 @@ export const ManagerAuthPage = () => {
     return () => {
       alive = false
     }
-  }, [])
+  }, [accountLoginHref])
 
   const onAuthenticated = (token: string) => {
     queryClient.clear()

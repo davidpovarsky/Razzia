@@ -1,3 +1,4 @@
+import { buttonStyles } from "@razzia/extensions/platform-ui"
 import { Link, type AnyRouter } from "@tanstack/react-router"
 import type { AnchorHTMLAttributes } from "react"
 
@@ -5,8 +6,13 @@ import type { AnchorHTMLAttributes } from "react"
 export function SiteLink({
   href = "/",
   exact,
+  primary,
+  className,
   ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { exact?: boolean }) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & {
+  exact?: boolean
+  primary?: boolean
+}) {
   const url = new URL(href, window.location.origin)
   const managed =
     url.origin === window.location.origin &&
@@ -14,13 +20,19 @@ export function SiteLink({
       url.pathname,
     )
 
+  const linkProps = {
+    ...props,
+    className: primary ? buttonStyles(className) : className,
+    "data-variant": primary ? "primary" : undefined,
+  }
+
   if (!managed || props.download) {
-    return <a href={href} {...props} />
+    return <a href={href} {...linkProps} />
   }
 
   return (
     <Link<AnyRouter, string, string>
-      {...props}
+      {...linkProps}
       to={url.pathname}
       search={() => Object.fromEntries(url.searchParams)}
       hash={url.hash.slice(1)}

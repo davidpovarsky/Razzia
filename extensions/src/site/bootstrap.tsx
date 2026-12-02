@@ -1,3 +1,4 @@
+import { ManagerAuthPage } from "@razzia/web/features/manager/components/ManagerAuthPage"
 import "@fontsource-variable/rubik/wght.css"
 import "@razzia/web/i18n"
 import "@razzia/web/index.css"
@@ -102,8 +103,15 @@ const auth = children.find(
 )
 
 if (auth) {
+  const authRoutes = routeChildren(auth)
+  const managerLogin = authRoutes.find(
+    (route) => "path" in route.options && route.options.path === "/manager/",
+  )
+  managerLogin?.update({
+    component: () => <ManagerAuthPage accountLoginHref="/login" />,
+  })
   auth.addChildren(
-    routeChildren(auth).filter(
+    authRoutes.filter(
       (route) => !("path" in route.options) || route.options.path !== "/",
     ),
   )
