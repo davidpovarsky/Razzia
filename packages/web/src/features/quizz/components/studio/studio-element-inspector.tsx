@@ -51,9 +51,13 @@ function DraftField({
   const commit = () => {
     if (skipBlur.current) {
       skipBlur.current = false
+
       return
     }
-    if (draft === String(value)) return
+
+    if (draft === String(value)) {
+      return
+    }
     const valid = onCommit(draft) !== false
     setError(!valid)
   }
@@ -71,7 +75,9 @@ function DraftField({
     onKeyDown: (
       event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
-      if (event.nativeEvent.isComposing) return
+      if (event.nativeEvent.isComposing) {
+        return
+      }
       if (event.key === "Escape") {
         event.stopPropagation()
         skipBlur.current = true
@@ -79,6 +85,7 @@ function DraftField({
         setError(false)
         event.currentTarget.blur()
       }
+
       if (
         event.key === "Enter" &&
         (!multiline || event.ctrlKey || event.metaKey)
@@ -88,6 +95,7 @@ function DraftField({
       }
     },
   }
+
   return (
     <label className="studio-property-field">
       <span>{label}</span>
@@ -109,6 +117,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
   const say = (hebrew: string, english: string) => (he ? hebrew : english)
   const {
     selectedElement: id,
+    inspectorRequest,
     selectElement,
     canvasElements,
     captureStudioSnapshot,
@@ -116,7 +125,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     timeline,
     selectedTimelineId,
   } = useStudioEditor()
-  const [tab, setTab] = useState<"content" | "design" | "layout">("content")
+  const [tab, setTab] = useState<"content" | "design">("content")
   const [scope, setScope] = useState<StudioStyleScope>("card")
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const inspectorRef = useRef<HTMLDivElement>(null)
@@ -129,18 +138,73 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
   useEffect(() => {
     setTab(editableContent ? "content" : "design")
   }, [id, selectedTimelineId, editableContent])
+  // An explicit stage/layer selection (including repeated clicks on the same
+  // element) reveals its actual form control. Do not scroll on value changes.
   useLayoutEffect(() => {
-    const el = inspectorRef.current
-    const scroller = el?.closest<HTMLElement>(".editor-workspace-panel-body")
-    if (scroller) scroller.scrollTop = 0
-    if (layerPick.current) {
-      el?.querySelector<HTMLElement>(".studio-inspector-heading h3")?.focus({
-        preventScroll: true,
-      })
-      layerPick.current = false
+    if (!id || !inspectorRequest) {
+      return
     }
-  }, [id, selectedTimelineId])
-  if (!snapshot || !isQuizExtrasV2(snapshot.extras)) return <>{children}</>
+    let frame = 0
+    let attempts = 0
+    const reveal = () => {
+      const el = inspectorRef.current
+      const scroller = el?.closest<HTMLElement>(".editor-workspace-panel-body")
+
+      if (
+        !el ||
+        !scroller?.getBoundingClientRect().height ||
+        el.closest("[inert]")
+      ) {
+        attempts += 1
+        if (attempts < 30) {
+          frame = requestAnimationFrame(reveal)
+        }
+        return
+      }
+
+      const targetId = id.replace(/^answer-badge:/u, "answer:")
+      const target = Array.from(
+        el.querySelectorAll<HTMLElement>("[data-studio-edit-target]"),
+      ).find((node) => node.dataset.studioEditTarget === targetId)
+
+      if (target) {
+        if (target instanceof HTMLDetailsElement) {
+          target.open = true
+        }
+        let parent: HTMLElement | null = target.parentElement
+
+        while (parent && parent !== el) {
+          if (parent instanceof HTMLDetailsElement) {
+            parent.open = true
+          }
+          parent = parent.parentElement
+        }
+      }
+
+      const destination =
+        target ?? el.querySelector<HTMLElement>(".studio-inspector-heading")
+
+      if (destination) {
+        const viewport = scroller.getBoundingClientRect()
+        const bounds = destination.getBoundingClientRect()
+        scroller.scrollTop += bounds.top - viewport.top - 12
+      }
+
+      if (layerPick.current) {
+        el.querySelector<HTMLElement>(".studio-inspector-heading h3")?.focus({
+          preventScroll: true,
+        })
+        layerPick.current = false
+      }
+    }
+    frame = requestAnimationFrame(reveal)
+
+    return () => cancelAnimationFrame(frame)
+  }, [id, selectedTimelineId, inspectorRequest?.sequence])
+
+  if (!snapshot || !isQuizExtrasV2(snapshot.extras)) {
+    return <>{children}</>
+  }
   const { question, scene } = selectedStudioCard(snapshot)
   const field = id ? studioElementField(snapshot, id) : null
   const style = id ? studioElementStyle(snapshot, id) : {}
@@ -167,16 +231,24 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     ]),
   )
   const save = (value: string) => {
-    if (!id) return false
+    if (!id) {
+      return false
+    }
     const probe = structuredClone(snapshot)
-    if (!setStudioElementValue(probe, id, value)) return false
+
+    if (!setStudioElementValue(probe, id, value)) {
+      return false
+    }
     editStudioContent((draft) => {
       setStudioElementValue(draft, id, value)
     })
+
     return true
   }
   const appearance = (patch: Partial<ThemeElementStyle> | null) => {
-    if (!id) return
+    if (!id) {
+      return
+    }
     editStudioContent((draft) =>
       applyStudioElementStyle(draft, id, patch, scope, selectedIds),
     )
@@ -204,14 +276,17 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
       step={step}
       onCommit={(value) => {
         const number = Number(value)
+
         if (
           !value.trim() ||
           !Number.isFinite(number) ||
           number < min ||
           number > max
-        )
+        ) {
           return false
+        }
         appearance({ [name]: number })
+
         return true
       }}
     />
@@ -219,6 +294,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
   const label = id
     ? studioElementLabel(id, he)
     : say("הגדרות המסך", "Screen settings")
+
   return (
     <div
       ref={inspectorRef}
@@ -250,7 +326,6 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
               [
                 ["content", say("תוכן", "Content")],
                 ["design", say("עיצוב", "Design")],
-                ["layout", say("מיקום", "Layout")],
               ] as const
             )
               .filter(([key]) => key !== "content" || editableContent)
@@ -308,7 +383,10 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                       onChange={(event) =>
                         editStudioContent((draft) => {
                           const value = selectedStudioCard(draft).question
-                          if (value) value.time = event.target.checked ? 20 : -1
+
+                          if (value) {
+                            value.time = event.target.checked ? 20 : -1
+                          }
                         })
                       }
                     />
@@ -330,7 +408,10 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                         onChange={(event) =>
                           editStudioContent((draft) => {
                             const q = selectedStudioCard(draft).question
-                            if (!q) return
+
+                            if (!q) {
+                              return
+                            }
                             const index = Number(id.split(":")[1])
                             q.solutions =
                               q.type === "multi"
@@ -499,33 +580,6 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 )}
               </>
             )}
-            {tab === "layout" && (
-              <>
-                <div className="studio-property-grid">
-                  {numberStyle(
-                    "offsetX",
-                    say("הזזה אופקית (%)", "Horizontal offset (%)"),
-                    0,
-                    -40,
-                    40,
-                  )}
-                  {numberStyle(
-                    "offsetY",
-                    say("הזזה אנכית (%)", "Vertical offset (%)"),
-                    0,
-                    -40,
-                    40,
-                  )}
-                </div>
-                {numberStyle(
-                  "width",
-                  say("רוחב (%)", "Width (%)"),
-                  100,
-                  10,
-                  100,
-                )}
-              </>
-            )}
             {tab !== "content" && (
               <button
                 type="button"
@@ -561,16 +615,11 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
               onClick={(event) => {
                 layerPick.current = id !== element
                 const details = event.currentTarget.closest("details")
-                if (details) details.open = false
+
+                if (details) {
+                  details.open = false
+                }
                 selectElement(element)
-                const scroller = inspectorRef.current?.closest<HTMLElement>(
-                  ".editor-workspace-panel-body",
-                )
-                if (scroller) scroller.scrollTop = 0
-                if (id === element)
-                  inspectorRef.current
-                    ?.querySelector<HTMLElement>(".studio-inspector-heading h3")
-                    ?.focus({ preventScroll: true })
               }}
             >
               {studioElementLabel(element, he)}

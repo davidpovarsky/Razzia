@@ -2,10 +2,8 @@ import {
   StudioConversionDialog,
   StudioHeaderNavigation,
 } from "./studio/header-controls"
-import { ArrowLeft, Play, Plus, Save } from "lucide-react"
+import { ArrowLeft, Play, Save } from "lucide-react"
 import { useEffect, useRef } from "react"
-import { EditorEditingModeControl } from "./studio/editor-editing-mode"
-import { useStudioNextUi } from "./studio/studio-next-ui"
 import { useCompositeQuizzSave } from "./studio/use-composite-quizz-save"
 import { StudioDraftDialog } from "./studio/studio-draft-dialog"
 import { useStudioEditor } from "./studio/studio-editor-context"
@@ -36,8 +34,7 @@ const QuizzEditorHeader = () => {
     handleReloadConflict,
     handleForceOverwriteConflict,
   } = useCompositeQuizzSave()
-  const { storageIssue, setActiveTab, addTimelineCard } = useStudioEditor()
-  const { addKind } = useStudioNextUi()
+  const { storageIssue, setActiveTab } = useStudioEditor()
   const headerRef = useRef<HTMLElement>(null)
   const { t } = useTranslation()
 
@@ -149,9 +146,6 @@ const QuizzEditorHeader = () => {
           />
         </div>
 
-        <div className="studio-header-mode">
-          <EditorEditingModeControl />
-        </div>
         <StudioHeaderNavigation disabled={!canSave} />
         <div className="studio-main-actions flex shrink-0 items-center gap-1.5">
           <span
@@ -163,20 +157,6 @@ const QuizzEditorHeader = () => {
           </span>
           <Button
             type="button"
-            className="ux-editor-secondary studio-header-add"
-            disabled={!canSave}
-            aria-label={ux("Add screen")}
-            title={ux("Add screen")}
-            data-testid="editor-add-screen-btn"
-            onClick={() => {
-              setActiveTab("questions")
-              addTimelineCard(addKind)
-            }}
-          >
-            <Plus size={18} aria-hidden="true" />
-          </Button>
-          <Button
-            type="button"
             className="ux-editor-secondary studio-header-preview"
             data-testid="editor-preview-btn"
             disabled={!canSave}
@@ -185,7 +165,7 @@ const QuizzEditorHeader = () => {
             onClick={() => setActiveTab("preview")}
           >
             <Play size={15} aria-hidden="true" />
-            <span className="sr-only">{ux("Preview")}</span>
+            <span className="studio-header-preview-label">{ux("Preview")}</span>
           </Button>
           <Button
             type="button"

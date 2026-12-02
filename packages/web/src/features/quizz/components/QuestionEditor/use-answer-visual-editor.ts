@@ -24,11 +24,17 @@ export function useAnswerVisualEditor() {
     Record<string, Record<number, AnswerVisual>>
   >({})
   const setPendingVisual = (idx: number, visual: AnswerVisual | null) => {
-    if (!currentQuestionId) return
+    if (!currentQuestionId) {
+      return
+    }
     setPendingVisuals((prev) => {
       const question = { ...prev[currentQuestionId] }
-      if (visual) question[idx] = visual
-      else delete question[idx]
+
+      if (visual) {
+        question[idx] = visual
+      } else {
+        delete question[idx]
+      }
       return { ...prev, [currentQuestionId]: question }
     })
   }
@@ -136,6 +142,7 @@ export function useAnswerVisualEditor() {
 
   const handleDisplayModeChange = (idx: number, mode: AnswerDisplay) => {
     const visual = getVisualForAnswer(idx)
+
     if (mode !== "text" && !visual?.url) {
       setPendingVisual(idx, {
         answerIndex: idx,
@@ -145,9 +152,12 @@ export function useAnswerVisualEditor() {
           answers[idx]?.trim() ||
           t("extensions:visuals.optionLabel", { index: idx + 1 }),
       })
+
       return
     }
+
     setPendingVisual(idx, null)
+
     if (mode === "image" && !(answers[idx] ?? "").trim()) {
       const visual = getVisualForAnswer(idx)
       // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- Blank alt text must fall back to the option label.
@@ -182,49 +192,45 @@ export function useAnswerVisualEditor() {
 
   const handleAltChange = (idx: number, nextAlt: string) => {
     const visual = getVisualForAnswer(idx)
+
     if (visual && !visual.url && visual.display !== "text") {
       setPendingVisual(idx, { ...visual, alt: nextAlt })
+
       return
     }
+
     upsertAnswerVisual(idx, (prev) => ({
       ...prev,
       alt: nextAlt,
     }))
   }
 
-  const trimAnswerVisuals = (maxIndex: number) => {
+  // Persisted visuals are remapped in the same history transaction as the
+  // answers. Remap only transient media-picker state here.
+  const remapPendingAnswerVisuals = (removedIndex: number) => {
     if (currentQuestionId) {
       setPendingVisuals((prev) => ({
         ...prev,
         [currentQuestionId]: Object.fromEntries(
-          Object.entries(prev[currentQuestionId] ?? {}).filter(
-            ([index]) => Number(index) <= maxIndex,
-          ),
+          Object.entries(prev[currentQuestionId] ?? {})
+            .filter(([index]) => Number(index) !== removedIndex)
+            .map(([index, visual]) => {
+              const oldIndex = Number(index)
+              const answerIndex =
+                oldIndex > removedIndex ? oldIndex - 1 : oldIndex
+
+              return [answerIndex, { ...visual, answerIndex }]
+            }),
         ),
       }))
     }
-    if (currentQuestionId && extras?.perQuestion?.[currentQuestionId]) {
-      setExtras((prev) => {
-        if (!prev?.perQuestion?.[currentQuestionId]) {
-          return prev
-        }
 
-        const existingItem = prev.perQuestion[currentQuestionId]
-
-        return {
-          ...prev,
-          perQuestion: {
-            ...prev.perQuestion,
-            [currentQuestionId]: {
-              ...existingItem,
-              answerVisuals: (existingItem.answerVisuals ?? []).filter(
-                (v) => v.answerIndex <= maxIndex,
-              ),
-            },
-          },
-        }
-      })
-    }
+    setPickingAnswerIdx((prev) => {
+      if (prev === null || prev === removedIndex) {
+        return null
+      }
+      return prev > removedIndex ? prev - 1 : prev
+    })
   }
 
   return {
@@ -235,6 +241,6 @@ export function useAnswerVisualEditor() {
     handleDisplayModeChange,
     handleRemoveAnswerImage,
     handleAltChange,
-    trimAnswerVisuals,
+    remapPendingAnswerVisuals,
   }
 }

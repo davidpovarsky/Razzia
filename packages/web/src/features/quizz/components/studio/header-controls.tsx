@@ -12,7 +12,6 @@ import {
 } from "./studio-history-controls"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import { useTranslation } from "react-i18next"
-import { useLayoutEffect, useRef, useState } from "react"
 import { DropdownMenu } from "radix-ui"
 import { MoreHorizontal } from "lucide-react"
 
@@ -24,30 +23,6 @@ export function StudioHeaderNavigation({
   const { activeTab, setActiveTab } = useStudioEditor()
   useStudioHistoryShortcuts(disabled)
   const { t, i18n } = useTranslation()
-  const navigationRef = useRef<HTMLDivElement>(null)
-  const [compact, setCompact] = useState(
-    () => window.matchMedia("(max-width: 1279px)").matches,
-  )
-  useLayoutEffect(() => {
-    const header = navigationRef.current?.closest<HTMLElement>(
-      "[data-testid='studio-header']",
-    )
-
-    if (!header) {
-      return
-    }
-
-    const update = () => setCompact(header.clientWidth < 1280)
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(header)
-    window.addEventListener("resize", update)
-
-    return () => {
-      observer.disconnect()
-      window.removeEventListener("resize", update)
-    }
-  }, [])
   const tabs = [
     ["questions", t("extensions:studio.tabs.questions", "Questions")],
     ["design", t("Design", { ns: "tadazzSite" })],
@@ -64,63 +39,52 @@ export function StudioHeaderNavigation({
       aria-pressed={activeTab === tab}
       aria-controls="studio-content"
       onClick={() => setActiveTab(tab)}
-      className="studio-main-tab ux-editor-secondary"
+      className={`studio-main-tab ux-editor-secondary studio-nav-${tab}`}
     >
       {label}
     </NativeButton>
   )
 
   return (
-    <div ref={navigationRef} className="studio-header-navigation">
+    <div className="studio-header-navigation">
       <nav className="studio-main-nav" aria-label="Studio">
-        {compact ? (
-          <>
-            <DropdownMenu.Root dir={i18n.dir()}>
-              <DropdownMenu.Trigger asChild>
-                <NativeButton
-                  type="button"
-                  className="studio-header-more ux-editor-secondary"
-                  data-testid="studio-navigation-menu"
-                  aria-label={
-                    i18n.dir() === "rtl"
-                      ? "ניווט ופעולות נוספות"
-                      : "Navigation and more actions"
-                  }
-                >
-                  <MoreHorizontal size={18} aria-hidden="true" />
-                  <span>{i18n.dir() === "rtl" ? "עוד" : "More"}</span>
-                </NativeButton>
-              </DropdownMenu.Trigger>
-              <DropdownMenu.Portal>
-                <DropdownMenu.Content
-                  className="studio-header-menu"
-                  sideOffset={6}
-                  collisionPadding={12}
-                  align="start"
-                >
-                  {tabs.slice(0, 3).map((tab) => (
-                    <DropdownMenu.Item key={tab[0]} asChild>
-                      {button(tab)}
-                    </DropdownMenu.Item>
-                  ))}
-                  <DropdownMenu.Separator className="studio-header-menu-separator" />
-                  <div className="studio-header-history">
-                    <StudioHistoryControls disabled={disabled} menu />
-                  </div>
-                </DropdownMenu.Content>
-              </DropdownMenu.Portal>
-            </DropdownMenu.Root>
-            {tabs.slice(3).map(button)}
-          </>
-        ) : (
-          tabs.map(button)
-        )}
+        <DropdownMenu.Root dir={i18n.dir()}>
+          <DropdownMenu.Trigger asChild>
+            <NativeButton
+              type="button"
+              className="studio-header-more ux-editor-secondary"
+              data-testid="studio-navigation-menu"
+              aria-label={
+                i18n.dir() === "rtl"
+                  ? "ניווט ופעולות נוספות"
+                  : "Navigation and more actions"
+              }
+            >
+              <MoreHorizontal size={18} aria-hidden="true" />
+              <span>{i18n.dir() === "rtl" ? "עוד" : "More"}</span>
+            </NativeButton>
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content
+              className="studio-header-menu"
+              sideOffset={6}
+              collisionPadding={12}
+              align="start"
+            >
+              {tabs.slice(0, 3).map((tab) => (
+                <DropdownMenu.Item key={tab[0]} asChild>
+                  {button(tab)}
+                </DropdownMenu.Item>
+              ))}
+              <DropdownMenu.Separator className="studio-header-menu-separator" />
+              <div className="studio-header-history">
+                <StudioHistoryControls disabled={disabled} menu />
+              </div>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+        {tabs.slice(3).map(button)}
       </nav>
-      {!compact && (
-        <div className="studio-header-history">
-          <StudioHistoryControls disabled={disabled} />
-        </div>
-      )}
     </div>
   )
 }

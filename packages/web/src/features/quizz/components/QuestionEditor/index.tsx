@@ -67,9 +67,14 @@ const QuestionEditor = () => {
               <div className="native-editor-fields">
                 <StudioCardKindBar embedded />
                 <EditorStageFitNotice question={currentQuestion} />
-                <QuestionEditorTitle />
+                <div data-studio-edit-target="title">
+                  <QuestionEditorTitle />
+                </div>
                 <AnswersEditor key={currentQuestionId} />
-                <div className="ux-question-timer">
+                <div
+                  className="ux-question-timer"
+                  data-studio-edit-target="timer"
+                >
                   <label className="flex items-center justify-between gap-2 text-sm font-semibold">
                     {t("quizz:question.config.answerTime")}
                     <input
@@ -96,6 +101,7 @@ const QuestionEditor = () => {
                 </div>
                 <details
                   key={`${currentQuestionId}-media`}
+                  data-studio-edit-target="media"
                   className="ux-advanced-options"
                 >
                   <summary>{t("Add media", { ns: "tadazzSite" })}</summary>

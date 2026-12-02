@@ -3,7 +3,6 @@ import {
   StudioPreviewAdmission,
 } from "../studio/studio-canvas-editor"
 import { useStudioPreviewSource } from "../studio/studio-preview-source"
-import { useEditorEditingMode } from "../studio/editor-editing-mode"
 import {
   resolveCardStageAnimations,
   resolveQuestionDecoration,
@@ -63,7 +62,6 @@ export function QuestionLivePreview({
   workspace?: boolean
 }) {
   const { t, i18n } = useTranslation()
-  const { advanced } = useEditorEditingMode()
   const id = useId()
   const {
     currentQuestion: question,
@@ -82,7 +80,7 @@ export function QuestionLivePreview({
   const registry = useInstalledThemeCatalog()
   const reducedMotion = useReducedMotion()
   const [phase, setPhase] = useState<PreviewPhase>("answers")
-  const [aspect, setAspect] = useState<"16:9" | "4:3">("16:9")
+  const aspect = "16:9" as const
   const [visible, setVisible] = useState(true)
   const [revealed, setRevealed] = useState(false)
   const [replay, setReplay] = useState(0)
@@ -132,6 +130,7 @@ export function QuestionLivePreview({
       ) {
         setCanvasEditing(true)
       }
+
       if (
         current.deadlineMs === null ||
         current.elapsedMs < current.deadlineMs
@@ -282,13 +281,15 @@ export function QuestionLivePreview({
     admission,
   } = useStudioPreviewSource()
   useEffect(() => {
-    if (selectedElement === "results") setPhase("results")
-    else if (
+    if (selectedElement === "results") {
+      setPhase("results")
+    } else if (
       selectedElement === "timer" ||
       selectedElement === "answers" ||
       selectedElement?.startsWith("answer")
-    )
+    ) {
       setPhase("answers")
+    }
   }, [selectedElement])
   useEffect(() => {
     if (canvasEditing) {
@@ -589,29 +590,6 @@ export function QuestionLivePreview({
                 "data-testid": `question-preview-phase-${value}`,
               })}
             />
-            {(!workspace || advanced) && (
-              <div
-                role="group"
-                aria-label={t(
-                  "extensions:editorPreview.aspectRatio",
-                  "Preview aspect ratio",
-                )}
-                dir="ltr"
-              >
-                <ToggleGroup
-                  dir="ltr"
-                  value={aspect}
-                  onChange={setAspect}
-                  items={[
-                    { value: "16:9", label: "16:9" },
-                    { value: "4:3", label: "4:3" },
-                  ]}
-                  itemMetadata={(value) => ({
-                    "data-testid": `question-preview-aspect-${value.replace(":", "-")}`,
-                  })}
-                />
-              </div>
-            )}
             <div className="ms-auto flex shrink-0 items-center gap-1">
               <Tooltip content={t("extensions:editorPreview.replay")}>
                 <Button

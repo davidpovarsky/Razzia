@@ -22,17 +22,11 @@ import {
 } from "@razzia/extensions/presentation"
 import { ShowThemeSettings } from "./show-theme-settings"
 import { List } from "lucide-react"
-import {
-  EditorEditingModeProvider,
-  useEditorEditingMode,
-} from "./editor-editing-mode"
-import { SimpleStudioEditor } from "./simple-studio-editor"
 import "./studio-next.css"
 import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
 import { StudioNextCatalogue } from "./studio-next-catalogue"
 
 const StudioContent = () => {
-  const { advanced } = useEditorEditingMode()
   const { activeTab, selectedTimelineItem, setActiveTab } = useStudioEditor()
   const { extrasStatus, retryExtras } = useQuizzEditor()
   const { t } = useTranslation()
@@ -112,10 +106,6 @@ const StudioContent = () => {
     )
   }
 
-  if (!advanced) {
-    return <SimpleStudioEditor />
-  }
-
   if (!selectedTimelineItem) {
     return (
       <EditorWorkspace
@@ -160,28 +150,26 @@ export const StudioShell = () => {
       <InstalledThemeCatalogProvider>
         <StudioEditorProvider>
           <StudioNextUiProvider>
-            <EditorEditingModeProvider>
+            <div
+              dir={i18n.dir()}
+              className="native-editor-shell studio-next relative flex max-w-full flex-col"
+            >
+              <StudioNextReviewNotice />
+              <QuizzEditorHeader />
+              {isSubmitting && (
+                <p role="status" className="sr-only">
+                  {t("common:loading")}
+                </p>
+              )}
               <div
-                dir={i18n.dir()}
-                className="native-editor-shell studio-next relative flex max-w-full flex-col"
+                id="studio-content"
+                aria-busy={isSubmitting}
+                className="flex min-h-0 min-w-0 flex-1 flex-col"
               >
-                <StudioNextReviewNotice />
-                <QuizzEditorHeader />
-                {isSubmitting && (
-                  <p role="status" className="sr-only">
-                    {t("common:loading")}
-                  </p>
-                )}
-                <div
-                  id="studio-content"
-                  aria-busy={isSubmitting}
-                  className="flex min-h-0 min-w-0 flex-1 flex-col"
-                >
-                  <StudioContent />
-                </div>
-                <StudioNextCatalogue />
+                <StudioContent />
               </div>
-            </EditorEditingModeProvider>
+              <StudioNextCatalogue />
+            </div>
           </StudioNextUiProvider>
         </StudioEditorProvider>
       </InstalledThemeCatalogProvider>

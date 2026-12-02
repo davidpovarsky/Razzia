@@ -170,7 +170,7 @@ export const StudioSceneEditor = () => {
 
   // Preview aspect & playback controls
   const [previewEditingLayers, setPreviewEditingLayers] = useState(false)
-  const [previewAspect, setPreviewAspect] = useState<"16:9" | "4:3">("16:9")
+  const previewAspect = "16:9" as const
   const [isPreviewPlaying, setIsPreviewPlaying] = useState(false)
   const [previewTimeMs, setPreviewTimeMs] = useState(0)
   const [detectedVideoDurationMs, setDetectedVideoDurationMs] = useState<
@@ -414,30 +414,6 @@ export const StudioSceneEditor = () => {
     },
     [sceneId, updateSceneConfig],
   )
-  const handleUpdateOverlayPosition = useCallback(
-    (
-      overlayId: string,
-      pos: {
-        x: number
-        y: number
-      },
-    ) => {
-      const next = resolvedOverlays.map((ov) =>
-        ov.id === overlayId
-          ? {
-              ...ov,
-              position: {
-                x: Number(pos.x.toFixed(4)),
-                y: Number(pos.y.toFixed(4)),
-              },
-            }
-          : ov,
-      )
-      commitOverlays(next)
-    },
-    [resolvedOverlays, commitOverlays],
-  )
-
   const authoredSource = useMemo(() => {
     if (!extras) {
       return null
@@ -2235,72 +2211,8 @@ export const StudioSceneEditor = () => {
                                 </select>
                               </div>
 
-                              {/* Position X/Y (%) & Width (%) */}
-                              <div className="grid grid-cols-3 gap-2">
-                                <div className="flex flex-col gap-1">
-                                  <label className="text-muted-foreground text-[10px] font-bold">
-                                    {t(
-                                      "extensions:studio.scene.overlays.positionX",
-                                      "X (%)",
-                                    )}
-                                  </label>
-                                  <Input
-                                    type="number"
-                                    data-testid={`studio-overlay-x-${ov.id}`}
-                                    min={0}
-                                    max={100}
-                                    step={1}
-                                    value={Math.round(ov.position.x * 100)}
-                                    onChange={(e) => {
-                                      const pct = Math.max(
-                                        0,
-                                        Math.min(
-                                          100,
-                                          Number(e.target.value) || 0,
-                                        ),
-                                      )
-                                      handleUpdateOverlay(ov.id, {
-                                        position: {
-                                          ...ov.position,
-                                          x: Number((pct / 100).toFixed(4)),
-                                        },
-                                      })
-                                    }}
-                                    variant="sm"
-                                  />
-                                </div>
-                                <div className="flex flex-col gap-1">
-                                  <label className="text-muted-foreground text-[10px] font-bold">
-                                    {t(
-                                      "extensions:studio.scene.overlays.positionY",
-                                      "Y (%)",
-                                    )}
-                                  </label>
-                                  <Input
-                                    type="number"
-                                    data-testid={`studio-overlay-y-${ov.id}`}
-                                    min={0}
-                                    max={100}
-                                    step={1}
-                                    value={Math.round(ov.position.y * 100)}
-                                    onChange={(e) => {
-                                      const pct = Math.max(
-                                        0,
-                                        Math.min(
-                                          100,
-                                          Number(e.target.value) || 0,
-                                        ),
-                                      )
-                                      handleUpdateOverlay(ov.id, {
-                                        position: {
-                                          ...ov.position,
-                                          y: Number((pct / 100).toFixed(4)),
-                                        },
-                                      })
-                                    }}
-                                    variant="sm"
-                                  />
-                                </div>
+                              {/* Layer size without free positioning */}
+                              <div className="grid grid-cols-1 gap-2">
                                 <div className="flex flex-col gap-1">
                                   <label className="text-muted-foreground text-[10px] font-bold">
                                     {t(
@@ -2917,45 +2829,12 @@ export const StudioSceneEditor = () => {
         </div>
       )}
 
-      {/* Top Preview Bar: 16:9 / 4:3 Aspect Ratio Switch & Transport Controls */}
-      {
+      {/* Cinematic layer preview selection */}
+      {isCinemaMode && (
         <div
           data-testid="studio-preview-toolbar"
-          className="border-accent bg-background/90 flex w-full max-w-3xl flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs shadow-xs"
+          className="border-accent bg-background/90 flex w-full max-w-3xl flex-wrap items-center justify-end gap-2 rounded-xl border px-3 py-1.5 text-xs shadow-xs"
         >
-          <div className="flex items-center gap-1.5">
-            <Button
-              size="sm"
-              type="button"
-              data-testid="studio-preview-aspect-16-9"
-              aria-pressed={previewAspect === "16:9"}
-              onClick={() => setPreviewAspect("16:9")}
-              className={clsx(
-                "rounded-md px-2.5 py-1 font-bold transition",
-                previewAspect === "16:9"
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-accent/60 text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t("extensions:studio.scene.overlays.aspect16x9", "16:9 Wide")}
-            </Button>
-            <Button
-              size="sm"
-              type="button"
-              data-testid="studio-preview-aspect-4-3"
-              aria-pressed={previewAspect === "4:3"}
-              onClick={() => setPreviewAspect("4:3")}
-              className={clsx(
-                "rounded-md px-2.5 py-1 font-bold transition",
-                previewAspect === "4:3"
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-accent/60 text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t("extensions:studio.scene.overlays.aspect4x3", "4:3 Standard")}
-            </Button>
-          </div>
-
           {isCinemaMode && (
             <ToggleGroup
               value={previewEditingLayers ? "layers" : "stage"}
@@ -2982,7 +2861,7 @@ export const StudioSceneEditor = () => {
             />
           )}
         </div>
-      }
+      )}
 
       {/* Unified Timeline Scrub Bar & Colored Overlay Tracks */}
       {hasTimedPreview && (
@@ -3239,7 +3118,6 @@ export const StudioSceneEditor = () => {
                               setOverlaysSectionOpen(true)
                             }
                           }}
-                          onUpdateOverlayPosition={handleUpdateOverlayPosition}
                           onVideoDurationDetected={(ms) =>
                             setDetectedVideoDurationMs(ms)
                           }

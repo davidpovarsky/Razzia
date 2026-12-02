@@ -8,18 +8,22 @@ import {
   type ReactNode,
 } from "react"
 import { useTranslation } from "react-i18next"
-import { Check, Move, Pencil, RotateCcw, X } from "lucide-react"
+import { Check, Pencil, RotateCcw, X } from "lucide-react"
 import { useStudioEditor } from "./studio-editor-context"
 import {
   applyStudioElementStyle,
   setStudioElementValue,
   studioElementField,
   studioElementLabel,
-  studioElementStyle,
 } from "./studio-element-model"
 import "./studio-authoring.css"
 
-type Box = { x: number; y: number; width: number; height: number }
+interface Box {
+  x: number
+  y: number
+  width: number
+  height: number
+}
 
 export function StudioPreviewAdmission({
   admission,
@@ -30,7 +34,10 @@ export function StudioPreviewAdmission({
 }) {
   const { i18n } = useTranslation()
   const he = i18n.language.startsWith("he")
-  if (admission.status === "ready") return <>{children}</>
+
+  if (admission.status === "ready") {
+    return <>{children}</>
+  }
   return (
     <div
       className="studio-preview-admission"
@@ -89,19 +96,7 @@ export function StudioCanvasEditor({
     value: string
     error: boolean
   } | null>(null)
-  const [moving, setMoving] = useState(false)
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
-  const drag = useRef<{
-    x: number
-    y: number
-    offsetX: number
-    offsetY: number
-    width: number
-    height: number
-    node: HTMLElement
-    nextX: number
-    nextY: number
-  } | null>(null)
   const cancelBlur = useRef(false)
   const selectedNode = useCallback(
     (id: string | null) =>
@@ -121,6 +116,7 @@ export function StudioCanvasEditor({
   const measure = useCallback((node: HTMLElement): Box | null => {
     const bounds = root.current?.getBoundingClientRect()
     const r = node.getBoundingClientRect()
+
     return bounds && r.width && r.height
       ? {
           x: r.left - bounds.left,
@@ -158,7 +154,8 @@ export function StudioCanvasEditor({
     refresh()
     const observer = new MutationObserver(schedule)
     const resized = new ResizeObserver(schedule)
-    if (renderRoot.current)
+
+    if (renderRoot.current) {
       observer.observe(renderRoot.current, {
         subtree: true,
         childList: true,
@@ -166,8 +163,12 @@ export function StudioCanvasEditor({
         attributes: true,
         attributeFilter: ["data-studio-element", "class", "style"],
       })
-    if (root.current) resized.observe(root.current)
+    }
+    if (root.current) {
+      resized.observe(root.current)
+    }
     window.addEventListener("resize", schedule)
+
     return () => {
       observer.disconnect()
       resized.disconnect()
@@ -179,7 +180,6 @@ export function StudioCanvasEditor({
     setDraft(null)
     setHover(null)
     setMenu(null)
-    setMoving(false)
   }, [selectedTimelineId, enabled])
   const startEdit = () => {
     const snapshot = captureStudioSnapshot()
@@ -188,31 +188,40 @@ export function StudioCanvasEditor({
         ? studioElementField(snapshot, selectedElement)
         : null
     cancelBlur.current = false
+
     if (
       field &&
       selectedElement &&
       !(field.type === "number" && Number(field.value) < 0)
-    )
+    ) {
       setDraft({
         id: selectedElement,
         value: String(field.value),
         error: false,
       })
+    }
   }
   const commit = (restoreFocus = true) => {
     if (cancelBlur.current) {
       cancelBlur.current = false
+
       return
     }
-    if (!draft) return
+
+    if (!draft) {
+      return
+    }
     const snapshot = captureStudioSnapshot()
+
     if (
       !snapshot ||
       !setStudioElementValue(structuredClone(snapshot), draft.id, draft.value)
     ) {
       setDraft({ ...draft, error: true })
+
       return
     }
+
     // Focusing the canvas can synchronously blur the still-mounted input.
     // Consume that blur before recording a second history transaction.
     cancelBlur.current = true
@@ -220,7 +229,10 @@ export function StudioCanvasEditor({
       setStudioElementValue(value, draft.id, draft.value)
     })
     setDraft(null)
-    if (restoreFocus) root.current?.focus({ preventScroll: true })
+
+    if (restoreFocus) {
+      root.current?.focus({ preventScroll: true })
+    }
   }
   const cancel = () => {
     cancelBlur.current = true
@@ -248,6 +260,7 @@ export function StudioCanvasEditor({
         ),
       }
     : { left: 16, top: 48, width: "min(400px, 90%)" }
+
   return (
     <div
       ref={root}
@@ -262,8 +275,9 @@ export function StudioCanvasEditor({
           (event.target as Element).closest(
             "[data-studio-inline],button,input,textarea,select,a,[contenteditable=true],[role=menuitem]",
           )
-        )
+        ) {
           return
+        }
         if (
           (event.ctrlKey || event.metaKey) &&
           event.key.toLowerCase() === "z"
@@ -271,58 +285,16 @@ export function StudioCanvasEditor({
           event.preventDefault()
           event.shiftKey ? redo() : undo()
         }
+
         if (event.key === "Escape") {
           event.preventDefault()
           selectElement(null)
           setMenu(null)
         }
+
         if (event.key === "Enter" && selectedElement) {
           event.preventDefault()
           startEdit()
-        }
-        if (
-          moving &&
-          selectedElement &&
-          ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(
-            event.key,
-          )
-        ) {
-          event.preventDefault()
-          const step = event.shiftKey ? 5 : 1
-          editStudioContent((value) => {
-            const style = studioElementStyle(value, selectedElement)
-            applyStudioElementStyle(
-              value,
-              selectedElement,
-              {
-                offsetX: Math.max(
-                  -40,
-                  Math.min(
-                    40,
-                    (style.offsetX ?? 0) +
-                      (event.key === "ArrowRight"
-                        ? step
-                        : event.key === "ArrowLeft"
-                          ? -step
-                          : 0),
-                  ),
-                ),
-                offsetY: Math.max(
-                  -40,
-                  Math.min(
-                    40,
-                    (style.offsetY ?? 0) +
-                      (event.key === "ArrowDown"
-                        ? step
-                        : event.key === "ArrowUp"
-                          ? -step
-                          : 0),
-                  ),
-                ),
-              },
-              "card",
-            )
-          })
         }
       }}
     >
@@ -330,7 +302,9 @@ export function StudioCanvasEditor({
         ref={renderRoot}
         className="studio-canvas-rendered"
         onPointerDownCapture={(event) => {
-          if (!enabled) return
+          if (!enabled) {
+            return
+          }
           const node = hit(event.target)
           const id = node?.dataset.studioElement ?? "background"
           event.preventDefault()
@@ -338,22 +312,6 @@ export function StudioCanvasEditor({
           selectElement(id)
           setMenu(null)
           root.current?.focus({ preventScroll: true })
-          if (moving && node && snapshot) {
-            const style = studioElementStyle(snapshot, id),
-              r = node.getBoundingClientRect()
-            drag.current = {
-              x: event.clientX,
-              y: event.clientY,
-              offsetX: style.offsetX ?? 0,
-              offsetY: style.offsetY ?? 0,
-              width: r.width,
-              height: r.height,
-              node,
-              nextX: style.offsetX ?? 0,
-              nextY: style.offsetY ?? 0,
-            }
-            event.currentTarget.setPointerCapture(event.pointerId)
-          }
         }}
         onClickCapture={(event) => {
           if (enabled) {
@@ -369,31 +327,7 @@ export function StudioCanvasEditor({
           }
         }}
         onPointerMove={(event) => {
-          if (!enabled) return
-          if (drag.current) {
-            const d = drag.current
-            d.nextX = Math.max(
-              -40,
-              Math.min(
-                40,
-                d.offsetX +
-                  ((event.clientX - d.x) / Math.max(1, d.width)) * 100,
-              ),
-            )
-            d.nextY = Math.max(
-              -40,
-              Math.min(
-                40,
-                d.offsetY +
-                  ((event.clientY - d.y) / Math.max(1, d.height)) * 100,
-              ),
-            )
-            d.node.style.setProperty(
-              "translate",
-              `${d.nextX}% ${d.nextY}%`,
-              "important",
-            )
-            setBox(measure(d.node))
+          if (!enabled) {
             return
           }
           const node = hit(event.target)
@@ -403,27 +337,6 @@ export function StudioCanvasEditor({
               ? { id: node.dataset.studioElement, box: bounds }
               : null,
           )
-        }}
-        onPointerUp={(event) => {
-          if (!drag.current || !selectedElement) return
-          const d = drag.current
-          drag.current = null
-          d.node.style.removeProperty("translate")
-          if (event.currentTarget.hasPointerCapture(event.pointerId))
-            event.currentTarget.releasePointerCapture(event.pointerId)
-          editStudioContent((value) =>
-            applyStudioElementStyle(
-              value,
-              selectedElement,
-              { offsetX: Math.round(d.nextX), offsetY: Math.round(d.nextY) },
-              "card",
-            ),
-          )
-        }}
-        onPointerCancel={() => {
-          drag.current?.node.style.removeProperty("translate")
-          drag.current = null
-          refresh()
         }}
         onPointerLeave={() => setHover(null)}
         onContextMenu={(event) => {
@@ -504,20 +417,6 @@ export function StudioCanvasEditor({
             </button>
             <button
               type="button"
-              aria-pressed={moving}
-              title={
-                he ? "הזזה בגרירה או בחצים" : "Move with drag or arrow keys"
-              }
-              aria-label={he ? "מצב הזזת רכיב" : "Move element mode"}
-              onClick={() => {
-                setMoving(!moving)
-                root.current?.focus()
-              }}
-            >
-              <Move size={15} />
-            </button>
-            <button
-              type="button"
               aria-label={he ? "ביטול בחירה" : "Clear selection"}
               onClick={() => selectElement(null)}
             >
@@ -543,7 +442,9 @@ export function StudioCanvasEditor({
               }
               onBlur={() => commit(false)}
               onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing) return
+                if (event.nativeEvent.isComposing) {
+                  return
+                }
                 if (event.key === "Escape") {
                   event.stopPropagation()
                   cancel()
@@ -568,7 +469,9 @@ export function StudioCanvasEditor({
               }
               onBlur={() => commit(false)}
               onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing) return
+                if (event.nativeEvent.isComposing) {
+                  return
+                }
                 if (event.key === "Escape") {
                   event.stopPropagation()
                   cancel()
@@ -632,28 +535,15 @@ export function StudioCanvasEditor({
             <Pencil size={14} />
             {he ? "עריכת הרכיב" : "Edit element"}
           </button>
-          {selectedElement !== "background" && (
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMoving(!moving)
-                setMenu(null)
-                root.current?.focus({ preventScroll: true })
-              }}
-            >
-              <Move size={14} />
-              {he ? "הזזה" : "Move"}
-            </button>
-          )}
           <button
             type="button"
             role="menuitem"
             onClick={() => {
-              if (selectedElement)
+              if (selectedElement) {
                 editStudioContent((value) =>
                   applyStudioElementStyle(value, selectedElement, null, "card"),
                 )
+              }
               setMenu(null)
             }}
           >
