@@ -27,3 +27,36 @@ The generic read may span questions, so a digit using the active read key still 
 ## Security Note
 
 No runtime secrets, `.env` files, DPAPI tokens, phone numbers, or account credentials are stored in this repository. All sensitive configuration is supplied at runtime via environment variables (`TADA_PILOT_SECRET`, `TADA_RAZZIA_API_URL`, etc.).
+
+## A&A SIP adapter
+
+Run `node aa-sip-pilot.cjs` with Node 22 or later. The adapter uses built-in
+Node modules and starts only with `TADA_AA_SIP_ENABLED=1`. Set
+`TADA_AA_SIP_DID` to the exact E.164 number and provide separate credentials in
+`TADA_AA_SIP_TOKEN` and `TADA_PILOT_SECRET`. These also accept their respective
+`_FILE` settings. `TADA_RAZZIA_API_URL` defaults to
+`http://127.0.0.1:3000/api/games/pilot-phone` and accepts only the pilot-phone
+path on IPv4 loopback. The live Tadazz backend must have no
+`TADA_ACTIVE_GAME_ID` override for explicit invite-code routing.
+
+The adapter listens on `127.0.0.1:3187`. `GET /health` reports readiness of the
+local listener. `POST /v1/aa-sip/call` requires
+`Authorization: Bearer <TADA_AA_SIP_TOKEN>`. The gateway sends JSON with
+`event` (`start`, `poll`, `digit`, or `hangup`), UUIDs `callId` and
+`eventId`, the configured `did`, and the same `caller` on every event.
+`digit` events additionally carry one keypad character. Reuse the same
+`eventId` for a retry. The gateway must supply caller identity only from its
+trusted inbound context. The adapter declines withheld caller identity before
+trying to join a room.
+
+Callers enter the six-digit Tadazz code on cue `000`. Cue `006` requests that
+they re-enter it. A call gets up to three unsuccessful code attempts and two
+minutes to enter the code. On admission, the adapter pins the canonical room
+and roster IDs returned by Tadazz. Cue `001` confirms admission. Cue `007`
+confirms an accepted answer, with `002` or `003` following when Tadazz reveals
+the verdict. `004` is neutral feedback for a key Tadazz did not accept. The
+JSON response is `{ "action": "continue", "cues": [...] }` or
+`{ "action": "hangup" }`.
+
+Run the focused synthetic checks with
+`node --test extensions/src/telephony/pilot-runtime/aa-sip-adapter.test.cjs`.
