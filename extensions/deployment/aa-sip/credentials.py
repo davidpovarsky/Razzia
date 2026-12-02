@@ -42,9 +42,15 @@ def main():
             raise SystemExit("Active Tadazz pilot secret changed after staging")
         return
     directory = Path(sys.argv[2])
-    asterisk_gid, adapter_uid, adapter_gid = map(int, sys.argv[3:])
+    asterisk_gid, adapter_uid, adapter_gid = map(int, sys.argv[3:6])
+    fastagi = len(sys.argv) > 6 and sys.argv[6] == "fastagi"
     token = secrets.token_urlsafe(32).encode()
-    write(directory, "agi", token, 0, asterisk_gid, 0o640)
+    if fastagi:
+        fastagi_token = secrets.token_urlsafe(32).encode()
+        write(directory, "fastagi.env", b"TADA_AA_FASTAGI_TOKEN=" + fastagi_token, 0, 0, 0o400)
+        write(directory, "agi", token, 0, 0, 0o400)
+    else:
+        write(directory, "agi", token, 0, asterisk_gid, 0o640)
     write(directory, "adapter", token, adapter_uid, adapter_gid, 0o400)
     write(directory, "pilot", app, adapter_uid, adapter_gid, 0o400)
 

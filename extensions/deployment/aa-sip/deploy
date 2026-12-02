@@ -11,24 +11,35 @@ root=/opt/tadazz-aa-sip
 conf=/etc/tadazz-aa-sip
 sounds=/var/lib/asterisk/sounds/tadazz/aa
 agi=/usr/share/asterisk/agi-bin/tadazz-aa-sip.agi
+fastagi_script=/usr/share/asterisk/agi-bin/tadazz-aa-fastagi.py
 unit_dir=/etc/systemd/system
 firewall=tadazz-aa-sip-firewall.service
 adapter=tadazz-aa-sip-adapter.service
 asterisk=tadazz-aa-sip-asterisk.service
+fastagi_service=tadazz-aa-sip-fastagi.service
+fastagi_user=tadazz-aa-fastagi
+asterisk_dropins="$unit_dir/$asterisk.d"
+mode=classic
 adapter_user=tadazz-aa-sip
 health_service=tadazz-aa-sip-health.service
 health_timer=tadazz-aa-sip-health.timer
-units=("$firewall" "$adapter" "$asterisk" "$health_service" "$health_timer")
+units=("$health_timer" "$health_service" "$asterisk" "$adapter" "$firewall")
+
+use_fastagi() {
+    mode=fastagi
+    units+=("$fastagi_service")
+}
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
 
 require_staged() {
     [[ -f "$root/managed" ]] || die 'Tadazz SIP is not staged on this host.'
+    if grep -Fxq fastagi "$root/managed"; then use_fastagi; fi
 }
 
 stop() {
     systemctl disable "$asterisk" 2>/dev/null
-    systemctl stop "$health_timer" "$health_service" "$asterisk" "$adapter" "$firewall"
+    systemctl stop "${units[@]}"
     for unit in "${units[@]}"; do
         if systemctl is-active --quiet "$unit"; then
             die "Service still active: $unit"
@@ -42,6 +53,12 @@ remove_owned() {
         rm -f -- "$unit_dir/$unit"
     done
     rm -f -- "$agi"
+    if [[ "$mode" == fastagi ]]; then
+        rm -f -- "$fastagi_script" "$asterisk_dropins/fastagi.conf" "$conf/keys/fastagi.env"
+        if [[ -d "$asterisk_dropins" ]]; then rmdir -- "$asterisk_dropins"; fi
+        if getent passwd "$fastagi_user" >/dev/null; then userdel "$fastagi_user"; fi
+        if getent group "$fastagi_user" >/dev/null; then groupdel "$fastagi_user"; fi
+    fi
     for clip in {000..007}; do
         rm -f -- "$sounds/$clip.wav"
     done
@@ -65,7 +82,19 @@ stage() {
     local source=$1 clips=$2 did=$3 interface=$4 bind_ip=$5 public_ip=$6 local_net=$7
     local gateway="$source/extensions/src/telephony/aa-sip-gateway"
     local pilot="$source/extensions/src/telephony/pilot-runtime"
-    local unit clip image uid gid ast_uid path chain modules_dir
+    local unit clip image uid gid ast_uid path chain modules_dir fastagi_uid
+    local render_args=()
+    if [[ "$mode" == fastagi ]]; then
+        [[ -s "$gateway/tadazz-aa-fastagi.py" && -s "$ops/asterisk-fastagi.conf" ]] \
+            || die 'FastAGI source or service configuration is missing.'
+        ! getent passwd "$fastagi_user" >/dev/null || die 'The FastAGI service account already exists.'
+        ! getent group "$fastagi_user" >/dev/null || die 'The FastAGI service group already exists.'
+        for path in "$fastagi_script" "$asterisk_dropins"; do
+            [[ ! -e "$path" && ! -L "$path" ]] || die "Existing path: $path"
+        done
+        [[ -z "$(ss -H -ltn 'sport = :3188')" ]] || die 'An existing listener uses the FastAGI port.'
+        render_args+=(--fastagi)
+    fi
     [[ "$interface" =~ ^[a-zA-Z0-9_.:-]+$ ]] || die 'Invalid interface name.'
     [[ "$did" =~ ^\+[1-9][0-9]{7,14}$ ]] || die 'Expected the exact E.164 A&A DID.'
     [[ "$bind_ip" =~ ^[0-9.]+$ ]] || die 'Expected a local IPv4 bind address.'
@@ -108,10 +137,10 @@ stage() {
     stage_dir=$(mktemp -d /run/tadazz-aa-sip-render.XXXXXX)
     trap 'rm -f -- "$stage_dir/asterisk.conf" "$stage_dir/config"/{pjsip,extensions,rtp}.conf; if [[ -d "$stage_dir/config" ]]; then rmdir -- "$stage_dir/config"; fi; rmdir -- "$stage_dir"' EXIT
     /usr/bin/python3 "$gateway/render_config.py" --did "$did" --bind-ip "$bind_ip" \
-        --external-ip "$public_ip" --local-net "$local_net" --output-dir "$stage_dir/config"
+        --external-ip "$public_ip" --local-net "$local_net" --output-dir "$stage_dir/config" "${render_args[@]}"
 
     install -d -m 0755 -- "$root"
-    touch "$root/managed"
+    printf '%s\n' "$mode" > "$root/managed"
     trap 'trap - ERR; remove_owned' ERR
     useradd --system --user-group --no-create-home --shell /usr/sbin/nologin "$adapter_user"
     ast_uid=$(id -u asterisk)
@@ -124,7 +153,7 @@ stage() {
     install -d -o root -g asterisk -m 0710 -- "$conf/keys"
     install -m 0750 -- "$ops/firewall" "$ops/health" "$root/"
     install -m 0700 -- "$ops/credentials.py" "$root/credentials.py"
-    /usr/bin/python3 "$root/credentials.py" stage "$conf/keys" "$(id -g asterisk)" "$uid" "$gid"
+    /usr/bin/python3 "$root/credentials.py" stage "$conf/keys" "$(id -g asterisk)" "$uid" "$gid" "$mode"
 
     umask 077
     {
@@ -135,7 +164,19 @@ stage() {
     install -m 0755 -- "$gateway/tadazz-aa-sip.agi" "$agi"
     install -d -m 0755 -- "$sounds"
     for clip in {000..007}; do install -m 0644 -- "$clips/$clip.wav" "$sounds/$clip.wav"; done
+    if [[ "$mode" == fastagi ]]; then
+        useradd --system --user-group --no-create-home --shell /usr/sbin/nologin "$fastagi_user"
+        fastagi_uid=$(id -u "$fastagi_user")
+        printf 'TADA_AA_FASTAGI_UID=%s\n' "$fastagi_uid" >> "$conf/host.env"
+        install -m 0644 -- "$gateway/tadazz-aa-fastagi.py" "$fastagi_script"
+        install -d -m 0755 -- "$asterisk_dropins"
+        install -m 0644 -- "$ops/asterisk-fastagi.conf" "$asterisk_dropins/fastagi.conf"
+    fi
     install -g asterisk -m 0640 -- "$ops"/{modules,http,ari,manager,logger}.conf "$conf/asterisk/"
+    if [[ "$mode" == fastagi ]]; then
+        [[ -r "$modules_dir/func_env.so" ]] || die 'Asterisk function ENV is unavailable for FastAGI.'
+        printf '%s\n' 'require => func_env.so' >> "$conf/asterisk/modules.conf"
+    fi
     sed "s|@AST_MODULES@|$modules_dir|" "$ops/asterisk.conf" > "$stage_dir/asterisk.conf"
     install -g asterisk -m 0640 -- "$stage_dir/asterisk.conf" "$conf/asterisk/"
     install -g asterisk -m 0640 -- "$stage_dir/config"/{pjsip,extensions,rtp}.conf "$conf/asterisk/"
@@ -148,8 +189,12 @@ stage() {
 action=${1:-}
 case "$action" in
     stage)
-        [[ "$#" == 8 ]] || die 'Usage: deploy stage SOURCE PROMPTS DID INTERFACE BIND_IP EXTERNAL_IP LOCAL_CIDR'
         shift
+        if [[ "${1:-}" == --fastagi ]]; then
+            use_fastagi
+            shift
+        fi
+        [[ "$#" == 7 ]] || die 'Usage: deploy stage [--fastagi] SOURCE PROMPTS DID INTERFACE BIND_IP EXTERNAL_IP LOCAL_CIDR'
         stage "$@"
         ;;
     start)

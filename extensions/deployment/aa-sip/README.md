@@ -66,6 +66,31 @@ Systemd restores these additions after the host's baseline rules on reboot.
 Repeat health after administrative firewall reloads. Confirm the existing
 Yemot gateway and web app health again.
 
+## Optional FastAGI mode
+
+Classic AGI remains the default. To stage a release approved for FastAGI, use
+the same staging arguments with `--fastagi` immediately after `stage`.
+
+```sh
+sudo bash extensions/deployment/aa-sip/deploy stage --fastagi \
+  "$VERIFIED_CHECKOUT" "$VERIFIED_PROMPTS" "$AA_DID" \
+  enp0s6 10.0.0.149 132.145.25.168 10.0.0.0/24
+```
+
+The optional Python service uses its own non-login account and listens on
+127.0.0.1:3188. Asterisk connects to that port, and FastAGI connects to the
+adapter on 127.0.0.1:3187. The host filter restricts those connections by
+service UID. OCI rules and provider routing use the same public SIP and
+RTP ports in either mode.
+
+The installer generates a separate token for Asterisk to authenticate to
+FastAGI. It gives the FastAGI service its adapter credential through
+systemd. The deployment health probe checks the optional unit and loopback
+listener when selected. To switch modes, roll back the staged deployment
+and stage the verified release in the desired mode. Record the selected mode
+for recovery.
+
+
 ## Operational monitoring
 
 When Asterisk starts, systemd starts the local health timer. It runs after
@@ -125,7 +150,7 @@ are healthy.
 Keep the full deployed Git commit reachable from a release ref or a verified
 source archive. Record the prompt variant, artifact SHA-256, adapter image
 ID, netmask and bind/advertise addresses, exact DID, prior A&A routing, and
-the OCI membership and rule IDs in the protected release record. The prompt
+the AGI mode and OCI membership and rule IDs in the protected release record. The prompt
 archive includes both rendered variants and per-variant checksums.
 
 Restore the prompt artifact with the authorized Windows archive helper to a
@@ -163,8 +188,8 @@ VERIFIED_PROMPTS="$PROMPT_ROOT/$PROMPT_VARIANT"
 ```
 
 With the verified source and prompts in root-controlled staging on London,
-follow the staging and local readiness procedure using the saved DID and
-network settings. The installer generates a fresh AGI token and derives the
+follow the staging and local readiness procedure using the saved DID, AGI
+mode and network settings. The installer generates a fresh AGI token and derives the
 pilot credential from the live Tadazz and Yemot services using the same
 local comparison it performs during initial deployment. Restore the dedicated
 OCI rule attachment and A&A route only after local health passes. Repeat the

@@ -7,18 +7,44 @@ incoming=TADA_AA_SIP_IN
 outgoing=TADA_AA_SIP_OUT
 cidrs=(81.187.30.110/31 81.187.30.112/29 90.155.3.0/24 90.155.103.0/24)
 in_hook=(-p udp -m multiport --dports 5060,18000:22001 -j "$incoming")
-out_asterisk=(-m owner --uid-owner "$TADA_AA_ASTERISK_UID" -j "$outgoing")
-out_adapter=(-m owner --uid-owner "$TADA_AA_ADAPTER_UID" -j "$outgoing")
-out_adapter_v6=(-m owner --uid-owner "$TADA_AA_ADAPTER_UID" -m comment --comment tadazz-aa-sip-adapter -j DROP)
+out_uids=("$TADA_AA_ASTERISK_UID" "$TADA_AA_ADAPTER_UID")
+ipv6_blocked_uids=("$TADA_AA_ADAPTER_UID")
+asterisk_local_port=3187
+fastagi_uid=${TADA_AA_FASTAGI_UID:-}
+if [[ -n "$fastagi_uid" ]]; then
+    out_uids+=("$fastagi_uid")
+    ipv6_blocked_uids+=("$fastagi_uid")
+    asterisk_local_port=3188
+    fastagi_to_adapter=(-m owner --uid-owner "$fastagi_uid" -o lo -p tcp -d 127.0.0.1 --dport 3187 -j ACCEPT)
+    fastagi_reply=(-m owner --uid-owner "$fastagi_uid" -o lo -p tcp -d 127.0.0.1 --sport 3188 -m conntrack --ctstate ESTABLISHED -j ACCEPT)
+    fastagi_input=(-p tcp --dport 3188 ! -i lo -m comment --comment tadazz-aa-fastagi -j DROP)
+    fastagi_local=(-o lo -p tcp -d 127.0.0.1 --dport 3188 -m owner ! --uid-owner "$TADA_AA_ASTERISK_UID" -m comment --comment tadazz-aa-fastagi -j DROP)
+fi
+asterisk_to_local=(-m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o lo -p tcp -d 127.0.0.1 --dport "$asterisk_local_port" -j ACCEPT)
+
+block_ipv6_egress() {
+    local comment=tadazz-aa-sip-adapter
+    if [[ "$2" == "$fastagi_uid" ]]; then comment=tadazz-aa-fastagi; fi
+    "${ip6t[@]}" "$1" OUTPUT -m owner --uid-owner "$2" -m comment --comment "$comment" -j DROP
+}
 
 remove() {
-    if "${ip6t[@]}" -C OUTPUT "${out_adapter_v6[@]}" 2>/dev/null; then
-        "${ip6t[@]}" -D OUTPUT "${out_adapter_v6[@]}"
+    local uid chain
+    for uid in "${ipv6_blocked_uids[@]}"; do
+        if block_ipv6_egress -C "$uid" 2>/dev/null; then block_ipv6_egress -D "$uid"; fi
+    done
+    if [[ -n "$fastagi_uid" ]]; then
+        if "${ipt[@]}" -C INPUT "${fastagi_input[@]}" 2>/dev/null; then
+            "${ipt[@]}" -D INPUT "${fastagi_input[@]}"
+        fi
+        if "${ipt[@]}" -C OUTPUT "${fastagi_local[@]}" 2>/dev/null; then
+            "${ipt[@]}" -D OUTPUT "${fastagi_local[@]}"
+        fi
     fi
     if "${ipt[@]}" -C INPUT "${in_hook[@]}" 2>/dev/null; then
         "${ipt[@]}" -D INPUT "${in_hook[@]}"
     fi
-    for uid in "$TADA_AA_ASTERISK_UID" "$TADA_AA_ADAPTER_UID"; do
+    for uid in "${out_uids[@]}"; do
         if "${ipt[@]}" -C OUTPUT -m owner --uid-owner "$uid" -j "$outgoing" 2>/dev/null; then
             "${ipt[@]}" -D OUTPUT -m owner --uid-owner "$uid" -j "$outgoing"
         fi
@@ -33,9 +59,21 @@ remove() {
 
 case "${1:-}" in
     apply)
-        if "${ipt[@]}" -S "$incoming" >/dev/null 2>&1 || "${ipt[@]}" -S "$outgoing" >/dev/null 2>&1 \
-            || "${ip6t[@]}" -C OUTPUT "${out_adapter_v6[@]}" 2>/dev/null; then
+        if "${ipt[@]}" -S "$incoming" >/dev/null 2>&1 || "${ipt[@]}" -S "$outgoing" >/dev/null 2>&1; then
             echo "Tadazz SIP chains already exist. Inspect them before applying rules." >&2
+            exit 1
+        fi
+        for uid in "${ipv6_blocked_uids[@]}"; do
+            if block_ipv6_egress -C "$uid" 2>/dev/null; then
+                echo 'Tadazz SIP IPv6 egress rule already exists.' >&2
+                exit 1
+            fi
+        done
+        if [[ -n "$fastagi_uid" ]] && {
+            "${ipt[@]}" -C INPUT "${fastagi_input[@]}" 2>/dev/null ||
+                "${ipt[@]}" -C OUTPUT "${fastagi_local[@]}" 2>/dev/null
+        }; then
+            echo 'Tadazz SIP FastAGI rules already exist.' >&2
             exit 1
         fi
         trap remove ERR
@@ -45,22 +83,39 @@ case "${1:-}" in
             "${ipt[@]}" -A "$incoming" -i "$TADA_AA_INTERFACE" -s "$cidr" -d "$TADA_AA_BIND_IP" -j ACCEPT
             "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o "$TADA_AA_INTERFACE" -d "$cidr" -p udp -j ACCEPT
         done
-        "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o lo -p tcp -d 127.0.0.1 --dport 3187 -j ACCEPT
+        "${ipt[@]}" -A "$outgoing" "${asterisk_to_local[@]}"
         "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --dport 3000 -j ACCEPT
         "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --sport 3187 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+        if [[ -n "$fastagi_uid" ]]; then
+            "${ipt[@]}" -A "$outgoing" "${fastagi_to_adapter[@]}"
+            "${ipt[@]}" -A "$outgoing" "${fastagi_reply[@]}"
+        fi
         "${ipt[@]}" -A "$incoming" -j DROP
         "${ipt[@]}" -A "$outgoing" -j DROP
         "${ipt[@]}" -I INPUT 1 "${in_hook[@]}"
-        "${ipt[@]}" -I OUTPUT 1 "${out_asterisk[@]}"
-        "${ip6t[@]}" -I OUTPUT 1 "${out_adapter_v6[@]}"
-        "${ipt[@]}" -I OUTPUT 1 "${out_adapter[@]}"
+        for uid in "${out_uids[@]}"; do
+            "${ipt[@]}" -I OUTPUT 1 -m owner --uid-owner "$uid" -j "$outgoing"
+        done
+        for uid in "${ipv6_blocked_uids[@]}"; do block_ipv6_egress -I "$uid"; done
+        if [[ -n "$fastagi_uid" ]]; then
+            "${ipt[@]}" -I INPUT 1 "${fastagi_input[@]}"
+            "${ipt[@]}" -I OUTPUT 1 "${fastagi_local[@]}"
+        fi
         ;;
     remove) remove ;;
     verify)
         "${ipt[@]}" -C INPUT "${in_hook[@]}"
-        "${ipt[@]}" -C OUTPUT "${out_asterisk[@]}"
-        "${ipt[@]}" -C OUTPUT "${out_adapter[@]}"
-        "${ip6t[@]}" -C OUTPUT "${out_adapter_v6[@]}"
+        for uid in "${out_uids[@]}"; do
+            "${ipt[@]}" -C OUTPUT -m owner --uid-owner "$uid" -j "$outgoing"
+        done
+        for uid in "${ipv6_blocked_uids[@]}"; do block_ipv6_egress -C "$uid"; done
+        "${ipt[@]}" -C "$outgoing" "${asterisk_to_local[@]}"
+        if [[ -n "$fastagi_uid" ]]; then
+            "${ipt[@]}" -C "$outgoing" "${fastagi_to_adapter[@]}"
+            "${ipt[@]}" -C "$outgoing" "${fastagi_reply[@]}"
+            "${ipt[@]}" -C INPUT "${fastagi_input[@]}"
+            "${ipt[@]}" -C OUTPUT "${fastagi_local[@]}"
+        fi
         "${ipt[@]}" -S "$incoming"
         "${ipt[@]}" -S "$outgoing"
         ;;

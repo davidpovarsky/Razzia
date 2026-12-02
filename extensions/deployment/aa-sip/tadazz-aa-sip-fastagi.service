@@ -1,0 +1,28 @@
+[Unit]
+Description=Tadazz A&A loopback FastAGI
+After=tadazz-aa-sip-firewall.service tadazz-aa-sip-adapter.service
+BindsTo=tadazz-aa-sip-firewall.service
+PartOf=tadazz-aa-sip-firewall.service
+Requires=tadazz-aa-sip-adapter.service
+ConditionPathExists=/etc/tadazz-aa-sip/keys/fastagi.env
+
+[Service]
+Type=exec
+User=tadazz-aa-fastagi
+Group=tadazz-aa-fastagi
+EnvironmentFile=/etc/tadazz-aa-sip/host.env
+EnvironmentFile=/etc/tadazz-aa-sip/keys/fastagi.env
+LoadCredential=adapter-token:/etc/tadazz-aa-sip/keys/agi
+Environment=TADA_AA_SIP_TOKEN_FILE=%d/adapter-token
+ExecStart=/usr/bin/python3 /usr/share/asterisk/agi-bin/tadazz-aa-fastagi.py
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+LimitCORE=0

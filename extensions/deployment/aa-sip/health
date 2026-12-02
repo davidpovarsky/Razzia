@@ -25,6 +25,10 @@ done
 bind_ip=$(sed -n 's/^TADA_AA_BIND_IP=//p' "$conf/host.env" 2>/dev/null) || fail 'host configuration'
 [[ "$(ss -H -lun 'sport = :5060' | awk '{print $4}')" == "$bind_ip:5060" ]] || fail 'SIP listener'
 [[ "$(ss -H -ltn 'sport = :3187' | awk '{print $4}')" == '127.0.0.1:3187' ]] || fail 'adapter loopback listener'
+if grep -Fxq fastagi "$root/managed"; then
+    systemctl is-active --quiet tadazz-aa-sip-fastagi.service || fail 'FastAGI service inactive'
+    [[ "$(ss -H -ltn 'sport = :3188' | awk '{print $4}')" == '127.0.0.1:3188' ]] || fail 'FastAGI loopback listener'
+fi
 ss -H -ltn 'sport = :3000' | awk '$4 == "127.0.0.1:3000" {found=1} END {exit !found}' \
     || fail 'game API loopback listener'
 (
