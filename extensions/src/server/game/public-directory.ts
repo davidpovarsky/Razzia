@@ -99,6 +99,7 @@ export function buildFullShowDirectory(
   options?: {
     presentation: LobbyPresentation
     getAssignedDialNumber: (region: LobbyPhoneRegion) => string | undefined
+    getSharedDialNumber?: (region: LobbyPhoneRegion) => string | undefined
   },
 ): PublicFullShowData {
   const directory = directoryScene(extras)
@@ -146,6 +147,7 @@ export function buildFullShowDirectory(
       options?.presentation ?? lobby,
       directory?.dialNumber,
       options?.getAssignedDialNumber,
+      options?.getSharedDialNumber,
     ),
     ...(roster ? { roster } : {}),
     ...(options?.presentation.playerDisplay

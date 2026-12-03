@@ -12,6 +12,29 @@ interface DialPilotGame {
   manager: { connected: boolean; clientId: string }
 }
 
+/** Shared gateway lines route an incoming call by the room PIN. */
+export function resolveSharedDialNumber(
+  configuration: string | undefined,
+  region: LobbyPhoneRegion,
+): string | undefined {
+  if (!configuration) return undefined
+
+  try {
+    const lines = JSON.parse(configuration) as Partial<Record<"il" | "uk", unknown>>
+    const get = (country: "il" | "uk") => {
+      const line = lines[country]
+      return typeof line === "string" &&
+        /^\+[0-9]{5,20}$/u.test(line) &&
+        getLobbyPhoneRegion(line) === country
+        ? line
+        : undefined
+    }
+    return region === "auto" ? (get("il") ?? get("uk")) : get(region)
+  } catch {
+    return undefined
+  }
+}
+
 /** Protected provider callbacks select an owner from server configuration, never the caller. */
 export function selectDialedPilotTarget<T extends DialPilotGame>(
   games: T[],

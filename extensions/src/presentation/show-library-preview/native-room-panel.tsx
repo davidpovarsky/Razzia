@@ -3,7 +3,7 @@ import { FamilyMixupLobby } from "../family-mixup/FamilyMixupLobby"
 import NativeButton from "../../../../packages/web/src/components/Button"
 import { SeatingPlan } from "../tadazz-v4/reference-story/SeatingPlan"
 import { STORY_ASSETS } from "../tadazz-v4/reference-story/assets"
-import { useRef, useState, type ReactNode } from "react"
+import { useId, useRef, useState, type ReactNode } from "react"
 import { LiveLobbyPlayers, type LobbyPlayerRow } from "../room-join/live-players"
 import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
@@ -212,6 +212,7 @@ export function NativeClassicLobbyPanel({
 }) {
   const { t } = useTranslation()
   const [qrOpen, setQrOpen] = useState(false)
+  const phoneHeadingId = useId()
   const { pin: inviteCode, locked: isLocked, webUrl, host } = join
   const kick = (id: string) => onKick?.(id)
   // Creating Worlds is a hosted table show: show join code AND the full live
@@ -269,37 +270,37 @@ export function NativeClassicLobbyPanel({
 
     return (
       <div
-        className="tz-x-fill"
+        className="tz-x-fill tz-phone-lobby"
         data-testid="tadazz-screen-lobby"
         data-join-mode="phone-only"
+        data-has-details={hasDetails}
       >
-        <div className="tz-x-eyebrow" style={{ top: hasDetails ? 70 : 240 }}>
-          {tx("seating.call", "CALL TO JOIN")}
-        </div>
-        <div
-          className="tz-lobby-pin"
-          data-testid="tadazz-lobby-phone"
-          dir="ltr"
-          style={{
-            position: "absolute",
-            top: hasDetails ? 130 : 300,
-            left: 80,
-            right: 80,
-            textAlign: "center",
-            fontSize: join.dialNumber ? 112 : 48,
-          }}
-        >
-          {join.dialNumber || tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
-        </div>
-        {join.showPin && (
+        <section className="tz-phone-lobby-card" aria-labelledby={phoneHeadingId}>
+          <h1 className="tz-phone-lobby-title" id={phoneHeadingId}>
+            {join.dialNumber
+              ? tx("seating.call", "CALL TO JOIN")
+              : tx("lobbyEyebrow", "JOIN THE SHOW")}
+          </h1>
           <div
-            className="tz-lobby-phone-pin"
-            style={{ top: hasDetails ? 260 : 455 }}
+            className="tz-phone-lobby-number"
+            data-testid="tadazz-lobby-phone"
+            data-available={Boolean(join.dialNumber)}
           >
-            <span className="tz-lobby-label">{t("game:gamePinLabel")} </span>
-            <strong data-testid="tadazz-lobby-pin">{join.displayPin}</strong>
+            {join.dialNumber ? (
+              <bdi dir="ltr">{join.dialNumber}</bdi>
+            ) : join.pending ? (
+              t("common:connecting")
+            ) : (
+              tx("seating.noPhone", "NUMBER NOT CONFIGURED")
+            )}
           </div>
-        )}
+          {join.showPin && (
+            <div className="tz-phone-lobby-code">
+              <span>{t("game:gamePinLabel")}</span>
+              <strong data-testid="tadazz-lobby-pin" dir="ltr">{join.displayPin}</strong>
+            </div>
+          )}
+        </section>
         <div
           style={{
             position: "absolute",

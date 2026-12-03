@@ -64,7 +64,7 @@ import { CooldownTimer } from "@razzia/socket/services/game/cooldown-timer"
 import { PlayerManager } from "@razzia/socket/services/game/player-manager"
 import { RoundManager } from "@razzia/socket/services/game/round-manager"
 import Registry from "@razzia/socket/services/registry"
-import { resolvePublicDialNumber } from "./pilot-dial-target"
+import { resolvePublicDialNumber, resolveSharedDialNumber } from "./pilot-dial-target"
 import { createInviteCode } from "@razzia/socket/utils/game"
 import { createNickname } from "@razzia/socket/utils/nickname"
 import { SECOND_MS } from "@razzia/socket/utils/sleep"
@@ -380,6 +380,8 @@ class Game {
               configuration: process.env.TADA_PILOT_DIAL_TARGETS,
               region,
             }),
+          getSharedDialNumber: (region) =>
+            resolveSharedDialNumber(process.env.TADA_SHARED_PHONE_LINES, region),
           lastCompletedDistribution: () => this.lastCompletedDistribution,
           clearQuestionVerdicts: (index) => this.clearQuestionVerdicts(index),
           syncRosterScoresFromPlayers: () => this.syncRosterScoresFromPlayers(),

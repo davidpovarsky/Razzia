@@ -55,6 +55,7 @@ export interface SessionBridgeContext {
   start(socket: Socket): Promise<void>
   getVoteCompletionReason(): "elapsed" | "manual" | "allAnswered" | null
   getAssignedDialNumber?(region: LobbyPhoneRegion): string | undefined
+  getSharedDialNumber?(region: LobbyPhoneRegion): string | undefined
   lastCompletedDistribution(): RevealDistributionSnapshot | null
   clearQuestionVerdicts(index?: number): void
   syncRosterScoresFromPlayers(): void
@@ -256,6 +257,7 @@ export function createSessionDelegate(
       buildFullShowDirectory(sidecar, [...ctx.roster.entries.values()], {
         presentation: ctx.extensionSession.getLobbyPresentation(),
         getAssignedDialNumber: (region) => ctx.getAssignedDialNumber?.(region),
+        getSharedDialNumber: (region) => ctx.getSharedDialNumber?.(region),
       }),
     getAnswerRecapSummary: (scene, timelineStepIndex) =>
       buildAnswerRecap({
