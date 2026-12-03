@@ -210,10 +210,24 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
       )?.dataset.studioHelpInspectorTab ?? null
     scrollPositions.current = rememberScroll()
     initialWindowScroll.current = { x: window.scrollX, y: window.scrollY }
-    origin.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null
+    const root = getRoot()
+    const focused = document.activeElement
+    // Safari touch may leave focus on the body instead of the pressed button.
+    const validOrigin =
+      focused instanceof HTMLElement &&
+      focused !== document.body &&
+      focused !== document.documentElement &&
+      root?.contains(focused) &&
+      !focused.matches(":disabled") &&
+      isVisible(focused) &&
+      (focused.tabIndex >= 0 ||
+        focused.hasAttribute("tabindex") ||
+        focused.isContentEditable)
+    origin.current = validOrigin
+      ? focused
+      : (root?.querySelector<HTMLElement>(
+          '[data-testid="studio-help-button"]',
+        ) ?? null)
 
     if (activeTab === "preview") {
       setActiveTab("questions")
