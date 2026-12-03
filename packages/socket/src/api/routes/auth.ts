@@ -29,6 +29,7 @@ import {
   verifyToken,
 } from "@razzia/socket/services/auth"
 import { Hono, type Context } from "hono"
+import { bodyLimit } from "hono/body-limit"
 import { JwtTokenExpired } from "hono/utils/jwt/types"
 import { StatusCodes } from "http-status-codes"
 
@@ -94,6 +95,8 @@ const routes = new Hono()
     c.header("Cache-Control", "no-store")
     await next()
   })
+  // Applies to token/password JSON and existing bounded OAuth callbacks.
+  .use("*", bodyLimit({ maxSize: 16_384 }))
   .get("/mode", (c) =>
     c.json({
       accountsEnabled: accountsEnabled(),

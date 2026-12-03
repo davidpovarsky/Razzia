@@ -1,0 +1,18 @@
+{
+  "base_checkpoint": "b95ccf00108380d1002a588eef91687b1d7ff1b2",
+  "tests": 25,
+  "passed": 25,
+  "failed": 0,
+  "new_cases": 13,
+  "capacity_test": [
+    {
+      "name": "authentication request envelopes preserves 1000 player sessions when aggregate owner budgets are exhausted",
+      "duration_ms": 405.9394339999999
+    }
+  ],
+  "typecheck": "passed",
+  "lint": "passed",
+  "aggregate_rate_counters": "unchanged",
+  "deployed": false,
+  "receipt_sha256": "f5e277ea1dab41797af91f6ea2960ce3fd4c38b91c4ac43030c149fd48fbfc96"
+}

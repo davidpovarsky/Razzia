@@ -24,6 +24,7 @@ import {
 } from "@razzia/socket/services/account-directory"
 import { setCookie } from "hono/cookie"
 import { Hono } from "hono"
+import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 
 const credentials = z.object({
@@ -54,6 +55,8 @@ export const accounts = new Hono()
     c.header("Cache-Control", "no-store")
     await next()
   })
+  // Credentials and verification payloads are small; bound bytes before JSON.
+  .use("*", bodyLimit({ maxSize: 16_384 }))
   .post("/register", zValidator("json", credentials), async (c) => {
     if (!limitAction("registration:global", 1000, 86400000)) {
       return c.json({ error: "too-many-requests" }, 429)
