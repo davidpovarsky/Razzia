@@ -4,6 +4,7 @@ import runpy
 import unittest
 from collections import deque
 from pathlib import Path
+from unittest.mock import patch
 
 from test_gateway import CALLER, CONTINUE, DID, HANGUP, TOKEN
 
@@ -115,6 +116,71 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
 
     async def hangup(self):
         await asyncio.wait_for(self.hangup_received.wait(), 3)
+
+    def short_adapter_deadlines(self, jitter=0.01):
+        self.enterContext(patch.dict(FASTAGI["AsyncAdapter"].send_event.__globals__, {
+            "ADAPTER_EVENT_TIMEOUT": 0.15,
+            "ADAPTER_TIMEOUT_RETRY_SECONDS": 0.15,
+            "ADAPTER_TIMEOUT_RETRY_JITTER": (jitter, jitter),
+        }))
+
+    async def test_start_timeout_retries_same_event_before_answer(self):
+        self.short_adapter_deadlines()
+        self.responses.extend(["stall", CONTINUE, HANGUP])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        self.assertEqual(self.events[0], self.events[1])
+        self.assertEqual(self.events[1]["event"], "start")
+        writer.write(b"HANGUP\n")
+        await self.hangup()
+        self.assertEqual([event["event"] for event in self.events], ["start", "start", "hangup"])
+
+    async def test_second_start_timeout_ends_call_without_another_attempt(self):
+        self.short_adapter_deadlines()
+        self.responses.extend(["stall", "stall", HANGUP])
+        reader, _ = await self.client()
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual(self.events[0], self.events[1])
+        self.assertEqual([event["event"] for event in self.events], ["start", "start", "hangup"])
+
+    async def test_poll_timeout_retries_same_event_but_digit_timeout_hangs_up(self):
+        self.short_adapter_deadlines()
+        self.responses.extend([CONTINUE, "stall", CONTINUE, "stall", HANGUP])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "WAIT FOR DIGIT")
+        writer.write(b"200 result=0\n")
+        await self.command(reader, "WAIT FOR DIGIT")
+        self.assertEqual(self.events[1], self.events[2])
+        writer.write(b"200 result=51\n")
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual(
+            [event["event"] for event in self.events],
+            ["start", "poll", "poll", "digit", "hangup"],
+        )
+
+    async def test_retry_cap_fails_without_queue_and_hangup_cancels_jitter(self):
+        self.short_adapter_deadlines(jitter=10)
+        self.gateway.retry_slots = asyncio.BoundedSemaphore(1)
+        self.responses.extend(["stall", "stall", HANGUP, HANGUP])
+        first_reader, first_writer = await self.client()
+        async with asyncio.timeout(3):
+            while not self.gateway.retry_slots.locked():
+                await asyncio.sleep(0.01)
+        second_reader, _ = await self.client()
+        await self.command(second_reader, "")
+        self.assertTrue(self.gateway.retry_slots.locked())
+        first_writer.write(b"HANGUP\n")
+        await self.command(first_reader, "")
+        async with asyncio.timeout(3):
+            while len(self.events) < 4:
+                await asyncio.sleep(0.01)
+        self.assertFalse(self.gateway.retry_slots.locked())
+        self.assertNotEqual(self.events[0]["callId"], self.events[1]["callId"])
+        self.assertEqual([event["event"] for event in self.events], ["start", "start", "hangup", "hangup"])
 
     async def test_asterisk_session_fastagi_prompt_digits_verdict_and_keepalive(self):
         self.responses.extend([

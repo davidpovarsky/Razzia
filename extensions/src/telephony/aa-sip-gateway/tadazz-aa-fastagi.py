@@ -6,6 +6,7 @@ import asyncio
 import hmac
 import json
 import os
+import random
 import re
 import runpy
 import signal
@@ -38,12 +39,17 @@ CHANNEL_COMMAND_TIMEOUT = 30
 CODE_PROMPTS = frozenset(("000", "006"))
 CODE_LENGTH = 6
 CODE_DIGIT_TIMEOUT_MS = 4000
+ADAPTER_EVENT_TIMEOUT = 5
+ADAPTER_TIMEOUT_RETRY_SECONDS = 2
+ADAPTER_TIMEOUT_RETRY_JITTER = (0.125, 0.375)
+MAX_ADAPTER_TIMEOUT_RETRIES = 16
 
 
 class AsyncAdapter:
-    def __init__(self, token, endpoint=ADAPTER_ENDPOINT):
+    def __init__(self, token, endpoint, retry_slots):
         self.token = token
         self.endpoint = endpoint
+        self.retry_slots = retry_slots
         self.reader = None
         self.writer = None
 
@@ -53,16 +59,33 @@ class AsyncAdapter:
         self.reader = self.writer = None
 
     async def send(self, payload, deadline=5):
+        return await self._send_attempts(payload, deadline, attempts=2)
+
+    async def send_event(self, payload):
+        try:
+            return await self.send(payload, deadline=ADAPTER_EVENT_TIMEOUT)
+        except TimeoutError:
+            if payload["event"] not in ("start", "poll") or self.retry_slots.locked():
+                raise
+            # The adapter deduplicates START and the last POLL by event ID.
+            # Reserve a slot before jittering so a timeout burst cannot queue up.
+            async with self.retry_slots:
+                await asyncio.sleep(random.uniform(*ADAPTER_TIMEOUT_RETRY_JITTER))
+                return await self._send_attempts(
+                    payload, ADAPTER_TIMEOUT_RETRY_SECONDS, attempts=1
+                )
+
+    async def _send_attempts(self, payload, deadline, attempts):
         try:
             async with asyncio.timeout(deadline):
-                for attempt in range(2):
+                for attempt in range(attempts):
                     try:
                         return await self.exchange(payload)
                     except (
                         ConnectionResetError, BrokenPipeError, asyncio.IncompleteReadError,
                     ):
                         self.close()
-                        if attempt:
+                        if attempt + 1 == attempts:
                             raise
         except (GatewayError, ValueError, OSError, EOFError, asyncio.CancelledError):
             self.close()
@@ -222,7 +245,7 @@ async def collect_code(channel, adapter, call, cue):
         code += digits
         if timed_out:
             # Keep partial input local and let the adapter enforce expiry.
-            cues = await adapter.send(call_event(call, "poll"))
+            cues = await adapter.send_event(call_event(call, "poll"))
             if cues is None or cues:
                 return cues
 
@@ -237,7 +260,7 @@ async def collect_code(channel, adapter, call, cue):
 
 async def run_call(channel, adapter, call, timeout_ms):
     try:
-        cues = await adapter.send(call_event(call, "start"))
+        cues = await adapter.send_event(call_event(call, "start"))
         if cues is None:
             return
         if await channel.command("ANSWER") != 0:
@@ -247,7 +270,7 @@ async def run_call(channel, adapter, call, timeout_ms):
                 cues = await collect_code(channel, adapter, call, cues[0])
                 continue
             digit = await channel.receive_digit(cues, timeout_ms)
-            cues = await adapter.send(
+            cues = await adapter.send_event(
                 call_event(call, "digit" if digit is not None else "poll", digit)
             )
     finally:
@@ -280,6 +303,7 @@ class FastGateway:
         self.max_calls = max_calls
         self.sessions = set()
         self.closing = False
+        self.retry_slots = asyncio.BoundedSemaphore(MAX_ADAPTER_TIMEOUT_RETRIES)
 
     def accept(self, reader, writer):
         if self.closing or len(self.sessions) >= self.max_calls:
@@ -305,7 +329,7 @@ class FastGateway:
             info = make_call(metadata, self.did)
             if info is None:
                 return
-            adapter = AsyncAdapter(self.adapter_token, self.endpoint)
+            adapter = AsyncAdapter(self.adapter_token, self.endpoint, self.retry_slots)
             call_task = asyncio.create_task(run_call(channel, adapter, *info))
             monitor = asyncio.create_task(channel.monitor())
             done, _ = await asyncio.wait(
