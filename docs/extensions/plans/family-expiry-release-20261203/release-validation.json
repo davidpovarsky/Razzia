@@ -1,0 +1,374 @@
+{
+  "release": "family-expiry-release-20261203",
+  "source": {
+    "base": "3d61b316d2bacaf1c0c5b88cf968bf34bc0c1fbe",
+    "branch": "chatgpt/family-expiry-release-20261203",
+    "sources": [
+      {
+        "path": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "sha256": "6c8f0d356fed4a0a97c0e82346c28b34305b75ec60c02b00bf4c3c121a00642e"
+      },
+      {
+        "path": "extensions/src/site/web/marketing/catalogue-voting-expiry.ts",
+        "sha256": "6f04b848c82ef9ec6e765c884658577e9531ff56794fcea68f1d810f1bc81335"
+      },
+      {
+        "path": "extensions/src/site/web/marketing/catalogue-voting-expiry.test.ts",
+        "sha256": "5e01303b64d1b4d2a90a79eac5255c06e7a612dd589e9c83ffec4d13f1247c0c"
+      }
+    ],
+    "patchSha256": "39bde1cc4437353e69c40908d6b7432a91d72ed1bed55d7f1089d9951513397c",
+    "review": "approved",
+    "reviewer": "root",
+    "reviewedAt": "2026-12-03T00:23:51.682004+00:00"
+  },
+  "scope": [
+    "On automatic timer expiry in the native Family demo, await the existing voting-lock animation before showing results.",
+    "Keep the authored voting duration and the existing countdown/animation owners. Add no clock, artificial pause, scoring change or manual-answer delay.",
+    "Revoke a pending reveal when its effect ends, component unmounts, stage handle changes, authored epoch changes or player leaves the voting phase.",
+    "Retain the already reviewed Family photo/closing improvements from the published 3d61 parent commit."
+  ],
+  "sourceAudit": {
+    "cause": "CatalogueGameDemo previously advanced directly from expiry to results. The results motion engine resets the Family buzzer to idle, so a WAAPI zero paint could be absent or too brief to show the CSS pulse.",
+    "existingLockTiming": {
+      "zeroPaintHoldMs": 120,
+      "retainedCardAnimationMs": 730,
+      "firstCardDelayMs": 90,
+      "perAdditionalCardDelayMs": 42,
+      "lockedSceneMsForTwoThroughFiveAnswers": [
+        862,
+        904,
+        946,
+        988
+      ],
+      "buzzerCssCycleMs": 1150,
+      "buzzerGlowPeakMs": 575,
+      "decision": "Use the existing lock promise; its visible interval includes the pulse peak. Reduced motion keeps the existing steady expired styling."
+    },
+    "cta": "Both public preview Play demo buttons call openDemo(selected), which navigates to the native demo. The in-viewer control first closes its preview lease; no source-confirmed CTA defect, so it is unchanged."
+  },
+  "validation": {
+    "tests": {
+      "status": "passed",
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        {
+          "path": "extensions/src/core/show-library/family-mixup.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "The Great Family Mix-Up public show contains the approved 48 questions with 36 scored questions and 12 unscored surveys",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show keeps the reviewed answer key, including the corrected animal question and final code",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show places six introductions and leaderboards after precisely 16, 32 and 48 questions",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show separates finite observation clips from voting and keeps memory clues off the voting screen",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show validates and compiles through the shared native authoring pipeline with zero-based native solutions",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show keeps the approved bookends on the native authored cinematic owner after a save round trip",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show retains all six native sections without decorative eyebrows when installed IDs are UUIDs",
+              "status": "passed"
+            },
+            {
+              "name": "The Great Family Mix-Up public show references real local PNG and MP4 bytes with labelled answer pictures and useful image descriptions",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation shows a localized closing without repeating the game title as an eyebrow",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation keeps meaningful authored closing text and the actual winner",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation prints the localized fallback once when the adapter supplies it as the default title",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation retains all 3 photo-question answers and multiple correct results",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation retains all 4 photo-question answers and multiple correct results",
+              "status": "passed"
+            },
+            {
+              "name": "Family closing and photo-result presentation retains all 5 photo-question answers and multiple correct results",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "path": "extensions/src/site/web/marketing/catalogue-authored-sequence.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "Family catalogue authored playback retains every opening, round, media, question, score and closing in authored order",
+              "status": "passed"
+            },
+            {
+              "name": "Family catalogue authored playback places every observation before its question and every reveal after its result",
+              "status": "passed"
+            },
+            {
+              "name": "Family catalogue authored playback replays required observations and round intros without replaying a previous question's reveal",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "path": "extensions/src/site/web/marketing/catalogue-voting-expiry.test.ts",
+          "status": "passed",
+          "tests": [
+            {
+              "name": "Family demo voting expiry waits for the visible native lock to finish before revealing results",
+              "status": "passed"
+            },
+            {
+              "name": "Family demo voting expiry ignores an expiry that has already lost its question owner",
+              "status": "passed"
+            },
+            {
+              "name": "Family demo voting expiry does not reveal after effect cleanup while the lock is pending",
+              "status": "passed"
+            },
+            {
+              "name": "Family demo voting expiry cannot reveal an old question after replay or navigation starts a new epoch",
+              "status": "passed"
+            },
+            {
+              "name": "Family demo voting expiry preserves a lock failure for the player error handler without revealing",
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "receipt": ".git-lint-work/family-expiry-release/evidence/focused-tests.json"
+    },
+    "lint": {
+      "status": "pass-no-introduced-findings",
+      "currentFindings": 44,
+      "baselineFindings": 44,
+      "newFindings": 0,
+      "newFilesFindings": 0,
+      "exitCodes": {
+        "current": 1,
+        "baseline": 1
+      },
+      "method": "Same repository type-aware/type-check oxlint config; current three targets compared with exact 3d61 component source snapshot by rule/message/help/path and source-span text."
+    },
+    "format": {
+      "status": "passed",
+      "newFiles": "Both new TypeScript files checked in full.",
+      "existingComponent": "Changed voting effect range checked; unrelated existing formatting retained."
+    },
+    "diffCheck": "passed",
+    "productionBuild": {
+      "status": "passed",
+      "evidenceRoot": ".git-lint-work/family-expiry-release",
+      "startedAt": "2026-12-03T00:23:51.779010+00:00",
+      "finishedAt": "2026-12-03T00:24:36.301178+00:00",
+      "sourceStayedFrozen": true,
+      "phases": [
+        {
+          "name": "renderer",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/qa/build-application-preview.mjs"
+          ],
+          "startedAt": "2026-12-03T00:23:51.779785+00:00",
+          "log": ".git-lint-work/family-expiry-release/logs/renderer.log",
+          "exitCode": 0,
+          "seconds": 7.214
+        },
+        {
+          "name": "verify-manifest",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/qa/build-application-preview.mjs",
+            "--verify-manifest"
+          ],
+          "startedAt": "2026-12-03T00:23:58.995522+00:00",
+          "log": ".git-lint-work/family-expiry-release/logs/verify-manifest.log",
+          "exitCode": 0,
+          "seconds": 4.407
+        },
+        {
+          "name": "site",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/deployment/build-production-site.mjs",
+            "--out-dir",
+            "/mnt/development/projects/tadazz-family-expiry-release-20261203/.git-lint-work/family-expiry-release/web"
+          ],
+          "startedAt": "2026-12-03T00:24:03.409626+00:00",
+          "log": ".git-lint-work/family-expiry-release/logs/site.log",
+          "exitCode": 0,
+          "seconds": 22.225
+        },
+        {
+          "name": "widget",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/src/mcp-app/widget/build-full-show.mjs"
+          ],
+          "startedAt": "2026-12-03T00:24:03.410070+00:00",
+          "log": ".git-lint-work/family-expiry-release/logs/widget.log",
+          "exitCode": 0,
+          "seconds": 30.316
+        },
+        {
+          "name": "native-host",
+          "status": "passed",
+          "command": [
+            "/usr/local/bin/node",
+            "extensions/deployment/build-native-host.mjs"
+          ],
+          "startedAt": "2026-12-03T00:24:33.730938+00:00",
+          "log": ".git-lint-work/family-expiry-release/logs/native-host.log",
+          "exitCode": 0,
+          "seconds": 2.568,
+          "environment": {
+            "TADAZZ_NATIVE_HOST_DIST_DIR": "/mnt/development/projects/tadazz-family-expiry-release-20261203/.git-lint-work/family-expiry-release/socket"
+          }
+        }
+      ],
+      "renderer": {
+        "directory": "extensions/dist/application-preview",
+        "manifestSha256": "ae72ae0632df521f7347e9424869b4afbe8182df0dbcb3a55c6f101e04f4e86e",
+        "files": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3011167,
+            "sha256": "87032602c0224f622969a6d86e9717e2c4fc684e27708b773670c1d7d8545332"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 485687,
+            "sha256": "d2673cf3c949d48c4bff23bcf089eb507dbaf6ccabfdc0b16c73b5f0de1ad3ce"
+          }
+        ],
+        "pins": [
+          {
+            "portVersion": 3,
+            "identityRuleVersion": 2,
+            "registry": {
+              "id": "tadazz-native-application",
+              "version": "1.0.0"
+            },
+            "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+            "renderer": {
+              "id": "tadazz-classic-stage",
+              "version": "1.0.0"
+            },
+            "rendererBuildSha256": "af516e696eab1d6abcc2448fe4e8f1defd0000faa3ac22eda450b450d2bac813"
+          },
+          {
+            "portVersion": 3,
+            "identityRuleVersion": 2,
+            "registry": {
+              "id": "tadazz-native-application",
+              "version": "1.0.0"
+            },
+            "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+            "renderer": {
+              "id": "razzia-native-stage",
+              "version": "1.0.0"
+            },
+            "rendererBuildSha256": "af516e696eab1d6abcc2448fe4e8f1defd0000faa3ac22eda450b450d2bac813"
+          },
+          {
+            "portVersion": 3,
+            "identityRuleVersion": 2,
+            "registry": {
+              "id": "tadazz-native-application",
+              "version": "1.0.0"
+            },
+            "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+            "renderer": {
+              "id": "tadazz-original-stage",
+              "version": "1.0.0"
+            },
+            "rendererBuildSha256": "af516e696eab1d6abcc2448fe4e8f1defd0000faa3ac22eda450b450d2bac813"
+          }
+        ],
+        "manifestVerification": {
+          "verifiedManifest": true,
+          "generatedSourceChanged": false,
+          "liveAuthorityInputs": [],
+          "inputFiles": 3886
+        },
+        "approvedSourcesMatchArtifact": true
+      },
+      "site": {
+        "directory": ".git-lint-work/family-expiry-release/web",
+        "fileCount": 502,
+        "totalBytes": 201055700,
+        "inventorySha256": "ef1d5853e39e2ffb5f9511f04bc1ddd8218255b72da97141daa0d8af9186f660",
+        "inventory": ".git-lint-work/family-expiry-release/evidence/web-artifacts.json",
+        "oauthIssuerPath": "/oauth"
+      },
+      "widget": {
+        "directory": "extensions/src/mcp-app/widget/dist",
+        "resourceUri": "ui://tadazz/full-show/v3.html",
+        "rendererBuildId": "08343e89c29c43e11f45d61f8b9520993e1f6fd8d11da54c1b24222fcfb2ff4c",
+        "sha256": "d5812bf59ea9114f2f5ee9ee765cf83822db937a10b51f24c265ac453e62ac88",
+        "bytes": 3515562,
+        "sourceFiles": 918,
+        "publicAssets": 331
+      },
+      "nativeHost": {
+        "directory": ".git-lint-work/family-expiry-release/socket",
+        "sha256": "fef3d5c7bca1456abdab6dc8ff8b6a6fe8bf57712c7d7cf4b8605c7318e27593",
+        "bytes": 2666883,
+        "fullShowManifestSha256": "0caa8f2505e7e685fc480646aaca66b84db906891b6d223ea3cd1167bf81c87e",
+        "sourceFiles": 697,
+        "deploymentPerformed": false
+      }
+    },
+    "browserAcceptance": "Pending deployment and parent-owned live natural-expiry observation; source and unit checks do not claim visual acceptance."
+  },
+  "execution": {
+    "host": "Google Cloud development-server",
+    "node": "v24.22.0",
+    "availableDiskBytesBeforeBuild": 19729244160,
+    "rendererOutput": "extensions/dist/application-preview",
+    "widgetOutput": "extensions/src/mcp-app/widget/dist",
+    "siteOutput": ".git-lint-work/family-expiry-release/web",
+    "nativeHostOutput": ".git-lint-work/family-expiry-release/socket",
+    "artifactOwner": "Parent/deployment agent owns production deployment and archive retention.",
+    "availableDiskBytesAfterBuild": 18917052416
+  },
+  "privacy": "Synthetic test data only; no private game identifiers, customer photos or credentials included.",
+  "deployment": "not performed by this builder",
+  "commitScope": [
+    "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+    "extensions/src/site/web/marketing/catalogue-voting-expiry.ts",
+    "extensions/src/site/web/marketing/catalogue-voting-expiry.test.ts",
+    "extensions/src/core/show-library/application-preview-build.json",
+    "docs/extensions/plans/family-expiry-release-20261203/release-validation.json"
+  ]
+}

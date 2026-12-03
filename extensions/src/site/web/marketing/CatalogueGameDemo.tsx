@@ -31,6 +31,7 @@ import {
   CatalogueMobileQuestion,
   useCatalogueMobileControls,
 } from "./CatalogueMobileQuestion"
+import { revealAfterVotingLock } from "./catalogue-voting-expiry"
 import { siteText as t } from "../../locales"
 import mobileQuestionCss from "./catalogue-mobile-question.css?inline"
 import v4Css from "../../../presentation/tadazz-v4/tadazz-v4.css?inline"
@@ -401,6 +402,7 @@ function CataloguePlayer({
       return
     }
 
+    let active = true
     const tick = () => {
       const remaining = Math.max(
         0,
@@ -413,14 +415,40 @@ function CataloguePlayer({
         phaseRef.current === "voting" &&
         !busyRef.current
       ) {
-        transition("results")
-        run(() => revealRef.current())
+        if (familyDemo) {
+          const handle = stage.current
+          const epoch = authoredEpochRef.current
+
+          if (!handle) {
+            return
+          }
+
+          // Keep the existing visible lock animation before the result reveal.
+          run(() =>
+            revealAfterVotingLock({
+              lockVoting: () => handle.lockVoting(),
+              reveal: revealRef.current,
+              isCurrent: () =>
+                active &&
+                mounted.current &&
+                stage.current === handle &&
+                authoredEpochRef.current === epoch &&
+                phaseRef.current === "voting",
+            }),
+          )
+        } else {
+          transition("results")
+          run(() => revealRef.current())
+        }
       }
     }
     const timer = window.setInterval(tick, 200)
 
-    return () => window.clearInterval(timer)
-  }, [phase, index])
+    return () => {
+      active = false
+      window.clearInterval(timer)
+    }
+  }, [phase, index, familyDemo])
   const choose = (choice: number) => {
     if (phaseRef.current !== "voting" || busyRef.current) {
       return
