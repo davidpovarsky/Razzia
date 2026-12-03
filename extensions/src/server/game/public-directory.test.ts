@@ -72,6 +72,27 @@ function legacyFixture(participantCount = 38, questionCount = 10) {
 }
 
 describe("reconciled branch seating directory", () => {
+  it("shows the selected shared line and mandatory PIN on a live phone lobby", () => {
+    const getDirectory = (joinMode: "phone-only" | "web-only") =>
+      buildFullShowDirectory(null, [], {
+        presentation: { joinMode, phoneRegion: "uk", showPin: false },
+        getAssignedDialNumber: () => undefined,
+        getSharedDialNumber: (region) =>
+          region === "uk" ? "+442079460000" : "+972795550000",
+      })
+
+    const live = getDirectory("phone-only")
+    expect(live).toMatchObject({
+      dialNumber: "+442079460000",
+      showPin: true,
+    })
+    expect(buildLobbyDirectory(null, () => live)).toMatchObject({
+      dialNumber: "+442079460000",
+      showPin: true,
+    })
+    expect(getDirectory("web-only")).not.toHaveProperty("dialNumber")
+  })
+
   it("changes the public lobby from the host override while keeping the other line private", () => {
     const extras = fixture(1, false)
     extras.scenes = {}

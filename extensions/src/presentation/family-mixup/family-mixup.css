@@ -16,6 +16,10 @@
   opacity: 1;
   filter: none;
 }
+.tzv4-stage[data-original-family="family-mixup"]:has(.tz-phone-lobby) .stage-bg {
+  opacity: 1;
+  filter: none;
+}
 .tzv4-stage[data-original-family="family-mixup"] .veil,
 .tzv4-stage[data-original-family="family-mixup"] .og-atmosphere {
   display: none;

@@ -504,6 +504,7 @@ export function projectLobbyJoin(
   policy?: LobbyPresentation,
   legacy?: string,
   assigned?: (region: LobbyPhoneRegion) => string | undefined,
+  shared?: (region: LobbyPhoneRegion) => string | undefined,
 ): Pick<
   PublicFullShowData,
   "joinMode" | "joinPrimary" | "dialNumber" | "showPin" | "showQr"
@@ -511,21 +512,20 @@ export function projectLobbyJoin(
   const joinMode = policy?.joinMode ?? "phone-only"
   const region = policy?.phoneRegion ?? "auto"
   const authored = policy?.dialNumber ?? legacy
-  const dialNumber =
+  const authoredLine =
     region === "auto"
-      ? (authored ??
-        policy?.dialNumbers?.il ??
-        policy?.dialNumbers?.uk ??
-        assigned?.(region))
+      ? (authored ?? policy?.dialNumbers?.il ?? policy?.dialNumbers?.uk)
       : (policy?.dialNumbers?.[region] ??
-        (authored && getLobbyPhoneRegion(authored) === region
-          ? authored
-          : assigned?.(region)))
+        (authored && getLobbyPhoneRegion(authored) === region ? authored : undefined))
+  const sharedLine = joinMode === "web-only" ? undefined : shared?.(region)
+  const dialNumber = authoredLine ?? sharedLine ?? assigned?.(region)
+  const usesSharedLine = Boolean(sharedLine && dialNumber === sharedLine)
+  const showPin = usesSharedLine || policy?.showPin
 
   return {
     joinMode,
     ...(policy?.joinPrimary ? { joinPrimary: policy.joinPrimary } : {}),
-    ...(policy?.showPin !== undefined ? { showPin: policy.showPin } : {}),
+    ...(showPin !== undefined ? { showPin } : {}),
     ...(policy?.showQr !== undefined ? { showQr: policy.showQr } : {}),
     ...(dialNumber && joinMode !== "web-only" ? { dialNumber } : {}),
   }
