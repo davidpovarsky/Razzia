@@ -90,3 +90,23 @@ Package import admission, remaining JSON request boundaries, operational
 headers/container/SIP findings, live review smoke and production verification
 must be assessed against current deployment evidence. No unverified broad
 security-complete claim is made.
+
+## Authentication envelope follow-up
+
+A separate follow-up adds a 16 KiB request envelope before parsing on account and
+authentication routes. This bounds credential/token allocation while preserving
+normal registration, login, recovery, logout and OAuth callback behavior.
+
+The focused acceptance run passed 25/25: 13 new envelope/capacity cases, five
+existing real account-isolation cases, and seven existing Google/Apple route
+cases. Tests cover both declared and streamed oversized bodies, the exact byte
+boundary, no credential/provider work before rejection, 1000 distinct player
+sessions despite exhausted owner budgets, and valid token refresh. Socket
+TypeScript validation and targeted lint pass.
+
+The proposed replacement of global counters with peer-only counters was not
+adopted. Independent peers at the original values would remove the existing
+aggregate credential-work abuse bound, which is not equivalent protection. The
+registration, login and social-start counters remain unchanged. Fair per-peer
+admission with measured aggregate CPU/provider protection remains an explicit
+SEC-06 follow-up; this patch adds no account/player count or storage quota.
