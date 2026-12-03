@@ -9,23 +9,19 @@ import { useTranslation } from "react-i18next"
 import { useFormContext } from "react-hook-form"
 import QuestionEditor from "@razzia/web/features/quizz/components/QuestionEditor"
 import QuizzEditorHeader from "@razzia/web/features/quizz/components/QuizzEditorHeader"
-import QuizzEditorSidebar from "@razzia/web/features/quizz/components/QuizzEditorSidebar"
 import { StudioEditorProvider, useStudioEditor } from "./studio-editor-context"
 import { StudioLaunchPage } from "./studio-launch-page"
 import { StudioParticipantsPage } from "./studio-participants-page"
 import { StudioSceneEditor } from "./studio-scene-editor"
 import { StudioSettingsPage } from "./studio-settings-page"
 import { InstalledThemeCatalogProvider } from "./installed-theme-catalog"
-import {
-  EditorWorkspace,
-  EditorReadonlyPreview,
-} from "@razzia/extensions/presentation"
+import { EditorReadonlyPreview } from "@razzia/extensions/presentation"
 import { ShowThemeSettings } from "./show-theme-settings"
-import { List } from "lucide-react"
 import "./studio-next.css"
 import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
 import { StudioNextCatalogue } from "./studio-next-catalogue"
 import { StudioHelpProvider } from "./studio-help"
+import { StudioPersistentWorkspace } from "./studio-persistent-workspace"
 
 const StudioContent = () => {
   const { activeTab, selectedTimelineItem, setActiveTab } = useStudioEditor()
@@ -116,31 +112,14 @@ const StudioContent = () => {
     )
   }
 
-  if (!selectedTimelineItem) {
-    return (
-      <EditorWorkspace
-        ariaLabel={t("extensions:studio.tabs.questions", "Questions")}
-        closeLabel={t("common:close", "Close")}
-        panels={[
-          {
-            id: "timeline",
-            label: t("extensions:studio.tabs.questions", "Questions"),
-            icon: <List size={19} />,
-            side: "left",
-            dock: true,
-            content: <QuizzEditorSidebar />,
-          },
-        ]}
-      >
-        <div />
-      </EditorWorkspace>
-    )
-  }
-
-  return selectedTimelineItem.kind === "question" ? (
-    <QuestionEditor />
-  ) : (
-    <StudioSceneEditor />
+  return (
+    <StudioPersistentWorkspace>
+      {selectedTimelineItem?.kind === "question" ? (
+        <QuestionEditor />
+      ) : selectedTimelineItem ? (
+        <StudioSceneEditor />
+      ) : null}
+    </StudioPersistentWorkspace>
   )
 }
 

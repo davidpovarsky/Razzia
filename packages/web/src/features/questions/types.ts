@@ -19,6 +19,7 @@ export interface AnswerComponentProps {
 export interface SolutionPickerProps {
   index: number
   isSelected: boolean
+  label: string
 }
 
 export interface PreparedComponentProps {

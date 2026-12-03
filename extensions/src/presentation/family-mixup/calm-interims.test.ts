@@ -26,7 +26,11 @@ describe("calm Family interim artwork", () => {
       expect(html).toContain('data-family-art="' + art + '"')
       expect(html).toContain(
         "/interims/refined/" +
-          (art === "legends" ? "legends-jewish-men-20261203" : art) +
+          (art === "legends"
+            ? "legends-jewish-men-20261203"
+            : art === "verdict"
+              ? "verdict-jewish-man-20261203"
+              : art) +
           ".webp",
       )
       expect(html).toContain("fm-refined-interim")

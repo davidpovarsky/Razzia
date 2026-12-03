@@ -170,6 +170,11 @@ const QuestionEditorAnswers = () => {
         <h3 className="text-sm font-semibold">
           {t("Answers", { ns: "tadazzSite" })}
         </h3>
+        {isSurvey && (
+          <span className="studio-answer-poll-note">
+            {he ? "סקר — ללא תשובה נכונה" : "Poll — no correct answer"}
+          </span>
+        )}
       </div>
       <div className="studio-answer-list grid grid-cols-1 gap-3 sm:grid-cols-2">
         {answers.map((_, i) => {
@@ -204,8 +209,11 @@ const QuestionEditorAnswers = () => {
                       </span>
                       {!isSurvey && SolutionPicker && (
                         <div className="studio-answer-correct">
-                          <span>{he ? "תשובה נכונה" : "Correct answer"}</span>
-                          <SolutionPicker index={i} isSelected={isSelected} />
+                          <SolutionPicker
+                            index={i}
+                            isSelected={isSelected}
+                            label={he ? "תשובה נכונה" : "Correct answer"}
+                          />
                         </div>
                       )}
                       <button

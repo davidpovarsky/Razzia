@@ -28,7 +28,6 @@ import {
 import type { UploadedMedia, Question } from "@razzia/common/types/game"
 import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 import {
-  EditorWorkspace,
   CinematicLayerStack,
   ScenePresenter,
   LiveEditorStagePreview,
@@ -65,8 +64,6 @@ import {
   Sparkles,
   Trash2,
   Upload,
-  List,
-  Pencil,
   Play,
   Pause,
   RotateCcw,
@@ -78,7 +75,7 @@ import { useTranslation } from "react-i18next"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
 import { EditorCanvasFrame } from "./EditorCanvasFrame"
-import QuizzEditorSidebar from "../QuizzEditorSidebar"
+import { StudioWorkspaceContent } from "./studio-persistent-workspace"
 import { StudioCardKindBar } from "./header-controls"
 const EMPTY_QUESTIONS: Question[] = []
 
@@ -146,7 +143,6 @@ export const StudioSceneEditor = () => {
     selectedTimelineItem,
     selectedElement,
     selectElement,
-    inspectorRequest,
     canvasEditing,
     setCanvasEditing,
     selectedTimelineIndex,
@@ -2968,32 +2964,12 @@ export const StudioSceneEditor = () => {
 
   return (
     <>
-      <EditorWorkspace
-        className="native-editor-workspace"
-        panelRequest={inspectorRequest}
-        ariaLabel={t("extensions:editorPreview.title", "Live preview")}
-        closeLabel={t("common:close", "Close")}
-        panels={[
-          {
-            id: "timeline",
-            label: t("extensions:studio.tabs.questions", "Questions"),
-            icon: <List size={19} />,
-            side: "left",
-            dock: true,
-            content: <QuizzEditorSidebar />,
-          },
-          {
-            id: "edit",
-            label: t("common:edit", "Edit"),
-            icon: <Pencil size={19} />,
-            dock: true,
-            content: (
-              <StudioElementInspector>
-                {sceneConfiguration()}
-              </StudioElementInspector>
-            ),
-          },
-        ]}
+      <StudioWorkspaceContent
+        inspector={
+          <StudioElementInspector>
+            {sceneConfiguration()}
+          </StudioElementInspector>
+        }
       >
         <div className="studio-stage-workspace">
           <div aria-hidden="true" />
@@ -3300,7 +3276,7 @@ export const StudioSceneEditor = () => {
             )}
           </div>
         </div>
-      </EditorWorkspace>
+      </StudioWorkspaceContent>
       <MediaLibrary
         open={mediaPickerOpen}
         onOpenChange={setMediaPickerOpen}

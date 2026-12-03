@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type Ref,
 } from "react"
 import { PanelLeft, PanelRight, X } from "lucide-react"
 import NativeButton from "../../../packages/web/src/components/Button"
@@ -16,6 +17,8 @@ export interface EditorWorkspacePanel {
   label: string
   icon?: ReactNode
   content: ReactNode
+  /** Optional destination for native editor content while its shell stays mounted. */
+  contentRef?: Ref<HTMLDivElement>
   side?: "left" | "right"
   /** Keep one panel per side visible when the workspace has desktop space. */
   dock?: boolean
@@ -353,7 +356,9 @@ export function EditorWorkspace({
                 </NativeButton>
               )}
             </div>
-            <div className="editor-workspace-panel-body">{panel.content}</div>
+            <div ref={panel.contentRef} className="editor-workspace-panel-body">
+              {panel.content}
+            </div>
           </section>
         )
       })}

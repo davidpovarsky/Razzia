@@ -2201,14 +2201,50 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   font-size: 12px;
 }
 .studio-next .studio-answer-correct > button {
-  border: 1px solid #b8a6df;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 34px;
+  padding: 4px 8px;
+  border: 1px solid #c7b6e6;
+  border-radius: 8px;
   background: #fff;
-  color: #5c40ad;
+  color: #43316d;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
 }
 .studio-next .studio-answer-correct > button[aria-pressed="true"] {
   border-color: #24764f;
+  background: #e9f7ef;
+  color: #17603e;
+}
+.studio-next .studio-answer-checkmark {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border: 2px solid #907abf;
+  border-radius: 5px;
+  background: #fff;
+}
+.studio-next
+  .studio-answer-correct
+  > button[aria-pressed="true"]
+  .studio-answer-checkmark {
   background: #24764f;
+  border-color: #24764f;
   color: #fff;
+}
+.studio-next .studio-answer-correct-label {
+  line-height: 1.2;
+  text-align: start;
+}
+.studio-next .studio-answer-poll-note {
+  color: #675d72;
+  font-size: 12px;
+  font-weight: 500;
 }
 .studio-next .studio-answer-delete {
   display: grid;

@@ -1317,7 +1317,10 @@ export class TadazzV4Motion {
         duration: 880,
       },
     )
-    all(root, ".team-row").forEach((row, i) => {
+    const rows = all(root, ".team-row")
+    const family = this.config.originalFamily === "family-mixup"
+    rows.forEach((row, i) => {
+      const delay = family ? 300 + (rows.length - 1 - i) * 280 : 270 + i * 180
       this.animate(
         row,
         [
@@ -1332,9 +1335,20 @@ export class TadazzV4Motion {
         ],
         {
           duration: 1100,
-          delay: 270 + i * 180,
+          delay,
         },
       )
+      if (family && row.classList.contains("fm-first")) {
+        this.animate(
+          query(row, ".fm-rank"),
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.13)", offset: 0.55 },
+            { transform: "scale(1)" },
+          ],
+          { duration: 550, delay: delay + 1000 },
+        )
+      }
     })
   }
   private recap() {

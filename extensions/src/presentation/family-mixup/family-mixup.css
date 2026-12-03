@@ -1884,11 +1884,15 @@
 }
 
 /* The heading reserves a fixed lane, independent of long titles and empty scores. */
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-heading {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-board-heading {
   top: 142px;
   height: 188px;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-title-fit {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-board-title-fit {
   display: block;
   width: 100%;
   height: 188px;
@@ -1898,78 +1902,108 @@
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board {
   top: 365px;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-empty {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-board-empty {
   background: transparent;
   padding: 18px 0;
   border: 0;
   box-shadow: none;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-empty .fm-empty {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-board-empty
+  .fm-empty {
   background: transparent;
   color: #4c3474;
   box-shadow: none;
   border: 0;
   text-align: left;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-event .fm-event-title {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-event
+  .fm-event-title {
   -webkit-text-stroke: 0;
   letter-spacing: -2px;
-  text-shadow: 0 2px #9cc9ff, 0 5px #2351d2, 0 9px #1436a7,
-    0 13px #0e2470, 0 18px 12px #34246c35;
+  text-shadow:
+    0 2px #9cc9ff,
+    0 5px #2351d2,
+    0 9px #1436a7,
+    0 13px #0e2470,
+    0 18px 12px #34246c35;
   animation: fm-calm-title-in 750ms ease-out both;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team {
   animation: fm-calm-title-in 600ms ease-out both;
 }
 
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-copy {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-event-copy {
   left: 132px;
   top: 252px;
   width: 914px;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-title {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-event-title {
   font-weight: 920;
   letter-spacing: -0.026em;
   text-shadow: none;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-feature-fit {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-feature-fit {
   width: 100%;
   height: 386px;
   font-size: 152px;
   line-height: 1.04;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .stage-fit-text {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .stage-fit-text {
   color: #1d3b91;
   background: linear-gradient(164deg, #436edc, #193c94 55%, #142762);
   background-clip: text;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0.65px #1e3e95;
   paint-order: stroke fill;
-  filter: drop-shadow(0 1px #a6c4ff)
-    drop-shadow(1px 3px #112857) drop-shadow(1px 3px #14224d);
+  filter: drop-shadow(0 1px #a6c4ff) drop-shadow(1px 3px #112857)
+    drop-shadow(1px 3px #14224d);
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim.fm-dark .stage-fit-text {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim.fm-dark
+  .stage-fit-text {
   background-image: linear-gradient(164deg, #fff7dc, #f7d883 65%, #e9b957);
   -webkit-text-stroke-color: #f0cf83;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-title::after {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-event-title::after {
   width: 116px;
   height: 6px;
   margin-top: 10px;
   border-radius: 3px;
   box-shadow: none;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-sub {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-event-sub {
   max-width: 860px;
   margin-top: 24px;
   font-size: 40px;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-feature-art {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-feature-art {
   inset: 146px 66px auto auto;
   width: 782px;
   height: 779px;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-feature-art img {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-refined-interim
+  .fm-feature-art
+  img {
   inset: 0;
   height: 100%;
   object-position: center;
@@ -1977,11 +2011,25 @@
   animation-delay: 140ms, 990ms;
 }
 
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(2) { animation-delay: 100ms; }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(3) { animation-delay: 200ms; }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(4) { animation-delay: 300ms; }
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-team:nth-last-child(2) {
+  animation-delay: 280ms;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-team:nth-last-child(3) {
+  animation-delay: 560ms;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-board
+  .fm-team:nth-last-child(4) {
+  animation-delay: 840ms;
+}
 @media (prefers-reduced-motion: reduce) {
-  .tzv4-stage[data-original-family="family-mixup"] .fm-feature-event .fm-event-title,
+  .tzv4-stage[data-original-family="family-mixup"]
+    .fm-feature-event
+    .fm-event-title,
   .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team {
     animation: none;
   }
@@ -2000,10 +2048,14 @@
 .fm-world[data-family-inheritance="independent"] .fm-buzzer {
   display: none;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-world:not(.fm-dark) .fm-champion-title {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world:not(.fm-dark)
+  .fm-champion-title {
   color: var(--fm-ink);
 }
 
-.tzv4-stage[data-original-family="family-mixup"] .fm-world:not(.fm-dark):not(.fm-feature-winner) .fm-champion-score {
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world:not(.fm-dark):not(.fm-feature-winner)
+  .fm-champion-score {
   color: var(--fm-blue);
 }
