@@ -9,7 +9,11 @@ import type {
   ManagedClientLaunchResponse,
 } from "@razzia/common/types/managed-clients"
 import { createPackageFixture } from "@razzia/extensions/testkit/package-fixtures"
-import { packageSha } from "@razzia/extensions/server"
+import {
+  packageSha,
+  readSidecar,
+  writeSidecar,
+} from "@razzia/extensions/server"
 import { app } from "@razzia/socket/app"
 import {
   closeAccountDb,
@@ -190,6 +194,59 @@ afterEach(() => {
   rmSync(directory, { recursive: true, force: true })
 })
 afterAll(() => Registry.getInstance().stopCleanupTask())
+
+it("uses the source game's latest saved roster for future managed-client rooms", async () => {
+  const quizId = quizIds[0]
+  const access = await clientRoom(quizId)
+  const savedParticipant = {
+    rosterPlayerId: randomUUID(),
+    displayName: "ZA roster fixture",
+    phoneE164: "+447700900129",
+  }
+  await withAccount(ownerId, () => {
+    const extras = readSidecar(getPath, quizId)
+
+    if (!extras) throw new Error("Missing source game metadata")
+
+    writeSidecar(getPath, quizId, {
+      ...extras,
+      revision: extras.revision + 1,
+      roster: { phoneInviteOnly: false, participants: [savedParticipant] },
+    })
+  })
+
+  const ownerList = await request("/managed-clients", { bearer: ownerToken })
+  expect(ownerList.status).toBe(200)
+  const ownerGames = (await ownerList.json()).games
+  expect(
+    ownerGames.find((game: { id: string }) => game.id === quizId),
+  ).toMatchObject({ savedRosterCount: 1 })
+  expect(JSON.stringify(ownerGames)).not.toContain(savedParticipant.phoneE164)
+
+  const clientList = await request("/client-access/games", {
+    cookie: access.sessionCookie,
+    managed: "managed-client",
+  })
+  expect(clientList.status).toBe(200)
+  expect((await clientList.json()).games[0]).not.toHaveProperty(
+    "savedRosterCount",
+  )
+
+  const next = await request(`/client-access/games/${quizId}/launch`, {
+    method: "POST",
+    managed: "managed-client",
+    cookie: access.sessionCookie,
+    body: { requestId: randomUUID() },
+  })
+  expect(next.status).toBe(201)
+  const room = (await next.json()) as ManagedClientLaunchResponse
+  const game = Registry.getInstance().getGameById(room.gameId)
+  expect(game?.contentOwnerId).toBe(ownerId)
+  expect(game?.findRosterByPhone(savedParticipant.phoneE164)).toMatchObject({
+    rosterPlayerId: savedParticipant.rosterPlayerId,
+    preRegistered: true,
+  })
+})
 
 it("serves only room-referenced private images and music from the canonical content owner", async () => {
   const access = await clientRoom(quizIds[0])

@@ -14,6 +14,7 @@
   "noMatches": "No se encontraron clientes.",
   "enabled": "Acceso activado",
   "disabled": "Acceso desactivado",
+  "savedRosterLink": "Participantes guardados ({{size}})",
   "assignedGames": "Juegos asignados",
   "noAssignments": "Todavía no hay juegos asignados.",
   "chooseGame": "Elige un juego para asignar",

@@ -6,13 +6,37 @@ import {
   type QuizExtrasV1,
 } from "@razzia/extensions/core"
 import { RosterSection, TeamsSection } from "@razzia/extensions/editor"
+import Button from "@razzia/web/components/Button"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { Users } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 export const StudioParticipantsPage = () => {
   const { t } = useTranslation()
-  const { extras, setExtras } = useQuizzEditor()
+  const { extras, extrasStatus, retryExtras, setExtras } = useQuizzEditor()
+
+  if (extrasStatus !== "ready") {
+    return (
+      <div className="bg-muted flex min-w-0 flex-1 flex-col items-start gap-3 p-6">
+        <p role={extrasStatus === "error" ? "alert" : "status"}>
+          {extrasStatus === "error"
+            ? t(
+                "extensions:roster.loadFailed",
+                "The saved participant list could not be loaded.",
+              )
+            : t(
+                "extensions:roster.loadingSavedList",
+                "Loading saved participants…",
+              )}
+        </p>
+        {extrasStatus === "error" && (
+          <Button type="button" onClick={retryExtras}>
+            {t("extensions:roster.retryLoad", "Retry")}
+          </Button>
+        )}
+      </div>
+    )
+  }
 
   const safeExtras: QuizExtrasV1 = (() => {
     if (!extras) {
@@ -94,6 +118,12 @@ export const StudioParticipantsPage = () => {
         </div>
 
         <div className="border-accent bg-background rounded-xl border p-6 shadow-sm">
+          <p className="text-muted-foreground mb-4 text-sm">
+            {t(
+              "extensions:roster.saveWithGame",
+              "Save the game to use this participant list in future rooms, including games assigned through Client Management.",
+            )}
+          </p>
           <RosterSection
             extras={safeExtras}
             onChange={handleRosterChange}

@@ -14,6 +14,7 @@
   "noMatches": "לא נמצאו לקוחות מתאימים.",
   "enabled": "הגישה פעילה",
   "disabled": "הגישה מושבתת",
+  "savedRosterLink": "משתתפים שמורים ({{size}})",
   "assignedGames": "משחקים משויכים",
   "noAssignments": "עדיין לא שויכו משחקים.",
   "chooseGame": "בחירת משחק לשיוך",

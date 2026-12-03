@@ -14,6 +14,7 @@
   "noMatches": "Không tìm thấy khách hàng phù hợp.",
   "enabled": "Đã bật quyền truy cập",
   "disabled": "Đã tắt quyền truy cập",
+  "savedRosterLink": "Người tham gia đã lưu ({{size}})",
   "assignedGames": "Trò chơi được giao",
   "noAssignments": "Chưa giao trò chơi nào.",
   "chooseGame": "Chọn trò chơi để giao",

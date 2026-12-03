@@ -14,6 +14,7 @@
   "noMatches": "Eşleşen müşteri bulunamadı.",
   "enabled": "Erişim etkin",
   "disabled": "Erişim devre dışı",
+  "savedRosterLink": "Kayıtlı katılımcılar ({{size}})",
   "assignedGames": "Atanan oyunlar",
   "noAssignments": "Henüz oyun atanmadı.",
   "chooseGame": "Atanacak oyunu seçin",

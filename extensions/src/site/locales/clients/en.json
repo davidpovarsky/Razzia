@@ -14,6 +14,7 @@
   "noMatches": "No matching clients.",
   "enabled": "Access enabled",
   "disabled": "Access disabled",
+  "savedRosterLink": "Saved participants ({{size}})",
   "assignedGames": "Assigned games",
   "noAssignments": "No games assigned yet.",
   "chooseGame": "Choose a game to assign",

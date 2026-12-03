@@ -187,11 +187,14 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     control,
     name: "gameMode",
   })
-  const [activeTab, setActiveTab] = useState<StudioTab>(() =>
-    typeof window !== "undefined" && window.location.hash === "#themes"
-      ? "design"
-      : "questions",
-  )
+  const [activeTab, setActiveTab] = useState<StudioTab>(() => {
+    const hash = typeof window === "undefined" ? "" : window.location.hash
+
+    if (hash === "#participants") return "participants"
+    if (hash === "#themes") return "design"
+
+    return "questions"
+  })
   const [timeline, setTimeline] = useState<TimelineItem[]>([])
   const [scenes, setScenes] = useState<Record<string, SceneConfig>>({})
   const [defaults, setDefaults] = useState<StudioDefaults>({

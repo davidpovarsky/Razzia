@@ -14,6 +14,7 @@
   "noMatches": "一致するクライアントがありません。",
   "enabled": "アクセス有効",
   "disabled": "アクセス無効",
+  "savedRosterLink": "保存済みの参加者（{{size}}人）",
   "assignedGames": "割り当て済みのゲーム",
   "noAssignments": "ゲームはまだ割り当てられていません。",
   "chooseGame": "割り当てるゲームを選択",

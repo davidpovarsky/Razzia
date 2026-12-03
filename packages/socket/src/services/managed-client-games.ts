@@ -39,17 +39,22 @@ export async function listManagedClientGames(
       games: client.gameIds.map((id) => {
         const quiz = owned.find((item) => item.id === id)
 
-        return quiz
-          ? describeManagedClientGame(principal.ownerId, quiz)
-          : {
-              id,
-              title: "",
-              questionCount: 0,
-              themeId: null,
-              customTheme: false,
-              available: false,
-              unavailableReason: "game-unavailable" as const,
-            }
+        if (quiz) {
+          const { savedRosterCount: _count, ...summary } =
+            describeManagedClientGame(principal.ownerId, quiz)
+
+          return summary
+        }
+
+        return {
+          id,
+          title: "",
+          questionCount: 0,
+          themeId: null,
+          customTheme: false,
+          available: false,
+          unavailableReason: "game-unavailable" as const,
+        }
       }),
     }
   })

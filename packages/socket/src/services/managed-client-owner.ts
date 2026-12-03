@@ -1,6 +1,6 @@
 import type { QuizzWithId } from "@razzia/common/types/game"
 import type {
-  ManagedClientGameSummary,
+  ManagedClientOwnerGameSummary,
   ManagedClientListResponse,
 } from "@razzia/common/types/managed-clients"
 import {
@@ -35,7 +35,7 @@ function parse<T>(schema: z.ZodType<T>, value: unknown): T {
 export function describeManagedClientGame(
   ownerId: string,
   quiz: QuizzWithId,
-): ManagedClientGameSummary {
+): ManagedClientOwnerGameSummary {
   if (activeAccount() !== ownerId) {
     throw new Error("Managed-client catalogue requires its content-owner scope")
   }
@@ -63,6 +63,7 @@ export function describeManagedClientGame(
     id: quiz.id,
     title: quiz.subject,
     questionCount: quiz.questions.length,
+    savedRosterCount: extras?.roster?.participants.length ?? 0,
     themeId: selection?.id ?? null,
     customTheme: Boolean(selection && !builtIn),
     available,

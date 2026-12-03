@@ -18,9 +18,13 @@ export interface ManagedClientGameSummary {
   unavailableReason?: "game-unavailable" | "theme-unavailable"
 }
 
+export interface ManagedClientOwnerGameSummary extends ManagedClientGameSummary {
+  savedRosterCount: number
+}
+
 export interface ManagedClientListResponse {
   clients: ManagedClientSummary[]
-  games: ManagedClientGameSummary[]
+  games: ManagedClientOwnerGameSummary[]
 }
 
 export interface CreateManagedClientRequest {

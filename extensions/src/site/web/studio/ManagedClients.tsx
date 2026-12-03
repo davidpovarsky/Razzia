@@ -11,7 +11,7 @@ import {
 } from "@razzia/extensions/platform-ui"
 import type {
   ManagedClientCodeResponse,
-  ManagedClientGameSummary,
+  ManagedClientOwnerGameSummary,
   ManagedClientListResponse,
   ManagedClientResponse,
   ManagedClientSummary,
@@ -255,7 +255,7 @@ function ManagedClientCard({
   onDisabled,
 }: {
   client: ManagedClientSummary
-  games: ManagedClientGameSummary[]
+  games: ManagedClientOwnerGameSummary[]
   refresh: () => Promise<unknown>
   onCode: (response: ManagedClientCodeResponse) => void
   onDisabled: () => void
@@ -315,7 +315,16 @@ function ManagedClientCard({
 
           return (
             <li key={id} className="client-assignment">
-              <span>{title}</span>
+              <span className="client-assignment-details">
+                <span>{title}</span>
+                {game && (
+                  <a
+                    href={`/manager/quizz/${encodeURIComponent(id)}#participants`}
+                  >
+                    {t("savedRosterLink", { size: game.savedRosterCount })}
+                  </a>
+                )}
+              </span>
               <Button
                 variant="ghost"
                 disabled={busy}
