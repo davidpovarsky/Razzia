@@ -534,12 +534,28 @@ const tourTopics = [
 ]
 async function selectExistingQuestion(page) {
   const selection = page.getByTestId("editor-question-select").first()
+  const toggle = page.getByTestId("editor-panel-toggle-timeline")
+  // The workspace shell renders before fetched question cards. A missing card
+  // at that instant does not mean the desktop timeline is collapsed.
+  await expect
+    .poll(
+      async () => (await selection.isVisible()) || (await toggle.isVisible()),
+      {
+        message: "Wait for the question list or its compact drawer control",
+        timeout: 15000,
+      },
+    )
+    .toBe(true)
 
-  if (!(await selection.isVisible())) {
-    await page.getByTestId("editor-panel-toggle-timeline").click()
+  if (
+    !(await selection.isVisible()) &&
+    (await toggle.isVisible()) &&
+    (await toggle.getAttribute("aria-expanded")) !== "true"
+  ) {
+    await toggle.click()
   }
 
-  await expect(selection).toBeVisible()
+  await expect(selection).toBeVisible({ timeout: 15000 })
   await selection.click()
   const close = page.getByTestId("editor-panel-close-timeline")
 
