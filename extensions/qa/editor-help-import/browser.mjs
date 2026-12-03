@@ -312,9 +312,21 @@ async function rejectFile({ page, context, testCase }, upload, label) {
     before,
     "Rejected file created a native game",
   )
-  await page.getByTestId("show-import-cancel").click()
+  const escape = label === "simple-blank-rejected"
+
+  if (escape) {
+    await page.keyboard.press("Escape")
+  } else {
+    await page.getByTestId("show-import-cancel").click()
+  }
+
   await expect(page.getByTestId("show-import-dialog")).toBeHidden()
-  testCase.rejected.push(label)
+  await expect(page.getByTestId("choose-show-file")).toBeFocused()
+  testCase.rejected.push({
+    label,
+    dismissedBy: escape ? "Escape" : "Cancel",
+    focusRestored: true,
+  })
 }
 async function importExample({ page, context, testCase }, file, expectedKind) {
   await openImport(page)
@@ -465,7 +477,7 @@ async function selectExistingQuestion(page) {
   }
 }
 async function verifyExampleImage({ page, context, testCase }) {
-  const assetPath = "/media/blue-sky.png"
+  const assetPath = "/tadazz-show/templates/excel-example.png"
   const response = await context.request.get(origin + assetPath, {
     headers: { Authorization: `Bearer ${token}`, Origin: origin },
   })
@@ -473,7 +485,10 @@ async function verifyExampleImage({ page, context, testCase }) {
   assert.match(response.headers()["content-type"] || "", /^image\/png(?:;|$)/u)
   const bytes = await response.body()
   const expected = readFileSync(
-    path.join(repo, "packages/web/public/media/blue-sky.png"),
+    path.join(
+      repo,
+      "packages/web/public/tadazz-show/templates/excel-example.png",
+    ),
   )
   assert.equal(
     sha256(bytes),
