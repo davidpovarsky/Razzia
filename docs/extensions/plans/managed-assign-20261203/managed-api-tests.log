@@ -1,0 +1,199 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-managed-assign-20261203[39m
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+[22m[39mNew game created: 123931 subject: Assigned quiz
+Game 01a23de3-a7e3-71ec-a832-2bbbbb7990be added. Total games: 1
+Game 01a23de3-a7e3-71ec-a832-2bbbbb7990be marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+[22m[39mNew game created: 094123 subject: Second quiz
+Game 01a23de3-a8cf-7652-a19c-3e56f0308986 added. Total games: 2
+Game 01a23de3-a8cf-7652-a19c-3e56f0308986 marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+[22m[39mGame 01a23de3-a7e3-71ec-a832-2bbbbb7990be removed. Total games: 1
+Game 01a23de3-a8cf-7652-a19c-3e56f0308986 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+[22m[39mNew game created: 610961 subject: Assigned quiz
+Game 01a23de3-a9fe-7257-912c-384d92feed7e added. Total games: 1
+Game 01a23de3-a9fe-7257-912c-384d92feed7e marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+[22m[39mNew game created: 608397 subject: Test quizz
+Game 01a23de3-aa58-730a-bac8-fa33b557f457 added. Total games: 2
+Game 01a23de3-aa58-730a-bac8-fa33b557f457 marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+[22m[39mGame 01a23de3-a9fe-7257-912c-384d92feed7e removed. Total games: 1
+Game 01a23de3-aa58-730a-bac8-fa33b557f457 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+[22m[39mNew game created: 007565 subject: Assigned quiz
+Game 01a23de3-b0c9-7343-b568-cf6696b858d4 added. Total games: 1
+Game 01a23de3-b0c9-7343-b568-cf6696b858d4 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+[22m[39mGame 01a23de3-b0c9-7343-b568-cf6696b858d4 reactivated. Remaining empty games: 0
+Manager reconnected to game 007565
+Saved result for "Assigned quiz"
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+[22m[39mGame 01a23de3-b0c9-7343-b568-cf6696b858d4 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 661494 subject: Assigned quiz
+Game 01a23de3-e12a-71ba-b1ae-a40595221813 added. Total games: 1
+Game 01a23de3-e12a-71ba-b1ae-a40595221813 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 615776 subject: Test quizz
+Game 01a23de3-e157-775d-b498-78c110fdfea1 added. Total games: 2
+Game 01a23de3-e157-775d-b498-78c110fdfea1 marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: LTyAmwkw9h4LyvP1AAAM, clientId: deb93a3d-35bd-45d1-bd1d-dae33b91a819
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a23de3-e12a-71ba-b1ae-a40595221813 reactivated. Remaining empty games: 1
+Manager reconnected to game 661494
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: vWAzI2QeXXOPTwxTAAAN, clientId: deb93a3d-35bd-45d1-bd1d-dae33b91a819
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : LTyAmwkw9h4LyvP1AAAM
+Manager disconnected from game 661494
+Game 01a23de3-e12a-71ba-b1ae-a40595221813 marked as empty. Total empty games: 2
+A user disconnected : vWAzI2QeXXOPTwxTAAAN
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: ZuXTMpCeI7GSsrREAAAO, clientId: deb93a3d-35bd-45d1-bd1d-dae33b91a819
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a23de3-e12a-71ba-b1ae-a40595221813 reactivated. Remaining empty games: 1
+Manager reconnected to game 661494
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: mi1VODb6i1yo0infAAAP, clientId: deb93a3d-35bd-45d1-bd1d-dae33b91a819
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : ZuXTMpCeI7GSsrREAAAO
+Manager disconnected from game 661494
+Game 01a23de3-e12a-71ba-b1ae-a40595221813 marked as empty. Total empty games: 2
+A user disconnected : mi1VODb6i1yo0infAAAP
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a23de3-e12a-71ba-b1ae-a40595221813 removed. Total games: 1
+Game 01a23de3-e157-775d-b498-78c110fdfea1 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 261480 subject: Assigned quiz
+Game 01a23de3-e32b-7202-941a-9fa8d0541c15 added. Total games: 1
+Game 01a23de3-e32b-7202-941a-9fa8d0541c15 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 370710 subject: Test quizz
+Game 01a23de3-e34d-7303-9a61-02a599923402 added. Total games: 2
+Game 01a23de3-e34d-7303-9a61-02a599923402 marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: RXGH7uv4pZiSldzjAAAd, clientId: 6910a0db-a721-4f2e-9d96-3e86257ae66e
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a23de3-e32b-7202-941a-9fa8d0541c15 reactivated. Remaining empty games: 1
+Manager reconnected to game 261480
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: s7KIqshWfUv1AI1MAAAe, clientId: 6910a0db-a721-4f2e-9d96-3e86257ae66e
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : RXGH7uv4pZiSldzjAAAd
+Manager disconnected from game 261480
+Game 01a23de3-e32b-7202-941a-9fa8d0541c15 marked as empty. Total empty games: 2
+A user disconnected : s7KIqshWfUv1AI1MAAAe
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: y27EfTDMwlPBB8PLAAAf, clientId: 6910a0db-a721-4f2e-9d96-3e86257ae66e
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a23de3-e32b-7202-941a-9fa8d0541c15 reactivated. Remaining empty games: 1
+Manager reconnected to game 261480
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: kz9QCmfOX5PoBC1oAAAg, clientId: 6910a0db-a721-4f2e-9d96-3e86257ae66e
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : y27EfTDMwlPBB8PLAAAf
+Manager disconnected from game 261480
+Game 01a23de3-e32b-7202-941a-9fa8d0541c15 marked as empty. Total empty games: 2
+A user disconnected : kz9QCmfOX5PoBC1oAAAg
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a23de3-e32b-7202-941a-9fa8d0541c15 removed. Total games: 1
+Game 01a23de3-e34d-7303-9a61-02a599923402 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mNew game created: 841542 subject: Assigned quiz
+Game 01a23de3-e597-77f1-b781-54aa7f45479d added. Total games: 1
+Game 01a23de3-e597-77f1-b781-54aa7f45479d marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mA user connected: socketId: _3j4oc3q0h2T7eSFAAAi, clientId: b1cffc45-c0e2-4866-9e22-7e927c2059a3
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mA user disconnected : _3j4oc3q0h2T7eSFAAAi
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mGame 01a23de3-e597-77f1-b781-54aa7f45479d removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts
+[22m[39mGame cleanup task stopped
+
+ [31m❯[39m [30m[43m socket [49m[39m packages/socket/src/api/managed-clients.test.ts [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 17103[2mms[22m[39m
+   [31m❯[39m managed-client HTTP/native boundaries [2m(14)[22m
+     [33m[2m✓[22m[39m creates once, lists no credentials, and denies assigning another owner's game[33m 346[2mms[22m[39m
+     [33m[2m✓[22m[39m uses HttpOnly client mode without exposing owner credentials or falling back to them[33m 629[2mms[22m[39m
+     [33m[2m✓[22m[39m starts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation[33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m routes an assigned native room only through its content owner's explicit shared phone line[33m 397[2mms[22m[39m
+     [33m[2m✓[22m[39m charges incorrect and malformed login attempts against a durable bound[33m 792[2mms[22m[39m
+     [32m✓[39m binds real HTTP login budgets to the canonical ingress host and rejects spoofed or duplicate address headers[32m 263[2mms[22m[39m
+     [33m[2m✓[22m[39m launches the original installed custom theme with its music/media and charges/saves under its owner[33m 1071[2mms[22m[39m
+     [32m✓[39m rejects a missing custom theme instead of silently replacing the assigned show[32m 285[2mms[22m[39m
+     [32m✓[39m inspects an existing client and owned quiz without changing assignments or access[32m 214[2mms[22m[39m
+     [32m✓[39m adds one game idempotently while preserving the existing client code, session and other assignments[32m 274[2mms[22m[39m
+     [32m✓[39m rejects operator inspect and assignment across owner, client and quiz boundaries[32m 197[2mms[22m[39m
+     [32m✓[39m keeps a disabled client's code and disabled state when adding an owned game[32m 172[2mms[22m[39m
+     [32m✓[39m enforces the existing 100-game limit atomically without replacing assignments[32m 219[2mms[22m[39m
+[31m     [31m×[31m uses the same validated owner service for operator create/recovery without accepting a foreign quiz[39m[33m 10203[2mms[22m[39m
+   [32m✓[39m keeps cookie-bearing HTTP writes origin-bound despite same-origin polling metadata[32m 137[2mms[22m[39m
+   [33m[2m✓[22m[39m authenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation[33m 554[2mms[22m[39m
+   [33m[2m✓[22m[39m authenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation[33m 660[2mms[22m[39m
+   [32m✓[39m revalidates an ordinary owner's retained authority after display conversion and explicit logout[32m 155[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/api/managed-clients.test.ts[2m > [22mmanaged-client HTTP/native boundaries[2m > [22muses the same validated owner service for operator create/recovery without accepting a foreign quiz
+[31m[1mError[22m: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m packages/socket/src/api/managed-clients.test.ts:[2m979:3[22m[39m
+    [90m977|[39m   })
+    [90m978|[39m
+    [90m979|[39m   it("uses the same validated owner service for operator create/recove…
+    [90m   |[39m   [31m^[39m
+    [90m980|[39m     const requestId = randomUUID()
+    [90m981|[39m     const command = {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 21:50:46
+[2m   Duration [22m 29.37s[2m (tests 59%, transform 30%, import 11%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 8.75s[39m[2m · 30% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

@@ -26,6 +26,7 @@ import {
 import { EVENTS } from "@razzia/common/constants"
 import type {
   ManagedClientCodeResponse,
+  ManagedClientGamesResponse,
   ManagedClientLaunchResponse,
   ManagedClientListResponse,
 } from "@razzia/common/types/managed-clients"
@@ -787,6 +788,238 @@ describe("managed-client HTTP/native boundaries", () => {
     })
     expect(Registry.getInstance().getAllGames()).toHaveLength(0)
   })
+
+  it("inspects an existing client and owned quiz without changing assignments or access", async () => {
+    const created = await createClient([secondId])
+    const before = getAccountDb()
+      .prepare("SELECT * FROM managed_clients WHERE id=?")
+      .get(created.client.id)
+    const assignments = getAccountDb()
+      .prepare("SELECT * FROM managed_client_games WHERE client_id=?")
+      .all(created.client.id)
+    const result = await executeManagedClientOwnerCommand({
+      operation: "inspect",
+      ownerId: owner,
+      clientId: created.client.id,
+      quizId,
+    })
+
+    expect(result).toEqual({ client: created.client, assigned: false })
+    expect(result).not.toHaveProperty("code")
+    expect(
+      getAccountDb()
+        .prepare("SELECT * FROM managed_clients WHERE id=?")
+        .get(created.client.id),
+    ).toEqual(before)
+    expect(
+      getAccountDb()
+        .prepare("SELECT * FROM managed_client_games WHERE client_id=?")
+        .all(created.client.id),
+    ).toEqual(assignments)
+  })
+
+  it("adds one game idempotently while preserving the existing client code, session and other assignments", async () => {
+    const created = await createClient([secondId])
+    const { cookie } = await exchange(created.code)
+    const oldAssignment = getAccountDb()
+      .prepare(
+        "SELECT * FROM managed_client_games WHERE client_id=? AND quiz_id=?",
+      )
+      .get(created.client.id, secondId)
+    const credential = getAccountDb()
+      .prepare("SELECT code_digest,enabled FROM managed_clients WHERE id=?")
+      .get(created.client.id)
+    const command = {
+      operation: "assign",
+      ownerId: owner,
+      clientId: created.client.id,
+      quizId,
+    }
+    const assigned = await executeManagedClientOwnerCommand(command)
+
+    expect(assigned).not.toHaveProperty("code")
+    expect(assigned.client?.id).toBe(created.client.id)
+    expect(assigned.client?.gameIds).toHaveLength(2)
+    expect(assigned.client?.gameIds).toEqual(
+      expect.arrayContaining([secondId, quizId]),
+    )
+    expect(
+      getAccountDb()
+        .prepare(
+          "SELECT * FROM managed_client_games WHERE client_id=? AND quiz_id=?",
+        )
+        .get(created.client.id, secondId),
+    ).toEqual(oldAssignment)
+    expect(
+      getAccountDb()
+        .prepare("SELECT code_digest,enabled FROM managed_clients WHERE id=?")
+        .get(created.client.id),
+    ).toEqual(credential)
+
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5_000)
+    expect(await executeManagedClientOwnerCommand(command)).toEqual(assigned)
+    expect(
+      await executeManagedClientOwnerCommand({
+        ...command,
+        operation: "inspect",
+      }),
+    ).toEqual({ client: assigned.client, assigned: true })
+    const games = await request("/client-access/games", {
+      managed: true,
+      cookie,
+    })
+    expect(games.status).toBe(200)
+    const listed = (await games.json()) as ManagedClientGamesResponse
+    expect(
+      listed.games.map((game) => ({ id: game.id, available: game.available })),
+    ).toEqual(
+      expect.arrayContaining([
+        { id: quizId, available: true },
+        { id: secondId, available: true },
+      ]),
+    )
+    await exchange(created.code)
+    expect(new ManagedClientStore().list(owner)).toHaveLength(1)
+  })
+
+  it("rejects operator inspect and assignment across owner, client and quiz boundaries", async () => {
+    const created = await createClient([secondId])
+    const store = new ManagedClientStore()
+
+    for (const operation of ["inspect", "assign"]) {
+      await expect(
+        executeManagedClientOwnerCommand({
+          operation,
+          ownerId: owner,
+          clientId: created.client.id,
+          quizId: strangerQuizId,
+        }),
+      ).rejects.toMatchObject({ code: "client-game-unavailable" })
+      await expect(
+        executeManagedClientOwnerCommand({
+          operation,
+          ownerId: stranger,
+          clientId: created.client.id,
+          quizId: strangerQuizId,
+        }),
+      ).rejects.toMatchObject({ code: "client-not-found" })
+      await expect(
+        executeManagedClientOwnerCommand({
+          operation,
+          ownerId: owner,
+          clientId: randomUUID(),
+          quizId,
+        }),
+      ).rejects.toMatchObject({ code: "client-not-found" })
+    }
+
+    expect(store.get(owner, created.client.id)).toEqual(created.client)
+    getAccountDb()
+      .prepare("UPDATE accounts SET disabled=1 WHERE id=?")
+      .run(owner)
+    await expect(
+      executeManagedClientOwnerCommand({
+        operation: "assign",
+        ownerId: owner,
+        clientId: created.client.id,
+        quizId,
+      }),
+    ).rejects.toMatchObject({ code: "client-not-found" })
+  })
+
+  it("keeps a disabled client's code and disabled state when adding an owned game", async () => {
+    const created = await createClient([])
+    const store = new ManagedClientStore()
+    store.update(owner, created.client.id, { enabled: false })
+    const credential = getAccountDb()
+      .prepare("SELECT code_digest,enabled FROM managed_clients WHERE id=?")
+      .get(created.client.id)
+    const result = await executeManagedClientOwnerCommand({
+      operation: "assign",
+      ownerId: owner,
+      clientId: created.client.id,
+      quizId,
+    })
+
+    expect(result.client).toMatchObject({
+      id: created.client.id,
+      enabled: false,
+      gameIds: [quizId],
+    })
+    expect(result).not.toHaveProperty("code")
+    expect(
+      getAccountDb()
+        .prepare("SELECT code_digest,enabled FROM managed_clients WHERE id=?")
+        .get(created.client.id),
+    ).toEqual(credential)
+  })
+
+  it("enforces the existing 100-game limit atomically without replacing assignments", async () => {
+    const ids = await withAccount(owner, () =>
+      Array.from(
+        { length: 100 },
+        () => saveQuizz(createQuizz([createQuestion()])).id,
+      ),
+    )
+    const created = await createClient(ids)
+    const command = {
+      operation: "assign",
+      ownerId: owner,
+      clientId: created.client.id,
+      quizId,
+    }
+
+    await expect(
+      executeManagedClientOwnerCommand(command),
+    ).rejects.toMatchObject({ code: "client-invalid-request" })
+    expect(new ManagedClientStore().get(owner, created.client.id)).toEqual(
+      created.client,
+    )
+    expect(
+      await executeManagedClientOwnerCommand({ ...command, quizId: ids[0] }),
+    ).toEqual({ client: created.client })
+  })
+
+  it("runs read-only owner inspection through the enabled production entry without starting MCP", async () => {
+    const created = await createClient([secondId])
+    const result = spawnSync(
+      process.execPath,
+      [
+        "--import",
+        import.meta.resolve("tsx/esm"),
+        fileURLToPath(
+          new URL(
+            "../../../../extensions/src/mcp-app/native-host/production-entry.ts",
+            import.meta.url,
+          ),
+        ),
+        "--managed-client-owner",
+      ],
+      {
+        input: JSON.stringify({
+          operation: "inspect",
+          ownerId: owner,
+          clientId: created.client.id,
+          quizId,
+        }),
+        encoding: "utf8",
+        env: { ...process.env, TADAZZ_MCP_SERVICE_ENABLED: "true" },
+        timeout: 20_000,
+      },
+    )
+
+    expect(result.error).toBeUndefined()
+    expect(result.status, result.stderr).toBe(0)
+    expect(JSON.parse(result.stdout)).toEqual({
+      ok: true,
+      client: created.client,
+      assigned: false,
+    })
+    expect(result.stdout.trim().split("\n")).toHaveLength(1)
+    expect(new ManagedClientStore().get(owner, created.client.id)).toEqual(
+      created.client,
+    )
+  }, 25_000)
 
   it("uses the same validated owner service for operator create/recovery without accepting a foreign quiz", async () => {
     const requestId = randomUUID()

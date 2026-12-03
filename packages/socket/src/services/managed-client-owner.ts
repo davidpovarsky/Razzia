@@ -6,6 +6,7 @@ import type {
 import {
   assignManagedClientGamesValidator,
   createManagedClientValidator,
+  managedClientGameId,
   updateManagedClientValidator,
 } from "@razzia/common/validators/managed-clients"
 import { showThemeRegistry } from "@razzia/extensions/core"
@@ -138,6 +139,20 @@ export class ManagedClientOwnerService {
       validateGames(value.gameIds)
 
       return { client: this.store.assign(ownerId, clientId, value.gameIds) }
+    })
+  }
+
+  /** Add one owned game without replacing assignments or rotating access. */
+  async addGame(ownerId: string, id: string, quizId: string) {
+    requireEnabled()
+    const clientId = parse(clientIdSchema, id)
+    const gameId = parse(managedClientGameId, quizId)
+    this.store.get(ownerId, clientId)
+
+    return await withAccount(ownerId, () => {
+      validateGames([gameId])
+
+      return { client: this.store.addGame(ownerId, clientId, gameId) }
     })
   }
 

@@ -4,6 +4,7 @@ import type {
   ManagedClientCodeResponse,
   ManagedClientSummary,
 } from "@razzia/common/types/managed-clients"
+import { assignManagedClientGamesValidator } from "@razzia/common/validators/managed-clients"
 import { getAccountDb } from "./account-db"
 import { ManagedClientFailure } from "./managed-client-errors"
 
@@ -298,6 +299,47 @@ export class ManagedClientStore {
     notifyManagedClientAccessChanged()
 
     return result
+  }
+
+  /** Additive operator assignment: preserve concurrent assignments and credentials. */
+  addGame(
+    ownerId: string,
+    clientId: string,
+    quizId: string,
+  ): ManagedClientSummary {
+    const result = this.transaction(() => {
+      const prior = this.get(ownerId, clientId)
+
+      if (prior.gameIds.includes(quizId)) {
+        return { client: prior, changed: false }
+      }
+
+      if (
+        !assignManagedClientGamesValidator.safeParse({
+          gameIds: [...prior.gameIds, quizId],
+        }).success
+      ) {
+        throw new ManagedClientFailure("client-invalid-request", 400)
+      }
+
+      const now = this.now()
+      this.db
+        .prepare(
+          "INSERT INTO managed_client_games(client_id,quiz_id,assigned_at) VALUES(?,?,?)",
+        )
+        .run(clientId, quizId, now)
+      this.db
+        .prepare("UPDATE managed_clients SET updated_at=? WHERE id=?")
+        .run(now, clientId)
+
+      return { client: this.get(ownerId, clientId), changed: true }
+    })
+
+    if (result.changed) {
+      notifyManagedClientAccessChanged()
+    }
+
+    return result.client
   }
 
   rotate(ownerId: string, clientId: string): ManagedClientCodeResponse {

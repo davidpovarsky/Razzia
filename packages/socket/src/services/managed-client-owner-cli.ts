@@ -17,6 +17,8 @@ const commandSchema = z.discriminatedUnion("operation", [
     .strict(),
   base.extend({ operation: z.literal("lookup"), requestId: z.uuid() }).strict(),
   base.extend({ operation: z.literal("rotate"), clientId: z.uuid() }).strict(),
+  base.extend({ operation: z.literal("inspect"), clientId: z.uuid() }).strict(),
+  base.extend({ operation: z.literal("assign"), clientId: z.uuid() }).strict(),
 ])
 
 /** Explicit host-operator mode. It never invents a user session or opens a listener. */
@@ -37,6 +39,16 @@ export async function executeManagedClientOwnerCommand(input: unknown) {
       gameIds: [command.quizId],
       requestId: command.requestId,
     })
+  }
+
+  if (command.operation === "inspect") {
+    const client = service.get(command.ownerId, command.clientId)
+
+    return { client, assigned: client.gameIds.includes(command.quizId) }
+  }
+
+  if (command.operation === "assign") {
+    return service.addGame(command.ownerId, command.clientId, command.quizId)
   }
 
   const client =

@@ -4,6 +4,14 @@ import { readProductionMcpConfiguration } from "./production-config.ts"
 declare const __TADAZZ_FULL_SHOW_MANIFEST_SHA256__: string
 
 async function start() {
+  // Host-operator commands use the existing validated, non-listening CLI even
+  // when the downstream MCP host is enabled. Do not start a second server.
+  if (process.argv.slice(2).includes("--managed-client-owner")) {
+    await import("@razzia/socket/index")
+
+    return
+  }
+
   const crypto = readProductionMcpConfiguration()
 
   if (!crypto) {

@@ -54,6 +54,10 @@ Supported commands are:
 {"operation":"create","ownerId":"OWNER_UUID","quizId":"EXISTING_NATIVE_QUIZ_ID","name":"Client name","requestId":"OPERATION_UUID"}
 {"operation":"lookup","ownerId":"OWNER_UUID","quizId":"EXISTING_NATIVE_QUIZ_ID","requestId":"OPERATION_UUID"}
 {"operation":"rotate","ownerId":"OWNER_UUID","quizId":"EXISTING_NATIVE_QUIZ_ID","clientId":"CLIENT_UUID"}
+{"operation":"inspect","ownerId":"OWNER_UUID","quizId":"EXISTING_NATIVE_QUIZ_ID","clientId":"CLIENT_UUID"}
+{"operation":"assign","ownerId":"OWNER_UUID","quizId":"EXISTING_NATIVE_QUIZ_ID","clientId":"CLIENT_UUID"}
 ```
 
 Every command verifies that the real active owner owns the exact quiz through the native catalogue. Create assigns that quiz through the same validated service used by the owner API. Lookup returns metadata only, and rotate also requires that the identified client is assigned that quiz. On an uncertain create result, look up its existing request ID; never retry with a fresh ID. If the original code was lost, rotate deliberately and disclose only the replacement to the owner.
+
+For an existing client, use `inspect` first. It validates the exact active owner, existing client and owned native quiz, then returns the client summary and an `assigned` boolean without changing storage or disclosing a code. `assign` adds that one game transactionally and is safe to repeat: it preserves every other assignment, the client ID, enabled state, code and existing sessions. The normal 100-game limit still applies. It never creates a client, transfers a game between accounts or bypasses tenant ownership. Resolve and verify both ownership and the intended existing client before running it. A game absent from the owner's catalogue remains an explicit error requiring the authorized content-sharing or transfer workflow first.

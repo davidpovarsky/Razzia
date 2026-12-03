@@ -1,0 +1,19 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-managed-assign-20261203[39m
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/managed-clients.test.ts [2m([22m[2m18 tests[22m[2m | [22m[33m17 skipped[39m[2m)[22m[33m 2941[2mms[22m[39m
+   [32m✓[39m managed-client HTTP/native boundaries [2m(14)[22m
+     [33m[2m✓[22m[39m uses the same validated owner service for operator create/recovery without accepting a foreign quiz[33m 2933[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m17 skipped[39m[90m (18)[39m
+[2m   Start at [22m 21:53:44
+[2m   Duration [22m 10.62s[2m (transform 48%, tests 28%, import 24%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 4.94s[39m[2m · 48% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
