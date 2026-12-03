@@ -50,6 +50,25 @@ describe("site metadata policy", () => {
     expect(resolve(path).titleKey).toBe(title)
   })
 
+  it("gives gallery previews their own title and safe game-specific canonical URL", () => {
+    const result = resolve(
+      "/",
+      "?view=preview&game=quiz&token=private&room=123456",
+    )
+    expect(result.isHome).toBe(false)
+    expect(result.titleKey).toBe("Preview")
+    expect(result.previewGameTitle).toBe("The Big Quiz")
+    expect(result.canonical).toBe(
+      "https://example.test/?view=preview&game=quiz",
+    )
+    expect(resolve("/site", "?view=preview&game=unknown").canonical).toBe(
+      "https://example.test/site?view=preview&game=crowd",
+    )
+    expect(
+      resolve("/", "?view=product&game=quiz").previewGameTitle,
+    ).toBeUndefined()
+  })
+
   it("uses platform brand and preserves an explicit native tenant brand", () => {
     expect(resolve("/login", "", "Custom").brand).toBe("Tadazz")
     expect(resolve("/party/abc", "", " Custom ").brand).toBe("Custom")

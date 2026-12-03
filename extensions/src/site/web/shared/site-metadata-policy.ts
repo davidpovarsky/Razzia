@@ -39,6 +39,7 @@ export function resolveSiteMetadata({
       "custom",
       "demo",
       "product",
+      "preview",
       "integrations",
       "support",
     ].includes(requestedView)
@@ -58,6 +59,7 @@ export function resolveSiteMetadata({
     integrations: "AI integrations",
     support: "Support",
     demo: "Try a round",
+    preview: "Preview",
     login: "Log in",
     signup: "Create account",
     verify: "Email verified",
@@ -106,7 +108,7 @@ export function resolveSiteMetadata({
   if ((path === "/" || path === "/site") && view !== "home") {
     canonical.searchParams.set("view", view)
 
-    if (view === "product" && product) {
+    if ((view === "product" || view === "preview") && product) {
       canonical.searchParams.set("game", product.id)
     }
   }
@@ -124,6 +126,7 @@ export function resolveSiteMetadata({
     brand,
     titleKey,
     clientTitleKey,
+    previewGameTitle: label === "preview" ? product?.title : undefined,
     isHome: !native && label === "home",
     canonical: canonical.href,
   }
