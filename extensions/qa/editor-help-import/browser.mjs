@@ -330,7 +330,35 @@ async function rejectFile({ page, context, testCase }, upload, label) {
 }
 async function importExample({ page, context, testCase }, file, expectedKind) {
   await openImport(page)
-  await page.getByTestId("import-file-input").setInputFiles(file)
+
+  if (expectedKind === "advanced") {
+    const dropzone = page.getByTestId("show-import-dropzone")
+    const transfer = await page.evaluateHandle(
+      ({ bytes, name }) => {
+        const data = new DataTransfer()
+        data.items.add(
+          new File([new Uint8Array(bytes)], name, {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          }),
+        )
+
+        return data
+      },
+      { bytes: [...readFileSync(file)], name: path.basename(file) },
+    )
+
+    try {
+      await dropzone.dispatchEvent("dragenter", { dataTransfer: transfer })
+      await expect(dropzone).toHaveClass(/is-dragging/u)
+      await dropzone.dispatchEvent("drop", { dataTransfer: transfer })
+      await expect(dropzone).not.toHaveClass(/is-dragging/u)
+    } finally {
+      await transfer.dispose()
+    }
+  } else {
+    await page.getByTestId("import-file-input").setInputFiles(file)
+  }
+
   const dialog = page.getByTestId("show-import-dialog")
   await expect(dialog).toBeVisible()
   await geometry(page, dialog, "Import preflight dialog")
@@ -417,6 +445,7 @@ async function importExample({ page, context, testCase }, file, expectedKind) {
 
   testCase.imports.push({
     kind: expectedKind,
+    interaction: expectedKind === "advanced" ? "drop" : "file-input",
     quizId,
     cards: authored.cards.length,
     kinds,
