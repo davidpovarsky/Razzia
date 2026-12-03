@@ -1,0 +1,143 @@
+{
+  "source_before_final_build": "36e4c5980a76bee9bd846d03e1da7143a168b7bf",
+  "source_base": "2a157094d9500298259d04890bad69b3bc33ff79",
+  "live_ancestor": "592b7540455b676de702e41d481d36753221e3ca",
+  "checkpoints": [
+    "f87bfa2fda85bc10e4b345f6c6337001cbc3de19",
+    "4561273b054e571f3b3ae02c63df69ffabe49cc0",
+    "41657ecfaa188dc309517b5be96b4154a8e6b9b2"
+  ],
+  "generated_pin_conflict_resolution": "Kept parent pin until official native runtime rebuild; source edits all retained",
+  "initial_web_type_failure": "TS1294 parameter properties; explicit readonly fields preserve runtime semantics and satisfy erasableSyntaxOnly; original failure retained in checks",
+  "checks": [
+    {
+      "check": "wave5-preview-build",
+      "returncode": 0,
+      "seconds": 5.04,
+      "command": [
+        "/usr/local/bin/node",
+        "extensions/qa/build-application-preview.mjs"
+      ]
+    },
+    {
+      "check": "wave5-password-integration",
+      "returncode": 0,
+      "seconds": 18.47,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "packages/socket/src/services/account-security.test.ts",
+        "packages/socket/src/api/owner-password-admission.test.ts",
+        "packages/socket/src/services/account-auth.test.ts",
+        "packages/socket/src/api/routes/auth-admission-security.test.ts",
+        "packages/socket/src/services/password-work.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "wave5-preview-integration",
+      "returncode": 0,
+      "seconds": 11.5,
+      "command": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-wave5-integration-20261204-44c78323/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "src/core/show-authoring.test.ts",
+        "src/core/show-library/application-package-preview.test.ts",
+        "src/core/show-authoring-estimation.test.ts",
+        "src/presentation/show-library-preview/editor-preview-snapshot.test.ts",
+        "src/core/show-library/application-library.test.ts",
+        "src/presentation/show-library-preview/package-preview-scene.test.ts",
+        "src/core/show-library/application-preview-input.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "wave5-socket-types",
+      "returncode": 0,
+      "seconds": 5.64,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "packages/socket/tsconfig.json"
+      ]
+    },
+    {
+      "check": "wave5-web-app-types",
+      "returncode": 1,
+      "seconds": 11.12,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave5-integration-20261204-44c78323/.wave-evidence/web-app.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ]
+    },
+    {
+      "check": "wave5-password-field-compatibility",
+      "returncode": 0,
+      "seconds": 1.32,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "packages/socket/src/services/password-work.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "wave5-web-app-types-fixed",
+      "returncode": 0,
+      "seconds": 16.59,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave5-integration-20261204-44c78323/.wave-evidence/web-app.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ]
+    },
+    {
+      "check": "wave5-web-node-types-fixed",
+      "returncode": 0,
+      "seconds": 0.42,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave5-integration-20261204-44c78323/.wave-evidence/web-node.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.node.json"
+      ]
+    },
+    {
+      "check": "wave5-preview-build-fixed",
+      "returncode": 0,
+      "seconds": 4.52,
+      "command": [
+        "/usr/local/bin/node",
+        "extensions/qa/build-application-preview.mjs"
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "deployed": false
+}

@@ -4,8 +4,8 @@
   "files": [
     {
       "name": "renderer.mjs",
-      "bytes": 3174007,
-      "sha256": "f16810fdb918163743cd7890a9351b18280b99ef83037b3e962c9c76469fccce"
+      "bytes": 3177490,
+      "sha256": "44d5d18feaa644abec379bf8cadc60848b21d6dd13b6de5ebf25e93c78c66b95"
     },
     {
       "name": "renderer.css",
@@ -21,12 +21,12 @@
         "id": "tadazz-native-application",
         "version": "1.0.0"
       },
-      "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+      "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
       "renderer": {
         "id": "tadazz-classic-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "6c4028ca450e9100e5afd8ba5a9e197dc3ff77cc7b6d01ed47a8426c76dba8b1"
+      "rendererBuildSha256": "a9f42129c27d20ba3543102beca70094167e99f278e93535f525c46516d3df83"
     },
     {
       "portVersion": 3,
@@ -35,12 +35,12 @@
         "id": "tadazz-native-application",
         "version": "1.0.0"
       },
-      "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+      "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
       "renderer": {
         "id": "razzia-native-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "6c4028ca450e9100e5afd8ba5a9e197dc3ff77cc7b6d01ed47a8426c76dba8b1"
+      "rendererBuildSha256": "a9f42129c27d20ba3543102beca70094167e99f278e93535f525c46516d3df83"
     },
     {
       "portVersion": 3,
@@ -49,12 +49,12 @@
         "id": "tadazz-native-application",
         "version": "1.0.0"
       },
-      "registrySha256": "f2df518ddff01b3c3aa75382c2632bd1898a510e1d2fde8bcad9a2a6e4cba2b4",
+      "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
       "renderer": {
         "id": "tadazz-original-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "6c4028ca450e9100e5afd8ba5a9e197dc3ff77cc7b6d01ed47a8426c76dba8b1"
+      "rendererBuildSha256": "a9f42129c27d20ba3543102beca70094167e99f278e93535f525c46516d3df83"
     }
   ]
 }
