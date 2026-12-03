@@ -244,7 +244,11 @@ it("uses the source game's latest saved roster for future managed-client rooms",
   expect(game?.contentOwnerId).toBe(ownerId)
   expect(game?.findRosterByPhone(savedParticipant.phoneE164)).toMatchObject({
     rosterPlayerId: savedParticipant.rosterPlayerId,
+    phoneE164: savedParticipant.phoneE164,
+  })
+  expect(game?.getRosterEntry(savedParticipant.rosterPlayerId)).toMatchObject({
     preRegistered: true,
+    status: "not_joined",
   })
 })
 
