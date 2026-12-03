@@ -564,7 +564,7 @@ async function selectExistingQuestion(page) {
   }
 }
 async function verifyExampleImage({ page, context, testCase }) {
-  const assetPath = "/tadazz-show/templates/excel-example.png"
+  const assetPath = "/tadazz-show/originals/royal-quiz/backdrop.png"
   const response = await context.request.get(origin + assetPath, {
     headers: { Authorization: `Bearer ${token}`, Origin: origin },
   })
@@ -574,8 +574,13 @@ async function verifyExampleImage({ page, context, testCase }) {
   const expected = readFileSync(
     path.join(
       repo,
-      "packages/web/public/tadazz-show/templates/excel-example.png",
+      "packages/web/public/tadazz-show/originals/royal-quiz/backdrop.png",
     ),
+  )
+  assert.equal(
+    sha256(expected),
+    "de6b0789fab788d78dae61ea44f490b35500099ee592b5929fcae074ad588f68",
+    "Canonical example source image changed",
   )
   assert.equal(
     sha256(bytes),
@@ -765,10 +770,37 @@ async function checkHelp({ page, context, testCase }, quizId) {
   await expect(previewModal).toBeVisible()
   await expect(previewModal).not.toHaveAttribute("aria-busy", "true")
   testCase.previewObservation = {
+    ready: false,
     statusText: await previewModal
       .locator(".game-preview-message")
       .allTextContents(),
     dismissal: "game-viewer-close",
+  }
+  const nativePreview = previewModal.locator(
+    '[data-native-application-preview][data-preview-ready="true"]',
+  )
+  await expect(nativePreview).toBeVisible({ timeout: 30000 })
+  await expect(previewModal.locator(".game-preview-message")).toHaveCount(0)
+  await expect(
+    previewModal.getByTestId("game-preview-play-pause"),
+  ).toBeVisible()
+  await expect(
+    previewModal.getByTestId("game-preview-play-pause"),
+  ).toBeEnabled()
+  const renderedBounds = await nativePreview.boundingBox()
+  assert(
+    renderedBounds && renderedBounds.width > 0 && renderedBounds.height > 0,
+    "Native full preview has no rendered area",
+  )
+  testCase.previewObservation = {
+    ...testCase.previewObservation,
+    ready: true,
+    statusText: [],
+    renderedBounds,
+    phase: await nativePreview.getAttribute("data-preview-phase"),
+    chapterIndex: await nativePreview.getAttribute(
+      "data-preview-chapter-index",
+    ),
   }
   await screenshot(page, testCase, "preview-before-close")
   await previewModal.getByTestId("game-viewer-close").click()
