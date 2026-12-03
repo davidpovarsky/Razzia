@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "packages/socket/src/api/managed-clients.test.ts",
+    "--project",
+    "socket"
+  ],
+  "returncode": 1,
+  "startedAt": 1796334645.4587617,
+  "finishedAt": 1796334675.650539,
+  "scope": "isolated synthetic managed-client API/operator tests",
+  "productionMutated": false
+}

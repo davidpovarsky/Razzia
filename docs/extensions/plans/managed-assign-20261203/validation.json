@@ -1,0 +1,122 @@
+{
+  "base": "0136fadbadd1f9788335f1d2a1f0450516143418",
+  "branch": "chatgpt/tadazz-managed-assign-20261203",
+  "at": 1796335424.2451205,
+  "scope": "validated existing-client inspect/additive assignment and production CLI dispatch",
+  "productionMutated": false,
+  "checks": [
+    {
+      "name": "managed-api-existing-and-new",
+      "result": "17 PASS / 1 TIMEOUT at default5s",
+      "total": 18,
+      "newPassed": 5,
+      "log": "managed-api-tests.log",
+      "job": "job_c8e0748a7170"
+    },
+    {
+      "name": "existing-cli-recovery-isolated",
+      "result": "PASS",
+      "passed": 1,
+      "outerTimeoutMs": 25000,
+      "existingChildTimeoutMs": 20000,
+      "actualTestSeconds": 2.933,
+      "log": "cli-recovery-check.log",
+      "job": "job_48608c3ecdab"
+    },
+    {
+      "name": "final-additive-assignment-regressions",
+      "result": "PASS",
+      "passed": 5,
+      "log": "managed-new-final.log",
+      "job": "job_4300af6067ad"
+    },
+    {
+      "name": "actual-enabled-production-entry-cli",
+      "result": "PASS",
+      "passed": 1,
+      "log": "production-cli-entry.log",
+      "job": "job_71b409624832"
+    },
+    {
+      "name": "focused-lint-and-socket-typecheck",
+      "result": "PASS",
+      "returncode": 0,
+      "logs": [
+        "lint-verified.log",
+        "typescript-verified.log"
+      ],
+      "job": "job_cc5fe173d6f2"
+    },
+    {
+      "name": "format",
+      "result": "PASS",
+      "tool": "prettier3.9.10"
+    }
+  ],
+  "environmentNotes": [
+    "pnpm executable unavailable; used existing node_modules/vitest/vitest.mjs directly",
+    "First typecheck lacked exact existing MCP dependency symlink; linked base dependency path and typecheck passed; no install",
+    "Isolated sparse checkout reuses compatible existing dependencies without copying or editing them"
+  ],
+  "integrationNotes": [
+    "Security branch renames accessChanged to notifyManagedClientAccessChanged; update new addGame notification call on integration.",
+    "Actual client/owner/game identities and authorized content transfer remain unverified; inspect/assign never bypass tenant ownership.",
+    "Production native entry now forwards explicit owner CLI before MCP startup; same existing strict argument/config validation."
+  ],
+  "sourceInputs": [
+    {
+      "path": "extensions/src/mcp-app/native-host/production-entry.ts",
+      "sha256": "0149fe4995eb8bfe05fbf7aa4248a72dd92a169af05e20b62eaf95c0bbc26ade"
+    },
+    {
+      "path": "packages/socket/src/services/managed-client-owner-cli.ts",
+      "sha256": "59cdf91db796c6295c05bbb90b6fdf4560fa61a80be1749bfbba18370a8a01da"
+    },
+    {
+      "path": "packages/socket/src/services/managed-client-owner.ts",
+      "sha256": "a90ba3225ad567f21111c650466513056932e6435e0dc26918f9c3f06a8b8ac4"
+    },
+    {
+      "path": "packages/socket/src/services/managed-clients.ts",
+      "sha256": "3a682f3daae059d3405b606792194bc137c8ed6776f415b03b79a6bd8315897e"
+    },
+    {
+      "path": "packages/socket/src/api/managed-clients.test.ts",
+      "sha256": "8198092d227d02e601f6c3d88f3960f1875193759f30747bfb52d2d9c5aeac44"
+    },
+    {
+      "path": "docs/extensions/managed-client-access.md",
+      "sha256": "f4f94df3f583a0849c6458409e840fec30d89609614d9dba9d440370aa1853a1"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "managed-api-tests.json",
+      "sha256": "f11807b9dbcd55b6f2dae33a3b11a4fbbf39e5971f38ce85825308f0671aec24"
+    },
+    {
+      "path": "managed-api-tests.log",
+      "sha256": "3f5bfed27d59cbbc6659171da554530aef963d326f1cad0e7cfc162826cbf8c7"
+    },
+    {
+      "path": "cli-recovery-check.log",
+      "sha256": "7a7a57058219b8972f337f532f9b185d09d132818bce49c135a263802c22105c"
+    },
+    {
+      "path": "managed-new-final.log",
+      "sha256": "311f18640d29630885ecba1d0861f99f54116f0fa5d99dfa60920b90524bd074"
+    },
+    {
+      "path": "production-cli-entry.log",
+      "sha256": "1fd0e623776b36a0a58cf00eabbd6d5014f7b31c04ba2999c0d04a98afb50994"
+    },
+    {
+      "path": "lint-verified.log",
+      "sha256": "cd7d641ed7648b2d57848ce1ffdc09d8806b4c9fe6f47fee2239fd5ec7c97234"
+    },
+    {
+      "path": "typescript-verified.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
