@@ -262,3 +262,40 @@ describe("published gallery playback through presenter-controlled milestones", (
     ).toBe(12_000)
   })
 })
+
+describe("preview audio context", () => {
+  it.each([true, false])(
+    "retains context through sound, role and replay changes (published=%s)",
+    async (published) => {
+      const { session, frames } = fixture(published, true)
+      const { signal } = new AbortController()
+      await session.mount({} as HTMLElement, { muted: true })
+      expect(frames.at(-1)?.soundEnabled).toBe(false)
+      await session.setSoundEnabled!(true, signal)
+
+      if (published) {
+        await expect(session.setRole!("manager", signal)).rejects.toThrow(
+          "Preview role unavailable",
+        )
+      }
+
+      if (!published) {
+        await session.setRole!("manager", signal)
+      }
+
+      await session.play()
+      await vi.advanceTimersByTimeAsync(1000)
+      await session.pause()
+      await session.replay(signal)
+      await session.setSoundEnabled!(false, signal)
+      expect(frames.length).toBeGreaterThan(4)
+      expect(
+        frames.every(
+          (frame) =>
+            frame.audioContext === (published ? "gallery-preview" : "gameplay"),
+        ),
+      ).toBe(true)
+      expect(frames.at(-1)?.soundEnabled).toBe(false)
+    },
+  )
+})

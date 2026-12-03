@@ -1,4 +1,5 @@
 import { PlatformButton } from "./platform-controls"
+import type { AudioPlaybackContext } from "../core/audio-playback-context"
 import { resolveGameAudioEffect } from "./game-audio-effects"
 import { PLATFORM_SFX_BY_CUE } from "../core/show-themes/platform-audio"
 import {
@@ -207,6 +208,8 @@ export interface AudioControlState {
 }
 
 export interface AudioCuePlayerProps {
+  /** Local presentation policy; never modifies the saved pack or game. */
+  audioContext?: AudioPlaybackContext
   /** Player role: process permitted interaction effects, without a second music engine. */
   eventOnly?: boolean
   // Timed stage soundtrack, played by this same master pause/mute/volume owner.
@@ -311,6 +314,7 @@ function resolveSoundtrack(
  * survive phase renders; only their sources and gain change.
  */
 export const AudioCuePlayer = ({
+  audioContext = "gameplay",
   eventOnly = false,
   showTrack,
   stageOwnsReveal = false,
@@ -1416,6 +1420,7 @@ export const AudioCuePlayer = ({
 
       const effect = resolveGameAudioEffect({
         name: detail.name ?? "",
+        audioContext,
         audio: suppliedAudioExtras,
         cardAudioCues: phase === "scene" ? undefined : cardAudioCues,
         sceneEffects: sceneAudio?.effects,
@@ -1618,6 +1623,7 @@ export const AudioCuePlayer = ({
     cardAudioCues,
     sceneAudio?.effects,
     phase,
+    audioContext,
   ])
   useEffect(() => {
     if (

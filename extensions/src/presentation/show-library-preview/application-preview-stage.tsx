@@ -56,6 +56,7 @@ import type { PreviewPhase } from "../../core/show-library/primitives"
 import { resolveTadazzStageBackground } from "../../core/tadazz-appearance"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { AudioCuePlayer } from "../audio-cue-player"
+import { isAudioEffectAllowed } from "../../core/audio-playback-context"
 import { resolveTadazzAudioPolicy } from "../tadazz-audio-policy"
 import type { CueId } from "../../core/constants"
 import { NativeQuestionMedia } from "../tadazz-show/native-question-media"
@@ -331,7 +332,10 @@ function NativeApplicationPreviewStage({
     leaderboard: "leaderboard",
   }
   const audition = frame.audioAudition,
-    auditionAudio = audition ? theme.audio[audition.event] : undefined
+    auditionAudio =
+      audition && isAudioEffectAllowed(audition.event, frame.audioContext)
+        ? theme.audio[audition.event]
+        : undefined
   const auditionTrack =
     audition && auditionAudio?.url && !auditionAudio.silent
       ? {
@@ -842,6 +846,7 @@ function NativeApplicationPreviewStage({
             )}
           {!original && questionMedia?.type === "audio" ? nativeMedia : null}
           <AudioCuePlayer
+            audioContext={frame.audioContext}
             cueId={audition ? undefined : audioCue[phase]}
             audioExtras={native.extras.audio}
             cardAudioCues={

@@ -154,6 +154,8 @@ export function createApplicationPreviewSession(options: {
     clock: clock.snapshot(),
     role,
     soundEnabled,
+    audioContext:
+      options.source.kind === "published-demo" ? "gallery-preview" : "gameplay",
     mediaRevealed,
     ...(stagePhase ? { stagePhase } : {}),
     ...(audioAudition ? { audioAudition } : {}),
@@ -374,7 +376,7 @@ export function createApplicationPreviewSession(options: {
     ) {
       // Keep the same session, chapter, elapsed time and media position.
       // A deliberate Pause/seek/close clears the intent and never restarts.
-      void startPlayback().catch(fail)
+      void Promise.resolve(startPlayback()).catch(fail)
     }
   }
   const measured = () => {

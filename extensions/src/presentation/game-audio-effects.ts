@@ -1,4 +1,8 @@
 import type { AudioExtras } from "../core/quiz-extras"
+import {
+  isAudioEffectAllowed,
+  type AudioPlaybackContext,
+} from "../core/audio-playback-context"
 import type {
   CardAudioOverrides,
   CardSoundEffects,
@@ -20,6 +24,7 @@ export interface GameAudioEffect {
 /** The same semantic effect resolver serves live play and every preview. */
 export function resolveGameAudioEffect({
   name,
+  audioContext,
   audio,
   cardAudioCues,
   sceneEffects,
@@ -28,6 +33,7 @@ export function resolveGameAudioEffect({
   fallbackVolume,
 }: {
   name: string
+  audioContext?: AudioPlaybackContext
   audio?: AudioExtras
   cardAudioCues?: CardAudioOverrides | null
   sceneEffects?: CardSoundEffects
@@ -35,6 +41,10 @@ export function resolveGameAudioEffect({
   fallbackUrl?: string
   fallbackVolume?: number
 }): GameAudioEffect | undefined {
+  if (!isAudioEffectAllowed(name, audioContext)) {
+    return { volume: 0, loop: false }
+  }
+
   const themed = theme ? resolveThemeEffect(theme, name) : undefined
   const localPlayerEffect =
     name === "answer-selected" ||

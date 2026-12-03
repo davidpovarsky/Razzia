@@ -5,7 +5,11 @@ import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../../components/game-viewer/GameViewer"
 import { getPublicDemo } from "../../../core/show-library/public-demo-catalogue"
 import { tadaShowV1Schema } from "../../../core/show-authoring-schema"
-import { resolveShowTheme, resolveThemeBackdrop } from "../../../core/show-themes"
+import { authoredShowToNativeBundleDraft } from "../../../core/show-authoring-convert"
+import {
+  resolveShowTheme,
+  resolveThemeBackdrop,
+} from "../../../core/show-themes"
 import { themeSlotForSceneKind } from "../../../presentation/show-themes/scene"
 import { isOriginalThemeId } from "../../../core/show-themes/original-theme-families"
 import {
@@ -99,6 +103,12 @@ function CataloguePlayer({
 }) {
   const { i18n } = useTranslation()
   const show = useMemo(() => tadaShowV1Schema.parse(demo.show), [demo])
+  const audio = useMemo(
+    () =>
+      authoredShowToNativeBundleDraft(show, "gallery-preview").bundleDraft
+        ?.extras.audio,
+    [show],
+  )
   const questions = useMemo(
     () =>
       show.cards.filter(
@@ -176,19 +186,33 @@ function CataloguePlayer({
       ? currentAuthoredScene
       : undefined
   const closingCard = show.cards.find((card) => card.kind === "closing")
-  const activeCard = currentAuthoredScene ?? (phase === "finish" ? closingCard : authoredCard ?? question)
+  const activeCard =
+    currentAuthoredScene ??
+    (phase === "finish" ? closingCard : (authoredCard ?? question))
   const theme = useMemo(
-    () => resolveShowTheme({
-      selection: show.defaults?.showTheme,
-      scope: activeCard?.themeOverrides,
-      role: "player",
-    }),
+    () =>
+      resolveShowTheme({
+        selection: show.defaults?.showTheme,
+        scope: activeCard?.themeOverrides,
+        role: "player",
+      }),
     [show.defaults?.showTheme, activeCard?.themeOverrides],
   )
-  const visualSlot = activeCard && activeCard.kind !== "quiz" && activeCard.kind !== "survey"
-    ? themeSlotForSceneKind(activeCard.kind)
-    : phase === "results" ? "resultsReveal" : phase === "voting" ? "voting" : phase === "intro" ? "opening" : "question"
-  const visualBackdrop = resolveThemeBackdrop(theme, visualSlot, activeCard?.background)
+  const visualSlot =
+    activeCard && activeCard.kind !== "quiz" && activeCard.kind !== "survey"
+      ? themeSlotForSceneKind(activeCard.kind)
+      : phase === "results"
+        ? "resultsReveal"
+        : phase === "voting"
+          ? "voting"
+          : phase === "intro"
+            ? "opening"
+            : "question"
+  const visualBackdrop = resolveThemeBackdrop(
+    theme,
+    visualSlot,
+    activeCard?.background,
+  )
   const { playEffect, musicUrl } = useCatalogueAudio({
     enabled: sound,
     slot:
@@ -203,7 +227,16 @@ function CataloguePlayer({
       familyDemo ? authoredEpoch : "",
     ].join(":"),
     selection: show.defaults?.showTheme,
-    cardAudioCues: question.audioCues,
+    scope: activeCard?.themeOverrides,
+    audio,
+    cardAudioCues:
+      activeCard?.kind === "quiz" || activeCard?.kind === "survey"
+        ? activeCard.audioCues
+        : undefined,
+    sceneAudio:
+      activeCard && activeCard.kind !== "quiz" && activeCard.kind !== "survey"
+        ? activeCard.audio
+        : undefined,
   })
   const compactControls = useCatalogueMobileControls()
   const showMobileQuestion =

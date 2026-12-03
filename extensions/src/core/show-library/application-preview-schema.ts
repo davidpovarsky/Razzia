@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { AUDIO_PLAYBACK_CONTEXTS } from "../audio-playback-context"
 import { tadaShowV1Schema } from "../show-authoring-schema"
 import { demoClockSnapshotSchema } from "./preview-schemas"
 import { compositionDocumentSchema } from "./composition-document"
@@ -19,6 +20,7 @@ export const applicationPreviewFrameSchema = z.strictObject({
   locale: z.enum(["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]),
   reducedMotion: z.boolean(),
   soundEnabled: z.boolean().default(false),
+  audioContext: z.enum(AUDIO_PLAYBACK_CONTEXTS).optional(),
   mediaRevealed: z.boolean().default(false),
   stagePhase: z.literal("lobby").optional(),
   audioAudition: z

@@ -336,3 +336,111 @@ describe("screen-scoped sound effect overrides", () => {
     ).toEqual({ volume: 0, loop: false })
   })
 })
+
+describe("gallery timer-expiry policy before all audio overrides", () => {
+  it.each([
+    "timer-ended",
+    "vote-locked",
+    "phase-timer-ended",
+    "timerExpired",
+    "voteLocked",
+  ])("silences %s even when a fallback recording is supplied", (name) => {
+    expect(
+      resolveGameAudioEffect({
+        name,
+        audioContext: "gallery-preview",
+        audio: packed(),
+        theme: resolveShowTheme({ role: "spectator" }),
+        cardAudioCues: {
+          effects: {
+            "timer-ended": {
+              mode: "custom",
+              url: "/media/card.mp3",
+              volume: 1,
+            },
+          },
+        },
+        sceneEffects: {
+          "timer-ended": { mode: "custom", url: "/media/scene.mp3", volume: 1 },
+        },
+        fallbackUrl: "/sounds/loud-buzzer.mp3",
+        fallbackVolume: 1,
+      }),
+    ).toEqual({ volume: 0, loop: false })
+  })
+
+  it.each(["tadazz-classic", "razzia-original", "family-mixup"])(
+    "preserves live/editor expiry and other gallery effects for %s",
+    (id) => {
+      const theme = resolveShowTheme({
+        selection: { id, version: "1.0.0", legacyPolicy: "theme-defaults" },
+        role: "spectator",
+      })
+      const audio = packed()
+      expect(
+        resolveGameAudioEffect({ name: "timer-ended", audio, theme })?.url,
+      ).toBe("/media/custom-end.mp3")
+      expect(
+        resolveGameAudioEffect({
+          name: "timer-ended",
+          audioContext: "gameplay",
+          audio,
+          theme,
+        })?.url,
+      ).toBe("/media/custom-end.mp3")
+      for (const name of [
+        "timer-start",
+        "timer-tick",
+        "timer-urgent",
+        "timer-final",
+        "countdown-ended",
+        "survey-reveal",
+        "top-pick-reveal",
+        "opening-logo",
+        "podium1",
+        "curtains-closed",
+      ]) {
+        expect(
+          resolveGameAudioEffect({
+            name,
+            audioContext: "gallery-preview",
+            audio,
+            theme,
+          }),
+        ).toEqual(resolveGameAudioEffect({ name, audio, theme }))
+      }
+    },
+  )
+
+  it("keeps custom reveal and selection effects in the gallery", () => {
+    const audio = packed()
+    audio.effects = {
+      "survey-reveal": {
+        mode: "custom",
+        url: "/media/custom-reveal.mp3",
+        volume: 0.27,
+      },
+      "answer-submitted": {
+        mode: "custom",
+        url: "/media/custom-confirm.mp3",
+        volume: 0.2,
+      },
+    }
+    expect(
+      resolveGameAudioEffect({
+        name: "survey-reveal",
+        audioContext: "gallery-preview",
+        audio,
+        theme: resolveShowTheme({ role: "manager" }),
+      }),
+    ).toMatchObject({ url: "/media/custom-reveal.mp3", volume: 0.27 })
+    expect(
+      resolveGameAudioEffect({
+        name: "answer-submitted",
+        audioContext: "gallery-preview",
+        audio,
+        theme: resolveShowTheme({ role: "player" }),
+      }),
+    ).toMatchObject({ url: "/media/custom-confirm.mp3", volume: 0.2 })
+  })
+})

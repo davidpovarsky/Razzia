@@ -1,30 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { AudioExtras } from "../../../core/quiz-extras"
 import type { SoundtrackSlotId } from "../../../core/constants"
-import {
-  resolveEffectiveAudioCue,
-  type CardAudioOverrides,
-} from "../../../core/card-appearance"
-import { PLATFORM_CUE_URLS } from "../../../core/platform-audio-defaults"
+import type { CardAudioOverrides } from "../../../core/card-appearance"
+import type { SceneAudio } from "../../../core/studio-timeline-schema"
+import { resolveGameAudioEffect } from "../../../presentation/game-audio-effects"
+import { resolveCatalogueAudioTrack } from "./catalogue-audio-policy"
 import {
   resolveShowTheme,
   type ShowThemeSelection,
 } from "../../../core/show-themes"
-import {
-  applyThemeAudioDefaults,
-  resolveThemeEffect,
-} from "../../../core/show-themes/audio"
+import { applyThemeAudioDefaults } from "../../../core/show-themes/audio"
 import {
   calibratedMusicVolume,
   shouldSuppressAudioEffect,
 } from "../../../presentation/audio-cue-player"
-
-interface DemoTrack {
-  url: string
-  volume: number
-  loop: boolean
-  startOffsetSeconds: number
-}
 
 /** Public solo play shares the installed game's mix, with one bed and one effect owner. */
 export function useCatalogueAudio({
@@ -32,23 +21,27 @@ export function useCatalogueAudio({
   slot,
   screenKey,
   selection,
+  scope,
   audio,
   cardAudioCues,
+  sceneAudio,
 }: {
   enabled: boolean
   slot: SoundtrackSlotId
   screenKey: string
   selection?: ShowThemeSelection
+  scope?: Parameters<typeof resolveShowTheme>[0]["scope"]
   audio?: AudioExtras
   cardAudioCues?: CardAudioOverrides
+  sceneAudio?: SceneAudio
 }) {
   const manager = useMemo(
-    () => resolveShowTheme({ selection, role: "manager" }),
-    [selection],
+    () => resolveShowTheme({ selection, scope, role: "manager" }),
+    [selection, scope],
   )
   const player = useMemo(
-    () => resolveShowTheme({ selection, role: "player" }),
-    [selection],
+    () => resolveShowTheme({ selection, scope, role: "player" }),
+    [selection, scope],
   )
   const resolved = useMemo(
     () => applyThemeAudioDefaults(manager, audio),
@@ -62,44 +55,21 @@ export function useCatalogueAudio({
   const [closedScreenKey, setClosedScreenKey] = useState<string | null>(null)
   const closed = closedScreenKey === screenKey
   const playedActions = useRef(new Set<string>())
-  const track = useMemo<DemoTrack | null>(() => {
-    const stage = resolved.soundtrack?.[slot]
-    const cardMode = cardAudioCues?.answersMusic?.mode
-    const cardOwnsVoting =
-      slot === "voting" && cardMode !== undefined && cardMode !== "inherit"
-
-    if (!cardOwnsVoting && stage?.mode === "mute") {
-      return null
-    }
-
-    if (!cardOwnsVoting && stage?.mode === "media" && stage.url) {
-      return { ...stage, url: stage.url }
-    }
-
-    if (slot !== "voting") {
-      return null
-    }
-
-    const cue = resolveEffectiveAudioCue({
-      cueId: "answersMusic",
-      globalAudio: resolved,
-      cardAudioCues,
-      defaultUrl: PLATFORM_CUE_URLS.answersMusic,
-      defaultVolume: 0.38,
-      defaultLoop: true,
-    })
-
-    return cue.shouldPlay && cue.url
-      ? {
-          url: cue.url,
-          volume: cue.volume,
-          loop: cue.loop,
-          startOffsetSeconds: 0,
-        }
-      : null
-  }, [resolved, slot, cardAudioCues])
+  const track = useMemo(
+    () =>
+      resolveCatalogueAudioTrack({
+        slot,
+        audio: resolved,
+        cardAudioCues,
+        sceneAudio,
+      }),
+    [resolved, slot, cardAudioCues, sceneAudio],
+  )
 
   useEffect(() => {
+    effect.current?.pause()
+    effect.current?.removeAttribute("src")
+    effect.current?.load()
     setClosedScreenKey(null)
     playedActions.current.clear()
     lastEffect.current = { url: "", at: 0 }
@@ -160,7 +130,14 @@ export function useCatalogueAudio({
         name === "answer-selected" || name === "answer-submitted"
           ? player
           : manager
-      const cue = resolveThemeEffect(role, name)
+      const cue = resolveGameAudioEffect({
+        name,
+        audioContext: "gallery-preview",
+        theme: role,
+        audio,
+        cardAudioCues,
+        sceneEffects: sceneAudio?.effects,
+      })
 
       if (!cue?.url || cue.volume <= 0) {
         return
@@ -199,7 +176,7 @@ export function useCatalogueAudio({
         /* A rejected playback request leaves the current demo state unchanged. */
       })
     },
-    [manager, player, screenKey],
+    [manager, player, screenKey, audio, cardAudioCues, sceneAudio?.effects],
   )
 
   return { playEffect, musicUrl: enabled && !closed ? (track?.url ?? "") : "" }
