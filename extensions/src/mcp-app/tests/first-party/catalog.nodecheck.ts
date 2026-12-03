@@ -125,6 +125,7 @@ expectedThemeRefs.push(
     "mystery-noir",
   ].map((themeId) => [themeId, "1.1.0"]),
   ["family-mixup", "1.0.0"],
+  ["family-mixup", "1.1.0"],
 )
 
 before(async () => {

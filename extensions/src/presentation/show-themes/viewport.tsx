@@ -17,6 +17,8 @@ import {
   type ShowThemeSlotId,
 } from "../../core"
 import { themeAdapterAsset } from "./context"
+import { resolveThemeBackdrop } from "../../core/show-themes/resolve"
+import { themeSlotForSceneKind } from "./scene"
 
 const Layers = createContext<{ target: HTMLElement | null; enabled: boolean }>({
   target: null,
@@ -28,7 +30,8 @@ export function viewportSlot(
   status?: string,
 ): ShowThemeSlotId {
   if (envelope?.phase === "scene") {
-    return "interlude"
+    const scene = envelope.extras?.currentScene as { kind?: string } | undefined
+    return themeSlotForSceneKind(scene?.kind ?? "interlude")
   }
 
   if (status === STATUS.SHOW_ROOM || envelope?.phase === "lobby") {
@@ -66,21 +69,16 @@ export function showViewportStyle(
 
   const slotName = viewportSlot(envelope, status),
     slot = theme.slots[slotName]
-  const asset = theme.definition.assets.find(
-    (candidate) => candidate.id === slot.backgroundAssetId,
-  )?.url
-  const url =
-    (theme.definition.slots[slotName].customMedia === "background"
-      ? slot.mediaUrl
-      : undefined) ??
-    asset ??
-    themeAdapterAsset(theme, "showBackdrop") ??
-    themeAdapterAsset(theme, "questionBackdrop")
+  const backdrop = resolveThemeBackdrop(theme, slotName)
+  const url = backdrop.url ??
+    (slot.inheritance === "independent" ? undefined :
+      themeAdapterAsset(theme, "showBackdrop") ??
+      themeAdapterAsset(theme, "questionBackdrop"))
 
   return {
     backgroundColor: theme.definition.tokens.background,
     backgroundImage: url ? `url(${JSON.stringify(url)})` : "none",
-    backgroundSize: slot.fit ?? "cover",
+    backgroundSize: backdrop.fit,
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
   }

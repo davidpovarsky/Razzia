@@ -1,11 +1,45 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
-import { useEffect, useState } from "react"
-import { useOptionalShowTheme } from "../show-themes/context"
-import { FamilyMixupEvent } from "../family-mixup/FamilyMixupScene"
+import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
+import { useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
+import { FamilyFrame, FamilyMixupEvent } from "../family-mixup/FamilyMixupScene"
+import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useTranslation } from "react-i18next"
 import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 import type { SceneDescriptor } from "./presentation-scene"
 import { CLASSIC_RECAP_MAX_ITEMS } from "./recap-page-limit"
+
+/** Shared native data screens retain their content while the selected theme
+ * owns the surrounding frame. Family is the first compiled implementation. */
+function NativeSceneFrame({ slot, children }: { slot: ShowThemeSlotId; children: ReactNode }) {
+  const theme = useOptionalShowTheme()
+  const activeSlot = useThemeVisualSlot() ?? slot
+  if (!theme || theme.definition.id === "tadazz-classic" || theme.definition.id === "razzia-original") {
+    return children
+  }
+  const tone = theme.slots[activeSlot].surfaceTone
+  const tokens = theme.definition.tokens
+  const isDark = tone === "dark"
+  const ink = isDark ? "#fff5db" : tokens.foreground
+  const content = (
+    <div
+      className="tdz-native-theme-screen"
+      data-native-theme={theme.definition.id}
+      style={{
+        "--native-screen-ink": ink,
+        "--native-screen-accent": isDark ? "#ffdb81" : tokens.accent,
+        "--native-screen-panel": isDark ? "#142a60" : tokens.background,
+        "--native-recap-secondary": ink,
+        color: ink,
+        fontFamily: tokens.fontId === "rubik" ? '"Rubik Variable", Rubik, sans-serif' : "inherit",
+      } as CSSProperties}
+    >
+      {children}
+    </div>
+  )
+  return theme.definition.id === "family-mixup"
+    ? <FamilyFrame slot={slot} className="fm-native-event">{content}</FamilyFrame>
+    : content
+}
 
 // Native Classic custom-screen primitives, shared by the live show and editor.
 // These use the canonical 1920x1080 stage slot and its existing CSS.
@@ -22,6 +56,7 @@ export function TadazzMessageScreen({
   element?: "results" | "leaderboard"
 }) {
   return (
+    <NativeSceneFrame slot={element === "leaderboard" ? "leaderboard" : "resultsReveal"}>
     <div className="tz-x-center" data-testid="tadazz-screen-message" data-studio-element={element}>
       {eyebrow && <div className="tz-x-sub">{eyebrow}</div>}
       {headline && (
@@ -39,6 +74,7 @@ export function TadazzMessageScreen({
         </div>
       )}
     </div>
+    </NativeSceneFrame>
   )
 }
 
@@ -75,6 +111,7 @@ export function TadazzCountdownScreen({
       : Math.max(0, Math.ceil(seconds - controlledTimeMs / 1000))
 
   return (
+    <NativeSceneFrame slot="interlude">
     <div className="tz-x-center" data-testid="tadazz-screen-countdown">
       {title && (
         <div className="tz-x-sub" data-studio-element="title">
@@ -85,6 +122,7 @@ export function TadazzCountdownScreen({
         {displayed}
       </div>
     </div>
+    </NativeSceneFrame>
   )
 }
 
@@ -104,6 +142,7 @@ export function TadazzRecapScreen({
   )
 
   return (
+    <NativeSceneFrame slot="resultsReveal">
     <div className="tz-x-fill" data-testid="tadazz-screen-recap">
       <div className="tz-x-eyebrow">
         {tx("recapEyebrow", "THE AUDIENCE HAS SPOKEN")}
@@ -133,7 +172,7 @@ export function TadazzRecapScreen({
               <div className="tz-rank">{item.questionNumber}</div>
               <div className="tz-team-name">
                 <div
-                  style={{ fontSize: 22, color: "#d1b1ff", fontWeight: 800 }}
+                  style={{ fontSize: 22, color: "var(--native-recap-secondary, #d1b1ff)", fontWeight: 800 }}
                 >
                   {item.questionText}
                 </div>
@@ -156,6 +195,7 @@ export function TadazzRecapScreen({
         })}
       </div>
     </div>
+    </NativeSceneFrame>
   )
 }
 

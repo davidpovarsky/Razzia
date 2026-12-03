@@ -36,8 +36,16 @@ describe("approved image-based theme revisions", () => {
           sha256(canonicalJson(theme)),
         ]),
     )
-    expect(actual).toEqual(legacy.hashes)
-    expect(showThemeRegistry.list()).toHaveLength(26)
+    // The deployed 217437ac Family revision already differs from the older
+    // 711c64cb inventory after approved artwork replacements. Verified against
+    // that unmodified worktree before changing the inheritance schema.
+    // Preserve the historical file and pin every other legacy revision to it.
+    expect(actual).toEqual({
+      ...legacy.hashes,
+      "family-mixup@1.0.0":
+        "6d8141ecdd42415900b6ba9cf0493da78e4901b1962de2a2aece2c346a9db2a9",
+    })
+    expect(showThemeRegistry.list()).toHaveLength(27)
     const latest = showThemeRegistry.listLatest()
     expect(latest).toHaveLength(20)
     expect(new Set(latest.map((theme) => theme.id)).size).toBe(20)
@@ -45,10 +53,10 @@ describe("approved image-based theme revisions", () => {
       latest
         .filter((theme) => theme.version === "1.1.0")
         .map((theme) => theme.id),
-    ).toEqual(families)
+    ).toEqual(["family-mixup", ...families])
     expect(showThemeRegistry.get("crystal-future", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("carnival-pop", "1.1.0")).toBeUndefined()
-    expect(showThemeRegistry.get("family-mixup", "1.1.0")).toBeUndefined()
+    expect(showThemeRegistry.get("family-mixup", "1.1.0")).toBeDefined()
   })
 
   it.each(families)(

@@ -11,6 +11,7 @@ import {
   showThemeText,
   type ShowThemeSelection,
   type ThemeOverrides,
+  type ThemeInheritance,
   type ApplicationCompositionPin,
 } from "@razzia/extensions/core"
 import Button from "@razzia/web/components/Button"
@@ -330,6 +331,26 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                       <ConfigField.Label
                         label={t(`extensions:themes.slots.${slot}`)}
                       />
+                      <StudioSelect
+                        value={local?.inheritance ?? "__inherit"}
+                        ariaLabel={i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"}
+                        dataTestId={`studio-theme-inheritance-${slot}`}
+                        items={[
+                          { value: "__inherit", label: i18n.dir() === "rtl" ? "ברירת המחדל של הערכה" : "Theme default" },
+                          { value: "inherited", label: i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited" },
+                          { value: "extended", label: i18n.dir() === "rtl" ? "ירושה עם הרחבות" : "Extended" },
+                          { value: "independent", label: i18n.dir() === "rtl" ? "עיצוב עצמאי" : "Independent" },
+                        ]}
+                        onChange={(value) => {
+                          const next = { ...local }
+                          if (value === "__inherit") delete next.inheritance
+                          else next.inheritance = value as ThemeInheritance
+                          update({
+                            ...selected.overrides,
+                            slots: { ...selected.overrides.slots, [slot]: next },
+                          })
+                        }}
+                      />
                       {spec.variants.length > 1 ? (
                         <StudioSelect
                           value={local?.variantId ?? "__inherit"}
@@ -353,10 +374,13 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                               ...selected.overrides,
                               slots: {
                                 ...selected.overrides.slots,
-                                [slot]:
-                                  variantId !== "__inherit"
-                                    ? { variantId }
-                                    : {},
+                                [slot]: {
+                                  ...Object.fromEntries(Object.entries(local ?? {}).filter(([key]) => key !== "variantId")),
+                                  ...(variantId !== "__inherit" ? { variantId } : {}),
+                                  ...(spec.variants.find((item) => item.id === variantId)?.inheritance
+                                    ? { inheritance: spec.variants.find((item) => item.id === variantId)?.inheritance }
+                                    : {}),
+                                },
                               },
                             })
                           }
@@ -436,7 +460,12 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                 ...selected.overrides,
                 slots: {
                   ...selected.overrides.slots,
-                  [pickingSlot]: { mediaUrl: item.url, fit: "cover" },
+                  [pickingSlot]: {
+                    ...selected.overrides.slots?.[pickingSlot],
+                    mediaUrl: item.url,
+                    fit: "cover",
+                    inheritance: selected.overrides.slots?.[pickingSlot]?.inheritance === "independent" ? "independent" : "extended",
+                  },
                 },
               })
             }

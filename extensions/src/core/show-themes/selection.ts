@@ -89,7 +89,12 @@ export const themeAssetUrlSchema = z
   .string()
   .refine(isSafeThemeAssetUrl, "Invalid theme asset URL")
 
+/** Visual composition only. The game clock, score, audio and transport are unchanged. */
+export const themeInheritanceSchema = z.enum(["inherited", "extended", "independent"])
+export type ThemeInheritance = z.infer<typeof themeInheritanceSchema>
+
 const visualSelection = z.strictObject({
+  inheritance: themeInheritanceSchema.optional(),
   variantId: identifier.optional(),
   mediaUrl: themeAssetUrlSchema.optional(),
   fit: z.enum(["cover", "contain"]).optional(),
@@ -190,6 +195,7 @@ export function resetThemeSection(
         } else {
           delete value.mediaUrl
           delete value.fit
+          delete value.inheritance
         }
       }
     }

@@ -11,6 +11,8 @@ import {
   type SceneConfig,
   type ShowThemeAudioEvent,
   type ShowThemeSlotId,
+  type ThemeInheritance,
+  type CardBackgroundOverride,
   type ScopedThemeOverrides,
   showThemeText,
 } from "@razzia/extensions/core"
@@ -100,7 +102,7 @@ export function ThemeScopeControls({
     kind === "question"
       ? ["question", "answerCards", "voting", "resultsReveal"]
       : [slot]
-  const change = (overrides: ThemeOverrides, reset = false) => {
+  const change = (overrides: ThemeOverrides, reset = false, background?: CardBackgroundOverride) => {
     let themeOverrides: ScopedThemeOverrides | null = null
 
     try {
@@ -115,7 +117,10 @@ export function ThemeScopeControls({
       return
     }
 
-    const cleared = legacyReset(section, Boolean(sceneId), reset)
+    const cleared = {
+      ...legacyReset(section, Boolean(sceneId), reset),
+      ...(background ? { background } : {}),
+    }
 
     if (sceneId) {
       updateSceneConfig(sceneId, { themeOverrides, ...cleared })
@@ -219,6 +224,39 @@ export function ThemeScopeControls({
         ))
       ) : (
         <>
+          {section === "background" && (
+            <>
+              <label className="text-xs font-medium">
+                {i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"}
+              </label>
+              <StudioSelect
+                value={local.slots?.[slot]?.inheritance ?? "__inherit"}
+                ariaLabel={i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"}
+                dataTestId="studio-card-inheritance"
+                items={[
+                  { value: "__inherit", label: i18n.dir() === "rtl" ? "ברירת המחדל של הערכה" : "Theme default" },
+                  { value: "inherited", label: i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited" },
+                  { value: "extended", label: i18n.dir() === "rtl" ? "ירושה עם הרחבות" : "Extended" },
+                  { value: "independent", label: i18n.dir() === "rtl" ? "עיצוב עצמאי" : "Independent" },
+                ]}
+                onChange={(value) => {
+                  const slots = { ...local.slots }
+                  for (const key of backgroundSlots) {
+                    const previous = { ...slots[key] }
+                    if (value === "__inherit") delete previous.inheritance
+                    else previous.inheritance = value as ThemeInheritance
+                    slots[key] = previous
+                  }
+                  change({ ...local, slots })
+                }}
+              />
+              {theme.slots[slot].inheritance === "independent" && (
+                <p className="text-muted-foreground text-xs">
+                  {i18n.dir() === "rtl" ? "מסך זה אינו יורש את רקע הערכה. מנוע המשחק נשאר משותף." : "This screen does not inherit the theme backdrop. Game logic remains shared."}
+                </p>
+              )}
+            </>
+          )}
           {spec.variants.length > 1 && (
             <StudioSelect
               value={local.slots?.[slot]?.variantId ?? "__inherit"}
@@ -239,7 +277,13 @@ export function ThemeScopeControls({
                   ...local,
                   slots: {
                     ...local.slots,
-                    [slot]: variantId !== "__inherit" ? { variantId } : {},
+                    [slot]: {
+                      ...omitKeys(local.slots?.[slot] ?? {}, ["variantId"]),
+                      ...(variantId !== "__inherit" ? { variantId } : {}),
+                      ...(spec.variants.find((item) => item.id === variantId)?.inheritance
+                        ? { inheritance: spec.variants.find((item) => item.id === variantId)?.inheritance }
+                        : {}),
+                    },
                   },
                 })
               }
@@ -250,7 +294,8 @@ export function ThemeScopeControls({
               ? t("extensions:themes.motionOwned")
               : t("extensions:themes.inherited")}
           </p>
-          {section === "background" && spec.customMedia !== "none" && (
+          {section === "background" &&
+            (spec.customMedia !== "none" || theme.slots[slot].inheritance === "independent") && (
             <Button type="button" size="sm" onClick={() => setPicker(true)}>
               {t("extensions:themes.customMedia")}
             </Button>
@@ -279,9 +324,21 @@ export function ThemeScopeControls({
         onOpenChange={setPicker}
         acceptType="image"
         onSelect={(item) => {
+          // Slots that forbid inherited custom media retain that policy.
+          // Independent cards can author their own validated card background.
+          if (theme.slots[slot].inheritance === "independent" && spec.customMedia === "none") {
+            change(local, false, { url: item.url, fit: "cover", position: "center", overlayOpacity: 0 })
+            setPicker(false)
+            return
+          }
           const slots = { ...local.slots }
           for (const key of backgroundSlots) {
-            slots[key] = { mediaUrl: item.url, fit: "cover" }
+            slots[key] = {
+              ...slots[key],
+              mediaUrl: item.url,
+              fit: "cover",
+              inheritance: slots[key]?.inheritance === "independent" ? "independent" : "extended",
+            }
           }
           change({ ...local, slots })
           setPicker(false)

@@ -6,7 +6,9 @@ import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
 import { useState, type CSSProperties } from "react"
 import { CountdownValue } from "./countdown-value"
 import { presentationNote } from "./presentation-note"
-import { themeAdapterAsset, useOptionalShowTheme } from "../show-themes/context"
+import { themeAdapterAsset, useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
+import { themeSlotAsset } from "../../core/show-themes/resolve"
+import { themeSlotForStageScene } from "../show-themes/scene"
 import {
   TADAZZ_V4_ASSET_BASE,
   TADAZZ_V4_LABELS,
@@ -1009,11 +1011,15 @@ export function StageBackdropV4({
   assetBase: string
 }) {
   const theme = useOptionalShowTheme()
+  const slot = useThemeVisualSlot() ?? themeSlotForStageScene(scene)
   const isShow = TADAZZ_V4_SHOW_SCENES.has(scene)
-  const defaultUrl =
+  const independent = theme?.slots[slot].inheritance === "independent"
+  const defaultUrl = theme ? themeSlotAsset(theme, slot, "backgroundAssetId") : undefined
+  const fallback = independent ? defaultUrl :
+    defaultUrl ??
     themeAdapterAsset(theme, isShow ? "showBackdrop" : "questionBackdrop") ??
     asset(assetBase, isShow ? "show-stage.webp" : "question-bg.webp")
-  const url = data.backgroundUrl || defaultUrl
+  const url = data.backgroundUrl || fallback
 
   return (
     <div
@@ -1025,9 +1031,9 @@ export function StageBackdropV4({
           data.backgroundOverlayOpacity && data.backgroundOverlayOpacity > 0
             ? `linear-gradient(rgba(0, 0, 0, ${data.backgroundOverlayOpacity}), rgba(0, 0, 0, ${data.backgroundOverlayOpacity}))`
             : undefined,
-          ...[...new Set([url, defaultUrl])].map(
-            (value) => `url("${value.replaceAll('"', "%22")}")`,
-          ),
+          ...[...new Set([url, fallback])].filter(
+            (value): value is string => Boolean(value),
+          ).map((value) => `url("${value.replaceAll('"', "%22")}")`),
         ]
           .filter(Boolean)
           .join(", "),

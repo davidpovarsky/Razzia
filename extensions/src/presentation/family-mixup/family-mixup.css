@@ -1598,3 +1598,16 @@
   padding: 3px 10px;
   font-size: 21px;
 }
+
+/* A standalone scene opts out of Family decorative framing; functional parts remain. */
+.fm-world[data-family-inheritance="independent"] .fm-emblem,
+.fm-world[data-family-inheritance="independent"] .fm-buzzer {
+  display: none;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world:not(.fm-dark) .fm-champion-title {
+  color: var(--fm-ink);
+}
+
+.tzv4-stage[data-original-family="family-mixup"] .fm-world:not(.fm-dark) .fm-champion-score {
+  color: var(--fm-blue);
+}

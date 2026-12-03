@@ -1,3 +1,4 @@
+import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupWinner } from "../family-mixup/FamilyMixupScene"
 import {
@@ -45,6 +46,7 @@ import {
 } from "./TadazzStage"
 
 export interface TadazzV4StageAdapterProps extends TadazzStageProps {
+  themeSlot?: ShowThemeSlotId
   livePlayback?: TadazzV4LivePlayback
   v4Labels?: Partial<TadazzV4Labels>
   guessOffLook?: boolean
@@ -90,6 +92,7 @@ export const TadazzV4StageAdapter = forwardRef<
 >(function TadazzV4StageAdapter(
   {
     labels: stageLabelOverrides,
+    themeSlot,
     v4Labels: v4LabelOverrides,
     guessOffLook = false,
     backdropUrl,
@@ -956,6 +959,7 @@ export const TadazzV4StageAdapter = forwardRef<
   return (
     <TadazzV4Stage
       ref={v4Ref}
+      themeSlot={themeSlot}
       initialData={{
         backgroundUrl: backdropUrl,
         backgroundFit: backdropFit,

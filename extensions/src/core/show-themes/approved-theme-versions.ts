@@ -11,6 +11,7 @@ export const APPROVED_THEME_IDS = [
 export type ApprovedThemeId = (typeof APPROVED_THEME_IDS)[number]
 
 export const APPROVED_THEME_VERSION = "1.1.0" as const
+export const FAMILY_INHERITANCE_VERSION = "1.1.0" as const
 
 export function isApprovedThemeId(id: string): id is ApprovedThemeId {
   return (APPROVED_THEME_IDS as readonly string[]).includes(id)
@@ -20,10 +21,12 @@ export function isApprovedThemeId(id: string): id is ApprovedThemeId {
 export function isCompiledOriginalThemeVersion(id: string, version: string) {
   return (
     version === "1.0.0" ||
-    (version === APPROVED_THEME_VERSION && isApprovedThemeId(id))
+    (version === APPROVED_THEME_VERSION && isApprovedThemeId(id)) ||
+    (id === "family-mixup" && version === FAMILY_INHERITANCE_VERSION)
   )
 }
 
 export function currentOriginalThemeVersion(id: string): string {
+  if (id === "family-mixup") return FAMILY_INHERITANCE_VERSION
   return isApprovedThemeId(id) ? APPROVED_THEME_VERSION : "1.0.0"
 }

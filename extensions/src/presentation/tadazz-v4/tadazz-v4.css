@@ -2744,3 +2744,12 @@
   .result-percentage {
   color: var(--cream, #fff5d9);
 }
+
+/* Explicit independent mode suppresses inherited, purely decorative parts.
+ * Semantic controls and room-owned data remain in the existing renderer. */
+.tzv4-stage[data-theme-inheritance="independent"] :is(
+  .ap-event-emblem, .ap-plaque-crest, .ap-noir-seal,
+  .og-atmosphere, .ap-atmosphere, .fm-emblem, .fm-brand
+) {
+  display: none;
+}

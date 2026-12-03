@@ -13,6 +13,7 @@ import {
   resolveShowTheme,
   type ResolvedShowTheme,
   type ShowThemeRole,
+  type ShowThemeSlotId,
   createShowThemeRegistry,
   showThemeRegistry,
 } from "../../core/show-themes/index"
@@ -25,6 +26,9 @@ import {
 } from "../../core/show-library/application-composition-pin"
 
 const ShowThemeContext = createContext<ResolvedShowTheme | null>(null)
+const ThemeVisualSlotContext = createContext<ShowThemeSlotId | null>(null)
+export const ThemeVisualSlotProvider = ThemeVisualSlotContext.Provider
+export const useThemeVisualSlot = () => useContext(ThemeVisualSlotContext)
 
 export const useOptionalShowTheme = () => useContext(ShowThemeContext)
 

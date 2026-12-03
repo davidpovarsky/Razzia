@@ -15,7 +15,8 @@ import {
   StageSceneV4,
   ZWipeV4,
 } from "./components"
-import { showThemeStyle, useOptionalShowTheme } from "../show-themes/context"
+import { showThemeStyle, useOptionalShowTheme, ThemeVisualSlotProvider } from "../show-themes/context"
+import { themeSlotForStageScene } from "../show-themes/scene"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
   OriginalThemeAtmosphere,
@@ -60,6 +61,7 @@ export const TadazzV4Stage = forwardRef<
 >(function TadazzV4Stage(
   {
     initialScene,
+    themeSlot,
     initialData = {},
     assetBase = TADAZZ_V4_ASSET_BASE,
     motionScale = 1,
@@ -523,6 +525,8 @@ export const TadazzV4Stage = forwardRef<
   )
   const scene = view?.scene ?? "interlude"
   const data = view?.data ?? initialData
+  const visualSlot = themeSlot ?? themeSlotForStageScene(scene)
+  const inheritance = theme?.slots[visualSlot].inheritance ?? "inherited"
   const isShow = view ? TADAZZ_V4_SHOW_SCENES.has(view.scene) : true
   const stageStyle: CSSProperties = {
     ...(paletteTheme ? showThemeStyle(paletteTheme) : {}),
@@ -559,12 +563,15 @@ export const TadazzV4Stage = forwardRef<
       className={`tz-viewport tzv4-viewport${className ? ` ${className}` : ""}`}
       data-testid="tadazz-stage-viewport"
     >
+      <ThemeVisualSlotProvider value={visualSlot}>
       <div
         ref={stageRef}
         className={["tzv4-stage", isShow && "stage-show"]
           .filter(Boolean)
           .join(" ")}
         data-theme-palette={paletteTheme?.definition.id}
+        data-theme-inheritance={inheritance}
+        data-theme-slot={visualSlot}
         data-original-family={originalFamily}
         data-original-theme={originalFamily}
         data-original-version={
@@ -584,13 +591,13 @@ export const TadazzV4Stage = forwardRef<
           </style>
         ) : null}
         <StageBackdropV4 scene={scene} data={data} assetBase={assetBase} />
-        <div className="veil" />
+        {inheritance !== "independent" && <div className="veil" />}
         {underlay as ReactNode}
         {originalFamily ? (
           <OriginalThemeAtmosphere family={originalFamily} />
-        ) : (
+        ) : inheritance !== "independent" ? (
           <StageAmbientV4 />
-        )}
+        ) : null}
         {view &&
           data.eventArtworkUrl &&
           ![
@@ -628,6 +635,7 @@ export const TadazzV4Stage = forwardRef<
           </div>
         )}
       </div>
+      </ThemeVisualSlotProvider>
     </div>
   )
 })

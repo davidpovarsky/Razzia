@@ -821,3 +821,19 @@ button.tz-x-pill:hover {
 .tz-opening .tz-opening-sound {
   z-index: 3;
 }
+
+/* Native semantic screens share the active theme palette, not Classic chrome. */
+.tdz-native-theme-screen { position: absolute; inset: 0; }
+.tdz-native-theme-screen :is(.tz-x-headline,.tz-x-title,.tz-x-big,.tz-x-sub,.tz-x-eyebrow,.tz-team-name,.tz-team-score,.tz-rank) {
+  color: var(--native-screen-ink);
+  text-shadow: none;
+}
+.tdz-native-theme-screen .tz-x-underline {
+  background: var(--native-screen-accent);
+  box-shadow: none;
+}
+.tdz-native-theme-screen .tz-recap-row {
+  background: color-mix(in srgb, var(--native-screen-panel) 93%, var(--native-screen-accent));
+  border-color: var(--native-screen-accent);
+  box-shadow: none;
+}
