@@ -475,6 +475,9 @@ export const lobbyPresentationSchema = z.strictObject({
     .optional(),
   showPin: z.boolean().optional(),
   showQr: z.boolean().optional(),
+  /** Public stage: names are never exposed unless explicitly enabled. */
+  playerDisplay: z.enum(["hidden", "connected", "registered"]).optional(),
+  animateConnections: z.boolean().optional(),
 })
 
 export type LobbyPresentation = z.infer<typeof lobbyPresentationSchema>
@@ -545,6 +548,8 @@ export interface PublicFullShowData {
   joinPrimary?: z.infer<typeof lobbyJoinPrimarySchema>
   showPin?: boolean
   showQr?: boolean
+  playerDisplay?: "hidden" | "connected" | "registered"
+  animateConnections?: boolean
   instructions?: string[]
   isLive?: boolean
   tieCandidates?: PublicInterimOption[]

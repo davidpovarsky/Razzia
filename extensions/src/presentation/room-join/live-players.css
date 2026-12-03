@@ -1,0 +1,109 @@
+/* Keeps the theme background still; animate only the changing player card. */
+.tdz-live-lobby {
+  width: min(100%, 1020px);
+  margin: 18px auto;
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 18px;
+  color: #fff8e9;
+  background: rgba(23, 11, 52, .88);
+  max-height: min(38vh, 350px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tdz-live-lobby.td-z-family {
+  background: #fff9ec;
+  border-color: #dec9a8;
+  color: #35456b;
+}
+.tdz-live-lobby__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(14px, 1.6vw, 24px);
+}
+.tdz-live-lobby__summary span { font-variant-numeric: tabular-nums; }
+.tdz-live-lobby__grid {
+  list-style: none;
+  padding: 2px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 8px;
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.tdz-live-lobby__player {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 40px;
+  gap: 8px;
+  padding: 7px 11px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 11px;
+  color: inherit;
+  font-size: clamp(13px,1.35vw,20px);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.td-z-family .tdz-live-lobby__player {
+  background: #fff;
+  border-color: #e4d2b5;
+}
+.tdz-live-lobby__player > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.tdz-live-lobby__player[data-connected="true"] {
+  border-color: #b9d66e;
+}
+.tdz-live-lobby__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #a2a2a9;
+  flex: none;
+}
+.tdz-live-lobby__player[data-connected="true"] .tdz-live-lobby__dot {
+  background: #71b93f;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tdz-live-lobby[data-lobby-animation="enabled"] .tdz-live-lobby__player[data-just-connected="true"] {
+    animation: tdz-lobby-arrival .85s cubic-bezier(.22,.7,.22,1) both;
+  }
+}
+@keyframes tdz-lobby-arrival {
+  from { transform: translateY(7px) scale(.96); box-shadow: 0 0 0 0 #d8fa5440; }
+  50% { transform: translateY(0) scale(1.035); box-shadow: 0 0 0 5px #d8fa5460; }
+  to { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 #d8fa5400; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tdz-live-lobby__player { transition: none; animation: none!important; }
+}
+
+/* The 1920×1080 live stage is absolutely positioned; give the register
+   a reserved band below the joining instructions, never over the title. */
+.tz-x-fill > .tdz-live-lobby {
+  position: absolute;
+  top: 725px;
+  left: 210px;
+  right: 210px;
+  width: auto;
+  margin: 0;
+  max-height: 275px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world.fm-lobby > .tdz-live-lobby {
+  position: absolute;
+  top: 825px;
+  left: 205px;
+  right: 260px;
+  width: auto;
+  margin: 0;
+  max-height: 155px;
+}

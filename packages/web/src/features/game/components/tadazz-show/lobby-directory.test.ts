@@ -85,3 +85,25 @@ it("keeps explicit seating opt-in and all public representatives without inferri
     })
   }
 })
+
+
+it("accepts only authorized public display flags, never contact values", () => {
+  const projected = readPublicLobbyDirectory({
+    playerDisplay: "connected",
+    animateConnections: true,
+    roster: [
+      { id: "registered", label: "Player", connected: true, phoneE164: "PRIVATE" },
+    ],
+    privateContacts: ["PRIVATE"],
+  })
+
+  expect(projected).toEqual({
+    playerDisplay: "connected",
+    animateConnections: true,
+    roster: [{ id: "registered", label: "Player", connected: true }],
+  })
+  expect(JSON.stringify(projected)).not.toContain("PRIVATE")
+  expect(
+    readPublicLobbyDirectory({ playerDisplay: "expose-all", animateConnections: "true" }),
+  ).toEqual({})
+})

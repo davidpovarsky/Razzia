@@ -132,6 +132,35 @@ export default function LobbyPresentationSettings({ value, onChange }: Props) {
           {t("game:showQrCode")}
         </label>
       )}
+      <label className="grid gap-1">
+        {t("extensions:lobbyJoin.playerDisplay", "Player names on screen")}
+        <select
+          className={inputClass}
+          value={value.playerDisplay ?? "hidden"}
+          onChange={(event) =>
+            change({
+              playerDisplay: event.currentTarget.value as
+                "hidden" | "connected" | "registered",
+            })
+          }
+        >
+          <option value="hidden">{t("extensions:lobbyJoin.hidePlayers", "Hide names")}</option>
+          <option value="connected">{t("extensions:lobbyJoin.connectedPlayers", "Connected players only")}</option>
+          <option value="registered">{t("extensions:lobbyJoin.registeredPlayers", "All pre-registered players")}</option>
+        </select>
+      </label>
+      {value.playerDisplay !== undefined && value.playerDisplay !== "hidden" && (
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={value.animateConnections ?? true}
+            onChange={(event) =>
+              change({ animateConnections: event.currentTarget.checked })
+            }
+          />
+          {t("extensions:lobbyJoin.animateConnections", "Animate new connections")}
+        </label>
+      )}
     </fieldset>
   )
 }

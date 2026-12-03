@@ -4,6 +4,7 @@ import { PlatformButton } from "../platform-controls"
 import type { RoomJoin } from "../room-join/contract"
 import { RoomQrCode, RoomJoinMetadata, RoomQrPortal } from "../room-join/view"
 import { FamilyFrame, FamilyEmblem } from "./FamilyMixupScene"
+import type { ReactNode } from "react"
 
 /** Presentation of the authoritative join contract; never invent pins or participant state. */
 export function FamilyMixupLobby({
@@ -12,14 +13,17 @@ export function FamilyMixupLobby({
   isManager,
   onKick,
   text,
+  playerBoard,
 }: {
   join: RoomJoin
   players: ReadonlyArray<{ id: string; username: string; connected: boolean }>
   isManager: boolean
   onKick?: (id: string) => void
   text?: string
+  playerBoard?: ReactNode
 }) {
   const { t } = useTranslation()
+
   return (
     <FamilyFrame className="fm-lobby">
       <h1 className="fm-lobby-heading">Get the family together.</h1>
@@ -67,7 +71,7 @@ export function FamilyMixupLobby({
       <p className="fm-lobby-note">
         {text || "Choose a name. Find your team. Get ready to play."}
       </p>
-      <div className="fm-roster" data-testid="tadazz-lobby-players">
+      {playerBoard ?? <div className="fm-roster" data-testid="tadazz-lobby-players">
         <span className="fm-roster-label">
           {players.filter((player) => player.connected).length} connected
         </span>
@@ -117,7 +121,7 @@ export function FamilyMixupLobby({
             )}
           </span>
         ))}
-      </div>
+      </div>}
       <FamilyEmblem hero />
     </FamilyFrame>
   )

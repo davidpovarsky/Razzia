@@ -987,6 +987,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             isManager={manager}
             fullShowData={extensionState?.extras.lobbyFullShow}
             text={scene.text}
+            players={manager ? managerState.players : undefined}
           />
         )
 

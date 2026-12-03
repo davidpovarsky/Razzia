@@ -62,11 +62,13 @@ export function TadazzLobbyScreen({
   isManager,
   fullShowData: publicData,
   text,
+  players,
 }: {
   inviteCode?: string
   isManager: boolean
   fullShowData?: unknown
   text?: string
+  players?: ReadonlyArray<{ id: string; username: string; connected: boolean }>
 }) {
   const tx = useTadazzShellText()
   const { locked } = useManagerStore()
@@ -86,6 +88,7 @@ export function TadazzLobbyScreen({
       isManager={false}
       fullShowData={fullShowData}
       text={text}
+      players={players}
       tx={tx}
     />
   )

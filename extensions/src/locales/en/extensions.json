@@ -11,7 +11,12 @@
     "israel": "Israel",
     "uk": "United Kingdom",
     "showPin": "Show room PIN",
-    "invalidPhone": "Enter a valid phone number."
+    "invalidPhone": "Enter a valid phone number.",
+    "playerDisplay": "Player names on screen",
+    "hidePlayers": "Hide names",
+    "connectedPlayers": "Connected players only",
+    "registeredPlayers": "All pre-registered players",
+    "animateConnections": "Animate a player when they connect"
   },
   "tabs": {
     "leaderboard": "Leaderboard Policy",

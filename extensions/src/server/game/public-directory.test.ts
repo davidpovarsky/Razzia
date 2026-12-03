@@ -160,6 +160,60 @@ describe("reconciled branch seating directory", () => {
     extras.defaults.lobby.showRoster = false
     expect(buildLobbyDirectory(extras, getLive)).not.toHaveProperty("roster")
   })
+  it("publishes names only with the selected host display mode and never leaks contacts", () => {
+    const extras = fixture(2, false)
+    extras.defaults.lobby = { joinMode: "both", showRoster: false }
+    const alice = entry("Alice", 1, "connected")
+    const bob = entry("Bob", 2, "not_joined")
+    extras.roster.participants = [alice, bob].map((person) => ({
+      rosterPlayerId: person.rosterPlayerId,
+      displayName: person.displayName,
+      phoneE164: person.phoneE164,
+    }))
+    const withMode = (playerDisplay: "hidden" | "connected" | "registered") => {
+      const options = {
+        presentation: {
+          joinMode: "both" as const,
+          playerDisplay,
+          animateConnections: true,
+        },
+        getAssignedDialNumber: () => undefined,
+      }
+      const live = buildFullShowDirectory(extras, [alice, bob], options)
+
+      return buildLobbyDirectory(extras, () => live, options.presentation)
+    }
+    expect(withMode("hidden")).not.toHaveProperty("roster")
+    const connected = withMode("connected")
+    expect(connected.playerDisplay).toBe("connected")
+    expect(connected.roster?.filter((person) => person.connected)).toHaveLength(1)
+    const admittedGuest = { ...entry("Guest", 3), preRegistered: false }
+    const connectedLive = buildFullShowDirectory(extras, [alice, bob, admittedGuest], {
+      presentation: { joinMode: "both", playerDisplay: "connected" },
+      getAssignedDialNumber: () => undefined,
+    })
+    expect(connectedLive.roster?.map((person) => person.label)).toEqual([
+      "Alice",
+      "Guest",
+    ])
+    const all = withMode("registered")
+    expect(all).toMatchObject({
+      playerDisplay: "registered",
+      animateConnections: true,
+      roster: [
+        { id: alice.rosterPlayerId, label: "Alice", connected: true },
+        { id: bob.rosterPlayerId, label: "Bob", connected: false },
+      ],
+    })
+    expect(JSON.stringify(all)).not.toContain("PRIVATE-CONTACT")
+    expect(JSON.stringify(all)).not.toContain("+10000000000")
+    alice.status = "disconnected"
+    bob.status = "connected"
+    expect(
+      withMode("registered").roster?.map((person) => person.connected),
+    ).toEqual([false, true])
+  })
+
   it("tracks registers attached, replaced and removed after the room has opened", () => {
     const extras = fixture(23, false)
     extras.defaults.lobby = { joinMode: "phone-only", showRoster: true }

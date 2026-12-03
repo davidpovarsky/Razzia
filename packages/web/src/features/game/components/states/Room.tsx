@@ -1,6 +1,7 @@
 import { LobbyTeamAssignmentAdapter } from "../tadazz-show/team-adapters"
 import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
 import { NativeRazziaRoomPanel } from "@razzia/extensions/presentation"
+import { readPublicLobbyDirectory } from "../tadazz-show/lobby-directory"
 import { useExtensionState } from "@razzia/web/features/game/contexts/extension-state-context"
 import { EVENTS } from "@razzia/common/constants"
 import type { Player } from "@razzia/common/types/game"
@@ -67,8 +68,10 @@ const Room = ({ data: { text, inviteCode }, readOnly = false }: Props) => {
     })
   }
 
+  const publicRoster = readPublicLobbyDirectory(envelope?.extras.lobbyFullShow)
+
   return (
-    <NativeRazziaRoomPanel join={join} text={text}>
+    <NativeRazziaRoomPanel join={join} text={text} publicRoster={publicRoster}>
       {!readOnly && (
         <>
           <LobbyTeamAssignmentAdapter

@@ -11,7 +11,12 @@
     "israel": "ישראל",
     "uk": "בריטניה",
     "showPin": "הצגת קוד החדר",
-    "invalidPhone": "יש להזין מספר טלפון תקין."
+    "invalidPhone": "יש להזין מספר טלפון תקין.",
+    "playerDisplay": "הצגת שמות שחקנים על המסך",
+    "hidePlayers": "להסתיר שמות",
+    "connectedPlayers": "מחוברים בלבד",
+    "registeredPlayers": "כל הרשומים מראש",
+    "animateConnections": "אנימציה כששחקן מתחבר"
   },
   "tabs": {
     "leaderboard": "הצגת טבלת המובילים",

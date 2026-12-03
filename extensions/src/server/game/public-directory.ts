@@ -59,24 +59,31 @@ function usesSeatingPlan(
 function attendanceRows(
   extras: AnyQuizExtras | null,
   entries?: readonly RosterEntry[],
+  mode: "registered" | "connected" = "registered",
 ): PublicFullShowData["roster"] {
-  if (
-    !extras ||
-    !isQuizExtrasV2(extras) ||
-    !extras.defaults.lobby?.showRoster
-  ) {
+  if (!extras || !isQuizExtrasV2(extras)) {
     return undefined
   }
 
   // A host can attach, replace or remove the register after the room opens.
-  // Live pre-registration is authoritative; guests never become register rows.
-  const participants =
-    entries === undefined
-      ? extras.roster.participants.map((person) => ({
-          ...person,
-          status: "not_joined",
-        }))
-      : entries.filter((person) => person.preRegistered)
+  // Public registered lists contain only pre-registration identities.
+  // Connected-only mode includes admitted guests without their private contacts.
+  let participants: Array<{
+    rosterPlayerId: string
+    displayName: string
+    status: "not_joined" | "connected" | "disconnected"
+  }> = []
+
+  if (entries === undefined) {
+    participants = extras.roster.participants.map((person) => ({
+      ...person,
+      status: "not_joined" as const,
+    }))
+  } else if (mode === "connected") {
+    participants = entries.filter((person) => person.status === "connected")
+  } else {
+    participants = entries.filter((person) => person.preRegistered)
+  }
 
   return participants.slice(0, 2000).map((entry) => ({
     id: entry.rosterPlayerId,
@@ -98,7 +105,19 @@ export function buildFullShowDirectory(
   const seatingPlan = usesSeatingPlan(extras, directory)
   const lobby =
     extras && isQuizExtrasV2(extras) ? extras.defaults.lobby : undefined
-  const roster = attendanceRows(extras, entries)
+  const publishRoster =
+    extras && isQuizExtrasV2(extras) &&
+    (options?.presentation.playerDisplay === "registered" ||
+      options?.presentation.playerDisplay === "connected" ||
+      (options?.presentation.playerDisplay === undefined &&
+        extras.defaults.lobby?.showRoster))
+  const roster = publishRoster
+    ? attendanceRows(
+        extras,
+        entries,
+        options?.presentation.playerDisplay === "connected" ? "connected" : "registered",
+      )
+    : undefined
   const authored = seatingPlan ? (directory?.representatives ?? []) : []
   const connectedTables = new Set<number>()
   const normalize = (name: string) =>
@@ -129,6 +148,12 @@ export function buildFullShowDirectory(
       options?.getAssignedDialNumber,
     ),
     ...(roster ? { roster } : {}),
+    ...(options?.presentation.playerDisplay
+      ? { playerDisplay: options.presentation.playerDisplay }
+      : {}),
+    ...(options?.presentation.animateConnections !== undefined
+      ? { animateConnections: options.presentation.animateConnections }
+      : {}),
     ...(seatingPlan ? { seatingPlan: true } : {}),
     connectedTables: [...connectedTables],
     representatives:
@@ -170,8 +195,16 @@ export function buildLobbyDirectory(
     isLive: live?.isLive ?? false,
     ...projection,
     ...(lobby?.instructions ? { instructions: lobby.instructions } : {}),
-    ...(lobby?.showRoster
+    ...(policy?.playerDisplay === "registered" ||
+    policy?.playerDisplay === "connected" ||
+    (policy?.playerDisplay === undefined && lobby?.showRoster)
       ? { roster: live?.roster ?? attendanceRows(extras) ?? [] }
+      : {}),
+    ...(policy?.playerDisplay
+      ? { playerDisplay: policy.playerDisplay }
+      : {}),
+    ...(policy?.animateConnections !== undefined
+      ? { animateConnections: policy.animateConnections }
       : {}),
   }
 

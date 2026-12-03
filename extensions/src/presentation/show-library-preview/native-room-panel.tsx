@@ -4,6 +4,7 @@ import NativeButton from "../../../../packages/web/src/components/Button"
 import { SeatingPlan } from "../tadazz-v4/reference-story/SeatingPlan"
 import { STORY_ASSETS } from "../tadazz-v4/reference-story/assets"
 import { useRef, useState, type ReactNode } from "react"
+import { LiveLobbyPlayers, type LobbyPlayerRow } from "../room-join/live-players"
 import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
 import { Lock, Maximize2, X } from "lucide-react"
@@ -21,10 +22,16 @@ export function NativeRazziaRoomPanel({
   join,
   text,
   children,
+  publicRoster,
 }: {
   join: RoomJoin
   text: string
   children?: ReactNode
+  publicRoster?: {
+    playerDisplay?: "hidden" | "connected" | "registered"
+    roster?: LobbyPlayerRow[]
+    animateConnections?: boolean
+  }
 }) {
   const { locked, webUrl } = join
   const [qrOpen, setQrOpen] = useState(false)
@@ -142,6 +149,31 @@ export function NativeRazziaRoomPanel({
       </div>
 
       <RoomJoinMetadata join={join} includePhone={false} />
+      {publicRoster?.playerDisplay && publicRoster.playerDisplay !== "hidden" && (
+        <LiveLobbyPlayers
+          players={
+            publicRoster.playerDisplay === "connected"
+              ? (publicRoster.roster ?? []).filter((row) => row.connected)
+              : (publicRoster.roster ?? [])
+          }
+          theme="classic"
+          animate={publicRoster.animateConnections !== false}
+          tx={(_key, fallback, variables) => {
+            const connected =
+              typeof variables?.connected === "number"
+                ? String(variables.connected)
+                : ""
+            const total =
+              typeof variables?.total === "number"
+                ? String(variables.total)
+                : ""
+
+            return fallback
+              .replace("{{connected}}", connected)
+              .replace("{{total}}", total)
+          }}
+        />
+      )}
       <h2 className="mb-6 text-4xl font-bold text-white drop-shadow-lg">
         {t(text)}
       </h2>
@@ -168,6 +200,8 @@ export function NativeClassicLobbyPanel({
     dialNumber?: string
     instructions?: string[]
     roster?: Array<{ id: string; label: string; connected: boolean }>
+    playerDisplay?: "hidden" | "connected" | "registered"
+    animateConnections?: boolean
     representatives?: Array<{ table: number; name: string }>
     connectedTables?: number[]
     seatingPlan?: boolean
@@ -182,8 +216,34 @@ export function NativeClassicLobbyPanel({
   const kick = (id: string) => onKick?.(id)
   // Creating Worlds is a hosted table show: show join code AND the full live
   // 40-representative roster in ONE public screen, without four follow-up pages.
-  const representatives = fullShowData?.representatives
+  const representatives =
+    fullShowData?.playerDisplay === undefined
+      ? fullShowData?.representatives
+      : undefined
   const theme = useOptionalShowTheme()
+  // The public room never falls back to private manager names: host and
+  // projector receive the same server-approved rows.
+  const mode = fullShowData?.playerDisplay
+  const register = fullShowData?.roster ?? []
+  let publicPlayers: LobbyPlayerRow[] = []
+
+  if (mode === "registered") {
+    publicPlayers = register
+  } else if (mode === "connected") {
+    publicPlayers = register.filter((row) => row.connected)
+  }
+
+  const playerBoard =
+    mode && mode !== "hidden"
+      ? (
+          <LiveLobbyPlayers
+            players={publicPlayers}
+            animate={fullShowData.animateConnections !== false}
+            theme={theme?.definition.id === "family-mixup" ? "family" : "classic"}
+            tx={tx}
+          />
+        )
+      : null
 
   if (
     theme?.definition.id === "family-mixup" &&
@@ -197,6 +257,7 @@ export function NativeClassicLobbyPanel({
         isManager={isManager}
         onKick={onKick}
         text={text}
+        playerBoard={playerBoard}
       />
     )
   }
@@ -275,7 +336,12 @@ export function NativeClassicLobbyPanel({
               </ol>
             </section>
           )}
-          {roster.length > 0 && (
+          {playerBoard && (
+            <section style={{ minHeight: 0, overflow: "auto" }}>
+              {playerBoard}
+            </section>
+          )}
+          {!playerBoard && roster.length > 0 && mode === undefined && (
             <section
               data-testid="tadazz-lobby-register"
               style={{
@@ -555,12 +621,14 @@ export function NativeClassicLobbyPanel({
             </div>
           </div>
         )}
-        <div>
-          <div className="tz-lobby-label">{t("game:joinInstruction")}</div>
-          <div className="tz-lobby-url" data-testid="tadazz-lobby-url">
-            {host || webUrl}
+        {join.showWeb && (
+          <div>
+            <div className="tz-lobby-label">{t("game:joinInstruction")}</div>
+            <div className="tz-lobby-url" data-testid="tadazz-lobby-url">
+              {host || webUrl}
+            </div>
           </div>
-        </div>
+        )}
         {join.showPin && (
           <div>
             <div className="tz-lobby-label">{t("game:gamePinLabel")}</div>
@@ -617,7 +685,8 @@ export function NativeClassicLobbyPanel({
           ))}
       </div>
       <RoomJoinMetadata join={join} includePhone={false} />
-      {isManager && (
+      {playerBoard}
+      {isManager && mode === undefined && (
         <>
           <div className="tz-lobby-count" data-testid="tadazz-lobby-count">
             <span>{t(text || "game:waitingForPlayers")}</span>{" "}

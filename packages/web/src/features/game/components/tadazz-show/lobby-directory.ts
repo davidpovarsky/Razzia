@@ -14,6 +14,8 @@ export interface PublicLobbyDirectory {
   joinPrimary?: PublicFullShowData["joinPrimary"]
   showPin?: boolean
   showQr?: boolean
+  playerDisplay?: "hidden" | "connected" | "registered"
+  animateConnections?: boolean
   instructions?: string[]
 }
 
@@ -55,6 +57,14 @@ export function readPublicLobbyDirectory(
     ...(joinPrimary.success ? { joinPrimary: joinPrimary.data } : {}),
     ...(typeof source.showPin === "boolean" ? { showPin: source.showPin } : {}),
     ...(typeof source.showQr === "boolean" ? { showQr: source.showQr } : {}),
+    ...(source.playerDisplay === "hidden" ||
+    source.playerDisplay === "connected" ||
+    source.playerDisplay === "registered"
+      ? { playerDisplay: source.playerDisplay }
+      : {}),
+    ...(typeof source.animateConnections === "boolean"
+      ? { animateConnections: source.animateConnections }
+      : {}),
     ...(Array.isArray(source.instructions)
       ? {
           instructions: source.instructions
