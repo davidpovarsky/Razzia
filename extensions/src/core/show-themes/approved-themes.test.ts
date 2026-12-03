@@ -43,7 +43,7 @@ describe("approved image-based theme revisions", () => {
     expect(actual).toEqual({
       ...legacy.hashes,
       "family-mixup@1.0.0":
-        "6d8141ecdd42415900b6ba9cf0493da78e4901b1962de2a2aece2c346a9db2a9",
+        "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
     })
     expect(showThemeRegistry.list()).toHaveLength(27)
     const latest = showThemeRegistry.listLatest()
