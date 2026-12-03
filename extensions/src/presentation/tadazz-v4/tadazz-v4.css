@@ -2703,7 +2703,7 @@
   padding-block-start: 28px !important;
 }
 .tzv4-stage .ap-world .og-answers[data-images="true"] .answer-result-badge {
-  max-width: calc(100% - 64px);
+  max-width: calc(100% - 108px);
 }
 .tzv4-stage[data-theme-palette] {
   --result-badge-bg: var(--lime);

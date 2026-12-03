@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import "./live-players.css"
 
 export interface LobbyPlayerRow {
@@ -31,8 +31,22 @@ export function LiveLobbyPlayers({
   tx: (key: string, fallback: string, vars?: Record<string, unknown>) => string
 }) {
   const previous = useRef<readonly LobbyPlayerRow[] | null>(null)
-  const [highlights, setHighlights] = useState<string[]>([])
-  const current = players.filter((player) => player.id && player.label.trim())
+  const timeouts = useRef(new Map<string, number>())
+  const [highlights, setHighlights] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  )
+  const current = useMemo(
+    () => players.filter((player) => player.id && player.label.trim()),
+    [players],
+  )
+
+  useEffect(() => {
+    const pending = timeouts.current
+    return () => {
+      for (const timeout of pending.values()) window.clearTimeout(timeout)
+      pending.clear()
+    }
+  }, [])
 
   useEffect(() => {
     const changed =
@@ -45,13 +59,25 @@ export function LiveLobbyPlayers({
       return
     }
 
-    setHighlights(changed)
-    const timeout = window.setTimeout(() => setHighlights([]), 2300)
+    setHighlights((active) => new Set([...active, ...changed]))
+    const pending = timeouts.current
+    for (const id of changed) {
+      window.clearTimeout(pending.get(id))
+      pending.set(
+        id,
+        window.setTimeout(() => {
+          pending.delete(id)
+          setHighlights((active) => {
+            const remaining = new Set(active)
+            remaining.delete(id)
+            return remaining
+          })
+        }, 1100),
+      )
+    }
+  }, [current, animate])
 
-    return () => window.clearTimeout(timeout)
-  }, [players, animate])
-
-  const entering = new Set(highlights)
+  if (current.length === 0) return null
 
   return (
     <section
@@ -75,7 +101,7 @@ export function LiveLobbyPlayers({
             key={player.id}
             className="tdz-live-lobby__player"
             data-connected={player.connected}
-            data-just-connected={animate && entering.has(player.id)}
+            data-just-connected={animate && player.connected && highlights.has(player.id)}
           >
             <i aria-hidden="true" className="tdz-live-lobby__dot" />
             <span dir="auto">{player.label}</span>

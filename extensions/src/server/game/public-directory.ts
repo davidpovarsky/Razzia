@@ -55,7 +55,13 @@ function usesSeatingPlan(
   )
 }
 
-/** Only a show that opts into a public register publishes these three fields. */
+/** Saved table shows keep their seating configuration instead of list defaults. */
+export function usesSavedLobbyDirectory(extras: AnyQuizExtras | null): boolean {
+  const directory = directoryScene(extras)
+  return Boolean(directory?.dialNumber) || usesSeatingPlan(extras, directory)
+}
+
+/** Publish only the identity, display name and connection state of public rows. */
 function attendanceRows(
   extras: AnyQuizExtras | null,
   entries?: readonly RosterEntry[],

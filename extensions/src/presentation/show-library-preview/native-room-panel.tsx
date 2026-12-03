@@ -310,7 +310,7 @@ export function NativeClassicLobbyPanel({
             bottom: 90,
             display: "grid",
             gridTemplateColumns:
-              instructions.length && roster.length ? "1fr 1fr" : "1fr",
+              instructions.length && roster.length ? "minmax(0, 1fr) minmax(0, 2fr)" : "1fr",
             gap: 40,
           }}
         >
@@ -338,9 +338,9 @@ export function NativeClassicLobbyPanel({
             </section>
           )}
           {playerBoard && (
-            <section style={{ minHeight: 0, overflow: "auto" }}>
+            <div className="tz-phone-lobby-players">
               {playerBoard}
-            </section>
+            </div>
           )}
           {!playerBoard && roster.length > 0 && mode === undefined && (
             <section

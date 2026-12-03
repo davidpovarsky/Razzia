@@ -75,7 +75,7 @@ describe("reconciled branch seating directory", () => {
   it("shows the selected shared line and mandatory PIN on a live phone lobby", () => {
     const getDirectory = (joinMode: "phone-only" | "web-only") =>
       buildFullShowDirectory(null, [], {
-        presentation: { joinMode, phoneRegion: "uk", showPin: false },
+        presentation: { joinMode, phoneRegion: "uk" },
         getAssignedDialNumber: () => undefined,
         getSharedDialNumber: (region) =>
           region === "uk" ? "+442079460000" : "+972795550000",
@@ -91,6 +91,40 @@ describe("reconciled branch seating directory", () => {
       showPin: true,
     })
     expect(getDirectory("web-only")).not.toHaveProperty("dialNumber")
+  })
+
+  it("uses the UK shared line with a hidden code and registered names by default", () => {
+    const extras = fixture()
+    extras.scenes = {}
+    const session = new ExtensionGameSession("test-default-lobby", extras)
+    const policy = session.getLobbyPresentation()
+    expect(policy).toEqual({
+      joinMode: "phone-only",
+      phoneRegion: "uk",
+      showPin: false,
+      playerDisplay: "registered",
+    })
+    const registered = entry("Registered contestant")
+    const guest = { ...entry("Guest"), preRegistered: false }
+    const live = buildFullShowDirectory(extras, [registered, guest], {
+      presentation: policy,
+      getAssignedDialNumber: () => undefined,
+      getSharedDialNumber: (region) =>
+        region === "uk" ? "+442079460000" : undefined,
+    })
+    expect(live).toMatchObject({
+      dialNumber: "+442079460000",
+      showPin: false,
+      roster: [
+        {
+          id: registered.rosterPlayerId,
+          label: "Registered contestant",
+          connected: true,
+        },
+      ],
+    })
+    expect(live.roster).toHaveLength(1)
+    expect(live.roster?.[0]).not.toHaveProperty("phoneE164")
   })
 
   it("changes the public lobby from the host override while keeping the other line private", () => {

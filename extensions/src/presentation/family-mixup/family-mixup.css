@@ -2025,6 +2025,11 @@
   grid-auto-rows: 88px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture .fm-answers[data-count="5"][data-images="true"] {
+  grid-auto-rows: 88px;
+  row-gap: 48px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
   .fm-world .fm-choice > .answer-result-badge {
   inset-block: auto calc(100% + 7px);
   inset-inline: 14px auto;

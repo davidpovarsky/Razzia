@@ -486,6 +486,13 @@ export type LobbyPresentation = z.infer<typeof lobbyPresentationSchema>
 
 export type LobbyPhoneRegion = z.infer<typeof lobbyPhoneRegionSchema>
 
+export const defaultLobbyPresentation = {
+  joinMode: "phone-only",
+  phoneRegion: "uk",
+  showPin: false,
+  playerDisplay: "registered",
+} as const satisfies LobbyPresentation
+
 export function getLobbyPhoneRegion(number: string): "il" | "uk" | undefined {
   const digits = number.replace(/[^0-9]/gu, "").replace(/^00/u, "")
 
@@ -520,7 +527,7 @@ export function projectLobbyJoin(
   const sharedLine = joinMode === "web-only" ? undefined : shared?.(region)
   const dialNumber = authoredLine ?? sharedLine ?? assigned?.(region)
   const usesSharedLine = Boolean(sharedLine && dialNumber === sharedLine)
-  const showPin = usesSharedLine || policy?.showPin
+  const showPin = policy?.showPin ?? (usesSharedLine ? true : undefined)
 
   return {
     joinMode,

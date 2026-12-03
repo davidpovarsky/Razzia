@@ -1,9 +1,10 @@
 // oxlint-disable eslint/max-params -- Preserve the existing explicit identity, revision, role and abort arguments at this adapter boundary.
-import { buildLobbyDirectory } from "./public-directory"
+import { buildLobbyDirectory, usesSavedLobbyDirectory } from "./public-directory"
 import {
   extensionCommandSchema,
   isQuizExtrasV2,
   lobbyPresentationSchema,
+  defaultLobbyPresentation,
   type LobbyPresentation,
   normalizeLegacyStageLook,
   resolveStageLook,
@@ -368,7 +369,10 @@ export class ExtensionGameSession {
         ? this.extras.defaults.lobby
         : undefined
 
-    return lobbyPresentationSchema.strip().parse(lobby ?? {})
+    return lobbyPresentationSchema.strip().parse(
+      lobby ??
+        (usesSavedLobbyDirectory(this.extras) ? {} : defaultLobbyPresentation),
+    )
   }
 
   setLobbyPresentation(presentation: LobbyPresentation) {

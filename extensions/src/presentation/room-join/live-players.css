@@ -107,3 +107,92 @@
   margin: 0;
   max-height: 155px;
 }
+
+.tz-phone-lobby-players {
+  min-height: 0;
+  overflow: auto;
+}
+.tdz-live-lobby.td-z-family {
+  padding: 20px 24px;
+  gap: 12px;
+  border: 2px solid #d9ad52;
+  border-radius: 24px;
+  background: #fff8eb;
+  color: #173269;
+  box-shadow: 0 9px 0 #d7bf93, 0 17px 26px #2b246329;
+}
+.tz-phone-lobby-players .tdz-live-lobby.td-z-family {
+  width: 100%;
+  max-height: calc(100% - 12px);
+  margin: 0;
+}
+.td-z-family .tdz-live-lobby__summary {
+  gap: 16px;
+  font-size: 29px;
+  font-weight: 850;
+  line-height: 1.12;
+}
+.td-z-family .tdz-live-lobby__summary span {
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: #2549c7;
+  color: #fffaf0;
+  font-size: 21px;
+}
+.td-z-family .tdz-live-lobby__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 13px 14px;
+  padding: 8px 8px 14px;
+}
+.td-z-family .tdz-live-lobby__player {
+  min-height: 66px;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 2px solid #cdd7ef;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #fff, #f4f7ff);
+  color: #173269;
+  font-family: "Rubik Variable", Rubik, Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 750;
+  box-shadow: 0 4px 0 #dce3f3;
+}
+.td-z-family .tdz-live-lobby__player[data-connected="true"] {
+  border-color: #2549c7;
+  background: linear-gradient(155deg, #fffdf0, #e5eeff);
+  box-shadow: 0 4px 0 #aabdf5, inset 0 0 12px #fbd77a4a;
+}
+.td-z-family .tdz-live-lobby__dot {
+  width: 14px;
+  height: 14px;
+  background: #8393b3;
+}
+.td-z-family .tdz-live-lobby__player[data-connected="true"] .tdz-live-lobby__dot {
+  background: #ffd069;
+  outline: 2px solid #916a20;
+  box-shadow: 0 0 12px #eeb338b3;
+}
+.td-z-family .tdz-live-lobby__player > span[aria-label] {
+  color: #2549c7;
+  font-weight: 900;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tdz-live-lobby.td-z-family[data-lobby-animation="enabled"]
+    .tdz-live-lobby__player[data-just-connected="true"] {
+    animation: tdz-family-lobby-arrival .9s cubic-bezier(.22,.7,.22,1) both;
+  }
+}
+@keyframes tdz-family-lobby-arrival {
+  from {
+    transform: translateY(5px) scale(.975);
+    box-shadow: 0 3px 0 #aabdf5, inset 0 0 4px #ffd47a35;
+  }
+  40% {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 4px 0 #ac811d, 0 0 16px 3px #fac85eb0, inset 0 0 20px #ffd47ab0;
+  }
+  to {
+    transform: none;
+    box-shadow: 0 4px 0 #aabdf5, inset 0 0 12px #fbd77a4a;
+  }
+}
