@@ -1,5 +1,7 @@
 /** Downstream HTTP adapters. These routes are not part of Razzia upstream. */
 import { zValidator } from "@hono/zod-validator"
+import { bodyLimit } from "hono/body-limit"
+import { requirePilotBackendSecret } from "@razzia/socket/services/pilot-auth"
 import {
   normalizePhoneE164,
   parseRosterImportFile,
@@ -287,18 +289,12 @@ export const gameExtensionRoutes = apiFactory
   )
   .post(
     "/pilot-phone",
+    requirePilotBackendSecret,
+    // This protocol contains only short scalar fields; authenticate before
+    // reading or validating an untrusted request body.
+    bodyLimit({ maxSize: 16 * 1024 }),
     zValidator("json", pilotPhoneBodySchema, i18nHook),
     (c) => {
-      const expectedSecret = process.env.TADA_PILOT_SECRET
-      const providedSecret = c.req.header("x-tada-pilot-secret") ?? ""
-
-      if (!expectedSecret || providedSecret !== expectedSecret) {
-        return c.json(
-          { error: "errors:auth.unauthorized" },
-          StatusCodes.UNAUTHORIZED,
-        )
-      }
-
       const body = c.req.valid("json")
       const registry = Registry.getInstance()
       const resolved = resolvePilotTargetGame(registry, body)

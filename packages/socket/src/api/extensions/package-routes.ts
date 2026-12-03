@@ -1,7 +1,7 @@
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { HTTPException } from "hono/http-exception"
-import { getCookie, setCookie } from "hono/cookie"
+import { setCookie } from "hono/cookie"
 import { zValidator } from "@hono/zod-validator"
 import { z } from "zod"
 import { SESSION_ROLES } from "@razzia/common/constants"
@@ -28,7 +28,6 @@ import {
 import { themeWorkspacePrincipal } from "@razzia/socket/services/theme-installation"
 import { packageTransfers } from "@razzia/socket/services/package-transfers"
 import Registry from "@razzia/socket/services/registry"
-import { verifyMediaAccess } from "@razzia/socket/services/media-access"
 import { canHostGame } from "@razzia/socket/services/managed-client-authorization"
 import { isManagedClientRequest } from "@razzia/socket/services/managed-client-session"
 import {
@@ -107,6 +106,10 @@ app.get("/runtime/:source/:themeId", async (c) => {
   const roomId = c.req.query("roomId")
   const game = roomId ? Registry.getInstance().getGameById(roomId) : null
 
+  if (roomId !== undefined && !game) {
+    return c.json({ error: "not-found" }, 404)
+  }
+
   if (isManagedClientRequest(c)) {
     if (!claims?.managedClientId) {
       return c.json({ error: "client-session-expired" }, 401)
@@ -117,33 +120,16 @@ app.get("/runtime/:source/:themeId", async (c) => {
     }
 
     owner = game.contentOwnerId
+  } else if (game) {
+    // A projector URL is a deliberately shareable read capability. It grants
+    // only this room's selected theme below, never the owner's package library.
+    // A signed-in viewer receives the same narrow public grant as a guest.
+    owner = game.contentOwnerId
   } else if (claims?.role === SESSION_ROLES.MANAGER) {
     owner = themeWorkspacePrincipal(
       claims.sub,
       c.req.header("X-Tadazz-Workspace") ?? claims.sub,
     ).tenantId
-  }
-
-  // Same public unguessable-room boundary as /games/:id/display-media; below
-  // we additionally require that room to reference this exact package's media.
-  if (game) {
-    owner = game.contentOwnerId
-  }
-
-  if (!owner) {
-    const token = getCookie(c, "tdz_room")
-
-    if (!token || !game) {
-      return c.json({ error: "unauthorized" }, 401)
-    }
-
-    try {
-      if ((await verifyMediaAccess(token)).gameId === roomId) {
-        owner = game.contentOwnerId
-      }
-    } catch {
-      /* Fail closed */
-    }
   }
 
   if (!owner) {
@@ -172,13 +158,14 @@ app.get("/runtime/:source/:themeId", async (c) => {
     return c.json({ error: "not-found" }, 404)
   }
 
-  // Guests must be in a room referencing an asset unique to this immutable package.
+  // Sharing one image from a package must not publish its other themes. Use
+  // the exact source/theme/build pin, including for authenticated room viewers.
   if (
     game &&
-    !receipt.manifest.files.some((f) =>
-      game.canViewMedia(
-        `pkg_${c.req.param("source").slice(0, 24)}_${f.sha256}.${f.path.split(".").at(-1)}`,
-      ),
+    !game.canViewRuntimeTheme(
+      c.req.param("source"),
+      theme.id,
+      receipt.buildDigest ?? "",
     )
   ) {
     return c.json({ error: "not-found" }, 404)
@@ -196,6 +183,7 @@ app.get("/runtime/:source/:themeId", async (c) => {
     principal,
     String(row.upload),
     packageRuntimeSecret(),
+    theme.id,
   )
 
   return c.json({
@@ -503,7 +491,9 @@ app.get("/uploads/:upload/games/:gameId/preview", (c) => {
   setCookie(c, "tdz_theme_preview", `pkg.${ticket}`, {
     httpOnly: true,
     sameSite: "Lax",
-    secure: new URL(c.req.url).protocol === "https:",
+    secure:
+      process.env.NODE_ENV === "production" ||
+      new URL(c.req.url).protocol === "https:",
     path: "/media",
     maxAge: 300,
   })
@@ -582,7 +572,9 @@ app.get("/uploads/:upload/preview/:themeId", (c) => {
   setCookie(c, "tdz_theme_preview", `pkg.${ticket}`, {
     httpOnly: true,
     sameSite: "Lax",
-    secure: new URL(c.req.url).protocol === "https:",
+    secure:
+      process.env.NODE_ENV === "production" ||
+      new URL(c.req.url).protocol === "https:",
     path: "/media",
     maxAge: 300,
   })

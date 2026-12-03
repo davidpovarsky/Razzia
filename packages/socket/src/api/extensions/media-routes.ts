@@ -58,7 +58,7 @@ export const readRoomMedia = async (c: Context<ApiEnv, "/raw/:name">) => {
       try {
         const user = await verifyToken(managerCookie)
 
-        if (user.role === SESSION_ROLES.MANAGER) {
+        if (user.role === SESSION_ROLES.MANAGER && !user.managedClientId) {
           ownerId = user.sub
         }
       } catch {

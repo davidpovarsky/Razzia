@@ -1,4 +1,4 @@
-import fs from "node:fs"
+import { readRegularFile } from "@razzia/extensions/server"
 import { extname } from "node:path"
 import { getPath } from "./config"
 import { withAccount } from "./account-scope"
@@ -39,18 +39,14 @@ async function readAccountMedia(
   return withAccount(ownerId ?? "", () => {
     const path = getPath(`media/${name}`)
 
-    try {
-      if (!fs.lstatSync(path).isFile()) {
-        return null
-      }
+    const bytes = readRegularFile(path)
 
-      return {
-        bytes: new Uint8Array(fs.readFileSync(path)),
-        type: types[extname(name)] ?? "application/octet-stream",
-      }
-    } catch {
-      return null
-    }
+    return bytes
+      ? {
+          bytes: new Uint8Array(bytes),
+          type: types[extname(name)] ?? "application/octet-stream",
+        }
+      : null
   })
 }
 /* oxlint-enable require-await, typescript/require-await */

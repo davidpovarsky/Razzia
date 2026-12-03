@@ -267,13 +267,16 @@ export function createThemePreviewTicket(
 export async function readThemePreviewMedia(ticket: string, name: string) {
   if (ticket.startsWith("pkg.") && packageInstallerEnabled()) {
     const portableStore = packageStore()
-    const { row } = readRuntimeAccess(
+    const { row, scope } = readRuntimeAccess(
       portableStore,
       ticket.slice(4),
       packageRuntimeSecret(),
     )
 
-    if (!name.startsWith(`pkg_${row.source.slice(0, 24)}_`)) {
+    if (
+      scope !== "package-preview" ||
+      !name.startsWith(`pkg_${row.source.slice(0, 24)}_`)
+    ) {
       return null
     }
 

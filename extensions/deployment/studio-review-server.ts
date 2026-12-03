@@ -24,6 +24,10 @@ import {
 } from "node:fs"
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path"
 import { pathToFileURL } from "node:url"
+import {
+  createReviewFetch,
+  isolateReviewEnvironment,
+} from "./studio-review-isolation.ts"
 
 export const REVIEW_LABEL = "סביבת בדיקה — השינויים נשמרים כאן בלבד"
 export const REVIEW_FORMAT = "tadazz-studio-review-v1"
@@ -230,16 +234,7 @@ export function configureReviewEnvironment(
   options: ReviewOptions,
   secrets: ReviewSecrets,
 ) {
-  // Whitelist application configuration instead of inheriting live provider or
-  // account credentials. No secret value is printed or copied from another app.
-  for (const name of Object.keys(process.env)) {
-    if (
-      /^(TADAZZ_|VITE_TADAZZ_|CREEM_|PADDLE_|RESEND_|GOOGLE_|APPLE_|TWILIO_|YEMOT_|JWT_SECRET$|MANAGER_PASSWORD$|CONFIG_PATH$)/u.test(
-        name,
-      )
-    )
-      delete process.env[name]
-  }
+  isolateReviewEnvironment(process.env)
   Object.assign(process.env, {
     NODE_ENV: "production",
     CONFIG_PATH: join(options.stateDir, "config"),
@@ -647,146 +642,135 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
   configureReviewEnvironment(options, secrets)
   const configRoot = join(options.stateDir, "config")
   mkdirSync(configRoot, { recursive: true, mode: 0o700 })
-  const { assets, inventory } = await installBuiltinAssets(options)
-  const [
-    { createNativeConsentHost, listenNativeConsentHost },
-    { createPrincipalRateLimiter },
-    { app },
-  ] = await Promise.all([
-    import("../src/mcp-app/native-host/index.ts"),
-    import("../src/mcp-app/first-party/index.ts"),
-    import("../../packages/socket/src/app.ts"),
-  ])
-  // The real mail transport is never reachable in review. No fixed test JWT,
-  // automatic login, exposed verification code or production account mutation.
   const realFetch = globalThis.fetch
-  globalThis.fetch = async (input, init) => {
-    const url = new URL(
-      typeof input === "string"
-        ? input
-        : input instanceof URL
-          ? input
-          : input.url,
-    )
-    if (
-      url.hostname === "api.resend.com" ||
-      /(^|\.)(creem\.io|paddle\.com|twilio\.com)$/u.test(url.hostname)
-    )
-      throw Error("External provider operations are disabled in Studio review")
-    return realFetch(input, init)
-  }
-  const nativeFetch = async (request: Request) => {
-    const path = new URL(request.url).pathname
-    if (path === "/api/review-environment") return reviewMetadata()
-    if (blockedReviewRequest(path))
-      return safeFailure("review-operation-unavailable")
-    const response = await app.fetch(request)
-    return completeAuthorizedMedia(request, response)
-  }
-  const host = await createNativeConsentHost({
-    enabled: true,
-    configRoot,
-    siteDistDir: options.siteDist,
-    initializeNativeRuntime: true,
-    nativeAppFetch: nativeFetch,
-    mcp: {
-      keyId: secrets.keyId,
-      signingPrivateKeyPem: secrets.signingPrivateKeyPem,
-      ticketEncryptionKey: Buffer.from(
-        secrets.ticketEncryptionKey,
-        "base64url",
-      ),
-      config: {
-        issuer: options.origin + "/oauth",
-        resource: options.origin + "/mcp",
-        resourceMetadataUrl:
-          options.origin + "/.well-known/oauth-protected-resource",
-        firstPartyOrigins: [options.origin],
-      },
-      clients: [
-        {
-          clientId: "studio-review-local",
-          redirectUris: [options.origin + "/oauth/callback"],
-          scopes: ["tadazz.drafts.read", "tadazz.drafts.write"],
-        },
-      ],
-      consentPageUrl: options.origin + "/studio/oauth-consent",
-      allowedOrigins: [options.origin],
-      authoring: {
-        allowedPublicAssetUrls: new Set<string>(),
-        semantic: { assets },
-      },
-      rateLimit: createPrincipalRateLimiter(),
-      nativeSave: {
-        consentPageUrl: options.origin + "/studio/native-save-consent",
-      },
-    },
-  })
+  globalThis.fetch = createReviewFetch(realFetch, options)
   try {
-    await provisionReviewers(secrets)
-    const samples = await seedReviewGames(
-      options,
-      secrets,
-      host.fetch,
-      inventory,
-    )
-    const nativeListener = host.nodeListener
-    const listenerHost = {
-      ...host,
-      nodeListener: ((req, res) => {
-        res.setHeader("X-Tadazz-Environment", "review")
-        res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive")
-        // Same authorized rewrite as the production nginx /media location.
-        if (req.url?.startsWith("/media/"))
-          req.url = req.url.replace(/^\/media\//u, "/api/media/raw/")
-        if (
-          req.url?.startsWith("/__private_media/") ||
-          req.url?.startsWith("/__legacy_media/")
-        ) {
-          res.writeHead(404)
-          res.end()
-          return
-        }
-        nativeListener(req, res)
-      }) as typeof nativeListener,
-      fetch: async (request: Request) =>
-        reviewResponse(await host.fetch(request)),
+    const { assets, inventory } = await installBuiltinAssets(options)
+    const [
+      { createNativeConsentHost, listenNativeConsentHost },
+      { createPrincipalRateLimiter },
+      { app },
+    ] = await Promise.all([
+      import("../src/mcp-app/native-host/index.ts"),
+      import("../src/mcp-app/first-party/index.ts"),
+      import("../../packages/socket/src/app.ts"),
+    ])
+    const nativeFetch = async (request: Request) => {
+      const path = new URL(request.url).pathname
+      if (path === "/api/review-environment") return reviewMetadata()
+      if (blockedReviewRequest(path))
+        return safeFailure("review-operation-unavailable")
+      const response = await app.fetch(request)
+      return completeAuthorizedMedia(request, response)
     }
-    const listener = await listenNativeConsentHost(listenerHost, {
-      host: "127.0.0.1",
-      port: options.port,
-      attachSocketServer: true,
-    })
-    writePrivate(join(options.stateDir, "runtime.json"), {
-      format: REVIEW_FORMAT,
-      pid: process.pid,
-      origin: options.origin,
-      listen: "127.0.0.1:" + options.port,
+    const host = await createNativeConsentHost({
+      enabled: true,
       configRoot,
-      siteDist: options.siteDist,
-      siteIndexSha256: digest(
-        readFileSync(join(options.siteDist, "index.html")),
-      ),
-      sampleGames: samples.games,
-      startedAt: new Date().toISOString(),
-      authentication: "native-account-password",
-      outgoingMail: false,
-      billing: false,
-      productionDataMounted: false,
+      siteDistDir: options.siteDist,
+      initializeNativeRuntime: true,
+      nativeAppFetch: nativeFetch,
+      mcp: {
+        keyId: secrets.keyId,
+        signingPrivateKeyPem: secrets.signingPrivateKeyPem,
+        ticketEncryptionKey: Buffer.from(
+          secrets.ticketEncryptionKey,
+          "base64url",
+        ),
+        config: {
+          issuer: options.origin + "/oauth",
+          resource: options.origin + "/mcp",
+          resourceMetadataUrl:
+            options.origin + "/.well-known/oauth-protected-resource",
+          firstPartyOrigins: [options.origin],
+        },
+        clients: [
+          {
+            clientId: "studio-review-local",
+            redirectUris: [options.origin + "/oauth/callback"],
+            scopes: ["tadazz.drafts.read", "tadazz.drafts.write"],
+          },
+        ],
+        consentPageUrl: options.origin + "/studio/oauth-consent",
+        allowedOrigins: [options.origin],
+        authoring: {
+          allowedPublicAssetUrls: new Set<string>(),
+          semantic: { assets },
+        },
+        rateLimit: createPrincipalRateLimiter(),
+        nativeSave: {
+          consentPageUrl: options.origin + "/studio/native-save-consent",
+        },
+      },
     })
-    let closing = false
-    const close = async () => {
-      if (closing) return
-      closing = true
-      try {
-        await listener.close()
-      } finally {
-        globalThis.fetch = realFetch
+    try {
+      await provisionReviewers(secrets)
+      const samples = await seedReviewGames(
+        options,
+        secrets,
+        host.fetch,
+        inventory,
+      )
+      const nativeListener = host.nodeListener
+      const listenerHost = {
+        ...host,
+        nodeListener: ((req, res) => {
+          res.setHeader("X-Tadazz-Environment", "review")
+          res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive")
+          // Same authorized rewrite as the production nginx /media location.
+          if (req.url?.startsWith("/media/"))
+            req.url = req.url.replace(/^\/media\//u, "/api/media/raw/")
+          if (
+            req.url?.startsWith("/__private_media/") ||
+            req.url?.startsWith("/__legacy_media/")
+          ) {
+            res.writeHead(404)
+            res.end()
+            return
+          }
+          nativeListener(req, res)
+        }) as typeof nativeListener,
+        fetch: async (request: Request) =>
+          reviewResponse(await host.fetch(request)),
       }
+      const listener = await listenNativeConsentHost(listenerHost, {
+        host: "127.0.0.1",
+        port: options.port,
+        attachSocketServer: true,
+      })
+      writePrivate(join(options.stateDir, "runtime.json"), {
+        format: REVIEW_FORMAT,
+        pid: process.pid,
+        origin: options.origin,
+        listen: "127.0.0.1:" + options.port,
+        configRoot,
+        siteDist: options.siteDist,
+        siteIndexSha256: digest(
+          readFileSync(join(options.siteDist, "index.html")),
+        ),
+        sampleGames: samples.games,
+        startedAt: new Date().toISOString(),
+        authentication: "native-account-password",
+        outgoingMail: false,
+        billing: false,
+        productionDataMounted: false,
+      })
+      let closing = false
+      const close = async () => {
+        if (closing) return
+        closing = true
+        try {
+          await listener.close()
+        } finally {
+          globalThis.fetch = realFetch
+        }
+      }
+      return { options, listener, close }
+    } catch (error) {
+      await host.close()
+      globalThis.fetch = realFetch
+      throw error
     }
-    return { options, listener, close }
   } catch (error) {
-    await host.close()
     globalThis.fetch = realFetch
     throw error
   }

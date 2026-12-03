@@ -7,6 +7,7 @@ import {
   timingSafeEqual,
 } from "node:crypto"
 import { getAccountDb } from "./account-db"
+import { notifyManagedClientAccessChanged } from "./managed-clients"
 
 const OPTIONS = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }
 const VALID_CODE_MS = 10 * 60 * 1000
@@ -62,25 +63,20 @@ export function limitAction(
 ): boolean {
   const now = Date.now()
   const db = getAccountDb()
-  const row = db
-    .prepare("SELECT period_at,attempts FROM limits WHERE key=?")
-    .get(key) as { period_at: number; attempts: number } | undefined
+  const cutoff = now - intervalMs
+  // One conditional write keeps the budget effective across connections.
+  const admitted = db
+    .prepare(
+      `INSERT INTO limits(key,period_at,attempts) VALUES(?,?,1)
+      ON CONFLICT(key) DO UPDATE SET
+        period_at=CASE WHEN limits.period_at<=? THEN excluded.period_at ELSE limits.period_at END,
+        attempts=CASE WHEN limits.period_at<=? THEN 1 ELSE limits.attempts+1 END
+      WHERE limits.period_at<=? OR limits.attempts<?
+      RETURNING attempts`,
+    )
+    .get(key, now, cutoff, cutoff, cutoff, limit)
 
-  if (!row || now - row.period_at >= intervalMs) {
-    db.prepare(
-      "INSERT INTO limits(key,period_at,attempts) VALUES(?,?,1) ON CONFLICT(key) DO UPDATE SET period_at=excluded.period_at,attempts=1",
-    ).run(key, now)
-
-    return true
-  }
-
-  if (row.attempts >= limit) {
-    return false
-  }
-
-  db.prepare("UPDATE limits SET attempts=attempts+1 WHERE key=?").run(key)
-
-  return true
+  return Boolean(admitted)
 }
 
 export function validateNewPassword(password: string): void {
@@ -114,11 +110,22 @@ export async function registerAccount(
   const hash = await passwordHash(password, salt)
   getAccountDb()
     .prepare(
-      "INSERT INTO accounts(id,email,salt,hash,created_at) VALUES(?,?,?,?,?)",
+      "INSERT INTO accounts(id,email,salt,hash,created_at) VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
     )
     .run(id, norm, salt.toString("hex"), hash, Date.now())
 
-  return { id, email: norm, verified: false }
+  // A concurrent registration must never replace the winning credential.
+  const registered = account(norm)
+
+  if (!registered) {
+    throw new Error("Registered account is unavailable")
+  }
+
+  return {
+    id: registered.id,
+    email: registered.email,
+    verified: Boolean(registered.verified_at),
+  }
 }
 
 function digestCode(id: string, purpose: string, value: string): string {
@@ -151,16 +158,25 @@ export function issueCode(id: string, purpose: "verify" | "reset"): string {
 export function accountForEmail(email: string): PublicAccount | null {
   const item = account(email)
 
-  return item
+  return item && !item.disabled
     ? { id: item.id, email: item.email, verified: Boolean(item.verified_at) }
     : null
 }
 
-export function consumeCode(
+interface VerifiedCode {
+  user: RawAccount
+  purpose: "verify" | "reset"
+  digest: string
+  expiresAt: number
+  sentAt: number
+}
+
+/** Charge an attempt atomically before any expensive password operation. */
+function verifyCode(
   email: string,
   purpose: "verify" | "reset",
   value: string,
-): PublicAccount | null {
+): VerifiedCode | null {
   if (!/^\d{6}$/u.test(value)) {
     return null
   }
@@ -171,44 +187,89 @@ export function consumeCode(
     return null
   }
 
-  const db = getAccountDb()
-  const row = db
+  const row = getAccountDb()
     .prepare(
-      "SELECT digest,expires_at,attempts FROM codes WHERE user_id=? AND purpose=?",
+      `UPDATE codes SET attempts=attempts+1
+      WHERE user_id=? AND purpose=? AND expires_at>=? AND attempts<5
+      RETURNING digest,expires_at,sent_at`,
     )
-    .get(user.id, purpose) as
-    { digest: string; expires_at: number; attempts: number } | undefined
+    .get(user.id, purpose, Date.now()) as
+    { digest: string; expires_at: number; sent_at: number } | undefined
 
-  if (!row || row.expires_at < Date.now() || row.attempts >= 5) {
+  if (!row) {
     return null
   }
 
-  db.prepare(
-    "UPDATE codes SET attempts=attempts+1 WHERE user_id=? AND purpose=?",
-  ).run(user.id, purpose)
-  const a = Buffer.from(digestCode(user.id, purpose, value), "hex")
-  const b = Buffer.from(row.digest, "hex")
+  const actual = Buffer.from(digestCode(user.id, purpose, value), "hex")
+  const expected = Buffer.from(row.digest, "hex")
 
-  if (a.length !== b.length || !timingSafeEqual(a, b)) {
+  if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
     return null
-  }
-
-  db.prepare("DELETE FROM codes WHERE user_id=? AND purpose=?").run(
-    user.id,
-    purpose,
-  )
-
-  if (purpose === "verify") {
-    db.prepare("UPDATE accounts SET verified_at=? WHERE id=?").run(
-      Date.now(),
-      user.id,
-    )
   }
 
   return {
-    id: user.id,
-    email: user.email,
-    verified: purpose === "verify" || Boolean(user.verified_at),
+    user,
+    purpose,
+    digest: row.digest,
+    expiresAt: row.expires_at,
+    sentAt: row.sent_at,
+  }
+}
+
+/** Call within the same transaction as the action authorized by the code. */
+function consumeVerifiedCode(verified: VerifiedCode): PublicAccount | null {
+  const { user, purpose, digest, expiresAt, sentAt } = verified
+  const db = getAccountDb()
+  const current = account(user.email)
+
+  if (!current || current.id !== user.id || current.disabled) {
+    return null
+  }
+
+  // A code replaced, expired or consumed while scrypt ran cannot authorize
+  // this operation. Matching the issuance also preserves any newer code.
+  const consumed = db
+    .prepare(
+      `DELETE FROM codes WHERE user_id=? AND purpose=? AND digest=?
+      AND expires_at=? AND sent_at=? AND expires_at>=?
+      RETURNING user_id`,
+    )
+    .get(user.id, purpose, digest, expiresAt, sentAt, Date.now())
+
+  if (!consumed) {
+    return null
+  }
+
+  if (purpose === "verify") {
+    db.prepare(
+      "UPDATE accounts SET verified_at=COALESCE(verified_at,?) WHERE id=?",
+    ).run(Date.now(), user.id)
+  }
+
+  return {
+    id: current.id,
+    email: current.email,
+    verified: purpose === "verify" || Boolean(current.verified_at),
+  }
+}
+
+export function consumeCode(
+  email: string,
+  purpose: "verify" | "reset",
+  value: string,
+): PublicAccount | null {
+  const db = getAccountDb()
+  db.exec("BEGIN IMMEDIATE")
+
+  try {
+    const verified = verifyCode(email, purpose, value)
+    const user = verified ? consumeVerifiedCode(verified) : null
+    db.exec("COMMIT")
+
+    return user
+  } catch (error) {
+    db.exec("ROLLBACK")
+    throw error
   }
 }
 
@@ -216,6 +277,14 @@ export async function authenticate(
   email: string,
   password: string,
 ): Promise<PublicAccount | null> {
+  if (
+    typeof password !== "string" ||
+    password.length > 128 ||
+    Buffer.byteLength(password) > 256
+  ) {
+    return null
+  }
+
   const normalized = canonicalEmail(email)
   const key = createHmac("sha256", process.env.JWT_SECRET ?? "")
     .update(`login:${normalized}`)
@@ -231,7 +300,17 @@ export async function authenticate(
     user ? Buffer.from(user.salt, "hex") : Buffer.alloc(16, 0x45),
   )
 
-  if (!user || user.disabled || !user.verified_at) {
+  const current = account(normalized)
+
+  if (
+    !user ||
+    !current ||
+    current.disabled ||
+    !current.verified_at ||
+    current.id !== user.id ||
+    current.salt !== user.salt ||
+    current.hash !== user.hash
+  ) {
     return null
   }
 
@@ -249,9 +328,9 @@ export async function resetPassword(
   password: string,
 ): Promise<boolean> {
   validateNewPassword(password)
-  const user = consumeCode(email, "reset", code)
+  const verified = verifyCode(email, "reset", code)
 
-  if (!user) {
+  if (!verified) {
     return false
   }
 
@@ -261,19 +340,35 @@ export async function resetPassword(
   db.exec("BEGIN IMMEDIATE")
 
   try {
-    db.prepare("UPDATE accounts SET salt=?, hash=? WHERE id=?").run(
-      salt.toString("hex"),
-      hash,
-      user.id,
-    )
-    db.prepare("DELETE FROM sessions WHERE user_id=?").run(user.id)
-    db.exec("COMMIT")
+    const user = consumeVerifiedCode(verified)
 
-    return true
-  } catch (e) {
+    if (!user) {
+      db.exec("COMMIT")
+
+      return false
+    }
+
+    // Mailbox proof allows the legitimate owner to recover an unverified
+    // registration without knowing a password chosen by an email squatter.
+    db.prepare(
+      "UPDATE accounts SET salt=?,hash=?,verified_at=COALESCE(verified_at,?) WHERE id=?",
+    ).run(salt.toString("hex"), hash, Date.now(), user.id)
+    db.prepare("DELETE FROM sessions WHERE user_id=?").run(user.id)
+    db.prepare(
+      `DELETE FROM managed_client_sessions WHERE client_id IN
+      (SELECT id FROM managed_clients WHERE owner_id=?)`,
+    ).run(user.id)
+    db.prepare("DELETE FROM codes WHERE user_id=?").run(user.id)
+    db.exec("COMMIT")
+  } catch (error) {
     db.exec("ROLLBACK")
-    throw e
+    throw error
   }
+
+  // Client credentials, assignments and games survive; only sessions retire.
+  notifyManagedClientAccessChanged()
+
+  return true
 }
 
 export function createAccountSession(id: string, expiresAt: number): string {
@@ -330,12 +425,25 @@ export async function verifyRegistrationPassword(
     !user ||
     user.disabled ||
     typeof password !== "string" ||
-    password.length > 128
+    password.length > 128 ||
+    Buffer.byteLength(password) > 256
   ) {
     return false
   }
 
   const hash = await passwordHash(password, Buffer.from(user.salt, "hex"))
+  const current = account(email)
+
+  if (
+    !current ||
+    current.disabled ||
+    current.id !== user.id ||
+    current.salt !== user.salt ||
+    current.hash !== user.hash
+  ) {
+    return false
+  }
+
   const actual = Buffer.from(hash, "hex")
   const expected = Buffer.from(user.hash, "hex")
 

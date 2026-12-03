@@ -115,8 +115,8 @@ const routes = apiFactory
         return c.json({ error: "errors:game.locked" }, StatusCodes.FORBIDDEN)
       }
 
-      await grantMediaForGuest(c, game.gameId)
-
+      // Checking a short invitation code discloses join policy only. Media is
+      // granted after admission or through the separate public projector URL.
       return c.json({ generatedUsernames: game.settings.generatedUsernames })
     },
   )

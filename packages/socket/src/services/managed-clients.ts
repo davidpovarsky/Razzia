@@ -46,7 +46,7 @@ export function onManagedClientAccessChanged(listener: () => void): () => void {
   return () => listeners.delete(listener)
 }
 
-function accessChanged(): void {
+export function notifyManagedClientAccessChanged(): void {
   for (const listener of listeners) {
     listener()
   }
@@ -259,7 +259,7 @@ export class ManagedClientStore {
       return this.get(ownerId, clientId)
     })
 
-    accessChanged()
+    notifyManagedClientAccessChanged()
 
     return result
   }
@@ -295,7 +295,7 @@ export class ManagedClientStore {
       return this.get(ownerId, clientId)
     })
 
-    accessChanged()
+    notifyManagedClientAccessChanged()
 
     return result
   }
@@ -314,7 +314,7 @@ export class ManagedClientStore {
       return { client: this.get(ownerId, clientId), code: issued.code }
     })
 
-    accessChanged()
+    notifyManagedClientAccessChanged()
 
     return result
   }
@@ -329,7 +329,7 @@ export class ManagedClientStore {
     this.db
       .prepare("DELETE FROM managed_client_sessions WHERE digest=?")
       .run(sessionDigest(sessionId))
-    accessChanged()
+    notifyManagedClientAccessChanged()
   }
 
   private consumeLimit(key: string, maximum: number, durationMs: number) {
