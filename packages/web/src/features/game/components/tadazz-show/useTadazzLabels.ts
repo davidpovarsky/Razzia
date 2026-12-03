@@ -1,9 +1,11 @@
 import {
   DEFAULT_TADAZZ_STAGE_LABELS,
-  TADAZZ_V4_LABELS,
   type TadazzStageLabels,
+} from "@razzia/extensions/presentation/tadazz-show/labels"
+import {
+  TADAZZ_V4_LABELS,
   type TadazzV4Labels,
-} from "@razzia/extensions/presentation"
+} from "@razzia/extensions/presentation/tadazz-v4/types"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 

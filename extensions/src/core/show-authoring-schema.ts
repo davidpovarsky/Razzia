@@ -33,6 +33,43 @@ import { questionMediaValidator } from "@razzia/common/validators/quizz"
 import { multiOptionsValidator } from "@razzia/common/validators/questions/choice"
 import { estimationOptionsValidator } from "@razzia/common/validators/questions/estimation"
 import { MAX_ANSWERS, QUESTION_LEAD_IN_SECONDS } from "@razzia/common/constants"
+import { QUESTION_REFINEMENTS } from "@razzia/common/validators/questions"
+import { authoredQuestionSolutions } from "./authored-question-values"
+
+function refineAuthoredQuestion(
+  card: {
+    kind: "quiz" | "survey"
+    questionType: "single" | "multi" | "estimation"
+    question: string
+    answers: Array<{ text: string }>
+    correctAnswers?: number[]
+    options?:
+      | z.infer<typeof multiOptionsValidator>
+      | z.infer<typeof estimationOptionsValidator>
+    cooldownSeconds: number
+    timeSeconds: number
+  },
+  ctx: z.RefinementCtx,
+) {
+  QUESTION_REFINEMENTS[card.questionType](
+    {
+      type: card.questionType,
+      question: card.question,
+      answers: card.answers.map((answer) => answer.text),
+      solutions: authoredQuestionSolutions(card),
+      options: card.options,
+      cooldown: card.cooldownSeconds,
+      time: card.timeSeconds,
+    },
+    (path, message) =>
+      ctx.addIssue({
+        code: "custom",
+        path:
+          path[0] === "solutions" ? ["correctAnswers", ...path.slice(1)] : path,
+        message,
+      }),
+  )
+}
 
 export const TADA_SHOW_FORMAT = "tada-show" as const
 
@@ -94,8 +131,10 @@ export const authoredQuizCardSchema = z
     maxPoints: z.number().int().min(0).default(1000),
     penalty: z.number().int().min(0).default(0),
     media: questionMediaValidator.optional(),
-    answers: z.array(authoredAnswerSchema).min(2).max(MAX_ANSWERS),
-    correctAnswers: z.array(z.number().int().min(1).max(MAX_ANSWERS)).min(1),
+    answers: z
+      .array(authoredAnswerSchema)
+      .max(MAX_ANSWERS, "errors:quizz.tooManyAnswers"),
+    correctAnswers: z.array(z.number()).min(1, "errors:quizz.noSolution"),
     options: z
       .union([multiOptionsValidator, estimationOptionsValidator])
       .optional(),
@@ -126,7 +165,11 @@ export const authoredQuizCardSchema = z
       })
     }
 
-    for (const ansNum of card.correctAnswers) {
+    refineAuthoredQuestion(card, ctx)
+
+    for (const ansNum of card.questionType === "estimation"
+      ? []
+      : card.correctAnswers) {
       if (ansNum > card.answers.length) {
         ctx.addIssue({
           code: "custom",
@@ -157,7 +200,9 @@ export const authoredSurveyCardSchema = z
     maxPoints: z.number().int().min(0).default(0),
     penalty: z.number().int().min(0).default(0),
     media: questionMediaValidator.optional(),
-    answers: z.array(authoredAnswerSchema).min(2).max(MAX_ANSWERS),
+    answers: z
+      .array(authoredAnswerSchema)
+      .max(MAX_ANSWERS, "errors:quizz.tooManyAnswers"),
     correctAnswers: z.array(z.number().int()).max(0).optional(),
     options: z
       .union([multiOptionsValidator, estimationOptionsValidator])
@@ -173,6 +218,8 @@ export const authoredSurveyCardSchema = z
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
+    refineAuthoredQuestion(card, ctx)
+
     if (card.media?.url && !isSafeMediaUrl(card.media.url)) {
       ctx.addIssue({
         code: "custom",

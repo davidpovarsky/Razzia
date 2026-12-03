@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-03T22:55:35.188Z",
+  "status": "passed",
+  "scope": "Built first-party application preview runtime with actual native authoring, editor snapshot, admission and live shared renderer components. Synthetic local account data; no production, room transport, phone or server scoring acceptance.",
+  "baseCommit": "6ccf024fe7ad3df7026237fc31eb0391b0c5e290",
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3167745,
+      "sha256": "a036f4652c4158b0d21aa2a6f402e0342f05280e332c3adde94a121420b676e1"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 488958,
+      "sha256": "262bfb0a802b891c520596209f285fef4389c72f8fe1e0e39c53eb07449f552f"
+    }
+  ],
+  "browser": "/opt/credit-monitor/browser/chrome",
+  "checks": [
+    "tadazz-classic: all five actual choice cards render",
+    "tadazz-classic: standard result remains on the native engine",
+    "tadazz-classic: raw numeric target is retained and is not shown in the question",
+    "tadazz-classic: zero-choice estimation voting commits and its real 20-second display stays paused",
+    "tadazz-classic: exact shared live estimation result shows -12.5, without an off-by-one shift",
+    "tadazz-classic: survey estimate has no invented correct target",
+    "tadazz-classic: actual native numeric player input is visible and cannot submit a live vote",
+    "tadazz-classic: actual native slider preserves its range and step without live authority",
+    "tadazz-classic: portrait survey uses the real numeric input entirely inside the 390×844 viewport",
+    "razzia-original: all five actual choice cards render",
+    "razzia-original: standard result remains on the native engine",
+    "razzia-original: raw numeric target is retained and is not shown in the question",
+    "razzia-original: zero-choice estimation voting commits and its real 20-second display stays paused",
+    "razzia-original: exact shared live estimation result shows -12.5, without an off-by-one shift",
+    "razzia-original: survey estimate has no invented correct target",
+    "razzia-original: actual native numeric player input is visible and cannot submit a live vote",
+    "razzia-original: actual native slider preserves its range and step without live authority",
+    "razzia-original: portrait survey uses the real numeric input entirely inside the 390×844 viewport",
+    "6 choices: native conversion, application admission, runtime frame and editor fallback consistently reject unsupported capacity",
+    "64 choices: native conversion, application admission, runtime frame and editor fallback consistently reject unsupported capacity",
+    "no native runtime failures, browser exceptions, or missing preview assets"
+  ],
+  "errors": [],
+  "missingAssets": [
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "tadazz-classic-estimation-voting.png",
+      "bytes": 811476,
+      "sha256": "b4265de9351fb91317ce054b18dea10b513a569f7d21627e4e194a8e4b0d5437"
+    },
+    {
+      "name": "tadazz-classic-estimation-results.png",
+      "bytes": 443540,
+      "sha256": "dea37a1a638c57b9ea72791d9bfbf4ffd6c9e1e771ee3955839bc9599f58f9ba"
+    },
+    {
+      "name": "tadazz-classic-player-numeric-input.png",
+      "bytes": 602561,
+      "sha256": "bb6c84b4c20ee30e32c6767a17353e615e14122e737b2fe2a8745d1b92d6ec62"
+    },
+    {
+      "name": "tadazz-classic-portrait-survey-input.png",
+      "bytes": 121543,
+      "sha256": "f32e8e6891ab9b417e58f91fe0c65919b4431a624bc0e297c5b3c4fad92ed56d"
+    },
+    {
+      "name": "razzia-original-estimation-voting.png",
+      "bytes": 524060,
+      "sha256": "92f04290a4960526eff10b07bfc6d27855265dfed9d82bb898208c1a9302275f"
+    },
+    {
+      "name": "razzia-original-estimation-results.png",
+      "bytes": 540708,
+      "sha256": "dcffa7bb5cded6fc8c820521763565cf0739d3fa4c70f2a4ca24a39788ee8937"
+    },
+    {
+      "name": "razzia-original-player-numeric-input.png",
+      "bytes": 529342,
+      "sha256": "c9a4fd3bb6264ef0cdbbdaefd2e39ec0783e1f5c770522dc612df86c0564ff0c"
+    },
+    {
+      "name": "razzia-original-portrait-survey-input.png",
+      "bytes": 189095,
+      "sha256": "1e92dbc29223a14a50ed57d0a89e34178a2a46e16ec714b74fff34b74e361a22"
+    }
+  ]
+}

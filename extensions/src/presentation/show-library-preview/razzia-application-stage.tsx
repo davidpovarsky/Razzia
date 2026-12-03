@@ -1,3 +1,4 @@
+import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { NativeRazziaQuestion, NativeQuestionHeading } from "./native-question"
 import { NativeRazziaRoomPanel } from "./native-room-panel"
 import { NativeRazziaPlayerResult } from "./native-player-result"
@@ -245,8 +246,7 @@ export function RazziaApplicationStage({
       answers,
       responses: {},
       type: card.questionType,
-      solutions:
-        card.kind === "quiz" ? card.correctAnswers.map((n) => n - 1) : [],
+      solutions: authoredQuestionSolutions(card) ?? [],
       options: card.options,
     }
     const percentages = Object.fromEntries(answers.map((_, n) => [n, 0]))
@@ -373,15 +373,28 @@ export function RazziaApplicationStage({
               />
             )}
           </div>
-          <Answer
-            answers={answers}
-            options={card.options}
-            visuals={visuals}
-            stageAnimations={animations}
-            animationEpochKey={key}
-            onSubmit={() => undefined}
-            readOnly
-          />
+          {card.questionType === "estimation" &&
+          frame.role === "player" &&
+          phase === "voting" ? (
+            <fieldset disabled className="contents">
+              <Answer
+                answers={answers}
+                options={card.options}
+                onSubmit={() => undefined}
+                readOnly={false}
+              />
+            </fieldset>
+          ) : (
+            <Answer
+              answers={answers}
+              options={card.options}
+              visuals={visuals}
+              stageAnimations={animations}
+              animationEpochKey={key}
+              onSubmit={() => undefined}
+              readOnly
+            />
+          )}
           {phase === "voting" && (
             <AnswerCountdown
               seconds={remaining}

@@ -1,3 +1,6 @@
+import { authoredQuestionSolutions } from "../../core/authored-question-values"
+import { TadazzEstimationResultScreen } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen"
+import { TadazzEstimationPad } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad"
 import { projectLobbyJoin } from "../../core/studio-timeline-schema"
 import NativeButton from "../../../../packages/web/src/components/Button"
 import { flushSync } from "react-dom"
@@ -346,9 +349,37 @@ function NativeApplicationPreviewStage({
           volume: auditionAudio.volume,
         }
       : null
+  const estimationCard =
+    !frame.stagePhase &&
+    (card?.kind === "quiz" || card?.kind === "survey") &&
+    card.questionType === "estimation"
+      ? card
+      : undefined
+  const estimationTarget = estimationCard
+    ? authoredQuestionSolutions(estimationCard)?.[0]
+    : undefined
+  const showEstimationPad = Boolean(
+    !original &&
+    estimationCard &&
+    frame.role === "player" &&
+    phase === "voting",
+  )
   let auxiliary: ReactNode = undefined
 
-  if (frame.stagePhase === "lobby") {
+  if (estimationCard && phase === "results") {
+    auxiliary = (
+      <TadazzEstimationResultScreen
+        question={estimationCard.question}
+        estimation={
+          estimationTarget === undefined
+            ? undefined
+            : { target: estimationTarget, guessesCount: 0 }
+        }
+        note={estimationCard.note}
+        isManager={frame.role === "manager"}
+      />
+    )
+  } else if (frame.stagePhase === "lobby") {
     auxiliary = (
       <NativeClassicLobbyPanel
         join={resolveRoomJoin({
@@ -405,15 +436,22 @@ function NativeApplicationPreviewStage({
     let current = true
     const steps: StageStep[] = []
 
-    if (frame.stagePhase === "lobby" || phase === "personalResult") {
+    if (
+      frame.stagePhase === "lobby" ||
+      phase === "personalResult" ||
+      (estimationCard && phase === "results")
+    ) {
       steps.push({ op: "custom" })
     } else if (card.kind === "quiz" || card.kind === "survey") {
       const question: StageQuestion = {
         key: card.key,
-        answerCount: card.answers.length,
-        hasAnswerImages: card.answers.some(
-          (answer) => Boolean(answer.imageUrl) && answer.display !== "text",
-        ),
+        answerCount:
+          card.questionType === "estimation" ? 0 : card.answers.length,
+        hasAnswerImages:
+          card.questionType !== "estimation" &&
+          card.answers.some(
+            (answer) => Boolean(answer.imageUrl) && answer.display !== "text",
+          ),
         question: card.question,
         number:
           questionPosition?.number ??
@@ -427,7 +465,7 @@ function NativeApplicationPreviewStage({
           ).length,
         note: frame.role === "manager" ? card.note : undefined,
         options:
-          chapter.phase === "question"
+          chapter.phase === "question" || card.questionType === "estimation"
             ? []
             : card.answers.map((a) => ({
                 label: a.text,
@@ -481,7 +519,7 @@ function NativeApplicationPreviewStage({
             counts: card.answers.map(() => 0),
             percentages: card.answers.map(() => 0),
             ...(card.kind === "quiz"
-              ? { solutions: card.correctAnswers.map((n) => n - 1) }
+              ? { solutions: authoredQuestionSolutions(card) }
               : {}),
           },
         })
@@ -776,56 +814,87 @@ function NativeApplicationPreviewStage({
                   }}
                 />
               ) : (
-                <TadazzV4StageAdapter
-                  key={stageIdentity}
-                  ref={stage}
-                  themeSlot={slot}
-                  labels={labels.labels}
-                  v4Labels={
-                    guessOffLook
-                      ? { ...labels.v4Labels, teamLeaderboard: "LEADERBOARD" }
-                      : labels.v4Labels
-                  }
-                  guessOffLook={guessOffLook}
-                  reducedMotion={frame.reducedMotion || frame.clock.paused}
-                  interactive={false}
-                  backdropUrl={backdrop.url}
-                  backdropFit={rootFit ?? backdrop.fit}
-                  backdropPosition={backdrop.position}
-                  backdropOverlayOpacity={backdrop.overlayOpacity}
-                  underlay={
-                    questionMedia?.type === "audio" ? undefined : nativeMedia
-                  }
-                  overlay={
-                    theme.definition.id === "family-mixup" &&
-                    chapter.cardIndex === 0 &&
-                    phase === "opening" &&
-                    scenePlan.some((step) => step.op === "showIntro") &&
-                    !frame.reducedMotion ? (
-                      <TadazzOpening
-                        key={stageIdentity}
-                        elapsedMs={frame.clock.elapsedMs}
-                        paused={frame.clock.paused}
-                        onFinished={() => {
-                          // The preview clock owns scene advancement.
-                        }}
-                      />
-                    ) : undefined
-                  }
-                  customScreen={
-                    auxiliary ??
-                    (safeConfig &&
-                    scenePlan.some((step) => step.op === "custom") ? (
-                      <NativeClassicScene
-                        scene={safeConfig}
-                        activeSceneData={activeSceneData}
-                        epoch={frame.clock.epoch}
-                        elapsedMs={frame.clock.elapsedMs}
-                        paused={frame.clock.paused}
-                      />
-                    ) : undefined)
-                  }
-                />
+                <div
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      flex: "1 1 0%",
+                      minHeight: 0,
+                      minWidth: 0,
+                    }}
+                  >
+                    <TadazzV4StageAdapter
+                      key={stageIdentity}
+                      ref={stage}
+                      themeSlot={slot}
+                      labels={labels.labels}
+                      v4Labels={
+                        guessOffLook
+                          ? {
+                              ...labels.v4Labels,
+                              teamLeaderboard: "LEADERBOARD",
+                            }
+                          : labels.v4Labels
+                      }
+                      guessOffLook={guessOffLook}
+                      reducedMotion={frame.reducedMotion || frame.clock.paused}
+                      interactive={false}
+                      backdropUrl={backdrop.url}
+                      backdropFit={rootFit ?? backdrop.fit}
+                      backdropPosition={backdrop.position}
+                      backdropOverlayOpacity={backdrop.overlayOpacity}
+                      underlay={
+                        questionMedia?.type === "audio"
+                          ? undefined
+                          : nativeMedia
+                      }
+                      overlay={
+                        theme.definition.id === "family-mixup" &&
+                        chapter.cardIndex === 0 &&
+                        phase === "opening" &&
+                        scenePlan.some((step) => step.op === "showIntro") &&
+                        !frame.reducedMotion ? (
+                          <TadazzOpening
+                            key={stageIdentity}
+                            elapsedMs={frame.clock.elapsedMs}
+                            paused={frame.clock.paused}
+                            onFinished={() => {
+                              // The preview clock owns scene advancement.
+                            }}
+                          />
+                        ) : undefined
+                      }
+                      customScreen={
+                        auxiliary ??
+                        (safeConfig &&
+                        scenePlan.some((step) => step.op === "custom") ? (
+                          <NativeClassicScene
+                            scene={safeConfig}
+                            activeSceneData={activeSceneData}
+                            epoch={frame.clock.epoch}
+                            elapsedMs={frame.clock.elapsedMs}
+                            paused={frame.clock.paused}
+                          />
+                        ) : undefined)
+                      }
+                    />
+                  </div>
+                  {showEstimationPad && estimationCard ? (
+                    <TadazzEstimationPad
+                      key={estimationCard.key}
+                      options={estimationCard.options}
+                      disabled
+                      onSubmit={() => undefined}
+                    />
+                  ) : null}
+                </div>
               )}
             </div>
           </ApplicationComposition>

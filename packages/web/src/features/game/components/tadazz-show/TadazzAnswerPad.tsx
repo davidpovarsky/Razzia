@@ -1,5 +1,5 @@
 import AnswerButton from "../AnswerButton"
-import { ANSWERS_COLORS, ANSWERS_LABELS } from "../../utils/constants"
+import { ANSWERS_COLORS, ANSWERS_LABELS } from "../../utils/answer-style"
 import NativeButton from "@razzia/web/components/Button"
 import type { StageQuestion } from "@razzia/extensions/presentation"
 import {
@@ -53,7 +53,7 @@ export function TadazzAnswerPad({
 
   if (questionType === "estimation") {
     return (
-      <EstimationPad
+      <TadazzEstimationPad
         options={options}
         disabled={disabled}
         onSubmit={onSubmit}
@@ -116,7 +116,7 @@ export function TadazzAnswerPad({
   )
 }
 
-function EstimationPad({
+export function TadazzEstimationPad({
   options,
   disabled,
   onSubmit,

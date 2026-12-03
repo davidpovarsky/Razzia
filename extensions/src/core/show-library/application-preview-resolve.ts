@@ -1,4 +1,5 @@
 import build from "./application-preview-build.json" with { type: "json" }
+import { MAX_ANSWERS } from "@razzia/common/constants"
 import { resolveShowTheme } from "../show-themes/resolve"
 import { createShowThemeRegistry } from "../show-themes/registry"
 import { canonicalJson, sha256 } from "./digest"
@@ -76,8 +77,7 @@ export function resolveApplicationPreviewPlan(
     return (
       scoped.diagnostics.length === 0 &&
       ((card.kind !== "quiz" && card.kind !== "survey") ||
-        (card.questionType !== "estimation" &&
-          card.answers.length <= 5 &&
+        (card.answers.length <= MAX_ANSWERS &&
           (!card.media || card.media.type !== undefined)))
     )
   })

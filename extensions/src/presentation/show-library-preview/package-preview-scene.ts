@@ -1,3 +1,4 @@
+import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import type { AuthoredPreviewChapter } from "../../core/show-library/full-show-preview-timeline"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
@@ -106,7 +107,7 @@ export function packagePreviewScene(
         counts: card.answers.map(() => 0),
         percentages: card.answers.map(() => 0),
         ...(card.kind === "quiz"
-          ? { solutions: card.correctAnswers.map((number) => number - 1) }
+          ? { solutions: authoredQuestionSolutions(card) }
           : {}),
       },
     }

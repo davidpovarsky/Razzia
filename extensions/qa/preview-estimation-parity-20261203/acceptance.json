@@ -1,0 +1,105 @@
+{
+  "format": "tadazz-native-estimation-preview-acceptance-v1",
+  "baseCommit": "6ccf024fe7ad3df7026237fc31eb0391b0c5e290",
+  "sourceFiles": [
+    {
+      "path": "extensions/src/core/authored-question-values.ts",
+      "sha256": "70bcce3238b23c53ae8f6f46f17e0f2c14a1dc6bce0fc368e89978f7439ec482"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-convert.ts",
+      "sha256": "c8e870ad681313593da9545210bd9b02ef790e9424b23bc88dd8d770ce514b24"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-estimation.test.ts",
+      "sha256": "77f302d0a02699e5ce01081a289c1f912d83655f10fb4e582968f1fd56051aac"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "sha256": "a629d84bbc007247e472bb74483bd097a98e298c571a0b72c9ddde0059731bfd"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-library.ts",
+      "sha256": "49a92569e423925c4789b01d68c4218e352510c1a0f247ac1043098adc1ad3b3"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-build.json",
+      "sha256": "27f6893b98f1ba44498ff0cabf95bef4e28ec09de58b8b16b9224ddbe9596540"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-resolve.ts",
+      "sha256": "72b20b666645510321ff07e26ce8359152c0dc329b16286240d672af8d01b164"
+    },
+    {
+      "path": "extensions/src/core/show-themes/classic.manifest.json",
+      "sha256": "beedbe0354e3991650d243a231d8742dd54cc253c31e6a347d06d41977edb415"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "sha256": "fdcf494860917c62dad8ff89762c932a8562c4a6f2a1517acfa8caf745758dda"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/editor-preview-snapshot.test.ts",
+      "sha256": "0be614dae794d45f036c4b87ac9557d9ea15fdb861994db5daa0dd156bf38141"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-preview-scene.ts",
+      "sha256": "459201fe6b049bc12269b3cd6a603265455cb3f412278c7b0d18c50e98aac256"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/razzia-application-stage.tsx",
+      "sha256": "5c678658e1d2f9399c3c4f3193de926b05d276088b3c94e2c0120fe45251b3e4"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad.tsx",
+      "sha256": "519c076bc23585a40e5aaffab42dbad1674a33f65afb560c95c618def48935c7"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen.tsx",
+      "sha256": "eed677c68da1499c271c714fecce9a4af4698b12aca30aac3d0656282e8a6b5c"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzScreens.tsx",
+      "sha256": "3c817ce0e2861a08fb9dbfd32fb026b3ead099540d9179bab001c9bc3b2b2d68"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/useTadazzLabels.ts",
+      "sha256": "8b1dd86af0aece10289711de6be4732f4ca947c25c15905d5afcbc915c719488"
+    }
+  ],
+  "build": {
+    "manifestSha256": "27f6893b98f1ba44498ff0cabf95bef4e28ec09de58b8b16b9224ddbe9596540",
+    "artifactSha256": "e96f8f70fc9f8a2c7fef5a705005ec71f926651a7b832efe9d7e49a93600cf64",
+    "verificationSha256": "433b9496de9d504c3d1a680eb61430f2aaaf2c7ea5a740ddb11f005ae90ad2ff",
+    "sourceInputsVerified": 3932,
+    "sourceMismatches": [],
+    "files": [
+      {
+        "name": "renderer.mjs",
+        "bytes": 3167745,
+        "sha256": "a036f4652c4158b0d21aa2a6f402e0342f05280e332c3adde94a121420b676e1"
+      },
+      {
+        "name": "renderer.css",
+        "bytes": 488958,
+        "sha256": "262bfb0a802b891c520596209f285fef4389c72f8fe1e0e39c53eb07449f552f"
+      }
+    ],
+    "liveAuthorityInputs": []
+  },
+  "checks": {
+    "focusedTests": 87,
+    "focusedFiles": 7,
+    "newRegressions": 15,
+    "beforeFixFailures": 6,
+    "finalWebTypesExitCode": 0,
+    "finalTargetedLintExitCode": 0,
+    "browserChecks": 21,
+    "screenshots": 8,
+    "browserReceiptSha256": "8e08b4a03f94db67761fce5c9110c6eb3a5f2e59393ae5cafb0f3ce42ca9bc68",
+    "browserBytesIdenticalAfterStyleCleanup": true
+  },
+  "capturesDirectory": "/mnt/development/projects/tadazz-preview-parity-20261203/.wave-preview-evidence/browser",
+  "deploymentPerformed": false,
+  "productionDataChanged": false
+}

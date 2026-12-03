@@ -148,10 +148,16 @@ describe("live editor native snapshot boundary", () => {
         questionId: crypto.randomUUID(),
       },
     )
-    expect(createEditorPreviewSnapshot(source, timeline)).toBeNull()
+    expect(
+      createEditorPreviewSnapshot(source, timeline)?.show.cards,
+    ).toHaveLength(3)
     const snapshot = createEditorPreviewSnapshot(source, timeline, "Q03")
     expect(snapshot?.questionPosition).toEqual({ number: 3, total: 3 })
-    expect(snapshot?.show.cards.map((card) => card.key)).toEqual(["Q01", "Q03"])
+    expect(snapshot?.show.cards.map((card) => card.key)).toEqual([
+      "Q01",
+      "Q02",
+      "Q03",
+    ])
     expect(authoredShowToNativeBundleDraft(snapshot?.show).ok).toBe(true)
   })
 

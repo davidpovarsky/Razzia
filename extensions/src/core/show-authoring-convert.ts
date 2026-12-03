@@ -1,4 +1,5 @@
 import { QUESTION_LEAD_IN_SECONDS } from "@razzia/common/constants"
+import { authoredQuestionSolutions } from "./authored-question-values"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // Preserve legacy wire text coercion while keeping unknown values at the boundary.
 function legacyText(value: unknown): string {
@@ -90,10 +91,7 @@ export function authoredShowToNativeBundleDraft(
       keyToQuestionId.set(card.key, qId)
       keyToScopeId.set(card.key, qId)
       questionIds.push(qId)
-      const solutions =
-        card.kind === "quiz" && card.correctAnswers
-          ? card.correctAnswers.map((ansNum) => ansNum - 1)
-          : undefined
+      const solutions = authoredQuestionSolutions(card)
       const baseQ = {
         type: card.questionType,
         playMode: card.kind,
@@ -879,7 +877,10 @@ export function nativeBundleToAuthoredShow(
           themeOverrides: perQ?.themeOverrides,
         })
       } else {
-        const correctAnswers = rawSolutions.map((solIdx) => solIdx + 1)
+        const correctAnswers =
+          q.type === "estimation" && rawAnswers.length === 0
+            ? rawSolutions
+            : rawSolutions.map((solIdx) => solIdx + 1)
         cards.push({
           key: qKey,
           kind: "quiz",
@@ -897,7 +898,10 @@ export function nativeBundleToAuthoredShow(
           penalty: typeof q.penalty === "number" ? q.penalty : 0,
           media: q.media as AuthoredQuizCard["media"],
           answers: authoredAnswers,
-          correctAnswers: correctAnswers.length > 0 ? correctAnswers : [1],
+          correctAnswers:
+            correctAnswers.length > 0 || q.type === "estimation"
+              ? correctAnswers
+              : [1],
           options: q.options as AuthoredQuizCard["options"],
           reveal: perQ?.reveal,
           interlude: perQ?.interlude,

@@ -1,5 +1,6 @@
 // oxlint-disable eslint/max-params -- Preserve the existing explicit identity, revision, role and abort arguments at this adapter boundary.
 import { RUNTIME_PHASES } from "../packages/protocol"
+import { MAX_ANSWERS, MIN_ANSWERS } from "@razzia/common/constants"
 import { STAGE_ANIMATION_PRESETS } from "../card-appearance"
 import { createShowLibraryRegistry } from "./registry"
 import { canonicalJson } from "./digest"
@@ -38,8 +39,8 @@ const base = {
   capabilities: {
     questionTypes: ["single", "multi", "estimation"],
     playModes: ["quiz", "survey"],
-    minAnswers: 2,
-    maxAnswers: 64,
+    minAnswers: MIN_ANSWERS,
+    maxAnswers: MAX_ANSWERS,
     roles: ["manager", "player", "spectator"],
     phases: [...RUNTIME_PHASES],
   },

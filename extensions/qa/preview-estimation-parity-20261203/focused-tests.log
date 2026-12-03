@@ -1,0 +1,40 @@
+RUN  v5.0.3 /mnt/development/projects/tadazz-preview-parity-20261203/extensions
+
+ ✓ src/core/show-authoring.test.ts (24 tests) 1319ms
+   ✓ Show Authoring Schema & Converters (24)
+     ✓ converts complete 10-kind show and preserves exact chronological order and 0-based solution mapping 364ms
+ ✓ src/core/show-library/application-package-preview.test.ts (7 tests) 4174ms
+   ✓ private package application preview receipt (7)
+     ✓ accepts a game-only package receipt and resolves the same bundled native plan 2096ms
+     ✓ does not admit a custom theme plan when a game-only receipt has no matching definition 981ms
+     ✓ binds exact code and media without registering the theme globally 764ms
+ ✓ src/core/show-authoring-estimation.test.ts (15 tests) 6103ms
+   ✓ native estimation authoring and application-preview parity (15)
+     ✓ roundtrips native numeric target -12.5 without choice-index arithmetic 922ms
+     ✓ roundtrips native numeric target 0 without choice-index arithmetic 1241ms
+     ✓ roundtrips native numeric target 12345.75 without choice-index arithmetic 1120ms
+     ✓ retains an estimation survey without inventing a target or choices 670ms
+     ✓ advertises and enforces the same five-choice boundary as the authoritative engine 1977ms
+ ✓ src/presentation/show-library-preview/editor-preview-snapshot.test.ts (7 tests) 900ms
+   ✓ live editor native snapshot boundary (7)
+     ✓ admits actual unsaved conversion with optional undefined values as native JSON 372ms
+ ✓ src/core/show-library/application-library.test.ts (5 tests) 4582ms
+   ✓ compiled first-party application composition (5)
+     ✓ has both original renderers and two structural layouts without losing system bindings 4084ms
+ ✓ src/presentation/show-library-preview/package-preview-scene.test.ts (3 tests) 181ms
+ ✓ src/core/show-library/application-preview-input.test.ts (26 tests) 17487ms
+   ✓ account application preview source binding (26)
+     ✓ preserves the exact owner audio fragment authored-recap-marker through preview normalization and native conversion 2281ms
+     ✓ preserves the exact owner audio fragment t=1.5,3 through preview normalization and native conversion 1084ms
+     ✓ preserves the exact owner audio fragment section%3Arecap through preview normalization and native conversion 1941ms
+     ✓ resolves every public catalogue game through its exact bundled theme and shared production renderer 10565ms
+     ✓ rejects copied brands and preserves stable identity across reorder 390ms
+
+ Test Files  7 passed (7)
+      Tests  87 passed (87)
+   Start at  22:49:45
+   Duration  45.74s (import 37%, tests 33%, transform 30%)
+
+  Transform  transforming modules took 32.34s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

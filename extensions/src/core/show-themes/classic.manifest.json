@@ -15,7 +15,7 @@
     "questionTypes": ["single", "multi", "estimation"],
     "roles": ["manager", "player", "spectator"],
     "minAnswers": 2,
-    "maxAnswers": 64,
+    "maxAnswers": 5,
     "reducedMotion": "same-theme-static",
     "animationPresets": [
       "company-opening",
