@@ -18,7 +18,7 @@ ADAPTER_PORT = 3187
 ADAPTER_PATH = "/v1/aa-sip/call"
 INBOUND_CONTEXT = "tadazz-aa-inbound"
 INPUT_DIGITS = "0123456789*#"
-PROMPTS = frozenset(("000", "001", "002", "003", "004", "005", "006", "007"))
+PROMPTS = frozenset(("000", "001", "002", "003", "004", "005", "006", "007", "008"))
 MAX_RESPONSE_BYTES = 4096
 
 
@@ -221,6 +221,9 @@ def run_call(channel, environment):
         if channel.command("ANSWER") != 0:
             raise GatewayError("Asterisk did not answer")
         while cues is not None:
+            if cues == ["008"]:
+                channel.command('STREAM FILE tadazz/aa/008 ""')
+                break
             digit = channel.receive_digit(cues, timeout_ms)
             cues = adapter.send(
                 call_event(call, "digit" if digit is not None else "poll", digit)

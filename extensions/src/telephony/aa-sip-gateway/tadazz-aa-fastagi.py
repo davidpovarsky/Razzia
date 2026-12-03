@@ -243,6 +243,9 @@ async def run_call(channel, adapter, call, timeout_ms):
         if await channel.command("ANSWER") != 0:
             raise GatewayError("Asterisk did not answer")
         while cues is not None:
+            if cues == ["008"]:
+                await channel.command('STREAM FILE tadazz/aa/008 ""')
+                break
             if len(cues) == 1 and cues[0] in CODE_PROMPTS:
                 cues = await collect_code(channel, adapter, call, cues[0])
                 continue

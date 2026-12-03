@@ -24,6 +24,7 @@ const MAX_CLEANUP_TARGETS = 2 * MAX_ACTIVE_CALLS
 const MAX_ACTION_RECEIPTS = 2_048
 const MAX_CODE_ATTEMPTS = 3
 const INVALID_CODE_CUE = "006"
+const UNAVAILABLE_CUE = "008"
 const ANSWER_RECEIVED_CUE = "007"
 
 function continueWith(...cues) {
@@ -153,6 +154,12 @@ function createCallAdapter({ backend, now = Date.now }) {
     return null
   }
 
+  function playUnavailable(call) {
+    // Keep the event receipt until hangup so the gateway can play it once.
+    call.terminal = true
+    return continueWith(UNAVAILABLE_CUE)
+  }
+
   async function tryInviteCode(call, inviteCode) {
     // Reserve cleanup space before asking the local API to mutate a game.
     if (cleanupTargets.size >= MAX_CLEANUP_TARGETS) return closeCall(call)
@@ -173,9 +180,10 @@ function createCallAdapter({ backend, now = Date.now }) {
       call.cleanup = null
       cleanupTargets.delete(call.callId)
       call.codeAttempts += 1
-      if (call.ending || call.codeAttempts >= MAX_CODE_ATTEMPTS)
-        return closeCall(call)
-      return continueWith(INVALID_CODE_CUE)
+      if (call.ending) return closeCall(call)
+      return call.codeAttempts >= MAX_CODE_ATTEMPTS
+        ? playUnavailable(call)
+        : continueWith(INVALID_CODE_CUE)
     }
 
     const binding = res.ok ? callBinding(res.data) : null
@@ -206,7 +214,7 @@ function createCallAdapter({ backend, now = Date.now }) {
   }
 
   async function collectCode(call, frame) {
-    if (now() - call.startedAt >= CODE_TIMEOUT_MS) return closeCall(call)
+    if (now() - call.startedAt >= CODE_TIMEOUT_MS) return playUnavailable(call)
     if (frame.event === "poll") return CONTINUE
     if (frame.digit === "*" || frame.digit === "#") {
       call.code = ""
@@ -226,7 +234,8 @@ function createCallAdapter({ backend, now = Date.now }) {
     const payload = { callId: call.backendId, ...call.cleanup }
     const poll = await backend({ action: "join_or_poll", ...payload })
     if (call.ending) return HANGUP
-    if ([401, 403, 404].includes(poll.status)) return closeCall(call)
+    if (poll.status === 404) return playUnavailable(call)
+    if ([401, 403].includes(poll.status)) return closeCall(call)
     if (!poll.ok)
       return frame.event === "digit" ? continueWith(CUES.neutral) : CONTINUE
 
@@ -371,6 +380,7 @@ function createCallAdapter({ backend, now = Date.now }) {
         return closeCall(call)
       }
 
+      if (call.terminal) return HANGUP
       const reply = call.binding
         ? await playGame(call, frame)
         : await collectCode(call, frame)

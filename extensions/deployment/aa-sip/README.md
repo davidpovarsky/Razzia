@@ -8,7 +8,7 @@ throughout deployment and rollback.
 
 ## Preflight
 
-- Use the integrated and tested Git SHA plus the eight verified prompts in
+- Use the integrated and tested Git SHA plus the nine verified prompts in
   a root-controlled staging directory. Record their SHA-256 and the Git
   revision. Verify there is no pre-existing Asterisk installation, no
   conflicting listener and no existing Tadazz SIP units or packet rules.
@@ -162,6 +162,11 @@ py -3 "$env:USERPROFILE\.local\bin\archive-object.py" get `
   --sha256 5557404cd133c78c7a8f6f284952e169410b43824e06601c0ef64c18724ddaf6 `
   --dest "$PromptArchive"
 ```
+
+The archived artifact below is for the original eight-prompt release. For
+production revisions with the nine-prompt contract, stage the checksum-verified
+release prompt set that includes 008.wav and uses the original pilot join cue
+at 001.wav. The UK line uses the en-gb set.
 
 Verify the full Git SHA in the trusted repository. Create a new staging
 directory and extract only the deployed SIP source from that commit. Verify

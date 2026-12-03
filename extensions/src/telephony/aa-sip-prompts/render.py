@@ -14,23 +14,25 @@ RATE = 8000
 PROMPTS = {
     "he": (
         "ברוכים הבאים לטאדאז. הקישו את שש הספרות של קוד המשחק.",
-        "הצטרפתם למשחק. כשהשאלה פתוחה, הקישו על מספר התשובה שבחרתם.",
+        None,  # The original pilot join cue is copied byte for byte.
         "תשובה נכונה.",
         "תשובה שגויה.",
         "אפשר להמשיך במשחק.",
         None,
-        "הקוד לא זוהה. הקישו שוב את שש הספרות של קוד המשחק.",
+        "הקוד שגוי או שחדר המשחק אינו פעיל. הקישו שוב את שש הספרות של קוד המשחק.",
         "התשובה התקבלה.",
+        "הקוד שגוי או שחדר המשחק אינו פעיל.",
     ),
     "en-gb": (
         "Welcome to Tadazz. Enter the six digits of your game code.",
-        "You’ve joined the game. When the question opens, press your answer number.",
+        None,  # The original pilot join cue is copied byte for byte.
         "Correct.",
         "Incorrect.",
         "You can continue with the game.",
         None,
-        "That code wasn’t recognised. Enter the six digits of your game code again.",
+        "That code is incorrect or the game room is inactive. Enter the six digits of your game code again.",
         "Your answer was received.",
+        "That code is incorrect or the game room is inactive.",
     ),
 }
 
@@ -71,6 +73,9 @@ def main() -> None:
         completed = scratch / "prompts"
         completed.mkdir()
         for index, sentence in enumerate(PROMPTS[args.language]):
+            if index == 1:
+                (completed / "001.wav").write_bytes(Path(__file__).with_name("join.wav").read_bytes())
+                continue
             if sentence is None:
                 samples = array("h", [0]) * (RATE // 5)
             else:

@@ -59,7 +59,7 @@ remove_owned() {
         if getent passwd "$fastagi_user" >/dev/null; then userdel "$fastagi_user"; fi
         if getent group "$fastagi_user" >/dev/null; then groupdel "$fastagi_user"; fi
     fi
-    for clip in {000..007}; do
+    for clip in {000..008}; do
         rm -f -- "$sounds/$clip.wav"
     done
     if [[ -d "$sounds" ]]; then rmdir -- "$sounds"; fi
@@ -133,7 +133,7 @@ stage() {
     if docker info --format '{{json .SecurityOptions}}' | grep -Eq '(name=userns|name=rootless)'; then
         die 'Adapter requires the verified host UID mapping for credential files and packet filtering.'
     fi
-    for clip in {000..007}; do [[ -s "$clips/$clip.wav" ]] || die "Missing prompt $clip.wav."; done
+    for clip in {000..008}; do [[ -s "$clips/$clip.wav" ]] || die "Missing prompt $clip.wav."; done
     stage_dir=$(mktemp -d /run/tadazz-aa-sip-render.XXXXXX)
     trap 'rm -f -- "$stage_dir/asterisk.conf" "$stage_dir/config"/{pjsip,extensions,rtp}.conf; if [[ -d "$stage_dir/config" ]]; then rmdir -- "$stage_dir/config"; fi; rmdir -- "$stage_dir"' EXIT
     /usr/bin/python3 "$gateway/render_config.py" --did "$did" --bind-ip "$bind_ip" \
@@ -163,7 +163,7 @@ stage() {
     install -m 0644 -- "$pilot"/{aa-sip-pilot,aa-sip-adapter,tada-audio-logic}.cjs "$root/adapter/"
     install -m 0755 -- "$gateway/tadazz-aa-sip.agi" "$agi"
     install -d -m 0755 -- "$sounds"
-    for clip in {000..007}; do install -m 0644 -- "$clips/$clip.wav" "$sounds/$clip.wav"; done
+    for clip in {000..008}; do install -m 0644 -- "$clips/$clip.wav" "$sounds/$clip.wav"; done
     if [[ "$mode" == fastagi ]]; then
         useradd --system --user-group --no-create-home --shell /usr/sbin/nologin "$fastagi_user"
         fastagi_uid=$(id -u "$fastagi_user")

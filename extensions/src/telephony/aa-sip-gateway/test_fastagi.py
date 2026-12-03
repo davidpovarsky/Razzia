@@ -207,6 +207,24 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
         await self.hangup()
         self.assertEqual([item["event"] for item in self.events], ["start", "poll", "hangup"])
 
+    async def test_terminal_error_plays_to_completion_without_collecting_a_key(self):
+        self.responses.extend([
+            {"action": "continue", "cues": ["000"]},
+            {"action": "continue", "cues": ["008"]},
+            HANGUP,
+        ])
+        reader, writer = await self.client()
+        await self.command(reader, "ANSWER")
+        writer.write(b"200 result=0\n")
+        await writer.drain()
+        await self.command(reader, "GET DATA tadazz/aa/000 4000 6")
+        writer.write(b"200 result= (timeout)\n")
+        await writer.drain()
+        await self.command(reader, 'STREAM FILE tadazz/aa/008 ""')
+        writer.write(b"200 result=0\n")
+        await writer.drain()
+        await self.hangup()
+
     async def test_poll_expiry_ends_code_collection(self):
         self.responses.extend([{"action": "continue", "cues": ["000"]}, HANGUP, HANGUP])
         reader, writer = await self.client()

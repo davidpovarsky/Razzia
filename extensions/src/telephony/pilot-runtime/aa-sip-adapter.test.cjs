@@ -428,3 +428,21 @@ test("requires explicit safe configuration and uses authenticated local HTTP", a
   assert.equal(requests[0].inviteCode, inviteCode)
   assert.equal(requests[0].dialedNumber, undefined)
 })
+
+test("plays a terminal cue after the last rejected room code", async () => {
+  const requests = []
+  const adapter = createCallAdapter({
+    backend: async (payload) => {
+      requests.push(payload)
+      return { status: 404, ok: false, data: { error: "errors:game.notFound" } }
+    },
+  })
+  const frame = makeFrameFactory()
+  assert.deepEqual(await adapter.handle(frame("start")), cues("000"))
+  assert.deepEqual(await enterCode(adapter, frame, "000001"), cues("006"))
+  assert.deepEqual(await enterCode(adapter, frame, "000002"), cues("006"))
+  assert.deepEqual(await enterCode(adapter, frame, "000003"), cues("008"))
+  assert.deepEqual(await adapter.handle(frame("poll")), hangup)
+  assert.deepEqual(await adapter.handle(frame("hangup")), hangup)
+  assert.equal(requests.length, 3)
+})
