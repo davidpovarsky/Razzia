@@ -4,6 +4,7 @@ import { createPortal } from "react-dom"
 import { AudioCuePlayer } from "../../presentation/audio-cue-player.tsx"
 import { resolveTadazzAudioPolicy } from "../../presentation/tadazz-audio-policy.ts"
 import { previewNativeLabels } from "../../presentation/show-library-preview/i18n.ts"
+import { createDefaultAudioExtras } from "../../core/quiz-extras.ts"
 import type { CueId } from "../../core/constants.ts"
 import type { FullShowFrameV3 } from "../contracts/full-show-frame.ts"
 
@@ -33,8 +34,7 @@ export function FullShowAudioV3({
   )
   const phase = chapter?.kind ?? "question"
   const policy = resolveTadazzAudioPolicy({
-    sceneKind:
-      phase === "answerCards" || phase === "voteLocked" ? "voting" : phase,
+    sceneKind: phase,
     openingActive: phase === "opening",
     scenePreset:
       value.content.kind === "scene" ? value.content.scene.preset : undefined,
@@ -46,6 +46,27 @@ export function FullShowAudioV3({
     results: "revealResults",
     leaderboard: "leaderboard",
   }
+  const projectedAudio = value.presentation.audio
+  const audioExtras = useMemo(() => {
+    if (!projectedAudio) {
+      return undefined
+    }
+
+    const base = createDefaultAudioExtras()
+
+    return {
+      ...base,
+      packId: "tadazz-classic",
+      cues:
+        projectedAudio.cueId && projectedAudio.cue
+          ? { ...base.cues, [projectedAudio.cueId]: projectedAudio.cue }
+          : base.cues,
+      soundtrack: projectedAudio.soundtrack
+        ? { [projectedAudio.slot]: projectedAudio.soundtrack }
+        : {},
+      effects: projectedAudio.effects,
+    }
+  }, [projectedAudio])
   const tx = (key: string) =>
     labels.i18n.t(`audio.${key}`, { ns: "extensions" })
 
@@ -57,18 +78,23 @@ export function FullShowAudioV3({
       data-audio-playing={playing && enabled && !paused}
     >
       <AudioCuePlayer
-        cueId={cues[phase]}
+        cueId={projectedAudio?.cueId ?? cues[phase]}
+        audioExtras={audioExtras}
         gameId={value.inventory.draftId}
         activeCardKey={value.inventory.selectedChapterId}
         phase={phase}
         epoch={`${value.inventory.selectedChapterId}:${replayEpoch}`}
-        soundtrackSlot={policy.slot}
+        soundtrackSlot={projectedAudio?.slot ?? policy.slot}
         continuityKey={policy.continuityKey}
         autoPlay={enabled}
         paused={paused}
         initiallyPaused
         stageOwnsReveal={value.theme.id === "tadazz-classic"}
-        hasCompetingMedia={false}
+        hasCompetingMedia={
+          value.content.kind === "scene" &&
+          (value.content.scene.mediaType === "audio" ||
+            value.content.scene.mediaType === "video")
+        }
         onPlaybackStarted={() => setPlaying(true)}
         onEnded={() => setPlaying(false)}
         onError={() => setPlaying(false)}

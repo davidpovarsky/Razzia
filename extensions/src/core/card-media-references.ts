@@ -1,5 +1,6 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { computeCanonicalBaseDigest } from "./digest"
+import { ownedMediaPath } from "./owned-media-reference"
 import type { QuizExtrasV2 } from "./studio-timeline-schema"
 import {
   collectThemeMediaUrls,
@@ -33,6 +34,8 @@ export type MediaReferenceField =
   | "scene.audio"
   | "show.audioCue"
   | "show.soundtrack"
+  | "show.soundEffect"
+  | "show.soundPack"
   | "show.decoration.lottie"
   | "show.mediaCatalog"
 
@@ -53,8 +56,10 @@ export interface CardMediaReference {
 export const extractMediaNameFromUrl = (url: string): string => {
   const trimmed = url.trim()
 
-  if (trimmed.startsWith("/media/")) {
-    return trimmed.slice("/media/".length)
+  const owned = ownedMediaPath(trimmed)
+
+  if (owned) {
+    return owned.slice("/media/".length)
   }
 
   return trimmed
@@ -425,6 +430,44 @@ export const collectQuizMediaReferences = (
     }
   }
 
+  for (const [name, setting] of Object.entries(
+    show.extras?.audio?.effects ?? {},
+  )) {
+    if (setting.mode === "custom" && setting.url) {
+      addRef(
+        `effect_${name}`,
+        "global",
+        `Sound effect: ${name}`,
+        "show.soundEffect",
+        setting.url,
+      )
+    }
+  }
+  const pack = show.extras?.audio?.pack
+
+  if (
+    pack &&
+    (!show.extras?.audio?.packId || pack.id === show.extras.audio.packId)
+  ) {
+    const settings = [
+      ...Object.entries(pack.cues ?? {}),
+      ...Object.entries(pack.soundtrack ?? {}),
+      ...Object.entries(pack.effects ?? {}),
+    ]
+
+    for (const [name, setting] of settings) {
+      if (setting.url) {
+        addRef(
+          `pack_${name}`,
+          "global",
+          pack.name,
+          "show.soundPack",
+          setting.url,
+        )
+      }
+    }
+  }
+
   // 4. Show media catalog associations
   if (Array.isArray(show.extras?.mediaCatalog)) {
     for (const cat of show.extras.mediaCatalog) {
@@ -778,6 +821,36 @@ export const detachMediaFromShowData = <
   for (const setting of Object.values(nextExtras.audio?.soundtrack ?? {})) {
     if (setting.url && matchesTarget(setting.url)) {
       setting.mode = "mute"
+      delete setting.url
+      modified = true
+    }
+  }
+
+  for (const settings of [
+    nextExtras.audio?.effects,
+    nextExtras.audio?.pack?.effects,
+  ]) {
+    for (const setting of Object.values(settings ?? {})) {
+      if (setting.url && matchesTarget(setting.url)) {
+        setting.mode = "mute"
+        delete setting.url
+        modified = true
+      }
+    }
+  }
+  for (const setting of Object.values(
+    nextExtras.audio?.pack?.soundtrack ?? {},
+  )) {
+    if (setting.url && matchesTarget(setting.url)) {
+      setting.mode = "mute"
+      delete setting.url
+      modified = true
+    }
+  }
+  for (const setting of Object.values(nextExtras.audio?.pack?.cues ?? {})) {
+    if (setting.url && matchesTarget(setting.url)) {
+      setting.source = "default"
+      setting.enabled = false
       delete setting.url
       modified = true
     }

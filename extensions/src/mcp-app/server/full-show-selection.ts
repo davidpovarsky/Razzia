@@ -236,6 +236,7 @@ export function createFullShowSelectionPortV3(
         ),
         card,
         defaults: source.native.extras.defaults,
+        audio: source.native.extras.audio,
         ...(item.kind === "question"
           ? {
               questionId: getPreviewIdentityId(

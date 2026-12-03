@@ -1,27 +1,14 @@
-import { CUE_IDS, type CueId, type SoundtrackSlotId } from "./constants"
+import { CUE_IDS, SOUNDTRACK_SLOT_IDS, type CueId } from "./constants"
 import { PLATFORM_AUDIO_ASSETS } from "./platform-audio-assets"
-import type {
-  AudioExtras,
-  AudioCueSetting,
-  SoundtrackSetting,
-} from "./quiz-extras"
+import { PLATFORM_CUE_URLS } from "./platform-audio-base"
+import { createInheritedClassicAudio, resolveSoundPack } from "./sound-packs"
+import type { AudioExtras, AudioCueSetting } from "./quiz-extras"
 
-/** One public copy per verified recording; no tenant media or narrative voiceover. */
-export const PLATFORM_AUDIO_URLS = Object.fromEntries(
-  PLATFORM_AUDIO_ASSETS.map((asset) => [asset.key, asset.url]),
-) as Record<(typeof PLATFORM_AUDIO_ASSETS)[number]["key"], string>
-
-export const PLATFORM_CUE_URLS: Record<CueId, string> = {
-  start: "/sounds/boump.mp3",
-  showQuestion: "/sounds/tadazz-silky-transition-20261108.mp3",
-  answersMusic: PLATFORM_AUDIO_URLS.voting,
-  answerPressed: "/sounds/tadazz-confirm-20261108.mp3",
-  revealResults: "/sounds/tadazz-reveal-bright-20261108.mp3",
-  leaderboard: "/sounds/snearRoll.mp3",
-  podium1: "/sounds/first.mp3",
-  podium2: "/sounds/second.mp3",
-  podium3: "/sounds/three.mp3",
-}
+export {
+  PLATFORM_AUDIO_URLS,
+  PLATFORM_CUE_URLS,
+  PLATFORM_SOUNDTRACK_DEFAULTS,
+} from "./platform-audio-base"
 
 /** These historical built-in URLs expressed inheritance, until explicitly selected. */
 const LEGACY_PLATFORM_CUE_URLS: Record<CueId, string> = {
@@ -44,33 +31,6 @@ export function isInheritedPlatformCueUrl(cueId: CueId, url?: string): boolean {
   )
 }
 
-const bed = (url: string, volume: number, fadeMs = 650): SoundtrackSetting => ({
-  mode: "media",
-  url,
-  volume,
-  loop: true,
-  fadeMs,
-  startOffsetSeconds: 0,
-})
-
-/** Approved Creating Worlds global mix; voting has one owner, the answersMusic cue. */
-export const PLATFORM_SOUNDTRACK_DEFAULTS: Partial<
-  Record<SoundtrackSlotId, SoundtrackSetting>
-> = {
-  openingIntro: {
-    ...bed(PLATFORM_AUDIO_URLS.openingIntro, 0.65, 0),
-    loop: false,
-    maxDurationMs: 12000,
-  },
-  lobby: bed(PLATFORM_AUDIO_URLS.lobby, 0.2),
-  roundStart: bed(PLATFORM_AUDIO_URLS.roundStart, 0.46),
-  question: bed(PLATFORM_AUDIO_URLS.question, 0.26),
-  results: bed("/tadazz-show/music/cutie-patootie.mp3", 0.3, 400),
-  leaderboard: bed(PLATFORM_AUDIO_URLS.leaderboard, 0.35),
-  recap: bed(PLATFORM_AUDIO_URLS.recap, 0.3),
-  finale: bed(PLATFORM_AUDIO_URLS.finale, 0.5),
-}
-
 export function isPlatformSoundtrackUrl(url: string): boolean {
   return (
     PLATFORM_AUDIO_ASSETS.some((asset) => asset.url === url) ||
@@ -78,27 +38,9 @@ export function isPlatformSoundtrackUrl(url: string): boolean {
   )
 }
 
-/** Persist inheritance, so later platform defaults still reach an uncustomized game. */
+/** Persist inheritance, so later selected packs reach an uncustomized game. */
 export function createPlatformAudioExtras(): AudioExtras {
-  const cues = Object.fromEntries(
-    CUE_IDS.map((cueId) => [
-      cueId,
-      {
-        source: "default",
-        volume: cueId === "answersMusic" ? 0.38 : 0.8,
-        enabled: true,
-        loop: cueId === "answersMusic",
-      },
-    ]),
-  ) as Record<CueId, AudioCueSetting>
-  const soundtrack = Object.fromEntries(
-    Object.entries(PLATFORM_SOUNDTRACK_DEFAULTS).map(([slot, setting]) => [
-      slot,
-      { ...setting, mode: "inherit", url: undefined },
-    ]),
-  ) as NonNullable<AudioExtras["soundtrack"]>
-
-  return { cues, soundtrack }
+  return createInheritedClassicAudio()
 }
 
 /** Recognize only the former untouched factory shape, never a partial custom mix. */
@@ -108,6 +50,9 @@ function isLegacyPlaceholderAudio(audio: AudioExtras | undefined): boolean {
 
   return Boolean(
     audio &&
+    !audio.packId &&
+    !audio.pack &&
+    !Object.keys(audio.effects ?? {}).length &&
     !Object.keys(audio.soundtrack ?? {}).length &&
     CUE_IDS.every((cueId) => {
       const cue = savedCues?.[cueId]
@@ -137,35 +82,65 @@ export function normalizePlatformAudioSettings(
 export function resolvePlatformAudioDefaults(audio?: AudioExtras): AudioExtras {
   const defaults = createPlatformAudioExtras()
   const saved = normalizePlatformAudioSettings(audio)
+  const pack = resolveSoundPack(saved)
   const savedCues: Partial<Record<CueId, AudioCueSetting>> = saved.cues
   const cues = Object.fromEntries(
     CUE_IDS.map((cueId) => {
       const setting = savedCues[cueId] ?? defaults.cues[cueId]
+      const inherited = pack.cues[cueId]
+      const factory = defaults.cues[cueId]
 
       return [
         cueId,
-        setting.source === "default"
-          ? { ...setting, source: "media", url: PLATFORM_CUE_URLS[cueId] }
-          : { ...setting },
+        setting.source === "media"
+          ? { ...setting }
+          : {
+              ...inherited,
+              volume:
+                setting.volume !== factory.volume
+                  ? setting.volume
+                  : inherited.volume,
+              loop:
+                setting.loop !== factory.loop ? setting.loop : inherited.loop,
+              enabled: setting.enabled && inherited.enabled,
+            },
       ]
     }),
   ) as AudioExtras["cues"]
-  const soundtrack = { ...saved.soundtrack }
+  const soundtrack = Object.fromEntries(
+    Object.entries(saved.soundtrack ?? {}).filter(
+      ([, setting]) => setting.mode !== "inherit",
+    ),
+  ) as NonNullable<AudioExtras["soundtrack"]>
 
-  for (const [slot, setting] of Object.entries(
-    PLATFORM_SOUNDTRACK_DEFAULTS,
-  ) as Array<[SoundtrackSlotId, SoundtrackSetting]>) {
+  for (const slot of SOUNDTRACK_SLOT_IDS) {
     const configured = saved.soundtrack?.[slot]
+    const inherited = pack.soundtrack[slot]
 
-    if (!configured || configured.mode === "inherit") {
-      soundtrack[slot] = {
-        ...setting,
-        ...configured,
-        mode: "media",
-        url: setting.url,
+    if ((!configured || configured.mode === "inherit") && inherited) {
+      const resolved = { ...inherited }
+      const factory = defaults.soundtrack?.[slot]
+
+      // Factory inherit values are placeholders, not authored pack overrides.
+      // Preserve gain/timing edits that differ from those existing placeholders.
+      for (const key of [
+        "volume",
+        "loop",
+        "fadeMs",
+        "startOffsetSeconds",
+        "maxDurationMs",
+      ] as const) {
+        if (
+          configured?.[key] !== undefined &&
+          configured[key] !== factory?.[key]
+        ) {
+          Object.assign(resolved, { [key]: configured[key] })
+        }
       }
+
+      soundtrack[slot] = resolved
     }
   }
 
-  return { cues, soundtrack }
+  return { ...saved, cues, soundtrack }
 }

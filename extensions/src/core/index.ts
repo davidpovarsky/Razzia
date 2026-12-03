@@ -69,3 +69,9 @@ export * from "./platform-opening"
 export * from "./packages/index"
 
 export * from "./show-library/application-composition-pin"
+
+export * from "./sound-events"
+
+export * from "./sound-packs"
+
+export { ownedMediaPath } from "./owned-media-reference"

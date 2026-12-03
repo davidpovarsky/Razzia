@@ -1,6 +1,8 @@
 import type { UploadedMedia } from "@razzia/common/types/game"
 import {
   BUILT_IN_SOUNDS_LIST,
+  PLATFORM_AUDIO_ASSETS,
+  resolveSoundPack,
   isLegacyShowRollback,
   resolveShowTheme,
 } from "@razzia/extensions/core"
@@ -44,6 +46,7 @@ export function useMediaLibraryExtensions(
       player.onerror = null
       player.pause()
       player.currentTime = 0
+      player.removeAttribute("src")
     }
   }, [])
   useEffect(() => releasePreviewAudio, [releasePreviewAudio])
@@ -62,13 +65,14 @@ export function useMediaLibraryExtensions(
         }
       }
     }
+    const legacySounds = LEGACY_BUILT_IN_SOUNDS.map((sound) => ({
+      ...sound,
+      label: t(
+        `extensions:audio.cue${sound.cueId.charAt(0).toUpperCase()}${sound.cueId.slice(1)}`,
+      ),
+    }))
     const sounds = isLegacyShowRollback(themeDefaults)
-      ? LEGACY_BUILT_IN_SOUNDS.map((sound) => ({
-          ...sound,
-          label: t(
-            `extensions:audio.cue${sound.cueId.charAt(0).toUpperCase()}${sound.cueId.slice(1)}`,
-          ),
-        }))
+      ? legacySounds
       : theme.definition.assets.flatMap((asset) => {
           const event = eventsByAsset.get(asset.id)
 
@@ -84,10 +88,52 @@ export function useMediaLibraryExtensions(
             : []
         })
 
+    const pack = resolveSoundPack(extras?.audio)
+    const platformSounds = [
+      ...legacySounds,
+      ...PLATFORM_AUDIO_ASSETS.map((asset) => ({
+        name: asset.url.split("/").at(-1) ?? asset.assetId,
+        label:
+          asset.key === "voting"
+            ? t("extensions:audioPacks.slots.voting")
+            : t(`extensions:audioPacks.slots.${asset.key}`),
+        url: asset.url,
+        type: "audio" as const,
+      })),
+      ...Object.entries(pack.soundtrack).flatMap(([slot, setting]) =>
+        setting.url
+          ? [
+              {
+                name: setting.url.split("/").at(-1) ?? slot,
+                label: `${pack.name} · ${t(`extensions:audioPacks.slots.${slot}`)}`,
+                url: setting.url,
+                type: "audio" as const,
+              },
+            ]
+          : [],
+      ),
+      ...Object.entries(pack.effects).flatMap(([event, setting]) =>
+        setting.url
+          ? [
+              {
+                name: setting.url.split("/").at(-1) ?? event,
+                label: t(`extensions:audioPacks.events.${event}`),
+                url: setting.url,
+                type: "audio" as const,
+              },
+            ]
+          : [],
+      ),
+    ]
+    const all = [...platformSounds, ...sounds].filter(
+      (sound, index, items) =>
+        items.findIndex((item) => item.url === sound.url) === index,
+    )
+
     return allowedBuiltinUrls
-      ? sounds.filter((sound) => allowedBuiltinUrls.includes(sound.url))
-      : sounds
-  }, [themeDefaults, allowedBuiltinUrls, t])
+      ? all.filter((sound) => allowedBuiltinUrls.includes(sound.url))
+      : all
+  }, [themeDefaults, extras?.audio, allowedBuiltinUrls, t])
 
   const handleUploadedItem = (uploaded: UploadedMedia) => {
     setExtras((prev) => {
@@ -212,7 +258,14 @@ export function useMediaLibraryExtensions(
       }
       audio.onended = finishPreview
       audio.onerror = finishPreview
-      void audio.play().catch(finishPreview)
+      void audio
+        .play()
+        .then(() => {
+          if (previewAudioRef.current !== audio) {
+            audio.pause()
+          }
+        })
+        .catch(finishPreview)
     } catch {
       stopPreviewAudio()
     }

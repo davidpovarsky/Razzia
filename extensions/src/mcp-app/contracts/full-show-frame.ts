@@ -1,5 +1,11 @@
 // V3 current-frame boundary: no authored source, private notes or future cards.
 import { z } from "zod"
+import { CUE_IDS, SOUNDTRACK_SLOT_IDS } from "../../core/constants.ts"
+import {
+  audioCueSettingSchema,
+  soundtrackSettingSchema,
+  soundEffectsSchema,
+} from "../../core/quiz-extras.ts"
 import { answerImageTreatmentSchema } from "../../core/media.ts"
 import { nativePreviewFrameV1Schema } from "../../core/show-library/native-preview-frame-schema.ts"
 import {
@@ -87,7 +93,16 @@ const audioSelection = z.strictObject({
   volume: z.number().min(0).max(1).optional(),
 })
 
+export const fullShowAudioV3Schema = z.strictObject({
+  slot: z.enum(SOUNDTRACK_SLOT_IDS),
+  cueId: z.enum(CUE_IDS).optional(),
+  cue: audioCueSettingSchema.optional(),
+  soundtrack: soundtrackSettingSchema.optional(),
+  effects: soundEffectsSchema.optional(),
+})
+
 export const fullShowPresentationV3Schema = z.strictObject({
+  audio: fullShowAudioV3Schema.optional(),
   background: z
     .strictObject({
       url,

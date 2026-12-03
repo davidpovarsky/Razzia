@@ -8,7 +8,6 @@ import {
   updateScopedTheme,
   resetThemeSection,
   type ThemeOverrides,
-  type SceneConfig,
   type ShowThemeAudioEvent,
   type ShowThemeSlotId,
   type ThemeInheritance,
@@ -22,6 +21,7 @@ import ConfigSection from "@razzia/web/features/quizz/components/QuestionEditor/
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useStudioEditor } from "./studio-editor-context"
 import { ThemeAudioOptions } from "./theme-audio-options"
+import { sceneSoundEvents } from "./sound-pack-editor-model"
 import { StudioSelect } from "./studio-select"
 import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 
@@ -102,7 +102,11 @@ export function ThemeScopeControls({
     kind === "question"
       ? ["question", "answerCards", "voting", "resultsReveal"]
       : [slot]
-  const change = (overrides: ThemeOverrides, reset = false, background?: CardBackgroundOverride) => {
+  const change = (
+    overrides: ThemeOverrides,
+    reset = false,
+    background?: CardBackgroundOverride,
+  ) => {
     let themeOverrides: ScopedThemeOverrides | null = null
 
     try {
@@ -148,25 +152,19 @@ export function ThemeScopeControls({
         : previous,
     )
   }
-  const sceneAudioEvents: Partial<
-    Record<SceneConfig["kind"], ShowThemeAudioEvent[]>
-  > = {
-    opening: ["opening"],
-    closing: ["closing"],
-    leaderboard: ["leaderboard"],
-    interimResults: ["revealResults"],
-    answerRecap: ["revealResults"],
-    transition: ["zzTransition"],
-    animation: ["zzTransition"],
-    countdown: ["zzTransition"],
-  }
-  const applicableSceneAudio = sceneKind
-    ? (sceneAudioEvents[sceneKind] ?? [])
-    : []
   const audioEvents: ShowThemeAudioEvent[] =
     kind === "question"
-      ? ["showQuestion", "answersMusic", "revealResults"]
-      : applicableSceneAudio
+      ? [
+          "showQuestion",
+          "answersMusic",
+          "revealResults",
+          "answerSelected",
+          "answerSubmitted",
+          "timerWarning",
+          "timerExpired",
+          "voteLocked",
+        ]
+      : sceneSoundEvents(sceneKind)
   const reset = () => {
     const next = resetThemeSection(local, {
       section,
@@ -231,20 +229,43 @@ export function ThemeScopeControls({
               </label>
               <StudioSelect
                 value={local.slots?.[slot]?.inheritance ?? "__inherit"}
-                ariaLabel={i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"}
+                ariaLabel={
+                  i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"
+                }
                 dataTestId="studio-card-inheritance"
                 items={[
-                  { value: "__inherit", label: i18n.dir() === "rtl" ? "ברירת המחדל של הערכה" : "Theme default" },
-                  { value: "inherited", label: i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited" },
-                  { value: "extended", label: i18n.dir() === "rtl" ? "ירושה עם הרחבות" : "Extended" },
-                  { value: "independent", label: i18n.dir() === "rtl" ? "עיצוב עצמאי" : "Independent" },
+                  {
+                    value: "__inherit",
+                    label:
+                      i18n.dir() === "rtl"
+                        ? "ברירת המחדל של הערכה"
+                        : "Theme default",
+                  },
+                  {
+                    value: "inherited",
+                    label: i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited",
+                  },
+                  {
+                    value: "extended",
+                    label:
+                      i18n.dir() === "rtl" ? "ירושה עם הרחבות" : "Extended",
+                  },
+                  {
+                    value: "independent",
+                    label: i18n.dir() === "rtl" ? "עיצוב עצמאי" : "Independent",
+                  },
                 ]}
                 onChange={(value) => {
                   const slots = { ...local.slots }
                   for (const key of backgroundSlots) {
                     const previous = { ...slots[key] }
-                    if (value === "__inherit") delete previous.inheritance
-                    else previous.inheritance = value as ThemeInheritance
+
+                    if (value === "__inherit") {
+                      delete previous.inheritance
+                    } else {
+                      previous.inheritance = value as ThemeInheritance
+                    }
+
                     slots[key] = previous
                   }
                   change({ ...local, slots })
@@ -252,7 +273,9 @@ export function ThemeScopeControls({
               />
               {theme.slots[slot].inheritance === "independent" && (
                 <p className="text-muted-foreground text-xs">
-                  {i18n.dir() === "rtl" ? "מסך זה אינו יורש את רקע הערכה. מנוע המשחק נשאר משותף." : "This screen does not inherit the theme backdrop. Game logic remains shared."}
+                  {i18n.dir() === "rtl"
+                    ? "מסך זה אינו יורש את רקע הערכה. מנוע המשחק נשאר משותף."
+                    : "This screen does not inherit the theme backdrop. Game logic remains shared."}
                 </p>
               )}
             </>
@@ -280,8 +303,13 @@ export function ThemeScopeControls({
                     [slot]: {
                       ...omitKeys(local.slots?.[slot] ?? {}, ["variantId"]),
                       ...(variantId !== "__inherit" ? { variantId } : {}),
-                      ...(spec.variants.find((item) => item.id === variantId)?.inheritance
-                        ? { inheritance: spec.variants.find((item) => item.id === variantId)?.inheritance }
+                      ...(spec.variants.find((item) => item.id === variantId)
+                        ?.inheritance
+                        ? {
+                            inheritance: spec.variants.find(
+                              (item) => item.id === variantId,
+                            )?.inheritance,
+                          }
                         : {}),
                     },
                   },
@@ -295,11 +323,12 @@ export function ThemeScopeControls({
               : t("extensions:themes.inherited")}
           </p>
           {section === "background" &&
-            (spec.customMedia !== "none" || theme.slots[slot].inheritance === "independent") && (
-            <Button type="button" size="sm" onClick={() => setPicker(true)}>
-              {t("extensions:themes.customMedia")}
-            </Button>
-          )}
+            (spec.customMedia !== "none" ||
+              theme.slots[slot].inheritance === "independent") && (
+              <Button type="button" size="sm" onClick={() => setPicker(true)}>
+                {t("extensions:themes.customMedia")}
+              </Button>
+            )}
           {section === "background" && theme.slots[slot].mediaUrl && (
             <img
               className="h-20 w-full rounded-lg object-cover"
@@ -326,18 +355,31 @@ export function ThemeScopeControls({
         onSelect={(item) => {
           // Slots that forbid inherited custom media retain that policy.
           // Independent cards can author their own validated card background.
-          if (theme.slots[slot].inheritance === "independent" && spec.customMedia === "none") {
-            change(local, false, { url: item.url, fit: "cover", position: "center", overlayOpacity: 0 })
+          if (
+            theme.slots[slot].inheritance === "independent" &&
+            spec.customMedia === "none"
+          ) {
+            change(local, false, {
+              url: item.url,
+              fit: "cover",
+              position: "center",
+              overlayOpacity: 0,
+            })
             setPicker(false)
+
             return
           }
+
           const slots = { ...local.slots }
           for (const key of backgroundSlots) {
             slots[key] = {
               ...slots[key],
               mediaUrl: item.url,
               fit: "cover",
-              inheritance: slots[key]?.inheritance === "independent" ? "independent" : "extended",
+              inheritance:
+                slots[key]?.inheritance === "independent"
+                  ? "independent"
+                  : "extended",
             }
           }
           change({ ...local, slots })

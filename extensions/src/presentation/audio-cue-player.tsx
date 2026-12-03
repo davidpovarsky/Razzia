@@ -1,4 +1,5 @@
 import { PlatformButton } from "./platform-controls"
+import { resolveGameAudioEffect } from "./game-audio-effects"
 import { PLATFORM_SFX_BY_CUE } from "../core/show-themes/platform-audio"
 import {
   DEFAULT_CUE_URLS,
@@ -28,10 +29,8 @@ import {
 import {
   applyThemeAudioDefaults,
   CUE_THEME_EVENTS,
-  SOUNDTRACK_THEME_EVENTS,
   defaultThemeAudioUrl,
   resolveThemeEffect,
-  themeAllowsAudioUrl,
 } from "../core/show-themes/audio"
 import { useOptionalShowTheme } from "./show-themes/context"
 import { usePlatformClosingState } from "./platform-closing"
@@ -354,48 +353,10 @@ export const AudioCuePlayer = ({
         : resolvePlatformAudioDefaults(suppliedAudioExtras),
     [theme, suppliedAudioExtras],
   )
-  const cardAudioCues = useMemo(() => {
-    if (!theme || !suppliedCardAudioCues) {
-      return suppliedCardAudioCues
-    }
-
-    return Object.fromEntries(
-      Object.entries(suppliedCardAudioCues).filter(([key, choice]) => {
-        const event = CUE_THEME_EVENTS[key as CueId]
-
-        if (Object.keys(theme.audioSelections[event] ?? {}).length > 0) {
-          return false
-        }
-
-        return (
-          choice.mode !== "custom" ||
-          Boolean(choice.url && themeAllowsAudioUrl(theme, event, choice.url))
-        )
-      }),
-    )
-  }, [theme, suppliedCardAudioCues])
-  const activeThemeAudioEvent =
-    SOUNDTRACK_THEME_EVENTS[soundtrackSlot ?? "lobby"]
-  const sceneAudio = useMemo(() => {
-    if (!theme || !suppliedSceneAudio) {
-      return suppliedSceneAudio
-    }
-
-    if (
-      Object.keys(theme.audioSelections[activeThemeAudioEvent] ?? {}).length >
-        0 ||
-      (suppliedSceneAudio.url &&
-        !themeAllowsAudioUrl(
-          theme,
-          activeThemeAudioEvent,
-          suppliedSceneAudio.url,
-        ))
-    ) {
-      return undefined
-    }
-
-    return suppliedSceneAudio
-  }, [theme, suppliedSceneAudio, activeThemeAudioEvent])
+  // Card and scene choices are the most specific author intent. They are
+  // validated by the shared schema, independently of visual-theme selections.
+  const cardAudioCues = suppliedCardAudioCues
+  const sceneAudio = suppliedSceneAudio
   const effectAttemptsRef = useRef(new WeakMap<HTMLAudioElement, symbol>())
   const pendingEffectRef = useRef<{
     element: HTMLAudioElement
@@ -615,7 +576,9 @@ export const AudioCuePlayer = ({
         loop: soundtrack.loop,
         fadeMs: soundtrack.fadeMs,
         startOffsetSeconds: soundtrack.startOffsetSeconds,
-        maxDurationMs: liveSlotOverride === "openingIntro" ? 12000 : undefined,
+        maxDurationMs:
+          soundtrack.maxDurationMs ??
+          (liveSlotOverride === "openingIntro" ? 12000 : undefined),
       }
     }
 
@@ -653,21 +616,6 @@ export const AudioCuePlayer = ({
         maxDurationMs: showTrack.durationMs - elapsed,
       }
     }
-    // Native reveal choreography owns one-shot theme effects. A looping
-    // alternative is a background bed; it must not also play as an SFX.
-
-    if (
-      theme &&
-      stageOwnsReveal &&
-      (selectedSoundtrackSlot === "results" ||
-        selectedSoundtrackSlot === "recap") &&
-      (theme.audioSelections.revealResults?.mediaUrl ||
-        (theme.audioSelections.revealResults?.variantId &&
-          !theme.audio.revealResults.inheritPlatform)) &&
-      !theme.audio.revealResults.loop
-    ) {
-      return null
-    }
     // An authored scene can follow a question while its base status still says
     // answersMusic. Scene ownership must win over that previous question's cue.
 
@@ -694,6 +642,55 @@ export const AudioCuePlayer = ({
         fadeMs: 400,
         startOffsetSeconds: 0,
       }
+    }
+
+    const phaseOverride =
+      effectiveCueId === "showQuestion" || effectiveCueId === "revealResults"
+        ? cardAudioCues?.[effectiveCueId]
+        : undefined
+
+    if (!liveSlotOverride && phaseOverride?.mode === "mute") {
+      return null
+    }
+
+    if (
+      !liveSlotOverride &&
+      phaseOverride?.mode === "custom" &&
+      phaseOverride.url
+    ) {
+      return {
+        sceneOwned: true,
+        identity: [
+          gameId ?? "g",
+          activeCardKey ?? "question",
+          epoch ?? 0,
+          effectiveCueId,
+          phaseOverride.url,
+        ].join(":"),
+        url: phaseOverride.url,
+        volume: phaseOverride.volume,
+        loop: phaseOverride.loop ?? false,
+        fadeMs: 400,
+        startOffsetSeconds: 0,
+      }
+    }
+
+    // Native reveal choreography owns one-shot theme effects. A looping
+    // alternative is a background bed; it must not also play as an SFX.
+
+    if (
+      theme &&
+      stageOwnsReveal &&
+      suppliedAudioExtras?.soundtrack?.[selectedSoundtrackSlot ?? "lobby"]
+        ?.mode !== "media" &&
+      (selectedSoundtrackSlot === "results" ||
+        selectedSoundtrackSlot === "recap") &&
+      (theme.audioSelections.revealResults?.mediaUrl ||
+        (theme.audioSelections.revealResults?.variantId &&
+          !theme.audio.revealResults.inheritPlatform)) &&
+      !theme.audio.revealResults.loop
+    ) {
+      return null
     }
 
     // A question choice is most specific; otherwise an explicitly configured
@@ -756,22 +753,16 @@ export const AudioCuePlayer = ({
     }
 
     if (soundtrack?.url) {
-      const loop =
-        selectedSoundtrackSlot === "finale" ||
-        (!theme && selectedSoundtrackSlot !== "openingIntro") ||
-        soundtrack.loop
-
       return {
         identity: `${gameId ?? "g"}:soundtrack:${continuityKey ?? selectedSoundtrackSlot}:${soundtrack.url}`,
         url: soundtrack.url,
         volume: soundtrack.volume,
-        // Continuous stage beds must repeat until the show changes phase.
-        // The deliberately timed 12-second opening ident is the only exception.
-        loop,
+        loop: soundtrack.loop,
         fadeMs: soundtrack.fadeMs,
         startOffsetSeconds: soundtrack.startOffsetSeconds,
         maxDurationMs:
-          selectedSoundtrackSlot === "openingIntro" ? 12000 : undefined,
+          soundtrack.maxDurationMs ??
+          (selectedSoundtrackSlot === "openingIntro" ? 12000 : undefined),
       }
     }
 
@@ -833,6 +824,7 @@ export const AudioCuePlayer = ({
     selectedSoundtrackSlot,
     soundtrack,
     audioExtras,
+    suppliedAudioExtras,
     stageOwnsReveal,
     liveSlotOverride,
     sceneAudio,
@@ -1420,61 +1412,15 @@ export const AudioCuePlayer = ({
         return
       }
 
-      const themeCue =
-        theme && detail.name
-          ? resolveThemeEffect(theme, detail.name)
-          : undefined
-      let url = theme
-        ? themeCue?.url
-        : (detail.url ??
-          (detail.name ? TADAZZ_SFX_BY_CUE[detail.name] : undefined))
-      let savedStartVolume: number | undefined = undefined
-
-      if (
-        theme &&
-        themeCue &&
-        !Object.keys(theme.audioSelections[themeCue.event] ?? {}).length
-      ) {
-        const savedCueId = (Object.keys(CUE_THEME_EVENTS) as CueId[]).find(
-          (key) => CUE_THEME_EVENTS[key] === themeCue.event,
-        )
-        const saved =
-          savedCueId && theme.requested.legacyPolicy !== "theme-defaults"
-            ? suppliedAudioExtras?.cues[savedCueId]
-            : undefined
-
-        if (saved?.enabled === false || saved?.volume === 0) {
-          return
-        }
-
-        if (detail.name === "timer-start") {
-          savedStartVolume = saved?.volume
-        }
-
-        const card =
-          savedCueId &&
-          (savedCueId === "showQuestion" ||
-            savedCueId === "answersMusic" ||
-            savedCueId === "revealResults")
-            ? cardAudioCues?.[savedCueId]
-            : undefined
-
-        if (card?.mode === "mute") {
-          return
-        }
-
-        let custom: string | undefined = undefined
-
-        if (card?.mode === "custom") {
-          custom = card.url
-        } else if (saved?.source === "media") {
-          custom = saved.url
-        }
-
-        if (custom && themeAllowsAudioUrl(theme, themeCue.event, custom)) {
-          url = custom
-        }
-      }
+      const effect = resolveGameAudioEffect({
+        name: detail.name ?? "",
+        audio: suppliedAudioExtras,
+        cardAudioCues,
+        theme,
+        fallbackUrl: detail.url,
+        fallbackVolume: detail.volume,
+      })
+      const url = effect?.url
 
       const { identity } = detail
 
@@ -1590,20 +1536,8 @@ export const AudioCuePlayer = ({
       }
 
       sfx.currentTime = 0
-      const explicitVolume =
-        themeCue && theme?.audioSelections[themeCue.event]?.volume
       const level =
-        Math.max(
-          0,
-          Math.min(
-            1,
-            explicitVolume ??
-              savedStartVolume ??
-              detail.volume ??
-              themeCue?.volume ??
-              0.7,
-          ),
-        ) *
+        Math.max(0, Math.min(1, effect.volume)) *
         (isReveal && timerEndRef.current && !timerEndRef.current.paused
           ? 0.75
           : 1)
@@ -1873,6 +1807,8 @@ export const AudioCuePlayer = ({
         data-audio-url={desired?.url ?? ""}
         data-audio-identity={desired?.identity ?? ""}
         data-audio-loop={desired?.loop ? "true" : "false"}
+        data-audio-start-offset={desired?.startOffsetSeconds ?? 0}
+        data-audio-max-duration={desired?.maxDurationMs ?? ""}
         data-audio-blocked={audioBlocked ? "true" : "false"}
         data-audio-error={
           desired && failedTrackUrls.has(desired.url) ? "true" : "false"

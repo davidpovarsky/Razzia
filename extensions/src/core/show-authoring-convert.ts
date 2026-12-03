@@ -696,10 +696,13 @@ export function authoredShowToNativeBundleDraft(
         }
       } else if (s.scope === "team" && s.property === "config") {
         teamsExtras = s.valueJson as QuizExtrasV2["teams"]
+      } else if (s.scope === "audio" && s.property === "config") {
+        audioExtras = structuredClone(s.valueJson as QuizExtrasV2["audio"])
       } else if (s.scope === "audio" && s.property === "cues") {
         audioExtras = {
+          ...audioExtras,
           cues: {
-            ...createDefaultAudioExtras().cues,
+            ...audioExtras.cues,
             ...(s.valueJson as QuizExtrasV2["audio"]["cues"]),
           },
         }
@@ -1375,13 +1378,13 @@ export function nativeBundleToAuthoredShow(
     })
   }
 
-  // Preserve audio cues losslessly
+  // Preserve the complete portable mix, including pack and manual stage/effect choices.
   if (extrasV2.audio?.cues) {
     settings.push({
       scope: "audio",
       targetKey: "show",
-      property: "cues",
-      valueJson: extrasV2.audio.cues,
+      property: "config",
+      valueJson: extrasV2.audio,
     })
   }
 
