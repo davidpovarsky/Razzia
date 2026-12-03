@@ -127,9 +127,11 @@ def stop(process):
             process.wait()
 
 
-def start(stack, args, command, name, env):
+def start(stack, args, command, name, env, pass_fds=()):
     log = stack.enter_context((args.output / f"{name}.log").open("w"))
-    process = subprocess.Popen(command, cwd=args.output, env=env, stdout=log, stderr=log)
+    process = subprocess.Popen(
+        command, cwd=args.output, env=env, stdout=log, stderr=log, pass_fds=pass_fds,
+    )
     stack.callback(stop, process)
     return process
 
@@ -613,6 +615,7 @@ def main():
     parser.add_argument("--modules", type=Path)
     parser.add_argument("--fastagi", type=Path)
     parser.add_argument("--diagnostics", action="store_true")
+    parser.add_argument("--transport-stall", choices=("start", "poll"))
     parser.add_argument("--calls", default=1, type=int, choices=range(1, 1001), metavar="1–1000")
     parser.add_argument("--hold", default=12, type=int)
     parser.add_argument("--rate", default=100, type=int)
@@ -631,6 +634,8 @@ def main():
         parser.error("--leading-zero selects a synthetic fixture invite code")
     if args.diagnostics and (not args.fastagi or args.actual):
         parser.error("--diagnostics requires a synthetic FastAGI run")
+    if args.transport_stall and (not args.diagnostics or args.calls != 1):
+        parser.error("--transport-stall requires one synthetic diagnostic call")
     if args.duplicate_after_ack and not args.same_call_duplicate:
         parser.error("--duplicate-after-ack requires --same-call-duplicate")
     if args.exercise_every and args.exercise_every < 10:
@@ -696,10 +701,29 @@ def main():
             wait_ready(backend, lambda: len(get_json(3019, "/qa/receipt")["rooms"]) == 2)
             adapter = start(stack, args, adapter_command, "adapter", adapter_env)
             wait_ready(adapter, lambda: get_json(3187, "/health"))
+            stall = None
+            fastagi_env = env
+            pass_fds = ()
+            if args.transport_stall:
+                from transport_stall import ATTEMPT_REPORT, OwnedAdapterStall
+                stall = OwnedAdapterStall(adapter)
+                stack.callback(stall.close)
+                fd = stall.observer.fileno()
+                fastagi_env = {
+                    **env,
+                    "TADAZZ_QA_STALL_PHASE": args.transport_stall,
+                    "TADAZZ_QA_STALL_CONTROL_FD": str(fd),
+                }
+                pass_fds = (fd,)
             fastagi = None
             if args.fastagi:
                 wrapper = [HERE / "observe_fastagi.py"] if args.diagnostics else []
-                fastagi = start(stack, args, ["python3", *wrapper, args.fastagi], "fastagi", env)
+                fastagi = start(
+                    stack, args, ["python3", *wrapper, args.fastagi],
+                    "fastagi", fastagi_env, pass_fds=pass_fds,
+                )
+                if stall:
+                    stall.observer.close()
                 def fastagi_ready():
                     with socket.create_connection(("127.0.0.1", 3188), timeout=1):
                         return True
@@ -729,6 +753,12 @@ def main():
             stack.callback(stop_samples, stop_event, sampler)
             with ExitStack() as calls:
                 receipt.update(run_calls(calls, args, env))
+            if stall:
+                stall.finished.wait(7)
+                details = args.output / ATTEMPT_REPORT
+                receipt["transportStall"] = {**stall.receipt, "phase": args.transport_stall}
+                if details.is_file():
+                    receipt["transportStall"].update(json.loads(details.read_text(encoding="ascii")))
             time.sleep(0.35)
             receipt["backendAfterFirstBatch"] = backend_receipt()
             if args.reconnect:
@@ -798,6 +828,20 @@ def main():
             passed
             and receipt["callsWithExerciseReply"] == args.calls
             and receipt["postJoinExerciseDigits"] == receipt["postJoinExerciseReplies"]
+        )
+    if args.transport_stall:
+        stall = receipt["transportStall"]
+        attempts = stall.get("attempts", [])
+        passed = (
+            passed
+            and stall["triggered"]
+            and 5000 < stall.get("adapterPausedMs", 0) < 6300
+            and stall.get("recovered", False)
+            and len(attempts) == 2
+            and all(attempt["sameEventId"] for attempt in attempts)
+            and attempts[0]["outcome"] == "cancelled"
+            and attempts[1]["outcome"] == "continued"
+            and attempts[1]["endedMs"] <= 12000
         )
     receipt["passed"] = passed
     if args.diagnostics:

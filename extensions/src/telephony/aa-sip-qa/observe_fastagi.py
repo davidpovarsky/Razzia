@@ -5,6 +5,7 @@ from collections import Counter
 from functools import wraps
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -138,6 +139,10 @@ def main():
     spec.loader.exec_module(module)
     probe = Probe(module, Path("fastagi-probe.jsonl"))
     probe.attach()
+    if phase := os.environ.get("TADAZZ_QA_STALL_PHASE"):
+        from transport_stall import StallExchange
+        stalled = StallExchange(phase, int(os.environ["TADAZZ_QA_STALL_CONTROL_FD"]))
+        stalled.attach(module.AsyncAdapter)
     sys.argv = [str(source)]
     return module.main()
 

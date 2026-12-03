@@ -61,6 +61,11 @@ sudo unshare --net sh -c '
   pressure. The signaling, media and scoring checks use the same pass criteria.
   The probes record aggregate counts and timing buckets. The raw SIPp error
   trace may contain the synthetic identities used in the scenario.
+- Add `--transport-stall start` or `--transport-stall poll` to a one-call
+  diagnostics run to pause its private adapter for about 5.7 seconds at that
+  exchange. The poll profile triggers after the first accepted answer. The
+  receipt checks retry timing and whether the original event ID was preserved
+  without recording the ID itself.
 
 Only loopback is available in the namespace. The runner creates a private
 Asterisk configuration, uses a synthetic DID and caller identities, and
