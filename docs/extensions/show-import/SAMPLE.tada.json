@@ -46,29 +46,29 @@
       "key": "Q01",
       "kind": "quiz",
       "questionType": "single",
-      "question": "What color is the sky on a clear day?",
-      "category": "Nature",
+      "question": "Which Tadazz theme is shown in the picture?",
+      "category": "Tadazz themes",
       "timeSeconds": 20,
       "cooldownSeconds": 2,
       "maxPoints": 1000,
       "penalty": 0,
       "answers": [
         {
-          "text": "Blue",
+          "text": "Royal Quiz",
           "display": "both",
-          "imageUrl": "/media/blue-sky.png",
-          "alt": "A clear blue sky"
+          "imageUrl": "/tadazz-show/templates/excel-example.png",
+          "alt": "Royal Quiz geometric stage artwork"
         },
         {
-          "text": "Red",
+          "text": "Neon Arcade",
           "display": "text"
         },
         {
-          "text": "Yellow",
+          "text": "Retro TV",
           "display": "text"
         },
         {
-          "text": "Green",
+          "text": "Sports Arena",
           "display": "text"
         }
       ],
@@ -162,7 +162,7 @@
     {
       "key": "MEDIA_CLIP",
       "kind": "media",
-      "mediaUrl": "/media/blue-sky.png",
+      "mediaUrl": "/tadazz-show/templates/excel-example.png",
       "mediaType": "image",
       "title": "Take a short break",
       "stageLayout": "card",

@@ -58,8 +58,10 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
     expect(q1).toBeDefined()
     expect(q1.kind).toBe("quiz")
     expect(q1.answers[0].display).toBe("both")
-    expect(q1.answers[0].imageUrl).toBe("/media/blue-sky.png")
-    expect(q1.answers[0].alt).toBe("A clear blue sky")
+    expect(q1.answers[0].imageUrl).toBe(
+      "/tadazz-show/templates/excel-example.png",
+    )
+    expect(q1.answers[0].alt).toBe("Royal Quiz geometric stage artwork")
     expect(q1.correctAnswers).toEqual([1])
   })
   it("round-trips XLSX -> Native Draft -> Authored -> XLSX with semantic equivalence and Hebrew/Unicode", () => {

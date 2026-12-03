@@ -8,9 +8,13 @@ Base revision: `e454102e4e0bebe328b44f3d67094ead0cc02a06`.
 - Prettier: all seven checked source/test/document paths conform. Git diff whitespace check: clean.
 - Six supplied XLSX files match their generators byte for byte. Every ZIP CRC and XML part was parsed successfully. The advanced JSON matches the workbook after JSON serialization (which omits undefined optional fields).
 
+## Public sample image follow-up
+
+At 15:36 UTC, the advanced workbook and preflight suites passed all 25 focused tests after changing the sample image to the reviewed Royal Quiz poster. The original `/media/` path required authentication, so the public example uses the existing `/tadazz-show/` route. The advanced XLSX and JSON fixtures were regenerated together.
+
 ## Product contracts
 
-The simple example has three cards: two quizzes (single and multiple correct answers) and one survey. Blank templates intentionally require authored content before import. The advanced example has twelve cards across all eleven supported kinds, including `answerRecap`, and uses the tracked bundled image `/media/blue-sky.png`.
+The simple example has three cards: two quizzes (single and multiple correct answers) and one survey. Blank templates intentionally require authored content before import. The advanced example has twelve cards across all eleven supported kinds, including `answerRecap`, and uses the existing reviewed Royal Quiz poster at `/tadazz-show/templates/excel-example.png` (665,028 bytes; SHA-256 `ac56aa628bfc0c9526732030462830ecf3f27b9628d8c6a58c605f1f0022cf50`). The copy is byte-identical to `packages/web/public/tadazz-show/originals/royal-quiz/poster.png`; no private media or access rules changed.
 
 Simple timers accept integers of at least one second, or `-1` for unlimited. Blank means 20 seconds. Correct answers are entered as 1-based indices and converted once by the canonical native importer; answer positions are preserved.
 
