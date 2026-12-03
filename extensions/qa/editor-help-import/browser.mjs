@@ -759,6 +759,22 @@ async function checkHelp({ page, context, testCase }, quizId) {
 
   await page.getByTestId("editor-preview-btn").click()
   await expect(page.getByTestId("editor-native-preview")).toBeVisible()
+  const previewModal = page.locator(
+    'dialog[data-testid="game-viewer-dialog"][open]',
+  )
+  await expect(previewModal).toBeVisible()
+  await expect(previewModal).not.toHaveAttribute("aria-busy", "true")
+  testCase.previewObservation = {
+    statusText: await previewModal
+      .locator(".game-preview-message")
+      .allTextContents(),
+    dismissal: "game-viewer-close",
+  }
+  await screenshot(page, testCase, "preview-before-close")
+  await previewModal.getByTestId("game-viewer-close").click()
+  await expect(previewModal).toBeHidden()
+  await expect(page.getByTestId("editor-native-preview")).toBeHidden()
+  await expect(page.getByTestId("editor-workspace")).toBeVisible()
   await trigger.click()
   await expect(dialog).toHaveAttribute("data-help-mode", "menu")
   await expect(page.getByTestId("editor-workspace")).toBeVisible()
