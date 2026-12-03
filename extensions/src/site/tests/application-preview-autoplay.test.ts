@@ -4,6 +4,7 @@ import { resolveApplicationPreviewPlan } from "../../core/show-library/applicati
 import { authoredFixture } from "../../core/show-library/preview-fixtures"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import { createApplicationPreviewSession } from "../components/game-preview/application-session"
+import { setPreviewSound } from "../components/game-preview/quick-preview"
 import { demoPlaybackDuration } from "../components/game-preview/demo-playback"
 import type { GamePreviewSession } from "../components/game-preview/contracts"
 
@@ -298,4 +299,112 @@ describe("preview audio context", () => {
       expect(frames.at(-1)?.soundEnabled).toBe(false)
     },
   )
+})
+
+describe("deliberate sound gestures in the quick gallery tour", () => {
+  it("cancels the next tour seek before enabling sound and plays the current chapter with its real timer", async () => {
+    const { session, frames, phase } = fixture()
+    const { signal } = new AbortController()
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.seekChapter("question-2:question", signal)
+
+    const quickSeek = vi.fn(() => {
+      void session.seekChapter("question-2:results", signal)
+    })
+    const timer = setTimeout(quickSeek, 2500)
+    const stopQuickTour = vi.fn(() => clearTimeout(timer))
+    const setSound = session.setSoundEnabled!.bind(session)
+    let releaseSound: () => void = () => undefined
+    session.setSoundEnabled = async (enabled, soundSignal) => {
+      await new Promise<void>((resolve) => {
+        releaseSound = resolve
+      })
+      await setSound(enabled, soundSignal)
+    }
+    const enabling = setPreviewSound({
+      session,
+      enabled: true,
+      signal,
+      quickTour: true,
+      stopQuickTour,
+    })
+    expect(stopQuickTour).toHaveBeenCalledOnce()
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(quickSeek).not.toHaveBeenCalled()
+    expect(session.snapshot()).toMatchObject({
+      chapterId: "question-2:question",
+      clock: { elapsedMs: 0, paused: true },
+    })
+    releaseSound()
+    await enabling
+    expect(frames.at(-1)).toMatchObject({
+      soundEnabled: true,
+      audioContext: "gallery-preview",
+      clock: { elapsedMs: 0, paused: false },
+    })
+    expect(session.snapshot().chapterId).toBe("question-2:question")
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(phase()).toBe("voting")
+    await vi.advanceTimersByTimeAsync(19_999)
+    expect(phase()).toBe("voting")
+    await vi.advanceTimersByTimeAsync(1)
+    expect(phase()).toBe("results")
+  })
+
+  it.each([true, false])(
+    "keeps ordinary paused previews paused through mute and unmute (published=%s)",
+    async (published) => {
+      const { session, frames } = fixture(published)
+      const { signal } = new AbortController()
+      await session.mount({} as HTMLElement, { muted: true })
+      await session.seekChapter("question-1:voting", signal)
+      await session.play(signal)
+      await vi.advanceTimersByTimeAsync(3470)
+      await session.pause()
+      const before = session.snapshot()
+      const stopQuickTour = vi.fn()
+      for (const enabled of [true, false, true]) {
+        await setPreviewSound({
+          session,
+          enabled,
+          signal,
+          quickTour: false,
+          stopQuickTour,
+        })
+        await vi.advanceTimersByTimeAsync(1000)
+        expect(session.snapshot()).toEqual(before)
+        expect(frames.at(-1)?.soundEnabled).toBe(enabled)
+      }
+      expect(stopQuickTour).not.toHaveBeenCalled()
+    },
+  )
+
+  it("does not promote a muted tour or a hover playback", async () => {
+    const { session, frames } = fixture()
+    const { signal } = new AbortController()
+    await session.mount({} as HTMLElement, { muted: true })
+    const stopQuickTour = vi.fn()
+    await setPreviewSound({
+      session,
+      enabled: false,
+      signal,
+      quickTour: true,
+      stopQuickTour,
+    })
+    expect(session.snapshot().clock.paused).toBe(true)
+    expect(frames.at(-1)?.soundEnabled).toBe(false)
+    expect(stopQuickTour).not.toHaveBeenCalled()
+    await session.play(signal)
+    const before = session.snapshot()
+    await setPreviewSound({
+      session,
+      enabled: false,
+      signal,
+      quickTour: false,
+      stopQuickTour,
+    })
+    expect(session.snapshot()).toEqual(before)
+    expect(frames.at(-1)?.soundEnabled).toBe(false)
+    expect(stopQuickTour).not.toHaveBeenCalled()
+  })
 })
