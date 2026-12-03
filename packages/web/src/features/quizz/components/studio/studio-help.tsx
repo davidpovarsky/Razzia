@@ -32,7 +32,9 @@ import {
 import "./studio-help.css"
 
 type HelpMode = "menu" | "tour" | "inspect" | "explain" | null
-const HelpContext = createContext<{ open: () => void } | null>(null)
+const HelpContext = createContext<{
+  open: (invoker?: HTMLElement) => void
+} | null>(null)
 const getRoot = () =>
   document.querySelector<HTMLElement>("[data-studio-help-root]")
 const isVisible = (element: HTMLElement) =>
@@ -54,6 +56,15 @@ interface ScrollPosition {
   selector?: string
   left: number
   top: number
+}
+interface HelpRestoration {
+  phase: "panels" | "focus"
+  tab: StudioTab
+  panel: string | null
+  inspectorTab: string | null
+  positions: ScrollPosition[]
+  windowScroll: { x: number; y: number }
+  origin: HTMLElement | null
 }
 const rememberScroll = (): ScrollPosition[] =>
   Array.from(getRoot()?.querySelectorAll<HTMLElement>("*") ?? [])
@@ -97,7 +108,7 @@ export function StudioHelpButton() {
     <Button
       type="button"
       size="sm"
-      onClick={help.open}
+      onClick={(event) => help.open(event.currentTarget)}
       className="studio-header-help ux-editor-secondary"
       data-testid="studio-help-button"
       aria-label={copy.help}
@@ -115,6 +126,7 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
   const { t, i18n } = useTranslation()
   const copy = getStudioHelpCopy(i18n.resolvedLanguage ?? i18n.language)
   const [mode, setMode] = useState<HelpMode>(null)
+  const [restoration, setRestoration] = useState<HelpRestoration | null>(null)
   const [step, setStep] = useState(0)
   const [chosenTopic, setChosenTopic] = useState<StudioHelpTopicId>("canvas")
   const [rect, setRect] = useState<HelpRect | null>(null)
@@ -133,7 +145,6 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
   const explainingClick = useRef(false)
   const internalUiAction = useRef(false)
   const suppressClickUntil = useRef(0)
-  const focusFrame = useRef(0)
   const id = useId()
   const tour = useMemo(
     () =>
@@ -196,114 +207,82 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
     [uiClick],
   )
 
-  const rememberStart = useCallback(() => {
-    if (initialTab.current !== null) {
-      return
-    }
+  const rememberStart = useCallback(
+    (invoker?: HTMLElement) => {
+      if (initialTab.current !== null) {
+        return
+      }
 
-    // Re-entering the preview mounts playOnOpen. Help must never restart it.
-    initialTab.current = activeTab === "preview" ? "questions" : activeTab
-    initialDrawer.current = getDrawer()
-    initialInspectorTab.current =
-      getRoot()?.querySelector<HTMLElement>(
-        '[data-studio-help-inspector-tab][aria-selected="true"]',
-      )?.dataset.studioHelpInspectorTab ?? null
-    scrollPositions.current = rememberScroll()
-    initialWindowScroll.current = { x: window.scrollX, y: window.scrollY }
-    const root = getRoot()
-    const focused = document.activeElement
-    // Safari touch may leave focus on the body instead of the pressed button.
-    const validOrigin =
-      focused instanceof HTMLElement &&
-      focused !== document.body &&
-      focused !== document.documentElement &&
-      root?.contains(focused) &&
-      !focused.matches(":disabled") &&
-      isVisible(focused) &&
-      (focused.tabIndex >= 0 ||
-        focused.hasAttribute("tabindex") ||
-        focused.isContentEditable)
-    origin.current = validOrigin
-      ? focused
-      : (root?.querySelector<HTMLElement>(
-          '[data-testid="studio-help-button"]',
-        ) ?? null)
+      setRestoration(null)
+      // Re-entering the preview mounts playOnOpen. Help must never restart it.
+      initialTab.current = activeTab === "preview" ? "questions" : activeTab
+      initialDrawer.current = getDrawer()
+      initialInspectorTab.current =
+        getRoot()?.querySelector<HTMLElement>(
+          '[data-studio-help-inspector-tab][aria-selected="true"]',
+        )?.dataset.studioHelpInspectorTab ?? null
+      scrollPositions.current = rememberScroll()
+      initialWindowScroll.current = { x: window.scrollX, y: window.scrollY }
+      const root = getRoot()
+      // Pointer activation does not consistently update focus in every browser.
+      const focused =
+        invoker?.isConnected && root?.contains(invoker) && isVisible(invoker)
+          ? invoker
+          : document.activeElement
+      const validOrigin =
+        focused instanceof HTMLElement &&
+        focused !== document.body &&
+        focused !== document.documentElement &&
+        root?.contains(focused) &&
+        !focused.matches(":disabled") &&
+        isVisible(focused) &&
+        (focused.tabIndex >= 0 ||
+          focused.hasAttribute("tabindex") ||
+          focused.isContentEditable)
+      origin.current = validOrigin
+        ? focused
+        : (root?.querySelector<HTMLElement>(
+            '[data-testid="studio-help-button"]',
+          ) ?? null)
 
-    if (activeTab === "preview") {
-      setActiveTab("questions")
-    }
-  }, [activeTab, setActiveTab])
+      if (activeTab === "preview") {
+        setActiveTab("questions")
+      }
+    },
+    [activeTab, setActiveTab],
+  )
   const close = useCallback(() => {
+    const restoreTab = initialTab.current ?? activeTab
+    setRestoration({
+      phase: "panels",
+      tab: restoreTab,
+      panel: initialDrawer.current,
+      inspectorTab: initialInspectorTab.current,
+      positions: scrollPositions.current,
+      windowScroll: initialWindowScroll.current,
+      origin: origin.current,
+    })
+    initialTab.current = null
+    initialDrawer.current = null
+    initialInspectorTab.current = null
+    scrollPositions.current = []
     restoreDetails()
     closeDrawer()
     setMode(null)
     setRect(null)
     clickedTarget.current = null
-    const restoreTab = initialTab.current
-    const restorePanel = initialDrawer.current
-    initialTab.current = null
-    initialDrawer.current = null
-
-    if (restoreTab !== null) {
-      setActiveTab(restoreTab)
-    }
-
-    cancelAnimationFrame(focusFrame.current)
-    focusFrame.current = requestAnimationFrame(() => {
-      if (restorePanel) {
-        openDrawer(restorePanel)
-      }
-
-      if (initialInspectorTab.current) {
-        uiClick(
-          getRoot()?.querySelector<HTMLElement>(
-            `[data-studio-help-inspector-tab="${initialInspectorTab.current}"]`,
-          ),
-        )
-      }
-
-      focusFrame.current = requestAnimationFrame(() => {
-        for (const position of scrollPositions.current) {
-          let scroller: HTMLElement | null | undefined = position.element
-
-          if (!scroller.isConnected) {
-            scroller = position.selector
-              ? getRoot()?.querySelector<HTMLElement>(position.selector)
-              : null
-          }
-
-          scroller?.scrollTo({
-            left: position.left,
-            top: position.top,
-            behavior: "instant",
-          })
-        }
-        window.scrollTo({
-          left: initialWindowScroll.current.x,
-          top: initialWindowScroll.current.y,
-          behavior: "instant",
-        })
-        scrollPositions.current = []
-        initialInspectorTab.current = null
-        const element = origin.current
-
-        if (element?.isConnected && !element.closest("[inert],[hidden]")) {
-          element.focus({ preventScroll: true })
-        } else {
-          getRoot()
-            ?.querySelector<HTMLElement>('[data-testid="studio-help-button"]')
-            ?.focus({ preventScroll: true })
-        }
-      })
-    })
-  }, [closeDrawer, openDrawer, restoreDetails, setActiveTab, uiClick])
-  const menu = useCallback(() => {
-    rememberStart()
-    explainingClick.current = false
-    clickedTarget.current = null
-    setMode("menu")
-    setRect(null)
-  }, [rememberStart])
+    setActiveTab(restoreTab)
+  }, [activeTab, closeDrawer, restoreDetails, setActiveTab])
+  const menu = useCallback(
+    (invoker?: HTMLElement) => {
+      rememberStart(invoker)
+      explainingClick.current = false
+      clickedTarget.current = null
+      setMode("menu")
+      setRect(null)
+    },
+    [rememberStart],
+  )
   const startTour = () => {
     rememberStart()
     restoreDetails()
@@ -343,6 +322,80 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
       delete root.dataset.studioHelpInspect
     }
   }, [mode])
+
+  useEffect(() => {
+    if (mode || !restoration || activeTab !== restoration.tab) {
+      return
+    }
+
+    if (restoration.phase === "panels") {
+      if (restoration.panel) {
+        openDrawer(restoration.panel)
+      }
+
+      if (restoration.inspectorTab) {
+        uiClick(
+          getRoot()?.querySelector<HTMLElement>(
+            `[data-studio-help-inspector-tab="${restoration.inspectorTab}"]`,
+          ),
+        )
+      }
+
+      // The next commit includes the restored drawer and inspector state.
+      // oxlint-disable-next-line react/set-state-in-effect -- Restore ephemeral editor UI before returning focus after inert cleanup.
+      setRestoration({ ...restoration, phase: "focus" })
+
+      return
+    }
+
+    for (const position of restoration.positions) {
+      let scroller: HTMLElement | null | undefined = position.element
+
+      if (!scroller.isConnected) {
+        scroller = position.selector
+          ? getRoot()?.querySelector<HTMLElement>(position.selector)
+          : null
+      }
+
+      scroller?.scrollTo({
+        left: position.left,
+        top: position.top,
+        behavior: "instant",
+      })
+    }
+    window.scrollTo({
+      left: restoration.windowScroll.x,
+      top: restoration.windowScroll.y,
+      behavior: "instant",
+    })
+    const root = getRoot()
+    let target = restoration.origin
+
+    if (
+      !target?.isConnected ||
+      !root?.contains(target) ||
+      target.matches(":disabled") ||
+      target.closest("[inert],[hidden]") ||
+      !isVisible(target)
+    ) {
+      target =
+        root?.querySelector<HTMLElement>(
+          '[data-testid="studio-help-button"]',
+        ) ?? null
+    }
+
+    if (
+      target?.isConnected &&
+      !target.matches(":disabled") &&
+      !target.closest("[inert],[hidden]") &&
+      isVisible(target)
+    ) {
+      target.focus({ preventScroll: true })
+    }
+
+    // oxlint-disable-next-line react/set-state-in-effect -- Clear completed ephemeral restoration; reopening clears pending state before this effect can run.
+    setRestoration(null)
+  }, [mode, restoration, activeTab, openDrawer, uiClick])
 
   useEffect(() => {
     if (!mode) {
@@ -740,7 +793,6 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
   }, [mode, topic])
   useEffect(
     () => () => {
-      cancelAnimationFrame(focusFrame.current)
       restoreDetails()
     },
     [restoreDetails],
@@ -788,7 +840,7 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
                   type="button"
                   size="sm"
                   className="studio-help-secondary"
-                  onClick={menu}
+                  onClick={() => menu()}
                 >
                   {copy.topics}
                 </Button>
@@ -982,7 +1034,7 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
                                 type="button"
                                 size="sm"
                                 className="studio-help-text"
-                                onClick={menu}
+                                onClick={() => menu()}
                               >
                                 {copy.topics}
                               </Button>
@@ -1003,7 +1055,7 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
                               type="button"
                               size="sm"
                               className="studio-help-secondary"
-                              onClick={menu}
+                              onClick={() => menu()}
                             >
                               {copy.topics}
                             </Button>
