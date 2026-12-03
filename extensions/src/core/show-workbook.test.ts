@@ -806,12 +806,14 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
         (parsedShow2.cards[0] as AuthoredQuizCard).answers[0].imageUrl,
       ).toBe("https://example.com/media/eiffel.jpg")
       const audioSetting = parsedShow2.settings?.find(
-        (s) => s.scope === "audio",
+        (s) => s.scope === "audio" && s.property === "config",
       )
       expect(
-        (audioSetting?.valueJson as QuizExtrasV2["audio"]["cues"])?.start
-          ?.volume,
+        (audioSetting?.valueJson as QuizExtrasV2["audio"])?.cues.start.volume,
       ).toBe(0.37)
+      const nativeDraft2 = authoredShowToNativeBundleDraft(parsedShow2)
+      expect(nativeDraft2.ok).toBe(true)
+      expect(nativeDraft2.bundleDraft?.extras.audio).toEqual(extras.audio)
     })
     it("P1: round-trips question entrance presets through Excel without data loss", () => {
       const showWithEntrance: TadaShowV1 = {
