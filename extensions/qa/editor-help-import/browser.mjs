@@ -23,7 +23,8 @@ for (let index = 2; index < process.argv.length; index += 2) {
   flags.set(key, value)
 }
 function required(key) {
-  assert(flags.has(key), key + " is required")
+  assert(flags.has(key), `${key} is required`)
+
   return flags.get(key)
 }
 const repo = path.resolve(required("--repo"))
@@ -71,8 +72,9 @@ const viewportNames = (flags.get("--viewports") || "desktop,ipad,mobile").split(
 assert(
   viewportNames.length && new Set(viewportNames).size === viewportNames.length,
 )
-for (const name of viewportNames)
-  assert(viewports[name], "Unsupported viewport: " + name)
+for (const name of viewportNames) {
+  assert(viewports[name], `Unsupported viewport: ${name}`)
+}
 const require = createRequire(
   path.join(flags.get("--dependencies") || repo, "packages/e2e/package.json"),
 )
@@ -80,19 +82,24 @@ const playwright = require("@playwright/test")
 const { expect } = playwright
 const sha256 = (value) => createHash("sha256").update(value).digest("hex")
 const canonical = (value) => {
-  if (Array.isArray(value)) return value.map(canonical)
-  if (value && typeof value === "object")
+  if (Array.isArray(value)) {
+    return value.map(canonical)
+  }
+
+  if (value && typeof value === "object") {
     return Object.fromEntries(
       Object.keys(value)
-        .sort()
+        .sort((left, right) => String(left).localeCompare(String(right)))
         .map((key) => [key, canonical(value[key])]),
     )
+  }
+
   return value
 }
 const stable = (value) => JSON.stringify(canonical(value))
 const revision = execFileSync(
   "git",
-  ["-c", "safe.directory=" + repo, "-C", repo, "rev-parse", "HEAD"],
+  ["-c", `safe.directory=${repo}`, "-C", repo, "rev-parse", "HEAD"],
   { encoding: "utf8" },
 ).trim()
 mkdirSync(out, { recursive: true })
@@ -109,8 +116,8 @@ const report = {
   cases: [],
   passed: false,
 }
-let browser
-let token
+let browser = null
+let token = ""
 function tlsGet(route) {
   return new Promise((resolve, reject) => {
     const request = https.get(
@@ -171,14 +178,14 @@ async function checkPin() {
     assert.equal(
       sha256(served.body),
       expected,
-      "Served asset pin mismatch: " + asset,
+      `Served asset pin mismatch: ${asset}`,
     )
     assets.push({ path: asset, sha256: expected })
   }
   report.pin = { verified: true, assets }
 }
 async function auth(request) {
-  const response = await request.post(origin + "/api/accounts/login", {
+  const response = await request.post(`${origin}/api/accounts/login`, {
     data: {
       email: credentials.reviewer.email,
       password: credentials.reviewer.password,
@@ -188,54 +195,56 @@ async function auth(request) {
   assert.equal(response.status(), 200, "Synthetic native account login failed")
   const body = await response.json()
   assert.equal(typeof body.token, "string", "Synthetic login returned no token")
+
   return body.token
 }
 async function api(context, route, method = "get") {
   const response = await context.request[method](origin + route, {
-    headers: { Authorization: "Bearer " + token, Origin: origin },
+    headers: { Authorization: `Bearer ${token}`, Origin: origin },
   })
   assert(
     response.ok(),
-    "Native API rejected " +
-      method +
-      " " +
-      route +
-      " with " +
-      response.status(),
+    `Native API rejected ${method} ${route} with ${response.status()}`,
   )
+
   return response.status() === 204 ? undefined : response.json()
 }
 async function snapshot(context, quizId) {
   const [quizz, extras, authored] = await Promise.all([
-    api(context, "/api/quizz/" + quizId),
-    api(context, "/api/extensions/quizzes/" + quizId),
-    api(context, "/api/extensions/studio-games/" + quizId),
+    api(context, `/api/quizz/${quizId}`),
+    api(context, `/api/extensions/quizzes/${quizId}`),
+    api(context, `/api/extensions/studio-games/${quizId}`),
   ])
+
   return { quizz, extras, authoredShowJson: authored.authoredShowJson }
 }
 async function gameIds(context) {
   const result = await api(context, "/api/quizz")
   assert(Array.isArray(result.quizz), "Native quiz listing shape changed")
-  return result.quizz.map((item) => item.id).sort()
+
+  return result.quizz
+    .map((item) => item.id)
+    .sort((left, right) => String(left).localeCompare(String(right)))
 }
 async function geometry(page, locator, label) {
   await expect(locator, label).toBeVisible()
   const box = await locator.boundingBox()
-  assert(box && box.width > 0 && box.height > 0, label + " has no visible area")
+  assert(box && box.width > 0 && box.height > 0, `${label} has no visible area`)
   const viewport = page.viewportSize()
   assert(
     box.x >= -1 &&
       box.y >= -1 &&
       box.x + box.width <= viewport.width + 1 &&
       box.y + box.height <= viewport.height + 1,
-    label + " is clipped by the viewport",
+    `${label} is clipped by the viewport`,
   )
   assert(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
-    label + " causes horizontal overflow",
+    `${label} causes horizontal overflow`,
   )
+
   return Object.fromEntries(
     Object.entries(box).map(([key, value]) => [
       key,
@@ -244,7 +253,7 @@ async function geometry(page, locator, label) {
   )
 }
 async function screenshot(page, testCase, label) {
-  const filename = testCase.viewport + "-" + label + ".png"
+  const filename = `${testCase.viewport}-${label}.png`
   const file = path.join(out, filename)
   await page.screenshot({ path: file, fullPage: false })
   testCase.screenshots.push({
@@ -257,8 +266,8 @@ async function download(page, testId, testCase) {
   await page.getByTestId(testId).click()
   const item = await pending
   const name = item.suggestedFilename()
-  assert(name.endsWith(".xlsx"), testId + " did not download Excel")
-  const file = path.join(out, testCase.viewport + "-" + testId + ".xlsx")
+  assert(name.endsWith(".xlsx"), `${testId} did not download Excel`)
+  const file = path.join(out, `${testCase.viewport}-${testId}.xlsx`)
   await item.saveAs(file)
   const bytes = readFileSync(file)
   assert(
@@ -271,16 +280,17 @@ async function download(page, testId, testCase) {
     bytes: bytes.length,
     sha256: sha256(bytes),
   })
+
   return file
 }
 async function openImport(page) {
-  await page.goto(origin + "/studio/create?import=1&lng=" + locale, {
+  await page.goto(`${origin}/studio/create?import=1&lng=${locale}`, {
     waitUntil: "domcontentloaded",
   })
   await expect(page.getByTestId("choose-show-file")).toBeVisible()
   await expect(page.getByTestId("import-file-input")).toHaveCount(1)
 }
-async function rejectFile(page, context, testCase, upload, label) {
+async function rejectFile({ page, context, testCase }, upload, label) {
   const before = await gameIds(context)
   await page.getByTestId("import-file-input").setInputFiles(upload)
   await expect(page.getByTestId("show-import-dialog")).toBeVisible()
@@ -306,7 +316,7 @@ async function rejectFile(page, context, testCase, upload, label) {
   await expect(page.getByTestId("show-import-dialog")).toBeHidden()
   testCase.rejected.push(label)
 }
-async function importExample(page, context, testCase, file, expectedKind) {
+async function importExample({ page, context, testCase }, file, expectedKind) {
   await openImport(page)
   await page.getByTestId("import-file-input").setInputFiles(file)
   const dialog = page.getByTestId("show-import-dialog")
@@ -315,9 +325,10 @@ async function importExample(page, context, testCase, file, expectedKind) {
   await expect(page.getByTestId("show-import-errors")).toHaveCount(0)
   const commit = page.getByTestId("show-import-commit")
   await expect(commit).toBeEnabled()
-  await screenshot(page, testCase, expectedKind + "-preflight")
+  await screenshot(page, testCase, `${expectedKind}-preflight`)
   const completion = page.waitForResponse((response) => {
     const responseUrl = new URL(response.url())
+
     return (
       responseUrl.origin === origin &&
       responseUrl.pathname === "/api/extensions/import" &&
@@ -327,6 +338,22 @@ async function importExample(page, context, testCase, file, expectedKind) {
   await commit.click()
   const response = await completion
   assert.equal(response.status(), 201, "Native workbook commit failed")
+
+  try {
+    const imported = await response.json()
+
+    if (
+      typeof imported.quizId === "string" &&
+      /^[A-Za-z0-9_-]+$/u.test(imported.quizId)
+    ) {
+      testCase.createdIds.push(imported.quizId)
+    }
+  } catch {
+    // Navigation can release the response body; the resulting editor URL is
+    // checked below and remains the authoritative native identifier.
+    testCase.importResponseBodyUnavailable = true
+  }
+
   await page.waitForURL(
     (current) => /^\/manager\/quizz\/[^/]+$/u.test(current.pathname),
     { timeout: 30000 },
@@ -335,7 +362,11 @@ async function importExample(page, context, testCase, file, expectedKind) {
     new URL(page.url()).pathname.split("/").at(-1),
   )
   assert(/^[A-Za-z0-9_-]+$/u.test(quizId), "Unsafe imported game identifier")
-  testCase.createdIds.push(quizId)
+
+  if (!testCase.createdIds.includes(quizId)) {
+    testCase.createdIds.push(quizId)
+  }
+
   await expect(page.locator("[data-studio-help-root]")).toBeVisible({
     timeout: 30000,
   })
@@ -350,23 +381,28 @@ async function importExample(page, context, testCase, file, expectedKind) {
     Array.isArray(authored.cards) && authored.cards.length >= 2,
     "Example import lost its cards",
   )
-  const kinds = [...new Set(authored.cards.map((card) => card.kind))].sort()
+  const kinds = [...new Set(authored.cards.map((card) => card.kind))].sort(
+    (left, right) => String(left).localeCompare(String(right)),
+  )
   assert(
     kinds.includes("quiz") && kinds.includes("survey"),
     "Example must demonstrate both quiz and survey",
   )
-  if (expectedKind === "advanced")
+
+  if (expectedKind === "advanced") {
     assert.equal(
       kinds.length,
       11,
       "Full example must contain all 11 screen kinds",
     )
-  else
+  } else {
     assert.deepEqual(
       kinds,
       ["quiz", "survey"],
       "Simple example introduced unexpected screens",
     )
+  }
+
   testCase.imports.push({
     kind: expectedKind,
     quizId,
@@ -374,6 +410,7 @@ async function importExample(page, context, testCase, file, expectedKind) {
     kinds,
     bundleSha256: sha256(stable(saved)),
   })
+
   return quizId
 }
 const topics = [
@@ -414,20 +451,93 @@ const tourTopics = [
 ]
 async function selectExistingQuestion(page) {
   const selection = page.getByTestId("editor-question-select").first()
-  if (!(await selection.isVisible()))
+
+  if (!(await selection.isVisible())) {
     await page.getByTestId("editor-panel-toggle-timeline").click()
+  }
+
   await expect(selection).toBeVisible()
   await selection.click()
   const close = page.getByTestId("editor-panel-close-timeline")
-  if (await close.isVisible()) await close.click()
+
+  if (await close.isVisible()) {
+    await close.click()
+  }
 }
-async function checkHelp(page, context, testCase, quizId) {
-  await page.goto(origin + "/manager/quizz/" + quizId + "?lng=" + locale, {
+async function verifyExampleImage({ page, context, testCase }) {
+  const assetPath = "/media/blue-sky.png"
+  const response = await context.request.get(origin + assetPath, {
+    headers: { Authorization: `Bearer ${token}`, Origin: origin },
+  })
+  assert.equal(response.status(), 200, "Full example image must be available")
+  assert.match(response.headers()["content-type"] || "", /^image\/png(?:;|$)/u)
+  const bytes = await response.body()
+  const expected = readFileSync(
+    path.join(repo, "packages/web/public/media/blue-sky.png"),
+  )
+  assert.equal(
+    sha256(bytes),
+    sha256(expected),
+    "Example image must be the actual reviewed PNG",
+  )
+  await expect
+    .poll(
+      async () => {
+        const states = await Promise.all(
+          page.frames().map(async (frame) => {
+            try {
+              return await frame.evaluate(
+                (asset) =>
+                  [...document.images]
+                    .filter(
+                      (image) =>
+                        new URL(image.currentSrc || image.src, location.href)
+                          .pathname === asset,
+                    )
+                    .map((image) => {
+                      const rect = image.getBoundingClientRect()
+
+                      return (
+                        image.complete &&
+                        image.naturalWidth > 0 &&
+                        rect.width > 0 &&
+                        rect.height > 0 &&
+                        rect.bottom > 0 &&
+                        rect.right > 0 &&
+                        rect.top < innerHeight &&
+                        rect.left < innerWidth
+                      )
+                    }),
+                assetPath,
+              )
+            } catch {
+              return []
+            }
+          }),
+        )
+
+        return states.flat().some(Boolean)
+      },
+      {
+        message: "Full example image must decode in the visible editor",
+        timeout: 15000,
+      },
+    )
+    .toBe(true)
+  testCase.media = {
+    path: assetPath,
+    sha256: sha256(bytes),
+    decodedInEditor: true,
+  }
+}
+async function checkHelp({ page, context, testCase }, quizId) {
+  await page.goto(`${origin}/manager/quizz/${quizId}?lng=${locale}`, {
     waitUntil: "domcontentloaded",
   })
   const root = page.locator("[data-studio-help-root]")
   await expect(root).toBeVisible({ timeout: 30000 })
   await selectExistingQuestion(page)
+  await verifyExampleImage({ page, context, testCase })
   const trigger = page.getByTestId("studio-help-button")
   await expect(trigger).toBeVisible()
   const dialog = page.getByTestId("studio-help-dialog")
@@ -436,6 +546,7 @@ async function checkHelp(page, context, testCase, quizId) {
   const writes = []
   const recordWrite = (request) => {
     const requestUrl = new URL(request.url())
+
     if (
       requestUrl.origin === origin &&
       requestUrl.pathname.startsWith("/api/") &&
@@ -445,14 +556,16 @@ async function checkHelp(page, context, testCase, quizId) {
     }
   }
   page.on("request", recordWrite)
+
   try {
     await trigger.click()
     await expect(dialog).toHaveAttribute("data-help-mode", "menu")
     await geometry(page, dialog, "Help menu")
-    for (const topic of topics)
-      await expect(page.getByTestId("studio-help-topic-" + topic)).toHaveCount(
+    for (const topic of topics) {
+      await expect(page.getByTestId(`studio-help-topic-${topic}`)).toHaveCount(
         1,
       )
+    }
     await screenshot(page, testCase, "help-menu")
     await page.keyboard.press("Escape")
     await expect(dialog).toBeHidden()
@@ -460,13 +573,13 @@ async function checkHelp(page, context, testCase, quizId) {
     await trigger.click()
     await page.getByTestId("studio-help-start").click()
     const visited = []
-    for (let index = 0; index < tourTopics.length; index++) {
+    for (let index = 0; index < tourTopics.length; index += 1) {
       await expect(dialog).toHaveAttribute("data-help-mode", "tour")
       const current = await dialog.getAttribute("data-help-topic")
       assert.equal(current, tourTopics[index], "Unexpected guided tour order")
       assert(!visited.includes(current), "Tour repeats a topic")
       visited.push(current)
-      await geometry(page, dialog, "Tour " + current)
+      await geometry(page, dialog, `Tour ${current}`)
       await expect(page.getByTestId("studio-help-spotlight")).toBeVisible()
       await expect(page.getByTestId("studio-help-unavailable")).toHaveCount(0)
       const text = await dialog.innerText()
@@ -474,14 +587,18 @@ async function checkHelp(page, context, testCase, quizId) {
         text.length > 40 && !/extensions:studioHelp\./u.test(text),
         "Tour copy is not translated",
       )
-      if (["title", "question", "save"].includes(current))
-        await screenshot(page, testCase, "tour-" + current)
+
+      if (["title", "question", "save"].includes(current)) {
+        await screenshot(page, testCase, `tour-${current}`)
+      }
+
       if (index === 1) {
         await page.getByTestId("studio-help-back").click()
         await expect(dialog).toHaveAttribute("data-help-topic", visited[0])
         await page.getByTestId("studio-help-next").click()
         await expect(dialog).toHaveAttribute("data-help-topic", current)
       }
+
       if (index < tourTopics.length - 1) {
         await page.getByTestId("studio-help-next").click()
         await expect(dialog).not.toHaveAttribute("data-help-topic", current)
@@ -537,6 +654,22 @@ async function checkHelp(page, context, testCase, quizId) {
   } finally {
     page.off("request", recordWrite)
   }
+
+  await page.getByTestId("editor-preview-btn").click()
+  await expect(page.getByTestId("editor-native-preview")).toBeVisible()
+  await trigger.click()
+  await expect(dialog).toHaveAttribute("data-help-mode", "menu")
+  await expect(page.getByTestId("editor-workspace")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+  await expect(page.getByTestId("editor-native-preview")).toBeHidden()
+  await expect(page.getByTestId("editor-workspace")).toBeVisible()
+  assert.equal(
+    stable(await snapshot(context, quizId)),
+    before,
+    "Opening help from Preview changed the game",
+  )
+  testCase.help.previewWasNotRestarted = true
 }
 async function runCase(viewportName) {
   const viewport = viewports[viewportName]
@@ -562,12 +695,17 @@ async function runCase(viewportName) {
     ignoreHTTPSErrors: true,
     acceptDownloads: true,
   })
+
   try {
-    if (!token) token = await auth(context.request)
+    if (!token) {
+      token = await auth(context.request)
+    }
+
     await context.addInitScript(
       ({ targetOrigin, bearer }) => {
-        if (location.origin === targetOrigin && window === window.top)
+        if (location.origin === targetOrigin && window === window.top) {
           localStorage.setItem("token", bearer)
+        }
       },
       { targetOrigin: origin, bearer: token },
     )
@@ -576,6 +714,7 @@ async function runCase(viewportName) {
     page.on("pageerror", (error) => testCase.pageErrors.push(error.message))
     page.on("response", (response) => {
       const current = new URL(response.url())
+
       if (
         current.origin === origin &&
         response.status() >= 400 &&
@@ -631,9 +770,7 @@ async function runCase(viewportName) {
     // Reopening the import page also checks that reading help leaves it usable.
     await openImport(page)
     await rejectFile(
-      page,
-      context,
-      testCase,
+      { page, context, testCase },
       {
         name: "broken.xlsx",
         mimeType:
@@ -643,28 +780,22 @@ async function runCase(viewportName) {
       "malformed-rejected",
     )
     await rejectFile(
-      page,
-      context,
-      testCase,
+      { page, context, testCase },
       simpleTemplate,
       "simple-blank-rejected",
     )
     await rejectFile(
-      page,
-      context,
-      testCase,
+      { page, context, testCase },
       advancedTemplate,
       "advanced-blank-rejected",
     )
-    await importExample(page, context, testCase, simpleExample, "simple")
+    await importExample({ page, context, testCase }, simpleExample, "simple")
     const advancedId = await importExample(
-      page,
-      context,
-      testCase,
+      { page, context, testCase },
       advancedExample,
       "advanced",
     )
-    await checkHelp(page, context, testCase, advancedId)
+    await checkHelp({ page, context, testCase }, advancedId)
     assert.deepEqual(
       testCase.pageErrors,
       [],
@@ -678,13 +809,19 @@ async function runCase(viewportName) {
     testCase.passed = true
   } catch (error) {
     testCase.failure = error instanceof Error ? error.message : String(error)
-    const page = context.pages()[0]
-    if (page) await screenshot(page, testCase, "failure").catch(() => {})
+    const [page] = context.pages()
+
+    if (page) {
+      await screenshot(page, testCase, "failure").catch(() => {
+        testCase.screenshotFailure = true
+      })
+    }
+
     throw error
   } finally {
     for (const quizId of testCase.createdIds) {
       try {
-        await api(context, "/api/extensions/quizzes/" + quizId, "delete")
+        await api(context, `/api/extensions/quizzes/${quizId}`, "delete")
         testCase.cleanup.push({ quizId, deleted: true })
       } catch (error) {
         testCase.cleanup.push({
@@ -699,10 +836,13 @@ async function runCase(viewportName) {
     await context.close()
   }
 }
+
 try {
   await checkPin()
   browser = await playwright[engine].launch({ headless: true })
-  for (const viewportName of viewportNames) await runCase(viewportName)
+  for (const viewportName of viewportNames) {
+    await runCase(viewportName)
+  }
   report.passed =
     report.cases.length === viewportNames.length &&
     report.cases.every(
@@ -716,7 +856,7 @@ try {
   report.finishedAt = new Date().toISOString()
   writeFileSync(
     path.join(out, "report.json"),
-    JSON.stringify(report, null, 2) + "\n",
+    `${JSON.stringify(report, null, 2)}\n`,
   )
   console.log(
     JSON.stringify({
@@ -728,5 +868,8 @@ try {
       failure: report.failure,
     }),
   )
-  if (!report.passed) process.exitCode = 1
+
+  if (!report.passed) {
+    process.exitCode = 1
+  }
 }

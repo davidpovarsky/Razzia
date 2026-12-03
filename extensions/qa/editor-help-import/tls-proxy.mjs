@@ -20,12 +20,14 @@ for (const key of [
   "--upstream-port",
   "--certificate",
   "--private-key",
-])
-  assert(flags.has(key), key + " is required")
+]) {
+  assert(flags.has(key), `${key} is required`)
+}
 const port = Number(flags.get("--listen-port"))
 const upstreamPort = Number(flags.get("--upstream-port"))
-for (const candidate of [port, upstreamPort])
+for (const candidate of [port, upstreamPort]) {
   assert(Number.isInteger(candidate) && candidate >= 1024 && candidate <= 65535)
+}
 assert.notEqual(port, upstreamPort)
 const keyPath = flags.get("--private-key")
 assert.equal(
@@ -41,7 +43,7 @@ function probe() {
         host: "127.0.0.1",
         port: upstreamPort,
         path: "/api/review-environment",
-        headers: { host: "127.0.0.1:" + port, "x-forwarded-proto": "https" },
+        headers: { host: `127.0.0.1:${port}`, "x-forwarded-proto": "https" },
       },
       (response) => {
         const chunks = []
@@ -76,9 +78,9 @@ const options = (request) => ({
   path: request.url,
   headers: {
     ...request.headers,
-    host: "127.0.0.1:" + port,
+    host: `127.0.0.1:${port}`,
     "x-forwarded-proto": "https",
-    "x-forwarded-host": "127.0.0.1:" + port,
+    "x-forwarded-host": `127.0.0.1:${port}`,
   },
 })
 const server = https.createServer(
@@ -93,15 +95,18 @@ const server = https.createServer(
       reply.pipe(response)
     })
     upstream.on("error", () => {
-      if (response.headersSent) response.destroy()
-      else {
+      if (response.headersSent) {
+        response.destroy()
+      } else {
         response.writeHead(502)
         response.end("Isolated review upstream unavailable")
       }
     })
     request.once("aborted", () => upstream.destroy())
     response.once("close", () => {
-      if (!response.writableFinished) upstream.destroy()
+      if (!response.writableFinished) {
+        upstream.destroy()
+      }
     })
     request.pipe(upstream)
   },
@@ -110,11 +115,19 @@ server.on("upgrade", (request, socket, head) => {
   const upstream = http.request(options(request))
   upstream.once("upgrade", (reply, peer, upstreamHead) => {
     const lines = ["HTTP/1.1 101 Switching Protocols"]
-    for (let index = 0; index < reply.rawHeaders.length; index += 2)
-      lines.push(reply.rawHeaders[index] + ": " + reply.rawHeaders[index + 1])
-    socket.write(lines.join("\r\n") + "\r\n\r\n")
-    if (head.length) peer.write(head)
-    if (upstreamHead.length) socket.write(upstreamHead)
+    for (let index = 0; index < reply.rawHeaders.length; index += 2) {
+      lines.push(`${reply.rawHeaders[index]}: ${reply.rawHeaders[index + 1]}`)
+    }
+    socket.write(`${lines.join("\r\n")}\r\n\r\n`)
+
+    if (head.length) {
+      peer.write(head)
+    }
+
+    if (upstreamHead.length) {
+      socket.write(upstreamHead)
+    }
+
     peer.on("error", () => socket.destroy())
     socket.on("error", () => peer.destroy())
     peer.pipe(socket)
@@ -133,17 +146,20 @@ server.once("error", (error) => {
   console.error(error.message)
   process.exitCode = 1
 })
-for (const signal of ["SIGTERM", "SIGINT"])
+for (const signal of ["SIGTERM", "SIGINT"]) {
   process.once(signal, () => {
     server.close(() => process.exit(0))
-    for (const socket of connections) socket.destroy()
+    for (const socket of connections) {
+      socket.destroy()
+    }
   })
+}
 server.listen(port, "127.0.0.1", () =>
   console.log(
     JSON.stringify({
       ready: true,
-      origin: "https://127.0.0.1:" + port,
-      upstream: "127.0.0.1:" + upstreamPort,
+      origin: `https://127.0.0.1:${port}`,
+      upstream: `127.0.0.1:${upstreamPort}`,
       environment: "review",
     }),
   ),
