@@ -380,6 +380,32 @@ function FamilyQuestion({
   )
 }
 
+/** Only decorative foreground art; no baked titles or player data. */
+export function familyInterimArt(title?: string) {
+  switch (title?.trim().toLowerCase().replace(/\s+/g, " ")) {
+    case "inside 13 castlewood":
+      return "castlewood"
+    case "family legends":
+      return "legends"
+    case "the family archives":
+      return "archives"
+    case "secrets & surprises":
+      return "secrets"
+    case "the family verdict":
+      return "verdict"
+    default:
+      return undefined
+  }
+}
+function FamilyFeatureArt({ art }: { art: string }) {
+  return (
+    <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
+      <i className="fm-feature-plinth" />
+      <img src={base + "/interims/" + art + ".webp"} alt="" />
+    </div>
+  )
+}
+
 export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   const showTitle = useContext(FamilyShowTitle)
   const usesDemoCopy = !showTitle || showTitle === demoTitle
@@ -390,12 +416,20 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
     usesDemoCopy &&
     (scene.id?.includes("round-6") || scene.title === "The Mega Finale")
   const closing = scene.kind === "closing"
+  const decorated = scene.kind === "transition"
+  const art = decorated ? familyInterimArt(scene.title) : undefined
   return (
     <FamilyFrame
       dark={finale}
-      className={`fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
+      className={
+        (decorated ? "fm-feature-event fm-calm " : "") +
+        `fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`
+      }
     >
-      <section className="fm-event-copy interlude-panel">
+      <section
+        className="fm-event-copy interlude-panel"
+        key={scene.id ?? scene.title}
+      >
         <h1
           className="fm-event-title interlude-title"
           data-studio-element="title"
@@ -407,21 +441,30 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
               <br />
               <em>Mix-Up!</em>
             </>
+          ) : decorated ? (
+            <StageFitText
+              as="span"
+              text={scene.title ?? ""}
+              className="fm-feature-fit"
+              minFontSize={54}
+            />
           ) : (
             scene.title
           )}
         </h1>
-        {!usesDemoCopy && (scene.subtitle || scene.description) && (
-          <p
-            className="fm-event-sub interlude-sub"
-            data-studio-element="subtitle"
-            dir="auto"
-          >
-            {scene.subtitle || scene.description}
-          </p>
-        )}
+        {!usesDemoCopy &&
+          (scene.subtitle || scene.description) &&
+          (scene.subtitle || scene.description) !== scene.title && (
+            <p
+              className="fm-event-sub interlude-sub"
+              data-studio-element="subtitle"
+              dir="auto"
+            >
+              {scene.subtitle || scene.description}
+            </p>
+          )}
       </section>
-      <FamilyEmblem hero />
+      {art ? <FamilyFeatureArt art={art} /> : <FamilyEmblem hero />}
       <div className="fm-buzzer" aria-hidden="true">
         <i />
       </div>
@@ -433,12 +476,8 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
   const labels = labelsFor(data)
   const entries = data.teams ?? []
   const offset = entries.length > 4 ? Math.max(0, data.page ?? 0) * 4 : 0
-  const final = /champion|final/i.test(data.title ?? "")
   return (
-    <FamilyFrame
-      dark={final}
-      className={`fm-leaderboard ${final ? "fm-winner" : ""}`}
-    >
+    <FamilyFrame className="fm-leaderboard fm-feature-board fm-calm">
       <header className="fm-board-heading leader-head">
         <h2 data-studio-element="title">{data.title || labels.leaderboard}</h2>
       </header>
@@ -473,7 +512,7 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
           </p>
         )}
       </section>
-      <FamilyEmblem hero />
+      <FamilyFeatureArt art="leaderboard" />
     </FamilyFrame>
   )
 }
@@ -589,38 +628,45 @@ export function FamilyMixupWinner({
   )
 
   return (
-    <FamilyFrame dark className="fm-champion">
+    <FamilyFrame className="fm-champion fm-feature-winner fm-calm">
       <section className="fm-event-copy">
-        {title && !repeatsHeading ? (
-          <span
-            className="fm-champion-title"
+        {name && title && !repeatsHeading && (
+          <h2
+            className="fm-event-title fm-winner-heading"
             data-studio-element="title"
             dir="auto"
           >
             {title}
-          </span>
-        ) : null}
-        {subtitle ? (
+          </h2>
+        )}
+        <div className="fm-champion-plaque">
+          <h1
+            className="fm-winner-name"
+            data-testid="tadazz-winner-name"
+            data-studio-element="leaderboard"
+            dir="auto"
+          >
+            <StageFitText
+              as="span"
+              className="fm-name-fit"
+              text={headline}
+              minFontSize={36}
+            />
+          </h1>
+          {score !== undefined && (
+            <div className="fm-champion-score">
+              {score.toLocaleString()}
+              <small>{points || "POINTS"}</small>
+            </div>
+          )}
+        </div>
+        {subtitle && subtitle !== headline && subtitle !== title && (
           <p className="fm-event-sub" data-studio-element="subtitle" dir="auto">
             {subtitle}
           </p>
-        ) : null}
-        <h1
-          className="fm-event-title"
-          data-testid="tadazz-winner-name"
-          data-studio-element="leaderboard"
-          dir="auto"
-        >
-          {headline}
-        </h1>
-        {score !== undefined && (
-          <div className="fm-champion-score">
-            {score.toLocaleString()}
-            <small>{points || "POINTS"}</small>
-          </div>
         )}
       </section>
-      <FamilyEmblem hero />
+      <FamilyFeatureArt art="winner" />
     </FamilyFrame>
   )
 }

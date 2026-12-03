@@ -588,5 +588,75 @@
     "rights": "owner-authorized",
     "provenance": "Owner-approved family game-show art, generated from the approved mockups; typography and gameplay remain native React. Format conversion only. Retained as an exact public asset binding for previously saved games. Current renderers and catalogue use the December 2026 Jewish family artwork.",
     "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-archives",
+    "url": "/tadazz-show/family-mixup/interims/archives.webp",
+    "kind": "image",
+    "sha256": "7a5ba701cd55fd0ac93e70778edc53afa8341556e92a7a84af89e4420c9c4b59",
+    "bytes": 31862,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-castlewood",
+    "url": "/tadazz-show/family-mixup/interims/castlewood.webp",
+    "kind": "image",
+    "sha256": "c903ca36c9de000e023549a44f9aae43d1e79ce24d307337d81368694f981e30",
+    "bytes": 33904,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-leaderboard",
+    "url": "/tadazz-show/family-mixup/interims/leaderboard.webp",
+    "kind": "image",
+    "sha256": "19eeaea92acec308b53ef884faac49d02f47e5327ece2d47cebbefc84ad1a69f",
+    "bytes": 53854,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-legends",
+    "url": "/tadazz-show/family-mixup/interims/legends.webp",
+    "kind": "image",
+    "sha256": "69c10854e24dca5aa56b644d985d4040b5fad6c56f7d2b9eb6e0e789139ebac1",
+    "bytes": 27932,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-secrets",
+    "url": "/tadazz-show/family-mixup/interims/secrets.webp",
+    "kind": "image",
+    "sha256": "f4fc6b1f00d480a202d53f2bdd9a0d0fb853be89d525a0ca8e33dbb4afa6ce03",
+    "bytes": 71898,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-verdict",
+    "url": "/tadazz-show/family-mixup/interims/verdict.webp",
+    "kind": "image",
+    "sha256": "14163a8d76b78127303f1b4a70ddc7200025869374625adeab032ccd4b44416c",
+    "bytes": 30216,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
+  },
+  {
+    "id": "family-mixup.interim-winner",
+    "url": "/tadazz-show/family-mixup/interims/winner.webp",
+    "kind": "image",
+    "sha256": "1c8afd9edeb7e4f4f9e4cfe64dc2c95857f5d1b3e14aa5e54f12645d54d00ee0",
+    "bytes": 64744,
+    "rights": "owner-authorized",
+    "provenance": "Approved Freund Family Files artwork; isolated object crop, alpha mask and WebP conversion. Background, titles, scores and winner remain native.",
+    "preload": "slot"
   }
 ]
