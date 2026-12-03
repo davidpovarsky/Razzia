@@ -377,25 +377,7 @@ export function PackageApplicationPreviewStage({
         : null
   }
 
-  const audioSceneKind = (() => {
-    if (phase === "answerCards") {
-      return "question"
-    }
-
-    if (phase === "voteLocked" || phase === "personalResult") {
-      return "results"
-    }
-
-    if (scene.kind === "scene") {
-      return scene.scene.kind
-    }
-
-    if (phase === "interlude") {
-      return "transition"
-    }
-
-    return phase
-  })()
+  const audioSceneKind = scene.kind === "scene" ? scene.scene.kind : phase
   const audioPolicy = resolveTadazzAudioPolicy({
     sceneKind: audioSceneKind,
     scenePreset: scene.kind === "scene" ? scene.scene.preset : undefined,

@@ -18,6 +18,7 @@ import { getCookie } from "hono/cookie"
 import fs from "node:fs"
 import { getPath } from "@razzia/socket/services/config"
 import { deleteMedia } from "@razzia/socket/services/media"
+import { findSoundPackMediaReferences } from "@razzia/socket/services/sound-packs"
 import {
   readInstalledThemeMedia,
   readThemePreviewMedia,
@@ -135,6 +136,15 @@ export const deleteReferencedMedia = (c: Context<ApiEnv, "/:name">) => {
   const name = c.req.param("name")
 
   try {
+    const references = findSoundPackMediaReferences(name)
+
+    if (references.length > 0) {
+      return c.json(
+        { error: "extensions:errors.soundPackMediaInUse", references },
+        StatusCodes.CONFLICT,
+      )
+    }
+
     if (isSavedThemeMediaReferenced(c.get("claims").sub, name)) {
       return c.json(
         { error: "extensions:errors.themeMediaInUse", references: [] },

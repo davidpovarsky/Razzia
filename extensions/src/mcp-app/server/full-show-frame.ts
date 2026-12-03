@@ -1,4 +1,5 @@
 // Host-only projection. Current display data is explicitly selected; source never crosses the boundary.
+import { projectFullShowAudioV3 } from "./full-show-audio.ts"
 import { resolveTadazzStageBackground } from "../../core/tadazz-appearance.ts"
 import { createFullShowSelectionPortV3 } from "./full-show-selection.ts"
 import {
@@ -69,6 +70,7 @@ export function createFullShowPreviewPortV3(
 
       const theme = resolveShowTheme({
         selection: source.defaults.showTheme,
+        scope: source.card.themeOverrides,
         role: input.context.role,
       })
       const family = getNativeShowLibrary().families.find(
@@ -89,7 +91,8 @@ export function createFullShowPreviewPortV3(
       const binding = {
         ...family.ref,
         definitionSha256: family.definitionSha256,
-        audio: theme.audioSelections,
+        // Current audio is resolved separately; never publish future choices.
+        audio: {},
         rendererId: family.definition.rendererId,
         slots: Object.fromEntries(
           SHOW_THEME_SLOTS.map((slot) => [
@@ -122,11 +125,6 @@ export function createFullShowPreviewPortV3(
         media.push(url)
       }
       const { card } = source
-      for (const choice of Object.values(theme.audioSelections)) {
-        if (choice.mediaUrl) {
-          admitSemantic(choice.mediaUrl, "audio")
-        }
-      }
       const backdrop = resolveTadazzStageBackground({
         settings: source.defaults.tadazzBackground,
         cardBackground: card.background,
@@ -298,6 +296,25 @@ export function createFullShowPreviewPortV3(
           scene: fullShowSceneV3Schema.parse({ ...picked, id: source.sceneId }),
         }
       }
+
+      presentation.audio = projectFullShowAudioV3({
+        sceneKind: chapter.kind,
+        scenePreset:
+          "scene" in source && "preset" in source.scene
+            ? source.scene.preset
+            : undefined,
+        audio: source.audio,
+        cardAudioCues:
+          card.kind === "quiz" || card.kind === "survey"
+            ? card.audioCues
+            : undefined,
+        sceneAudio:
+          card.kind !== "quiz" && card.kind !== "survey"
+            ? card.audio
+            : undefined,
+        theme,
+        admitAudio: (url) => admitSemantic(url, "audio"),
+      })
 
       await policy.assertAssets(p, family.ref, [...new Set(media)])
       await selection.assertCurrent(p, prepared)

@@ -18,7 +18,10 @@ import {
   applicationChapterPhase,
   compileFullShowPreviewTimeline,
 } from "../../core/show-library/full-show-preview-timeline"
-import { resolveShowTheme, resolveThemeBackdrop } from "../../core/show-themes/resolve"
+import {
+  resolveShowTheme,
+  resolveThemeBackdrop,
+} from "../../core/show-themes/resolve"
 import { resolveStageLook } from "../../core/stage-look"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import {
@@ -314,10 +317,7 @@ function NativeApplicationPreviewStage({
     ? countdownRemainingMs
     : undefined
   const audioPolicy = resolveTadazzAudioPolicy({
-    sceneKind:
-      chapter?.phase === "answerCards" || chapter?.phase === "voteLocked"
-        ? "voting"
-        : phase,
+    sceneKind: phase,
     scenePreset: config && "preset" in config ? config.preset : undefined,
     openingActive: phase === "opening",
   })
@@ -561,6 +561,7 @@ function NativeApplicationPreviewStage({
 
     return () => {
       current = false
+
       if (chapter.phase === "voting") {
         // A source/layout refresh reuses this question's native countdown.
         // Finishing it paints 00 and cancels its digit updates before the next
@@ -641,10 +642,12 @@ function NativeApplicationPreviewStage({
         questionKey: handle.questionKey,
         mode: handle.mode,
       }).find((step) => step.op === "showRoundRecap")
+
       if (recap?.op === "showRoundRecap") {
         handle.updateRoundRecapPlayback?.(recap.playback)
       }
     }
+
     if (frame.clock.paused) {
       handle.pauseAnimations?.(countdownRemainingMs)
     }
@@ -797,7 +800,9 @@ function NativeApplicationPreviewStage({
                         key={stageIdentity}
                         elapsedMs={frame.clock.elapsedMs}
                         paused={frame.clock.paused}
-                        onFinished={() => {}}
+                        onFinished={() => {
+                          // The preview clock owns scene advancement.
+                        }}
                       />
                     ) : undefined
                   }

@@ -15,6 +15,7 @@ import { games } from "@razzia/socket/api/routes/games"
 import { media } from "@razzia/socket/api/routes/media"
 import { quizz } from "@razzia/socket/api/routes/quizz"
 import { results } from "@razzia/socket/api/routes/results"
+import { soundPacks } from "@razzia/socket/api/routes/sound-packs"
 import { requireManager } from "@razzia/socket/api/middleware"
 import { themeRoutes } from "@razzia/socket/api/extensions/theme-routes"
 import { packageRoutes } from "@razzia/socket/api/extensions/package-routes"
@@ -79,6 +80,7 @@ const routes = new Hono()
   .route("/results", results)
   .route("/games", games)
   .route("/media", media)
+  .route("/sound-packs", soundPacks)
   .route("/extensions", extensionRoutes)
   .route("/themes", themeRoutes)
   .route("/packages", packageRoutes)

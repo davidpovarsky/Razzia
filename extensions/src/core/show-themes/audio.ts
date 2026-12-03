@@ -4,6 +4,7 @@ import { isSafeThemeAssetUrl, type ShowThemeAudioEvent } from "./selection"
 import type { CueId, SoundtrackSlotId } from "../constants"
 import type { AudioExtras } from "../quiz-extras"
 import { ownedMediaPath } from "../owned-media-reference"
+import { isSafeMediaUrl } from "../media"
 import {
   isPlatformSoundtrackUrl,
   isInheritedPlatformCueUrl,
@@ -158,20 +159,22 @@ export function applyThemeAudioDefaults(
   theme: ResolvedShowTheme,
   audio?: AudioExtras,
 ): AudioExtras {
-  const platformAudio = resolvePlatformAudioDefaults(
-    theme.requested.legacyPolicy === "theme-defaults" ? undefined : audio,
-  )
+  const hasSoundPack = Boolean(audio?.packId || audio?.pack)
+  const savedAudio =
+    theme.requested.legacyPolicy === "theme-defaults" && !hasSoundPack
+      ? undefined
+      : audio
+  const platformAudio = resolvePlatformAudioDefaults(savedAudio)
   const cues = Object.fromEntries(
     Object.entries(CUE_THEME_EVENTS).map(([cueId, event]) => {
       const effective = theme.audio[event]
-      const saved =
-        theme.requested.legacyPolicy === "theme-defaults"
-          ? undefined
-          : audio?.cues[cueId as CueId]
+      const saved = savedAudio?.cues[cueId as CueId]
       const custom =
         saved?.source === "media" &&
         saved.url &&
-        themeAllowsAudioUrl(theme, event, saved.url)
+        (hasSoundPack
+          ? isSafeMediaUrl(saved.url)
+          : themeAllowsAudioUrl(theme, event, saved.url))
       const selection = theme.audioSelections[event]
       const explicitRecording = Boolean(
         selection?.mediaUrl ||
@@ -180,7 +183,7 @@ export function applyThemeAudioDefaults(
 
       if (
         custom &&
-        !explicitRecording &&
+        (!explicitRecording || hasSoundPack) &&
         effective.roles.includes(theme.role)
       ) {
         return [
@@ -199,7 +202,8 @@ export function applyThemeAudioDefaults(
       const inheritsPlatformCue =
         !explicitRecording &&
         saved?.source !== "media" &&
-        (effective.inheritPlatform ||
+        (hasSoundPack ||
+          effective.inheritPlatform ||
           isInheritedPlatformCueUrl(cueId as CueId, effective.url))
       const inheritedCue = platformAudio.cues[cueId as CueId]
       const { volume: themeVolume } = effective
@@ -218,11 +222,14 @@ export function applyThemeAudioDefaults(
           source: "media",
           url: inheritsPlatformCue ? inheritedCue.url : effective.url,
           volume,
-          enabled:
-            !effective.silent &&
-            (selection?.muted !== undefined || explicitRecording
-              ? true
-              : saved?.enabled !== false),
+          enabled: inheritsPlatformCue
+            ? inheritedCue.enabled &&
+              effective.roles.includes(theme.role) &&
+              selection?.muted !== true
+            : !effective.silent &&
+              (selection?.muted !== undefined || explicitRecording
+                ? true
+                : saved?.enabled !== false),
           loop: inheritsPlatformCue ? inheritedCue.loop : effective.loop,
         },
       ]
@@ -240,7 +247,11 @@ export function applyThemeAudioDefaults(
       (selection?.variantId && !theme.audio[event].inheritPlatform),
     )
 
-    if (explicitRecording) {
+    const manual = savedAudio?.soundtrack?.[slot]
+
+    if (hasSoundPack && manual && manual.mode !== "inherit") {
+      soundtrack[slot] = { ...manual }
+    } else if (explicitRecording) {
       soundtrack[slot] = {
         mode: selected.silent ? "mute" : "media",
         url: selected.url,
@@ -262,6 +273,7 @@ export function applyThemeAudioDefaults(
       soundtrack[slot] = { ...configured, volume: selection.volume }
     } else if (
       configured?.url &&
+      !(hasSoundPack && isSafeMediaUrl(configured.url)) &&
       !themeAllowsAudioUrl(theme, event, configured.url)
     ) {
       soundtrack[slot] = { ...configured, mode: "mute", url: undefined }

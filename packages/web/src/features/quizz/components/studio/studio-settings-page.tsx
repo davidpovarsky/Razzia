@@ -17,6 +17,7 @@ import {
   type StageAnimationTiming,
 } from "@razzia/extensions/core"
 import { ShowThemeSettings } from "./show-theme-settings"
+import { SoundPackSettings } from "./sound-pack-settings"
 import { withLeaderboardPolicy } from "./studio-leaderboard-settings"
 import { AudioCuesSection } from "@razzia/extensions/editor"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
@@ -251,6 +252,7 @@ export const StudioSettingsPage = () => {
           </div>
         </div>
 
+        <SoundPackSettings />
         <ShowThemeSettings />
         <Card className="flex w-full max-w-none flex-col gap-6 p-6 md:p-8">
           {/* Default Question Mode */}
