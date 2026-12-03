@@ -572,13 +572,15 @@ export class ExtensionGameSession {
           if (stepKind === "leaderboard") {
             const rawEntries = this.delegate?.getLeaderboard?.() ?? []
             const sorted = [...rawEntries].sort((a, b) => b.points - a.points)
-            const entries: PublicRankEntry[] = sorted
-              .slice(0, 10)
-              .map((e, idx) => ({
-                rank: idx + 1,
-                displayName: e.displayName,
-                points: e.points,
-              }))
+            const visibleRanks =
+              this.extras.defaults.showTheme?.id === "family-mixup"
+                ? sorted
+                : sorted.slice(0, 10)
+            const entries: PublicRankEntry[] = visibleRanks.map((e, idx) => ({
+              rank: idx + 1,
+              displayName: e.displayName,
+              points: e.points,
+            }))
             const activeSceneData: ActiveSceneData = {
               leaderboard: {
                 entries,

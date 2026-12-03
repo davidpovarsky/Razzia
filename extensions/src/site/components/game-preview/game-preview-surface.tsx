@@ -67,7 +67,7 @@ export function GamePreviewSurface({
   quick?: boolean
   primaryAction?: { label: string; onClick: () => void }
 }) {
-  const controller = useGamePreview(selection, disabled)
+  const controller = useGamePreview(selection, disabled, dismissOnOutside)
   const root = useRef<HTMLDivElement>(null)
   const [mode, setMode] = useState<"teaser" | "modal">("modal")
   const modeRef = useRef(mode)
@@ -136,7 +136,13 @@ export function GamePreviewSurface({
       if (playOnOpen) playbackIntent.current = "sound"
       controller.open()
     }
-  }, [initiallyOpen, playOnOpen, initialSelectionKey, controller.enabled, controller.open])
+  }, [
+    initiallyOpen,
+    playOnOpen,
+    initialSelectionKey,
+    controller.enabled,
+    controller.open,
+  ])
   const [soundEnabled, setSoundEnabled] = useState(false)
   const [quickRunning, setQuickRunning] = useState(quick)
   const [auditionEvent, setAuditionEvent] =
@@ -285,7 +291,15 @@ export function GamePreviewSurface({
 
   const snapshot = state.status === "ready" ? state.snapshot : null
   useEffect(() => {
-    if (!quickRunning || !active || !session || !snapshot || controller.pending || mode === "teaser" || !snapshot.clock.paused)
+    if (
+      !quickRunning ||
+      !active ||
+      !session ||
+      !snapshot ||
+      controller.pending ||
+      mode === "teaser" ||
+      !snapshot.clock.paused
+    )
       return
     const tour = quickPreviewChapters(session.chapters)
     const currentIndex = session.chapters.findIndex(
@@ -339,10 +353,16 @@ export function GamePreviewSurface({
       )
     : -1
   const accountRehearsal = session?.source.kind === "account-owned"
-  const phaseIndex = selectedChapter ? stops.findIndex((chapter) => chapter.id === selectedChapter.id) : -1
+  const phaseIndex = selectedChapter
+    ? stops.findIndex((chapter) => chapter.id === selectedChapter.id)
+    : -1
   const previous = accountRehearsal
-    ? (phaseIndex > 0 ? stops[phaseIndex - 1] : undefined)
-    : (cardIndex > 0 ? cardChapters[cardIndex - 1] : undefined)
+    ? phaseIndex > 0
+      ? stops[phaseIndex - 1]
+      : undefined
+    : cardIndex > 0
+      ? cardChapters[cardIndex - 1]
+      : undefined
   const timedVote =
     publishedDemo &&
     selectedChapter?.phase === "voting" &&
@@ -355,8 +375,11 @@ export function GamePreviewSurface({
       )
     : undefined
   const next = accountRehearsal
-    ? (phaseIndex >= 0 ? stops[phaseIndex + 1] : undefined)
-    : votingResult ?? (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined)
+    ? phaseIndex >= 0
+      ? stops[phaseIndex + 1]
+      : undefined
+    : (votingResult ??
+      (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined))
   const pausedState =
     publishedDemo &&
     selectedChapter === stops[0] &&
@@ -466,14 +489,20 @@ export function GamePreviewSurface({
                     snapshot.ended
                       ? undefined
                       : {
-                          state: quickRunning ? "playing" : snapshot.clock.paused
-                            ? pausedState
-                            : "playing",
+                          state: quickRunning
+                            ? "playing"
+                            : snapshot.clock.paused
+                              ? pausedState
+                              : "playing",
                           disabled:
                             controller.pending ||
                             snapshot.screenPhase === "lobby",
                           onClick: () => {
-                            if (quickRunning) { setQuickRunning(false); void controller.run((s) => s.pause()); return }
+                            if (quickRunning) {
+                              setQuickRunning(false)
+                              void controller.run((s) => s.pause())
+                              return
+                            }
                             if (snapshot.clock.paused) {
                               startPlayback()
                             } else {
@@ -551,7 +580,12 @@ export function GamePreviewSurface({
                       : undefined
                   }
                 />
-                <div onPointerDownCapture={() => setQuickRunning(false)} onKeyDownCapture={() => setQuickRunning(false)}><PreviewTimeline controller={controller} /></div>
+                <div
+                  onPointerDownCapture={() => setQuickRunning(false)}
+                  onKeyDownCapture={() => setQuickRunning(false)}
+                >
+                  <PreviewTimeline controller={controller} />
+                </div>
                 {primaryAction && (
                   <SiteButton
                     variant="primary"

@@ -1,8 +1,14 @@
 import { familyMixupTheme } from "../../core/show-themes/family-mixup-theme"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
-import { useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
-import { themeSlotForSceneKind, themeSlotForStageScene } from "../show-themes/scene"
+import {
+  useOptionalShowTheme,
+  useThemeVisualSlot,
+} from "../show-themes/context"
+import {
+  themeSlotForSceneKind,
+  themeSlotForStageScene,
+} from "../show-themes/scene"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
@@ -26,6 +32,7 @@ import {
 import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { GoldTrophy } from "../tadazz-show/GoldTrophy"
 import interimArtwork from "./family-interim-assets.json" with { type: "json" }
+import { familyLeaderboardPages } from "./leaderboard-reveal"
 
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
 const questions = new Set<TadazzV4Scene>([
@@ -58,8 +65,13 @@ export function FamilyBrand() {
 
 export function FamilyEmblem({ hero = false }: { hero?: boolean }) {
   const theme = useOptionalShowTheme()
-  const definition = theme?.definition.id === "family-mixup" ? theme.definition : familyMixupTheme
-  const emblem = definition.assets.find((asset) => asset.id === "family-mixup.family-emblem")?.url
+  const definition =
+    theme?.definition.id === "family-mixup"
+      ? theme.definition
+      : familyMixupTheme
+  const emblem = definition.assets.find(
+    (asset) => asset.id === "family-mixup.family-emblem",
+  )?.url
   return (
     <div
       className={`fm-emblem ${hero ? "fm-emblem-hero" : ""}`}
@@ -416,7 +428,11 @@ function FamilyFeatureArt({
 }) {
   if (art === "winner") {
     return (
-      <div className="fm-feature-art fm-trophy-art" data-family-art={art} aria-hidden="true">
+      <div
+        className="fm-feature-art fm-trophy-art"
+        data-family-art={art}
+        aria-hidden="true"
+      >
         <GoldTrophy paused={paused} className="fm-gold-trophy" />
       </div>
     )
@@ -499,8 +515,8 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
 
 function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
   const labels = labelsFor(data)
-  const entries = data.teams ?? []
-  const offset = entries.length > 4 ? Math.max(0, data.page ?? 0) * 4 : 0
+  const entries = [...(data.teams ?? [])].sort((a, b) => b.score - a.score)
+  const pages = familyLeaderboardPages(entries, data.page)
   return (
     <FamilyFrame
       slot="leaderboard"
@@ -508,7 +524,12 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
     >
       <header className="fm-board-heading leader-head">
         <h2 data-studio-element="title">
-          <StageFitText as="span" className="fm-board-title-fit" text={data.title || labels.leaderboard} minFontSize={50} />
+          <StageFitText
+            as="span"
+            className="fm-board-title-fit"
+            text={data.title || labels.leaderboard}
+            minFontSize={50}
+          />
         </h2>
       </header>
       <section
@@ -517,28 +538,51 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
         data-studio-element="leaderboard"
         data-total-entries={entries.length}
       >
-        {entries.slice(offset, offset + 4).map((entry, index) => (
+        {pages.map(({ index: pageIndex, entries: pageEntries }, position) => (
           <div
-            className={`fm-team team-row tz-leader-row ${offset + index === 0 ? "fm-first" : ""}`}
-            key={entry.id ?? index}
-            data-id={entry.id ?? String(offset + index)}
+            className="fm-board-page"
+            key={pageIndex}
+            data-fm-board-page={pageIndex}
+            data-fm-board-default={position === 0}
           >
-            <span className="fm-rank team-rank tz-rank">
-              {pad(offset + index + 1)}
-            </span>
-            <strong className="team-name tz-team-name" dir="auto">
-              {entry.name}
-            </strong>
-            <span className="team-score tz-team-score">
-              {entry.score.toLocaleString()}
-              <small>{labels.points}</small>
-            </span>
+            {pageEntries.map((entry, index) => {
+              const rank = pageIndex * 4 + index + 1
+              return (
+                <div
+                  className={
+                    "fm-team team-row tz-leader-row" +
+                    (rank === 1 ? " fm-first" : "")
+                  }
+                  key={entry.id ?? rank}
+                  data-id={entry.id ?? String(rank)}
+                  data-fm-rank={rank}
+                >
+                  <span className="fm-rank team-rank tz-rank">{pad(rank)}</span>
+                  <strong className="team-name tz-team-name" dir="auto">
+                    {entry.name}
+                  </strong>
+                  <span
+                    className="team-score tz-team-score"
+                    aria-label={
+                      entry.score.toLocaleString() + " " + labels.points
+                    }
+                  >
+                    <span
+                      className="fm-score-value"
+                      data-fm-score={entry.score}
+                      aria-hidden="true"
+                    >
+                      {entry.score.toLocaleString()}
+                    </span>
+                    <small aria-hidden="true">{labels.points}</small>
+                  </span>
+                </div>
+              )
+            })}
           </div>
         ))}
         {!entries.length && (
-          <p className="fm-empty">
-            {data.emptyMessage || labels.noVotes}
-          </p>
+          <p className="fm-empty">{data.emptyMessage || labels.noVotes}</p>
         )}
       </section>
       <FamilyFeatureArt art="leaderboard" />
@@ -604,7 +648,10 @@ export function FamilyMixupScene({
     )
   if (isFullShowScene(scene))
     return (
-      <FamilyFrame slot={themeSlotForStageScene(scene)} className="fm-native-event">
+      <FamilyFrame
+        slot={themeSlotForStageScene(scene)}
+        className="fm-native-event"
+      >
         <FullShowSceneView scene={scene} data={data} />
       </FamilyFrame>
     )
@@ -659,7 +706,10 @@ export function FamilyMixupWinner({
   )
 
   return (
-    <FamilyFrame slot="closing" className="fm-champion fm-feature-winner fm-calm">
+    <FamilyFrame
+      slot="closing"
+      className="fm-champion fm-feature-winner fm-calm"
+    >
       <section className="fm-event-copy">
         {name && title && !repeatsHeading && (
           <h2

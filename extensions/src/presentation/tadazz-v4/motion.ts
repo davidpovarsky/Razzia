@@ -6,6 +6,10 @@ import {
   type TadazzV4Data,
   type TadazzV4Scene,
 } from "./types"
+import {
+  familyLeaderboardReveal,
+  rollingLeaderboardScore,
+} from "../family-mixup/leaderboard-reveal"
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
   originalThemeMotion,
@@ -1317,39 +1321,135 @@ export class TadazzV4Motion {
         duration: 880,
       },
     )
-    const rows = all(root, ".team-row")
-    const family = this.config.originalFamily === "family-mixup"
-    rows.forEach((row, i) => {
-      const delay = family ? 300 + (rows.length - 1 - i) * 280 : 270 + i * 180
+    const pages = all(root, ".fm-board-page")
+    if (this.config.originalFamily === "family-mixup" && pages.length) {
+      this.familyLeaderboard(pages)
+      return
+    }
+    all(root, ".team-row").forEach((row, i) => {
       this.animate(
         row,
         [
-          {
-            opacity: 0,
-            transform: "translate3d(-190px,45px,0) scale(.96)",
-          },
-          {
-            opacity: 1,
-            transform: "none",
-          },
+          { opacity: 0, transform: "translate3d(-190px,45px,0) scale(.96)" },
+          { opacity: 1, transform: "none" },
         ],
-        {
-          duration: 1100,
-          delay,
-        },
+        { duration: 1100, delay: 270 + i * 180 },
       )
-      if (family && row.classList.contains("fm-first")) {
-        this.animate(
-          query(row, ".fm-rank"),
-          [
-            { transform: "scale(1)" },
-            { transform: "scale(1.13)", offset: 0.55 },
-            { transform: "scale(1)" },
-          ],
-          { duration: 550, delay: delay + 1000 },
-        )
-      }
     })
+  }
+
+  private familyLeaderboard(pages: HTMLElement[]) {
+    if (this.config.reducedMotion) return
+    const rows = pages.map((page) => all(page, ".team-row"))
+    const plan = familyLeaderboardReveal(
+      rows.map((pageRows) => pageRows.length),
+    )
+    const runningScores: Array<{
+      node: HTMLElement
+      target: number
+      animation: Animation
+    }> = []
+    const { token } = this
+    const visible = { opacity: 1, visibility: "visible" }
+    const hidden = { opacity: 0, visibility: "hidden" }
+    pages.forEach((page, index) => {
+      const timing = plan.pages[index]
+      // Overlap pages in one grid area. Reveal the lowest page first and
+      // leave the highest page on screen when all the finite effects finish.
+      if (pages.length > 1) {
+        const start = timing.startMs / plan.totalMs
+        const end = timing.endMs / plan.totalMs
+        const edge = Math.min(35, plan.pageMs / 10) / plan.totalMs
+        const frames: Keyframe[] = [
+          { ...(start === 0 ? visible : hidden), offset: 0 },
+        ]
+        if (start > 0)
+          frames.push(
+            { ...hidden, offset: start },
+            { ...visible, offset: start + edge },
+          )
+        if (index === 0) {
+          frames.push({ ...visible, offset: 1 })
+        } else {
+          frames.push(
+            { ...visible, offset: end - edge },
+            { ...hidden, offset: end },
+            { ...hidden, offset: 1 },
+          )
+        }
+        this.animate(page, frames, { duration: plan.totalMs, easing: "linear" })
+      }
+      rows[index].forEach((row, rowIndex) => {
+        const { delayMs, entryMs, rollMs } = timing.rows[rowIndex]
+        this.animate(
+          row,
+          [
+            { opacity: 0, transform: "translateY(24px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: entryMs, delay: delayMs },
+        )
+        const value = query(row, ".fm-score-value")
+        const rawScore = value?.dataset.fmScore
+        const target = Number(rawScore)
+        if (value && rawScore !== undefined && Number.isFinite(target)) {
+          const finalText = target.toLocaleString()
+          const settle = () => {
+            value.textContent = finalText
+          }
+          this.finalizers.push(settle)
+          const animation = this.animate(
+            value,
+            [{ transform: "translateY(0.22em)" }, { transform: "none" }],
+            {
+              duration: rollMs,
+              delay: delayMs,
+              easing: "cubic-bezier(.2,.7,.3,1)",
+            },
+          )
+          if (animation) {
+            value.textContent = "0"
+            runningScores.push({ node: value, target, animation })
+            void animation.finished
+              .then(() => {
+                if (token === this.token) settle()
+              })
+              .catch(() => undefined)
+          }
+        }
+        if (row.classList.contains("fm-first")) {
+          this.animate(
+            query(row, ".fm-rank"),
+            [
+              { transform: "scale(1)" },
+              { transform: "scale(1.13)", offset: 0.55 },
+              { transform: "none" },
+            ],
+            {
+              duration: Math.max(1, Math.round(plan.pageMs * 0.105)),
+              delay: delayMs + rollMs,
+            },
+          )
+        }
+      })
+    })
+    const paint = () => {
+      if (token !== this.token) return
+      let running = false
+      for (const item of runningScores) {
+        const p =
+          item.animation.playState === "finished"
+            ? 1
+            : (item.animation.effect?.getComputedTiming().progress ?? 0)
+        item.node.textContent = rollingLeaderboardScore(
+          item.target,
+          p,
+        ).toLocaleString()
+        if (item.animation.playState !== "finished") running = true
+      }
+      if (running) this.tick(paint)
+    }
+    if (runningScores.length) paint()
   }
   private recap() {
     const root = this.root()

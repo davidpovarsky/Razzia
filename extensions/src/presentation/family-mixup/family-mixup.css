@@ -1933,9 +1933,6 @@
     0 18px 12px #34246c35;
   animation: fm-calm-title-in 750ms ease-out both;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team {
-  animation: fm-calm-title-in 600ms ease-out both;
-}
 
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-refined-interim
@@ -2011,21 +2008,6 @@
   animation-delay: 140ms, 990ms;
 }
 
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-feature-board
-  .fm-team:nth-last-child(2) {
-  animation-delay: 280ms;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-feature-board
-  .fm-team:nth-last-child(3) {
-  animation-delay: 560ms;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-feature-board
-  .fm-team:nth-last-child(4) {
-  animation-delay: 840ms;
-}
 @media (prefers-reduced-motion: reduce) {
   .tzv4-stage[data-original-family="family-mixup"]
     .fm-feature-event
@@ -2058,4 +2040,26 @@
   .fm-world:not(.fm-dark):not(.fm-feature-winner)
   .fm-champion-score {
   color: var(--fm-blue);
+}
+
+/* Pages share one fixed board, never reflow the backdrop. The motion engine
+   controls page/row visibility. Static editing and reduced motion show scores
+   immediately on the selected (normally top-ranked) page. */
+.tzv4-stage[data-original-family="family-mixup"] .fm-board-page {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: 14px;
+  align-self: start;
+  min-width: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-board-page[data-fm-board-default="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-score-value {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
 }

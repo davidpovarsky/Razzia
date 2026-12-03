@@ -8,13 +8,18 @@ import {
 } from "react"
 import type { GamePreviewSession, PreviewSelection } from "./contracts"
 import { useGamePreviewPage } from "./boundary"
+import { bindPreviewDismissal } from "./preview-dismissal"
 import { createPreviewRequestOwner } from "./request-owner"
 import {
   createPreviewSessionOwner,
   type PreviewConsumerState,
 } from "./session-owner"
 
-export function useGamePreview(selection: PreviewSelection, disabled = false) {
+export function useGamePreview(
+  selection: PreviewSelection,
+  disabled = false,
+  closeOnWindowBlur = true,
+) {
   const page = useGamePreviewPage()
   const enabled = Boolean(page?.enabled && !disabled)
   const encoded = JSON.stringify(selection)
@@ -123,21 +128,8 @@ export function useGamePreview(selection: PreviewSelection, disabled = false) {
       return
     }
 
-    const keyboard = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented) {
-        event.preventDefault()
-        close()
-      }
-    }
-    const blur = () => close(false)
-    window.addEventListener("keydown", keyboard)
-    window.addEventListener("blur", blur)
-
-    return () => {
-      window.removeEventListener("keydown", keyboard)
-      window.removeEventListener("blur", blur)
-    }
-  }, [active, close])
+    return bindPreviewDismissal(window, close, closeOnWindowBlur)
+  }, [active, close, closeOnWindowBlur])
 
   const run = useCallback(
     async (

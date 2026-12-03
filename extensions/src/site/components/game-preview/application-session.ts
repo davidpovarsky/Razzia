@@ -49,25 +49,36 @@ export function createApplicationPreviewSession(options: {
 }): GamePreviewSession {
   assertApplicationPreviewPlan(options.show, options.plan)
   const clock = createDemoClock()
-  const chapters = compileFullShowPreviewTimeline(options.show).map((chapter) => {
-    const card = options.show.cards[chapter.cardIndex]
-    const defaultFamilyOpening =
-      options.fullPlayback &&
-      options.show.defaults?.showTheme?.id === "family-mixup" &&
-      chapter.cardIndex === 0 &&
-      card.kind === "opening" &&
-      !card.mediaUrl && !card.lottieUrl && !card.overlayAnimations?.length
-    return {
-      ...chapter,
-      ...(defaultFamilyOpening
-        ? { duration: { kind: "known" as const, milliseconds: Math.max(
-            PLATFORM_OPENING_VIDEO_DURATION_MS,
-            chapter.duration.kind === "known" ? chapter.duration.milliseconds : 0,
-          ) } }
-        : {}),
-      seek: "chapter-only" as const,
-    }
-  })
+  const chapters = compileFullShowPreviewTimeline(options.show).map(
+    (chapter) => {
+      const card = options.show.cards[chapter.cardIndex]
+      const defaultFamilyOpening =
+        options.fullPlayback &&
+        options.show.defaults?.showTheme?.id === "family-mixup" &&
+        chapter.cardIndex === 0 &&
+        card.kind === "opening" &&
+        !card.mediaUrl &&
+        !card.lottieUrl &&
+        !card.overlayAnimations?.length
+      return {
+        ...chapter,
+        ...(defaultFamilyOpening
+          ? {
+              duration: {
+                kind: "known" as const,
+                milliseconds: Math.max(
+                  PLATFORM_OPENING_VIDEO_DURATION_MS,
+                  chapter.duration.kind === "known"
+                    ? chapter.duration.milliseconds
+                    : 0,
+                ),
+              },
+            }
+          : {}),
+        seek: "chapter-only" as const,
+      }
+    },
+  )
   const listeners = new Set<() => void>()
   const abort = new AbortController()
   let watchedMedia: HTMLMediaElement | null = null,
@@ -118,6 +129,9 @@ export function createApplicationPreviewSession(options: {
       throw new Error("Preview assets changed")
     }
   }
+  const preserveRehearsal =
+    options.fullPlayback && options.source.kind === "account-owned"
+  let playRequested = false
   let timer: ReturnType<typeof setTimeout> | undefined = undefined
   const emit = () => {
     if (!disposed) {
@@ -189,7 +203,12 @@ export function createApplicationPreviewSession(options: {
     clock.replay()
     const chapter = chapters[chapterIndex]
 
-    const duration = demoPlaybackDuration(options.source, chapter, false, options.fullPlayback)
+    const duration = demoPlaybackDuration(
+      options.source,
+      chapter,
+      false,
+      options.fullPlayback,
+    )
 
     if (chapter.phase === "voting" && duration !== null) {
       clock.startVoting(duration / 1000)
@@ -201,7 +220,8 @@ export function createApplicationPreviewSession(options: {
       clock.seek(carryMs)
     }
   }
-  const stop = () => {
+  const stop = (preserveIntent = false) => {
+    if (!preserveIntent) playRequested = false
     clear()
     clock.pause()
   }
@@ -335,10 +355,26 @@ export function createApplicationPreviewSession(options: {
     }
   }
   const visibility = () => {
+    if (disposed) return
     if (document.hidden) {
-      generation += 1
-      stop()
-      void render().then(emit).catch(fail)
+      const ticket = ++generation
+      stop(Boolean(preserveRehearsal))
+      void render()
+        .then(() => {
+          if (!disposed && ticket === generation) emit()
+        })
+        .catch(() => {
+          if (!disposed && ticket === generation) fail()
+        })
+    } else if (
+      preserveRehearsal &&
+      playRequested &&
+      !ended &&
+      clock.snapshot().paused
+    ) {
+      // Keep the same session, chapter, elapsed time and media position.
+      // A deliberate Pause/seek/close clears the intent and never restarts.
+      void startPlayback().catch(fail)
     }
   }
   const measured = () => {
@@ -378,6 +414,62 @@ export function createApplicationPreviewSession(options: {
     native = null
     options.runtime.dispose()
   }
+  const startPlayback: GamePreviewSession["play"] = async (signal) => {
+    // A superseded UI continuation must not invalidate the current request.
+    signal?.throwIfAborted()
+
+    if (disposed) {
+      throw new Error("Preview disposed")
+    }
+
+    playRequested = true
+    generation += 1
+
+    const ticket = generation,
+      combined = signal ? AbortSignal.any([signal, abort.signal]) : abort.signal
+    await revalidate(combined)
+    combined.throwIfAborted()
+
+    if (disposed || ticket !== generation) {
+      return
+    }
+
+    audioAudition = undefined
+
+    if (stagePhase && !options.getPackageContext) {
+      beginChapter()
+    }
+
+    if (!(await playAfterQuestionPresentation(ticket, combined))) {
+      return
+    }
+
+    await render()
+
+    if (disposed || ticket !== generation || combined.aborted) {
+      return
+    }
+
+    emit()
+    clear()
+    const duration = demoPlaybackDuration(
+      options.source,
+      chapters[chapterIndex],
+      Boolean(native?.mediaElement()),
+      options.fullPlayback,
+    )
+    const remaining =
+      !stagePhase && duration !== null
+        ? Math.max(0, duration - clock.snapshot().elapsedMs)
+        : 100
+    timer = setTimeout(
+      () => {
+        void tick().catch(fail)
+      },
+      Math.min(100, remaining),
+    )
+  }
+
   beginChapter()
 
   return {
@@ -424,62 +516,7 @@ export function createApplicationPreviewSession(options: {
 
       return () => listeners.delete(listener)
     },
-    async play(signal) {
-      // A superseded UI continuation must not invalidate the current request.
-      signal?.throwIfAborted()
-
-      if (disposed) {
-        throw new Error("Preview disposed")
-      }
-
-      generation += 1
-
-      const ticket = generation,
-        combined = signal
-          ? AbortSignal.any([signal, abort.signal])
-          : abort.signal
-      await revalidate(combined)
-      combined.throwIfAborted()
-
-      if (disposed || ticket !== generation) {
-        return
-      }
-
-      audioAudition = undefined
-
-      if (stagePhase && !options.getPackageContext) {
-        beginChapter()
-      }
-
-      if (!(await playAfterQuestionPresentation(ticket, combined))) {
-        return
-      }
-
-      await render()
-
-      if (disposed || ticket !== generation || combined.aborted) {
-        return
-      }
-
-      emit()
-      clear()
-      const duration = demoPlaybackDuration(
-        options.source,
-        chapters[chapterIndex],
-        Boolean(native?.mediaElement()),
-        options.fullPlayback,
-      )
-      const remaining =
-        !stagePhase && duration !== null
-          ? Math.max(0, duration - clock.snapshot().elapsedMs)
-          : 100
-      timer = setTimeout(
-        () => {
-          void tick().catch(fail)
-        },
-        Math.min(100, remaining),
-      )
-    },
+    play: startPlayback,
     async pause() {
       generation += 1
       audioAudition = undefined
@@ -502,6 +539,7 @@ export function createApplicationPreviewSession(options: {
           ? AbortSignal.any([signal, abort.signal])
           : abort.signal
       stop()
+      playRequested = true
       await revalidate(combined)
       combined.throwIfAborted()
 

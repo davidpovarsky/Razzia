@@ -155,9 +155,23 @@ describe("published gallery playback through presenter-controlled milestones", (
     await vi.advanceTimersByTimeAsync(4_500)
     expect(session.snapshot().chapterId).toBe("question-2:question")
     await vi.advanceTimersByTimeAsync(28_000)
-    expect(session.snapshot()).toMatchObject({ ended: true, clock: { paused: true } })
-    expect(new Set(frames.map((frame) => session.chapters[frame.chapterIndex].phase))).toEqual(
-      new Set(["transition", "question", "answerCards", "voting", "voteLocked", "results"]),
+    expect(session.snapshot()).toMatchObject({
+      ended: true,
+      clock: { paused: true },
+    })
+    expect(
+      new Set(
+        frames.map((frame) => session.chapters[frame.chapterIndex].phase),
+      ),
+    ).toEqual(
+      new Set([
+        "transition",
+        "question",
+        "answerCards",
+        "voting",
+        "voteLocked",
+        "results",
+      ]),
     )
   })
 
@@ -181,6 +195,39 @@ describe("published gallery playback through presenter-controlled milestones", (
     expect(session.snapshot().chapterId).toBe("question-1:results")
     await vi.advanceTimersByTimeAsync(1)
     expect(session.snapshot().chapterId).toBe("question-2:question")
+  })
+
+  it("keeps a full editor rehearsal on the same question when its tab is hidden and automatically resumes", async () => {
+    const { session } = fixture(false, true)
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.seekChapter("question-1:voting", new AbortController().signal)
+    await session.play()
+    await vi.advanceTimersByTimeAsync(3000)
+    const before = session.snapshot()
+    Object.assign(document, { hidden: true })
+    document.dispatchEvent(new Event("visibilitychange"))
+    await vi.advanceTimersByTimeAsync(30000)
+    expect(session.snapshot()).toMatchObject({
+      chapterId: before.chapterId,
+      clock: { elapsedMs: 3000, paused: true },
+    })
+    Object.assign(document, { hidden: false })
+    document.dispatchEvent(new Event("visibilitychange"))
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(session.snapshot()).toMatchObject({
+      chapterId: before.chapterId,
+      clock: { elapsedMs: 4000, paused: false },
+    })
+    await session.pause()
+    Object.assign(document, { hidden: true })
+    document.dispatchEvent(new Event("visibilitychange"))
+    Object.assign(document, { hidden: false })
+    document.dispatchEvent(new Event("visibilitychange"))
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(session.snapshot()).toMatchObject({
+      chapterId: before.chapterId,
+      clock: { elapsedMs: 4000, paused: true },
+    })
   })
 
   it("keeps authored video end and known durations authoritative", () => {
