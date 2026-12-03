@@ -65,6 +65,8 @@ describe("calm Family interim artwork", () => {
     expect(render("Live champion")).toContain("Live champion")
     expect(render("Live champion")).toContain((1234).toLocaleString())
     expect(render("Live champion")).toContain('data-family-art="winner"')
+    expect(render("Live champion")).toContain('data-model="rotating-gold-cup"')
+    expect(render("Live champion")).not.toContain("/interims/winner.webp")
     expect(render()).toContain("Thank you")
     expect(render()).not.toContain("Live champion")
   })

@@ -390,7 +390,7 @@ describe("Family closing and photo-result presentation", () => {
       ),
     )
     expect(html.split(title)).toHaveLength(2)
-    expect(html).not.toContain('class="fm-champion-title"')
+    expect(html).not.toContain('class="fm-event-title fm-winner-heading"')
     expect(html).toContain(thanksLabel)
     expect(html).not.toContain("Thanks for playing!")
   })
@@ -409,7 +409,7 @@ describe("Family closing and photo-result presentation", () => {
         }),
       ),
     )
-    expect(html).toContain('class="fm-champion-title"')
+    expect(html).toContain('class="fm-event-title fm-winner-heading"')
     expect(html).toContain("Champions of the evening")
     expect(html).toContain("An authored closing message.")
     expect(html).toContain("Team Cedar")
@@ -422,7 +422,7 @@ describe("Family closing and photo-result presentation", () => {
       createElement(FamilyMixupWinner, { title: thanksLabel, thanksLabel }),
     )
     expect(html.split(thanksLabel)).toHaveLength(2)
-    expect(html).not.toContain('class="fm-champion-title"')
+    expect(html).not.toContain('class="fm-event-title fm-winner-heading"')
   })
 
   it.each([3, 4, 5])(

@@ -28,7 +28,8 @@ import {
   type QuizzFormValues,
 } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import clsx from "clsx"
-import { useRef } from "react"
+import { useLayoutEffect, useRef } from "react"
+import { useStudioEditor } from "./studio/studio-editor-context"
 import { useFormContext } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -106,6 +107,20 @@ const QuizzEditorSidebar = () => {
     formState: { errors },
   } = useFormContext<QuizzFormValues>()
 
+  const { timelineScroll } = useStudioEditor()
+  const timelineScroller = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const element = timelineScroller.current
+    if (!element) return
+    const restore = () => {
+      if (element.clientHeight > 0) element.scrollTop = timelineScroll.current
+    }
+    restore()
+    // A compact drawer or desktop docking can initially mount hidden.
+    const observer = new ResizeObserver(restore)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [timelineScroll])
   const isDragging = useRef(false)
   const timelineControls = useStudioTimelineSidebar({
     isDragging,
@@ -144,7 +159,14 @@ const QuizzEditorSidebar = () => {
       className="bg-background z-10 m-2 flex max-h-56 w-[calc(100%-1rem)] shrink-0 flex-col gap-2 overflow-y-auto rounded-xl p-2.5 shadow-sm lg:m-3 lg:max-h-none lg:w-64 lg:p-3 xl:w-72"
     >
       {timelineControls.addControls}
-      <div className="studio-next-timeline-scroll flex min-h-0 flex-1 flex-col">
+      <div
+        ref={timelineScroller}
+        onScroll={(event) => {
+          if (event.currentTarget.clientHeight > 0)
+            timelineScroll.current = event.currentTarget.scrollTop
+        }}
+        className="studio-next-timeline-scroll flex min-h-0 flex-1 flex-col"
+      >
         <DndContext
           accessibility={{
             screenReaderInstructions: {

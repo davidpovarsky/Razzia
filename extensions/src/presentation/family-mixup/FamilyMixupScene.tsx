@@ -19,6 +19,7 @@ import {
   type TadazzV4Scene,
 } from "../tadazz-v4/types"
 import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
+import { GoldTrophy } from "../tadazz-show/GoldTrophy"
 
 const base = "/tadazz-show/family-mixup"
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
@@ -397,7 +398,14 @@ export function familyInterimArt(title?: string) {
       return undefined
   }
 }
-function FamilyFeatureArt({ art }: { art: string }) {
+function FamilyFeatureArt({ art, paused = false }: { art: string; paused?: boolean }) {
+  if (art === "winner") {
+    return (
+      <div className="fm-feature-art fm-trophy-art" data-family-art={art} aria-hidden="true">
+        <GoldTrophy paused={paused} className="fm-gold-trophy" />
+      </div>
+    )
+  }
   return (
     <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
       <i className="fm-feature-plinth" />
@@ -479,10 +487,12 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
   return (
     <FamilyFrame className="fm-leaderboard fm-feature-board fm-calm">
       <header className="fm-board-heading leader-head">
-        <h2 data-studio-element="title">{data.title || labels.leaderboard}</h2>
+        <h2 data-studio-element="title">
+          <StageFitText as="span" className="fm-board-title-fit" text={data.title || labels.leaderboard} minFontSize={50} />
+        </h2>
       </header>
       <section
-        className="fm-board leader-board"
+        className={`fm-board leader-board ${entries.length ? "" : "fm-board-empty"}`}
         data-testid="tadazz-leaderboard-screen"
         data-studio-element="leaderboard"
         data-total-entries={entries.length}
@@ -507,8 +517,7 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
         ))}
         {!entries.length && (
           <p className="fm-empty">
-            {data.emptyMessage ||
-              "Scores will appear after the first scored question."}
+            {data.emptyMessage || labels.noVotes}
           </p>
         )}
       </section>
@@ -609,6 +618,7 @@ export function FamilyMixupWinner({
   subtitle,
   points,
   thanksLabel,
+  paused = false,
 }: {
   name?: string
   score?: number
@@ -616,6 +626,7 @@ export function FamilyMixupWinner({
   subtitle?: string
   points?: string
   thanksLabel: string
+  paused?: boolean
 }) {
   const showTitle = useContext(FamilyShowTitle)
   const brandTitle =
@@ -666,7 +677,7 @@ export function FamilyMixupWinner({
           </p>
         )}
       </section>
-      <FamilyFeatureArt art="winner" />
+      <FamilyFeatureArt art="winner" paused={paused} />
     </FamilyFrame>
   )
 }

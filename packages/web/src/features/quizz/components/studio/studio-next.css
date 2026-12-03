@@ -654,6 +654,7 @@ body:has(.studio-next)
   min-height: 0;
   overflow-y: auto;
   padding-bottom: 14px;
+  overflow-anchor: none;
   scrollbar-width: thin;
   scrollbar-color: #d3cadd transparent;
 }

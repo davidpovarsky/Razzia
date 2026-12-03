@@ -30,6 +30,7 @@ import type { ScenePresenterProps } from "../scene-presenter"
 import { NativeClassicScene } from "./native-classic-scene"
 import { themeSlotForSceneKind } from "../show-themes/scene"
 import { TadazzV4StageAdapter } from "../tadazz-show/TadazzV4StageAdapter"
+import { TadazzOpening } from "../tadazz-show/TadazzOpening"
 import type {
   StageQuestion,
   TadazzStageHandle,
@@ -65,6 +66,7 @@ import { PackageApplicationPreviewStage } from "./package-application-stage"
 import { observeQuestionPresentation } from "../question-lead-in"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import { previewCountdownRemainingMs } from "./preview-clock"
+import { previewSampleSceneData } from "./preview-sample-scene-data"
 
 // First-party native stage only. The host admits exact built bytes and account assets
 // before mounting. This component has no room/socket/score/telephone transport.
@@ -96,7 +98,7 @@ function NativeApplicationPreviewStage({
   frame,
   themeRegistry,
   questionPosition,
-  activeSceneData,
+  activeSceneData: suppliedSceneData,
   onCommitted,
   onUnavailable,
 }: ApplicationPreviewStageProps) {
@@ -154,6 +156,10 @@ function NativeApplicationPreviewStage({
       frame.stagePhase,
       registry,
     ],
+  )
+  const activeSceneData = useMemo(
+    () => previewSampleSceneData(card?.kind, suppliedSceneData, frame.locale),
+    [card?.kind, suppliedSceneData, frame.locale],
   )
   const labels = useMemo(
     () => previewNativeLabels(frame.locale),
@@ -792,6 +798,20 @@ function NativeApplicationPreviewStage({
                   backdropOverlayOpacity={backdrop.overlayOpacity}
                   underlay={
                     questionMedia?.type === "audio" ? undefined : nativeMedia
+                  }
+                  overlay={
+                    theme.definition.id === "family-mixup" &&
+                    chapter.cardIndex === 0 &&
+                    phase === "opening" &&
+                    scenePlan.some((step) => step.op === "showIntro") &&
+                    !frame.reducedMotion ? (
+                      <TadazzOpening
+                        key={stageIdentity}
+                        elapsedMs={frame.clock.elapsedMs}
+                        paused={frame.clock.paused}
+                        onFinished={() => {}}
+                      />
+                    ) : undefined
                   }
                   customScreen={
                     auxiliary ??

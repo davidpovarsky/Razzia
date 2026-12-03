@@ -1882,3 +1882,59 @@
     transition: none !important;
   }
 }
+
+/* The heading reserves a fixed lane, independent of long titles and empty scores. */
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-heading {
+  top: 142px;
+  height: 188px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-title-fit {
+  display: block;
+  width: 100%;
+  height: 188px;
+  line-height: 1.02;
+  font-size: 110px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board {
+  top: 365px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-empty {
+  background: transparent;
+  padding: 18px 0;
+  border: 0;
+  box-shadow: none;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board-empty .fm-empty {
+  background: transparent;
+  color: #4c3474;
+  box-shadow: none;
+  border: 0;
+  text-align: left;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-event .fm-event-title {
+  -webkit-text-stroke: 0;
+  letter-spacing: -2px;
+  text-shadow: 0 2px #9cc9ff, 0 5px #2351d2, 0 9px #1436a7,
+    0 13px #0e2470, 0 18px 12px #34246c35;
+  animation: fm-calm-title-in 750ms ease-out both;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team {
+  animation: fm-calm-title-in 600ms ease-out both;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(2) { animation-delay: 100ms; }
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(3) { animation-delay: 200ms; }
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(4) { animation-delay: 300ms; }
+@media (prefers-reduced-motion: reduce) {
+  .tzv4-stage[data-original-family="family-mixup"] .fm-feature-event .fm-event-title,
+  .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team {
+    animation: none;
+  }
+}
+
+/* Native 3D cup with its own gold pedestal; no raster illustration or fake rotation. */
+.tzv4-stage[data-original-family="family-mixup"] .fm-gold-trophy {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 18px 12px #4b2d6033);
+}

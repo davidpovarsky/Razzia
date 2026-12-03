@@ -109,7 +109,8 @@ export function EditorReadonlyPreview({
             selection={{ kind: "account-owned", quizId: id }}
             label={text("nativePreview")}
             previewRole="manager"
-            initialAuthoredKey={selectedKey}
+            initialAuthoredKey={initiallyOpen ? undefined : selectedKey}
+            playOnOpen={initiallyOpen}
             dismissOnOutside={false}
             initiallyOpen={initiallyOpen}
             onClose={onClose}

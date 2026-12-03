@@ -32,6 +32,7 @@ export function GamePreviewSurface({
   audioAudition,
   dismissOnOutside = true,
   initiallyOpen = false,
+  playOnOpen = false,
   inlineTeaser = false,
   onClose,
   quick = false,
@@ -57,6 +58,8 @@ export function GamePreviewSurface({
   }
   dismissOnOutside?: boolean
   initiallyOpen?: boolean
+  /** The editor Play command opens a full readonly rehearsal. */
+  playOnOpen?: boolean
   /** Muted hover/hold playback in a gallery tile. A click opens the full viewer. */
   inlineTeaser?: boolean
   onClose?: () => void
@@ -130,9 +133,10 @@ export function GamePreviewSurface({
   const initialSelectionKey = JSON.stringify(selection)
   useEffect(() => {
     if (initiallyOpen && controller.enabled) {
+      if (playOnOpen) playbackIntent.current = "sound"
       controller.open()
     }
-  }, [initiallyOpen, initialSelectionKey, controller.enabled, controller.open])
+  }, [initiallyOpen, playOnOpen, initialSelectionKey, controller.enabled, controller.open])
   const [soundEnabled, setSoundEnabled] = useState(false)
   const [quickRunning, setQuickRunning] = useState(quick)
   const [auditionEvent, setAuditionEvent] =
@@ -194,7 +198,8 @@ export function GamePreviewSurface({
           canvasIntent.current = intent
           const playback = playbackIntent.current
 
-          if (playback && s.source.kind === "published-demo") {
+          if (playback && (s.source.kind === "published-demo" || playOnOpen)) {
+            playbackIntent.current = null
             if (s.setSoundEnabled) {
               await s.setSoundEnabled(playback === "sound", signal)
               signal.throwIfAborted()
@@ -213,6 +218,7 @@ export function GamePreviewSurface({
     initialAuthoredKey,
     initialPhase,
     initialScreenId,
+    playOnOpen,
     session,
     controller.run,
   ])
@@ -332,7 +338,11 @@ export function GamePreviewSurface({
         (chapter) => chapter.authoredKey === selectedChapter.authoredKey,
       )
     : -1
-  const previous = cardIndex > 0 ? cardChapters[cardIndex - 1] : undefined
+  const accountRehearsal = session?.source.kind === "account-owned"
+  const phaseIndex = selectedChapter ? stops.findIndex((chapter) => chapter.id === selectedChapter.id) : -1
+  const previous = accountRehearsal
+    ? (phaseIndex > 0 ? stops[phaseIndex - 1] : undefined)
+    : (cardIndex > 0 ? cardChapters[cardIndex - 1] : undefined)
   const timedVote =
     publishedDemo &&
     selectedChapter?.phase === "voting" &&
@@ -344,8 +354,9 @@ export function GamePreviewSurface({
           chapter.phase === "results",
       )
     : undefined
-  const next =
-    votingResult ?? (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined)
+  const next = accountRehearsal
+    ? (phaseIndex >= 0 ? stops[phaseIndex + 1] : undefined)
+    : votingResult ?? (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined)
   const pausedState =
     publishedDemo &&
     selectedChapter === stops[0] &&

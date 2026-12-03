@@ -160,12 +160,12 @@ const QuizzEditorHeader = () => {
             className="ux-editor-secondary studio-header-preview"
             data-testid="editor-preview-btn"
             disabled={!canSave}
-            aria-label={ux("Preview")}
-            title={ux("Preview")}
+            aria-label={ux("Play")}
+            title={ux("Play")}
             onClick={() => setActiveTab("preview")}
           >
             <Play size={15} aria-hidden="true" />
-            <span className="studio-header-preview-label">{ux("Preview")}</span>
+            <span className="studio-header-preview-label">{ux("Play")}</span>
           </Button>
           <Button
             type="button"

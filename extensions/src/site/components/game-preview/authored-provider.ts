@@ -87,6 +87,7 @@ export function createAuthoredPreviewProvider(
           : undefined
         const runtime = await loadApplicationPreviewRuntime(signal)
         const session = createApplicationPreviewSession({
+          fullPlayback: true,
           source,
           show: draft.show,
           scopeIds: snapshot.timeline

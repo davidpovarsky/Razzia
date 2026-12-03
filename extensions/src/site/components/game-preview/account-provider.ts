@@ -244,6 +244,7 @@ export function createAccountPreviewProvider(
         const runtime = await loadApplicationPreviewRuntime(signal)
         signal.throwIfAborted()
         const session = createApplicationPreviewSession({
+          fullPlayback: true,
           source: source.source,
           show: draft.show,
           scopeIds: source.scopeIds,

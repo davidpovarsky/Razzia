@@ -2,19 +2,20 @@ import type { PreviewChapter, PreviewSource } from "./contracts"
 
 /**
  * A gallery demonstration supplies a presenter for manual milestones.
- * Authored durations remain unchanged; saved games and editor previews retain
- * their original host-controlled progression.
+ * Authored durations remain unchanged. Readonly rehearsals may explicitly
+ * opt into simulated manual milestones; live game controls are unaffected.
  */
 export function demoPlaybackDuration(
   source: Pick<PreviewSource, "kind">,
   chapter: Pick<PreviewChapter, "phase" | "duration">,
   hasMedia: boolean,
+  fullPlayback = false,
 ): number | null {
   if (chapter.duration.kind === "known") {
     return chapter.duration.milliseconds
   }
 
-  if (source.kind !== "published-demo") {
+  if (source.kind !== "published-demo" && !fullPlayback) {
     return null
   }
 

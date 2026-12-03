@@ -23,7 +23,7 @@ afterEach(async () => {
   vi.useRealTimers()
 })
 
-function fixture(published = true) {
+function fixture(published = true, fullPlayback = false) {
   const authored = authoredFixture(4, 2)
   const source = published
     ? {
@@ -58,6 +58,7 @@ function fixture(published = true) {
   const frames: ApplicationPreviewFrame[] = []
   const session = createApplicationPreviewSession({
     source: draft.source,
+    fullPlayback,
     show: draft.show,
     plan: resolveApplicationPreviewPlan(draft),
     preferences: { locale: "en", reducedMotion: false },
@@ -135,6 +136,29 @@ describe("published gallery playback through presenter-controlled milestones", (
     await vi.advanceTimersByTimeAsync(60_000)
     expect(phase()).toBe("results")
     expect(session.snapshot().ended).toBe(false)
+  })
+
+  it("rehearses every phase for an account-owned game without changing the source", async () => {
+    const { session, frames, phase } = fixture(false, true)
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.play()
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(phase()).toBe("question")
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(phase()).toBe("answerCards")
+    await vi.advanceTimersByTimeAsync(750)
+    expect(phase()).toBe("voting")
+    await vi.advanceTimersByTimeAsync(20_000)
+    expect(phase()).toBe("voteLocked")
+    await vi.advanceTimersByTimeAsync(750)
+    expect(phase()).toBe("results")
+    await vi.advanceTimersByTimeAsync(4_500)
+    expect(session.snapshot().chapterId).toBe("question-2:question")
+    await vi.advanceTimersByTimeAsync(28_000)
+    expect(session.snapshot()).toMatchObject({ ended: true, clock: { paused: true } })
+    expect(new Set(frames.map((frame) => session.chapters[frame.chapterIndex].phase))).toEqual(
+      new Set(["transition", "question", "answerCards", "voting", "voteLocked", "results"]),
+    )
   })
 
   it("pauses and resumes a result without consuming time while paused", async () => {

@@ -24,6 +24,7 @@ import type {
 } from "./contracts"
 import { isSeekableMediaTime } from "./timeline-input"
 import { demoPlaybackDuration } from "./demo-playback"
+import { PLATFORM_OPENING_VIDEO_DURATION_MS } from "../../../core/platform-opening"
 import type {
   ApplicationPreviewMount,
   loadApplicationPreviewRuntime,
@@ -34,6 +35,8 @@ export function createApplicationPreviewSession(options: {
   source: PreviewSource
   show: ApplicationPreviewFrame["show"]
   plan: Readonly<PreviewPlan>
+  /** Readonly rehearsal supplies a presenter for manual milestones. */
+  fullPlayback?: boolean
   scopeIds?: Record<string, string>
   preferences: Readonly<PreviewPreferences>
   runtime: Awaited<ReturnType<typeof loadApplicationPreviewRuntime>>
@@ -46,9 +49,25 @@ export function createApplicationPreviewSession(options: {
 }): GamePreviewSession {
   assertApplicationPreviewPlan(options.show, options.plan)
   const clock = createDemoClock()
-  const chapters = compileFullShowPreviewTimeline(options.show).map(
-    (chapter) => ({ ...chapter, seek: "chapter-only" as const }),
-  )
+  const chapters = compileFullShowPreviewTimeline(options.show).map((chapter) => {
+    const card = options.show.cards[chapter.cardIndex]
+    const defaultFamilyOpening =
+      options.fullPlayback &&
+      options.show.defaults?.showTheme?.id === "family-mixup" &&
+      chapter.cardIndex === 0 &&
+      card.kind === "opening" &&
+      !card.mediaUrl && !card.lottieUrl && !card.overlayAnimations?.length
+    return {
+      ...chapter,
+      ...(defaultFamilyOpening
+        ? { duration: { kind: "known" as const, milliseconds: Math.max(
+            PLATFORM_OPENING_VIDEO_DURATION_MS,
+            chapter.duration.kind === "known" ? chapter.duration.milliseconds : 0,
+          ) } }
+        : {}),
+      seek: "chapter-only" as const,
+    }
+  })
   const listeners = new Set<() => void>()
   const abort = new AbortController()
   let watchedMedia: HTMLMediaElement | null = null,
@@ -170,7 +189,7 @@ export function createApplicationPreviewSession(options: {
     clock.replay()
     const chapter = chapters[chapterIndex]
 
-    const duration = demoPlaybackDuration(options.source, chapter, false)
+    const duration = demoPlaybackDuration(options.source, chapter, false, options.fullPlayback)
 
     if (chapter.phase === "voting" && duration !== null) {
       clock.startVoting(duration / 1000)
@@ -238,6 +257,7 @@ export function createApplicationPreviewSession(options: {
       options.source,
       chapter,
       Boolean(media),
+      options.fullPlayback,
     )
 
     if (
@@ -250,10 +270,12 @@ export function createApplicationPreviewSession(options: {
       } else {
         let nextPhase: "voting" | "results" | null = null
 
-        if (chapter.phase === "question") {
-          nextPhase = "voting"
-        } else if (chapter.phase === "voting") {
-          nextPhase = "results"
+        if (!options.fullPlayback) {
+          if (chapter.phase === "question") {
+            nextPhase = "voting"
+          } else if (chapter.phase === "voting") {
+            nextPhase = "results"
+          }
         }
 
         const phaseIndex =
@@ -290,6 +312,7 @@ export function createApplicationPreviewSession(options: {
         options.source,
         chapters[chapterIndex],
         Boolean(native?.mediaElement()),
+        options.fullPlayback,
       )
       const remaining =
         !stagePhase && duration !== null
@@ -444,6 +467,7 @@ export function createApplicationPreviewSession(options: {
         options.source,
         chapters[chapterIndex],
         Boolean(native?.mediaElement()),
+        options.fullPlayback,
       )
       const remaining =
         !stagePhase && duration !== null
@@ -509,6 +533,7 @@ export function createApplicationPreviewSession(options: {
         options.source,
         chapters[chapterIndex],
         Boolean(native?.mediaElement()),
+        options.fullPlayback,
       )
       const remaining =
         !stagePhase && duration !== null
