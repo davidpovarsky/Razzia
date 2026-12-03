@@ -1,0 +1,87 @@
+{
+  "source_before_build": "0b0093dee22f3544270acda5df631584a6815f84",
+  "verified_live_base": "592b7540455b676de702e41d481d36753221e3ca",
+  "missing_source_checkpoints": [
+    "1fb6fcacf56911d8b363caf69ab0a628bb0b0a84",
+    "8632dc8eb6b37a0885dbc6978b8cdff0b378fe2e",
+    "62a5f748c1e724b01b4cb6186da52410b63c3103"
+  ],
+  "retained_live_behavior": [
+    "All wave2 gallery audio and quick-tour fixes already included in live592",
+    "Family opening/result/winner/closing and Freunds artwork",
+    "UK default/shared phone lobby and saved roster presentation",
+    "savedRosterCount stays owner-only; stripped from client resources"
+  ],
+  "ui_source_unchanged_from_live": [
+    "packages/web/src/",
+    "extensions/src/site/",
+    "extensions/src/presentation/",
+    "extensions/src/gameplay/",
+    "extensions/src/media/"
+  ],
+  "checks": [
+    {
+      "check": "security-owner-roster-integration",
+      "returncode": 0,
+      "seconds": 24.95,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "packages/socket/src/services/game/pilot-dial-target.test.ts",
+        "packages/socket/src/api/managed-clients.test.ts",
+        "packages/socket/src/api/managed-client-resources.test.ts",
+        "packages/socket/src/api/routes/auth-admission-security.test.ts",
+        "packages/socket/src/api/accounts-isolation.test.ts",
+        "packages/socket/src/utils/invite-code.security.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "security-socket-types",
+      "returncode": 0,
+      "seconds": 6.03,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "packages/socket/tsconfig.json"
+      ]
+    },
+    {
+      "check": "security-web-app-types",
+      "returncode": 0,
+      "seconds": 12.38,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-waves-592-reconciled-20261204-44c78323/.wave-evidence/web-app.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ]
+    },
+    {
+      "check": "security-web-node-types",
+      "returncode": 0,
+      "seconds": 0.52,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-waves-592-reconciled-20261204-44c78323/.wave-evidence/web-node.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.node.json"
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "deployed": false
+}
