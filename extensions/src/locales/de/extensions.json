@@ -747,7 +747,7 @@
     "sheetHelp": "Anleitung zum Nachschlagen. Dieses Blatt wird nicht Teil des Spiels.",
     "advancedLinking": "Q01 in Questions muss zum Beispiel mit Q01 in den zugehörigen Answers-Zeilen und mit questionKey in der Timeline-Zeile übereinstimmen. Eine Frage erscheint nur in der Show, wenn Timeline auf sie verweist.",
     "advancedTime": "timeSeconds und durationSeconds werden in Sekunden angegeben; durationMs in Millisekunden (3000 = 3 Sekunden).",
-    "advancedMedia": "Verwenden Sie eine HTTPS-Bildadresse oder die Adresse eines vorhandenen integrierten oder bereits in Tadazz hochgeladenen Mediums und geben Sie einen beschreibenden alt-Text an. Übernehmen Sie die /tadazz-show/...-Adresse aus dem Beispiel unverändert. In Excel-Zellen eingefügte Bilder werden nicht importiert.",
+    "advancedMedia": "Verwenden Sie integrierte Tadazz-Bilder oder über Tadazz hochgeladene Bilder mit beschreibendem alt-Text. Lassen Sie die /tadazz-show/...-Adresse des Beispiels unverändert. Wählen Sie externe Bilder im Editor aus oder laden Sie sie dort hoch, damit sie in der vollständigen Spielvorschau erscheinen. In Excel-Zellen eingefügte Bilder werden nicht importiert.",
     "fileRules": "Speichern Sie die Datei als .xlsx mit höchstens 5 MB. Exportieren Sie Dateien aus Google Sheets oder LibreOffice als Excel .xlsx. Der Excel-Import unterstützt weder .xls noch CSV.",
     "valuesRules": "Verwenden Sie einfache Werte, keine Formeln oder Makros. Verbinden Sie keine Zellen in den Datentabellen.",
     "headerRules": "Behalten Sie die Überschriften der Vorlage bei. Die einfache Arbeitsmappe unterstützt ein Datenblatt plus Help; die ganze Show verwendet ihre verknüpften Blätter.",

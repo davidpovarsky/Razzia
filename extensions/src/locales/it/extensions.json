@@ -747,7 +747,7 @@
     "sheetHelp": "Istruzioni di riferimento. Questo foglio non diventa parte del gioco.",
     "advancedLinking": "Per esempio, Q01 in Questions deve corrispondere a Q01 nelle relative righe di Answers e al questionKey nella riga di Timeline. Una domanda appare nello spettacolo solo se Timeline vi fa riferimento.",
     "advancedTime": "timeSeconds e durationSeconds sono espressi in secondi; durationMs è espresso in millisecondi (3000 = 3 secondi).",
-    "advancedMedia": "Usa un URL HTTPS per l’immagine oppure l’URL di un contenuto multimediale integrato o già caricato in Tadazz, con un testo alt descrittivo. Lascia invariato l’URL /tadazz-show/... dell’esempio. Le immagini incollate nelle celle di Excel non vengono importate.",
+    "advancedMedia": "Usa immagini integrate in Tadazz o caricate tramite Tadazz, con un testo alt descrittivo. Lascia invariato l’URL /tadazz-show/... dell’esempio. Seleziona o carica le immagini esterne nell’editor per visualizzarle nell’anteprima completa del gioco. Le immagini incollate nelle celle di Excel non vengono importate.",
     "fileRules": "Salva in formato .xlsx, fino a 5 MB. Esporta i file di Google Sheets o LibreOffice come Excel .xlsx. L’importazione Excel non accetta .xls o CSV.",
     "valuesRules": "Usa valori semplici, senza formule o macro. Non unire le celle nelle tabelle dei dati.",
     "headerRules": "Conserva le intestazioni del modello. La cartella di lavoro semplice accetta un foglio dati più Help; lo spettacolo completo usa i suoi fogli collegati.",

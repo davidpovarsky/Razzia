@@ -747,7 +747,7 @@
     "sheetHelp": "Instrucciones de consulta. Esta hoja no se incorpora al juego.",
     "advancedLinking": "Por ejemplo, Q01 en Questions debe coincidir con Q01 en sus filas de Answers y con questionKey en su fila de Timeline. Una pregunta solo aparece en el espectáculo si Timeline hace referencia a ella.",
     "advancedTime": "timeSeconds y durationSeconds se expresan en segundos; durationMs se expresa en milisegundos (3000 = 3 segundos).",
-    "advancedMedia": "Usa una URL HTTPS de imagen o una URL de contenido multimedia integrado o ya subido a Tadazz, con un texto alt descriptivo. Conserva la URL /tadazz-show/... del ejemplo tal como está. Las imágenes pegadas en celdas de Excel no se importan.",
+    "advancedMedia": "Usa imágenes integradas en Tadazz o subidas a través de Tadazz, con un texto alt descriptivo. Conserva la URL /tadazz-show/... del ejemplo sin cambios. Selecciona o sube las imágenes externas en el editor para que aparezcan en la vista previa completa del juego. Las imágenes pegadas en celdas de Excel no se importan.",
     "fileRules": "Guarda el archivo como .xlsx, con un máximo de 5 MB. Exporta los archivos de Google Sheets o LibreOffice como Excel .xlsx. La importación de Excel no admite .xls ni CSV.",
     "valuesRules": "Usa valores simples, sin fórmulas ni macros. No combines celdas en las tablas de datos.",
     "headerRules": "Conserva los encabezados de la plantilla. El libro sencillo admite una hoja de datos y Help; el espectáculo completo utiliza sus hojas vinculadas.",

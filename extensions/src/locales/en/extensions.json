@@ -752,7 +752,7 @@
     "sheetHelp": "Reference instructions. This sheet does not become part of the game.",
     "advancedLinking": "For example, Q01 in Questions must match Q01 in its Answers rows and the questionKey on its Timeline row. A question only appears in the show when Timeline references it.",
     "advancedTime": "timeSeconds and durationSeconds use seconds; durationMs uses milliseconds (3000 = 3 seconds).",
-    "advancedMedia": "Use an HTTPS image URL or an existing built-in or uploaded Tadazz media URL, with descriptive alt text. Keep the example’s /tadazz-show/... URL as is. Images pasted into Excel cells are not imported.",
+    "advancedMedia": "Use built-in Tadazz images or images uploaded through Tadazz, with descriptive alt text. Keep the example’s /tadazz-show/... URL unchanged. For external images, select or upload them in the editor so they can appear in the full game preview. Images pasted into Excel cells are not imported.",
     "fileRules": "Save as .xlsx, up to 5 MB. Export Google Sheets or LibreOffice files as Excel .xlsx. The Excel importer does not accept .xls or CSV.",
     "valuesRules": "Use plain values, not formulas or macros. Do not merge cells in the data tables.",
     "headerRules": "Keep the template headers. The simple workbook accepts one data sheet plus Help; the full show uses its linked sheets.",

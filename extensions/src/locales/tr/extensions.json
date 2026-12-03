@@ -747,7 +747,7 @@
     "sheetHelp": "Başvuru talimatları. Bu sayfa oyunun bir parçası olmaz.",
     "advancedLinking": "Örneğin, Questions içindeki Q01, ilgili Answers satırlarındaki Q01 ve Timeline satırındaki questionKey ile eşleşmelidir. Bir soru, yalnızca Timeline ona başvuruyorsa gösteride yer alır.",
     "advancedTime": "timeSeconds ve durationSeconds saniye cinsindendir; durationMs milisaniye cinsindendir (3000 = 3 saniye).",
-    "advancedMedia": "Bir HTTPS görsel adresi veya Tadazz’da bulunan yerleşik ya da önceden yüklenmiş bir medyanın adresini kullanın ve açıklayıcı alt metni ekleyin. Örnekteki /tadazz-show/... adresini olduğu gibi bırakın. Excel hücrelerine yapıştırılan görseller içe aktarılmaz.",
+    "advancedMedia": "Açıklayıcı alt metniyle birlikte Tadazz’ın yerleşik görsellerini veya Tadazz üzerinden yüklediğiniz görselleri kullanın. Örnekteki /tadazz-show/... adresini değiştirmeyin. Harici görsellerin oyunun tam önizlemesinde görünmesi için bunları düzenleyicide seçin veya yükleyin. Excel hücrelerine yapıştırılan görseller içe aktarılmaz.",
     "fileRules": "En fazla 5 MB boyutunda .xlsx olarak kaydedin. Google Sheets veya LibreOffice dosyalarını Excel .xlsx olarak dışa aktarın. Excel içe aktarıcısı .xls veya CSV kabul etmez.",
     "valuesRules": "Formül veya makro yerine düz değerler kullanın. Veri tablolarındaki hücreleri birleştirmeyin.",
     "headerRules": "Şablonun başlıklarını koruyun. Basit çalışma kitabı bir veri sayfası ve Help sayfasını destekler; tam gösteri, birbirine bağlı sayfalarını kullanır.",
