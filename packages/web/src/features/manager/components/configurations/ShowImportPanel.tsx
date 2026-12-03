@@ -55,7 +55,9 @@ export function ShowImportPanel({
       aria-label={text("panelLabel")}
     >
       <div
-        className={`studio-import-drop${dragging ? "is-dragging" : ""}`}
+        className={
+          dragging ? "studio-import-drop is-dragging" : "studio-import-drop"
+        }
         onDragOver={(event) => {
           event.preventDefault()
           setDragging(true)
