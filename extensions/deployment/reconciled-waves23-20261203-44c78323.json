@@ -1,0 +1,91 @@
+{
+  "source_before_build": "bd0f84bd4269637aba66b3eb14a151fba4a98d72",
+  "verified_live_base": "5496f7fc6fe74950c07965cbf46568d4528f1d1d",
+  "queued_wave2": "926b4e8139686383e938b96af4048c731cefc5db",
+  "queued_wave3": "6ccf024fe7ad3df7026237fc31eb0391b0c5e290",
+  "reconciliation": "Git merge preserves live phone-only lobby rendering, shared regional dial-in resolution and mandatory room PIN together with all patch-equivalent wave2 product changes and wave3 server security/client changes. Only generated preview pin required conflict resolution; regenerated next.",
+  "overlap_review": [
+    "resolveSharedDialNumber import and callback preserved",
+    "6-digit collision-aware invite code preserved",
+    "canViewRuntimeTheme authority preserved"
+  ],
+  "checks": [
+    {
+      "check": "reconciled-socket-integration",
+      "returncode": 0,
+      "seconds": 26.7,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "packages/socket/src/services/game/pilot-dial-target.test.ts",
+        "packages/socket/src/api/managed-clients.test.ts",
+        "packages/socket/src/api/routes/auth-admission-security.test.ts",
+        "packages/socket/src/api/accounts-isolation.test.ts",
+        "packages/socket/src/utils/invite-code.security.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "reconciled-lobby-contract",
+      "returncode": 0,
+      "seconds": 11.28,
+      "command": [
+        "/usr/local/bin/node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "src/server/game/public-directory.test.ts",
+        "src/presentation/room-join/contract.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "reconciled-web-app-types",
+      "returncode": 0,
+      "seconds": 17.38,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave4-integration-20261203-44c78323/.wave-evidence/web-app.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ]
+    },
+    {
+      "check": "reconciled-web-node-types",
+      "returncode": 0,
+      "seconds": 0.41,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave4-integration-20261203-44c78323/.wave-evidence/web-node.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.node.json"
+      ]
+    },
+    {
+      "check": "reconciled-socket-types",
+      "returncode": 0,
+      "seconds": 5.24,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "packages/socket/tsconfig.json"
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "deployed": false
+}
