@@ -90,19 +90,36 @@ export const saveMedia = async (file: File): Promise<UploadedMedia> => {
   const generateName = () =>
     `${normalizeFilename(baseName, { fallback: "media", maxLength: MAX_SLUG_LENGTH })}${ext}`
 
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true })
+  await fs.promises.mkdir(dir, { recursive: true })
+
+  // Exclusive creation prevents a collision or a filesystem link from
+  // replacing existing content. Large writes do not block the event loop.
+  for (;;) {
+    const name = generateName()
+    let handle: Awaited<ReturnType<typeof fs.promises.open>>
+
+    try {
+      handle = await fs.promises.open(join(dir, name), "wx", 0o644)
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+        continue
+      }
+
+      throw error
+    }
+
+    try {
+      await handle.writeFile(buffer)
+    } catch (error) {
+      await handle.close()
+      await fs.promises.unlink(join(dir, name)).catch(() => undefined)
+      throw error
+    }
+
+    await handle.close()
+
+    return toUploadedMedia(name, type)
   }
-
-  let name = generateName()
-
-  while (fs.existsSync(join(dir, name))) {
-    name = generateName()
-  }
-
-  fs.writeFileSync(join(dir, name), buffer)
-
-  return toUploadedMedia(name, type)
 }
 
 export const deleteMedia = (name: string): void => {

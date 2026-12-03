@@ -41,7 +41,9 @@ export async function sendAccountMail(
 export async function requestAccountReset(email: string): Promise<void> {
   const user = accountForEmail(email)
 
-  if (user?.verified) {
+  // A mailbox owner can recover a pending registration too. Completion still
+  // requires its one-time reset code and replaces the untrusted old password.
+  if (user) {
     await sendAccountMail(user, "reset")
   }
 }

@@ -17,6 +17,7 @@ export function issueRuntimeAccess(
   p: ThemePrincipal,
   upload: string,
   secret: string,
+  themeId?: string,
 ) {
   const row = store.own(p, upload)
 
@@ -29,6 +30,8 @@ export function issueRuntimeAccess(
     upload,
     source: row.source,
     build: row.build,
+    scope: themeId === undefined ? "package-preview" : "theme",
+    ...(themeId === undefined ? {} : { theme: themeId }),
     exp: Date.now() + 300_000,
   }
   const payload = Buffer.from(JSON.stringify(claim)).toString("base64url")
@@ -65,6 +68,8 @@ export function readRuntimeAccess(
     upload: string
     source: string
     build: string
+    scope?: unknown
+    theme?: string
     exp: number
   }
   const row = store.own(
@@ -74,6 +79,12 @@ export function readRuntimeAccess(
 
   if (
     !Number.isFinite(claim.exp) ||
+    (claim.scope !== undefined &&
+      claim.scope !== "package-preview" &&
+      claim.scope !== "theme") ||
+    (claim.scope === "theme"
+      ? typeof claim.theme !== "string" || claim.theme.length === 0
+      : claim.theme !== undefined) ||
     claim.exp < Date.now() ||
     claim.exp > Date.now() + 300_000 ||
     row.source !== claim.source ||
@@ -104,7 +115,23 @@ export function readRuntimeAccess(
     bundles.set(key, bundle)
   }
 
-  return { row, bundle }
+  if (claim.scope === "theme") {
+    const themeId = claim.theme!
+    const theme = Object.hasOwn(bundle, themeId) ? bundle[themeId] : undefined
+
+    if (!theme) {
+      throw new PackageError("PACKAGE_CAPABILITY", 403)
+    }
+
+    // Keep the complete compiled entry and embedded dependencies of the selected
+    // theme. Neither sibling theme entries nor package-preview authority travel
+    // with a public render capability.
+    return { row, bundle: { [themeId]: theme }, scope: "theme" as const }
+  }
+
+  // Pre-upgrade signed preview tickets expire within five minutes. Preserve
+  // them during a rolling deployment; every new issuer writes an explicit scope.
+  return { row, bundle, scope: "package-preview" as const }
 }
 
 export function sandboxDocument(js: string, css: string, parentOrigin: string) {

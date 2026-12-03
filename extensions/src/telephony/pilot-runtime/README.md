@@ -27,3 +27,14 @@ The generic read may span questions, so a digit using the active read key still 
 ## Security Note
 
 No runtime secrets, `.env` files, DPAPI tokens, phone numbers, or account credentials are stored in this repository. All sensitive configuration is supplied at runtime via environment variables (`TADA_PILOT_SECRET`, `TADA_RAZZIA_API_URL`, etc.).
+
+
+### Separate backend credential (optional, no automatic rotation)
+
+Existing installations continue using their configured TADA_PILOT_SECRET.
+TADA_PILOT_INTERNAL_SECRET can instead authenticate the local backend call
+when explicitly configured on both the application and the gateway. It never
+changes the public Yemot callback URL. If introduced later, the separate SIP
+adapter pilot credential must be updated consistently before switching the
+backend; do not partially change only one service. No credential is generated,
+replaced or invalidated by this security release.

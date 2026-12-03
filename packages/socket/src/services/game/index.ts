@@ -151,7 +151,10 @@ class Game {
 
     this.gameId = uuid()
     reserveBilledGame(this.contentOwnerId, this.gameId)
-    this.inviteCode = createInviteCode()
+    this.inviteCode = createInviteCode(
+      6,
+      registry.getAllGames().map((game) => game.inviteCode),
+    )
     this.gameMode = quizz.gameMode
     this._manager = {
       id: "",
@@ -393,6 +396,18 @@ class Game {
 
   get manager() {
     return this._manager
+  }
+
+  /** The immutable theme pin selected when this room was created is public. */
+  canViewRuntimeTheme(source: string, themeId: string, build: string): boolean {
+    const definition = this.extensionSession?.themeDefinition
+
+    return Boolean(
+      definition?.runtime &&
+      definition.id === themeId &&
+      definition.runtime.sourceDigest === source &&
+      definition.runtime.buildDigest === build,
+    )
   }
 
   /** Authorize only files referenced by this room's actual content. */

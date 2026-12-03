@@ -1,0 +1,65 @@
+{
+  "base": "0136fadbadd1f9788335f1d2a1f0450516143418",
+  "tasks": [
+    "1221115699680659",
+    "1221114844485916"
+  ],
+  "unique_focused_passing_cases": 108,
+  "receipts": {
+    "adopted-socket-tests.json": {
+      "sha256": "053094d689caa8821150f284858da6aa37bebe0c6ff5de6a10132f04aea53881",
+      "tests": 93,
+      "passed": 69,
+      "failed": 24
+    },
+    "socket-fixed-subset.json": {
+      "sha256": "81aceb6fb6ba840b1a4a15a105a360dd92ca0638ad9e4a243153fae3b4c4d6cc",
+      "tests": 34,
+      "passed": 34,
+      "failed": 0
+    },
+    "media-file-security.json": {
+      "sha256": "d79a1af5e9fdf3a2fc7aed49df6638593b113d2aee88c63f84a4886eefd4adf9",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "runtime-code-final.json": {
+      "sha256": "a846dd81eb2bdfd919b6e4f8e192e1687fbaf0ec285eb566d9a7554ea89f829f",
+      "tests": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    "media-files-final.json": {
+      "sha256": "3691d99e7633966d1ea93e7974c331e34c7fe7d0abb2d51641909bb8aceb22eb",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "final_checks": [
+    {
+      "check": "new-security-lint-final",
+      "exit": 0,
+      "seconds": 11.57
+    },
+    {
+      "check": "runtime-code-final",
+      "exit": 0,
+      "seconds": 14.71
+    },
+    {
+      "check": "media-files-final",
+      "exit": 0,
+      "seconds": 8.26
+    },
+    {
+      "check": "review-isolation-final",
+      "exit": 0,
+      "seconds": 0.46
+    }
+  ],
+  "socket_typecheck": "passed",
+  "deployed": false,
+  "key_rotation": false
+}

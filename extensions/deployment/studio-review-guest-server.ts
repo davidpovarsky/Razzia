@@ -25,6 +25,7 @@ import {
 } from "node:fs"
 import { dirname, isAbsolute, join, resolve, sep } from "node:path"
 import { pathToFileURL } from "node:url"
+import { createReviewFetch, isolateReviewEnvironment } from "./studio-review-isolation.ts"
 
 export const REVIEW_LABEL = "סביבת בדיקה — השינויים נשמרים כאן בלבד"
 
@@ -331,17 +332,7 @@ export function configureReviewEnvironment(
   options: ReviewOptions,
   secrets: ReviewSecrets,
 ) {
-  // Whitelist application configuration instead of inheriting live provider or
-  // account credentials. No secret value is printed or copied from another app.
-  for (const name of Object.keys(process.env)) {
-    if (
-      /^(TADAZZ_|VITE_TADAZZ_|CREEM_|PADDLE_|RESEND_|GOOGLE_|APPLE_|TWILIO_|YEMOT_|JWT_SECRET$|MANAGER_PASSWORD$|CONFIG_PATH$)/u.test(
-        name,
-      )
-    ) {
-      Reflect.deleteProperty(process.env, name)
-    }
-  }
+  isolateReviewEnvironment(process.env)
   Object.assign(process.env, {
     NODE_ENV: "production",
     CONFIG_PATH: join(options.stateDir, "config"),
@@ -919,6 +910,9 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
   configureReviewEnvironment(options, secrets)
   const configRoot = join(options.stateDir, "config")
   mkdirSync(configRoot, { recursive: true, mode: 0o700 })
+  const realFetch = globalThis.fetch
+  globalThis.fetch = createReviewFetch(realFetch, options)
+  try {
   const { assets, inventory } = await installBuiltinAssets(options)
   const [
     { createNativeConsentHost, listenNativeConsentHost },
@@ -929,23 +923,6 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
     import("../src/mcp-app/first-party/index"),
     import("../../packages/socket/src/app"),
   ])
-  // The real mail transport is never reachable in review. No fixed test JWT,
-  // automatic login, exposed verification code or production account mutation.
-  const realFetch = globalThis.fetch
-  globalThis.fetch = async (input, init) => {
-    const target =
-      typeof input === "string" || input instanceof URL ? input : input.url
-    const url = new URL(target)
-
-    if (
-      url.hostname === "api.resend.com" ||
-      /(^|\.)(creem\.io|paddle\.com|twilio\.com)$/u.test(url.hostname)
-    ) {
-      throw Error("External provider operations are disabled in Studio review")
-    }
-
-    return realFetch(input, init)
-  }
   const nativeFetch = async (request: Request): Promise<Response> => {
     const path = new URL(request.url).pathname
 
@@ -1173,6 +1150,10 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
     return { options, listener, close }
   } catch (error) {
     await host.close()
+    globalThis.fetch = realFetch
+    throw error
+  }
+  } catch (error) {
     globalThis.fetch = realFetch
     throw error
   }

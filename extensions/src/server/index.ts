@@ -10,6 +10,8 @@ export * from "./game/studio-show-coordinator"
 
 export * from "./storage/error"
 
+export * from "./storage/regular-file"
+
 export * from "./storage/journal"
 
 export * from "./storage/service"

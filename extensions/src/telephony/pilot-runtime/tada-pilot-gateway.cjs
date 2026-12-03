@@ -10,6 +10,9 @@ const {
 
 const secret = process.env.TADA_PILOT_SECRET
 if (!secret || secret.length < 32) throw Error("missing protected route secret")
+const internalSecret = process.env.TADA_PILOT_INTERNAL_SECRET ?? secret
+if (!internalSecret || internalSecret.length < 32)
+  throw Error("missing protected backend secret")
 
 const RAZZIA_API_URL =
   process.env.TADA_RAZZIA_API_URL ||
@@ -33,7 +36,7 @@ async function callRazziaBackend(payload) {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-tada-pilot-secret": secret,
+        "x-tada-pilot-secret": internalSecret,
       },
       body: JSON.stringify({
         ...payload,

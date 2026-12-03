@@ -51,6 +51,7 @@ export const accounts = new Hono()
     }
 
     checkAccountConfiguration()
+    c.header("Cache-Control", "no-store")
     await next()
   })
   .post("/register", zValidator("json", credentials), async (c) => {
@@ -130,6 +131,12 @@ export const accounts = new Hono()
 
     if (!ok) {
       return c.json({ error: "invalid-or-expired-code" }, 400)
+    }
+
+    const recovered = accountForEmail(email)
+
+    if (recovered) {
+      ensureAccountStorage(recovered.id)
     }
 
     return c.json({ status: "password_updated" })

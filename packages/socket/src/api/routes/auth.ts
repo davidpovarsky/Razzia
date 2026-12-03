@@ -17,6 +17,10 @@ import { readClaims } from "@razzia/socket/api/middleware"
 import { isManagedClientRequest } from "@razzia/socket/services/managed-client-session"
 import { i18nHook } from "@razzia/socket/api/validation"
 import { managerPassword } from "@razzia/socket/env"
+import {
+  admitLegacyManagerLogin,
+  matchesLegacyManagerPassword,
+} from "@razzia/socket/services/legacy-manager-auth"
 import { isAccountConnectionValid } from "@razzia/socket/services/account-auth"
 import {
   mintToken,
@@ -86,6 +90,10 @@ const readLogoutClaims = async (
 }
 
 const routes = new Hono()
+  .use("*", async (c, next) => {
+    c.header("Cache-Control", "no-store")
+    await next()
+  })
   .get("/mode", (c) =>
     c.json({
       accountsEnabled: accountsEnabled(),
@@ -152,7 +160,13 @@ const routes = new Hono()
         )
       }
 
-      if (password !== managerPassword) {
+      if (!admitLegacyManagerLogin(c)) {
+        c.header("Retry-After", String(15 * 60))
+
+        return c.json({ error: "too-many-requests" }, 429)
+      }
+
+      if (!matchesLegacyManagerPassword(password, managerPassword)) {
         return c.json(
           { error: "errors:manager.invalidPassword" },
           StatusCodes.FORBIDDEN,

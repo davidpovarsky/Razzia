@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto"
 import { MAX_POINTS } from "@razzia/common/constants"
 import type { Question } from "@razzia/common/types/game"
 import type { Socket } from "@razzia/common/types/game/socket"
@@ -56,17 +57,38 @@ export const withPlayerGame = (
   callback(game)
 }
 
-export const createInviteCode = (length = 6) => {
-  let result = ""
-  const characters = "0123456789"
-  const charactersLength = characters.length
+/** Uniformly choose an unused decimal code, including codes with leading zeroes. */
+export const createInviteCode = (
+  length = 6,
+  usedCodes: Iterable<string> = [],
+): string => {
+  const capacity = 10 ** length
 
-  for (let i = 0; i < length; i += 1) {
-    const randomIndex = Math.floor(Math.random() * charactersLength)
-    result += characters.charAt(randomIndex)
+  if (!Number.isInteger(length) || length < 1 || capacity >= 2 ** 48) {
+    throw new RangeError("Invalid invite code length")
   }
 
-  return result
+  const occupied = [...new Set(usedCodes)]
+    .filter((code) => code.length === length && /^[0-9]+$/u.test(code))
+    .map(Number)
+    .sort((a, b) => a - b)
+
+  if (occupied.length === capacity) {
+    throw new Error("Invite code namespace exhausted")
+  }
+
+  // Pick an index in the remaining namespace; skip occupied values without a
+  // retry loop that can stall when many games are active.
+  let code = randomInt(capacity - occupied.length)
+  for (const used of occupied) {
+    if (used > code) {
+      break
+    }
+
+    code += 1
+  }
+
+  return String(code).padStart(length, "0")
 }
 
 export const orderToPoint = (

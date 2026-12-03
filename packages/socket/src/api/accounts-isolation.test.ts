@@ -296,7 +296,7 @@ describe("Tadazz HTTP tenant separation", () => {
       inviteCode: room.inviteCode,
     })
     expect(check.status).toBe(200)
-    expect(check.headers.get("set-cookie")).toContain("tdz_room")
+    expect(check.headers.get("set-cookie")).toBeNull()
     const joinValue = await req(
       "/games/join",
       "POST",
@@ -307,6 +307,7 @@ describe("Tadazz HTTP tenant separation", () => {
       playerToken,
     )
     expect(joinValue.status).toBe(200)
+    expect(joinValue.headers.get("set-cookie")).toContain("tdz_room=")
     expect(
       (
         (await joinValue.json()) as {
