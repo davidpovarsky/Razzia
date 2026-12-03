@@ -319,6 +319,18 @@ class ConfigTest(unittest.TestCase):
                 dialplan,
             )
 
+    def test_rejects_ipv6_listener_and_nat_addresses(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for index, arguments in enumerate([
+                ("--bind-ip", "::1"),
+                ("--external-ip", "2001:db8::5", "--local-net", "10.0.0.0/24"),
+                ("--external-ip", "192.0.2.5", "--local-net", "2001:db8::/64"),
+            ]):
+                with self.subTest(arguments=arguments):
+                    output = Path(scratch) / str(index)
+                    self.assertNotEqual(self.render(output, *arguments).returncode, 0)
+                    self.assertFalse(output.exists())
+
     def test_direct_render_and_invalid_input(self):
         with tempfile.TemporaryDirectory() as scratch:
             direct_output = Path(scratch) / "direct"

@@ -117,7 +117,8 @@ Use a fresh VNIC ETag with `--if-match` when writing the combined NSG list
 and record the new group and its returned rule IDs. Inspect final effective
 ingress. OCI connection tracking permits replies to accepted traffic.
 Verify the host chain independently. This pilot uses IPv4, so it adds no
-IPv6 ingress rule or DNS record. The adapter's IPv6 egress is dropped. [A&A firewall](https://support.aa.net.uk/VoIP_Firewall)
+IPv6 ingress rule or DNS record. IPv6 egress is dropped for Asterisk, the
+adapter, and the optional FastAGI service. [A&A firewall](https://support.aa.net.uk/VoIP_Firewall)
 [OCI NSG rule add](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/network/nsg/rules/add.html)
 [OCI VNIC update](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/network/vnic/update.html)
 

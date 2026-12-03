@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
 ipt=(/usr/sbin/iptables -w)
 ip6t=(/usr/sbin/ip6tables -w)
@@ -8,7 +8,7 @@ outgoing=TADA_AA_SIP_OUT
 cidrs=(81.187.30.110/31 81.187.30.112/29 90.155.3.0/24 90.155.103.0/24)
 in_hook=(-p udp -m multiport --dports 5060,18000:22001 -j "$incoming")
 out_uids=("$TADA_AA_ASTERISK_UID" "$TADA_AA_ADAPTER_UID")
-ipv6_blocked_uids=("$TADA_AA_ADAPTER_UID")
+ipv6_blocked_uids=("$TADA_AA_ASTERISK_UID" "$TADA_AA_ADAPTER_UID")
 asterisk_local_port=3187
 fastagi_uid=${TADA_AA_FASTAGI_UID:-}
 if [[ -n "$fastagi_uid" ]]; then
@@ -24,6 +24,7 @@ asterisk_to_local=(-m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o lo -p tcp -d 
 
 block_ipv6_egress() {
     local comment=tadazz-aa-sip-adapter
+    if [[ "$2" == "$TADA_AA_ASTERISK_UID" ]]; then comment=tadazz-aa-sip-asterisk; fi
     if [[ "$2" == "$fastagi_uid" ]]; then comment=tadazz-aa-fastagi; fi
     "${ip6t[@]}" "$1" OUTPUT -m owner --uid-owner "$2" -m comment --comment "$comment" -j DROP
 }

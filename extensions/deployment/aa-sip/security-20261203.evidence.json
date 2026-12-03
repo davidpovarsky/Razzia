@@ -1,0 +1,26 @@
+{
+  "base_commit": "0ddde67487472ae2d45b3ed3f94009d72da1b1ef",
+  "recorded_at_utc": "2026-12-03T22:42:06.210767+00:00",
+  "tests": {
+    "firewall_passed": 5,
+    "renderer_passed": 4,
+    "shell_syntax": "passed"
+  },
+  "initial_failed_test": "partial rollback required ERR inheritance",
+  "receipts": [
+    {
+      "path": "security-sip-evidence/firewall-tests.log",
+      "sha256": "49fb0b170eb686a1a6f871ba7edca77ffc5b4361b0030138bf29ea6f52508fe5"
+    },
+    {
+      "path": "security-sip-evidence/firewall-tests-verified.log",
+      "sha256": "c70b07f9d57ac1d94077c3d2932d2fb9e89a3aaa411faaaaa1c13a4d3abbd104"
+    },
+    {
+      "path": "security-sip-evidence/render-config-tests.log",
+      "sha256": "dbff008ca51218d04a17a4e4090a95f5dfec3224a258e26cf1b851a4266717c6"
+    }
+  ],
+  "live_firewall_changed": false,
+  "credentials_changed": false
+}
