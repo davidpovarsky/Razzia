@@ -2691,6 +2691,8 @@
   stroke-linejoin: round;
 }
 .tzv4-stage .answer-result-badge > span {
+  display: grid;
+  align-items: center;
   min-width: 0;
   height: 28px;
   white-space: nowrap;
@@ -2701,7 +2703,7 @@
   padding-block-start: 28px !important;
 }
 .tzv4-stage .ap-world .og-answers[data-images="true"] .answer-result-badge {
-  max-width: calc(100% - 108px);
+  max-width: calc(100% - 64px);
 }
 .tzv4-stage[data-theme-palette] {
   --result-badge-bg: var(--lime);
