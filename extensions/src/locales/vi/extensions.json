@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Type phải là quiz hoặc survey.",
     "simpleTimerInvalid": "Timer phải là số giây nguyên dương được hỗ trợ, -1 để không giới hạn thời gian hoặc để trống để dùng giá trị mặc định.",
     "simpleEmpty": "Mẫu vẫn còn trống. Thêm một câu hỏi và ít nhất hai đáp án hoặc thử ví dụ đã điền.",
-    "simpleUnknownColumns": "Một cột không được nhận diện đang chứa dữ liệu. Dùng các tiêu đề của mẫu đơn giản hoặc chuyển cài đặt nâng cao sang mẫu cho toàn bộ chương trình.",
+    "simpleUnknownColumns": "Một tiêu đề cột bị thiếu hoặc không được nhận diện. Dùng các tiêu đề của mẫu đơn giản hoặc chuyển cài đặt nâng cao sang mẫu cho toàn bộ chương trình.",
     "guideAction": "Hướng dẫn Excel",
     "formatSimpleXlsx": "Excel đơn giản (.xlsx)"
   },

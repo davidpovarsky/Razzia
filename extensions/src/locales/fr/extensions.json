@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Type doit être quiz ou survey.",
     "simpleTimerInvalid": "Timer doit contenir un nombre entier positif de secondes pris en charge, -1 pour une durée illimitée, ou être vide pour la valeur par défaut.",
     "simpleEmpty": "Le modèle est encore vide. Ajoutez une question et au moins deux réponses, ou essayez l’exemple rempli.",
-    "simpleUnknownColumns": "Une colonne inconnue contient des données. Utilisez les en-têtes du modèle simple ou déplacez les réglages avancés vers le modèle du spectacle complet.",
+    "simpleUnknownColumns": "Un en-tête de colonne est manquant ou inconnu. Utilisez les en-têtes du modèle simple ou déplacez les réglages avancés vers le modèle du spectacle complet.",
     "guideAction": "Guide Excel",
     "formatSimpleXlsx": "Excel simple (.xlsx)"
   },

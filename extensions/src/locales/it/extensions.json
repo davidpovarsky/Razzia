@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Type deve essere quiz o survey.",
     "simpleTimerInvalid": "Timer deve essere un numero intero positivo di secondi supportato, -1 per nessun limite oppure vuoto per il valore predefinito.",
     "simpleEmpty": "Il modello è ancora vuoto. Aggiungi una domanda e almeno due risposte oppure prova l’esempio compilato.",
-    "simpleUnknownColumns": "Una colonna sconosciuta contiene dati. Usa le intestazioni del modello semplice oppure sposta le impostazioni avanzate nel modello dello spettacolo completo.",
+    "simpleUnknownColumns": "Un’intestazione di colonna manca o non è riconosciuta. Usa le intestazioni del modello semplice oppure sposta le impostazioni avanzate nel modello dello spettacolo completo.",
     "guideAction": "Guida Excel",
     "formatSimpleXlsx": "Excel semplice (.xlsx)"
   },

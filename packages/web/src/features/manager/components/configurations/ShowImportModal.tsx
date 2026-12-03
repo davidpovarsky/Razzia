@@ -1,4 +1,6 @@
 import Button from "@razzia/web/components/Button"
+import { getTimelineKindOptions } from "@razzia/extensions/editor"
+import { useEffect, useRef } from "react"
 import { describeShowImportIssue } from "./show-import-issue"
 import "./show-import.css"
 import { type ShowPreflightResult } from "@razzia/extensions/core"
@@ -20,6 +22,24 @@ interface Props {
   onConfirm: () => void
 }
 
+function isImportFocusTarget(element: Element | null): element is HTMLElement {
+  return (
+    element instanceof HTMLElement &&
+    element !== document.body &&
+    element !== document.documentElement &&
+    element.isConnected &&
+    !element.matches(":disabled") &&
+    !element.closest(
+      '[data-testid="show-import-dialog"],[hidden],[inert],[role="dialog"][data-state="closed"],[role="alertdialog"][data-state="closed"]',
+    ) &&
+    element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility !== "hidden" &&
+    (element.tabIndex >= 0 ||
+      element.hasAttribute("tabindex") ||
+      element.isContentEditable)
+  )
+}
+
 export const ShowImportModal = ({
   open,
   onOpenChange,
@@ -28,6 +48,47 @@ export const ShowImportModal = ({
   onConfirm,
 }: Props) => {
   const { t, i18n } = useTranslation()
+  const focusOrigin = useRef<HTMLElement | null>(null)
+  const focusFrame = useRef(0)
+
+  useEffect(() => () => cancelAnimationFrame(focusFrame.current), [])
+
+  const rememberFocus = () => {
+    cancelAnimationFrame(focusFrame.current)
+    const active = document.activeElement
+    // Capture before Radix moves focus to Cancel; touch/drop can leave it on body.
+    focusOrigin.current = isImportFocusTarget(active) ? active : null
+  }
+  const restoreFocus = (event: Event) => {
+    event.preventDefault()
+    cancelAnimationFrame(focusFrame.current)
+    focusFrame.current = requestAnimationFrame(() => {
+      const canRestore = (element: HTMLElement | null) =>
+        isImportFocusTarget(element) && !element.closest('[aria-hidden="true"]')
+      let target = focusOrigin.current
+
+      if (!canRestore(target)) {
+        target = null
+
+        for (const selector of [
+          '[data-testid="choose-show-file"]',
+          '[data-testid="import-show-button"]',
+        ]) {
+          target =
+            Array.from(document.querySelectorAll<HTMLElement>(selector)).find(
+              canRestore,
+            ) ?? null
+
+          if (target) {
+            break
+          }
+        }
+      }
+
+      target?.focus({ preventScroll: true })
+      focusOrigin.current = null
+    })
+  }
 
   if (!preflight) {
     return null
@@ -37,6 +98,9 @@ export const ShowImportModal = ({
   const errors = issues.filter((i) => i.severity === "error")
   const warnings = issues.filter((i) => i.severity === "warning")
   const hasErrors = !ok || errors.length > 0
+  const kindLabels = new Map(
+    getTimelineKindOptions(t).map(({ value, label }) => [value, label]),
+  )
 
   const getFormatLabel = () => {
     switch (format) {
@@ -70,6 +134,8 @@ export const ShowImportModal = ({
         <RadixAlertDialog.Overlay className="data-[state=open]:animate-fade fixed inset-0 z-50 bg-black/40" />
 
         <RadixAlertDialog.Content
+          onOpenAutoFocus={rememberFocus}
+          onCloseAutoFocus={restoreFocus}
           onClick={(e) => e.stopPropagation()}
           dir={i18n.dir()}
           className="bg-background border-accent fixed top-1/2 left-1/2 z-50 flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border-2 p-4 shadow-xl sm:p-6"
@@ -209,7 +275,7 @@ export const ShowImportModal = ({
                             </td>
                             <td className="p-2">
                               <span className="bg-accent text-accent-foreground rounded px-1.5 py-0.5 font-medium">
-                                {item.kind}
+                                {kindLabels.get(item.kind) ?? item.kind}
                               </span>
                             </td>
                             <td className="text-muted-foreground max-w-[80px] truncate p-2 font-mono">

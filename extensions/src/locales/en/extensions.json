@@ -775,7 +775,7 @@
     "simpleTypeInvalid": "Type must be quiz or survey.",
     "simpleTimerInvalid": "Timer must be a supported whole number of seconds, -1 for no limit, or blank for the default.",
     "simpleEmpty": "The template is still empty. Add a question and at least two answers, or try the filled example.",
-    "simpleUnknownColumns": "An unrecognized column contains data. Use the simple template headers, or move advanced settings to the full show template.",
+    "simpleUnknownColumns": "A column header is missing or unrecognized. Use the simple template headers, or move advanced settings to the full show template.",
     "guideAction": "Excel guide",
     "formatSimpleXlsx": "Simple Excel (.xlsx)"
   },

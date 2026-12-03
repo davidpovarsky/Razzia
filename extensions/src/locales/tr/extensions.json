@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Type, quiz veya survey olmalıdır.",
     "simpleTimerInvalid": "Timer desteklenen pozitif bir tam sayı saniye değeri, sınırsız süre için -1 veya varsayılan değer için boş olmalıdır.",
     "simpleEmpty": "Şablon hâlâ boş. Bir soru ve en az iki yanıt ekleyin veya doldurulmuş örneği deneyin.",
-    "simpleUnknownColumns": "Tanınmayan bir sütun veri içeriyor. Basit şablonun başlıklarını kullanın veya gelişmiş ayarları tam gösteri şablonuna taşıyın.",
+    "simpleUnknownColumns": "Bir sütun başlığı eksik veya tanınmıyor. Basit şablonun başlıklarını kullanın veya gelişmiş ayarları tam gösteri şablonuna taşıyın.",
     "guideAction": "Excel kılavuzu",
     "formatSimpleXlsx": "Basit Excel (.xlsx)"
   },

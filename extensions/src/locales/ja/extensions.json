@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Typeにはquizまたはsurveyを指定してください。",
     "simpleTimerInvalid": "Timerには対応する正の整数の秒数を入力してください。時間制限なしの場合は-1、既定値を使う場合は空欄にします。",
     "simpleEmpty": "テンプレートはまだ空です。質問と2個以上の回答を追加するか、入力済みのサンプルを試してください。",
-    "simpleUnknownColumns": "認識できない列にデータが含まれています。シンプルなテンプレートの見出しを使用するか、高度な設定をショー全体のテンプレートに移してください。",
+    "simpleUnknownColumns": "列見出しがないか、認識できません。シンプルなテンプレートの見出しを使用するか、高度な設定をショー全体のテンプレートに移してください。",
     "guideAction": "Excelガイド",
     "formatSimpleXlsx": "シンプルなExcel (.xlsx)"
   },

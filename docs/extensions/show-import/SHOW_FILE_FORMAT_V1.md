@@ -169,7 +169,7 @@ Two .xlsx layouts are supported. Both become the same canonical game model and u
 
 ### 4.0 Simple questions workbook
 
-Use **Simple Excel template** for text questions and answers. The blank download has one data sheet, `Questions`, plus a `Help` sheet in the selected UI language. **Simple example** contains one quiz, one survey and one question with five answers and several correct answers. Delete all sample rows before writing your own game.
+Use **Simple Excel template** for text questions and answers. The blank download has one data sheet, `Questions`, plus a `Help` sheet in Hebrew when the interface is Hebrew, otherwise English. **Simple example** contains one quiz, one survey and one question with five answers and several correct answers. Delete all sample rows before writing your own game.
 
 | Column                             | Required    | Meaning                                                                                                                                                                             |
 | ---------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

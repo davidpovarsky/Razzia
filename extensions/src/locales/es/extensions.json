@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Type debe ser quiz o survey.",
     "simpleTimerInvalid": "Timer debe ser un número entero positivo de segundos admitido, -1 para no limitar el tiempo o estar vacío para usar el valor predeterminado.",
     "simpleEmpty": "La plantilla sigue vacía. Añade una pregunta y al menos dos respuestas o prueba el ejemplo rellenado.",
-    "simpleUnknownColumns": "Una columna desconocida contiene datos. Usa los encabezados de la plantilla sencilla o traslada los ajustes avanzados a la plantilla del espectáculo completo.",
+    "simpleUnknownColumns": "Falta un encabezado de columna o no se reconoce. Usa los encabezados de la plantilla sencilla o traslada los ajustes avanzados a la plantilla del espectáculo completo.",
     "guideAction": "Guía de Excel",
     "formatSimpleXlsx": "Excel sencillo (.xlsx)"
   },

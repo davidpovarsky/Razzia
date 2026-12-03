@@ -770,7 +770,7 @@
     "simpleTypeInvalid": "Type muss quiz oder survey sein.",
     "simpleTimerInvalid": "Timer muss eine unterstützte positive ganze Sekundenzahl, -1 für unbegrenzte Zeit oder leer für den Standardwert sein.",
     "simpleEmpty": "Die Vorlage ist noch leer. Fügen Sie eine Frage mit mindestens zwei Antworten hinzu oder probieren Sie das ausgefüllte Beispiel aus.",
-    "simpleUnknownColumns": "Eine unbekannte Spalte enthält Daten. Verwenden Sie die Überschriften der einfachen Vorlage oder verschieben Sie erweiterte Einstellungen in die Vorlage für die ganze Show.",
+    "simpleUnknownColumns": "Eine Spaltenüberschrift fehlt oder wird nicht erkannt. Verwenden Sie die Überschriften der einfachen Vorlage oder verschieben Sie erweiterte Einstellungen in die Vorlage für die ganze Show.",
     "guideAction": "Excel-Anleitung",
     "formatSimpleXlsx": "Einfaches Excel (.xlsx)"
   },
