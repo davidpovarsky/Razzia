@@ -25,6 +25,7 @@ import {
 } from "../tadazz-v4/types"
 import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { GoldTrophy } from "../tadazz-show/GoldTrophy"
+import interimArtwork from "./family-interim-assets.json" with { type: "json" }
 
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
 const questions = new Set<TadazzV4Scene>([
@@ -388,7 +389,9 @@ function FamilyQuestion({
 }
 
 /** Only decorative foreground art; no baked titles or player data. */
-export function familyInterimArt(title?: string) {
+type FamilyInterimArt = keyof typeof interimArtwork
+
+export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
   switch (title?.trim().toLowerCase().replace(/\s+/g, " ")) {
     case "inside 13 castlewood":
       return "castlewood"
@@ -404,7 +407,13 @@ export function familyInterimArt(title?: string) {
       return undefined
   }
 }
-function FamilyFeatureArt({ art, paused = false }: { art: string; paused?: boolean }) {
+function FamilyFeatureArt({
+  art,
+  paused = false,
+}: {
+  art: FamilyInterimArt | "leaderboard" | "winner"
+  paused?: boolean
+}) {
   if (art === "winner") {
     return (
       <div className="fm-feature-art fm-trophy-art" data-family-art={art} aria-hidden="true">
@@ -412,10 +421,14 @@ function FamilyFeatureArt({ art, paused = false }: { art: string; paused?: boole
       </div>
     )
   }
+  const interim = art !== "leaderboard"
+  const src = interim
+    ? interimArtwork[art].url
+    : "/tadazz-show/family-mixup/interims/leaderboard.webp"
   return (
     <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
-      <i className="fm-feature-plinth" />
-      <img src={"/tadazz-show/family-mixup/interims/" + art + ".webp"} alt="" />
+      {!interim && <i className="fm-feature-plinth" />}
+      <img src={src} alt="" />
     </div>
   )
 }
@@ -434,6 +447,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
       slot={themeSlotForSceneKind(scene.kind)}
       className={
         (decorated ? "fm-feature-event fm-calm " : "") +
+        (art ? "fm-refined-interim " : "") +
         `fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`
       }
     >
@@ -475,7 +489,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
             </p>
           )}
       </section>
-      {art ? <FamilyFeatureArt art={art} /> : <FamilyEmblem hero />}
+      {art ? <FamilyFeatureArt key={art} art={art} /> : <FamilyEmblem hero />}
       <div className="fm-buzzer" aria-hidden="true">
         <i />
       </div>
