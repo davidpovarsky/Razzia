@@ -290,6 +290,47 @@ async function openImport(page) {
   await expect(page.getByTestId("choose-show-file")).toBeVisible()
   await expect(page.getByTestId("import-file-input")).toHaveCount(1)
 }
+async function importLayout(page, testCase) {
+  const layout = await page
+    .getByTestId("show-import-dropzone")
+    .evaluate((element) => {
+      const drop = getComputedStyle(element)
+      const templates = element
+        .closest(".studio-import")
+        ?.querySelector(".studio-import-templates")
+
+      if (!templates) {
+        throw Error("Template card layout is missing")
+      }
+
+      const grid = getComputedStyle(templates)
+
+      return {
+        display: drop.display,
+        borderStyle: drop.borderTopStyle,
+        borderWidth: parseFloat(drop.borderTopWidth),
+        padding: drop.padding,
+        backgroundColor: drop.backgroundColor,
+        color: drop.color,
+        templateDisplay: grid.display,
+        columns: grid.gridTemplateColumns.trim().split(/\s+/u),
+      }
+    })
+  assert.equal(
+    layout.display,
+    "flex",
+    "Import dropzone CSS is not applied in its DOM root",
+  )
+  assert.equal(layout.borderStyle, "dashed")
+  assert(layout.borderWidth > 0, "Import dropzone border is missing")
+  assert.equal(layout.templateDisplay, "grid")
+  assert.equal(
+    layout.columns.length,
+    testCase.viewport === "mobile" ? 1 : 2,
+    "Template cards have the wrong responsive column count",
+  )
+  testCase.importLayout = layout
+}
 async function rejectFile({ page, context, testCase }, upload, label) {
   const before = await gameIds(context)
   await page.getByTestId("import-file-input").setInputFiles(upload)
@@ -349,6 +390,7 @@ async function importExample({ page, context, testCase }, file, expectedKind) {
 
     try {
       await dropzone.dispatchEvent("dragenter", { dataTransfer: transfer })
+      await dropzone.dispatchEvent("dragover", { dataTransfer: transfer })
       await expect(dropzone).toHaveClass(/is-dragging/u)
       await dropzone.dispatchEvent("drop", { dataTransfer: transfer })
       await expect(dropzone).not.toHaveClass(/is-dragging/u)
@@ -771,6 +813,7 @@ async function runCase(viewportName) {
       }
     })
     await openImport(page)
+    await importLayout(page, testCase)
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,
