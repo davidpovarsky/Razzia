@@ -124,6 +124,13 @@ function authoredShow(audio = portableAudio()): TadaShowV1 {
         audio: {
           mode: "custom",
           url: "/media/keep-opening.mp3",
+          effects: {
+            "opening-logo": {
+              mode: "custom",
+              url: "/media/screen-logo.mp3",
+              volume: 0.42,
+            },
+          },
           volume: 0.19,
           loop: false,
         },
@@ -137,6 +144,14 @@ function authoredShow(audio = portableAudio()): TadaShowV1 {
         correctAnswers: [2],
         timeSeconds: 20,
         audioCues: {
+          effects: {
+            "timer-final": {
+              mode: "custom",
+              url: "/media/screen-timer.mp3",
+              volume: 0.31,
+            },
+            "timer-tick": { mode: "mute", volume: 0 },
+          },
           showQuestion: {
             mode: "custom",
             url: "/media/keep-card.mp3",
@@ -230,6 +245,28 @@ describe("sound pack import, export and media retention", () => {
     expect(
       Object.values(roundtripped.extras.scenes).map((scene) => scene.audio),
     ).toEqual(Object.values(native.extras.scenes).map((scene) => scene.audio))
+  })
+
+  it("protects card and scene effect recordings in media reference tracking", () => {
+    const native = draft()
+    const references = collectQuizMediaReferences({ id: SHOW_ID, ...native })
+    expect(references).toContainEqual(
+      expect.objectContaining({
+        field: "question.audio.effect",
+        url: "/media/screen-timer.mp3",
+      }),
+    )
+    expect(references).toContainEqual(
+      expect.objectContaining({
+        field: "scene.audio.effect",
+        url: "/media/screen-logo.mp3",
+      }),
+    )
+    expect(
+      Object.values(native.extras.perQuestion)[0].audioCues?.effects?.[
+        "timer-tick"
+      ]?.mode,
+    ).toBe("mute")
   })
 
   it("still imports legacy partial audio.cues settings into the original defaults", () => {

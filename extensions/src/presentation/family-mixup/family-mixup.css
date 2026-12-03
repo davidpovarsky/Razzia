@@ -1921,6 +1921,62 @@
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team {
   animation: fm-calm-title-in 600ms ease-out both;
 }
+
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-copy {
+  left: 132px;
+  top: 252px;
+  width: 914px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-title {
+  font-weight: 920;
+  letter-spacing: -0.026em;
+  text-shadow: none;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-feature-fit {
+  width: 100%;
+  height: 386px;
+  font-size: 152px;
+  line-height: 1.04;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .stage-fit-text {
+  color: #1d3b91;
+  background: linear-gradient(164deg, #436edc, #193c94 55%, #142762);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.65px #1e3e95;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px #a6c4ff)
+    drop-shadow(1px 3px #112857) drop-shadow(1px 3px #14224d);
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim.fm-dark .stage-fit-text {
+  background-image: linear-gradient(164deg, #fff7dc, #f7d883 65%, #e9b957);
+  -webkit-text-stroke-color: #f0cf83;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-title::after {
+  width: 116px;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  box-shadow: none;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-event-sub {
+  max-width: 860px;
+  margin-top: 24px;
+  font-size: 40px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-feature-art {
+  inset: 146px 66px auto auto;
+  width: 782px;
+  height: 779px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-refined-interim .fm-feature-art img {
+  inset: 0;
+  height: 100%;
+  object-position: center;
+  filter: drop-shadow(0 17px 13px #321e5226);
+  animation-delay: 140ms, 990ms;
+}
+
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(2) { animation-delay: 100ms; }
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(3) { animation-delay: 200ms; }
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-team:nth-child(4) { animation-delay: 300ms; }

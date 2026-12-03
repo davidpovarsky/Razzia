@@ -250,3 +250,89 @@ describe("one platform audio policy across games and renderers", () => {
     }
   })
 })
+
+describe("screen-scoped sound effect overrides", () => {
+  const theme = resolveShowTheme({ role: "spectator" })
+  const player = resolveShowTheme({ role: "player" })
+  const custom = {
+    mode: "custom" as const,
+    url: "/media/card-end.mp3",
+    volume: 0.31,
+  }
+  it("plays a local recording before the pack and legacy phase cue", () => {
+    expect(
+      resolveGameAudioEffect({
+        name: "timer-ended",
+        audio: packed(),
+        theme,
+        cardAudioCues: {
+          revealResults: { mode: "mute", volume: 0 },
+          effects: { "timer-ended": custom },
+        },
+      }),
+    ).toEqual({ url: custom.url, volume: 0.31, loop: false })
+    expect(
+      resolveGameAudioEffect({ name: "timer-ended", audio: packed(), theme }),
+    ).toMatchObject({ url: "/media/custom-end.mp3" })
+  })
+  it("mutes one event without muting other effects", () => {
+    expect(
+      resolveGameAudioEffect({
+        name: "timer-ended",
+        audio: packed(),
+        theme,
+        cardAudioCues: {
+          effects: { "timer-ended": { mode: "mute", volume: 0 } },
+        },
+      }),
+    ).toEqual({ volume: 0, loop: false })
+    expect(
+      resolveGameAudioEffect({
+        name: "timer-start",
+        audio: packed(),
+        theme,
+        cardAudioCues: {
+          effects: { "timer-ended": { mode: "mute", volume: 0 } },
+        },
+      })?.url,
+    ).toBeTruthy()
+  })
+  it("keeps scene and question selections isolated", () => {
+    expect(
+      resolveGameAudioEffect({
+        name: "timer-ended",
+        audio: packed(),
+        theme,
+        sceneEffects: {},
+        cardAudioCues: { effects: { "timer-ended": custom } },
+      }),
+    ).toMatchObject({ url: "/media/custom-end.mp3" })
+    expect(
+      resolveGameAudioEffect({
+        name: "opening-logo",
+        audio: packed(),
+        theme,
+        sceneEffects: { "opening-logo": custom },
+      }),
+    ).toMatchObject({ url: custom.url })
+  })
+  it("retains player-only effect ownership", () => {
+    const cardAudioCues = { effects: { "personal-incorrect": custom } }
+    expect(
+      resolveGameAudioEffect({
+        name: "personal-incorrect",
+        audio: packed(),
+        theme: player,
+        cardAudioCues,
+      }),
+    ).toMatchObject({ url: custom.url })
+    expect(
+      resolveGameAudioEffect({
+        name: "personal-incorrect",
+        audio: packed(),
+        theme,
+        cardAudioCues,
+      }),
+    ).toEqual({ volume: 0, loop: false })
+  })
+})

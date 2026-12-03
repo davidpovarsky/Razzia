@@ -17,6 +17,7 @@ export * from "./audio-cue-player"
 export * from "./platform-closing"
 
 export * from "./tadazz-audio-policy"
+export * from "./game-audio-effects"
 
 export * from "./tadazz-sfx-policy"
 

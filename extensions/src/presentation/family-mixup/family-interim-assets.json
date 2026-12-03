@@ -1,0 +1,42 @@
+{
+  "castlewood": {
+    "id": "family-mixup.refined-interim-castlewood",
+    "url": "/tadazz-show/family-mixup/interims/refined/castlewood.webp",
+    "bytes": 450200,
+    "sha256": "0665b9ffc4be05c379c1190a1925739442344f1d427b8862aadd51526940c8a5",
+    "rights": "owner-authorized",
+    "provenance": "New ImageGen illustration using the approved Family Mix-Up artwork as a subject reference. Native-resolution WebP with original alpha."
+  },
+  "legends": {
+    "id": "family-mixup.refined-interim-legends",
+    "url": "/tadazz-show/family-mixup/interims/refined/legends.webp",
+    "bytes": 424926,
+    "sha256": "4c9c9aa7550c63f4cd2da8edeadc41ae0219a1f903396ce128fc40ee0ee11b94",
+    "rights": "owner-authorized",
+    "provenance": "New ImageGen illustration using the approved Family Mix-Up artwork as a subject reference. Native-resolution WebP with original alpha."
+  },
+  "archives": {
+    "id": "family-mixup.refined-interim-archives",
+    "url": "/tadazz-show/family-mixup/interims/refined/archives.webp",
+    "bytes": 301786,
+    "sha256": "99506d65c3045027cf6320317451edf8bc86c248e3b6bf2a16f880cab7a5d5b1",
+    "rights": "owner-authorized",
+    "provenance": "New ImageGen illustration using the approved Family Mix-Up artwork as a subject reference. Native-resolution WebP with original alpha."
+  },
+  "secrets": {
+    "id": "family-mixup.refined-interim-secrets",
+    "url": "/tadazz-show/family-mixup/interims/refined/secrets.webp",
+    "bytes": 225316,
+    "sha256": "a208067e43827faff8f411c53061d6c38dc7df40061b55dd719f5c9a4f8aea31",
+    "rights": "owner-authorized",
+    "provenance": "New ImageGen illustration using the approved Family Mix-Up artwork as a subject reference. Native-resolution WebP with original alpha."
+  },
+  "verdict": {
+    "id": "family-mixup.refined-interim-verdict",
+    "url": "/tadazz-show/family-mixup/interims/refined/verdict.webp",
+    "bytes": 291372,
+    "sha256": "317fb65419c4d7c292f82a6c6887018182ff59fd08a6410f38039007dc73943c",
+    "rights": "owner-authorized",
+    "provenance": "New ImageGen illustration using the approved Family Mix-Up artwork as a subject reference. Native-resolution WebP with original alpha."
+  }
+}

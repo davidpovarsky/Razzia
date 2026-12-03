@@ -816,6 +816,10 @@
     "overlayLabel": "Contrast Overlay"
   },
   "cardAudio": {
+    "soundAndEffects": "Sound & effects",
+    "backgroundMusic": "Background music",
+    "defaultRecording": "Default – {{name}}",
+    "previewError": "Could not play this recording.",
     "title": "Card Audio Cues",
     "sceneTitle": "Card Audio",
     "modeInherit": "Inherit",

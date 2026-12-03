@@ -1295,6 +1295,17 @@ export const StudioSceneEditor = () => {
           </Button>
         </div>
       )}
+      {/* Scene Card Audio Override */}
+      <CardAudioConfig
+        kind="scene"
+        sceneAudio={scene.audio}
+        onSceneAudioChange={(next) =>
+          updateSceneConfig(sceneId, {
+            audio: next,
+          })
+        }
+      />
+
       <details key={scene.id} className="ux-advanced-options">
         <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
         <div className="ux-advanced-content">
@@ -2771,17 +2782,6 @@ export const StudioSceneEditor = () => {
             onBackgroundChange={(next) =>
               updateSceneConfig(sceneId, {
                 background: next,
-              })
-            }
-          />
-
-          {/* Scene Card Audio Override */}
-          <CardAudioConfig
-            kind="scene"
-            sceneAudio={scene.audio}
-            onSceneAudioChange={(next) =>
-              updateSceneConfig(sceneId, {
-                audio: next,
               })
             }
           />

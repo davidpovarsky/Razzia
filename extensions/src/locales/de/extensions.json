@@ -811,6 +811,10 @@
     "overlayLabel": "Kontrast-Overlay"
   },
   "cardAudio": {
+    "soundAndEffects": "Sound & Effekte",
+    "backgroundMusic": "Hintergrundmusik",
+    "defaultRecording": "Standard – {{name}}",
+    "previewError": "Aufnahme konnte nicht abgespielt werden.",
     "title": "Karten-Audio",
     "sceneTitle": "Szenen-Audio",
     "modeInherit": "Standard",

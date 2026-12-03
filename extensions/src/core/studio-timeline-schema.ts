@@ -9,6 +9,7 @@ import {
 } from "./show-themes/selection"
 import {
   cardAudioModeSchema,
+  cardSoundEffectsSchema,
   cardBackgroundOverrideSchema,
   cardStageAnimationsSchema,
   questionDecorationSchema,
@@ -133,6 +134,7 @@ export type TimelineItem = z.infer<typeof timelineItemSchema>
 // ── Scene Config Schemas ──────────────────────────────────────────────────
 
 export const sceneAudioSchema = z.strictObject({
+  effects: cardSoundEffectsSchema.optional(),
   mode: cardAudioModeSchema.default("inherit"),
   url: safeMediaUrlSchema.optional(),
   volume: z.number().min(0).max(1).default(0.8),

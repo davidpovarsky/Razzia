@@ -24,7 +24,8 @@ describe("calm Family interim artwork", () => {
         }),
       )
       expect(html).toContain('data-family-art="' + art + '"')
-      expect(html).toContain("/interims/" + art + ".webp")
+      expect(html).toContain("/interims/refined/" + art + ".webp")
+      expect(html).toContain("fm-refined-interim")
       expect(html).toContain('data-studio-element="title"')
       expect(html).toContain("fm-feature-fit")
       expect(html).not.toContain(".gif")

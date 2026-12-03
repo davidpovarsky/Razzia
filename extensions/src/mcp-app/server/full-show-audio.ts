@@ -136,6 +136,7 @@ export function projectFullShowAudioV3({
         name,
         audio,
         cardAudioCues,
+        sceneEffects: sceneAudio?.effects,
         theme,
       })
 

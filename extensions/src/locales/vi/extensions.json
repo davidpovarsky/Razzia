@@ -811,6 +811,10 @@
     "overlayLabel": "Lớp phủ tương phản"
   },
   "cardAudio": {
+    "soundAndEffects": "Âm thanh và hiệu ứng",
+    "backgroundMusic": "Nhạc nền",
+    "defaultRecording": "Mặc định – {{name}}",
+    "previewError": "Không thể phát bản ghi.",
     "title": "Âm thanh thẻ",
     "sceneTitle": "Âm thanh cảnh",
     "modeInherit": "Kế thừa",

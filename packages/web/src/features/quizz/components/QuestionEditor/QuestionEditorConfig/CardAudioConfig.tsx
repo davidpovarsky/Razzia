@@ -1,518 +1,491 @@
-// oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import NativeButton from "@razzia/web/components/Button"
 import {
-  isLegacyShowRollback,
+  resolveShowTheme,
   type CardAudioCueOverride,
-  type CardAudioMode,
   type CardAudioOverrides,
   type QuestionAudioCueKey,
   type SceneAudio,
+  type SoundEffectId,
+  type SoundtrackSlotId,
 } from "@razzia/extensions/core"
+import { resolveGameAudioEffect } from "@razzia/extensions/presentation"
 import { useStudioEditor } from "@razzia/web/features/quizz/components/studio/studio-editor-context"
 import {
+  cardEffectGroups,
   clearCurrentThemeSound,
+  inheritedCardMusic,
+  sceneMusicSlot,
   sceneSoundEvents,
+  soundRecordingName,
 } from "@razzia/web/features/quizz/components/studio/sound-pack-editor-model"
-import { ThemeScopeControls } from "@razzia/web/features/quizz/components/studio/theme-scope-controls"
+import { StudioSelect } from "@razzia/web/features/quizz/components/studio/studio-select"
+import { useInstalledThemeCatalog } from "@razzia/web/features/quizz/components/studio/installed-theme-catalog"
 import type { UploadedMedia } from "@razzia/common/types/game"
 import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
-import ConfigSection from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigSection"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
-import clsx from "clsx"
-import { Music, Play, Square, Trash2 } from "lucide-react"
+import { mediaListQuery } from "@razzia/web/features/quizz/queries"
+import { useQuery } from "@tanstack/react-query"
+import { ChevronDown, Music, Play, Square, Volume2 } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
+
 interface CardAudioConfigProps {
   kind?: "question" | "scene"
   sceneAudio?: SceneAudio
   onSceneAudioChange?: (next: SceneAudio | undefined) => void
 }
-const QUESTION_SLOTS: Array<{
-  key: QuestionAudioCueKey
-  labelKey: string
-  fallback: string
-  defaultLoop: boolean
-}> = [
-  {
-    key: "showQuestion",
-    labelKey: "extensions:audio.cueShowQuestion",
-    fallback: "Show Question",
-    defaultLoop: false,
-  },
-  {
-    key: "answersMusic",
-    labelKey: "extensions:audio.cueAnswersMusic",
-    fallback: "Answering Music (Loop)",
-    defaultLoop: true,
-  },
-  {
-    key: "revealResults",
-    labelKey: "extensions:audio.cueRevealResults",
-    fallback: "Reveal Results",
-    defaultLoop: false,
-  },
+type Target =
+  | { kind: "music"; key: QuestionAudioCueKey | "scene" }
+  | { kind: "effect"; key: SoundEffectId }
+type Resolved = { url?: string; volume: number; loop: boolean }
+const QUESTION_SLOTS: { key: QuestionAudioCueKey; slot: SoundtrackSlotId }[] = [
+  { key: "showQuestion", slot: "question" },
+  { key: "answersMusic", slot: "voting" },
+  { key: "revealResults", slot: "results" },
 ]
-const LegacyCardAudioConfig = ({
+
+function CardAudioPanel({
   kind = "question",
   sceneAudio,
   onSceneAudioChange,
-}: CardAudioConfigProps = {}) => {
+}: CardAudioConfigProps) {
   const { currentQuestionId, extras, setExtras } = useQuizzEditor()
   const { t } = useTranslation()
-  const { defaults, selectedTimelineItem, scenes, updateSceneConfig } =
-    useStudioEditor()
-  const [pickingSlot, setPickingSlot] = useState<
-    QuestionAudioCueKey | "scene" | null
-  >(null)
-  const previewAudioRef = useRef<HTMLAudioElement | null>(null)
-  const [playingSlot, setPlayingSlot] = useState<string | null>(null)
-  const releasePreview = useCallback(() => {
-    const player = previewAudioRef.current
-    // Relinquish ownership before stopping: already queued callbacks cannot
-    // reset a later preview or update an unmounted component.
-    previewAudioRef.current = null
+  const {
+    defaults,
+    selectedTimelineItem,
+    selectedKind,
+    scenes,
+    updateSceneConfig,
+  } = useStudioEditor()
+  const registry = useInstalledThemeCatalog()
+  const sceneId =
+    selectedTimelineItem?.kind !== "question"
+      ? selectedTimelineItem?.sceneId
+      : undefined
+  const scene = kind === "scene" && sceneId ? scenes[sceneId] : undefined
+  const currentPerQ = currentQuestionId
+    ? extras?.perQuestion[currentQuestionId]
+    : undefined
+  const card = kind === "scene" ? scene : currentPerQ
+  const theme = resolveShowTheme({
+    selection: defaults.showTheme,
+    scope: card?.themeOverrides,
+    role: "manager",
+    registry,
+  })
+  const playerTheme = resolveShowTheme({
+    selection: defaults.showTheme,
+    scope: card?.themeOverrides,
+    role: "player",
+    registry,
+  })
+  const cues: CardAudioOverrides = currentPerQ?.audioCues ?? {}
+  const source = extras?.audio
+  const localEffects = kind === "scene" ? sceneAudio?.effects : cues.effects
+  const [expanded, setExpanded] = useState(false)
+  const [picking, setPicking] = useState<Target | null>(null)
+  const [playing, setPlaying] = useState<string | null>(null)
+  const [failed, setFailed] = useState<string | null>(null)
+  const media = useQuery({ ...mediaListQuery(), enabled: expanded })
+  const catalog = [
+    ...(media.data?.media ?? []),
+    ...(extras?.mediaCatalog ?? []),
+  ]
+  const previewRef = useRef<HTMLAudioElement | null>(null)
 
+  const releasePreview = useCallback(() => {
+    const player = previewRef.current
+    previewRef.current = null
     if (player) {
       player.onended = null
       player.onerror = null
       player.pause()
-      player.currentTime = 0
       player.removeAttribute("src")
     }
   }, [])
   const stopPreview = useCallback(() => {
     releasePreview()
-    setPlayingSlot(null)
+    setPlaying(null)
   }, [releasePreview])
-  const togglePreview = (slotKey: string, url?: string, volume = 0.8) => {
-    if (playingSlot === slotKey) {
-      stopPreview()
-
-      return
-    }
-
+  useEffect(() => releasePreview, [releasePreview])
+  // A different pack or edited card revokes a pending preview, including async play().
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- Synchronize the external audio element with its new source.
     stopPreview()
+    setFailed(null)
+  }, [source, currentPerQ?.audioCues, sceneAudio, stopPreview])
 
-    if (!url) {
-      return
+  function preview(key: string, value: Resolved) {
+    stopPreview()
+    setFailed(null)
+    if (playing === key || !value.url || value.volume === 0) return
+    const player = new Audio(value.url)
+    previewRef.current = player
+    player.volume = value.volume
+    setPlaying(key)
+    const finish = (error: boolean) => {
+      if (previewRef.current !== player) return
+      stopPreview()
+      if (error) setFailed(key)
     }
+    player.onended = () => finish(false)
+    player.onerror = () => finish(true)
+    void player
+      .play()
+      .then(() => {
+        if (previewRef.current !== player) player.pause()
+      })
+      .catch(() => finish(true))
+  }
 
-    try {
-      const audio = new Audio(url)
-      audio.volume = Math.max(0, Math.min(1, volume))
-      previewAudioRef.current = audio
-      setPlayingSlot(slotKey)
-      const finishPreview = () => {
-        if (previewAudioRef.current === audio) {
-          stopPreview()
+  function change(target: Target, next: CardAudioCueOverride | undefined) {
+    stopPreview()
+    if (kind === "scene") {
+      const existing = sceneAudio
+      const effects = { ...existing?.effects }
+      let audio: SceneAudio | undefined
+      if (target.kind === "effect") {
+        if (next && next.mode !== "inherit") effects[target.key] = next
+        else delete effects[target.key]
+        audio = {
+          ...(existing ?? { mode: "inherit", volume: 0.8, loop: false }),
+          effects,
+        }
+      } else {
+        audio = {
+          ...(next ?? { mode: "inherit", volume: 0.8 }),
+          loop: next?.loop ?? false,
+          effects,
         }
       }
-      audio.onended = finishPreview
-      audio.onerror = finishPreview
-      void audio
-        .play()
-        .then(() => {
-          if (previewAudioRef.current !== audio) {
-            audio.pause()
-          }
+      if (!Object.keys(effects).length) {
+        delete audio.effects
+        if (audio.mode === "inherit") audio = undefined
+      }
+      if (sceneId && scene) {
+        updateSceneConfig(sceneId, {
+          audio,
+          // Do not erase independent theme effects when changing one engine event.
+          ...(target.kind === "music"
+            ? {
+                themeOverrides: clearCurrentThemeSound(
+                  scene.themeOverrides,
+                  defaults.showTheme,
+                  sceneSoundEvents(scene.kind),
+                ),
+              }
+            : {}),
         })
-        .catch(finishPreview)
-    } catch {
-      stopPreview()
-    }
-  }
-  const currentPerQ =
-    currentQuestionId && extras?.perQuestion
-      ? extras.perQuestion[currentQuestionId]
-      : undefined
-  const activeCues: CardAudioOverrides = currentPerQ?.audioCues ?? {}
-  useEffect(() => {
-    releasePreview()
-    // oxlint-disable-next-line react/set-state-in-effect -- Synchronize the visible slot with an externally changed card or preview source.
-    setPlayingSlot(null)
-
-    return releasePreview
-  }, [
-    currentQuestionId,
-    kind,
-    sceneAudio?.mode,
-    sceneAudio?.url,
-    sceneAudio?.volume,
-    sceneAudio?.loop,
-    activeCues.showQuestion?.mode,
-    activeCues.showQuestion?.url,
-    activeCues.showQuestion?.volume,
-    activeCues.showQuestion?.loop,
-    activeCues.answersMusic?.mode,
-    activeCues.answersMusic?.url,
-    activeCues.answersMusic?.volume,
-    activeCues.answersMusic?.loop,
-    activeCues.revealResults?.mode,
-    activeCues.revealResults?.url,
-    activeCues.revealResults?.volume,
-    activeCues.revealResults?.loop,
-    releasePreview,
-  ])
-  const updateQuestionSlot = (
-    slot: QuestionAudioCueKey,
-    next: CardAudioCueOverride | undefined,
-  ) => {
-    if (!currentQuestionId) {
+      } else {
+        onSceneAudioChange?.(audio)
+      }
       return
     }
-
+    if (!currentQuestionId) return
     setExtras((prev) => {
-      if (!prev) {
-        return prev
-      }
-
-      const existingPerQ = prev.perQuestion ?? {}
-      const existingItem = {
-        ...(existingPerQ[currentQuestionId] ?? {}),
-        themeOverrides: clearCurrentThemeSound(
-          existingPerQ[currentQuestionId]?.themeOverrides,
+      if (!prev) return prev
+      const item = { ...(prev.perQuestion[currentQuestionId] ?? {}) }
+      const nextCues: CardAudioOverrides = { ...item.audioCues }
+      if (target.kind === "effect") {
+        const effects = { ...nextCues.effects }
+        if (next && next.mode !== "inherit") effects[target.key] = next
+        else delete effects[target.key]
+        if (Object.keys(effects).length) nextCues.effects = effects
+        else delete nextCues.effects
+      } else if (target.key !== "scene") {
+        if (next && next.mode !== "inherit") nextCues[target.key] = next
+        else delete nextCues[target.key]
+        item.themeOverrides = clearCurrentThemeSound(
+          item.themeOverrides,
           defaults.showTheme,
-          [slot],
-        ),
+          [target.key],
+        )
       }
-      const nextCues: CardAudioOverrides = {
-        ...(existingItem.audioCues ?? {}),
-      }
-
-      if (!next || next.mode === "inherit") {
-        /* oxlint-disable typescript/no-dynamic-delete -- Remove a keyed optional override from its mutable dictionary without replacing object identity. */
-        delete nextCues[slot]
-        /* oxlint-enable typescript/no-dynamic-delete */
-      } else {
-        nextCues[slot] = next
-      }
-
-      if (Object.keys(nextCues).length === 0) {
-        delete existingItem.audioCues
-      } else {
-        existingItem.audioCues = nextCues
-      }
-
+      if (Object.keys(nextCues).length) item.audioCues = nextCues
+      else delete item.audioCues
       return {
         ...prev,
-        perQuestion: {
-          ...existingPerQ,
-          [currentQuestionId]: existingItem,
-        },
+        perQuestion: { ...prev.perQuestion, [currentQuestionId]: item },
       }
     })
   }
-  const changeSceneAudio = (next: SceneAudio | undefined) => {
-    const sceneId =
-      selectedTimelineItem?.kind !== "question"
-        ? selectedTimelineItem?.sceneId
-        : undefined
-    const scene = sceneId ? scenes[sceneId] : undefined
 
-    if (sceneId && scene) {
-      updateSceneConfig(sceneId, {
-        audio: next,
-        themeOverrides: clearCurrentThemeSound(
-          scene.themeOverrides,
-          defaults.showTheme,
-          sceneSoundEvents(scene.kind),
-        ),
-      })
-    } else {
-      onSceneAudioChange?.(next)
-    }
+  function overrideFor(target: Target): CardAudioCueOverride | undefined {
+    if (target.kind === "effect") return localEffects?.[target.key]
+    return target.key === "scene" ? sceneAudio : cues[target.key]
   }
-  const handleSelectAudio = (item: UploadedMedia) => {
-    if (!pickingSlot) {
-      return
+  function inheritedFor(target: Target): Resolved {
+    if (target.kind === "music") {
+      const slot =
+        target.key === "scene"
+          ? sceneMusicSlot(scene)
+          : (QUESTION_SLOTS.find((item) => item.key === target.key)?.slot ??
+            "question")
+      return inheritedCardMusic(slot, source, theme)
     }
-
-    if (pickingSlot === "scene") {
-      changeSceneAudio({
-        mode: "custom",
-        url: item.url,
-        volume:
-          sceneAudio?.volume && sceneAudio.volume > 0 ? sceneAudio.volume : 0.8,
-        loop: sceneAudio?.loop ?? false,
-      })
-    } else {
-      const slotMeta = QUESTION_SLOTS.find((s) => s.key === pickingSlot)
-      const prev = activeCues[pickingSlot]
-      updateQuestionSlot(pickingSlot, {
-        mode: "custom",
-        url: item.url,
-        volume: prev?.volume && prev.volume > 0 ? prev.volume : 0.8,
-        loop:
-          prev?.mode === "custom"
-            ? (prev.loop ?? slotMeta?.defaultLoop ?? false)
-            : (slotMeta?.defaultLoop ?? false),
-      })
-    }
-
-    setPickingSlot(null)
+    // Player interaction events use the player mix; all other effects use the stage mix.
+    const roleTheme =
+      target.key.startsWith("personal-") ||
+      target.key === "answer-selected" ||
+      target.key === "answer-submitted"
+        ? playerTheme
+        : theme
+    return (
+      resolveGameAudioEffect({
+        name: target.key,
+        audio: source,
+        theme: roleTheme,
+        cardAudioCues:
+          kind === "question" ? { ...cues, effects: undefined } : undefined,
+      }) ?? { volume: 0, loop: false }
+    )
   }
-  /* oxlint-disable max-params -- Preserve the existing positional protocol/animation API; changing callers is outside this lint repair. */
-  const renderSlotRow = (
-    slotId: QuestionAudioCueKey | "scene",
-    label: string,
-    override:
-      | {
-          mode?: CardAudioMode
-          url?: string
-          volume?: number
-          loop?: boolean
-        }
-      | undefined,
-    defaultLoop: boolean,
-    onChange: (next: CardAudioCueOverride | undefined) => void,
-  ) => {
-    const mode: CardAudioMode =
-      override?.mode ?? (override?.url ? "custom" : "inherit")
-    const url = override?.url
-    const volume = override?.volume ?? 0.8
-    const loop = override?.loop ?? defaultLoop
-
+  function effectiveFor(target: Target): Resolved {
+    const inherited = inheritedFor(target)
+    const local = overrideFor(target)
+    if (local?.mode === "mute") return { volume: 0, loop: false }
+    if (local?.mode === "custom" && local.url)
+      return {
+        url: local.url,
+        volume: local.volume,
+        loop: target.kind === "effect" ? false : (local.loop ?? false),
+      }
+    return inherited
+  }
+  function selectAudio(item: UploadedMedia) {
+    if (!picking || item.type !== "audio") return
+    const previous = effectiveFor(picking)
+    change(picking, {
+      mode: "custom",
+      url: item.url,
+      volume: previous.volume > 0 ? previous.volume : 0.8,
+      loop: picking.kind === "effect" ? false : previous.loop,
+    })
+    setPicking(null)
+  }
+  function row(target: Target, label: string) {
+    const key = target.kind === "effect" ? `effect-${target.key}` : target.key
+    const inherited = inheritedFor(target)
+    const local = overrideFor(target)
+    const mode = local?.mode ?? "inherit"
+    const value = effectiveFor(target)
+    const noSound = t("extensions:audioPacks.mute")
+    const name = (setting: Resolved) =>
+      setting.url ? soundRecordingName(setting.url, catalog) : noSound
+    const defaultLabel = t("extensions:cardAudio.defaultRecording", {
+      name: name(inherited),
+    })
     return (
       <div
-        key={slotId}
-        data-testid={`card-audio-slot-${slotId}`}
-        className="border-accent/60 bg-muted/30 flex flex-col gap-2 rounded-xl border p-2.5"
+        key={key}
+        data-testid={`card-audio-slot-${key}`}
+        className="flex min-w-0 flex-col gap-1.5"
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-foreground truncate text-xs font-bold">
-            {label}
-          </span>
-          <div
-            data-testid={`card-audio-mode-${slotId}`}
-            className="bg-muted flex items-center gap-0.5 rounded-lg p-0.5"
-          >
-            {(["inherit", "mute", "custom"] as const).map((m) => (
-              <NativeButton
-                size="sm"
-                key={m}
-                type="button"
-                data-testid={`card-audio-mode-${slotId}-${m}`}
-                aria-pressed={mode === m}
-                onClick={() => {
-                  stopPreview()
-
-                  if (m === "inherit") {
-                    onChange(undefined)
-                  } else if (m === "mute") {
-                    onChange({
-                      mode: "mute",
-                      volume: 0,
-                      loop: false,
-                    })
-                  } else if (url) {
-                    onChange({
-                      mode: "custom",
-                      url,
-                      volume,
-                      loop,
-                    })
-                  } else {
-                    setPickingSlot(slotId)
-                  }
-                }}
-                className={clsx(
-                  "rounded-md px-2 py-0.5 text-[11px] font-semibold transition",
-                  mode === m
-                    ? "bg-background text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {m === "inherit" &&
-                  t("extensions:cardAudio.modeInherit", "Inherit")}
-                {m === "mute" && t("extensions:cardAudio.modeMute", "Mute")}
-                {m === "custom" &&
-                  t("extensions:cardAudio.modeCustom", "Custom")}
-              </NativeButton>
-            ))}
-          </div>
-        </div>
-
-        {mode === "custom" && (
-          <div className="border-border/40 flex flex-col gap-2 border-t pt-2">
-            <div className="flex items-center justify-between gap-1.5">
-              <NativeButton
-                size="sm"
-                type="button"
-                data-testid={`card-audio-choose-${slotId}`}
-                onClick={() => {
-                  stopPreview()
-                  setPickingSlot(slotId)
-                }}
-                className="bg-accent text-accent-foreground flex min-w-0 flex-1 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold"
-              >
-                <Music className="text-primary size-3.5 shrink-0" />
-                <span className="truncate">
-                  {url
-                    ? url.split("/").pop()
-                    : t("extensions:cardAudio.chooseAudio", "Choose Sound")}
-                </span>
-              </NativeButton>
-              {url && (
-                <>
-                  <NativeButton
-                    size="sm"
-                    type="button"
-                    data-testid={`card-audio-preview-${slotId}`}
-                    onClick={() => togglePreview(slotId, url, volume)}
-                    title={
-                      playingSlot === slotId
-                        ? t("extensions:cardAudio.previewStop", "Stop")
-                        : t("extensions:cardAudio.previewPlay", "Play")
-                    }
-                    className="bg-primary/15 text-primary hover:bg-primary/25 flex size-7 shrink-0 items-center justify-center rounded-lg"
-                  >
-                    {playingSlot === slotId ? (
-                      <Square className="size-3.5" />
-                    ) : (
-                      <Play className="size-3.5" />
-                    )}
-                  </NativeButton>
-                  <NativeButton
-                    size="sm"
-                    type="button"
-                    data-testid={`card-audio-remove-${slotId}`}
-                    onClick={() => {
-                      stopPreview()
-                      onChange(undefined)
-                    }}
-                    title={t(
-                      "extensions:cardAudio.removeFromCard",
-                      "Remove from Card",
-                    )}
-                    className="bg-accent text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-lg hover:text-red-500"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </NativeButton>
-                </>
-              )}
-            </div>
-
-            {url && (
-              <div className="flex items-center justify-between gap-3 text-[11px]">
-                <label className="text-muted-foreground flex items-center gap-1.5 font-semibold">
-                  <input
-                    type="checkbox"
-                    data-testid={`card-audio-loop-${slotId}`}
-                    checked={loop}
-                    onChange={(e) =>
-                      onChange({
-                        mode: "custom",
-                        url,
-                        volume,
-                        loop: e.target.checked,
-                      })
-                    }
-                    className="accent-primary rounded"
-                  />
-                  {t("extensions:cardAudio.loop", "Loop")}
-                </label>
-                <div className="flex flex-1 items-center gap-1.5">
-                  <span className="text-muted-foreground shrink-0 font-semibold">
-                    {Math.round(volume * 100)}%
-                  </span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.05}
-                    data-testid={`card-audio-volume-${slotId}`}
-                    value={volume}
-                    onChange={(e) =>
-                      onChange({
-                        mode: "custom",
-                        url,
-                        volume: Number(e.target.value),
-                        loop,
-                      })
-                    }
-                    aria-label={`${label} — ${t("extensions:audio.volume")}`}
-                    className="accent-primary w-full cursor-pointer"
-                  />
-                </div>
-              </div>
+        <label
+          className="text-foreground text-xs font-medium"
+          id={`card-audio-label-${key}`}
+        >
+          {label}
+        </label>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <StudioSelect
+            ariaLabel={label}
+            dataTestId={`card-audio-mode-${key}`}
+            className="min-w-0 flex-1 [&>span]:truncate"
+            value={mode}
+            onChange={(next) => {
+              stopPreview()
+              setFailed(null)
+              if (next === "inherit") change(target, undefined)
+              else if (next === "mute")
+                change(target, { mode: "mute", volume: 0, loop: false })
+              else setPicking(target)
+            }}
+            items={[
+              { value: "inherit", label: defaultLabel },
+              { value: "mute", label: noSound },
+              {
+                value: "custom",
+                label:
+                  mode === "custom"
+                    ? name(value)
+                    : t("extensions:audioPacks.choose"),
+              },
+            ]}
+          />
+          {mode === "custom" && (
+            <NativeButton
+              type="button"
+              size="sm"
+              className="bg-accent text-accent-foreground size-9 shrink-0 p-0"
+              data-testid={`card-audio-choose-${key}`}
+              aria-label={t("extensions:audioPacks.choose")}
+              onClick={() => {
+                stopPreview()
+                setPicking(target)
+              }}
+            >
+              <Music className="size-4" />
+            </NativeButton>
+          )}
+          <NativeButton
+            type="button"
+            size="sm"
+            className="bg-accent text-accent-foreground size-9 shrink-0 p-0"
+            disabled={!value.url || value.volume === 0}
+            data-testid={`card-audio-preview-${key}`}
+            aria-label={t(
+              playing === key
+                ? "extensions:audioPacks.stop"
+                : "extensions:audioPacks.play",
+              { name: name(value) },
             )}
+            onClick={() => preview(key, value)}
+          >
+            {playing === key ? (
+              <Square className="size-4" />
+            ) : (
+              <Play className="size-4" />
+            )}
+          </NativeButton>
+        </div>
+        {failed === key && (
+          <p role="status" className="text-muted-foreground text-xs">
+            {t("extensions:cardAudio.previewError")}
+          </p>
+        )}
+        {mode === "custom" && value.url && (
+          <div className="flex items-center gap-2 text-xs">
+            {target.kind === "music" && (
+              <label className="flex items-center gap-1.5">
+                <input
+                  type="checkbox"
+                  className="accent-primary"
+                  checked={value.loop}
+                  data-testid={`card-audio-loop-${key}`}
+                  onChange={(event) =>
+                    change(target, {
+                      mode: "custom",
+                      url: value.url,
+                      volume: value.volume,
+                      loop: event.target.checked,
+                    })
+                  }
+                />
+                {t("extensions:cardAudio.loop")}
+              </label>
+            )}
+            <input
+              className="accent-primary min-w-0 flex-1"
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              data-testid={`card-audio-volume-${key}`}
+              aria-label={t("extensions:audioPacks.volumeFor", { name: label })}
+              value={value.volume}
+              onChange={(event) =>
+                change(target, {
+                  mode: "custom",
+                  url: value.url,
+                  volume: Number(event.target.value),
+                  loop: value.loop,
+                })
+              }
+            />
+            <span className="text-muted-foreground tabular-nums">
+              {Math.round(value.volume * 100)}%
+            </span>
           </div>
         )}
       </div>
     )
   }
-
-  /* oxlint-enable max-params */
+  const groups = cardEffectGroups(
+    kind === "scene" ? "scene" : selectedKind === "survey" ? "survey" : "quiz",
+    scene,
+  )
   return (
-    <ConfigSection
-      title={
-        kind === "scene"
-          ? t("extensions:cardAudio.sceneTitle", "Card Audio")
-          : t("extensions:cardAudio.title", "Card Audio Cues")
-      }
+    <details
+      className="border-accent rounded-xl border"
+      data-testid="card-audio-config"
+      open={expanded}
+      onToggle={(event) => {
+        setExpanded(event.currentTarget.open)
+        if (!event.currentTarget.open) {
+          stopPreview()
+          setPicking(null)
+        }
+      }}
     >
-      <div data-testid="card-audio-section" className="flex flex-col gap-2.5">
-        {kind === "scene"
-          ? renderSlotRow(
-              "scene",
-              t("extensions:cardAudio.sceneTitle", "Card Audio"),
-              sceneAudio,
-              false,
-              (next) =>
-                changeSceneAudio(
-                  next
-                    ? {
-                        mode: next.mode,
-                        url: next.url,
-                        volume: next.volume,
-                        loop: next.loop ?? false,
-                      }
-                    : undefined,
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        <Volume2 className="size-4 shrink-0" />
+        {t("extensions:cardAudio.soundAndEffects")}
+        <ChevronDown className="ms-auto size-4 shrink-0" />
+      </summary>
+      {expanded && (
+        <div
+          data-testid="card-audio-section"
+          className="flex min-w-0 flex-col gap-4 px-3 pb-3"
+        >
+          {kind === "scene"
+            ? row(
+                { kind: "music", key: "scene" },
+                t("extensions:cardAudio.backgroundMusic"),
+              )
+            : QUESTION_SLOTS.map(({ key, slot }) =>
+                row(
+                  { kind: "music", key },
+                  t(`extensions:audioPacks.slots.${slot}`),
                 ),
-            )
-          : QUESTION_SLOTS.map((slot) =>
-              renderSlotRow(
-                slot.key,
-                t(slot.labelKey, slot.fallback),
-                activeCues[slot.key],
-                slot.defaultLoop,
-                (next) => updateQuestionSlot(slot.key, next),
-              ),
-            )}
-      </div>
-
+              )}
+          {groups.length > 0 && (
+            <details className="border-accent border-t pt-3">
+              <summary className="cursor-pointer text-xs font-semibold">
+                {t("extensions:audioPacks.effects")}
+              </summary>
+              <div className="mt-3 flex flex-col gap-4">
+                {groups.map((group) => (
+                  <div key={group.key} className="flex flex-col gap-3">
+                    {group.key !== "effects" && (
+                      <span className="text-muted-foreground text-xs">
+                        {t(`extensions:audioPacks.slots.${group.key}`)}
+                      </span>
+                    )}
+                    {group.ids.map((id) =>
+                      row(
+                        { kind: "effect", key: id },
+                        t(`extensions:audioPacks.events.${id}`),
+                      ),
+                    )}
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+        </div>
+      )}
       <MediaLibrary
-        open={pickingSlot !== null}
-        onOpenChange={(nextOpen) => {
-          if (!nextOpen) {
-            setPickingSlot(null)
-          }
+        open={picking !== null}
+        onOpenChange={(open) => {
+          if (!open) setPicking(null)
         }}
-        onSelect={handleSelectAudio}
+        onSelect={selectAudio}
         acceptType="audio"
       />
-    </ConfigSection>
+    </details>
   )
 }
-const CardAudioConfig = (props: CardAudioConfigProps = {}) => {
-  const { defaults } = useStudioEditor()
-  const { t } = useTranslation()
 
+export default function CardAudioConfig(props: CardAudioConfigProps = {}) {
+  const { currentQuestionId } = useQuizzEditor()
+  const { selectedTimelineId } = useStudioEditor()
+  // A pending picker or audition must never write into the next selected card.
   return (
-    <>
-      <LegacyCardAudioConfig {...props} />
-      {!isLegacyShowRollback(defaults) && (
-        <details className="border-accent rounded-xl border p-3">
-          <summary className="cursor-pointer text-xs font-semibold">
-            {t("extensions:audioPacks.cardMore")}
-          </summary>
-          <div className="mt-3">
-            <ThemeScopeControls section="audio" kind={props.kind} />
-          </div>
-        </details>
-      )}
-    </>
+    <CardAudioPanel
+      key={`${props.kind ?? "question"}:${selectedTimelineId ?? currentQuestionId ?? ""}`}
+      {...props}
+    />
   )
 }
-
-export default CardAudioConfig

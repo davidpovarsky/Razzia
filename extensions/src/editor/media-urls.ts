@@ -38,6 +38,10 @@ export function collectEditorMediaUrls(
         }
       }
 
+      for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
+        if (effect.url && effect.mode === "custom") urls.add(effect.url)
+      }
+
       if (pq.audioCues?.showQuestion?.url) {
         urls.add(pq.audioCues.showQuestion.url)
       }
@@ -63,6 +67,10 @@ export function collectEditorMediaUrls(
 
         if (scene.background?.url) {
           urls.add(scene.background.url)
+        }
+
+        for (const effect of Object.values(scene.audio?.effects ?? {})) {
+          if (effect.url && effect.mode === "custom") urls.add(effect.url)
         }
 
         if (scene.audio?.url) {

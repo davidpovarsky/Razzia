@@ -1,6 +1,7 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { z } from "zod"
 import { type CueId } from "./constants.js"
+import { SOUND_EFFECT_IDS } from "./sound-events"
 import { lottieMetaSchema } from "./lottie.js"
 import { isSafeMediaUrl, safeMediaUrlSchema } from "./media.js"
 
@@ -108,7 +109,14 @@ export const QUESTION_AUDIO_CUE_KEYS = [
 
 export type QuestionAudioCueKey = (typeof QUESTION_AUDIO_CUE_KEYS)[number]
 
+export const cardSoundEffectsSchema = z.partialRecord(
+  z.enum(SOUND_EFFECT_IDS),
+  cardAudioCueOverrideSchema,
+)
+export type CardSoundEffects = z.infer<typeof cardSoundEffectsSchema>
+
 export const cardAudioOverridesSchema = z.strictObject({
+  effects: cardSoundEffectsSchema.optional(),
   showQuestion: cardAudioCueOverrideSchema.optional(),
   answersMusic: cardAudioCueOverrideSchema.optional(),
   revealResults: cardAudioCueOverrideSchema.optional(),
@@ -545,6 +553,7 @@ export const isQuestionCardBlankForConversion = (
       showQuestion?: { mode?: string; url?: string }
       answersMusic?: { mode?: string; url?: string }
       revealResults?: { mode?: string; url?: string }
+      effects?: CardSoundEffects
     }
     interlude?: { enabled?: boolean; mediaUrl?: string; title?: string }
     questionEntrance?: { preset?: string }
@@ -602,7 +611,10 @@ export const isQuestionCardBlankForConversion = (
     cues &&
     ((cues.showQuestion && cues.showQuestion.mode !== "inherit") ||
       (cues.answersMusic && cues.answersMusic.mode !== "inherit") ||
-      (cues.revealResults && cues.revealResults.mode !== "inherit"))
+      (cues.revealResults && cues.revealResults.mode !== "inherit") ||
+      Object.values(cues.effects ?? {}).some(
+        (effect) => effect.mode !== "inherit",
+      ))
   ) {
     return false
   }

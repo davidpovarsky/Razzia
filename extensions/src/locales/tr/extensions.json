@@ -811,6 +811,10 @@
     "overlayLabel": "Kontrast Katmanı"
   },
   "cardAudio": {
+    "soundAndEffects": "Ses ve efektler",
+    "backgroundMusic": "Arka plan müziği",
+    "defaultRecording": "Varsayılan – {{name}}",
+    "previewError": "Kayıt oynatılamadı.",
     "title": "Kart Ses Efektleri",
     "sceneTitle": "Kart Sesi",
     "modeInherit": "Varsayılan",

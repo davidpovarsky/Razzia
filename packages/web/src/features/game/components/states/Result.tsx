@@ -1,5 +1,6 @@
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
+import { useExtensionState } from "@razzia/web/features/game/contexts/extension-state-context"
 import { SFX } from "@razzia/web/features/game/utils/constants"
 import { useEffect } from "react"
 import { NativeRazziaPlayerResult } from "@razzia/extensions/presentation"
@@ -13,6 +14,7 @@ const Result = ({
   data: { correct, message, points, myPoints, rank, aheadOfMe },
 }: Props) => {
   const { updatePlayer } = usePlayerStore()
+  const extensionState = useExtensionState()
 
   const [sfxResults] = useSound(SFX.RESULTS_SOUND, {
     volume: 0.2,
@@ -21,7 +23,7 @@ const Result = ({
   useEffect(() => {
     updatePlayer(({ player }) => ({ player: { ...player, points: myPoints } }))
 
-    sfxResults()
+    if (!extensionState) sfxResults()
     // oxlint-disable-next-line
   }, [sfxResults])
 
