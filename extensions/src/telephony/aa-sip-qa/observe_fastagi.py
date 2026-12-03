@@ -48,11 +48,13 @@ class Probe:
             return f"os_error_{error.errno}"
         return "other_error"
 
-    def observe(self, owner, name, classify, succeeded):
+    def observe(self, owner, name, classify, succeeded, include=None):
         original = getattr(owner, name)
 
         @wraps(original)
         async def observed(*args, **kwargs):
+            if include is not None and not include(*args, **kwargs):
+                return await original(*args, **kwargs)
             kind = classify(*args, **kwargs)
             started = time.monotonic()
             try:
@@ -95,6 +97,13 @@ class Probe:
     def attach(self):
         module = self.module
         self.observe(module.AsyncAdapter, "send", adapter_stage, adapter_directive)
+        if hasattr(module.AsyncAdapter, "_send_attempts"):
+            self.observe(
+                module.AsyncAdapter, "_send_attempts",
+                lambda _adapter, payload, _deadline, **_kwargs: adapter_stage(None, payload) + ".retry",
+                adapter_directive,
+                include=lambda _adapter, _payload, _deadline, attempts: attempts == 1,
+            )
         self.observe(module.FastChannel, "exchange", channel_stage, lambda _: "response")
         self.observe(module.FastChannel, "environment", lambda *_: "agi.environment", lambda _: "received")
         self.observe(module.FastChannel, "monitor", lambda *_: "agi.monitor", lambda _: "eof_or_hangup")
@@ -133,6 +142,7 @@ def channel_stage(_channel, command):
 
 
 def main():
+    sys.dont_write_bytecode = True
     source = Path(sys.argv[1]).resolve(strict=True)
     spec = spec_from_file_location("qa_fastagi_target", source)
     module = module_from_spec(spec)
