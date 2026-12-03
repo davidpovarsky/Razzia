@@ -8,10 +8,10 @@ export class PasswordWorkAdmission {
   private active = 0
   private readonly pending: Array<() => void> = []
 
-  constructor(
-    private readonly maxActive = 4,
-    private readonly maxQueued = 32,
-  ) {
+  private readonly maxActive: number
+  private readonly maxQueued: number
+
+  constructor(maxActive = 4, maxQueued = 32) {
     if (
       !Number.isInteger(maxActive) ||
       maxActive < 1 ||
@@ -20,6 +20,9 @@ export class PasswordWorkAdmission {
     ) {
       throw new Error("Password work admission limits must be bounded integers")
     }
+
+    this.maxActive = maxActive
+    this.maxQueued = maxQueued
   }
 
   run<T>(work: () => Promise<T>): Promise<T> {
