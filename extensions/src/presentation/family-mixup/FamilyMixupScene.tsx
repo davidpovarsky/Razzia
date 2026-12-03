@@ -415,7 +415,7 @@ function FamilyFeatureArt({ art, paused = false }: { art: string; paused?: boole
   return (
     <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
       <i className="fm-feature-plinth" />
-      <img src={base + "/interims/" + art + ".webp"} alt="" />
+      <img src={"/tadazz-show/family-mixup/interims/" + art + ".webp"} alt="" />
     </div>
   )
 }
