@@ -410,6 +410,7 @@ function CardAudioPanel({
     <details
       className="border-accent rounded-xl border"
       data-testid="card-audio-config"
+      data-studio-help="audio"
       open={expanded}
       onToggle={(event) => {
         setExpanded(event.currentTarget.open)
