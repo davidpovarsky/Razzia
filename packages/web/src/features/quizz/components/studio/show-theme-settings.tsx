@@ -409,7 +409,10 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                 })}
               </div>
             </details>
-            <details className="border-accent rounded-lg border p-3">
+            <details
+              className="border-accent rounded-lg border p-3"
+              data-studio-help="audio"
+            >
               <summary className="text-foreground cursor-pointer text-sm font-semibold">
                 {t("extensions:themes.sections.audio")}
               </summary>

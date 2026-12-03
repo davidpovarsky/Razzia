@@ -298,6 +298,7 @@ export function useStudioTimelineSidebar({
     <div
       className="ux-add-screen studio-next-add-screen"
       data-testid="studio-add-controls"
+      data-studio-help="add"
     >
       <div
         className="studio-next-add-group"

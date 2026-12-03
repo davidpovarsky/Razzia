@@ -64,7 +64,7 @@ const QuestionEditor = () => {
           dock: true,
           content: (
             <StudioElementInspector>
-              <div className="native-editor-fields">
+              <div className="native-editor-fields" data-studio-help="question">
                 <StudioCardKindBar embedded />
                 <EditorStageFitNotice question={currentQuestion} />
                 <div data-studio-edit-target="title">

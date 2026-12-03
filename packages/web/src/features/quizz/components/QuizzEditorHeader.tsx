@@ -113,7 +113,10 @@ const QuizzEditorHeader = () => {
           <span className="sr-only">{ux("Back to my games")}</span>
         </Button>
         {/* Title input */}
-        <div className="studio-next-document-title flex min-w-0 items-center">
+        <div
+          className="studio-next-document-title flex min-w-0 items-center"
+          data-studio-help="title"
+        >
           <Controller
             control={control}
             name="subject"
@@ -159,6 +162,7 @@ const QuizzEditorHeader = () => {
             type="button"
             className="ux-editor-secondary studio-header-preview"
             data-testid="editor-preview-btn"
+            data-studio-help="preview"
             disabled={!canSave}
             aria-label={ux("Play")}
             title={ux("Play")}
@@ -174,6 +178,7 @@ const QuizzEditorHeader = () => {
             disabled={isSaving || !canSave}
             aria-busy={isSaving}
             data-testid="editor-save-btn"
+            data-studio-help="save"
           >
             <Save size={15} aria-hidden="true" />
             {t("common:save")}

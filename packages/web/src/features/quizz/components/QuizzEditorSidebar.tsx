@@ -156,6 +156,7 @@ const QuizzEditorSidebar = () => {
   return (
     <aside
       data-testid="editor-timeline"
+      data-studio-help="timeline"
       className="bg-background z-10 m-2 flex max-h-56 w-[calc(100%-1rem)] shrink-0 flex-col gap-2 overflow-y-auto rounded-xl p-2.5 shadow-sm lg:m-3 lg:max-h-none lg:w-64 lg:p-3 xl:w-72"
     >
       {timelineControls.addControls}

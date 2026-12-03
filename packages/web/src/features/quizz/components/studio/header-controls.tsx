@@ -14,6 +14,7 @@ import AlertDialog from "@razzia/web/components/AlertDialog"
 import { useTranslation } from "react-i18next"
 import { DropdownMenu } from "radix-ui"
 import { MoreHorizontal } from "lucide-react"
+import { StudioHelpButton } from "./studio-help"
 
 export function StudioHeaderNavigation({
   disabled = false,
@@ -36,6 +37,7 @@ export function StudioHeaderNavigation({
       size="sm"
       type="button"
       data-testid={`studio-tab-${tab}`}
+      data-studio-help={tab === "questions" ? "question" : tab}
       aria-pressed={activeTab === tab}
       aria-controls="studio-content"
       onClick={() => setActiveTab(tab)}
@@ -54,6 +56,7 @@ export function StudioHeaderNavigation({
               type="button"
               className="studio-header-more ux-editor-secondary"
               data-testid="studio-navigation-menu"
+              data-studio-help="history"
               aria-label={
                 i18n.dir() === "rtl"
                   ? "ניווט ופעולות נוספות"
@@ -84,6 +87,7 @@ export function StudioHeaderNavigation({
           </DropdownMenu.Portal>
         </DropdownMenu.Root>
         {tabs.slice(3).map(button)}
+        <StudioHelpButton />
       </nav>
     </div>
   )

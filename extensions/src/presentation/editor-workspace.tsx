@@ -231,6 +231,10 @@ export function EditorWorkspace({
                 className="editor-workspace-toggle"
                 classNameContent="editor-workspace-toggle-content"
                 data-testid={`editor-panel-toggle-${panel.id}`}
+                data-studio-help-panel-toggle={panel.id}
+                data-studio-help={
+                  panel.id === "timeline" ? "timeline" : "question"
+                }
                 aria-label={panel.label}
                 title={panel.label}
                 aria-expanded={active === panel.id || docked.has(panel.id)}
@@ -268,6 +272,7 @@ export function EditorWorkspace({
         <div
           className="editor-workspace-canvas"
           data-testid="editor-workspace-canvas"
+          data-studio-help="canvas"
         >
           {children}
         </div>
@@ -299,6 +304,7 @@ export function EditorWorkspace({
             }}
             className={`editor-workspace-panel editor-workspace-panel-${panel.side ?? "right"}`}
             data-testid={`editor-panel-${panel.id}`}
+            data-studio-help-panel={panel.id}
             data-docked={isDocked}
             hidden={!visible}
             inert={!visible}

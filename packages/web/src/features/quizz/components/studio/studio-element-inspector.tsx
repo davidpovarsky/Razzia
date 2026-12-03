@@ -325,6 +325,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
       ref={inspectorRef}
       className="studio-element-inspector"
       data-testid="studio-element-inspector"
+      data-studio-help="question"
       data-selected-element={id ?? ""}
     >
       {id && (
@@ -359,6 +360,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                   key={key}
                   type="button"
                   role="tab"
+                  data-studio-help-inspector-tab={key}
                   aria-selected={tab === key}
                   onClick={() => setTab(key)}
                 >
@@ -368,6 +370,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
           </div>
           <section
             className="studio-property-section"
+            data-studio-help={tab === "design" ? "appearance" : "question"}
             role="tabpanel"
             aria-label={label}
           >
@@ -619,7 +622,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
         )}
         {children}
       </div>
-      <details className="studio-layer-list">
+      <details className="studio-layer-list" data-studio-help="layers">
         <summary>
           <Layers size={16} />
           {say("שכבות", "Layers")}

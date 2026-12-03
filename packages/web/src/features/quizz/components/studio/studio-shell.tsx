@@ -25,6 +25,7 @@ import { List } from "lucide-react"
 import "./studio-next.css"
 import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
 import { StudioNextCatalogue } from "./studio-next-catalogue"
+import { StudioHelpProvider } from "./studio-help"
 
 const StudioContent = () => {
   const { activeTab, selectedTimelineItem, setActiveTab } = useStudioEditor()
@@ -63,7 +64,10 @@ const StudioContent = () => {
 
   if (activeTab === "design") {
     return (
-      <div className="studio-next-page min-h-0 flex-1 overflow-auto p-4">
+      <div
+        className="studio-next-page min-h-0 flex-1 overflow-auto p-4"
+        data-studio-help="design-page"
+      >
         <ShowThemeSettings />
       </div>
     )
@@ -84,7 +88,10 @@ const StudioContent = () => {
 
   if (activeTab === "participants") {
     return (
-      <div className="studio-next-page min-h-0 flex-1 overflow-auto">
+      <div
+        className="studio-next-page min-h-0 flex-1 overflow-auto"
+        data-studio-help="participants-page"
+      >
         <StudioParticipantsPage />
       </div>
     )
@@ -92,7 +99,10 @@ const StudioContent = () => {
 
   if (activeTab === "settings") {
     return (
-      <div className="studio-next-page min-h-0 flex-1 overflow-auto">
+      <div
+        className="studio-next-page min-h-0 flex-1 overflow-auto"
+        data-studio-help="settings-page"
+      >
         <StudioSettingsPage />
       </div>
     )
@@ -150,26 +160,29 @@ export const StudioShell = () => {
       <InstalledThemeCatalogProvider>
         <StudioEditorProvider>
           <StudioNextUiProvider>
-            <div
-              dir={i18n.dir()}
-              className="native-editor-shell studio-next relative flex max-w-full flex-col"
-            >
-              <StudioNextReviewNotice />
-              <QuizzEditorHeader />
-              {isSubmitting && (
-                <p role="status" className="sr-only">
-                  {t("common:loading")}
-                </p>
-              )}
+            <StudioHelpProvider>
               <div
-                id="studio-content"
-                aria-busy={isSubmitting}
-                className="flex min-h-0 min-w-0 flex-1 flex-col"
+                dir={i18n.dir()}
+                data-studio-help-root
+                className="native-editor-shell studio-next relative flex max-w-full flex-col"
               >
-                <StudioContent />
+                <StudioNextReviewNotice />
+                <QuizzEditorHeader />
+                {isSubmitting && (
+                  <p role="status" className="sr-only">
+                    {t("common:loading")}
+                  </p>
+                )}
+                <div
+                  id="studio-content"
+                  aria-busy={isSubmitting}
+                  className="flex min-h-0 min-w-0 flex-1 flex-col"
+                >
+                  <StudioContent />
+                </div>
+                <StudioNextCatalogue />
               </div>
-              <StudioNextCatalogue />
-            </div>
+            </StudioHelpProvider>
           </StudioNextUiProvider>
         </StudioEditorProvider>
       </InstalledThemeCatalogProvider>
