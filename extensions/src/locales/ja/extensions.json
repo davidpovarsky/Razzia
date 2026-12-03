@@ -746,7 +746,7 @@
     "sheetHelp": "参照用の説明です。このシートはゲームには取り込まれません。",
     "advancedLinking": "例えば、QuestionsのQ01は、対応するAnswersの各行にあるQ01、およびTimelineの行にあるquestionKeyと一致させる必要があります。Timelineから参照されている質問だけがショーに表示されます。",
     "advancedTime": "timeSecondsとdurationSecondsの単位は秒です。durationMsの単位はミリ秒です（3000 = 3秒）。",
-    "advancedMedia": "画像にはimageUrlと内容を説明するaltテキストを使用します。displayにはtext、image、bothを指定できます。対応するHTTPSまたは/media/リンクを使用してください。シート上に貼り付けた画像はインポートされません。",
+    "advancedMedia": "HTTPSの画像URL、またはTadazzの組み込みメディアやアップロード済みメディアのURLを使用し、内容を説明するaltテキストを追加してください。サンプルの/tadazz-show/...のURLはそのまま使用してください。Excelのセルに貼り付けた画像はインポートされません。",
     "fileRules": "5 MB以下の.xlsx形式で保存してください。Google SheetsやLibreOfficeのファイルは、Excel .xlsx形式でエクスポートします。Excelインポートでは.xlsやCSVは使用できません。",
     "valuesRules": "数式やマクロではなく、通常の値を入力してください。データ表のセルは結合しないでください。",
     "headerRules": "テンプレートの見出しは変更しないでください。シンプルな形式では、データシート1枚とHelpシートを使用できます。ショー全体の形式では、相互に参照する複数のシートを使用します。",

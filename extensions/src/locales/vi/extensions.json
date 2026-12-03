@@ -746,7 +746,7 @@
     "sheetHelp": "Hướng dẫn để tham khảo. Trang tính này không được đưa vào trò chơi.",
     "advancedLinking": "Ví dụ, Q01 trong Questions phải khớp với Q01 trong các hàng Answers tương ứng và với questionKey ở hàng Timeline của câu hỏi đó. Câu hỏi chỉ xuất hiện trong chương trình khi được Timeline tham chiếu.",
     "advancedTime": "timeSeconds và durationSeconds tính bằng giây; durationMs tính bằng mili giây (3000 = 3 giây).",
-    "advancedMedia": "Hình ảnh dùng imageUrl và văn bản alt mô tả nội dung. display có thể là text, image hoặc both. Dùng liên kết HTTPS hoặc /media/ được hỗ trợ; hình ảnh dán trực tiếp lên trang tính sẽ không được nhập.",
+    "advancedMedia": "Dùng URL hình ảnh HTTPS hoặc URL của nội dung đa phương tiện có sẵn hay đã tải lên Tadazz, kèm văn bản alt mô tả nội dung. Giữ nguyên URL /tadazz-show/... trong ví dụ. Hình ảnh dán vào ô Excel sẽ không được nhập.",
     "fileRules": "Lưu dưới dạng .xlsx, tối đa 5 MB. Xuất tệp Google Sheets hoặc LibreOffice sang Excel .xlsx. Trình nhập Excel không chấp nhận .xls hoặc CSV.",
     "valuesRules": "Dùng giá trị thông thường, không dùng công thức hoặc macro. Không gộp ô trong các bảng dữ liệu.",
     "headerRules": "Giữ nguyên các tiêu đề của mẫu. Sổ làm việc đơn giản chấp nhận một trang tính dữ liệu cùng với Help; chương trình hoàn chỉnh dùng các trang tính có liên kết với nhau.",
