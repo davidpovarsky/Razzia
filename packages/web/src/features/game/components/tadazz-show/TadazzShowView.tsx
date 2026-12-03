@@ -8,6 +8,7 @@ import { STATUS, type Status } from "@razzia/common/types/game/status"
 import {
   EXTENSION_EVENTS,
   resolveThemeEffect,
+  resolveThemeBackdrop,
   isCreatingWorldsPreset,
   isOriginalThemeId,
   type CardAudioOverrides,
@@ -338,25 +339,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       : undefined
   const authoredBackdrop = resolveStageBackdrop(extensionState)
   const themeSlot = themeSlotForScene(scene)
-  const scopedBackground =
-    theme.scopeOverrides.roles?.[role]?.slots?.[themeSlot]?.mediaUrl ??
-    theme.scopeOverrides.slots?.[themeSlot]?.mediaUrl
-  const themeBackground = theme.slots[themeSlot]
-  let backdrop = authoredBackdrop
-
-  if ((!authoredBackdrop || scopedBackground) && themeBackground.mediaUrl) {
-    backdrop = {
-      url: themeBackground.mediaUrl,
-      fit: compositionRoot?.props.fit ?? themeBackground.fit ?? "cover",
-      position: "center",
-      overlayOpacity: 0,
-    }
-  } else if (authoredBackdrop) {
-    backdrop = {
-      ...authoredBackdrop,
-      fit: compositionRoot?.props.fit ?? authoredBackdrop.fit,
-    }
-  }
+  const backdrop = resolveThemeBackdrop(theme, themeSlot, authoredBackdrop)
 
   const originalFamily =
     theme.definition.rendererId === "tadazz-original-stage" &&
@@ -1524,6 +1507,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           data-testid="tadazz-show"
           data-show-theme={theme.definition.id}
           data-show-theme-version={theme.definition.version}
+          data-theme-inheritance={theme.slots[themeSlot].inheritance}
           data-theme-fallback={
             theme.diagnostics.some(
               (diagnostic) => diagnostic.code === "unknown-theme",
@@ -1666,6 +1650,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 {useV4 ? (
                   <TadazzV4StageAdapter
                     ref={stageRef}
+                    themeSlot={themeSlot}
                     labels={labels}
                     v4Labels={
                       guessOffLook

@@ -10,6 +10,7 @@ import {
   SHOW_THEME_ROLES,
   SHOW_THEME_SLOTS,
   themeAssetUrlSchema,
+  themeInheritanceSchema,
   themeIdSchema,
   themeVersionSchema,
 } from "./selection"
@@ -48,6 +49,9 @@ const variant = z.strictObject({
   id,
   labelKey: z.string().min(1).max(160),
   rendererId: z.enum([...TRUSTED_SLOT_RENDERERS, ...ORIGINAL_SLOT_RENDERERS]),
+  inheritance: themeInheritanceSchema.optional(),
+  /** A declared visual variant can choose a tone without inspecting authored text. */
+  surfaceTone: z.enum(["light", "dark"]).optional(),
   backgroundAssetId: id.optional(),
   logoAssetId: id.optional(),
   mediaAssetId: id.optional(),

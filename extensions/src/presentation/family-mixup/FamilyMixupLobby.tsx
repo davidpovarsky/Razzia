@@ -25,7 +25,7 @@ export function FamilyMixupLobby({
   const { t } = useTranslation()
 
   return (
-    <FamilyFrame className="fm-lobby">
+    <FamilyFrame slot="lobby" className="fm-lobby">
       <h1 className="fm-lobby-heading">Get the family together.</h1>
       <section
         className="fm-join-panel"

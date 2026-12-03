@@ -1,3 +1,4 @@
+import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import type { BackgroundPosition } from "../../core/card-appearance"
 import type { AnswerImageTreatment } from "../../core/media"
 
@@ -261,6 +262,7 @@ export interface TadazzV4LivePlayback {
 }
 
 export interface TadazzV4StageProps {
+  themeSlot?: ShowThemeSlotId
   initialScene?: TadazzV4Scene
   initialData?: TadazzV4Data
   assetBase?: string

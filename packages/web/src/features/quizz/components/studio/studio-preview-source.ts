@@ -190,8 +190,15 @@ export function useStudioCatalogueSource() {
   const { defaults } = useStudioEditor()
   const { i18n } = useTranslation()
   const locale = defaults.presentationLocale ?? i18n.language
+  const registry = useInstalledThemeCatalog()
   const source = useMemo(() => {
     const he = locale.startsWith("he")
+    const theme = resolveShowTheme({
+      selection: defaults.showTheme,
+      role: "manager",
+      registry,
+    }).definition
+    const catalogueImage = theme.assets.find((asset) => asset.id === theme.posterAssetId)?.url
     const words = he
       ? ["ירושלים", "חיפה", "תל אביב", "באר שבע"]
       : ["Jerusalem", "Haifa", "Tel Aviv", "Beersheba"]
@@ -218,7 +225,7 @@ export function useStudioCatalogueSource() {
           key: "CAT_MEDIA",
           kind: "media",
           mediaType: "image",
-          mediaUrl: "/tadazz-show/v4/creating-worlds-intro.png",
+          mediaUrl: catalogueImage ?? "/tadazz-show/v4/tadazz-brand-logo.png",
           title: he ? "תמונה שמספרת סיפור" : "A picture tells a story",
         },
         {
@@ -278,6 +285,7 @@ export function useStudioCatalogueSource() {
     defaults.showComposition,
     defaults.presentationLocale,
     locale,
+    registry,
   ])
   const admission = useStudioThemeAdmission(source)
   return {

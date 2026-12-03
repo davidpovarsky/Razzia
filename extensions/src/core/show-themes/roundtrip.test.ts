@@ -43,7 +43,7 @@ function fixture() {
   const theme = createDefaultShowTheme()
   theme.overrides = {
     audio: { answersMusic: { muted: true } },
-    slots: { question: { mediaUrl: "/media/show.png", fit: "contain" } },
+    slots: { question: { mediaUrl: "/media/show.png", fit: "contain", inheritance: "extended" } },
   }
   extras.defaults.showTheme = theme
   extras.defaults.showTheme.legacyPolicy = "theme-defaults"
@@ -67,7 +67,7 @@ function fixture() {
     themeOverrides: {
       themeId: theme.id,
       themeVersion: theme.version,
-      overrides: { slots: { question: { mediaUrl: "/media/question.png" } } },
+      overrides: { slots: { question: { mediaUrl: "/media/question.png", inheritance: "independent" } } },
       history: [
         {
           themeId: "archived-theme",
@@ -87,7 +87,7 @@ function fixture() {
     themeOverrides: {
       themeId: theme.id,
       themeVersion: theme.version,
-      overrides: { audio: { zzTransition: { muted: true } } },
+      overrides: { audio: { zzTransition: { muted: true } }, slots: { interlude: { inheritance: "inherited" } } },
     },
   }
   extras.timeline.unshift({

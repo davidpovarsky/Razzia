@@ -1,3 +1,8 @@
+import { familyMixupTheme } from "../../core/show-themes/family-mixup-theme"
+import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
+import type { ShowThemeSlotId } from "../../core/show-themes/selection"
+import { useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
+import { themeSlotForSceneKind, themeSlotForStageScene } from "../show-themes/scene"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
@@ -21,7 +26,6 @@ import {
 import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { GoldTrophy } from "../tadazz-show/GoldTrophy"
 
-const base = "/tadazz-show/family-mixup"
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
 const questions = new Set<TadazzV4Scene>([
   "question",
@@ -43,7 +47,7 @@ export function FamilyBrand() {
   const title = useContext(FamilyShowTitle)
   return (
     <div className="fm-brand">
-      <img src="/tadazz-show/v4/tadazz-brand-logo.png" alt="TADAZZ!" />
+      <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />
       <span dir="auto">
         {title && title !== demoTitle ? title : "Family Mix-Up!"}
       </span>
@@ -52,12 +56,15 @@ export function FamilyBrand() {
 }
 
 export function FamilyEmblem({ hero = false }: { hero?: boolean }) {
+  const theme = useOptionalShowTheme()
+  const definition = theme?.definition.id === "family-mixup" ? theme.definition : familyMixupTheme
+  const emblem = definition.assets.find((asset) => asset.id === "family-mixup.family-emblem")?.url
   return (
     <div
       className={`fm-emblem ${hero ? "fm-emblem-hero" : ""}`}
       aria-hidden="true"
     >
-      <img src={`${base}/family-emblem-jewish-20261203.webp`} alt="" />
+      {emblem && <img src={emblem} alt="" />}
       <i className="fm-plinth" />
     </div>
   )
@@ -65,27 +72,25 @@ export function FamilyEmblem({ hero = false }: { hero?: boolean }) {
 
 export function FamilyFrame({
   children,
-  dark = false,
+  slot = "question",
   className = "",
 }: {
   children: ReactNode
-  dark?: boolean
+  slot?: ShowThemeSlotId
   className?: string
 }) {
+  const theme = useOptionalShowTheme()
+  const activeSlot = useThemeVisualSlot() ?? slot
+  const visual = theme?.slots[activeSlot]
+  const independent = visual?.inheritance === "independent"
+  const dark = !independent && visual?.surfaceTone === "dark"
   return (
     <div
       className={`fm-world ${dark ? "fm-dark" : ""} ${className}`}
       data-original-layout="family-studio"
+      data-family-inheritance={visual?.inheritance ?? "inherited"}
     >
-      {dark && (
-        <img
-          className="fm-dark-backdrop"
-          src={`${base}/stage-finale.webp`}
-          alt=""
-          aria-hidden="true"
-        />
-      )}
-      <FamilyBrand />
+      {!independent && <FamilyBrand />}
       {children}
     </div>
   )
@@ -321,6 +326,7 @@ function FamilyQuestion({
       data.mode === "quiz" ? labels.correctAnswer : labels.audienceResults
   return (
     <FamilyFrame
+      slot={themeSlotForStageScene(scene)}
       className={`fm-question-world ${hasPicture ? "fm-with-picture" : ""} ${images ? "fm-with-answer-images" : ""}`}
     >
       {data.showQuestionNumber !== false && data.number ? (
@@ -420,15 +426,12 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   const opening = scene.kind === "opening"
   const familyOpening =
     usesDemoCopy && opening && (!scene.title || scene.title === demoTitle)
-  const finale =
-    usesDemoCopy &&
-    (scene.id?.includes("round-6") || scene.title === "The Mega Finale")
   const closing = scene.kind === "closing"
   const decorated = scene.kind === "transition"
   const art = decorated ? familyInterimArt(scene.title) : undefined
   return (
     <FamilyFrame
-      dark={finale}
+      slot={themeSlotForSceneKind(scene.kind)}
       className={
         (decorated ? "fm-feature-event fm-calm " : "") +
         `fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`
@@ -485,7 +488,10 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
   const entries = data.teams ?? []
   const offset = entries.length > 4 ? Math.max(0, data.page ?? 0) * 4 : 0
   return (
-    <FamilyFrame className="fm-leaderboard fm-feature-board fm-calm">
+    <FamilyFrame
+      slot="leaderboard"
+      className="fm-leaderboard fm-feature-board fm-calm"
+    >
       <header className="fm-board-heading leader-head">
         <h2 data-studio-element="title">
           <StageFitText as="span" className="fm-board-title-fit" text={data.title || labels.leaderboard} minFontSize={50} />
@@ -546,7 +552,7 @@ export function FamilyMixupScene({
 
   if (scene === "round-recap") {
     return (
-      <FamilyFrame className="fm-recap-world">
+      <FamilyFrame slot="resultsReveal" className="fm-recap-world">
         <section className="fm-recap" data-testid="tadazz-screen-recap">
           <header className="fm-question q-frame" data-studio-element="title">
             <StageFitText
@@ -584,7 +590,7 @@ export function FamilyMixupScene({
     )
   if (isFullShowScene(scene))
     return (
-      <FamilyFrame className="fm-native-event">
+      <FamilyFrame slot={themeSlotForStageScene(scene)} className="fm-native-event">
         <FullShowSceneView scene={scene} data={data} />
       </FamilyFrame>
     )
@@ -639,7 +645,7 @@ export function FamilyMixupWinner({
   )
 
   return (
-    <FamilyFrame className="fm-champion fm-feature-winner fm-calm">
+    <FamilyFrame slot="closing" className="fm-champion fm-feature-winner fm-calm">
       <section className="fm-event-copy">
         {name && title && !repeatsHeading && (
           <h2

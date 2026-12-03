@@ -11,6 +11,8 @@ import {
   type ShowThemeRole,
   type ShowThemeSelection,
   type ThemeOverrides,
+  type ThemeInheritance,
+  type ShowThemeSlotId,
 } from "./selection"
 
 export interface ThemeDiagnostic {
@@ -36,6 +38,8 @@ export interface ResolvedShowTheme {
     ShowThemeDefinition["slots"]["question"]["variants"][number] & {
       mediaUrl?: string
       fit?: "cover" | "contain"
+      inheritance: ThemeInheritance
+      inheritanceExplicit: boolean
     }
   >
   audio: Record<
@@ -112,12 +116,17 @@ export function resolveShowTheme(input: {
   const slots = Object.fromEntries(
     SHOW_THEME_SLOTS.map((slot) => {
       const spec = definition.slots[slot]
-      const choice = mergeSelections(
+      const choices = [
         show.slots?.[slot],
         show.roles?.[input.role]?.slots?.[slot],
         scope.slots?.[slot],
         scope.roles?.[input.role]?.slots?.[slot],
-      )
+      ]
+      const choice = mergeSelections(...choices)
+      const explicitInheritance = choices
+        .map((value) => value?.inheritance)
+        .reverse()
+        .find((value) => value !== undefined)
       const selected = spec.variants.find(
         (variant) => variant.id === choice.variantId,
       )
@@ -139,11 +148,36 @@ export function resolveShowTheme(input: {
         mediaUrl = undefined
       }
 
+      const preferred = selected ?? fallback
+      // A local inherited/extended choice cannot accidentally keep an
+      // explicitly standalone variant from an earlier mode.
+      const variant = (
+        explicitInheritance === "inherited" && preferred.inheritance &&
+        preferred.inheritance !== "inherited"
+      ) || (
+        explicitInheritance === "extended" && preferred.inheritance === "independent"
+      ) ? (
+        spec.variants.find((item) =>
+          item.id === spec.defaultVariantId &&
+          (!item.inheritance || item.inheritance === "inherited"),
+        ) ?? spec.variants.find((item) =>
+          !item.inheritance || item.inheritance === "inherited",
+        ) ?? preferred
+      ) : preferred
+      // Historical, deliberately selected custom media remains a local extension.
+      // Only an explicit manifest/selection may opt a screen out of its theme.
+      const inheritance =
+        explicitInheritance ?? variant.inheritance ??
+        (mediaUrl ? "extended" : "inherited")
       return [
         slot,
         {
-          ...(selected ?? fallback),
-          ...(mediaUrl ? { mediaUrl, fit: choice.fit ?? "cover" } : {}),
+          ...variant,
+          inheritance,
+          inheritanceExplicit: explicitInheritance !== undefined || variant.inheritance !== undefined,
+          ...(mediaUrl && inheritance !== "inherited"
+            ? { mediaUrl, fit: choice.fit ?? "cover" }
+            : {}),
         },
       ]
     }),
@@ -238,8 +272,12 @@ export function themeSlotAsset(
 
   const selection = theme.slots[slot]
 
-  if (kind === "backgroundAssetId" && selection.mediaUrl) {
-    return selection.mediaUrl
+  if (kind === "backgroundAssetId") {
+    if (selection.mediaUrl) return selection.mediaUrl
+    if (selection.inheritance === "independent" &&
+        !theme.definition.slots[slot].variants.some(
+          (variant) => variant.id === selection.id && variant.inheritance === "independent",
+        )) return undefined
   }
 
   return theme.definition.assets.find((asset) => asset.id === selection[kind])
@@ -264,4 +302,37 @@ export function planThemeChange(
     requiresConfirmation:
       current.id !== next.id && Object.keys(current.overrides).length > 0,
   }
+}
+
+/** Common visual boundary. An explicit independent screen gets no theme backdrop.
+ * Historical authored media is treated as an extension, never as independent.
+ */
+export function resolveThemeBackdrop(
+  theme: ResolvedShowTheme,
+  slot: ShowThemeSlotId,
+  authored?: {
+    url?: string | null
+    fit?: "cover" | "contain"
+    position?: "center" | "top" | "bottom" | "left" | "right"
+    overlayOpacity?: number
+  } | null,
+) {
+  const visual = theme.slots[slot]
+  const allowAuthored = visual.inheritance !== "inherited" || !visual.inheritanceExplicit
+  const local = theme.scopeOverrides.roles?.[theme.role]?.slots?.[slot]?.mediaUrl ??
+    theme.scopeOverrides.slots?.[slot]?.mediaUrl
+  if (allowAuthored && authored?.url && !(local && visual.mediaUrl)) {
+    return {
+      url: authored.url,
+      fit: authored.fit ?? "cover",
+      position: authored.position ?? "center",
+      overlayOpacity: authored.overlayOpacity ?? 0,
+    } as const
+  }
+  return {
+    url: themeSlotAsset(theme, slot, "backgroundAssetId"),
+    fit: visual.fit ?? "cover",
+    position: "center",
+    overlayOpacity: 0,
+  } as const
 }

@@ -18,7 +18,7 @@ import {
   applicationChapterPhase,
   compileFullShowPreviewTimeline,
 } from "../../core/show-library/full-show-preview-timeline"
-import { resolveShowTheme } from "../../core/show-themes/resolve"
+import { resolveShowTheme, resolveThemeBackdrop } from "../../core/show-themes/resolve"
 import { resolveStageLook } from "../../core/stage-look"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import {
@@ -219,21 +219,8 @@ function NativeApplicationPreviewStage({
     cardBackground: frame.stagePhase ? undefined : card?.background,
     reducedMotion: frame.reducedMotion,
   })
-  const scopedBackground =
-    theme.scopeOverrides.roles?.[frame.role]?.slots?.[slot]?.mediaUrl ??
-    theme.scopeOverrides.slots?.[slot]?.mediaUrl
   const themeBackground = theme.slots[slot]
-  // Keep explicit scoped theme overrides first, then the native card/show
-  // resolver. An absent show-wide setting preserves the original fallback.
-  const backdrop =
-    (!authoredBackground.url || scopedBackground) && themeBackground.mediaUrl
-      ? {
-          url: themeBackground.mediaUrl,
-          fit: themeBackground.fit,
-          position: "center" as const,
-          overlayOpacity: 0,
-        }
-      : authoredBackground
+  const backdrop = resolveThemeBackdrop(theme, slot, authoredBackground)
   const key = `${frame.clock.epoch}:${frame.chapterIndex}:${frame.appearanceRevision}`
   const [continuity] = useState(() => createPreviewStageContinuity())
   const stageIdentity = continuity.select({
@@ -714,6 +701,7 @@ function NativeApplicationPreviewStage({
           data-preview-locale={frame.locale}
           data-preview-theme={theme.definition.id}
           data-preview-theme-slot={slot}
+          data-theme-inheritance={themeBackground.inheritance}
           data-preview-question-number={questionPosition?.number}
           data-preview-question-total={questionPosition?.total}
           data-preview-engine={previewEngine}
@@ -766,10 +754,9 @@ function NativeApplicationPreviewStage({
                   activeSceneData={activeSceneData}
                   backdropUrl={
                     backdrop.url ??
-                    theme.definition.assets.find(
-                      (asset) => asset.id === themeBackground.backgroundAssetId,
-                    )?.url ??
-                    themeAdapterAsset(theme, "questionBackdrop")
+                    (themeBackground.inheritance === "independent"
+                      ? undefined
+                      : themeAdapterAsset(theme, "questionBackdrop"))
                   }
                   backdropFit={rootFit ?? backdrop.fit}
                   backdropPosition={backdrop.position}
@@ -783,6 +770,7 @@ function NativeApplicationPreviewStage({
                 <TadazzV4StageAdapter
                   key={stageIdentity}
                   ref={stage}
+                  themeSlot={slot}
                   labels={labels.labels}
                   v4Labels={
                     guessOffLook

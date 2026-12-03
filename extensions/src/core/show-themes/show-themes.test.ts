@@ -20,7 +20,7 @@ const selection = createDefaultShowTheme()
 
 describe("show theme manifest and immutable registry", () => {
   it("registers one real complete Classic with verified bundled asset hashes", () => {
-    expect(showThemeRegistry.list()).toHaveLength(26)
+    expect(showThemeRegistry.list()).toHaveLength(27)
     expect(showThemeRegistry.listLatest()).toHaveLength(20)
     const definition = showThemeRegistry.classic()
     expect(Object.keys(definition.slots)).toHaveLength(15)
@@ -106,7 +106,7 @@ describe("show theme manifest and immutable registry", () => {
     })
     expect(resolved.definition.id).toBe("test-client")
     expect(resolved.slots.question.id).toBe("test-client.question.default")
-    expect(showThemeRegistry.list()).toHaveLength(26)
+    expect(showThemeRegistry.list()).toHaveLength(27)
     expect(showThemeRegistry.listLatest()).toHaveLength(20)
   })
 })

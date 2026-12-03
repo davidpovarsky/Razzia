@@ -1938,3 +1938,16 @@
   height: 100%;
   filter: drop-shadow(0 18px 12px #4b2d6033);
 }
+
+/* A standalone scene opts out of Family decorative framing; functional parts remain. */
+.fm-world[data-family-inheritance="independent"] .fm-emblem,
+.fm-world[data-family-inheritance="independent"] .fm-buzzer {
+  display: none;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world:not(.fm-dark) .fm-champion-title {
+  color: var(--fm-ink);
+}
+
+.tzv4-stage[data-original-family="family-mixup"] .fm-world:not(.fm-dark):not(.fm-feature-winner) .fm-champion-score {
+  color: var(--fm-blue);
+}

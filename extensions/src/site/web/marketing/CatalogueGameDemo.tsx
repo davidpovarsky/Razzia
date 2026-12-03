@@ -5,12 +5,12 @@ import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../../components/game-viewer/GameViewer"
 import { getPublicDemo } from "../../../core/show-library/public-demo-catalogue"
 import { tadaShowV1Schema } from "../../../core/show-authoring-schema"
-import { resolveShowTheme } from "../../../core/show-themes"
+import { resolveShowTheme, resolveThemeBackdrop } from "../../../core/show-themes"
+import { themeSlotForSceneKind } from "../../../presentation/show-themes/scene"
 import { isOriginalThemeId } from "../../../core/show-themes/original-theme-families"
 import {
   ShowThemeScope,
   showThemeStyle,
-  themeAdapterAsset,
 } from "../../../presentation/show-themes/context"
 import { TadazzV4StageAdapter } from "../../../presentation/tadazz-show/TadazzV4StageAdapter"
 import type {
@@ -106,11 +106,6 @@ function CataloguePlayer({
       ),
     [show],
   )
-  const theme = useMemo(
-    () =>
-      resolveShowTheme({ selection: show.defaults?.showTheme, role: "player" }),
-    [show],
-  )
   const originalDemo = isOriginalThemeId(demo.metadata.themeId)
   const familyDemo = demo.metadata.id === "family-mixup"
   const authoredSequence = useMemo(
@@ -181,6 +176,19 @@ function CataloguePlayer({
       ? currentAuthoredScene
       : undefined
   const closingCard = show.cards.find((card) => card.kind === "closing")
+  const activeCard = currentAuthoredScene ?? (phase === "finish" ? closingCard : authoredCard ?? question)
+  const theme = useMemo(
+    () => resolveShowTheme({
+      selection: show.defaults?.showTheme,
+      scope: activeCard?.themeOverrides,
+      role: "player",
+    }),
+    [show.defaults?.showTheme, activeCard?.themeOverrides],
+  )
+  const visualSlot = activeCard && activeCard.kind !== "quiz" && activeCard.kind !== "survey"
+    ? themeSlotForSceneKind(activeCard.kind)
+    : phase === "results" ? "resultsReveal" : phase === "voting" ? "voting" : phase === "intro" ? "opening" : "question"
+  const visualBackdrop = resolveThemeBackdrop(theme, visualSlot, activeCard?.background)
   const { playEffect, musicUrl } = useCatalogueAudio({
     enabled: sound,
     slot:
@@ -997,7 +1005,11 @@ function CataloguePlayer({
                     : t("Your choice"),
                 mostChosenAnswer: t("Your choice"),
               }}
-              backdropUrl={themeAdapterAsset(theme, "questionBackdrop")}
+              themeSlot={visualSlot}
+              backdropUrl={visualBackdrop.url}
+              backdropFit={visualBackdrop.fit}
+              backdropPosition={visualBackdrop.position}
+              backdropOverlayOpacity={visualBackdrop.overlayOpacity}
               interactive={!showMobileQuestion && !showMobileRecap}
               onSelectOption={choose}
               onCue={onCue}

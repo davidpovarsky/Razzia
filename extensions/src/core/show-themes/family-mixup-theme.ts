@@ -5,10 +5,10 @@ import { ORIGINAL_SLOT_RENDERERS } from "./original-theme-families"
 import { SHOW_THEME_SLOTS } from "./selection"
 
 /** Approved bright family studio; the platform still owns timing, controls and sound. */
-function makeFamilyMixupTheme() {
+function makeFamilyMixupTheme(extended = false) {
   const theme = showThemeDefinitionSchema.parse(classicManifest)
   theme.id = "family-mixup"
-  theme.version = "1.0.0"
+  theme.version = extended ? "1.1.0" : "1.0.0"
   theme.kind = "code-backed"
   theme.rendererId = "tadazz-original-stage"
   theme.nameKey = "familyMixup:name"
@@ -48,6 +48,10 @@ function makeFamilyMixupTheme() {
     "Mặc định",
     "ברירת מחדל",
   ]
+  const celebration = [
+    "Celebration", "Fête", "Feier", "Celebración", "Celebrazione",
+    "お祝い", "Kutlama", "Ăn mừng", "חגיגי",
+  ]
   const silent = [
     "Silent",
     "Silencieux",
@@ -67,6 +71,7 @@ function makeFamilyMixupTheme() {
           [theme.nameKey]: names[index],
           [theme.descriptionKey]: descriptions[index],
           "extensions:themes.default": defaults[index],
+          ...(extended ? { "familyMixup:celebration": celebration[index] } : {}),
           "extensions:themes.silent": silent[index],
         },
       ]),
@@ -121,6 +126,7 @@ function makeFamilyMixupTheme() {
         labelKey: "extensions:themes.default",
         rendererId: ORIGINAL_SLOT_RENDERERS[index],
         backgroundAssetId: "family-mixup.stage-bright",
+        ...(extended ? { surfaceTone: "light" as const } : {}),
         logoAssetId: "classic-logo",
         animationId: `family-mixup.${slotId}`,
         ...(slotId === "opening"
@@ -131,6 +137,16 @@ function makeFamilyMixupTheme() {
           : {}),
       },
     ]
+    if (extended && (slotId === "leaderboard" || slotId === "closing" || slotId === "interlude")) {
+      slot.variants.push({
+        ...slot.variants[0],
+        id: `family-mixup.${slotId}.celebration`,
+        labelKey: "familyMixup:celebration",
+        inheritance: "extended",
+        surfaceTone: "dark",
+        backgroundAssetId: "family-mixup.stage-finale",
+      })
+    }
   })
   // Reuse Tadazz's licensed first-party cues/music and its single playback owner.
   // Only variant identity changes; timing, volume, roles, loops and restart policy do not.
@@ -149,4 +165,6 @@ function makeFamilyMixupTheme() {
   return showThemeDefinitionSchema.parse(theme)
 }
 
+// Keep the exact previously published manifest and add a distinct revision.
 export const familyMixupTheme = makeFamilyMixupTheme()
+export const familyMixupThemeV1_1 = makeFamilyMixupTheme(true)

@@ -235,7 +235,7 @@ describe("site-wide gallery themes", () => {
         .size,
     ).toBe(9)
     const registry = createShowThemeRegistry()
-    expect(registry.list()).toHaveLength(26)
+    expect(registry.list()).toHaveLength(27)
     expect(registry.listLatest()).toHaveLength(20)
     for (const definition of bundledGalleryThemes) {
       for (const role of ["manager", "player", "spectator"] as const) {
