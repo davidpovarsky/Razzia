@@ -437,25 +437,6 @@
   box-shadow: none;
   text-shadow: none;
 }
-.tzv4-stage[data-original-family] .og-choice .winner-tag {
-  position: relative;
-  inset: auto;
-  width: auto;
-  max-width: 230px;
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  color: var(--og-accent);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.15;
-  text-align: end;
-  white-space: normal;
-  transform: none;
-  box-shadow: none;
-}
 .tzv4-stage[data-original-family] .og-choice .result-track {
   position: absolute;
   left: 0;
@@ -993,13 +974,12 @@
 .tzv4-stage[data-original-family] .og-book .og-answers {
   grid-template-columns: 1fr;
   grid-template-rows: repeat(var(--og-answer-count, 5), minmax(0, 1fr));
-  gap: 17px;
+  gap: 26px;
 }
 .tzv4-stage[data-original-family]
   .og-book
   .og-answers[data-count="5"][data-images="true"] {
   --og-dense-image-width: 84px;
-  gap: 14px;
 }
 .tzv4-stage[data-original-family] .og-book .og-choice {
   background: #fff8e5;
@@ -1024,8 +1004,7 @@
 .tzv4-stage[data-original-family] .og-book .og-choice-title {
   font-size: 60px;
 }
-.tzv4-stage[data-original-family] .og-book .og-choice .result-percentage,
-.tzv4-stage[data-original-family] .og-book .og-choice .winner-tag {
+.tzv4-stage[data-original-family] .og-book .og-choice .result-percentage {
   color: #365437;
 }
 .tzv4-stage[data-original-family] .og-book .og-choice .result-track-fill {
@@ -2200,9 +2179,6 @@
   .og-choice-result {
   max-width: 27%;
 }
-.tzv4-stage[data-original-family] .og-answers[data-images="true"] .winner-tag {
-  font-size: 16px;
-}
 .tzv4-stage[data-original-family] .og-answers[data-count="2"] .og-choice-image {
   max-height: 280px;
 }
@@ -2225,7 +2201,7 @@
 .tzv4-stage[data-original-family]
   :is(.og-royal, .og-retro, .og-book, .og-crystal, .og-carnival, .og-noir)
   .og-answers[data-count="5"][data-images="true"]
-  :is(.result-percentage, .winner-tag) {
+  .result-percentage {
   flex-shrink: 0;
 }
 

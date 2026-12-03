@@ -348,9 +348,9 @@ describe("classic result badges and stopwatch values", () => {
     expect(article).toContain('data-target-percentage="75"')
     expect(article).not.toContain("winner-tag")
     expect(html).toMatch(
-      /<\/article><div class="winner-tag tz-winner-tag" aria-hidden="false"/u,
+      /<\/article><span class="answer-result-badge winner-tag tz-winner-tag"[^>]*aria-hidden="false"/u,
     )
-    expect(html).toContain("CORRECT ANSWER")
+    expect(html).toContain("Correct answer")
     expect(html).toMatch(/class="answer-index"[^>]*>02<\/div>/u)
   })
 })

@@ -165,6 +165,13 @@ async function measure() {
       const b = rect(card),
         n = badge ? rect(badge) : null,
         l = label ? rect(label) : null
+      const resultBadge = card.querySelector(
+        '.answer-result-badge[aria-hidden="false"]',
+      )
+      const badgeRect = resultBadge ? rect(resultBadge) : null
+      const protectedContent = card.querySelectorAll(
+        ".answer-image, .result-track, .result-percentage, .photo-choice-result",
+      )
       const resultInk = [
         ...card.querySelectorAll(
           ".result-percentage,.winner-tag,.photo-choice-result",
@@ -198,6 +205,9 @@ async function measure() {
         labelInside: l && inside(l, b),
         numberOverlap: overlap(text, n),
         resultOverlap: resultInk.some((r) => overlap(text, r)),
+        badgeOverlap: [text, n, ...Array.from(protectedContent, rect)].some(
+          (content) => overlap(content, badgeRect),
+        ),
         numberText: badge?.textContent,
       }
     })
@@ -301,6 +311,7 @@ try {
             r.textInsideLabel &&
             !r.numberOverlap &&
             !r.resultOverlap &&
+            !r.badgeOverlap &&
             r.fitOverflow !== "true",
         ) &&
         !g.overlap
