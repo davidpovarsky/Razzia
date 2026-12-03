@@ -452,14 +452,14 @@ describe("Show Authoring Schema & Converters", () => {
     )
     const backToAuthored = nativeBundleToAuthoredShow(conversion.bundleDraft!)
     const audioSetting = backToAuthored.settings?.find(
-      (s) => s.scope === "audio" && s.property === "cues",
+      (s) => s.scope === "audio" && s.property === "config",
     )
     expect(audioSetting).toBeDefined()
     expect(
-      (audioSetting?.valueJson as QuizExtrasV2["audio"]["cues"])?.start?.volume,
+      (audioSetting?.valueJson as QuizExtrasV2["audio"])?.cues?.start?.volume,
     ).toBe(0.37)
     expect(
-      (audioSetting?.valueJson as QuizExtrasV2["audio"]["cues"])?.start?.url,
+      (audioSetting?.valueJson as QuizExtrasV2["audio"])?.cues?.start?.url,
     ).toBe("https://example.com/start.mp3")
   })
   it("losslessly preserves teams configuration even when enabled is false", () => {

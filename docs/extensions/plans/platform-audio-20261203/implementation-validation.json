@@ -1,0 +1,106 @@
+{
+  "scope": "Platform sound packs, Classic default, editor and per-card manual audio",
+  "baseRevision": "e454102e4e0bebe328b44f3d67094ead0cc02a06",
+  "branch": "chatgpt/platform-audio-packs-20261203",
+  "recordedAt": "2026-12-03T15:26:21.939796+00:00",
+  "sourceRevision": "The Git commit containing this record",
+  "productionDeployment": "Not performed at time of source acceptance",
+  "checks": {
+    "core": 28,
+    "editorModel": 13,
+    "authenticatedLibraryApi": 8,
+    "nativeAuthoredXlsxAndMediaRetention": 7,
+    "runtimeEffects": 28,
+    "phasePolicy": 16,
+    "themeInheritance": 9,
+    "existingAudioOwnership": 7,
+    "manualPlaybackRegressions": 4,
+    "mcpExistingCurrentFrame": 5,
+    "mcpAudioProjection": 6
+  },
+  "typecheck": {
+    "extensions": "passed on final source",
+    "webApp": "passed on final source",
+    "webNode": "passed",
+    "socket": "passed",
+    "mcp": "passed"
+  },
+  "browser": {
+    "editorPackSaveReload": "passed",
+    "optimisticConcurrencyConflict": "passed",
+    "realAudioDecodeAndAdvance": "passed",
+    "exactPreviewPlayerCleanup": "passed",
+    "manualQuestionAndNineSceneKinds": "passed",
+    "hebrewAndEnglishResponsiveLayouts": "passed",
+    "nativeLiveGame": {
+      "status": "passed",
+      "method": "Native saved one-question game, real guest, authoritative room snapshot, actual HTMLMediaElement playback",
+      "packPhases": [
+        "SHOW_QUESTION",
+        "SELECT_ANSWER"
+      ],
+      "manualMute": "SHOW_RESPONSES revealResults muted; no reveal-cue play call"
+    }
+  },
+  "classicAudit": {
+    "platformManifestAssetsVerified": 8,
+    "classicManifestAssetsVerified": 16,
+    "originalGitMediaBlobsCompared": 7,
+    "votingRecording": "Historical platform manifest byte/hash verified; original tenant blob not independently located",
+    "narrativeTracks": "Remain game-specific authored content"
+  },
+  "build": {
+    "status": "passed",
+    "pins": {
+      "applicationManifestSha256": "31b1665b80a61f431cde26da8565d8303a4e324d623dbb1832da8357de99cc64",
+      "widget": {
+        "rendererBuildId": "e226c898f6dc378d730fdfe504789a241a25c6b42855544b9efd756ccea643fc",
+        "sha256": "b61e8daea4ff7ac15f38762c4c90bdc8d1b5f90f1801c47618afaceab0918088",
+        "bytes": 3557226,
+        "origin": "https://tadazz.com"
+      },
+      "nativeHost": {
+        "sha256": "68b74d0b667e193ef21fcff4a41e15b07b9b289ccae308c7ef73b2614eac5b76",
+        "bytes": 2714700,
+        "fullShowManifestSha256": "248f297d302691af2fe6d62ce6bcb30e60ec3da3b35a3d2ace0909fda34b61ce"
+      }
+    },
+    "phases": [
+      {
+        "name": "build-renderer",
+        "exit": 0,
+        "seconds": 8.55,
+        "publicEnvironment": {}
+      },
+      {
+        "name": "verify-renderer",
+        "exit": 0,
+        "seconds": 5.12,
+        "publicEnvironment": {}
+      },
+      {
+        "name": "build-site",
+        "exit": 0,
+        "seconds": 11.35,
+        "publicEnvironment": {
+          "VITE_TADAZZ_INLINE_GAME_PREVIEW": "true"
+        }
+      },
+      {
+        "name": "build-widget",
+        "exit": 0,
+        "seconds": 16.53,
+        "publicEnvironment": {}
+      },
+      {
+        "name": "build-native-host",
+        "exit": 0,
+        "seconds": 2.52,
+        "publicEnvironment": {
+          "TADAZZ_NATIVE_HOST_DIST_DIR": "/mnt/development/projects/tadazz-platform-audio-build-20261203-final/socket"
+        }
+      }
+    ]
+  },
+  "privacy": "No test credentials, sessions, private account data or .audio-ui-qa files included"
+}

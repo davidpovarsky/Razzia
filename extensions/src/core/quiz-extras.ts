@@ -1,8 +1,10 @@
 import { createPlatformAudioExtras } from "./platform-audio-defaults"
 import { z } from "zod"
+import { SOUND_EFFECT_IDS } from "./sound-events"
 import { scopedThemeOverridesSchema } from "./show-themes/selection"
 import {
   cardAudioOverridesSchema,
+  cardAudioCueOverrideSchema,
   cardBackgroundOverrideSchema,
   cardStageAnimationsSchema,
   questionDecorationSchema,
@@ -165,9 +167,32 @@ const cuesSchemaMap = CUE_IDS.reduce(
   {} as Record<CueId, typeof audioCueSettingSchema>,
 )
 
+/** Stable account-local IDs, also safe as storage keys. */
+export const soundPackIdSchema = z.string().regex(/^[a-z][a-z0-9-]{1,79}$/u)
+
+export const soundEffectsSchema = z.partialRecord(
+  z.enum(SOUND_EFFECT_IDS),
+  cardAudioCueOverrideSchema,
+)
+
+/** A complete portable snapshot; omitted roles inherit Tadazz Classic. */
+export const soundPackSchema = z.strictObject({
+  id: soundPackIdSchema,
+  name: z.string().trim().min(1).max(80),
+  version: z.literal(1),
+  cues: z.partialRecord(z.enum(CUE_IDS), audioCueSettingSchema).optional(),
+  soundtrack: z.strictObject(soundtrackSchemaMap).optional(),
+  effects: soundEffectsSchema.optional(),
+})
+
+export type SoundPack = z.infer<typeof soundPackSchema>
+
 export const audioExtrasSchema = z.strictObject({
   cues: z.strictObject(cuesSchemaMap),
   soundtrack: z.strictObject(soundtrackSchemaMap).optional(),
+  packId: soundPackIdSchema.optional(),
+  pack: soundPackSchema.optional(),
+  effects: soundEffectsSchema.optional(),
 })
 
 export type AudioExtras = z.infer<typeof audioExtrasSchema>

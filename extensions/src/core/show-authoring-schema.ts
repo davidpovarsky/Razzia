@@ -605,7 +605,17 @@ export const authoredSettingSchema = z
         })
       }
     } else if (setting.scope === "audio") {
-      if (setting.property === "cues") {
+      if (setting.property === "config") {
+        const parsed = audioExtrasSchema.safeParse(setting.valueJson)
+
+        if (!parsed.success) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["valueJson"],
+            message: "errors:extensions.invalidSettingValue:audio.config",
+          })
+        }
+      } else if (setting.property === "cues") {
         const parsed = audioExtrasSchema.shape.cues
           .partial()
           .safeParse(setting.valueJson)

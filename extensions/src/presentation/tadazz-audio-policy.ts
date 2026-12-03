@@ -24,16 +24,34 @@ export interface TadazzAudioPolicy {
   continuityKey: string
 }
 
-/** Pure stage-to-music policy; URLs remain tenant configuration, not bundled media. */
+/** Every renderer uses these semantic phases, independent of game/template IDs. */
+export function normalizeAudioSceneKind(
+  kind?: string | null,
+): string | null | undefined {
+  const aliases: Record<string, string> = {
+    answerCards: "question",
+    quiz: "question",
+    survey: "question",
+    voteLocked: "results",
+    personalResult: "results",
+    interlude: "transition",
+  }
+
+  return kind ? (aliases[kind] ?? kind) : kind
+}
+
+/** Pure stage-to-music policy; recordings are supplied by the selected sound pack. */
 export function resolveTadazzAudioPolicy({
   statusName,
   extensionPhase,
-  sceneKind,
+  sceneKind: requestedSceneKind,
   scenePreset,
   openingActive = false,
   presentationLaunch,
   activeTimelineStep,
 }: TadazzAudioPolicyInput): TadazzAudioPolicy {
+  const sceneKind = normalizeAudioSceneKind(requestedSceneKind)
+
   if (openingActive) {
     return { slot: "openingIntro", continuityKey: "opening-intro" }
   }
@@ -94,11 +112,27 @@ export function resolveTadazzAudioPolicy({
     return { slot: "results", continuityKey: "result-reveal" }
   }
 
+  if (
+    [
+      "representative-directory",
+      "phone-instructions",
+      "connection-readiness",
+      "company-opening",
+      "grand-opening",
+    ].includes(preset)
+  ) {
+    return { slot: "lobby", continuityKey: "lobby" }
+  }
+
+  if (sceneKind === "animation") {
+    return { slot: "roundStart", continuityKey: "round-launch" }
+  }
+
   if (sceneKind === "voting") {
     return { slot: "voting", continuityKey: "voting" }
   }
 
-  if (sceneKind === "question") {
+  if (sceneKind === "question" || sceneKind === "media") {
     return { slot: "question", continuityKey: "question" }
   }
 

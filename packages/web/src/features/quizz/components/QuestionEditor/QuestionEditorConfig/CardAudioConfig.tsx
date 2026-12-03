@@ -9,6 +9,10 @@ import {
   type SceneAudio,
 } from "@razzia/extensions/core"
 import { useStudioEditor } from "@razzia/web/features/quizz/components/studio/studio-editor-context"
+import {
+  clearCurrentThemeSound,
+  sceneSoundEvents,
+} from "@razzia/web/features/quizz/components/studio/sound-pack-editor-model"
 import { ThemeScopeControls } from "@razzia/web/features/quizz/components/studio/theme-scope-controls"
 import type { UploadedMedia } from "@razzia/common/types/game"
 import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
@@ -55,6 +59,8 @@ const LegacyCardAudioConfig = ({
 }: CardAudioConfigProps = {}) => {
   const { currentQuestionId, extras, setExtras } = useQuizzEditor()
   const { t } = useTranslation()
+  const { defaults, selectedTimelineItem, scenes, updateSceneConfig } =
+    useStudioEditor()
   const [pickingSlot, setPickingSlot] = useState<
     QuestionAudioCueKey | "scene" | null
   >(null)
@@ -71,6 +77,7 @@ const LegacyCardAudioConfig = ({
       player.onerror = null
       player.pause()
       player.currentTime = 0
+      player.removeAttribute("src")
     }
   }, [])
   const stopPreview = useCallback(() => {
@@ -102,7 +109,14 @@ const LegacyCardAudioConfig = ({
       }
       audio.onended = finishPreview
       audio.onerror = finishPreview
-      void audio.play().catch(finishPreview)
+      void audio
+        .play()
+        .then(() => {
+          if (previewAudioRef.current !== audio) {
+            audio.pause()
+          }
+        })
+        .catch(finishPreview)
     } catch {
       stopPreview()
     }
@@ -123,12 +137,20 @@ const LegacyCardAudioConfig = ({
     kind,
     sceneAudio?.mode,
     sceneAudio?.url,
+    sceneAudio?.volume,
+    sceneAudio?.loop,
     activeCues.showQuestion?.mode,
     activeCues.showQuestion?.url,
+    activeCues.showQuestion?.volume,
+    activeCues.showQuestion?.loop,
     activeCues.answersMusic?.mode,
     activeCues.answersMusic?.url,
+    activeCues.answersMusic?.volume,
+    activeCues.answersMusic?.loop,
     activeCues.revealResults?.mode,
     activeCues.revealResults?.url,
+    activeCues.revealResults?.volume,
+    activeCues.revealResults?.loop,
     releasePreview,
   ])
   const updateQuestionSlot = (
@@ -147,6 +169,11 @@ const LegacyCardAudioConfig = ({
       const existingPerQ = prev.perQuestion ?? {}
       const existingItem = {
         ...(existingPerQ[currentQuestionId] ?? {}),
+        themeOverrides: clearCurrentThemeSound(
+          existingPerQ[currentQuestionId]?.themeOverrides,
+          defaults.showTheme,
+          [slot],
+        ),
       }
       const nextCues: CardAudioOverrides = {
         ...(existingItem.audioCues ?? {}),
@@ -175,16 +202,37 @@ const LegacyCardAudioConfig = ({
       }
     })
   }
+  const changeSceneAudio = (next: SceneAudio | undefined) => {
+    const sceneId =
+      selectedTimelineItem?.kind !== "question"
+        ? selectedTimelineItem?.sceneId
+        : undefined
+    const scene = sceneId ? scenes[sceneId] : undefined
+
+    if (sceneId && scene) {
+      updateSceneConfig(sceneId, {
+        audio: next,
+        themeOverrides: clearCurrentThemeSound(
+          scene.themeOverrides,
+          defaults.showTheme,
+          sceneSoundEvents(scene.kind),
+        ),
+      })
+    } else {
+      onSceneAudioChange?.(next)
+    }
+  }
   const handleSelectAudio = (item: UploadedMedia) => {
     if (!pickingSlot) {
       return
     }
 
     if (pickingSlot === "scene") {
-      onSceneAudioChange?.({
+      changeSceneAudio({
         mode: "custom",
         url: item.url,
-        volume: sceneAudio?.volume ?? 0.8,
+        volume:
+          sceneAudio?.volume && sceneAudio.volume > 0 ? sceneAudio.volume : 0.8,
         loop: sceneAudio?.loop ?? false,
       })
     } else {
@@ -193,8 +241,11 @@ const LegacyCardAudioConfig = ({
       updateQuestionSlot(pickingSlot, {
         mode: "custom",
         url: item.url,
-        volume: prev?.volume ?? 0.8,
-        loop: prev?.loop ?? slotMeta?.defaultLoop ?? false,
+        volume: prev?.volume && prev.volume > 0 ? prev.volume : 0.8,
+        loop:
+          prev?.mode === "custom"
+            ? (prev.loop ?? slotMeta?.defaultLoop ?? false)
+            : (slotMeta?.defaultLoop ?? false),
       })
     }
 
@@ -288,7 +339,10 @@ const LegacyCardAudioConfig = ({
                 size="sm"
                 type="button"
                 data-testid={`card-audio-choose-${slotId}`}
-                onClick={() => setPickingSlot(slotId)}
+                onClick={() => {
+                  stopPreview()
+                  setPickingSlot(slotId)
+                }}
                 className="bg-accent text-accent-foreground flex min-w-0 flex-1 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold"
               >
                 <Music className="text-primary size-3.5 shrink-0" />
@@ -376,6 +430,7 @@ const LegacyCardAudioConfig = ({
                         loop,
                       })
                     }
+                    aria-label={`${label} — ${t("extensions:audio.volume")}`}
                     className="accent-primary w-full cursor-pointer"
                   />
                 </div>
@@ -404,7 +459,7 @@ const LegacyCardAudioConfig = ({
               sceneAudio,
               false,
               (next) =>
-                onSceneAudioChange?.(
+                changeSceneAudio(
                   next
                     ? {
                         mode: next.mode,
@@ -441,11 +496,22 @@ const LegacyCardAudioConfig = ({
 }
 const CardAudioConfig = (props: CardAudioConfigProps = {}) => {
   const { defaults } = useStudioEditor()
+  const { t } = useTranslation()
 
-  return isLegacyShowRollback(defaults) ? (
-    <LegacyCardAudioConfig {...props} />
-  ) : (
-    <ThemeScopeControls section="audio" kind={props.kind} />
+  return (
+    <>
+      <LegacyCardAudioConfig {...props} />
+      {!isLegacyShowRollback(defaults) && (
+        <details className="border-accent rounded-xl border p-3">
+          <summary className="cursor-pointer text-xs font-semibold">
+            {t("extensions:audioPacks.cardMore")}
+          </summary>
+          <div className="mt-3">
+            <ThemeScopeControls section="audio" kind={props.kind} />
+          </div>
+        </details>
+      )}
+    </>
   )
 }
 
