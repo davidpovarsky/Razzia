@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-03T22:00:48.547Z",
+  "scope": "Actual shared and catalogue audio owners with decoded test WAVs; not human audition or full production gallery acceptance",
+  "results": [
+    {
+      "browser": "chromium",
+      "status": "passed",
+      "checks": [
+        "shared gallery preserves custom reveal with decoded playback",
+        "shared gallery suppresses custom timer expiry and lock including supplied fallback",
+        "live/editor custom timer expiry remains audible",
+        "shared pause cancels all playback",
+        "catalogue preserves configured game music with decoded playback",
+        "catalogue suppresses timer expiry despite custom card override",
+        "timer suppression leaves music playing",
+        "catalogue resolves custom game effect through shared engine",
+        "screen change stops outgoing effect",
+        "player-owned submission confirmation remains playable",
+        "catalogue mute stops music and effects and rejects new playback",
+        "close disposes music and effects",
+        "no browser runtime errors"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "status": "failed",
+      "checks": [],
+      "error": "Error: browserType.launch: Executable doesn't exist at /mnt/development/tooling/tadazz/ms-playwright/webkit-2370/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+      "errors": []
+    }
+  ]
+}

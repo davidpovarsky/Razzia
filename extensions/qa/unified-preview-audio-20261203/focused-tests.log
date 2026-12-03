@@ -1,0 +1,43 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-unified-preview-audio-20261203/extensions[39m
+
+ [32m✓[39m src/presentation/game-audio-effects.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m src/site/tests/catalogue-audio-policy.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 217[2mms[22m[39m
+ [32m✓[39m src/presentation/audio-effect-ownership.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [31m❯[39m src/site/tests/application-preview-autoplay.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2180[2mms[22m[39m
+   [32m✓[39m published gallery playback through presenter-controlled milestones [2m(6)[22m
+     [33m[2m✓[22m[39m plays a manual intro, both questions, their timers and results to the end with one start[33m 522[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves authored manual timing for an account-owned editor preview[33m 319[2mms[22m[39m
+     [33m[2m✓[22m[39m rehearses every phase for an account-owned game without changing the source[33m 539[2mms[22m[39m
+     [32m✓[39m pauses and resumes a result without consuming time while paused[32m 252[2mms[22m[39m
+     [32m✓[39m keeps a full editor rehearsal on the same question when its tab is hidden and automatically resumes[32m 235[2mms[22m[39m
+     [32m✓[39m keeps authored video end and known durations authoritative[32m 2[2mms[22m[39m
+   [31m❯[39m preview audio context [2m(2)[22m
+[31m     [31m×[31m retains context through sound, role and replay changes (published=true)[39m[32m 133[2mms[22m[39m
+     [32m✓[39m retains context through sound, role and replay changes (published=false)[32m 173[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m73 passed[39m[22m[90m (74)[39m
+[2m   Start at [22m 21:49:27
+[2m   Duration [22m 6.13s[2m (import 41%, transform 41%, tests 17%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 6.22s[39m[2m · 41% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/application-preview-autoplay.test.ts[2m > [22mpreview audio context[2m > [22mretains context through sound, role and replay changes (published=true)
+[31m[1mError[22m: Preview role unavailable[39m
+[36m [2m❯[22m Object.setRole src/site/components/game-preview/application-session.ts:[2m786:15[22m[39m
+    [90m784|[39m         !["manager", "player", "spectator"].includes(next)
+    [90m785|[39m       ) {
+    [90m786|[39m         throw new Error("Preview role unavailable")
+    [90m   |[39m               [31m^[39m
+    [90m787|[39m       }
+    [90m788|[39m
+[90m [2m❯[22m src/site/tests/application-preview-autoplay.test.ts:[2m275:21[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

@@ -4,6 +4,10 @@ import { CLASSIC_SOUND_PACK, selectSoundPack } from "../../core/sound-packs"
 import { applyThemeAudioDefaults } from "../../core/show-themes/audio"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
 import { SOUNDTRACK_SLOT_IDS } from "../../core/constants"
+import {
+  PLATFORM_CUE_URLS,
+  PLATFORM_SOUNDTRACK_DEFAULTS,
+} from "../../core/platform-audio-base"
 import { resolveCatalogueAudioTrack } from "../web/marketing/catalogue-audio-policy"
 
 const audio = () =>
@@ -142,4 +146,23 @@ describe("catalogue uses the game's shared audio configuration", () => {
       })?.url,
     ).toBe("/media/explicit.mp3")
   })
+})
+
+describe("ordinary Classic gallery music remains complete", () => {
+  it.each(SOUNDTRACK_SLOT_IDS)(
+    "keeps the approved default recording for %s",
+    (slot) => {
+      const resolved = applyThemeAudioDefaults(
+        resolveShowTheme({ role: "manager" }),
+      )
+      const track = resolveCatalogueAudioTrack({ slot, audio: resolved })
+      const expected =
+        slot === "voting"
+          ? PLATFORM_CUE_URLS.answersMusic
+          : PLATFORM_SOUNDTRACK_DEFAULTS[slot]?.url
+      expect(expected).toBeTruthy()
+      expect(track?.url).toBe(expected)
+      expect(track?.volume).toBeGreaterThan(0)
+    },
+  )
 })
