@@ -1,0 +1,80 @@
+{
+  "source_before_build": "846fcff3552f07364de44b0edd0a73e2a25f4be3",
+  "includes": [
+    "wave2 unified audio and explicit quick-tour sound playback",
+    "managed owner inspect/assign production CLI",
+    "security b95ccf00 + f4878481; no key rotation"
+  ],
+  "integration_adjustment": "addGame calls exported notifyManagedClientAccessChanged; existing notifier callers preserved",
+  "integration_checks": [
+    {
+      "check": "managed-auth-integration",
+      "returncode": 0,
+      "seconds": 21.25,
+      "log": "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323/.wave-evidence/managed-auth-integration.log"
+    },
+    {
+      "check": "socket-types",
+      "returncode": 0,
+      "seconds": 7.42,
+      "log": "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323/.wave-evidence/socket-types.log"
+    },
+    {
+      "check": "web-types",
+      "returncode": 0,
+      "seconds": 0.11,
+      "log": "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323/.wave-evidence/web-types.log"
+    }
+  ],
+  "web_application_types": [
+    {
+      "source": "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323",
+      "target": "app",
+      "returncode": 0,
+      "seconds": 12.36,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323/.wave-evidence/web-app.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ]
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323",
+      "target": "node",
+      "returncode": 0,
+      "seconds": 0.73,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "--tsBuildInfoFile",
+        "/mnt/development/projects/tadazz-wave3-integration-20261203-44c78323/.wave-evidence/web-node.tsbuildinfo",
+        "-p",
+        "packages/web/tsconfig.node.json"
+      ]
+    }
+  ],
+  "ql25_component_equivalence": [
+    {
+      "path": "extensions/src/server/game/score-ledger.ts",
+      "expected": "86a4322fdcb22be41c01001b79fa534315f8d97ba68afff5d93b64e6716b654a",
+      "actual": "86a4322fdcb22be41c01001b79fa534315f8d97ba68afff5d93b64e6716b654a",
+      "equivalent": true
+    },
+    {
+      "path": "extensions/src/gameplay/leaderboard.ts",
+      "expected": "4b23afca1be8e85b49b759dae66002733def8bc519522ab9e003f3053e1dbf5c",
+      "actual": "4b23afca1be8e85b49b759dae66002733def8bc519522ab9e003f3053e1dbf5c",
+      "equivalent": true
+    }
+  ],
+  "raw_log_whitespace": "Four retained managed CLI log files contain an extra EOF blank line; source-only diff check passed, raw hashes preserved.",
+  "production_data_changed": false,
+  "deployed": false
+}
