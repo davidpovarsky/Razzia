@@ -16,6 +16,44 @@ const RAZZIA_API_URL =
   "http://127.0.0.1:3001/api/games/pilot-phone"
 const ACTIVE_INVITE_CODE = process.env.TADA_ACTIVE_INVITE_CODE || undefined
 const ACTIVE_GAME_ID = process.env.TADA_ACTIVE_GAME_ID || undefined
+const GLOBAL_JOIN = process.env.TADA_YEMOT_GLOBAL_JOIN === "1"
+const ROOM_CODE = /^[0-9]{6}$/
+const MAX_CODE_ATTEMPTS = 3
+const GLOBAL_LINES = new Map([
+  ["0772263533", "he"],
+  ["972772263533", "he"],
+  ["03306131984", "en"],
+  ["443306131984", "en"],
+])
+const CODE_AUDIO = {
+  he: { welcome: "900", retry: "901", unavailable: "902" },
+  en: { welcome: "910", retry: "911", unavailable: "912" },
+}
+
+if (GLOBAL_JOIN && (ACTIVE_GAME_ID || ACTIVE_INVITE_CODE)) {
+  throw Error("global phone entry conflicts with a fixed game override")
+}
+
+function codePrompt(session, retry = false) {
+  const clip = CODE_AUDIO[session.language][retry ? "retry" : "welcome"]
+  // Keep partial codes and timeouts in the gateway so it can respond in the
+  // called line's language. No integer conversion, which would lose leading zeroes.
+  return (
+    "read=f-/9/" + clip + "=" + session.codeKey +
+    ",,6,1,15,No,no,no,,,,Ok,None,,no"
+  )
+}
+
+function unavailablePrompt(session) {
+  return "id_list_message=f-/9/" + CODE_AUDIO[session.language].unavailable
+}
+
+function roomTarget(session, dialedNumber) {
+  if (!GLOBAL_JOIN) return { dialedNumber }
+  if (session?.gameId) return { gameId: session.gameId }
+  if (session?.inviteCode) return { inviteCode: session.inviteCode }
+  return null
+}
 
 const reply = (res, code, body) => {
   res.writeHead(code, {
@@ -134,6 +172,8 @@ const server = http.createServer((req, res) => {
       const rawPhone = params.get("ApiPhone") || params.get("apiphone") || ""
       const dialedNumber =
         (params.get("ApiDID") || "").replace(/\D/g, "") || undefined
+      const calledNumber =
+        (params.get("ApiRealDID") || "").replace(/\D/g, "") || dialedNumber
       const id = crypto.createHash("sha256").update(rawId).digest("hex")
 
       const isHangup =
@@ -196,15 +236,25 @@ const server = http.createServer((req, res) => {
         const existing = live.get(id)
         forgetSession(id)
         const closure = closedCalls.get(id)
+        const target = roomTarget(existing, dialedNumber)
+        if (!closure.retry && !target) {
+          closure.cleaning = false
+          reply(res, 200, "hangup")
+          return
+        }
         const payload = closure.retry || {
           action: "hangup",
-          dialedNumber,
+          ...target,
           callId: id.slice(0, 24),
           phone: rawPhone || existing?.phoneRaw || null,
           rosterPlayerId: existing?.rosterPlayerId || undefined,
         }
         const cleanup = await callRazziaBackend(payload)
-        closure.retry = cleanup.ok && cleanup.data?.ok === true ? null : payload
+        closure.retry =
+          (cleanup.ok && cleanup.data?.ok === true) ||
+          (GLOBAL_JOIN && cleanup.status === 404)
+            ? null
+            : payload
         closure.cleaning = false
         reply(res, 200, "hangup")
         return
@@ -218,16 +268,58 @@ const server = http.createServer((req, res) => {
 
       let s = live.get(id)
       if (!s) {
+        const language = GLOBAL_LINES.get(calledNumber)
+        if (GLOBAL_JOIN && !language) {
+          reply(res, 200, "hangup")
+          return
+        }
         s = createSession({ phoneRaw: rawPhone || null })
+        s.language = language
+        s.codeAttempts = 0
+        s.codeKey = "gameCode1"
         live.set(id, s)
       } else if (rawPhone && !s.phoneRaw) {
         s.phoneRaw = rawPhone
       }
 
+      if (
+        GLOBAL_JOIN &&
+        (s.joinUncertain || (calledNumber && GLOBAL_LINES.get(calledNumber) !== s.language))
+      ) {
+        reply(res, 200, "hangup")
+        return
+      }
+
+      const joining = GLOBAL_JOIN && !s.gameId
+      const retryCode = () => {
+        if (s.codeAttempts < MAX_CODE_ATTEMPTS) {
+          reply(res, 200, codePrompt(s, true))
+          return
+        }
+        forgetSession(id)
+        closeCall(id)
+        reply(res, 200, unavailablePrompt(s))
+      }
+      if (joining) {
+        if (!params.has(s.codeKey)) {
+          reply(res, 200, codePrompt(s, s.codeAttempts > 0))
+          return
+        }
+        const code = params.get(s.codeKey)
+        s.codeAttempts += 1
+        s.codeKey = "gameCode" + (s.codeAttempts + 1)
+        if (!ROOM_CODE.test(code)) {
+          retryCode()
+          return
+        }
+        s.inviteCode = code
+      }
+      const target = roomTarget(s, dialedNumber)
+
       // 1. Poll / join authoritative Razzia server state
       const pollRes = await callRazziaBackend({
         action: "join_or_poll",
-        dialedNumber,
+        ...target,
         callId: id.slice(0, 24),
         phone: s.phoneRaw,
         rosterPlayerId: s.rosterPlayerId || undefined,
@@ -238,6 +330,26 @@ const server = http.createServer((req, res) => {
         if (pollRes.data?.rosterPlayerId) {
           s.rosterPlayerId = pollRes.data.rosterPlayerId
         }
+        reply(res, 200, "hangup")
+        return
+      }
+
+      if (GLOBAL_JOIN && !pollRes.ok) {
+        if (joining && [403, 404].includes(pollRes.status)) {
+          // An explicit rejection did not join anyone. Allow a different code.
+          s.inviteCode = undefined
+          retryCode()
+          return
+        }
+        if (pollRes.status === 404) {
+          forgetSession(id)
+          closeCall(id)
+          reply(res, 200, unavailablePrompt(s))
+          return
+        }
+        // On an uncertain join result, retain its exact cleanup target until
+        // the provider's hangup callback arrives. Never try a different room.
+        s.joinUncertain = true
         reply(res, 200, "hangup")
         return
       }
@@ -267,6 +379,18 @@ const server = http.createServer((req, res) => {
       )
       const serverData = pollRes.ok ? pollRes.data : null
       const targetGameId = serverData?.state?.gameId
+      if (GLOBAL_JOIN) {
+        if (!joinedConfirmed || !targetGameId || !serverData.rosterPlayerId ||
+          (joining && serverData.state.inviteCode !== s.inviteCode) ||
+          (!joining && targetGameId !== s.gameId)) {
+          s.joinUncertain = true
+          reply(res, 200, "hangup")
+          return
+        }
+        // Deliver the existing /9/001 exactly once via the normal confirmed
+        // join path, without replaying the old /9/000 opening.
+        if (joining) s.seq = 1
+      }
       const targetChanged = Boolean(
         s.gameId && targetGameId && s.gameId !== targetGameId,
       )
@@ -323,6 +447,7 @@ const server = http.createServer((req, res) => {
 
       if (
         joinedConfirmed &&
+        !joining &&
         !targetChanged &&
         prevKey &&
         !s.handled.has(prevKey) &&
@@ -333,7 +458,7 @@ const server = http.createServer((req, res) => {
         const zeroIdx = Number.parseInt(enteredDigit, 10) - 1
         const ansRes = await callRazziaBackend({
           action: "answer",
-          dialedNumber,
+          ...roomTarget(s, dialedNumber),
           callId: id.slice(0, 24),
           phone: s.phoneRaw,
           rosterPlayerId:
