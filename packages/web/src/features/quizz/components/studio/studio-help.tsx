@@ -253,10 +253,11 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
   )
   const close = useCallback(() => {
     const restoreTab = initialTab.current ?? activeTab
+    const restorePanel = initialDrawer.current
     setRestoration({
       phase: "panels",
       tab: restoreTab,
-      panel: initialDrawer.current,
+      panel: restorePanel,
       inspectorTab: initialInspectorTab.current,
       positions: scrollPositions.current,
       windowScroll: initialWindowScroll.current,
@@ -267,7 +268,11 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
     initialInspectorTab.current = null
     scrollPositions.current = []
     restoreDetails()
-    closeDrawer()
+
+    if (activeTab !== restoreTab || getDrawer() !== restorePanel) {
+      closeDrawer()
+    }
+
     setMode(null)
     setRect(null)
     clickedTarget.current = null

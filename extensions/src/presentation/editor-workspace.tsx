@@ -48,6 +48,7 @@ export function EditorWorkspace({
   const root = useRef<HTMLDivElement>(null)
   const panelElements = useRef(new Map<string, HTMLElement>())
   const trigger = useRef<HTMLElement | null>(null)
+  const focusFrame = useRef(0)
   const handledRequest = useRef<string | null>(null)
   const [wide, setWide] = useState(false)
   const [active, setActive] = useState<string | null>(defaultPanel ?? null)
@@ -111,6 +112,7 @@ export function EditorWorkspace({
       return
     }
 
+    cancelAnimationFrame(focusFrame.current)
     handledRequest.current = `${panelRequest.id}:${panelRequest.sequence}`
     const requestedPanel = panelElements.current.get(panelRequest.id)
 
@@ -144,10 +146,18 @@ export function EditorWorkspace({
           (button) =>
             button.getAttribute("aria-controls") === `${id}-${active}`,
         ) ?? trigger.current)
+    const previousFocus = document.activeElement
+    cancelAnimationFrame(focusFrame.current)
     setActive(null)
     // The canvas remains inert until the closed state commits.
-    requestAnimationFrame(() => {
-      if (returnTo?.isConnected && !returnTo.closest("[inert]")) {
+    focusFrame.current = requestAnimationFrame(() => {
+      const focused = document.activeElement
+
+      if (
+        (focused === previousFocus || focused === document.body) &&
+        returnTo?.isConnected &&
+        !returnTo.closest("[inert],[hidden]")
+      ) {
         returnTo.focus({ preventScroll: true })
       }
     })
@@ -159,14 +169,28 @@ export function EditorWorkspace({
     }
 
     const panel = panelElements.current.get(modalPanel)
+    const previousFocus = document.activeElement
+    cancelAnimationFrame(focusFrame.current)
     const frame = requestAnimationFrame(() => {
-      panel
-        ?.querySelector<HTMLButtonElement>("[data-editor-drawer-close]")
-        ?.focus({ preventScroll: true })
+      const focused = document.activeElement
+      const target = panel?.querySelector<HTMLButtonElement>(
+        "[data-editor-drawer-close]",
+      )
+
+      // A delayed drawer callback must not replace a later explicit focus.
+      if (
+        (focused === previousFocus || focused === document.body) &&
+        target?.isConnected &&
+        !target.closest("[inert],[hidden]")
+      ) {
+        target.focus({ preventScroll: true })
+      }
     })
+    focusFrame.current = frame
 
     return () => cancelAnimationFrame(frame)
   }, [modalPanel])
+  useEffect(() => () => cancelAnimationFrame(focusFrame.current), [])
 
   return (
     <div
@@ -240,6 +264,7 @@ export function EditorWorkspace({
                 aria-expanded={active === panel.id || docked.has(panel.id)}
                 aria-controls={`${id}-${panel.id}`}
                 onClick={(event) => {
+                  cancelAnimationFrame(focusFrame.current)
                   trigger.current = event.currentTarget
 
                   if (docked.has(panel.id)) {
