@@ -662,7 +662,7 @@ export function SoundPackSettings() {
   }
 
   return (
-    <section data-testid="studio-sound-packs">
+    <section data-testid="studio-sound-packs" data-studio-help="audio">
       <Card className="flex w-full max-w-none flex-col gap-4 p-6 md:p-8">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           <Music className="size-5" />

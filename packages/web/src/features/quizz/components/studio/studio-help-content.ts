@@ -109,7 +109,7 @@ const en: StudioHelpCopy = {
     ],
     audio: [
       "Sound",
-      "Use the available sound controls to choose music and cues for the show. Individual screen settings can override a default. Listening to a sound preview is a separate action.",
+      "Choose a built-in or saved sound pack in Settings. It supplies default music and effects for the whole game. Individual screen settings can override these defaults. Press a sound's play button to listen to a preview.",
     ],
     settings: [
       "Game settings",
@@ -217,7 +217,7 @@ const he: StudioHelpCopy = {
     ],
     audio: [
       "סאונד",
-      "בפקדי הסאונד הזמינים בוחרים מוזיקה ואפקטים למופע. הגדרה למסך מסוים יכולה להחליף ברירת מחדל. השמעת דוגמת סאונד דורשת פעולה נפרדת.",
+      "בחרו חבילת צלילים מובנית או שמורה בלשונית ההגדרות. היא קובעת מוזיקה ואפקטים כברירת מחדל לכל המשחק. הגדרות של מסך מסוים יכולות להחליף את ברירות המחדל. להאזנה לדוגמה, לחצו על כפתור ההשמעה של הצליל.",
     ],
     settings: [
       "הגדרות המשחק",
@@ -324,7 +324,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "Son",
-        "Choisissez la musique et les effets avec les commandes disponibles. Un écran peut remplacer un réglage par défaut. Écouter un extrait reste une action distincte.",
+        "Choisissez un pack sonore intégré ou enregistré dans les réglages. Il définit la musique et les effets par défaut pour tout le jeu. Les réglages de chaque écran peuvent remplacer ces valeurs. Appuyez sur le bouton de lecture d’un son pour écouter un extrait.",
       ],
       settings: [
         "Réglages du jeu",
@@ -430,7 +430,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "Ton",
-        "Wählen Sie Musik und Effekte mit den verfügbaren Reglern. Einzelne Bildschirme können Standardwerte überschreiben. Hörproben starten nur durch eine eigene Aktion.",
+        "Wählen Sie in den Einstellungen ein integriertes oder gespeichertes Soundpaket. Es legt Musik und Effekte für das gesamte Spiel fest. Einzelne Bildschirme können diese Standardwerte überschreiben. Drücken Sie die Wiedergabetaste eines Sounds, um ihn anzuhören.",
       ],
       settings: [
         "Spieleinstellungen",
@@ -534,7 +534,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "Sonido",
-        "Elige música y efectos con los controles disponibles. Una pantalla puede reemplazar el valor predeterminado. Escuchar una muestra requiere otra acción.",
+        "Elige un paquete de sonido integrado o guardado en Ajustes. Define la música y los efectos predeterminados de todo el juego. Los ajustes de cada pantalla pueden reemplazar estos valores. Pulsa el botón de reproducción de un sonido para escucharlo.",
       ],
       settings: [
         "Ajustes del juego",
@@ -638,7 +638,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "Audio",
-        "Scegli musica ed effetti con i controlli disponibili. Una schermata può sostituire un’impostazione predefinita. Ascoltare un’anteprima è un’azione separata.",
+        "Scegli un pacchetto audio integrato o salvato nelle impostazioni. Definisce musica ed effetti predefiniti per tutto il gioco. Le impostazioni delle singole schermate possono sostituire questi valori. Premi il pulsante di riproduzione di un suono per ascoltarne un’anteprima.",
       ],
       settings: [
         "Impostazioni del gioco",
@@ -742,7 +742,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "サウンド",
-        "利用可能な設定で音楽や効果音を選びます。画面ごとに既定値を変更できます。試聴には別の操作が必要です。",
+        "設定で内蔵または保存済みのサウンドパックを選びます。ゲーム全体の音楽と効果音の既定値が設定されます。各画面の設定でこれらの既定値を変更できます。試聴するには、その音の再生ボタンを押してください。",
       ],
       settings: [
         "ゲームの設定",
@@ -846,7 +846,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "Ses",
-        "Mevcut denetimlerle müzik ve efekt seçin. Bir ekran varsayılanı değiştirebilir. Ses örneğini dinlemek ayrı bir işlemdir.",
+        "Ayarlarda yerleşik veya kayıtlı bir ses paketi seçin. Paket, tüm oyun için varsayılan müzik ve efektleri belirler. Her ekranın ayarları bu varsayılanları değiştirebilir. Önizlemeyi dinlemek için sesin oynat düğmesine basın.",
       ],
       settings: [
         "Oyun ayarları",
@@ -950,7 +950,7 @@ const translated: Partial<Record<string, Omit<StudioHelpCopy, "progress">>> = {
       ],
       audio: [
         "Âm thanh",
-        "Chọn nhạc và hiệu ứng bằng các điều khiển hiện có. Mỗi màn hình có thể thay mặc định. Nghe thử cần một thao tác riêng.",
+        "Chọn gói âm thanh có sẵn hoặc đã lưu trong Cài đặt. Gói đặt nhạc và hiệu ứng mặc định cho toàn bộ trò chơi. Cài đặt của từng màn hình có thể thay các giá trị mặc định này. Nhấn nút phát của âm thanh để nghe thử.",
       ],
       settings: [
         "Cài đặt trò chơi",

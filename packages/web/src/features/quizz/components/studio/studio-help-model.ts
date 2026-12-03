@@ -56,7 +56,7 @@ export const STUDIO_HELP_TARGETS: Record<StudioHelpTopicId, StudioHelpTarget> =
       panel: "edit",
     },
     design: { selector: '[data-studio-help="design-page"]', tab: "design" },
-    audio: { selector: '[data-studio-help="audio"]', tab: "design" },
+    audio: { selector: '[data-studio-help="audio"]', tab: "settings" },
     settings: {
       selector: '[data-studio-help="settings-page"]',
       tab: "settings",
