@@ -4,6 +4,7 @@ import { EditorStageFitNotice } from "./extension-adornments"
 import { lazy, Suspense } from "react"
 import { NO_TIME_LIMIT } from "@razzia/common/constants"
 import ConfigNumberInput from "./QuestionEditorConfig/ConfigNumberInput"
+import CardAudioConfig from "./QuestionEditorConfig/CardAudioConfig"
 import { EditorWorkspace } from "@razzia/extensions/presentation"
 import { List, Pencil } from "lucide-react"
 import { useTranslation } from "react-i18next"
@@ -107,6 +108,7 @@ const QuestionEditor = () => {
                   <summary>{t("Add media", { ns: "tadazzSite" })}</summary>
                   <QuestionEditorMedia />
                 </details>
+                <CardAudioConfig kind="question" />
                 <details
                   key={`${currentQuestionId}-advanced`}
                   className="ux-advanced-options"

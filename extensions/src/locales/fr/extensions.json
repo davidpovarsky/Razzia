@@ -753,6 +753,10 @@
     "overlayLabel": "Voile de contraste"
   },
   "cardAudio": {
+    "soundAndEffects": "Son et effets",
+    "backgroundMusic": "Musique de fond",
+    "defaultRecording": "Par défaut – {{name}}",
+    "previewError": "Impossible de lire cet enregistrement.",
     "title": "Sons de la carte",
     "sceneTitle": "Audio de la carte",
     "modeInherit": "Par défaut",

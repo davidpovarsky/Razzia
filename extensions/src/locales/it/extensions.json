@@ -753,6 +753,10 @@
     "overlayLabel": "Contrasto"
   },
   "cardAudio": {
+    "soundAndEffects": "Audio ed effetti",
+    "backgroundMusic": "Musica di sottofondo",
+    "defaultRecording": "Predefinito – {{name}}",
+    "previewError": "Impossibile riprodurre la registrazione.",
     "title": "Audio scheda",
     "sceneTitle": "Audio scena",
     "modeInherit": "Eredita",

@@ -538,6 +538,7 @@ export class ExtensionGameSession {
           const activeScene = this.showCoordinator.currentScene
 
           if (activeScene) {
+            delete extrasPayload.cardAudioCues
             if (activeScene.themeOverrides) {
               extrasPayload.themeOverrides = activeScene.themeOverrides
             } else {

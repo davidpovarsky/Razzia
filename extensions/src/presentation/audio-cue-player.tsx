@@ -227,6 +227,7 @@ export interface AudioCuePlayerProps {
   audioExtras?: AudioExtras
   cardAudioCues?: CardAudioOverrides | null
   sceneAudio?: {
+    effects?: CardAudioOverrides["effects"]
     mode?: CardAudioMode
     cueId?: CueId
     url?: string
@@ -1407,7 +1408,8 @@ export const AudioCuePlayer = ({
       if (
         eventOnly &&
         detail.name !== "answer-selected" &&
-        detail.name !== "answer-submitted"
+        detail.name !== "answer-submitted" &&
+        !detail.name?.startsWith("personal-")
       ) {
         return
       }
@@ -1415,7 +1417,8 @@ export const AudioCuePlayer = ({
       const effect = resolveGameAudioEffect({
         name: detail.name ?? "",
         audio: suppliedAudioExtras,
-        cardAudioCues,
+        cardAudioCues: phase === "scene" ? undefined : cardAudioCues,
+        sceneEffects: sceneAudio?.effects,
         theme,
         fallbackUrl: detail.url,
         fallbackVolume: detail.volume,
@@ -1613,6 +1616,8 @@ export const AudioCuePlayer = ({
     theme,
     suppliedAudioExtras,
     cardAudioCues,
+    sceneAudio?.effects,
+    phase,
   ])
   useEffect(() => {
     if (

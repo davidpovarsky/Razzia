@@ -202,6 +202,7 @@ export function LegacyStageAudio({
       {" "}
       {extensionState && (!manager || roomMediaReady) && (
         <AudioCuePlayer
+          playerEffects={effectiveRole === "player"}
           eventOnly={effectiveRole === "player"}
           cueId={waitingForFinale ? undefined : activePhaseCueId}
           soundtrackSlot={audioPolicy.slot}

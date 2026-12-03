@@ -1799,6 +1799,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           <HostFooter active={manager && !isHostPresenting}>
             {extensionState && (
               <AudioCuePlayer
+                playerEffects={role === "player"}
                 eventOnly={
                   role === "player" ||
                   (scene.kind === "wait" && !waitingForFinale)

@@ -753,6 +753,10 @@
     "overlayLabel": "コントラスト調整"
   },
   "cardAudio": {
+    "soundAndEffects": "サウンドと効果音",
+    "backgroundMusic": "背景音楽",
+    "defaultRecording": "デフォルト – {{name}}",
+    "previewError": "録音を再生できませんでした。",
     "title": "カード効果音・BGM",
     "sceneTitle": "シーン音声",
     "modeInherit": "継承",

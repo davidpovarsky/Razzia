@@ -11,7 +11,9 @@ import {
   Tooltip,
 } from "@razzia/extensions/platform-ui"
 import { CircleHelp, Music2, Pause, Play, Volume2, VolumeX } from "lucide-react"
-import { useId } from "react"
+import { useEffect, useId } from "react"
+import { QUIZZ_MODES } from "@razzia/common/constants"
+import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { useTranslation } from "react-i18next"
 
 /** Platform controls around the single shared music engine. */
@@ -153,6 +155,47 @@ function HostMusicControls(state: AudioControlState) {
   )
 }
 
-export function NativeAudioCuePlayer(props: AudioCuePlayerProps) {
-  return <Engine {...props} renderControls={NativeAudioControls} />
+export function NativeAudioCuePlayer(
+  props: AudioCuePlayerProps & { playerEffects?: boolean },
+) {
+  const { playerEffects, ...engineProps } = props
+  const status = usePlayerStore((state) => state.status)
+  const mode = usePlayerStore((state) => state.gameMode)
+  const gameId = usePlayerStore((state) => state.gameId)
+  useEffect(() => {
+    if (
+      !playerEffects ||
+      !gameId ||
+      gameId !== props.gameId ||
+      status?.name !== "SHOW_RESULT" ||
+      props.phase !== "SHOW_RESULT" ||
+      props.paused
+    )
+      return
+    const name =
+      mode === QUIZZ_MODES.SURVEY
+        ? "personal-survey"
+        : status.data.correct
+          ? "personal-correct"
+          : "personal-incorrect"
+    window.dispatchEvent(
+      new CustomEvent("tadazz:sfx", {
+        detail: {
+          name,
+          identity: [gameId, props.activeCardKey, props.epoch, name].join(":"),
+        },
+      }),
+    )
+  }, [
+    playerEffects,
+    gameId,
+    status,
+    mode,
+    props.gameId,
+    props.phase,
+    props.activeCardKey,
+    props.epoch,
+    props.paused,
+  ])
+  return <Engine {...engineProps} renderControls={NativeAudioControls} />
 }

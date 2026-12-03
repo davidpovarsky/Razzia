@@ -25,6 +25,7 @@ export type MediaReferenceField =
   | "question.audio.showQuestion"
   | "question.audio.answersMusic"
   | "question.audio.revealResults"
+  | "question.audio.effect"
   | "question.interlude.media"
   | "question.decoration.lottie"
   | "scene.media"
@@ -32,6 +33,7 @@ export type MediaReferenceField =
   | "scene.overlayAnimation"
   | "scene.background"
   | "scene.audio"
+  | "scene.audio.effect"
   | "show.audioCue"
   | "show.soundtrack"
   | "show.soundEffect"
@@ -209,6 +211,11 @@ export const collectQuizMediaReferences = (
         )
       }
 
+      for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
+        if (effect.mode === "custom")
+          addRef(qId, "question", qLabel, "question.audio.effect", effect.url)
+      }
+
       const interludeUrl =
         pq.interlude?.url ??
         (
@@ -300,6 +307,11 @@ export const collectQuizMediaReferences = (
         )
       }
 
+      for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
+        if (effect.mode === "custom")
+          addRef(qId, "question", qLabel, "question.audio.effect", effect.url)
+      }
+
       const interludeUrl =
         pq.interlude?.url ??
         (
@@ -378,6 +390,10 @@ export const collectQuizMediaReferences = (
 
       if (scene.audio?.url && scene.audio.mode !== "mute") {
         addRef(sceneId, "scene", sLabel, "scene.audio", scene.audio.url)
+      }
+      for (const effect of Object.values(scene.audio?.effects ?? {})) {
+        if (effect.mode === "custom")
+          addRef(sceneId, "scene", sLabel, "scene.audio.effect", effect.url)
       }
     }
   }
@@ -695,6 +711,15 @@ export const detachMediaFromShowData = <
         }
       }
 
+      for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
+        if (effect.url && matchesTarget(effect.url)) {
+          effect.mode = "mute"
+          effect.volume = 0
+          delete effect.url
+          modified = true
+        }
+      }
+
       if (pq.interlude) {
         const interludeObj = pq.interlude as {
           url?: string
@@ -802,8 +827,21 @@ export const detachMediaFromShowData = <
       }
 
       if (scene.audio?.url && matchesTarget(scene.audio.url)) {
-        delete scene.audio
+        scene.audio = {
+          mode: "inherit",
+          volume: 0.8,
+          loop: false,
+          effects: scene.audio.effects,
+        }
         modified = true
+      }
+      for (const effect of Object.values(scene.audio?.effects ?? {})) {
+        if (effect.url && matchesTarget(effect.url)) {
+          effect.mode = "mute"
+          effect.volume = 0
+          delete effect.url
+          modified = true
+        }
       }
     }
   }

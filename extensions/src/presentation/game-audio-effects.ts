@@ -1,5 +1,8 @@
 import type { AudioExtras } from "../core/quiz-extras"
-import type { CardAudioOverrides } from "../core/card-appearance"
+import type {
+  CardAudioOverrides,
+  CardSoundEffects,
+} from "../core/card-appearance"
 import type { CueId } from "../core/constants"
 import { SOUND_EFFECT_CUE_IDS, type SoundEffectId } from "../core/sound-events"
 import { resolvePlatformSoundEffect } from "../core/sound-packs"
@@ -19,6 +22,7 @@ export function resolveGameAudioEffect({
   name,
   audio,
   cardAudioCues,
+  sceneEffects,
   theme,
   fallbackUrl,
   fallbackVolume,
@@ -26,6 +30,7 @@ export function resolveGameAudioEffect({
   name: string
   audio?: AudioExtras
   cardAudioCues?: CardAudioOverrides | null
+  sceneEffects?: CardSoundEffects
   theme?: ResolvedShowTheme | null
   fallbackUrl?: string
   fallbackVolume?: number
@@ -44,6 +49,14 @@ export function resolveGameAudioEffect({
   }
 
   const normalizedName = name.startsWith("phase-") ? name.slice(6) : name
+  // An explicit recording for this event wins over phase music and game defaults.
+  const local = (sceneEffects ?? cardAudioCues?.effects)?.[
+    normalizedName as SoundEffectId
+  ]
+  if (local?.mode === "mute") return { volume: 0, loop: false }
+  if (local?.mode === "custom" && local.url && isSafeMediaUrl(local.url)) {
+    return { url: local.url, volume: local.volume, loop: false }
+  }
   const phaseCue = name.startsWith("phase-")
     ? normalizedName
     : SOUND_EFFECT_CUE_IDS[normalizedName as SoundEffectId]

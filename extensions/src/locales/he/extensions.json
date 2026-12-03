@@ -758,6 +758,10 @@
     "overlayLabel": "שכבת ניגודיות"
   },
   "cardAudio": {
+    "soundAndEffects": "סאונד ואפקטים",
+    "backgroundMusic": "מוזיקת רקע",
+    "defaultRecording": "ברירת מחדל – {{name}}",
+    "previewError": "לא ניתן להשמיע את ההקלטה.",
     "title": "צלילי הכרטיס",
     "sceneTitle": "שמע בכרטיס",
     "modeInherit": "לפי המופע",

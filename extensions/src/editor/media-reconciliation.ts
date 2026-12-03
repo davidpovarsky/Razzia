@@ -58,6 +58,18 @@ export function reconcileDeletedEditorMedia(
             }
           }
         }
+        if (nextCues.effects) {
+          nextCues.effects = { ...nextCues.effects }
+          for (const [id, effect] of Object.entries(nextCues.effects)) {
+            if (effect.url === item.url) {
+              nextCues.effects[id as keyof typeof nextCues.effects] = {
+                mode: "mute",
+                volume: 0,
+              }
+              itemChanged = true
+            }
+          }
+        }
         updatedItem.audioCues = nextCues
       }
 
@@ -110,8 +122,23 @@ export function reconcileDeletedEditorMedia(
         }
 
         if (nextScene.audio?.url === item.url) {
-          delete nextScene.audio
+          nextScene.audio = {
+            mode: "inherit",
+            volume: 0.8,
+            loop: false,
+            effects: nextScene.audio.effects,
+          }
           sChanged = true
+        }
+        if (nextScene.audio?.effects) {
+          const effects = { ...nextScene.audio.effects }
+          for (const [id, effect] of Object.entries(effects)) {
+            if (effect.url === item.url) {
+              effects[id as keyof typeof effects] = { mode: "mute", volume: 0 }
+              sChanged = true
+            }
+          }
+          nextScene.audio = { ...nextScene.audio, effects }
         }
 
         if (sChanged) {

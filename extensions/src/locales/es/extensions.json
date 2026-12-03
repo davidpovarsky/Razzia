@@ -753,6 +753,10 @@
     "overlayLabel": "Capa de contraste"
   },
   "cardAudio": {
+    "soundAndEffects": "Sonido y efectos",
+    "backgroundMusic": "Música de fondo",
+    "defaultRecording": "Predeterminado – {{name}}",
+    "previewError": "No se pudo reproducir la grabación.",
     "title": "Audio de tarjeta",
     "sceneTitle": "Audio de escena",
     "modeInherit": "Heredar",

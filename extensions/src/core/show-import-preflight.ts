@@ -561,6 +561,22 @@ function collectMediaWarnings(
       })
     }
 
+    const effects =
+      card.kind === "quiz" || card.kind === "survey"
+        ? card.audioCues?.effects
+        : card.audio?.effects
+    for (const [id, effect] of Object.entries(effects ?? {})) {
+      if (effect.url?.startsWith("https://")) {
+        issues.push({
+          severity: "warning",
+          code: "REMOTE_MEDIA_URL",
+          messageKey: "extensions:showImport.warningRemoteMedia",
+          cardKey: card.key,
+          path: `cards[${idx}].${card.kind === "quiz" || card.kind === "survey" ? "audioCues" : "audio"}.effects.${id}.url`,
+        })
+      }
+    }
+
     if (card.kind === "quiz" || card.kind === "survey") {
       if (card.media?.url && card.media.url.startsWith("https://")) {
         issues.push({

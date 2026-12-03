@@ -12,7 +12,6 @@ import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
 import ConfigField from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField"
 import ConfigNumberInput from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigNumberInput"
 import ConfigSection from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigSection"
-import CardAudioConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig"
 import CardBackgroundConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardBackgroundConfig"
 import QuestionEntranceConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/QuestionEntranceConfig"
 import QuestionRevealConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/QuestionRevealConfig"
@@ -182,7 +181,6 @@ const BaseConfig = () => {
         </ConfigSection>
 
         <CardBackgroundConfig />
-        <CardAudioConfig kind="question" />
         <QuestionEntranceConfig kind="question" />
         <QuestionRevealConfig />
       </div>
