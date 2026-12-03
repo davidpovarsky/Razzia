@@ -17,6 +17,70 @@ SIP_ROWS = {
     "8": "bye200",
 }
 
+PROBES = ("adapter", "fastagi", "fixture", "resource")
+
+
+def timestamps_at_full_count(samples, expected, field, spacing_seconds):
+    first = previous = None
+    longest = 0.0
+    for at, sample in samples:
+        if sample.get(field) != expected:
+            first = previous = None
+            continue
+        if previous is None or at - previous > spacing_seconds:
+            first = at
+        previous = at
+        longest = max(longest, at - first)
+    return round(longest, 2)
+
+
+def sip_full_seconds(directory, expected):
+    path = directory / "sipp-stats.csv"
+    if not path.is_file():
+        return 0
+    with path.open(encoding="ascii") as source:
+        rows = [
+            (float(row["CurrentTime"].split("\t")[-1]), {"dialogs": int(row["CurrentCall"])})
+            for row in csv.DictReader(source, delimiter=";")
+        ]
+    return timestamps_at_full_count(rows, expected, "dialogs", 2.5)
+
+
+def probe_summary(directory, expected):
+    result = {"fullSipDialogsSampledSeconds": sip_full_seconds(directory, expected)}
+    for name in PROBES:
+        file = directory / f"{name}-probe.jsonl"
+        if not file.is_file():
+            continue
+        rows = [json.loads(line) for line in file.read_text(encoding="ascii").splitlines()]
+        if not rows:
+            continue
+        if name != "resource":
+            result[name] = rows[-1]
+            continue
+        samples = [(row["unixSeconds"], row) for row in rows]
+        result["fullJoinedSampledSeconds"] = timestamps_at_full_count(samples, expected, "joinedNow", 9)
+        result["resource"] = {
+            "samples": len(rows),
+            "peakJoinedSampled": max((row.get("joinedNow", 0) for row in rows), default=0),
+            "peakCurrentTaskprocessorQueue": max(
+                (row.get("taskprocessors", {}).get("maxQueued", 0) for row in rows), default=0,
+            ),
+            "peakTaskprocessorDepth": max(
+                (row.get("taskprocessors", {}).get("maxRecordedDepth", 0) for row in rows), default=0,
+            ),
+        }
+        for name in ("cpu", "memory", "io"):
+            values = [
+                float(match[1])
+                for row in rows for line in row.get(name + "Pressure", [])
+                if line.startswith("some ")
+                if (match := re.search(r"avg10=(\d+(?:\.\d+)?)", line))
+            ]
+            if values:
+                result["resource"][name + "PressureSomeAvg10Peak"] = max(values)
+    return result
+
 
 def sip_detail(directory, reconnect=False):
     suffix = "-reconnect" if reconnect else ""
@@ -73,6 +137,8 @@ def included_receipt(directory):
         run["unfinishedAtStop"] = max(0, run["scheduledCalls"] - run["sipSuccessful"] - run["sipFailed"])
     if "reconnect" in run:
         run["reconnect"]["signaling"] = sip_detail(directory, reconnect=True)
+    if "diagnosticFiles" in run:
+        run["diagnostics"] = probe_summary(directory, run["scheduledCalls"])
     return run
 
 
