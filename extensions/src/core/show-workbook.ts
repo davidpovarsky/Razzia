@@ -39,6 +39,7 @@ import { questionEntranceSchema, type QuestionEntrance } from "./quiz-extras"
 import { cinematicOverlayAnimationsArraySchema } from "./cinematic-overlays"
 import type { AnyQuizExtras } from "./index"
 import { MAX_ANSWERS, QUESTION_LEAD_IN_SECONDS } from "@razzia/common/constants"
+import { parseSimpleShowSheet, SimpleShowSheetError } from "./simple-show-sheet"
 
 // 5 MB
 const MAX_WORKBOOK_BYTES = 5 * 1024 * 1024
@@ -584,6 +585,7 @@ function normalizeKind(rawKind: string): string {
   return lower
 }
 interface SheetCell {
+  rowNumber: number
   value: string
   hasFormula: boolean
 }
@@ -593,7 +595,7 @@ function parseSheetRows(
   sheetName: string,
 ): SheetCell[][] {
   const rows: SheetCell[][] = []
-  const rowRegex = /<row\b[^>]*>([\s\S]*?)<\/row>/gu
+  const rowRegex = /<row\b([^>]*)>([\s\S]*?)<\/row>/gu
   let rowMatch = rowRegex.exec(sheetXml)
   let rowCount = 0
 
@@ -604,7 +606,9 @@ function parseSheetRows(
       throw new Error(`errors:extensions.sheetRowsExceeded:${sheetName}`)
     }
 
-    const [, rowInner] = rowMatch
+    const [, rowAttributes, rowInner] = rowMatch
+    const rowRef = /\br="(\d+)"/u.exec(rowAttributes)
+    const rowNumber = rowRef ? Number.parseInt(rowRef[1], 10) : rowCount
     const rowCells: SheetCell[] = []
     const cellRegex = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/gu
     let cellMatch = cellRegex.exec(rowInner)
@@ -615,10 +619,11 @@ function parseSheetRows(
       const cellInner = (rawCellInner as string | undefined) ?? ""
       const refMatch = /\br="([A-Z]+)(\d+)"/u.exec(attrs)
       const colIdx = refMatch ? colLettersToIndex(refMatch[1]) : nextColIdx
-      const cellRowStr = refMatch ? refMatch[2] : String(rowCount)
+      const cellRowStr = refMatch ? refMatch[2] : String(rowNumber)
 
       while (rowCells.length < colIdx) {
         rowCells.push({
+          rowNumber,
           value: "",
           hasFormula: false,
         })
@@ -676,6 +681,7 @@ function parseSheetRows(
       }
 
       rowCells[colIdx] = {
+        rowNumber,
         value: cellValue.trim(),
         hasFormula: false,
       }
@@ -695,7 +701,10 @@ function parseSheetRows(
 /**
  * Parses an official multi-sheet `Tada Show v1` Excel buffer into a validated `TadaShowV1`.
  */
-export function parseTadaShowWorkbook(buffer: Uint8Array): TadaShowV1 {
+export function parseTadaShowWorkbook(
+  buffer: Uint8Array,
+  filename = "Imported game.xlsx",
+): TadaShowV1 {
   const buf = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer)
 
   if (buf.byteLength > MAX_WORKBOOK_BYTES) {
@@ -754,11 +763,12 @@ export function parseTadaShowWorkbook(buffer: Uint8Array): TadaShowV1 {
   }
 
   const sheetNameToTarget = new Map<string, string>()
+  const originalSheetNames = new Map<string, string>()
   const sheetRegex = /<sheet\b[^>]*\bname="([^"]+)"[^>]*\br:id="([^"]+)"/gu
   let sheetMatch = sheetRegex.exec(workbookXml)
 
   while (sheetMatch !== null) {
-    const rawName = sheetMatch[1].trim()
+    const rawName = decodeXmlEntities(sheetMatch[1]).trim()
     const { 2: rId } = sheetMatch
     const target = relIdToTarget.get(rId)
 
@@ -776,6 +786,7 @@ export function parseTadaShowWorkbook(buffer: Uint8Array): TadaShowV1 {
         return `xl/${target}`
       })()
       sheetNameToTarget.set(rawName.toLowerCase(), normalizedPath)
+      originalSheetNames.set(rawName.toLowerCase(), rawName)
     }
 
     sheetMatch = sheetRegex.exec(workbookXml)
@@ -795,6 +806,34 @@ export function parseTadaShowWorkbook(buffer: Uint8Array): TadaShowV1 {
     }
 
     return parseSheetRows(utf8Decoder.decode(bytes), sharedStrings, name)
+  }
+
+  // Advanced workbook markers always retain the existing strict parser.
+  // Simple files may use any worksheet name and one optional Help sheet.
+  const isAdvancedWorkbook = ["show", "timeline", "answers", "settings"].some(
+    (name) => sheetNameToTarget.has(name),
+  )
+
+  if (!isAdvancedWorkbook) {
+    const dataSheets = [...sheetNameToTarget.keys()].filter(
+      (name) => name !== "help" && name !== "הוראות" && name !== "עזרה",
+    )
+
+    if (dataSheets.length !== 1) {
+      throw new SimpleShowSheetError("simpleMultipleSheets", {
+        sheet: originalSheetNames.get(dataSheets[0]) ?? "Questions",
+        row: 1,
+      })
+    }
+
+    const sheetName = originalSheetNames.get(dataSheets[0]) ?? dataSheets[0]
+    const title =
+      filename
+        .split(/[\\/]/u)
+        .at(-1)
+        ?.replace(/\.xlsx$/iu, "") || "Imported game"
+
+    return parseSimpleShowSheet(loadSheet(sheetName), sheetName, title)
   }
 
   // ── Sheet: Show ──────────────────────────────────────────────────────────
@@ -1959,7 +1998,7 @@ export function parseTadaShowWorkbook(buffer: Uint8Array): TadaShowV1 {
 
 // ── Multi-Sheet Workbook Generator ────────────────────────────────────────
 
-function buildWorksheetXml(rows: string[][]): string {
+function buildWorksheetXml(rows: string[][], widths?: number[]): string {
   const rowXmls: string[] = []
   for (let r = 0; r < rows.length; r += 1) {
     const row = rows[r]
@@ -1967,20 +2006,27 @@ function buildWorksheetXml(rows: string[][]): string {
     for (let c = 0; c < row.length; c += 1) {
       const val = row[c] ?? ""
       const ref = `${indexToColLetters(c)}${r + 1}`
+      const cellStyle = r === 0 ? 1 : 2
+      const style = widths ? ` s="${cellStyle}"` : ""
 
       // Formula injection defense: escape prefixes =, +, -, @, \t, \r if text
       const isFormulaPrefix =
         /^[=+\-@\t\r]/u.test(val) && !/^[+-]?\d+(\.\d+)?$/u.test(val)
       const safeVal = isFormulaPrefix ? `'${val}` : val
       cellXmls.push(
-        `<c r="${ref}" t="inlineStr"><is><t>${escapeXml(safeVal)}</t></is></c>`,
+        `<c r="${ref}"${style} t="inlineStr"><is><t>${escapeXml(safeVal)}</t></is></c>`,
       )
     }
-    rowXmls.push(`<row r="${r + 1}">${cellXmls.join("")}</row>`)
+    const bodyHeight = widths?.length === 2 ? 80 : 48
+    const rowHeight = r === 0 ? 28 : bodyHeight
+    const height = widths ? ` ht="${rowHeight}" customHeight="1"` : ""
+    rowXmls.push(`<row r="${r + 1}"${height}>${cellXmls.join("")}</row>`)
   }
 
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  ${widths ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : ""}
+  ${widths ? `<cols>${widths.map((width, i) => `<col min="${i + 1}" max="${i + 1}" width="${width}" customWidth="1"/>`).join("")}</cols>` : ""}
   <sheetData>${rowXmls.join("")}</sheetData>
 </worksheet>`
 }
@@ -2541,8 +2587,8 @@ export function exportTadaShowWorkbook(
     ],
     [
       "Timeline",
-      "Defines the exact card presentation sequence. Kinds: opening, countdown, quiz, survey, transition, animation, media, interimResults, leaderboard, closing.",
-      "מגדיר את סדר הכרטיסים במופע. סוגים: פתיחה, ספירה לאחור, שאלה, סקר, מעברון, אנימציה, מדיה, תוצאות ביניים, דירוג, סיום.",
+      "Defines the exact card presentation sequence. Kinds: opening, countdown, quiz, survey, transition, animation, media, interimResults, answerRecap, leaderboard, closing.",
+      "מגדיר את סדר הכרטיסים במופע. סוגים: פתיחה, ספירה לאחור, שאלה, סקר, מעברון, אנימציה, מדיה, תוצאות ביניים, סיכום תשובות, דירוג, סיום.",
     ],
     [
       "Questions",
@@ -2560,90 +2606,76 @@ export function exportTadaShowWorkbook(
       "ערוץ הגדרות מתקדם עבור לוח תוצאות, מוזיקה ואפקטים, צוותים ומשתתפים.",
     ],
   ]
-  const sheetShowXml = buildWorksheetXml(showData)
-  const sheetTimelineXml = buildWorksheetXml(timelineData)
-  const sheetQuestionsXml = buildWorksheetXml(questionsData)
-  const sheetAnswersXml = buildWorksheetXml(answersData)
-  const sheetSettingsXml = buildWorksheetXml(settingsData)
-  const sheetHelpXml = buildWorksheetXml(helpData)
+  helpData.push(
+    [
+      "Start here",
+      "Keep the sheet names and column headers. Enter a title in Show, one row per question in Questions, 2–5 consecutive answers in Answers, and link each questionKey in Timeline. Settings is optional. Download the simple template for questions in one sheet.",
+      "שמרו על שמות הגיליונות וכותרות העמודות. הזינו שם משחק ב-Show, שורה לכל שאלה ב-Questions, 2–5 תשובות רציפות ב-Answers וקישור questionKey לכל שאלה ב-Timeline. Settings הוא רשות. לשאלות בגיליון אחד הורידו את התבנית הפשוטה.",
+    ],
+    [
+      "Values and files",
+      "Save as .xlsx. Use values only, no formulas. Up to 5 MiB per file and 2,000 rows per worksheet. timeSeconds is in seconds (20 by default, -1 unlimited); durationMs is in milliseconds. Media uses URLs, not pasted pictures.",
+      "שמרו כקובץ .xlsx. ערכים בלבד, ללא נוסחאות. עד 5 MiB לקובץ ועד 2,000 שורות בגיליון. timeSeconds נמדד בשניות (ברירת מחדל 20, ללא הגבלה -1); durationMs נמדד במילישניות. מדיה מוסיפים באמצעות קישורים ולא באמצעות הדבקת תמונות.",
+    ],
+  )
+
+  return buildWorkbook([
+    { name: "Show", rows: showData },
+    { name: "Timeline", rows: timelineData },
+    { name: "Questions", rows: questionsData },
+    { name: "Answers", rows: answersData },
+    { name: "Settings", rows: settingsData },
+    { name: "Help", rows: helpData },
+  ])
+}
+
+interface WorkbookSheet {
+  name: string
+  rows: string[][]
+  widths?: number[]
+}
+
+function buildWorkbook(sheets: WorkbookSheet[]): Uint8Array {
+  const styled = sheets.some((sheet) => sheet.widths)
+  const stylesXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF422666"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
   const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet5.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/worksheets/sheet6.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  ${styled ? '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' : ""}
+  ${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}
 </Types>`
   const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
 </Relationships>`
   const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <sheets>
-    <sheet name="Show" sheetId="1" r:id="rId1"/>
-    <sheet name="Timeline" sheetId="2" r:id="rId2"/>
-    <sheet name="Questions" sheetId="3" r:id="rId3"/>
-    <sheet name="Answers" sheetId="4" r:id="rId4"/>
-    <sheet name="Settings" sheetId="5" r:id="rId5"/>
-    <sheet name="Help" sheetId="6" r:id="rId6"/>
-  </sheets>
-</workbook>`
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>
+  ${sheets.map((sheet, i) => `<sheet name="${escapeXml(sheet.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}
+</sheets></workbook>`
   const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
-  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
-  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
-  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/>
-  <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet5.xml"/>
-  <Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet6.xml"/>
+  ${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}
+${styled ? '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' : ""}
 </Relationships>`
 
   return createZipArchive([
-    {
-      name: "[Content_Types].xml",
-      data: utf8Encoder.encode(contentTypesXml),
-    },
-    {
-      name: "_rels/.rels",
-      data: utf8Encoder.encode(relsXml),
-    },
-    {
-      name: "xl/workbook.xml",
-      data: utf8Encoder.encode(workbookXml),
-    },
+    { name: "[Content_Types].xml", data: utf8Encoder.encode(contentTypesXml) },
+    { name: "_rels/.rels", data: utf8Encoder.encode(relsXml) },
+    { name: "xl/workbook.xml", data: utf8Encoder.encode(workbookXml) },
     {
       name: "xl/_rels/workbook.xml.rels",
       data: utf8Encoder.encode(workbookRelsXml),
     },
-    {
-      name: "xl/worksheets/sheet1.xml",
-      data: utf8Encoder.encode(sheetShowXml),
-    },
-    {
-      name: "xl/worksheets/sheet2.xml",
-      data: utf8Encoder.encode(sheetTimelineXml),
-    },
-    {
-      name: "xl/worksheets/sheet3.xml",
-      data: utf8Encoder.encode(sheetQuestionsXml),
-    },
-    {
-      name: "xl/worksheets/sheet4.xml",
-      data: utf8Encoder.encode(sheetAnswersXml),
-    },
-    {
-      name: "xl/worksheets/sheet5.xml",
-      data: utf8Encoder.encode(sheetSettingsXml),
-    },
-    {
-      name: "xl/worksheets/sheet6.xml",
-      data: utf8Encoder.encode(sheetHelpXml),
-    },
+    ...(styled
+      ? [{ name: "xl/styles.xml", data: utf8Encoder.encode(stylesXml) }]
+      : []),
+    ...sheets.map((sheet, i) => ({
+      name: `xl/worksheets/sheet${i + 1}.xml`,
+      data: utf8Encoder.encode(buildWorksheetXml(sheet.rows, sheet.widths)),
+    })),
   ])
 }
 
@@ -2705,29 +2737,29 @@ export function generateTadaShowWorkbookTemplate(): Uint8Array {
         key: "Q01",
         kind: "quiz",
         questionType: "single",
-        question: "Which landmark is in Paris?",
-        category: "Geography",
+        question: "What color is the sky on a clear day?",
+        category: "Nature",
         timeSeconds: 20,
         cooldownSeconds: QUESTION_LEAD_IN_SECONDS,
         maxPoints: 1000,
         penalty: 0,
         answers: [
           {
-            text: "Eiffel Tower",
+            text: "Blue",
             display: "both",
-            imageUrl: "https://example.com/paris.png",
-            alt: "Eiffel Tower in Paris",
+            imageUrl: "/media/blue-sky.png",
+            alt: "A clear blue sky",
           },
           {
-            text: "Big Ben",
+            text: "Red",
             display: "text",
           },
           {
-            text: "Colosseum",
+            text: "Yellow",
             display: "text",
           },
           {
-            text: "Statue of Liberty",
+            text: "Green",
             display: "text",
           },
         ],
@@ -2814,10 +2846,19 @@ export function generateTadaShowWorkbookTemplate(): Uint8Array {
       {
         key: "MEDIA_CLIP",
         kind: "media",
-        mediaUrl: "https://example.com/celebration.mp4",
-        mediaType: "video",
-        title: "Special Clip",
+        mediaUrl: "/media/blue-sky.png",
+        mediaType: "image",
+        title: "Take a short break",
         durationMs: 8000,
+        advance: "manual",
+      },
+      {
+        key: "RECAP",
+        kind: "answerRecap",
+        title: "Answer recap",
+        startQuestionKey: "Q01",
+        mode: "correctAnswer",
+        durationMs: 6000,
         advance: "manual",
       },
       {
@@ -2840,4 +2881,158 @@ export function generateTadaShowWorkbookTemplate(): Uint8Array {
   }
 
   return exportTadaShowWorkbook(sampleShow)
+}
+
+const SIMPLE_SHOW_HEADERS = [
+  "Question",
+  "Answer 1",
+  "Answer 2",
+  "Answer 3",
+  "Answer 4",
+  "Answer 5",
+  "Correct",
+  "Timer",
+  "Type",
+]
+
+function buildSimpleShowWorkbook(
+  locale: "en" | "he",
+  sample: boolean,
+): Uint8Array {
+  const hebrew = locale === "he"
+  const rows: string[][] = [[...SIMPLE_SHOW_HEADERS]]
+
+  if (sample) {
+    rows.push(
+      [
+        hebrew ? "מהי בירת צרפת?" : "What is the capital of France?",
+        hebrew ? "לונדון" : "London",
+        hebrew ? "פריז" : "Paris",
+        hebrew ? "רומא" : "Rome",
+        "",
+        "",
+        "2",
+        "20",
+        "quiz",
+      ],
+      [
+        hebrew ? "איזו עונה אהובה עליך?" : "What is your favorite season?",
+        hebrew ? "חורף" : "Winter",
+        hebrew ? "קיץ" : "Summer",
+        hebrew ? "אביב" : "Spring",
+        hebrew ? "סתיו" : "Autumn",
+        "",
+        "",
+        "15",
+        "survey",
+      ],
+      [
+        hebrew ? "אילו מספרים אי־זוגיים?" : "Which numbers are odd?",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "1;3;5",
+        "25",
+        "quiz",
+      ],
+    )
+  }
+
+  const help = hebrew
+    ? [
+        ["נושא", "הוראות"],
+        [
+          "מתחילים",
+          "כל שורה בגיליון Questions היא שאלה. שמרו את שורת הכותרות והזינו 2 עד 5 תשובות ברצף. מחקו את שורות הדוגמה לפני הזנת המשחק שלכם.",
+        ],
+        ["Question", "טקסט השאלה. חובה בכל שורה הכוללת תשובות."],
+        [
+          "Answer 1–5",
+          "טקסט התשובות. חובה למלא תשובה 1 ותשובה 2. תשובות 3–5 הן רשות; אין להשאיר חור באמצע.",
+        ],
+        [
+          "Correct",
+          "מספר התשובה הנכונה, החל מ-1. כמה תשובות נכונות מפרידים בנקודה-פסיק, למשל 1;3. בסקר משאירים ריק או —.",
+        ],
+        [
+          "Timer",
+          "משך השאלה בשניות שלמות וחיוביות. ריק = 20 שניות. ללא הגבלת זמן: -1.",
+        ],
+        [
+          "Type",
+          "quiz לחידון, survey לסקר. מומלץ למלא במפורש. אם Type ריק, Correct ריק או — יוצר סקר; מספר תשובה נכונה יוצר חידון. בחידון חייבת להיות תשובה נכונה.",
+        ],
+        [
+          "שמירה וייבוא",
+          "שמרו כ-.xlsx. שם הקובץ יהפוך לשם המשחק; אפשר לשנותו בעורך. בדקו את סיכום השאלות והסקרים לפני אישור הייבוא.",
+        ],
+        [
+          "מגבלות",
+          "ערכים בלבד, ללא נוסחאות. עד 5 MiB לקובץ ועד 2,000 שורות לגיליון. אין לשנות כותרות או להוסיף עמודות לא מוכרות.",
+        ],
+        [
+          "מדיה ומסכים",
+          "בתבנית הפשוטה יש שאלות ותשובות טקסט בלבד. הוסיפו תמונות, צלילים, פתיחה, דירוג וסיום בעורך, או השתמשו בתבנית המתקדמת.",
+        ],
+      ]
+    : [
+        ["Topic", "Instructions"],
+        [
+          "Getting started",
+          "Each row in Questions is one question. Keep the header row and enter 2–5 consecutive answers. Remove the example rows before writing your own game.",
+        ],
+        [
+          "Question",
+          "Question text. Required on every row that contains answers.",
+        ],
+        [
+          "Answer 1–5",
+          "Answer text. Answer 1 and Answer 2 are required. Answers 3–5 are optional; leave no gaps between used answers.",
+        ],
+        [
+          "Correct",
+          "The correct answer number, starting at 1. Separate multiple correct answers with semicolons, for example 1;3. Leave blank or use — for a survey.",
+        ],
+        [
+          "Timer",
+          "Positive whole seconds. Blank = 20 seconds. Use -1 for unlimited time.",
+        ],
+        [
+          "Type",
+          "quiz or survey. Setting it explicitly is recommended. When Type is blank, blank or — Correct creates a survey; a correct answer number creates a quiz. A quiz must have a correct answer.",
+        ],
+        [
+          "Save and import",
+          "Save as .xlsx. The filename becomes the game title, which you can edit later. Review the question and survey counts before confirming import.",
+        ],
+        [
+          "Limits",
+          "Values only, no formulas. Up to 5 MiB per file and 2,000 rows per worksheet. Do not rename headers or add unsupported columns.",
+        ],
+        [
+          "Media and screens",
+          "The simple template contains text questions and answers. Add pictures, audio, opening, leaderboard and closing in the editor, or use the advanced template.",
+        ],
+      ]
+
+  return buildWorkbook([
+    { name: "Questions", rows, widths: [54, 24, 24, 24, 24, 24, 14, 12, 14] },
+    { name: "Help", rows: help, widths: [24, 110] },
+  ])
+}
+
+/** One data sheet plus localized instructions, without sample questions. */
+export function generateSimpleShowWorkbookBlankTemplate(
+  locale: "en" | "he" = "en",
+): Uint8Array {
+  return buildSimpleShowWorkbook(locale, false)
+}
+
+/** A runnable quiz, survey and five-answer multi-choice example. */
+export function generateSimpleShowWorkbookTemplate(
+  locale: "en" | "he" = "en",
+): Uint8Array {
+  return buildSimpleShowWorkbook(locale, true)
 }

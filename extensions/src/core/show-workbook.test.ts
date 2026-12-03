@@ -33,14 +33,14 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
     const parsedSample = parseTadaShowWorkbook(sampleBytes)
     expect(parsedSample.cards.length).toBeGreaterThan(5)
   })
-  it("generates and parses canonical template containing all 10 card kinds", () => {
+  it("generates and parses canonical template containing all 11 card kinds", () => {
     const templateBytes = generateTadaShowWorkbookTemplate()
     expect(templateBytes.byteLength).toBeGreaterThan(1000)
     const parsed = parseTadaShowWorkbook(templateBytes)
     expect(parsed.format).toBe("tada-show")
     expect(parsed.version).toBe(1)
     expect(parsed.title).toBe("Tada Show Template (Sample)")
-    expect(parsed.cards.length).toBe(11)
+    expect(parsed.cards.length).toBe(12)
     const kinds = parsed.cards.map((c) => c.kind)
     expect(kinds).toContain("opening")
     expect(kinds).toContain("countdown")
@@ -58,8 +58,8 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
     expect(q1).toBeDefined()
     expect(q1.kind).toBe("quiz")
     expect(q1.answers[0].display).toBe("both")
-    expect(q1.answers[0].imageUrl).toBe("https://example.com/paris.png")
-    expect(q1.answers[0].alt).toBe("Eiffel Tower in Paris")
+    expect(q1.answers[0].imageUrl).toBe("/media/blue-sky.png")
+    expect(q1.answers[0].alt).toBe("A clear blue sky")
     expect(q1.correctAnswers).toEqual([1])
   })
   it("round-trips XLSX -> Native Draft -> Authored -> XLSX with semantic equivalence and Hebrew/Unicode", () => {

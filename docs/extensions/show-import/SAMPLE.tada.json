@@ -1,10 +1,15 @@
 {
   "format": "tada-show",
   "version": 1,
-  "title": "Tada Interactive Studio Showcase",
-  "note": "Official sample show illustrating all 10 card kinds, media, answer images, and timing",
+  "title": "Tada Show Template (Sample)",
+  "note": "Official multi-sheet authoring template for Tada Studio",
   "baseGameMode": "quiz",
   "defaults": {
+    "showTheme": {
+      "id": "tadazz-classic",
+      "version": "1.0.0",
+      "overrides": {}
+    },
     "newQuestionMode": "quiz",
     "leaderboardPolicy": "cardOnly",
     "advanceMode": "auto"
@@ -13,71 +18,69 @@
     {
       "key": "INTRO",
       "kind": "opening",
-      "title": "Welcome to Tada Studio Live!",
-      "subtitle": "Grab your buzzers and get ready to play",
+      "title": "Welcome to Tada Show!",
+      "subtitle": "The ultimate interactive live experience",
       "durationMs": 4000,
-      "advance": "auto"
+      "advance": "auto",
+      "stageLayout": "cinema",
+      "mediaFit": "cover",
+      "logoPosition": "center",
+      "textOverlay": true,
+      "endBehavior": "holdFrame",
+      "volume": 0.8,
+      "loop": false,
+      "muted": false,
+      "showControls": false,
+      "lottieFit": "contain",
+      "lottieLoop": true,
+      "lottieSpeed": 1
     },
     {
-      "key": "COUNT1",
+      "key": "COUNTDOWN",
       "kind": "countdown",
-      "title": "Round 1 Starts In...",
       "durationSeconds": 5,
+      "title": "Game starts in...",
       "advance": "auto"
     },
     {
       "key": "Q01",
       "kind": "quiz",
       "questionType": "single",
-      "question": "Which world-famous tower is located in Paris?",
-      "category": "Geography",
+      "question": "What color is the sky on a clear day?",
+      "category": "Nature",
       "timeSeconds": 20,
-      "cooldownSeconds": 3,
+      "cooldownSeconds": 2,
       "maxPoints": 1000,
       "penalty": 0,
-      "media": {
-        "type": "image",
-        "url": "https://example.com/media/paris-map.jpg"
-      },
       "answers": [
         {
-          "text": "Eiffel Tower",
+          "text": "Blue",
           "display": "both",
-          "imageUrl": "https://example.com/media/eiffel-tower.jpg",
-          "alt": "Eiffel Tower illuminated in Paris"
+          "imageUrl": "/media/blue-sky.png",
+          "alt": "A clear blue sky"
         },
         {
-          "text": "Big Ben",
+          "text": "Red",
           "display": "text"
         },
         {
-          "text": "Leaning Tower of Pisa",
+          "text": "Yellow",
           "display": "text"
         },
         {
-          "text": "Tokyo Skytree",
+          "text": "Green",
           "display": "text"
         }
       ],
-      "correctAnswers": [1],
-      "reveal": {
-        "effect": "blur",
-        "durationMs": 2000,
-        "trigger": "automatic",
-        "audience": "all"
-      },
-      "interlude": {
-        "kind": "title",
-        "title": "Get ready for the answer reveal!",
-        "durationMs": 2000,
-        "advance": "auto"
-      }
+      "correctAnswers": [
+        1
+      ]
     },
     {
-      "key": "TRANS1",
+      "key": "TRANSITION",
       "kind": "transition",
-      "title": "Quick Audience Pulse",
-      "description": "Vote on your mobile devices — there are no incorrect answers!",
+      "title": "Audience Poll",
+      "description": "Let's hear what everyone thinks!",
       "durationMs": 3000,
       "advance": "auto"
     },
@@ -85,81 +88,133 @@
       "key": "POLL01",
       "kind": "survey",
       "questionType": "single",
-      "question": "Which streaming category do you watch the most?",
-      "category": "Entertainment",
+      "question": "What is your favorite weekend activity?",
+      "category": "Lifestyle",
       "timeSeconds": 15,
-      "cooldownSeconds": 3,
+      "cooldownSeconds": 2,
+      "maxPoints": 0,
+      "penalty": 0,
       "answers": [
-        { "text": "Action & Adventure" },
-        { "text": "Documentaries & Science" },
-        { "text": "Comedy & Stand-up" },
-        { "text": "Drama & Mystery" }
+        {
+          "text": "Outdoor sports",
+          "display": "text"
+        },
+        {
+          "text": "Reading & learning",
+          "display": "text"
+        },
+        {
+          "text": "Gaming & movies",
+          "display": "text"
+        },
+        {
+          "text": "Relaxing with friends",
+          "display": "text"
+        }
       ]
     },
     {
-      "key": "RESULTS1",
+      "key": "INTERIM",
       "kind": "interimResults",
-      "title": "Live Streaming Survey Breakdown",
+      "title": "Poll Results",
       "durationMs": 5000,
       "advance": "auto"
     },
     {
-      "key": "ANIM1",
+      "key": "ANIM",
       "kind": "animation",
-      "preset": "confetti",
-      "title": "Lightning Round!",
-      "durationMs": 2500,
-      "advance": "auto"
+      "preset": "spotlight",
+      "title": "Next Round!",
+      "durationMs": 3000,
+      "advance": "auto",
+      "lottieFit": "contain",
+      "lottieLoop": true,
+      "lottieSpeed": 1
     },
     {
       "key": "Q02",
       "kind": "quiz",
       "questionType": "single",
-      "question": "What is the primary gas in the atmosphere of Earth?",
-      "category": "Science",
+      "question": "How many days are in a leap year?",
+      "category": "Trivia",
       "timeSeconds": 15,
-      "cooldownSeconds": 3,
+      "cooldownSeconds": 2,
       "maxPoints": 1000,
       "penalty": 0,
       "answers": [
-        { "text": "Oxygen" },
-        { "text": "Nitrogen" },
-        { "text": "Carbon Dioxide" },
-        { "text": "Hydrogen" }
+        {
+          "text": "365",
+          "display": "text"
+        },
+        {
+          "text": "366",
+          "display": "text"
+        },
+        {
+          "text": "364",
+          "display": "text"
+        }
       ],
-      "correctAnswers": [2]
+      "correctAnswers": [
+        2
+      ]
     },
     {
-      "key": "MEDIA1",
+      "key": "MEDIA_CLIP",
       "kind": "media",
-      "mediaUrl": "https://example.com/media/highlights.mp4",
-      "mediaType": "video",
-      "title": "Season Highlights",
+      "mediaUrl": "/media/blue-sky.png",
+      "mediaType": "image",
+      "title": "Take a short break",
+      "stageLayout": "card",
+      "textOverlay": true,
+      "endBehavior": "holdFrame",
       "durationMs": 8000,
+      "advance": "manual",
+      "volume": 0.8,
+      "loop": false,
+      "muted": false,
+      "showControls": false,
+      "mediaFit": "contain"
+    },
+    {
+      "key": "RECAP",
+      "kind": "answerRecap",
+      "title": "Answer recap",
+      "startQuestionKey": "Q01",
+      "mode": "correctAnswer",
+      "maxItemsPerPage": 4,
+      "showCounts": true,
+      "showPercentages": true,
+      "durationMs": 6000,
       "advance": "manual"
     },
     {
-      "key": "LEADER1",
+      "key": "LEADERBOARD",
       "kind": "leaderboard",
-      "title": "Top Contestant Standings",
-      "durationMs": 6000,
+      "title": "Final Leaderboard",
+      "durationMs": 7000,
       "advance": "manual"
     },
     {
       "key": "OUTRO",
       "kind": "closing",
-      "title": "Congratulations to Our Winners!",
-      "subtitle": "Thank you for playing Tada Studio Live",
-      "durationMs": 5000,
-      "advance": "auto"
+      "title": "Thank You for Playing!",
+      "subtitle": "See you next week",
+      "durationMs": 4000,
+      "advance": "auto",
+      "stageLayout": "cinema",
+      "mediaFit": "cover",
+      "logoPosition": "center",
+      "textOverlay": true,
+      "endBehavior": "holdFrame",
+      "volume": 0.8,
+      "loop": false,
+      "muted": false,
+      "showControls": false,
+      "lottieFit": "contain",
+      "lottieLoop": true,
+      "lottieSpeed": 1
     }
   ],
-  "settings": [
-    {
-      "scope": "leaderboard",
-      "targetKey": "show",
-      "property": "mode",
-      "valueJson": "selected"
-    }
-  ]
+  "settings": []
 }

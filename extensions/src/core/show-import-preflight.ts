@@ -11,6 +11,7 @@ import {
 } from "./show-authoring-convert"
 import { tadaShowV1Schema, type TadaShowV1 } from "./show-authoring-schema"
 import { parseTadaShowWorkbook } from "./show-workbook"
+import { SimpleShowSheetError } from "./simple-show-sheet"
 import { resolveShowTheme } from "./show-themes/resolve"
 import { isQuizExtrasV2 } from "./studio-migrate"
 import { zipInventoryHasEntry } from "./packages/zip-detection"
@@ -174,16 +175,37 @@ function inspectShowImport(
     let parsedShow: TadaShowV1 | undefined = undefined
 
     try {
-      parsedShow = parseTadaShowWorkbook(uint8Buf)
+      parsedShow = parseTadaShowWorkbook(uint8Buf, filename)
     } catch (err: unknown) {
+      if (err instanceof SimpleShowSheetError) {
+        return {
+          ok: false,
+          format: "tada-xlsx",
+          issues: [
+            {
+              severity: "error",
+              code: "WORKBOOK_PARSE_ERROR",
+              messageKey: err.messageKey,
+              sheet: err.sheet,
+              row: err.row,
+              column: err.column,
+              path: `${err.sheet}!${err.column}${err.row}`,
+            },
+          ],
+        }
+      }
+
       const errMsg =
         (err instanceof Error ? err.message : undefined) ||
         "errors:extensions.corruptXlsxFile"
-      const coordMatch = /:([A-Za-z]+)!([A-Z]+)(\d+)/u.exec(errMsg)
+      const coordMatch = /:([^:!]+)!([A-Z]+)(\d+)$/u.exec(errMsg)
       issues.push({
         severity: "error",
         code: "WORKBOOK_PARSE_ERROR",
         messageKey: errMsg,
+        path: coordMatch
+          ? `${coordMatch[1]}!${coordMatch[2]}${coordMatch[3]}`
+          : undefined,
         sheet: coordMatch ? coordMatch[1] : undefined,
         column: coordMatch ? coordMatch[2] : undefined,
         row: coordMatch ? Number.parseInt(coordMatch[3], 10) : undefined,
