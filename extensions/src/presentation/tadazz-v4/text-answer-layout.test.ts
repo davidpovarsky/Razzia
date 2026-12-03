@@ -95,15 +95,17 @@ describe("answer layout uses real content, never numeral artwork", () => {
         }),
       )
       expect(
-        html.match(/class="winner-tag photo-choice-winner"/gu),
+        html.match(
+          /class="answer-result-badge[^"]*"[^>]*aria-hidden="false"/gu,
+        ),
       ).toHaveLength(1)
-      expect(html).toContain("CORRECT ANSWER")
+      expect(html).toContain("Correct answer")
       expect(html).toContain('src="/question.png"')
       expect(/class="photo-choice-result"/u.test(html)).toBe(showPercentages)
       for (const result of html.matchAll(
         /class="photo-choice-result"[^>]*>(.*?)<\/span>/gu,
       )) {
-        expect(result[1]).not.toContain("CORRECT ANSWER")
+        expect(result[1]).not.toContain("Correct answer")
       }
     }
   })

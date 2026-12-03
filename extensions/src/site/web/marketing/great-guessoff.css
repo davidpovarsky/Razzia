@@ -209,12 +209,6 @@
 }
 .ggo-native[data-ggo-mode="quiz"]
   .tzv4-stage[data-v4-scene="survey-results"]
-  .choice-slot
-  .winner-tag {
-  display: none !important;
-}
-.ggo-native[data-ggo-mode="quiz"]
-  .tzv4-stage[data-v4-scene="survey-results"]
   .choice-slot.is-incorrect {
   opacity: 0.44 !important;
   filter: grayscale(0.25) brightness(0.78) !important;
@@ -286,35 +280,6 @@
    The result belongs to the highlighted answer, never to the question. */
 .ggo-native[data-ggo-phase="results"] .tzv4-stage .q-frame .eyebrow {
   display: none !important;
-}
-.ggo-native[data-ggo-phase="results"]
-  .tzv4-stage
-  .choice-slot:is(.is-favourite, .is-correct)
-  .winner-tag {
-  display: block !important;
-  opacity: 1 !important;
-  top: 8px;
-  left: 54px;
-  right: 10px;
-  padding: 7px 5px;
-  font-size: 13px;
-  line-height: 1.1;
-  white-space: normal;
-}
-/* Text cards reserve their bottom band for the result metadata. Reset the
-   opposite anchor: top + bottom with auto height otherwise stretches the
-   winner marker across the answer and its percentage. */
-.ggo-native[data-ggo-phase="results"]
-  .tzv4-stage
-  .choice-slot.is-text-answer:is(.is-favourite, .is-correct)
-  .winner-tag {
-  top: auto;
-  bottom: 20px;
-  left: 130px;
-  right: 154px;
-  height: auto;
-  font-size: 18px;
-  letter-spacing: 0.04em;
 }
 .ggo-native[data-ggo-phase="results"]
   .tzv4-stage

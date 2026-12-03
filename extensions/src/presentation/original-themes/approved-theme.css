@@ -293,44 +293,6 @@
   text-align: center;
   direction: ltr;
 }
-.tzv4-stage[data-original-version="1.1.0"] .ap-world .og-choice .winner-tag {
-  position: absolute;
-  z-index: 5;
-  inset: -21px 20px auto auto;
-  width: max-content;
-  max-width: calc(100% - 40px);
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin: 0;
-  padding: 5px 11px;
-  border: 2px solid var(--ap-metal);
-  border-radius: 999px;
-  background: var(--ap-highlight);
-  color: var(--ap-panel);
-  font:
-    750 24px/1.1 "Rubik Variable",
-    Rubik,
-    Arial,
-    sans-serif;
-  text-align: center;
-  text-shadow: none;
-  white-space: normal;
-  box-shadow: 0 3px 8px #0005;
-  pointer-events: none;
-}
-.tzv4-stage[data-original-version="1.1.0"] .ap-world .og-winner-badge svg {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .tzv4-stage[data-original-version="1.1.0"]
   .ap-world
   .og-choice:is(.is-selected, .is-favourite)
@@ -466,14 +428,6 @@
   height: 30px;
   width: auto;
   justify-content: center;
-}
-.tzv4-stage[data-original-version="1.1.0"]
-  .ap-world
-  .og-answers[data-images="true"]
-  .winner-tag {
-  inset: -21px 6px auto auto;
-  max-width: calc(100% - 12px);
-  font-size: 22px;
 }
 
 /* Live metadata has deliberately quiet side docks. No baked values are used. */
@@ -1588,12 +1542,6 @@
   color: #7b341d;
   text-shadow: none;
 }
-.tzv4-stage[data-original-version="1.1.0"] .ap-retro-tv .og-choice .winner-tag {
-  color: #fff4d2;
-  background: #8d341f;
-  border-color: #f1bd78;
-  text-shadow: none;
-}
 .tzv4-stage[data-original-version="1.1.0"]
   .ap-retro-tv
   .og-choice
@@ -2191,13 +2139,4 @@
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
-}
-
-.tzv4-stage[data-original-version="1.1.0"]
-  .ap-world
-  .og-answers[data-images="true"][data-count="5"]
-  .winner-tag {
-  inset-block-start: -18px;
-  min-height: 34px;
-  font-size: 18px;
 }

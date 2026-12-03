@@ -5,6 +5,7 @@ import { PlatformButton } from "../platform-controls"
 import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
 import { useState, type CSSProperties } from "react"
 import { CountdownValue } from "./countdown-value"
+import { AnswerResultBadge } from "./AnswerResultBadge"
 import { presentationNote } from "./presentation-note"
 import { themeAdapterAsset, useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
 import { themeSlotAsset } from "../../core/show-themes/resolve"
@@ -309,16 +310,7 @@ export function AnswerSlotV4({
           />
         </div>
       </article>
-      <div
-        className="winner-tag tz-winner-tag"
-        aria-hidden={!favourite && !correct}
-        style={{ opacity: favourite || correct ? 1 : 0 }}
-      >
-        <span className="winner-tag-check" aria-hidden="true">
-          ✓
-        </span>
-        <span>{tagText}</span>
-      </div>
+      <AnswerResultBadge label={tagText} visible={favourite || correct} />
       <div
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
@@ -628,6 +620,9 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
   const winners = result ? topIndicesFor(data, options.length) : []
   const quiz = result && data.mode === "quiz" && Boolean(data.solutions?.length)
   const percentages = percentagesFor(data, options.length)
+  const audienceLabel =
+    winners.length > 1 ? tx.jointAudienceFavourite : tx.audienceFavourite
+  const resultLabel = quiz ? tx.correctAnswer : audienceLabel
   return (
     <div
       className="photo-question"
@@ -731,14 +726,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
                   {Math.round(percentages[i])}%
                 </span>
               )}
-              {winner && (
-                <span className="winner-tag photo-choice-winner">
-                  <span className="winner-tag-check" aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>{quiz ? tx.correctAnswer : tx.audienceFavourite}</span>
-                </span>
-              )}
+              <AnswerResultBadge label={resultLabel} visible={winner} />
             </PlatformButton>
           )
         })}

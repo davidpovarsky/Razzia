@@ -15,6 +15,7 @@ import {
 import { PlatformButton } from "../platform-controls"
 import { labelsFor } from "../tadazz-v4/components"
 import { CountdownValue } from "../tadazz-v4/countdown-value"
+import { AnswerResultBadge } from "../tadazz-v4/AnswerResultBadge"
 import { presentationNote } from "../tadazz-v4/presentation-note"
 import { FullShowSceneView, isFullShowScene } from "../tadazz-v4/FullShowScenes"
 import {
@@ -272,18 +273,7 @@ function FamilyAnswers({
                 />
               </span>
             </span>
-            <span
-              className="fm-winner-badge winner-tag tz-winner-tag"
-              style={{
-                visibility: winner ? "visible" : "hidden",
-                opacity: winner ? 1 : 0,
-              }}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m5 12 4 4L19 6" />
-              </svg>
-              <span>{winner ? tag : ""}</span>
-            </span>
+            <AnswerResultBadge label={tag} visible={winner} />
           </PlatformButton>
         )
       })}

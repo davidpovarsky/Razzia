@@ -324,12 +324,6 @@
   color: var(--fm-cream);
   transform: none;
 }
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-result-line
-  .winner-tag {
-  display: none;
-}
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .result-track {
   position: absolute;
   bottom: 0;
@@ -1392,70 +1386,6 @@
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
-  .fm-choice
-  .fm-winner-badge {
-  position: absolute;
-  top: -23px;
-  inset-inline-start: auto;
-  inset-inline-end: 18px;
-  bottom: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  max-width: calc(100% - 112px);
-  min-height: 42px;
-  padding: 8px 16px;
-  color: #fffdf4;
-  background: #2549c7;
-  border: 2px solid #fffdf4;
-  border-radius: 30px;
-  box-shadow: 0 3px 0 #172e80;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: normal;
-  text-align: center;
-  z-index: 6;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-winner-badge
-  svg {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world.fm-with-picture
-  .fm-choice
-  .fm-winner-badge,
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-answers[data-count="5"]
-  .fm-winner-badge {
-  top: -17px;
-  min-height: 32px;
-  padding: 5px 12px;
-  font-size: 19px;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-answers[data-images="true"]
-  .fm-winner-badge {
-  inset-inline-start: 12px;
-  inset-inline-end: 12px;
-  max-width: none;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
   .fm-buzzer[data-buzzer-state="expired"]
   i {
   background: linear-gradient(#fff3b1, #ffb038 50%, #f58218);
@@ -1579,24 +1509,6 @@
   max-height: 42px;
   margin-top: 5px;
   overflow: visible;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world.fm-with-picture
-  .fm-choice
-  .fm-winner-badge {
-  top: -22px;
-  min-height: 40px;
-  padding: 6px 12px;
-  font-size: 24px;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world.fm-with-picture
-  .fm-answers[data-count="5"]
-  .fm-winner-badge {
-  top: -15px;
-  min-height: 34px;
-  padding: 3px 10px;
-  font-size: 21px;
 }
 
 /* Calm foreground-only Family interims: preserve the shared static stage. */

@@ -11,6 +11,7 @@ import { themeAdapterAsset, useOptionalShowTheme } from "../show-themes/context"
 import { FullShowSceneView, isFullShowScene } from "../tadazz-v4/FullShowScenes"
 import { labelsFor } from "../tadazz-v4/components"
 import { CountdownValue } from "../tadazz-v4/countdown-value"
+import { AnswerResultBadge } from "../tadazz-v4/AnswerResultBadge"
 import { presentationNote } from "../tadazz-v4/presentation-note"
 import {
   percentagesFor,
@@ -388,28 +389,6 @@ function Answers({
           .filter(Boolean)
           .join(", ")
 
-        const winnerBadge = (
-          <span
-            className={
-              approved
-                ? "og-winner-badge winner-tag tz-winner-tag"
-                : "winner-tag tz-winner-tag"
-            }
-            data-studio-element="results"
-            style={{
-              visibility: winner ? "visible" : "hidden",
-              opacity: winner ? 1 : 0,
-            }}
-          >
-            {approved ? (
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m5 12 4.5 4.5L19 7" />
-              </svg>
-            ) : null}
-            {winner ? tag : ""}
-          </span>
-        )
-
         return (
           <PlatformButton
             key={index}
@@ -484,7 +463,6 @@ function Answers({
                     ? `${Math.round(percentages[index])}%`
                     : ""}
                 </span>
-                {!approved ? winnerBadge : null}
               </span>
               <span
                 className="result-track tz-result-track"
@@ -498,7 +476,7 @@ function Answers({
                 />
               </span>
             </span>
-            {approved ? winnerBadge : null}
+            <AnswerResultBadge label={tag} visible={winner} />
           </PlatformButton>
         )
       })}

@@ -1080,11 +1080,11 @@ export class TadazzV4Motion {
       if (winners.includes(i)) {
         slot.classList.add("is-favourite")
         this.animate(
-          query(slot, ".winner-tag"),
+          query(slot, ".answer-result-badge"),
           [
             {
               opacity: 0,
-              transform: "translateY(-14px) scale(.9)",
+              transform: "scale(.94)",
             },
             {
               opacity: 1,
