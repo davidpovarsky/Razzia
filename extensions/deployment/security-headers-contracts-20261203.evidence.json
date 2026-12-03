@@ -1,0 +1,39 @@
+{
+  "recorded_at_utc": "2026-12-03T22:36:31.029598+00:00",
+  "base_commit": "f4878481991c3532644722c3fab29958b849fc63",
+  "source_changes": [
+    "extensions/deployment/nginx-server.conf",
+    "extensions/deployment/test_security_headers.py"
+  ],
+  "tests": {
+    "real_nginx": {
+      "version": "1.24.0",
+      "cases": 8,
+      "passed": 8
+    },
+    "browser": "Chromium 148.0.7778.97",
+    "opaque_frame_media_cookie": "same-origin loads; opaque origin 401",
+    "crisp": "both HTTP 200 dependencies; no editable observed in either; no source change",
+    "messages_sent": 0
+  },
+  "nginx_package_sha256": "c125a2ad6bfd25b6fdf92e3534a3facbf35180e05a054dcb84f68b63fc38227e",
+  "receipts": [
+    {
+      "path": "security-wave-evidence/nginx-security-headers-verified.log",
+      "sha256": "0849b2284fed73a450834579456c0e1a347dce241c8ed98ce428424709d39602",
+      "bytes": 1204
+    },
+    {
+      "path": "security-wave-evidence/sandbox-cookie-probe.log",
+      "sha256": "5ac0649ce1de19a4ab44a9461a147a61d940523ec5dacca8e6c4fa7d989d0512",
+      "bytes": 547
+    },
+    {
+      "path": "security-wave-evidence/crisp-sandbox-probe-revised.log",
+      "sha256": "1ee527f8a6f77bfa6d823d577a74232c00d11e4f2ba1dc04cc1deba3e0955385",
+      "bytes": 1253
+    }
+  ],
+  "production_changed": false,
+  "whole_security_audit_complete": false
+}
