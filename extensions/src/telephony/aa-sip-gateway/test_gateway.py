@@ -315,9 +315,10 @@ class ConfigTest(unittest.TestCase):
             self.assertIn(f"exten => {DID},1,", dialplan)
             self.assertIn("TIMEOUT(absolute)=5400", dialplan)
             self.assertIn(
-                "AGI(agi://127.0.0.1:3188/tadazz-aa-sip,${ENV(TADA_AA_FASTAGI_TOKEN)})",
+                "AGI(agi://127.0.0.1:3188/tadazz-aa-sip)",
                 dialplan,
             )
+            self.assertNotIn("TADA_AA_FASTAGI_TOKEN", dialplan)
 
     def test_rejects_ipv6_listener_and_nat_addresses(self):
         with tempfile.TemporaryDirectory() as scratch:

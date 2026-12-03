@@ -2,6 +2,7 @@ import asyncio
 import json
 import runpy
 import unittest
+from unittest import mock
 from collections import deque
 from pathlib import Path
 
@@ -87,9 +88,11 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
             writer.close()
             self.backend_tasks.discard(task)
 
-    async def client(self, token=FASTAGI_TOKEN, did=DID, presentation=0):
+    async def client(self, token=FASTAGI_TOKEN, did=DID, presentation=0,
+                     legacy=False, reply=None, send_auth=True):
         reader, writer = await asyncio.open_connection(*self.address)
         self.open_clients.append(writer)
+        legacy_argument = f"agi_arg_1: {token}\n" if legacy else ""
         writer.write(
             (
                 "agi_network: yes\n"
@@ -100,10 +103,15 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
                 f"agi_extension: {did}\n"
                 f"agi_callerid: {CALLER}\n"
                 f"agi_callingpres: {presentation}\n"
-                f"agi_arg_1: {token}\n\n"
+                + legacy_argument + "\n"
             ).encode()
         )
         await writer.drain()
+        if not legacy and did == DID:
+            await self.command(reader, "GET FULL VARIABLE ${ENV(TADA_AA_FASTAGI_TOKEN)}")
+            if send_auth:
+                writer.write(reply if reply is not None else f"200 result=1 ({token})\n".encode())
+                await writer.drain()
         return reader, writer
 
     async def command(self, reader, expected):
@@ -235,6 +243,57 @@ class FastAgiTest(unittest.IsolatedAsyncioTestCase):
         await self.command(reader, "")
         await self.hangup()
         self.assertEqual([item["event"] for item in self.events], ["start", "poll", "hangup"])
+
+    async def test_new_handshake_does_not_reach_adapter_before_authentication(self):
+        reader, writer = await self.client(send_auth=False)
+        self.assertEqual(self.adapter_connections, 0)
+        writer.write(f"200 result=1 ({FASTAGI_TOKEN})\n".encode())
+        await writer.drain()
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual([item["event"] for item in self.events], ["start", "hangup"])
+
+    async def test_legacy_dialplan_remains_compatible_during_rollout(self):
+        reader, _ = await self.client(legacy=True)
+        await self.command(reader, "")
+        await self.hangup()
+        self.assertEqual([item["event"] for item in self.events], ["start", "hangup"])
+
+    async def test_bad_legacy_argument_does_not_fall_back_to_environment_query(self):
+        for token in ["wrong", ""]:
+            with self.subTest(token=bool(token)):
+                reader, _ = await self.client(token=token, legacy=True)
+                await self.command(reader, "")
+        self.assertEqual(self.adapter_connections, 0)
+
+    async def test_rejects_missing_malformed_and_oversized_environment_credentials(self):
+        responses = [
+            b"200 result=0\n",
+            b"200 result=1 ()\n",
+            b"200 result=1 (" + FASTAGI_TOKEN.encode() + b"\n",
+            b"200 result=1 (" + b"a" * 513 + b")\n",
+            b"200 result=1 (" + b"a" * 4097 + b")\n",
+            b"HANGUP\n",
+        ]
+        for reply in responses:
+            with self.subTest(reply_size=len(reply)):
+                reader, _ = await self.client(reply=reply)
+                await self.command(reader, "")
+        self.assertEqual(self.adapter_connections, 0)
+
+    async def test_authentication_peer_eof_does_not_reach_adapter(self):
+        reader, writer = await self.client(send_auth=False)
+        writer.close()
+        await writer.wait_closed()
+        await self.command(reader, "")
+        self.assertEqual(self.adapter_connections, 0)
+
+    async def test_environment_authentication_has_a_bounded_deadline(self):
+        namespace = FASTAGI["FastChannel"].authenticate.__globals__
+        with mock.patch.dict(namespace, {"HANDSHAKE_TIMEOUT": 0.05}):
+            reader, _ = await self.client(send_auth=False)
+            self.assertEqual(await asyncio.wait_for(reader.readline(), 1), b"")
+        self.assertEqual(self.adapter_connections, 0)
 
     async def test_rejects_bad_credential_and_wrong_did_before_adapter_request(self):
         for arguments in ({"token": "wrong"}, {"did": "+442079460003"}):

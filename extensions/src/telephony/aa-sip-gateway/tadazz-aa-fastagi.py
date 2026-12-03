@@ -160,6 +160,27 @@ class FastChannel:
                     environment[key] = value
         raise GatewayError("invalid AGI environment")
 
+    async def authenticate(self, metadata, expected):
+        # Older dialplans remain valid while the gateway is upgraded first.
+        # An explicitly supplied bad argument never falls back to another path.
+        if "agi_arg_1" in metadata:
+            return hmac.compare_digest(metadata["agi_arg_1"].encode("utf-8"), expected)
+
+        # Fetch the same existing process credential before opening the adapter.
+        # The dialplan/channel application arguments no longer contain a secret.
+        # AGI wire debugging must still be disabled because it records replies.
+        async with asyncio.timeout(HANDSHAKE_TIMEOUT):
+            self.writer.write(b"GET FULL VARIABLE ${ENV(TADA_AA_FASTAGI_TOKEN)}\n")
+            await self.writer.drain()
+            reply = await self.reader.readline()
+        if not reply or len(reply) > LINE_LIMIT:
+            return False
+        match = re.fullmatch(
+            rb"200 result=1 \((" + CLASSIC["TOKEN_PATTERN"].encode("ascii") + rb")\)\r?\n",
+            reply,
+        )
+        return match is not None and hmac.compare_digest(match[1], expected)
+
     async def monitor(self):
         # Asterisk can report HANGUP or close TCP while a backend request is
         # pending. This task reads continuously so that the call can cancel it.
@@ -300,13 +321,10 @@ class FastGateway:
             if (
                 metadata.get("agi_network") != "yes"
                 or metadata.get("agi_network_script") != SCRIPT
-                or not hmac.compare_digest(
-                    metadata.get("agi_arg_1", "").encode("utf-8"), self.fastagi_token
-                )
             ):
                 return
             info = make_call(metadata, self.did)
-            if info is None:
+            if info is None or not await channel.authenticate(metadata, self.fastagi_token):
                 return
             adapter = AsyncAdapter(self.adapter_token, self.endpoint)
             call_task = asyncio.create_task(run_call(channel, adapter, *info))

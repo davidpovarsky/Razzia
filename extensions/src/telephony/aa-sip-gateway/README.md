@@ -53,11 +53,19 @@ and checks the adapter's entry deadline before resuming collection.
 
 Configure `TADA_AA_SIP_DID` and the adapter token for the FastAGI process.
 Provision a distinct `TADA_AA_FASTAGI_TOKEN` of at least 32 characters for
-both Asterisk and FastAGI. The dialplan obtains it through the Asterisk
-`ENV` function, which requires `func_env.so`. Keep dialplan execution
-verbosity and AGI wire debugging disabled because they expose dialplan
-arguments and keypad input. Keep both listener ports on loopback and keep
-the token values out of command-line arguments.
+both Asterisk and FastAGI. Before adapter access, FastAGI requests the existing
+process credential with GET FULL VARIABLE and the Asterisk ENV function,
+which requires func_env.so. The generated dialplan does not contain the
+token in its application arguments. Keep AGI wire debugging disabled because
+it records credential replies and keypad input. Keep both listener ports on
+loopback and keep token values out of command-line arguments.
+
+Upgrade the gateway before loading the new argument-free dialplan. Valid
+legacy argument-based handshakes remain supported during this rollout, but
+an invalid legacy argument never falls back to the environment query.
+Rollback restores the old dialplan before an older gateway. Preserve the
+existing token files; this protocol change does not require key rotation.
+Drain active calls before restarting the FastAGI service.
 
 The default maximum is 2,048 concurrent FastAGI connections. Override
 that count with `--max-connections` according to measured capacity.

@@ -44,7 +44,7 @@ def main():
 
     agi_target = "/usr/share/asterisk/agi-bin/tadazz-aa-sip.agi"
     if args.fastagi:
-        agi_target = "agi://127.0.0.1:3188/tadazz-aa-sip,${ENV(TADA_AA_FASTAGI_TOKEN)}"
+        agi_target = "agi://127.0.0.1:3188/tadazz-aa-sip"
 
     source = Path(__file__).resolve().parent
     configs = {

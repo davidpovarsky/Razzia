@@ -1,0 +1,19 @@
+{
+  "base_commit": "273edbf0d1a1285507f00de9b3a0f42576c5547f",
+  "recorded_at_utc": "2026-12-03T22:46:27.551170+00:00",
+  "tests": {
+    "fastagi": 17,
+    "renderer": 4,
+    "passed": 21,
+    "seconds": 3.499
+  },
+  "receipt": {
+    "path": "security-sip-evidence/fastagi-auth-tests.log",
+    "sha256": "7dffeeeee9c97fa71351e1fec7ae1dd411891e103c80876fa76622b840c8a7b9"
+  },
+  "legacy_valid_handshake_preserved": true,
+  "maximum_connections_unchanged": 2048,
+  "credential_rotation": false,
+  "live_service_change": false,
+  "actual_asterisk_call_gate_complete": false
+}
