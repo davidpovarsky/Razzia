@@ -38,10 +38,12 @@ export function homepagePreviewPhase(ms: number) {
 function FitText({
   children,
   limit = 72,
+  scale = 1,
   className = "",
 }: {
   children: string
   limit?: number
+  scale?: number
   className?: string
 }) {
   const box = useRef<HTMLDivElement>(null)
@@ -65,7 +67,7 @@ function FitText({
           low = candidate
         else high = candidate
       }
-      span.style.fontSize = Math.floor(low) + "px"
+      span.style.fontSize = Math.max(10, Math.floor(low * scale)) + "px"
     }
     fit()
     const observer = new ResizeObserver(fit)
@@ -77,7 +79,7 @@ function FitText({
       observer.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [children, limit])
+  }, [children, limit, scale])
   return (
     <div ref={box} className={"homepage-show-fit " + className}>
       <span ref={text}>{children}</span>
@@ -200,7 +202,7 @@ export function HomepageShowPreview() {
                 style={{ animationDelay: index * 75 + "ms" }}
               >
                 <strong className="homepage-show-number">0{index + 1}</strong>
-                <FitText limit={54}>{answer}</FitText>
+                <FitText limit={54} scale={0.86}>{answer}</FitText>
               </div>
             ))}
           </div>
