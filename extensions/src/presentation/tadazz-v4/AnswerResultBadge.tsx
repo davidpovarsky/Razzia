@@ -10,7 +10,7 @@ export function AnswerResultBadge({
 }) {
   return (
     <span
-      className="answer-result-badge winner-tag tz-winner-tag"
+      className="answer-result-badge"
       data-studio-element="results"
       aria-hidden={!visible}
       style={{
@@ -21,7 +21,14 @@ export function AnswerResultBadge({
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="m5 12 4.5 4.5L19 7" />
       </svg>
-      {visible && <StageFitText as="span" text={label} minFontSize={16} />}
+      {visible && (
+        <StageFitText
+          as="span"
+          className="answer-result-label"
+          text={label}
+          minFontSize={16}
+        />
+      )}
     </span>
   )
 }

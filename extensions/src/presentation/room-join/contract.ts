@@ -44,6 +44,15 @@ const count = (value: unknown) =>
     ? value
     : undefined
 
+function formatLobbyDialNumber(number: string) {
+  return number
+    .replace(/^(\+972)([57]\d|[23489])(\d{3})(\d{4})$/u, "$1 $2 $3 $4")
+    .replace(/^(\+44)(3\d{2})(\d{3})(\d{4})$/u, "$1 $2 $3 $4")
+    .replace(/^(\+44)(2\d)(\d{4})(\d{4})$/u, "$1 $2 $3 $4")
+    .replace(/^(\+44)(7\d{3})(\d{6})$/u, "$1 $2 $3")
+    .replace(/^(\+44)(1\d{3})(\d{6})$/u, "$1 $2 $3")
+}
+
 /** Whitelist presentation fields. Participant contact fields are never inspected. */
 export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
   const pin = validRoomPin(input.inviteCode)
@@ -97,7 +106,7 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
     typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
   const dialNumber =
     rawDial && rawDial.length <= 100 && directory?.joinMode !== "web-only"
-      ? rawDial
+      ? formatLobbyDialNumber(rawDial)
       : undefined
   const mode = directory?.joinMode
   const showWeb = mode === "web-only" || mode === "both" || mode === "standard"

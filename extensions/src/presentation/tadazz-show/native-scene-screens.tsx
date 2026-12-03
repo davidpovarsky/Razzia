@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 import type { SceneDescriptor } from "./presentation-scene"
 import { CLASSIC_RECAP_MAX_ITEMS } from "./recap-page-limit"
+import { StageFitText } from "../stage-fit-text"
 
 /** Shared native data screens retain their content while the selected theme
  * owns the surrounding frame. Family is the first compiled implementation. */
@@ -43,6 +44,42 @@ function NativeSceneFrame({ slot, children }: { slot: ShowThemeSlotId; children:
 
 // Native Classic custom-screen primitives, shared by the live show and editor.
 // These use the canonical 1920x1080 stage slot and its existing CSS.
+
+export function TadazzStartTitleScreen({
+  subject,
+  countdown,
+}: {
+  subject: string
+  countdown?: number
+}) {
+  const family = useOptionalShowTheme()?.definition.id === "family-mixup"
+  if (!family) {
+    return (
+      <div className="tz-x-center" data-testid="tadazz-screen-start">
+        <div className="tz-x-headline">{subject}</div>
+        {countdown !== undefined && <div className="tz-x-big">{countdown}</div>}
+      </div>
+    )
+  }
+
+  return (
+    <NativeSceneFrame slot="opening">
+      <section className="fm-show-start" data-testid="tadazz-screen-start">
+        <StageFitText
+          as="h2"
+          className="fm-show-start-title"
+          text={subject}
+          minFontSize={45}
+        />
+        {countdown !== undefined && (
+          <div className="fm-show-start-number" role="timer">
+            {countdown}
+          </div>
+        )}
+      </section>
+    </NativeSceneFrame>
+  )
+}
 
 export function TadazzMessageScreen({
   eyebrow,

@@ -346,9 +346,9 @@ describe("classic result badges and stopwatch values", () => {
     expect(article).toContain('src="/family.png"')
     expect(article).toContain("The family photo")
     expect(article).toContain('data-target-percentage="75"')
-    expect(article).not.toContain("winner-tag")
+    expect(article).not.toContain("answer-result-badge")
     expect(html).toMatch(
-      /<\/article><span class="answer-result-badge winner-tag tz-winner-tag"[^>]*aria-hidden="false"/u,
+      /<\/article><span class="answer-result-badge"[^>]*aria-hidden="false"/u,
     )
     expect(html).toContain("Correct answer")
     expect(html).toMatch(/class="answer-index"[^>]*>02<\/div>/u)

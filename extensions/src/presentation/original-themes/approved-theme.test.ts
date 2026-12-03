@@ -209,7 +209,7 @@ describe("approved theme version boundary and live content", () => {
       expect(quiz.match(/is-correct/g)).toHaveLength(1)
       expect(quiz).toContain("Correct answer")
       expect(quiz).toContain(
-        'class="answer-result-badge winner-tag tz-winner-tag"',
+        'class="answer-result-badge"',
       )
       const multiple = render(family, "survey-results", {
         ...sample,

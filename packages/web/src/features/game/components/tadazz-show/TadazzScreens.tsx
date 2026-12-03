@@ -7,6 +7,7 @@ import {
   useRoomJoin,
   TadazzMessageScreen,
   TadazzCountdownScreen,
+  TadazzStartTitleScreen,
 } from "@razzia/extensions/presentation"
 import type { Interlude } from "@razzia/extensions/core"
 
@@ -136,10 +137,10 @@ export function TadazzStartScreen({
   })
 
   return (
-    <div className="tz-x-center" data-testid="tadazz-screen-start">
-      <div className="tz-x-headline">{subject}</div>
-      {!showTitle && <div className="tz-x-big">{cooldown}</div>}
-    </div>
+    <TadazzStartTitleScreen
+      subject={subject}
+      countdown={showTitle ? undefined : cooldown}
+    />
   )
 }
 

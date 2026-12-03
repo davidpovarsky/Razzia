@@ -1100,6 +1100,7 @@ export class TadazzV4Motion {
             delay: winnerTagDelay,
           },
         )
+        if (this.config.originalFamily === "family-mixup") return
         this.animate(
           slot,
           [

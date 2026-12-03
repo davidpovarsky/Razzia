@@ -9,6 +9,15 @@ const room = {
   directory: { joinMode: "web-only" },
 }
 describe("room join public contract", () => {
+  it.each([
+    ["+972772263533", "+972 77 226 3533"],
+    ["+443306131984", "+44 330 613 1984"],
+    ["+44 20 7946 0000", "+44 20 7946 0000"],
+  ])("groups the public dial-in number %s", (dialNumber, displayed) => {
+    const join = resolveRoomJoin({ ...room, directory: { dialNumber } })
+    expect(join.dialNumber).toBe(displayed)
+  })
+
   it("shows only the phone by default, with an independent PIN choice", () => {
     expect(
       resolveRoomJoin({

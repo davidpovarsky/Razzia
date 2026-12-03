@@ -174,7 +174,7 @@ async function measure() {
       )
       const resultInk = [
         ...card.querySelectorAll(
-          ".result-percentage,.winner-tag,.photo-choice-result",
+          ".result-percentage,.answer-result-badge,.photo-choice-result",
         ),
       ]
         .filter((node) => {
