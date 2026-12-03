@@ -397,6 +397,8 @@ export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
   switch (title?.trim().toLowerCase().replace(/\s+/g, " ")) {
     case "inside 13 castlewood":
       return "castlewood"
+    case "the freunds up close":
+      return "freunds"
     case "family legends":
       return "legends"
     case "the family archives":
@@ -416,25 +418,20 @@ function FamilyFeatureArt({
   art: FamilyInterimArt | "leaderboard" | "winner"
   paused?: boolean
 }) {
-  if (art === "winner") {
+  if (art === "winner" || art === "leaderboard") {
     return (
       <div
         className="fm-feature-art fm-trophy-art"
         data-family-art={art}
         aria-hidden="true"
       >
-        <GoldTrophy paused={paused} className="fm-gold-trophy" />
+        <GoldTrophy paused={paused} polished className="fm-gold-trophy" />
       </div>
     )
   }
-  const interim = art !== "leaderboard"
-  const src = interim
-    ? interimArtwork[art].url
-    : "/tadazz-show/family-mixup/interims/leaderboard.webp"
   return (
     <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
-      {!interim && <i className="fm-feature-plinth" />}
-      <img src={src} alt="" />
+      <img src={interimArtwork[art].url} alt="" />
     </div>
   )
 }
@@ -575,7 +572,7 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
           <p className="fm-empty">{data.emptyMessage || labels.noVotes}</p>
         )}
       </section>
-      <FamilyFeatureArt art="leaderboard" />
+      <FamilyFeatureArt art="leaderboard" paused={data.scenePaused} />
     </FamilyFrame>
   )
 }
@@ -690,33 +687,57 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
     "#e9b5f3",
   ]
   return (
-    <div
-      className="fm-winner-celebration"
-      data-winner-paused={paused}
-      aria-hidden="true"
-    >
-      <i className="fm-winner-sparkle fm-winner-sparkle-left" />
-      <i className="fm-winner-sparkle fm-winner-sparkle-right" />
-      {Array.from({ length: 72 }, (_, index) => (
-        <i
-          key={index}
-          className="fm-winner-confetti"
-          style={
-            {
-              left: ((index * 137.507764) % 100) + "%",
-              background: colors[index % colors.length],
-              width: 9 + (index % 4) * 3,
-              height: 14 + (index % 5) * 3,
-              "--fm-fall-delay": 400 + (index % 19) * 115 + "ms",
-              "--fm-fall-duration": 2700 + (index % 8) * 190 + "ms",
-              "--fm-fall-drift": Math.round(Math.sin(index * 2.4) * 120) + "px",
-              "--fm-fall-spin":
-                (index % 2 ? -1 : 1) * (180 + (index % 7) * 100) + "deg",
-            } as CSSProperties
-          }
-        />
-      ))}
-    </div>
+    <>
+      <div
+        className="fm-winner-spotlights"
+        data-winner-paused={paused}
+        aria-hidden="true"
+      >
+        <i className="fm-winner-spotlight fm-winner-spotlight-left" />
+        <i className="fm-winner-spotlight fm-winner-spotlight-right" />
+      </div>
+      <div
+        className="fm-winner-celebration"
+        data-winner-paused={paused}
+        aria-hidden="true"
+      >
+        <i className="fm-winner-sparkle fm-winner-sparkle-left" />
+        {Array.from({ length: 9 }, (_, index) => (
+          <i
+            className="fm-winner-sparkle fm-winner-trophy-glint"
+            key={index}
+            style={
+              {
+                "--fm-glint-x": 69 + ((index * 37) % 21) + "%",
+                "--fm-glint-y": 25 + ((index * 17) % 37) + "%",
+                "--fm-glint-delay": 250 + index * 335 + "ms",
+                "--fm-glint-size": 18 + (index % 4) * 9 + "px",
+              } as CSSProperties
+            }
+          />
+        ))}
+        {Array.from({ length: 72 }, (_, index) => (
+          <i
+            key={index}
+            className="fm-winner-confetti"
+            style={
+              {
+                left: ((index * 137.507764) % 100) + "%",
+                background: colors[index % colors.length],
+                width: 9 + (index % 4) * 3,
+                height: 14 + (index % 5) * 3,
+                "--fm-fall-delay": 400 + (index % 19) * 115 + "ms",
+                "--fm-fall-duration": 2700 + (index % 8) * 190 + "ms",
+                "--fm-fall-drift":
+                  Math.round(Math.sin(index * 2.4) * 120) + "px",
+                "--fm-fall-spin":
+                  (index % 2 ? -1 : 1) * (180 + (index % 7) * 100) + "deg",
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -726,6 +747,7 @@ export function FamilyMixupWinner({
   title,
   subtitle,
   points,
+  winnerLabel = "WINNER!",
   thanksLabel,
   paused = false,
 }: {
@@ -734,6 +756,7 @@ export function FamilyMixupWinner({
   title: string
   subtitle?: string
   points?: string
+  winnerLabel?: string
   thanksLabel: string
   paused?: boolean
 }) {
@@ -763,6 +786,7 @@ export function FamilyMixupWinner({
           </h2>
         )}
         <div className="fm-champion-plaque">
+          {name && <span className="fm-winner-ribbon">{winnerLabel}</span>}
           <h1
             className="fm-winner-name"
             data-testid="tadazz-winner-name"

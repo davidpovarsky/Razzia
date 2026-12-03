@@ -120,6 +120,7 @@ function render(
   width: number,
   height: number,
   angle: number,
+  polished: boolean,
 ) {
   ctx.clearRect(0, 0, width, height)
   const c = Math.cos(angle),
@@ -164,7 +165,12 @@ function render(
       )
       const shine = Math.min(
         1,
-        0.13 + 0.5 * key + 0.16 * fill + 0.3 * panel + 0.28 * spec,
+        0.13 +
+          0.5 * key +
+          0.16 * fill +
+          0.3 * panel +
+          0.28 * spec +
+          (polished ? 0.04 + 0.25 * panel + 0.38 * spec : 0),
       )
       const color = dark
         ? [19 + 45 * shine, 15 + 36 * shine, 24 + 29 * shine]
@@ -196,8 +202,13 @@ function render(
  * curved handles and dynamic metallic shading. Stops when paused or off screen. */
 export function GoldTrophy({
   paused,
+  polished = false,
   className = "homepage-show-trophy",
-}: { paused: boolean; className?: string }) {
+}: {
+  paused: boolean
+  polished?: boolean
+  className?: string
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
   const angle = useRef(0.35)
   useEffect(() => {
@@ -216,7 +227,7 @@ export function GoldTrophy({
         canvas.width = width
         canvas.height = height
       }
-      render(ctx, width, height, angle.current)
+      render(ctx, width, height, angle.current, polished)
       canvas.dataset.angle = angle.current.toFixed(3)
     }
     const tick = (now: number) => {
@@ -239,7 +250,7 @@ export function GoldTrophy({
       cancelAnimationFrame(frame)
       observer.disconnect()
     }
-  }, [paused])
+  }, [paused, polished])
   return (
     <canvas
       ref={ref}

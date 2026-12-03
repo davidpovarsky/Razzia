@@ -38,5 +38,13 @@
     "sha256": "e110bd2e724fdf6c7f6a2ff2991509623bb0e68b6e58b845928b02d0818e942b",
     "rights": "owner-authorized",
     "provenance": "Owner-approved single Jewish man cameo seal with a floating purple stamp. Native-resolution transparent WebP; retained static stage and foreground animation."
+  },
+  "freunds": {
+    "id": "family-mixup.refined-interim-freunds-up-close",
+    "url": "/tadazz-show/family-mixup/interims/refined/freunds-up-close.webp",
+    "bytes": 602214,
+    "sha256": "8647e8906e90ac950cf17c09f5576a7f43eddc2be25b9d69787676453cf5a0d5",
+    "rights": "owner-authorized",
+    "provenance": "Original ImageGen three-dimensional Family tree, with transparent alpha and no baked title."
   }
 }

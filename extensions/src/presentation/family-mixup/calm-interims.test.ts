@@ -39,6 +39,16 @@ describe("calm Family interim artwork", () => {
       expect(html).not.toContain(".gif")
     })
   }
+  it("matches the new Family round title to its transparent tree illustration", () => {
+    const title = "The Freunds Up Close"
+    expect(familyInterimArt(title)).toBe("freunds")
+    const html = renderToString(
+      createElement(FamilyMixupEvent, { scene: { kind: "transition", title } }),
+    )
+    expect(html).toContain("/interims/refined/freunds-up-close.webp")
+    expect(html).toContain(title)
+  })
+
   it("normalizes whitespace and case, and preserves the default emblem for unknown titles", () => {
     expect(familyInterimArt("  FAMILY   LEGENDS ")).toBe("legends")
     expect(familyInterimArt("Other transition")).toBeUndefined()
@@ -60,6 +70,8 @@ describe("calm Family interim artwork", () => {
     expect(html).toContain("Live contestant")
     expect(html).toContain((1234).toLocaleString())
     expect(html).toContain('data-family-art="leaderboard"')
+    expect(html).toContain('data-model="rotating-gold-cup"')
+    expect(html).not.toContain("/interims/leaderboard.webp")
   })
   it("reuses the original Creating Worlds finale and curtains", () => {
     const html = renderToString(
@@ -85,6 +97,9 @@ describe("calm Family interim artwork", () => {
         }),
       )
     expect(render("Live champion")).toContain("Live champion")
+    expect(render("Live champion")).toContain("WINNER!")
+    expect(render("Live champion")).not.toContain("Thank you")
+    expect(render()).not.toContain("WINNER!")
     expect(
       render("Live champion").match(/class="fm-winner-confetti"/g)?.length,
     ).toBe(72)
