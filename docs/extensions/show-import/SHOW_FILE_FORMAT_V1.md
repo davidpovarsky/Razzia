@@ -34,7 +34,7 @@ Both formats represent a **complete, ordered show timeline** containing:
 | `survey`         | Question | `question` + `playMode: "survey"` | `questionType`, `question`, `answers` (2–5), no correct answers, `timeSeconds`, `cooldownSeconds`, `media`, `reveal`, `stageAnimations`, `questionDecoration`                                                                                                                                                                                                                                                |
 | `transition`     | Scene    | `SceneConfig (transition)`        | `title`, `description`, `durationMs` (500–60000), `advance` (`auto` \| `manual`)                                                                                                                                                                                                                                                                                                                             |
 | `animation`      | Scene    | `SceneConfig (animation)`         | `preset` (`spotlight`, `confetti`, `bounce`, `pulse`), `lottieUrl`, `lottieLoop`, `lottieSpeed`, `lottieFit`, `title`, `durationMs` (500–60000), `advance` (`auto` \| `manual` \| `onMediaEnd`)                                                                                                                                                                                                              |
-| `media`          | Scene    | `SceneConfig (media)`             | `mediaUrl` (safe HTTPS or `/media/`), `mediaType` (`image` \| `video` \| `audio`), `stageLayout` (`card` \| `cinema`), `mediaFit` (`cover` \| `contain`), `subtitle`, `textOverlay`, `endBehavior`, `mediaEndFallbackMs`, `overlayAnimations`, `volume`, `loop`, `muted`, `showControls`, `title`, `durationMs` (500–300000), `advance` (`auto` \| `manual` \| `onMediaEnd`)                                 |
+| `media`          | Scene    | `SceneConfig (media)`             | `mediaUrl` (safe HTTPS or supported Tadazz media path), `mediaType` (`image` \| `video` \| `audio`), `stageLayout` (`card` \| `cinema`), `mediaFit` (`cover` \| `contain`), `subtitle`, `textOverlay`, `endBehavior`, `mediaEndFallbackMs`, `overlayAnimations`, `volume`, `loop`, `muted`, `showControls`, `title`, `durationMs` (500–300000), `advance` (`auto` \| `manual` \| `onMediaEnd`)               |
 | `interimResults` | Scene    | `SceneConfig (interimResults)`    | `title`, `durationMs` (500–60000), `advance` (`auto` \| `manual`)                                                                                                                                                                                                                                                                                                                                            |
 | `answerRecap`    | Scene    | `SceneConfig (answerRecap)`       | `title`, `subtitle`, `startQuestionKey` (preceding question key), `mode` (`mostSelected` \| `correctAnswer`), `maxItemsPerPage` (1–8), `showCounts`, `showPercentages`, `durationMs` (500–60000), `advance` (`auto` \| `manual`)                                                                                                                                                                             |
 | `leaderboard`    | Scene    | `SceneConfig (leaderboard)`       | `title`, `durationMs` (500–60000), `advance` (`auto` \| `manual`)                                                                                                                                                                                                                                                                                                                                            |
@@ -163,6 +163,14 @@ Both formats represent a **complete, ordered show timeline** containing:
 
 ---
 
+### Media that works in native preview
+
+Use an existing built-in Tadazz media URL or media uploaded through Tadazz. The complete downloadable sample uses the already admitted Royal Quiz backdrop at `/tadazz-show/originals/royal-quiz/backdrop.png`; keep this URL when trying the sample. Do not paste images into spreadsheet cells.
+
+A public external HTTPS URL can pass import validation while remaining unavailable to native preview. Select the media through the editor or upload it through Tadazz so it is bound to an admitted asset. URL safety, public reachability and preview admission are separate checks. Any `example.com` URLs in structural schema examples are placeholders, not ready-to-play media.
+
+לתצוגה מקדימה מלאה השתמשו במדיה מובנית ב-Tadazz או במדיה שהעליתם דרך Tadazz. שמרו על קישור התמונה בדוגמה המלאה. קישור HTTPS חיצוני עשוי לעבור ייבוא, אך ייתכן שתצטרכו לבחור או להעלות את המדיה בעורך לפני התצוגה המקדימה. אין להדביק תמונות לתאי האקסל.
+
 ## 4. Excel Workbook (`.xlsx`) Specification
 
 Two .xlsx layouts are supported. Both become the same canonical game model and use the same formula, ZIP and size checks.
@@ -259,7 +267,7 @@ Exact headers:
 - `answerNumber`: 1, 2, 3, 4, or 5 (must be consecutive and unique within each question).
 - `answerText`: Text of the answer option.
 - `display`: `text`, `image`, or `both` (default: `text`).
-- `imageUrl`: Safe HTTPS or `/media/` URL. Required when `display` is `image` or `both`.
+- `imageUrl`: A safe HTTPS URL or supported root-relative Tadazz asset path. Required when `display` is `image` or `both`. For native preview, use an existing built-in Tadazz asset or media uploaded through Tadazz; preserve the working image URL in the supplied sample.
 - `alt`: Descriptive alt text for accessibility and telephony readout. Required when `display` is `image` or `both`.
 
 ### 4.5 Sheet `Settings` (Advanced lossless channels)
@@ -279,7 +287,7 @@ Informational user documentation in English and Hebrew explaining:
 
 - Allowed card kinds and fields.
 - 1-based answer numbering.
-- URL security policies (HTTPS and `/media/` only).
+- URL security policies (HTTPS or safe `/media/`, `/sounds/` and `/tadazz-show/` paths), followed by separate built-in/account asset admission for native preview.
 - Formula protection rules (formulas are rejected for safety).
 - Column T (`interludeJson`) schema and usage.
 
@@ -288,8 +296,8 @@ Informational user documentation in English and Hebrew explaining:
 ## 5. Security & Validation Rules
 
 1. **Strict Reject on Formulas:** Any spreadsheet cell containing formula tags `<f>` or text values starting with `=`, `+`, `-`, `@`, `\t`, or `\r` (unless escaped with a leading single quote `'`) is strictly rejected with the exact sheet and cell coordinate, e.g. `errors:extensions.formulaCellForbidden:Questions!D2` or `errors:extensions.formulaCellForbidden:Show!B4`. Formulas are never evaluated or executed.
-2. **Hardened Safe Media URLs:** Only `https://` URLs and root-relative `/media/` paths without directory traversal (`..`, `%2e`) or Windows backslashes (`\`) or protocol-relative schemes (`//`) are permitted. Insecure or dangerous schemes (`javascript:`, `data:`, `file:`, `ftp:`, plain `http:`) are rejected immediately across all cards, answers, scenes, audio cues, and legacy quizzes.
-3. **Template & Sample Integrity:** The downloadable `TADA_Show_Template_v1.xlsx` file is a purely blank multi-sheet template containing exact column headers (including Column T `interludeJson`), validation rules, and notes with zero cards. `SAMPLE.xlsx` and `SAMPLE.tada.json` provide full 12-card demonstrations across all 11 distinct card kinds (2 quiz cards + 1 each of opening, countdown, transition, survey, interimResults, answerRecap, animation, media, leaderboard, closing). The generated advanced example uses the bundled `/tadazz-show/templates/excel-example.png` asset instead of unavailable placeholder URLs. Their SHA-256 hashes are strictly distinct.
+2. **Hardened Safe Media URLs:** Import accepts `https://` URLs and root-relative `/media/`, `/sounds/` or `/tadazz-show/` paths without directory traversal (`..`, `%2e`) or Windows backslashes (`\`) or protocol-relative schemes (`//`) are permitted. Insecure or dangerous schemes (`javascript:`, `data:`, `file:`, `ftp:`, plain `http:`) are rejected immediately across all cards, answers, scenes, audio cues, and legacy quizzes.
+3. **Template & Sample Integrity:** The downloadable `TADA_Show_Template_v1.xlsx` file is a purely blank multi-sheet template containing exact column headers (including Column T `interludeJson`), validation rules, and notes with zero cards. `SAMPLE.xlsx` and `SAMPLE.tada.json` provide full 12-card demonstrations across all 11 distinct card kinds (2 quiz cards + 1 each of opening, countdown, transition, survey, interimResults, answerRecap, animation, media, leaderboard, closing). The generated advanced example uses the bundled `/tadazz-show/originals/royal-quiz/backdrop.png` asset instead of unavailable placeholder URLs. Their SHA-256 hashes are strictly distinct.
 4. **Show Note Persistence & Lifecycle:** Show-level authoring notes defined in `Show!B{row}` or JSON `note` are preserved in `extras.authoring.showNote`. They survive editing in Tada Studio without polluting the base `quizz.subject`, and roundtrip losslessly back to `.tada.json` and `.xlsx`.
 5. **Deterministic ID Generation & Bidirectional Remapping:** During import, human-readable keys (`cardKey`, `questionKey`) are mapped to fresh UUIDs while preserving all relational attachments. Specifically, settings referencing `leaderboard.afterQuestionIds` remap human card keys to generated native question UUIDs on import and restore human keys on export.
 6. **Privacy by Default (Shareable Export):** Exporting shows into human-editable authoring formats (`.tada.json`, `.xlsx`) defaults to shareable mode, omitting telephone roster participant PII (`participants: []`) while retaining invite-only configuration.

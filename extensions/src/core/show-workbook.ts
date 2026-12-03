@@ -2597,8 +2597,13 @@ export function exportTadaShowWorkbook(
     ],
     [
       "Answers",
-      "2-5 answer options per question. Display can be text, image, or both. For image or both, safe HTTPS or /media/ imageUrl and alt are mandatory.",
-      "2 עד 5 תשובות לכל שאלה. תצוגה: text, image או both. בתמונות יש לספק קישור מאובטח וטקסט חלופי alt חובה.",
+      "2-5 answer options per question. Display can be text, image, or both. For image or both, imageUrl and alt are mandatory. Follow the media guidance below for native preview.",
+      "2 עד 5 תשובות לכל שאלה. תצוגה: text, image או both. בתמונות יש לספק imageUrl וטקסט חלופי alt. להכוונה לתצוגה המקדימה ראו את סעיף המדיה.",
+    ],
+    [
+      "Media and native preview",
+      "Use an existing built-in Tadazz media URL or media uploaded through Tadazz. Keep the example image URL. External public HTTPS URLs can pass import but may require selecting or uploading the media inside the editor before native preview. Use URLs, not pictures pasted into Excel cells.",
+      "השתמשו בקישור למדיה מובנית ב-Tadazz או במדיה שהעליתם דרך Tadazz. שמרו על קישור התמונה שבדוגמה. קישור HTTPS חיצוני יכול לעבור ייבוא, אך ייתכן שתצטרכו לבחור או להעלות את המדיה בעורך לפני התצוגה המקדימה. השתמשו בקישורים ולא בתמונות שהודבקו לתאי אקסל.",
     ],
     [
       "Settings",
@@ -2747,8 +2752,8 @@ export function generateTadaShowWorkbookTemplate(): Uint8Array {
           {
             text: "Royal Quiz",
             display: "both",
-            imageUrl: "/tadazz-show/templates/excel-example.png",
-            alt: "Royal Quiz geometric stage artwork",
+            imageUrl: "/tadazz-show/originals/royal-quiz/backdrop.png",
+            alt: "Royal Quiz geometric backdrop",
           },
           {
             text: "Neon Arcade",
@@ -2846,7 +2851,7 @@ export function generateTadaShowWorkbookTemplate(): Uint8Array {
       {
         key: "MEDIA_CLIP",
         kind: "media",
-        mediaUrl: "/tadazz-show/templates/excel-example.png",
+        mediaUrl: "/tadazz-show/originals/royal-quiz/backdrop.png",
         mediaType: "image",
         title: "Take a short break",
         durationMs: 8000,

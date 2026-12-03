@@ -334,7 +334,7 @@ describe("Simple Excel game import", () => {
     const parsed = parseTadaShowWorkbook(generateTadaShowWorkbookTemplate())
     const first = parsed.cards.find((card) => card.key === "Q01")
     expect(first?.kind === "quiz" && first.answers[0].imageUrl).toBe(
-      "/tadazz-show/templates/excel-example.png",
+      "/tadazz-show/originals/royal-quiz/backdrop.png",
     )
   })
   it("rejects an unsupported Type and missing required headers", () => {

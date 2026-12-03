@@ -56,8 +56,8 @@
         {
           "text": "Royal Quiz",
           "display": "both",
-          "imageUrl": "/tadazz-show/templates/excel-example.png",
-          "alt": "Royal Quiz geometric stage artwork"
+          "imageUrl": "/tadazz-show/originals/royal-quiz/backdrop.png",
+          "alt": "Royal Quiz geometric backdrop"
         },
         {
           "text": "Neon Arcade",
@@ -162,7 +162,7 @@
     {
       "key": "MEDIA_CLIP",
       "kind": "media",
-      "mediaUrl": "/tadazz-show/templates/excel-example.png",
+      "mediaUrl": "/tadazz-show/originals/royal-quiz/backdrop.png",
       "mediaType": "image",
       "title": "Take a short break",
       "stageLayout": "card",

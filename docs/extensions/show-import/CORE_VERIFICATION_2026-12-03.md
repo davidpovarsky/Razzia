@@ -10,11 +10,11 @@ Base revision: `e454102e4e0bebe328b44f3d67094ead0cc02a06`.
 
 ## Public sample image follow-up
 
-At 15:36 UTC, the advanced workbook and preflight suites passed all 25 focused tests after changing the sample image to the reviewed Royal Quiz poster. The original `/media/` path required authentication, so the public example uses the existing `/tadazz-show/` route. The advanced XLSX and JSON fixtures were regenerated together.
+At 15:36 UTC, the advanced workbook and preflight suites passed all 25 focused tests after changing the sample image to the reviewed Royal Quiz backdrop. The original `/media/` path required authentication, so the public example uses the existing `/tadazz-show/` route. The advanced XLSX and JSON fixtures were regenerated together.
 
 ## Product contracts
 
-The simple example has three cards: two quizzes (single and multiple correct answers) and one survey. Blank templates intentionally require authored content before import. The advanced example has twelve cards across all eleven supported kinds, including `answerRecap`, and uses the existing reviewed Royal Quiz poster at `/tadazz-show/templates/excel-example.png` (665,028 bytes; SHA-256 `ac56aa628bfc0c9526732030462830ecf3f27b9628d8c6a58c605f1f0022cf50`). The copy is byte-identical to `packages/web/public/tadazz-show/originals/royal-quiz/poster.png`; no private media or access rules changed.
+The simple example has three cards: two quizzes (single and multiple correct answers) and one survey. Blank templates intentionally require authored content before import. The advanced example has twelve cards across all eleven supported kinds, including `answerRecap`, and uses the existing reviewed Royal Quiz backdrop at `/tadazz-show/originals/royal-quiz/backdrop.png` (809,860 bytes; SHA-256 `de6b0789fab788d78dae61ea44f490b35500099ee592b5929fcae074ad588f68`). The URL and bytes are admitted by the existing built-in asset registry; no private media, theme bytes or access rules changed.
 
 Simple timers accept integers of at least one second, or `-1` for unlimited. Blank means 20 seconds. Correct answers are entered as 1-based indices and converted once by the canonical native importer; answer positions are preserved.
 
@@ -34,3 +34,7 @@ git diff --check
 ```
 
 Full build, browser acceptance, runtime asset loading and deployment are owned by integration/release and are not claimed by this report.
+
+## Canonical asset admission follow-up
+
+The full example references the existing Royal Quiz backdrop directly. A copied URL could be publicly reachable while still being unbound in the protected preview asset registry. The canonical URL, image/png delivery, 809,860 bytes and SHA-256 above were verified against source, the candidate and production. Real preview normalization admitted all twelve cards with exact resolution after this substitution. Browser-rendered playback remains a separate acceptance gate. The release operator and packager require and pin these exact canonical bytes.
