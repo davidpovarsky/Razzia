@@ -244,8 +244,11 @@ it("uses the source game's latest saved roster for future managed-client rooms",
   expect(game?.contentOwnerId).toBe(ownerId)
   expect(game?.findRosterByPhone(savedParticipant.phoneE164)).toMatchObject({
     rosterPlayerId: savedParticipant.rosterPlayerId,
-    preRegistered: true,
+    displayName: savedParticipant.displayName,
   })
+  expect(
+    game?.getRosterEntry(savedParticipant.rosterPlayerId)?.preRegistered,
+  ).toBe(true)
 })
 
 it("serves only room-referenced private images and music from the canonical content owner", async () => {
