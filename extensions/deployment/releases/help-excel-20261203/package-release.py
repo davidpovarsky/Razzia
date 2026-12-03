@@ -98,7 +98,7 @@ def main():
             add("web/" + path.relative_to(site).as_posix(), path)
     for name in ["renderer.mjs", "renderer.css"]:
         add("web/tadazz-application-runtime/" + name, site / "tadazz-application-runtime" / name)
-    add("web/tadazz-show/templates/excel-example.png", site / "tadazz-show/templates/excel-example.png")
+    add(operator.EXAMPLE_ASSET["path"], site / PurePosixPath(operator.EXAMPLE_ASSET["path"]).relative_to("web"))
     for name in ["index.cjs", "artifact.json"]:
         add("socket/" + name, socket / name)
     for name in ["full-show.html", "full-show.js", "full-show.css",
@@ -123,6 +123,7 @@ def main():
     files = [{"path": name, "bytes": path.stat().st_size, "sha256": digest(path)}
              for name, path in sorted(selected.items())]
     expected = {item["path"]: item for item in files}
+    operator.verify_example_asset(expected[operator.EXAMPLE_ASSET["path"]])
     preview = {"available": True, "files": [
         {"name": name, "bytes": expected["web/tadazz-application-runtime/" + name]["bytes"],
          "sha256": expected["web/tadazz-application-runtime/" + name]["sha256"]}

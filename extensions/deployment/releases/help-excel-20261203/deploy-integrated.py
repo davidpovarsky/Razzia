@@ -24,9 +24,14 @@ TAG = 'tadazz:help-excel-20261203'
 ROLLBACK = 'tadazz-pre-help-excel-20261203'
 FAILED = 'tadazz-failed-help-excel-20261203'
 QUALIFIER = 'tadazz-isolated-help-excel-20261203'
+EXAMPLE_ASSET = {
+    'path': 'web/tadazz-show/originals/royal-quiz/backdrop.png',
+    'bytes': 809860,
+    'sha256': 'de6b0789fab788d78dae61ea44f490b35500099ee592b5929fcae074ad588f68',
+}
 REQUIRED = {
     'web/index.html',
-    'web/tadazz-show/templates/excel-example.png',
+    EXAMPLE_ASSET['path'],
     'web/tadazz-application-runtime/renderer.mjs',
     'web/tadazz-application-runtime/renderer.css',
     'socket/index.cjs', 'socket/artifact.json',
@@ -68,6 +73,11 @@ def file_allowed(name):
         return path.suffix.lower() in {'.png', '.webp', '.svg', '.jpg', '.jpeg', '.mp4', '.webm', '.glb', '.gltf'}
     return False
 
+def verify_example_asset(item):
+    need(all(item.get(key) == expected for key, expected in EXAMPLE_ASSET.items()),
+         'Reviewed canonical Excel example asset differs')
+
+
 def manifest():
     value = json.loads((ROOT / 'release.json').read_bytes())
     need(value.get('format') == 'tadazz-integrated-release-v1', 'Manifest format rejected')
@@ -87,6 +97,7 @@ def manifest():
              re.fullmatch('[a-f0-9]{64}', item.get('sha256', '')), 'Invalid artifact digest')
         paths.add(name)
     need(REQUIRED <= paths, 'Required artifact missing')
+    verify_example_asset(next(item for item in files if item['path'] == EXAMPLE_ASSET['path']))
     return value
 
 def current(value):

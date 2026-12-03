@@ -100,6 +100,20 @@ class FakeDocker:
         return {"count": 0, "checkStopRaceEliminated": False}
 
 
+class ReviewedExampleTests(unittest.TestCase):
+    def test_exact_canonical_registry_asset_is_admitted(self):
+        release.verify_example_asset(dict(release.EXAMPLE_ASSET))
+
+    def test_alias_or_changed_bytes_are_rejected(self):
+        for key, wrong in [("path", "web/tadazz-show/templates/unbound-alias.png"),
+                           ("bytes", release.EXAMPLE_ASSET["bytes"] + 1),
+                           ("sha256", "0" * 64)]:
+            with self.subTest(field=key):
+                item = {**release.EXAMPLE_ASSET, key: wrong}
+                with self.assertRaisesRegex(RuntimeError, "canonical Excel example"):
+                    release.verify_example_asset(item)
+
+
 class RecoveryTests(unittest.TestCase):
     def original(self):
         return container(OLD, "tadazz", OLD_IMAGE, True)

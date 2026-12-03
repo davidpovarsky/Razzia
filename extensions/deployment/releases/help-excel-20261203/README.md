@@ -27,7 +27,7 @@ python3 package-release.py \
 
 Add `--verify-only` for a read-only input check. The pin file must contain freshly inspected `liveContainer` and `liveImage` values; retain older observations separately when another release changes the live service. Never update a pin merely to bypass a failed admission check: first merge and preserve the newly deployed source and artifacts.
 
-The packager verifies the exact clean tracked HEAD, widget and native host physical-input receipts, native/widget linkage, required files and safe paths. It creates deterministic `integrated-release.tgz` and `release.json`, then reads back and hashes every archive member. It refuses to overwrite existing release artifacts. The application-preview descriptor is derived from the exact renderer files in the package.
+The packager verifies the exact clean tracked HEAD, widget and native host physical-input receipts, native/widget linkage, required files and safe paths. It creates deterministic `integrated-release.tgz` and `release.json`, then reads back and hashes every archive member. It refuses to overwrite existing release artifacts. The application-preview descriptor is derived from the exact renderer files in the package. Both packaging and production admission pin the existing registered Royal Quiz backdrop at `/tadazz-show/originals/royal-quiz/backdrop.png` to 809,860 bytes and SHA-256 `de6b0789fab788d78dae61ea44f490b35500099ee592b5929fcae074ad588f68`. An unregistered alias or changed bytes fails admission.
 
 ## Admission and cutover
 
@@ -53,6 +53,6 @@ Never execute the legacy standalone `deploy_base.py` main. The integrated operat
 python3 -B -m unittest -v test_release_safety.py
 ```
 
-Fourteen tests cover fresh configuration capture, collision checks before stopping, ID-only rollback, foreign-container protection, lost-response reconciliation, full activation recovery, exact active-room events, malformed counts, missing startup evidence and log-rotation rejection. These tests never contact Docker, production or the network.
+Sixteen tests cover fresh configuration capture, collision checks before stopping, ID-only rollback, foreign-container protection, lost-response reconciliation, full activation recovery, exact active-room events, malformed counts, missing startup evidence and log-rotation rejection. These tests never contact Docker, production or the network.
 
 The independent reviewer confirmed the hardened integrated entrypoint. Preserve exact script SHA-256 receipts with each release, verify transfer hashes, and inspect status after any uncertain transport result instead of blindly retrying a mutating phase.
