@@ -61,6 +61,19 @@ describe("calm Family interim artwork", () => {
     expect(html).toContain((1234).toLocaleString())
     expect(html).toContain('data-family-art="leaderboard"')
   })
+  it("reuses the original Creating Worlds finale and curtains", () => {
+    const html = renderToString(
+      createElement(FamilyMixupScene, {
+        scene: "grand-finale",
+        data: {},
+      }),
+    )
+    expect(html).toContain("fm-branded-finale")
+    expect(html).toContain("full-finale-logo")
+    expect(html).toContain("full-curtain left")
+    expect(html).toContain("full-curtain right")
+    expect(html).not.toContain('class="fm-brand"')
+  })
   it("uses the actual winner name and score and handles an empty winner", () => {
     const render = (name?: string) =>
       renderToString(
@@ -72,6 +85,10 @@ describe("calm Family interim artwork", () => {
         }),
       )
     expect(render("Live champion")).toContain("Live champion")
+    expect(
+      render("Live champion").match(/class="fm-winner-confetti"/g)?.length,
+    ).toBe(72)
+    expect(render()).not.toContain("fm-winner-celebration")
     expect(render("Live champion")).toContain((1234).toLocaleString())
     expect(render("Live champion")).toContain('data-family-art="winner"')
     expect(render("Live champion")).toContain('data-model="rotating-gold-cup"')

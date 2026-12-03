@@ -636,6 +636,17 @@ export function FamilyMixupScene({
         }}
       />
     )
+  // Reuse the actual Creating Worlds logo-and-curtain sequence, on its
+  // original stage background, rather than a second Family winner card.
+  if (scene === "grand-finale")
+    return (
+      <div
+        className="full-show-root fm-branded-finale"
+        data-testid="family-branded-finale"
+      >
+        <FullShowSceneView scene={scene} data={data} />
+      </div>
+    )
   if (isFullShowScene(scene))
     return (
       <FamilyFrame
@@ -665,6 +676,47 @@ export function FamilyMixupScene({
     <FamilyMixupEvent
       scene={{ kind: "transition", title: data.title, subtitle: data.subtitle }}
     />
+  )
+}
+
+/** Deterministic foreground-only celebration, replayable and pause-aware. */
+function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
+  const colors = [
+    "#ffc44d",
+    "#ffedac",
+    "#8548c6",
+    "#286ce4",
+    "#f59338",
+    "#e9b5f3",
+  ]
+  return (
+    <div
+      className="fm-winner-celebration"
+      data-winner-paused={paused}
+      aria-hidden="true"
+    >
+      <i className="fm-winner-sparkle fm-winner-sparkle-left" />
+      <i className="fm-winner-sparkle fm-winner-sparkle-right" />
+      {Array.from({ length: 72 }, (_, index) => (
+        <i
+          key={index}
+          className="fm-winner-confetti"
+          style={
+            {
+              left: ((index * 137.507764) % 100) + "%",
+              background: colors[index % colors.length],
+              width: 9 + (index % 4) * 3,
+              height: 14 + (index % 5) * 3,
+              "--fm-fall-delay": 400 + (index % 19) * 115 + "ms",
+              "--fm-fall-duration": 2700 + (index % 8) * 190 + "ms",
+              "--fm-fall-drift": Math.round(Math.sin(index * 2.4) * 120) + "px",
+              "--fm-fall-spin":
+                (index % 2 ? -1 : 1) * (180 + (index % 7) * 100) + "deg",
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
   )
 }
 
@@ -738,6 +790,7 @@ export function FamilyMixupWinner({
         )}
       </section>
       <FamilyFeatureArt art="winner" paused={paused} />
+      {name && <FamilyWinnerCelebration paused={paused} />}
     </FamilyFrame>
   )
 }

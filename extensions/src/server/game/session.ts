@@ -576,7 +576,11 @@ export class ExtensionGameSession {
           const { currentStep } = this.showCoordinator
           const stepKind = currentStep?.item.kind
 
-          if (stepKind === "leaderboard") {
+          const familyWinner =
+            stepKind === "closing" &&
+            this.extras.defaults.showTheme?.id === "family-mixup"
+
+          if (stepKind === "leaderboard" || familyWinner) {
             const rawEntries = this.delegate?.getLeaderboard?.() ?? []
             const sorted = [...rawEntries].sort((a, b) => b.points - a.points)
             const visibleRanks =
@@ -592,10 +596,11 @@ export class ExtensionGameSession {
               leaderboard: {
                 entries,
                 isFinal:
-                  currentStep !== null &&
-                  !this.extras.timeline
-                    .slice(currentStep.index + 1)
-                    .some((item) => item.kind === "leaderboard"),
+                  familyWinner ||
+                  (currentStep !== null &&
+                    !this.extras.timeline
+                      .slice(currentStep.index + 1)
+                      .some((item) => item.kind === "leaderboard")),
               },
             }
 

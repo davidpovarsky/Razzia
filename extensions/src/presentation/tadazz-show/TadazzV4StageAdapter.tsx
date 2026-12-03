@@ -716,7 +716,14 @@ export const TadazzV4StageAdapter = forwardRef<
       updateFullShowData(patch) {
         v4Ref.current?.patchData(patch)
       },
-      async showTopPick({ question, counts, topIndex, emptyMessage, title, subtitle }) {
+      async showTopPick({
+        question,
+        counts,
+        topIndex,
+        emptyMessage,
+        title,
+        subtitle,
+      }) {
         setScreenMode("none")
         setMode("custom")
         cardsOnStageKeyRef.current = null
@@ -863,7 +870,11 @@ export const TadazzV4StageAdapter = forwardRef<
             src={TADAZZ_LOGO_URL}
             alt="TADAZZ!"
           />
-          <StageSceneCaption text={screenText} variant="intro" fallbackTitle={stageLabels.introCaption} />
+          <StageSceneCaption
+            text={screenText}
+            variant="intro"
+            fallbackTitle={stageLabels.introCaption}
+          />
         </div>
       </div>
 
@@ -876,12 +887,20 @@ export const TadazzV4StageAdapter = forwardRef<
         <div className="tz-screen-inner">
           {familyMixup ? (
             <FamilyMixupWinner
+              key={confettiKey}
               name={winner?.name}
               score={winner?.score}
-              title={screenText.title || (winner ? stageLabels.champion : stageLabels.finaleNoWinner)}
+              title={
+                screenText.title ||
+                (winner ? stageLabels.champion : stageLabels.finaleNoWinner)
+              }
               subtitle={screenText.subtitle}
               thanksLabel={stageLabels.finaleNoWinner}
-              paused={screenMode !== "win" || reducedMotion || Boolean(livePlayback?.paused)}
+              paused={
+                screenMode !== "win" ||
+                reducedMotion ||
+                Boolean(livePlayback?.paused)
+              }
             />
           ) : (
             <>
@@ -922,7 +941,9 @@ export const TadazzV4StageAdapter = forwardRef<
               <StageSceneCaption
                 text={screenText}
                 variant="finale"
-                fallbackTitle={winner ? stageLabels.champion : stageLabels.finaleNoWinner}
+                fallbackTitle={
+                  winner ? stageLabels.champion : stageLabels.finaleNoWinner
+                }
                 titleRef={winHeadlineRef}
               />
               <div

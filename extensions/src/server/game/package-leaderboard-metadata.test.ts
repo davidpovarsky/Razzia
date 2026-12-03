@@ -115,6 +115,17 @@ describe("public authored leaderboard metadata", () => {
           coordinator.advanceScene()
         }
         expect(coordinator.currentStep?.item.kind).toBe("closing")
+        if (family) {
+          const winnerScene = session.getStateSnapshot("manager", []).extras
+            .activeSceneData
+          expect(winnerScene?.leaderboard).toEqual({
+            entries: realPlayers.map((player, index) => ({
+              ...player,
+              rank: index + 1,
+            })),
+            isFinal: true,
+          })
+        }
       } finally {
         coordinator.dispose()
       }
