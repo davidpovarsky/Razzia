@@ -9,7 +9,7 @@ import {
 import { useState, type DragEvent } from "react"
 import { useTranslation } from "react-i18next"
 import type { WorkbookDownloadKind } from "./use-show-file-actions"
-import "./show-import.css"
+import importStyles from "./show-import.css?inline"
 
 interface Props {
   onChooseFile: () => void
@@ -54,6 +54,7 @@ export function ShowImportPanel({
       dir={i18n.dir()}
       aria-label={text("panelLabel")}
     >
+      <style data-studio-import-styles>{importStyles}</style>
       <div
         className={
           dragging ? "studio-import-drop is-dragging" : "studio-import-drop"

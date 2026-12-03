@@ -1,8 +1,8 @@
 .studio-import {
-  --import-ink: var(--tds-color-text-primary, #28183e);
-  --import-muted: var(--tds-color-text-secondary, #655a73);
-  --import-line: var(--tds-color-border-subtle, #e6def0);
-  --import-accent: var(--tds-color-accent-primary, #6d3f98);
+  --import-ink: var(--tds-text, #28183e);
+  --import-muted: var(--tds-muted-text, #655a73);
+  --import-line: var(--tds-border, #e6def0);
+  --import-accent: var(--tds-action, #6d3f98);
   width: 100%;
   max-width: 920px;
   margin-inline: auto;
@@ -33,7 +33,7 @@
   padding: clamp(24px, 5vw, 46px) 20px;
   border: 1.5px dashed var(--import-line);
   border-radius: 22px;
-  background: var(--tds-color-surface-secondary, #faf8fd);
+  background: var(--tds-elevated, #faf8fd);
   text-align: center;
   transition:
     border-color 140ms,
@@ -41,7 +41,7 @@
 }
 .studio-import-drop.is-dragging {
   border-color: var(--import-accent);
-  background: #f1e9fa;
+  background: var(--tds-elevated, #f1e9fa);
 }
 .studio-import-drop h2 {
   font-size: clamp(20px, 3vw, 26px);
@@ -54,8 +54,8 @@
   width: 54px;
   height: 54px;
   border-radius: 18px;
-  color: #75479c;
-  background: #eee5f7;
+  color: var(--import-accent);
+  background: var(--tds-background, #eee5f7);
 }
 .studio-import-drop p,
 .studio-import-template p {
@@ -78,7 +78,7 @@
   padding: 22px;
   border-radius: 18px;
   border: 1px solid var(--import-line);
-  background: var(--tds-color-surface-primary, #fff);
+  background: var(--tds-surface, #fff);
 }
 .studio-import-template > svg {
   color: var(--import-accent);
@@ -104,7 +104,7 @@
   border: 1px solid var(--import-line);
   border-radius: 18px;
   overflow: clip;
-  background: var(--tds-color-surface-primary, #fff);
+  background: var(--tds-surface, #fff);
 }
 .studio-import-guide summary {
   display: flex;
@@ -169,7 +169,7 @@
   margin: 0;
 }
 .studio-import-note {
-  background: #f5f0fa;
+  background: var(--tds-elevated, #f5f0fa);
   padding: 14px 16px;
   border-radius: 12px;
 }
