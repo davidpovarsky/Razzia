@@ -1,5 +1,6 @@
 import { CompositeApiClient } from "@razzia/extensions/editor"
 import { EmptyState, Select } from "@razzia/extensions/platform-ui"
+import { ShowImportPanel } from "@razzia/web/features/manager/components/configurations/ShowImportPanel"
 import { ShowImportModal } from "@razzia/web/features/manager/components/configurations/ShowImportModal"
 import { useShowFileActions } from "@razzia/web/features/manager/components/configurations/use-show-file-actions"
 import { AnimatePresence } from "motion/react"
@@ -86,50 +87,48 @@ export function MyGames({
       await client.importQuizBundle(bundle)
     })
 
+  const selectFile = (file: File) => {
+    if (file.name.toLowerCase().endsWith(".tadazz")) {
+      setPackageFile(file)
+    } else {
+      void files.handleImportFile(file)
+    }
+  }
+
   return (
     <>
-      {!limit && (
+      {importOnly && (
+        <ShowImportPanel
+          onChooseFile={() => files.fileInputRef.current?.click()}
+          onFile={selectFile}
+          onDownload={files.handleDownloadWorkbook}
+          checking={files.isChecking || files.isImporting}
+        />
+      )}
+      {!limit && !importOnly && (
         <div className="list-toolbar">
           <div className="button-row">
-            {importOnly && (
-              <>
-                <SiteButton
-                  className="btn ghost"
-                  onClick={() => files.fileInputRef.current?.click()}
-                >
-                  {t("Import")}
-                </SiteButton>
-                <SiteButton
-                  className="btn ghost"
-                  onClick={files.handleDownloadTemplate}
-                >
-                  {t("Download template")}
-                </SiteButton>
-              </>
-            )}
-            {!importOnly && (
-              <>
-                <SiteLink className="btn ghost" href="/studio/create?import=1">
-                  {t("Import")}
-                </SiteLink>
-                <Select
-                  aria-label={t("Sort")}
-                  value={sort}
-                  onChange={(event) => setSort(event.target.value)}
-                >
-                  <option value="edited">{t("Last edited")}</option>
-                  <option value="asc">{t("Name A–Z")}</option>
-                  <option value="desc">{t("Name Z–A")}</option>
-                </Select>
-                <SiteButton
-                  className="btn ghost"
-                  aria-pressed={layout === "list"}
-                  onClick={() => setLayout(layout === "grid" ? "list" : "grid")}
-                >
-                  {t(layout === "grid" ? "List view" : "Gallery view")}
-                </SiteButton>
-              </>
-            )}
+            <>
+              <SiteLink className="btn ghost" href="/studio/create?import=1">
+                {t("Import")}
+              </SiteLink>
+              <Select
+                aria-label={t("Sort")}
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+              >
+                <option value="edited">{t("Last edited")}</option>
+                <option value="asc">{t("Name A–Z")}</option>
+                <option value="desc">{t("Name Z–A")}</option>
+              </Select>
+              <SiteButton
+                className="btn ghost"
+                aria-pressed={layout === "list"}
+                onClick={() => setLayout(layout === "grid" ? "list" : "grid")}
+              >
+                {t(layout === "grid" ? "List view" : "Gallery view")}
+              </SiteButton>
+            </>
           </div>
         </div>
       )}
@@ -138,15 +137,14 @@ export function MyGames({
         hidden
         type="file"
         accept=".json,.xlsx,.tadazz"
+        data-testid="import-file-input"
         aria-label={t("Import game file")}
         onChange={(event) => {
           const file = event.target.files?.[0]
+          event.target.value = ""
 
-          if (file?.name.toLowerCase().endsWith(".tadazz")) {
-            setPackageFile(file)
-            event.target.value = ""
-          } else {
-            void files.handleImportFileSelect(event)
+          if (file) {
+            selectFile(file)
           }
         }}
       />

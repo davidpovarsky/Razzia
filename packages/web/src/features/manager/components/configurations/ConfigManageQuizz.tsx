@@ -11,10 +11,18 @@ import {
 import { ApiError } from "@razzia/web/lib/api"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
-import { Download, FileDown, SquarePen, Trash2, Upload } from "lucide-react"
+import {
+  BookOpen,
+  Download,
+  FileDown,
+  SquarePen,
+  Trash2,
+  Upload,
+} from "lucide-react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { ShowImportModal } from "./ShowImportModal"
+import { ShowImportPanel } from "./ShowImportPanel"
 import { useCallback, useState } from "react"
 import { PackageManager } from "../packages/PackageManager"
 
@@ -24,6 +32,7 @@ const ConfigManageQuizz = () => {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const [packageFile, setPackageFile] = useState<File | null>(null)
+  const [showGuide, setShowGuide] = useState(false)
   const consumePackageFile = useCallback(() => setPackageFile(null), [])
 
   const invalidate = () =>
@@ -48,6 +57,9 @@ const ConfigManageQuizz = () => {
     isImportModalOpen,
     setIsImportModalOpen,
     isImporting,
+    isChecking,
+    handleImportFile,
+    handleDownloadWorkbook,
     handleExportLegacy,
     handleExportEnhanced,
     handleExportXlsx,
@@ -94,6 +106,16 @@ const ConfigManageQuizz = () => {
           <FileDown className="size-4" />
         </Button>
 
+        <Button
+          className="bg-accent text-accent-foreground aspect-square px-3"
+          onClick={() => setShowGuide((value) => !value)}
+          aria-expanded={showGuide}
+          aria-label={t("extensions:showImport.guideAction")}
+          title={t("extensions:showImport.guideAction")}
+        >
+          <BookOpen className="size-4" />
+        </Button>
+
         <input
           ref={fileInputRef}
           type="file"
@@ -114,6 +136,20 @@ const ConfigManageQuizz = () => {
       </div>
 
       <div className="min-h-0 flex-1 space-y-2 overflow-auto p-0.5">
+        {showGuide && (
+          <ShowImportPanel
+            onChooseFile={() => fileInputRef.current?.click()}
+            onFile={(file) => {
+              if (file.name.toLowerCase().endsWith(".tadazz")) {
+                setPackageFile(file)
+              } else {
+                void handleImportFile(file)
+              }
+            }}
+            onDownload={handleDownloadWorkbook}
+            checking={isChecking || isImporting}
+          />
+        )}
         {isPending && <SkeletonRows className="h-12" />}
 
         {quizz.map((q) => (

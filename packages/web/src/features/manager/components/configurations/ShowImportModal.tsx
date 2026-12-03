@@ -1,4 +1,6 @@
 import Button from "@razzia/web/components/Button"
+import { describeShowImportIssue } from "./show-import-issue"
+import "./show-import.css"
 import { type ShowPreflightResult } from "@razzia/extensions/core"
 import {
   AlertTriangle,
@@ -25,7 +27,7 @@ export const ShowImportModal = ({
   isImporting,
   onConfirm,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   if (!preflight) {
     return null
@@ -56,17 +58,25 @@ export const ShowImportModal = ({
   }
 
   return (
-    <RadixAlertDialog.Root open={open} onOpenChange={onOpenChange}>
+    <RadixAlertDialog.Root
+      open={open}
+      onOpenChange={(value) => {
+        if (!isImporting) {
+          onOpenChange(value)
+        }
+      }}
+    >
       <RadixAlertDialog.Portal>
         <RadixAlertDialog.Overlay className="data-[state=open]:animate-fade fixed inset-0 z-50 bg-black/40" />
 
         <RadixAlertDialog.Content
           onClick={(e) => e.stopPropagation()}
-          className="bg-background border-accent fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border-2 p-6 shadow-xl"
+          dir={i18n.dir()}
+          className="bg-background border-accent fixed top-1/2 left-1/2 z-50 flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border-2 p-4 shadow-xl sm:p-6"
           data-testid="show-import-dialog"
         >
           {/* Header */}
-          <div className="border-accent flex shrink-0 items-start justify-between gap-4 border-b pb-4">
+          <div className="border-accent flex shrink-0 flex-wrap items-start justify-between gap-3 border-b pb-4">
             <div>
               <RadixAlertDialog.Title className="text-foreground flex items-center gap-2 text-xl font-bold">
                 {(() => {
@@ -161,8 +171,13 @@ export const ShowImportModal = ({
                   <h4 className="text-foreground mb-2 text-sm font-semibold">
                     {t("extensions:showImport.timelineHeading")}
                   </h4>
-                  <div className="border-accent max-h-48 overflow-y-auto rounded-lg border">
-                    <table className="w-full text-left text-xs">
+                  <div
+                    className="border-accent max-h-48 overflow-auto rounded-lg border"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={t("extensions:showImport.timelineHeading")}
+                  >
+                    <table className="w-full min-w-[500px] text-start text-xs">
                       <thead className="bg-accent/60 text-muted-foreground sticky top-0 font-semibold">
                         <tr>
                           <th className="w-8 p-2 text-center">#</th>
@@ -238,15 +253,21 @@ export const ShowImportModal = ({
                   <XCircle className="size-4 shrink-0 stroke-red-500" />
                   {t("extensions:showImport.errorsHeading")}
                 </div>
-                <ul className="list-disc space-y-1 pl-5">
-                  {errors.map((err, idx) => (
-                    <li key={idx}>
-                      {err.path ? (
-                        <strong className="font-mono">[{err.path}]: </strong>
-                      ) : null}
-                      {t(err.messageKey) || err.messageKey}
-                    </li>
-                  ))}
+                <ul className="list-disc space-y-1 ps-5">
+                  {errors.map((err, idx) => {
+                    const issue = describeShowImportIssue(err, t)
+
+                    return (
+                      <li key={idx}>
+                        {issue.location ? (
+                          <strong className="show-import-error-location font-mono">
+                            [{issue.location}]{" "}
+                          </strong>
+                        ) : null}
+                        {issue.message}
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             )}
@@ -261,7 +282,7 @@ export const ShowImportModal = ({
                   <AlertTriangle className="size-4 shrink-0 stroke-amber-500" />
                   {t("extensions:showImport.warningsHeading")}
                 </div>
-                <ul className="list-disc space-y-1 pl-5">
+                <ul className="list-disc space-y-1 ps-5">
                   {warnings.map((warn, idx) => (
                     <li key={idx}>
                       {warn.cardKey ? (
@@ -284,6 +305,7 @@ export const ShowImportModal = ({
                 className="bg-accent text-accent-foreground px-4 py-2 text-sm font-semibold"
                 onClick={() => onOpenChange(false)}
                 data-testid="show-import-cancel"
+                disabled={isImporting}
               >
                 {t("extensions:showImport.cancelButton")}
               </Button>

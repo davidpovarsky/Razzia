@@ -1,0 +1,210 @@
+.studio-import {
+  --import-ink: var(--tds-color-text-primary, #28183e);
+  --import-muted: var(--tds-color-text-secondary, #655a73);
+  --import-line: var(--tds-color-border-subtle, #e6def0);
+  --import-accent: var(--tds-color-accent-primary, #6d3f98);
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  color: var(--import-ink);
+  font-family: inherit;
+}
+.studio-import,
+.studio-import * {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+.studio-import button {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}
+.studio-import h2,
+.studio-import h3,
+.studio-import p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.studio-import-drop {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 5vw, 46px) 20px;
+  border: 1.5px dashed var(--import-line);
+  border-radius: 22px;
+  background: var(--tds-color-surface-secondary, #faf8fd);
+  text-align: center;
+  transition:
+    border-color 140ms,
+    background 140ms;
+}
+.studio-import-drop.is-dragging {
+  border-color: var(--import-accent);
+  background: #f1e9fa;
+}
+.studio-import-drop h2 {
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.3;
+  font-weight: 750;
+}
+.studio-import-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  color: #75479c;
+  background: #eee5f7;
+}
+.studio-import-drop p,
+.studio-import-template p {
+  color: var(--import-muted);
+  line-height: 1.6;
+}
+.studio-import-caption {
+  font-size: 13px;
+}
+.studio-import-templates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.studio-import-template {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid var(--import-line);
+  background: var(--tds-color-surface-primary, #fff);
+}
+.studio-import-template > svg {
+  color: var(--import-accent);
+}
+.studio-import-template h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.studio-import-template p {
+  font-size: 14px;
+}
+.studio-import-downloads {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block-start: auto;
+  padding-block-start: 6px;
+}
+.studio-import-downloads button {
+  font-size: 13px;
+}
+.studio-import-guide {
+  border: 1px solid var(--import-line);
+  border-radius: 18px;
+  overflow: clip;
+  background: var(--tds-color-surface-primary, #fff);
+}
+.studio-import-guide summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 19px 22px;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+  min-height: 60px;
+}
+.studio-import-guide summary::-webkit-details-marker {
+  display: none;
+}
+.studio-import-guide summary::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-size: 24px;
+  font-weight: 400;
+}
+.studio-import-guide[open] summary::after {
+  content: "−";
+}
+.studio-import-guide summary:focus-visible {
+  outline: 3px solid var(--import-accent);
+  outline-offset: -4px;
+}
+.studio-import-guide-body {
+  padding: 0 22px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.studio-import-guide-body p {
+  margin-block: 12px;
+}
+.studio-import-guide-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 0 18px;
+}
+.studio-import-guide-switch button {
+  font-size: 13px;
+}
+.studio-import-fields {
+  margin-block: 18px;
+}
+.studio-import-fields > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 145px) minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 12px;
+  border-block-end: 1px solid var(--import-line);
+}
+.studio-import-fields dt {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+.studio-import-fields dd {
+  margin: 0;
+}
+.studio-import-note {
+  background: #f5f0fa;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.studio-import-rules {
+  padding-inline-start: 22px;
+  margin-block: 20px 0;
+  color: var(--import-muted);
+}
+.studio-import-rules li {
+  margin-block: 6px;
+}
+.show-import-error-location {
+  display: inline-block;
+  unicode-bidi: isolate;
+  direction: ltr;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .studio-import-templates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-import-template,
+  .studio-import-guide-body {
+    padding: 18px;
+  }
+  .studio-import-fields > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .studio-import-guide-switch > button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-import-drop {
+    transition: none;
+  }
+}

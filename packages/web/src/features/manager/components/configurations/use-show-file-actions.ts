@@ -2,6 +2,9 @@
 import {
   exportTadaShowWorkbook,
   generateTadaShowWorkbookBlankTemplate,
+  generateTadaShowWorkbookTemplate,
+  generateSimpleShowWorkbookBlankTemplate,
+  generateSimpleShowWorkbookTemplate,
   nativeBundleToAuthoredShow,
   preflightShowImport,
   type ShowPreflightResult,
@@ -44,6 +47,9 @@ const downloadBuffer = (
   downloadBlob(blob, filename)
 }
 
+export type WorkbookDownloadKind =
+  "simple" | "simple-example" | "advanced" | "advanced-example"
+
 export function useShowFileActions({
   invalidate,
   onError,
@@ -51,15 +57,18 @@ export function useShowFileActions({
   invalidate: () => unknown
   onError: (error: Error, fallback: string) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [preflightData, setPreflightData] =
     useState<ShowPreflightResult | null>(null)
   const [isImportModalOpen, setIsImportModalOpen] = useState(false)
   const [isImporting, setIsImporting] = useState(false)
+  const [isChecking, setIsChecking] = useState(false)
+  const checkingRef = useRef(false)
+  const importingRef = useRef(false)
 
-  const { mutate: importQuizz } = useMutation({
+  const { mutateAsync: importQuizz } = useMutation({
     mutationFn: createQuizz,
     onSuccess: (res) => {
       invalidate()
@@ -149,12 +158,24 @@ export function useShowFileActions({
       }
     }
 
-  const handleDownloadTemplate = () => {
+  const handleDownloadWorkbook = (kind: WorkbookDownloadKind) => {
     try {
-      const templateBytes = generateTadaShowWorkbookBlankTemplate()
+      const locale = i18n.resolvedLanguage?.startsWith("he") ? "he" : "en"
+      const choices = {
+        simple: () => generateSimpleShowWorkbookBlankTemplate(locale),
+        "simple-example": () => generateSimpleShowWorkbookTemplate(locale),
+        advanced: generateTadaShowWorkbookBlankTemplate,
+        "advanced-example": generateTadaShowWorkbookTemplate,
+      }
+      const filenames = {
+        simple: "Tadazz_Simple_Template.xlsx",
+        "simple-example": "Tadazz_Simple_Example.xlsx",
+        advanced: "TADA_Show_Template_v1.xlsx",
+        "advanced-example": "Tadazz_Full_Show_Example.xlsx",
+      }
       downloadBuffer(
-        templateBytes,
-        "TADA_Show_Template_v1.xlsx",
+        choices[kind](),
+        filenames[kind],
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       )
     } catch (error) {
@@ -162,34 +183,74 @@ export function useShowFileActions({
     }
   }
 
-  const handleImportFileSelect = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+  const handleDownloadTemplate = () => handleDownloadWorkbook("advanced")
 
-    if (!file) {
+  const handleImportFile = async (file: File) => {
+    if (checkingRef.current || importingRef.current) {
       return
     }
 
-    try {
-      const arrayBuffer = await file.arrayBuffer()
-      const preflight = preflightShowImport(
-        new Uint8Array(arrayBuffer),
-        file.name,
-      )
+    checkingRef.current = true
+    setIsChecking(true)
 
-      setPreflightData(preflight)
+    try {
+      if (!/\.(xlsx|json)$/iu.test(file.name)) {
+        setPreflightData({
+          ok: false,
+          issues: [
+            {
+              severity: "error",
+              code: "UNSUPPORTED_FILE",
+              messageKey: "extensions:showImport.unsupportedFile",
+            },
+          ],
+        })
+      } else if (
+        file.name.toLowerCase().endsWith(".xlsx") &&
+        file.size > 5 * 1024 * 1024
+      ) {
+        setPreflightData({
+          ok: false,
+          format: "tada-xlsx",
+          issues: [
+            {
+              severity: "error",
+              code: "WORKBOOK_SIZE",
+              messageKey: "extensions:showImport.workbookTooLarge",
+            },
+          ],
+        })
+      } else {
+        const arrayBuffer = await file.arrayBuffer()
+        setPreflightData(
+          preflightShowImport(new Uint8Array(arrayBuffer), file.name),
+        )
+      }
+
       setIsImportModalOpen(true)
     } catch {
-      toast.error(t("errors:invalidRequest"))
+      toast.error(t("extensions:showImport.fileReadError"))
     } finally {
-      e.target.value = ""
+      checkingRef.current = false
+      setIsChecking(false)
+    }
+  }
+
+  const handleImportFileSelect = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ""
+
+    if (file) {
+      await handleImportFile(file)
     }
   }
 
   const handleCommitImport = async () => {
-    if (!preflightData || !preflightData.ok) {
+    if (!preflightData || !preflightData.ok || importingRef.current) {
       return
     }
 
+    importingRef.current = true
     setIsImporting(true)
 
     try {
@@ -215,13 +276,14 @@ export function useShowFileActions({
       }
 
       if (preflightData.legacyQuizzDraft) {
-        importQuizz(preflightData.legacyQuizzDraft)
+        await importQuizz(preflightData.legacyQuizzDraft)
       }
     } catch (err: unknown) {
       toast.error(
         err instanceof Error ? err.message : t("errors:quizz.failedToSave"),
       )
     } finally {
+      importingRef.current = false
       setIsImporting(false)
     }
   }
@@ -232,6 +294,9 @@ export function useShowFileActions({
     isImportModalOpen,
     setIsImportModalOpen,
     isImporting,
+    isChecking,
+    handleImportFile,
+    handleDownloadWorkbook,
     handleExportLegacy,
     handleExportEnhanced,
     handleExportXlsx,
