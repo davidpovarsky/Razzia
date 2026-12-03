@@ -7,7 +7,11 @@ import { useState, type CSSProperties } from "react"
 import { CountdownValue } from "./countdown-value"
 import { AnswerResultBadge } from "./AnswerResultBadge"
 import { presentationNote } from "./presentation-note"
-import { themeAdapterAsset, useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
+import {
+  themeAdapterAsset,
+  useOptionalShowTheme,
+  useThemeVisualSlot,
+} from "../show-themes/context"
 import { themeSlotAsset } from "../../core/show-themes/resolve"
 import { themeSlotForStageScene } from "../show-themes/scene"
 import {
@@ -310,7 +314,10 @@ export function AnswerSlotV4({
           />
         </div>
       </article>
-      <AnswerResultBadge label={tagText} visible={favourite || correct} />
+      <AnswerResultBadge
+        label={tagText}
+        visible={Boolean(favourite || correct)}
+      />
       <div
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
@@ -1002,11 +1009,14 @@ export function StageBackdropV4({
   const slot = useThemeVisualSlot() ?? themeSlotForStageScene(scene)
   const isShow = TADAZZ_V4_SHOW_SCENES.has(scene)
   const independent = theme?.slots[slot].inheritance === "independent"
-  const defaultUrl = theme ? themeSlotAsset(theme, slot, "backgroundAssetId") : undefined
-  const fallback = independent ? defaultUrl :
-    defaultUrl ??
-    themeAdapterAsset(theme, isShow ? "showBackdrop" : "questionBackdrop") ??
-    asset(assetBase, isShow ? "show-stage.webp" : "question-bg.webp")
+  const defaultUrl = theme
+    ? themeSlotAsset(theme, slot, "backgroundAssetId")
+    : undefined
+  const fallback = independent
+    ? defaultUrl
+    : (defaultUrl ??
+      themeAdapterAsset(theme, isShow ? "showBackdrop" : "questionBackdrop") ??
+      asset(assetBase, isShow ? "show-stage.webp" : "question-bg.webp"))
   const url = data.backgroundUrl || fallback
 
   return (
@@ -1019,9 +1029,9 @@ export function StageBackdropV4({
           data.backgroundOverlayOpacity && data.backgroundOverlayOpacity > 0
             ? `linear-gradient(rgba(0, 0, 0, ${data.backgroundOverlayOpacity}), rgba(0, 0, 0, ${data.backgroundOverlayOpacity}))`
             : undefined,
-          ...[...new Set([url, fallback])].filter(
-            (value): value is string => Boolean(value),
-          ).map((value) => `url("${value.replaceAll('"', "%22")}")`),
+          ...[...new Set([url, fallback])]
+            .filter((value): value is string => Boolean(value))
+            .map((value) => `url("${value.replaceAll('"', "%22")}")`),
         ]
           .filter(Boolean)
           .join(", "),

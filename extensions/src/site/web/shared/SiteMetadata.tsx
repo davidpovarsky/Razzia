@@ -18,9 +18,15 @@ export function SiteMetadata({ tenantName }: { tenantName?: string }) {
     products: catalogue,
     tenantName,
   })
+  const pageLabel = metadata.clientTitleKey
+    ? clientText(metadata.clientTitleKey)
+    : t(metadata.titleKey)
+  const pageTitle = metadata.previewGameTitle
+    ? `${pageLabel} · ${metadata.previewGameTitle}`
+    : pageLabel
   const title = metadata.isHome
     ? metadata.brand
-    : `${metadata.clientTitleKey ? clientText(metadata.clientTitleKey) : t(metadata.titleKey)} | ${metadata.brand}`
+    : `${pageTitle} | ${metadata.brand}`
   const description = metadata.clientTitleKey
     ? clientText(
         metadata.clientTitleKey === "entryTitle"
