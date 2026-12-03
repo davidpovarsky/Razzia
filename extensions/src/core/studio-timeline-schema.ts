@@ -493,6 +493,23 @@ export const defaultLobbyPresentation = {
   playerDisplay: "registered",
 } as const satisfies LobbyPresentation
 
+type SavedLobbyPresentation = LobbyPresentation & { showRoster?: boolean }
+
+/** Read a saved policy without exposing editor-only fields to live clients. */
+export function resolveSavedLobbyPresentation(
+  lobby?: SavedLobbyPresentation,
+  fallback: LobbyPresentation = defaultLobbyPresentation,
+): LobbyPresentation {
+  if (!lobby) {
+    return fallback
+  }
+
+  return lobbyPresentationSchema.strip().parse({
+    ...lobby,
+    playerDisplay: lobby.playerDisplay ?? (lobby.showRoster ? "registered" : undefined),
+  })
+}
+
 export function getLobbyPhoneRegion(number: string): "il" | "uk" | undefined {
   const digits = number.replace(/[^0-9]/gu, "").replace(/^00/u, "")
 

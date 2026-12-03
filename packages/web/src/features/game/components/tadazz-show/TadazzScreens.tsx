@@ -8,6 +8,7 @@ import {
   TadazzMessageScreen,
   TadazzCountdownScreen,
   TadazzStartTitleScreen,
+  TadazzQuestionTransition,
 } from "@razzia/extensions/presentation"
 import type { Interlude } from "@razzia/extensions/core"
 
@@ -146,27 +147,21 @@ export function TadazzStartScreen({
 
 export function TadazzPreparedScreen({
   questionNumber,
-  total,
+  paused,
+  backdrop,
 }: {
   questionNumber: number
-  total: number | null
+  paused?: boolean
+  backdrop?: { url?: string; fit?: string; position?: string }
 }) {
   const tx = useTadazzShellText()
 
   return (
-    <div className="tz-x-center" data-testid="tadazz-screen-prepared">
-      <div className="tz-x-sub">{tx("getReady", "GET READY")}</div>
-      <div className="tz-x-headline">
-        {total
-          ? tx("questionOfTotal", "QUESTION {{n}} / {{total}}", {
-              n: String(questionNumber).padStart(2, "0"),
-              total,
-            })
-          : tx("questionNumber", "QUESTION {{n}}", {
-              n: String(questionNumber).padStart(2, "0"),
-            })}
-      </div>
-    </div>
+    <TadazzQuestionTransition
+      label={tx("questionNumber", "Question {{n}}", { n: questionNumber })}
+      paused={paused}
+      backdrop={backdrop}
+    />
   )
 }
 

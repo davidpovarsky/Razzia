@@ -17,8 +17,12 @@ export const platformComponentCss = `
 .tds-scope.tds-host-toolbar[data-host-lobby="true"] .tds-host-toolbar-session-controls{flex:0 1 auto;min-inline-size:0}
 .tds-scope.tds-host-toolbar[data-host-lobby="true"] .tds-host-toolbar-actions{margin-inline-start:auto}
 .tds-scope.tds-host-toolbar[data-host-lobby="true"] .tds-host-previous:disabled{display:none}
-/* Keep phase actions in a separate wrapping band. Unavailable actions and both
-   localized label widths reserve the same footprint without clipping controls. */
+/* The active room keeps its display and playback controls on one scrollable line. */
+.tds-scope.tds-host-toolbar:not([data-host-lobby="true"]){display:grid;grid-template-columns:minmax(max-content,1fr) max-content;align-items:center;overflow-x:auto}
+.tds-scope.tds-host-toolbar:not([data-host-lobby="true"]) .tds-host-toolbar-tie-actions{grid-column:1 / -1}
+.tds-scope.tds-host-toolbar:not([data-host-lobby="true"]) :is(.tds-host-toolbar-session-band,.tds-host-toolbar-session-controls,.tds-host-toolbar-actions,.tds-host-toolbar-action-content,.tds-presentation-controls,.tds-toolbar-group){flex:0 0 auto;flex-wrap:nowrap;inline-size:max-content;max-inline-size:none}
+.tds-scope.tds-host-toolbar:not([data-host-lobby="true"]) :is(.tds-host-toolbar-session-controls,.tds-host-toolbar-action-content) .tds-button{white-space:nowrap}
+.tds-scope.tds-host-toolbar:not([data-host-lobby="true"]) .tds-host-toolbar-session-controls{min-inline-size:0}
 .tds-scope.tds-host-toolbar .tds-host-toolbar-session-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tds-space-2);min-inline-size:0;max-inline-size:100%}
 .tds-scope.tds-host-toolbar .tds-host-toolbar-session-controls{flex:1 1 28rem;min-inline-size:min(100%,28rem);max-inline-size:100%}
 .tds-scope.tds-host-toolbar .tds-host-toolbar-session-band > .tds-button{max-inline-size:100%}

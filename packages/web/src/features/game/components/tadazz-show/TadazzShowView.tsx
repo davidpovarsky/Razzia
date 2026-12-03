@@ -1014,8 +1014,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       case "prepared":
         return (
           <TadazzPreparedScreen
+            key={scene.key}
             questionNumber={scene.questionNumber}
-            total={questionStates?.total ?? null}
+            paused={isPaused}
+            backdrop={backdrop}
           />
         )
 

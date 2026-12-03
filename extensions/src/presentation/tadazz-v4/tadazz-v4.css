@@ -1350,6 +1350,7 @@
   border-color: #eaff59;
 }
 .tzv4-stage .result-percentage {
+  white-space: nowrap;
   position: absolute;
   z-index: 5;
   right: 16px;

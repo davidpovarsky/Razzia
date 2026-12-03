@@ -1374,10 +1374,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 100px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-inline-size: calc(4ch + 24px);
+  width: max-content;
+  max-width: none;
   height: 37px;
   margin: 0;
   padding: 3px 12px;
+  white-space: nowrap;
   color: #fffdf4;
   background: #173269;
   border: 0;
@@ -1477,7 +1482,7 @@
   .fm-choice
   .fm-result-line
   .result-percentage {
-  min-width: 112px;
+  min-inline-size: 112px;
   height: 42px;
   padding: 3px 8px;
   font-size: 34px;

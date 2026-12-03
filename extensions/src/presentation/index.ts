@@ -87,6 +87,7 @@ export * from "./show-themes/viewport"
 export * from "./show-themes/native-composition"
 
 export * from "./tadazz-show/native-question-media"
+export { TadazzQuestionTransition } from "./tadazz-show/question-transition"
 
 export { ThemeSandboxHost } from "./package-runtime/ThemeSandboxHost"
 

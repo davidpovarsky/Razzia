@@ -72,6 +72,37 @@ function legacyFixture(participantCount = 38, questionCount = 10) {
 }
 
 describe("reconciled branch seating directory", () => {
+  it("reads the saved lobby when opening and reopening a room", () => {
+    const extras = fixture()
+    extras.scenes = {}
+    extras.defaults.lobby = {
+      joinMode: "both",
+      phoneRegion: "uk",
+      showRoster: true,
+      showPin: false,
+      showQr: true,
+      animateConnections: true,
+      instructions: ["Welcome"],
+    }
+    const saved = quizExtrasV2Schema.parse(JSON.parse(JSON.stringify(extras)))
+    const room = new ExtensionGameSession("first-room", saved)
+    const expected = {
+      joinMode: "both",
+      phoneRegion: "uk",
+      showPin: false,
+      showQr: true,
+      playerDisplay: "registered",
+      animateConnections: true,
+    }
+    expect(room.getLobbyPresentation()).toEqual(expected)
+    room.setLobbyPresentation({ joinMode: "web-only" })
+    expect(room.getLobbyPresentation()).toEqual({ joinMode: "web-only" })
+    expect(new ExtensionGameSession("next-room", saved).getLobbyPresentation()).toEqual(expected)
+
+    saved.defaults.lobby = { ...extras.defaults.lobby, playerDisplay: "hidden" }
+    expect(new ExtensionGameSession("private-room", saved).getLobbyPresentation().playerDisplay).toBe("hidden")
+  })
+
   it("shows the selected shared line and mandatory PIN on a live phone lobby", () => {
     const getDirectory = (joinMode: "phone-only" | "web-only") =>
       buildFullShowDirectory(null, [], {

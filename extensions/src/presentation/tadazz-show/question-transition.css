@@ -1,0 +1,61 @@
+/* Theme tokens reach both native live screens and the preview renderer. */
+.tdz-question-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 5%;
+  container-type: inline-size;
+  text-align: center;
+  pointer-events: none;
+  background-color: var(--show-theme-background, #170c35);
+  background-repeat: no-repeat;
+}
+
+.tdz-question-transition-title {
+  box-sizing: border-box;
+  max-inline-size: 96%;
+  padding: 0.25em 0.62em 0.32em;
+  border: 0.035em solid
+    var(--show-theme-gold, var(--show-theme-accent, #f7b34b));
+  border-radius: 0.37em;
+  background: linear-gradient(
+    155deg,
+    var(--show-theme-cream, var(--show-theme-background, #25154c)),
+    color-mix(
+      in srgb,
+      var(--show-theme-background, #170c35) 88%,
+      var(--show-theme-purple, var(--show-theme-accent, #ad81ff))
+    )
+  );
+  color: var(--show-theme-ink, var(--show-theme-foreground, #fffbf0));
+  font: 900 clamp(1.25rem, 6.4cqi, 7.5rem) / 1.08
+    var(--show-theme-font, sans-serif);
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+  box-shadow:
+    0 0.095em 0 var(--show-theme-violet, var(--show-theme-accent, #6a4ba0)),
+    0 0.19em 0.28em #12092d3d,
+    inset 0 1px 0 #ffffff70;
+  animation: tdz-question-transition-in 320ms cubic-bezier(0.19, 1, 0.42, 1)
+    both;
+}
+
+.tdz-question-transition[data-paused="true"] .tdz-question-transition-title {
+  animation: none;
+}
+
+@keyframes tdz-question-transition-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(0.18em) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdz-question-transition-title {
+    animation: none;
+  }
+}

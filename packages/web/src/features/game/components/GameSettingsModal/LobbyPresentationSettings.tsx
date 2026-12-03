@@ -9,12 +9,17 @@ import { useTranslation } from "react-i18next"
 interface Props {
   value: LobbyPresentation
   onChange: (value: LobbyPresentation) => void
+  verifiedLinesOnly?: boolean
 }
 
 const inputClass =
   "border-input bg-background h-10 min-w-0 rounded-md border px-2 text-sm"
 
-export default function LobbyPresentationSettings({ value, onChange }: Props) {
+export default function LobbyPresentationSettings({
+  value,
+  onChange,
+  verifiedLinesOnly = false,
+}: Props) {
   const { t } = useTranslation()
   const showWeb = value.joinMode !== "phone-only"
   const showPhone = value.joinMode !== "web-only"
@@ -87,7 +92,7 @@ export default function LobbyPresentationSettings({ value, onChange }: Props) {
               <option value="uk">{regions.uk}</option>
             </select>
           </label>
-          <div className="grid grid-cols-2 gap-2">
+          <div className={verifiedLinesOnly ? "hidden" : "grid grid-cols-2 gap-2"}>
             {(["il", "uk"] as const).map((region) => (
               <label className="grid min-w-0 gap-1" key={region}>
                 {regions[region]}

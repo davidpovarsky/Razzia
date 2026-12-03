@@ -70,6 +70,7 @@ import { observeQuestionPresentation } from "../question-lead-in"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import { previewCountdownRemainingMs } from "./preview-clock"
 import { previewSampleSceneData } from "./preview-sample-scene-data"
+import { TadazzQuestionTransition } from "../tadazz-show/question-transition"
 
 // First-party native stage only. The host admits exact built bytes and account assets
 // before mounting. This component has no room/socket/score/telephone transport.
@@ -719,6 +720,7 @@ function NativeApplicationPreviewStage({
             ...showThemeStyle(theme),
             width: "100%",
             height: "100%",
+            position: "relative",
             color: theme.definition.tokens.foreground,
             background: theme.definition.tokens.background,
           }}
@@ -823,6 +825,21 @@ function NativeApplicationPreviewStage({
               )}
             </div>
           </ApplicationComposition>
+          {!frame.stagePhase &&
+            phase === "question" &&
+            questionPosition &&
+            committedStage !== stageIdentity && (
+              <TadazzQuestionTransition
+                key={stageIdentity}
+                label={labels.i18n.t("tadazzShow.questionNumber", {
+                  ns: "extensions",
+                  defaultValue: "Question {{n}}",
+                  n: questionPosition.number,
+                })}
+                paused={frame.reducedMotion || frame.clock.paused}
+                backdrop={backdrop}
+              />
+            )}
           {!original && questionMedia?.type === "audio" ? nativeMedia : null}
           <AudioCuePlayer
             cueId={audition ? undefined : audioCue[phase]}

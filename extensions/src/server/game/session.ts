@@ -5,6 +5,7 @@ import {
   isQuizExtrasV2,
   lobbyPresentationSchema,
   defaultLobbyPresentation,
+  resolveSavedLobbyPresentation,
   type LobbyPresentation,
   normalizeLegacyStageLook,
   resolveStageLook,
@@ -369,9 +370,11 @@ export class ExtensionGameSession {
         ? this.extras.defaults.lobby
         : undefined
 
-    return lobbyPresentationSchema.strip().parse(
-      lobby ??
-        (usesSavedLobbyDirectory(this.extras) ? {} : defaultLobbyPresentation),
+    return resolveSavedLobbyPresentation(
+      lobby,
+      usesSavedLobbyDirectory(this.extras)
+        ? lobbyPresentationSchema.parse({})
+        : defaultLobbyPresentation,
     )
   }
 

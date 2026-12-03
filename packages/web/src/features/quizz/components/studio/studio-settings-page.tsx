@@ -1,5 +1,6 @@
 import {
   isLegacyShowRollback,
+  resolveSavedLobbyPresentation,
   isQuizExtrasV2,
   projectLegacyCompat,
   type QuizExtrasV1,
@@ -42,6 +43,7 @@ import { useTranslation } from "react-i18next"
 import { useId, useState } from "react"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
+import LobbyPresentationSettings from "@razzia/web/features/game/components/GameSettingsModal/LobbyPresentationSettings"
 
 export const StudioSettingsPage = () => {
   const { t } = useTranslation()
@@ -254,6 +256,21 @@ export const StudioSettingsPage = () => {
 
         <SoundPackSettings />
         <ShowThemeSettings />
+        <Card className="flex w-full max-w-none flex-col p-6 md:p-8">
+          <LobbyPresentationSettings
+            value={resolveSavedLobbyPresentation(defaults.lobby)}
+            onChange={(lobby) =>
+              updateDefaults({
+                lobby: {
+                  ...defaults.lobby,
+                  ...lobby,
+                  showRoster: lobby.playerDisplay === "registered",
+                },
+              })
+            }
+            verifiedLinesOnly
+          />
+        </Card>
         <Card className="flex w-full max-w-none flex-col gap-6 p-6 md:p-8">
           {/* Default Question Mode */}
           <ConfigField>
