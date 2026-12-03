@@ -1,6 +1,6 @@
 import Button from "@razzia/web/components/Button"
 import { getTimelineKindOptions } from "@razzia/extensions/editor"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type RefObject } from "react"
 import { describeShowImportIssue } from "./show-import-issue"
 import "./show-import.css"
 import { type ShowPreflightResult } from "@razzia/extensions/core"
@@ -20,24 +20,71 @@ interface Props {
   preflight: ShowPreflightResult | null
   isImporting: boolean
   onConfirm: () => void
+  fileInputRef: RefObject<HTMLInputElement | null>
 }
 
-function isImportFocusTarget(element: Element | null): element is HTMLElement {
-  return (
-    element instanceof HTMLElement &&
-    element !== document.body &&
-    element !== document.documentElement &&
-    element.isConnected &&
-    !element.matches(":disabled") &&
-    !element.closest(
-      '[data-testid="show-import-dialog"],[hidden],[inert],[role="dialog"][data-state="closed"],[role="alertdialog"][data-state="closed"]',
-    ) &&
-    element.getClientRects().length > 0 &&
-    getComputedStyle(element).visibility !== "hidden" &&
-    (element.tabIndex >= 0 ||
+type ImportFocusScope = Document | ShadowRoot
+
+function deepActiveElement(scope: ImportFocusScope): Element | null {
+  let active = scope.activeElement
+
+  while (active?.shadowRoot?.activeElement) {
+    active = active.shadowRoot.activeElement
+  }
+
+  return active
+}
+
+function inFocusScope(element: HTMLElement, scope: ImportFocusScope) {
+  let root = element.getRootNode()
+
+  while (root instanceof ShadowRoot && root !== scope) {
+    root = root.host.getRootNode()
+  }
+
+  return root === scope
+}
+
+function isImportFocusTarget(
+  element: Element | null,
+  respectAriaHidden = false,
+): element is HTMLElement {
+  if (
+    !(element instanceof HTMLElement) ||
+    element === document.body ||
+    element === document.documentElement ||
+    !element.isConnected ||
+    element.matches(":disabled") ||
+    element.getClientRects().length === 0 ||
+    getComputedStyle(element).visibility === "hidden" ||
+    !(
+      element.tabIndex >= 0 ||
       element.hasAttribute("tabindex") ||
-      element.isContentEditable)
-  )
+      element.isContentEditable
+    )
+  ) {
+    return false
+  }
+
+  // Hidden/inert state can live on the host outside the originating ShadowRoot.
+  let current: Element | null = element
+
+  while (current) {
+    if (
+      current.matches(
+        '[data-testid="show-import-dialog"],[hidden],[inert],[role="dialog"][data-state="closed"],[role="alertdialog"][data-state="closed"]',
+      ) ||
+      (respectAriaHidden && current.getAttribute("aria-hidden") === "true")
+    ) {
+      return false
+    }
+
+    const root = current.getRootNode()
+    current =
+      current.parentElement ?? (root instanceof ShadowRoot ? root.host : null)
+  }
+
+  return true
 }
 
 export const ShowImportModal = ({
@@ -46,47 +93,63 @@ export const ShowImportModal = ({
   preflight,
   isImporting,
   onConfirm,
+  fileInputRef,
 }: Props) => {
   const { t, i18n } = useTranslation()
   const focusOrigin = useRef<HTMLElement | null>(null)
+  const focusScope = useRef<ImportFocusScope | null>(null)
   const focusFrame = useRef(0)
 
   useEffect(() => () => cancelAnimationFrame(focusFrame.current), [])
 
   const rememberFocus = () => {
     cancelAnimationFrame(focusFrame.current)
-    const active = document.activeElement
-    // Capture before Radix moves focus to Cancel; touch/drop can leave it on body.
+    const root = fileInputRef.current?.getRootNode()
+    const scope =
+      root instanceof ShadowRoot || root instanceof Document ? root : null
+    focusScope.current = scope
+    const active = scope ? deepActiveElement(scope) : null
+    // The dialog is portalled to document.body; its launcher can be in Shadow DOM.
+    // Capture before Radix moves focus to Cancel.
     focusOrigin.current = isImportFocusTarget(active) ? active : null
   }
   const restoreFocus = (event: Event) => {
     event.preventDefault()
     cancelAnimationFrame(focusFrame.current)
+    // Let Radix remove its focus scope and hideOthers state before restoring.
     focusFrame.current = requestAnimationFrame(() => {
-      const canRestore = (element: HTMLElement | null) =>
-        isImportFocusTarget(element) && !element.closest('[aria-hidden="true"]')
-      let target = focusOrigin.current
+      focusFrame.current = requestAnimationFrame(() => {
+        const scope = focusScope.current
 
-      if (!canRestore(target)) {
-        target = null
+        if (!scope?.isConnected || !fileInputRef.current?.isConnected) {
+          return
+        }
 
-        for (const selector of [
-          '[data-testid="choose-show-file"]',
-          '[data-testid="import-show-button"]',
-        ]) {
-          target =
-            Array.from(document.querySelectorAll<HTMLElement>(selector)).find(
-              canRestore,
-            ) ?? null
+        const canRestore = (element: HTMLElement | null) =>
+          isImportFocusTarget(element, true) && inFocusScope(element, scope)
+        let target = focusOrigin.current
 
-          if (target) {
-            break
+        if (!canRestore(target)) {
+          target = null
+
+          for (const selector of [
+            '[data-testid="choose-show-file"]',
+            '[data-testid="import-show-button"]',
+          ]) {
+            target =
+              Array.from(scope.querySelectorAll<HTMLElement>(selector)).find(
+                canRestore,
+              ) ?? null
+
+            if (target) {
+              break
+            }
           }
         }
-      }
 
-      target?.focus({ preventScroll: true })
-      focusOrigin.current = null
+        target?.focus({ preventScroll: true })
+        focusOrigin.current = null
+      })
     })
   }
 

@@ -233,6 +233,7 @@ export function MyGames({
         />
       )}
       <ShowImportModal
+        fileInputRef={files.fileInputRef}
         open={files.isImportModalOpen}
         onOpenChange={files.setIsImportModalOpen}
         preflight={files.preflightData}

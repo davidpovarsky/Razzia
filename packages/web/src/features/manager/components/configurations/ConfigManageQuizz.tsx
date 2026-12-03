@@ -218,6 +218,7 @@ const ConfigManageQuizz = () => {
       </div>
 
       <ShowImportModal
+        fileInputRef={fileInputRef}
         open={isImportModalOpen}
         onOpenChange={setIsImportModalOpen}
         preflight={preflightData}
