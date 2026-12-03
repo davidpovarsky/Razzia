@@ -23,7 +23,8 @@ import {
   ensureAccountStorage,
 } from "@razzia/socket/services/account-directory"
 import { setCookie } from "hono/cookie"
-import { Hono } from "hono"
+import { Hono, type Context } from "hono"
+import { PasswordWorkBusyError } from "@razzia/socket/services/password-work"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 
@@ -45,6 +46,23 @@ const commonCookie = {
   sameSite: "Lax" as const,
 }
 
+async function passwordAdmissionResponse<T extends Response>(
+  c: Context,
+  action: () => Promise<T>,
+) {
+  try {
+    return await action()
+  } catch (error) {
+    if (!(error instanceof PasswordWorkBusyError)) {
+      throw error
+    }
+
+    c.header("Retry-After", "1")
+
+    return c.json({ error: "too-many-requests" }, 429)
+  }
+}
+
 export const accounts = new Hono()
   .use("*", async (c, next) => {
     if (!accountsEnabled()) {
@@ -57,41 +75,45 @@ export const accounts = new Hono()
   })
   // Credentials and verification payloads are small; bound bytes before JSON.
   .use("*", bodyLimit({ maxSize: 16_384 }))
-  .post("/register", zValidator("json", credentials), async (c) => {
-    if (!limitAction("registration:global", 1000, 86400000)) {
-      return c.json({ error: "too-many-requests" }, 429)
-    }
+  .post("/register", zValidator("json", credentials), (c) =>
+    passwordAdmissionResponse(c, async () => {
+      if (!limitAction("registration:global", 1000, 86400000)) {
+        return c.json({ error: "too-many-requests" }, 429)
+      }
 
-    const { email, password } = c.req.valid("json")
-    const user = await registerAccount(email, password)
+      const { email, password } = c.req.valid("json")
+      const user = await registerAccount(email, password)
 
-    if (!user.verified) {
-      await sendAccountMail(user, "verify")
-    }
+      if (!user.verified) {
+        await sendAccountMail(user, "verify")
+      }
 
-    return c.json({ status: "check_email" }, 202)
-  })
-  .post("/verify", zValidator("json", verifyBody), async (c) => {
-    const { email, code, password } = c.req.valid("json")
+      return c.json({ status: "check_email" }, 202)
+    }),
+  )
+  .post("/verify", zValidator("json", verifyBody), (c) =>
+    passwordAdmissionResponse(c, async () => {
+      const { email, code, password } = c.req.valid("json")
 
-    if (!limitAction(`verify:${email}`, 40, 3600000)) {
-      return c.json({ error: "too-many-requests" }, 429)
-    }
+      if (!limitAction(`verify:${email}`, 40, 3600000)) {
+        return c.json({ error: "too-many-requests" }, 429)
+      }
 
-    if (!(await verifyRegistrationPassword(email, password))) {
-      return c.json({ error: "invalid-credentials" }, 400)
-    }
+      if (!(await verifyRegistrationPassword(email, password))) {
+        return c.json({ error: "invalid-credentials" }, 400)
+      }
 
-    const user = consumeCode(email, "verify", code)
+      const user = consumeCode(email, "verify", code)
 
-    if (!user) {
-      return c.json({ error: "invalid-or-expired-code" }, 400)
-    }
+      if (!user) {
+        return c.json({ error: "invalid-or-expired-code" }, 400)
+      }
 
-    ensureAccountStorage(user.id)
+      ensureAccountStorage(user.id)
 
-    return c.json({ status: "verified" })
-  })
+      return c.json({ status: "verified" })
+    }),
+  )
   .post("/resend", zValidator("json", emailOnly), async (c) => {
     const { email } = c.req.valid("json")
     const user = accountForEmail(email)
@@ -102,48 +124,52 @@ export const accounts = new Hono()
 
     return c.json({ status: "check_email" }, 202)
   })
-  .post("/login", zValidator("json", credentials), async (c) => {
-    if (!limitAction("login:global", 10000, 3600000)) {
-      return c.json({ error: "too-many-requests" }, 429)
-    }
+  .post("/login", zValidator("json", credentials), (c) =>
+    passwordAdmissionResponse(c, async () => {
+      if (!limitAction("login:global", 10000, 3600000)) {
+        return c.json({ error: "too-many-requests" }, 429)
+      }
 
-    const { email, password } = c.req.valid("json")
-    const user = await authenticate(email, password)
+      const { email, password } = c.req.valid("json")
+      const user = await authenticate(email, password)
 
-    if (!user) {
-      return c.json({ error: "invalid-credentials" }, 401)
-    }
+      if (!user) {
+        return c.json({ error: "invalid-credentials" }, 401)
+      }
 
-    const session = await mintToken(user.id, SESSION_ROLES.MANAGER)
-    await retireManagedClientCookie(c)
-    setCookie(c, "tdz_media_auth", session.token, {
-      ...commonCookie,
-      maxAge: 12 * 60 * 60,
-    })
+      const session = await mintToken(user.id, SESSION_ROLES.MANAGER)
+      await retireManagedClientCookie(c)
+      setCookie(c, "tdz_media_auth", session.token, {
+        ...commonCookie,
+        maxAge: 12 * 60 * 60,
+      })
 
-    return c.json({ ...session, email: user.email })
-  })
+      return c.json({ ...session, email: user.email })
+    }),
+  )
   .post("/forgot", zValidator("json", emailOnly), async (c) => {
     await requestAccountReset(c.req.valid("json").email)
 
     return c.json({ status: "check_email" }, 202)
   })
-  .post("/reset", zValidator("json", passwordReset), async (c) => {
-    const { email, code, password } = c.req.valid("json")
-    const ok = await resetPassword(email, code, password)
+  .post("/reset", zValidator("json", passwordReset), (c) =>
+    passwordAdmissionResponse(c, async () => {
+      const { email, code, password } = c.req.valid("json")
+      const ok = await resetPassword(email, code, password)
 
-    if (!ok) {
-      return c.json({ error: "invalid-or-expired-code" }, 400)
-    }
+      if (!ok) {
+        return c.json({ error: "invalid-or-expired-code" }, 400)
+      }
 
-    const recovered = accountForEmail(email)
+      const recovered = accountForEmail(email)
 
-    if (recovered) {
-      ensureAccountStorage(recovered.id)
-    }
+      if (recovered) {
+        ensureAccountStorage(recovered.id)
+      }
 
-    return c.json({ status: "password_updated" })
-  })
+      return c.json({ status: "password_updated" })
+    }),
+  )
   .get("/me", requireManager, (c) => {
     const account = getAccount(c.get("claims").sub)
 

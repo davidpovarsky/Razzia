@@ -7,6 +7,7 @@ import {
   timingSafeEqual,
 } from "node:crypto"
 import { getAccountDb } from "./account-db"
+import { passwordWorkAdmission } from "./password-work"
 import { notifyManagedClientAccessChanged } from "./managed-clients"
 
 const OPTIONS = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }
@@ -89,43 +90,45 @@ export function validateNewPassword(password: string): void {
   }
 }
 
-export async function registerAccount(
+export function registerAccount(
   email: string,
   password: string,
 ): Promise<PublicAccount> {
-  validateNewPassword(password)
-  const norm = canonicalEmail(email)
-  const known = account(norm)
+  return passwordWorkAdmission.run(async () => {
+    validateNewPassword(password)
+    const norm = canonicalEmail(email)
+    const known = account(norm)
 
-  if (known) {
-    return {
-      id: known.id,
-      email: known.email,
-      verified: Boolean(known.verified_at),
+    if (known) {
+      return {
+        id: known.id,
+        email: known.email,
+        verified: Boolean(known.verified_at),
+      }
     }
-  }
 
-  const id = randomUUID()
-  const salt = randomBytes(16)
-  const hash = await passwordHash(password, salt)
-  getAccountDb()
-    .prepare(
-      "INSERT INTO accounts(id,email,salt,hash,created_at) VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
-    )
-    .run(id, norm, salt.toString("hex"), hash, Date.now())
+    const id = randomUUID()
+    const salt = randomBytes(16)
+    const hash = await passwordHash(password, salt)
+    getAccountDb()
+      .prepare(
+        "INSERT INTO accounts(id,email,salt,hash,created_at) VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
+      )
+      .run(id, norm, salt.toString("hex"), hash, Date.now())
 
-  // A concurrent registration must never replace the winning credential.
-  const registered = account(norm)
+    // A concurrent registration must never replace the winning credential.
+    const registered = account(norm)
 
-  if (!registered) {
-    throw new Error("Registered account is unavailable")
-  }
+    if (!registered) {
+      throw new Error("Registered account is unavailable")
+    }
 
-  return {
-    id: registered.id,
-    email: registered.email,
-    verified: Boolean(registered.verified_at),
-  }
+    return {
+      id: registered.id,
+      email: registered.email,
+      verified: Boolean(registered.verified_at),
+    }
+  })
 }
 
 function digestCode(id: string, purpose: string, value: string): string {
@@ -273,102 +276,106 @@ export function consumeCode(
   }
 }
 
-export async function authenticate(
+export function authenticate(
   email: string,
   password: string,
 ): Promise<PublicAccount | null> {
-  if (
-    typeof password !== "string" ||
-    password.length > 128 ||
-    Buffer.byteLength(password) > 256
-  ) {
-    return null
-  }
+  return passwordWorkAdmission.run(async () => {
+    if (
+      typeof password !== "string" ||
+      password.length > 128 ||
+      Buffer.byteLength(password) > 256
+    ) {
+      return null
+    }
 
-  const normalized = canonicalEmail(email)
-  const key = createHmac("sha256", process.env.JWT_SECRET ?? "")
-    .update(`login:${normalized}`)
-    .digest("hex")
+    const normalized = canonicalEmail(email)
+    const key = createHmac("sha256", process.env.JWT_SECRET ?? "")
+      .update(`login:${normalized}`)
+      .digest("hex")
 
-  if (!limitAction(key, 12, 15 * 60 * 1000)) {
-    return null
-  }
+    if (!limitAction(key, 12, 15 * 60 * 1000)) {
+      return null
+    }
 
-  const user = account(normalized)
-  const actual = await passwordHash(
-    password,
-    user ? Buffer.from(user.salt, "hex") : Buffer.alloc(16, 0x45),
-  )
+    const user = account(normalized)
+    const actual = await passwordHash(
+      password,
+      user ? Buffer.from(user.salt, "hex") : Buffer.alloc(16, 0x45),
+    )
 
-  const current = account(normalized)
+    const current = account(normalized)
 
-  if (
-    !user ||
-    !current ||
-    current.disabled ||
-    !current.verified_at ||
-    current.id !== user.id ||
-    current.salt !== user.salt ||
-    current.hash !== user.hash
-  ) {
-    return null
-  }
+    if (
+      !user ||
+      !current ||
+      current.disabled ||
+      !current.verified_at ||
+      current.id !== user.id ||
+      current.salt !== user.salt ||
+      current.hash !== user.hash
+    ) {
+      return null
+    }
 
-  const a = Buffer.from(actual, "hex"),
-    b = Buffer.from(user.hash, "hex")
+    const a = Buffer.from(actual, "hex"),
+      b = Buffer.from(user.hash, "hex")
 
-  return a.length === b.length && timingSafeEqual(a, b)
-    ? { id: user.id, email: user.email, verified: true }
-    : null
+    return a.length === b.length && timingSafeEqual(a, b)
+      ? { id: user.id, email: user.email, verified: true }
+      : null
+  })
 }
 
-export async function resetPassword(
+export function resetPassword(
   email: string,
   code: string,
   password: string,
 ): Promise<boolean> {
-  validateNewPassword(password)
-  const verified = verifyCode(email, "reset", code)
+  return passwordWorkAdmission.run(async () => {
+    validateNewPassword(password)
+    const verified = verifyCode(email, "reset", code)
 
-  if (!verified) {
-    return false
-  }
-
-  const salt = randomBytes(16)
-  const hash = await passwordHash(password, salt)
-  const db = getAccountDb()
-  db.exec("BEGIN IMMEDIATE")
-
-  try {
-    const user = consumeVerifiedCode(verified)
-
-    if (!user) {
-      db.exec("COMMIT")
-
+    if (!verified) {
       return false
     }
 
-    // Mailbox proof allows the legitimate owner to recover an unverified
-    // registration without knowing a password chosen by an email squatter.
-    db.prepare(
-      "UPDATE accounts SET salt=?,hash=?,verified_at=COALESCE(verified_at,?) WHERE id=?",
-    ).run(salt.toString("hex"), hash, Date.now(), user.id)
-    db.prepare("DELETE FROM sessions WHERE user_id=?").run(user.id)
-    db.prepare(
-      `DELETE FROM managed_client_sessions WHERE client_id IN
-      (SELECT id FROM managed_clients WHERE owner_id=?)`,
-    ).run(user.id)
-    db.prepare("DELETE FROM codes WHERE user_id=?").run(user.id)
-    db.exec("COMMIT")
-  } catch (error) {
-    db.exec("ROLLBACK")
-    throw error
-  }
+    const salt = randomBytes(16)
+    const hash = await passwordHash(password, salt)
+    const db = getAccountDb()
+    db.exec("BEGIN IMMEDIATE")
 
-  // Client credentials, assignments and games survive; only sessions retire.
-  notifyManagedClientAccessChanged()
+    try {
+      const user = consumeVerifiedCode(verified)
 
-  return true
+      if (!user) {
+        db.exec("COMMIT")
+
+        return false
+      }
+
+      // Mailbox proof allows the legitimate owner to recover an unverified
+      // registration without knowing a password chosen by an email squatter.
+      db.prepare(
+        "UPDATE accounts SET salt=?,hash=?,verified_at=COALESCE(verified_at,?) WHERE id=?",
+      ).run(salt.toString("hex"), hash, Date.now(), user.id)
+      db.prepare("DELETE FROM sessions WHERE user_id=?").run(user.id)
+      db.prepare(
+        `DELETE FROM managed_client_sessions WHERE client_id IN
+        (SELECT id FROM managed_clients WHERE owner_id=?)`,
+      ).run(user.id)
+      db.prepare("DELETE FROM codes WHERE user_id=?").run(user.id)
+      db.exec("COMMIT")
+    } catch (error) {
+      db.exec("ROLLBACK")
+      throw error
+    }
+
+    // Client credentials, assignments and games survive; only sessions retire.
+    notifyManagedClientAccessChanged()
+
+    return true
+  })
 }
 
 export function createAccountSession(id: string, expiresAt: number): string {
@@ -415,37 +422,41 @@ export function revokeAccountSession(sid: string): void {
 }
 
 /** Confirmation requires the password chosen by this registrant, not just an email code. */
-export async function verifyRegistrationPassword(
+export function verifyRegistrationPassword(
   email: string,
   password: string,
 ): Promise<boolean> {
-  const user = account(email)
+  return passwordWorkAdmission.run(async () => {
+    const user = account(email)
 
-  if (
-    !user ||
-    user.disabled ||
-    typeof password !== "string" ||
-    password.length > 128 ||
-    Buffer.byteLength(password) > 256
-  ) {
-    return false
-  }
+    if (
+      !user ||
+      user.disabled ||
+      typeof password !== "string" ||
+      password.length > 128 ||
+      Buffer.byteLength(password) > 256
+    ) {
+      return false
+    }
 
-  const hash = await passwordHash(password, Buffer.from(user.salt, "hex"))
-  const current = account(email)
+    const hash = await passwordHash(password, Buffer.from(user.salt, "hex"))
+    const current = account(email)
 
-  if (
-    !current ||
-    current.disabled ||
-    current.id !== user.id ||
-    current.salt !== user.salt ||
-    current.hash !== user.hash
-  ) {
-    return false
-  }
+    if (
+      !current ||
+      current.disabled ||
+      current.id !== user.id ||
+      current.salt !== user.salt ||
+      current.hash !== user.hash
+    ) {
+      return false
+    }
 
-  const actual = Buffer.from(hash, "hex")
-  const expected = Buffer.from(user.hash, "hex")
+    const actual = Buffer.from(hash, "hex")
+    const expected = Buffer.from(user.hash, "hex")
 
-  return actual.length === expected.length && timingSafeEqual(actual, expected)
+    return (
+      actual.length === expected.length && timingSafeEqual(actual, expected)
+    )
+  })
 }
