@@ -1408,6 +1408,18 @@ export class TadazzV4Motion {
   }
   private interlude() {
     const root = this.root()
+    if (this.config.originalFamily === "family-mixup") {
+      // No stage-wide impact, rays or zoom: only the title and foreground move.
+      this.animate(
+        query(root, ".interlude-title"),
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 750 },
+      )
+      return
+    }
     this.animate(
       query(root, ".interlude-ray"),
       [
