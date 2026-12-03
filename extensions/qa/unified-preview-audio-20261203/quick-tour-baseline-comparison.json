@@ -1,0 +1,362 @@
+{
+  "candidateRevision": "ee9da685100512c93b94b288ec2b04b2a516ed74",
+  "finding": "The quick tour intentionally seeks four stopped chapters. Enabling sound left that session paused. Explicit Play uses the authored timer on both live and candidate.",
+  "runs": [
+    {
+      "label": "candidate",
+      "origin": "http://127.0.0.1:36171",
+      "title": "Preview \u00b7 The Great Guess-off | Tadazz",
+      "phases": [
+        {
+          "atMs": 5496,
+          "phase": "opening",
+          "index": "0",
+          "paused": "true"
+        },
+        {
+          "atMs": 8295,
+          "phase": "preparing",
+          "index": "1",
+          "paused": "true"
+        },
+        {
+          "atMs": 8640,
+          "phase": "question",
+          "index": "1",
+          "paused": "true"
+        },
+        {
+          "atMs": 11271,
+          "phase": "results",
+          "index": "5",
+          "paused": "true"
+        },
+        {
+          "atMs": 13853,
+          "phase": "closing",
+          "index": "28",
+          "paused": "true"
+        }
+      ],
+      "plays": [],
+      "errors": [],
+      "runtimeResponses": [
+        {
+          "url": "http://127.0.0.1:36171/api/extensions/preview/public-runtime/262bfb0a802b891c520596209f285fef4389c72f8fe1e0e39c53eb07449f552f/renderer.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:36171/api/extensions/preview/public-runtime/90c62793265c635cac81ee742d4de7b3120550f2d4a64eec9d2928586591faa0/renderer.mjs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "live",
+      "origin": "https://tadazz.com",
+      "title": "Tadazz",
+      "phases": [
+        {
+          "atMs": 7435,
+          "phase": "opening",
+          "index": "0",
+          "paused": "true"
+        },
+        {
+          "atMs": 10496,
+          "phase": "question",
+          "index": "1",
+          "paused": "true"
+        },
+        {
+          "atMs": 13248,
+          "phase": "results",
+          "index": "5",
+          "paused": "true"
+        },
+        {
+          "atMs": 16160,
+          "phase": "closing",
+          "index": "28",
+          "paused": "true"
+        }
+      ],
+      "plays": [],
+      "errors": [],
+      "runtimeResponses": [
+        {
+          "url": "https://tadazz.com/api/extensions/preview/public-runtime/49f1913ad26a02c6d4db3577347f9ab0d8d61fe81a1b7cb8fde28153cd0b4535/renderer.css",
+          "status": 200
+        },
+        {
+          "url": "https://tadazz.com/api/extensions/preview/public-runtime/a1f507d3b4bef239ec561c3ed9cd046ed00157c65fa468bbded21c9254d98c47/renderer.mjs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "candidate-play",
+      "origin": "http://127.0.0.1:36171",
+      "title": "Preview \u00b7 The Great Guess-off | Tadazz",
+      "phases": [
+        {
+          "atMs": 5507,
+          "phase": "opening",
+          "index": "0",
+          "paused": "true"
+        },
+        {
+          "atMs": 9887,
+          "phase": "preparing",
+          "index": "1",
+          "paused": "false"
+        },
+        {
+          "atMs": 11053,
+          "phase": "question",
+          "index": "1",
+          "paused": "false"
+        },
+        {
+          "atMs": 13051,
+          "phase": "voting",
+          "index": "3",
+          "paused": "false"
+        },
+        {
+          "atMs": 33052,
+          "phase": "results",
+          "index": "5",
+          "paused": "false"
+        },
+        {
+          "atMs": 37703,
+          "phase": "preparing",
+          "index": "6",
+          "paused": "false"
+        },
+        {
+          "atMs": 38413,
+          "phase": "question",
+          "index": "6",
+          "paused": "false"
+        },
+        {
+          "atMs": 40399,
+          "phase": "voting",
+          "index": "8",
+          "paused": "false"
+        }
+      ],
+      "plays": [
+        {
+          "src": "http://127.0.0.1:36171/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+          "at": 5580.300000011921,
+          "volume": 0.14300000000000002,
+          "muted": false,
+          "progress": 0.447414,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+          "at": 9592.099999964237,
+          "volume": 0,
+          "muted": false,
+          "progress": 0.427265,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/sounds/tadazz-silky-transition-20261108.mp3",
+          "at": 9594,
+          "volume": 0.8,
+          "muted": false,
+          "progress": 0.429609,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+          "at": 12899.800000011921,
+          "volume": 0.38,
+          "muted": false,
+          "progress": 0.417667,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+          "at": 32898.09999996424,
+          "volume": 0,
+          "muted": false,
+          "progress": 0.440226,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "at": 37405.5,
+          "volume": 0,
+          "muted": false,
+          "progress": 0.445855,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/sounds/tadazz-silky-transition-20261108.mp3",
+          "at": 37407.09999996424,
+          "volume": 0.8,
+          "muted": false,
+          "progress": 0.437084,
+          "paused": false
+        },
+        {
+          "src": "http://127.0.0.1:36171/tadazz-show/music/cutie-patootie.mp3",
+          "at": 40177.19999998808,
+          "volume": 0.38,
+          "muted": false,
+          "progress": 0.418198,
+          "paused": false
+        }
+      ],
+      "errors": [],
+      "runtimeResponses": [
+        {
+          "url": "http://127.0.0.1:36171/api/extensions/preview/public-runtime/262bfb0a802b891c520596209f285fef4389c72f8fe1e0e39c53eb07449f552f/renderer.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:36171/api/extensions/preview/public-runtime/90c62793265c635cac81ee742d4de7b3120550f2d4a64eec9d2928586591faa0/renderer.mjs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "live-play",
+      "origin": "https://tadazz.com",
+      "title": "Tadazz",
+      "phases": [
+        {
+          "atMs": 8966,
+          "phase": "opening",
+          "index": "0",
+          "paused": "true"
+        },
+        {
+          "atMs": 13766,
+          "phase": "preparing",
+          "index": "1",
+          "paused": "false"
+        },
+        {
+          "atMs": 15650,
+          "phase": "question",
+          "index": "1",
+          "paused": "false"
+        },
+        {
+          "atMs": 17600,
+          "phase": "voting",
+          "index": "3",
+          "paused": "false"
+        },
+        {
+          "atMs": 37689,
+          "phase": "results",
+          "index": "5",
+          "paused": "false"
+        },
+        {
+          "atMs": 42026,
+          "phase": "preparing",
+          "index": "6",
+          "paused": "false"
+        },
+        {
+          "atMs": 43363,
+          "phase": "question",
+          "index": "6",
+          "paused": "false"
+        },
+        {
+          "atMs": 45389,
+          "phase": "voting",
+          "index": "8",
+          "paused": "false"
+        }
+      ],
+      "plays": [
+        {
+          "src": "https://tadazz.com/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+          "at": 9371.399999976158,
+          "volume": 0.14300000000000002,
+          "muted": false,
+          "progress": 0.423822,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+          "at": 13385.699999988079,
+          "volume": 0,
+          "muted": false,
+          "progress": 0.436534,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/sounds/tadazz-silky-transition-20261108.mp3",
+          "at": 13387.299999952316,
+          "volume": 0.8,
+          "muted": false,
+          "progress": 0.429175,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+          "at": 17421,
+          "volume": 0.38,
+          "muted": false,
+          "progress": 0.410841,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+          "at": 37416,
+          "volume": 0,
+          "muted": false,
+          "progress": 0.449826,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "at": 41927.89999997616,
+          "volume": 0,
+          "muted": false,
+          "progress": 0.445572,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/sounds/tadazz-silky-transition-20261108.mp3",
+          "at": 41928.69999998808,
+          "volume": 0.8,
+          "muted": false,
+          "progress": 0.439084,
+          "paused": false
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/music/cutie-patootie.mp3",
+          "at": 45165.59999996424,
+          "volume": 0.38,
+          "muted": false,
+          "progress": 0.428358,
+          "paused": false
+        }
+      ],
+      "errors": [],
+      "runtimeResponses": [
+        {
+          "url": "https://tadazz.com/api/extensions/preview/public-runtime/49f1913ad26a02c6d4db3577347f9ab0d8d61fe81a1b7cb8fde28153cd0b4535/renderer.css",
+          "status": 200
+        },
+        {
+          "url": "https://tadazz.com/api/extensions/preview/public-runtime/a1f507d3b4bef239ec561c3ed9cd046ed00157c65fa468bbded21c9254d98c47/renderer.mjs",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

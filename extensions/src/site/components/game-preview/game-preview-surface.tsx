@@ -9,7 +9,7 @@ import { SiteButton } from "../../web/shared/SiteButton"
 import { canSeekChapter, type PreviewSelection } from "./contracts"
 import { useGamePreview } from "./use-game-preview"
 import { usePreviewActivation } from "./use-preview-activation"
-import { quickPreviewChapters } from "./quick-preview"
+import { quickPreviewChapters, setPreviewSound } from "./quick-preview"
 import { PreviewTimeline } from "./preview-timeline"
 import { previewNavigation } from "./timeline-input"
 import { gamePreviewCss } from "./styles"
@@ -145,6 +145,7 @@ export function GamePreviewSurface({
   ])
   const [soundEnabled, setSoundEnabled] = useState(false)
   const [quickRunning, setQuickRunning] = useState(quick)
+  const quickTimer = useRef<number | undefined>(undefined)
   const [auditionEvent, setAuditionEvent] =
     useState<ShowThemeAudioEvent>("opening")
   const canvasIntent = useRef<string | null>(null)
@@ -321,7 +322,13 @@ export function GamePreviewSurface({
         ),
       2500,
     )
-    return () => window.clearTimeout(timer)
+    quickTimer.current = timer
+
+    return () => {
+      window.clearTimeout(timer)
+
+      if (quickTimer.current === timer) quickTimer.current = undefined
+    }
   }, [
     quickRunning,
     active,
@@ -552,9 +559,18 @@ export function GamePreviewSurface({
                           disabled: controller.pending,
                           onClick: () =>
                             void controller.run(async (s, signal) => {
-                              await requireLibraryValue(
-                                s.setSoundEnabled?.bind(s),
-                              )(!soundEnabled, signal)
+                              await setPreviewSound({
+                                session: s,
+                                enabled: !soundEnabled,
+                                signal,
+                                quickTour:
+                                  quickRunning && active && mode !== "teaser",
+                                stopQuickTour: () => {
+                                  window.clearTimeout(quickTimer.current)
+                                  quickTimer.current = undefined
+                                  setQuickRunning(false)
+                                },
+                              })
                               setSoundEnabled(!soundEnabled)
                               soundStarted.current = true
                             }),
