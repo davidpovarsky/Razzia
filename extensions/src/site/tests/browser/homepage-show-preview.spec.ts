@@ -43,6 +43,9 @@ test("home hero plays all five scenes and keeps the existing primary actions", a
   )
   await page.clock.runFor(3600)
   await expect(hero).toHaveAttribute("data-phase", "leaderboard")
+  await expect(
+    hero.locator(".homepage-show-row .homepage-show-fit"),
+  ).toHaveText(["Sarah Cohen", "David Levy", "Rachel Green"])
   await expect(hero.locator(".homepage-show-score strong")).toHaveText([
     "1,250",
     "1,180",
@@ -51,7 +54,7 @@ test("home hero plays all five scenes and keeps the existing primary actions", a
   await page.clock.runFor(2500)
   await expect(hero).toHaveAttribute("data-phase", "winner")
   await expect(hero.locator(".homepage-show-winner-name")).toHaveText(
-    "CHARNA BAYLA SCHNITZELOWITZ!",
+    "SARAH COHEN!",
   )
   await expect(hero.locator(".homepage-show-winner-points")).toHaveText(
     "1,250 POINTS",

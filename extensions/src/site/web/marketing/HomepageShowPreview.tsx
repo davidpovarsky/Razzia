@@ -12,9 +12,9 @@ const answers = [
 ] as const
 
 const players = [
-  { rank: "1st", name: "Charna Bayla Schnitzelowitz", score: 1250 },
-  { rank: "2nd", name: "Moishe Yankel Kugelstein", score: 1180 },
-  { rank: "3rd", name: "Shprintza Faigel Cholentberg", score: 940 },
+  { rank: "1st", name: "Sarah Cohen", score: 1250 },
+  { rank: "2nd", name: "David Levy", score: 1180 },
+  { rank: "3rd", name: "Rachel Green", score: 940 },
 ] as const
 
 const LOOP_MS = 20_000
@@ -202,7 +202,9 @@ export function HomepageShowPreview() {
                 style={{ animationDelay: index * 75 + "ms" }}
               >
                 <strong className="homepage-show-number">0{index + 1}</strong>
-                <FitText limit={54} scale={0.86}>{answer}</FitText>
+                <FitText limit={54} scale={0.86}>
+                  {answer}
+                </FitText>
               </div>
             ))}
           </div>
@@ -259,10 +261,10 @@ export function HomepageShowPreview() {
           </FitText>
           <HomepageGoldTrophy paused={paused} />
           <FitText className="homepage-show-winner-name" limit={100}>
-            CHARNA BAYLA SCHNITZELOWITZ!
+            {players[0].name.toUpperCase() + "!"}
           </FitText>
           <FitText className="homepage-show-winner-points" limit={52}>
-            {formatScore(1250) + " " + t("POINTS")}
+            {formatScore(players[0].score) + " " + t("POINTS")}
           </FitText>
         </div>
       )}
