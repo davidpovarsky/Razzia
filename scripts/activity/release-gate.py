@@ -127,10 +127,10 @@ class System:
 
 class BootstrapReleaseGate:
     def __init__(self, *, expected_container, expected_image, release_dir, room_evidence,
-                 timeout_seconds=45, system=None, lock_path="/var/lock/tadazz-release.lock"):
+                 timeout_seconds=90, system=None, lock_path="/var/lock/tadazz-release.lock"):
         require(re.fullmatch(r"[a-f0-9]{64}", expected_container), "Invalid expected container")
         require(re.fullmatch(r"sha256:[a-f0-9]{64}", expected_image), "Invalid expected image")
-        require(1 <= timeout_seconds <= 60, "Drain wait must be bounded to at most 60 seconds")
+        require(1 <= timeout_seconds <= 120, "Drain wait must be bounded to at most 120 seconds")
         self.expected_container, self.expected_image = expected_container, expected_image
         self.release_dir = Path(release_dir)
         self.room_evidence = room_evidence

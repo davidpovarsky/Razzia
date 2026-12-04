@@ -138,10 +138,13 @@ old container/image, pins its network namespace by file descriptor, and rejects
 host/shared networking or any listener/interface drift. It installs only
 transaction-tagged `NEW` TCP SYN rejects for the inspected nginx/native ports and
 interfaces **inside that old namespace**. Established connections are preserved.
-It waits at most 45 seconds for every inbound application TCP connection to drain
-naturally, including half-open/half-closed requests. It rechecks zero rooms
-throughout. A racing room or busy timeout restores only its owned rules and
-aborts; no socket or room is force-closed.
+It waits up to 90 seconds by default for every inbound application TCP connection
+to drain naturally, including half-open/half-closed requests. A caller-supplied
+wait must be between 1 and 120 seconds. The default allows the inspected nginx
+configuration's 75-second idle keepalive to expire after the adapter's public
+prechecks; see the [nginx keepalive timeout documentation](https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout).
+It rechecks zero rooms throughout. A racing room or busy timeout restores only
+its owned rules and aborts; no socket or room is force-closed.
 
 After fresh zero connections and zero rooms, it replaces only the app upstream
 handlers with a Caddy 503 response, verifies the resulting configuration, and

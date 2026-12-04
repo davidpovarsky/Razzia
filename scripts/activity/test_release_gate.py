@@ -92,10 +92,35 @@ class ReleaseGateTests(unittest.TestCase):
         count = self.room_counts.pop(0) if len(self.room_counts) > 1 else self.room_counts[0]
         return {"count": count, "source": "synthetic-complete-registry-evidence"}
 
-    def make(self):
+    def make(self, timeout_seconds=1):
         return FakeGate(expected_container=CONTAINER, expected_image=IMAGE,
-                        release_dir=self.directory.name, room_evidence=self.rooms, timeout_seconds=1,
+                        release_dir=self.directory.name, room_evidence=self.rooms, timeout_seconds=timeout_seconds,
                         system=self.system, lock_path=str(Path(self.directory.name) / "lock"))
+
+    def test_default_allows_75_second_keepalive_to_drain_naturally(self):
+        owner = FakeGate(expected_container=CONTAINER, expected_image=IMAGE,
+                         release_dir=self.directory.name, room_evidence=self.rooms,
+                         system=self.system, lock_path=str(Path(self.directory.name) / "lock"))
+        self.assertEqual(owner.timeout, 90)
+        self.system.connections = [1, 1, 0, 0]
+        with patch.object(gate.time, "monotonic", side_effect=[0, 45, 75]), \
+                patch.object(gate.time, "sleep", return_value=None):
+            with owner:
+                self.assertTrue(owner.receipt["ready"])
+                self.assertLess(self.system.trace.index("connections:0"), self.system.trace.index("caddy-write"))
+        self.assertFalse(self.system.rules)
+        self.assertEqual(self.system.config, CONFIG)
+
+    def test_drain_wait_accepts_120_seconds_and_rejects_out_of_bounds_before_mutation(self):
+        for value in (1, 75, 90, 120):
+            with self.subTest(accepted=value):
+                self.assertEqual(self.make(timeout_seconds=value).timeout, value)
+        for value in (0, 121):
+            with self.subTest(rejected=value):
+                with self.assertRaisesRegex(gate.GateError, "at most 120 seconds"):
+                    self.make(timeout_seconds=value)
+        self.assertFalse(self.system.trace)
+        self.assertFalse(self.system.rules)
 
     def test_final_logging_config_is_kept_only_after_explicit_commit(self):
         final = copy.deepcopy(CONFIG)
