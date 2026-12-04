@@ -1,0 +1,19 @@
+{
+  "baseline": "9d2305a03185da6b57f88655e72da5b9debb3606",
+  "red": "Exact metadata duplicate reproduced; other six release route cases passed",
+  "greenRealNginxCases": 13,
+  "releaseHeaderRouteSubcases": 7,
+  "receipts": {
+    "red-current-9d.log": {
+      "sha256": "15eb9cc7d71279696fa194bb83f26cc6f159c34c5d75a168ef6a13fff1bae71a",
+      "bytes": 1400
+    },
+    "green-all-headers.log": {
+      "sha256": "57cd7e042232932b376a9ba4f27382a61a4a5fe5233d0f4bb72cd3c8b59a2b77",
+      "bytes": 1895
+    }
+  },
+  "nginxServerSha256": "2a13afad4380ca5b90397c346bb0eb3adf22e419dcfd2bf341261cb7628bcaf4",
+  "fullApplicationQualificationPerformed": false,
+  "productionChanged": false
+}

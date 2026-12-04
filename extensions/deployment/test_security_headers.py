@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import shutil
 import socket
 import subprocess
@@ -23,12 +24,29 @@ ROOT = Path(__file__).resolve().parents[2]
 BINARY = os.environ.get("NGINX_BINARY") or shutil.which("nginx")
 BASE_CSP = "object-src 'none'; base-uri 'self'"
 
+# The isolated HTTP upstream emits the real MCP adapter's declared headers.
+# This fixture does not replace the release owner's actual-image qualification.
+MCP_HTTP_SOURCE = (ROOT / "extensions/src/mcp-app/server/http.ts").read_text()
+MCP_HEADER_BLOCK = re.search(r"const responseHeaders = \{([^}]+)\}", MCP_HTTP_SOURCE)
+if MCP_HEADER_BLOCK is None:
+    raise RuntimeError("Current MCP response header contract was not found")
+MCP_METADATA_HEADERS = dict(re.findall(r'"([^"]+)": "([^"]+)"', MCP_HEADER_BLOCK.group(1)))
+if MCP_METADATA_HEADERS.get("x-content-type-options") != "nosniff":
+    raise RuntimeError("Current MCP nosniff contract changed")
+
+
 
 class Upstream(BaseHTTPRequestHandler):
     def do_GET(self):
-        consent = self.path in ("/api/oauth/consent", "/api/oauth/multiple", "/api/oauth/permissive")
-        self.send_response(503 if self.path == "/api/failure" else 200)
+        consent = self.path in ("/api/oauth/consent", "/api/oauth/multiple", "/api/oauth/permissive", "/studio/oauth-consent")
+        self.send_response(503 if self.path == "/api/failure" else 401 if self.path == "/api/accounts/me" else 200)
         self.send_header("Content-Type", "text/html" if consent or self.path == "/api/mcp/ui" else "application/json")
+        if self.path == "/.well-known/oauth-protected-resource":
+            for key, value in MCP_METADATA_HEADERS.items():
+                self.send_header(key, value)
+        if self.path == "/api/duplicate-nosniff":
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Content-Type-Options", "invalid")
         if consent:
             if self.path == "/api/oauth/multiple":
                 self.send_header("Content-Security-Policy", "default-src 'self'")
@@ -79,6 +97,13 @@ class PublicHeaders(unittest.TestCase):
         server = server.replace("/app/config/", str(cls.prefix / "config") + "/")
         server = server.replace("/etc/nginx/tadazz/server.conf", str(cls.include_path))
         server = server.replace("127.0.0.1:3001", "127.0.0.1:" + str(cls.upstream.server_port))
+        upstream = "http://127.0.0.1:" + str(cls.upstream.server_port)
+        locations = "".join(
+            "    location = " + path + " { proxy_pass " + upstream
+            + "; proxy_set_header Host $host; }\n"
+            for path in ("/studio/oauth-consent", "/.well-known/oauth-protected-resource")
+        )
+        server = server.replace("    location / {", locations + "    location / {", 1)
         cls.configuration = cls.prefix / "nginx.conf"
         cls.configuration.write_text(
             "user " + pwd.getpwuid(os.geteuid()).pw_name + ";\n"
@@ -138,10 +163,38 @@ class PublicHeaders(unittest.TestCase):
 
     def assert_defaults(self, headers, referrer="strict-origin-when-cross-origin"):
         self.assertEqual(headers["Strict-Transport-Security"], "max-age=31536000")
-        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(headers.get_all("X-Content-Type-Options"), ["nosniff"])
         self.assertEqual(headers.get_all("Referrer-Policy"), [referrer])
         self.assertEqual(len(headers.get_all("Content-Security-Policy", [])), 1)
         self.assertIn(BASE_CSP, headers["Content-Security-Policy"])
+
+    def test_exact_release_header_routes(self):
+        routes = [
+            ("/", "GET", 200),
+            ("/index.html", "GET", 200),
+            ("/assets/app-abcdefgh.js", "GET", 200),
+            ("/api/accounts/me", "GET", 401),
+            ("/studio/oauth-consent", "GET", 200),
+            ("/studio/oauth-consent", "HEAD", 200),
+            ("/.well-known/oauth-protected-resource", "GET", 200),
+        ]
+        for path, method, expected in routes:
+            with self.subTest(path=path, method=method):
+                status, headers, body = self.fetch(path, method=method)
+                self.assertEqual(status, expected)
+                private = path in ("/studio/oauth-consent", "/.well-known/oauth-protected-resource")
+                self.assert_defaults(headers, referrer="no-referrer" if private else "strict-origin-when-cross-origin")
+                if path == "/studio/oauth-consent":
+                    self.assertEqual(headers["X-Frame-Options"], "DENY")
+                    self.assertEqual(headers["Cache-Control"], "no-store")
+                    self.assert_consent_parser(headers, True)
+                if method == "HEAD":
+                    self.assertEqual(body, b"")
+
+    def test_duplicate_or_weaker_upstream_mime_options_cannot_weaken_baseline(self):
+        status, headers, _body = self.fetch("/api/duplicate-nosniff")
+        self.assertEqual(status, 200)
+        self.assert_defaults(headers)
 
     def test_spa_shell_and_deep_link_keep_security_and_revalidation(self):
         for path in ["/", "/index.html", "/studio/games"]:
@@ -223,7 +276,7 @@ class PublicHeaders(unittest.TestCase):
                 status, headers, _body = self.fetch("/", host)
                 self.assertEqual(status, 200)
                 self.assertNotIn("Strict-Transport-Security", headers)
-                self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+                self.assertEqual(headers.get_all("X-Content-Type-Options"), ["nosniff"])
 
     def test_internal_media_aliases_remain_unavailable(self):
         for path in ["/__private_media/fixture", "/__legacy_media/fixture"]:
