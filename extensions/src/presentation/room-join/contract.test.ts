@@ -18,7 +18,7 @@ describe("room join public contract", () => {
     expect(join.dialNumber).toBe(displayed)
   })
 
-  it("shows only the phone by default, with an independent PIN choice", () => {
+  it("shows the phone and PIN by default, retaining optional dedicated-line preferences", () => {
     expect(
       resolveRoomJoin({
         ...room,
@@ -27,7 +27,7 @@ describe("room join public contract", () => {
     ).toMatchObject({
       showPhone: true,
       showWeb: false,
-      showPin: false,
+      showPin: true,
       showQr: false,
       primary: "phone",
     })
@@ -126,5 +126,46 @@ describe("room join public contract", () => {
     expect(
       resolveRoomJoin({ ...input, connectedCount: -1 }).connectedCount,
     ).toBeUndefined()
+  })
+})
+
+
+describe("shared-phone PIN and lock invariants", () => {
+  it.each(["manager", "spectator", "player"] as const)(
+    "shows the actual PIN for %s despite a legacy false preference",
+    (role) => {
+      for (const joinMode of ["phone-only", "both"] as const) {
+        const join = resolveRoomJoin({
+          ...room, role,
+          directory: { joinMode, dialNumber: "+442079460000", showPin: false, pinRequired: true },
+        })
+        expect(join).toMatchObject({ showPin: true, pinRequired: true, displayPin: "246810", pin: "246810" })
+        if (joinMode === "phone-only") {
+          expect(join.joinUrl).toBeUndefined()
+          expect(join.qrUrl).toBeUndefined()
+        }
+      }
+    },
+  )
+
+  it("does not expose the PIN while a shared room is locked or awaiting authority", () => {
+    for (const locked of [true, undefined]) {
+      const join = resolveRoomJoin({
+        ...room, locked,
+        directory: { joinMode: "phone-only", showPin: false, pinRequired: true },
+      })
+      expect(join.showPin).toBe(true)
+      expect(join.displayPin).toBe(locked === true ? "######" : "—")
+      expect(join.joinUrl).toBeUndefined()
+      expect(join.qrUrl).toBeUndefined()
+    }
+  })
+
+  it("does not invent a required PIN before the server supplies a valid invite code", () => {
+    const join = resolveRoomJoin({
+      ...room, inviteCode: "invalid",
+      directory: { joinMode: "phone-only", showPin: false, pinRequired: true },
+    })
+    expect(join).toMatchObject({ showPin: true, pending: true, displayPin: "—", pin: undefined })
   })
 })

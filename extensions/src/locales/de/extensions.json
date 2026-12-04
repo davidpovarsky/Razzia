@@ -11,7 +11,8 @@
     "israel": "Israel",
     "uk": "Vereinigtes Königreich",
     "showPin": "Raum-PIN anzeigen",
-    "invalidPhone": "Gib eine gültige Telefonnummer ein."
+    "invalidPhone": "Gib eine gültige Telefonnummer ein.",
+    "pinRequired": "Die Raum-PIN wird für die Teilnahme über diese gemeinsame Telefonnummer benötigt."
   },
   "tabs": {
     "leaderboard": "Bestenlisten-Richtlinie",

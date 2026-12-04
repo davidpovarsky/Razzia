@@ -16,7 +16,8 @@
     "hidePlayers": "Hide names",
     "connectedPlayers": "Connected players only",
     "registeredPlayers": "All pre-registered players",
-    "animateConnections": "Animate a player when they connect"
+    "animateConnections": "Animate a player when they connect",
+    "pinRequired": "The room PIN is required to join through this shared phone number."
   },
   "tabs": {
     "leaderboard": "Leaderboard Policy",

@@ -66,6 +66,7 @@ export function NativeRazziaRoomPanel({
         {join.dialNumber ||
           t("extensions:tadazzShow.seating.noPhone", "NUMBER NOT CONFIGURED")}
       </p>
+      {pin}
     </div>
   )
 
@@ -86,10 +87,10 @@ export function NativeRazziaRoomPanel({
                   </p>
                 </div>
 
-                {join.showPin && (
+                {join.showPin && !join.showPhone && (
                   <div className="my-4 h-0.5 w-full bg-gray-300 md:mx-4 md:h-full md:w-0.5" />
                 )}
-                {pin}
+                {!join.showPhone && pin}
               </div>
             </div>
 
@@ -143,9 +144,6 @@ export function NativeRazziaRoomPanel({
           </>
         )}
         {join.primary === "web" && phone}
-        {!join.showWeb && join.showPin && (
-          <div className="rounded-xl bg-white px-6 py-4">{pin}</div>
-        )}
       </div>
 
       <RoomJoinMetadata join={join} includePhone={false} />
@@ -302,9 +300,10 @@ export function NativeClassicLobbyPanel({
           )}
         </section>
         <div
+          data-testid="tadazz-phone-lobby-details"
           style={{
             position: "absolute",
-            top: 345,
+            top: join.showPin ? 390 : 345,
             left: 100,
             right: 100,
             bottom: 90,
@@ -495,6 +494,21 @@ export function NativeClassicLobbyPanel({
                 </div>
               </>
             )}
+            {join.showPhone && (
+              <div className="tz-lobby-show-dial">
+                <div className="tz-lobby-show-small">
+                  {tx("seating.call", "CALL TO JOIN")}
+                </div>
+                <div
+                  className="tz-lobby-show-phone"
+                  data-testid="tadazz-lobby-phone"
+                  dir="ltr"
+                >
+                  {join.dialNumber ||
+                    tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
+                </div>
+              </div>
+            )}
             {join.showPin && (
               <>
                 <div className="tz-lobby-show-small">
@@ -511,21 +525,6 @@ export function NativeClassicLobbyPanel({
             {join.showQr && (
               <div className="tz-lobby-show-qr" data-testid="tadazz-lobby-qr">
                 {join.qrUrl ? <QRCodeSVG value={join.qrUrl} /> : <Lock />}
-              </div>
-            )}
-            {join.showPhone && (
-              <div className="tz-lobby-show-dial">
-                <div className="tz-lobby-show-small">
-                  {tx("seating.call", "CALL TO JOIN")}
-                </div>
-                <div
-                  className="tz-lobby-show-phone"
-                  data-testid="tadazz-lobby-phone"
-                  dir="ltr"
-                >
-                  {join.dialNumber ||
-                    tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
-                </div>
               </div>
             )}
             <RoomJoinMetadata join={join} includePhone={false} />
@@ -620,6 +619,14 @@ export function NativeClassicLobbyPanel({
               {join.dialNumber ||
                 tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
             </div>
+            {join.showPin && (
+              <div>
+                <div className="tz-lobby-label">{t("game:gamePinLabel")}</div>
+                <div className="tz-lobby-pin" data-testid="tadazz-lobby-pin" dir="ltr">
+                  {join.displayPin}
+                </div>
+              </div>
+            )}
           </div>
         )}
         {join.showWeb && (
@@ -630,7 +637,7 @@ export function NativeClassicLobbyPanel({
             </div>
           </div>
         )}
-        {join.showPin && (
+        {join.showPin && !join.showPhone && (
           <div>
             <div className="tz-lobby-label">{t("game:gamePinLabel")}</div>
             <div className="tz-lobby-pin" data-testid="tadazz-lobby-pin">

@@ -490,7 +490,7 @@ export type LobbyPhoneRegion = z.infer<typeof lobbyPhoneRegionSchema>
 export const defaultLobbyPresentation = {
   joinMode: "phone-only",
   phoneRegion: "uk",
-  showPin: false,
+  showPin: true,
   playerDisplay: "registered",
 } as const satisfies LobbyPresentation
 
@@ -524,6 +524,41 @@ export function getLobbyPhoneRegion(number: string): "il" | "uk" | undefined {
   return /^44[0-9]{10}$/u.test(digits) ? "uk" : undefined
 }
 
+/** A server-derived shared-line requirement overrides saved presentation preferences. */
+export function shouldShowLobbyPin(presentation?: {
+  showPin?: unknown
+  pinRequired?: unknown
+}): boolean {
+  return presentation?.pinRequired === true || presentation?.showPin !== false
+}
+
+export function getAuthoredLobbyDialNumber(
+  policy?: LobbyPresentation,
+  legacy?: string,
+): string | undefined {
+  const region = policy?.phoneRegion ?? "auto"
+  const authored = policy?.dialNumber ?? legacy
+
+  return region === "auto"
+    ? (authored ?? policy?.dialNumbers?.il ?? policy?.dialNumbers?.uk)
+    : (policy?.dialNumbers?.[region] ??
+        (authored && getLobbyPhoneRegion(authored) === region ? authored : undefined))
+}
+
+function isSameLobbyPhoneLine(number: string, shared: string): boolean {
+  const digits = (value: string) => value.replace(/[^0-9]/gu, "").replace(/^00/u, "")
+  const actual = digits(number)
+  const configured = digits(shared)
+
+  if (!actual || !configured) return false
+  if (actual === configured) return true
+
+  const country = getLobbyPhoneRegion(shared)
+  const prefix = country === "il" ? "972" : country === "uk" ? "44" : undefined
+
+  return Boolean(prefix && actual.startsWith("0") && prefix + actual.slice(1) === configured)
+}
+
 /** Project only the chosen public line. Alternate numbers stay with the host. */
 // oxlint-disable-next-line eslint/max-params -- Preserve the existing authored, legacy, assigned and shared dial-in resolver contract.
 export function projectLobbyJoin(
@@ -533,27 +568,28 @@ export function projectLobbyJoin(
   shared?: (region: LobbyPhoneRegion) => string | undefined,
 ): Pick<
   PublicFullShowData,
-  "joinMode" | "joinPrimary" | "dialNumber" | "showPin" | "showQr"
+  "joinMode" | "joinPrimary" | "dialNumber" | "showPin" | "pinRequired" | "showQr"
 > {
   const joinMode = policy?.joinMode ?? "phone-only"
   const region = policy?.phoneRegion ?? "auto"
-  const authored = policy?.dialNumber ?? legacy
-  const authoredLine =
-    region === "auto"
-      ? (authored ?? policy?.dialNumbers?.il ?? policy?.dialNumbers?.uk)
-      : (policy?.dialNumbers?.[region] ??
-        (authored && getLobbyPhoneRegion(authored) === region
-          ? authored
-          : undefined))
+  const authoredLine = getAuthoredLobbyDialNumber(policy, legacy)
   const sharedLine = joinMode === "web-only" ? undefined : shared?.(region)
   const dialNumber = authoredLine ?? sharedLine ?? assigned?.(region)
-  const usesSharedLine = Boolean(sharedLine && dialNumber === sharedLine)
-  const showPin = policy?.showPin ?? (usesSharedLine ? true : undefined)
+  const pinRequired =
+    joinMode !== "web-only" &&
+    Boolean(
+      dialNumber &&
+        [sharedLine, shared?.("il"), shared?.("uk")].some(
+          (line) => line && isSameLobbyPhoneLine(dialNumber, line),
+        ),
+    )
+  const showPin = shouldShowLobbyPin({ showPin: policy?.showPin, pinRequired })
 
   return {
     joinMode,
     ...(policy?.joinPrimary ? { joinPrimary: policy.joinPrimary } : {}),
-    ...(showPin !== undefined ? { showPin } : {}),
+    showPin,
+    ...(pinRequired ? { pinRequired: true } : {}),
     ...(policy?.showQr !== undefined ? { showQr: policy.showQr } : {}),
     ...(dialNumber && joinMode !== "web-only" ? { dialNumber } : {}),
   }
@@ -577,6 +613,8 @@ export interface PublicFullShowData {
   joinMode?: z.infer<typeof lobbyJoinModeSchema>
   joinPrimary?: z.infer<typeof lobbyJoinPrimarySchema>
   showPin?: boolean
+  /** Derived from the routed shared line, never from saved authoring preferences. */
+  pinRequired?: boolean
   showQr?: boolean
   playerDisplay?: "hidden" | "connected" | "registered"
   animateConnections?: boolean

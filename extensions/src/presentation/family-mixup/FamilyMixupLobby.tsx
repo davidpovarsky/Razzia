@@ -39,6 +39,15 @@ export function FamilyMixupLobby({
               {join.host}
             </strong>
           )}
+          {join.showPhone && (
+            <div className="fm-join-phone" data-testid="tadazz-lobby-phone" dir="ltr">
+              {join.dialNumber ||
+                t(
+                  "extensions:tadazzShow.seating.noPhone",
+                  "NUMBER NOT CONFIGURED",
+                )}
+            </div>
+          )}
           {join.showPin && (
             <>
               <span className="fm-join-label">{t("game:gamePinLabel")}</span>
@@ -50,15 +59,6 @@ export function FamilyMixupLobby({
                 {join.displayPin}
               </div>
             </>
-          )}
-          {join.showPhone && (
-            <div className="fm-join-phone" dir="ltr">
-              {join.dialNumber ||
-                t(
-                  "extensions:tadazzShow.seating.noPhone",
-                  "NUMBER NOT CONFIGURED",
-                )}
-            </div>
           )}
           <RoomJoinMetadata join={join} includePhone={false} />
         </div>

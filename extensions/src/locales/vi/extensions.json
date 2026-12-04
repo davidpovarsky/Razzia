@@ -11,7 +11,8 @@
     "israel": "Israel",
     "uk": "Vương quốc Anh",
     "showPin": "Hiển thị mã PIN của phòng",
-    "invalidPhone": "Nhập số điện thoại hợp lệ."
+    "invalidPhone": "Nhập số điện thoại hợp lệ.",
+    "pinRequired": "Cần mã PIN phòng để tham gia qua số điện thoại dùng chung này."
   },
   "tabs": {
     "leaderboard": "Chính sách bảng xếp hạng",

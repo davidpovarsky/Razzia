@@ -1,5 +1,7 @@
 import {
   lobbyJoinModeSchema,
+  getAuthoredLobbyDialNumber,
+  shouldShowLobbyPin,
   lobbyJoinPrimarySchema,
   lobbyPhoneRegionSchema,
   type LobbyPresentation,
@@ -10,6 +12,7 @@ interface Props {
   value: LobbyPresentation
   onChange: (value: LobbyPresentation) => void
   verifiedLinesOnly?: boolean
+  pinRequired?: boolean
 }
 
 const inputClass =
@@ -19,10 +22,14 @@ export default function LobbyPresentationSettings({
   value,
   onChange,
   verifiedLinesOnly = false,
+  pinRequired = false,
 }: Props) {
   const { t } = useTranslation()
   const showWeb = value.joinMode !== "phone-only"
   const showPhone = value.joinMode !== "web-only"
+  const requiredPin =
+    showPhone &&
+    (pinRequired || (verifiedLinesOnly && !getAuthoredLobbyDialNumber(value)))
   const change = (fields: Partial<LobbyPresentation>) =>
     onChange({ ...value, ...fields })
   const regions = {
@@ -120,11 +127,17 @@ export default function LobbyPresentationSettings({
       <label className="flex items-center gap-2">
         <input
           type="checkbox"
-          checked={value.showPin ?? showWeb}
-          onChange={(event) => change({ showPin: event.currentTarget.checked })}
+          checked={shouldShowLobbyPin({ showPin: value.showPin, pinRequired: requiredPin })}
+          disabled={requiredPin}
+          onChange={(event) => change({ showPin: requiredPin || event.currentTarget.checked })}
         />
         {t("extensions:lobbyJoin.showPin")}
       </label>
+      {requiredPin && (
+        <p className="text-muted-foreground text-xs">
+          {t("extensions:lobbyJoin.pinRequired")}
+        </p>
+      )}
       {showWeb && (
         <label className="flex items-center gap-2">
           <input

@@ -16,7 +16,8 @@
     "hidePlayers": "להסתיר שמות",
     "connectedPlayers": "מחוברים בלבד",
     "registeredPlayers": "כל הרשומים מראש",
-    "animateConnections": "אנימציה כששחקן מתחבר"
+    "animateConnections": "אנימציה כששחקן מתחבר",
+    "pinRequired": "קוד החדר נדרש להצטרפות דרך מספר הטלפון המשותף."
   },
   "tabs": {
     "leaderboard": "הצגת טבלת המובילים",

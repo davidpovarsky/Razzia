@@ -11,7 +11,8 @@
     "israel": "Israël",
     "uk": "Royaume-Uni",
     "showPin": "Afficher le code de la salle",
-    "invalidPhone": "Saisissez un numéro de téléphone valide."
+    "invalidPhone": "Saisissez un numéro de téléphone valide.",
+    "pinRequired": "Le code de la salle est requis pour rejoindre via ce numéro de téléphone partagé."
   },
   "tabs": {
     "leaderboard": "Politique du classement",

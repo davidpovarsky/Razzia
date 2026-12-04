@@ -1,4 +1,5 @@
 import { inviteCodeValidator } from "@razzia/common/validators/auth"
+import { shouldShowLobbyPin } from "../../core/studio-timeline-schema"
 
 export type JoinRole = "manager" | "player" | "spectator"
 
@@ -27,6 +28,7 @@ export interface RoomJoin {
   showWeb: boolean
   showPhone: boolean
   showPin: boolean
+  pinRequired?: boolean
   showQr: boolean
   primary: "phone" | "web"
   connectedCount?: number
@@ -99,6 +101,7 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
           joinMode?: unknown
           joinPrimary?: unknown
           showPin?: unknown
+          pinRequired?: unknown
           showQr?: unknown
         })
       : undefined
@@ -111,8 +114,8 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
   const mode = directory?.joinMode
   const showWeb = mode === "web-only" || mode === "both" || mode === "standard"
   const showPhone = !showWeb || mode === "both" || Boolean(dialNumber)
-  const showPin =
-    typeof directory?.showPin === "boolean" ? directory.showPin : showWeb
+  const pinRequired = showPhone && directory?.pinRequired === true
+  const showPin = shouldShowLobbyPin({ showPin: directory?.showPin, pinRequired })
   const showQr = showWeb && directory?.showQr !== false
   const primary =
     showPhone && (!showWeb || directory?.joinPrimary !== "web")
@@ -134,6 +137,7 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
     showWeb,
     showPhone,
     showPin,
+    ...(pinRequired ? { pinRequired: true } : {}),
     showQr,
     primary,
     connectedCount: count(input.connectedCount),

@@ -11,7 +11,8 @@
     "israel": "イスラエル",
     "uk": "英国",
     "showPin": "ルームPINを表示",
-    "invalidPhone": "有効な電話番号を入力してください。"
+    "invalidPhone": "有効な電話番号を入力してください。",
+    "pinRequired": "この共通電話番号から参加するには、ルームPINが必要です。"
   },
   "tabs": {
     "leaderboard": "リーダーボード設定",

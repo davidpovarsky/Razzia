@@ -1,0 +1,362 @@
+{
+  "baseRevision": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "task": "1221151734956951",
+  "scope": "Shared phone PIN presentation; isolated source and browser fixtures only",
+  "unitTests": {
+    "extension": 67,
+    "web": 12,
+    "total": 79
+  },
+  "webAppTypes": "PASS",
+  "targetedLint": {
+    "files": 18,
+    "warnings": 0,
+    "errors": 0
+  },
+  "browser": {
+    "version": "148.0.7778.97",
+    "tests": 92,
+    "passed": 92,
+    "themes": [
+      {
+        "id": "tadazz-classic",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "razzia-original",
+        "version": "1.0.0",
+        "rendererId": "razzia-native-stage"
+      },
+      {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "tadazz-electric-social",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-midnight-club",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-storybook-grove",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-colour-pop",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-curiosity-lab",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-golden-hour",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-family-fiesta",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-discovery-lab",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "tadazz-team-together",
+        "version": "1.0.0",
+        "rendererId": "tadazz-classic-stage"
+      },
+      {
+        "id": "royal-quiz",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "neon-arcade",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "retro-tv",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "magic-storybook",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "crystal-future",
+        "version": "1.0.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "carnival-pop",
+        "version": "1.0.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "sports-arena",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      },
+      {
+        "id": "mystery-noir",
+        "version": "1.1.0",
+        "rendererId": "tadazz-original-stage"
+      }
+    ],
+    "roles": [
+      "manager",
+      "spectator"
+    ],
+    "joinModes": [
+      "phone-only",
+      "both"
+    ],
+    "responsive": "Family/native Razzia,390/1440 widths,Hebrew+IL",
+    "roster": "40 synthetic rows,manager/spectator,no card overlap",
+    "lockedPin": "masked",
+    "pageErrors": []
+  },
+  "sourceFiles": [
+    {
+      "path": "extensions/qa/shared-phone-pin-20261204/browser-check.mjs",
+      "sha256": "77524ba06325dcbcf81fa6774c4523c6d247e518debae4c2cf460d29693dcba9",
+      "bytes": 7309
+    },
+    {
+      "path": "extensions/qa/shared-phone-pin-20261204/fixture.html",
+      "sha256": "643b77b649b9699a0f277afcedbedb3d8fefc3b39d1e8617caca84122b4aecf8",
+      "bytes": 261
+    },
+    {
+      "path": "extensions/qa/shared-phone-pin-20261204/fixture.tsx",
+      "sha256": "ceb980414c2202d2dccdfa648816e2d5c0952659bed5aa68d4699592dddc1b37",
+      "bytes": 4818
+    },
+    {
+      "path": "extensions/src/core/lobby-pin-policy.test.ts",
+      "sha256": "6438bb412d2d42e7c8c5c0dd73df89af8c576af5d83dd431ee4e2e926ab07ac2",
+      "bytes": 2829
+    },
+    {
+      "path": "extensions/src/core/studio-timeline-schema.ts",
+      "sha256": "0857d48e55c1ae801b47d77b0149e931054962db66c5b8940e400f4b667ce8fc",
+      "bytes": 28742
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "sha256": "c66cfcf604416c1f481a5ee051c27c5cadbbdff4b111dfa722595d508f023358",
+      "bytes": 62615
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "sha256": "b43bab1d7776622cfd7ce7253926c2c6f1267b49ef4806acad63c38d7180f823",
+      "bytes": 58355
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "sha256": "bb4d3c6ce5824377058f1fed4cd150f9debe5d4a27a3a70dff3ca63e3608d75a",
+      "bytes": 63367
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "sha256": "6c729e9bf9962e3766a1276c56ceb0088e6cfa25c42c1128057beb14b48c0ff6",
+      "bytes": 64522
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "sha256": "3d2de527fda2148d677bbbd84880312e86b5c6dc627af0149844dce7dff226c7",
+      "bytes": 73783
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "sha256": "bc15b1611f2b78e63bd7a2ae60c80a90f103bc4a4ac76a1b3372181469ad029c",
+      "bytes": 62179
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "sha256": "7ae38b3be5b6e790be247752e24d788e8bdb9103892dc3f1f299e797a1efc249",
+      "bytes": 70109
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "sha256": "3a8122695e1665ca596aa60eda9a59cfec6788ec7c0c70529546e97bf47e9a7e",
+      "bytes": 62139
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "sha256": "2cb2e13e19e739e617323205e25a68b01ec70e07f1e05d56476f17c490041f4a",
+      "bytes": 69716
+    },
+    {
+      "path": "extensions/src/presentation/family-mixup/FamilyMixupLobby.tsx",
+      "sha256": "86de3de24abd0126b8d5c64511dd07577f1fde2b3f0fe7b075bbbdeda685dc8f",
+      "bytes": 4648
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/lobby-access.test.ts",
+      "sha256": "cb9e78214c10dd64d3e4d02ae530c492fbdb2a3af95b774f154362527910d8ad",
+      "bytes": 1968
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/lobby-access.ts",
+      "sha256": "ce64134b7754b868f071f9198bdab8bffc130f1c1eee169958090ee4b8499ae9",
+      "bytes": 604
+    },
+    {
+      "path": "extensions/src/presentation/room-join/contract.test.ts",
+      "sha256": "21a27f290144c88d1211306ec204761442410587557224831ae74474ea7db06a",
+      "bytes": 6001
+    },
+    {
+      "path": "extensions/src/presentation/room-join/contract.ts",
+      "sha256": "09fb4e6d4325d195191d8c5ff7e67ebaa11f503d758ed8284d8ba0cf879be785",
+      "bytes": 4154
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/native-room-panel.tsx",
+      "sha256": "b4681d2b4a13ede2a2cf8788f37b610b04edf4d9161f20b7ea8f2c726464daa2",
+      "bytes": 25916
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+      "sha256": "e872d7d50de8ab0f09e11342836b7af1b717864733f2deebed7def14e011b426",
+      "bytes": 17916
+    },
+    {
+      "path": "extensions/src/server/game/public-directory.test.ts",
+      "sha256": "4f358ff9cc74c86d602d36873e8f82852378ee2421175a34e191afebc82ea5a3",
+      "bytes": 21328
+    },
+    {
+      "path": "extensions/src/server/game/public-directory.ts",
+      "sha256": "b24a542adc246a2412d2b2667000089515fd231f1850c5ad7370ef1fe5e7715b",
+      "bytes": 8029
+    },
+    {
+      "path": "packages/web/src/features/game/components/GameSettingsModal/LobbyPresentationSettings.tsx",
+      "sha256": "c59b46778211ca1c79031ec980803815e283d03d2e388c1f9c836cdf0522f334",
+      "bytes": 6304
+    },
+    {
+      "path": "packages/web/src/features/game/components/GameSettingsModal/index.tsx",
+      "sha256": "c9fba22b6e2933f52241f93d806be8975515b6cb1f828bb6382bfd6ba7b12546",
+      "bytes": 5963
+    },
+    {
+      "path": "packages/web/src/features/game/components/GameSettingsModal/lobby-pin-settings.test.ts",
+      "sha256": "d2a6a315ac580de8bd4a8dedfeabb219d82448d05b8ae29d09a59f024e50cdca",
+      "bytes": 1876
+    },
+    {
+      "path": "packages/web/src/features/game/components/GameWrapper.tsx",
+      "sha256": "ab2713171d1e7d216bf817bdadebb41a763cbc5abd9acb39542eb0e98b6efb4f",
+      "bytes": 24534
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/PackageStage.tsx",
+      "sha256": "c0d10c6e9a9156ca5e7aadd4d61c15614c7d482fe981f81bbb85e87e21b725dd",
+      "bytes": 16211
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "sha256": "45859135c6febc346d17d22137607710b4dca3fffa19c5cf8aa15d606312fc00",
+      "bytes": 63920
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/lobby-directory.test.ts",
+      "sha256": "db94d2b4a46fe44fffd7c21d324e06ab998dad6aedac68156335c950ddac3b5c",
+      "bytes": 3877
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/lobby-directory.ts",
+      "sha256": "294e177f5b2656816ad6251dd5982e4fcd3ed33c3a5b45ef5f68414e6de77649",
+      "bytes": 4138
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/red-shared-pin.log",
+      "sha256": "51e252b7a0da447e6c3afae53e96a4bec54b953ca50c16ec58854e950cd0ce62",
+      "bytes": 5814
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/extension-tests-first.log",
+      "sha256": "1dd1b7e4fda2e7e13bd8795d497be04ce39bb69f8f396391e0b5b32eb54586ac",
+      "bytes": 6141
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/extension-tests.log",
+      "sha256": "faa9d8b9b4b8ad2fe4f2f6fcaca964f6c42e6b1be75e8f9873c776cd042df9f6",
+      "bytes": 830
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/web-tests-first.log",
+      "sha256": "4caaf7fbfafbd79757152eb1374c5f113d0633cf7c2f35eda3a2540ce2f65e79",
+      "bytes": 787
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/web-types.log",
+      "sha256": "8cdefc0984ad46fbeeebd9167e397e8acb010cc8c7f85b37c9735076a9568e2a",
+      "bytes": 157
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/web-types-retest.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/targeted-lint.log",
+      "sha256": "56c636469087e872b4a689c16f52c2e304b0734e62cecc0d37ac328e0523a5cc",
+      "bytes": 92
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/browser-first-loader-error.json",
+      "sha256": "aca01669d54df1718867ccdacf9d3c6810d36019777321f3e4415d5dfb9b7329",
+      "bytes": 425
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/browser-results.json",
+      "sha256": "7fa227c391e5d981480ddd51e44aa46ae2a49c2c5f9f96c92b1694353a2b9ef4",
+      "bytes": 85881
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/browser-final/browser-results.json",
+      "sha256": "ab81103c8b1c53db1d6d3f3da54d7e03b4ae91fdd90c9e827f42820e770bf462",
+      "bytes": 106663
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/browser-final/pin-family-mixup-390.jpg",
+      "sha256": "23f8cc73fd0e86cb75435d4e9fe56cb2f835ba3869779d879b02db278ee4f4ca",
+      "bytes": 11580
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-shared-pin-20261204-44c78323/.shared-pin-evidence/browser-final/pin-razzia-original-1440.jpg",
+      "sha256": "3087c9c5c1f6006d164718f619fb9d8fcaf0161fccdd2a4d4aa08ab8614e9531",
+      "bytes": 25872
+    }
+  ],
+  "visualInspection": [
+    "browser-final/pin-family-mixup-390.jpg",
+    "pin-razzia-original-1440.jpg"
+  ],
+  "savedGameMutation": false,
+  "phoneProviderMutation": false,
+  "productionDeployment": false,
+  "actualPstnAcceptance": "NOT_RUN; real Israeli and UK calls into the correct live PIN remain required"
+}

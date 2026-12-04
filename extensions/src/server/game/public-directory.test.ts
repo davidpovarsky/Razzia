@@ -124,7 +124,7 @@ describe("reconciled branch seating directory", () => {
     expect(getDirectory("web-only")).not.toHaveProperty("dialNumber")
   })
 
-  it("uses the UK shared line with a hidden code and registered names by default", () => {
+  it("uses the UK shared line with a visible mandatory code and registered names by default", () => {
     const extras = fixture()
     extras.scenes = {}
     const session = new ExtensionGameSession("test-default-lobby", extras)
@@ -132,7 +132,7 @@ describe("reconciled branch seating directory", () => {
     expect(policy).toEqual({
       joinMode: "phone-only",
       phoneRegion: "uk",
-      showPin: false,
+      showPin: true,
       playerDisplay: "registered",
     })
     const registered = entry("Registered contestant")
@@ -145,7 +145,7 @@ describe("reconciled branch seating directory", () => {
     })
     expect(live).toMatchObject({
       dialNumber: "+442079460000",
-      showPin: false,
+      showPin: true,
       roster: [
         {
           id: registered.rosterPlayerId,
@@ -212,6 +212,7 @@ describe("reconciled branch seating directory", () => {
     expect(buildLobbyDirectory(extras)).toEqual({
       isLive: false,
       joinMode: "phone-only",
+      showPin: true,
       dialNumber: "+44 20 0000 0000",
       instructions: ["Stay on the line."],
       roster: [],
@@ -329,6 +330,7 @@ describe("reconciled branch seating directory", () => {
     expect(result).toEqual({
       isLive: false,
       joinMode: "phone-only",
+      showPin: true,
       seatingPlan: true,
       representatives: [
         { table: 5, name: "QA Representative" },
@@ -393,6 +395,7 @@ describe("reconciled branch seating directory", () => {
     expect(buildLobbyDirectory(extras, () => live)).toEqual({
       isLive: true,
       joinMode: "phone-only",
+      showPin: true,
       representatives: [{ table: 7, name: "Current Representative" }],
       connectedTables: [7],
       dialNumber: "TEST-NO-CALLS",
@@ -549,4 +552,25 @@ describe("reconciled branch seating directory", () => {
       joinMode: "phone-only",
     })
   })
+})
+
+
+it("overrides the legacy Chani-shaped UK phone-only false flag without changing its saved settings", () => {
+  const extras = fixture(25, false)
+  extras.scenes = {}
+  extras.defaults.lobby = {
+    joinMode: "phone-only", phoneRegion: "uk", showPin: false, playerDisplay: "registered",
+  }
+  const before = JSON.stringify(extras)
+  const session = new ExtensionGameSession("isolated-legacy-room", extras)
+  const live = buildFullShowDirectory(extras, [], {
+    presentation: session.getLobbyPresentation(),
+    getAssignedDialNumber: () => undefined,
+    getSharedDialNumber: (region) => region === "uk" ? "+442079460000" : "+972795550000",
+  })
+  expect(live).toMatchObject({ joinMode: "phone-only", dialNumber: "+442079460000", showPin: true, pinRequired: true })
+  expect(buildLobbyDirectory(extras, () => live)).toMatchObject({ showPin: true, pinRequired: true })
+  expect(session.getLobbyPresentation().showPin).toBe(false)
+  expect(JSON.stringify(extras)).toBe(before)
+  expect(JSON.stringify(live)).not.toContain("+972795550000")
 })

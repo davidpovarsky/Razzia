@@ -1,3 +1,4 @@
+import { shouldShowLobbyPin } from "@razzia/extensions/core"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
 import NativeButton from "@razzia/web/components/Button"
@@ -1959,9 +1960,9 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                           }}
                         >
                           {!managerState.locked &&
-                            readPublicLobbyDirectory(
+                            shouldShowLobbyPin(readPublicLobbyDirectory(
                               extensionState?.extras.lobbyFullShow,
-                            )?.showPin === true && (
+                            )) && (
                               <>
                                 <span>{managerState.inviteCode}</span>
                               </>

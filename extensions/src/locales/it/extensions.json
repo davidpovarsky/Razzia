@@ -11,7 +11,8 @@
     "israel": "Israele",
     "uk": "Regno Unito",
     "showPin": "Mostra il PIN della sala",
-    "invalidPhone": "Inserisci un numero di telefono valido."
+    "invalidPhone": "Inserisci un numero di telefono valido.",
+    "pinRequired": "Il PIN della stanza è necessario per partecipare tramite questo numero di telefono condiviso."
   },
   "tabs": {
     "leaderboard": "Regole classifica",

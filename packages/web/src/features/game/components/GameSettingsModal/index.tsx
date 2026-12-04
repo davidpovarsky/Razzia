@@ -4,6 +4,7 @@ import {
 } from "@razzia/extensions/core"
 import { useExtensionState } from "@razzia/web/features/game/contexts/extension-state-context"
 import LobbyPresentationSettings from "./LobbyPresentationSettings"
+import { readPublicLobbyDirectory } from "../tadazz-show/lobby-directory"
 import {
   EndOnAllAnsweredSetting,
   RosterGameSettings,
@@ -37,9 +38,11 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
   const settings = hostRules(manager)
   const [open, setOpen] = useState(false)
   const [lobbyDraft, setLobbyDraft] = useState<LobbyPresentation>()
+  const extensionState = useExtensionState()
   const lobbyPolicy = lobbyPresentationSchema.safeParse(
-    useExtensionState()?.extras.hostLobbyPresentation,
+    extensionState?.extras.hostLobbyPresentation,
   ).data
+  const lobbyDirectory = readPublicLobbyDirectory(extensionState?.extras.lobbyFullShow)
   const { t } = useTranslation()
 
   const form = useForm<GameSettings>({
@@ -146,6 +149,7 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
                   <LobbyPresentationSettings
                     value={lobbyDraft}
                     onChange={setLobbyDraft}
+                    pinRequired={lobbyDirectory?.pinRequired}
                   />
                 )}
                 <RosterGameSettings

@@ -1,6 +1,7 @@
 import {
   isQuizExtrasV2,
   projectLobbyJoin,
+  shouldShowLobbyPin,
   type LobbyPhoneRegion,
   type LobbyPresentation,
   type AnyQuizExtras,
@@ -191,7 +192,8 @@ export function buildLobbyDirectory(
         joinMode: live.joinMode,
         ...(live.joinPrimary ? { joinPrimary: live.joinPrimary } : {}),
         ...(live.dialNumber ? { dialNumber: live.dialNumber } : {}),
-        ...(live.showPin !== undefined ? { showPin: live.showPin } : {}),
+        showPin: shouldShowLobbyPin(live),
+        ...(live.pinRequired === true ? { pinRequired: true } : {}),
         ...(live.showQr !== undefined ? { showQr: live.showQr } : {}),
       }
     : projectLobbyJoin(

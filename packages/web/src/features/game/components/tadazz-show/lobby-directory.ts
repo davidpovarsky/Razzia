@@ -1,6 +1,7 @@
 import {
   lobbyJoinModeSchema,
   lobbyJoinPrimarySchema,
+  shouldShowLobbyPin,
   type PublicFullShowData,
 } from "@razzia/extensions/core"
 
@@ -13,6 +14,7 @@ export interface PublicLobbyDirectory {
   joinMode?: PublicFullShowData["joinMode"]
   joinPrimary?: PublicFullShowData["joinPrimary"]
   showPin?: boolean
+  pinRequired?: boolean
   showQr?: boolean
   playerDisplay?: "hidden" | "connected" | "registered"
   animateConnections?: boolean
@@ -55,7 +57,10 @@ export function readPublicLobbyDirectory(
     ...(source.seatingPlan === true ? { seatingPlan: true } : {}),
     ...(joinMode.success ? { joinMode: joinMode.data } : {}),
     ...(joinPrimary.success ? { joinPrimary: joinPrimary.data } : {}),
-    ...(typeof source.showPin === "boolean" ? { showPin: source.showPin } : {}),
+    ...(typeof source.showPin === "boolean" || source.pinRequired === true
+      ? { showPin: shouldShowLobbyPin(source) }
+      : {}),
+    ...(source.pinRequired === true ? { pinRequired: true } : {}),
     ...(typeof source.showQr === "boolean" ? { showQr: source.showQr } : {}),
     ...(source.playerDisplay === "hidden" ||
     source.playerDisplay === "connected" ||

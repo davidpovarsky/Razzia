@@ -1,3 +1,4 @@
+import { shouldShowLobbyPin } from "@razzia/extensions/core"
 import { NativePublicContent } from "./tadazz-show/NativePublicContent"
 import {
   NativeGameFrame,
@@ -560,10 +561,10 @@ const GameWrapperView = ({
                                 </span>
                                 <span className="h-4 w-px bg-white/40 sm:h-5" />
                                 {(!isEnhancedQuiz ||
-                                  (
+                                  shouldShowLobbyPin(
                                     extensionState?.extras.lobbyFullShow as
-                                      { showPin?: boolean } | undefined
-                                  )?.showPin === true) && (
+                                      { showPin?: boolean; pinRequired?: boolean } | undefined,
+                                  )) && (
                                   <span>{inviteCode}</span>
                                 )}
                               </>

@@ -437,6 +437,7 @@ export function PackageStage({
               inviteCode: scene.inviteCode,
               joinMode: lobbyData?.joinMode,
               showPin: lobbyData?.showPin,
+              pinRequired: lobbyData?.pinRequired,
               origin: window.location.origin,
             }),
           }

@@ -107,3 +107,14 @@ it("accepts only authorized public display flags, never contact values", () => {
     readPublicLobbyDirectory({ playerDisplay: "expose-all", animateConnections: "true" }),
   ).toEqual({})
 })
+
+
+it("retains the server shared-PIN requirement through a stale false presentation preference", () => {
+  expect(readPublicLobbyDirectory({
+    joinMode: "phone-only", dialNumber: "+442079460000", pinRequired: true, showPin: false,
+    token: "PRIVATE",
+  })).toEqual({
+    joinMode: "phone-only", dialNumber: "+442079460000", pinRequired: true, showPin: true,
+  })
+  expect(readPublicLobbyDirectory({ showPin: false, pinRequired: "true" })).toEqual({ showPin: false })
+})
