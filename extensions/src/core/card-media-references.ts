@@ -27,6 +27,7 @@ export type MediaReferenceField =
   | "question.audio.revealResults"
   | "question.audio.effect"
   | "question.interlude.media"
+  | "question.interlude.song"
   | "question.decoration.lottie"
   | "scene.media"
   | "scene.lottie"
@@ -212,8 +213,9 @@ export const collectQuizMediaReferences = (
       }
 
       for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
-        if (effect.mode === "custom")
+        if (effect.mode === "custom") {
           addRef(qId, "question", qLabel, "question.audio.effect", effect.url)
+        }
       }
 
       const interludeUrl =
@@ -225,6 +227,16 @@ export const collectQuizMediaReferences = (
               }
             | undefined
         )?.mediaUrl
+
+      if (pq.interlude?.song?.url) {
+        addRef(
+          qId,
+          "question",
+          qLabel,
+          "question.interlude.song",
+          pq.interlude.song.url,
+        )
+      }
 
       if (interludeUrl) {
         addRef(
@@ -308,8 +320,9 @@ export const collectQuizMediaReferences = (
       }
 
       for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
-        if (effect.mode === "custom")
+        if (effect.mode === "custom") {
           addRef(qId, "question", qLabel, "question.audio.effect", effect.url)
+        }
       }
 
       const interludeUrl =
@@ -321,6 +334,16 @@ export const collectQuizMediaReferences = (
               }
             | undefined
         )?.mediaUrl
+
+      if (pq.interlude?.song?.url) {
+        addRef(
+          qId,
+          "question",
+          qLabel,
+          "question.interlude.song",
+          pq.interlude.song.url,
+        )
+      }
 
       if (interludeUrl) {
         addRef(
@@ -391,9 +414,11 @@ export const collectQuizMediaReferences = (
       if (scene.audio?.url && scene.audio.mode !== "mute") {
         addRef(sceneId, "scene", sLabel, "scene.audio", scene.audio.url)
       }
+
       for (const effect of Object.values(scene.audio?.effects ?? {})) {
-        if (effect.mode === "custom")
+        if (effect.mode === "custom") {
           addRef(sceneId, "scene", sLabel, "scene.audio.effect", effect.url)
+        }
       }
     }
   }
@@ -721,6 +746,11 @@ export const detachMediaFromShowData = <
       }
 
       if (pq.interlude) {
+        if (pq.interlude.song?.url && matchesTarget(pq.interlude.song.url)) {
+          delete pq.interlude.song
+          modified = true
+        }
+
         const interludeObj = pq.interlude as {
           url?: string
           mediaUrl?: string
@@ -835,6 +865,7 @@ export const detachMediaFromShowData = <
         }
         modified = true
       }
+
       for (const effect of Object.values(scene.audio?.effects ?? {})) {
         if (effect.url && matchesTarget(effect.url)) {
           effect.mode = "mute"

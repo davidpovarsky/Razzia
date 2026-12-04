@@ -24,6 +24,8 @@ export * from "./lottie"
 
 export * from "./media"
 
+export * from "./media-completion"
+
 export * from "./phone-roster"
 
 export * from "./roster-import"

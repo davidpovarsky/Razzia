@@ -362,6 +362,7 @@ const GameWrapperView = ({
             tadazzBackdrop.source === "static"
           }
           isManager={Boolean(manager && !isHostPresenting)}
+          canCompleteMedia={Boolean(manager && effectiveRole === "manager")}
           scenePresenterLabels={createScenePresenterLabels(t)}
           interludeLabels={{
             secondsRemaining: (seconds) =>
@@ -519,6 +520,9 @@ const GameWrapperView = ({
               <HostFooter active={manager && !isHostPresenting}>
                 <HostAudioControls
                   component={LegacyStageAudio}
+                  onCommand={(command) =>
+                    socket.emit(EXTENSION_EVENTS.COMMAND, command)
+                  }
                   extensionState={extensionState}
                   effectiveRole={effectiveRole}
                   manager={manager}

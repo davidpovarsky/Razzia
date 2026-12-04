@@ -529,7 +529,8 @@ export const StudioSceneEditor = () => {
     scene.kind === "media" ||
     scene.kind === "opening" ||
     scene.kind === "closing" ||
-    scene.kind === "animation"
+    scene.kind === "animation" ||
+    (scene.audio?.mode === "custom" && Boolean(scene.audio.url))
   const advanceItems = [
     {
       value: "auto",
@@ -2731,26 +2732,26 @@ export const StudioSceneEditor = () => {
           </div>
 
           {/* Media End Safety Fallback Timeout (when advance === "onMediaEnd") */}
-          {advanceMode === "onMediaEnd" && isCinemaCapableScene && (
+          {advanceMode === "onMediaEnd" && (
             <div className="flex flex-col gap-1.5">
               <label className="text-foreground text-xs font-bold">
                 {t(
-                  "extensions:studio.scene.mediaEndFallbackSeconds",
-                  "Media End Safety Timeout (5–300s)",
+                  "extensions:audio.mediaEndSafetySeconds",
+                  "Safety timeout (5–600 seconds)",
                 )}
               </label>
               <Input
                 data-testid="scene-media-end-fallback-input"
                 type="number"
                 min={5}
-                max={300}
+                max={600}
                 value={
                   "mediaEndFallbackMs" in scene &&
                   typeof scene.mediaEndFallbackMs === "number"
                     ? Math.round(scene.mediaEndFallbackMs / 1000)
                     : ""
                 }
-                placeholder="30"
+                placeholder={scene.audio?.mode === "custom" ? "600" : "30"}
                 onChange={(e) => {
                   const raw = e.target.value.trim()
 
@@ -2762,13 +2763,21 @@ export const StudioSceneEditor = () => {
                     return
                   }
 
-                  const sec = Math.max(5, Math.min(300, Number(raw) || 30))
+                  const sec = Math.max(5, Math.min(600, Number(raw) || 30))
                   updateSceneConfig(sceneId, {
                     mediaEndFallbackMs: Math.round(sec * 1000),
                   })
                 }}
                 variant="sm"
               />
+              <p className="text-muted-foreground text-xs">
+                {t("extensions:audio.mediaEndSafetyHelp")}
+              </p>
+              {scene.audio?.loop && (
+                <p className="text-muted-foreground text-xs">
+                  {t("extensions:audio.songLoopHelp")}
+                </p>
+              )}
             </div>
           )}
 

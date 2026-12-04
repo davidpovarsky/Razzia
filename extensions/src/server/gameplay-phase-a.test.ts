@@ -12,12 +12,14 @@ import {
   createDefaultQuizExtras,
   duplicateQuestion,
   generateQuestionIds,
+  interludeMediaCompletionSource,
   remapQuestionIds,
   removeQuestion,
   reorderQuestionIds,
   type QuizExtrasV1,
 } from "../core/index"
 import { ExtensionGameSession } from "./game/session"
+import { authoredScenePlayback } from "../presentation/media-completion-command"
 import { CompositeStorageError } from "./storage/error"
 import { CompositeStorageService } from "./storage/service"
 describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Data", () => {
@@ -1297,6 +1299,146 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
       await reachAnswers()
       expect(round.currentQuestionIndex).toBe(1)
       expect(session?.currentPhase).toBe("question")
+    })
+  })
+
+  describe("uploaded-song interludes through the real RoundManager", () => {
+    async function songInterlude(
+      advance: "auto" | "manual" | "onMediaEnd" = "onMediaEnd",
+    ) {
+      const game = setupGame()
+      const { session } = game
+
+      if (!session?.extras) {
+        throw new Error("fixture requires extras")
+      }
+
+      const qid = session.getQuestionId(0)
+
+      if (!qid) {
+        throw new Error("fixture requires question")
+      }
+
+      const interlude = {
+        kind: "title" as const,
+        durationMs: 1000,
+        advance,
+        mediaEndFallbackMs: 6000,
+        song: { url: "/media/song.wav", loop: false },
+      }
+      session.extras.perQuestion[qid].interlude = interlude
+      await game.start()
+      game.round.selectAnswer(game.p1Socket, [0])
+      game.round.selectAnswer(game.p2Socket, [1])
+      await vi.advanceTimersByTimeAsync(SECOND_MS)
+      expect(game.round.nextScreen()).toBe(true)
+      expect(game.round.currentStepName).toBe("interlude")
+      const snapshot = session.getStateSnapshot("manager", [])
+      const ended = {
+        v: 1,
+        gameId: "game-1",
+        action: "END_OR_SKIP_INTERLUDE",
+        requestId: "song-ended",
+        payload: {
+          reason: "ended",
+          epoch: snapshot.epoch,
+          interludeId: snapshot.extras.interludeId,
+          mediaId: interludeMediaCompletionSource(interlude)?.mediaId,
+        },
+      }
+
+      return { ...game, session, ended }
+    }
+    it("waits past the old slide duration for the real song, then advances exactly once", async () => {
+      const { round, session, ended, reachAnswers } = await songInterlude()
+      await vi.advanceTimersByTimeAsync(1500)
+      expect(round.currentStepName).toBe("interlude")
+      expect(() => session.handleCommand(ended, false)).toThrow("unauthorized")
+      session.handleCommand(ended, true)
+      await reachAnswers()
+      expect(round.currentQuestionIndex).toBe(1)
+      expect(() =>
+        session.handleCommand({ ...ended, requestId: "late-song" }, true),
+      ).toThrow("staleEpoch")
+      await vi.advanceTimersByTimeAsync(6000)
+      expect(round.currentQuestionIndex).toBe(1)
+    })
+    it("uses the server fallback when an uploaded song is missing or blocked", async () => {
+      const { round, reachAnswers } = await songInterlude()
+      await vi.advanceTimersByTimeAsync(5999)
+      expect(round.currentStepName).toBe("interlude")
+      await vi.advanceTimersByTimeAsync(1)
+      await reachAnswers()
+      expect(round.currentQuestionIndex).toBe(1)
+    })
+    it("pauses the bounded wait and cancels it when the manager skips", async () => {
+      const { round, session, ended, reachAnswers } = await songInterlude()
+      await vi.advanceTimersByTimeAsync(1500)
+      expect(round.pauseGame()).toBe(true)
+      const remaining = round.getPauseSnapshot().remainingMs
+      expect(remaining).toBe(4500)
+      expect(() => session.handleCommand(ended, true)).toThrow("gamePaused")
+      await vi.advanceTimersByTimeAsync(10000)
+      expect(round.currentStepName).toBe("interlude")
+      expect(round.resumeGame()).toBe(true)
+      session.handleCommand(
+        {
+          ...ended,
+          requestId: "manual-skip",
+          payload: { reason: "manual", epoch: session.currentEpoch },
+        },
+        true,
+      )
+      await reachAnswers()
+      await vi.advanceTimersByTimeAsync(4500)
+      expect(round.currentQuestionIndex).toBe(1)
+    })
+    it.each(["auto", "manual"] as const)(
+      "preserves legacy %s timing even with a song configured",
+      async (advance) => {
+        const { round, session, ended } = await songInterlude(advance)
+        session.handleCommand(ended, true)
+        expect(round.currentStepName).toBe("interlude")
+        await vi.advanceTimersByTimeAsync(1000)
+        expect(round.currentStepName === "interlude").toBe(advance === "manual")
+      },
+    )
+
+    it("retains the legacy manual song position while paused and after reconnect/resume", async () => {
+      const { round, session } = await songInterlude("manual")
+      await vi.advanceTimersByTimeAsync(700)
+      session.handleCommand(
+        {
+          v: 1,
+          gameId: "game-1",
+          action: "PAUSE_GAME",
+          payload: { epoch: session.currentEpoch },
+          requestId: "pause-song",
+        },
+        true,
+      )
+      await vi.advanceTimersByTimeAsync(20000)
+      expect(round.getPauseSnapshot().remainingMs).toBeNull()
+      expect(
+        authoredScenePlayback(session.getStateSnapshot("manager", []))
+          ?.elapsedMs,
+      ).toBe(700)
+      session.handleCommand(
+        {
+          v: 1,
+          gameId: "game-1",
+          action: "RESUME_GAME",
+          payload: { epoch: session.currentEpoch },
+          requestId: "resume-song",
+        },
+        true,
+      )
+      await vi.advanceTimersByTimeAsync(300)
+      expect(
+        authoredScenePlayback(session.getStateSnapshot("manager", []))
+          ?.elapsedMs,
+      ).toBe(1000)
+      expect(round.currentStepName).toBe("interlude")
     })
   })
 })

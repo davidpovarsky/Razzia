@@ -167,9 +167,8 @@ export function createSessionDelegate(
     },
     endOrSkipInterlude: () => ctx.round.endOrSkipInterlude(),
     getHistory: (qIdx) => ctx.round.getHistory(qIdx),
-    advanceTimelineScene: (sceneId, epoch, timelineStepIndex) =>
-      ctx.showCoordinator?.advanceScene(sceneId, epoch, timelineStepIndex) ??
-      false,
+    advanceTimelineScene: (...args) =>
+      ctx.showCoordinator?.advanceScene(...args) ?? false,
     previousTimelineScene: () => {
       const ok = ctx.showCoordinator?.previousScene() ?? false
 

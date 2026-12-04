@@ -117,7 +117,13 @@
     "musicLabel": "Müzik",
     "musicAutomatic": "Otomatik",
     "musicHelp": "Bu ekranın müziğini değiştirir. Sonraki ekranda otomatik müziğe dönülür.",
-    "musicUnavailable": "Bu müzik yüklenemedi. Başka bir parça seçin."
+    "musicUnavailable": "Bu müzik yüklenemedi. Başka bir parça seçin.",
+    "mediaEndSafetySeconds": "Azami bekleme süresi (5–600 saniye)",
+    "mediaEndSafetyHelp": "Medya oynatılamaz veya tamamlanamazsa bu süre sonunda gösteri ilerler. Manuel mod her zaman sunucuyu bekler.",
+    "songLoopHelp": "Döngüde oynatılan medya sabit süreyi kullanır. Şarkı bitince ilerlemek için döngüyü kapatın.",
+    "playOnce": "Bir kez oynat",
+    "duration": "Süre",
+    "durationAfterPreview": "Süre, önizlemeden sonra gösterilir."
   },
   "visuals": {
     "answerVisualTitle": "Cevap Görselleri",

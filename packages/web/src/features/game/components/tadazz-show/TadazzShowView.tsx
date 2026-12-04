@@ -2,6 +2,10 @@
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
 import NativeButton from "@razzia/web/components/Button"
 import { NativeAudioCuePlayer as AudioCuePlayer } from "./NativeAudioCuePlayer"
+import {
+  createMediaCompletionCommand,
+  mediaCompletionScope,
+} from "@razzia/extensions/presentation/media-completion-command"
 import { HostControlBar, HostFooter } from "@razzia/extensions/platform-ui"
 import { EVENTS, MEDIA_TYPES, QUIZZ_MODES } from "@razzia/common/constants"
 import { STATUS, type Status } from "@razzia/common/types/game/status"
@@ -636,10 +640,13 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       mode: stageRef.current?.mode ?? "idle",
     })
     const fullShow = steps.find((step) => step.op === "showFullShowScene")
+
     if (fullShow?.op === "showFullShowScene") {
       stageRef.current?.updateFullShowData?.(fullShow.data)
     }
+
     const recap = steps.find((step) => step.op === "showRoundRecap")
+
     if (recap?.op === "showRoundRecap") {
       stageRef.current?.updateRoundRecapPlayback?.(recap.playback)
     }
@@ -1143,7 +1150,27 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   // ── Cinematic overlay: opening compositor, media/opening/closing scenes ──
   const emitTimeline = useCallback(
     (action: "ADVANCE_TIMELINE_SCENE", reason: string) => {
-      if (!manager || !extensionState?.gameId || scene.kind !== "scene") {
+      if (
+        !manager ||
+        role !== "manager" ||
+        !extensionState?.gameId ||
+        scene.kind !== "scene"
+      ) {
+        return
+      }
+
+      if (reason === "mediaEnded") {
+        const command = createMediaCompletionCommand(extensionState, manager, {
+          source: "foreground",
+          url: scene.scene.mediaUrl ?? "",
+          reason: "ended",
+          completionScope: mediaCompletionScope(extensionState),
+        })
+
+        if (command) {
+          socket.emit(EXTENSION_EVENTS.COMMAND, command)
+        }
+
         return
       }
 
@@ -1160,7 +1187,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         requestId: `tadazz-${reason}-${extensionState.epoch}-${scene.stepIndex ?? 0}`,
       })
     },
-    [manager, extensionState, scene, socket],
+    [manager, role, extensionState, scene, socket],
   )
   const handleStageCue = useCallback(
     (cue: {
@@ -1289,6 +1316,9 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         data-testid="tadazz-cinematic-scene"
       >
         <CinematicLayerStack
+          key={
+            extensionState ? mediaCompletionScope(extensionState) : undefined
+          }
           sceneId={s.id ?? s.kind}
           sceneKind={kind}
           titleSlot={customScreen}
@@ -1334,6 +1364,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         data-testid="tadazz-interlude-media"
       >
         <CinematicLayerStack
+          key={extensionState?.extras.interludeId as string | undefined}
           sceneId={`interlude-${extensionState?.epoch ?? 0}`}
           sceneKind="media"
           titleSlot={customScreen}
@@ -1342,6 +1373,26 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           serverStartedAt={scene.startedAt}
           mediaUrl={scene.interlude.url}
           mediaType={scene.interlude.kind}
+          onForegroundMediaEnded={() => {
+            if (!extensionState) {
+              return
+            }
+
+            const command = createMediaCompletionCommand(
+              extensionState,
+              manager && role === "manager",
+              {
+                source: "foreground",
+                url: scene.interlude.url ?? "",
+                reason: "ended",
+                completionScope: mediaCompletionScope(extensionState),
+              },
+            )
+
+            if (command) {
+              socket.emit(EXTENSION_EVENTS.COMMAND, command)
+            }
+          }}
           mediaFit="contain"
           controlledPaused={isPaused}
           contrastOverlayOpacity={0}
@@ -1801,6 +1852,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           <HostFooter active={manager && !isHostPresenting}>
             {extensionState && (
               <AudioCuePlayer
+                extensionState={extensionState}
+                isManager={manager && role === "manager"}
+                onCommand={(command) =>
+                  socket.emit(EXTENSION_EVENTS.COMMAND, command)
+                }
                 playerEffects={role === "player"}
                 eventOnly={
                   role === "player" ||

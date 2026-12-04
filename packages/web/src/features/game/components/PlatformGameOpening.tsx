@@ -239,6 +239,7 @@ export function PlatformGameOpening({
       </div>
       <HostFooter active={manager && !isHostPresenting}>
         <NativeAudioCuePlayer
+          isManager={manager}
           audioExtras={audio}
           showTrack={showTrack}
           soundtrackSlot="openingIntro"

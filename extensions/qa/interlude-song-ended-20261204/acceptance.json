@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-04T00:34:40.056934+00:00",
+  "status": "passed",
+  "baseCommit": "bd0f84bd4269637aba66b3eb14a151fba4a98d72",
+  "sourceManifestSha256": "e9bc41878807de2ef5a737a1d25f91167a51029a957c1089882c9b848d2f95b2",
+  "sourceUnchangedDuringValidation": true,
+  "focusedTestFiles": 8,
+  "focusedTests": 122,
+  "newRegressionTests": 22,
+  "browserChecks": 24,
+  "browserVersion": "148.0.7778.97",
+  "browserFixtureSha256": "d5d920a80d25e14ad5dd01b39cc4e353f06ea7feeb2f5c4763e974c7c14bffc8",
+  "checks": [
+    {
+      "name": "focused-tests-final",
+      "exit": 0,
+      "seconds": 7.552,
+      "cwd": "/mnt/development/projects/tadazz-interlude-ended-20261203/extensions",
+      "argv": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "src/core/interlude-song.test.ts",
+        "src/server/game/media-completion-authority.test.ts",
+        "src/server/gameplay-phase-a.test.ts",
+        "src/server/game/studio-show-coordinator.test.ts",
+        "src/gameplay/timeline-runner.test.ts",
+        "src/server/session.test.ts",
+        "src/presentation/audio-effect-ownership.test.ts",
+        "src/presentation/game-audio-effects.test.ts"
+      ]
+    },
+    {
+      "name": "browser-final",
+      "exit": 0,
+      "seconds": 29.024,
+      "cwd": "/mnt/development/projects/tadazz-interlude-ended-20261203",
+      "argv": [
+        "node",
+        "extensions/qa/interlude-song-ended-20261204/browser-check.mjs"
+      ]
+    },
+    {
+      "name": "web-types-final",
+      "exit": 0,
+      "seconds": 11.179,
+      "cwd": "/mnt/development/projects/tadazz-interlude-ended-20261203",
+      "argv": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.app.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "socket-types-final",
+      "exit": 0,
+      "seconds": 5.132,
+      "cwd": "/mnt/development/projects/tadazz-interlude-ended-20261203",
+      "argv": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/socket/tsconfig.json",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "lint-final",
+      "exit": 0,
+      "seconds": 8.822,
+      "cwd": "/mnt/development/projects/tadazz-interlude-ended-20261203",
+      "argv": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--tsconfig=packages/web/tsconfig.app.json",
+        "extensions/src/core/card-media-references.ts",
+        "extensions/src/core/commands.ts",
+        "extensions/src/core/constants.ts",
+        "extensions/src/core/index.ts",
+        "extensions/src/core/interlude-song.test.ts",
+        "extensions/src/core/media-completion.ts",
+        "extensions/src/core/media.ts",
+        "extensions/src/core/studio-migrate.ts",
+        "extensions/src/core/studio-timeline-schema.ts",
+        "extensions/src/editor/components/InterludeSection.tsx",
+        "extensions/src/editor/editor-enhancement-panel.tsx",
+        "extensions/src/editor/media-reconciliation.ts",
+        "extensions/src/editor/media-urls.ts",
+        "extensions/src/gameplay/timeline-runner.ts",
+        "extensions/src/presentation/audio-cue-player.tsx",
+        "extensions/src/presentation/extension-stage-content.tsx",
+        "extensions/src/presentation/interlude-presenter.tsx",
+        "extensions/src/presentation/media-completion-command.ts",
+        "extensions/src/presentation/scene-presenter.tsx",
+        "extensions/src/server/game/media-completion-authority.test.ts",
+        "extensions/src/server/game/round-policy.ts",
+        "extensions/src/server/game/session-bridge.ts",
+        "extensions/src/server/game/session.ts",
+        "extensions/src/server/game/studio-show-coordinator.ts",
+        "extensions/src/server/gameplay-phase-a.test.ts",
+        "packages/socket/src/services/game/round-manager.ts",
+        "packages/web/src/features/game/components/GameWrapper.tsx",
+        "packages/web/src/features/game/components/PlatformGameOpening.tsx",
+        "packages/web/src/features/game/components/tadazz-show/NativeAudioCuePlayer.tsx",
+        "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+        "packages/web/src/features/game/components/tadazz-show/legacy-stage-elements.tsx",
+        "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx",
+        "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".wave-interlude-evidence/browser/autoplay-blocked.png",
+      "bytes": 39578,
+      "sha256": "dcf11b7eb311a7041290773495aea3c9c36c1185e5d2501b8d9a273357ac5750"
+    },
+    {
+      "path": ".wave-interlude-evidence/browser/fixture.mjs",
+      "bytes": 6613841,
+      "sha256": "d5d920a80d25e14ad5dd01b39cc4e353f06ea7feeb2f5c4763e974c7c14bffc8"
+    },
+    {
+      "path": ".wave-interlude-evidence/browser/host-song-controls.png",
+      "bytes": 39080,
+      "sha256": "a0dd0f0a5637f9172bd91b2e0a732f4c06ed0e85ce362956e538d31ae88ba095"
+    },
+    {
+      "path": ".wave-interlude-evidence/browser/natural-song-ended.png",
+      "bytes": 36349,
+      "sha256": "63c817022de5e5c2fa5c1956acbbb158993beef3ba7fdcfef1c9cf8e66774d25"
+    },
+    {
+      "path": ".wave-interlude-evidence/browser/paused-song-reconnect.png",
+      "bytes": 37376,
+      "sha256": "4d001445bcde32788106f5ccf063e05df0cf213fc1fc8f1add4344a8ea67ca72"
+    },
+    {
+      "path": ".wave-interlude-evidence/browser/server.cjs",
+      "bytes": 403413,
+      "sha256": "ada9455ea40d71d9172dec55d48b96b1156c46cedb59d5d8e3a19e2618f4a7da"
+    }
+  ],
+  "independentReview": {
+    "scope": "AudioCuePlayer lifecycle, current metadata clock, pause/reconnect/EOF, opening manager role, native command builder",
+    "result": "No further blocker after the opening authority and delayed metadata findings were corrected; source review only."
+  },
+  "productionChanged": false,
+  "releaseGates": [
+    "Integrate with latest live ancestry and preserve background additions",
+    "Four product builds and final application acceptance",
+    "Fresh live production pin and guarded deployment"
+  ],
+  "limitations": [
+    "Synthetic local authorized media and loopback Session/Coordinator fixture; no production data writes",
+    "No Socket.IO transport, physical projector or speaker-device acceptance",
+    "WebKit is not installed"
+  ]
+}

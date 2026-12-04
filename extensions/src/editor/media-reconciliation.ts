@@ -37,6 +37,11 @@ export function reconcileDeletedEditorMedia(
         }
       }
 
+      if (updatedItem.interlude?.song?.url === item.url) {
+        itemChanged = true
+        updatedItem.interlude = { ...updatedItem.interlude, song: undefined }
+      }
+
       if (updatedItem.background?.url === item.url) {
         itemChanged = true
         delete updatedItem.background
@@ -58,6 +63,7 @@ export function reconcileDeletedEditorMedia(
             }
           }
         }
+
         if (nextCues.effects) {
           nextCues.effects = { ...nextCues.effects }
           for (const [id, effect] of Object.entries(nextCues.effects)) {
@@ -70,6 +76,7 @@ export function reconcileDeletedEditorMedia(
             }
           }
         }
+
         updatedItem.audioCues = nextCues
       }
 
@@ -130,6 +137,7 @@ export function reconcileDeletedEditorMedia(
           }
           sChanged = true
         }
+
         if (nextScene.audio?.effects) {
           const effects = { ...nextScene.audio.effects }
           for (const [id, effect] of Object.entries(effects)) {

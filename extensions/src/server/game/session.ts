@@ -20,6 +20,8 @@ import {
   type PublicRankEntry,
   type RevealDistributionSnapshot,
   type SceneConfig,
+  interludeMediaCompletionSource,
+  interludeSafetyTimeoutMs,
   createShowThemeRegistry,
   type ShowThemeDefinition,
 } from "../../core/index"
@@ -53,6 +55,7 @@ export interface ExtensionSessionDelegate {
     sceneId?: string,
     epoch?: number,
     timelineStepIndex?: number,
+    mediaId?: string,
   ) => boolean
   previousTimelineScene?: () => boolean
   skipTimelineScene?: (
@@ -108,6 +111,9 @@ export class ExtensionGameSession {
   private readonly revealedMedia = new Set<string>()
   private readonly processedRequestIds = new Set<string>()
   private manualLeaderboardRequested = false
+  private interludeAttempt = 0
+  private interludePausedAt: number | null = null
+  private completedInterludeId: string | null = null
   private latestRevealDistribution: RevealDistributionSnapshot | null = null
   private viewingHistoryIndex: number | null = null
   private readonly storyTieChoices = new Map<string, number>()
@@ -230,7 +236,7 @@ export class ExtensionGameSession {
     return Boolean(this.extras.perQuestion[qId]?.interlude)
   }
 
-  getInterludeAdvance(questionIndex: number): "auto" | "manual" {
+  getInterludeAdvance(questionIndex: number): "auto" | "manual" | "onMediaEnd" {
     if (!this.extras?.questionIds) {
       return "manual"
     }
@@ -255,12 +261,21 @@ export class ExtensionGameSession {
       return 5000
     }
 
-    return this.extras.perQuestion[qId]?.interlude?.durationMs ?? 5000
+    const interlude = this.extras.perQuestion[qId]?.interlude
+
+    return interlude ? interludeSafetyTimeoutMs(interlude) : 5000
+  }
+
+  private getInterludeId(): string {
+    return `${this.getCurrentQuestionId() ?? ""}:${this.epoch}:${this.interludeAttempt}`
   }
 
   onInterludeStart(questionIndex: number): void {
     this.currentQuestionIndex = questionIndex
     this.phase = "interlude"
+    this.interludeAttempt += 1
+    this.interludePausedAt = null
+    this.completedInterludeId = null
     this.seq += 1
     this.startedAt = Date.now()
   }
@@ -447,6 +462,9 @@ export class ExtensionGameSession {
 
     if (forRole === "manager") {
       extrasPayload.hostLobbyPresentation = lobbyPolicy
+      // Only the host may browse saved audio references during the current room.
+      extrasPayload.hostAudioLibrary =
+        this.extras?.mediaCatalog?.filter((item) => item.type === "audio") ?? []
     }
 
     // Team scores and assignments
@@ -519,6 +537,20 @@ export class ExtensionGameSession {
       // Interlude
       if (this.phase === "interlude" && questionExtras.interlude) {
         extrasPayload.interlude = questionExtras.interlude
+        extrasPayload.interludeId = this.getInterludeId()
+        extrasPayload.sceneElapsedMs = Math.max(
+          0,
+          (this.interludePausedAt ?? Date.now()) - this.startedAt,
+        )
+
+        if (questionExtras.interlude.song) {
+          extrasPayload.sceneAudio = {
+            mode: "custom",
+            volume: 0.8,
+            loop: false,
+            ...questionExtras.interlude.song,
+          }
+        }
       }
     }
 
@@ -546,6 +578,7 @@ export class ExtensionGameSession {
 
           if (activeScene) {
             delete extrasPayload.cardAudioCues
+
             if (activeScene.themeOverrides) {
               extrasPayload.themeOverrides = activeScene.themeOverrides
             } else {
@@ -826,6 +859,13 @@ export class ExtensionGameSession {
           throw new Error("errors:extensions.pauseFailed")
         }
 
+        if (
+          this.phase === "interlude" &&
+          !this.showCoordinator?.isSceneActive()
+        ) {
+          this.interludePausedAt = Date.now()
+        }
+
         this.seq += 1
 
         break
@@ -836,6 +876,11 @@ export class ExtensionGameSession {
 
         if (!ok) {
           throw new Error("errors:extensions.resumeFailed")
+        }
+
+        if (this.phase === "interlude" && this.interludePausedAt !== null) {
+          this.startedAt += Date.now() - this.interludePausedAt
+          this.interludePausedAt = null
         }
 
         this.seq += 1
@@ -920,6 +965,31 @@ export class ExtensionGameSession {
           return { success: true, deduplicated: true, action: command.action }
         }
 
+        const interludeId = this.getInterludeId()
+
+        if (this.completedInterludeId === interludeId) {
+          return { success: true, deduplicated: true, action: command.action }
+        }
+
+        if (command.payload.reason === "ended") {
+          const qId = this.getCurrentQuestionId()
+          const interlude = qId
+            ? this.extras?.perQuestion[qId]?.interlude
+            : undefined
+          const media = interludeMediaCompletionSource(interlude)
+
+          if (
+            command.payload.epoch === undefined ||
+            command.payload.interludeId !== interludeId ||
+            interlude?.advance !== "onMediaEnd" ||
+            !media ||
+            media.loop ||
+            media.mediaId !== command.payload.mediaId
+          ) {
+            return { success: true, deduplicated: true, action: command.action }
+          }
+        }
+
         const ok =
           this.delegate?.endOrSkipInterlude?.(command.payload.reason) ?? false
 
@@ -927,6 +997,7 @@ export class ExtensionGameSession {
           throw new Error("errors:extensions.interludeAdvanceFailed")
         }
 
+        this.completedInterludeId = interludeId
         this.seq += 1
 
         break
@@ -1022,11 +1093,24 @@ export class ExtensionGameSession {
       }
 
       case "ADVANCE_TIMELINE_SCENE": {
+        const mediaEnded = command.payload.reason === "mediaEnded"
+
+        if (
+          mediaEnded &&
+          (command.payload.epoch === undefined ||
+            command.payload.timelineStepIndex === undefined ||
+            !command.payload.sceneId ||
+            !command.payload.mediaId)
+        ) {
+          return { success: true, deduplicated: true, action: command.action }
+        }
+
         const ok =
           this.delegate?.advanceTimelineScene?.(
             command.payload.sceneId,
             command.payload.epoch,
             command.payload.timelineStepIndex,
+            mediaEnded ? command.payload.mediaId : undefined,
           ) ?? false
 
         if (!ok) {
@@ -1043,6 +1127,11 @@ export class ExtensionGameSession {
       }
 
       case "SKIP_TIMELINE_SCENE": {
+        // Media completion is handled only by the identity-checked advance path.
+        if (command.payload.reason === "mediaEnded") {
+          return { success: true, deduplicated: true, action: command.action }
+        }
+
         const ok =
           this.delegate?.skipTimelineScene?.(
             command.payload.sceneId,
@@ -1051,10 +1140,6 @@ export class ExtensionGameSession {
           ) ?? false
 
         if (!ok) {
-          if (command.payload.reason === "mediaEnded") {
-            return { success: true, deduplicated: true, action: command.action }
-          }
-
           throw new Error("errors:extensions.sceneSkipFailed")
         }
 

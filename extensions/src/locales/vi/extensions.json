@@ -117,7 +117,13 @@
     "musicLabel": "Nhạc",
     "musicAutomatic": "Tự động",
     "musicHelp": "Đổi nhạc cho màn hình này. Màn hình tiếp theo sẽ tự động chọn nhạc.",
-    "musicUnavailable": "Không thể tải nhạc này. Hãy chọn bản nhạc khác."
+    "musicUnavailable": "Không thể tải nhạc này. Hãy chọn bản nhạc khác.",
+    "mediaEndSafetySeconds": "Thời gian chờ tối đa (5–600 giây)",
+    "mediaEndSafetyHelp": "Nếu nội dung không thể phát hoặc kết thúc, chương trình sẽ chuyển tiếp sau thời gian này. Chế độ thủ công luôn chờ người dẫn.",
+    "songLoopHelp": "Nội dung phát lặp dùng thời lượng cố định. Tắt phát lặp để chuyển tiếp khi bài hát kết thúc.",
+    "playOnce": "Phát một lần",
+    "duration": "Thời lượng",
+    "durationAfterPreview": "Thời lượng xuất hiện sau khi nghe thử."
   },
   "visuals": {
     "answerVisualTitle": "Hình ảnh câu trả lời",

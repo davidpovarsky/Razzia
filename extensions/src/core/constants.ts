@@ -63,7 +63,7 @@ export const INTERLUDE_KINDS = ["title", "image", "video", "countdown"] as const
 
 export type InterludeKind = (typeof INTERLUDE_KINDS)[number]
 
-export const INTERLUDE_ADVANCES = ["auto", "manual"] as const
+export const INTERLUDE_ADVANCES = ["auto", "manual", "onMediaEnd"] as const
 
 export type InterludeAdvance = (typeof INTERLUDE_ADVANCES)[number]
 

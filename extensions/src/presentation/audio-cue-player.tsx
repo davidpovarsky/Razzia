@@ -35,6 +35,7 @@ import {
 } from "../core/show-themes/audio"
 import { useOptionalShowTheme } from "./show-themes/context"
 import { usePlatformClosingState } from "./platform-closing"
+import type { AuthoredMediaCompletion } from "./media-completion-command"
 
 export { DEFAULT_CUE_URLS }
 
@@ -194,6 +195,7 @@ export interface AudioControlState {
   userPaused: boolean
   volume: number
   track: string
+  durationSeconds?: number
   tracks: ReadonlyArray<{
     value: string
     label: string
@@ -236,7 +238,17 @@ export interface AudioCuePlayerProps {
     url?: string
     volume?: number
     loop?: boolean
+    fadeMs?: number
+    startOffsetSeconds?: number
   } | null
+  /** Authoritative scope/clock for a song accompanying the active scene. */
+  scenePlayback?: {
+    completionScope: string
+    startedAt: number
+    elapsedMs: number
+  }
+  /** Already-authorized references from this room's saved media library. */
+  libraryTracks?: ReadonlyArray<{ value: string; label: string; url: string }>
   soundtrackSlot?: SoundtrackSlotId
   continuityKey?: string
   gameId?: string | null
@@ -264,13 +276,15 @@ export interface AudioCuePlayerProps {
   }
   soundtrackLabels?: Partial<Record<SoundtrackSlotId, string>>
   onPlaybackStarted?: (_identity: string) => void
-  onEnded?: () => void
+  onDuration?: (seconds: number, url: string) => void
+  onEnded?: (event: AuthoredMediaCompletion & { identity: string }) => void
   onError?: (_error: unknown) => void
 }
 
 interface DesiredTrack {
   /** The chosen authored recording owns music without an inferred phase effect. */
   sceneOwned?: true
+  completionScope?: string
   identity: string
   url: string
   volume: number
@@ -322,6 +336,8 @@ export const AudioCuePlayer = ({
   audioExtras: suppliedAudioExtras,
   cardAudioCues: suppliedCardAudioCues,
   sceneAudio: suppliedSceneAudio,
+  scenePlayback,
+  libraryTracks = [],
   soundtrackSlot,
   continuityKey,
   gameId,
@@ -346,6 +362,7 @@ export const AudioCuePlayer = ({
   },
   soundtrackLabels,
   onPlaybackStarted: onPlaybackStartedProp,
+  onDuration: onDurationProp,
   onEnded: onEndedProp,
   onError: onErrorProp,
 }: AudioCuePlayerProps) => {
@@ -362,6 +379,16 @@ export const AudioCuePlayer = ({
   // validated by the shared schema, independently of visual-theme selections.
   const cardAudioCues = suppliedCardAudioCues
   const sceneAudio = suppliedSceneAudio
+  const mediaClockRef = useRef({
+    scenePlayback,
+    paused,
+    startOffsetSeconds: sceneAudio?.startOffsetSeconds,
+  })
+  mediaClockRef.current = {
+    scenePlayback,
+    paused,
+    startOffsetSeconds: sceneAudio?.startOffsetSeconds,
+  }
   const effectAttemptsRef = useRef(new WeakMap<HTMLAudioElement, symbol>())
   const pendingEffectRef = useRef<{
     element: HTMLAudioElement
@@ -375,11 +402,13 @@ export const AudioCuePlayer = ({
   }, [gameId, activeCardKey, epoch])
   const callbacksRef = useRef({
     onPlaybackStartedProp,
+    onDurationProp,
     onEndedProp,
     onErrorProp,
   })
   callbacksRef.current = {
     onPlaybackStartedProp,
+    onDurationProp,
     onEndedProp,
     onErrorProp,
   }
@@ -388,7 +417,18 @@ export const AudioCuePlayer = ({
       callbacksRef.current.onPlaybackStartedProp?.(identity),
     [],
   )
-  const onEnded = useCallback(() => callbacksRef.current.onEndedProp?.(), [])
+  const onEnded = useCallback(
+    (track: DesiredTrack, reason: "ended" | "duration") => {
+      callbacksRef.current.onEndedProp?.({
+        identity: track.identity,
+        source: "soundtrack",
+        url: track.url,
+        completionScope: track.completionScope,
+        reason,
+      })
+    },
+    [],
+  )
   const onError = useCallback(
     (error: unknown) => callbacksRef.current.onErrorProp?.(error),
     [],
@@ -425,6 +465,10 @@ export const AudioCuePlayer = ({
   const finishedIdentityRef = useRef<string | null>(null)
   const playedSfxRef = useRef(new Set<string>())
   const [audioBlocked, setAudioBlocked] = useState(false)
+  const [trackDuration, setTrackDuration] = useState<{
+    identity: string
+    seconds: number
+  } | null>(null)
   const [failedTrackUrls, setFailedTrackUrls] = useState<ReadonlySet<string>>(
     () => new Set(),
   )
@@ -501,12 +545,20 @@ export const AudioCuePlayer = ({
   // Manual track previews apply only to the current show phase. On the next
   // scene transition, automatically resume the soundtrack chosen by the show.
   const [manualTrack, setManualTrack] = useState<{
-    slot: SoundtrackSlotId
+    value: string
     stageKey: string
   } | null>(null)
-  const stageKey = `${gameId ?? ""}:${screenKey ?? activeCardKey ?? ""}:${epoch ?? ""}:${phase ?? ""}:${soundtrackSlot ?? ""}:${continuityKey ?? ""}`
-  const liveSlotOverride =
-    manualTrack?.stageKey === stageKey ? manualTrack.slot : null
+  const stageKey = `${gameId ?? ""}:${screenKey ?? activeCardKey ?? ""}:${epoch ?? ""}:${phase ?? ""}:${soundtrackSlot ?? ""}:${continuityKey ?? ""}:${scenePlayback?.completionScope ?? ""}`
+  const liveChoice =
+    manualTrack?.stageKey === stageKey ? manualTrack.value : null
+  const liveSlotOverride = SOUNDTRACK_SLOT_IDS.includes(
+    liveChoice as SoundtrackSlotId,
+  )
+    ? (liveChoice as SoundtrackSlotId)
+    : null
+  const liveLibraryOverride = libraryTracks.find(
+    (track) => track.value === liveChoice,
+  )
   useEffect(() => {
     // Expired choices must not reappear when history returns to an earlier screen.
     setManualTrack((choice) => (choice?.stageKey === stageKey ? choice : null))
@@ -543,6 +595,22 @@ export const AudioCuePlayer = ({
           Boolean(resolveSoundtrack(slot, audioExtras)),
         )
       : []
+  const trackChoices =
+    showTrack === undefined
+      ? [
+          ...configuredSoundtrackSlots.map((slot) => ({
+            value: slot,
+            label: soundtrackLabels?.[slot] ?? slot,
+            disabled: failedTrackUrls.has(
+              resolveSoundtrack(slot, audioExtras)?.url ?? "",
+            ),
+          })),
+          ...libraryTracks.map((track) => ({
+            ...track,
+            disabled: failedTrackUrls.has(track.url),
+          })),
+        ]
+      : []
   const effectiveCueId: CueId | undefined =
     selectedSoundtrackSlot === "voting"
       ? "answersMusic"
@@ -568,6 +636,17 @@ export const AudioCuePlayer = ({
   const desired = useMemo<DesiredTrack | null>(() => {
     if (eventOnly || (platformClosed && selectedSoundtrackSlot !== "finale")) {
       return null
+    }
+
+    if (liveLibraryOverride && showTrack === undefined) {
+      return {
+        identity: `${gameId ?? "g"}:manual-library:${stageKey}:${liveLibraryOverride.value}:${liveLibraryOverride.url}`,
+        url: liveLibraryOverride.url,
+        volume: 0.8,
+        loop: false,
+        fadeMs: 400,
+        startOffsetSeconds: 0,
+      }
     }
 
     // A deliberate music choice uses the selected configured recording, even
@@ -638,14 +717,27 @@ export const AudioCuePlayer = ({
       sceneAudio?.url &&
       sceneAudio.mode !== "inherit"
     ) {
+      let elapsedMs = 0
+
+      if (scenePlayback) {
+        elapsedMs = paused
+          ? scenePlayback.elapsedMs
+          : Math.max(0, Date.now() - scenePlayback.startedAt)
+      }
+
       return {
         sceneOwned: true,
-        identity: `${gameId ?? "g"}:scene-music:${activeCardKey ?? continuityKey}:${sceneAudio.url}`,
+        completionScope: scenePlayback?.completionScope,
+        identity: `${gameId ?? "g"}:scene-music:${scenePlayback?.completionScope ?? stageKey}:${sceneAudio.url}:${sceneAudio.startOffsetSeconds ?? 0}:${sceneAudio.loop ?? true}`,
         url: sceneAudio.url,
         volume: sceneAudio.volume ?? 0.8,
         loop: sceneAudio.loop ?? true,
-        fadeMs: 400,
-        startOffsetSeconds: 0,
+        fadeMs: sceneAudio.fadeMs ?? 400,
+        startOffsetSeconds: resolveTimedAudioOffset({
+          elapsedMs,
+          startOffsetSeconds: sceneAudio.startOffsetSeconds,
+          loop: sceneAudio.loop,
+        }),
       }
     }
 
@@ -832,7 +924,9 @@ export const AudioCuePlayer = ({
     suppliedAudioExtras,
     stageOwnsReveal,
     liveSlotOverride,
+    liveLibraryOverride,
     sceneAudio,
+    scenePlayback,
     stageKey,
   ])
   const effectiveVolume = useCallback(
@@ -927,10 +1021,14 @@ export const AudioCuePlayer = ({
           continue
         }
 
+        audio.onended = null
+        audio.onerror = null
+        audio.onloadedmetadata = null
         audio.pause()
         audio.removeAttribute("src")
         audio.load()
       }
+      currentRef.current = null
       backgroundsRef.current = null
       sfxRef.current = null
       revealRef.current = null
@@ -981,6 +1079,9 @@ export const AudioCuePlayer = ({
       elements[activeIndexRef.current === 0 ? 1 : 0].pause()
       active.onended = () => {
         if (
+          desired.loop ||
+          paused ||
+          userPaused ||
           generationRef.current !== generation ||
           finishedIdentityRef.current === desired.identity
         ) {
@@ -995,7 +1096,7 @@ export const AudioCuePlayer = ({
         stopRemainingRef.current = null
         stopDeadlineRef.current = null
         finishedIdentityRef.current = desired.identity
-        onEnded()
+        onEnded(desired, "ended")
       }
       active.loop = desired.loop
       active.volume = effectiveVolume(desired)
@@ -1015,7 +1116,7 @@ export const AudioCuePlayer = ({
           stopRemainingRef.current = null
           stopDeadlineRef.current = null
           finishedIdentityRef.current = desired.identity
-          onEnded()
+          onEnded(desired, "duration")
         }, remaining)
       }
 
@@ -1023,6 +1124,13 @@ export const AudioCuePlayer = ({
     }
 
     const old = elements[activeIndexRef.current]
+
+    if (
+      current?.completionScope &&
+      current.completionScope !== desired?.completionScope
+    ) {
+      old.pause()
+    }
 
     if (showTrack !== undefined) {
       old.pause()
@@ -1066,10 +1174,56 @@ export const AudioCuePlayer = ({
     }
 
     next.currentTime = desired.startOffsetSeconds
+    next.onloadedmetadata = () => {
+      const latest = currentRef.current
+
+      if (
+        !latest ||
+        latest.identity !== desired.identity ||
+        elements[activeIndexRef.current] !== next ||
+        !Number.isFinite(next.duration)
+      ) {
+        return
+      }
+
+      setTrackDuration({ identity: latest.identity, seconds: next.duration })
+      callbacksRef.current.onDurationProp?.(next.duration, latest.url)
+      const clock = mediaClockRef.current
+
+      if (
+        latest.completionScope &&
+        clock.scenePlayback?.completionScope === latest.completionScope
+      ) {
+        const position = resolveTimedAudioOffset({
+          elapsedMs: clock.paused
+            ? clock.scenePlayback.elapsedMs
+            : Math.max(0, Date.now() - clock.scenePlayback.startedAt),
+          startOffsetSeconds: clock.startOffsetSeconds,
+          loop: latest.loop,
+          durationSeconds: next.duration,
+        })
+        const completed = !latest.loop && position >= next.duration
+
+        if (completed) {
+          // Reconnect/Automatic may arrive after a one-shot has already elapsed.
+          // Seeking to EOF must not let play() restart it or fabricate an ended command.
+          finishedIdentityRef.current = latest.identity
+        }
+
+        next.currentTime = Math.min(position, next.duration)
+
+        if (completed) {
+          next.pause()
+        }
+      }
+    }
     next.loop = desired.loop
     next.volume = desired.fadeMs > 0 ? 0 : effectiveVolume(desired)
     next.onended = () => {
       if (
+        desired.loop ||
+        paused ||
+        userPaused ||
         generationRef.current !== generation ||
         finishedIdentityRef.current === desired.identity
       ) {
@@ -1084,7 +1238,7 @@ export const AudioCuePlayer = ({
       stopRemainingRef.current = null
       stopDeadlineRef.current = null
       finishedIdentityRef.current = desired.identity
-      onEnded()
+      onEnded(desired, "ended")
     }
     next.onerror = () => {
       // Same-track state updates legitimately advance the generation while an
@@ -1138,7 +1292,18 @@ export const AudioCuePlayer = ({
     currentRef.current = desired
     activeIndexRef.current = nextIndex
 
-    if (!autoPlay || paused || userPaused || audioBlocked) {
+    if (next.readyState >= 1) {
+      next.onloadedmetadata(new Event("loadedmetadata"))
+    }
+
+    if (
+      !autoPlay ||
+      paused ||
+      userPaused ||
+      audioBlocked ||
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- The synchronous metadata callback above can mark this ref finished.
+      finishedIdentityRef.current === desired.identity
+    ) {
       old.pause()
 
       return
@@ -1147,6 +1312,12 @@ export const AudioCuePlayer = ({
     void next
       .play()
       .then(() => {
+        if (finishedIdentityRef.current === desired.identity) {
+          next.pause()
+
+          return
+        }
+
         if (generationRef.current !== generation) {
           return
         }
@@ -1195,12 +1366,15 @@ export const AudioCuePlayer = ({
             stopRemainingRef.current = null
             stopDeadlineRef.current = null
             finishedIdentityRef.current = desired.identity
-            onEnded()
+            onEnded(desired, "duration")
           }, desired.maxDurationMs)
         }
       })
       .catch((error: unknown) => {
-        if (generationRef.current !== generation) {
+        if (
+          generationRef.current !== generation ||
+          finishedIdentityRef.current === desired.identity
+        ) {
           return
         }
 
@@ -1312,6 +1486,7 @@ export const AudioCuePlayer = ({
     const stillCurrent = () =>
       generationRef.current === generation &&
       currentRef.current?.identity === current.identity &&
+      finishedIdentityRef.current !== current.identity &&
       elements[activeIndexRef.current] === active
     active.volume = effectiveVolume(current)
 
@@ -1359,7 +1534,7 @@ export const AudioCuePlayer = ({
               stopRemainingRef.current = null
               stopDeadlineRef.current = null
               finishedIdentityRef.current = current.identity
-              onEnded()
+              onEnded(current, "duration")
             }, current.maxDurationMs)
           }
         })
@@ -1696,7 +1871,12 @@ export const AudioCuePlayer = ({
     const { current } = currentRef
     const elements = backgroundsRef.current
 
-    if (!current || !elements || paused) {
+    if (
+      !current ||
+      !elements ||
+      paused ||
+      finishedIdentityRef.current === current.identity
+    ) {
       return
     }
 
@@ -1706,9 +1886,18 @@ export const AudioCuePlayer = ({
       return
     }
 
+    const stillCurrent = () =>
+      currentRef.current?.identity === current.identity &&
+      finishedIdentityRef.current !== current.identity &&
+      elements[activeIndexRef.current] === active
+
     void active
       .play()
       .then(() => {
+        if (!stillCurrent()) {
+          return
+        }
+
         if (!synchronizeShowTrack(active, current)) {
           return
         }
@@ -1725,16 +1914,24 @@ export const AudioCuePlayer = ({
           stopRemainingRef.current = remaining
           stopDeadlineRef.current = Date.now() + remaining
           stopTimerRef.current = setTimeout(() => {
+            if (!stillCurrent()) {
+              return
+            }
+
             active.pause()
             stopTimerRef.current = null
             stopRemainingRef.current = null
             stopDeadlineRef.current = null
             finishedIdentityRef.current = current.identity
-            onEnded()
+            onEnded(current, "duration")
           }, remaining)
         }
       })
       .catch((error: unknown) => {
+        if (!stillCurrent()) {
+          return
+        }
+
         setAudioBlocked(true)
         onError(error)
       })
@@ -1789,13 +1986,9 @@ export const AudioCuePlayer = ({
   }, [unlock])
 
   const selectTrack = (value: string) => {
-    if (
-      value &&
-      (!configuredSoundtrackSlots.includes(value as SoundtrackSlotId) ||
-        failedTrackUrls.has(
-          resolveSoundtrack(value as SoundtrackSlotId, audioExtras)?.url ?? "",
-        ))
-    ) {
+    const choice = trackChoices.find((track) => track.value === value)
+
+    if (value && (!choice || choice.disabled)) {
       return
     }
 
@@ -1803,7 +1996,7 @@ export const AudioCuePlayer = ({
     // allowing this selected recording to play instead of preserving an old pause.
     setAudioBlocked(false)
     setUserPaused(false)
-    setManualTrack(value ? { slot: value as SoundtrackSlotId, stageKey } : null)
+    setManualTrack(value ? { value, stageKey } : null)
   }
 
   return (
@@ -1863,17 +2056,12 @@ export const AudioCuePlayer = ({
             muted,
             userPaused,
             volume: masterVolume,
-            track: liveSlotOverride ?? "",
-            tracks:
-              showTrack === undefined
-                ? configuredSoundtrackSlots.map((slot) => ({
-                    value: slot,
-                    label: soundtrackLabels?.[slot] ?? slot,
-                    disabled: failedTrackUrls.has(
-                      resolveSoundtrack(slot, audioExtras)?.url ?? "",
-                    ),
-                  }))
-                : [],
+            track: liveChoice ?? "",
+            durationSeconds:
+              trackDuration?.identity === desired?.identity
+                ? trackDuration?.seconds
+                : undefined,
+            tracks: trackChoices,
             labels: controlLabels,
             unlock,
             toggleMute: () => setMuted((value) => !value),
@@ -1897,31 +2085,28 @@ export const AudioCuePlayer = ({
                 {controlLabels.enable}
               </PlatformButton>
             )}
-            {configuredSoundtrackSlots.length > 0 &&
-              showTrack === undefined && (
-                <label className="tz-x-pill flex items-center gap-2">
-                  <span>{controlLabels.track}</span>
-                  <select
-                    value={liveSlotOverride ?? ""}
-                    onChange={(event) => selectTrack(event.target.value)}
-                    className="rounded bg-black/30 px-2 py-1 text-white"
-                    data-testid="host-audio-track-select"
-                  >
-                    <option value="">{controlLabels.followShow}</option>
-                    {configuredSoundtrackSlots.map((slot) => (
-                      <option
-                        key={slot}
-                        value={slot}
-                        disabled={failedTrackUrls.has(
-                          resolveSoundtrack(slot, audioExtras)?.url ?? "",
-                        )}
-                      >
-                        {soundtrackLabels?.[slot] ?? slot}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
+            {trackChoices.length > 0 && showTrack === undefined && (
+              <label className="tz-x-pill flex items-center gap-2">
+                <span>{controlLabels.track}</span>
+                <select
+                  value={liveChoice ?? ""}
+                  onChange={(event) => selectTrack(event.target.value)}
+                  className="rounded bg-black/30 px-2 py-1 text-white"
+                  data-testid="host-audio-track-select"
+                >
+                  <option value="">{controlLabels.followShow}</option>
+                  {trackChoices.map((track) => (
+                    <option
+                      key={track.value}
+                      value={track.value}
+                      disabled={track.disabled}
+                    >
+                      {track.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <PlatformButton
               size="sm"
               type="button"

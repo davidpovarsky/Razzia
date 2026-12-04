@@ -1,0 +1,1585 @@
+{
+  "at": "2026-12-04T00:33:54.506Z",
+  "status": "passed",
+  "browser": "148.0.7778.97",
+  "checks": [
+    "one real decoded background song in the shared engine",
+    "onMediaEnd outlives the one-second visual duration",
+    "natural WAV ended advances the production session/coordinator exactly once",
+    "next silent scene disposes the outgoing song",
+    "actual host volume, mute and audio pause/resume control the one engine",
+    "authorized saved upload can be selected without a second playback owner",
+    "manual/live music choice ending does not advance or persist the show",
+    "Automatic restores the saved setting",
+    "Automatic does not restart an authored one-shot whose scene clock already elapsed",
+    "skip cancels the old song; its queued ended cannot advance a new scene using the same URL",
+    "authoritative show pause freezes song and scene progression",
+    "reconnect during show pause retains frozen song position without playing",
+    "resuming the reconnected paused song advances exactly once at its natural end",
+    "late media metadata after Pause uses the current frozen server clock",
+    "late-loaded paused song resumes and completes through the same one owner",
+    "reconnected presenter resumes the authoritative elapsed song with one owner",
+    "closing the presenter releases every media element",
+    "player phone has no background music or host controls",
+    "display playback has no authority to advance on ended",
+    "late reconnect does not restart a completed one-shot or fabricate a natural-ended command",
+    "missing uploaded file reaches the bounded server fallback without a fake ended",
+    "autoplay denial offers activation and reaches the same bounded fallback",
+    "loop plus onMediaEnd uses fixed-duration semantics; it cannot wait forever",
+    "no browser runtime errors"
+  ],
+  "captures": [
+    {
+      "name": "natural-song-ended",
+      "bytes": 36349,
+      "sha256": "63c817022de5e5c2fa5c1956acbbb158993beef3ba7fdcfef1c9cf8e66774d25"
+    },
+    {
+      "name": "host-song-controls",
+      "bytes": 39080,
+      "sha256": "a0dd0f0a5637f9172bd91b2e0a732f4c06ed0e85ce362956e538d31ae88ba095"
+    },
+    {
+      "name": "paused-song-reconnect",
+      "bytes": 37376,
+      "sha256": "4d001445bcde32788106f5ccf063e05df0cf213fc1fc8f1add4344a8ea67ca72"
+    },
+    {
+      "name": "autoplay-blocked",
+      "bytes": 39578,
+      "sha256": "dcf11b7eb311a7041290773495aea3c9c36c1185e5d2501b8d9a273357ac5750"
+    }
+  ],
+  "errors": [],
+  "diagnostics": {
+    "state": "<output id=\"state\" data-step=\"1\" data-role=\"manager\" data-paused=\"false\" data-epoch=\"2\">Stage 2 · manager</output>",
+    "audioState": "<span class=\"sr-only\" data-testid=\"audio-cue-player-state\" data-sfx-ducked=\"false\" data-cue-id=\"none\" data-soundtrack-slot=\"none\" data-should-play=\"false\" data-audio-url=\"\" data-audio-identity=\"\" data-audio-loop=\"false\" data-audio-start-offset=\"0\" data-audio-max-duration=\"\" data-audio-blocked=\"false\" data-audio-error=\"false\" data-audio-paused=\"false\"></span>",
+    "snapshot": {
+      "v": 1,
+      "gameId": "audio-browser-11",
+      "seq": 2,
+      "epoch": 2,
+      "phase": "scene",
+      "startedAt": 1796344434430,
+      "pause": {
+        "paused": false,
+        "remainingMs": null,
+        "deadline": null,
+        "phase": "scene",
+        "epoch": 2
+      },
+      "extras": {
+        "lobbyFullShow": {
+          "isLive": false,
+          "joinMode": "phone-only"
+        },
+        "hostLobbyPresentation": {
+          "joinMode": "phone-only"
+        },
+        "hostAudioLibrary": [
+          {
+            "name": "override.wav",
+            "type": "audio",
+            "url": "/media/override.wav"
+          }
+        ],
+        "voteCompletionReason": null,
+        "audio": {
+          "cues": {
+            "start": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "showQuestion": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "answersMusic": {
+              "source": "default",
+              "volume": 0.38,
+              "enabled": true,
+              "loop": true
+            },
+            "answerPressed": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "revealResults": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "leaderboard": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "podium1": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "podium2": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            },
+            "podium3": {
+              "source": "default",
+              "volume": 0.8,
+              "enabled": true,
+              "loop": false
+            }
+          },
+          "soundtrack": {
+            "openingIntro": {
+              "mode": "inherit",
+              "volume": 0.65,
+              "loop": false,
+              "fadeMs": 0,
+              "startOffsetSeconds": 0,
+              "maxDurationMs": 12000
+            },
+            "lobby": {
+              "mode": "inherit",
+              "volume": 0.2,
+              "loop": true,
+              "fadeMs": 650,
+              "startOffsetSeconds": 0
+            },
+            "roundStart": {
+              "mode": "inherit",
+              "volume": 0.46,
+              "loop": true,
+              "fadeMs": 650,
+              "startOffsetSeconds": 0
+            },
+            "question": {
+              "mode": "inherit",
+              "volume": 0.26,
+              "loop": true,
+              "fadeMs": 650,
+              "startOffsetSeconds": 0
+            },
+            "results": {
+              "mode": "inherit",
+              "volume": 0.3,
+              "loop": true,
+              "fadeMs": 400,
+              "startOffsetSeconds": 0
+            },
+            "leaderboard": {
+              "mode": "inherit",
+              "volume": 0.35,
+              "loop": true,
+              "fadeMs": 650,
+              "startOffsetSeconds": 0
+            },
+            "recap": {
+              "mode": "inherit",
+              "volume": 0.3,
+              "loop": true,
+              "fadeMs": 650,
+              "startOffsetSeconds": 0
+            },
+            "finale": {
+              "mode": "inherit",
+              "volume": 0.5,
+              "loop": true,
+              "fadeMs": 650,
+              "startOffsetSeconds": 0
+            }
+          }
+        },
+        "defaults": {
+          "showTheme": {
+            "id": "tadazz-classic",
+            "version": "1.0.0",
+            "overrides": {}
+          },
+          "newQuestionMode": "quiz",
+          "leaderboardPolicy": "cardOnly",
+          "advanceMode": "auto"
+        },
+        "activeTimelineStep": {
+          "id": "81cbd04f-fbb5-4bd7-be2a-e1e134e7aede",
+          "kind": "transition",
+          "sceneId": "ebdb7775-9fc3-4483-9370-4a9cec877bfd",
+          "questionOrdinal": 0,
+          "stepIndex": 1,
+          "totalSteps": 3,
+          "advance": "manual",
+          "startedAt": 1796344434430,
+          "durationMs": 1000,
+          "epoch": 2,
+          "seq": 2,
+          "scene": {
+            "id": "ebdb7775-9fc3-4483-9370-4a9cec877bfd",
+            "kind": "transition",
+            "title": "Next scene",
+            "advance": "manual",
+            "durationMs": 1000,
+            "mediaEndFallbackMs": 7000,
+            "audio": {
+              "mode": "mute",
+              "volume": 0,
+              "loop": false
+            }
+          }
+        },
+        "currentScene": {
+          "id": "ebdb7775-9fc3-4483-9370-4a9cec877bfd",
+          "kind": "transition",
+          "title": "Next scene",
+          "advance": "manual",
+          "durationMs": 1000,
+          "mediaEndFallbackMs": 7000,
+          "audio": {
+            "mode": "mute",
+            "volume": 0,
+            "loop": false
+          }
+        },
+        "sceneElapsedMs": 43,
+        "sceneAudio": {
+          "mode": "mute",
+          "volume": 0,
+          "loop": false
+        },
+        "timeline": [
+          {
+            "id": "585a352c-3fc7-431f-963e-8c013808e57d",
+            "kind": "transition",
+            "sceneId": "5c133259-adfd-4d52-9d37-c862075f83f2"
+          },
+          {
+            "id": "81cbd04f-fbb5-4bd7-be2a-e1e134e7aede",
+            "kind": "transition",
+            "sceneId": "ebdb7775-9fc3-4483-9370-4a9cec877bfd"
+          },
+          {
+            "id": "9223d2ec-9873-4ed8-88bf-e421c7cad6fc",
+            "kind": "question",
+            "questionId": "8d2b3971-7607-4839-81c3-9ec0e3573175"
+          }
+        ],
+        "scenes": {
+          "5c133259-adfd-4d52-9d37-c862075f83f2": {
+            "id": "5c133259-adfd-4d52-9d37-c862075f83f2",
+            "kind": "transition",
+            "title": "Uploaded song",
+            "advance": "onMediaEnd",
+            "durationMs": 1000,
+            "mediaEndFallbackMs": 7000,
+            "audio": {
+              "mode": "custom",
+              "url": "/media/song.wav",
+              "volume": 0.5,
+              "loop": true,
+              "fadeMs": 120,
+              "startOffsetSeconds": 0
+            }
+          },
+          "ebdb7775-9fc3-4483-9370-4a9cec877bfd": {
+            "id": "ebdb7775-9fc3-4483-9370-4a9cec877bfd",
+            "kind": "transition",
+            "title": "Next scene",
+            "advance": "manual",
+            "durationMs": 1000,
+            "mediaEndFallbackMs": 7000,
+            "audio": {
+              "mode": "mute",
+              "volume": 0,
+              "loop": false
+            }
+          }
+        },
+        "canPrevious": true,
+        "willReopenQuestion": false
+      }
+    },
+    "commands": [],
+    "audioEvents": [
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 1290.800000011921,
+        "time": 0.017
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 1291.3999999761581,
+        "time": 0.185
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 1293,
+        "time": 0.185
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 1351.199999988079,
+        "time": 0.185
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 1351.300000011921,
+        "time": 0.185
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 3634.599999964237,
+        "time": 2.4
+      },
+      {
+        "kind": "ended",
+        "url": "/media/song.wav",
+        "at": 3634.599999964237,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 3651.300000011921,
+        "time": 0
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 3652,
+        "time": 0
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 3780.099999964237,
+        "time": 0.005
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 3780.5,
+        "time": 0.038
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 3780.899999976158,
+        "time": 0.038
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 3785.099999964237,
+        "time": 0.038
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 3785.199999988079,
+        "time": 0.038
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 4278.300000011921,
+        "time": 0.449026
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 4344.599999964237,
+        "time": 0.511239
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 4363.899999976158,
+        "time": 0.511239
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/override.wav",
+        "at": 4373.199999988079,
+        "time": 0
+      },
+      {
+        "kind": "playing",
+        "url": "/media/override.wav",
+        "at": 4375.800000011921,
+        "time": 0.001881
+      },
+      {
+        "kind": "pause",
+        "url": "/media/override.wav",
+        "at": 6847.300000011921,
+        "time": 2.4
+      },
+      {
+        "kind": "ended",
+        "url": "/media/override.wav",
+        "at": 6847.399999976158,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 7155.599999964237,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 7155.599999964237,
+        "time": 2.4
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 7156.800000011921,
+        "time": 2.4
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 7456.800000011921,
+        "time": 0.004
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 7457.099999964237,
+        "time": 0.034
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 7457.099999964237,
+        "time": 0.034
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 7461.800000011921,
+        "time": 0.034
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 7461.800000011921,
+        "time": 0.034
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 7665.399999976158,
+        "time": 0.148229
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 7671.099999964237,
+        "time": 0.005
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 7671.300000011921,
+        "time": 0.013
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 7671.300000011921,
+        "time": 0.013
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 7674.5,
+        "time": 0.01328
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 7674.599999964237,
+        "time": 0.013311
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 8031.699999988079,
+        "time": 0.298366
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 8998.300000011921,
+        "time": 0.374859
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 9045.899999976158,
+        "time": 0.004
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 9046.099999964237,
+        "time": 0.03
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 9046.099999964237,
+        "time": 0.03
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 9051.800000011921,
+        "time": 0.03
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 9051.800000011921,
+        "time": 0.03
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 9582.399999976158,
+        "time": 0.469487
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 10842.599999964237,
+        "time": 0.557
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 10842.800000011921,
+        "time": 0.557
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 10842.899999976158,
+        "time": 0.557
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 10849.399999976158,
+        "time": 0.557
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 10963.800000011921,
+        "time": 0.557
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 12913.300000011921,
+        "time": 2.4
+      },
+      {
+        "kind": "ended",
+        "url": "/media/song.wav",
+        "at": 12913.399999976158,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 12921.800000011921,
+        "time": 0
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 12922.300000011921,
+        "time": 0
+      },
+      {
+        "kind": "pause",
+        "url": "/media/delayed.wav",
+        "at": 13031.599999964237,
+        "time": 0.004
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/delayed.wav",
+        "at": 14166.099999964237,
+        "time": 0.004
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/delayed.wav",
+        "at": 14166.399999976158,
+        "time": 0.088
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/delayed.wav",
+        "at": 14166.399999976158,
+        "time": 0.088
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/delayed.wav",
+        "at": 14169,
+        "time": 0.088
+      },
+      {
+        "kind": "playing",
+        "url": "/media/delayed.wav",
+        "at": 14232.099999964237,
+        "time": 0.088
+      },
+      {
+        "kind": "pause",
+        "url": "/media/delayed.wav",
+        "at": 16638.5,
+        "time": 2.4
+      },
+      {
+        "kind": "ended",
+        "url": "/media/delayed.wav",
+        "at": 16638.5,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/delayed.wav",
+        "at": 16647,
+        "time": 0
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/delayed.wav",
+        "at": 16647.899999976158,
+        "time": 0
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 16698.19999998808,
+        "time": 0.004
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 16698.5,
+        "time": 0.03
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 16699,
+        "time": 0.03
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 16702.19999998808,
+        "time": 0.03
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 16702.19999998808,
+        "time": 0.03
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 17740.5,
+        "time": 1.05
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 17740.69999998808,
+        "time": 1.073
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 17740.80000001192,
+        "time": 1.073
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 17747,
+        "time": 1.073
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 17747,
+        "time": 1.073
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 18362.599999964237,
+        "time": 0.005
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 18362.899999976158,
+        "time": 0.03
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 18363,
+        "time": 0.03
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 18366.099999964237,
+        "time": 0.03
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 18366.19999998808,
+        "time": 0.03
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 20850.19999998808,
+        "time": 2.4
+      },
+      {
+        "kind": "ended",
+        "url": "/media/song.wav",
+        "at": 20850.19999998808,
+        "time": 2.4
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 21174.19999998808,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 21174.69999998808,
+        "time": 2.4
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 21174.80000001192,
+        "time": 2.4
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 21174.80000001192,
+        "time": 2.4
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 21178,
+        "time": 2.4
+      },
+      {
+        "kind": "pause",
+        "url": "/media/missing.wav",
+        "at": 23029.899999976158,
+        "time": 0
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 23092.599999964237,
+        "time": 0.004
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 23093,
+        "time": 0.039
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 23093.80000001192,
+        "time": 0.039
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 23100.099999964237,
+        "time": 0.039
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 24680.099999964237,
+        "time": 0
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 24680.899999976158,
+        "time": 0
+      },
+      {
+        "kind": "loadedmetadata",
+        "url": "/media/song.wav",
+        "at": 24759.30000001192,
+        "time": 0.007
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 24759.80000001192,
+        "time": 0.052
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 24762.899999976158,
+        "time": 0.052
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 24772,
+        "time": 0.052
+      },
+      {
+        "kind": "playing",
+        "url": "/media/song.wav",
+        "at": 24772,
+        "time": 0.052
+      },
+      {
+        "kind": "pause",
+        "url": "/media/song.wav",
+        "at": 25729.899999976158,
+        "time": 0
+      },
+      {
+        "kind": "seeking",
+        "url": "/media/song.wav",
+        "at": 25730,
+        "time": 0
+      },
+      {
+        "kind": "seeked",
+        "url": "/media/song.wav",
+        "at": 25731.30000001192,
+        "time": 0
+      }
+    ],
+    "media": [
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.32000000000000006
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27999999999999997
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.36000000000000004
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.32000000000000006
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27999999999999997
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.10800000000000001
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 1
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      },
+      {
+        "src": "/media/song.wav",
+        "time": 0,
+        "paused": true,
+        "volume": 0.5
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+        "time": 0,
+        "paused": true,
+        "volume": 0.9
+      },
+      {
+        "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+        "time": 0,
+        "paused": true,
+        "volume": 0.8
+      },
+      {
+        "src": "/sounds/tadazz-confirm-20261108.mp3",
+        "time": 0,
+        "paused": true,
+        "volume": 0.7
+      },
+      {
+        "src": null,
+        "time": 0,
+        "paused": true,
+        "volume": 0.27
+      },
+      {
+        "src": "/tadazz-show/music/epic-main-menu.mp3",
+        "time": 0,
+        "paused": true,
+        "volume": 0
+      }
+    ]
+  },
+  "fixtureSha256": "d5d920a80d25e14ad5dd01b39cc4e353f06ea7feeb2f5c4763e974c7c14bffc8",
+  "scope": "Actual Chromium audio/host controls plus production session/coordinator over loopback; synthetic WAV assets, no production writes; WebKit not installed."
+}

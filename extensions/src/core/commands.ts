@@ -197,6 +197,7 @@ export const endOrSkipInterludeCommandSchema = z.strictObject({
       interludeId: z.string().optional(),
       reason: z.enum(["manual", "auto", "ended"]).optional(),
       epoch: z.number().int().optional(),
+      mediaId: z.string().min(1).max(8192).optional(),
     })
     .optional()
     .default({}),
@@ -218,6 +219,7 @@ export const advanceTimelineSceneCommandSchema = z.strictObject({
       timelineStepIndex: z.number().int().nonnegative().optional(),
       reason: z.enum(["manual", "auto", "mediaEnded"]).optional(),
       epoch: z.number().int().optional(),
+      mediaId: z.string().min(1).max(8192).optional(),
     })
     .optional()
     .default({}),

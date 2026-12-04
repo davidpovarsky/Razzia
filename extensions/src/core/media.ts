@@ -79,6 +79,7 @@ export const safeMediaUrlSchema = z
   .refine(isSafeMediaUrl, "errors:extensions.invalidMediaUrl")
 
 export const answerImageTreatmentSchema = z.literal("silhouette")
+
 export type AnswerImageTreatment = z.infer<typeof answerImageTreatmentSchema>
 
 export const answerVisualSchema = z
@@ -126,6 +127,14 @@ export const questionRevealSchema = z.strictObject({
 
 export type QuestionReveal = z.infer<typeof questionRevealSchema>
 
+export const interludeSongSchema = z.strictObject({
+  url: safeMediaUrlSchema,
+  volume: z.number().min(0).max(1).optional(),
+  loop: z.boolean().optional(),
+  fadeMs: z.number().int().min(0).max(5000).optional(),
+  startOffsetSeconds: z.number().min(0).max(3600).optional(),
+})
+
 export const interludeSchema = z
   .strictObject({
     kind: z.enum(INTERLUDE_KINDS),
@@ -134,6 +143,8 @@ export const interludeSchema = z
     durationMs: z.number().int().min(1000).max(30000),
     advance: z.enum(INTERLUDE_ADVANCES),
     audioCue: z.string().optional(),
+    song: interludeSongSchema.optional(),
+    mediaEndFallbackMs: z.number().int().min(500).max(600000).optional(),
   })
   .superRefine((data, ctx) => {
     if (data.url && !isSafeMediaUrl(data.url)) {
@@ -209,6 +220,17 @@ export function validateBundleMedia(bundle: {
               ok: false,
               path: `extras.perQuestion[${qId}].interlude.url`,
             }
+          }
+        }
+
+        const song = (
+          item?.interlude as { song?: { url?: unknown } } | undefined
+        )?.song
+
+        if (song?.url !== undefined && !isSafeMediaUrl(song.url)) {
+          return {
+            ok: false,
+            path: `extras.perQuestion[${qId}].interlude.song.url`,
           }
         }
 

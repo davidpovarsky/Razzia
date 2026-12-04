@@ -101,6 +101,17 @@ export const upgradeLegacyExtrasToV2 = (
           title: perQ.interlude.title ?? undefined,
           durationMs: perQ.interlude.durationMs,
           advance: perQ.interlude.advance,
+          mediaEndFallbackMs: perQ.interlude.mediaEndFallbackMs,
+          ...(perQ.interlude.song
+            ? {
+                audio: {
+                  mode: "custom" as const,
+                  volume: 0.8,
+                  loop: false,
+                  ...perQ.interlude.song,
+                },
+              }
+            : {}),
         }
         scenes[sceneId] = mediaScene
         timeline.push({
@@ -116,6 +127,17 @@ export const upgradeLegacyExtrasToV2 = (
           description: undefined,
           durationMs: perQ.interlude.durationMs,
           advance: perQ.interlude.advance,
+          mediaEndFallbackMs: perQ.interlude.mediaEndFallbackMs,
+          ...(perQ.interlude.song
+            ? {
+                audio: {
+                  mode: "custom" as const,
+                  volume: 0.8,
+                  loop: false,
+                  ...perQ.interlude.song,
+                },
+              }
+            : {}),
         }
         scenes[sceneId] = transitionScene
         timeline.push({

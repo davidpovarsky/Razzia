@@ -1,0 +1,185 @@
+{
+  "baseCommit": "bd0f84bd4269637aba66b3eb14a151fba4a98d72",
+  "files": [
+    {
+      "path": "extensions/qa/interlude-song-ended-20261204/browser-check.mjs",
+      "sha256": "3a5ee00f7d67694d4cb6e19686fb309ea6f0f2daf7624a78344bc3bb2cb24ef6"
+    },
+    {
+      "path": "extensions/qa/interlude-song-ended-20261204/fixture.tsx",
+      "sha256": "c0c5aaeb8a14d1796768f768b09f7e3e7d3e766ba7610885a4f7195d3ebc92a2"
+    },
+    {
+      "path": "extensions/qa/interlude-song-ended-20261204/server-fixture.ts",
+      "sha256": "b40dc1997cf50ff6a81bfefd15363085b20e40a4f57841e2da414f4ad3b5a361"
+    },
+    {
+      "path": "extensions/src/core/card-media-references.ts",
+      "sha256": "8f8d6262f18b43beef85ca72deb96be1bfd90fec824822157f644e7009c6b643"
+    },
+    {
+      "path": "extensions/src/core/commands.ts",
+      "sha256": "c70f9ae5ccc245cab79722d596f89ed0b2b3b79c6b68960fb110b46132ba587c"
+    },
+    {
+      "path": "extensions/src/core/constants.ts",
+      "sha256": "5d59e2c52cebf9d65e23293b56b664bbfe5991fdbb1d1257a571a34aa20f8d41"
+    },
+    {
+      "path": "extensions/src/core/index.ts",
+      "sha256": "69f019a492f4057efc4fbd9a9e9fd260bcb468d9870582cf8a6243223f024e00"
+    },
+    {
+      "path": "extensions/src/core/interlude-song.test.ts",
+      "sha256": "e8b79ed740a6075f31db97e8389616143c545d76e4c4ba1feb572c346a130b8e"
+    },
+    {
+      "path": "extensions/src/core/media-completion.ts",
+      "sha256": "5e01a582075045332c90f4dc8a7d9c90a3bde3955a5b36d6d712a91f91f94ebe"
+    },
+    {
+      "path": "extensions/src/core/media.ts",
+      "sha256": "522b319691420ea16c8b7cc225511a792fc045dd7af9a982a1753e0d12724d71"
+    },
+    {
+      "path": "extensions/src/core/studio-migrate.ts",
+      "sha256": "2fe1039e5faded828a3c3bcbab925fba6ac48b0d2abac0348608caea3cf24415"
+    },
+    {
+      "path": "extensions/src/core/studio-timeline-schema.ts",
+      "sha256": "b408cae61cedc4768e68bdce1a0cb70c99b9896dd8ed02573efeda24b9d35c47"
+    },
+    {
+      "path": "extensions/src/editor/components/InterludeSection.tsx",
+      "sha256": "e654d52c5585c2d05dd1db40afa1677669d083fab7e9f12b4a0b1b27ba53334e"
+    },
+    {
+      "path": "extensions/src/editor/editor-enhancement-panel.tsx",
+      "sha256": "daadbd07d998da9c62bf4a21f7f597a5bc80e9fcad474c73ee2acc74fa068169"
+    },
+    {
+      "path": "extensions/src/editor/media-reconciliation.ts",
+      "sha256": "5684cf047093c0b6fb8b42c9a12ca74be906de7397e2045b72992079eea3893f"
+    },
+    {
+      "path": "extensions/src/editor/media-urls.ts",
+      "sha256": "929945dbb249397d8a33489254b3cc7f47232ff33536acd1f70d8f29ad6b99d4"
+    },
+    {
+      "path": "extensions/src/gameplay/timeline-runner.ts",
+      "sha256": "8db6f1fa3d025e0227325e42f8e78d5668f50dfc01fe37b6e5c2006c9d465234"
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "sha256": "ac0c409917c493e9d00f574eb370e8a8ae159160ae645d886cf8203698b31342"
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "sha256": "47794c53281dd317e3ebc8f2c68c717d7af9f6fb36be5c4dcadd23175e2a4509"
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "sha256": "cd337495c10fcfa004496c032786dea10daf877ca6975528fb2ec330e7ccc0da"
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "sha256": "f46bfd38e822c1ffef5bf9ca6c743462196f2f22bfe41f567db97fc6d5f63c29"
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "sha256": "ea36e43139b18306f404b237354c356ac27650593e6170bc0c14fb221c68dd96"
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "sha256": "7eecfde503b544fee1aee1c9b60c78c7ca3abbec9e66eb50465c3abda87b9fd7"
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "sha256": "aa2fc7cb3322255ea89351d8c85eba0b799f9daec0e2d1e03b2690e8cac2be46"
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "sha256": "f0d57df6b4fd6b27c0d7f97447b8d738b0937dbc78a8e4fcde1d814bc78bda57"
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "sha256": "c9fccd41c980799aea2bebd802573d311dabf2fb09b4dca9d4885deadd824eca"
+    },
+    {
+      "path": "extensions/src/presentation/audio-cue-player.tsx",
+      "sha256": "c965d51d1da2112890b40608e860f1cd977124ce6067483361117994d18cf8ec"
+    },
+    {
+      "path": "extensions/src/presentation/extension-stage-content.tsx",
+      "sha256": "dfe31d3aac30fd539d31ff5529d12d1a1a6d6221d2b800f3157cfca9794c3c46"
+    },
+    {
+      "path": "extensions/src/presentation/interlude-presenter.tsx",
+      "sha256": "a91502f6376ee68d47d76c46b66b27465ad74aa37c2773b17aeb93ddea22eaae"
+    },
+    {
+      "path": "extensions/src/presentation/media-completion-command.ts",
+      "sha256": "ddb4137eb89db98c0149645b2aea96952cee7f3e712ba4e9be2cd5deebc443ce"
+    },
+    {
+      "path": "extensions/src/presentation/scene-presenter.tsx",
+      "sha256": "5eba679e3022b2b99c5fa1e9599851fe3359725e33789df4ef09a6813c6b11b5"
+    },
+    {
+      "path": "extensions/src/server/game/media-completion-authority.test.ts",
+      "sha256": "12257bf8ef26205ec580b728ae8ad09f965015b60d7184fe2bca4de2c864718a"
+    },
+    {
+      "path": "extensions/src/server/game/round-policy.ts",
+      "sha256": "70d6d21307ac34b36f281d22bb9c986a37e6298fbc6b3ee7c463bb06c161588a"
+    },
+    {
+      "path": "extensions/src/server/game/session-bridge.ts",
+      "sha256": "40161e07c5e29a909367143154d853dcbe27b0e0e2536af28b89e1e82711f3d9"
+    },
+    {
+      "path": "extensions/src/server/game/session.ts",
+      "sha256": "85ae29f0eb74b9cdd54c333b5a588b9345abf4e76056cbf0d246ede6cc732e01"
+    },
+    {
+      "path": "extensions/src/server/game/studio-show-coordinator.ts",
+      "sha256": "bf620d1012e80fd5a97b27dbc933d84201c352d6ac9addd703b7fc2319338b80"
+    },
+    {
+      "path": "extensions/src/server/gameplay-phase-a.test.ts",
+      "sha256": "1eea973665589b3d26dfc252cc4a701fc8e08bad1819709d34bb24ab0ce8928f"
+    },
+    {
+      "path": "packages/socket/src/services/game/round-manager.ts",
+      "sha256": "7fe5e55eaee8782ea0188581b3ae0f2b18e50272fda0d4108b8fcb3e58c38a0e"
+    },
+    {
+      "path": "packages/web/src/features/game/components/GameWrapper.tsx",
+      "sha256": "f49fd00a572bb57111915bf570143cbf6e2c49c266336d345409d839c417eb12"
+    },
+    {
+      "path": "packages/web/src/features/game/components/PlatformGameOpening.tsx",
+      "sha256": "519324faa534ec99def9278369ee69f7e61f6ddaabb7672ba167c716f6f8833c"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/NativeAudioCuePlayer.tsx",
+      "sha256": "e4d9e2b82e5ba5d80fa43d5d9c7a8fe8270b506415fa2d731fd70baa63fe0ddb"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "sha256": "646ae7844a321026974ac38b59cb0814913a7ea97d3fb5978b9ef87299182752"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/legacy-stage-elements.tsx",
+      "sha256": "d782d7fdc98d5dd0f3bdfa02cc6346108dcfec00e2296c8d654572e7f9be108d"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx",
+      "sha256": "fd456e9bf982a1113031b4c0f23784f53eee412b0832aacc91954d0809cdecb6"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+      "sha256": "2a925adb6236b86ab996a59d3ecef094677dea0e17484a08c4fc40e8ea4fa0ea"
+    }
+  ]
+}

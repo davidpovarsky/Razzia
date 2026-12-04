@@ -1,5 +1,7 @@
 import { PlatformButton } from "../../presentation/platform-controls"
-import type { CueId } from "@razzia/extensions/core"
+import type { CueId, ShowMediaCatalogItem } from "@razzia/extensions/core"
+import { useEffect, useState } from "react"
+import { AudioCuePlayer } from "../../presentation/audio-cue-player"
 import { Video, Image as ImageIcon } from "lucide-react"
 import {
   clsx,
@@ -8,6 +10,7 @@ import {
 } from "./utils"
 
 interface Props {
+  mediaCatalog?: ShowMediaCatalogItem[]
   activeQuestionId?: string
   currentPerQuestion?: PerQuestionExtras
   updateCurrentQuestionItem: (
@@ -18,6 +21,7 @@ interface Props {
 }
 
 export const InterludeSection = ({
+  mediaCatalog = [],
   activeQuestionId,
   currentPerQuestion,
   updateCurrentQuestionItem,
@@ -25,6 +29,12 @@ export const InterludeSection = ({
   tr,
 }: Props) => {
   const interlude = currentPerQuestion?.interlude
+  const [previewing, setPreviewing] = useState(false)
+  const [previewFailed, setPreviewFailed] = useState(false)
+  useEffect(() => {
+    setPreviewing(false)
+    setPreviewFailed(false)
+  }, [interlude?.song])
 
   return (
     <div className="flex flex-col gap-6" data-testid="panel-interlude">
@@ -50,6 +60,7 @@ export const InterludeSection = ({
               updateCurrentQuestionItem((item) => {
                 if (enabled) {
                   item.interlude = {
+                    ...item.interlude,
                     kind: item.interlude?.kind ?? "title",
                     title: item.interlude?.title ?? "",
                     durationMs: item.interlude?.durationMs ?? 5000,
@@ -230,7 +241,7 @@ export const InterludeSection = ({
                 {tr("interludes.advanceMode", "Advance Behavior")}
               </label>
               <div className="flex gap-2">
-                {(["auto", "manual"] as const).map((mode) => (
+                {(["auto", "manual", "onMediaEnd"] as const).map((mode) => (
                   <PlatformButton
                     size="sm"
                     key={mode}
@@ -250,15 +261,205 @@ export const InterludeSection = ({
                     )}
                     data-testid={`interlude-advance-${mode}`}
                   >
-                    {mode === "auto"
-                      ? tr("interludes.advanceAuto", "Automatic Advance")
-                      : tr(
+                    {
+                      {
+                        auto: tr("interludes.advanceAuto", "Automatic Advance"),
+                        manual: tr(
                           "interludes.advanceManual",
                           "Manual Manager Advance",
-                        )}
+                        ),
+                        onMediaEnd: tr(
+                          "studio.scene.advanceOnMediaEnd",
+                          "When media finishes",
+                        ),
+                      }[mode]
+                    }
                   </PlatformButton>
                 ))}
               </div>
+            </div>
+
+            <div
+              className="flex flex-col gap-2"
+              data-testid="interlude-song-config"
+            >
+              <label
+                className="text-foreground text-xs font-semibold"
+                htmlFor="interlude-song-select"
+              >
+                {tr("audio.musicLabel", "Music")}
+              </label>
+              <select
+                id="interlude-song-select"
+                value={interlude.song?.url ?? ""}
+                className="border-accent bg-background rounded-lg border p-2 text-sm"
+                onChange={(event) =>
+                  updateCurrentQuestionItem((item) => {
+                    if (item.interlude) {
+                      item.interlude.song = event.target.value
+                        ? { url: event.target.value, loop: false, volume: 0.8 }
+                        : undefined
+                    }
+                  })
+                }
+              >
+                <option value="">
+                  {tr("audio.none", "No background music")}
+                </option>
+                {interlude.song &&
+                  !mediaCatalog.some(
+                    (item) => item.url === interlude.song?.url,
+                  ) && (
+                    <option value={interlude.song.url}>
+                      {interlude.song.url.split("/").at(-1)}
+                    </option>
+                  )}
+                {mediaCatalog
+                  .filter((item) => item.type === "audio")
+                  .map((item) => (
+                    <option key={item.url} value={item.url}>
+                      {item.name}
+                    </option>
+                  ))}
+              </select>
+              {interlude.song && (
+                <>
+                  <label className="flex items-center gap-2 text-xs">
+                    <input
+                      type="checkbox"
+                      checked={interlude.song.loop ?? false}
+                      onChange={(event) =>
+                        updateCurrentQuestionItem((item) => {
+                          if (item.interlude?.song) {
+                            item.interlude.song.loop = event.target.checked
+                          }
+                        })
+                      }
+                    />
+                    {tr("audio.loop", "Loop Music")}
+                  </label>
+                  <label className="text-xs">
+                    {tr("audio.fade", "Fade ms")}
+                    <input
+                      type="number"
+                      min={0}
+                      max={5000}
+                      value={interlude.song.fadeMs ?? 400}
+                      onChange={(event) =>
+                        updateCurrentQuestionItem((item) => {
+                          if (item.interlude?.song) {
+                            item.interlude.song.fadeMs = Math.max(
+                              0,
+                              Math.min(5000, Number(event.target.value) || 0),
+                            )
+                          }
+                        })
+                      }
+                      className="border-accent bg-background ml-2 w-24 rounded border p-1"
+                    />
+                  </label>
+                  <label className="text-xs">
+                    {tr("studio.scene.overlays.startSec", "Start Time (s)")}
+                    <input
+                      type="number"
+                      min={0}
+                      max={3600}
+                      value={interlude.song.startOffsetSeconds ?? 0}
+                      onChange={(event) =>
+                        updateCurrentQuestionItem((item) => {
+                          if (item.interlude?.song) {
+                            item.interlude.song.startOffsetSeconds = Math.max(
+                              0,
+                              Math.min(3600, Number(event.target.value) || 0),
+                            )
+                          }
+                        })
+                      }
+                      className="border-accent bg-background ml-2 w-24 rounded border p-1"
+                    />
+                  </label>
+                  <PlatformButton
+                    size="sm"
+                    type="button"
+                    onClick={() => {
+                      setPreviewFailed(false)
+                      setPreviewing((value) => !value)
+                    }}
+                    data-testid="interlude-song-preview"
+                  >
+                    {previewing
+                      ? tr("audio.testStop", "Stop")
+                      : tr("audio.testPlay", "Play")}
+                  </PlatformButton>
+                  {previewing && (
+                    <AudioCuePlayer
+                      sceneAudio={{
+                        mode: "custom",
+                        loop: false,
+                        ...interlude.song,
+                      }}
+                      gameId="interlude-editor-preview"
+                      screenKey={activeQuestionId}
+                      onEnded={() => setPreviewing(false)}
+                      onError={() => {
+                        setPreviewing(false)
+                        setPreviewFailed(true)
+                      }}
+                    />
+                  )}
+                  {previewFailed && (
+                    <p role="status" className="text-xs">
+                      {tr(
+                        "cardAudio.previewError",
+                        "Audio preview could not start. Try again.",
+                      )}
+                    </p>
+                  )}
+                </>
+              )}
+              {interlude.advance === "onMediaEnd" && (
+                <>
+                  <label className="text-xs">
+                    {tr(
+                      "audio.mediaEndSafetySeconds",
+                      "Safety timeout (5–600 seconds)",
+                    )}
+                    <input
+                      type="number"
+                      min={5}
+                      max={600}
+                      value={(interlude.mediaEndFallbackMs ?? 600000) / 1000}
+                      onChange={(event) =>
+                        updateCurrentQuestionItem((item) => {
+                          if (item.interlude) {
+                            item.interlude.mediaEndFallbackMs =
+                              1000 *
+                              Math.max(
+                                5,
+                                Math.min(600, Number(event.target.value) || 5),
+                              )
+                          }
+                        })
+                      }
+                      className="border-accent bg-background ml-2 w-24 rounded border p-1"
+                    />
+                  </label>
+                  <p className="text-muted-foreground text-xs">
+                    {tr(
+                      "audio.mediaEndSafetyHelp",
+                      "If media cannot play, the safety timeout advances the show. Manual mode always waits for the host.",
+                    )}
+                  </p>
+                  {interlude.song?.loop && (
+                    <p className="text-muted-foreground text-xs">
+                      {tr(
+                        "audio.songLoopHelp",
+                        "Looping media follows the fixed duration. Turn looping off to advance when the song ends.",
+                      )}
+                    </p>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="flex flex-col gap-1.5">

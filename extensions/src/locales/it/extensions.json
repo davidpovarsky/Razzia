@@ -117,7 +117,13 @@
     "musicLabel": "Musica",
     "musicAutomatic": "Automatica",
     "musicHelp": "Cambia la musica di questa schermata. La schermata successiva ripristina la musica automatica.",
-    "musicUnavailable": "Impossibile caricare questa musica. Scegli un altro brano."
+    "musicUnavailable": "Impossibile caricare questa musica. Scegli un altro brano.",
+    "mediaEndSafetySeconds": "Tempo massimo (5–600 secondi)",
+    "mediaEndSafetyHelp": "Se il contenuto non può iniziare o terminare, questo tempo fa avanzare lo spettacolo. La modalità manuale attende sempre il conduttore.",
+    "songLoopHelp": "La riproduzione in ciclo segue la durata fissa. Disattiva il ciclo per avanzare alla fine del brano.",
+    "playOnce": "Riproduci una volta",
+    "duration": "Durata",
+    "durationAfterPreview": "La durata appare dopo un’anteprima."
   },
   "visuals": {
     "answerVisualTitle": "Immagini risposte",

@@ -117,7 +117,13 @@
     "musicLabel": "Musik",
     "musicAutomatic": "Automatisch",
     "musicHelp": "Ändert die Musik für diesen Bildschirm. Beim nächsten Bildschirm wird die Musik wieder automatisch gewählt.",
-    "musicUnavailable": "Diese Musik konnte nicht geladen werden. Wähle einen anderen Titel."
+    "musicUnavailable": "Diese Musik konnte nicht geladen werden. Wähle einen anderen Titel.",
+    "mediaEndSafetySeconds": "Maximale Wartezeit (5–600 Sekunden)",
+    "mediaEndSafetyHelp": "Wenn das Medium nicht starten oder enden kann, geht die Show nach dieser Zeit weiter. Im manuellen Modus wird immer auf den Spielleiter gewartet.",
+    "songLoopHelp": "Medien in Schleife folgen der festen Dauer. Schalte die Schleife aus, um am Ende des Lieds weiterzugehen.",
+    "playOnce": "Einmal abspielen",
+    "duration": "Dauer",
+    "durationAfterPreview": "Die Dauer wird nach einer Vorschau angezeigt."
   },
   "visuals": {
     "answerVisualTitle": "Antwort-Bilder",

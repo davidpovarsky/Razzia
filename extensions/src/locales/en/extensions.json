@@ -122,7 +122,13 @@
     "musicLabel": "Music",
     "musicAutomatic": "Automatic",
     "musicHelp": "Changes music for this screen. The next screen resumes automatic music.",
-    "musicUnavailable": "This music could not be loaded. Choose another track."
+    "musicUnavailable": "This music could not be loaded. Choose another track.",
+    "mediaEndSafetySeconds": "Safety timeout (5–600 seconds)",
+    "mediaEndSafetyHelp": "If media cannot play or finish, this timeout advances the show. Manual mode always waits for the host.",
+    "songLoopHelp": "Looping media follows the fixed duration. Turn looping off to advance when the song ends.",
+    "playOnce": "Play once",
+    "duration": "Duration",
+    "durationAfterPreview": "Duration is shown after a preview."
   },
   "visuals": {
     "answerVisualTitle": "Answer Visuals",

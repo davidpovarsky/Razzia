@@ -117,7 +117,13 @@
     "musicLabel": "音楽",
     "musicAutomatic": "自動",
     "musicHelp": "この画面の音楽を変更します。次の画面では自動選択に戻ります。",
-    "musicUnavailable": "この音楽を読み込めませんでした。別の曲を選択してください。"
+    "musicUnavailable": "この音楽を読み込めませんでした。別の曲を選択してください。",
+    "mediaEndSafetySeconds": "最大待機時間（5～600秒）",
+    "mediaEndSafetyHelp": "メディアを再生または終了できない場合、この時間が経過すると次に進みます。手動モードでは常に司会者の操作を待ちます。",
+    "songLoopHelp": "ループ再生では指定した時間で次に進みます。曲の終了時に進むにはループをオフにしてください。",
+    "playOnce": "1回再生",
+    "duration": "再生時間",
+    "durationAfterPreview": "プレビュー後に再生時間が表示されます。"
   },
   "visuals": {
     "answerVisualTitle": "選択肢の画像設定",

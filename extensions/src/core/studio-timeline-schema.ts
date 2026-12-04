@@ -139,11 +139,14 @@ export const sceneAudioSchema = z.strictObject({
   url: safeMediaUrlSchema.optional(),
   volume: z.number().min(0).max(1).default(0.8),
   loop: z.boolean().default(false),
+  fadeMs: z.number().int().min(0).max(5000).optional(),
+  startOffsetSeconds: z.number().min(0).max(3600).optional(),
 })
 
 export type SceneAudio = z.infer<typeof sceneAudioSchema>
 
 const sceneAppearanceFields = {
+  mediaEndFallbackMs: z.number().int().min(500).max(600000).optional(),
   background: cardBackgroundOverrideSchema.optional(),
   themeOverrides: scopedThemeOverridesSchema.optional(),
   audio: sceneAudioSchema.optional(),
@@ -231,7 +234,6 @@ export const mediaSceneSchema = z
       .enum(["holdFrame", "advanceNext", "fadeToTitle"])
       .default("holdFrame")
       .optional(),
-    mediaEndFallbackMs: z.number().int().min(500).max(600000).optional(),
     overlayAnimations: cinematicOverlayAnimationsArraySchema.optional(),
     ...sceneAppearanceFields,
   })
@@ -308,7 +310,6 @@ const cinematicBookendFields = {
   lottieFit: z.enum(["contain", "cover"]).default("contain").optional(),
   lottieLoop: z.boolean().default(true).optional(),
   lottieSpeed: z.number().min(0.25).max(3).default(1).optional(),
-  mediaEndFallbackMs: z.number().int().min(500).max(600000).optional(),
   overlayAnimations: cinematicOverlayAnimationsArraySchema.optional(),
 }
 
@@ -524,6 +525,7 @@ export function getLobbyPhoneRegion(number: string): "il" | "uk" | undefined {
 }
 
 /** Project only the chosen public line. Alternate numbers stay with the host. */
+// oxlint-disable-next-line eslint/max-params -- Preserve the existing authored, legacy, assigned and shared dial-in resolver contract.
 export function projectLobbyJoin(
   policy?: LobbyPresentation,
   legacy?: string,
@@ -540,7 +542,9 @@ export function projectLobbyJoin(
     region === "auto"
       ? (authored ?? policy?.dialNumbers?.il ?? policy?.dialNumbers?.uk)
       : (policy?.dialNumbers?.[region] ??
-        (authored && getLobbyPhoneRegion(authored) === region ? authored : undefined))
+        (authored && getLobbyPhoneRegion(authored) === region
+          ? authored
+          : undefined))
   const sharedLine = joinMode === "web-only" ? undefined : shared?.(region)
   const dialNumber = authoredLine ?? sharedLine ?? assigned?.(region)
   const usesSharedLine = Boolean(sharedLine && dialNumber === sharedLine)

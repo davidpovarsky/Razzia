@@ -21,6 +21,8 @@ export interface InterludePresenterProps {
   isManager?: boolean
   onAdvance?: () => void
   onSkip?: () => void
+  onMediaEnded?: (url: string) => void
+  paused?: boolean
   labels?: InterludePresenterLabels
   className?: string
 }
@@ -65,6 +67,8 @@ export const InterludePresenter = ({
   isManager = false,
   onAdvance: _onAdvance,
   onSkip,
+  onMediaEnded,
+  paused = false,
   labels,
   className,
 }: InterludePresenterProps) => {
@@ -72,6 +76,19 @@ export const InterludePresenter = ({
     hasSkipped: false,
   })
   const videoRef = useRef<HTMLVideoElement | null>(null)
+  useEffect(() => {
+    const video = videoRef.current
+
+    if (!video) {
+      return
+    }
+
+    if (paused) {
+      video.pause()
+    } else {
+      void video.play().catch(() => undefined)
+    }
+  }, [paused, interlude.url])
 
   // Reset skip state on new interlude or server timestamp change
   useEffect(() => {
@@ -171,7 +188,16 @@ export const InterludePresenter = ({
             <video
               ref={videoRef}
               src={interlude.url}
-              autoPlay
+              autoPlay={!paused}
+              onEnded={() => {
+                if (
+                  !paused &&
+                  interlude.advance === "onMediaEnd" &&
+                  interlude.url
+                ) {
+                  onMediaEnded?.(interlude.url)
+                }
+              }}
               controls
               playsInline
               className="max-h-[55vh] w-auto max-w-[85vw] rounded-2xl shadow-2xl"

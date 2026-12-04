@@ -653,7 +653,7 @@ export class RoundManager {
     return this.reopenQuestion(this.currentQuestion)
   }
   endOrSkipInterlude(): boolean {
-    if (!this.started) {
+    if (!this.started || this.paused) {
       return false
     }
 
@@ -1109,7 +1109,7 @@ export class RoundManager {
     const advanceMode =
       this.opts.getInterludeAdvance?.(this.currentQuestion) ?? "manual"
 
-    if (advanceMode === "auto") {
+    if (advanceMode === "auto" || advanceMode === "onMediaEnd") {
       this.scheduling.scheduleInterlude(
         this.opts.getInterludeDuration?.(this.currentQuestion) ?? 5000,
       )

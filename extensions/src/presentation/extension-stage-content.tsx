@@ -10,12 +10,17 @@ import {
   type InterludePresenterLabels,
 } from "./interlude-presenter"
 import { StageFitContainer } from "./stage-fit"
+import {
+  createMediaCompletionCommand,
+  mediaCompletionScope,
+} from "./media-completion-command"
 
 export type ExtensionStageContentProps = PropsWithChildren & {
   extensionState: ExtensionStateEnvelope | null
   openingPlaceholder: boolean
   tadazzEnabled: boolean
   isManager: boolean
+  canCompleteMedia?: boolean
   scenePresenterLabels: ScenePresenterProps["labels"]
   interludeLabels: InterludePresenterLabels
   onCommand: (command: ExtensionCommand) => void
@@ -27,6 +32,7 @@ export const ExtensionStageContent = ({
   openingPlaceholder,
   tadazzEnabled,
   isManager,
+  canCompleteMedia = isManager,
   scenePresenterLabels,
   interludeLabels,
   onCommand,
@@ -73,6 +79,7 @@ export const ExtensionStageContent = ({
     return (
       <StageFitContainer className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden p-1 sm:p-2 md:p-4">
         <ScenePresenter
+          key={mediaCompletionScope(extensionState)}
           step={activeStep}
           scene={currentScene}
           activeSceneData={activeSceneData}
@@ -83,20 +90,20 @@ export const ExtensionStageContent = ({
           epoch={extensionState.epoch}
           controlledPaused={extensionState.pause?.paused}
           isManager={isManager}
-          onMediaEnded={() => {
-            if (isManager && extensionState.gameId) {
-              onCommand({
-                v: 1,
-                gameId: extensionState.gameId,
-                action: "ADVANCE_TIMELINE_SCENE",
-                payload: {
-                  epoch: extensionState.epoch,
-                  sceneId: activeStep?.sceneId ?? currentScene?.id,
-                  timelineStepIndex: activeStep?.stepIndex,
-                  reason: "mediaEnded",
-                },
-                requestId: `media-end-${extensionState.epoch}-${activeStep?.stepIndex ?? 0}`,
-              })
+          onMediaEnded={(url) => {
+            const command = createMediaCompletionCommand(
+              extensionState,
+              canCompleteMedia,
+              {
+                source: "foreground",
+                url,
+                reason: "ended",
+                completionScope: mediaCompletionScope(extensionState),
+              },
+            )
+
+            if (command) {
+              onCommand(command)
             }
           }}
           onAdvance={() => {
@@ -134,9 +141,27 @@ export const ExtensionStageContent = ({
     return (
       <StageFitContainer className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden p-1 sm:p-2 md:p-4">
         <InterludePresenter
+          key={mediaCompletionScope(extensionState)}
           interlude={extensionState.extras.interlude as Interlude}
           serverStartedAt={extensionState.startedAt}
           isManager={isManager}
+          paused={extensionState.pause?.paused}
+          onMediaEnded={(url) => {
+            const command = createMediaCompletionCommand(
+              extensionState,
+              canCompleteMedia,
+              {
+                source: "foreground",
+                url,
+                reason: "ended",
+                completionScope: mediaCompletionScope(extensionState),
+              },
+            )
+
+            if (command) {
+              onCommand(command)
+            }
+          }}
           labels={interludeLabels}
           onSkip={() => {
             if (isManager && extensionState.gameId) {

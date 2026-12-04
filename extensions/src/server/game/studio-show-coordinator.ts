@@ -8,6 +8,7 @@ import {
   TimelineRunner,
   type TimelineStepState,
 } from "../../gameplay/timeline-runner"
+import { sceneMediaCompletionSource } from "../../core/media-completion"
 
 export interface StudioCoordinatorCallbacks {
   onStartQuestion: (questionIndex: number) => Promise<void> | void
@@ -349,10 +350,12 @@ export class StudioShowCoordinator {
    * Advances the current non-question scene.
    * Cancels any pending auto-advance timer to prevent double advances.
    */
+  // oxlint-disable-next-line eslint/max-params -- Add optional completion identity without breaking existing three-argument manual callers.
   advanceScene(
     sceneId?: string,
     epoch?: number,
     timelineStepIndex?: number,
+    mediaId?: string,
   ): boolean {
     if (this.phase !== "scene" || this.paused) {
       return false
@@ -370,6 +373,23 @@ export class StudioShowCoordinator {
     }
 
     const activeStep = this.runner.getCurrentStep()
+
+    if (mediaId !== undefined) {
+      const media = sceneMediaCompletionSource(activeStep?.scene)
+
+      if (
+        epoch === undefined ||
+        !sceneId ||
+        timelineStepIndex === undefined ||
+        activeStep?.advanceMode !== "onMediaEnd" ||
+        !media ||
+        media.loop ||
+        media.mediaId !== mediaId
+      ) {
+        return false
+      }
+    }
+
     const activeSceneId =
       activeStep?.item.kind !== "question"
         ? activeStep?.item.sceneId

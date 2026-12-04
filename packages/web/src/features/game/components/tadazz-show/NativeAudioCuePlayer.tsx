@@ -15,6 +15,15 @@ import { useEffect, useId } from "react"
 import { QUIZZ_MODES } from "@razzia/common/constants"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { useTranslation } from "react-i18next"
+import type {
+  ExtensionCommand,
+  ExtensionStateEnvelope,
+  ShowMediaCatalogItem,
+} from "@razzia/extensions/core"
+import {
+  authoredScenePlayback,
+  createMediaCompletionCommand,
+} from "@razzia/extensions/presentation/media-completion-command"
 
 /** Platform controls around the single shared music engine. */
 export function NativeAudioControls(state: AudioControlState) {
@@ -151,14 +160,40 @@ function HostMusicControls(state: AudioControlState) {
           </Tooltip>
         </div>
       )}
+      {state.durationSeconds !== undefined && (
+        <output
+          className="text-xs tabular-nums"
+          aria-label={t("extensions:audio.duration", "Duration")}
+          data-testid="host-audio-duration"
+        >
+          {Math.floor(state.durationSeconds / 60)}:
+          {Math.floor(state.durationSeconds % 60)
+            .toString()
+            .padStart(2, "0")}
+        </output>
+      )}
     </PlatformScope>
   )
 }
 
 export function NativeAudioCuePlayer(
-  props: AudioCuePlayerProps & { playerEffects?: boolean },
+  props: AudioCuePlayerProps & {
+    playerEffects?: boolean
+    extensionState?: ExtensionStateEnvelope | null
+    isManager?: boolean
+    onCommand?: (command: ExtensionCommand) => void
+  },
 ) {
-  const { playerEffects, ...engineProps } = props
+  const {
+    playerEffects,
+    extensionState,
+    isManager = false,
+    onCommand,
+    ...engineProps
+  } = props
+  const library = (
+    isManager ? extensionState?.extras.hostAudioLibrary : undefined
+  ) as ShowMediaCatalogItem[] | undefined
   const status = usePlayerStore((state) => state.status)
   const mode = usePlayerStore((state) => state.gameMode)
   const gameId = usePlayerStore((state) => state.gameId)
@@ -170,14 +205,16 @@ export function NativeAudioCuePlayer(
       status?.name !== "SHOW_RESULT" ||
       props.phase !== "SHOW_RESULT" ||
       props.paused
-    )
+    ) {
       return
-    const name =
-      mode === QUIZZ_MODES.SURVEY
-        ? "personal-survey"
-        : status.data.correct
-          ? "personal-correct"
-          : "personal-incorrect"
+    }
+
+    let name = "personal-survey"
+
+    if (mode !== QUIZZ_MODES.SURVEY) {
+      name = status.data.correct ? "personal-correct" : "personal-incorrect"
+    }
+
     window.dispatchEvent(
       new CustomEvent("tadazz:sfx", {
         detail: {
@@ -197,5 +234,37 @@ export function NativeAudioCuePlayer(
     props.epoch,
     props.paused,
   ])
-  return <Engine {...engineProps} renderControls={NativeAudioControls} />
+
+  return (
+    <Engine
+      {...engineProps}
+      showControls={Boolean(props.showControls && isManager)}
+      scenePlayback={authoredScenePlayback(extensionState ?? null)}
+      libraryTracks={library
+        ?.filter((item) => item.type === "audio")
+        .map((item) => ({
+          value: `media:${item.name}`,
+          label: item.name,
+          url: item.url,
+        }))}
+      onEnded={(event) => {
+        props.onEnded?.(event)
+
+        if (!extensionState) {
+          return
+        }
+
+        const command = createMediaCompletionCommand(
+          extensionState,
+          isManager,
+          event,
+        )
+
+        if (command) {
+          onCommand?.(command)
+        }
+      }}
+      renderControls={NativeAudioControls}
+    />
+  )
 }

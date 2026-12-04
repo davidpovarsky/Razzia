@@ -1,5 +1,6 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import type { TimelineItem, SceneConfig } from "../core/studio-timeline-schema"
+import { sceneMediaCompletionSource } from "../core/media-completion"
 
 export interface TimelineStepState {
   index: number
@@ -60,22 +61,10 @@ export function computeSceneSafetyTimeoutMs(
   }
 
   // AdvanceMode === "onMediaEnd"
-  const hasForegroundTimedMedia = Boolean(
-    scene &&
-    "mediaUrl" in scene &&
-    typeof scene.mediaUrl === "string" &&
-    scene.mediaUrl.trim().length > 0 &&
-    (("mediaType" in scene &&
-      (scene.mediaType === "video" || scene.mediaType === "audio")) ||
-      (!("mediaType" in scene) &&
-        /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a)$/iu.test(scene.mediaUrl))),
-  )
-  const isLooping = Boolean(
-    scene && "loop" in scene && (scene as { loop?: boolean }).loop === true,
-  )
+  const media = sceneMediaCompletionSource(scene)
 
   // Contradictory loop:true + onMediaEnd or non-video/audio scene falls back to bounded durationMs
-  if (!hasForegroundTimedMedia || isLooping) {
+  if (!media || media.loop) {
     return durationMs
   }
 
@@ -89,7 +78,13 @@ export function computeSceneSafetyTimeoutMs(
     Number.isFinite(explicitFallback) &&
     explicitFallback >= 500
   ) {
-    return Math.max(durationMs, explicitFallback)
+    return Math.min(600000, Math.max(durationMs, explicitFallback))
+  }
+
+  // A song accompanying a title/image can be longer than its visual duration.
+  // Missing media or denied autoplay still reaches a bounded authoritative fallback.
+  if (media.kind === "soundtrack") {
+    return 600000
   }
 
   // When durationMs is still at or below the 5000ms default, do not cut an 8s–25s clip at 5s;

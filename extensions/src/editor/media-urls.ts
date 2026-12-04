@@ -32,6 +32,10 @@ export function collectEditorMediaUrls(
         urls.add(pq.interlude.url)
       }
 
+      if (pq.interlude?.song?.url) {
+        urls.add(pq.interlude.song.url)
+      }
+
       for (const av of pq.answerVisuals ?? []) {
         if (av.url) {
           urls.add(av.url)
@@ -39,7 +43,9 @@ export function collectEditorMediaUrls(
       }
 
       for (const effect of Object.values(pq.audioCues?.effects ?? {})) {
-        if (effect.url && effect.mode === "custom") urls.add(effect.url)
+        if (effect.url && effect.mode === "custom") {
+          urls.add(effect.url)
+        }
       }
 
       if (pq.audioCues?.showQuestion?.url) {
@@ -70,7 +76,9 @@ export function collectEditorMediaUrls(
         }
 
         for (const effect of Object.values(scene.audio?.effects ?? {})) {
-          if (effect.url && effect.mode === "custom") urls.add(effect.url)
+          if (effect.url && effect.mode === "custom") {
+            urls.add(effect.url)
+          }
         }
 
         if (scene.audio?.url) {

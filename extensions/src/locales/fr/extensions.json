@@ -117,7 +117,13 @@
     "musicLabel": "Musique",
     "musicAutomatic": "Automatique",
     "musicHelp": "Change la musique de cet écran. L’écran suivant rétablit la musique automatique.",
-    "musicUnavailable": "Cette musique n’a pas pu être chargée. Choisissez une autre piste."
+    "musicUnavailable": "Cette musique n’a pas pu être chargée. Choisissez une autre piste.",
+    "mediaEndSafetySeconds": "Délai maximal (5–600 secondes)",
+    "mediaEndSafetyHelp": "Si le média ne peut pas démarrer ou se terminer, ce délai fait avancer le jeu. Le mode manuel attend toujours l’animateur.",
+    "songLoopHelp": "Un média en boucle suit la durée fixe. Désactivez la boucle pour avancer à la fin du morceau.",
+    "playOnce": "Lire une fois",
+    "duration": "Durée",
+    "durationAfterPreview": "La durée apparaît après un aperçu."
   },
   "visuals": {
     "answerVisualTitle": "Visuels des réponses",

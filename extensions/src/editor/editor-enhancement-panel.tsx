@@ -195,6 +195,7 @@ export const EditorEnhancementPanel = ({
 
         {activeTab === "interlude" && (
           <InterludeSection
+            mediaCatalog={extras.mediaCatalog}
             activeQuestionId={activeQuestionId}
             currentPerQuestion={currentPerQuestion}
             updateCurrentQuestionItem={updateCurrentQuestionItem}

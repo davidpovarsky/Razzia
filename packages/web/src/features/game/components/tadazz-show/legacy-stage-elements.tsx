@@ -7,6 +7,7 @@ import {
   type CardAudioOverrides,
   type CueId,
   type ExtensionStateEnvelope,
+  type ExtensionCommand,
   type HostPresenceSnapshot,
   type QuizExtrasV1,
   type TeamDefinition,
@@ -113,6 +114,7 @@ export function LegacyStageAudio({
   statusName,
   isHostPresenting,
   hasCompetingMediaAudio,
+  onCommand,
 }: Pick<
   Legacy,
   | "activePhaseCueId"
@@ -126,6 +128,7 @@ export function LegacyStageAudio({
   roomMediaReady: boolean
   statusName: Status | undefined
   isHostPresenting: boolean
+  onCommand: (command: ExtensionCommand) => void
 }) {
   const { t } = useTranslation()
   const themed = Boolean(extensionState && isTadazzShowActive(extensionState))
@@ -202,6 +205,9 @@ export function LegacyStageAudio({
       {" "}
       {extensionState && (!manager || roomMediaReady) && (
         <AudioCuePlayer
+          extensionState={extensionState}
+          isManager={Boolean(manager && effectiveRole === "manager")}
+          onCommand={onCommand}
           playerEffects={effectiveRole === "player"}
           eventOnly={effectiveRole === "player"}
           cueId={waitingForFinale ? undefined : activePhaseCueId}
@@ -224,6 +230,8 @@ export function LegacyStageAudio({
                       url?: string
                       volume?: number
                       loop?: boolean
+                      fadeMs?: number
+                      startOffsetSeconds?: number
                     }
                   | undefined) ?? currentSceneObj?.audio)
           }

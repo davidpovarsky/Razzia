@@ -102,7 +102,7 @@ export interface ScenePresenterProps {
   isManager?: boolean
   onAdvance?: () => void
   onSkip?: () => void
-  onMediaEnded?: () => void
+  onMediaEnded?: (url: string) => void
   onOverlayCompleted?: (overlayId: string) => void
   inlineLottieMap?: Record<string, Record<string, unknown> | string>
   interactiveEditorMode?: boolean
@@ -445,7 +445,11 @@ export const ScenePresenter = ({
 
     if (shouldAdvanceOnEnd && !isLoopingMedia && !mediaEndFiredRef.current) {
       mediaEndFiredRef.current = true
-      onMediaEnded?.()
+      onMediaEnded?.(
+        activeScene && "mediaUrl" in activeScene
+          ? (activeScene.mediaUrl ?? "")
+          : "",
+      )
     }
   }
 

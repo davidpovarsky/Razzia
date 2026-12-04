@@ -18,7 +18,9 @@ export interface ShowRoundHooks {
     totalQuestions: number
   }) => boolean
   hasInterlude?: (questionIndex: number) => boolean
-  getInterludeAdvance?: (questionIndex: number) => "auto" | "manual"
+  getInterludeAdvance?: (
+    questionIndex: number,
+  ) => "auto" | "manual" | "onMediaEnd"
   getInterludeDuration?: (questionIndex: number) => number
   onInterlude?: (questionIndex: number) => void
   getQuestionId?: (questionIndex: number) => string | undefined
