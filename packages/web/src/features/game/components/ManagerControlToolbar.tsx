@@ -451,7 +451,9 @@ export const ManagerControlToolbar = ({
     if (isLobby && onStartGame) {
       return {
         state: "start",
-        onClick: onStartGame,
+        // Enhanced rooms use the same authoritative route as the keyboard;
+        // retain the native callback only for a genuinely legacy surface.
+        onClick: gameId ? handleNextScreen : onStartGame,
         disabled: isPending,
       }
     }

@@ -1,4 +1,3 @@
-import { shouldShowLobbyPin } from "@razzia/extensions/core"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
 import NativeButton from "@razzia/web/components/Button"
@@ -21,6 +20,7 @@ import {
   type ExtensionStateEnvelope,
   type QuizExtrasV1,
   type QuestionReveal,
+  shouldShowLobbyPin,
   type TeamDefinition,
 } from "@razzia/extensions/core"
 import {
@@ -60,7 +60,6 @@ import {
 import Tooltip from "@razzia/web/components/Tooltip"
 import GameSettingsModal from "@razzia/web/features/game/components/GameSettingsModal"
 import HostPlayersModal from "@razzia/web/features/game/components/HostPlayersModal"
-import HostShortcutsDialog from "@razzia/web/features/game/components/HostShortcutsDialog"
 import ManagerControlToolbar from "@razzia/web/features/game/components/ManagerControlToolbar"
 import QuestionDialog from "@razzia/web/features/game/components/QuestionDialog"
 import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
@@ -1938,11 +1937,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             {(() => {
               if (manager) {
                 if (isHostPresenting) {
-                  return (
-                    <div className="absolute top-3 right-3 z-40">
-                      <HostShortcutsDialog compact />
-                    </div>
-                  )
+                  return null
                 }
 
                 return (

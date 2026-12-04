@@ -1,0 +1,508 @@
+{
+  "status": "passed",
+  "head": "0c7e90769d156413d7dc71eee260a79143740bcf",
+  "browser": "148.0.7778.97",
+  "sourceHashes": {
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": "0ee00ac1356812e9effc0690d746da1331f9e05e9b9b75f47cf548713290ae9c",
+    "packages/web/src/features/game/components/PlatformGameOpening.tsx": "39020ea9e5fa4b92977ee11ff07b18a24f44152ccccd732750f5fd56ff088fe8",
+    "packages/web/src/features/game/components/host-command-channel.ts": "c98695260a859dbba2ca8d4297c84363a508f35009b7b97670a9d9badb62d29e",
+    "packages/web/src/features/game/components/use-host-game-command.ts": "fb5bcd88208c6571c243c383fd435ef49f8e5b10144918ca1ca19fc9e171688d",
+    "packages/web/src/features/game/components/ManagerControlToolbar.tsx": "e73e2f8e4e468945485cf9a74a3758b858a7bde168090ac23fbae546817abfe6",
+    "packages/web/src/features/game/components/host-presentation-controller.ts": "add70cc8764ea041897ee938a077a14a04b541c910adb4387790682527d60e6a"
+  },
+  "checks": [
+    {
+      "name": "actual platform opening Start and Skip each receive a successful authoritative acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "empty native lobby rejects Start through its ACK without beginning the timeline",
+      "passed": true
+    },
+    {
+      "name": "ordinary manager login, native game creation, independent player and display join",
+      "passed": true,
+      "detail": {
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "syntheticOnly": true,
+        "settingsSwitches": [
+          {
+            "id": "",
+            "label": "Generate nicknames",
+            "checked": "false"
+          },
+          {
+            "id": "",
+            "label": "Answers only",
+            "checked": "false"
+          },
+          {
+            "id": "",
+            "label": "End timer when everyone has answered",
+            "checked": "false"
+          },
+          {
+            "id": "",
+            "label": "Auto-advance",
+            "checked": "false"
+          },
+          {
+            "id": "",
+            "label": "Phone Invite Only",
+            "checked": "false"
+          }
+        ]
+      }
+    },
+    {
+      "name": "enhanced lobby pointer Start uses canonical NEXT_SCREEN and reaches the authored first round",
+      "passed": true
+    },
+    {
+      "name": "full native host presentation hides the private keymap trigger, dialog, toolbar and footer",
+      "passed": true
+    },
+    {
+      "name": "native fullscreen keyboard advances through authored first round into real voting",
+      "passed": true
+    },
+    {
+      "name": "same mounted keyboard owner pauses and resumes authoritative countdown",
+      "passed": true
+    },
+    {
+      "name": "End Timer ACK resolves once, immediately shows the player's real score and holds results for Next",
+      "passed": true,
+      "detail": {
+        "endToPlayerMs": 165,
+        "points": 984
+      }
+    },
+    {
+      "name": "Previous requires the actual private confirmation and reopens the question under a fresh epoch",
+      "passed": true,
+      "detail": {
+        "previousEpoch": 2,
+        "reopenedEpoch": 3
+      }
+    },
+    {
+      "name": "player reconnect after Previous restores the question and rolled-back score, without old votes",
+      "passed": true
+    },
+    {
+      "name": "actual Socket.IO disconnect blocks mouse/keyboard and reconnect restores same room without buffered replay",
+      "passed": true
+    },
+    {
+      "name": "re-vote replaces the original question's score instead of scoring it twice",
+      "passed": true,
+      "detail": {
+        "correct": true,
+        "message": "game:correct",
+        "points": 898,
+        "myPoints": 898,
+        "rank": 1,
+        "aheadOfMe": null
+      }
+    },
+    {
+      "name": "manager page reload rejoins the authored second-round scene without starting over or advancing it",
+      "passed": true
+    },
+    {
+      "name": "second-round genuine vote and final leaderboard preserve exactly one contribution per question",
+      "passed": true,
+      "detail": {
+        "total": 1889
+      }
+    },
+    {
+      "name": "every opening/lobby/toolbar/keyboard command has a unique request id and matching ACK; the only rejection is the intentional empty lobby",
+      "passed": true,
+      "detail": {
+        "acknowledgedControls": 14,
+        "platformSetupCommands": 0
+      }
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "commands": [
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "epoch": 0,
+          "phase": "lobby"
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796353947266-3bb9afd7-2ba3-408c-a532-0c4381333c02"
+      },
+      "at": 1796353947345,
+      "ackId": "5",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796353947912
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "epoch": 0,
+          "phase": "lobby"
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796353949515-f3c6fcc8-ebf6-4f0a-b37d-7fabcbc04984"
+      },
+      "at": 1796353949603,
+      "ackId": "6",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796353950804
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "lobby",
+          "epoch": 0
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796353952049-c6c25c00-32dd-411f-a423-ee97d431d938"
+      },
+      "at": 1796353952276,
+      "ackId": "14",
+      "ack": {
+        "success": false,
+        "error": "errors:extensions.nextScreenFailed"
+      },
+      "ackAt": 1796353952455
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "lobby",
+          "epoch": 0
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796353975948-fb50b180-856d-483c-9f12-c8e5f326ef37"
+      },
+      "at": 1796353976156,
+      "ackId": "15",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796353977200
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "epoch": 1,
+          "phase": "scene"
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796353990807-2590eb31-a4d8-4e0b-8f59-06181892ab1c"
+      },
+      "at": 1796353990870,
+      "ackId": "16",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796353991272
+    },
+    {
+      "command": {
+        "action": "PAUSE_GAME",
+        "payload": {
+          "epoch": 2
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-PAUSE_GAME-1796353995637-12351bbd-3483-4332-8cb7-3f5bf4ec9431"
+      },
+      "at": 1796353995821,
+      "ackId": "17",
+      "ack": {
+        "success": true,
+        "action": "PAUSE_GAME"
+      },
+      "ackAt": 1796353996258
+    },
+    {
+      "command": {
+        "action": "RESUME_GAME",
+        "payload": {
+          "epoch": 2
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-RESUME_GAME-1796353997431-61ef76b9-6687-43ea-903a-6444d6dce52c"
+      },
+      "at": 1796353997566,
+      "ackId": "18",
+      "ack": {
+        "success": true,
+        "action": "RESUME_GAME"
+      },
+      "ackAt": 1796353997963
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "epoch": 2,
+          "questionIndex": 0
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-END_ANSWER_TIMER-1796353998836-f28aed00-b0cc-42ea-a99b-25fe20d47005"
+      },
+      "at": 1796353998922,
+      "ackId": "19",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796353999376
+    },
+    {
+      "command": {
+        "action": "PREVIOUS_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 2,
+          "confirmed": true
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-PREVIOUS_SCREEN-1796354009007-11a9cb1a-5ab9-4111-8c12-c6087a077e5c"
+      },
+      "at": 1796354009644,
+      "ackId": "20",
+      "ack": {
+        "success": true,
+        "action": "PREVIOUS_SCREEN"
+      },
+      "ackAt": 1796354014425
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 0,
+          "epoch": 3
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-END_ANSWER_TIMER-1796354026894-f9032fc7-7646-4ef7-8f83-5cb157efbf71"
+      },
+      "at": 1796354027152,
+      "ackId": "26",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796354027924
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 3
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796354030303-92f9a6b2-26da-46f2-b390-d03d860b31fe"
+      },
+      "at": 1796354030535,
+      "ackId": "27",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796354031639
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "scene",
+          "epoch": 4
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796354049417-9d935902-c275-4d63-a582-52ba4ba6e033"
+      },
+      "at": 1796354049968,
+      "ackId": "7",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796354052635
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 1,
+          "epoch": 5
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-END_ANSWER_TIMER-1796354056150-10348b1a-ef11-4216-a643-f83c063bf86c"
+      },
+      "at": 1796354056435,
+      "ackId": "8",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796354057166
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 5
+        },
+        "v": 1,
+        "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+        "requestId": "host-NEXT_SCREEN-1796354060566-67eeeab0-5d00-4fed-a47d-fb397a9168eb"
+      },
+      "at": 1796354061181,
+      "ackId": "9",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796354062320
+    }
+  ],
+  "connectionCounts": {
+    "host": 3,
+    "player": 2,
+    "display": 1
+  },
+  "gameId": "01a23f09-ecd3-74e8-9cbe-1b9e88bb07a6",
+  "inputTrace": [
+    {
+      "key": "ArrowRight",
+      "now": 1796353990786,
+      "stamp": 60249.60000002384,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": "ArrowRight",
+      "now": 1796353990864,
+      "stamp": 60275.19999998808,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": " ",
+      "now": 1796353995615,
+      "stamp": 65081.69999998808,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": " ",
+      "now": 1796353995801,
+      "stamp": 65103.60000002384,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": " ",
+      "now": 1796353997419,
+      "stamp": 66886.30000001192,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": " ",
+      "now": 1796353997546,
+      "stamp": 66896,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": "Enter",
+      "now": 1796353998813,
+      "stamp": 68125.10000002384,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": "Enter",
+      "now": 1796353998914,
+      "stamp": 68303.30000001192,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": "Escape",
+      "now": 1796354005330,
+      "stamp": 74460.89999997616,
+      "target": "DIV",
+      "testId": "game-viewport",
+      "active": "DIV",
+      "modal": false
+    },
+    {
+      "key": "Enter",
+      "now": 1796354023908,
+      "stamp": 93374.69999998808,
+      "target": "SECTION",
+      "testId": "tadazz-show",
+      "active": "SECTION",
+      "modal": false
+    },
+    {
+      "key": "Enter",
+      "now": 1796354023927,
+      "stamp": 93393.60000002384,
+      "target": "SECTION",
+      "testId": "tadazz-show",
+      "active": "SECTION",
+      "modal": false
+    }
+  ],
+  "loopbackOnly": true,
+  "productionAcceptance": false,
+  "ownedFixture": "two authored rounds, 2 native questions, 1 real browser player and independent display; no PSTN gateway claim"
+}
