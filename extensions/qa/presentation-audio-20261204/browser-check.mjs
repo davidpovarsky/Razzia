@@ -43,7 +43,7 @@ const roots = [
   path.join(root, "extensions/site/public"),
   path.join(root, "extensions/src/site/public"),
 ]
-const server = http.createServer((req, res) => {
+const serve = (req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://local").pathname)
   if (pathname === "/") {
     res.setHeader("Content-Type", "text/html")
@@ -93,6 +93,19 @@ const server = http.createServer((req, res) => {
     res.setHeader("Content-Length", size)
     fs.createReadStream(file).pipe(res)
   }
+}
+const server = http.createServer((req, res) => {
+  const latency = Math.max(
+    0,
+    Math.min(
+      2000,
+      Number(
+        new URL(req.url, "http://local").searchParams.get("qaDelayMs") ?? 0,
+      ),
+    ),
+  )
+  if (latency) setTimeout(() => serve(req, res), latency)
+  else serve(req, res)
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 const origin = "http://127.0.0.1:" + server.address().port
@@ -107,7 +120,9 @@ const browser = await (browserName === "webkit" ? webkit : chromium).launch(
         args: [
           "--no-sandbox",
           "--disable-dev-shm-usage",
-          "--autoplay-policy=no-user-gesture-required",
+          mode.startsWith("autoplay-scope")
+            ? "--autoplay-policy=user-gesture-required"
+            : "--autoplay-policy=no-user-gesture-required",
         ],
       },
 )
@@ -156,7 +171,19 @@ await page.addInitScript(() => {
       plays.push(attempt)
       latest.set(this, attempt)
     }
-    return play.call(this)
+    const pending = play.call(this)
+    const attempt = latest.get(this)
+    if (attempt)
+      pending.then(
+        () => {
+          attempt.resolvedAt = performance.now()
+        },
+        (error) => {
+          attempt.rejectedAt = performance.now()
+          attempt.errorName = error?.name
+        },
+      )
+    return pending
   }
 })
 const snap = () =>
@@ -189,7 +216,105 @@ let result = {
   startedAt: new Date().toISOString(),
 }
 try {
-  if (mode.startsWith("native-transition")) {
+  if (mode.startsWith("autoplay-scope")) {
+    const boundary = process.env.AUDIO_QA_BOUNDARY ?? "screen"
+    result.boundary = boundary
+    const patch = (n) =>
+      boundary === "epoch"
+        ? { epoch: n + 1 }
+        : boundary === "context"
+          ? { audioContext: n === 1 ? "gallery-preview" : "gameplay" }
+          : { screenKey: "scope-" + n }
+    await page.goto(origin + "?autoplayProbe=1", { waitUntil: "networkidle" })
+    await page.getByTestId("host-enable-audio").waitFor({ state: "visible" })
+    const blocked = await page.evaluate(() => window.__audioEvidence.plays)
+    verify(
+      "Browser actually rejects autoplay before consent",
+      blocked.some((p) => p.errorName === "NotAllowedError") &&
+        (await snap()).every((a) => a.paused),
+      { blocked, audio: await snap() },
+    )
+    await page.evaluate((p) => window.audioQa.configure(p), patch(1))
+    const count = await page.evaluate(() => window.__audioEvidence.plays.length)
+    await page.getByTestId("host-enable-audio").click()
+    await delay(180)
+    verify(
+      "Unlock never resurrects the abandoned " + boundary + " effect",
+      (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+        count && (await snap()).every((a) => a.paused),
+      await snap(),
+    )
+    await page.evaluate(() =>
+      window.audioQa.emit("round-launch", "after-real-gesture"),
+    )
+    await page.waitForFunction(
+      () =>
+        window.__audioEvidence.audios.some(
+          (a) =>
+            a.getAttribute("src") === "/tadazz-show/music/cutie-patootie.mp3" &&
+            !a.paused &&
+            a.currentTime > 0.1 &&
+            a.volume > 0,
+        ),
+      null,
+      { polling: 20 },
+    )
+    verify("A new effect decodes after explicit unlock", true, await snap())
+    await page.evaluate(() =>
+      window.audioQa.configure({ paused: true, autoPlay: false }),
+    )
+    const beforeSilent = await page.evaluate(
+      () => window.__audioEvidence.plays.length,
+    )
+    await page.evaluate(() =>
+      window.audioQa.emit("round-launch", "silent-preview"),
+    )
+    await delay(120)
+    verify(
+      "Silent paused preview emits no playback request",
+      (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+        beforeSilent && (await snap()).every((a) => a.paused),
+      await snap(),
+    )
+    const delayed = "/tadazz-show/music/cutie-patootie.mp3?qaDelayMs=900"
+    await page.evaluate((url) => {
+      const audio = window.audioQa.audio()
+      audio.effects = { "round-launch": { mode: "custom", url, volume: 0.4 } }
+      window.audioQa.configure({
+        paused: false,
+        autoPlay: true,
+        audioExtras: audio,
+      })
+    }, delayed)
+    await page.getByTestId("request-effect").click()
+    const pending = await page.evaluate(() =>
+      window.__audioEvidence.plays.at(-1),
+    )
+    verify(
+      "Real delayed media leaves a pending play promise",
+      pending.src === delayed && !pending.resolvedAt && !pending.rejectedAt,
+      pending,
+    )
+    await page.evaluate((p) => window.audioQa.configure(p), patch(2))
+    await delay(1150)
+    const settled = await page.evaluate(() =>
+      window.__audioEvidence.plays.at(-1),
+    )
+    verify(
+      "Late play cancellation cannot restart audio or report blocked",
+      settled.errorName === "AbortError" &&
+        (await snap()).every((a) => a.paused) &&
+        !(await page.getByTestId("host-enable-audio").isVisible()),
+      { settled, audio: await snap() },
+    )
+    await page.evaluate(() => window.audioQa.unmount())
+    await delay(100)
+    verify(
+      "Unmount pauses and releases all media sources",
+      (await snap()).every((a) => a.paused && !a.src),
+      await snap(),
+    )
+  } else if (mode.startsWith("native-transition")) {
     await page.goto(origin)
     await page.waitForFunction(() => window.nativeQa?.ready)
     await page.getByTestId("old-screen-cue").click()

@@ -387,5 +387,30 @@
         ]
       }
     }
+  },
+  "autoplayBoundaryChecks": {
+    "browser": "chromium",
+    "actualBrowserPolicy": "user-gesture-required",
+    "initialAttempt": "React mount effect before automation evaluation",
+    "cases": [
+      {
+        "boundary": "screen",
+        "receipt": "autoplay-scope-natural-screen-chromium.json",
+        "passed": 7,
+        "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2"
+      },
+      {
+        "boundary": "epoch",
+        "receipt": "autoplay-scope-natural-epoch-chromium.json",
+        "passed": 7,
+        "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2"
+      },
+      {
+        "boundary": "context",
+        "receipt": "autoplay-scope-natural-context-chromium.json",
+        "passed": 7,
+        "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2"
+      }
+    ]
   }
 }
