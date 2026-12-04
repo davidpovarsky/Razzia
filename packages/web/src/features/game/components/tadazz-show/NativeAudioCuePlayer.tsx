@@ -15,6 +15,7 @@ import { useEffect, useId } from "react"
 import { QUIZZ_MODES } from "@razzia/common/constants"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { useTranslation } from "react-i18next"
+import { useResultRevealReady } from "./use-result-reveal-ready"
 import type {
   ExtensionCommand,
   ExtensionStateEnvelope,
@@ -197,9 +198,15 @@ export function NativeAudioCuePlayer(
   const status = usePlayerStore((state) => state.status)
   const mode = usePlayerStore((state) => state.gameMode)
   const gameId = usePlayerStore((state) => state.gameId)
+  const personalResultReady = useResultRevealReady(
+    extensionState,
+    Boolean(playerEffects),
+    playerEffects ? undefined : 0,
+  )
   useEffect(() => {
     if (
       !playerEffects ||
+      !personalResultReady ||
       !gameId ||
       gameId !== props.gameId ||
       status?.name !== "SHOW_RESULT" ||
@@ -225,6 +232,7 @@ export function NativeAudioCuePlayer(
     )
   }, [
     playerEffects,
+    personalResultReady,
     gameId,
     status,
     mode,
