@@ -95,7 +95,14 @@ const serve = (req, res) => {
   }
 }
 const server = http.createServer((req, res) => {
+  const requestUrl = new URL(req.url, "http://local")
+  const cataloguePendingDelay =
+    mode.includes("catalogue-transport-pending") &&
+    requestUrl.pathname.endsWith("/cutie-patootie.mp3")
+      ? 900
+      : 0
   const latency = Math.max(
+    cataloguePendingDelay,
     0,
     Math.min(
       2000,
@@ -216,7 +223,138 @@ let result = {
   startedAt: new Date().toISOString(),
 }
 try {
-  if (mode.startsWith("autoplay-scope")) {
+  if (mode.startsWith("catalogue-transport")) {
+    result.catalogueSources = {
+      hook: hash(
+        path.join(
+          root,
+          "extensions/src/site/web/marketing/use-catalogue-audio.ts",
+        ),
+      ),
+      resolver: hash(
+        path.join(
+          root,
+          "extensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        ),
+      ),
+    }
+    await page.goto(origin + (mode.includes("pending") ? "?slow=1" : ""))
+    await page.waitForFunction(() => window.catalogueTransport?.ready)
+    verify(
+      "Authored gallery transport mounts silently",
+      (await snap()).every((a) => a.paused),
+      await snap(),
+    )
+    if (mode.includes("pending")) {
+      const first = await page.evaluate(
+        () => window.__audioEvidence.plays.length,
+      )
+      await page.getByTestId("start-stage").click()
+      await page.waitForFunction(
+        (index) => window.__audioEvidence.plays.length > index,
+        first,
+        { timeout: 600, polling: 10 },
+      )
+      const pending = await page.evaluate(() =>
+        window.__audioEvidence.plays.at(-1),
+      )
+      verify(
+        "Authored gallery excerpt waits for actual delayed loading",
+        pending.src.endsWith("/cutie-patootie.mp3") &&
+          !pending.resolvedAt &&
+          !pending.rejectedAt,
+        pending,
+      )
+      await page.getByTestId("start-scene").click()
+      await page.waitForFunction(
+        () =>
+          window.__audioEvidence.audios.some(
+            (a) => !a.paused && a.currentTime > 3.6 && a.readyState >= 2,
+          ),
+        null,
+        { polling: 20 },
+      )
+      await delay(1650)
+      const abandoned = await page.evaluate(
+        (i) => window.__audioEvidence.plays[i],
+        first,
+      )
+      verify(
+        "Abandoned pending play cannot close the next scene",
+        abandoned.errorName === "AbortError" &&
+          (await snap()).some((a) => !a.paused && a.time > 5 && a.volume > 0),
+        { abandoned, current: await snap() },
+      )
+    } else if (mode.includes("offset")) {
+      await page.getByTestId("start-stage").click()
+      await page.waitForFunction(
+        () =>
+          window.__audioEvidence.audios.some(
+            (a) => !a.paused && a.currentTime > 2.1 && a.readyState >= 2,
+          ),
+        null,
+        { polling: 20 },
+      )
+      await page.getByTestId("start-scene").click()
+      await page.waitForFunction(
+        () =>
+          window.__audioEvidence.audios.some(
+            (a) => !a.paused && a.currentTime > 0.1 && a.readyState >= 2,
+          ),
+        null,
+        { polling: 20 },
+      )
+      await delay(150)
+      const entry = (await snap()).find((a) => !a.paused)
+      verify(
+        "Custom scene starts at the authored offset",
+        entry && entry.time >= 3.5 && entry.time < 4.2,
+        { entry, expectedOffset: 3.5 },
+      )
+      await delay(1550)
+      verify(
+        "Previous stage deadline cannot stop a new scene",
+        (await snap()).some((a) => !a.paused && a.time > 4.7 && a.volume > 0),
+        await snap(),
+      )
+    } else {
+      await page.getByTestId("start-stage").click()
+      await page.waitForFunction(
+        () =>
+          window.__audioEvidence.audios.some(
+            (a) => !a.paused && a.currentTime > 2.1 && a.readyState >= 2,
+          ),
+        null,
+        { polling: 20 },
+      )
+      verify(
+        "Explicit Start decodes at authored stage offset",
+        true,
+        await snap(),
+      )
+      await delay(1750)
+      verify(
+        "Authored maximum duration stops looping gallery music",
+        (await snap()).every((a) => a.paused),
+        await snap(),
+      )
+      await page.getByTestId("transport-mute").click()
+      await page.getByTestId("transport-mute").click()
+      await delay(150)
+      verify(
+        "Unmute does not restart a completed authored excerpt",
+        (await snap()).every((a) => a.paused),
+        await snap(),
+      )
+    }
+    await page.getByTestId("transport-close").click()
+    await delay(100)
+    verify(
+      "Authored gallery transport releases audio on close",
+      (await snap()).every((a) => a.paused && !a.src),
+      await snap(),
+    )
+  } else if (mode.startsWith("autoplay-scope")) {
     const boundary = process.env.AUDIO_QA_BOUNDARY ?? "screen"
     result.boundary = boundary
     const patch = (n) =>

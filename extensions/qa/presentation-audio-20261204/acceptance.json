@@ -459,5 +459,80 @@
         "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
       }
     ]
+  },
+  "catalogueAuthoredTransport": {
+    "productCommit": "12ac63607e7d042bba63d9ea61cac23670ed793d",
+    "assertionsPerBrowser": 13,
+    "countIncludesRepeatedSetupAndTeardown": true,
+    "unitTests": {
+      "passed": 26,
+      "receipt": "catalogue-transport-unit.log"
+    },
+    "cases": [
+      {
+        "receipt": "catalogue-transport-duration-fixed-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "catalogueSources": {
+          "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+          "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+        }
+      },
+      {
+        "receipt": "catalogue-transport-offset-fixed-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 4,
+        "catalogueSources": {
+          "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+          "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+        }
+      },
+      {
+        "receipt": "catalogue-transport-pending-valid-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 4,
+        "catalogueSources": {
+          "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+          "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+        }
+      },
+      {
+        "receipt": "catalogue-transport-duration-fixed-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "catalogueSources": {
+          "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+          "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+        }
+      },
+      {
+        "receipt": "catalogue-transport-offset-fixed-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 4,
+        "catalogueSources": {
+          "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+          "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+        }
+      },
+      {
+        "receipt": "catalogue-transport-pending-valid-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 4,
+        "catalogueSources": {
+          "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+          "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+        }
+      }
+    ],
+    "scope": "Existing production useCatalogueAudio with controlled authored inputs and real browser MP3 playback; separate actual CatalogueGameDemo UI acceptance above.",
+    "failedBaselines": [
+      "catalogue-transport-duration-baseline-chromium.json",
+      "catalogue-transport-offset-baseline-chromium.json"
+    ],
+    "failedSetupAttempts": [
+      "catalogue-transport-pending-fixed-chromium.json",
+      "catalogue-transport-pending-fixed-webkit.json",
+      "catalogue-transport-pending-ready-chromium.json"
+    ]
   }
 }

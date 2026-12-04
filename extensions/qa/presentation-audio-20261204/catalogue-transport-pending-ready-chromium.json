@@ -1,0 +1,32 @@
+{
+  "mode": "catalogue-transport-pending-ready",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:01:53.971Z",
+  "catalogueSources": {
+    "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+    "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+  },
+  "ok": false,
+  "failure": "TimeoutError: page.waitForFunction: Timeout 600ms exceeded.",
+  "failureAudio": [],
+  "playCalls": [],
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:01:55.308Z"
+}

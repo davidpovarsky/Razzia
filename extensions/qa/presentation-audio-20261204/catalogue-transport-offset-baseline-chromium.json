@@ -1,0 +1,133 @@
+{
+  "mode": "catalogue-transport-offset-baseline",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T12:53:00.915Z",
+  "catalogueSources": {
+    "hook": "f1ce42c5239c8a9ca7799472c364f48c97ffdeb13d5556b32011736263a07c97",
+    "resolver": "5a9441fb5e299e20138acfb5dbfa6005d63c69420acac2242694b2fcbcb0f5ba"
+  },
+  "ok": false,
+  "failure": "Error: Custom scene starts at the authored offset",
+  "failureAudio": [
+    {
+      "i": 0,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "time": 0.277441,
+      "duration": 32.306271,
+      "paused": false,
+      "ended": false,
+      "volume": 0.875,
+      "ready": 4
+    }
+  ],
+  "playCalls": [
+    {
+      "at": 687.8000000119209,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 1,
+      "timeAtPlay": 2,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 690.8000000119209,
+          "time": 2,
+          "ready": 0,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "timeupdate",
+          "at": 819.3000000119209,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "playing",
+          "at": 819.3999999761581,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        }
+      ],
+      "resolvedAt": 819.5
+    },
+    {
+      "at": 1012.5,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 0.875,
+      "timeAtPlay": 0,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 1018,
+          "time": 0,
+          "ready": 0,
+          "paused": false,
+          "ended": false,
+          "volume": 0.875
+        },
+        {
+          "event": "playing",
+          "at": 1027.699999988079,
+          "time": 0,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.875
+        },
+        {
+          "event": "timeupdate",
+          "at": 1283.199999988079,
+          "time": 0.171889,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.875
+        }
+      ],
+      "resolvedAt": 1027.699999988079
+    }
+  ],
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Custom scene starts at the authored offset",
+      "ok": false,
+      "evidence": {
+        "entry": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.273711,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 0.875,
+          "ready": 4
+        },
+        "expectedOffset": 3.5
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T12:53:02.319Z"
+}
