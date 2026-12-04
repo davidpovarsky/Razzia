@@ -1,11 +1,8 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { STATUS, type Status } from "@razzia/common/types/game/status"
-import {
-  EXTENSION_EVENTS,
-  type CommandAction,
-  type ExtensionStateEnvelope,
-} from "@razzia/extensions/core"
-import { useSocket } from "@razzia/web/features/game/contexts/socket-context"
+import { type ExtensionStateEnvelope } from "@razzia/extensions/core"
+import type { HostCommandInput } from "./host-command-channel"
+import { useHostGameCommand } from "./use-host-game-command"
 import {
   useCallback,
   useEffect,
@@ -112,11 +109,16 @@ export function isDoublePress(
   previous: {
     chord: string
     until: number
+    scope?: string
   } | null,
-  chord: string,
+  press: { chord: string; scope?: string },
   now: number,
 ): boolean {
-  return previous?.chord === chord && previous.until >= now
+  return (
+    previous?.chord === press.chord &&
+    previous.until >= now &&
+    previous.scope === press.scope
+  )
 }
 
 export interface HostPresentationCommandOptions {
@@ -137,12 +139,13 @@ export function useHostPresentationCommands({
   onExit,
   onAdvanceFallback,
 }: HostPresentationCommandOptions): void {
-  const { socket, isConnected } = useSocket()
-  const pendingRef = useRef(false)
-  const pendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const { isConnected, connectionGeneration, sendCommand } = useHostGameCommand(
+    extensionState?.gameId,
+  )
   const confirmationRef = useRef<{
     chord: string
     until: number
+    scope: string
   } | null>(null)
   const latestRef = useRef({
     enabled,
@@ -152,6 +155,8 @@ export function useHostPresentationCommands({
     onExit,
     onAdvanceFallback,
     isConnected,
+    connectionGeneration,
+    sendCommand,
   })
   useLayoutEffect(() => {
     latestRef.current = {
@@ -162,80 +167,24 @@ export function useHostPresentationCommands({
       onExit,
       onAdvanceFallback,
       isConnected,
+      connectionGeneration,
+      sendCommand,
     }
   })
   useEffect(() => {
-    pendingRef.current = false
-
-    if (pendingTimerRef.current) {
-      clearTimeout(pendingTimerRef.current)
-    }
-
-    pendingTimerRef.current = null
-  }, [extensionState?.seq, extensionState?.epoch])
-
-  // Presence/clock snapshots can arrive between the two physical presses.
-  // They must not cancel a valid double press.
-  useEffect(() => {
-    confirmationRef.current = null
-  }, [extensionState?.gameId])
-  useEffect(() => {
     if (!enabled) {
       confirmationRef.current = null
-      pendingRef.current = false
     }
   }, [enabled])
   useEffect(() => {
-    const send = (
-      action: CommandAction,
-      payload: Record<string, unknown>,
-      requestSuffix: string,
-    ) => {
-      const { current } = latestRef
-      const gameId = current.extensionState?.gameId
-
-      if (!gameId || !current.isConnected || pendingRef.current) {
-        return
-      }
-
-      pendingRef.current = true
-      const requestId = `host-present-${action}-${current.extensionState?.epoch ?? 0}-${requestSuffix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
-      socket.emit(
-        EXTENSION_EVENTS.COMMAND,
-        {
-          v: 1,
-          gameId,
-          action,
-          payload,
-          requestId,
-        },
-        (result) => {
-          if (pendingTimerRef.current) {
-            clearTimeout(pendingTimerRef.current)
-          }
-
-          pendingTimerRef.current = null
-          pendingRef.current = false
-
-          if (!result.success) {
-            console.warn(
-              "Host presentation command rejected",
-              action,
-              result.error,
-            )
-          }
-        },
-      )
-      pendingTimerRef.current = setTimeout(() => {
-        pendingRef.current = false
-        pendingTimerRef.current = null
-      }, 1500)
+    const send = (command: HostCommandInput) => {
+      latestRef.current.sendCommand(command)
     }
-    const confirmDestructive = (chord: string): boolean => {
+    const confirmDestructive = (chord: string, scope: string): boolean => {
       const now = Date.now()
       const pending = confirmationRef.current
 
-      if (isDoublePress(pending, chord, now)) {
+      if (isDoublePress(pending, { chord, scope }, now)) {
         confirmationRef.current = null
 
         return true
@@ -243,6 +192,7 @@ export function useHostPresentationCommands({
 
       confirmationRef.current = {
         chord,
+        scope,
         until: now + DOUBLE_PRESS_WINDOW_MS,
       }
 
@@ -277,13 +227,29 @@ export function useHostPresentationCommands({
         return
       }
 
-      if (!confirmDestructive(chord)) {
+      if (!current.isConnected) {
+        confirmationRef.current = null
+
         return
       }
 
       const state = current.extensionState
 
       if (!state) {
+        confirmationRef.current = null
+
+        return
+      }
+
+      // Validate authority scope at each press, before any passive effect could run.
+      // Presence/clock seq updates alone do not interrupt a valid physical pair.
+      const scope = JSON.stringify([
+        state.gameId,
+        state.epoch,
+        current.connectionGeneration,
+      ])
+
+      if (!confirmDestructive(chord, scope)) {
         return
       }
 
@@ -293,13 +259,10 @@ export function useHostPresentationCommands({
       const isInterlude = state.phase === "interlude"
 
       if (shortcut === "pause-toggle") {
-        send(
-          paused ? "RESUME_GAME" : "PAUSE_GAME",
-          {
-            epoch,
-          },
-          `${state.seq}`,
-        )
+        send({
+          action: paused ? "RESUME_GAME" : "PAUSE_GAME",
+          payload: { epoch },
+        })
 
         return
       }
@@ -316,15 +279,14 @@ export function useHostPresentationCommands({
           ).includes(current.statusName ?? "") ||
             state.phase === "responses")
         ) {
-          send(
-            "REPLAY_FROM_CHECKPOINT",
-            {
+          send({
+            action: "REPLAY_FROM_CHECKPOINT",
+            payload: {
               epoch,
               questionIndex: current.currentQuestion - 1,
               confirmed: true,
             },
-            `${state.seq}`,
-          )
+          })
         }
 
         return
@@ -336,14 +298,13 @@ export function useHostPresentationCommands({
 
       if (shortcut === "end-timer") {
         if (current.statusName === STATUS.SELECT_ANSWER) {
-          send(
-            "END_ANSWER_TIMER",
-            {
+          send({
+            action: "END_ANSWER_TIMER",
+            payload: {
               epoch,
               questionIndex: Math.max(0, current.currentQuestion - 1),
             },
-            `${state.seq}`,
-          )
+          })
         }
 
         return
@@ -355,28 +316,23 @@ export function useHostPresentationCommands({
           state.phase !== "responses" &&
           !isScene
         ) {
-          send(
-            "SKIP_QUESTION",
-            {
+          send({
+            action: "SKIP_QUESTION",
+            payload: {
               epoch,
               questionIndex: Math.max(0, current.currentQuestion - 1),
               reason: "Double-press next question",
             },
-            `${state.seq}`,
-          )
+          })
 
           return
         }
 
         if (isInterlude) {
-          send(
-            "END_OR_SKIP_INTERLUDE",
-            {
-              epoch,
-              reason: "manual",
-            },
-            `${state.seq}`,
-          )
+          send({
+            action: "END_OR_SKIP_INTERLUDE",
+            payload: { epoch, reason: "manual" },
+          })
         } else if (
           isScene ||
           state.phase === "responses" ||
@@ -384,14 +340,10 @@ export function useHostPresentationCommands({
           current.statusName === STATUS.SHOW_RESPONSES ||
           current.statusName === STATUS.SHOW_LEADERBOARD
         ) {
-          send(
-            "NEXT_SCREEN",
-            {
-              epoch,
-              phase: state.phase,
-            },
-            `${state.seq}`,
-          )
+          send({
+            action: "NEXT_SCREEN",
+            payload: { epoch, phase: state.phase },
+          })
         } else if (!state.gameId) {
           current.onAdvanceFallback?.()
         }
@@ -403,15 +355,10 @@ export function useHostPresentationCommands({
         const canPrevious = state.extras.canPrevious === true
 
         if (canPrevious) {
-          send(
-            "PREVIOUS_SCREEN",
-            {
-              epoch,
-              phase: state.phase,
-              confirmed: true,
-            },
-            `${state.seq}`,
-          )
+          send({
+            action: "PREVIOUS_SCREEN",
+            payload: { epoch, phase: state.phase, confirmed: true },
+          })
         }
       }
     }
@@ -423,12 +370,8 @@ export function useHostPresentationCommands({
       window.removeEventListener("keydown", handleKeyDown, {
         capture: true,
       })
-
-      if (pendingTimerRef.current) {
-        clearTimeout(pendingTimerRef.current)
-      }
     }
-  }, [socket])
+  }, [])
 }
 
 export function useHostPresentation(enabled: boolean) {

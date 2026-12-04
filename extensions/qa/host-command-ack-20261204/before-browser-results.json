@@ -1,0 +1,88 @@
+{
+  "at": "2026-12-04T02:26:49.256Z",
+  "baseline": true,
+  "sourceBase": "00241c6e8cfd6f336965a2416d411b1b17902c2a",
+  "status": "failed",
+  "scope": "Actual first-party toolbar and keyboard/fullscreen hooks in Chromium; controlled ACK/connection fault injection. Not real server gameplay or PSTN.",
+  "checks": [
+    {
+      "name": "disconnected toolbar action never enters the offline send buffer",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:53:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:49:3"
+    },
+    {
+      "name": "toolbar remains pending after 800ms until the authoritative ACK",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:62:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:58:3"
+    },
+    {
+      "name": "pointer and keyboard share the same in-flight mutation lock",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:69:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:67:3"
+    },
+    {
+      "name": "presence/clock seq snapshots do not release a command awaiting its ACK",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:75:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:71:3"
+    },
+    {
+      "name": "stale ACK after timeout cannot clear a newer pending request",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 2\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:84:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:77:3"
+    },
+    {
+      "name": "reconnect cannot finish a double press begun before disconnect",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:93:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:87:3"
+    },
+    {
+      "name": "rejection and timeout are visible in private toolbar without auto retry",
+      "passed": false,
+      "error": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByTestId('host-command-feedback').getByText(/did not accept/) to be visible\n\n    at /mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:106:81\n    at async run (/mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:103:3"
+    },
+    {
+      "name": "a second key in a new epoch cannot confirm the old epoch before passive effects",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:115:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:111:3"
+    },
+    {
+      "name": "history never relabels a delayed snapshot as the newly selected question",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:128:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:121:3"
+    },
+    {
+      "name": "input and actual confirmation modal retain keyboard ownership",
+      "passed": true
+    },
+    {
+      "name": "native fullscreen hides private controls while double-Enter and single-Escape still work",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:153:12\n    at async run (file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:48:45)\n    at async file:///mnt/development/projects/tadazz-host-command-ack-20261204/extensions/qa/host-command-ack-20261204/browser-check.mjs:143:3"
+    },
+    {
+      "name": "fullscreen rejection restores management controls and reports its existing error",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    {
+      "name": "disconnected-private-toolbar.png",
+      "sha256": "ad5243dc991532abc960953027981ac5e6648a8c300103d3900208418d0299f0"
+    }
+  ],
+  "files": [
+    {
+      "path": "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
+      "sha256": "58ca30a9d3c3f1b11298f10be8539754c61d3ddc3f2cf44fb387e7384289ea20"
+    },
+    {
+      "path": "packages/web/src/features/game/components/host-presentation-controller.ts",
+      "sha256": "1ef729d403d34a81e8ba398a42fd7b769f379205b5a5764f3549e1317428d234"
+    }
+  ],
+  "bundles": {
+    "js": "83cb769a8b7ac908c5071e68a1739ea083d770b47a8ea2493b85b69f64f3a888",
+    "css": "a172d18d592ecf87c92456fcd6b455470572afa1d03c70e2959d3c8ca1977231"
+  }
+}

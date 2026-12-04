@@ -263,7 +263,10 @@
     "spaceKey": "Espace",
     "endOnAllAnswered": "Terminer le chrono quand tous ont répondu",
     "endOnAllAnsweredDesc": "Désactivé par défaut : conserver tout le temps prévu. Si activé, terminer dès que tous les joueurs actuellement connectés ont répondu.",
-    "restartShortcut": "Recommencer la question actuelle ; efface ses réponses et son score."
+    "restartShortcut": "Recommencer la question actuelle ; efface ses réponses et son score.",
+    "commandDisconnected": "Connexion interrompue. Reconnectez-vous avant de contrôler le jeu.",
+    "commandTimeout": "Aucune confirmation reçue. Vérifiez le jeu avant de réessayer.",
+    "commandRejected": "Le jeu a refusé cette action. Vérifiez son état actuel."
   },
   "reveal": {
     "votes": "{{count}} votes",

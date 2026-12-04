@@ -263,7 +263,10 @@
     "spaceKey": "Boşluk",
     "endOnAllAnswered": "Herkes yanıtladığında sayacı bitir",
     "endOnAllAnsweredDesc": "Varsayılan olarak kapalıdır: sürenin tamamı kullanılır. Açıldığında, bağlı olan tüm oyuncular yanıt verince erken biter.",
-    "restartShortcut": "Geçerli soruyu yeniden başlatır; yanıtlarını ve puanını siler."
+    "restartShortcut": "Geçerli soruyu yeniden başlatır; yanıtlarını ve puanını siler.",
+    "commandDisconnected": "Bağlantı kesildi. Oyunu yönetmeden önce yeniden bağlanın.",
+    "commandTimeout": "Onay alınamadı. Yeniden denemeden önce oyunun durumunu kontrol edin.",
+    "commandRejected": "Oyun bu işlemi kabul etmedi. Geçerli durumunu kontrol edin."
   },
   "reveal": {
     "votes": "{{count}} oy",

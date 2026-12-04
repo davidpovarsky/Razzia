@@ -263,7 +263,10 @@
     "spaceKey": "Espacio",
     "endOnAllAnswered": "Terminar el tiempo cuando todos respondan",
     "endOnAllAnsweredDesc": "Desactivado por defecto: conservar todo el tiempo. Al activarlo, termina cuando todos los jugadores conectados hayan respondido.",
-    "restartShortcut": "Reiniciar la pregunta actual; borra sus respuestas y puntuación."
+    "restartShortcut": "Reiniciar la pregunta actual; borra sus respuestas y puntuación.",
+    "commandDisconnected": "Sin conexión. Vuelve a conectarte antes de controlar el juego.",
+    "commandTimeout": "No se recibió confirmación. Comprueba el juego antes de reintentarlo.",
+    "commandRejected": "El juego no aceptó esta acción. Comprueba su estado actual."
   },
   "reveal": {
     "votes": "{{count}} votos",

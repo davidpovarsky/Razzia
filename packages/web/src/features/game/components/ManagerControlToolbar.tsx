@@ -1,10 +1,8 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { STATUS, type Status } from "@razzia/common/types/game/status"
 import {
-  EXTENSION_EVENTS,
   readPlatformOpening,
   type ActiveSceneData,
-  type ExtensionCommand,
   type ExtensionStateEnvelope,
   type SceneConfig,
   type TimelineItem,
@@ -23,7 +21,7 @@ import {
 import HistoryDialog from "@razzia/web/features/game/components/HistoryDialog"
 import HostShortcutsDialog from "@razzia/web/features/game/components/HostShortcutsDialog"
 import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
-import { useSocket } from "@razzia/web/features/game/contexts/socket-context"
+import { useHostGameCommand } from "./use-host-game-command"
 import { isManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { History, ListOrdered, LogOut, SkipForward } from "lucide-react"
 import { useCallback, useMemo, useState, type CSSProperties } from "react"
@@ -108,9 +106,6 @@ interface Props {
   countdown?: { seconds: number; total: number } | null
 }
 
-const generateRequestId = (action: string) =>
-  `${action}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
-
 export const ManagerControlToolbar = ({
   statusName,
   extensionState,
@@ -122,8 +117,6 @@ export const ManagerControlToolbar = ({
   countdown,
 }: Props) => {
   const { t, i18n } = useTranslation()
-  const { socket } = useSocket()
-  const [isPending, setIsPending] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [jumpOpen, setJumpOpen] = useState(false)
   const [jumpTarget, setJumpTarget] = useState<number>()
@@ -133,6 +126,19 @@ export const ManagerControlToolbar = ({
   >(null)
 
   const gameId = extensionState?.gameId
+  const commands = useHostGameCommand(gameId)
+  const { sendCommand } = commands
+  const isPending = commands.isPending || !commands.isConnected
+  let feedback: string | null = null
+
+  if (!commands.isConnected) {
+    feedback = "commandDisconnected"
+  } else if (commands.error === "timeout") {
+    feedback = "commandTimeout"
+  } else if (commands.error === "rejected") {
+    feedback = "commandRejected"
+  }
+
   const [copiedDisplay, setCopiedDisplay] = useState(false)
 
   const handleOpenDisplay = useCallback(() => {
@@ -176,60 +182,33 @@ export const ManagerControlToolbar = ({
   const canEndTimer = isQuestionStage && statusName === STATUS.SELECT_ANSWER
   const isPaused = Boolean(extensionState?.pause?.paused)
   const currentStepIndex = (
-    extensionState?.extras.activeTimelineStep as { stepIndex?: number } | undefined
+    extensionState?.extras.activeTimelineStep as
+      { stepIndex?: number } | undefined
   )?.stepIndex
   const timeline = extensionState?.extras.timeline as TimelineItem[] | undefined
-  const scenes = extensionState?.extras.scenes as Record<string, SceneConfig> | undefined
+  const scenes = extensionState?.extras.scenes as
+    Record<string, SceneConfig> | undefined
   let questionOrdinal = 0
-  const jumpTargets = timeline?.flatMap((item, index) => {
-    if (item.kind === "question") questionOrdinal += 1
-    if (currentStepIndex === undefined || index <= currentStepIndex) return []
-    const scene = item.kind === "question" ? undefined : scenes?.[item.sceneId]
-    return [{
-      index,
-      id: item.id,
-      label:
-        item.kind === "question"
-          ? t("extensions:host.questionNum", { num: questionOrdinal })
-          : ((scene && "title" in scene && scene.title) ||
-            t("extensions:host.slideNum", "Slide {{num}}", { num: index + 1 })),
-    }]
-  }) ?? []
-
-  const sendCommand = useCallback(
-    (
-      command: Omit<ExtensionCommand, "v" | "gameId" | "requestId"> & {
-        gameId?: string
-        requestId?: string
-      },
-    ) => {
-      // Reading or closing history must not consume the live action cooldown.
-      const mutatesGame = command.action !== "VIEW_HISTORY"
-
-      if (!gameId || (mutatesGame && isPending)) {
-        return
-      }
-
-      if (mutatesGame) {
-        setIsPending(true)
-      }
-
-      socket.emit(EXTENSION_EVENTS.COMMAND, {
-        v: 1,
-        gameId,
-        action: command.action,
-        payload: command.payload,
-        requestId: generateRequestId(command.action),
-      })
-
-      if (mutatesGame) {
-        setTimeout(() => {
-          setIsPending(false)
-        }, 800)
-      }
-    },
-    [gameId, isPending, socket],
-  )
+  const jumpTargets =
+    timeline?.flatMap((item, index) => {
+      if (item.kind === "question") questionOrdinal += 1
+      if (currentStepIndex === undefined || index <= currentStepIndex) return []
+      const scene =
+        item.kind === "question" ? undefined : scenes?.[item.sceneId]
+      return [
+        {
+          index,
+          id: item.id,
+          label:
+            item.kind === "question"
+              ? t("extensions:host.questionNum", { num: questionOrdinal })
+              : (scene && "title" in scene && scene.title) ||
+                t("extensions:host.slideNum", "Slide {{num}}", {
+                  num: index + 1,
+                }),
+        },
+      ]
+    }) ?? []
 
   // 1. End Timer action
   const handleEndTimer = useCallback(() => {
@@ -438,10 +417,11 @@ export const ManagerControlToolbar = ({
 
   const historyItem = useMemo(
     () =>
-      viewingHistoryEnvelope?.data
+      viewingHistoryEnvelope?.data &&
+      viewingHistoryEnvelope.index === selectedHistoryIndex
         ? formatHistoryItem(
             viewingHistoryEnvelope.data,
-            selectedHistoryIndex ?? viewingHistoryEnvelope.index,
+            viewingHistoryEnvelope.index,
           )
         : null,
     [viewingHistoryEnvelope, selectedHistoryIndex],
@@ -536,16 +516,20 @@ export const ManagerControlToolbar = ({
             size="sm"
             key={option.answerIndex}
             data-testid={`host-resolve-tie-${option.answerIndex}`}
-            disabled={isPending}
-            onClick={() =>
+            disabled={isPending || option.answerIndex === undefined}
+            onClick={() => {
+              if (option.answerIndex === undefined || !extensionState) {
+                return
+              }
+
               sendCommand({
                 action: "RESOLVE_STORY_TIE",
                 payload: {
                   answerIndex: option.answerIndex,
-                  epoch: extensionState?.epoch,
+                  epoch: extensionState.epoch,
                 },
               })
-            }
+            }}
           >
             {option.label}
           </Button>
@@ -608,12 +592,20 @@ export const ManagerControlToolbar = ({
                     isPaused ||
                     jumpTarget === undefined ||
                     !jumpTargets.some(({ index }) => index === jumpTarget)
-                  ) return
-                  sendCommand({
-                    action: "JUMP_TIMELINE",
-                    payload: { stepIndex: jumpTarget, fromIndex: currentStepIndex, epoch },
-                  })
-                  setJumpOpen(false)
+                  )
+                    return
+                  if (
+                    sendCommand({
+                      action: "JUMP_TIMELINE",
+                      payload: {
+                        stepIndex: jumpTarget,
+                        fromIndex: currentStepIndex,
+                        epoch,
+                      },
+                    })
+                  ) {
+                    setJumpOpen(false)
+                  }
                 }}
               >
                 <select
@@ -621,25 +613,45 @@ export const ManagerControlToolbar = ({
                   data-testid="host-jump-target"
                   className="bg-background text-foreground rounded-lg border px-3 py-2"
                   value={jumpTarget ?? ""}
-                  onChange={(event) => setJumpTarget(Number(event.currentTarget.value))}
+                  onChange={(event) =>
+                    setJumpTarget(Number(event.currentTarget.value))
+                  }
                 >
                   <option value="" disabled>
                     {t("extensions:host.chooseSlide", "Choose a slide")}
                   </option>
                   {jumpTargets.map(({ id, index, label }) => (
-                    <option key={id} value={index}>{index + 1}. {label}</option>
+                    <option key={id} value={index}>
+                      {index + 1}. {label}
+                    </option>
                   ))}
                 </select>
                 <Button
                   type="submit"
                   className="justify-self-end"
-                  disabled={isPending || isPaused || jumpTarget === undefined ||
-                    !jumpTargets.some(({ index }) => index === jumpTarget)}
+                  disabled={
+                    isPending ||
+                    isPaused ||
+                    jumpTarget === undefined ||
+                    !jumpTargets.some(({ index }) => index === jumpTarget)
+                  }
                 >
                   {t("extensions:host.jumpToSlide", "Jump to slide")}
                 </Button>
               </form>
             </Dialog>
+          )}
+
+          {feedback && (
+            <span
+              role="status"
+              aria-live="polite"
+              data-testid="host-command-feedback"
+              className="max-w-64 shrink-0 truncate rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-950"
+              title={t(`extensions:host.${feedback}`)}
+            >
+              {t(`extensions:host.${feedback}`)}
+            </span>
           )}
 
           {/* Exit Button with confirmation when game in progress */}

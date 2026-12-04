@@ -1,0 +1,58 @@
+{
+  "sourceBase": "00241c6e8cfd6f336965a2416d411b1b17902c2a",
+  "sourceHashes": {
+    "packages/web/src/features/game/components/host-command-channel.ts": "c98695260a859dbba2ca8d4297c84363a508f35009b7b97670a9d9badb62d29e",
+    "packages/web/src/features/game/components/host-command-channel.test.ts": "f1db727bb65859b8bf70897a5fb6406087592fba6f36baae6dc11295df48a236",
+    "packages/web/src/features/game/components/use-host-game-command.ts": "fb5bcd88208c6571c243c383fd435ef49f8e5b10144918ca1ca19fc9e171688d",
+    "packages/web/src/features/game/components/ManagerControlToolbar.tsx": "4bbfdf6e39b0954ea0db701ebe2dddc4cb2bde3246df43eb4ad7674c6a943086",
+    "packages/web/src/features/game/components/host-presentation-controller.ts": "add70cc8764ea041897ee938a077a14a04b541c910adb4387790682527d60e6a",
+    "packages/web/src/features/game/components/host-presentation-controller.test.ts": "af8a6d5144f126676a2c4dedf69a58493f175ee81a3775dfc2546cfe9e7e355a",
+    "extensions/src/locales/en/extensions.json": "01da9d414413758f205c63db65db809aafdd92a2e3d57a0fe82e8835e88121b9",
+    "extensions/src/locales/he/extensions.json": "8ebdd9521264249ad969059d912ada569d0097aa2eb10208cb1dff9adc142bcb",
+    "extensions/src/locales/fr/extensions.json": "9f8a23026de37fb4506b097214922ea75ee97923e781c22fcf56d90fc33549e9",
+    "extensions/src/locales/de/extensions.json": "04408962cea9cb31a1846a2d687631e7a8c1f0f4aed3e08c22bce8b5d93d7f19",
+    "extensions/src/locales/es/extensions.json": "db086ad8f12df852463c1f2fef7eaa175935503656396b3ddad0e77c5af1a2a4",
+    "extensions/src/locales/it/extensions.json": "a5a6378e398cb0526d1d879645a366bd40f5bfacbeb804b9ab4079e67248ca2e",
+    "extensions/src/locales/ja/extensions.json": "cdb01bc6de512b6e8f13fdcc0739fa119b81777eb13fc05c0959823afc3c6a2a",
+    "extensions/src/locales/tr/extensions.json": "4f462582fd910f733a9da4aef66cdc2b59910e2d9ae2f776d7bd34fd1017f288",
+    "extensions/src/locales/vi/extensions.json": "d99eab060f1cd748d087db327e77797be5ed552640e2c29f7071ceb11e9bccd0"
+  },
+  "gates": {
+    "focusedTests": 18,
+    "testFiles": 2,
+    "fullWebTypeScript": "passed",
+    "ownedSourceLint": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "browserFaults": {
+      "baselineFailed": 10,
+      "baselineTotal": 12,
+      "candidatePassed": 12
+    },
+    "nativeTwoRoundBrowser": {
+      "passed": 11,
+      "browser": "148.0.7778.97",
+      "acknowledgedCommands": 11,
+      "openingSetupWithoutAck": 2
+    },
+    "gitDiffCheck": "passed"
+  },
+  "peerReview": {
+    "agent": "asana_inventory",
+    "scope": "bounded read-only review of four production files",
+    "findings": "epoch double-press scope and history snapshot/index race corrected; source readback confirmed",
+    "notClaimed": "peer did not rerun tests"
+  },
+  "acceptance": {
+    "production": false,
+    "pstn": false,
+    "hundredPlayers": false,
+    "fixture": "synthetic loopback only"
+  },
+  "artifacts": {
+    "nativeReceipt": "native-two-round-results.json",
+    "faultBefore": "before-browser-results.json",
+    "faultAfter": "after-browser-results.json"
+  }
+}

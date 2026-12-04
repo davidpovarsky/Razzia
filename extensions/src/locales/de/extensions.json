@@ -263,7 +263,10 @@
     "spaceKey": "Leertaste",
     "endOnAllAnswered": "Timer beenden, wenn alle geantwortet haben",
     "endOnAllAnsweredDesc": "Standardmäßig aus: die volle Zeit bleibt erhalten. Wenn aktiviert, endet der Timer, sobald alle aktuell verbundenen Spieler geantwortet haben.",
-    "restartShortcut": "Aktuelle Frage neu starten; ihre Antworten und Punkte werden gelöscht."
+    "restartShortcut": "Aktuelle Frage neu starten; ihre Antworten und Punkte werden gelöscht.",
+    "commandDisconnected": "Verbindung getrennt. Vor der Spielsteuerung erneut verbinden.",
+    "commandTimeout": "Keine Bestätigung erhalten. Vor einem neuen Versuch den Spielstand prüfen.",
+    "commandRejected": "Das Spiel hat diese Aktion nicht angenommen. Aktuellen Zustand prüfen."
   },
   "reveal": {
     "votes": "{{count}} Stimmen",
