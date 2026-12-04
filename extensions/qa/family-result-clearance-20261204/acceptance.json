@@ -1,0 +1,45 @@
+{
+  "baseRevision": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+  "changedProductFiles": [
+    "extensions/src/presentation/family-mixup/family-mixup.css"
+  ],
+  "productFileSha256": "ab3202f3224ec029cce0f636b7d9ed03b66a71adbe02f910209a9c7f71231df6",
+  "ruleSha256": "b12fc3ef5f5fdf71a639f5f884285434c100141783fa3d0b6d73b1756312b6dc",
+  "diagnosis": "In picture-plus-image-answer Family grids, an upper-row hanging number plate overlaps a lower-row above-card result badge. Exact native0bb, productionb67 and uniona3 reproduce identical12.6667 desktop pixels for chapters33 and210. The a3 full sweep also reproduced both at mobile.",
+  "change": "Give only the picture-plus-image-answer grid (excluding the existing five-answer layout)64 logical CSS pixels between rows. All original content, number order, image sizes, result bars and correct-answer pulse code are preserved.",
+  "verification": [
+    {
+      "engine": "chromium",
+      "browser": "148.0.7778.97",
+      "passedStates": 120,
+      "reproducedAndFixedStates": 4,
+      "receipt": "family-gap-chromium.json",
+      "sha256": "e3306b9e278b80742c1897fbdc6374bbd2ef214ee15cd7af280d63bd6cb3cf62"
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "passedStates": 120,
+      "reproducedAndFixedStates": 4,
+      "receipt": "family-gap-webkit.json",
+      "sha256": "c4b3034c94fdbb3fcf2d9061a6288342ce6552928b1642786b37aadd72392ddb"
+    }
+  ],
+  "productDeltaExactlyOneRule": true,
+  "cssParserExitCode": 0,
+  "gitDiffCheckExitCode": 0,
+  "baselineReceipt": "baseline/family-badge-baseline.json",
+  "baselineReceiptSha256": "c7ed165166be23b60b792684bb40d7f1b0d57dbabc5adaf416a8af6aaa7d59f8",
+  "visualReview": [
+    "screenshots/family-gap-chromium/desktop-33-after.jpg",
+    "screenshots/family-gap-webkit/mobile-210-after.jpg"
+  ],
+  "screenshotManifestSha256": "bbe9b9026b7fa876ff07b802902f8838834f61259665e406e65e24f93e026d4f",
+  "limits": [
+    "Focused runs inject only the exact new CSS rule into the digest-verified a3 native renderer. Parent integration must build and verify the next compiled runtime before claiming deployed fix.",
+    "Baseline cross-revision comparison covers the two desktop failures; desktop/mobile fix acceptance covers both views on a3.",
+    "The first diagnostic used a nonmatching number selector; that invalid diagnostic is preserved in the original full-QA directory and is not counted as acceptance.",
+    "No TypeScript or runtime state code changed; the parent-reported frozen a3 full type checks and tests remain the base evidence. This checkpoint adds CSS parsing, exact-diff validation and240 real-browser states.",
+    "No live or private game contents were changed. The newly approved Family title is a separate parent-owned commit and is preserved by this CSS-only change."
+  ]
+}

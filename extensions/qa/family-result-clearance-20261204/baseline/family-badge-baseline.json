@@ -1,0 +1,878 @@
+{
+  "startedAt": "2026-12-04T03:10:36.998Z",
+  "scope": "Exact preserved native 0bb baseline, production b67 binary and a3 union binary, same unmodified public Family source and two failing result chapters. No CSS injection.",
+  "cases": [
+    {
+      "revision": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+      "renderer": [
+        {
+          "name": "renderer.mjs",
+          "bytes": 3177490,
+          "sha256": "44d5d18feaa644abec379bf8cadc60848b21d6dd13b6de5ebf25e93c78c66b95"
+        },
+        {
+          "name": "renderer.css",
+          "bytes": 493121,
+          "sha256": "3a49cf733f015b0d6221c29dbc477e68d878f742be7360a7791903b0e9f65bfe"
+        }
+      ],
+      "index": 33,
+      "state": {
+        "snapshot": {
+          "chapterId": "family-q06:results",
+          "clock": {
+            "epoch": 2,
+            "sequence": 2,
+            "elapsedMs": 0,
+            "deadlineMs": null,
+            "paused": true
+          },
+          "ended": false
+        },
+        "badges": [
+          {
+            "text": "Correct answer",
+            "rect": {
+              "x": 942.6666870117188,
+              "y": 482,
+              "right": 1134.6771240234375,
+              "bottom": 508,
+              "width": 192.01043701171875,
+              "height": 26
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "text": "1",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 446.66668701171875,
+              "right": 831.9468994140625,
+              "bottom": 494.66668701171875,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "2",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 446.66668701171875,
+              "right": 1075.2801513671875,
+              "bottom": 494.66668701171875,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          },
+          {
+            "text": "3",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 637.3333740234375,
+              "right": 831.9468994140625,
+              "bottom": 685.3333740234375,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "4",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 637.3333740234375,
+              "right": 1075.2801513671875,
+              "bottom": 685.3333740234375,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "1A0%",
+            "rect": {
+              "x": 688,
+              "y": 320,
+              "right": 910,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "2B0%",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 320,
+              "right": 1153.3333740234375,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "3C0%",
+            "rect": {
+              "x": 688,
+              "y": 510.66668701171875,
+              "right": 910,
+              "bottom": 669.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "4D0%Correct answer",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 510.66668701171875,
+              "right": 1153.3333740234375,
+              "bottom": 669.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          }
+        ],
+        "rowGap": "48px"
+      },
+      "overlaps": [
+        {
+          "badge": "Correct answer",
+          "number": "2",
+          "x": 65.8935546875,
+          "y": 12.66668701171875
+        }
+      ],
+      "screenshot": "screenshots/family-badge-baseline/0bbde3f0-33.jpg",
+      "screenshotSha256": "02ed4b9102f455c5038a693748f9916f45fff9c7da1d2c9624f7d938332c1dcf"
+    },
+    {
+      "revision": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+      "renderer": [
+        {
+          "name": "renderer.mjs",
+          "bytes": 3177490,
+          "sha256": "44d5d18feaa644abec379bf8cadc60848b21d6dd13b6de5ebf25e93c78c66b95"
+        },
+        {
+          "name": "renderer.css",
+          "bytes": 493121,
+          "sha256": "3a49cf733f015b0d6221c29dbc477e68d878f742be7360a7791903b0e9f65bfe"
+        }
+      ],
+      "index": 210,
+      "state": {
+        "snapshot": {
+          "chapterId": "family-q39:results",
+          "clock": {
+            "epoch": 3,
+            "sequence": 3,
+            "elapsedMs": 0,
+            "deadlineMs": null,
+            "paused": true
+          },
+          "ended": false
+        },
+        "badges": [
+          {
+            "text": "Correct answer",
+            "rect": {
+              "x": 942.6666870117188,
+              "y": 482,
+              "right": 1134.6771240234375,
+              "bottom": 508,
+              "width": 192.01043701171875,
+              "height": 26
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "text": "1",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 446.66668701171875,
+              "right": 831.9468994140625,
+              "bottom": 494.66668701171875,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "2",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 446.66668701171875,
+              "right": 1075.2801513671875,
+              "bottom": 494.66668701171875,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          },
+          {
+            "text": "3",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 637.3333740234375,
+              "right": 831.9468994140625,
+              "bottom": 685.3333740234375,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "4",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 637.3333740234375,
+              "right": 1075.2801513671875,
+              "bottom": 685.3333740234375,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "1A0%",
+            "rect": {
+              "x": 688,
+              "y": 320,
+              "right": 910,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "2B0%",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 320,
+              "right": 1153.3333740234375,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "3C0%",
+            "rect": {
+              "x": 688,
+              "y": 510.66668701171875,
+              "right": 910,
+              "bottom": 669.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "4D0%Correct answer",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 510.66668701171875,
+              "right": 1153.3333740234375,
+              "bottom": 669.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          }
+        ],
+        "rowGap": "48px"
+      },
+      "overlaps": [
+        {
+          "badge": "Correct answer",
+          "number": "2",
+          "x": 65.8935546875,
+          "y": 12.66668701171875
+        }
+      ],
+      "screenshot": "screenshots/family-badge-baseline/0bbde3f0-210.jpg",
+      "screenshotSha256": "21aed43f967edb677fc271f7c2d1e9bc1d8ebb50be24fc118a6b09515d8b5859"
+    },
+    {
+      "revision": "b67d7835a6760f6003e91c7d23188cdf9152c8c9",
+      "renderer": [
+        {
+          "name": "renderer.mjs",
+          "bytes": 3264256,
+          "sha256": "7de459c37cd9b25e965b59dd08980b1d9642f0b396076570a962408d907827e5"
+        },
+        {
+          "name": "renderer.css",
+          "bytes": 495539,
+          "sha256": "b3f509f04fadb6ba3eea54122dfa6cf169953f7e6271a280b6d245a084d72793"
+        }
+      ],
+      "index": 33,
+      "state": {
+        "snapshot": {
+          "chapterId": "family-q06:results",
+          "clock": {
+            "epoch": 2,
+            "sequence": 2,
+            "elapsedMs": 0,
+            "deadlineMs": null,
+            "paused": true
+          },
+          "ended": false
+        },
+        "badges": [
+          {
+            "text": "Correct answer",
+            "rect": {
+              "x": 942.6666870117188,
+              "y": 482,
+              "right": 1104.479248046875,
+              "bottom": 502,
+              "width": 161.81256103515625,
+              "height": 20
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "text": "1",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 446.66668701171875,
+              "right": 831.9468994140625,
+              "bottom": 494.66668701171875,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "2",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 446.66668701171875,
+              "right": 1075.2801513671875,
+              "bottom": 494.66668701171875,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          },
+          {
+            "text": "3",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 629.3333740234375,
+              "right": 831.9468994140625,
+              "bottom": 677.3333740234375,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "4",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 629.3333740234375,
+              "right": 1075.2801513671875,
+              "bottom": 677.3333740234375,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "1A0%",
+            "rect": {
+              "x": 688,
+              "y": 320,
+              "right": 910,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "2B0%",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 320,
+              "right": 1153.3333740234375,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "3C0%",
+            "rect": {
+              "x": 688,
+              "y": 502.66668701171875,
+              "right": 910,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "4D0%Correct answer",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 502.66668701171875,
+              "right": 1153.3333740234375,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          }
+        ],
+        "rowGap": "36px"
+      },
+      "overlaps": [
+        {
+          "badge": "Correct answer",
+          "number": "2",
+          "x": 65.8935546875,
+          "y": 12.66668701171875
+        }
+      ],
+      "screenshot": "screenshots/family-badge-baseline/b67d7835-33.jpg",
+      "screenshotSha256": "f18a604d4852c533b6e594b1e23a15f7f5578440a637c7cb998748bab79034b7"
+    },
+    {
+      "revision": "b67d7835a6760f6003e91c7d23188cdf9152c8c9",
+      "renderer": [
+        {
+          "name": "renderer.mjs",
+          "bytes": 3264256,
+          "sha256": "7de459c37cd9b25e965b59dd08980b1d9642f0b396076570a962408d907827e5"
+        },
+        {
+          "name": "renderer.css",
+          "bytes": 495539,
+          "sha256": "b3f509f04fadb6ba3eea54122dfa6cf169953f7e6271a280b6d245a084d72793"
+        }
+      ],
+      "index": 210,
+      "state": {
+        "snapshot": {
+          "chapterId": "family-q39:results",
+          "clock": {
+            "epoch": 3,
+            "sequence": 3,
+            "elapsedMs": 0,
+            "deadlineMs": null,
+            "paused": true
+          },
+          "ended": false
+        },
+        "badges": [
+          {
+            "text": "Correct answer",
+            "rect": {
+              "x": 942.6666870117188,
+              "y": 482,
+              "right": 1104.479248046875,
+              "bottom": 502,
+              "width": 161.81256103515625,
+              "height": 20
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "text": "1",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 446.66668701171875,
+              "right": 831.9468994140625,
+              "bottom": 494.66668701171875,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "2",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 446.66668701171875,
+              "right": 1075.2801513671875,
+              "bottom": 494.66668701171875,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          },
+          {
+            "text": "3",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 629.3333740234375,
+              "right": 831.9468994140625,
+              "bottom": 677.3333740234375,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "4",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 629.3333740234375,
+              "right": 1075.2801513671875,
+              "bottom": 677.3333740234375,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "1A0%",
+            "rect": {
+              "x": 688,
+              "y": 320,
+              "right": 910,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "2B0%",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 320,
+              "right": 1153.3333740234375,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "3C0%",
+            "rect": {
+              "x": 688,
+              "y": 502.66668701171875,
+              "right": 910,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "4D0%Correct answer",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 502.66668701171875,
+              "right": 1153.3333740234375,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          }
+        ],
+        "rowGap": "36px"
+      },
+      "overlaps": [
+        {
+          "badge": "Correct answer",
+          "number": "2",
+          "x": 65.8935546875,
+          "y": 12.66668701171875
+        }
+      ],
+      "screenshot": "screenshots/family-badge-baseline/b67d7835-210.jpg",
+      "screenshotSha256": "46907f2fd5d1314e13bb04a8d79461df9822a076a1348b09966f5ca1a9f68616"
+    },
+    {
+      "revision": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+      "renderer": [
+        {
+          "name": "renderer.mjs",
+          "bytes": 3264702,
+          "sha256": "0e16eab5ff5313c179d9c976e20ed7d4ea7618dab97441e94f5e247a8ca6b70d"
+        },
+        {
+          "name": "renderer.css",
+          "bytes": 495539,
+          "sha256": "b3f509f04fadb6ba3eea54122dfa6cf169953f7e6271a280b6d245a084d72793"
+        }
+      ],
+      "index": 33,
+      "state": {
+        "snapshot": {
+          "chapterId": "family-q06:results",
+          "clock": {
+            "epoch": 2,
+            "sequence": 2,
+            "elapsedMs": 0,
+            "deadlineMs": null,
+            "paused": true
+          },
+          "ended": false
+        },
+        "badges": [
+          {
+            "text": "Correct answer",
+            "rect": {
+              "x": 942.6666870117188,
+              "y": 482,
+              "right": 1104.479248046875,
+              "bottom": 502,
+              "width": 161.81256103515625,
+              "height": 20
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "text": "1",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 446.66668701171875,
+              "right": 831.9468994140625,
+              "bottom": 494.66668701171875,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "2",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 446.66668701171875,
+              "right": 1075.2801513671875,
+              "bottom": 494.66668701171875,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          },
+          {
+            "text": "3",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 629.3333740234375,
+              "right": 831.9468994140625,
+              "bottom": 677.3333740234375,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "4",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 629.3333740234375,
+              "right": 1075.2801513671875,
+              "bottom": 677.3333740234375,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "1A0%",
+            "rect": {
+              "x": 688,
+              "y": 320,
+              "right": 910,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "2B0%",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 320,
+              "right": 1153.3333740234375,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "3C0%",
+            "rect": {
+              "x": 688,
+              "y": 502.66668701171875,
+              "right": 910,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "4D0%Correct answer",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 502.66668701171875,
+              "right": 1153.3333740234375,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          }
+        ],
+        "rowGap": "36px"
+      },
+      "overlaps": [
+        {
+          "badge": "Correct answer",
+          "number": "2",
+          "x": 65.8935546875,
+          "y": 12.66668701171875
+        }
+      ],
+      "screenshot": "screenshots/family-badge-baseline/a3a3f5b7-33.jpg",
+      "screenshotSha256": "f18a604d4852c533b6e594b1e23a15f7f5578440a637c7cb998748bab79034b7"
+    },
+    {
+      "revision": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+      "renderer": [
+        {
+          "name": "renderer.mjs",
+          "bytes": 3264702,
+          "sha256": "0e16eab5ff5313c179d9c976e20ed7d4ea7618dab97441e94f5e247a8ca6b70d"
+        },
+        {
+          "name": "renderer.css",
+          "bytes": 495539,
+          "sha256": "b3f509f04fadb6ba3eea54122dfa6cf169953f7e6271a280b6d245a084d72793"
+        }
+      ],
+      "index": 210,
+      "state": {
+        "snapshot": {
+          "chapterId": "family-q39:results",
+          "clock": {
+            "epoch": 3,
+            "sequence": 3,
+            "elapsedMs": 0,
+            "deadlineMs": null,
+            "paused": true
+          },
+          "ended": false
+        },
+        "badges": [
+          {
+            "text": "Correct answer",
+            "rect": {
+              "x": 942.6666870117188,
+              "y": 482,
+              "right": 1104.479248046875,
+              "bottom": 502,
+              "width": 161.81256103515625,
+              "height": 20
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "text": "1",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 446.66668701171875,
+              "right": 831.9468994140625,
+              "bottom": 494.66668701171875,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "2",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 446.66668701171875,
+              "right": 1075.2801513671875,
+              "bottom": 494.66668701171875,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          },
+          {
+            "text": "3",
+            "rect": {
+              "x": 766.0531616210938,
+              "y": 629.3333740234375,
+              "right": 831.9468994140625,
+              "bottom": 677.3333740234375,
+              "width": 65.89373779296875,
+              "height": 48
+            }
+          },
+          {
+            "text": "4",
+            "rect": {
+              "x": 1009.3865966796875,
+              "y": 629.3333740234375,
+              "right": 1075.2801513671875,
+              "bottom": 677.3333740234375,
+              "width": 65.8935546875,
+              "height": 48
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "1A0%",
+            "rect": {
+              "x": 688,
+              "y": 320,
+              "right": 910,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "2B0%",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 320,
+              "right": 1153.3333740234375,
+              "bottom": 478.66668701171875,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "3C0%",
+            "rect": {
+              "x": 688,
+              "y": 502.66668701171875,
+              "right": 910,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          },
+          {
+            "text": "4D0%Correct answer",
+            "rect": {
+              "x": 931.3333740234375,
+              "y": 502.66668701171875,
+              "right": 1153.3333740234375,
+              "bottom": 661.3333740234375,
+              "width": 222,
+              "height": 158.66668701171875
+            }
+          }
+        ],
+        "rowGap": "36px"
+      },
+      "overlaps": [
+        {
+          "badge": "Correct answer",
+          "number": "2",
+          "x": 65.8935546875,
+          "y": 12.66668701171875
+        }
+      ],
+      "screenshot": "screenshots/family-badge-baseline/a3a3f5b7-210.jpg",
+      "screenshotSha256": "46907f2fd5d1314e13bb04a8d79461df9822a076a1348b09966f5ca1a9f68616"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T03:11:10.408Z"
+}
