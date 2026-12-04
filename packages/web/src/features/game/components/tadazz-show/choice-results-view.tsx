@@ -160,6 +160,7 @@ export function ChoiceResultsView({
                 visuals={answerVisuals}
                 responses={responses}
                 percentages={timelineState.displayPercentages}
+                solutions={isSurvey ? undefined : solutions}
                 winners={winnerIndices}
                 isTie={isTie}
                 isRevealed={isRevealed}

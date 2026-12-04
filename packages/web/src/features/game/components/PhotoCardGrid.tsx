@@ -16,7 +16,7 @@ import {
 import { useStageFit } from "@razzia/extensions/presentation/stage-fit"
 import { ANSWERS_LABELS } from "@razzia/web/features/game/utils/answer-style"
 import clsx from "clsx"
-import { Check, ImageOff, Trophy, Users } from "lucide-react"
+import { Check, ImageOff, Trophy, Users, X } from "lucide-react"
 import { type CSSProperties, useEffect, useState } from "react"
 
 export interface PhotoCardGridProps {
@@ -29,6 +29,8 @@ export interface PhotoCardGridProps {
   isRevealed?: boolean
   responses?: Record<number, number> | number[]
   percentages?: Record<number, number>
+  /** Authored quiz solutions; never inferred from audience vote totals. */
+  solutions?: number[]
   winners?: number[]
   isTie?: boolean
   isSurvey?: boolean
@@ -66,9 +68,10 @@ export const PhotoCardGrid = ({
   isRevealed = false,
   responses,
   percentages,
+  solutions,
   winners: _winners = [],
   isTie: _isTie = false,
-  isSurvey: _isSurvey = true,
+  isSurvey = true,
   className,
   stageAnimations,
   animationEpochKey = "static",
@@ -150,6 +153,7 @@ export const PhotoCardGrid = ({
     ? Object.values(responses).reduce((acc: number, c) => acc + (c || 0), 0)
     : 0
   const hasZeroVotes = totalVotes === 0
+  const hasResults = responses !== undefined || percentages !== undefined
   const getCardColor = (index: number) =>
     CANONICAL_ANSWER_COLORS[index] ?? "#334155"
 
@@ -197,7 +201,7 @@ export const PhotoCardGrid = ({
   const activeBadgeSlot = stageAnimations?.answerBadgeEntrance
 
   // Authoritative ranking when revealed with votes
-  if (isRevealed && !hasZeroVotes) {
+  if (isRevealed && isSurvey && !hasZeroVotes) {
     const optionItems: PollOptionItem[] = answers.map((answer, index) => {
       const visual = visuals?.find((v) => v.answerIndex === index)
       const count = responses
@@ -579,7 +583,15 @@ export const PhotoCardGrid = ({
           const label = ANSWERS_LABELS[index] ?? String(index + 1)
           const hasError = imageErrors[index]
           const colClass = getCardColumnClass(answers.length, index)
-          const cardBg = getCardColor(index)
+          const correct =
+            isRevealed && !isSurvey ? solutions?.includes(index) : undefined
+          const CorrectIcon = correct ? Check : X
+          const cardBg =
+            correct === undefined
+              ? getCardColor(index)
+              : correct
+                ? "#059669"
+                : "#b91c1c"
           const cardPreset = activeCardSlot?.preset ?? "none"
           const badgePreset = activeBadgeSlot?.preset ?? "none"
 
@@ -599,11 +611,16 @@ export const PhotoCardGrid = ({
                 data-studio-element={`answer:${index}`}
                 data-answer-index={index}
                 data-winner="false"
+                data-correct={correct}
                 data-tada-entrance={
                   cardPreset !== "none" ? cardPreset : undefined
                 }
                 style={buildSlotStyle(activeCardSlot, index, {
                   backgroundColor: cardBg,
+                  // A rewind must remove verdict color immediately, even while paused.
+                  ...(!isSurvey && solutions !== undefined
+                    ? { transitionProperty: "transform, box-shadow" }
+                    : {}),
                 })}
                 className={clsx(
                   "group relative flex h-full min-h-0 flex-col items-center justify-between overflow-hidden rounded-xl border border-black/20 text-center shadow-lg transition-all duration-300 ease-out sm:rounded-2xl",
@@ -632,6 +649,19 @@ export const PhotoCardGrid = ({
                     {label}
                   </span>
 
+                  {correct !== undefined && (
+                    <span
+                      data-testid={`photo-card-verdict-${index}`}
+                      title={
+                        correct
+                          ? t("extensions:tadazzShow.correctAnswer")
+                          : undefined
+                      }
+                      className="flex size-5 items-center justify-center rounded-full bg-white text-black shadow-md sm:size-6"
+                    >
+                      <CorrectIcon className="size-3.5 stroke-[3] sm:size-4" />
+                    </span>
+                  )}
                   {isSelected && !isRevealed && (
                     <span className="flex size-5 items-center justify-center rounded-full bg-white text-black shadow-md sm:size-6">
                       <Check className="size-3.5 stroke-[3] sm:size-4" />
@@ -673,7 +703,7 @@ export const PhotoCardGrid = ({
                   )}
 
                   {/* Percentage progress overlay inside photo frame when revealed in zero-votes state */}
-                  {isRevealed && pct !== undefined && (
+                  {hasResults && pct !== undefined && (
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1 text-center sm:p-1.5"
                       data-testid={`photo-card-overlay-${index}`}
@@ -708,12 +738,14 @@ export const PhotoCardGrid = ({
                 )}
 
                 {/* Bottom bar when revealed in zero-votes state */}
-                {isRevealed && pct !== undefined && (
+                {hasResults && pct !== undefined && (
                   <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
                     <div
                       className="h-full rounded-full bg-white transition-all duration-700 ease-out"
                       style={{
                         width: `${Math.min(100, Math.max(0, pct))}%`,
+                        // The caller supplies the shared reveal clock; do not add CSS lag.
+                        transition: "none",
                       }}
                       data-testid={`photo-card-bar-${index}`}
                       data-studio-element="results"

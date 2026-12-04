@@ -1,4 +1,5 @@
 import type { NativePreviewPresentation } from "./stage-scene-adapter"
+import { calculateRevealState, RESULT_PERCENTAGE_MS } from "../reveal-timeline"
 import { useMemo, type Ref } from "react"
 import AnswerButton from "../../../../packages/web/src/features/game/components/AnswerButton"
 import PhotoCardGrid from "../../../../packages/web/src/features/game/components/PhotoCardGrid"
@@ -84,6 +85,21 @@ export function NativeRazziaPreviewV2({
         0,
     ]),
   )
+  const reveal = calculateRevealState(
+    {
+      timelineKey: `${frame.epoch}:${frame.question.id}`,
+      targetPercentages: percentages,
+      startedAt: 0,
+      reducedMotion: input.reducedMotion,
+    },
+    continuousPlayback ? frame.clock.elapsedMs : RESULT_PERCENTAGE_MS,
+  )
+  const solutions = frame.choices.flatMap((choice, index) =>
+    frame.results?.find((entry) => entry.answerId === choice.id)?.correct ===
+    true
+      ? [index]
+      : [],
+  )
   // A phase clock restart is not a new question entrance. The continuous
   // host remounts this renderer for an explicit replay/revision/new question.
   const epoch = continuousPlayback
@@ -158,10 +174,11 @@ export function NativeRazziaPreviewV2({
             readOnly={!onSelectAnswer}
             onSubmit={onSelectAnswer}
             selectedKey={selectedAnswer}
-            isRevealed={results}
+            isRevealed={results && reveal.isRevealed}
             isSurvey={frame.question.mode === "survey"}
+            solutions={frame.question.mode === "quiz" ? solutions : undefined}
             responses={results ? counts : undefined}
-            percentages={results ? percentages : undefined}
+            percentages={results ? reveal.displayPercentages : undefined}
             stageAnimations={photoAnimations}
             animationEpochKey={epoch}
           />
@@ -177,7 +194,7 @@ export function NativeRazziaPreviewV2({
                 (value) => value.answerId === choice.id,
               )
               const correct =
-                results && frame.question.mode === "quiz"
+                results && reveal.isRevealed && frame.question.mode === "quiz"
                   ? result?.correct
                   : undefined
               let background = colors[index]
@@ -225,7 +242,9 @@ export function NativeRazziaPreviewV2({
                     onSelectAnswer ? () => onSelectAnswer(index) : undefined
                   }
                   correct={correct}
-                  percentage={results ? result?.percent : undefined}
+                  percentage={
+                    results ? reveal.displayPercentages[index] : undefined
+                  }
                   count={results ? result?.count : undefined}
                   data-testid={`native-razzia-answer-${index}`}
                   style={{ background }}
