@@ -504,12 +504,13 @@ async function scenarioFor(theme, engine) {
       { key: "private-opening", kind: "opening", title: `Opening ${theme}` },
       ...original.cards.map((card, i) => ({
         ...card,
-        ...(revealTimingMode && i === 3
+        ...((revealTimingMode || revealAudioMode) && i === 3
           ? { kind: "survey", correctAnswers: [] }
           : {}),
         // Q3 hosts real audio edits across slower browser engines. Other cards
         // retain their short authored timers for automatic progression checks.
-        timeSeconds: i === 2 ? 120 : card.timeSeconds,
+        timeSeconds:
+          i === 2 || (revealAudioMode && i === 3) ? 120 : card.timeSeconds,
         note: `PRIVATE_NOTE_${i}`,
         question: `SELECTED_QUESTION_${i}`,
         answers: ["A", "B", "C", "D", "E"].map((text) => ({ text })),
