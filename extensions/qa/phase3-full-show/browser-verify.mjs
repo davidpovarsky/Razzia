@@ -6,6 +6,8 @@ import {
   verifyWorkspaceControls,
 } from "./workspace-controls.mjs"
 import { runLayoutDiagnostic } from "./layout-diagnostic.mjs"
+import { verifyVersionAdmission } from "./version-admission.mjs"
+import { getNativeShowLibrary } from "../../src/core/show-library/native-library.ts"
 import { verifyPreferenceRace } from "./preference-race.mjs"
 import { verifyTransportRace } from "./transport-race.mjs"
 import { verifyHostControls } from "./host-controls.mjs"
@@ -141,6 +143,32 @@ const require = createRequire(new URL("../../package.json", import.meta.url))
 const { build } = require("esbuild")
 const { chromium, webkit } = require("@playwright/test")
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex")
+const versionAdmissionMode =
+  process.env.TADAZZ_FULL_SHOW_DIAGNOSTIC === "version-admission"
+const registeredVersionRefs = getNativeShowLibrary().families.map((family) => ({
+  ...family.ref,
+  definitionSha256: family.definitionSha256,
+  rendererId: family.definition.rendererId,
+}))
+const registeredVersionMap = new Map(
+  registeredVersionRefs.map((ref) => [`${ref.id}@${ref.version}`, ref]),
+)
+const requestedThemes = (
+  process.env.TADAZZ_FULL_SHOW_THEMES ??
+  (versionAdmissionMode
+    ? "family-mixup@1.1.0,royal-quiz@1.0.0"
+    : "tadazz-classic,razzia-original")
+)
+  .split(",")
+  .flatMap((theme) =>
+    versionAdmissionMode && theme === "all"
+      ? [...registeredVersionMap.keys()]
+      : [theme],
+  )
+const requestedBrowsers = (
+  process.env.TADAZZ_FULL_SHOW_BROWSERS ?? "chromium,webkit"
+).split(",")
+const registeredVersionAdmission = []
 const dist = path.join(root, "extensions/src/mcp-app/widget/dist")
 const manifestBytes = fs.readFileSync(
   path.join(dist, "full-show-artifact.json"),
@@ -459,6 +487,10 @@ const server = createServer((req, res) => {
   })
 })
 async function scenarioFor(theme, engine) {
+  const selectedRef = versionAdmissionMode
+    ? registeredVersionMap.get(theme)
+    : { id: theme, version: "1.0.0" }
+  assert(selectedRef, `Unregistered QA theme reference: ${theme}`)
   const original = show(`Full show ${theme} ${engine}`)
   const authored = {
     ...original,
@@ -484,7 +516,7 @@ async function scenarioFor(theme, engine) {
   const trustedDefaults = tadaShowV1Schema.parse({
     ...authored,
     defaults: {
-      showTheme: { id: theme, version: "1.0.0" },
+      showTheme: { id: selectedRef.id, version: selectedRef.version },
       // Native appearance is host-owned trusted configuration. Raw model-authored
       // cards remain subject to the unchanged presentation-field deny policy.
       ...(process.env.TADAZZ_FULL_SHOW_DIAGNOSTIC === "phase-continuity"
@@ -531,7 +563,11 @@ async function scenarioFor(theme, engine) {
       assertAssets(p, requestedTheme, urls) {
         assert.equal(p.accountId, accountId)
         assert(
-          ["tadazz-classic", "razzia-original"].includes(requestedTheme.id),
+          versionAdmissionMode
+            ? registeredVersionMap.has(
+                `${requestedTheme.id}@${requestedTheme.version}`,
+              )
+            : ["tadazz-classic", "razzia-original"].includes(requestedTheme.id),
         )
         for (const url of urls) {
           assert(
@@ -678,13 +714,69 @@ try {
     server.listen(0, "127.0.0.1", resolve)
   })
   base = `http://127.0.0.1:${server.address().port}`
-  for (const engine of (
-    process.env.TADAZZ_FULL_SHOW_BROWSERS ?? "chromium,webkit"
-  ).split(",")) {
+  if (versionAdmissionMode) {
+    await run(
+      "sdk / all registered version refs / five phases",
+      async () => {
+        for (const [token, ref] of registeredVersionMap) {
+          const scenario = await scenarioFor(token, "sdk")
+          const chapters = scenario.chapters.filter(
+            (chapter) => chapter.questionOrdinal === 3,
+          )
+          assert.equal(chapters.length, 5)
+          for (const chapter of chapters) {
+            const result = await scenario.client.callTool({
+              name: "preview_show",
+              arguments: { ...scenario.selection, chapterId: chapter.id },
+            })
+            assert.notEqual(result.isError, true, `${token} / ${chapter.kind}`)
+            const frame = result._meta[FULL_SHOW_META_V3]
+            assert.equal(frame.theme.id, ref.id)
+            assert.equal(frame.theme.version, ref.version)
+            assert.equal(frame.theme.definitionSha256, ref.definitionSha256)
+            assert.equal(frame.theme.rendererId, ref.rendererId)
+            assert.equal(frame.inventory.selectedChapterId, chapter.id)
+            assert.equal(
+              hashJson(frame),
+              result.structuredContent.data.frameDigest,
+            )
+            assert.doesNotMatch(
+              JSON.stringify(result),
+              /PRIVATE_NOTE_|private-opening|authoredShowJson|accountId|grantId/u,
+            )
+            registeredVersionAdmission.push({
+              theme: token,
+              chapterId: chapter.id,
+              kind: chapter.kind,
+              frameDigest: result.structuredContent.data.frameDigest,
+              definitionSha256: frame.theme.definitionSha256,
+              rendererId: frame.theme.rendererId,
+            })
+            writeProgress(`SDK admitted ${token} / ${chapter.kind}`)
+          }
+          await scenario.client.close()
+          await scenario.instance.close()
+          scenarios.delete(scenario.id)
+        }
+        assert.equal(
+          registeredVersionAdmission.length,
+          registeredVersionRefs.length * 5,
+        )
+      },
+      300000,
+    )
+  }
+  for (const engine of requestedBrowsers) {
     browser = await (engine === "webkit" ? webkit : chromium).launch(
-      engine === "chromium" && process.platform === "win32"
-        ? { channel: "msedge", headless: true }
-        : { headless: engine !== "webkit" || !gtkWebkit },
+      engine === "chromium" && process.env.TADAZZ_FULL_SHOW_CHROMIUM_EXECUTABLE
+        ? {
+            executablePath: process.env.TADAZZ_FULL_SHOW_CHROMIUM_EXECUTABLE,
+            headless: true,
+            args: ["--autoplay-policy=user-gesture-required"],
+          }
+        : engine === "chromium" && process.platform === "win32"
+          ? { channel: "msedge", headless: true }
+          : { headless: engine !== "webkit" || !gtkWebkit },
     )
     const browserVersion = browser.version()
     engines.push({
@@ -694,10 +786,12 @@ try {
         ? { qaBackend: webkitQaBackend, headless: !gtkWebkit }
         : {}),
     })
-    for (const theme of (
-      process.env.TADAZZ_FULL_SHOW_THEMES ?? "tadazz-classic,razzia-original"
-    ).split(",")) {
-      assert(["tadazz-classic", "razzia-original"].includes(theme))
+    for (const theme of requestedThemes) {
+      assert(
+        versionAdmissionMode
+          ? registeredVersionMap.has(theme)
+          : ["tadazz-classic", "razzia-original"].includes(theme),
+      )
       const scenario = await scenarioFor(theme, engine)
       const context = await browser.newContext({
         viewport: { width: 1280, height: 1200 },
@@ -712,12 +806,23 @@ try {
             window.__nativeAudio.push(this)
           }
 
-          window.__nativePlayCalls.push({
+          const call = {
             index: window.__nativeAudio.indexOf(this),
             userGesture: navigator.userActivation?.isActive ?? null,
-          })
-
-          return originalPlay.apply(this, args)
+            at: performance.now(),
+            src: this.currentSrc || this.src,
+          }
+          window.__nativePlayCalls.push(call)
+          const result = originalPlay.apply(this, args)
+          result?.then(
+            () => {
+              call.resolved = performance.now()
+            },
+            (error) => {
+              call.rejected = error.name
+            },
+          )
+          return result
         }
         window.__cspViolations = []
         document.addEventListener("securitypolicyviolation", (event) =>
@@ -884,6 +989,53 @@ try {
           chapter.id,
           { timeout: 10000 },
         )
+      }
+
+      if (versionAdmissionMode) {
+        await run(
+          `${engine} / ${theme} version admission, localized phases and native audio`,
+          async () => {
+            observations.push(
+              await verifyVersionAdmission({
+                page,
+                scenario,
+                engine,
+                theme,
+                ref: registeredVersionMap.get(theme),
+                evidence,
+                loadNativeChapter,
+                readFrame: () => scenario.lastPreviewResult,
+                readRecord: async () =>
+                  scenario.repository.get(
+                    await qaSession.principal(),
+                    scenario.record.draftId,
+                  ),
+              }),
+            )
+            assert.deepEqual(caseErrors, [])
+            const violations = []
+            for (const frame of page.frames()) {
+              violations.push(
+                ...(await frame.evaluate(() => window.__cspViolations ?? [])),
+              )
+            }
+            assert.deepEqual(violations, [])
+            assert.equal(
+              resources.some(
+                (resource) =>
+                  resource.engine === engine &&
+                  resource.theme === theme &&
+                  !resource.admitted,
+              ),
+              false,
+            )
+            assert.equal(outboundDenied.length, 0)
+          },
+          180000,
+        )
+        await prepareHostNavigation(page, "close version-admission context")
+        await context.close()
+        continue
       }
 
       if (process.env.TADAZZ_FULL_SHOW_DIAGNOSTIC === "transport-race") {
@@ -3023,22 +3175,35 @@ try {
             entry.name.startsWith(`${engine.name} / `),
           ),
         })),
-        requiredChecks: ["chromium", "webkit"].flatMap((engine) =>
-          ["tadazz-classic", "razzia-original"].flatMap((theme) =>
-            [
-              "native opening, five phases, transitions and closing",
-              "title edit CAS and summary refresh through AppBridge",
-              "semantic question, lost ACK retry, reconnect undo, purple background, five pictures and theme preservation",
-              "nine localized interfaces and non-reduced native motion",
-              "native audio gesture, acknowledged music and volume, persistent playback",
-              "native pause, resume, replay and adjacent skip",
-              "responsive 16:9 and 4:3 keyboard controls",
-              "zero-vote, tie and picture result parity with preserved media and motion",
-              "tamper, cancellation and tool-context teardown",
-              "CSP, native media resources and browser errors",
-            ].map((check) => `${engine} / ${theme} ${check}`),
-          ),
-        ),
+        registeredVersionAdmission,
+        requestedRefs: versionAdmissionMode ? requestedThemes : undefined,
+        requestedLocales: versionAdmissionMode ? ["he", "en"] : undefined,
+        requiredChecks: versionAdmissionMode
+          ? [
+              "sdk / all registered version refs / five phases",
+              ...requestedBrowsers.flatMap((engine) =>
+                requestedThemes.map(
+                  (theme) =>
+                    `${engine} / ${theme} version admission, localized phases and native audio`,
+                ),
+              ),
+            ]
+          : ["chromium", "webkit"].flatMap((engine) =>
+              ["tadazz-classic", "razzia-original"].flatMap((theme) =>
+                [
+                  "native opening, five phases, transitions and closing",
+                  "title edit CAS and summary refresh through AppBridge",
+                  "semantic question, lost ACK retry, reconnect undo, purple background, five pictures and theme preservation",
+                  "nine localized interfaces and non-reduced native motion",
+                  "native audio gesture, acknowledged music and volume, persistent playback",
+                  "native pause, resume, replay and adjacent skip",
+                  "responsive 16:9 and 4:3 keyboard controls",
+                  "zero-vote, tie and picture result parity with preserved media and motion",
+                  "tamper, cancellation and tool-context teardown",
+                  "CSP, native media resources and browser errors",
+                ].map((check) => `${engine} / ${theme} ${check}`),
+              ),
+            ),
         failureCount:
           entries.filter((entry) => entry.status !== "PASS").length +
           errors.length +
