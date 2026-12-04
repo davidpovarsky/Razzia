@@ -35,6 +35,21 @@ export interface PhonePlayerPort {
   broadcastCount(): void
 }
 
+/** Internal signal only. The host must HMAC callId before persistence. */
+export interface PhoneActivitySignal {
+  name: "phone.joined" | "phone.disconnected" | "phone.failed"
+  callId: string
+  reconnected?: boolean
+  reasonCode?:
+    | "forbidden"
+    | "capacity"
+    | "payment_failed"
+    | "unknown"
+    | "disconnected"
+    | "timeout"
+  durationMs?: number
+}
+
 export interface PhoneGamePorts {
   gameId: string
   inviteCode: string
@@ -59,6 +74,7 @@ export interface PhoneGamePorts {
   broadcastExtensionState(): void
   broadcastHostPresence(): void
   setPlayerDisconnected(id: string, timedOut: boolean): void
+  activity?(event: PhoneActivitySignal): void
 }
 
 // Phone identity, gateway projections and synthetic transport live outside upstream Game.
@@ -66,8 +82,33 @@ export interface PhoneGamePorts {
 //
 export class GamePhoneController {
   private readonly ports: PhoneGamePorts
+  private readonly connectedAt = new Map<string, number>()
   constructor(ports: PhoneGamePorts) {
     this.ports = ports
+  }
+  private activity(event: PhoneActivitySignal) {
+    try {
+      this.ports.activity?.(event)
+    } catch {
+      /* Observability never changes admission or disconnect. */
+    }
+  }
+  private rejected(callId: string, error: string) {
+    let reasonCode: PhoneActivitySignal["reasonCode"] = "capacity"
+
+    if (error.includes("locked")) {
+      reasonCode = "forbidden"
+    } else if (error.includes("billing")) {
+      reasonCode = "payment_failed"
+    }
+
+    this.activity({
+      name: "phone.failed",
+      callId,
+      reasonCode,
+    })
+
+    return { ok: false, error }
   }
   private get gameId() {
     return this.ports.gameId
@@ -432,17 +473,11 @@ export class GamePhoneController {
       (this._settings.allowUnregisteredPlayers === false ||
         this._settings.phoneInviteOnly)
     ) {
-      return {
-        ok: false,
-        error: "errors:game.locked",
-      }
+      return this.rejected(input.callId, "errors:game.locked")
     }
 
     if (!rosterEntry && this._locked) {
-      return {
-        ok: false,
-        error: "errors:game.locked",
-      }
+      return this.rejected(input.callId, "errors:game.locked")
     }
 
     const now = Date.now()
@@ -455,6 +490,10 @@ export class GamePhoneController {
       )
 
       if (existingPlayer) {
+        const changed =
+          rosterEntry.activeCallId !== input.callId ||
+          rosterEntry.status !== "connected" ||
+          !existingPlayer.connected
         const oldSocketId = existingPlayer.id
         const billingError = this.ports.admitPhone(
           `roster:${rosterEntry.rosterPlayerId}`,
@@ -463,11 +502,15 @@ export class GamePhoneController {
         )
 
         if (billingError) {
-          return { ok: false, error: billingError }
+          return this.rejected(input.callId, billingError)
         }
 
         if (rosterEntry.activeCallId !== input.callId) {
           this.ports.finishPhone(rosterEntry.activeCallId)
+
+          if (rosterEntry.activeCallId) {
+            this.connectedAt.delete(rosterEntry.activeCallId)
+          }
         }
 
         this.playerManager.updateSocketId(oldSocketId, syntheticSocketId)
@@ -483,6 +526,15 @@ export class GamePhoneController {
         this.playerManager.broadcastCount()
         this.broadcastExtensionState()
         this.broadcastHostPresence()
+
+        if (changed) {
+          this.connectedAt.set(input.callId, now)
+          this.activity({
+            name: "phone.joined",
+            callId: input.callId,
+            reconnected: true,
+          })
+        }
 
         return {
           ok: true,
@@ -530,7 +582,7 @@ export class GamePhoneController {
     })
 
     if (joinErr) {
-      return { ok: false, error: joinErr }
+      return this.rejected(input.callId, joinErr)
     }
 
     if (rosterEntry) {
@@ -570,6 +622,12 @@ export class GamePhoneController {
     }
 
     this.broadcastHostPresence()
+    this.connectedAt.set(input.callId, now)
+    this.activity({
+      name: "phone.joined",
+      callId: input.callId,
+      reconnected: false,
+    })
 
     return {
       ok: true,
@@ -600,9 +658,30 @@ export class GamePhoneController {
       return false
     }
 
+    const changed = entry.status !== "disconnected"
+    const activeCall = callId ?? entry.activeCallId
+    const connectedAt = activeCall
+      ? this.connectedAt.get(activeCall)
+      : undefined
+
+    if (activeCall) {
+      this.connectedAt.delete(activeCall)
+    }
+
     entry.status = "disconnected"
     entry.timedOut = timedOut
     entry.lastSeenAt = Date.now()
+
+    if (changed && activeCall) {
+      this.activity({
+        name: "phone.disconnected",
+        callId: activeCall,
+        reasonCode: timedOut ? "timeout" : "disconnected",
+        ...(connectedAt === undefined
+          ? {}
+          : { durationMs: Math.max(0, Date.now() - connectedAt) }),
+      })
+    }
 
     if (entry.clientId) {
       const player = this.playerManager.findByClientId(entry.clientId)

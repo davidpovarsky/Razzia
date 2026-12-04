@@ -27,6 +27,10 @@ import Registry from "@razzia/socket/services/registry"
 import { isManagedClientRequest } from "@razzia/socket/services/managed-client-session"
 import { canHostGame } from "@razzia/socket/services/managed-client-authorization"
 import { StatusCodes } from "http-status-codes"
+import {
+  activityContextForClaims,
+  activityForRequest,
+} from "../../services/activity-instrumentation"
 
 const routes = apiFactory
   .createApp()
@@ -47,6 +51,15 @@ const routes = apiFactory
           managerId: c.get("claims").sub,
           quiz: quizz,
           requestId,
+        })
+        game.bindActivityContext(activityContextForClaims(c.get("claims"), c))
+        activityForRequest("game.launched", c, {
+          quizId: quizzId,
+          roomId: game.gameId,
+          mode: "live",
+          outcome: "success",
+          dedupKey: `launched:${game.gameId}`,
+          metadata: { status: "lobby" },
         })
 
         return c.json(

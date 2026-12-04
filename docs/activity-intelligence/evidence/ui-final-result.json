@@ -1,0 +1,23 @@
+{
+  "mode": "synthetic_acceptance",
+  "completedAt": "2026-12-04T03:20:55.810Z",
+  "checks": [
+    "Real login; allowed admin navigation; no optional telemetry before consent",
+    "Default customer boundary; automated-test filter; overview with truthful empty revenue",
+    "Real stored activity; detail evidence; live pause/resume; durable pagination",
+    "Customer timeline, conversion window and health/error views",
+    "Authorized CSV download",
+    "390px mobile fit; Hebrew RTL at iPad width",
+    "Consent revocation clears HttpOnly analytics cookie and prevents subsequent observations",
+    "Ordinary authenticated manager denied with no analytics navigation or data"
+  ],
+  "pageErrors": [],
+  "fixture": {
+    "mode": "synthetic_acceptance",
+    "adminId": "095df76c-29a4-4426-a947-7c8fcd0278bd",
+    "customerId": "b4b1f8e7-06a3-4222-862b-7c3048a9cc60",
+    "adminEmail": "activity-admin@example.test",
+    "customerEmail": "activity-customer@example.test",
+    "port": 49381
+  }
+}

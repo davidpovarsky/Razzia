@@ -216,6 +216,13 @@ describe("Creem server-owned purchases", () => {
       f.setCheckout(f.complete())
       await f.s.reconcile("tenant-a")
       expect(f.s.snapshot("tenant-a").grants).toHaveLength(1)
+      expect(
+        f.s.database.sql
+          .prepare(
+            "SELECT provider,amount_minor,currency FROM billing_financial_facts",
+          )
+          .all(),
+      ).toEqual([{ provider: "creem", amount_minor: 7013, currency: "USD" }])
     } finally {
       f.s.close()
     }
@@ -247,6 +254,13 @@ describe("Creem server-owned purchases", () => {
             .get(),
         ).toEqual({ n: 1 })
         expect(f.s.snapshot("tenant-a").grants).toHaveLength(0)
+        expect(
+          f.s.database.sql
+            .prepare(
+              "SELECT SUM(amount_minor) AS refunded FROM billing_financial_refunds",
+            )
+            .get(),
+        ).toMatchObject({ refunded: type === "refund.created" ? 7013 : null })
         expect(() => f.s.entitlements.reserve("tenant-a", "game-new")).toThrow(
           "noGames",
         )

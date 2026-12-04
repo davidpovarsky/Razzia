@@ -175,6 +175,8 @@ export type SocialCompletion =
   | {
       status: "authenticated"
       account: PublicAccount
+      /** Trusted transaction outcome; no new signup is inferred from a login. */
+      createdAccount: boolean
       provider: SocialProvider
       returnTo: string
     }
@@ -240,6 +242,7 @@ export async function completeSocialLogin(
       .get(socialIssuer(provider), pending.subject) as
       { user_id: string } | undefined
     let account: PublicAccount | null
+    let createdAccount = false
     if (identity) {
       account = activeAccount(identity.user_id)
     } else {
@@ -273,6 +276,7 @@ export async function completeSocialLogin(
           now,
         )
         account = { id, email: pending.email, verified: true }
+        createdAccount = true
       }
       if (account)
         db.prepare(
@@ -284,6 +288,7 @@ export async function completeSocialLogin(
     return {
       status: "authenticated",
       account,
+      createdAccount,
       provider,
       returnTo: pending.return_path,
     }

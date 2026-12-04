@@ -705,6 +705,13 @@ describe("additional fixed GBP Stripe provider", () => {
       expect(f.service.snapshot("tenant-a").grants).toHaveLength(1)
       expect(
         f.service.database.sql
+          .prepare(
+            "SELECT amount_minor,currency,provider FROM billing_financial_facts",
+          )
+          .all(),
+      ).toEqual([{ amount_minor: 5000, currency: "GBP", provider: "stripe" }])
+      expect(
+        f.service.database.sql
           .prepare("SELECT COUNT(*) AS n FROM billing_purchases")
           .get(),
       ).toMatchObject({ n: 1 })
@@ -867,6 +874,21 @@ describe("additional fixed GBP Stripe provider", () => {
           .get(b.transactionId),
       ).toMatchObject({ state: "failed" })
       expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+      expect(
+        f.service.database.sql
+          .prepare(
+            "SELECT state,provider FROM billing_checkout_outcomes ORDER BY state",
+          )
+          .all(),
+      ).toEqual([
+        { state: "cancelled", provider: "stripe" },
+        { state: "failed", provider: "stripe" },
+      ])
+      expect(
+        f.service.database.sql
+          .prepare("SELECT COUNT(*) AS n FROM billing_financial_facts")
+          .get(),
+      ).toMatchObject({ n: 0 })
     } finally {
       f.service.close()
     }
@@ -911,6 +933,16 @@ describe("additional fixed GBP Stripe provider", () => {
       f.deliver(refund)
       await f.service.stripe!.drain()
       expect(f.service.snapshot("tenant-a").grants).toHaveLength(0)
+      expect(
+        f.service.database.sql
+          .prepare(
+            "SELECT amount_minor,cumulative_minor FROM billing_financial_refunds ORDER BY id",
+          )
+          .all(),
+      ).toEqual([
+        { amount_minor: 1000, cumulative_minor: 1000 },
+        { amount_minor: 4000, cumulative_minor: 5000 },
+      ])
       expect(
         f.service.database.sql
           .prepare("SELECT COUNT(*) AS n FROM billing_purchases")

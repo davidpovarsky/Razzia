@@ -8,6 +8,11 @@ import type { IntentRow } from "../paddle/transactions"
 import { recordPurchase, recomputePurchaseGrant } from "../purchases"
 import { stripeCheckoutConfigured, type StripeBillingConfig } from "./config"
 import {
+  recordBillingFinancialFact,
+  recordBillingRefund,
+  recordBillingCheckoutOutcome,
+} from "../activity-ledger"
+import {
   StripeBillingClient,
   stripeCheckoutUrl,
   stripePriceSchema,
@@ -348,13 +353,25 @@ export class StripeBilling {
       }
 
       if (!intent.completed) {
-        recordPurchase(this.db, {
+        const paidAt = Date.now()
+        const plan = billingPlanSchema.parse(JSON.parse(intent.plan_json))
+        const grantId = recordPurchase(this.db, {
           id: `stripe:${pi}`,
           transactionId: `stripe:${pi}`,
           tenantId: intent.tenant_id,
-          plan: billingPlanSchema.parse(JSON.parse(intent.plan_json)),
-          startsAt: Date.now(),
+          plan,
+          startsAt: paidAt,
           expiresAt: null,
+        })
+        recordBillingFinancialFact(this.db, {
+          transactionId: `stripe:${pi}`,
+          tenantId: intent.tenant_id,
+          provider: "stripe",
+          providerEnvironment: this.config.environment,
+          amountMinor: session.amount_total,
+          currency: intent.currency,
+          purchasedAt: paidAt,
+          grantId,
         })
         this.db.sql
           .prepare("UPDATE billing_intents SET completed=1 WHERE id=?")
@@ -367,6 +384,13 @@ export class StripeBilling {
         )
         .run(session.id)
     } else if (session.status === "expired" && !intent.completed) {
+      recordBillingCheckoutOutcome(
+        this.db,
+        "stripe",
+        intent.id,
+        "cancelled",
+        Date.now(),
+      )
       this.db.sql
         .prepare(
           "UPDATE billing_stripe_sessions SET state='cancelled' WHERE session_id=?",
@@ -531,6 +555,7 @@ export class StripeBilling {
         "INSERT OR IGNORE INTO billing_stripe_events(id,payload,received_at) VALUES (?,?,?)",
       )
       .run(event.id, payload, now)
+    this.db.notifyCommitted()
   }
   private async effect(event: StripeEvent): Promise<() => boolean> {
     if (event.type.startsWith("checkout.session.")) {
@@ -543,7 +568,14 @@ export class StripeBilling {
           event.type === "checkout.session.async_payment_failed" &&
           session.payment_status !== "paid"
         ) {
-          this.bind(session)
+          const intent = this.bind(session)
+          recordBillingCheckoutOutcome(
+            this.db,
+            "stripe",
+            intent.id,
+            "failed",
+            Date.now(),
+          )
           this.db.sql
             .prepare(
               "UPDATE billing_stripe_sessions SET state='failed' WHERE session_id=? AND intent_id IN (SELECT id FROM billing_intents WHERE completed=0)",
@@ -601,7 +633,14 @@ export class StripeBilling {
       }
 
       return () => {
-        this.bind(session)
+        const intent = this.bind(session)
+        recordBillingCheckoutOutcome(
+          this.db,
+          "stripe",
+          intent.id,
+          "failed",
+          Date.now(),
+        )
         this.db.sql
           .prepare(
             "UPDATE billing_stripe_sessions SET state='failed' WHERE session_id=? AND intent_id IN (SELECT id FROM billing_intents WHERE completed=0)",
@@ -709,6 +748,12 @@ export class StripeBilling {
           `stripe:${charge.payment_intent}`,
         )
       recomputePurchaseGrant(this.db, purchase.grant_id)
+      recordBillingRefund(
+        this.db,
+        `stripe:${charge.payment_intent}`,
+        updated.refunded_minor,
+        Date.now(),
+      )
 
       return true
     }

@@ -17,6 +17,46 @@ import {
   isLegacyBillingAccount,
 } from "@razzia/socket/services/billing"
 import { limitAction } from "@razzia/socket/services/account-auth"
+import { activityForRequest } from "@razzia/socket/services/activity-instrumentation"
+import { activityPseudonym } from "@razzia/socket/services/activity-privacy"
+
+function billingActivityReason(error: unknown) {
+  if (!(error instanceof BillingError)) {
+    return error instanceof z.ZodError || error instanceof SyntaxError
+      ? "invalid_request"
+      : "unknown"
+  }
+
+  if (error.status === 429) {
+    return "rate_limited"
+  }
+
+  if (error.status === 404) {
+    return "not_found"
+  }
+
+  if (error.status === 403) {
+    return "forbidden"
+  }
+
+  if (error.status === 502 || error.status === 503) {
+    return "provider_unavailable"
+  }
+
+  return "invalid_request"
+}
+
+function billingActivityStatus(error: unknown) {
+  if (error instanceof BillingError) {
+    return error.status
+  }
+
+  if (error instanceof z.ZodError || error instanceof SyntaxError) {
+    return 400
+  }
+
+  return 503
+}
 
 const checkoutBody = z.strictObject({
   planId: z.string().max(64),
@@ -28,6 +68,15 @@ const checkoutBody = z.strictObject({
 export const billingRoutes = new Hono<ApiEnv>()
   .use("*", bodyLimit({ maxSize: 262144 }))
   .onError((error, c) => {
+    activityForRequest("error.server", c, {
+      outcome: "failure",
+      metadata: {
+        component: "billing",
+        reasonCode: billingActivityReason(error),
+        statusCode: billingActivityStatus(error),
+      },
+    })
+
     if (error instanceof BillingError) {
       return c.json({ error: error.message }, error.status)
     }
@@ -120,11 +169,50 @@ export const billingRoutes = new Hono<ApiEnv>()
       throw new BillingError("notConfigured", 503)
     }
 
-    return c.json({
-      ...(await billing.createCheckout(c.get("claims").sub, body)),
-      clientToken: billing.config.clientToken,
-      environment: billing.config.environment,
+    const provider = billing.checkoutProvider(c.get("claims").sub, body)
+    const occurrence = activityPseudonym(
+      "request",
+      `billing:attempt:${provider}:${c.get("claims").sub}:${body.requestId}`,
+    )
+    const plan = (
+      provider === "stripe"
+        ? billing.stripe?.config.catalog
+        : billing.config.catalog
+    )?.find((value) => value.id === body.planId)
+    const metadata = {
+      provider,
+      currency: body.currency,
+      ...(plan ? { planId: plan.id } : {}),
+    }
+    activityForRequest("checkout.attempted", c, {
+      outcome: "observed",
+      metadata,
+      ...(occurrence ? { dedupKey: `billing:attempt:${occurrence}` } : {}),
     })
+    const startedAt = performance.now()
+
+    try {
+      const checkout = await billing.createCheckout(c.get("claims").sub, body)
+
+      return c.json({
+        ...checkout,
+        clientToken: billing.config.clientToken,
+        environment: billing.config.environment,
+      })
+    } catch (error) {
+      activityForRequest("checkout.failed", c, {
+        outcome: "failure",
+        metadata: {
+          ...metadata,
+          reasonCode: billingActivityReason(error),
+          latencyMs: performance.now() - startedAt,
+        },
+        ...(occurrence
+          ? { dedupKey: `billing:attempt:${occurrence}:failed` }
+          : {}),
+      })
+      throw error
+    }
   })
   .post("/portal", async (c) => {
     const billing = requireBilling()

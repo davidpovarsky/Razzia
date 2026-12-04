@@ -116,7 +116,10 @@ export class BillingService {
       throw new BillingError("providerUnavailable", 502)
     }
   }
-  async createCheckout(tenantId: string, request: CheckoutRequest) {
+  checkoutProvider(
+    tenantId: string,
+    request: CheckoutRequest,
+  ): "stripe" | "creem" | "paddle" {
     if (
       this.stripe &&
       (this.stripe.ownsRequest(tenantId, request) ||
@@ -126,10 +129,23 @@ export class BillingService {
             (plan) => plan.id === request.planId,
           )))
     ) {
-      return this.stripe.create(tenantId, request)
+      return "stripe"
     }
 
     if (this.creem) {
+      return "creem"
+    }
+
+    return "paddle"
+  }
+  async createCheckout(tenantId: string, request: CheckoutRequest) {
+    const provider = this.checkoutProvider(tenantId, request)
+
+    if (provider === "stripe" && this.stripe) {
+      return this.stripe.create(tenantId, request)
+    }
+
+    if (provider === "creem" && this.creem) {
       return this.creem.create(tenantId, request)
     }
 

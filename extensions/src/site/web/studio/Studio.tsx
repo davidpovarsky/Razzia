@@ -6,6 +6,7 @@ import { StudioLoading } from "./StudioLoading"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useRouter, useRouterState } from "@tanstack/react-router"
 import {
+  Activity,
   CalendarDays,
   HelpCircle,
   House,
@@ -47,6 +48,15 @@ import { browserConsentLoginHandoff } from "../../../components/oauth-consent/lo
 import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
 import { createAccountPreviewProvider } from "../../components/game-preview/account-provider"
 import { createPublicPreviewProvider } from "../../components/game-preview/public-provider"
+import { useActivityAccess } from "../activity/activity-api"
+import { useActivityText } from "../activity/i18n"
+import { ActivityPrivacyPreference } from "../activity/ActivityPrivacy"
+
+const ActivityIntelligence = lazy(() =>
+  import("../activity/ActivityIntelligence").then((module) => ({
+    default: module.ActivityIntelligence,
+  })),
+)
 
 const StudioPublicGallery = lazy(() =>
   import("./StudioPublicGallery").then((module) => ({
@@ -95,6 +105,7 @@ const navigation = [
   ["events", "Past events", CalendarDays],
   ["clients", "Client accounts", Users],
   ["account", "Account & licences", Settings2],
+  ["activity", "Activity Intelligence", Activity],
 ] as const
 const studioPath = (section: string) =>
   section === "dashboard" ? "/studio" : `/studio/${section}`
@@ -236,6 +247,15 @@ function StudioWorkspace({ account }: { account: Account }) {
   const publicPreviewProvider = useMemo(createPublicPreviewProvider, [])
   const t = useSiteText()
   const clientText = useManagedClientText()
+  const { t: activityText } = useActivityText()
+  const activityAccess = useActivityAccess(account.id)
+  const visibleNavigation = navigation.filter(
+    ([id]) =>
+      id !== "activity" ||
+      (activityAccess.isSuccess &&
+        activityAccess.data.enabled &&
+        activityAccess.data.role === "activity_admin"),
+  )
   const queryClient = useQueryClient()
   const path = useRouterState({ select: (state) => state.location.pathname })
   const requestedQuizId = useRouterState({
@@ -461,7 +481,7 @@ function StudioWorkspace({ account }: { account: Account }) {
               />
             </SiteLink>
             <nav className="side-nav">
-              {navigation
+              {visibleNavigation
                 .filter(([id]) => !["themes", "clients"].includes(id))
                 .map(([id, label, Icon]) => (
                   <SiteLink
@@ -473,7 +493,11 @@ function StudioWorkspace({ account }: { account: Account }) {
                     aria-current={section === id ? "page" : undefined}
                   >
                     <Icon size={18} />
-                    {id === "clients" ? clientText("ownerTitle") : t(label)}
+                    {id === "activity"
+                      ? activityText("title")
+                      : id === "clients"
+                        ? clientText("ownerTitle")
+                        : t(label)}
                   </SiteLink>
                 ))}
             </nav>
@@ -484,7 +508,7 @@ function StudioWorkspace({ account }: { account: Account }) {
               }
             >
               <summary>{t("Advanced tools")}</summary>
-              {navigation
+              {visibleNavigation
                 .filter(([id]) => ["themes", "clients"].includes(id))
                 .map(([id, label, Icon]) => (
                   <SiteLink
@@ -512,6 +536,7 @@ function StudioWorkspace({ account }: { account: Account }) {
               >
                 <span className="who">{t("Sign out")}</span>
               </SiteButton>
+              <ActivityPrivacyPreference />
             </div>
           </aside>
           {menu && (
@@ -538,9 +563,11 @@ function StudioWorkspace({ account }: { account: Account }) {
                 </SiteButton>
                 {compactNavigation && (
                   <strong>
-                    {section === "clients"
-                      ? clientText("ownerTitle")
-                      : t(title)}
+                    {section === "activity"
+                      ? activityText("title")
+                      : section === "clients"
+                        ? clientText("ownerTitle")
+                        : t(title)}
                   </strong>
                 )}
               </div>
@@ -657,6 +684,9 @@ function StudioWorkspace({ account }: { account: Account }) {
                   </>
                 )}
                 {section === "create" && <CreateGame refresh={refreshGames} />}
+                {section === "activity" && (
+                  <ActivityIntelligence accountId={account.id} />
+                )}
                 {section === "themes" && (
                   <StudioThemes
                     accountId={account.id}

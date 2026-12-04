@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "releaseScope": "optional; excluded from core app/proxy cutover",
+  "provenance": "Exact files read from the current read-only production mount; image revision label is not source provenance.",
+  "observedSourceDirectory": "/opt/tadazz-aa-sip/adapter",
+  "expectedLiveSha256": {
+    "aa-sip-pilot.cjs": "915bb8428c179bae2aa3be70fa7a0454d16b84c6a1777053ab014bd33b24d646",
+    "aa-sip-adapter.cjs": "b73f0a86b8c74f7981ed049467e2bc17e4a0fe465fa0a2314c64ca479e5030fd",
+    "tada-audio-logic.cjs": "c0b0f7af02dea9cf92359a99d913d754e6587eca68c7fc33513d2a5478cbfdb9"
+  },
+  "overlaySha256": {
+    "tada-audio-logic.cjs": "c0b0f7af02dea9cf92359a99d913d754e6587eca68c7fc33513d2a5478cbfdb9",
+    "aa-sip-adapter.cjs": "2f05bcda820137bb16fa1e9e1c8f6dfe4880d1763b09fa671d98010950666a66",
+    "aa-sip-pilot.cjs": "4726668fc24c5930a07f6a5a69e5ee0dbe8c5e6cdd301c23e5935aa90947e2c7",
+    "tada-activity.cjs": "afcfec0e98b7987fd7e1dc50426bda51761610de3c987d4fad9bb420af9c2571"
+  },
+  "requiredFreshIdleProof": [
+    "dedicated Asterisk active channels and active calls both zero",
+    "native app game/player state empty",
+    "live source hashes unchanged"
+  ],
+  "productionChanged": false
+}

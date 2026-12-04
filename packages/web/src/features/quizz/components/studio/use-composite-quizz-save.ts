@@ -105,6 +105,7 @@ export function useCompositeQuizzSave() {
     receipt?: SaveCompositeResult,
   ) => {
     setSaveFailed(false)
+    window.dispatchEvent(new Event("tadazz:editor-progress"))
 
     if (submitted) {
       const saved = receipt

@@ -11,18 +11,34 @@ import {
   updateQuizz,
 } from "@razzia/socket/services/config"
 import { StatusCodes } from "http-status-codes"
+import { activityForRequest } from "../../services/activity-instrumentation"
 
 const routes = apiFactory
   .createApp()
   .use(requireManager)
   .get("/", (c) => c.json({ quizz: getQuizzMeta() }))
   .get("/:id", (c) => c.json(getQuizzById(c.req.param("id"))))
-  .post("/", zValidator("json", quizzValidator, i18nHook), (c) =>
-    c.json(saveQuizz(c.req.valid("json")), StatusCodes.CREATED),
-  )
-  .patch("/:id", zValidator("json", quizzValidator, i18nHook), (c) =>
-    c.json(updateQuizz(c.req.param("id"), c.req.valid("json"))),
-  )
+  .post("/", zValidator("json", quizzValidator, i18nHook), (c) => {
+    const input = c.req.valid("json")
+    const result = saveQuizz(input)
+    activityForRequest("editor.created", c, {
+      quizId: result.id,
+      outcome: "success",
+      dedupKey: `created:${result.id}`,
+      metadata: { itemCount: input.questions.length },
+    })
+    return c.json(result, StatusCodes.CREATED)
+  })
+  .patch("/:id", zValidator("json", quizzValidator, i18nHook), (c) => {
+    const input = c.req.valid("json")
+    const result = updateQuizz(c.req.param("id"), input)
+    activityForRequest("editor.saved", c, {
+      quizId: result.id,
+      outcome: "success",
+      metadata: { itemCount: input.questions.length },
+    })
+    return c.json(result)
+  })
   .delete("/:id", (c) => {
     deleteQuizz(c.req.param("id"))
 

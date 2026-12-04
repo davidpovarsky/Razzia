@@ -30,6 +30,15 @@ import { grantMediaForGuest } from "@razzia/socket/services/media-access"
 import type { Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { setCookie } from "hono/cookie"
+import {
+  activityContextForClaims,
+  activityContextForPrincipal,
+  activityFailure,
+  activityForRequest,
+} from "../../services/activity-instrumentation"
+import { recordActivity } from "../../services/activity-runtime"
+import { activityPseudonym } from "../../services/activity-privacy"
+import Registry from "../../services/registry"
 
 async function readJson(c: Context): Promise<unknown> {
   try {
@@ -73,15 +82,25 @@ export const managedClients = apiFactory
   .get("/", async (c) =>
     c.json(await new ManagedClientOwnerService().list(c.get("claims").sub)),
   )
-  .post("/", async (c) =>
-    c.json(
-      await new ManagedClientOwnerService().create(
-        c.get("claims").sub,
-        await readJson(c),
-      ),
-      201,
-    ),
-  )
+  .post("/", async (c) => {
+    const result = await new ManagedClientOwnerService().create(
+      c.get("claims").sub,
+      await readJson(c),
+    )
+    for (const quizId of result.client.gameIds) {
+      activityForRequest("client.game.assigned", c, {
+        clientId: result.client.id,
+        quizId,
+        outcome: "success",
+        dedupKey: `assignment:${result.client.id}:${quizId}:${result.client.updatedAt}`,
+        metadata: {
+          assignmentCount: result.client.gameIds.length,
+          provenance: "managed_client_games",
+        },
+      })
+    }
+    return c.json(result, 201)
+  })
   .patch("/:id", async (c) =>
     c.json(
       new ManagedClientOwnerService().update(
@@ -91,15 +110,26 @@ export const managedClients = apiFactory
       ),
     ),
   )
-  .put("/:id/games", async (c) =>
-    c.json(
-      await new ManagedClientOwnerService().assign(
-        c.get("claims").sub,
-        c.req.param("id"),
-        await readJson(c),
-      ),
-    ),
-  )
+  .put("/:id/games", async (c) => {
+    const result = await new ManagedClientOwnerService().assign(
+      c.get("claims").sub,
+      c.req.param("id"),
+      await readJson(c),
+    )
+    for (const quizId of result.client.gameIds) {
+      activityForRequest("client.game.assigned", c, {
+        clientId: result.client.id,
+        quizId,
+        outcome: "success",
+        dedupKey: `assignment:${result.client.id}:${quizId}:${result.client.updatedAt}`,
+        metadata: {
+          assignmentCount: result.client.gameIds.length,
+          provenance: "managed_client_games",
+        },
+      })
+    }
+    return c.json(result)
+  })
   .post("/:id/rotate-code", (c) =>
     c.json(
       new ManagedClientOwnerService().rotate(
@@ -143,7 +173,12 @@ export const clientAccess = apiFactory
     "/session",
     async (c, next) => {
       // Charge malformed and incorrect attempts too, before body parsing.
-      new ManagedClientStore().consumeLoginBudget(remoteAddress(c))
+      try {
+        new ManagedClientStore().consumeLoginBudget(remoteAddress(c))
+      } catch (error) {
+        activityFailure(c, "client.code.failed", "rate_limited")
+        throw error
+      }
       await next()
     },
     smallBody,
@@ -151,16 +186,33 @@ export const clientAccess = apiFactory
       const parsed = managedClientLoginValidator.safeParse(await readJson(c))
 
       if (!parsed.success) {
+        activityFailure(c, "client.code.failed", "invalid_request")
         throw new ManagedClientFailure("invalid-client-code", 401)
       }
 
-      const principal = new ManagedClientStore().exchange(parsed.data.code)
+      const principal = (() => {
+        try {
+          return new ManagedClientStore().exchange(parsed.data.code)
+        } catch (error) {
+          activityFailure(c, "client.code.failed")
+          throw error
+        }
+      })()
       const token = await mintManagedClientToken(principal)
       await retireManagedClientCookie(c)
       clearPriorMediaAccess(c)
       setCookie(c, MANAGED_CLIENT_COOKIE, token, {
         ...managedClientCookieOptions,
         maxAge: MANAGED_CLIENT_TTL_SECONDS,
+      })
+      const activity = activityContextForPrincipal(principal, c)
+      const occurrence = activityPseudonym("session", principal.sessionId)
+      recordActivity({
+        ...activity,
+        name: "client.code.redeemed",
+        outcome: "success",
+        ...(occurrence ? { dedupKey: `redeemed:${occurrence}` } : {}),
+        metadata: { method: "code", provenance: "managed_client_sessions" },
       })
 
       return c.json(managedClientSessionResponse(principal))
@@ -175,8 +227,15 @@ export const clientAccess = apiFactory
     ),
   )
   .delete("/session", async (c) => {
+    const activity = activityContextForClaims(c.get("claims"), c)
     await retireManagedClientCookie(c)
     clearPriorMediaAccess(c)
+    recordActivity({
+      ...activity,
+      name: "auth.logout",
+      outcome: "success",
+      metadata: { method: "session" },
+    })
 
     return c.json({ status: "signed-out" })
   })
@@ -191,6 +250,25 @@ export const clientAccess = apiFactory
     )
     await grantMediaForGuest(c, result.gameId)
     requireManagedClientPrincipal(c.get("claims"))
+    Registry.getInstance()
+      .getGameById(result.gameId)
+      ?.bindActivityContext(activityContextForClaims(c.get("claims"), c))
+    activityForRequest("game.launched", c, {
+      quizId: c.req.param("quizId"),
+      roomId: result.gameId,
+      mode: "live",
+      outcome: "success",
+      dedupKey: `launched:${result.gameId}`,
+      metadata: { status: "lobby" },
+    })
+    activityForRequest("client.game.opened", c, {
+      quizId: c.req.param("quizId"),
+      roomId: result.gameId,
+      mode: "live",
+      outcome: "success",
+      dedupKey: `client-opened:${result.gameId}`,
+      metadata: { pageKey: "game" },
+    })
 
     return c.json(result, 201)
   })

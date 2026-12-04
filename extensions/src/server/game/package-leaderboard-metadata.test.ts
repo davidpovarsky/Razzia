@@ -118,7 +118,7 @@ describe("public authored leaderboard metadata", () => {
         if (family) {
           const winnerScene = session.getStateSnapshot("manager", []).extras
             .activeSceneData
-          expect(winnerScene?.leaderboard).toEqual({
+          expect(winnerScene).toHaveProperty("leaderboard", {
             entries: realPlayers.map((player, index) => ({
               ...player,
               rank: index + 1,

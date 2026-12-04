@@ -26,12 +26,15 @@ import { JwtTokenExpired } from "hono/utils/jwt/types"
 import { StatusCodes } from "http-status-codes"
 import { Server as ServerIO } from "socket.io"
 import type { z } from "zod"
+import { observeActivityHttp } from "./services/activity-http"
+import { ReleaseDrainingError } from "./services/release-admission"
 
 const eventValidators: Partial<Record<string, z.ZodType>> =
   clientEventValidators
 
 export const app = new Hono()
 
+app.use("/api/*", observeActivityHttp)
 app.route("/api", api)
 
 app.notFound((c) =>
@@ -46,6 +49,13 @@ const HTTP_ERROR_KEYS: Partial<Record<number, string>> = {
 }
 
 app.onError((error, c) => {
+  if (error instanceof ReleaseDrainingError) {
+    c.header("Retry-After", "60")
+    return c.json(
+      { error: "errors:api.serverError", reason: "release_draining" },
+      503,
+    )
+  }
   if (error instanceof ManagedClientFailure) {
     if (error.details?.retryAfterSeconds) {
       c.header("Retry-After", String(error.details.retryAfterSeconds))
@@ -56,7 +66,7 @@ app.onError((error, c) => {
 
   if (error instanceof DomainError) {
     if (error.status >= StatusCodes.INTERNAL_SERVER_ERROR) {
-      console.error("API error:", error)
+      console.error("API internal error")
     }
 
     return c.json({ error: error.key }, error.status)
@@ -69,7 +79,7 @@ app.onError((error, c) => {
     )
   }
 
-  console.error("Unhandled API error:", error)
+  console.error("Unhandled API error")
 
   return c.json(
     { error: "errors:api.serverError" },

@@ -1,0 +1,32 @@
+{
+  "startedAt": 1796356818.1127326,
+  "reason": "Web app referenced strict erasableSyntaxOnly gate; two constructor parameter properties rewritten as explicit equivalent class properties",
+  "steps": [
+    {
+      "name": "typecheck-web-app",
+      "exitCode": 0,
+      "seconds": 44.98,
+      "log": "typecheck-web-app.log"
+    },
+    {
+      "name": "typecheck-web-node",
+      "exitCode": 0,
+      "seconds": 1.26,
+      "log": "typecheck-web-node.log"
+    },
+    {
+      "name": "tests-server-constructors",
+      "exitCode": 0,
+      "seconds": 10.76,
+      "log": "tests-server-constructors.log"
+    },
+    {
+      "name": "host-final",
+      "exitCode": 0,
+      "seconds": 5.16,
+      "log": "host-final.log"
+    }
+  ],
+  "success": true,
+  "finishedAt": 1796356880.2755573
+}

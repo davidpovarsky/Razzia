@@ -20,6 +20,13 @@ import { selectDialedPilotTarget } from "@razzia/socket/services/game/pilot-dial
 import Registry from "@razzia/socket/services/registry"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import {
+  phoneLineMetadata,
+  recordPhoneActivity,
+  rememberPhoneLine,
+} from "@razzia/socket/services/activity-phone"
+import type { ActivityContext } from "@razzia/socket/services/activity-instrumentation"
+import { recordActivity } from "@razzia/socket/services/activity-runtime"
 
 const upsertRosterBodySchema = z.object({
   rosterPlayerId: z.string().min(1).max(64).optional(),
@@ -53,6 +60,66 @@ const pilotPhoneBodySchema = z.object({
     .regex(/^\+?\d{5,20}$/)
     .optional(),
 })
+
+const pilotPhoneObservation = z.strictObject({
+  name: z.enum(["phone.inbound", "phone.playback", "phone.failed"]),
+  callId: z.string().min(1).max(128),
+  gameId: z.string().max(64).optional(),
+  inviteCode: z.string().max(16).optional(),
+  dialedNumber: z
+    .string()
+    .regex(/^\+?\d{5,20}$/u)
+    .optional(),
+  provider: z.enum(["yemot", "sip", "bms"]).optional(),
+  lineId: z
+    .enum([
+      "israel-shared",
+      "uk-shared",
+      "sip-uk",
+      "bms-preview",
+      "bms-archive",
+    ])
+    .optional(),
+  language: z.enum(["he", "en", "unknown"]).optional(),
+  asset: z.enum(["greeting", "join_music", "question", "other"]).optional(),
+  // This gateway has no provider delivery acknowledgement. It may only report
+  // the instruction it requested or its own failure, never caller hearing.
+  verification: z.enum(["requested", "failed", "unknown"]).optional(),
+  reasonCode: z
+    .enum(["network", "provider_unavailable", "timeout", "unknown"])
+    .optional(),
+  occurrence: z
+    .string()
+    .regex(/^[A-Za-z0-9_:-]{1,80}$/u)
+    .optional(),
+  latencyMs: z.number().min(0).max(60_000).optional(),
+})
+const pilotActivityBody = z.union([
+  pilotPhoneObservation,
+  z.strictObject({
+    name: z.literal("health.sample"),
+    provider: z.enum(["yemot", "sip", "bms"]),
+    available: z.boolean(),
+    statusCode: z.number().int().min(100).max(599).optional(),
+    latencyMs: z.number().min(0).max(60_000),
+  }),
+])
+
+function phoneContext(game: Game | null): ActivityContext {
+  if (!game) {
+    return {}
+  }
+
+  return {
+    tenantId: game.contentOwnerId,
+    accountId: game.managedClientId ? null : game.contentOwnerId,
+    clientId: game.managedClientId ?? null,
+    roomId: game.gameId,
+    quizId: game.quizId ?? null,
+    actorClass: game.activitySnapshot.actorClass,
+    mode: "live",
+  }
+}
 
 function resolvePilotTargetGame(
   registry: Registry,
@@ -288,12 +355,106 @@ export const gameExtensionRoutes = apiFactory
     },
   )
   .post(
+    "/pilot-phone/activity",
+    requirePilotBackendSecret,
+    bodyLimit({ maxSize: 2048 }),
+    zValidator("json", pilotActivityBody, i18nHook),
+    (c) => {
+      const body = c.req.valid("json")
+      if (body.name === "health.sample") {
+        recordActivity({
+          name: "health.sample",
+          source: "server",
+          evidence: "server_confirmed",
+          outcome: body.available ? "success" : "failure",
+          correlationId: `phone:${body.provider}`,
+          metadata: {
+            component: "phone",
+            available: body.available,
+            latencyMs: body.latencyMs,
+            ...(body.statusCode ? { statusCode: body.statusCode } : {}),
+          },
+        })
+
+        return c.json({ received: true }, 202)
+      }
+      // A shared-line welcome precedes room-code entry. Never attach it to a
+      // coincidental sole open game or a retired fixed-room environment flag.
+      const game = body.gameId
+        ? Registry.getInstance().getGameById(body.gameId)
+        : body.inviteCode
+          ? Registry.getInstance().getGameByInviteCode(body.inviteCode)
+          : null
+      const configured = phoneLineMetadata(body.dialedNumber)
+      const line = {
+        lineId: body.lineId ?? configured.lineId,
+        provider:
+          body.provider ??
+          (configured.provider === "unknown" ? "yemot" : configured.provider),
+        language: body.language ?? configured.language,
+      }
+      rememberPhoneLine(body.callId, line)
+      recordPhoneActivity(phoneContext(game ?? null), {
+        ...body,
+        ...line,
+      })
+
+      return c.json({ received: true }, 202)
+    },
+  )
+  .post(
     "/pilot-phone",
     requirePilotBackendSecret,
     // This protocol contains only short scalar fields; authenticate before
     // reading or validating an untrusted request body.
     bodyLimit({ maxSize: 16 * 1024 }),
     zValidator("json", pilotPhoneBodySchema, i18nHook),
+    async (c, next) => {
+      const body = c.req.valid("json")
+      const { game } = resolvePilotTargetGame(Registry.getInstance(), body)
+      const context = phoneContext(game)
+      const line = phoneLineMetadata(body.dialedNumber)
+      rememberPhoneLine(body.callId, line)
+
+      if (body.action !== "hangup") {
+        recordPhoneActivity(context, {
+          name: "phone.inbound",
+          callId: body.callId,
+          ...line,
+        })
+      }
+
+      const began = performance.now()
+      await next()
+      let reasonCode = "unknown"
+
+      if (c.res.status === 404) {
+        reasonCode = "invalid_room"
+      }
+
+      if (c.res.status === 403) {
+        reasonCode = "forbidden"
+      }
+
+      if (game && body.action === "join_or_poll" && c.res.status < 400) {
+        recordPhoneActivity(context, {
+          name: "phone.room.verified",
+          callId: body.callId,
+          ...line,
+          latencyMs: performance.now() - began,
+        })
+      }
+
+      if (c.res.status >= 400) {
+        recordPhoneActivity(context, {
+          name: "phone.failed",
+          callId: body.callId,
+          ...line,
+          latencyMs: performance.now() - began,
+          reasonCode,
+        })
+      }
+    },
     (c) => {
       const body = c.req.valid("json")
       const registry = Registry.getInstance()

@@ -11,7 +11,8 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { zValidator } from "@hono/zod-validator"
 import { quizzValidator } from "@razzia/common/validators/quizz"
-import { Hono, type MiddlewareHandler } from "hono"
+import type { ActivityEventInput } from "@razzia/common/types/activity"
+import { Hono, type Context, type MiddlewareHandler } from "hono"
 import type { ContentfulStatusCode } from "hono/utils/http-status"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
@@ -127,9 +128,25 @@ const uploadLottieBodySchema = z
 export const createExtensionRoutes = (
   injections: StorageInjections & AccountPreviewInjections,
   requireManagerMiddleware?: MiddlewareHandler,
+  onActivity?: (event: ActivityEventInput, request: Context) => void,
 ) => {
   const service = new CompositeStorageService(injections)
   const app = new Hono()
+  const observe = (event: ActivityEventInput, request: Context) => {
+    try {
+      onActivity?.(event, request)
+    } catch {
+      /* Collection cannot roll back a committed edit. */
+    }
+  }
+  const themeId = (extras: unknown): string | null => {
+    if (!extras || typeof extras !== "object") return null
+    const value = (extras as { defaults?: { showTheme?: { id?: unknown } } })
+      .defaults?.showTheme?.id
+    return typeof value === "string" && /^[A-Za-z0-9_:-]{1,128}$/u.test(value)
+      ? value
+      : null
+  }
 
   // Public self-hosted WASM endpoint so Host, Player, /display, and Editor
   // load the official dotLottie runtime strictly offline with zero CDN calls.
@@ -271,13 +288,21 @@ export const createExtensionRoutes = (
       }
 
       try {
-        return c.json(
-          studioAuthoring.edit(
-            c.req.param("id"),
-            c.req.valid("json"),
-            "authenticated-native-studio",
-          ),
+        const result = studioAuthoring.edit(
+          c.req.param("id"),
+          c.req.valid("json"),
+          "authenticated-native-studio",
         )
+        observe(
+          {
+            name: "editor.saved",
+            quizId: c.req.param("id"),
+            outcome: "success",
+            metadata: {},
+          },
+          c,
+        )
+        return c.json(result)
       } catch (error) {
         const failure = studioError(error)
 
@@ -295,6 +320,18 @@ export const createExtensionRoutes = (
 
     try {
       const result = installPublicCatalogueGame(injections, c.req.param("id"))
+
+      if (result.created)
+        observe(
+          {
+            name: "editor.created",
+            quizId: result.quizzId,
+            outcome: "success",
+            dedupKey: `created:${result.quizzId}`,
+            metadata: {},
+          },
+          c,
+        )
 
       return c.json(result, result.created ? 201 : 200)
     } catch (error) {
@@ -323,7 +360,19 @@ export const createExtensionRoutes = (
           ? readAccountPosterSource
           : readAccountPreviewSource
 
-      return c.json(readSource(injections, c.req.param("id")))
+      const result = readSource(injections, c.req.param("id"))
+      if (c.req.query("purpose") !== "poster")
+        observe(
+          {
+            name: "editor.previewed",
+            quizId: c.req.param("id"),
+            mode: "preview",
+            outcome: "observed",
+            metadata: { pageKey: "editor" },
+          },
+          c,
+        )
+      return c.json(result)
     } catch (error) {
       return c.json(
         { error: "Preview unavailable" },
@@ -429,6 +478,12 @@ export const createExtensionRoutes = (
     const body = c.req.valid("json")
 
     try {
+      let previousTheme: string | null | undefined
+      try {
+        previousTheme = themeId(service.getCompositeQuiz(id).extras)
+      } catch {
+        /* Save handles native validation. */
+      }
       const result = service.saveCompositeQuiz({
         quizId: id,
         expectedRevision: body.expectedRevision,
@@ -436,8 +491,46 @@ export const createExtensionRoutes = (
         extras: body.extras,
       })
 
+      observe(
+        {
+          name: "editor.saved",
+          quizId: id,
+          outcome: "success",
+          dedupKey: `saved:${id}:${result.revision}`,
+          metadata: { itemCount: body.quizz.questions.length },
+        },
+        c,
+      )
+      const nextTheme = themeId(body.extras)
+      if (previousTheme !== undefined && previousTheme !== nextTheme)
+        observe(
+          {
+            name: "editor.theme.changed",
+            quizId: id,
+            outcome: "success",
+            dedupKey: `theme:${id}:${result.revision}`,
+            metadata: nextTheme ? { themeId: nextTheme } : {},
+          },
+          c,
+        )
+
       return c.json(result, StatusCodes.OK)
     } catch (error) {
+      observe(
+        {
+          name: "editor.error",
+          quizId: id,
+          outcome: "failure",
+          metadata: {
+            reasonCode:
+              error instanceof RevisionConflictError
+                ? "invalid_request"
+                : "storage_unavailable",
+            component: "editor",
+          },
+        },
+        c,
+      )
       if (error instanceof RevisionConflictError) {
         return c.json(
           {
@@ -472,6 +565,17 @@ export const createExtensionRoutes = (
         quizz: body.quizz,
         extras: body.extras,
       })
+
+      observe(
+        {
+          name: "editor.created",
+          quizId: result.quizId,
+          outcome: "success",
+          dedupKey: `created:${result.quizId}`,
+          metadata: { itemCount: body.quizz.questions.length },
+        },
+        c,
+      )
 
       return c.json(result, StatusCodes.CREATED)
     } catch (error) {
@@ -550,6 +654,17 @@ export const createExtensionRoutes = (
 
     try {
       const result = service.importEnhancedBundle(rawBody)
+
+      observe(
+        {
+          name: "editor.imported",
+          quizId: result.quizId,
+          outcome: "success",
+          dedupKey: `imported:${result.quizId}`,
+          metadata: { format: "json" },
+        },
+        c,
+      )
 
       return c.json(result, StatusCodes.CREATED)
     } catch (error) {

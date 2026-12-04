@@ -23,7 +23,11 @@ import {
   isHtmlContentType,
   withConsentSecurityHeaders,
 } from "./consent-routes.ts"
-import { runNativeNodeRequest, writeSimpleNodeError } from "./node-bridge.ts"
+import {
+  runNativeNodeRequest,
+  writeSimpleNodeError,
+  nativeRequestEnvironment,
+} from "./node-bridge.ts"
 import { createSiteDistHandler } from "./static-site.ts"
 
 const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1", "[::1]"])
@@ -124,6 +128,22 @@ async function runNativeStartup(configRoot: string): Promise<void> {
   serverExt.recoverCreationReservations(resolved)
   configService.initConfig()
   accountDb.checkAccountConfiguration()
+  const activity = await import("@razzia/socket/services/activity-runtime")
+  activity.startActivity()
+  const history = await import("@razzia/socket/services/activity-reconcile")
+  history.startAccountActivityReconciliation()
+  if (activity.activityEnabled()) {
+    const billing = await import("@razzia/socket/services/billing")
+    try {
+      billing.getBilling()
+    } catch {
+      activity.recordActivity({
+        name: "error.server",
+        outcome: "failure",
+        metadata: { component: "billing", reasonCode: "storage_unavailable" },
+      })
+    }
+  }
   serverExt.recoverStartupOwnerJournals(accountDb.readStartupOwnerSnapshot())
 }
 
@@ -206,7 +226,8 @@ function createAppDispatcher(options: NativeConsentHostOptions) {
 
     if (!cachedDefaultNativeApp) {
       const mod = await import("@razzia/socket/app")
-      cachedDefaultNativeApp = (incoming) => mod.app.fetch(incoming)
+      cachedDefaultNativeApp = (incoming) =>
+        mod.app.fetch(incoming, nativeRequestEnvironment(incoming))
     }
 
     return cachedDefaultNativeApp(request)
@@ -442,6 +463,12 @@ export async function createNativeConsentHost(
       const accountDb = await import("@razzia/socket/services/account-db")
       const registry = await import("@razzia/socket/services/registry")
       registry.default.getInstance().stopCleanupTask()
+      const activity = await import("@razzia/socket/services/activity-runtime")
+      const history = await import("@razzia/socket/services/activity-reconcile")
+      history.stopAccountActivityReconciliation()
+      const billing = await import("@razzia/socket/services/billing")
+      billing.closeBilling()
+      activity.stopActivity()
       accountDb.closeAccountDb()
     }
   }

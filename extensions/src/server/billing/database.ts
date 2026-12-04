@@ -4,6 +4,8 @@ import { dirname } from "node:path"
 
 export class BillingDatabase {
   readonly sql: DatabaseSync
+  /** Native observability hook runs only after an accepted business commit. */
+  onCommitted?: () => void
   constructor(path: string) {
     if (path !== ":memory:") {
       mkdirSync(dirname(path), { recursive: true })
@@ -46,12 +48,41 @@ export class BillingDatabase {
           -- Whitelisted provider metadata only; no card/customer address payloads.
           id TEXT PRIMARY KEY, payload TEXT NOT NULL, processed INTEGER NOT NULL DEFAULT 0,
           attempts INTEGER NOT NULL DEFAULT 0, received_at INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS billing_financial_facts (
+          transaction_id TEXT PRIMARY KEY REFERENCES billing_purchases(transaction_id),
+          tenant_id TEXT NOT NULL,provider TEXT NOT NULL,amount_minor INTEGER NOT NULL,
+          currency TEXT NOT NULL,purchased_at INTEGER NOT NULL,grant_id TEXT NOT NULL,
+          refunded_minor INTEGER NOT NULL DEFAULT 0,refunded_at INTEGER,
+          provider_environment TEXT NOT NULL DEFAULT 'unknown');
+        CREATE TABLE IF NOT EXISTS billing_financial_refunds (
+          id INTEGER PRIMARY KEY,transaction_id TEXT NOT NULL REFERENCES billing_financial_facts(transaction_id),
+          amount_minor INTEGER NOT NULL,cumulative_minor INTEGER NOT NULL,refunded_at INTEGER NOT NULL,
+          UNIQUE(transaction_id,cumulative_minor));
+        CREATE TABLE IF NOT EXISTS billing_checkout_outcomes (
+          id TEXT PRIMARY KEY,intent_id TEXT NOT NULL REFERENCES billing_intents(id),
+          provider TEXT NOT NULL,state TEXT NOT NULL,occurred_at INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS billing_refund_adjustments (
+          id TEXT PRIMARY KEY,transaction_id TEXT NOT NULL,amount_minor INTEGER NOT NULL);
         CREATE INDEX IF NOT EXISTS billing_grants_tenant ON billing_grants(tenant_id);
         CREATE TABLE IF NOT EXISTS billing_phone_calls (
           game_id TEXT NOT NULL REFERENCES billing_games(game_id), call_id TEXT NOT NULL,
           started_at INTEGER NOT NULL, ended_at INTEGER, last_seen_at INTEGER NOT NULL, PRIMARY KEY(game_id,call_id));
         CREATE INDEX IF NOT EXISTS billing_games_tenant ON billing_games(tenant_id);
       `)
+
+      const financialColumns = this.sql
+        .prepare("PRAGMA table_info(billing_financial_facts)")
+        .all() as unknown as Array<{ name: string }>
+
+      if (
+        !financialColumns.some(
+          (column) => column.name === "provider_environment",
+        )
+      ) {
+        this.sql.exec(
+          "ALTER TABLE billing_financial_facts ADD COLUMN provider_environment TEXT NOT NULL DEFAULT 'unknown'",
+        )
+      }
 
       if (path !== ":memory:" && process.platform !== "win32") {
         for (const file of [path, `${path}-wal`, `${path}-shm`]) {
@@ -74,11 +105,19 @@ export class BillingDatabase {
     try {
       const result = fn()
       this.sql.exec("COMMIT")
+      this.notifyCommitted()
 
       return result
     } catch (error) {
       this.sql.exec("ROLLBACK")
       throw error
+    }
+  }
+  notifyCommitted() {
+    try {
+      this.onCommitted?.()
+    } catch {
+      /* Telemetry never rolls back an accepted payment. */
     }
   }
   close() {

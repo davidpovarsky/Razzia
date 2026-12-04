@@ -31,6 +31,11 @@ export async function openBillingCheckout(
       throw new Error("extensions:billing.errors.providerUnavailable")
     }
 
+    window.dispatchEvent(
+      new CustomEvent("tadazz:checkout-opened", {
+        detail: { provider: "stripe" },
+      }),
+    )
     window.location.assign(url.href)
 
     return
@@ -49,10 +54,20 @@ export async function openBillingCheckout(
       throw new Error("extensions:billing.errors.providerUnavailable")
     }
 
+    window.dispatchEvent(
+      new CustomEvent("tadazz:checkout-opened", {
+        detail: { provider: "creem" },
+      }),
+    )
     window.location.assign(url.href)
 
     return
   }
 
   await openPaddleCheckout(checkout, refresh)
+  window.dispatchEvent(
+    new CustomEvent("tadazz:checkout-opened", {
+      detail: { provider: "paddle" },
+    }),
+  )
 }

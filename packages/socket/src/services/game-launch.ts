@@ -2,6 +2,7 @@ import type { QuizzWithId } from "@razzia/common/types/game"
 import Game from "./game"
 import { getIo } from "./io"
 import Registry from "./registry"
+import { assertRoomAdmission } from "./release-admission"
 
 // Retry keys are scoped to a host principal and live only with their native room.
 const creationRequests = new WeakMap<
@@ -51,9 +52,11 @@ export function launchNativeGame(input: {
     }
   }
 
+  assertRoomAdmission()
   const game = new Game(getIo(), input.managerId, input.quiz, input.delegation)
   registry.addGame(game)
   registry.markGameAsEmpty(game)
+  game.recordActivityCreated()
 
   if (input.requestId) {
     creationRequests.set(game, {

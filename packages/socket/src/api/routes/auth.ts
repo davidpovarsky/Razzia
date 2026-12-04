@@ -32,6 +32,12 @@ import { Hono, type Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { JwtTokenExpired } from "hono/utils/jwt/types"
 import { StatusCodes } from "http-status-codes"
+import {
+  activityContextForClaims,
+  activityFailure,
+  activityLogin,
+} from "../../services/activity-instrumentation"
+import { recordActivity } from "../../services/activity-runtime"
 
 const readRequestToken = async (c: Context): Promise<string | undefined> => {
   try {
@@ -164,12 +170,14 @@ const routes = new Hono()
       }
 
       if (!admitLegacyManagerLogin(c)) {
+        activityFailure(c, "auth.failure", "rate_limited")
         c.header("Retry-After", String(15 * 60))
 
         return c.json({ error: "too-many-requests" }, 429)
       }
 
       if (!matchesLegacyManagerPassword(password, managerPassword)) {
+        activityFailure(c, "auth.failure")
         return c.json(
           { error: "errors:manager.invalidPassword" },
           StatusCodes.FORBIDDEN,
@@ -177,10 +185,12 @@ const routes = new Hono()
       }
 
       const claims = await readClaims(c)
-
-      return c.json(
-        await mintToken(claims?.sub ?? newClientId(), SESSION_ROLES.MANAGER),
+      const session = await mintToken(
+        claims?.sub ?? newClientId(),
+        SESSION_ROLES.MANAGER,
       )
+      await activityLogin(session.clientId, session.token, c, "password")
+      return c.json(session)
     },
   )
   .post("/logout", async (c) => {
@@ -197,8 +207,15 @@ const routes = new Hono()
       )
     }
 
+    const activity = activityContextForClaims(claims, c)
     retireManagerClaims(claims)
     deleteCookie(c, "tdz_media_auth", { path: "/media" })
+    recordActivity({
+      ...activity,
+      name: "auth.logout",
+      outcome: "success",
+      metadata: { method: "session" },
+    })
 
     return c.json(
       await mintToken(

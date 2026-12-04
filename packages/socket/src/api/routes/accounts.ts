@@ -27,6 +27,12 @@ import { Hono, type Context } from "hono"
 import { PasswordWorkBusyError } from "@razzia/socket/services/password-work"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
+import {
+  activityContextForAccount,
+  activityFailure,
+  activityLogin,
+} from "../../services/activity-instrumentation"
+import { recordActivity } from "../../services/activity-runtime"
 
 const credentials = z.object({
   email: z
@@ -82,7 +88,18 @@ export const accounts = new Hono()
       }
 
       const { email, password } = c.req.valid("json")
+      const alreadyRegistered = accountForEmail(email)
       const user = await registerAccount(email, password)
+
+      if (!alreadyRegistered) {
+        recordActivity({
+          ...activityContextForAccount(user.id, c),
+          name: "auth.signup",
+          outcome: "success",
+          dedupKey: `signup:${user.id}`,
+          metadata: { method: "password", provenance: "accounts" },
+        })
+      }
 
       if (!user.verified) {
         await sendAccountMail(user, "verify")
@@ -127,6 +144,7 @@ export const accounts = new Hono()
   .post("/login", zValidator("json", credentials), (c) =>
     passwordAdmissionResponse(c, async () => {
       if (!limitAction("login:global", 10000, 3600000)) {
+        activityFailure(c, "auth.failure", "rate_limited")
         return c.json({ error: "too-many-requests" }, 429)
       }
 
@@ -134,6 +152,7 @@ export const accounts = new Hono()
       const user = await authenticate(email, password)
 
       if (!user) {
+        activityFailure(c, "auth.failure")
         return c.json({ error: "invalid-credentials" }, 401)
       }
 
@@ -143,6 +162,8 @@ export const accounts = new Hono()
         ...commonCookie,
         maxAge: 12 * 60 * 60,
       })
+
+      await activityLogin(user.id, session.token, c, "password")
 
       return c.json({ ...session, email: user.email })
     }),

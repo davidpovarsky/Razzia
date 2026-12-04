@@ -8,6 +8,14 @@ import { extractRawPathname } from "./consent-routes.ts"
 const DEFAULT_MAX_NON_MCP_BODY_BYTES = 16 * 1024 * 1024
 const MAX_NATIVE_MEDIA_BODY_BYTES = MAX_MEDIA_SIZE + 64 * 1024
 const mediaRequests = new WeakMap<Set<Promise<void>>, number>()
+const nativeRequests = new WeakMap<Request, IncomingMessage>()
+
+/** Transport facts come only from the accepted Node socket, never headers.
+ * A direct fetch fixture has no peer and therefore cannot claim proxy trust. */
+export function nativeRequestEnvironment(request: Request) {
+  const incoming = nativeRequests.get(request)
+  return incoming ? { incoming } : undefined
+}
 const HOP_BY_HOP = new Set(["connection", "keep-alive", "transfer-encoding"])
 
 export function writeSimpleNodeError(
@@ -295,6 +303,7 @@ export function runNativeNodeRequest(options: {
       return
     }
 
+    nativeRequests.set(converted.request, req)
     const response = await dispatch(converted.request).catch(
       (error: unknown) => {
         if (!converted.bodyLimitExceeded?.()) {

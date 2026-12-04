@@ -9,9 +9,12 @@ import {
 } from "@razzia/extensions/server"
 import { invalidInput } from "./errors"
 import { getAccountDb } from "./account-db"
+import { startBillingActivity } from "./activity-billing"
+import { roomAdmissionDraining } from "./release-admission"
 
 let service: BillingService | null = null
 let stopMaintenance: (() => void) | null = null
+let stopActivity: (() => void) | null = null
 
 /** Explicit migration cutoff preserves the access existing pilot accounts had. */
 export function isLegacyBillingAccount(tenantId: string): boolean {
@@ -45,13 +48,21 @@ export function getBilling(): BillingService | null {
       config,
       resolve(process.env.CONFIG_PATH ?? "config", "tadazz-billing.sqlite"),
     )
-    stopMaintenance = startBillingMaintenance(service)
+    stopMaintenance = startBillingMaintenance(service, () => !roomAdmissionDraining())
+
+    try {
+      stopActivity = startBillingActivity(service)
+    } catch {
+      /* Analytics must not block billing startup. */
+    }
   }
 
   return service
 }
 
 export function closeBilling() {
+  stopActivity?.()
+  stopActivity = null
   stopMaintenance?.()
   stopMaintenance = null
   service?.close()

@@ -144,7 +144,7 @@ export function safeReturnTo(value: string | null): string {
     return value
   }
 
-  return /^\/(?:studio(?:\/(?:games|events|account|explore|prepare|create|clients|oauth-consent))?|manager\/quizz(?:\/[a-zA-Z0-9_-]+)?)\/?$/u.test(
+  return /^\/(?:studio(?:\/(?:games|events|account|activity|explore|prepare|create|clients|oauth-consent))?|manager\/quizz(?:\/[a-zA-Z0-9_-]+)?)\/?$/u.test(
     url.pathname,
   )
     ? url.pathname

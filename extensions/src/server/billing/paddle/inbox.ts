@@ -6,6 +6,7 @@ import { paddleEventSchema, type PaddleEvent } from "./event"
 import { applyTransaction } from "./transactions"
 import { applyAdjustment, applySubscription } from "./lifecycle"
 import { verifyPaddleSignature } from "./signature"
+import { recordBillingCheckoutOutcome } from "../activity-ledger"
 
 export class PaddleInbox {
   private readonly db: BillingDatabase
@@ -33,6 +34,8 @@ export class PaddleInbox {
       const kind = parsed.event_type ?? ""
       const supported =
         kind === "transaction.completed" ||
+        kind === "transaction.payment_failed" ||
+        kind === "transaction.canceled" ||
         kind.startsWith("subscription.") ||
         kind.startsWith("adjustment.")
 
@@ -55,6 +58,7 @@ export class PaddleInbox {
         "INSERT OR IGNORE INTO billing_events (id,payload,received_at) VALUES (?,?,?)",
       )
       .run(event.event_id, JSON.stringify(event), now)
+    this.db.notifyCommitted()
     this.drain()
   }
   drain() {
@@ -79,6 +83,30 @@ export class PaddleInbox {
                 this.config,
                 event,
               )
+            } else if (
+              event.event_type === "transaction.payment_failed" ||
+              event.event_type === "transaction.canceled"
+            ) {
+              const intent = this.db.sql
+                .prepare(
+                  "SELECT id,currency FROM billing_intents WHERE transaction_id=?",
+                )
+                .get(event.data.id) as
+                { id: string; currency: string } | undefined
+
+              if (intent && event.data.currency_code === intent.currency) {
+                recordBillingCheckoutOutcome(
+                  this.db,
+                  "paddle",
+                  intent.id,
+                  event.event_type === "transaction.canceled"
+                    ? "cancelled"
+                    : "failed",
+                  Date.parse(event.occurred_at),
+                )
+              }
+
+              done = true
             } else if (event.event_type.startsWith("subscription.")) {
               done = applySubscription(this.db, this.config, event)
             } else {

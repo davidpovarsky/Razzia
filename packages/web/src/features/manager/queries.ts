@@ -55,8 +55,11 @@ export const deleteQuizz = (id: string) =>
 export const deleteResult = (id: string) =>
   unwrapEmpty(api.results[":id"].$delete({ param: { id } }))
 
-export const createGame = (quizzId: string) =>
-  unwrap(api.games.$post({ json: { quizzId } }))
+export const createGame = async (quizzId: string) => {
+  const result = await unwrap(api.games.$post({ json: { quizzId } }))
+  window.dispatchEvent(new Event("tadazz:editor-progress"))
+  return result
+}
 
 export const updateGameSettings = ({
   gameId,

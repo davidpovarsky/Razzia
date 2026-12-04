@@ -29,6 +29,12 @@ import {
 } from "@razzia/socket/services/config"
 import { listMedia } from "@razzia/socket/services/media"
 import { Hono } from "hono"
+import { activityBrowser } from "./activity-browser"
+import { activityRelease } from "./activity-release"
+import { createActivityRouter } from "./activity"
+import Registry from "../services/registry"
+import { activityForRequest } from "../services/activity-instrumentation"
+import { activityEnvironment } from "../services/activity-runtime"
 import { billingRoutes } from "@razzia/socket/api/extensions/billing-routes"
 import {
   isSavedThemeMediaReferenced,
@@ -66,10 +72,45 @@ const extensionRoutes = createExtensionRoutes(
         : undefined,
   },
   requireManager,
+  (input, context) => activityForRequest(input.name, context, input),
 )
+
+const activity = createActivityRouter({
+  liveSnapshot: (filters, scope) => {
+    const rooms = Registry.getInstance()
+      .getAllGames()
+      .filter((game) => {
+        const snapshot = game.activitySnapshot
+        return (
+          (!scope.tenants || scope.tenants.includes(game.contentOwnerId)) &&
+          (!filters.tenantId || filters.tenantId === game.contentOwnerId) &&
+          (!filters.clientId || filters.clientId === game.managedClientId) &&
+          (!filters.quizId || filters.quizId === game.sourceQuizId) &&
+          (!filters.roomId || filters.roomId === game.gameId) &&
+          (!filters.environment ||
+            filters.environment === "all" ||
+            filters.environment === activityEnvironment()) &&
+          (filters.mode === "all" || filters.mode === "live") &&
+          (filters.actorClass === "all" ||
+            filters.actorClass === snapshot.actorClass) &&
+          snapshot.endedAt === null
+        )
+      })
+    return {
+      liveRooms: rooms.length,
+      peakParticipants: Math.max(
+        0,
+        ...rooms.map((game) => game.activitySnapshot.peakParticipants),
+      ),
+    }
+  },
+})
 
 const routes = new Hono()
   .get("/health", (c) => c.json({ status: "ok" }))
+  .route("/internal/activity-release", activityRelease)
+  .route("/activity/collect", activityBrowser)
+  .route("/activity", activity)
   .route("/auth", auth)
   .route("/accounts", accounts)
   .route("/managed-clients", managedClients)

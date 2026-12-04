@@ -8,6 +8,11 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { ArrowRight, LogOut, Play, RefreshCw } from "lucide-react"
 import {
+  browserActivity,
+  observeActivity,
+  noteEditorProgress,
+} from "../activity/browser-telemetry"
+import {
   Badge,
   Button,
   Card,
@@ -71,6 +76,7 @@ export function ManagedClientPortal() {
     refetchInterval: 60_000,
   })
   const endLocalSession = useCallback(() => {
+    browserActivity().discard()
     socketClient.disconnect()
     useManagerStore.getState().resetManager()
     void queryClient
@@ -96,6 +102,7 @@ export function ManagedClientPortal() {
   }, [sessionEnded])
 
   const opened = async (value: ManagedClientSessionResponse) => {
+    browserActivity().discard()
     enterManagedClientMode()
     socketClient.disconnect()
     useManagerStore.getState().resetManager()
@@ -107,6 +114,10 @@ export function ManagedClientPortal() {
     queryClient.setQueryData(sessionKey, value)
     setExpired(false)
     window.history.replaceState(window.history.state, "", "/client")
+    observeActivity("client.interaction.observed", {
+      pageKey: "client_games",
+      action: "continue",
+    })
   }
 
   return (
@@ -191,6 +202,10 @@ function ClientCodeEntry({
     pending.current = controller
     setBusy(true)
     setError(null)
+    observeActivity("client.interaction.observed", {
+      pageKey: "client_access",
+      action: "redeem",
+    })
 
     try {
       const session = await openManagedClientSession(code, controller.signal)
@@ -339,6 +354,10 @@ function ClientGameLibrary({
     pending.current = controller
     setOpening(game.id)
     setError(null)
+    observeActivity("client.interaction.observed", {
+      pageKey: "client_games",
+      action: "launch",
+    })
     const deadline = window.setTimeout(() => controller.abort(), 20_000)
 
     try {
@@ -359,6 +378,7 @@ function ClientGameLibrary({
         response.gameId,
         response.hostUrl,
       )
+      noteEditorProgress()
       useManagerStore.getState().updateManager({
         gameId: response.gameId,
         inviteCode: response.inviteCode,

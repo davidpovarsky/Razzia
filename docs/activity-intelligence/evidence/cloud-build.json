@@ -1,0 +1,87 @@
+{
+  "startedAt": 1796356516.1833558,
+  "sourceBase": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+  "node": "v24.22.0",
+  "steps": [
+    {
+      "name": "preview",
+      "exitCode": 0,
+      "seconds": 8.73,
+      "log": "preview.log"
+    },
+    {
+      "name": "typecheck-socket",
+      "exitCode": 0,
+      "seconds": 10.42,
+      "log": "typecheck-socket.log"
+    },
+    {
+      "name": "typecheck-extensions",
+      "exitCode": 0,
+      "seconds": 23.48,
+      "log": "typecheck-extensions.log"
+    },
+    {
+      "name": "typecheck-web",
+      "exitCode": 0,
+      "seconds": 0.12,
+      "log": "typecheck-web.log"
+    },
+    {
+      "name": "tests-common-socket",
+      "exitCode": 0,
+      "seconds": 29.23,
+      "log": "tests-common-socket.log"
+    },
+    {
+      "name": "tests-extensions",
+      "exitCode": 0,
+      "seconds": 10.53,
+      "log": "tests-extensions.log"
+    },
+    {
+      "name": "tests-phone",
+      "exitCode": 0,
+      "seconds": 1.81,
+      "log": "tests-phone.log"
+    },
+    {
+      "name": "design-check",
+      "exitCode": 0,
+      "seconds": 0.12,
+      "log": "design-check.log"
+    },
+    {
+      "name": "tokens-check",
+      "exitCode": 0,
+      "seconds": 0.22,
+      "log": "tokens-check.log"
+    },
+    {
+      "name": "catalog-check",
+      "exitCode": 0,
+      "seconds": 0.37,
+      "log": "catalog-check.log"
+    },
+    {
+      "name": "site",
+      "exitCode": 0,
+      "seconds": 12.36,
+      "log": "site.log"
+    },
+    {
+      "name": "widget",
+      "exitCode": 0,
+      "seconds": 23.1,
+      "log": "widget.log"
+    },
+    {
+      "name": "host",
+      "exitCode": 0,
+      "seconds": 2.74,
+      "log": "host.log"
+    }
+  ],
+  "success": true,
+  "finishedAt": 1796356639.4379969
+}

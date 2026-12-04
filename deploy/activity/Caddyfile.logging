@@ -1,0 +1,32 @@
+# Import this file from the existing Caddyfile, then import tadazz_activity_logs
+# inside the EXISTING Tadazz site block. Do not replace routes, TLS or proxies.
+# Validate against the installed Caddy before reloading. This distinct filename
+# avoids silently retaining old file-writer rotation options on a Caddy reload.
+# Provision /var/log/caddy/tadazz-activity as caddy:caddy 0700 and precreate
+# events-v1.jsonl as caddy:caddy 0600. Caddy 2.6.2 ignores the newer mode option;
+# its rotation preserves the precreated file mode (verified with a fixture).
+(tadazz_activity_logs) {
+    # Caddy 2.6.2 does not support a name after the log directive.
+    log {
+        output file /var/log/caddy/tadazz-activity/events-v1.jsonl {
+            roll_size 10MiB
+            roll_keep 7
+            roll_keep_for 168h
+        }
+        format filter {
+            # The complete URI is omitted: credentials may occur in path segments.
+            fields {
+                request>uri delete
+                request>headers delete
+                resp_headers delete
+                request>remote_ip delete
+                request>client_ip delete
+                request>remote_port delete
+                request>host delete
+                request>tls delete
+                user_id delete
+            }
+            wrap json
+        }
+    }
+}

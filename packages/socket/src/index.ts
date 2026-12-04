@@ -6,9 +6,18 @@ import {
 import { resolveConfigRoot } from "@razzia/socket/services/config-scope"
 import { initConfig } from "@razzia/socket/services/config"
 import {
+  startActivity,
+  stopActivity,
+  recordActivity,
+} from "@razzia/socket/services/activity-runtime"
+import {
   checkAccountConfiguration,
   readStartupOwnerSnapshot,
 } from "@razzia/socket/services/account-db"
+import {
+  startAccountActivityReconciliation,
+  stopAccountActivityReconciliation,
+} from "@razzia/socket/services/activity-reconcile"
 
 async function startServer() {
   const { app, createSocketServer } = await import("@razzia/socket/app")
@@ -20,16 +29,40 @@ async function startServer() {
   recoverCreationReservations(resolveConfigRoot())
   initConfig()
   checkAccountConfiguration()
+  startActivity()
+  startAccountActivityReconciliation()
+  if (process.env.TADAZZ_ACTIVITY_ENABLED === "true") {
+    const { getBilling } = await import("@razzia/socket/services/billing")
+    try {
+      getBilling()
+    } catch {
+      recordActivity({
+        name: "error.server",
+        outcome: "failure",
+        metadata: { component: "billing", reasonCode: "storage_unavailable" },
+      })
+    }
+  }
 
   // Startup journal recovery: recover pending composite-save and media-delete transactions before accepting requests
   recoverStartupOwnerJournals(readStartupOwnerSnapshot())
 
-  process.on("uncaughtException", (error) => {
-    console.error("Uncaught exception:", error)
+  process.on("uncaughtException", () => {
+    console.error("Uncaught server exception")
+    recordActivity({
+      name: "error.server",
+      outcome: "failure",
+      metadata: { component: "api", reasonCode: "unknown" },
+    })
   })
 
-  process.on("unhandledRejection", (reason) => {
-    console.error("Unhandled rejection:", reason)
+  process.on("unhandledRejection", () => {
+    console.error("Unhandled server rejection")
+    recordActivity({
+      name: "error.server",
+      outcome: "failure",
+      metadata: { component: "api", reasonCode: "unknown" },
+    })
   })
 
   const server = createAdaptorServer({ fetch: app.fetch })
@@ -42,11 +75,15 @@ async function startServer() {
 
   process.on("SIGINT", () => {
     Registry.getInstance().cleanup()
+    stopAccountActivityReconciliation()
+    stopActivity()
     process.exit(0)
   })
 
   process.on("SIGTERM", () => {
     Registry.getInstance().cleanup()
+    stopAccountActivityReconciliation()
+    stopActivity()
     process.exit(0)
   })
 }

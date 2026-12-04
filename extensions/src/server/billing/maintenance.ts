@@ -1,10 +1,14 @@
 import type { BillingService } from "./service"
 
-export function startBillingMaintenance(service: BillingService) {
+export function startBillingMaintenance(
+  service: BillingService,
+  canRun: () => boolean = () => true,
+) {
   let stopped = false,
     running = false,
     cursor = ""
   const inbox = setInterval(() => {
+    if (stopped || !canRun()) return
     try {
       service.inbox.drain()
       service.creem?.drain()
@@ -20,6 +24,7 @@ export function startBillingMaintenance(service: BillingService) {
   const reconcile = setInterval(() => {
     if (
       stopped ||
+      !canRun() ||
       running ||
       (!service.config.apiKey && !service.config.stripe?.apiKey)
     ) {

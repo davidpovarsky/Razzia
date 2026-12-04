@@ -17,6 +17,21 @@ export const paddleEventSchema = z.object({
     subscription_id: z.string().nullable().optional(),
     transaction_id: z.string().optional(),
     currency_code: z.string().optional(),
+    // Keep only the monetary total, never payment/card/customer detail arrays.
+    details: z
+      .object({
+        totals: z.object({
+          grand_total: z.string().regex(/^\d{1,12}$/u),
+          currency_code: z.string().regex(/^[A-Z]{3}$/u),
+        }),
+      })
+      .optional(),
+    totals: z
+      .object({
+        total: z.string().regex(/^\d{1,12}$/u),
+        currency_code: z.string().regex(/^[A-Z]{3}$/u),
+      })
+      .optional(),
     items: z.array(item).max(20).optional(),
     origin: z.string().optional(),
     custom_data: z

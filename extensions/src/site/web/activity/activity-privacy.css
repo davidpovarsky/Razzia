@@ -1,0 +1,51 @@
+.activity-privacy-scope {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: 14px;
+  z-index: 70;
+  max-inline-size: min(440px, calc(100vw - 32px));
+}
+.activity-privacy-card {
+  padding: var(--tds-space-5);
+  background: var(--tds-elevated);
+  border: 1px solid var(--tds-border);
+  box-shadow: var(--tds-shadow-raised);
+  gap: var(--tds-space-3);
+}
+.activity-privacy-card header {
+  display: flex;
+  align-items: center;
+  gap: var(--tds-space-2);
+  color: var(--tds-action);
+}
+.activity-privacy-card h2 {
+  margin: 0;
+  color: var(--tds-text);
+  font-size: 16px;
+  flex: 1;
+}
+.activity-privacy-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.activity-privacy-essential {
+  color: var(--tds-muted-text);
+}
+.activity-privacy-actions {
+  display: flex;
+  gap: var(--tds-space-2);
+  flex-wrap: wrap;
+}
+.activity-privacy-actions .tds-button {
+  flex: 1;
+  white-space: normal;
+  font-size: 12px;
+}
+.activity-privacy-trigger {
+  background: var(--tds-elevated);
+  border: 1px solid var(--tds-border);
+  font-size: 11px;
+  min-height: 32px;
+  color: var(--tds-muted-text);
+}

@@ -1,0 +1,319 @@
+import type {
+  ActivityMetadata,
+  BrowserActivityInput,
+  BrowserActivityName,
+} from "@razzia/common/types/activity"
+import { getToken } from "@razzia/web/lib/session"
+import {
+  isManagedClientMode,
+  managedClientHeaders,
+} from "@razzia/web/lib/managed-client-session"
+
+export type ActivityConsent = "granted" | "denied" | null
+export type ActivityPageKey =
+  | "landing"
+  | "studio"
+  | "editor"
+  | "gallery"
+  | "client_access"
+  | "client_games"
+  | "game"
+  | "checkout"
+  | "account"
+  | "unknown"
+export const ACTIVITY_PREFERENCE_KEY = "tadazz.activity.preference.v1"
+export interface CollectorConfig {
+  enabled: boolean
+  consentRequired: true
+  allowedCampaigns: string[]
+}
+interface Snapshot {
+  consent: ActivityConsent
+  configured: boolean
+  enabled: boolean
+  failed: boolean
+}
+interface Dependencies {
+  fetch: typeof fetch
+  storage: Pick<Storage, "getItem" | "setItem">
+  token: () => string | null
+  managed?: () => boolean
+  uuid: () => string
+  now: () => number
+}
+
+/** A coarse route label only. Never return a path, code, game ID or search string. */
+export function activityPageKey(pathname: string): ActivityPageKey {
+  if (pathname === "/") return "landing"
+  if (/^\/client(?:\/access)?\/?$/u.test(pathname)) return "client_access"
+  if (pathname.startsWith("/client")) return "client_games"
+  if (pathname.startsWith("/manager/quizz")) return "editor"
+  if (pathname.startsWith("/studio/account")) return "account"
+  if (pathname.startsWith("/studio/explore")) return "gallery"
+  if (pathname.startsWith("/studio/create")) return "editor"
+  if (pathname.startsWith("/studio")) return "studio"
+  if (/^\/(?:manager|party|display|game)(?:\/|$)/u.test(pathname)) return "game"
+  return "unknown"
+}
+
+export function activityPageMetadata(
+  pageKey: ActivityPageKey,
+  referrer: string,
+  search: string,
+  allowedCampaigns: readonly string[],
+): ActivityMetadata {
+  const metadata: ActivityMetadata = { pageKey }
+  try {
+    const url = new URL(referrer)
+    if (
+      ["https:", "http:"].includes(url.protocol) &&
+      !url.username &&
+      !url.password &&
+      url.origin.length <= 200
+    )
+      metadata.referrerOrigin = url.origin
+  } catch {
+    /* No referrer is expected for direct navigation. */
+  }
+  const query = new URLSearchParams(search)
+  for (const [input, output] of [
+    ["utm_source", "utmSource"],
+    ["utm_medium", "utmMedium"],
+    ["utm_campaign", "utmCampaign"],
+  ] as const) {
+    const value = query.get(input)
+    if (
+      value &&
+      allowedCampaigns.includes(value) &&
+      /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/u.test(value)
+    )
+      metadata[output] = value
+  }
+  return metadata
+}
+
+/** Optional observations are bounded in memory and discarded on revocation. */
+export function createBrowserActivity(deps: Dependencies) {
+  let consent: ActivityConsent = null
+  try {
+    const stored = deps.storage.getItem(ACTIVITY_PREFERENCE_KEY)
+    if (stored === "granted" || stored === "denied") consent = stored
+  } catch {
+    /* Storage may be disabled. */
+  }
+  let snapshot: Snapshot = {
+    consent,
+    configured: false,
+    enabled: false,
+    failed: false,
+  }
+  let config: CollectorConfig = {
+    enabled: false,
+    consentRequired: true,
+    allowedCampaigns: [],
+  }
+  let initialization: Promise<void> | undefined
+  let queue: Array<{ event: BrowserActivityInput; attempts: number }> = []
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let pending: Promise<void> | undefined
+  let controller: AbortController | undefined
+  let generation = 0
+  let queueCredential: string | null | undefined
+  let queueManaged = false
+  const listeners = new Set<() => void>()
+  const publish = (changes: Partial<Snapshot>) => {
+    snapshot = { ...snapshot, ...changes }
+    for (const listener of listeners) listener()
+  }
+  const permitted = () => snapshot.consent === "granted" && snapshot.enabled
+  const schedule = () => {
+    if (!permitted() || timer || !queue.length) return
+    timer = setTimeout(() => {
+      timer = undefined
+      void flush()
+    }, 1000)
+  }
+  const flush = (): Promise<void> => {
+    if (pending) return pending
+    if (!permitted() || !queue.length) return Promise.resolve()
+    const managed = deps.managed?.() ?? false
+    const token = managed ? null : deps.token()
+    if (token !== queueCredential || managed !== queueManaged) {
+      discard()
+      return Promise.resolve()
+    }
+    const batch = queue.splice(0, 25),
+      version = generation
+    controller = new AbortController()
+    const headers = managed
+      ? managedClientHeaders({ "Content-Type": "application/json" })
+      : new Headers({ "Content-Type": "application/json" })
+    if (token) headers.set("Authorization", `Bearer ${token}`)
+    pending = deps
+      .fetch("/api/activity/collect", {
+        method: "POST",
+        headers,
+        credentials: "same-origin",
+        cache: "no-store",
+        signal: controller.signal,
+        keepalive: true,
+        body: JSON.stringify({
+          schemaVersion: 1,
+          consent: "granted",
+          events: batch.map((item) => item.event),
+        }),
+      })
+      .then((response) => {
+        if (response.status >= 500 || response.status === 429)
+          throw new Error("retry")
+        // Invalid or disabled observations must not loop or affect the real action.
+        if (response.status === 403) publish({ enabled: false })
+      })
+      .catch(() => {
+        if (version !== generation || !permitted()) return
+        queue = [
+          ...batch
+            .filter((item) => item.attempts < 2)
+            .map((item) => ({ ...item, attempts: item.attempts + 1 })),
+          ...queue,
+        ].slice(0, 100)
+      })
+      .finally(() => {
+        pending = undefined
+        controller = undefined
+        schedule()
+      })
+    return pending
+  }
+  const discard = () => {
+    generation++
+    queue = []
+    queueCredential = undefined
+    if (timer) clearTimeout(timer)
+    timer = undefined
+    controller?.abort()
+  }
+  return {
+    snapshot: () => snapshot,
+    subscribe(listener: () => void) {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+    initialize() {
+      initialization ??= deps
+        .fetch("/api/activity/collect", {
+          credentials: "same-origin",
+          cache: "no-store",
+        })
+        .then(async (response) => {
+          if (!response.ok) throw new Error("configuration-unavailable")
+          const result = (await response.json()) as CollectorConfig
+          config = {
+            enabled: result.enabled === true && result.consentRequired === true,
+            consentRequired: true,
+            allowedCampaigns: Array.isArray(result.allowedCampaigns)
+              ? result.allowedCampaigns
+                  .filter(
+                    (value) =>
+                      typeof value === "string" &&
+                      /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/u.test(value),
+                  )
+                  .slice(0, 128)
+              : [],
+          }
+          publish({ configured: true, enabled: config.enabled })
+        })
+        .catch(() => publish({ configured: true, enabled: false }))
+      return initialization
+    },
+    campaigns: () => config.allowedCampaigns,
+    async choose(value: Exclude<ActivityConsent, null>, persist = true) {
+      if (persist)
+        try {
+          deps.storage.setItem(ACTIVITY_PREFERENCE_KEY, value)
+        } catch {
+          /* Keep the current choice in memory. */
+        }
+      publish({ consent: value, failed: false })
+      if (value === "granted") {
+        schedule()
+        return
+      }
+      const inFlight = pending
+      discard()
+      await inFlight
+      try {
+        const response = await deps.fetch("/api/activity/collect", {
+          method: "DELETE",
+          credentials: "same-origin",
+          cache: "no-store",
+          keepalive: true,
+        })
+        if (!response.ok) throw new Error("revoke-unavailable")
+      } catch {
+        publish({ failed: true })
+      }
+    },
+    observe(name: BrowserActivityName, metadata: ActivityMetadata = {}) {
+      if (!permitted()) return false
+      const managed = deps.managed?.() ?? false
+      const credential = managed ? null : deps.token()
+      if (
+        queueCredential !== undefined &&
+        (credential !== queueCredential || managed !== queueManaged)
+      )
+        discard()
+      queueCredential = credential
+      queueManaged = managed
+      if (queue.length >= 100) return false
+      // UUIDs and timestamps are created only after explicit consent.
+      queue.push({
+        event: {
+          eventId: deps.uuid(),
+          name,
+          occurredAt: new Date(deps.now()).toISOString(),
+          metadata,
+        },
+        attempts: 0,
+      })
+      schedule()
+      return true
+    },
+    flush,
+    discard,
+  }
+}
+
+let browser: ReturnType<typeof createBrowserActivity> | undefined
+export function browserActivity() {
+  browser ??= createBrowserActivity({
+    fetch: (...args) => fetch(...args),
+    storage: {
+      getItem: (key) => localStorage.getItem(key),
+      setItem: (key, value) => localStorage.setItem(key, value),
+    },
+    token: getToken,
+    managed: isManagedClientMode,
+    uuid: () => crypto.randomUUID(),
+    now: Date.now,
+  })
+  return browser
+}
+export function observeActivity(
+  name: BrowserActivityName,
+  metadata: ActivityMetadata = {},
+) {
+  try {
+    return browserActivity().observe(name, metadata)
+  } catch {
+    return false
+  }
+}
+
+/** Only the fact of a successful native save/launch; no document payload. */
+export function noteEditorProgress() {
+  if (typeof window !== "undefined")
+    window.dispatchEvent(new Event("tadazz:editor-progress"))
+}

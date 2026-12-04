@@ -3,6 +3,10 @@ import type { BillingConfig } from "../config"
 import type { PaddleEvent } from "./event"
 import { BillingError } from "../errors"
 import { recomputePurchaseGrant } from "../purchases"
+import {
+  recordBillingRefund,
+  recordBillingRefundAdjustment,
+} from "../activity-ledger"
 
 export function applySubscription(
   db: BillingDatabase,
@@ -95,12 +99,40 @@ export function applyAdjustment(
     return false
   }
 
+  if (data.action === "refund" && data.totals) {
+    recordBillingRefundAdjustment(
+      db,
+      data.transaction_id,
+      data.id,
+      Number(data.totals.total),
+      data.totals.currency_code,
+      Date.parse(event.occurred_at),
+    )
+  }
+
   // A partial refund does not mean that the entire purchased allowance was returned.
   if (data.type === "full") {
     db.sql
       .prepare("UPDATE billing_purchases SET revoked=1 WHERE transaction_id=?")
       .run(data.transaction_id)
     recomputePurchaseGrant(db, grant.grant_id)
+
+    if (data.action === "refund" && !data.totals) {
+      const fact = db.sql
+        .prepare(
+          "SELECT amount_minor FROM billing_financial_facts WHERE transaction_id=?",
+        )
+        .get(data.transaction_id) as { amount_minor: number } | undefined
+
+      if (fact) {
+        recordBillingRefund(
+          db,
+          data.transaction_id,
+          fact.amount_minor,
+          Date.parse(event.occurred_at),
+        )
+      }
+    }
   }
 
   return true

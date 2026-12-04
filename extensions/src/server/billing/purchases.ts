@@ -31,6 +31,8 @@ export function recordPurchase(db: BillingDatabase, args: GrantArgs) {
       args.plan.phoneMinutes,
     )
   recomputePurchaseGrant(db, grantId)
+
+  return grantId
 }
 
 export function recomputePurchaseGrant(db: BillingDatabase, grantId: string) {

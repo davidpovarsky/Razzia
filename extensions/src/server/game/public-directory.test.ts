@@ -560,6 +560,7 @@ it("overrides the legacy Chani-shaped UK phone-only false flag without changing 
   extras.scenes = {}
   extras.defaults.lobby = {
     joinMode: "phone-only", phoneRegion: "uk", showPin: false, playerDisplay: "registered",
+    showRoster: true,
   }
   const before = JSON.stringify(extras)
   const session = new ExtensionGameSession("isolated-legacy-room", extras)

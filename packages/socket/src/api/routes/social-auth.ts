@@ -8,6 +8,12 @@ import { ensureAccountStorage } from "../../services/account-directory"
 import { mintToken } from "../../services/auth"
 import { retireManagedClientCookie } from "../../services/managed-client-session"
 import {
+  activityContextForAccount,
+  activityFailure,
+  activityLogin,
+} from "../../services/activity-instrumentation"
+import { recordActivity } from "../../services/activity-runtime"
+import {
   isSocialProvider,
   socialAuthOrigin,
   socialAuthorizationUrl,
@@ -228,6 +234,14 @@ export function createSocialAuthRoutes(
         password,
       )
       if (result.status === "link_required") return c.json(result)
+      if (result.createdAccount)
+        recordActivity({
+          ...activityContextForAccount(result.account.id, c),
+          name: "auth.signup",
+          outcome: "success",
+          dedupKey: `signup:${result.account.id}`,
+          metadata: { method: "unknown", provenance: "accounts" },
+        })
       ensureAccountStorage(result.account.id)
       const session = await mintToken(result.account.id, SESSION_ROLES.MANAGER)
       await retireManagedClientCookie(c)
@@ -244,6 +258,7 @@ export function createSocialAuthRoutes(
         cookieName(pending.provider),
         cookieOptions(pending.provider),
       )
+      await activityLogin(result.account.id, session.token, c, "unknown")
       return c.json({
         ...session,
         email: result.account.email,
@@ -251,6 +266,7 @@ export function createSocialAuthRoutes(
         status: "authenticated",
       })
     } catch (error) {
+      activityFailure(c, "auth.failure")
       const code =
         error instanceof Error ? error.message : "social-login-failed"
       const publicErrors = [

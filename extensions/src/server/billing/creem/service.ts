@@ -8,6 +8,10 @@ import { BillingError } from "../errors"
 import type { IntentRow } from "../paddle/transactions"
 import { recordPurchase, recomputePurchaseGrant } from "../purchases"
 import {
+  recordBillingFinancialFact,
+  recordBillingRefund,
+} from "../activity-ledger"
+import {
   CreemClient,
   creemCheckoutSchema,
   creemCheckoutUrl,
@@ -42,7 +46,11 @@ export class CreemBilling {
   private readonly db: BillingDatabase
   private readonly config: BillingConfig
 
-  constructor(db: BillingDatabase, config: BillingConfig, request: typeof fetch = fetch) {
+  constructor(
+    db: BillingDatabase,
+    config: BillingConfig,
+    request: typeof fetch = fetch,
+  ) {
     this.db = db
     this.config = config
     this.client = new CreemClient(config, request)
@@ -315,13 +323,24 @@ export class CreemBilling {
       .run(order.id, checkout.id)
 
     if (!intent.completed) {
-      recordPurchase(this.db, {
+      const paidAt = Date.now()
+      const grantId = recordPurchase(this.db, {
         id: `creem:${order.id}`,
         transactionId: `creem:${order.id}`,
         tenantId: intent.tenant_id,
         plan,
-        startsAt: Date.now(),
+        startsAt: paidAt,
         expiresAt: null,
+      })
+      recordBillingFinancialFact(this.db, {
+        transactionId: `creem:${order.id}`,
+        tenantId: intent.tenant_id,
+        provider: "creem",
+        providerEnvironment: this.config.environment,
+        amountMinor: order.amount_paid,
+        currency: order.currency,
+        purchasedAt: paidAt,
+        grantId,
       })
       this.db.sql
         .prepare("UPDATE billing_intents SET completed=1 WHERE id=?")
@@ -362,6 +381,7 @@ export class CreemBilling {
         "INSERT OR IGNORE INTO billing_creem_events (id,payload,received_at) VALUES (?,?,?)",
       )
       .run(event.id, JSON.stringify(event), now)
+    this.db.notifyCommitted()
     this.drain()
   }
   drain() {
@@ -400,6 +420,15 @@ export class CreemBilling {
                 { grant_id: string } | undefined
 
               if (purchase) {
+                if (event.eventType === "refund.created") {
+                  recordBillingRefund(
+                    this.db,
+                    `creem:${obj.transaction.order}`,
+                    obj.transaction.refunded_amount ?? 0,
+                    Date.now(),
+                  )
+                }
+
                 if (
                   event.eventType === "dispute.created" ||
                   (obj.transaction.refunded_amount ?? 0) >=

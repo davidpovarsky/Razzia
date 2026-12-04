@@ -23,6 +23,7 @@ import { StrictMode, useEffect, type ReactNode } from "react"
 import { SiteLoading } from "./web/shared/SiteLoading"
 import { SiteMetadata } from "./web/shared/SiteMetadata"
 import { SupportChat } from "./web/shared/SupportChat"
+import { ActivityPrivacy } from "./web/activity/ActivityPrivacy"
 import { hasManagerSession } from "./adapters/client"
 import {
   enterManagedClientMode,
@@ -272,6 +273,7 @@ const router = createRouter({
       <SiteMetadata tenantName={nativeTheme?.appName} />
       {contents}
       <SupportChat />
+      <ActivityPrivacy />
     </>
   ),
   defaultPendingComponent: SiteLoading,

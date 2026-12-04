@@ -4,6 +4,7 @@ import type { BillingDatabase } from "../database"
 import type { Entitlements } from "../entitlements"
 import { BillingError } from "../errors"
 import { recordPurchase } from "../purchases"
+import { recordBillingFinancialFact } from "../activity-ledger"
 import type { PaddleEvent } from "./event"
 
 export interface IntentRow {
@@ -152,7 +153,7 @@ export function applyTransaction(
       .run(JSON.stringify(plan), data.subscription_id)
   }
 
-  recordPurchase(db, {
+  const grantId = recordPurchase(db, {
     id: data.id,
     tenantId,
     plan,
@@ -162,6 +163,19 @@ export function applyTransaction(
     transactionId: data.id,
     targetGame: intent?.game_id,
   })
+
+  if (data.details?.totals.currency_code === price.currency) {
+    recordBillingFinancialFact(db, {
+      transactionId: data.id,
+      tenantId,
+      provider: "paddle",
+      providerEnvironment: config.environment,
+      grantId,
+      amountMinor: Number(data.details.totals.grand_total),
+      currency: price.currency,
+      purchasedAt: Date.parse(event.occurred_at),
+    })
+  }
 
   if (plan.kind === "upgrade") {
     if (!intent?.game_id) {

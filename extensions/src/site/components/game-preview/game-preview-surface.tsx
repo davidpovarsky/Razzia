@@ -15,6 +15,10 @@ import { previewNavigation } from "./timeline-input"
 import { gamePreviewCss } from "./styles"
 import type { ApplicationPreviewFrame } from "../../../core/show-library/application-preview-schema"
 import type { ShowThemeAudioEvent } from "../../../core/show-themes/selection"
+import {
+  activityPageKey,
+  observeActivity,
+} from "../../web/activity/browser-telemetry"
 
 /** Consumer only. A missing publisher, tenant source or admitted renderer is visible. */
 export function GamePreviewSurface({
@@ -129,6 +133,19 @@ export function GamePreviewSurface({
     close: inlineTeaser ? closeTeaser : undefined,
   })
   const { text, active, state } = controller
+  const observedActivation = useRef(false)
+  useEffect(() => {
+    if (!active) {
+      observedActivation.current = false
+      return
+    }
+    if (state.status !== "ready" || observedActivation.current) return
+    observedActivation.current = true
+    observeActivity("editor.previewed", {
+      pageKey: activityPageKey(window.location.pathname),
+      previewKind: selection.kind === "published-demo" ? "demo" : "owned",
+    })
+  }, [active, state.status, selection.kind])
   const { session } = controller
   const initialSelectionKey = JSON.stringify(selection)
   useEffect(() => {

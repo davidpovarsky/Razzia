@@ -1,0 +1,234 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useRouterState } from "@tanstack/react-router"
+import { Button, Card, PlatformScope } from "@razzia/extensions/platform-ui"
+import { ShieldCheck, X } from "lucide-react"
+import {
+  ACTIVITY_PREFERENCE_KEY,
+  activityPageKey,
+  activityPageMetadata,
+  browserActivity,
+  observeActivity,
+} from "./browser-telemetry"
+import { useActivityText } from "./i18n"
+import styles from "./activity-privacy.css?inline"
+
+const EDITOR_IDLE_MS = 15 * 60_000
+
+export function ActivityPrivacyPreference() {
+  const controller = browserActivity()
+  const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
+  const { t } = useActivityText()
+  if (!state.enabled && state.consent !== "granted") return null
+  return (
+    <Button
+      variant="ghost"
+      className="side-account"
+      onClick={() => window.dispatchEvent(new Event("tadazz:privacy-open"))}
+      aria-label={`${t("privacy")}: ${t(state.consent === "granted" ? "consentGranted" : "consentDenied")}`}
+    >
+      <ShieldCheck size={14} />
+      {t("privacy")}
+    </Button>
+  )
+}
+
+/** First-party optional observations, without interference in a live show. */
+export function ActivityPrivacy() {
+  const controller = browserActivity()
+  const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
+  const { t, dir } = useActivityText()
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  })
+  const [open, setOpen] = useState(false)
+  const lastPage = useRef<string | null>(null)
+  const page = activityPageKey(pathname)
+  const liveStage =
+    /^\/(?:manager|party|display|game)(?:\/|$)/u.test(pathname) &&
+    page !== "editor"
+
+  useEffect(() => {
+    void controller.initialize()
+  }, [controller])
+  useEffect(() => {
+    const show = () => setOpen(true)
+    window.addEventListener("tadazz:privacy-open", show)
+    return () => window.removeEventListener("tadazz:privacy-open", show)
+  }, [])
+  useEffect(() => {
+    const storage = (event: StorageEvent) => {
+      if (event.key !== ACTIVITY_PREFERENCE_KEY) return
+      void controller.choose(
+        event.newValue === "granted" ? "granted" : "denied",
+        false,
+      )
+    }
+    window.addEventListener("storage", storage)
+    return () => window.removeEventListener("storage", storage)
+  }, [controller])
+  useEffect(() => {
+    if (state.consent !== "granted" || !state.enabled) {
+      lastPage.current = null
+      return
+    }
+    // Route changes within an editor do not expose the document identifier.
+    if (lastPage.current === pathname) return
+    lastPage.current = pathname
+    const metadata = activityPageMetadata(
+      page,
+      document.referrer,
+      window.location.search,
+      controller.campaigns(),
+    )
+    observeActivity("page.viewed", metadata)
+    if (page === "client_access")
+      observeActivity("client.link.opened", metadata)
+    void controller.flush()
+  }, [controller, page, pathname, state.consent, state.enabled])
+  useEffect(() => {
+    if (state.consent !== "granted" || !state.enabled) return
+    let errors = 0,
+      windowAt = Date.now()
+    const error = () => {
+      if (Date.now() - windowAt > 60_000) {
+        errors = 0
+        windowAt = Date.now()
+      }
+      if (errors++ >= 5) return
+      observeActivity("error.client", {
+        reasonCode: "unknown",
+        pageKey: page,
+        component:
+          page === "editor" ? "editor" : page === "game" ? "game" : "unknown",
+      })
+    }
+    const visibility = () => {
+      if (document.visibilityState === "hidden") void controller.flush()
+    }
+    const checkout = (event: Event) => {
+      const provider = (event as CustomEvent<{ provider?: unknown }>).detail
+        ?.provider
+      if (
+        provider !== "stripe" &&
+        provider !== "creem" &&
+        provider !== "paddle"
+      )
+        return
+      observeActivity("checkout.opened", { provider, pageKey: "checkout" })
+      void controller.flush()
+    }
+    window.addEventListener("error", error)
+    window.addEventListener("unhandledrejection", error)
+    window.addEventListener("tadazz:checkout-opened", checkout)
+    document.addEventListener("visibilitychange", visibility)
+    return () => {
+      window.removeEventListener("error", error)
+      window.removeEventListener("unhandledrejection", error)
+      window.removeEventListener("tadazz:checkout-opened", checkout)
+      document.removeEventListener("visibilitychange", visibility)
+    }
+  }, [controller, page, state.consent, state.enabled])
+  useEffect(() => {
+    if (page !== "editor" || state.consent !== "granted" || !state.enabled)
+      return
+    let started = Date.now(),
+      lastInteraction = started,
+      progress = false,
+      reported = false
+    const interaction = () => {
+      lastInteraction = Date.now()
+      if (reported) {
+        started = lastInteraction
+        reported = false
+        progress = false
+      }
+    }
+    const saved = () => {
+      progress = true
+    }
+    // Observe timing only. Never read the key, target, text or edited content.
+    window.addEventListener("pointerdown", interaction, { passive: true })
+    window.addEventListener("keydown", interaction, { passive: true })
+    window.addEventListener("tadazz:editor-progress", saved)
+    const timer = window.setInterval(() => {
+      if (
+        !reported &&
+        !progress &&
+        Date.now() - lastInteraction >= EDITOR_IDLE_MS
+      ) {
+        observeActivity("editor.abandoned", {
+          durationMs: Date.now() - started,
+          idleThresholdMs: EDITOR_IDLE_MS,
+          definition: "no_save_or_launch_after_idle",
+        })
+        reported = true
+      }
+    }, 30_000)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener("pointerdown", interaction)
+      window.removeEventListener("keydown", interaction)
+      window.removeEventListener("tadazz:editor-progress", saved)
+    }
+  }, [page, state.consent, state.enabled])
+
+  if (liveStage || (!state.enabled && state.consent !== "granted")) return null
+  const expanded = open || state.consent === null
+  if (!expanded && (pathname.startsWith("/studio") || page === "editor"))
+    return null
+  const choose = (value: "granted" | "denied") => {
+    void controller.choose(value)
+    setOpen(false)
+  }
+  return (
+    <PlatformScope
+      context="platform.studio"
+      dir={dir}
+      className="activity-privacy-scope"
+    >
+      <style>{styles}</style>
+      {expanded ? (
+        <Card
+          className="activity-privacy-card"
+          role="region"
+          aria-label={t("privacy")}
+        >
+          <header>
+            <ShieldCheck size={21} />
+            <h2>{t("consentTitle")}</h2>
+            {state.consent !== null && (
+              <Button
+                variant="ghost"
+                aria-label={t("hide")}
+                onClick={() => setOpen(false)}
+              >
+                <X size={17} />
+              </Button>
+            )}
+          </header>
+          <p>{t("consentText")}</p>
+          <p className="activity-privacy-essential">{t("consentEssential")}</p>
+          {state.failed && <p role="status">{t("consentFailed")}</p>}
+          <div className="activity-privacy-actions">
+            <Button variant="secondary" onClick={() => choose("denied")}>
+              {t(state.consent === "granted" ? "revoke" : "decline")}
+            </Button>
+            <Button variant="primary" onClick={() => choose("granted")}>
+              {t("allow")}
+            </Button>
+          </div>
+        </Card>
+      ) : (
+        <Button
+          className="activity-privacy-trigger"
+          variant="ghost"
+          onClick={() => setOpen(true)}
+          aria-label={`${t("privacy")}: ${t(state.consent === "granted" ? "consentGranted" : "consentDenied")}`}
+        >
+          <ShieldCheck size={14} />
+          {t("privacy")}
+        </Button>
+      )}
+    </PlatformScope>
+  )
+}

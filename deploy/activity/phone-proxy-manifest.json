@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "artifactId": "7b46fccbbfb793e8f6b8ecf31b6f40879354d1ad76ff87fdd6476c3cf3805037",
+  "files": [
+    {
+      "name": "tada-activity-proxy.cjs",
+      "sha256": "79bdc736e627e667b56231def52955c5acf4a36ea9f073ff82237fc198133b3a",
+      "bytes": 13704
+    },
+    {
+      "name": "tada-activity.cjs",
+      "sha256": "afcfec0e98b7987fd7e1dc50426bda51761610de3c987d4fad9bb420af9c2571",
+      "bytes": 1007
+    }
+  ],
+  "runtime": {
+    "imageId": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+    "containerName": "tadazz-phone-activity-proxy",
+    "network": "host",
+    "listener": "127.0.0.1:38992",
+    "upstream": "http://127.0.0.1:38991",
+    "entrypoint": [
+      "node"
+    ],
+    "command": [
+      "/app/phone-gateway/tada-activity-proxy.cjs"
+    ],
+    "user": "1000:1000",
+    "readOnly": true,
+    "dropCapabilities": [
+      "ALL"
+    ],
+    "noNewPrivileges": true,
+    "memoryBytes": 268435456,
+    "pidsLimit": 64,
+    "restart": "unless-stopped",
+    "releaseDirectory": "/opt/tadazz-activity-phone-proxy/releases/7b46fccbbfb793e8f6b8ecf31b6f40879354d1ad76ff87fdd6476c3cf3805037",
+    "privateEnvironmentFile": "/etc/tadazz-activity-phone-proxy/proxy.env"
+  },
+  "originalGateway": {
+    "containerId": "81f760430248b808ea4546d29c0a715871c307155b6fc1ed86589c8d05e1642b",
+    "revision": "a6e2dcf1594a35d5c6593d6c4fc59299edacd7cd",
+    "sourceSha256": "5609fac4ce10fb6ad4341f2fcc2e2368d30191fa989e50f27e455bdb8931f715"
+  },
+  "status": {
+    "path": "/activity/status",
+    "method": "GET",
+    "headerName": "x-tada-pilot-secret",
+    "secretPreference": [
+      "TADA_PILOT_INTERNAL_SECRET",
+      "TADA_PILOT_SECRET"
+    ],
+    "required": {
+      "service": "tadazz-phone-activity-proxy",
+      "schemaVersion": 1,
+      "revision": "7b46fccbbfb793e8f6b8ecf31b6f40879354d1ad76ff87fdd6476c3cf3805037",
+      "upstreamPort": 38991,
+      "upstreamAvailable": true,
+      "telemetryEnabled": true,
+      "historicalCallStateComplete": false,
+      "activeCalls": null,
+      "gatewayRestartSafe": false
+    }
+  },
+  "caddy": {
+    "oldUpstream": "127.0.0.1:38991",
+    "newUpstream": "127.0.0.1:38992",
+    "onlyWithin": "handle_path /phone/*",
+    "owner": "root release adapter; one Caddy transaction"
+  },
+  "productionChanged": false
+}

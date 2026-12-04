@@ -64,12 +64,25 @@ import { CooldownTimer } from "@razzia/socket/services/game/cooldown-timer"
 import { PlayerManager } from "@razzia/socket/services/game/player-manager"
 import { RoundManager } from "@razzia/socket/services/game/round-manager"
 import Registry from "@razzia/socket/services/registry"
-import { resolvePublicDialNumber, resolveSharedDialNumber } from "./pilot-dial-target"
+import {
+  resolvePublicDialNumber,
+  resolveSharedDialNumber,
+} from "./pilot-dial-target"
 import { createInviteCode } from "@razzia/socket/utils/game"
 import { createNickname } from "@razzia/socket/utils/nickname"
 import { SECOND_MS } from "@razzia/socket/utils/sleep"
 import { getClientId } from "@razzia/socket/utils/socket"
 import { v7 as uuid } from "uuid"
+import type {
+  ActivityEventInput,
+  ActivityEventName,
+} from "@razzia/common/types/activity"
+import { recordActivity } from "../activity-runtime"
+import { recordPhoneActivity } from "../activity-phone"
+import {
+  classifyActivityActor,
+  parseActivityActorConfig,
+} from "../activity-privacy"
 
 const registry = Registry.getInstance()
 
@@ -120,6 +133,20 @@ class Game {
   readonly contentOwnerId: string
   readonly managedClientId?: string
   readonly sourceQuizId?: string
+  private readonly activityCreatedAt = Date.now()
+  private activityStartedAt: number | null = null
+  private activityEndedAt: number | null = null
+  private activityPeakParticipants = 0
+  private activityRun = 0
+  private activityContext: Pick<
+    ActivityEventInput,
+    | "sessionId"
+    | "countryCode"
+    | "countrySource"
+    | "device"
+    | "browser"
+    | "correlationId"
+  > = {}
 
   // oxlint-disable-next-line max-params -- Optional trusted delegation preserves existing native three-argument callers.
   constructor(
@@ -289,12 +316,14 @@ class Game {
       send: this.sendStatus.bind(this),
       onNewQuestion: () => {
         this.presentationLaunch?.resumeRunning()
+        this.recordActivityStarted()
         this.playerStatus.clear()
         this.managerStatus = null
         this.broadcastHostPresence()
       },
       onGameFinished: (result) => {
         this.presentationLaunch?.close()
+        this.recordActivityEnded("none")
         const savedResult = quizzId ? { ...result, quizId: quizzId } : result
 
         if (accountsEnabled()) {
@@ -358,6 +387,27 @@ class Game {
       broadcastHostPresence: () => this.broadcastHostPresence(),
       setPlayerDisconnected: (id, timedOut) =>
         this.setPlayerDisconnected(id, timedOut),
+      activity: (event) => {
+        // A room's launcher is not evidence of a caller's device or country.
+        recordPhoneActivity(
+          {
+            tenantId: this.contentOwnerId,
+            accountId: this.managedClientId ? null : this.contentOwnerId,
+            clientId: this.managedClientId ?? null,
+            roomId: this.gameId,
+            quizId: this.sourceQuizId ?? null,
+            actorClass: this.activitySnapshot.actorClass,
+            mode: "live",
+          },
+          event,
+        )
+        if (event.name === "phone.joined") {
+          this.recordActivityParticipant(
+            event.reconnected ? "player.reconnected" : "player.joined",
+            "phone",
+          )
+        }
+      },
     })
 
     if (this.extensionSession) {
@@ -381,7 +431,10 @@ class Game {
               region,
             }),
           getSharedDialNumber: (region) =>
-            resolveSharedDialNumber(process.env.TADA_SHARED_PHONE_LINES, region),
+            resolveSharedDialNumber(
+              process.env.TADA_SHARED_PHONE_LINES,
+              region,
+            ),
           lastCompletedDistribution: () => this.lastCompletedDistribution,
           clearQuestionVerdicts: (index) => this.clearQuestionVerdicts(index),
           syncRosterScoresFromPlayers: () => this.syncRosterScoresFromPlayers(),
@@ -443,6 +496,118 @@ class Game {
 
   get started(): boolean {
     return this.round.isStarted()
+  }
+
+  /** Only trusted API code binds this context; no payload fields or credentials. */
+  bindActivityContext(
+    context: ActivityEventInput | Partial<ActivityEventInput>,
+  ) {
+    this.activityContext = {
+      sessionId: context.sessionId,
+      countryCode: context.countryCode,
+      countrySource: context.countrySource,
+      device: context.device,
+      browser: context.browser,
+      correlationId: context.correlationId,
+    }
+  }
+
+  get activitySnapshot() {
+    const policy = parseActivityActorConfig()
+    const actorClass = policy.testAccounts.has(this.contentOwnerId)
+      ? ("automated_test" as const)
+      : classifyActivityActor(
+          {
+            accountId: this.managedClientId ?? this.contentOwnerId,
+            authenticated: true,
+          },
+          policy,
+        )
+    return {
+      mode: "live" as const,
+      actorClass,
+      createdAt: this.activityCreatedAt,
+      startedAt: this.activityStartedAt,
+      endedAt: this.activityEndedAt,
+      participantCount: this.players.filter((player) => player.connected)
+        .length,
+      peakParticipants: this.activityPeakParticipants,
+      status:
+        this.activityEndedAt !== null
+          ? ("ended" as const)
+          : this.started
+            ? ("playing" as const)
+            : ("lobby" as const),
+    }
+  }
+
+  private emitActivity(
+    name: ActivityEventName,
+    input: Partial<ActivityEventInput> = {},
+  ) {
+    const snapshot = this.activitySnapshot
+    recordActivity({
+      ...this.activityContext,
+      ...input,
+      name,
+      tenantId: this.contentOwnerId,
+      accountId: this.managedClientId ? null : this.contentOwnerId,
+      clientId: this.managedClientId ?? null,
+      roomId: this.gameId,
+      quizId: this.sourceQuizId ?? this.quizId ?? null,
+      actorClass: snapshot.actorClass,
+      mode: "live",
+      outcome: input.outcome ?? "success",
+      metadata: {
+        participantCount: snapshot.participantCount,
+        peakParticipants: snapshot.peakParticipants,
+        status: snapshot.status,
+        ...input.metadata,
+      },
+    })
+  }
+
+  recordActivityCreated() {
+    this.emitActivity("room.created", { dedupKey: `created:${this.gameId}` })
+  }
+
+  private recordActivityStarted() {
+    if (
+      !this.started ||
+      (this.activityStartedAt !== null && this.activityEndedAt === null)
+    )
+      return
+    this.activityRun += 1
+    this.activityStartedAt = Date.now()
+    this.activityEndedAt = null
+    this.emitActivity("room.started", {
+      dedupKey: `started:${this.gameId}:${this.activityRun}`,
+    })
+  }
+
+  private recordActivityParticipant(
+    name: "player.joined" | "player.reconnected" | "player.disconnected",
+    transport: "web" | "phone" = "web",
+  ) {
+    this.activityPeakParticipants = Math.max(
+      this.activityPeakParticipants,
+      this.players.filter((player) => player.connected).length,
+    )
+    this.emitActivity(name, { metadata: { transport } })
+  }
+
+  private recordActivityEnded(reasonCode: "none" | "room_closed") {
+    if (this.activityEndedAt !== null) return
+    this.activityEndedAt = Date.now()
+    this.emitActivity("room.ended", {
+      dedupKey: `ended:${this.gameId}:${this.activityRun}`,
+      metadata: {
+        durationMs:
+          this.activityEndedAt -
+          (this.activityStartedAt ?? this.activityCreatedAt),
+        reasonCode,
+      },
+    })
   }
 
   get settings(): GameSettings {
@@ -934,6 +1099,11 @@ class Game {
         this.broadcastExtensionState()
         this.broadcastHostPresence()
 
+        this.recordActivityParticipant(
+          "player.reconnected",
+          claimsExtra?.source === "phone" || normalizedPhone ? "phone" : "web",
+        )
+
         return null
       }
     }
@@ -995,6 +1165,11 @@ class Game {
 
     this.broadcastHostPresence()
 
+    this.recordActivityParticipant(
+      "player.joined",
+      claimsExtra?.source === "phone" || normalizedPhone ? "phone" : "web",
+    )
+
     return null
   }
 
@@ -1024,6 +1199,7 @@ class Game {
   }
 
   dispose() {
+    this.recordActivityEnded("room_closed")
     this.presentationLaunch?.dispose()
     this.round.dispose()
     this.cancelManagerGrace()
@@ -1063,6 +1239,11 @@ class Game {
       }
 
       this.broadcastHostPresence()
+      if (player?.connected)
+        this.recordActivityParticipant(
+          "player.disconnected",
+          player.id.startsWith("phone-sock-") ? "phone" : "web",
+        )
     }
   }
 
@@ -1214,6 +1395,9 @@ class Game {
       players: this.players,
     })
 
+    if (oldSocketId !== socket.id)
+      this.recordActivityParticipant("player.reconnected")
+
     console.log(
       `Player ${player.username} reconnected to game ${this.inviteCode}`,
     )
@@ -1244,12 +1428,19 @@ class Game {
       this.io.to(this._manager.id).emit(EVENTS.MANAGER.REMOVE_PLAYER, player.id)
       this.playerManager.broadcastCount()
       this.broadcastHostPresence()
+      if (player.connected)
+        this.recordActivityParticipant(
+          "player.disconnected",
+          player.id.startsWith("phone-sock-") ? "phone" : "web",
+        )
     }
 
     return player
   }
 
   setPlayerDisconnected(socketId: string, timedOut = false) {
+    const wasConnected =
+      this.playerManager.findById(socketId)?.connected === true
     this.playerManager.setDisconnected(socketId)
     this.playerManager.broadcastCount()
     this.round.endIfEveryoneAnswered()
@@ -1263,6 +1454,11 @@ class Game {
     }
 
     this.broadcastHostPresence()
+    if (wasConnected)
+      this.recordActivityParticipant(
+        "player.disconnected",
+        socketId.startsWith("phone-sock-") ? "phone" : "web",
+      )
   }
 
   private notifyPlayerUpdated(
@@ -1318,7 +1514,12 @@ class Game {
       }
     }
 
-    await this.round.start(socket)
+    const wasStarted = this.started
+    const starting = this.round.start(socket)
+    if (!wasStarted && this.started) {
+      this.recordActivityStarted()
+    }
+    await starting
     this.broadcastHostPresence()
   }
 
