@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "applicationRevision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+  "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+  "purpose": "Preserve failed bootstrap attempts and the observed reason for the nginx-only graceful drain change.",
+  "attempts": [
+    {
+      "label": "r5",
+      "worker": {
+        "exitCode": 1,
+        "startedAt": 1796361217.8568103,
+        "finishedAt": 1796361308.5252676
+      },
+      "deployment": {
+        "admissionResumed": true,
+        "failure": "Existing connections did not drain naturally; no cutover",
+        "format": "tadazz-activity-deployment-v1",
+        "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+        "previousContainer": "95125c4a29a7926ed7ed9fc9b256ee2b751d496dc520f005bb5cb659f2b98cee",
+        "previousImage": "sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e",
+        "revision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+        "startedAt": 1796361218.3049722,
+        "success": false,
+        "transaction": "17aca33ffcd546b791cd0d2d0fc4e8c1"
+      }
+    },
+    {
+      "label": "r5-attempt2",
+      "worker": {
+        "exitCode": 1,
+        "startedAt": 1796361740.0510237,
+        "finishedAt": 1796361830.8313155
+      },
+      "deployment": {
+        "admissionResumed": true,
+        "failure": "Existing connections did not drain naturally; no cutover",
+        "format": "tadazz-activity-deployment-v1",
+        "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+        "previousContainer": "95125c4a29a7926ed7ed9fc9b256ee2b751d496dc520f005bb5cb659f2b98cee",
+        "previousImage": "sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e",
+        "revision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+        "startedAt": 1796361740.5177696,
+        "success": false,
+        "transaction": "c6065a09a1554b779448a2810ea754c5"
+      },
+      "gate": {
+        "containerStopped": false,
+        "expectedContainer": "95125c4a29a7926ed7ed9fc9b256ee2b751d496dc520f005bb5cb659f2b98cee",
+        "expectedImage": "sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e",
+        "networkNamespace": 4026532586,
+        "pid": 3428774,
+        "ready": false,
+        "remainingConnections": 1,
+        "restorationErrors": [],
+        "restored": true,
+        "roomEvidence": {
+          "checkStopRaceEliminated": false,
+          "container": "95125c4a29a7926ed7ed9fc9b256ee2b751d496dc520f005bb5cb659f2b98cee",
+          "count": 0,
+          "lastCountAt": "2026-12-04T04:27:09.58461088Z",
+          "logBytes": 978,
+          "logSha256": "909d91e0e561e96e473a3fd6e9b1a1fe2c0b9d405cf12935675438fe76379171",
+          "observedAt": "2026-12-04T05:23:50.678316+00:00",
+          "source": "retained-startup-empty-registry-no-subsequent-game-events"
+        },
+        "transaction": "ccedf251515c4e7690de88911026a617"
+      },
+      "tcpChanges": [
+        {
+          "elapsed": 0.02,
+          "rows": [
+            {
+              "family": "tcp",
+              "port": 3001,
+              "state": "06",
+              "inode": "0",
+              "queues": "00000000:00000000"
+            },
+            {
+              "family": "tcp",
+              "port": 3000,
+              "state": "01",
+              "inode": "18534074",
+              "queues": "00000000:00000000"
+            },
+            {
+              "family": "tcp",
+              "port": 3001,
+              "state": "06",
+              "inode": "0",
+              "queues": "00000000:00000000"
+            }
+          ]
+        },
+        {
+          "elapsed": 51.62,
+          "rows": [
+            {
+              "family": "tcp",
+              "port": 3001,
+              "state": "06",
+              "inode": "0",
+              "queues": "00000000:00000000"
+            },
+            {
+              "family": "tcp",
+              "port": 3000,
+              "state": "01",
+              "inode": "18534074",
+              "queues": "00000000:00000000"
+            }
+          ]
+        },
+        {
+          "elapsed": 55.63,
+          "rows": [
+            {
+              "family": "tcp",
+              "port": 3000,
+              "state": "01",
+              "inode": "18534074",
+              "queues": "00000000:00000000"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finding": "New browser HTTP requests reused the already-established Caddy-to-nginx connection during both admission holds, extending its idle lifetime. Native room count remained zero. The full final TCP barrier was retained; no connection class was exempted.",
+  "publicImpact": "Some new API requests encountered temporary upstream failures during the admission holds. Neither attempt stopped or replaced the application; owned admission rules were removed afterward.",
+  "resolutionEvidence": "nginx-graceful-reload-isolated.json"
+}

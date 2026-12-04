@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "rootTests": 82,
+  "testExit": 0,
+  "syntaxExit": 0,
+  "diffExit": 0,
+  "startedAt": 1796363142.5786772,
+  "finishedAt": 1796363146.3157547,
+  "applicationRevision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+  "applicationSourcesUnchanged": true,
+  "independentReview": "F reviewed frozen c3941166 gate; no material blocker",
+  "isolatedTransportAcceptance": "nginx-graceful-reload-isolated.json",
+  "gateSha256": "c3941166b3ff7962ad399aa5eb965d7a2078cebc90ffb85fbb7aa5a6aeb3d196"
+}

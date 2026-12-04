@@ -18,6 +18,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
+import signal
 import subprocess
 import time
 import urllib.request
@@ -32,6 +34,15 @@ class CommandFailure(GateError):
     def __init__(self, executable, code):
         super().__init__("Release gate command failed: " + Path(executable).name)
         self.code = code
+
+
+# This bootstrap path targets the inspected legacy image. The dump was also
+# measured from that exact image in an isolated no-network acceptance container.
+# An unreviewed image/configuration pair must not receive even a graceful reload.
+INSPECTED_NGINX_CONFIG_SHA256 = {
+    "sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e":
+        "d030430a03077f5a4d9c6b1c5b1082810e7f57930ba61c8e5b5f7f8e711493d0",
+}
 
 
 def digest(value):
@@ -99,6 +110,40 @@ def admission_rules(transaction, expected_ip):
                                               ("lo", "127.0.0.1/32", 3001)]]
 
 
+def nginx_config_evidence(configuration):
+    """Accept only a complete dump with no forced worker shutdown timeout."""
+    sources = re.findall(r"^# configuration file (/[^\n]+):$", configuration, re.MULTILINE)
+    require(bool(sources), "Nginx did not return a complete configuration dump")
+    lexer = shlex.shlex(configuration, posix=True, punctuation_chars=";{}")
+    lexer.whitespace_split = True
+    tokens = list(lexer)
+    for index, token in enumerate(tokens):
+        if token in {"worker_shutdown_timeout", "keepalive_min_timeout"}:
+            require(index + 2 < len(tokens) and tokens[index + 2] == ";" and
+                    tokens[index + 1] in {"0", "0ms", "0s"},
+                    "Nginx worker shutdown/keepalive minimum timeout must be absent or zero")
+    return {"configurationSha256": hashlib.sha256(configuration.encode()).hexdigest(),
+            "configurationBytes": len(configuration.encode()), "configurationSources": sources}
+
+
+def process_identity(pid):
+    """Read only a Docker-listed process; pin start time, executable and namespaces."""
+    root = Path(f"/proc/{pid}")
+    before = (root / "stat").read_text()
+    fields = before[before.rfind(")") + 2:].split()
+    require(len(fields) >= 20, "Unrecognized process identity")
+    info = (root / "exe").stat()
+    value = {"pid": pid, "parentPid": int(fields[1]), "startTicks": int(fields[19]),
+             "argv": [part.decode() for part in (root / "cmdline").read_bytes().split(b"\0") if part],
+             "executable": os.readlink(root / "exe"),
+             "executableIdentity": [info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns],
+             "networkNamespace": (root / "ns/net").stat().st_ino,
+             "pidNamespace": (root / "ns/pid").stat().st_ino}
+    after = (root / "stat").read_text()
+    require(after[after.rfind(")") + 2:].split()[19] == fields[19], "Process identity changed while inspecting")
+    return value
+
+
 class System:
     def run(self, args, *, pass_fds=()):
         result = subprocess.run(args, capture_output=True, text=True, timeout=10, pass_fds=pass_fds)
@@ -124,6 +169,97 @@ class System:
     def sockets(self, pid):
         return [r for family in ["tcp", "tcp6"] for r in socket_rows(Path(f"/proc/{pid}/net/{family}").read_text(), family)]
 
+    def nginx_state(self, current):
+        lines = self.run(["docker", "top", current["Id"], "-eo", "pid,ppid,comm"]).splitlines()
+        require(bool(lines) and lines[0].split()[:2] == ["PID", "PPID"], "Unrecognized Docker process table")
+        processes = []
+        for line in lines[1:]:
+            fields = line.split(None, 2)
+            require(len(fields) == 3 and fields[0].isdigit() and fields[1].isdigit(), "Unrecognized Docker process row")
+            if fields[2] in {"nginx", "node", "MainThread"}:
+                item = process_identity(int(fields[0]))
+                require(item["parentPid"] == int(fields[1]), "Docker/process parent identity differs")
+                processes.append(item)
+        master_title = "nginx: master process nginx -g daemon off;"
+        masters = [p for p in processes if p["argv"] == [master_title] and p["parentPid"] == current["State"]["Pid"]]
+        native = [p for p in processes if p["argv"] == ["node", "/app/socket/index.cjs"]]
+        require(len(masters) == len(native) == 1, "Nginx/native process layout differs from the inspected image")
+        master, node = masters[0], native[0]
+        require(master["parentPid"] == node["parentPid"] == current["State"]["Pid"] and
+                master["executable"] == "/usr/sbin/nginx" and node["executable"] == "/usr/bin/node",
+                "Nginx/native executable or supervisor parent differs")
+        network = Path(f"/proc/{current['State']['Pid']}/ns/net").stat().st_ino
+        pid_namespace = Path(f"/proc/{current['State']['Pid']}/ns/pid").stat().st_ino
+        require(all(p["networkNamespace"] == network and p["pidNamespace"] == pid_namespace for p in processes),
+                "Nginx/native process is outside the inspected container namespaces")
+        workers = [p for p in processes if p not in (master, node)]
+        require(bool(workers) and all(p["parentPid"] == master["pid"] and p["executable"] == master["executable"] and
+                p["executableIdentity"] == master["executableIdentity"] and len(p["argv"]) == 1 and
+                p["argv"][0] in {"nginx: worker process", "nginx: worker process is shutting down", master_title} for p in workers),
+                "Unexpected nginx worker or additional native process")
+        return {"master": master, "native": node,
+                "workers": sorted((p["pid"], p["startTicks"]) for p in workers),
+                "readyWorkers": sorted((p["pid"], p["startTicks"]) for p in workers if p["argv"] == ["nginx: worker process"]),
+                "retiringWorkers": sorted(p["pid"] for p in workers if p["argv"] == ["nginx: worker process is shutting down"]),
+                "startingWorkers": sorted(p["pid"] for p in workers if p["argv"] == [master_title])}
+
+    def nginx_test(self, current):
+        self.run(["docker", "exec", current["Id"], "/usr/sbin/nginx", "-t", "-g", "daemon off;"])
+
+    def nginx_configuration(self, current):
+        return self.run(["docker", "exec", current["Id"], "/usr/sbin/nginx", "-T", "-g", "daemon off;"])
+
+    def nginx_sources(self, state):
+        master, node = state["master"]["pid"], state["native"]["pid"]
+        return {"nginxExecutableSha256": hashlib.sha256(Path(f"/proc/{master}/exe").read_bytes()).hexdigest(),
+                "nativeScriptSha256": hashlib.sha256(Path(f"/proc/{node}/root/app/socket/index.cjs").read_bytes()).hexdigest()}
+
+    def nginx_immutable_evidence(self, current, configuration):
+        expected = INSPECTED_NGINX_CONFIG_SHA256.get(current["Image"])
+        require(expected is not None and configuration["configurationSha256"] == expected,
+                "Nginx configuration does not match the independently inspected immutable image")
+        source_paths = configuration["configurationSources"]
+        require(all(path.startswith("/etc/nginx/") and str(Path(path)) == path and ".." not in Path(path).parts
+                    for path in source_paths), "Nginx configuration sources differ from the inspected image layout")
+        paths = [*source_paths, "/usr/sbin/nginx", "/app/socket/index.cjs"]
+        # Resolve symlinks inside the container's own mount namespace. Host-side
+        # Path.resolve on /proc/PID/root can misinterpret absolute link targets.
+        canonical = json.loads(self.run(["docker", "exec", current["Id"], "/usr/bin/node", "-e",
+            "process.stdout.write(JSON.stringify(process.argv.slice(1).map(p=>require('node:fs').realpathSync(p))))", *paths]))
+        require(isinstance(canonical, list) and len(canonical) == len(paths) and
+                all(isinstance(path, str) and path.startswith("/") and str(Path(path)) == path and
+                    ".." not in Path(path).parts for path in canonical), "Canonical runtime source paths are unknown")
+        require(all(path.startswith("/etc/nginx/") for path in canonical[:len(source_paths)]) and
+                canonical[-2:] == paths[-2:], "Runtime/configuration source symlinks leave the inspected image layout")
+        protected = sorted(set(["/etc/nginx", *paths, *canonical]))
+
+        def overlaps(left, right):
+            return left == right or left.startswith(right.rstrip("/") + "/") or right.startswith(left.rstrip("/") + "/")
+
+        mounts = current.get("Mounts")
+        require(isinstance(mounts, list), "Container mount inventory is unavailable")
+        require(all(isinstance(mount.get("Destination"), str) and mount["Destination"].startswith("/") and
+                    not any(overlaps(mount["Destination"], path) for path in protected) for mount in mounts),
+                "A mount overrides an inspected nginx/native image source")
+        for line in self.run(["docker", "diff", current["Id"]]).splitlines():
+            match = re.fullmatch(r"([ACD]) (/[^\r\n]*)", line)
+            require(match is not None, "Unrecognized container filesystem difference")
+            operation, path = match.groups()
+            # C on a parent directory can reflect an unrelated child change.
+            # Protect every source subtree and reject A/D of its ancestors too.
+            require(not any(path == source or path.startswith(source + "/") or
+                            (operation in {"A", "D"} and source.startswith(path.rstrip("/") + "/"))
+                            for source in protected), "Inspected nginx/native image sources were modified")
+        return {"image": current["Image"], "configurationSha256": expected,
+                "canonicalSources": canonical, "unmodifiedImageSources": True}
+
+    def open_pidfd(self, pid):
+        require(hasattr(os, "pidfd_open") and hasattr(signal, "pidfd_send_signal"), "Race-safe process signaling is unavailable")
+        return os.pidfd_open(pid)
+
+    def nginx_hup(self, pidfd):
+        signal.pidfd_send_signal(pidfd, signal.SIGHUP)
+
 
 class BootstrapReleaseGate:
     def __init__(self, *, expected_container, expected_image, release_dir, room_evidence,
@@ -147,6 +283,7 @@ class BootstrapReleaseGate:
         self.exposed = None
         self.restore_target = None
         self.caddy_attempted = False
+        self.nginx_validation = None
         self.receipt = {"transaction": self.transaction, "ready": False, "containerStopped": False}
 
     def current(self):
@@ -205,6 +342,75 @@ class BootstrapReleaseGate:
         self.receipt.update(networkNamespace=os.fstat(self.net_fd).st_ino, pid=pid,
                             expectedImage=self.expected_image, expectedContainer=self.expected_container)
 
+    def reload_nginx_gracefully(self):
+        """Retire idle HTTP reuse only; active old workers keep their connections."""
+        current = self.current()
+        require(current["State"]["Pid"] == self.receipt["pid"], "Application process changed before nginx inspection")
+        before = self.system.nginx_state(current)
+        require(before["master"]["networkNamespace"] == self.receipt["networkNamespace"], "Nginx namespace differs from the pinned barrier")
+        require(not before["retiringWorkers"] and not before["startingWorkers"], "Another nginx worker transition is already in progress")
+        self.system.nginx_test(current)
+        configuration = nginx_config_evidence(self.system.nginx_configuration(current))
+        sources = self.system.nginx_sources(before)
+        immutable = self.system.nginx_immutable_evidence(current, configuration)
+        pidfd = self.system.open_pidfd(before["master"]["pid"])
+        try:
+            self.zero_rooms()
+            require(self.current()["State"]["Pid"] == self.receipt["pid"], "Application process changed before nginx reload")
+            require(self.system.nginx_state(current) == before, "Nginx/native processes changed before signaling")
+            require(nginx_config_evidence(self.system.nginx_configuration(current)) == configuration and
+                    self.system.nginx_sources(before) == sources, "Nginx configuration or runtime source changed before signaling")
+            require(self.system.nginx_immutable_evidence(self.current(), configuration) == immutable,
+                    "Nginx image source provenance changed before signaling")
+            self.private_write("nginx-reload-plan.private.json", {"master": before["master"], "native": before["native"],
+                "workersBefore": before["workers"], **configuration, **sources, "immutableImageSources": immutable,
+                "signal": "SIGHUP", "forcedShutdown": False})
+            self.receipt["nginxReloadAttempted"] = True
+            ambiguous = False
+            try:
+                self.system.nginx_hup(pidfd)
+            except Exception:
+                # Never resend an uncertain signal. Inspect the worker generation.
+                ambiguous = True
+            deadline = time.monotonic() + 5
+            while True:
+                self.zero_rooms()
+                require(self.current()["State"]["Pid"] == self.receipt["pid"], "Application process changed during nginx reload")
+                after = self.system.nginx_state(current)
+                require(after["master"] == before["master"] and after["native"] == before["native"],
+                        "Nginx master or native server changed during graceful reload")
+                if set(map(tuple, after["readyWorkers"])) - set(map(tuple, before["workers"])):
+                    break
+                require(time.monotonic() < deadline, "Nginx graceful reload was not acknowledged; no second signal")
+                time.sleep(.1)
+            require(nginx_config_evidence(self.system.nginx_configuration(current)) == configuration and
+                    self.system.nginx_sources(after) == sources, "Nginx configuration or runtime source changed after signaling")
+            require(self.system.nginx_immutable_evidence(self.current(), configuration) == immutable,
+                    "Nginx image source provenance changed after signaling")
+            evidence = {**configuration, **sources, "masterPid": before["master"]["pid"],
+                "nativePid": before["native"]["pid"], "workersBefore": before["workers"], "workersAfter": after["workers"],
+                "configurationUnchanged": True, "nativeProcessUnchanged": True, "signalResponseAmbiguous": ambiguous,
+                "immutableImageSources": immutable}
+            self.nginx_validation = {"state": before, "configuration": configuration, "sources": sources, "immutable": immutable}
+            self.receipt["nginxGracefulReload"] = evidence
+            self.private_write("nginx-reload-verified.json", evidence)
+        finally:
+            os.close(pidfd)
+
+    def verify_nginx_unchanged(self):
+        require(self.nginx_validation is not None, "Graceful nginx reload is not verified")
+        current = self.current()
+        require(current["State"]["Pid"] == self.receipt["pid"], "Application process changed after nginx reload")
+        observed = self.system.nginx_state(current)
+        expected = self.nginx_validation
+        require(observed["master"] == expected["state"]["master"] and observed["native"] == expected["state"]["native"],
+                "Nginx master or native server changed during connection drain")
+        require(nginx_config_evidence(self.system.nginx_configuration(current)) == expected["configuration"] and
+                self.system.nginx_sources(observed) == expected["sources"],
+                "Nginx configuration or runtime source changed during connection drain")
+        require(self.system.nginx_immutable_evidence(current, expected["configuration"]) == expected["immutable"],
+                "Nginx image source provenance changed during connection drain")
+
     def enter(self):
         self.zero_rooms()
         current = self.current()
@@ -221,6 +427,7 @@ class BootstrapReleaseGate:
             self.installed.append(rule)
             self.system.run(self.namespace_command("-I", rule), pass_fds=(self.net_fd,))
             self.system.run(self.namespace_command("-C", rule), pass_fds=(self.net_fd,))
+        self.reload_nginx_gracefully()
         deadline = time.monotonic() + self.timeout
         while True:
             self.zero_rooms()
@@ -233,6 +440,8 @@ class BootstrapReleaseGate:
             require(time.monotonic() < deadline, "Existing connections did not drain naturally; no cutover")
             time.sleep(.2)
         self.zero_rooms()
+        self.verify_nginx_unchanged()
+        self.receipt["nginxGracefulReload"]["verifiedBeforeCaddy"] = True
         require(digest(self.system.caddy()) == digest(self.original), "Caddy changed concurrently; no replacement")
         self.caddy_attempted = True
         try:
@@ -244,6 +453,8 @@ class BootstrapReleaseGate:
         self.zero_rooms()
         require(classify_sockets(self.system.sockets(self.receipt["pid"])) == 0,
                 "A pre-gate request remains; no cutover")
+        self.verify_nginx_unchanged()
+        self.receipt["nginxGracefulReload"]["verifiedBeforeReady"] = True
         self.receipt.update(ready=True, caddyHandlers=count, caddyGateDigest=digest(self.gated),
                             checkedAt=time.time(), initialAdmissionRaceEliminated=True)
         self.private_write("gate-ready.json", self.receipt)

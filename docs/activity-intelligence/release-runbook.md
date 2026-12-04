@@ -138,11 +138,62 @@ old container/image, pins its network namespace by file descriptor, and rejects
 host/shared networking or any listener/interface drift. It installs only
 transaction-tagged `NEW` TCP SYN rejects for the inspected nginx/native ports and
 interfaces **inside that old namespace**. Established connections are preserved.
+
+Once those four rules are installed and zero rooms is rechecked, the gate issues
+one graceful nginx reload with **identical configuration**. This retires idle
+Caddy-to-nginx keepalive connections so public browsing cannot keep reusing the
+same old connection throughout the admission hold. Active HTTP requests and
+WebSockets continue in the old nginx workers and still block the final drain.
+The gate does not reload Caddy at this point.
+
+The nginx operation is restricted to the inspected `nginx -g "daemon off;"`
+master, whose direct parent is the pinned container supervisor. It verifies the
+master and native Node process start times, executables, namespaces and source
+fingerprints; pins the master with a Linux pidfd; tests the same configuration
+with `nginx -t`; and hashes the complete `nginx -T` output before and after the
+signal. A positive or unknown `worker_shutdown_timeout` or
+`keepalive_min_timeout`, an existing retiring/starting worker generation, a
+different process layout, or changed configuration fails closed. It never
+signals PID 1, terminates a worker, changes configuration, or restarts the native
+server. An uncertain signal response is resolved by inspecting the new worker
+generation; the signal is never resent. The generation acknowledgement is
+bounded to five seconds. Process identities, configuration and source hashes
+are checked again before Caddy and before the gate becomes ready.
+
+The full configuration dump must also match the independently isolated legacy
+image, not merely match its own previous disk contents. The reviewed pair is
+image `sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e`
+and dump SHA-256
+`d030430a03077f5a4d9c6b1c5b1082810e7f57930ba61c8e5b5f7f8e711493d0`.
+An unreviewed pair is rejected. Each dump source is resolved inside the container;
+configuration symlinks must stay under `/etc/nginx`, and the binary/native script
+must resolve to their inspected paths. Docker filesystem changes under those
+sources or mounts overlapping them abort the reload. The existing `/app/config`
+data mount is allowed. These provenance checks run again before signaling, after
+acknowledgement, before Caddy, and before readiness. Native Node's observed
+`MainThread` process name is accepted only with its exact executable, arguments,
+supervisor parent and namespace identities.
+
+`nginx-reload-plan.private.json` and `nginx-reload-verified.json` retain the
+private process/configuration fingerprint evidence. A later abort leaves both
+worker generations alone and removes only this transaction's admission rules;
+there is no compensating reload. Nginx's documented
+[HUP behavior](https://nginx.org/en/docs/control.html#reconfiguration) preserves
+active clients. The exact
+[1.30.6 source](https://github.com/nginx/nginx/blob/release-1.30.6/src/os/unix/ngx_process_cycle.c)
+closes idle connections during graceful
+worker exit, and its shutdown timer can force-close active connections only when
+configured with a nonzero timeout. Root's isolated old-image acceptance verifies
+idle closure, continued HTTP and WebSocket traffic, unchanged configuration, and
+retirement of old workers only after their clients finish; see
+`scripts/activity/nginx-graceful-reload-acceptance.cjs`.
+
 It waits up to 90 seconds by default for every inbound application TCP connection
 to drain naturally, including half-open/half-closed requests. A caller-supplied
 wait must be between 1 and 120 seconds. The default allows the inspected nginx
-configuration's 75-second idle keepalive to expire after the adapter's public
-prechecks; see the [nginx keepalive timeout documentation](https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout).
+configuration's ordinary 75-second idle keepalive lifetime; the graceful reload
+avoids extending that lifetime through public request reuse. See the
+[nginx keepalive timeout documentation](https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout).
 It rechecks zero rooms throughout. A racing room or busy timeout restores only
 its owned rules and aborts; no socket or room is force-closed.
 

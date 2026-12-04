@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -22,6 +23,7 @@ CONFIG = {"apps": {"http": {"servers": {"s": {"routes": [{"handle": [
 ] }]}}}}}
 LISTENERS = [{"family": "tcp", "address": "00000000", "port": 3000, "state": "0A"},
              {"family": "tcp", "address": "0100007F", "port": 3001, "state": "0A"}]
+NGINX_CONFIG = "# configuration file /etc/nginx/nginx.conf:\nworker_processes 2;\nevents {}\nhttp { server { listen 3000; } }\n"
 
 
 class FakeSystem:
@@ -34,6 +36,61 @@ class FakeSystem:
         self.fail_install = None
         self.lost_load_response = False
         self.inserts = 0
+        self.nginx = {"master": {"pid": 124, "startTicks": 1, "networkNamespace": 456},
+                      "native": {"pid": 125, "startTicks": 2}, "workers": [(126, 3)],
+                      "readyWorkers": [(126, 3)], "retiringWorkers": [], "startingWorkers": []}
+        self.nginx_config = NGINX_CONFIG
+        self.nginx_configuration_reads = 0
+        self.nginx_config_drift_at = None
+        self.nginx_test_failure = False
+        self.nginx_identity_drift = False
+        self.nginx_native_restart = False
+        self.nginx_hup_ambiguous = False
+        self.nginx_hup_acknowledged = True
+        self.nginx_hup_count = 0
+        self.nginx_restart_during_drain = False
+        self.nginx_immutable_reads = 0
+        self.nginx_immutable_failure_at = None
+
+    def nginx_state(self, current):
+        return copy.deepcopy(self.nginx)
+
+    def nginx_test(self, current):
+        self.trace.append("nginx-test")
+        if self.nginx_test_failure:
+            raise gate.CommandFailure("nginx", 1)
+
+    def nginx_configuration(self, current):
+        self.nginx_configuration_reads += 1
+        if self.nginx_configuration_reads == self.nginx_config_drift_at:
+            self.nginx_config += "# concurrent configuration change\n"
+        return self.nginx_config
+
+    def nginx_sources(self, state):
+        return {"nginxExecutableSha256": "d" * 64, "nativeScriptSha256": "e" * 64}
+
+    def nginx_immutable_evidence(self, current, configuration):
+        self.nginx_immutable_reads += 1
+        if self.nginx_immutable_reads == self.nginx_immutable_failure_at:
+            raise gate.GateError("Inspected nginx/native image sources were modified")
+        return {"image": current["Image"], "configurationSha256": configuration["configurationSha256"],
+                "canonicalSources": configuration["configurationSources"], "unmodifiedImageSources": True}
+
+    def open_pidfd(self, pid):
+        if self.nginx_identity_drift:
+            self.nginx["master"]["startTicks"] += 1
+        return os.open("/dev/null", os.O_RDONLY)
+
+    def nginx_hup(self, pidfd):
+        self.trace.append("nginx-hup")
+        self.nginx_hup_count += 1
+        if self.nginx_hup_acknowledged:
+            self.nginx["workers"].append((127, 4))
+            self.nginx["readyWorkers"].append((127, 4))
+        if self.nginx_native_restart:
+            self.nginx["native"]["startTicks"] += 1
+        if self.nginx_hup_ambiguous:
+            raise gate.CommandFailure("pidfd_send_signal", 255)
 
     def inspect(self):
         return copy.deepcopy(self.live)
@@ -48,6 +105,9 @@ class FakeSystem:
             raise gate.GateError("synthetic lost response")
 
     def sockets(self, pid):
+        if self.nginx_restart_during_drain:
+            self.nginx["native"]["startTicks"] += 1
+            self.nginx_restart_during_drain = False
         count = self.connections.pop(0) if len(self.connections) > 1 else self.connections[0]
         self.trace.append(f"connections:{count}")
         return copy.deepcopy(LISTENERS) + [dict(LISTENERS[0], state="01") for _ in range(count)]
@@ -75,7 +135,7 @@ class FakeGate(gate.BootstrapReleaseGate):
     def configure_rules(self, current):
         self.net_fd = os.open("/dev/null", os.O_RDONLY)
         self.rules = gate.admission_rules(self.transaction, "172.17.0.2")
-        self.receipt.update(pid=123)
+        self.receipt.update(pid=123, networkNamespace=456)
 
 
 class ReleaseGateTests(unittest.TestCase):
@@ -103,7 +163,7 @@ class ReleaseGateTests(unittest.TestCase):
                          system=self.system, lock_path=str(Path(self.directory.name) / "lock"))
         self.assertEqual(owner.timeout, 90)
         self.system.connections = [1, 1, 0, 0]
-        with patch.object(gate.time, "monotonic", side_effect=[0, 45, 75]), \
+        with patch.object(gate.time, "monotonic", side_effect=[0, 0, 45, 75]), \
                 patch.object(gate.time, "sleep", return_value=None):
             with owner:
                 self.assertTrue(owner.receipt["ready"])
@@ -200,10 +260,177 @@ class ReleaseGateTests(unittest.TestCase):
 
     def test_busy_connections_time_out_without_forced_disconnection(self):
         self.system.connections = [2]
-        with patch.object(gate.time, "monotonic", side_effect=[0, 2]):
+        with patch.object(gate.time, "monotonic", side_effect=[0, 0, 2]):
             with self.assertRaises(gate.GateError):
                 with self.make():
                     self.fail("must not enter")
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_nginx_hup_is_once_after_all_rules_and_before_full_socket_drain(self):
+        self.system.connections = [1, 0, 0]
+        with patch.object(gate.time, "sleep", return_value=None):
+            with self.make() as owner:
+                self.assertEqual(self.system.nginx_hup_count, 1)
+                self.assertLess(max(i for i, value in enumerate(self.system.trace) if value == "-I"),
+                                self.system.trace.index("nginx-hup"))
+                self.assertLess(self.system.trace.index("nginx-hup"), self.system.trace.index("connections:1"))
+                self.assertLess(self.system.trace.index("connections:0"), self.system.trace.index("caddy-write"))
+                self.assertTrue(owner.receipt["nginxGracefulReload"]["configurationUnchanged"])
+                self.assertTrue(owner.receipt["nginxGracefulReload"]["nativeProcessUnchanged"])
+
+    def test_nginx_config_test_failure_aborts_without_signal_or_caddy(self):
+        self.system.nginx_test_failure = True
+        with self.assertRaises(gate.CommandFailure):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 0)
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_actual_mainthread_comm_still_requires_exact_native_identity(self):
+        system = gate.System()
+        common = {"networkNamespace": 456, "pidNamespace": 456, "executableIdentity": [1, 2, 3, 4]}
+        identities = {
+            124: dict(common, pid=124, parentPid=123, startTicks=1, executable="/usr/sbin/nginx",
+                      argv=["nginx: master process nginx -g daemon off;"]),
+            125: dict(common, pid=125, parentPid=123, startTicks=2, executable="/usr/bin/node",
+                      argv=["node", "/app/socket/index.cjs"]),
+            126: dict(common, pid=126, parentPid=124, startTicks=3, executable="/usr/sbin/nginx",
+                      argv=["nginx: worker process"]),
+        }
+        with patch.object(system, "run", return_value="PID PPID COMMAND\n124 123 nginx\n125 123 MainThread\n126 124 nginx\n"), \
+                patch.object(gate, "process_identity", side_effect=lambda pid: copy.deepcopy(identities[pid])), \
+                patch.object(gate.Path, "stat", return_value=SimpleNamespace(st_ino=456)):
+            self.assertEqual(system.nginx_state(LIVE)["native"]["pid"], 125)
+            identities[125]["argv"] = ["node", "/app/unreviewed.cjs"]
+            with self.assertRaises(gate.GateError):
+                system.nginx_state(LIVE)
+
+    def test_immutable_config_guard_checks_image_mounts_diff_and_canonical_sources(self):
+        system = gate.System()
+        configuration = gate.nginx_config_evidence(NGINX_CONFIG)
+        current = dict(LIVE, Mounts=[{"Destination": "/app/config"}])
+        canonical = ["/etc/nginx/nginx.conf", "/usr/sbin/nginx", "/app/socket/index.cjs"]
+        differences = "C /app\nA /app/logs\nC /tmp\nA /tmp/unrelated\n"
+
+        def command(args):
+            return json.dumps(canonical) if args[1] == "exec" else differences
+
+        with patch.dict(gate.INSPECTED_NGINX_CONFIG_SHA256, {IMAGE: configuration["configurationSha256"]}), \
+                patch.object(system, "run", side_effect=command):
+            self.assertTrue(system.nginx_immutable_evidence(current, configuration)["unmodifiedImageSources"])
+            for path in ("/etc/nginx", "/etc/nginx/nginx.conf", "/usr/sbin/nginx", "/app/socket/index.cjs"):
+                with self.subTest(modified=path):
+                    differences = "C " + path + "\n"
+                    with self.assertRaises(gate.GateError):
+                        system.nginx_immutable_evidence(current, configuration)
+            differences = ""
+            for destination in ("/etc", "/etc/nginx", "/app/socket", "/usr/sbin/nginx"):
+                with self.subTest(mount=destination):
+                    with self.assertRaises(gate.GateError):
+                        system.nginx_immutable_evidence(dict(current, Mounts=[{"Destination": destination}]), configuration)
+            canonical[0] = "/app/config/foreign.conf"
+            with self.assertRaises(gate.GateError):
+                system.nginx_immutable_evidence(current, configuration)
+            with self.assertRaises(gate.GateError):
+                system.nginx_immutable_evidence(current, dict(configuration, configurationSha256="0" * 64))
+
+    def test_image_source_drift_during_drain_aborts_before_caddy(self):
+        self.system.nginx_immutable_failure_at = 4
+        with self.assertRaisesRegex(gate.GateError, "image sources were modified"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 1)
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_positive_shutdown_or_keepalive_minimum_timeout_is_rejected(self):
+        for directive in ("worker_shutdown_timeout 2s;", "keepalive_min_timeout 5s;",
+                          "worker_shutdown_timeout unknown;"):
+            with self.subTest(directive=directive):
+                with self.assertRaises(gate.GateError):
+                    gate.nginx_config_evidence(NGINX_CONFIG + directive)
+        self.assertEqual(gate.nginx_config_evidence(NGINX_CONFIG +
+            "worker_shutdown_timeout 0; keepalive_min_timeout 0ms;")["configurationSources"],
+            ["/etc/nginx/nginx.conf"])
+        with self.assertRaises(gate.GateError):
+            gate.nginx_config_evidence("events {} http {}")
+
+    def test_preexisting_worker_transition_is_not_adopted(self):
+        self.system.nginx["retiringWorkers"] = [126]
+        with self.assertRaisesRegex(gate.GateError, "already in progress"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 0)
+        self.assertFalse(self.system.rules)
+
+    def test_master_identity_drift_before_signal_is_rejected(self):
+        self.system.nginx_identity_drift = True
+        with self.assertRaisesRegex(gate.GateError, "changed before signaling"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 0)
+        self.assertFalse(self.system.rules)
+
+    def test_config_drift_before_signal_is_rejected(self):
+        self.system.nginx_config_drift_at = 2
+        with self.assertRaisesRegex(gate.GateError, "changed before signaling"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 0)
+        self.assertFalse(self.system.rules)
+
+    def test_config_drift_after_hup_never_reloads_again_or_reaches_caddy(self):
+        self.system.nginx_config_drift_at = 3
+        with self.assertRaisesRegex(gate.GateError, "changed after signaling"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 1)
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_native_restart_after_hup_aborts_and_preserves_workers(self):
+        self.system.nginx_native_restart = True
+        with self.assertRaisesRegex(gate.GateError, "native server changed"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 1)
+        self.assertEqual(self.system.nginx["workers"], [(126, 3), (127, 4)])
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_lost_hup_response_is_resolved_from_generation_without_resending(self):
+        self.system.nginx_hup_ambiguous = True
+        with self.make() as owner:
+            self.assertTrue(owner.receipt["nginxGracefulReload"]["signalResponseAmbiguous"])
+        self.assertEqual(self.system.nginx_hup_count, 1)
+
+    def test_native_respawn_during_drain_is_rejected_before_caddy(self):
+        self.system.nginx_restart_during_drain = True
+        with self.assertRaisesRegex(gate.GateError, "changed during connection drain"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 1)
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_config_drift_during_drain_is_rejected_before_caddy(self):
+        self.system.nginx_config_drift_at = 4
+        with self.assertRaisesRegex(gate.GateError, "changed during connection drain"):
+            with self.make():
+                self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 1)
+        self.assertFalse(self.system.rules)
+        self.assertNotIn("caddy-write", self.system.trace)
+
+    def test_missing_hup_acknowledgement_aborts_without_resending_or_caddy(self):
+        self.system.nginx_hup_acknowledged = False
+        with patch.object(gate.time, "monotonic", side_effect=[0, 6]):
+            with self.assertRaisesRegex(gate.GateError, "no second signal"):
+                with self.make():
+                    self.fail("must not enter")
+        self.assertEqual(self.system.nginx_hup_count, 1)
         self.assertFalse(self.system.rules)
         self.assertNotIn("caddy-write", self.system.trace)
 

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "success": true,
+  "startedAt": 1796362410.641659,
+  "image": "sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e",
+  "productionDataMounted": false,
+  "network": "none",
+  "exitCode": 0,
+  "acceptance": {
+    "success": true,
+    "mode": "isolated_exact_image_nginx_reload",
+    "checks": [
+      "Exact isolated nginx serves an idle keepalive, active HTTP response, and upgraded WebSocket",
+      "Graceful reload starts a new worker and closes the idle keepalive",
+      "Active HTTP completes intact and existing WebSocket forwards data after reload",
+      "Complete nginx configuration bytes remain unchanged",
+      "Old workers retire only after the owned active connections finish"
+    ],
+    "idleClosedMs": 140,
+    "configSha256": "d030430a03077f5a4d9c6b1c5b1082810e7f57930ba61c8e5b5f7f8e711493d0",
+    "productionDataMounted": false,
+    "network": "none"
+  },
+  "isolatedContainerRemoved": true,
+  "finishedAt": 1796362412.261167,
+  "probeSha256": "af70f8f26f0117ad53fd37b1dceff4283a60be98203d6c810407fe43413edd31",
+  "applicationRevision": "9d92aa5891af7fe9bcfc14009ee5b831d025aa22",
+  "productionApplicationChanged": false
+}
