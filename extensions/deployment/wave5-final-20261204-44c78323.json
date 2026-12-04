@@ -1,0 +1,76 @@
+{
+  "base": "119aee5ff6d8566327b9438b642094d1575d8da1",
+  "headerCheckpoint": "0d2fb7a6ef61f10238d5de486b78ff396ea723da",
+  "checks": [
+    {
+      "check": "web-app-types",
+      "returncode": 0,
+      "seconds": 25.44,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.app.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ]
+    },
+    {
+      "check": "web-node-types",
+      "returncode": 0,
+      "seconds": 0.41,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.node.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ]
+    },
+    {
+      "check": "socket-types",
+      "returncode": 0,
+      "seconds": 5.77,
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/socket/tsconfig.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ]
+    },
+    {
+      "check": "consent-client-contract",
+      "returncode": 0,
+      "seconds": 0.96,
+      "command": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-wave5-final-20261204-44c78323/extensions/node_modules/vitest/vitest.mjs",
+        "run",
+        "src/site/tests/oauth-consent-security.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "check": "preview-build",
+      "returncode": 0,
+      "seconds": 4.0,
+      "command": [
+        "/usr/local/bin/node",
+        "extensions/qa/build-application-preview.mjs"
+      ]
+    }
+  ],
+  "previewRuntimeUnchanged": true,
+  "reusedBrowserEvidence": {
+    "path": "/mnt/development/projects/tadazz-wave5-integration-20261204-44c78323/.wave-evidence/parity-browser/browser-results.json",
+    "sha256": "a5d20f27ab1f216bd0e469cbc66856287475fd3cb5c5528997083f055676be2f",
+    "checks": 21
+  },
+  "productionChanged": false
+}
