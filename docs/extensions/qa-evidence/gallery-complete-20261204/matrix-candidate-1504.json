@@ -1,0 +1,106 @@
+{
+  "startedAt": "2026-12-04T15:05:18.040399+00:00",
+  "finishedAt": "2026-12-04T15:45:51.333749+00:00",
+  "revision": "8c1d24390f9f02c36872ae995f24fde6a2cb37e2",
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3296584,
+      "sha256": "748f5a415b4cf3a564f20e9f654dd40ecf004ed35cf0a04e36c2e0cd2101c1a0"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 495881,
+      "sha256": "1c0b27ee1b08cb93950a219d63f1487b2da40eb975a82a31e9ae37c6c8bef304"
+    }
+  ],
+  "pinSha256": "62a81e3793fd50b94a7e0a5827965047e337346a601e11c9c077547c8bbb5c10",
+  "games": 8,
+  "questions": 161,
+  "chapters": 881,
+  "expectedFrames": 5286,
+  "passedFrames": 5286,
+  "partitions": [
+    {
+      "partition": "chromium-desktop",
+      "complete": true,
+      "passedFrames": 881,
+      "failureCount": 0,
+      "unvisitedCount": 0,
+      "pageErrors": 0,
+      "blockedRequests": 0,
+      "receipt": "sweep-chromium-candidate-1504-desktop.json",
+      "sha256": "8cce9ef8a69e2ec5a05b9f1b8a7738836104879203338107c75e10044271524f",
+      "browser": "156.0.8078.4",
+      "expectedFrames": 881
+    },
+    {
+      "partition": "chromium-mobile",
+      "complete": true,
+      "passedFrames": 881,
+      "failureCount": 0,
+      "unvisitedCount": 0,
+      "pageErrors": 0,
+      "blockedRequests": 0,
+      "receipt": "sweep-chromium-candidate-1504-mobile.json",
+      "sha256": "3f328185b7e6786347e6c40faf619c67a8f3b228b39fdba726d3674d894fcc99",
+      "browser": "156.0.8078.4",
+      "expectedFrames": 881
+    },
+    {
+      "partition": "chromium-tablet",
+      "complete": true,
+      "passedFrames": 881,
+      "failureCount": 0,
+      "unvisitedCount": 0,
+      "pageErrors": 0,
+      "blockedRequests": 0,
+      "receipt": "sweep-chromium-candidate-1504-tablet.json",
+      "sha256": "b6cdfdf17966d708ef6fd980a9e11c814c2b95993b2dd18d59d310ba013cb93f",
+      "browser": "156.0.8078.4",
+      "expectedFrames": 881
+    },
+    {
+      "partition": "webkit-desktop",
+      "complete": true,
+      "passedFrames": 881,
+      "failureCount": 0,
+      "unvisitedCount": 0,
+      "pageErrors": 0,
+      "blockedRequests": 0,
+      "receipt": "sweep-webkit-candidate-1504-desktop.json",
+      "sha256": "045ed9792e0c5dc30c5cc13274b4e9565be6a09f4f95d04fc7c577a626b5dda9",
+      "browser": "27.2",
+      "expectedFrames": 881
+    },
+    {
+      "partition": "webkit-mobile",
+      "complete": true,
+      "passedFrames": 881,
+      "failureCount": 0,
+      "unvisitedCount": 0,
+      "pageErrors": 0,
+      "blockedRequests": 0,
+      "receipt": "sweep-webkit-candidate-1504-mobile.json",
+      "sha256": "8da4f06a49289675f36a6568d01953071182843f37c3abdec248e9a9df9c1479",
+      "browser": "27.2",
+      "expectedFrames": 881
+    },
+    {
+      "partition": "webkit-tablet",
+      "complete": true,
+      "passedFrames": 881,
+      "failureCount": 0,
+      "unvisitedCount": 0,
+      "pageErrors": 0,
+      "blockedRequests": 0,
+      "receipt": "sweep-webkit-candidate-1504-tablet.json",
+      "sha256": "3d834892c643ac1adf778fbb4b9a79c0a3a68f75139823a012ac0d65d7c6052c",
+      "browser": "27.2",
+      "expectedFrames": 881
+    }
+  ],
+  "errors": [],
+  "scope": "All authored gallery states/layout/media decoding through the original provider and renderer; full-duration sound and live interactions have separate acceptance.",
+  "complete": true
+}

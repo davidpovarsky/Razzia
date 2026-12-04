@@ -1,0 +1,557 @@
+{
+  "revision": "8c1d24390f9f02c36872ae995f24fde6a2cb37e2",
+  "rawFiles": [
+    {
+      "path": "matrix-candidate-1504.json",
+      "bytes": 3342,
+      "sha256": "87ea68caa2caf74af38422a40c879136b5f2551b53e5b6dcd239de105ba3d3cf"
+    },
+    {
+      "path": "candidate-server.json",
+      "bytes": 17162,
+      "sha256": "283909f35b6b5f36679c1cb242a3cb309a01888806d6ddd23b7427063151e84a"
+    },
+    {
+      "path": "sweep-chromium-candidate-1504-desktop.json",
+      "bytes": 376594,
+      "sha256": "8cce9ef8a69e2ec5a05b9f1b8a7738836104879203338107c75e10044271524f"
+    },
+    {
+      "path": "sweep-chromium-candidate-1504-mobile.json",
+      "bytes": 374725,
+      "sha256": "3f328185b7e6786347e6c40faf619c67a8f3b228b39fdba726d3674d894fcc99"
+    },
+    {
+      "path": "sweep-chromium-candidate-1504-tablet.json",
+      "bytes": 374735,
+      "sha256": "b6cdfdf17966d708ef6fd980a9e11c814c2b95993b2dd18d59d310ba013cb93f"
+    },
+    {
+      "path": "sweep-webkit-candidate-1504-desktop.json",
+      "bytes": 376473,
+      "sha256": "045ed9792e0c5dc30c5cc13274b4e9565be6a09f4f95d04fc7c577a626b5dda9"
+    },
+    {
+      "path": "sweep-webkit-candidate-1504-mobile.json",
+      "bytes": 374610,
+      "sha256": "8da4f06a49289675f36a6568d01953071182843f37c3abdec248e9a9df9c1479"
+    },
+    {
+      "path": "sweep-webkit-candidate-1504-tablet.json",
+      "bytes": 374619,
+      "sha256": "3d834892c643ac1adf778fbb4b9a79c0a3a68f75139823a012ac0d65d7c6052c"
+    },
+    {
+      "path": "sweep-chromium-candidate-1504-desktop.jsonl",
+      "bytes": 254940,
+      "sha256": "273516d2cb224f94f9214d247d8800b0d070c9ccb0175e0d38a6d9dd2a365ddc"
+    },
+    {
+      "path": "sweep-chromium-candidate-1504-mobile.jsonl",
+      "bytes": 253142,
+      "sha256": "ec166e05f7a5ffc42a0c6cd83cba65c29181b9d661aea0bddfbd1e2c82c1e6be"
+    },
+    {
+      "path": "sweep-chromium-candidate-1504-tablet.jsonl",
+      "bytes": 253152,
+      "sha256": "e980f924b1bb25f7102ef410d443ebb876caa9c6315f8bbb9d86b66c1f7f7592"
+    },
+    {
+      "path": "sweep-webkit-candidate-1504-desktop.jsonl",
+      "bytes": 254864,
+      "sha256": "b2d3982d2c37be15b5e5bed9070c8e92cb26f24275cff78a7a5c02e5a798f015"
+    },
+    {
+      "path": "sweep-webkit-candidate-1504-mobile.jsonl",
+      "bytes": 253069,
+      "sha256": "73e999602e0039269ce1e0e17536dec4b6fdc3d04c106ec66e65ee1922eb0e79"
+    },
+    {
+      "path": "sweep-webkit-candidate-1504-tablet.jsonl",
+      "bytes": 253070,
+      "sha256": "9d4dc1aa1e1bed67344f9dd2b866a4a171f09d621c0fdca069beb451feb5d67e"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/family-mixup-desktop-2-question.jpg",
+      "bytes": 77640,
+      "sha256": "4d37ca4c8ccc5f0ed6ea6daf4c96542d316febd355a728d4af035a87667928dd"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/family-mixup-desktop-6-results.jpg",
+      "bytes": 109380,
+      "sha256": "5102343e1e181305bb2de52caf4c1bd8e950184e4b2e46b3a8234584b654d301"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/great-guessoff-desktop-1-question.jpg",
+      "bytes": 93067,
+      "sha256": "e7312b9e80252b4d84781fe76b665b5deafbf7901b30849d081beea1b83e61c7"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/great-guessoff-desktop-5-results.jpg",
+      "bytes": 133332,
+      "sha256": "d67f22b724efbfa15284aa06e33094fc66110e9493121c72381b5b8d8193aa94"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/magic-storybook-desktop-2-question.jpg",
+      "bytes": 167842,
+      "sha256": "d09892c8f6723555e66204d85aabeeff18d878b9176e405bacf156827d9c0ad1"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/magic-storybook-desktop-6-results.jpg",
+      "bytes": 193430,
+      "sha256": "039e11356af72db9a4a62fe52884e677e31b803fe1be1ceaa44bed5ff5427354"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/mystery-noir-desktop-2-question.jpg",
+      "bytes": 122028,
+      "sha256": "102da7b2e71480a62810de8190fb69947ba9bdbbc73afc6ffb8280f972524b66"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/mystery-noir-desktop-6-results.jpg",
+      "bytes": 148105,
+      "sha256": "0d89c1b59eeedba9e05495b7c94ed350c69ff0c5fc6d5cfff597c01560cd4407"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/neon-arcade-desktop-2-question.jpg",
+      "bytes": 124156,
+      "sha256": "bdedf21c1c35989765ff12286c019047126f176d992d1f06a6be83301868c257"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/neon-arcade-desktop-6-results.jpg",
+      "bytes": 150510,
+      "sha256": "df9246f73effc8420ff8afa7ccbb7778042bc0897f2565bbf3e7929debca72d9"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/retro-tv-desktop-2-question.jpg",
+      "bytes": 165787,
+      "sha256": "823a028904c33a91638428ee8cb5940da31cb609c4217d477e161d9ef5f6d948"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/retro-tv-desktop-6-results.jpg",
+      "bytes": 186037,
+      "sha256": "06658917b7895dcc22a460eb7565b21ab8be09301d21b74ee647fa489954066e"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/royal-quiz-desktop-2-question.jpg",
+      "bytes": 144237,
+      "sha256": "4a8b2e9abf9c9bccf4fadbb0f9b932692cd3c154bce3ebe8276f6343686356bb"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/royal-quiz-desktop-6-results.jpg",
+      "bytes": 159480,
+      "sha256": "19ddf756c0978e1dc4ebd3e58c481dd70fba429be6f6a426a9ef7c59d49dd3a2"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/sports-arena-desktop-2-question.jpg",
+      "bytes": 170527,
+      "sha256": "81d6293174d64d5751fadcffeb53cab953464b90b34b8374254d1ccb9ca5c78e"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-desktop/sports-arena-desktop-6-results.jpg",
+      "bytes": 181888,
+      "sha256": "6cc7ce2433afa74b43073b54df91667da5255ca447ebb45c38a516fbd16f72ff"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/family-mixup-mobile-2-question.jpg",
+      "bytes": 20571,
+      "sha256": "dca99b117dab598318aba6d5de8091a39739f3e8f5abea8d0eb13a8842a0ac23"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/family-mixup-mobile-6-results.jpg",
+      "bytes": 26017,
+      "sha256": "1c31800e7c0ed083f032db259670910b1c1f38385164d4682f9ec8160b22f000"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/great-guessoff-mobile-1-question.jpg",
+      "bytes": 21772,
+      "sha256": "6f0659b3a1200c0c9c03aa030c490ed7e5a3eb4d89157bf70fa58ff64ca4c529"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/great-guessoff-mobile-5-results.jpg",
+      "bytes": 28438,
+      "sha256": "49cb7467f55914b8da354f7ef341ecd445c30add174c6350fc25fce2db845209"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/magic-storybook-mobile-2-question.jpg",
+      "bytes": 28267,
+      "sha256": "0db539ebaf8c2384384994ef653dc2acc9a67ba2635b75a95ba844dfc3625ff9"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/magic-storybook-mobile-6-results.jpg",
+      "bytes": 32636,
+      "sha256": "58936e09728308911fb13403bf44afe21a2afb632c05cc91889a94d9b58e0ebb"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/mystery-noir-mobile-2-question.jpg",
+      "bytes": 24427,
+      "sha256": "d3f16bf5f984bc63f59f5e143630f684bdae504af57fadd60e182e0a501f1e28"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/mystery-noir-mobile-6-results.jpg",
+      "bytes": 28308,
+      "sha256": "6c181f8f267af20d011d7dd3cda145c9ec73b8361e35e3301f0c2dee9a788a4f"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/neon-arcade-mobile-2-question.jpg",
+      "bytes": 26241,
+      "sha256": "307f6ffd6424638f07fde26739a2b3fd409ec312402d0b5017746714e3fbe56e"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/neon-arcade-mobile-6-results.jpg",
+      "bytes": 30173,
+      "sha256": "4de9a78d6f523243ab2520d549838688f0f35bdccf0fc0ae2a0f6331fd49b9d4"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/retro-tv-mobile-2-question.jpg",
+      "bytes": 28809,
+      "sha256": "09d930a312a152ce42b6879e46ebf3313cfb06e7f5466b5e90bb205d5648ac2b"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/retro-tv-mobile-6-results.jpg",
+      "bytes": 31954,
+      "sha256": "55f0a3d29ef90c05fcd335b87f683b553b350f8c4f01e4808a336490c0440f39"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/royal-quiz-mobile-2-question.jpg",
+      "bytes": 28837,
+      "sha256": "c9c63d9b0a0191e9f7db8b37ed094572a323f06b3db3484da256da7823c153a5"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/royal-quiz-mobile-6-results.jpg",
+      "bytes": 31855,
+      "sha256": "9dfced47875c8bbbe1e94eaf8ff78becbe0e14e96a0b547dc193d654fb063b15"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/sports-arena-mobile-2-question.jpg",
+      "bytes": 30159,
+      "sha256": "beead56e43aa0b32feb4f81859890dfec2c463039878d759ef53203c2f913fc6"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-mobile/sports-arena-mobile-6-results.jpg",
+      "bytes": 32400,
+      "sha256": "c9682857db09a772180300f2f54dd9487ec47396e7916953cad50824cfa049f2"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/family-mixup-tablet-2-question.jpg",
+      "bytes": 47843,
+      "sha256": "8d70c9bdd7c8d6fdc74c0de02891acafabd4b066644320b1a86d08549e0f8e2e"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/family-mixup-tablet-6-results.jpg",
+      "bytes": 66850,
+      "sha256": "e718a3ab7ad87e988d4af0e05d60cff0ee4b4021b8ed18ed273f873279a5c7e8"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/great-guessoff-tablet-1-question.jpg",
+      "bytes": 53649,
+      "sha256": "087e99e9d9a6ff9a504fad84b53adbbac2a787d3acb6e6c9bc4d065db2f74cbe"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/great-guessoff-tablet-5-results.jpg",
+      "bytes": 77457,
+      "sha256": "0d0efc842b2da81c760e7c2087e95e17f320ec18221946e65ee00e08931c68af"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/magic-storybook-tablet-2-question.jpg",
+      "bytes": 83340,
+      "sha256": "54490b2fca4376ac04d683983288ed27c92a179bcf622f40ecd672ec15e335fb"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/magic-storybook-tablet-6-results.jpg",
+      "bytes": 97739,
+      "sha256": "fc37d7d9db3f8675a50aa42b3215f47d2668e010663e27dd72c7a43accf702cd"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/mystery-noir-tablet-2-question.jpg",
+      "bytes": 65460,
+      "sha256": "0789172dec5db71c5f7b24fd6d06630e2b5899265a8f7a3b084749e1cc5deaac"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/mystery-noir-tablet-6-results.jpg",
+      "bytes": 80853,
+      "sha256": "9a72e898f02e6e21eb709912d187f130e77723ead0ab1e3a0f57631d0a5a2df6"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/neon-arcade-tablet-2-question.jpg",
+      "bytes": 68592,
+      "sha256": "f72169631f9369ad022448a723960c788c5e2443d08307624cccb64dd83c700c"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/neon-arcade-tablet-6-results.jpg",
+      "bytes": 83649,
+      "sha256": "c8132d78d85c98a99e85056e86b6014a02fe05fed19e0a36cd8714c04720cb2a"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/retro-tv-tablet-2-question.jpg",
+      "bytes": 82283,
+      "sha256": "725d656fd15a3b9d8c48798f17cda967888019beb572c663a2b773b560f7867b"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/retro-tv-tablet-6-results.jpg",
+      "bytes": 93353,
+      "sha256": "d0672c7e22de85e27d6861875903a3af7f881db57f6dcfd9b9d5c8054a9d2500"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/royal-quiz-tablet-2-question.jpg",
+      "bytes": 79539,
+      "sha256": "23b2f6f630a5e768eaf6fbc597fb22d287f9bfc7c40255707b6166e8bed0dc48"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/royal-quiz-tablet-6-results.jpg",
+      "bytes": 90643,
+      "sha256": "6ee866c2ba778df85426effd4874fdd5a6e5b6c79ae96b9df2e9546d43ad5772"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/sports-arena-tablet-2-question.jpg",
+      "bytes": 88273,
+      "sha256": "4025a69acbb1e339d9fe44537acc2e068201bf60ef4c7c1c90325a1a78ec4b64"
+    },
+    {
+      "path": "screenshots/sweep-chromium-candidate-1504-tablet/sports-arena-tablet-6-results.jpg",
+      "bytes": 95068,
+      "sha256": "28a3005399d1867bea09ab49ba64f61097c7704e55c9e624492cc50fadf21f50"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/family-mixup-desktop-2-question.jpg",
+      "bytes": 139268,
+      "sha256": "6041f93144e252c6f79b2e024665579ff10778f4377dd97f3b4907d0aee16e84"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/family-mixup-desktop-6-results.jpg",
+      "bytes": 192169,
+      "sha256": "ecd360c845a829e2e26428b25cf8f75c181d1d6cf750c3f6082b701c123c2e78"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/great-guessoff-desktop-1-question.jpg",
+      "bytes": 158681,
+      "sha256": "8f1f1c4ebb932854c16b46ad035e0d59302c8d714c4f7ab6c011cea423052695"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/great-guessoff-desktop-5-results.jpg",
+      "bytes": 220520,
+      "sha256": "b1ee5926e7c0db49f3b7684092f43a029db27ce851ecbddf61e13c22602ec265"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/magic-storybook-desktop-2-question.jpg",
+      "bytes": 81822,
+      "sha256": "7734ace7590495a5a37f836dd2ba0e703d6f330d51a8def57e8ad278347bd2b5"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/magic-storybook-desktop-6-results.jpg",
+      "bytes": 325209,
+      "sha256": "61f82fa9ed87c8cb957872755166694cf07423a9cd8ea1ef25578eec7bd68925"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/mystery-noir-desktop-2-question.jpg",
+      "bytes": 77895,
+      "sha256": "47232bc94c862c784846cd9c013a915257d031ed0ecd07ece6f6b3d4dd1dc076"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/mystery-noir-desktop-6-results.jpg",
+      "bytes": 245386,
+      "sha256": "19a04cf378b076e06013ce543a2137140f0067485a5482d34ec5c98876aa6c46"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/neon-arcade-desktop-2-question.jpg",
+      "bytes": 71739,
+      "sha256": "3cb6009e289e65e92ee93f63c3619d6692ba12cf57ca7a2e3efdfcba47625a07"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/neon-arcade-desktop-6-results.jpg",
+      "bytes": 250581,
+      "sha256": "32259b1a53ceaf5022ae0d3479fec0ea0a3cebfe504d9e3be56f41153129f902"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/retro-tv-desktop-2-question.jpg",
+      "bytes": 105179,
+      "sha256": "169ccff4b67d4b11130631f1ef9bf8fcaff270b07eb546fb7562e3e66ad7643d"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/retro-tv-desktop-6-results.jpg",
+      "bytes": 320383,
+      "sha256": "37f85d4a4942c81fc4abd8ca445f30bd32395b7bcdc592c742846dc21ce60fb5"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/royal-quiz-desktop-2-question.jpg",
+      "bytes": 79239,
+      "sha256": "108e96b8a1941979c6f4dbbbcf4ad2cf92d75a2250f6fec153a5fe4b1e299137"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/royal-quiz-desktop-6-results.jpg",
+      "bytes": 267388,
+      "sha256": "ef2362afc0d723a19cec502b088de9c5f0aa08190f4df988fde0ebf0f76588ae"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/sports-arena-desktop-2-question.jpg",
+      "bytes": 78504,
+      "sha256": "4def4940d72f09bdb8d32b8f6d93e464a16290ec009ec8b97e1e6f33b82a4467"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-desktop/sports-arena-desktop-6-results.jpg",
+      "bytes": 301308,
+      "sha256": "9faa52fe274dabf04153bee77c9928f663b6bd454d38f1ee2bd9c02aa23d5848"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/family-mixup-mobile-2-question.jpg",
+      "bytes": 36123,
+      "sha256": "480611ad981ffd747aaa1c50adabf671e8a3ca7f8a077e0ae6d92e76dd9b4d04"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/family-mixup-mobile-6-results.jpg",
+      "bytes": 45681,
+      "sha256": "0d3e05b83b1eb77cf56fa84c6a165f1a165cc43dbdf5ad81fd46d4d6e7439f2c"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/great-guessoff-mobile-1-question.jpg",
+      "bytes": 37142,
+      "sha256": "55490a930b80f76dd787c00c1005d5dba66a309796d3b54c98e74ceade0a432b"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/great-guessoff-mobile-5-results.jpg",
+      "bytes": 47588,
+      "sha256": "d747b5967d3caab8142663250c64ad855eef390708ff1da97d4aaf79ca6e641a"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/magic-storybook-mobile-2-question.jpg",
+      "bytes": 26792,
+      "sha256": "51ab0136c11ee64346e58548986eb9aac73ecd0c31bf140efc7b5404184299bc"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/magic-storybook-mobile-6-results.jpg",
+      "bytes": 59945,
+      "sha256": "66f9b6046f85780db89aa82df50adaeb1440346b36ba68d5bd85df99ec33d5b8"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/mystery-noir-mobile-2-question.jpg",
+      "bytes": 25179,
+      "sha256": "8dad1283d79a0b6064b86683583cbe00b6171755d430f0a2e5088541e7eeb132"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/mystery-noir-mobile-6-results.jpg",
+      "bytes": 48837,
+      "sha256": "660fdd700de671669fe88aaa48553c50d2c56103d66f264e58988dca537f8384"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/neon-arcade-mobile-2-question.jpg",
+      "bytes": 24983,
+      "sha256": "e5ccbe0daa5f4e44fecfe2a7962147cbe09440866f93b07663b0ed7000203124"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/neon-arcade-mobile-6-results.jpg",
+      "bytes": 52903,
+      "sha256": "86a01d596477d7530f451d34e70434dbcaf288fb603ea9984484e198cef8bace"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/retro-tv-mobile-2-question.jpg",
+      "bytes": 28131,
+      "sha256": "c6107171275235a9c6875229de75028856f6a661fd155845984b2d53b20d56d2"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/retro-tv-mobile-6-results.jpg",
+      "bytes": 56254,
+      "sha256": "7015dce305f612fae704bf797c24d95cf305ef7755d759d72622003d099f72d1"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/royal-quiz-mobile-2-question.jpg",
+      "bytes": 24986,
+      "sha256": "9943e2f9ea0bcdb1f94f0e361ef3b28b13b4574052e053dccffe0450ce86a6d6"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/royal-quiz-mobile-6-results.jpg",
+      "bytes": 55123,
+      "sha256": "69d366e9d40b0b613ba79b4406822ebe0361a374846afc6967d3f0eaa7225746"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/sports-arena-mobile-2-question.jpg",
+      "bytes": 25528,
+      "sha256": "fd46c18b7b6fcb1d2a5c96204ff763b32f24e313ca77a629514e4147084d2235"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-mobile/sports-arena-mobile-6-results.jpg",
+      "bytes": 56932,
+      "sha256": "35a197db5242e015f98def563d336dee387756d25338a8b31e74c512ef293bb3"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/family-mixup-tablet-2-question.jpg",
+      "bytes": 83638,
+      "sha256": "f690c69684d4702b323517b753e587ca4503248aabe011ff4b4e041cb9207ceb"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/family-mixup-tablet-6-results.jpg",
+      "bytes": 111602,
+      "sha256": "eea9e6cadc17a4c49e09b457184f505ded28b1bf39e32f4246755be05fa7f4c6"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/great-guessoff-tablet-1-question.jpg",
+      "bytes": 94032,
+      "sha256": "8868db39e1aac5dd36bd76ea088fddba949437f8c596ffadaf291d162bac05e0"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/great-guessoff-tablet-5-results.jpg",
+      "bytes": 125667,
+      "sha256": "aeea312b1453fc37e8265986536f52ac1b01ef1a9842678f4269f0ca7f500294"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/magic-storybook-tablet-2-question.jpg",
+      "bytes": 57378,
+      "sha256": "31b668509f44a4285c5ded9f362c54ecc19c9ce43be019788f79d8fa019ad6b2"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/magic-storybook-tablet-6-results.jpg",
+      "bytes": 176465,
+      "sha256": "d61f412cf147ab538397ccdd3a1668d90f82954ddcf0fe324f6ee3da8a728271"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/mystery-noir-tablet-2-question.jpg",
+      "bytes": 54016,
+      "sha256": "c42dd3bef0e7711771667a9e2d6ed23e700eb695df8ea2fc2cf4e5bfddebb4c9"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/mystery-noir-tablet-6-results.jpg",
+      "bytes": 134908,
+      "sha256": "85ebeb4b51235fcd7fa27af0171e933d856544500904f17a3632da297c864d36"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/neon-arcade-tablet-2-question.jpg",
+      "bytes": 50923,
+      "sha256": "dcb1548bf633895f59e4bac5f6ffeac0e99f816cbed67e77136e5ce8e3ac4d01"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/neon-arcade-tablet-6-results.jpg",
+      "bytes": 140795,
+      "sha256": "ac017fbb3c67fdd1207b72624b67e70da1a967956a9e025653d49a128f46f477"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/retro-tv-tablet-2-question.jpg",
+      "bytes": 65436,
+      "sha256": "55162558f9137b5c180aeb186e40296aad68222d2692317ccaa331cec5d4865d"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/retro-tv-tablet-6-results.jpg",
+      "bytes": 162462,
+      "sha256": "73f2caadc886fd91351eaa027db57bbd9294befce9471423b6493fd0f327eac7"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/royal-quiz-tablet-2-question.jpg",
+      "bytes": 56162,
+      "sha256": "665722f1acbf7d402bf80214777bd82d5577041bec615de8477ab7a11b01fccb"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/royal-quiz-tablet-6-results.jpg",
+      "bytes": 153104,
+      "sha256": "00e8c7fa6f3e299ec9f7b79a6703011c1df20f1028dc2abdd33af6a600f45a7e"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/sports-arena-tablet-2-question.jpg",
+      "bytes": 55924,
+      "sha256": "f23af0701ea7890452d396f8e17ab479631c0d8c86cde5e2a40d82375de4e42d"
+    },
+    {
+      "path": "screenshots/sweep-webkit-candidate-1504-tablet/sports-arena-tablet-6-results.jpg",
+      "bytes": 162838,
+      "sha256": "ae63237a3cf95f04c26928417d451fcf08ddb8dc0ed891b43db6bbcdbe928a25"
+    }
+  ]
+}

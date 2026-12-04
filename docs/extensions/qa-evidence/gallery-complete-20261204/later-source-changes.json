@@ -1,0 +1,14 @@
+{
+  "testedMatrixSource": "8c1d24390f9f02c36872ae995f24fde6a2cb37e2",
+  "laterCandidate": "e2f2046421c620e28a5fe2390dff93026cecafd2",
+  "changedPaths": [
+    "extensions/src/core/show-library/application-preview-build.json",
+    "extensions/src/presentation/show-library-preview/NativeRazziaPreviewV2.tsx",
+    "extensions/src/server/game/phone-controller.ts",
+    "extensions/src/server/game/session.ts",
+    "packages/web/src/features/game/components/PhotoCardGrid.tsx",
+    "packages/web/src/features/game/components/tadazz-show/choice-results-view.tsx",
+    "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx"
+  ],
+  "laterValidation": "Combined all types/native build PASS; original full-show natural C/W run and actual PhotoGrid nonzero/geometry acceptance in progress. Matrix pass is not relabelled as this later source."
+}
