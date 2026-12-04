@@ -2023,7 +2023,7 @@
   row-gap: 36px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
-  .fm-world .fm-choice > .answer-result-badge {
+  .fm-world .fm-choice .answer-result-badge {
   inset-block: auto calc(100% + 4px);
   inset-inline: 14px auto;
   height: 30px;
@@ -2032,7 +2032,7 @@
   font-size: 25px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
-  .fm-choice > .answer-result-badge .answer-result-label {
+  .fm-choice .answer-result-badge .answer-result-label {
   height: 26px;
 }
 
@@ -2326,7 +2326,7 @@
   font-size: 25px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
-  .fm-world.fm-question-world .fm-answers[data-count] .fm-choice > .fm-choice-body {
+  .fm-world.fm-question-world .fm-answers[data-count] .fm-choice .fm-choice-body {
   padding-block: 5px 48px;
 }
 .tzv4-stage[data-original-family="family-mixup"]

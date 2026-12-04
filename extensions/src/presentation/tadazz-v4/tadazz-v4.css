@@ -2650,8 +2650,8 @@
   color: var(--cream, #fff5d9);
 }
 
-/* Keep the result badge out of the answering and scoring flow. */
-.tzv4-stage [data-v4-choice] > .answer-result-badge {
+/* Platform controls may wrap their contents; keep the badge outside the answer and score flow. */
+.tzv4-stage [data-v4-choice] .answer-result-badge {
   position: absolute;
   z-index: 8;
   inset: auto;
@@ -2708,7 +2708,7 @@
   text-align: center;
 }
 .tzv4-stage[data-original-family]:not([data-original-family="family-mixup"])
-  [data-v4-choice] > .answer-card {
+  [data-v4-choice] .answer-card {
   /* Reserve the same strip before and after the result is revealed. */
   padding-block-start: 28px !important;
 }
@@ -2739,7 +2739,7 @@
   --result-badge-color: #fff4d2;
   --result-badge-border: #f1bd78;
 }
-.tzv4-stage [data-count="5"] [data-v4-choice] > .answer-result-badge {
+.tzv4-stage [data-count="5"] [data-v4-choice] .answer-result-badge {
   inset-block-start: -12px;
 }
 
