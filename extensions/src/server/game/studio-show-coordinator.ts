@@ -129,6 +129,40 @@ export class StudioShowCoordinator {
     return this.runner.getCurrentStep()
   }
 
+  jumpForward(stepIndex: number, fromIndex: number, cancelRoundWork: () => void): boolean {
+    if (
+      this.paused ||
+      this.phase === "lobby" ||
+      this.phase === "finished" ||
+      fromIndex !== this.runner.index ||
+      stepIndex <= fromIndex ||
+      !this.runner.getItem(stepIndex)
+    ) {
+      return false
+    }
+
+    const step = this.runner.jumpTo(stepIndex)
+    if (!step) return false
+
+    cancelRoundWork()
+    this.clearTimer()
+    this.epoch += 1
+    this.seq += 1
+    this.startedAt = Date.now()
+
+    if (step.item.kind === "question") {
+      this.phase = "question"
+      void this.callbacks.onStartQuestion(this.getQuestionIndex(step.item.questionId))
+    } else {
+      this.phase = "scene"
+      if (step.advanceMode !== "manual") {
+        this.scheduleAutoAdvance(step.safetyTimeoutMs ?? step.durationMs, this.epoch)
+      }
+      this.callbacks.onBroadcastState()
+    }
+    return true
+  }
+
   isSceneActive(): boolean {
     return this.phase === "scene"
   }

@@ -156,6 +156,18 @@ export const skipQuestionCommandSchema = z.strictObject({
 
 export type SkipQuestionCommand = z.infer<typeof skipQuestionCommandSchema>
 
+export const jumpTimelineCommandSchema = z.strictObject({
+  v: z.literal(1),
+  gameId: z.string().min(1),
+  action: z.literal("JUMP_TIMELINE"),
+  payload: z.strictObject({
+    stepIndex: z.number().int().nonnegative(),
+    fromIndex: z.number().int().nonnegative(),
+    epoch: z.number().int().nonnegative(),
+  }),
+  requestId: z.string().min(1),
+})
+
 export const viewHistoryCommandSchema = z.strictObject({
   v: z.literal(1),
   gameId: z.string().min(1),
@@ -274,6 +286,7 @@ export const extensionCommandSchema = z.discriminatedUnion("action", [
   nextScreenCommandSchema,
   previousScreenCommandSchema,
   skipQuestionCommandSchema,
+  jumpTimelineCommandSchema,
   viewHistoryCommandSchema,
   replayFromCheckpointCommandSchema,
   endOrSkipInterludeCommandSchema,
