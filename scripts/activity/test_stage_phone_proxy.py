@@ -139,6 +139,22 @@ class PhoneProxyStageTests(unittest.TestCase):
                     stage.ready(ops, common, value["Id"], "ours", INTERNAL, MANIFEST["status"]["required"], timeout=.01)
 
     @unittest.skipUnless(os.geteuid() == 0, "Root-owned staging permission fixture")
+    def test_new_public_code_directory_has_exact_mode_under_private_operator_umask(self):
+        with tempfile.TemporaryDirectory(prefix="phone-directory-fixture-") as directory:
+            root = Path(directory)
+            previous = os.umask(0o077)
+            try:
+                code = root / "new-public-code"
+                stage.ensure_directory(code, 0o755)
+                self.assertEqual(code.stat().st_mode & 0o777, 0o755)
+                foreign = root / "existing-private"
+                foreign.mkdir(mode=0o700)
+                with self.assertRaises(RuntimeError): stage.ensure_directory(foreign, 0o755)
+                self.assertEqual(foreign.stat().st_mode & 0o777, 0o700)
+            finally:
+                os.umask(previous)
+
+    @unittest.skipUnless(os.geteuid() == 0, "Root-owned staging permission fixture")
     def test_private_and_immutable_files_are_never_overwritten(self):
         with tempfile.TemporaryDirectory(prefix="phone-stage-fixture-") as directory:
             root = Path(directory)

@@ -139,6 +139,9 @@ def proxy_environment(gateway_env, aliases=None):
 def ensure_directory(path, mode):
     if not path.exists():
         path.mkdir(mode=mode)
+        # The operator deliberately runs with umask 077. Set the reviewed
+        # traversal mode only on the directory this invocation just created.
+        path.chmod(mode)
     info = path.lstat()
     need(stat.S_ISDIR(info.st_mode) and not path.is_symlink() and info.st_uid == 0 and
          stat.S_IMODE(info.st_mode) == mode, "Existing staging directory ownership or permissions differ")
