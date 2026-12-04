@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "taskIds": [
+    "1219846804642358",
+    "1219846882835153"
+  ],
+  "baseRevision": "6ccf024fe7ad3df7026237fc31eb0391b0c5e290",
+  "acceptedAtUtc": "2026-12-04T00:25:28.783328+00:00",
+  "worktree": "/mnt/development/projects/tadazz-rich-media-picker-20261203",
+  "summary": "Shared rich MediaLibrary with one explicit audition owner, optional validated library metadata and preserved selection/deletion contracts.",
+  "sourceInputs": [
+    {
+      "path": "extensions/src/core/card-appearance.ts",
+      "sha256": "8ef9266b0a95d67de1271ecc7d7447a187d3820425c52e99d1e369c9da8578a2"
+    },
+    {
+      "path": "extensions/src/core/media-audio-preview.test.ts",
+      "sha256": "a557a00229d3ceebcb6e7d5047647da90cfbe5543a67833553e15f919a74ef99"
+    },
+    {
+      "path": "extensions/src/core/media-library-metadata.test.ts",
+      "sha256": "a0fbdfce8b15cdeb4ac58087715f10d0ca6d13dc7d2d14ed124dbd21c1240a3e"
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "sha256": "9bfd58a84589103db004b57c6bb22abffc05640b9ba65c69843f57e26d1d3f63"
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "sha256": "873d074a757a74c59d2b64b90e0d1cb92bf9fb7a51f847abb27f36aa80ad69f6"
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "sha256": "7b05a247a42b6395b687fca72e6c76c5c0637805386fa404127ce6849313a440"
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "sha256": "7ecbcf12f23747c8dd8ab718c7f12941444f9fa6cd72fff54ecc13f20e666166"
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "sha256": "3aba076f754b10143c12e00a7871c314dbbde7d2fe9d0cbbf0d58b7f2f24821e"
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "sha256": "e45b428e6546062449a341f2deda88f8da9f63201248d313df51a6e7c5b3c076"
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "sha256": "ecd66966e9ad0f05b812dbfd156d584a8694732f79de92cec8c5ee6cbb53de84"
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "sha256": "1eaad5fea4dc22123bd1dae9cb983309ab97e9ce5ccfe5f0cc37f1048dcba155"
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "sha256": "a4898b99c196d39dc4f1bcb88bd2f9bb89bd8d056dbeabb2779de288345175ca"
+    },
+    {
+      "path": "extensions/src/server/media-library-metadata.test.ts",
+      "sha256": "92cca5fdd641c15467142ff0e8094346ac15af60ca69c0c56dff19bc47b28fad"
+    },
+    {
+      "path": "extensions/src/server/media-library.ts",
+      "sha256": "6e311694c95dea758c5182e11cc427a532c6ff9b135934b71f4e2ee747ab9169"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaCard.tsx",
+      "sha256": "3f6f4cd8d015339cec930151f25544252b63a3061fe61ebc3eecc9197eb02ad9"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryToolbar.tsx",
+      "sha256": "9d264a002c71a531d5945b504ea6bc560480622a0f16a74f3f3e7f815f1619fe"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaMetadata.tsx",
+      "sha256": "2cc557e92e1bb016a67a30cdaadf8bd9cb98a2a57b1786c7e72f043448821f55"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaPreviewButton.tsx",
+      "sha256": "b0d6b4b17d941e2caa4df82bbee5cb4c6036e63fbd2045ca6a0ed28f5a49a333"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaPreviewPanel.tsx",
+      "sha256": "d4d3b3f58e42db90f491177e910242307bfc6c7e392d6b5f3b3ff9e25ff34682"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaRow.tsx",
+      "sha256": "4c07e298aa3cb4b296dbd3111f1bfed8da120eca7a11d164500b73a4f8bcb8eb"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaThumbnail.tsx",
+      "sha256": "be18db301f87be89a2658569256fa236dc76b760dd8d9d6b8acc96a44d4bc5a7"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/extension-panels.tsx",
+      "sha256": "d1c7ab1d39cf189c589182d1217000f18c5dfa690c89bc19a34fa82f4542d9db"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/index.tsx",
+      "sha256": "c8f38011e8240d6c447299981609b971b0034586a2fbddd50bff976d2e6125a0"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/media-audio-preview.ts",
+      "sha256": "0e8577b81afd7b0c04a868723eaa77367a745cb18ab704594e37417cea9878aa"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/media-library-model.ts",
+      "sha256": "bb7ad9a1ada3c2c09846bcac982c40e28564c28f9498cb03785456c5ffc0fb10"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/use-media-audio-preview.ts",
+      "sha256": "500865dd4840fe5ee3ca71ea7737481558596e6b4578eb4f037259e73c266ebc"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/use-media-library-extensions.ts",
+      "sha256": "e749163bd628164533bdee4bb29548538693a61bbccae1b3d61b495c9227bc38"
+    }
+  ],
+  "checks": {
+    "unitTests": {
+      "passed": 43,
+      "newTests": 22,
+      "existingServerTests": 21,
+      "files": 4,
+      "receipt": "unit-accepted.log"
+    },
+    "webTypeScript": {
+      "passed": true,
+      "project": "packages/web/tsconfig.app.json",
+      "receipt": "typecheck-final.exit"
+    },
+    "ownedTypeScriptLint": {
+      "passed": true,
+      "files": 17,
+      "rules": 233,
+      "warnings": 0,
+      "errors": 0,
+      "receipt": "lint-owned.log"
+    },
+    "serverWholeFileLint": {
+      "passed": false,
+      "allFindingsPreexisting": true,
+      "findingCount": 15,
+      "locations": [
+        92,
+        160,
+        782,
+        1519,
+        68,
+        73,
+        86,
+        89,
+        93,
+        168,
+        534,
+        577,
+        711,
+        1044,
+        1299
+      ],
+      "baselineRevision": "6ccf024fe7ad3df7026237fc31eb0391b0c5e290",
+      "proof": "Every diagnostic precedes line 1954 and its source line is byte-identical to the base; only associateMediaWithShow lines 1954 onward changed.",
+      "receipt": "server-baseline-lint.log"
+    },
+    "chromium": {
+      "passed": true,
+      "version": "148.0.7778.97",
+      "checks": 17,
+      "strictMode": true,
+      "receipt": "browser-results.json"
+    },
+    "diffCheck": {
+      "passed": true
+    }
+  },
+  "metadataRules": [
+    "Old catalog entries stay valid. New metadata is optional and strict.",
+    "Duration is measured from decoded media or approved source metadata bound to matching URL and SHA256.",
+    "loop and seamlessLoop are separate; seamlessLoop is shown only for explicit author declarations.",
+    "Missing duration/mood/loop stays unknown. Uploaded metadata uses the existing authenticated association contract."
+  ],
+  "visualReview": {
+    "desktop": "1440x1000; declared theme background aspect and scrim inspected.",
+    "mobile": "390x844 Hebrew RTL; controls, volume, selection and LTR time display inspected after final mobile correction.",
+    "screenshots": [
+      {
+        "path": "browser-output/picker-desktop-background.jpg",
+        "sha256": "2d6c01fac5fb7045a54ac177034b9644ca6f604fbf196025b7695ebfd2e38b78",
+        "bytes": 63453
+      },
+      {
+        "path": "browser-output/picker-mobile-hebrew-audio.jpg",
+        "sha256": "0edffd00cccd15ca0f7e376e6cce0d309923a7e66789f950e5a0fed59be7a890",
+        "bytes": 34587
+      }
+    ]
+  },
+  "limits": [
+    "Browser fixture mounts the real shared component and native media controller, with isolated query/editor data and an intercepted association response.",
+    "The real association persistence path is tested separately in four isolated server fixtures; no production/private game was changed.",
+    "Upload transport callback is mocked; existing upload implementation is unchanged.",
+    "Chromium only; no WebKit or physical device/human perceptual audio assessment.",
+    "Built-in catalogue currently reflects declared current theme, pack, legacy cues and eight owner-authorized platform songs. Full catalogue curation and item-level rights work is a separate lane.",
+    "Release builds and production deployment are owned by parent integration, not claimed by this checkpoint."
+  ],
+  "history": [
+    {
+      "file": "first-browser-results.json",
+      "result": "Initial metadata select accessibility label was ambiguous; fixed explicit aria-label and retested."
+    },
+    {
+      "file": "second-browser-results.json",
+      "result": "Harness used button role for Radix list toggle; changed to its actual accessible label and retested."
+    },
+    {
+      "result": "Initial persistence fixture had an invalid empty quiz; replaced with a valid isolated question fixture. Final four persistence cases pass."
+    },
+    {
+      "result": "Final strict lint caught an unused React import and deferred callback annotation; corrected, then 43 unit tests, full web types and 17 actual Chromium checks passed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "unit-accepted.log",
+      "sha256": "7c0146c80ae89a1da0c62e06a079b0fe3d2f5eb123c99fbc01b7f27532478bcb"
+    },
+    {
+      "path": "unit-accepted.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "lint-owned.log",
+      "sha256": "564c22b6e7f8e2ad6c4d16214310e27d8de1ffcaf9ff232b6b0f729f5c7cd262"
+    },
+    {
+      "path": "lint-owned.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "server-baseline-lint.log",
+      "sha256": "4882b589fdda33a8b34a7857f12c1790ee419df455fbe454323b76c4165099e0"
+    },
+    {
+      "path": "server-baseline-lint.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "typecheck-final.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "browser-results.json",
+      "sha256": "f5882917879e3de34f18b141264f589b9069ed96add361bc8b2fb3594f2a616f"
+    },
+    {
+      "path": "browser-final.log",
+      "sha256": "fbdaab630ab49ae3e482c9f862d7fb14556f43c0e93627514d6a47791ebcd71f"
+    },
+    {
+      "path": "browser-final.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "first-browser-results.json",
+      "sha256": "4d2099cf75b2ef820bd71084f5ee436fc5096fdd557ad1af13d12f05db50b6ef"
+    },
+    {
+      "path": "second-browser-results.json",
+      "sha256": "d9c09a93426b94f6ad3ab042e7122efe94ab927af2fd676de50bd0e3725f67bc"
+    }
+  ],
+  "logNormalization": {
+    "method": "ANSI terminal escapes and trailing whitespace removed for readable committed logs; raw output retained at the following worktree paths. No result text changed.",
+    "raw": [
+      {
+        "path": "unit-accepted.log.raw",
+        "sha256": "254692fb8d18ad53233ba7b5987ed9e21eeb45720a3467699948bba4ffea8f4b"
+      },
+      {
+        "path": "server-baseline-lint.log.raw",
+        "sha256": "2cafbe5779c17bf4b1c29c23dbca031a5a817033b4dba093f09ccc2abc2f217f"
+      }
+    ]
+  }
+}

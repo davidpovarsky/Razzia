@@ -1,7 +1,7 @@
 import type { UploadedMedia } from "@razzia/common/types/game"
 import {
-  BUILT_IN_SOUNDS_LIST,
-  PLATFORM_AUDIO_ASSETS,
+  mediaLibraryMetadataSchema,
+  type MediaLibraryMetadata,
   resolveSoundPack,
   isLegacyShowRollback,
   resolveShowTheme,
@@ -15,127 +15,50 @@ import { useUploadMedia } from "@razzia/web/features/quizz/hooks/useUploadMedia"
 import { deleteMedia, mediaKeys } from "@razzia/web/features/quizz/queries"
 import { ApiError } from "@razzia/web/lib/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 
-const LEGACY_BUILT_IN_SOUNDS = BUILT_IN_SOUNDS_LIST
+import { buildBuiltinMedia } from "./media-library-model"
 
 export function useMediaLibraryExtensions(
   acceptType?: "image" | "video" | "audio" | "all",
-  allowedBuiltinUrls?: readonly string[],
 ) {
   const { quizzId, questions, updateQuestion, extras, setExtras } =
     useQuizzEditor()
   const [pendingForceDeleteItem, setPendingForceDeleteItem] =
     useState<UploadedMedia | null>(null)
-  const previewAudioRef = useRef<HTMLAudioElement | null>(null)
-  const [playingBuiltinUrl, setPlayingBuiltinUrl] = useState<string | null>(
-    null,
-  )
   const queryClient = useQueryClient()
-  const { t } = useTranslation()
-  const releasePreviewAudio = useCallback(() => {
-    const player = previewAudioRef.current
-    // Relinquish ownership before stopping: already queued callbacks cannot
-    // reset a later preview or update an unmounted component.
-    previewAudioRef.current = null
-
-    if (player) {
-      player.onended = null
-      player.onerror = null
-      player.pause()
-      player.currentTime = 0
-      player.removeAttribute("src")
-    }
-  }, [])
-  useEffect(() => releasePreviewAudio, [releasePreviewAudio])
+  const { t, i18n } = useTranslation()
   const themeDefaults =
     extras && "defaults" in extras ? extras.defaults : undefined
-  const BUILT_IN_SOUNDS = useMemo(() => {
-    const theme = resolveShowTheme({
-      selection: themeDefaults?.showTheme,
-      role: "manager",
-    })
-    const eventsByAsset = new Map<string, string>()
-    for (const [event, spec] of Object.entries(theme.definition.audioEvents)) {
-      for (const variant of spec.variants) {
-        if (variant.assetId && !eventsByAsset.has(variant.assetId)) {
-          eventsByAsset.set(variant.assetId, event)
-        }
-      }
+  const BUILT_IN_MEDIA = useMemo(
+    () =>
+      buildBuiltinMedia({
+        theme: resolveShowTheme({
+          selection: themeDefaults?.showTheme,
+          role: "manager",
+        }).definition,
+        pack: resolveSoundPack(extras?.audio),
+        translate: (key) => t(key),
+        locale: i18n.resolvedLanguage ?? "en",
+        legacy: isLegacyShowRollback(themeDefaults),
+      }),
+    [themeDefaults, extras?.audio, t, i18n.resolvedLanguage],
+  )
+
+  const handleUploadedItem = async (
+    uploaded: UploadedMedia & { library?: MediaLibraryMetadata },
+  ): Promise<boolean> => {
+    const catalogItem = {
+      name: uploaded.name,
+      url: uploaded.url,
+      type: uploaded.type,
+      addedAt: Date.now(),
+      ...(uploaded.library !== undefined
+        ? { library: mediaLibraryMetadataSchema.parse(uploaded.library) }
+        : {}),
     }
-    const legacySounds = LEGACY_BUILT_IN_SOUNDS.map((sound) => ({
-      ...sound,
-      label: t(
-        `extensions:audio.cue${sound.cueId.charAt(0).toUpperCase()}${sound.cueId.slice(1)}`,
-      ),
-    }))
-    const sounds = isLegacyShowRollback(themeDefaults)
-      ? legacySounds
-      : theme.definition.assets.flatMap((asset) => {
-          const event = eventsByAsset.get(asset.id)
-
-          return asset.kind === "audio" && event
-            ? [
-                {
-                  name: asset.id,
-                  url: asset.url,
-                  type: "audio" as const,
-                  label: t(`extensions:themes.audio.${event}`),
-                },
-              ]
-            : []
-        })
-
-    const pack = resolveSoundPack(extras?.audio)
-    const platformSounds = [
-      ...legacySounds,
-      ...PLATFORM_AUDIO_ASSETS.map((asset) => ({
-        name: asset.url.split("/").at(-1) ?? asset.assetId,
-        label:
-          asset.key === "voting"
-            ? t("extensions:audioPacks.slots.voting")
-            : t(`extensions:audioPacks.slots.${asset.key}`),
-        url: asset.url,
-        type: "audio" as const,
-      })),
-      ...Object.entries(pack.soundtrack).flatMap(([slot, setting]) =>
-        setting.url
-          ? [
-              {
-                name: setting.url.split("/").at(-1) ?? slot,
-                label: `${pack.name} · ${t(`extensions:audioPacks.slots.${slot}`)}`,
-                url: setting.url,
-                type: "audio" as const,
-              },
-            ]
-          : [],
-      ),
-      ...Object.entries(pack.effects).flatMap(([event, setting]) =>
-        setting.url
-          ? [
-              {
-                name: setting.url.split("/").at(-1) ?? event,
-                label: t(`extensions:audioPacks.events.${event}`),
-                url: setting.url,
-                type: "audio" as const,
-              },
-            ]
-          : [],
-      ),
-    ]
-    const all = [...platformSounds, ...sounds].filter(
-      (sound, index, items) =>
-        items.findIndex((item) => item.url === sound.url) === index,
-    )
-
-    return allowedBuiltinUrls
-      ? all.filter((sound) => allowedBuiltinUrls.includes(sound.url))
-      : all
-  }, [themeDefaults, extras?.audio, allowedBuiltinUrls, t])
-
-  const handleUploadedItem = (uploaded: UploadedMedia) => {
     setExtras((prev) => {
       if (!prev) {
         return prev
@@ -148,12 +71,18 @@ export function useMediaLibraryExtensions(
           (c) => c.url === uploaded.url || c.name === uploaded.name,
         )
       ) {
-        currentCatalog.unshift({
-          name: uploaded.name,
-          url: uploaded.url,
-          type: uploaded.type,
-          addedAt: Date.now(),
-        })
+        currentCatalog.unshift(catalogItem)
+      } else if (catalogItem.library !== undefined) {
+        const index = currentCatalog.findIndex(
+          (item) => item.url === uploaded.url && item.name === uploaded.name,
+        )
+
+        if (index >= 0) {
+          currentCatalog[index] = {
+            ...currentCatalog[index],
+            library: catalogItem.library,
+          }
+        }
       }
 
       return {
@@ -164,29 +93,36 @@ export function useMediaLibraryExtensions(
 
     if (quizzId) {
       const token = localStorage.getItem("token")
-      fetch("/api/extensions/media/associate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({
-          quizId: quizzId,
-          item: {
-            name: uploaded.name,
-            url: uploaded.url,
-            type: uploaded.type,
-            addedAt: Date.now(),
+
+      try {
+        const response = await fetch("/api/extensions/media/associate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
-        }),
-      }).catch(() => undefined)
+          body: JSON.stringify({
+            quizId: quizzId,
+            item: catalogItem,
+          }),
+        })
+
+        if (!response.ok) {
+          throw new Error("Media association failed")
+        }
+      } catch {
+        toast.error(t("extensions:mediaLibrary.metadataSaveFailed"))
+
+        return false
+      }
     }
+
+    return true
   }
 
-  const { upload, pendingCount } = useUploadMedia(
-    handleUploadedItem,
-    acceptType,
-  )
+  const { upload, pendingCount } = useUploadMedia((uploaded) => {
+    void handleUploadedItem(uploaded)
+  }, acceptType)
 
   const reconcileDeletedMediaInEditor = (item: UploadedMedia) => {
     // 1. Clear matching base question media
@@ -233,44 +169,6 @@ export function useMediaLibraryExtensions(
     [questions, extras],
   )
 
-  const stopPreviewAudio = useCallback(() => {
-    releasePreviewAudio()
-    setPlayingBuiltinUrl(null)
-  }, [releasePreviewAudio])
-
-  const toggleBuiltinPreview = (url: string) => {
-    if (playingBuiltinUrl === url) {
-      stopPreviewAudio()
-
-      return
-    }
-
-    stopPreviewAudio()
-
-    try {
-      const audio = new Audio(url)
-      previewAudioRef.current = audio
-      setPlayingBuiltinUrl(url)
-      const finishPreview = () => {
-        if (previewAudioRef.current === audio) {
-          stopPreviewAudio()
-        }
-      }
-      audio.onended = finishPreview
-      audio.onerror = finishPreview
-      void audio
-        .play()
-        .then(() => {
-          if (previewAudioRef.current !== audio) {
-            audio.pause()
-          }
-        })
-        .catch(finishPreview)
-    } catch {
-      stopPreviewAudio()
-    }
-  }
-
   const handleDelete = (item: UploadedMedia) => () => {
     remove({ item, detach: false })
   }
@@ -284,15 +182,12 @@ export function useMediaLibraryExtensions(
   }
 
   return {
-    BUILT_IN_SOUNDS,
+    BUILT_IN_MEDIA,
     upload,
     pendingCount,
     usedUrlsInShow,
     pendingForceDeleteItem,
     setPendingForceDeleteItem,
-    playingBuiltinUrl,
-    stopPreviewAudio,
-    toggleBuiltinPreview,
     handleUploadedItem,
     handleDelete,
     handleConfirmForceDelete,

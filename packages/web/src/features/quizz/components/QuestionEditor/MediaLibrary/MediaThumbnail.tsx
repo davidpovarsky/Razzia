@@ -4,7 +4,7 @@ import clsx from "clsx"
 import { Music, Video } from "lucide-react"
 
 interface Props {
-  media: UploadedMedia
+  media: UploadedMedia & { artworkUrl?: string }
   size?: "sm" | "lg"
 }
 
@@ -14,6 +14,17 @@ const MediaThumbnail = ({ media, size = "lg" }: Props) => {
     "bg-accent size-full object-cover",
     isLarge && "transition duration-300 group-hover:scale-105",
   )
+
+  if (media.type === MEDIA_TYPES.AUDIO && media.artworkUrl) {
+    return (
+      <img
+        src={media.artworkUrl}
+        alt={media.name}
+        loading="lazy"
+        className={previewClassName}
+      />
+    )
+  }
 
   if (media.type === MEDIA_TYPES.AUDIO) {
     return (

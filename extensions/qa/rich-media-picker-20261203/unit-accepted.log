@@ -1,0 +1,126 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions
+
+ ✓ src/server/media-library-metadata.test.ts (4 tests) 65ms
+ ✓ src/core/media-audio-preview.test.ts (11 tests) 30ms
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > fail-closed: blocks deletion when any sidecar file in extensions/quizzes/ is invalid
+[Sidecar] Failed to read sidecar at /tmp/razzia-media-lib-V5j1WH/extensions/quizzes/show-with-bad-sidecar.json: SyntaxError: Unexpected token 'I', "INVALID SIDECAR JSON" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at readSidecar (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/storage/sidecar.ts:123:56)
+    at loadAllShowsHealth (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:294:20)
+    at executeMediaDeleteTransaction (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:508:18)
+    at checkMediaDeleteSafety (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:1150:10)
+    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.test.ts:323:20
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > restart recovery: preserves insufficient legacy Media intent without mutating its namespace
+[MediaJournal] Failed reading journal media-crash-media-journal-crash-1.media-journal.json: Error: Missing or inconsistent physical media bindings
+    at recoverMediaDeleteJournals (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:1340:19)
+    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.test.ts:626:24
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)
+[MediaJournal] Failed reading journal media-crash-media-journal-crash-1.media-journal.json: Error: Missing or inconsistent physical media bindings
+    at recoverMediaDeleteJournals (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:1340:19)
+    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.test.ts:626:24
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)
+
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > Gate A4 (7): isolated coexistence - composite-save and media-delete journals do not misinterpret or delete each other
+[MediaJournal] Failed reading journal media-coexist-media-delete-uuid.media-journal.json: Error: Missing or inconsistent physical media bindings
+    at recoverMediaDeleteJournals (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:1340:19)
+    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.test.ts:891:27
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)
+[MediaJournal] Failed reading journal media-coexist-media-delete-uuid.media-journal.json: Error: Missing or inconsistent physical media bindings
+    at recoverMediaDeleteJournals (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:1340:19)
+    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.test.ts:891:27
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)
+
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > Bug B negative gap: crash between quarantine unlink and journal unlink does NOT restore dangling references to missing binary
+[MediaJournal] Failed reading journal media-lost-media.png-lost-journal-uuid.media-journal.json: Error: Missing or inconsistent physical media bindings
+    at recoverMediaDeleteJournals (/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.ts:1340:19)
+    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/src/server/media-library.test.ts:1003:22
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)
+
+ ✓ src/core/media-library-metadata.test.ts (7 tests) 35ms
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > Bug B: path traversal and forged paths in journal are rejected without touching files
+[MediaJournal] Invalid or unsafe cleanMediaName in journal traversal.media-journal.json: "../../secret.txt", preserving
+
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > Bug B: recoverStartupJournals halts server startup when critical recovery fails
+[MediaJournal] Invalid or unsafe quarantinePath in journal broken-startup.media-journal.json: "/tmp/razzia-media-lib-JOmtHp/extensions/quizzes/.journal/media-delete/quarantine/nonexistent", preserving
+[StartupRecovery] Server startup blocked: 1 critical journal(s) unresolved. Check journal files in .journal/
+[MediaJournal] Invalid or unsafe quarantinePath in journal broken-startup.media-journal.json: "/tmp/razzia-media-lib-JOmtHp/extensions/quizzes/.journal/media-delete/quarantine/nonexistent", preserving
+
+stdout | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > Gate 3: concurrent cross-family recovery (staged V2 save + media-delete) restores deterministically without data loss
+[StartupRecovery] Recovered 1 quiz journals and 1 media delete journals
+
+stderr | src/server/media-library.test.ts > Gate C: Persistent Media Catalog & Reference-Safe Deletion > recovers historic JSON Lottie transport metadata in memory without rewriting disk or accepting unrelated invalid fields
+[Sidecar] Warning: invalid V2 sidecar at /tmp/razzia-media-lib-D3sqsI/extensions/quizzes/json-lottie-revision-show.json: [
+  {
+    code: 'unrecognized_keys',
+    keys: [ 'unexpectedRootField' ],
+    path: [],
+    message: 'Unrecognized key: "unexpectedRootField"'
+  }
+]
+[Sidecar] Warning: invalid V2 sidecar at /tmp/razzia-media-lib-D3sqsI/extensions/quizzes/json-lottie-revision-show.json: [
+  {
+    code: 'unrecognized_keys',
+    keys: [ 'unexpectedCatalogField' ],
+    path: [ 'mediaCatalog', 0 ],
+    message: 'Unrecognized key: "unexpectedCatalogField"'
+  }
+]
+[Sidecar] Warning: invalid V2 sidecar at /tmp/razzia-media-lib-D3sqsI/extensions/quizzes/json-lottie-revision-show.json: [
+  {
+    code: 'custom',
+    path: [ 'mediaCatalog', 0, 'url' ],
+    message: 'errors:extensions.invalidMediaUrl'
+  }
+]
+
+ ✓ src/server/media-library.test.ts (21 tests) 858ms
+
+ Test Files  4 passed (4)
+      Tests  43 passed (43)
+   Start at  00:24:24
+   Duration  3.92s (transform 43%, import 41%, tests 15%, worker 1%)
+
+  Transform  transforming modules took 2.79s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

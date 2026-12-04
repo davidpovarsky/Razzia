@@ -1,0 +1,32 @@
+{
+  "browser": "148.0.7778.97",
+  "origin": "http://127.0.0.1:45505",
+  "fixture": "Actual shared MediaLibrary and audio controller; only query/editor data and upload callback are isolated. Real generated WAV decoding, real built-in assets, actual Tailwind CSS. StrictMode enabled.",
+  "checks": [
+    {
+      "name": "opening shared picker and rendering thumbnails never starts audio",
+      "passed": true
+    },
+    {
+      "name": "uploaded audio decodes, progresses, measures duration and never invents seamless looping",
+      "passed": true
+    },
+    {
+      "name": "volume, mute, pause and resume control the actual audition",
+      "passed": true
+    },
+    {
+      "name": "switching files stops and detaches the previous audio owner",
+      "passed": true
+    },
+    {
+      "name": "Stop releases the selected media source",
+      "passed": true
+    }
+  ],
+  "screenshots": [],
+  "pageErrors": [],
+  "complete": true,
+  "failure": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('media-preview-panel').getByLabel('Category', { exact: true })\n\n    at /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/rich-media-picker-20261203/browser-check.mjs:118:85",
+  "passed": false
+}

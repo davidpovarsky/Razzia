@@ -113,6 +113,7 @@ export const cardSoundEffectsSchema = z.partialRecord(
   z.enum(SOUND_EFFECT_IDS),
   cardAudioCueOverrideSchema,
 )
+
 export type CardSoundEffects = z.infer<typeof cardSoundEffectsSchema>
 
 export const cardAudioOverridesSchema = z.strictObject({
@@ -524,12 +525,33 @@ export const resolveQuestionDecoration = (
 
 // ── 4. Per-Show Logical Media Catalog ───────────────────────────────────────
 
+export const MEDIA_LIBRARY_CATEGORIES = [
+  "music",
+  "sfx",
+  "background",
+  "other",
+] as const
+
+/** Optional owner-authored library descriptions; missing values remain unknown. */
+export const mediaLibraryMetadataSchema = z.strictObject({
+  category: z.enum(MEDIA_LIBRARY_CATEGORIES).optional(),
+  tags: z.array(z.string().trim().min(1).max(48)).max(12).optional(),
+  mood: z.string().trim().min(1).max(48).optional(),
+  durationSeconds: z.number().positive().max(86400).optional(),
+  loop: z.boolean().optional(),
+  // This is an explicit author declaration, never inferred from loop playback.
+  seamlessLoop: z.boolean().optional(),
+})
+
+export type MediaLibraryMetadata = z.infer<typeof mediaLibraryMetadataSchema>
+
 export const showMediaCatalogItemSchema = z.strictObject({
   name: z.string().min(1).max(260),
   url: safeMediaUrlSchema,
   type: z.enum(["image", "audio", "video", "lottie"]),
   addedAt: z.number().int().nonnegative().optional(),
   lottieMeta: lottieMetaSchema.optional(),
+  library: mediaLibraryMetadataSchema.optional(),
 })
 
 export type ShowMediaCatalogItem = z.infer<typeof showMediaCatalogItemSchema>

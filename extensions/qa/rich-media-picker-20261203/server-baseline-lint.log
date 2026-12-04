@@ -1,0 +1,127 @@
+
+  x eslint(init-declarations): Variable 'prepared' should be initialized on declaration.
+    ,-[extensions/src/server/media-library.ts:92:7]
+ 91 |
+ 92 |   let prepared: DurableImage
+    :       ^^^^^^^^^^^^^^^^^^^^^^
+ 93 |   try {
+    `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/src/server/media-library.ts:160:21]
+ 159 | }) {
+ 160 |   const temporary = quarantine + "." + uuidv7() + ".restore"
+     :                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 161 |   fs.copyFileSync(quarantine, temporary, fs.constants.COPYFILE_EXCL)
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/src/server/media-library.ts:782:15]
+ 781 |               getPath,
+ 782 |               "media/" + cleanMediaName,
+     :               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 783 |             )
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+      ,-[extensions/src/server/media-library.ts:1519:17]
+ 1518 |                 getPath,
+ 1519 |                 "media/" + cleanMediaName,
+      :                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 1520 |               )
+      `----
+  help: Use template literals instead of string concatenation.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/server/media-library.ts:68:1]
+ 67 |     (actual.dev === expected.dev && actual.ino === expected.ino))
+ 68 | class StagedMediaJournalPreserved extends Error {}
+    : ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 69 |
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/server/media-library.ts:73:5]
+ 72 |     const current = readDurableFile(file)
+ 73 |     return current !== null && sameDurableImage(current, expected)
+    :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 74 |   } catch {
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/server/media-library.ts:86:3]
+ 85 |   const raw = JSON.stringify(entry, null, 2)
+ 86 |   if (entry.durability !== "linux-fsync-v1") {
+    :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 87 |     fs.writeFileSync(temporary, raw, "utf8")
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/server/media-library.ts:89:5]
+ 88 |     fs.renameSync(temporary, file)
+ 89 |     return null
+    :     ^^^^^^^^^^^
+ 90 |   }
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/server/media-library.ts:93:3]
+ 92 |   let prepared: DurableImage
+ 93 |   try {
+    :   ^^^^^
+ 94 |     prepared = writeDurableExclusive(temporary, raw)
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/server/media-library.ts:168:5]
+ 167 |     )
+ 168 |     if (!sameBinary(restored, entry.binary, false)) {
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 169 |       throw new Error("Restored binary differs from original bytes")
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/server/media-library.ts:534:3]
+ 533 |   const journalPrefix = `media-${cleanMediaName}-`
+ 534 |   if (
+     :   ^^^^
+ 535 |     fs.existsSync(journalParent) &&
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/server/media-library.ts:577:3]
+ 576 |     options?.deleteMediaFn !== undefined
+ 577 |   try {
+     :   ^^^^^
+ 578 |     if (durable) {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/server/media-library.ts:711:3]
+ 710 |   ])
+ 711 |   if (durable) {
+     :   ^^^^^^^^^^^^^^
+ 712 |     const prepared = physicalBindings.flatMap((binding) => [
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+      ,-[extensions/src/server/media-library.ts:1044:5]
+ 1043 |     commitFencePending = durable
+ 1044 |     if (durable) {
+      :     ^^^^^^^^^^^^^^
+ 1045 |       syncCommittedMediaDelete(getPath, physicalBindings, mediaFilePath)
+      `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+      ,-[extensions/src/server/media-library.ts:1299:7]
+ 1298 |         (process.platform === "linux" && targetQuarantinePath !== null)
+ 1299 |       if (durable) {
+      :       ^^^^^^^^^^^^^^
+ 1300 |         requireLinuxFences()
+      `----
+
+Found 0 warnings and 15 errors.
+Finished in 3.1s on 1 file with 233 rules using 4 threads.

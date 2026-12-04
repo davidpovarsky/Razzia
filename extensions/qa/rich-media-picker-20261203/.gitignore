@@ -1,0 +1,4 @@
+browser-output/
+fixture-locales.json
+.vite-cache/
+*.tsbuildinfo

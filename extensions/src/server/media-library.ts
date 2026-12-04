@@ -1954,6 +1954,7 @@ export function associateMediaWithShow(
     type: item.type,
     addedAt: item.addedAt,
     lottieMeta: item.lottieMeta,
+    library: item.library,
   })
   const existing = readSidecar(getPath, quizId)
 
@@ -1971,6 +1972,18 @@ export function associateMediaWithShow(
       ...catalogItem,
       addedAt: catalogItem.addedAt ?? Date.now(),
     })
+  } else if (catalogItem.library !== undefined) {
+    const index = currentCatalog.findIndex(
+      (entry) =>
+        entry.url === catalogItem.url && entry.name === catalogItem.name,
+    )
+
+    if (index >= 0) {
+      currentCatalog[index] = {
+        ...currentCatalog[index],
+        library: catalogItem.library,
+      }
+    }
   }
 
   const updated: AnyQuizExtras = {
