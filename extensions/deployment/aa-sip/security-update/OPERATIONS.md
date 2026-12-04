@@ -18,7 +18,7 @@ Do not use the initial deploy stage or deploy rollback commands for this update:
 
 ## Review and prepare on the authorized production host
 
-Verify the externally supplied archive SHA-256 before extraction. Extract to a new directory without restoring archive ownership. The examples assume the verified bundle is /root/tadazz-sip-security-84a08c37-20261203. Choose a new SIP_STAGE if that staging directory already exists.
+Verify the externally supplied archive SHA-256 before extraction. Extract to a new directory without restoring archive ownership. The examples assume the verified bundle is /root/tadazz-sip-security-84a08c37-readiness-20261204. Choose a new SIP_STAGE if that staging directory already exists.
 
 Keep preparation and activation in one reviewed root shell holding the existing deployment lock. Revalidate before activation if preparation and activation are separate sessions.
 
@@ -26,8 +26,8 @@ Keep preparation and activation in one reviewed root shell holding the existing 
     export PATH=/usr/sbin:/usr/bin:/sbin:/bin
     test "$(id -u)" -eq 0
     umask 077
-    SIP_BUNDLE=/root/tadazz-sip-security-84a08c37-20261203
-    SIP_STAGE=/root/tadazz-sip-security-stage-84a08c37-20261203
+    SIP_BUNDLE=/root/tadazz-sip-security-84a08c37-readiness-20261204
+    SIP_STAGE=/root/tadazz-sip-security-stage-84a08c37-readiness-20261204
     exec 9>/run/lock/tadazz-aa-sip-deploy.lock
     flock -n 9
     (cd "$SIP_BUNDLE" && sha256sum --check --strict SHA256SUMS)
@@ -48,18 +48,8 @@ Keep preparation and activation in one reviewed root shell holding the existing 
     sip_ipv6_rule() {
         /usr/sbin/ip6tables -w 5 "$1" OUTPUT -m owner --uid-owner "$SIP_ASTERISK_UID" -m comment --comment tadazz-aa-sip-asterisk -j DROP
     }
-    sip_gateway_ready() {
-        timeout 10 python3 - <<'PYREADY'
-    import socket, subprocess, time
-    while True:
-        try:
-            subprocess.run(["systemctl", "is-active", "--quiet", "tadazz-aa-sip-fastagi.service"], check=True, timeout=1)
-            with socket.create_connection(("127.0.0.1", 3188), timeout=1):
-                break
-        except (OSError, subprocess.SubprocessError):
-            time.sleep(0.25)
-    PYREADY
-    }
+    sip_gateway_ready
+
 
 Confirm the actual module output says func_env.so is loaded and that the dedicated instance is Asterisk 20. Check that no unrelated stock Asterisk service/process shares this service UID before extending its IPv6 deny.
 
@@ -67,7 +57,7 @@ The Asterisk unit currently permits AF_INET/AF_NETLINK/AF_UNIX, already excludin
 
 ## Graceful drain
 
-The helper calls only the dedicated Asterisk control socket. It asks Asterisk to stop accepting new calls while existing calls finish. It waits at most 45 seconds for a clean inactive state with MainPID 0. If the drain cannot complete, it cancels shutdown, restores the original service if a clean stop raced the cancellation, and returns 75. No source/rule changes have occurred at that point. Continue independent work and retry the update later; do not force a call to hang up.
+The helper calls only the dedicated Asterisk control socket. It asks Asterisk to stop accepting new calls while existing calls finish. It waits at most 45 seconds for a clean inactive state with MainPID 0. If the drain cannot complete, it cancels shutdown, restores the original service if a clean stop raced the cancellation, and returns 75 only after cancellation or restart succeeds. A failed abort with an active process returns an error instead of claiming that call admission has resumed. No source/rule changes have occurred at that point. Continue independent work and retry the update later; do not force a call to hang up.
 
     sip_graceful_drain 45 || exit "$?"
 
@@ -84,7 +74,7 @@ Keep Asterisk stopped until the gateway, rule and dialplan are ready. Install th
     systemctl restart tadazz-aa-sip-fastagi.service
     sip_gateway_ready
 
-The readiness helper requires an active unit and a loopback TCP listener within ten seconds. It sends no application data or credentials. Do not start Asterisk or advance to the new dialplan if gateway readiness fails.
+The readiness helper is sourced from operator-functions.bash. It inspects an active/running unit, stable MainPID and process start identity, the staged non-root FastAGI UID, the same network namespace, and exactly one 127.0.0.1:3188 listener exclusively owned by that PID. Its polling budget is ten seconds with a twelve-second outer bound. It opens no TCP connection, sends no AGI data and reads no credential content. The preflight runs the same helper before drain, so a platform-observation mismatch blocks before service changes. Do not start Asterisk or advance to the new dialplan if gateway readiness fails.
 
 Add only the exact missing IPv6 rule; mark it only after this update added it.
 
@@ -107,7 +97,7 @@ Keep AGI wire debugging disabled: it can expose credential replies and keypad in
 
 ## Rollback preserving calls and credentials
 
-After a failed command, do not resume the activation sequence. If the original shell exited, open a new reviewed root shell, reacquire the deployment lock, set the same SIP_BUNDLE and SIP_STAGE, source operator-functions.bash, and reconstruct SIP_ASTERISK_UID, sip_ipv6_rule and sip_gateway_ready using the preflight definitions. Do not run prepare again or require an all-before hash state after a partial update; the private staged before/after files are the recovery source.
+After a failed command, do not resume the activation sequence. If the original shell exited, open a new reviewed root shell, reacquire the deployment lock, set the same SIP_BUNDLE and SIP_STAGE, source operator-functions.bash, and reconstruct SIP_ASTERISK_UID and sip_ipv6_rule using the preflight definitions; sip_gateway_ready is loaded by sourcing the bundled operator-functions.bash. Do not run prepare again or require an all-before hash state after a partial update; the private staged before/after files are the recovery source.
 
 If Asterisk has restarted, use the same bounded graceful drain first. If active calls prevent drain, abort shutdown and defer rather than forcing termination. If it is already cleanly inactive, do not run a forced stop. Preserve the staging folder throughout.
 
@@ -130,6 +120,12 @@ Repeat gateway readiness, installed health, web/Yemot checks and a real call. Do
 
 ## Package validation and limits
 
-Runtime evidence includes five stateful firewall cases, four renderer cases and 21 FastAGI/renderer cases. Handoff tests add eleven isolated preparation cases and five simulated-service drain cases. Preparation tests verify private rollback copies, source/backup/credential-metadata drift, current-DID preservation and fail-closed scope. Drain tests verify clean completion, busy-call cancellation, stop/abort race recovery and failed-command cancellation.
+Runtime evidence includes five stateful firewall cases, four renderer cases and 21 FastAGI/renderer cases. Handoff tests add eleven isolated preparation cases and six simulated-service drain cases and eleven readiness metadata cases. Preparation tests verify private rollback copies, source/backup/credential-metadata drift, current-DID preservation and fail-closed scope. Drain tests verify clean completion, busy-call cancellation, stop/abort race recovery and failed-command cancellation, and failed-abort reporting. Readiness tests cover the valid owned loopback listener, malformed/inactive metadata, wrong UID/PID/address/namespace, restarts and PID reuse, bounded retries, and the absence of a root TCP probe.
 
 The archive contains only source, tooling, instructions and sanitized fixture evidence. No production files were read by its build, no production call was made and no update was activated during packaging. Actual installed-baseline reconciliation, service readiness and real-call acceptance remain deployment gates.
+
+## Readiness correction after the first production attempt
+
+The existing firewall places an owner-specific DROP on loopback port3188 for every UID except the dedicated Asterisk UID. A root socket-connect probe is therefore not a valid FastAGI readiness test. The observed first attempt and recovery are retained separately by the release owner; that attempt does not establish successful application of the security update. The runtime payload, old/new file pins and credential-preservation scope are unchanged by this correction.
+
+Before another activation, reconcile actual installed hashes and service health, use a new verified operator bundle, and run its read-only gateway readiness check while the original service is still running. Do not relax the firewall, substitute a broad unauthenticated AGI handshake, regenerate credentials or treat an active unit alone as a complete readiness proof. After Asterisk starts, allow the installed full health check a bounded startup window; real IL/UK calls and existing Yemot behavior remain separate acceptance gates.

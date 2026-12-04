@@ -21,6 +21,8 @@ if command=="fake-cli":
         if state["scenario"]=="command-error":result=1
     elif args[0]=="core abort shutdown" and state["scenario"]=="race":
         state["state"]="inactive"
+    elif args[0]=="core abort shutdown" and state["scenario"]=="abort-error":
+        result=1
 elif args[0]=="is-active":
     result=0 if state["state"]=="active" else 3
 elif args[0]=="show":
@@ -80,6 +82,15 @@ class DrainTest(unittest.TestCase):
         self.assertEqual(result.returncode,75,result.stderr)
         self.assertEqual(state["state"],"active")
         self.assertIn(["fake-cli","core abort shutdown"],state["calls"])
+
+    def test_failed_abort_does_not_claim_admission_was_restored(self):
+        result,state=self.run_scenario("abort-error")
+        self.assertEqual(result.returncode,1,result.stderr)
+        self.assertEqual(state["state"],"active")
+        self.assertIn("admission state requires inspection",result.stderr)
+        self.assertNotIn("original service remains active",result.stderr)
+        self.assertFalse(any(call[0]=="systemctl" and call[1] in ["stop","restart","start"]
+                             for call in state["calls"]))
 
     def test_invalid_deadline_does_not_call_any_service(self):
         result,state=self.run_scenario("busy",0)
