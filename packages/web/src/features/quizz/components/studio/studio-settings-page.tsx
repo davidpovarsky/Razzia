@@ -19,6 +19,8 @@ import {
 } from "@razzia/extensions/core"
 import { ShowThemeSettings } from "./show-theme-settings"
 import { SoundPackSettings } from "./sound-pack-settings"
+import { withMoodBackground } from "./mood-preset-background"
+import type { MoodBackgroundFill } from "./mood-preset-model"
 import { withLeaderboardPolicy } from "./studio-leaderboard-settings"
 import { AudioCuesSection } from "@razzia/extensions/editor"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
@@ -69,6 +71,11 @@ export const StudioSettingsPage = () => {
     setExtras((previous) =>
       previous ? { ...previous, audio: updated.audio } : previous,
     )
+  }
+  const changeMoodBackground = (fill: MoodBackgroundFill | null) => {
+    updateDefaults({
+      showTheme: withMoodBackground(defaults.showTheme, fill),
+    })
   }
   const [tadazzMediaPickerOpen, setTadazzMediaPickerOpen] = useState(false)
   const tadazzBackground =
@@ -254,7 +261,11 @@ export const StudioSettingsPage = () => {
           </div>
         </div>
 
-        <SoundPackSettings />
+        <SoundPackSettings
+          onMoodBackgroundChange={
+            isLegacyShowRollback(defaults) ? undefined : changeMoodBackground
+          }
+        />
         <ShowThemeSettings />
         <Card className="flex w-full max-w-none flex-col p-6 md:p-8">
           <LobbyPresentationSettings

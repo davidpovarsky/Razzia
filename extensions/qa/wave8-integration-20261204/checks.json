@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "name": "integrated-web-common-socket-unit",
+      "exitCode": 0,
+      "seconds": 28.72
+    },
+    {
+      "name": "fill-package-unit",
+      "exitCode": 0,
+      "seconds": 7.88
+    },
+    {
+      "name": "web-types",
+      "exitCode": 0,
+      "seconds": 15.6
+    },
+    {
+      "name": "socket-types",
+      "exitCode": 0,
+      "seconds": 6.6
+    },
+    {
+      "name": "current-lint",
+      "exitCode": 1,
+      "seconds": 8.62,
+      "files": 61
+    },
+    {
+      "name": "baseline-lint",
+      "exitCode": 1,
+      "seconds": 11.97,
+      "files": 42
+    }
+  ]
+}

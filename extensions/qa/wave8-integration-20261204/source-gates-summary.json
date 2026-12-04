@@ -1,0 +1,68 @@
+{
+  "sourceCheckpointParent": "5f319a2d949039a84343e2201d4547c3fdf487b2",
+  "steps": [
+    {
+      "name": "integrated-web-common-socket-unit",
+      "exitCode": 0,
+      "seconds": 28.72
+    },
+    {
+      "name": "fill-package-unit",
+      "exitCode": 0,
+      "seconds": 7.88
+    },
+    {
+      "name": "web-types",
+      "exitCode": 0,
+      "seconds": 15.6
+    },
+    {
+      "name": "socket-types",
+      "exitCode": 0,
+      "seconds": 6.6
+    },
+    {
+      "name": "current-lint",
+      "exitCode": 1,
+      "seconds": 8.62,
+      "files": 61
+    },
+    {
+      "name": "baseline-lint",
+      "exitCode": 1,
+      "seconds": 11.97,
+      "files": 42
+    }
+  ],
+  "logs": {
+    "integrated-web-common-socket-unit": {
+      "bytes": 2718,
+      "sha256": "526564f99dafcebd04e8997f87b327287be5b4974fd7232be35da922c3204f8c",
+      "summary": [
+        "Test Files  9 passed (9)",
+        "Tests  88 passed (88)"
+      ]
+    },
+    "fill-package-unit": {
+      "bytes": 2273,
+      "sha256": "d017881eb182b387b39a9947c0752ea3b506f344c9a5ebe98c8284a006abb475",
+      "summary": [
+        "Test Files  11 passed (11)",
+        "Tests  109 passed (109)"
+      ]
+    },
+    "web-types": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "socket-types": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "newLintDiagnostics": 0,
+  "preexistingLintDiagnostics": 50,
+  "buildAndNativeFillBrowser": "pending"
+}
