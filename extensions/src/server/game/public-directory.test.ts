@@ -124,7 +124,7 @@ describe("reconciled branch seating directory", () => {
     expect(getDirectory("web-only")).not.toHaveProperty("dialNumber")
   })
 
-  it("uses the UK shared line with a hidden code and registered names by default", () => {
+  it("uses the UK shared line with the room PIN and registered names by default", () => {
     const extras = fixture()
     extras.scenes = {}
     const session = new ExtensionGameSession("test-default-lobby", extras)
@@ -132,7 +132,7 @@ describe("reconciled branch seating directory", () => {
     expect(policy).toEqual({
       joinMode: "phone-only",
       phoneRegion: "uk",
-      showPin: false,
+      showPin: true,
       playerDisplay: "registered",
     })
     const registered = entry("Registered contestant")
@@ -145,7 +145,7 @@ describe("reconciled branch seating directory", () => {
     })
     expect(live).toMatchObject({
       dialNumber: "+442079460000",
-      showPin: false,
+      showPin: true,
       roster: [
         {
           id: registered.rosterPlayerId,
@@ -156,6 +156,13 @@ describe("reconciled branch seating directory", () => {
     })
     expect(live.roster).toHaveLength(1)
     expect(live.roster?.[0]).not.toHaveProperty("phoneE164")
+    expect(
+      buildFullShowDirectory(extras, [], {
+        presentation: { ...policy, showPin: false },
+        getAssignedDialNumber: () => undefined,
+        getSharedDialNumber: () => "+442079460000",
+      }).showPin,
+    ).toBe(false)
   })
 
   it("changes the public lobby from the host override while keeping the other line private", () => {

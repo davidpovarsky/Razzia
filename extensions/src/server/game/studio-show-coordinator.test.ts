@@ -147,6 +147,42 @@ describe("StudioShowCoordinator", () => {
     },
   ]
   const questionIds = [q1Id, q2Id, q3Id]
+  it("lets only the host jump forward and cancels the previous timer", () => {
+    const onStartQuestion = vi.fn()
+    const cancelActiveVote = vi.fn(() => true)
+    const coordinator = new StudioShowCoordinator({
+      timeline,
+      scenes,
+      questionIds,
+      defaults: dummyDefaults,
+      callbacks: {
+        onStartQuestion,
+        onFinish: vi.fn(),
+        onBroadcastState: vi.fn(),
+      },
+    })
+    const session = new ExtensionGameSession("jump-test", null)
+    session.setShowCoordinator(coordinator)
+    session.setDelegate({ cancelActiveVote })
+    coordinator.start()
+    const command = {
+      v: 1,
+      gameId: "jump-test",
+      action: "JUMP_TIMELINE",
+      payload: { stepIndex: 3, fromIndex: 0, epoch: coordinator.currentEpoch },
+      requestId: "first-jump",
+    }
+    expect(() => session.handleCommand(command, false)).toThrow("unauthorized")
+    expect(session.handleCommand(command, true).success).toBe(true)
+    expect(coordinator.currentIndex).toBe(3)
+    expect(onStartQuestion).toHaveBeenCalledExactlyOnceWith(1)
+    expect(cancelActiveVote).toHaveBeenCalledTimes(1)
+    vi.advanceTimersByTime(5000)
+    expect(coordinator.currentIndex).toBe(3)
+    expect(coordinator.jumpForward(0, 3, cancelActiveVote)).toBe(false)
+    expect(coordinator.jumpForward(5, 0, cancelActiveVote)).toBe(false)
+  })
+
   it("hands the paused terminal finale clock to the product ending without replay", () => {
     vi.setSystemTime(100000)
     const finished = vi.fn()

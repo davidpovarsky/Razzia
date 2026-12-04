@@ -1063,6 +1063,21 @@ export class ExtensionGameSession {
         break
       }
 
+      case "JUMP_TIMELINE": {
+        const ok = this.showCoordinator?.jumpForward(
+          command.payload.stepIndex,
+          command.payload.fromIndex,
+          () => {
+            this.delegate?.cancelActiveVote?.()
+            this.latestRevealDistribution = null
+            this.viewingHistoryIndex = null
+          },
+        )
+        if (!ok) throw new Error("errors:extensions.sceneSkipFailed")
+        this.seq += 1
+        break
+      }
+
       case "SKIP_QUESTION": {
         if (this.phase === "responses" || this.phase === "leaderboard") {
           throw new Error("errors:extensions.cannotSkipScoredQuestion")
