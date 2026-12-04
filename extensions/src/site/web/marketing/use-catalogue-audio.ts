@@ -87,16 +87,27 @@ export function useCatalogueAudio({
     [screenKey],
   )
 
+  // Mute follows the shared player's clock semantics: an explicitly started
+  // background keeps its position/deadline at zero gain. A silent mount has no
+  // music owner yet, so hover never activates playback.
+  const playbackActivated = enabled || music.current !== null
   useEffect(() => {
-    if (!enabled || !track || closed) {
+    if (music.current && track) {
+      music.current.volume = enabled
+        ? calibratedMusicVolume(track.url, track.volume)
+        : 0
+    }
+    if (!enabled) {
+      effect.current?.pause()
+      effect.current?.removeAttribute("src")
+      effect.current?.load()
+    }
+  }, [enabled, track])
+
+  useEffect(() => {
+    if (!playbackActivated || !track || closed) {
       music.current?.pause()
       music.current?.removeAttribute("src")
-
-      if (!enabled) {
-        effect.current?.pause()
-        effect.current?.removeAttribute("src")
-      }
-
       return
     }
 
@@ -105,7 +116,9 @@ export function useCatalogueAudio({
     element.pause()
     element.src = track.url
     element.loop = track.loop
-    element.volume = calibratedMusicVolume(track.url, track.volume)
+    element.volume = enabledRef.current
+      ? calibratedMusicVolume(track.url, track.volume)
+      : 0
     element.currentTime = track.startOffsetSeconds
     let active = true
     let durationTimer: number | undefined
@@ -132,7 +145,7 @@ export function useCatalogueAudio({
       if (durationTimer !== undefined) window.clearTimeout(durationTimer)
       element.pause()
     }
-  }, [enabled, track, screenKey, closed])
+  }, [playbackActivated, track, screenKey, closed])
 
   useEffect(
     () => () => {
