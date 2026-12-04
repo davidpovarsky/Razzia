@@ -136,15 +136,15 @@ export const PhotoCardGrid = ({
   })()
   const votingPhotoHeightPx = (() => {
     if (isUltraCompact) {
-      return Math.min(56, Math.max(40, Math.floor(availableHeight * 0.09)))
+      return Math.min(88, Math.max(56, Math.floor(availableHeight * 0.16)))
     }
 
     if (isNarrowMobile || isPortrait) {
-      return Math.min(84, Math.max(50, Math.floor(availableHeight * 0.11)))
+      return Math.min(110, Math.max(64, Math.floor(availableHeight * 0.18)))
     }
 
     if (isCompact) {
-      return Math.min(110, Math.max(64, Math.floor(availableHeight * 0.16)))
+      return Math.min(140, Math.max(80, Math.floor(availableHeight * 0.22)))
     }
 
     return 160
@@ -275,7 +275,7 @@ export const PhotoCardGrid = ({
                 )}
               >
                 {/* Top bar inside Hero */}
-                <div className="z-10 mb-1 flex w-full items-center justify-between gap-1.5">
+                <div className="z-10 mb-1 flex w-full shrink-0 flex-wrap items-center justify-between gap-1.5">
                   <span
                     className={clsx(
                       "flex size-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-black/35 text-xs font-black text-white shadow-md sm:size-7 sm:text-sm",
@@ -306,7 +306,11 @@ export const PhotoCardGrid = ({
                     </span>
                   </span>
 
-                  <div className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md sm:text-xs">
+                  <div
+                    className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md sm:text-xs"
+                    data-testid={`photo-card-overlay-${index}`}
+                    data-studio-element="results"
+                  >
                     <span>{winner.percentage}%</span>
                     <span className="text-white/80">
                       ({voteLabel(winner.count)})
@@ -316,7 +320,9 @@ export const PhotoCardGrid = ({
 
                 {/* Photo frame inside Hero */}
                 <div
-                  className="relative flex w-full items-center justify-center overflow-hidden rounded-lg border border-black/20 shadow-inner sm:rounded-xl"
+                  className="relative flex min-h-0 w-full shrink items-center justify-center overflow-hidden rounded-lg border border-black/20 shadow-inner sm:rounded-xl"
+                  data-testid={`photo-card-media-${index}`}
+                  data-media-kind={showImage ? "image" : "text"}
                   style={{
                     backgroundColor: cardBg,
                     height: `${heroPhotoHeightPx}px`,
@@ -338,34 +344,35 @@ export const PhotoCardGrid = ({
                       }
                       className="h-full w-full rounded-lg object-contain p-1 transition-transform duration-300"
                     />
+                  ) : showImage ? (
+                    <div
+                      className="flex flex-col items-center justify-center gap-1 p-2 text-white/80"
+                      data-testid={`photo-card-image-error-${index}`}
+                      role="img"
+                      aria-label={winner.alt || winner.label}
+                    >
+                      <ImageOff
+                        className="size-6 sm:size-8"
+                        aria-hidden="true"
+                      />
+                      {!showText && (
+                        <span className="text-xs leading-tight font-semibold break-words">
+                          {winner.alt || winner.label}
+                        </span>
+                      )}
+                    </div>
                   ) : (
-                    <div className="flex flex-col items-center justify-center gap-1 p-2 text-white/80">
-                      <ImageOff className="size-6 sm:size-8" />
-                      <span className="text-xs leading-tight font-semibold break-words">
-                        {winner.alt || winner.label}
-                      </span>
-                    </div>
+                    <p
+                      className="w-full px-2 text-center text-sm leading-tight font-black break-words text-white drop-shadow-md sm:text-lg md:text-xl"
+                      data-testid={`photo-card-caption-${index}`}
+                    >
+                      {winner.label}
+                    </p>
                   )}
-
-                  {/* Overlay percentage */}
-                  <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-1 text-center sm:p-1.5"
-                    data-testid={`photo-card-overlay-${index}`}
-                    data-studio-element="results"
-                  >
-                    <div className="flex items-baseline justify-center gap-1.5 text-white">
-                      <span className="text-base font-black drop-shadow-md sm:text-xl md:text-2xl">
-                        {winner.percentage}%
-                      </span>
-                      <span className="text-[10px] font-semibold text-white/90 sm:text-xs">
-                        ({voteLabel(winner.count)})
-                      </span>
-                    </div>
-                  </div>
                 </div>
 
-                {/* Caption text */}
-                {showText ? (
+                {/* Image captions stay separate; text-only answers occupy the card body. */}
+                {showImage && showText ? (
                   <div className="mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
                     <p
                       className="w-full text-center text-[11px] leading-tight font-black break-words text-white drop-shadow-md sm:text-xs md:text-sm"
@@ -374,9 +381,9 @@ export const PhotoCardGrid = ({
                       {winner.label}
                     </p>
                   </div>
-                ) : (
+                ) : showImage ? (
                   <span className="sr-only">{winner.label}</span>
-                )}
+                ) : null}
 
                 {/* Bottom vote bar */}
                 <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/25 sm:mt-1.5 sm:h-2">
@@ -451,14 +458,20 @@ export const PhotoCardGrid = ({
                     >
                       {label}
                     </span>
-                    <span className="rounded-full bg-black/35 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
-                      {voteLabel(runner.count)}
+                    <span
+                      className="rounded-full bg-black/35 px-1.5 py-0.5 text-[10px] font-bold text-white"
+                      data-testid={`photo-card-overlay-${index}`}
+                      data-studio-element="results"
+                    >
+                      {runner.percentage}% ({voteLabel(runner.count)})
                     </span>
                   </div>
 
                   {/* Photo Frame */}
                   <div
-                    className="relative flex w-full items-center justify-center overflow-hidden rounded-md border border-black/15 shadow-inner sm:rounded-lg"
+                    className="relative flex min-h-0 w-full shrink items-center justify-center overflow-hidden rounded-md border border-black/15 shadow-inner sm:rounded-lg"
+                    data-testid={`photo-card-media-${index}`}
+                    data-media-kind={showImage ? "image" : "text"}
                     style={{
                       backgroundColor: cardBg,
                       height: `${runnerPhotoHeightPx}px`,
@@ -482,29 +495,35 @@ export const PhotoCardGrid = ({
                         }
                         className="h-full w-full rounded-md object-contain p-0.5 transition-transform duration-300"
                       />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center gap-0.5 p-1 text-white/80">
-                        <ImageOff className="size-4 sm:size-5" />
-                        <span className="text-[10px] leading-tight font-semibold break-words">
-                          {runner.alt || runner.label}
-                        </span>
+                    ) : showImage ? (
+                      <div
+                        className="flex flex-col items-center justify-center gap-0.5 p-1 text-white/80"
+                        data-testid={`photo-card-image-error-${index}`}
+                        role="img"
+                        aria-label={runner.alt || runner.label}
+                      >
+                        <ImageOff
+                          className="size-4 sm:size-5"
+                          aria-hidden="true"
+                        />
+                        {!showText && (
+                          <span className="text-[10px] leading-tight font-semibold break-words">
+                            {runner.alt || runner.label}
+                          </span>
+                        )}
                       </div>
+                    ) : (
+                      <p
+                        className="w-full px-1 text-center text-xs leading-tight font-bold break-words text-white drop-shadow-md sm:text-sm"
+                        data-testid={`photo-card-caption-${index}`}
+                      >
+                        {runner.label}
+                      </p>
                     )}
-
-                    {/* Percentage overlay */}
-                    <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-0.5 text-center"
-                      data-testid={`photo-card-overlay-${index}`}
-                      data-studio-element="results"
-                    >
-                      <span className="text-xs font-black text-white drop-shadow-md sm:text-sm">
-                        {runner.percentage}%
-                      </span>
-                    </div>
                   </div>
 
                   {/* Caption */}
-                  {showText ? (
+                  {showImage && showText ? (
                     <div className="mt-1 flex w-full flex-col items-center justify-center px-0.5">
                       <p
                         className="w-full text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs"
@@ -513,9 +532,9 @@ export const PhotoCardGrid = ({
                         {runner.label}
                       </p>
                     </div>
-                  ) : (
+                  ) : showImage ? (
                     <span className="sr-only">{runner.label}</span>
-                  )}
+                  ) : null}
 
                   {/* Vote bar */}
                   <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/20 sm:h-1.5">
@@ -649,6 +668,23 @@ export const PhotoCardGrid = ({
                     {label}
                   </span>
 
+                  {/* Keep the distribution legible without covering authored media. */}
+                  {hasResults && pct !== undefined && (
+                    <div
+                      className="flex min-w-0 flex-wrap items-baseline justify-center gap-x-1 text-white"
+                      data-testid={`photo-card-overlay-${index}`}
+                      data-studio-element="results"
+                    >
+                      <span className="text-xs font-black drop-shadow-md sm:text-sm">
+                        {pct}%
+                      </span>
+                      {count !== undefined && (
+                        <span className="text-[10px] font-semibold text-white/80">
+                          ({voteLabel(count)})
+                        </span>
+                      )}
+                    </div>
+                  )}
                   {correct !== undefined && (
                     <span
                       data-testid={`photo-card-verdict-${index}`}
@@ -672,6 +708,8 @@ export const PhotoCardGrid = ({
                 {/* Photo Frame */}
                 <div
                   className="relative flex min-h-0 w-full shrink items-center justify-center overflow-hidden rounded-lg border border-black/15 shadow-inner sm:rounded-xl"
+                  data-testid={`photo-card-media-${index}`}
+                  data-media-kind={showImage ? "image" : "text"}
                   style={{
                     backgroundColor: cardBg,
                     height: `${votingPhotoHeightPx}px`,
@@ -693,38 +731,35 @@ export const PhotoCardGrid = ({
                       }
                       className="h-full w-full rounded-lg object-contain p-0.5 transition-transform duration-300 group-hover:scale-105 sm:p-1"
                     />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center gap-1 p-1.5 text-white/80">
-                      <ImageOff className="size-5 sm:size-7" />
-                      <span className="line-clamp-1 text-[10px] font-semibold sm:text-xs">
-                        {visual?.alt || answer}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Percentage progress overlay inside photo frame when revealed in zero-votes state */}
-                  {hasResults && pct !== undefined && (
+                  ) : showImage ? (
                     <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1 text-center sm:p-1.5"
-                      data-testid={`photo-card-overlay-${index}`}
-                      data-studio-element="results"
+                      className="flex flex-col items-center justify-center gap-1 p-1.5 text-white/80"
+                      data-testid={`photo-card-image-error-${index}`}
+                      role="img"
+                      aria-label={visual?.alt || answer}
                     >
-                      <div className="flex items-baseline justify-center gap-1 text-white">
-                        <span className="text-sm font-black drop-shadow-md sm:text-lg md:text-xl">
-                          {pct}%
+                      <ImageOff
+                        className="size-5 sm:size-7"
+                        aria-hidden="true"
+                      />
+                      {!showText && (
+                        <span className="text-[10px] leading-tight font-semibold break-words sm:text-xs">
+                          {visual?.alt || answer}
                         </span>
-                        {count !== undefined && (
-                          <span className="text-[10px] font-semibold text-white/80 sm:text-xs">
-                            ({voteLabel(count)})
-                          </span>
-                        )}
-                      </div>
+                      )}
                     </div>
+                  ) : (
+                    <p
+                      className="w-full px-1.5 text-center text-sm leading-tight font-bold break-words text-white drop-shadow-md sm:text-base md:text-lg"
+                      data-testid={`photo-card-caption-${index}`}
+                    >
+                      {answer}
+                    </p>
                   )}
                 </div>
 
                 {/* Caption / Label Text */}
-                {showText ? (
+                {showImage && showText ? (
                   <div className="mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
                     <p
                       className="w-full text-center text-[11px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs md:text-sm"
@@ -733,9 +768,9 @@ export const PhotoCardGrid = ({
                       {answer}
                     </p>
                   </div>
-                ) : (
+                ) : showImage ? (
                   <span className="sr-only">{answer}</span>
-                )}
+                ) : null}
 
                 {/* Bottom bar when revealed in zero-votes state */}
                 {hasResults && pct !== undefined && (
