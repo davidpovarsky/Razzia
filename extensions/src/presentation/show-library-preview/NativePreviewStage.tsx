@@ -7,6 +7,7 @@ import {
 import { createDefaultShowTheme } from "../../core/show-themes/selection"
 import { ShowThemeScope, showThemeStyle } from "../show-themes/context"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
+import type { TadazzV4Cue } from "../tadazz-v4"
 import { TadazzV4StageAdapter } from "../tadazz-show/TadazzV4StageAdapter"
 import type { TadazzStageHandle } from "../tadazz-show/TadazzStage"
 import { previewNativeLabels, type PreviewLocale } from "./i18n"
@@ -40,6 +41,7 @@ export function NativePreviewStage({
   presentation,
   continuousPlayback = false,
   onDemoSelect,
+  onCue,
 }: {
   frame: PreviewFrame
   locale: PreviewLocale
@@ -51,6 +53,7 @@ export function NativePreviewStage({
   presentation?: NativePreviewPresentation
   continuousPlayback?: boolean
   onDemoSelect?: (index: number) => void
+  onCue?: (cue: TadazzV4Cue) => void
 }) {
   const stage = useRef<TadazzStageHandle>(null)
   const observed = useRef(onStageHandle)
@@ -344,6 +347,7 @@ export function NativePreviewStage({
           interactive={Boolean(onDemoSelect)}
           multiSelect={onDemoSelect ? false : frame.question.type === "multi"}
           onSelectOption={onDemoSelect}
+          onCue={onCue}
           backdropUrl={presentation?.background?.url}
           backdropFit={presentation?.background?.fit}
         />

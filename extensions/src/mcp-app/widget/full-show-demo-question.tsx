@@ -8,6 +8,7 @@ import type { FullShowPlaybackSnapshot } from "../client/full-show-playback.ts"
 import { hashJson } from "../contracts/canonical.ts"
 import type { ResolvedShowTheme } from "../../core/show-themes/resolve.ts"
 import type { TadazzStageHandle } from "../../presentation/tadazz-show/TadazzStage.tsx"
+import type { TadazzV4Cue } from "../../presentation/tadazz-v4/types.ts"
 import { NativePreviewStage } from "../../presentation/show-library-preview/NativePreviewStage.tsx"
 import { NativeRazziaPreviewV2 } from "../../presentation/show-library-preview/NativeRazziaPreviewV2.tsx"
 import { NativeStageViewportV3 } from "./native-stage-viewport.tsx"
@@ -70,6 +71,48 @@ export function FullShowDemoQuestionV3({
   }
 
   const { frame } = content
+  const handleStageCue = useCallback(
+    (cue: TadazzV4Cue) => {
+      // The original choreography owns both reveal milestones. A completed old
+      // animation must never make a cue audible for a new question or phase.
+      if (
+        frame.phase !== "results" ||
+        playback.clock.paused ||
+        cue.scene !== "survey-results" ||
+        cue.questionKey !== frame.question.id ||
+        (cue.name !== "survey-reveal" && cue.name !== "top-pick-reveal") ||
+        (cue.name === "top-pick-reveal" && frame.question.mode !== "quiz")
+      ) {
+        return
+      }
+
+      window.dispatchEvent(
+        new CustomEvent("tadazz:sfx", {
+          detail: {
+            name: cue.name,
+            identity: [
+              "full-show-native",
+              input.inventory.draftId,
+              input.inventory.revision,
+              frame.question.id,
+              playback.audioEpoch,
+              cue.name,
+            ].join(":"),
+            volume: cue.name === "survey-reveal" ? 0.9 : 0.7,
+          },
+        }),
+      )
+    },
+    [
+      frame.phase,
+      frame.question.id,
+      frame.question.mode,
+      input.inventory.draftId,
+      input.inventory.revision,
+      playback.audioEpoch,
+      playback.clock.paused,
+    ],
+  )
   const canChoose = Boolean(
     controlsTarget &&
     onReveal &&
@@ -145,6 +188,7 @@ export function FullShowDemoQuestionV3({
           continuousPlayback
           onUnavailable={onUnavailable}
           onStageHandle={attachStage}
+          onCue={handleStageCue}
           onDemoSelect={canChoose ? choose : undefined}
         />
       ) : (

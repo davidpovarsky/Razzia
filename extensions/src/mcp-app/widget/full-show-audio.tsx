@@ -6,6 +6,7 @@ import { resolveTadazzAudioPolicy } from "../../presentation/tadazz-audio-policy
 import { previewNativeLabels } from "../../presentation/show-library-preview/i18n.ts"
 import { createDefaultAudioExtras } from "../../core/quiz-extras.ts"
 import type { CueId } from "../../core/constants.ts"
+import { isOriginalThemeId } from "../../core/show-themes/original-theme-families.ts"
 import type { FullShowFrameV3 } from "../contracts/full-show-frame.ts"
 
 /** The existing native audio owner runs only after an actual widget gesture. */
@@ -89,7 +90,11 @@ export function FullShowAudioV3({
         autoPlay={enabled}
         paused={paused}
         initiallyPaused
-        stageOwnsReveal={value.theme.id === "tadazz-classic"}
+        stageOwnsReveal={
+          value.theme.rendererId === "tadazz-classic-stage" ||
+          (value.theme.rendererId === "tadazz-original-stage" &&
+            isOriginalThemeId(value.theme.id))
+        }
         hasCompetingMedia={
           value.content.kind === "scene" &&
           (value.content.scene.mediaType === "audio" ||
