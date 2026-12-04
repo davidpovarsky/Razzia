@@ -1043,6 +1043,7 @@ function CataloguePlayer({
               backdropFit={visualBackdrop.fit}
               backdropPosition={visualBackdrop.position}
               backdropOverlayOpacity={visualBackdrop.overlayOpacity}
+              backdropTreatment={visualBackdrop.treatment}
               interactive={!showMobileQuestion && !showMobileRecap}
               onSelectOption={choose}
               onCue={onCue}

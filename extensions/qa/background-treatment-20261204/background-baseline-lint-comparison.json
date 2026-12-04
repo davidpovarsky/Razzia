@@ -1,0 +1,626 @@
+{
+  "baseline": {
+    "exitCode": 1,
+    "findings": [
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/presentation/show-themes/viewport.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'else'.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(prefer-destructuring)",
+        "message": "Use Object destructuring.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-shadow)",
+        "message": "'teams' is already declared in the upper scope.",
+        "filename": "extensions/src/presentation/tadazz-show/presentation-scene.ts",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(prefer-destructuring)",
+        "message": "Use Object destructuring.",
+        "filename": "extensions/src/presentation/tadazz-show/presentation-scene.ts",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary optional chain on a non-nullish value.",
+        "filename": "extensions/src/presentation/show-themes/viewport.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      }
+    ],
+    "count": 52
+  },
+  "current": {
+    "exitCode": 1,
+    "findings": [
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'else'.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(prefer-destructuring)",
+        "message": "Use Object destructuring.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-shadow)",
+        "message": "'teams' is already declared in the upper scope.",
+        "filename": "extensions/src/presentation/tadazz-show/presentation-scene.ts",
+        "severity": "error"
+      },
+      {
+        "code": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "filename": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary optional chain on a non-nullish value.",
+        "filename": "extensions/src/presentation/show-themes/viewport.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      },
+      {
+        "code": "typescript(no-unnecessary-condition)",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+        "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "severity": "error"
+      }
+    ],
+    "count": 50
+  }
+}

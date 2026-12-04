@@ -1,3 +1,4 @@
+import { backgroundTreatmentSchema } from "../background-treatment"
 import { z } from "zod"
 
 export const SHOW_THEME_SLOTS = [
@@ -90,7 +91,12 @@ export const themeAssetUrlSchema = z
   .refine(isSafeThemeAssetUrl, "Invalid theme asset URL")
 
 /** Visual composition only. The game clock, score, audio and transport are unchanged. */
-export const themeInheritanceSchema = z.enum(["inherited", "extended", "independent"])
+export const themeInheritanceSchema = z.enum([
+  "inherited",
+  "extended",
+  "independent",
+])
+
 export type ThemeInheritance = z.infer<typeof themeInheritanceSchema>
 
 const visualSelection = z.strictObject({
@@ -98,6 +104,7 @@ const visualSelection = z.strictObject({
   variantId: identifier.optional(),
   mediaUrl: themeAssetUrlSchema.optional(),
   fit: z.enum(["cover", "contain"]).optional(),
+  treatment: backgroundTreatmentSchema.optional(),
 })
 const audioSelection = z.strictObject({
   variantId: identifier.optional(),
@@ -113,6 +120,7 @@ const audioSelections = z.partialRecord(
   z.enum(SHOW_THEME_AUDIO_EVENTS),
   audioSelection,
 )
+
 /** Typed authoring values shared by Studio, preview and the live stage. No raw CSS. */
 export const themeElementStyleSchema = z.strictObject({
   color: z
@@ -132,7 +140,9 @@ export const themeElementStyleSchema = z.strictObject({
   offsetX: z.number().min(-40).max(40).optional(),
   offsetY: z.number().min(-40).max(40).optional(),
 })
+
 export type ThemeElementStyle = z.infer<typeof themeElementStyleSchema>
+
 const elementStyles = z
   .record(
     z
@@ -195,6 +205,7 @@ export function resetThemeSection(
         } else {
           delete value.mediaUrl
           delete value.fit
+          delete value.treatment
           delete value.inheritance
         }
       }

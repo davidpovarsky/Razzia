@@ -1,3 +1,4 @@
+import type { BackgroundTreatment } from "../background-treatment"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../product-branding"
 import { platformThemeAudio } from "./platform-audio"
 import type { ShowThemeDefinition } from "./definition"
@@ -38,6 +39,7 @@ export interface ResolvedShowTheme {
     ShowThemeDefinition["slots"]["question"]["variants"][number] & {
       mediaUrl?: string
       fit?: "cover" | "contain"
+      treatment?: BackgroundTreatment
       inheritance: ThemeInheritance
       inheritanceExplicit: boolean
     }
@@ -151,32 +153,42 @@ export function resolveShowTheme(input: {
       const preferred = selected ?? fallback
       // A local inherited/extended choice cannot accidentally keep an
       // explicitly standalone variant from an earlier mode.
-      const variant = (
-        explicitInheritance === "inherited" && preferred.inheritance &&
-        preferred.inheritance !== "inherited"
-      ) || (
-        explicitInheritance === "extended" && preferred.inheritance === "independent"
-      ) ? (
-        spec.variants.find((item) =>
-          item.id === spec.defaultVariantId &&
-          (!item.inheritance || item.inheritance === "inherited"),
-        ) ?? spec.variants.find((item) =>
-          !item.inheritance || item.inheritance === "inherited",
-        ) ?? preferred
-      ) : preferred
+      const variant =
+        (explicitInheritance === "inherited" &&
+          preferred.inheritance &&
+          preferred.inheritance !== "inherited") ||
+        (explicitInheritance === "extended" &&
+          preferred.inheritance === "independent")
+          ? (spec.variants.find(
+              (item) =>
+                item.id === spec.defaultVariantId &&
+                (!item.inheritance || item.inheritance === "inherited"),
+            ) ??
+            spec.variants.find(
+              (item) => !item.inheritance || item.inheritance === "inherited",
+            ) ??
+            preferred)
+          : preferred
       // Historical, deliberately selected custom media remains a local extension.
       // Only an explicit manifest/selection may opt a screen out of its theme.
       const inheritance =
-        explicitInheritance ?? variant.inheritance ??
-        (mediaUrl ? "extended" : "inherited")
+        explicitInheritance ??
+        variant.inheritance ??
+        (mediaUrl || choice.treatment ? "extended" : "inherited")
+
       return [
         slot,
         {
           ...variant,
           inheritance,
-          inheritanceExplicit: explicitInheritance !== undefined || variant.inheritance !== undefined,
+          inheritanceExplicit:
+            explicitInheritance !== undefined ||
+            variant.inheritance !== undefined,
           ...(mediaUrl && inheritance !== "inherited"
             ? { mediaUrl, fit: choice.fit ?? "cover" }
+            : {}),
+          ...(choice.treatment && inheritance !== "inherited"
+            ? { treatment: choice.treatment }
             : {}),
         },
       ]
@@ -273,11 +285,16 @@ export function themeSlotAsset(
   const selection = theme.slots[slot]
 
   if (kind === "backgroundAssetId") {
-    if (selection.mediaUrl) return selection.mediaUrl
-    if (selection.inheritance === "independent" &&
-        !theme.definition.slots[slot].variants.some(
-          (variant) => variant.id === selection.id && variant.inheritance === "independent",
-        )) return undefined
+    if (selection.mediaUrl) {return selection.mediaUrl}
+
+    if (
+      selection.inheritance === "independent" &&
+      !theme.definition.slots[slot].variants.some(
+        (variant) =>
+          variant.id === selection.id && variant.inheritance === "independent",
+      )
+    )
+      {return undefined}
   }
 
   return theme.definition.assets.find((asset) => asset.id === selection[kind])
@@ -304,9 +321,8 @@ export function planThemeChange(
   }
 }
 
-/** Common visual boundary. An explicit independent screen gets no theme backdrop.
- * Historical authored media is treated as an extension, never as independent.
- */
+// Common visual boundary. An explicit independent screen gets no theme backdrop.
+// Historical authored media is treated as an extension, never as independent.
 export function resolveThemeBackdrop(
   theme: ResolvedShowTheme,
   slot: ShowThemeSlotId,
@@ -315,24 +331,33 @@ export function resolveThemeBackdrop(
     fit?: "cover" | "contain"
     position?: "center" | "top" | "bottom" | "left" | "right"
     overlayOpacity?: number
+    treatment?: BackgroundTreatment
   } | null,
 ) {
   const visual = theme.slots[slot]
-  const allowAuthored = visual.inheritance !== "inherited" || !visual.inheritanceExplicit
-  const local = theme.scopeOverrides.roles?.[theme.role]?.slots?.[slot]?.mediaUrl ??
+  const allowAuthored =
+    visual.inheritance !== "inherited" || !visual.inheritanceExplicit
+  const local =
+    theme.scopeOverrides.roles?.[theme.role]?.slots?.[slot]?.mediaUrl ??
     theme.scopeOverrides.slots?.[slot]?.mediaUrl
+
   if (allowAuthored && authored?.url && !(local && visual.mediaUrl)) {
     return {
       url: authored.url,
       fit: authored.fit ?? "cover",
       position: authored.position ?? "center",
       overlayOpacity: authored.overlayOpacity ?? 0,
+      ...((visual.treatment ?? authored.treatment)
+        ? { treatment: visual.treatment ?? authored.treatment }
+        : {}),
     } as const
   }
+
   return {
     url: themeSlotAsset(theme, slot, "backgroundAssetId"),
     fit: visual.fit ?? "cover",
     position: "center",
     overlayOpacity: 0,
+    ...(visual.treatment ? { treatment: visual.treatment } : {}),
   } as const
 }

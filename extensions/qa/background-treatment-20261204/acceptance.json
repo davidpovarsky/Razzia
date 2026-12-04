@@ -1,0 +1,311 @@
+{
+  "at": "2026-12-04T01:00:24.480208+00:00",
+  "baseCommit": "119aee5ff6d8566327b9438b642094d1575d8da1",
+  "status": "passed",
+  "scope": "Optional background brightness, blur and sampled contrast through shared live/editor/preview layers, scene scopes and legacy interludes. No game/account mutation.",
+  "unitTests": 59,
+  "unitTestFiles": 8,
+  "newFocusedCases": 18,
+  "browserChecks": 24,
+  "browserEngine": "Chromium",
+  "ownedProductionLintFiles": 26,
+  "ownedLintFindings": 0,
+  "existingBaselineLint": {
+    "baseline": 52,
+    "current": 50,
+    "newDiagnosticSignatures": 0,
+    "policy": "Preserve existing runtime guards; baseline findings are not claimed fixed."
+  },
+  "types": [
+    "web/tsconfig.app.json",
+    "socket/tsconfig.json"
+  ],
+  "built": [
+    "official native application preview",
+    "official production site"
+  ],
+  "visualReview": [
+    "Hebrew mobile controls with actual product CSS",
+    "Original Razzia busy image and four answers",
+    "Classic busy image and four answers"
+  ],
+  "limits": [
+    "No physical projector or WebKit acceptance",
+    "Synthetic authored fixture and images, not original customer room",
+    "Sampled contrast assists known foreground color; translucent text may not reach 4.5 and reports targetReached false",
+    "Colors, gradients and global mood presets remain separate work",
+    "Browser harness is outside production type/lint scope; actual compiled execution is covered"
+  ],
+  "sourceFiles": [
+    {
+      "path": "extensions/src/core/background-settings.ts",
+      "bytes": 799,
+      "sha256": "afb4c76c94035d2f62cf4c296eab6f2bd1abef88bcceb86f806adb7bc456e045"
+    },
+    {
+      "path": "extensions/src/core/background-treatment.test.ts",
+      "bytes": 15204,
+      "sha256": "e2e818b4c4707e1daa89ff9e53b792be22f97f747b89ba41ff49128a588840ed"
+    },
+    {
+      "path": "extensions/src/core/background-treatment.ts",
+      "bytes": 4501,
+      "sha256": "a984c67fff4a05bb995c7595a4c1137a2d28275f5c691c6fcc1e432bf7215ea5"
+    },
+    {
+      "path": "extensions/src/core/card-appearance.ts",
+      "bytes": 20698,
+      "sha256": "458c579e52c55bc2feca5ac8160297f8aeaa65adb8fcce313e6e21242ac25084"
+    },
+    {
+      "path": "extensions/src/core/card-media-references.ts",
+      "bytes": 23515,
+      "sha256": "936b1d15aadd08531cdb69d0a6d7aaaad9f0a394ad99e9f297d3dfcdb25f3540"
+    },
+    {
+      "path": "extensions/src/core/index.ts",
+      "bytes": 1399,
+      "sha256": "607663bcec047ea053da0c6cf3e61c91c3ef730b7bf1e27771ea6c97fcf4c388"
+    },
+    {
+      "path": "extensions/src/core/media.ts",
+      "bytes": 12006,
+      "sha256": "7edcb43a1c7ba3a4a0fa3f4d700097b7d6e585a7be59981188043b40c22ed235"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-build.json",
+      "bytes": 1754,
+      "sha256": "6d8622afb1c444c1aeff3a3b236cad6811b79494576d2144ab44a060b3470778"
+    },
+    {
+      "path": "extensions/src/core/show-themes/resolve.ts",
+      "bytes": 11321,
+      "sha256": "75e0fa453970dbbc45c167b6888f4936407640a376ea2197a7fb80efcbfe2ff2"
+    },
+    {
+      "path": "extensions/src/core/show-themes/selection.ts",
+      "bytes": 8498,
+      "sha256": "dd04ef52bdc2c1e63decd8d47066f1ea79a64e470d21b500726c148f00fd5e1a"
+    },
+    {
+      "path": "extensions/src/core/studio-migrate.ts",
+      "bytes": 4953,
+      "sha256": "4dfc4e35d357154ca44b0b8b19b29ce9964dca7dfd38b39b230087657513347e"
+    },
+    {
+      "path": "extensions/src/core/tadazz-appearance.ts",
+      "bytes": 3296,
+      "sha256": "c8aaefcbef832cb5e2bac5243d1015273898bf485da299bb1632134e6e3ba1a0"
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "bytes": 62831,
+      "sha256": "3f34e8c15a8ed9501d8ce590ea8df0c254af87157d861ab222ae44e18902751c"
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "bytes": 58562,
+      "sha256": "081557f5ea77acce6aebb071499606106c9f6816230421bfc207cbf7f9310737"
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "bytes": 63553,
+      "sha256": "3ac6aaf9ad1e33f17b7aa936d1b51dfafb1f0a2e0dc837ba2faabaa879c4cbbc"
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "bytes": 64723,
+      "sha256": "a37b265da9103604db2ad1a551b3cf3967a939c8a507e117c940da3857d964e1"
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "bytes": 74027,
+      "sha256": "099cf419aa67cad1a2eacf9f76970ee5c0ca87ad119453a8784fa0996fc275e0"
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "bytes": 62376,
+      "sha256": "97b83106268c09d30938db0c35b9aba9b7dc12d5c7a7432587e7c10f358d5ddc"
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "bytes": 70322,
+      "sha256": "ce92a353c9bc61aec74f067acec252b5d66630cb31fb1e26725be43d1cd6a8ef"
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "bytes": 62348,
+      "sha256": "79ea4dd4c11a3079269ea9aa15dbe5668c94056b08d58b1f79d6c7300ddeda41"
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "bytes": 69945,
+      "sha256": "05c41184b6491f588b28f15fdd90db2871dbe565ed910250f31852765b773897"
+    },
+    {
+      "path": "extensions/src/presentation/background/BackgroundTreatmentLayers.tsx",
+      "bytes": 6671,
+      "sha256": "517a84b673f06f868fb10e6e88804fd773715acb7401668e0afb57b7856cdf6e"
+    },
+    {
+      "path": "extensions/src/presentation/background/background-treatment.css",
+      "bytes": 286,
+      "sha256": "3bb4cf1d892d82502f9a9107b37045188f918a04b7c6be3ed1d2ed9a7d4593f7"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "bytes": 33353,
+      "sha256": "79344155282ee98f01474e5eabaeb252ecf57e3e50edf7ab2b3e9a0c91209451"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/razzia-application-stage.tsx",
+      "bytes": 15954,
+      "sha256": "c8c64b08314a44974f99e2d04cb75bf792bedb1ec62cab838e02c1dbc961ae9f"
+    },
+    {
+      "path": "extensions/src/presentation/show-themes/viewport.tsx",
+      "bytes": 5056,
+      "sha256": "24ecf9c4ffd279e36357e7187260351ea2238036f9b9a0b20c6fc389f43c3135"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzStage.tsx",
+      "bytes": 50916,
+      "sha256": "add667dc3f2ed4a1e52ce37b1b2a933243b5d00c26fb1c1862d06437ff826a7c"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "bytes": 32372,
+      "sha256": "bfddb1378869601fcc40f466db4aa586d8fe8c2df253172b1d7718a527a0c97b"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/presentation-scene.ts",
+      "bytes": 27077,
+      "sha256": "1ee95f43717b416440df964ebbe91b3786fa467c7f89d1050302bf488077cef1"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "bytes": 18676,
+      "sha256": "c684dd7a17c1ba767dc5d51622cf6eedc132a7c73997c967bcdb61a4f233133f"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+      "bytes": 30517,
+      "sha256": "1adb39b1176bb481e115b89a56c79366ca7d68738ae9b547d7e11ef6c16b0dfc"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/types.ts",
+      "bytes": 10362,
+      "sha256": "5b87a6737ac066f4e9221f546cc7278e3a3f7cd0b388fbd16e7f9001183e4d15"
+    },
+    {
+      "path": "extensions/src/server/game/background-presentation.test.ts",
+      "bytes": 2330,
+      "sha256": "33ddfb32e6b2b8cd11890cddce5196932af16347dcc40f81f148befdb1703cb9"
+    },
+    {
+      "path": "extensions/src/server/game/session.ts",
+      "bytes": 32368,
+      "sha256": "63dbe3ac399d88c1729d62125f044bb43ad8b17ad71f8cdbe684667cbeb9578d"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "bytes": 34750,
+      "sha256": "046bc30374304bdaa09221b0f789da4f6cb3774dc32f2ac8147fc973dd635bd5"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "bytes": 63980,
+      "sha256": "8d739fc59b9ae2603fd94ab9180880046f47cd28e90731e4423a639956c477bf"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/legacy-stage-elements.tsx",
+      "bytes": 12726,
+      "sha256": "454074328ac7aa30b17c1808dd6a0175b4fdeb74e8fdbbc04a8edf4e9f77b2ab"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardBackgroundConfig.tsx",
+      "bytes": 10883,
+      "sha256": "da4cb98eaf554921e63ceb80bfccba8146017f43741efbf642f3ea9de19d63d2"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/background-treatment-controls.tsx",
+      "bytes": 3185,
+      "sha256": "5d550308de55f20fe68ea164512f8b68fe5fc991230345da2c282fd099eeb756"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+      "bytes": 21362,
+      "sha256": "19af64558df2eebd3450f4f40f68ea3dfa275369eabb271dc9161e6e43a23d84"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx",
+      "bytes": 13353,
+      "sha256": "34750db9fcda0c8d57d75b240f273c57720f76b3d54f5114b30e15918610c83c"
+    }
+  ],
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3186356,
+      "sha256": "96088d4816bebc88794c66549b58aa3138117052edbeeac876cfaa10d34d6d2c"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 493342,
+      "sha256": "8311da7029479335fe84d45550c237ae821666b117923a701f54b93ccdb5fbc3"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "tadazz-classic-2-answers-bright.png",
+      "bytes": 470890,
+      "sha256": "91059c44d9e7265c7ebd89501a31762a8b234d0b6af1a50dc3ff6f7f3e1db1cf"
+    },
+    {
+      "file": "tadazz-classic-3-answers-dark.png",
+      "bytes": 378549,
+      "sha256": "9c40ad372ab3846e7b98fd3bc24bd962e6ba13da96bc950ed558a2a299c03656"
+    },
+    {
+      "file": "tadazz-classic-4-answers-busy.png",
+      "bytes": 638036,
+      "sha256": "e2601dedb111c53efc9e9ec487aca1cbdccf7f3a579a7f3ff902a1bc7a2ae6dd"
+    },
+    {
+      "file": "razzia-original-2-answers-bright.png",
+      "bytes": 33462,
+      "sha256": "55519d18c956330f29371e2665809bbc94fb5908e1806c9e62982da157eb2fd0"
+    },
+    {
+      "file": "razzia-original-3-answers-dark.png",
+      "bytes": 35135,
+      "sha256": "22e793ab3a12f781a0ce42fbbfdd0a17e4ad93e9316159a8f386e0908d33328e"
+    },
+    {
+      "file": "razzia-original-4-answers-busy.png",
+      "bytes": 93218,
+      "sha256": "c3bd8e15ee2e2da2ae51407b50bf010051d6b72130eda237d67601386358fb34"
+    },
+    {
+      "file": "controls-hebrew-mobile.png",
+      "bytes": 12463,
+      "sha256": "bf58b43497053f579ae1b8c495682d1cfe10c39e1b50338a06fef9e8c6061eaf"
+    }
+  ],
+  "artifactRevalidation": {
+    "reason": "Removed trailing whitespace from a comment; official preview and site rebuilt",
+    "commands": [
+      {
+        "name": "background-comment-preview-build",
+        "exitCode": 0,
+        "seconds": 8.75
+      },
+      {
+        "name": "background-comment-site-build",
+        "exitCode": 0,
+        "seconds": 9.37
+      }
+    ],
+    "browserRendererBytesUnchanged": true
+  }
+}

@@ -6,6 +6,8 @@ import {
 } from "@razzia/extensions/core"
 import { useStudioEditor } from "@razzia/web/features/quizz/components/studio/studio-editor-context"
 import { ThemeScopeControls } from "@razzia/web/features/quizz/components/studio/theme-scope-controls"
+import { BackgroundTreatmentControls } from "@razzia/web/features/quizz/components/studio/background-treatment-controls"
+import { BackgroundTreatmentLayers } from "@razzia/extensions/presentation/background/BackgroundTreatmentLayers"
 import type { UploadedMedia } from "@razzia/common/types/game"
 import Button from "@razzia/web/components/Button"
 import {
@@ -83,6 +85,7 @@ const LegacyCardBackgroundConfig = ({
 
   const handleSelectImage = (item: UploadedMedia) => {
     updateBackground({
+      ...activeBackground,
       url: item.url,
       fit: activeBackground?.fit ?? "cover",
       position: activeBackground?.position ?? "center",
@@ -205,21 +208,33 @@ const LegacyCardBackgroundConfig = ({
         {hasCustom && activeBackground?.url && (
           <>
             <div className="border-accent relative aspect-video w-full overflow-hidden rounded-xl border bg-black/40">
-              <img
-                src={activeBackground.url}
-                alt=""
-                data-testid="card-bg-preview"
-                className={clsx(
-                  "h-full w-full",
-                  activeBackground.fit === "contain"
-                    ? "object-contain"
-                    : "object-cover",
-                )}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-black"
-                style={{ opacity: activeBackground.overlayOpacity ?? 0.35 }}
-              />
+              {activeBackground.treatment ? (
+                <BackgroundTreatmentLayers
+                  url={activeBackground.url}
+                  fit={activeBackground.fit}
+                  position={activeBackground.position}
+                  overlayOpacity={activeBackground.overlayOpacity}
+                  treatment={activeBackground.treatment}
+                />
+              ) : (
+                <>
+                  <img
+                    src={activeBackground.url}
+                    alt=""
+                    data-testid="card-bg-preview"
+                    className={clsx(
+                      "h-full w-full",
+                      activeBackground.fit === "contain"
+                        ? "object-contain"
+                        : "object-cover",
+                    )}
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-black"
+                    style={{ opacity: activeBackground.overlayOpacity ?? 0.35 }}
+                  />
+                </>
+              )}
             </div>
 
             <ConfigField>
@@ -269,6 +284,18 @@ const LegacyCardBackgroundConfig = ({
                 className="accent-primary w-full cursor-pointer"
               />
             </ConfigField>
+            <BackgroundTreatmentControls
+              value={activeBackground.treatment}
+              canReset={activeBackground.treatment !== undefined}
+              onChange={(treatment) => {
+                const next = { ...activeBackground }
+
+                if (treatment) {next.treatment = treatment}
+                else {delete next.treatment}
+
+                updateBackground(next)
+              }}
+            />
           </>
         )}
       </div>

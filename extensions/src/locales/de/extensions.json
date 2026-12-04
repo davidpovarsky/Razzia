@@ -1247,5 +1247,13 @@
     },
     "update": "Update this pack",
     "conflict": "This pack changed in another window. The list was refreshed; your choices are still in the editor."
+  },
+  "backgroundTreatment": {
+    "title": "Hintergrund anpassen",
+    "brightness": "Helligkeit",
+    "blur": "Unschärfe",
+    "automaticContrast": "Automatischer Kontrast",
+    "automaticDescription": "Passt die Hintergrundüberlagerung an, damit der Text gut lesbar bleibt.",
+    "reset": "Anpassungen zurücksetzen"
   }
 }

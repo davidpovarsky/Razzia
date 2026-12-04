@@ -1,0 +1,37 @@
+[
+  {
+    "name": "background-final4-owned-lint",
+    "exitCode": 0,
+    "seconds": 5.95
+  },
+  {
+    "name": "background-final4-tests",
+    "exitCode": 0,
+    "seconds": 7.45
+  },
+  {
+    "name": "background-final4-app-types",
+    "exitCode": 0,
+    "seconds": 11.98
+  },
+  {
+    "name": "background-final4-socket-types",
+    "exitCode": 0,
+    "seconds": 7.91
+  },
+  {
+    "name": "background-final4-preview-build",
+    "exitCode": 0,
+    "seconds": 4.85
+  },
+  {
+    "name": "background-final4-site-build",
+    "exitCode": 0,
+    "seconds": 9.87
+  },
+  {
+    "name": "background-final4-browser",
+    "exitCode": 0,
+    "seconds": 11.84
+  }
+]

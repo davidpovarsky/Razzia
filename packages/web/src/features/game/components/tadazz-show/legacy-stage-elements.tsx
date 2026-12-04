@@ -1,3 +1,4 @@
+import { BackgroundTreatmentLayers } from "@razzia/extensions/presentation/background/BackgroundTreatmentLayers"
 import NativeButton from "@razzia/web/components/Button"
 import { NativeAudioCuePlayer as AudioCuePlayer } from "./NativeAudioCuePlayer"
 import type { Player } from "@razzia/common/types/game"
@@ -74,28 +75,43 @@ export function LegacyStageBackdrops({
             contained ? "absolute" : "fixed",
           )}
         >
-          <img
-            src={effectiveBackground.url}
-            alt=""
-            onError={() => setCardBgErrorUrl(effectiveBackground.url ?? null)}
-            className={clsx(
-              "pointer-events-none h-full w-full select-none",
-              effectiveBackground.fit === "contain"
-                ? "object-contain"
-                : "object-cover",
-              effectiveBackground.position === "top" && "object-top",
-              effectiveBackground.position === "bottom" && "object-bottom",
-              effectiveBackground.position === "left" && "object-left",
-              effectiveBackground.position === "right" && "object-right",
-              effectiveBackground.position === "center" && "object-center",
-            )}
-          />
-          {effectiveBackground.overlayOpacity > 0 && (
-            <div
-              data-testid="stage-card-background-overlay"
-              className="pointer-events-none absolute inset-0 bg-black"
-              style={{ opacity: effectiveBackground.overlayOpacity }}
+          {effectiveBackground.treatment ? (
+            <BackgroundTreatmentLayers
+              url={effectiveBackground.url}
+              fit={effectiveBackground.fit}
+              position={effectiveBackground.position}
+              overlayOpacity={effectiveBackground.overlayOpacity}
+              treatment={effectiveBackground.treatment}
+              onUnavailable={setCardBgErrorUrl}
             />
+          ) : (
+            <>
+              <img
+                src={effectiveBackground.url}
+                alt=""
+                onError={() =>
+                  setCardBgErrorUrl(effectiveBackground.url ?? null)
+                }
+                className={clsx(
+                  "pointer-events-none h-full w-full select-none",
+                  effectiveBackground.fit === "contain"
+                    ? "object-contain"
+                    : "object-cover",
+                  effectiveBackground.position === "top" && "object-top",
+                  effectiveBackground.position === "bottom" && "object-bottom",
+                  effectiveBackground.position === "left" && "object-left",
+                  effectiveBackground.position === "right" && "object-right",
+                  effectiveBackground.position === "center" && "object-center",
+                )}
+              />
+              {effectiveBackground.overlayOpacity > 0 && (
+                <div
+                  data-testid="stage-card-background-overlay"
+                  className="pointer-events-none absolute inset-0 bg-black"
+                  style={{ opacity: effectiveBackground.overlayOpacity }}
+                />
+              )}
+            </>
           )}
         </div>
       )}

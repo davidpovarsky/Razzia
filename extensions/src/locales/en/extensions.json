@@ -1252,5 +1252,13 @@
     },
     "update": "Update this pack",
     "conflict": "This pack changed in another window. The list was refreshed; your choices are still in the editor."
+  },
+  "backgroundTreatment": {
+    "title": "Background adjustments",
+    "brightness": "Brightness",
+    "blur": "Blur",
+    "automaticContrast": "Automatic contrast",
+    "automaticDescription": "Adjust the background overlay to help the text stay readable.",
+    "reset": "Reset adjustments"
   }
 }

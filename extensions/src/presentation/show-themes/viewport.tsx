@@ -19,6 +19,7 @@ import {
 import { themeAdapterAsset } from "./context"
 import { resolveThemeBackdrop } from "../../core/show-themes/resolve"
 import { themeSlotForSceneKind } from "./scene"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 
 const Layers = createContext<{ target: HTMLElement | null; enabled: boolean }>({
   target: null,
@@ -31,6 +32,7 @@ export function viewportSlot(
 ): ShowThemeSlotId {
   if (envelope?.phase === "scene") {
     const scene = envelope.extras?.currentScene as { kind?: string } | undefined
+
     return themeSlotForSceneKind(scene?.kind ?? "interlude")
   }
 
@@ -70,10 +72,12 @@ export function showViewportStyle(
   const slotName = viewportSlot(envelope, status),
     slot = theme.slots[slotName]
   const backdrop = resolveThemeBackdrop(theme, slotName)
-  const url = backdrop.url ??
-    (slot.inheritance === "independent" ? undefined :
-      themeAdapterAsset(theme, "showBackdrop") ??
-      themeAdapterAsset(theme, "questionBackdrop"))
+  const url =
+    backdrop.url ??
+    (slot.inheritance === "independent"
+      ? undefined
+      : (themeAdapterAsset(theme, "showBackdrop") ??
+        themeAdapterAsset(theme, "questionBackdrop")))
 
   return {
     backgroundColor: theme.definition.tokens.background,
@@ -99,14 +103,55 @@ export function ShowViewportFrame({
   ref?: Ref<HTMLElement>
 }) {
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
+  const slotName = viewportSlot(envelope, statusName)
+  const backdrop = resolveThemeBackdrop(theme, slotName)
+  const treatment =
+    theme.definition.id === RAZZIA_THEME_ID ? undefined : backdrop.treatment
+  const backdropUrl =
+    backdrop.url ??
+    (theme.slots[slotName].inheritance === "independent"
+      ? undefined
+      : (themeAdapterAsset(theme, "showBackdrop") ??
+        themeAdapterAsset(theme, "questionBackdrop")))
 
   return (
     <section
       {...props}
       ref={ref}
-      style={{ ...showViewportStyle(theme, envelope, statusName), ...style }}
+      style={{
+        ...showViewportStyle(theme, envelope, statusName),
+        ...(treatment
+          ? {
+              position: "relative",
+              isolation: "isolate",
+              backgroundImage: "none",
+            }
+          : {}),
+        ...style,
+      }}
       data-theme-viewport={theme.definition.id}
     >
+      {treatment && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: -1,
+            overflow: "hidden",
+            pointerEvents: "none",
+          }}
+        >
+          <BackgroundTreatmentLayers
+            url={backdropUrl}
+            fit={backdrop.fit}
+            position={backdrop.position}
+            overlayOpacity={backdrop.overlayOpacity}
+            treatment={treatment}
+            foreground={theme.definition.tokens.foreground}
+          />
+        </div>
+      )}
       <Layers.Provider
         value={{ target, enabled: theme.definition.id !== RAZZIA_THEME_ID }}
       >

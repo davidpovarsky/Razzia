@@ -28,6 +28,7 @@ export type MediaReferenceField =
   | "question.audio.effect"
   | "question.interlude.media"
   | "question.interlude.song"
+  | "question.interlude.background"
   | "question.decoration.lottie"
   | "scene.media"
   | "scene.lottie"
@@ -218,6 +219,16 @@ export const collectQuizMediaReferences = (
         }
       }
 
+      if (pq.interlude?.background?.url) {
+        addRef(
+          qId,
+          "question",
+          qLabel,
+          "question.interlude.background",
+          pq.interlude.background.url,
+        )
+      }
+
       const interludeUrl =
         pq.interlude?.url ??
         (
@@ -323,6 +334,16 @@ export const collectQuizMediaReferences = (
         if (effect.mode === "custom") {
           addRef(qId, "question", qLabel, "question.audio.effect", effect.url)
         }
+      }
+
+      if (pq.interlude?.background?.url) {
+        addRef(
+          qId,
+          "question",
+          qLabel,
+          "question.interlude.background",
+          pq.interlude.background.url,
+        )
       }
 
       const interludeUrl =
@@ -743,6 +764,14 @@ export const detachMediaFromShowData = <
           delete effect.url
           modified = true
         }
+      }
+
+      if (
+        pq.interlude?.background?.url &&
+        matchesTarget(pq.interlude.background.url)
+      ) {
+        delete pq.interlude.background
+        modified = true
       }
 
       if (pq.interlude) {

@@ -1247,5 +1247,13 @@
     },
     "update": "Update this pack",
     "conflict": "This pack changed in another window. The list was refreshed; your choices are still in the editor."
+  },
+  "backgroundTreatment": {
+    "title": "Réglages du fond",
+    "brightness": "Luminosité",
+    "blur": "Flou",
+    "automaticContrast": "Contraste automatique",
+    "automaticDescription": "Adapte le voile du fond pour préserver la lisibilité du texte.",
+    "reset": "Réinitialiser les réglages"
   }
 }

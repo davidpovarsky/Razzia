@@ -1,3 +1,5 @@
+import type { BackgroundTreatment } from "../../core/background-treatment"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import type { BackgroundPosition } from "../../core/card-appearance"
 import type { AnswerImageTreatment } from "../../core/media"
 import type { RecapPlayback } from "./recap-playback"
@@ -230,6 +232,7 @@ export interface TadazzStageProps {
   backdropFit?: "cover" | "contain"
   backdropPosition?: BackgroundPosition
   backdropOverlayOpacity?: number
+  backdropTreatment?: BackgroundTreatment
   /** Player role: option cards become buttons while voting is open. */
   interactive?: boolean
   multiSelect?: boolean
@@ -285,6 +288,7 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
       backdropFit = "cover",
       backdropPosition = "center",
       backdropOverlayOpacity = 0,
+      backdropTreatment,
       interactive = false,
       multiSelect = false,
       onSelectOption,
@@ -1183,14 +1187,16 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
       model.statusMode !== "results"
     const backdropStyle: CSSProperties | undefined = backdropUrl
       ? {
-          backgroundImage: [
-            backdropOverlayOpacity > 0
-              ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
-              : undefined,
-            `url("${backdropUrl.replace(/"/g, "%22")}")`,
-          ]
-            .filter(Boolean)
-            .join(", "),
+          backgroundImage: backdropTreatment
+            ? "none"
+            : [
+                backdropOverlayOpacity > 0
+                  ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
+                  : undefined,
+                `url("${backdropUrl.replace(/"/g, "%22")}")`,
+              ]
+                .filter(Boolean)
+                .join(", "),
           backgroundSize: backdropFit,
           backgroundPosition: backdropPosition,
         }
@@ -1214,7 +1220,18 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
             className="tz-backdrop"
             style={backdropStyle}
             data-testid="tadazz-backdrop"
-          />
+          >
+            {backdropTreatment && (
+              <BackgroundTreatmentLayers
+                url={backdropUrl ?? undefined}
+                fit={backdropFit}
+                position={backdropPosition}
+                overlayOpacity={backdropOverlayOpacity}
+                treatment={backdropTreatment}
+                reducedMotion={reducedMotion}
+              />
+            )}
+          </div>
           {underlay}
           <div
             className="tz-ambient"

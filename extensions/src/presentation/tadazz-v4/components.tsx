@@ -1,3 +1,4 @@
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
@@ -1005,10 +1006,12 @@ export function StageBackdropV4({
   scene,
   data,
   assetBase,
+  reducedMotion,
 }: {
   scene: TadazzV4Scene
   data: TadazzV4Data
   assetBase: string
+  reducedMotion?: boolean
 }) {
   const theme = useOptionalShowTheme()
   const slot = useThemeVisualSlot() ?? themeSlotForStageScene(scene)
@@ -1030,20 +1033,36 @@ export function StageBackdropV4({
       data-testid="tadazz-backdrop"
       data-studio-element="background"
       style={{
-        backgroundImage: [
-          data.backgroundOverlayOpacity && data.backgroundOverlayOpacity > 0
-            ? `linear-gradient(rgba(0, 0, 0, ${data.backgroundOverlayOpacity}), rgba(0, 0, 0, ${data.backgroundOverlayOpacity}))`
-            : undefined,
-          ...[...new Set([url, fallback])]
-            .filter((value): value is string => Boolean(value))
-            .map((value) => `url("${value.replaceAll('"', "%22")}")`),
-        ]
-          .filter(Boolean)
-          .join(", "),
+        backgroundImage: data.backgroundTreatment
+          ? "none"
+          : [
+              data.backgroundOverlayOpacity && data.backgroundOverlayOpacity > 0
+                ? `linear-gradient(rgba(0, 0, 0, ${data.backgroundOverlayOpacity}), rgba(0, 0, 0, ${data.backgroundOverlayOpacity}))`
+                : undefined,
+              ...[...new Set([url, fallback])]
+                .filter((value): value is string => Boolean(value))
+                .map((value) => `url("${value.replaceAll('"', "%22")}")`),
+            ]
+              .filter(Boolean)
+              .join(", "),
         backgroundSize: data.backgroundFit ?? "cover",
         backgroundPosition: data.backgroundPosition ?? "center",
+        ...(data.backgroundTreatment ? { overflow: "hidden" } : {}),
       }}
-    />
+    >
+      {data.backgroundTreatment && (
+        <BackgroundTreatmentLayers
+          url={url ?? undefined}
+          fallbackUrl={fallback}
+          fit={data.backgroundFit}
+          position={data.backgroundPosition}
+          overlayOpacity={data.backgroundOverlayOpacity}
+          treatment={data.backgroundTreatment}
+          foreground={theme?.definition.tokens.foreground}
+          reducedMotion={reducedMotion}
+        />
+      )}
+    </div>
   )
 }
 

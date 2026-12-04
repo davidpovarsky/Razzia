@@ -23,6 +23,7 @@ import { useStudioEditor } from "./studio-editor-context"
 import { ThemeAudioOptions } from "./theme-audio-options"
 import { sceneSoundEvents } from "./sound-pack-editor-model"
 import { StudioSelect } from "./studio-select"
+import { BackgroundTreatmentControls } from "./background-treatment-controls"
 import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 
 function omitKeys<T extends object>(value: T, keys: readonly string[]): T {
@@ -329,6 +330,33 @@ export function ThemeScopeControls({
                 {t("extensions:themes.customMedia")}
               </Button>
             )}
+          {section === "background" && (
+            <BackgroundTreatmentControls
+              value={theme.slots[slot].treatment}
+              canReset={backgroundSlots.some(
+                (key) => local.slots?.[key]?.treatment !== undefined,
+              )}
+              onChange={(treatment) => {
+                const slots = { ...local.slots }
+                for (const key of backgroundSlots) {
+                  const next = { ...slots[key] }
+
+                  if (treatment) {
+                    next.treatment = treatment
+                    next.inheritance =
+                      next.inheritance === "independent"
+                        ? "independent"
+                        : "extended"
+                  } else {
+                    delete next.treatment
+                  }
+
+                  slots[key] = next
+                }
+                change({ ...local, slots })
+              }}
+            />
+          )}
           {section === "background" && theme.slots[slot].mediaUrl && (
             <img
               className="h-20 w-full rounded-lg object-cover"
@@ -360,6 +388,7 @@ export function ThemeScopeControls({
             spec.customMedia === "none"
           ) {
             change(local, false, {
+              ...card?.background,
               url: item.url,
               fit: "cover",
               position: "center",

@@ -1,5 +1,6 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { z } from "zod"
+import { backgroundPresentationSchema } from "./background-settings"
 import {
   showThemeSelectionSchema,
   scopedThemeOverridesSchema,
@@ -145,6 +146,9 @@ export const interludeSchema = z
     audioCue: z.string().optional(),
     song: interludeSongSchema.optional(),
     mediaEndFallbackMs: z.number().int().min(500).max(600000).optional(),
+    background: backgroundPresentationSchema
+      .extend({ url: safeMediaUrlSchema })
+      .optional(),
   })
   .superRefine((data, ctx) => {
     if (data.url && !isSafeMediaUrl(data.url)) {
@@ -231,6 +235,20 @@ export function validateBundleMedia(bundle: {
           return {
             ok: false,
             path: `extras.perQuestion[${qId}].interlude.song.url`,
+          }
+        }
+
+        const interludeBackground = (
+          item?.interlude as { background?: { url?: unknown } } | undefined
+        )?.background
+
+        if (
+          typeof interludeBackground?.url === "string" &&
+          !isSafeMediaUrl(interludeBackground.url)
+        ) {
+          return {
+            ok: false,
+            path: `extras.perQuestion[${qId}].interlude.background.url`,
           }
         }
 

@@ -1719,6 +1719,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     backdropFit={compositionRoot?.props.fit ?? backdrop?.fit}
                     backdropPosition={backdrop?.position}
                     backdropOverlayOpacity={backdrop?.overlayOpacity}
+                    backdropTreatment={backdrop?.treatment}
                     interactive={
                       isPlayer &&
                       scene.kind === "voting" &&
@@ -1749,6 +1750,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     backdropFit={compositionRoot?.props.fit ?? backdrop?.fit}
                     backdropPosition={backdrop?.position}
                     backdropOverlayOpacity={backdrop?.overlayOpacity}
+                    backdropTreatment={backdrop?.treatment}
                     interactive={
                       isPlayer &&
                       scene.kind === "voting" &&

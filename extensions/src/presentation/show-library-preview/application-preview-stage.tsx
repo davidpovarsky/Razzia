@@ -808,6 +808,7 @@ function NativeApplicationPreviewStage({
                   backdropFit={rootFit ?? backdrop.fit}
                   backdropPosition={backdrop.position}
                   backdropOverlayOpacity={backdrop.overlayOpacity}
+                  backdropTreatment={backdrop.treatment}
                   onCommitted={() => {
                     setPrepared(key)
                     setCommittedStage(stageIdentity)
@@ -850,6 +851,7 @@ function NativeApplicationPreviewStage({
                       backdropFit={rootFit ?? backdrop.fit}
                       backdropPosition={backdrop.position}
                       backdropOverlayOpacity={backdrop.overlayOpacity}
+                      backdropTreatment={backdrop.treatment}
                       underlay={
                         questionMedia?.type === "audio"
                           ? undefined

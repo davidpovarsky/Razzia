@@ -112,6 +112,9 @@ export const upgradeLegacyExtrasToV2 = (
                 },
               }
             : {}),
+          ...(perQ.interlude.background
+            ? { background: perQ.interlude.background }
+            : {}),
         }
         scenes[sceneId] = mediaScene
         timeline.push({
@@ -137,6 +140,9 @@ export const upgradeLegacyExtrasToV2 = (
                   ...perQ.interlude.song,
                 },
               }
+            : {}),
+          ...(perQ.interlude.background
+            ? { background: perQ.interlude.background }
             : {}),
         }
         scenes[sceneId] = transitionScene

@@ -1,3 +1,9 @@
+import type { BackgroundTreatment } from "./background-treatment"
+import {
+  backgroundPresentationSchema,
+  type BackgroundFit,
+  type BackgroundPosition,
+} from "./background-settings"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { z } from "zod"
 import { type CueId } from "./constants.js"
@@ -7,30 +13,20 @@ import { isSafeMediaUrl, safeMediaUrlSchema } from "./media.js"
 
 // ── 1. Per-Card Background Override ─────────────────────────────────────────
 
-export const BACKGROUND_FITS = ["cover", "contain"] as const
+export {
+  BACKGROUND_FITS,
+  BACKGROUND_POSITIONS,
+  backgroundFitSchema,
+  backgroundPositionSchema,
+  type BackgroundFit,
+  type BackgroundPosition,
+} from "./background-settings"
 
-export type BackgroundFit = (typeof BACKGROUND_FITS)[number]
-
-export const backgroundFitSchema = z.enum(BACKGROUND_FITS)
-
-export const BACKGROUND_POSITIONS = [
-  "center",
-  "top",
-  "bottom",
-  "left",
-  "right",
-] as const
-
-export type BackgroundPosition = (typeof BACKGROUND_POSITIONS)[number]
-
-export const backgroundPositionSchema = z.enum(BACKGROUND_POSITIONS)
-
-export const cardBackgroundOverrideSchema = z.strictObject({
-  url: safeMediaUrlSchema,
-  fit: backgroundFitSchema.default("cover"),
-  position: backgroundPositionSchema.default("center"),
-  overlayOpacity: z.number().min(0).max(0.85).default(0.35),
-})
+export const cardBackgroundOverrideSchema = backgroundPresentationSchema.extend(
+  {
+    url: safeMediaUrlSchema,
+  },
+)
 
 export type CardBackgroundOverride = z.infer<
   typeof cardBackgroundOverrideSchema
@@ -50,6 +46,7 @@ export const resolveEffectiveCardBackground = (
   fit: BackgroundFit
   position: BackgroundPosition
   overlayOpacity: number
+  treatment?: BackgroundTreatment
 } => {
   if (
     cardBackground?.url &&
@@ -62,6 +59,9 @@ export const resolveEffectiveCardBackground = (
       fit: cardBackground.fit ?? "cover",
       position: cardBackground.position ?? "center",
       overlayOpacity: cardBackground.overlayOpacity ?? 0.35,
+      ...(cardBackground.treatment
+        ? { treatment: cardBackground.treatment }
+        : {}),
     }
   }
 

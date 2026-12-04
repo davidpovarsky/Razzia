@@ -1247,5 +1247,13 @@
     },
     "update": "Update this pack",
     "conflict": "This pack changed in another window. The list was refreshed; your choices are still in the editor."
+  },
+  "backgroundTreatment": {
+    "title": "Arka plan ayarları",
+    "brightness": "Parlaklık",
+    "blur": "Bulanıklık",
+    "automaticContrast": "Otomatik kontrast",
+    "automaticDescription": "Metnin okunabilirliğini korumak için arka plan katmanını ayarlar.",
+    "reset": "Ayarları sıfırla"
   }
 }

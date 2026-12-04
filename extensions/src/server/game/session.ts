@@ -1,5 +1,8 @@
 // oxlint-disable eslint/max-params -- Preserve the existing explicit identity, revision, role and abort arguments at this adapter boundary.
-import { buildLobbyDirectory, usesSavedLobbyDirectory } from "./public-directory"
+import {
+  buildLobbyDirectory,
+  usesSavedLobbyDirectory,
+} from "./public-directory"
 import {
   extensionCommandSchema,
   isQuizExtrasV2,
@@ -550,6 +553,10 @@ export class ExtensionGameSession {
             loop: false,
             ...questionExtras.interlude.song,
           }
+        }
+
+        if (questionExtras.interlude.background) {
+          extrasPayload.cardBackground = questionExtras.interlude.background
         }
       }
     }

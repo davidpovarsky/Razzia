@@ -278,7 +278,7 @@ function currentQuestionTeamScores(
     return undefined
   }
 
-  const extras = envelope.extras
+  const {extras} = envelope
   const selection = asRecord(asRecord(extras.defaults).showTheme)
   const raw = extras.teamScores
 
@@ -881,6 +881,7 @@ export function resolveStageBackdrop(
     fit: effective.fit === "contain" ? "contain" : "cover",
     position: effective.position,
     overlayOpacity: effective.overlayOpacity,
+    ...(effective.treatment ? { treatment: effective.treatment } : {}),
   }
 }
 

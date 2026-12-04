@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-04T00:56:34.604Z",
+  "status": "passed",
+  "scope": "Actual built shared native preview plus actual background layers/editor controls; synthetic images/account fixture; no production mutations or physical projector acceptance",
+  "baseCommit": "119aee5ff6d8566327b9438b642094d1575d8da1",
+  "sourceDirty": true,
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3186356,
+      "sha256": "96088d4816bebc88794c66549b58aa3138117052edbeeac876cfaa10d34d6d2c"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 493342,
+      "sha256": "8311da7029479335fe84d45550c237ae821666b117923a701f54b93ccdb5fbc3"
+    }
+  ],
+  "productCss": [
+    "/assets/index-DrjgbGuB.css"
+  ],
+  "checks": [
+    "tadazz-classic: 2 real answer cards on bright image; sampled contrast; only background filtered; paused preview has no fade",
+    "tadazz-classic: same authored background treatment retained in actual results",
+    "tadazz-classic: 3 real answer cards on dark image; sampled contrast; only background filtered; paused preview has no fade",
+    "tadazz-classic: same authored background treatment retained in actual results",
+    "tadazz-classic: 4 real answer cards on busy image; sampled contrast; only background filtered; paused preview has no fade",
+    "tadazz-classic: same authored background treatment retained in actual results",
+    "razzia-original: 2 real answer cards on bright image; sampled contrast; only background filtered; paused preview has no fade",
+    "razzia-original: same authored background treatment retained in actual results",
+    "razzia-original: 3 real answer cards on dark image; sampled contrast; only background filtered; paused preview has no fade",
+    "razzia-original: same authored background treatment retained in actual results",
+    "razzia-original: 4 real answer cards on busy image; sampled contrast; only background filtered; paused preview has no fade",
+    "razzia-original: same authored background treatment retained in actual results",
+    "No optional treatment keeps the original renderer background path",
+    "Shared layer samples bright image and adapts overlay without filtering foreground",
+    "Dark foreground receives a light overlay on a dark image",
+    "CORS-blocked sampling retries display-only image and keeps a conservative overlay",
+    "Missing image reports unavailability once and selects the provided fallback",
+    "Late image completion cannot replace the newer selection",
+    "Unmount cancels pending image callbacks and leaves no background nodes",
+    "Image replacement crossfades and releases the previous layer; transition uses conservative contrast",
+    "System reduced motion suppresses background transitions",
+    "Actual editor controls support keyboard adjustment, independent values and reset",
+    "All nine editor translations render without raw keys and Hebrew RTL fits mobile",
+    "No browser exceptions or native runtime failures"
+  ],
+  "screenshots": [
+    {
+      "file": "tadazz-classic-2-answers-bright.png",
+      "bytes": 470890,
+      "sha256": "91059c44d9e7265c7ebd89501a31762a8b234d0b6af1a50dc3ff6f7f3e1db1cf"
+    },
+    {
+      "file": "tadazz-classic-3-answers-dark.png",
+      "bytes": 378549,
+      "sha256": "9c40ad372ab3846e7b98fd3bc24bd962e6ba13da96bc950ed558a2a299c03656"
+    },
+    {
+      "file": "tadazz-classic-4-answers-busy.png",
+      "bytes": 638036,
+      "sha256": "e2601dedb111c53efc9e9ec487aca1cbdccf7f3a579a7f3ff902a1bc7a2ae6dd"
+    },
+    {
+      "file": "razzia-original-2-answers-bright.png",
+      "bytes": 33462,
+      "sha256": "55519d18c956330f29371e2665809bbc94fb5908e1806c9e62982da157eb2fd0"
+    },
+    {
+      "file": "razzia-original-3-answers-dark.png",
+      "bytes": 35135,
+      "sha256": "22e793ab3a12f781a0ce42fbbfdd0a17e4ad93e9316159a8f386e0908d33328e"
+    },
+    {
+      "file": "razzia-original-4-answers-busy.png",
+      "bytes": 93218,
+      "sha256": "c3bd8e15ee2e2da2ae51407b50bf010051d6b72130eda237d67601386358fb34"
+    },
+    {
+      "file": "controls-hebrew-mobile.png",
+      "bytes": 12463,
+      "sha256": "bf58b43497053f579ae1b8c495682d1cfe10c39e1b50338a06fef9e8c6061eaf"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/no-cors.png",
+      "origin": "http://127.0.0.1:46517",
+      "cross": true
+    },
+    {
+      "path": "/no-cors.png",
+      "origin": null,
+      "cross": true
+    },
+    {
+      "path": "/media/missing.png",
+      "status": 404,
+      "expected": true
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import type { BackgroundTreatment } from "../../core/background-treatment"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { NativeRazziaQuestion, NativeQuestionHeading } from "./native-question"
 import { NativeRazziaRoomPanel } from "./native-room-panel"
@@ -48,6 +50,7 @@ export function RazziaApplicationStage({
   backdropFit,
   backdropPosition = "center",
   backdropOverlayOpacity = 0,
+  backdropTreatment,
   onCommitted,
 }: {
   frame: ApplicationPreviewFrame
@@ -61,6 +64,7 @@ export function RazziaApplicationStage({
   backdropFit?: "contain" | "cover"
   backdropPosition?: BackgroundPosition
   backdropOverlayOpacity?: number
+  backdropTreatment?: BackgroundTreatment
 }) {
   const viewport = useRef<HTMLDivElement>(null)
   const virtual = useRef<HTMLDivElement>(null)
@@ -434,20 +438,32 @@ export function RazziaApplicationStage({
           height: "100%",
           position: "relative",
           overflow: "hidden",
-          backgroundImage: backdropUrl
-            ? [
-                backdropOverlayOpacity > 0
-                  ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
-                  : undefined,
-                `url(${JSON.stringify(backdropUrl)})`,
-              ]
-                .filter(Boolean)
-                .join(", ")
-            : undefined,
+          backgroundImage:
+            backdropUrl && !backdropTreatment
+              ? [
+                  backdropOverlayOpacity > 0
+                    ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
+                    : undefined,
+                  `url(${JSON.stringify(backdropUrl)})`,
+                ]
+                  .filter(Boolean)
+                  .join(", ")
+              : undefined,
           backgroundSize: backdropFit ?? "cover",
           backgroundPosition: backdropPosition,
         }}
       >
+        {backdropTreatment && (
+          <BackgroundTreatmentLayers
+            url={backdropUrl}
+            fit={backdropFit}
+            position={backdropPosition}
+            overlayOpacity={backdropOverlayOpacity}
+            treatment={backdropTreatment}
+            foreground={theme.definition.tokens.foreground}
+            reducedMotion={frame.reducedMotion || frame.clock.paused}
+          />
+        )}
         <div
           ref={virtual}
           style={{

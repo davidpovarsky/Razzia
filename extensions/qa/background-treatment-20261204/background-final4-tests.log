@@ -1,0 +1,21 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-background-controls-20261204-44c78323/extensions[39m
+
+ [32m✓[39m src/core/show-themes/roundtrip.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 152[2mms[22m[39m
+ [32m✓[39m src/core/card-appearance.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 198[2mms[22m[39m
+ [32m✓[39m src/core/background-treatment.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 327[2mms[22m[39m
+ [32m✓[39m src/core/show-themes/theme-inheritance.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m src/presentation/show-themes/viewport.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/core/tadazz-appearance.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/presentation/show-themes/theme-inheritance-render.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+ [32m✓[39m src/server/game/background-presentation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m59 passed[39m[22m[90m (59)[39m
+[2m   Start at [22m 00:55:41
+[2m   Duration [22m 6.66s[2m (import 54%, transform 38%, tests 7%, worker 1%)[22m
+
+[2m     Import [22m [33m140 modules were evaluated 410 times[39m[2m · 8.31s total, 54% of tracked time[22m
+[2m            [22m [2m~628ms faster with [22m[33misolate: false[39m[2m — shared modules are evaluated once per worker instead of once per file[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-isolation[22m
+

@@ -1247,5 +1247,13 @@
     },
     "update": "Update this pack",
     "conflict": "This pack changed in another window. The list was refreshed; your choices are still in the editor."
+  },
+  "backgroundTreatment": {
+    "title": "背景の調整",
+    "brightness": "明るさ",
+    "blur": "ぼかし",
+    "automaticContrast": "自動コントラスト",
+    "automaticDescription": "背景の重ね合わせを調整し、文字を読みやすくします。",
+    "reset": "調整をリセット"
   }
 }

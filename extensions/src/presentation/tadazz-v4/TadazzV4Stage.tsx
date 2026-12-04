@@ -590,7 +590,7 @@ export const TadazzV4Stage = forwardRef<
             {familyMixupCss}
           </style>
         ) : null}
-        <StageBackdropV4 scene={scene} data={data} assetBase={assetBase} />
+        <StageBackdropV4 scene={scene} data={data} assetBase={assetBase} reducedMotion={reducedMotion} />
         {inheritance !== "independent" && <div className="veil" />}
         {underlay as ReactNode}
         {originalFamily ? (

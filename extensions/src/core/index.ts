@@ -10,6 +10,8 @@ export * from "./bundle"
 
 export * from "./card-appearance"
 
+export * from "./background-treatment"
+
 export * from "./card-media-references"
 
 export * from "./cinematic-overlays"

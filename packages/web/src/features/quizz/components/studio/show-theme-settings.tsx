@@ -21,6 +21,7 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import ConfigField from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
+import { BackgroundTreatmentControls } from "./background-treatment-controls"
 import { ThemeAudioOptions } from "./theme-audio-options"
 import { ShowThemePreview } from "./show-theme-preview"
 import { PublishedCompositionSelect } from "@razzia/extensions/presentation"
@@ -333,21 +334,52 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                       />
                       <StudioSelect
                         value={local?.inheritance ?? "__inherit"}
-                        ariaLabel={i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"}
+                        ariaLabel={
+                          i18n.dir() === "rtl"
+                            ? "ירושת עיצוב"
+                            : "Design inheritance"
+                        }
                         dataTestId={`studio-theme-inheritance-${slot}`}
                         items={[
-                          { value: "__inherit", label: i18n.dir() === "rtl" ? "ברירת המחדל של הערכה" : "Theme default" },
-                          { value: "inherited", label: i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited" },
-                          { value: "extended", label: i18n.dir() === "rtl" ? "ירושה עם הרחבות" : "Extended" },
-                          { value: "independent", label: i18n.dir() === "rtl" ? "עיצוב עצמאי" : "Independent" },
+                          {
+                            value: "__inherit",
+                            label:
+                              i18n.dir() === "rtl"
+                                ? "ברירת המחדל של הערכה"
+                                : "Theme default",
+                          },
+                          {
+                            value: "inherited",
+                            label:
+                              i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited",
+                          },
+                          {
+                            value: "extended",
+                            label:
+                              i18n.dir() === "rtl"
+                                ? "ירושה עם הרחבות"
+                                : "Extended",
+                          },
+                          {
+                            value: "independent",
+                            label:
+                              i18n.dir() === "rtl"
+                                ? "עיצוב עצמאי"
+                                : "Independent",
+                          },
                         ]}
                         onChange={(value) => {
                           const next = { ...local }
-                          if (value === "__inherit") delete next.inheritance
-                          else next.inheritance = value as ThemeInheritance
+
+                          if (value === "__inherit") {delete next.inheritance}
+                          else {next.inheritance = value as ThemeInheritance}
+
                           update({
                             ...selected.overrides,
-                            slots: { ...selected.overrides.slots, [slot]: next },
+                            slots: {
+                              ...selected.overrides.slots,
+                              [slot]: next,
+                            },
                           })
                         }}
                       />
@@ -375,10 +407,22 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                               slots: {
                                 ...selected.overrides.slots,
                                 [slot]: {
-                                  ...Object.fromEntries(Object.entries(local ?? {}).filter(([key]) => key !== "variantId")),
-                                  ...(variantId !== "__inherit" ? { variantId } : {}),
-                                  ...(spec.variants.find((item) => item.id === variantId)?.inheritance
-                                    ? { inheritance: spec.variants.find((item) => item.id === variantId)?.inheritance }
+                                  ...Object.fromEntries(
+                                    Object.entries(local ?? {}).filter(
+                                      ([key]) => key !== "variantId",
+                                    ),
+                                  ),
+                                  ...(variantId !== "__inherit"
+                                    ? { variantId }
+                                    : {}),
+                                  ...(spec.variants.find(
+                                    (item) => item.id === variantId,
+                                  )?.inheritance
+                                    ? {
+                                        inheritance: spec.variants.find(
+                                          (item) => item.id === variantId,
+                                        )?.inheritance,
+                                      }
                                     : {}),
                                 },
                               },
@@ -399,6 +443,31 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                           {t("extensions:themes.customMedia")}
                         </Button>
                       )}
+                      <BackgroundTreatmentControls
+                        value={theme.slots[slot].treatment}
+                        canReset={local?.treatment !== undefined}
+                        onChange={(treatment) => {
+                          const next = { ...local }
+
+                          if (treatment) {
+                            next.treatment = treatment
+                            next.inheritance =
+                              next.inheritance === "independent"
+                                ? "independent"
+                                : "extended"
+                          } else {
+                            delete next.treatment
+                          }
+
+                          update({
+                            ...selected.overrides,
+                            slots: {
+                              ...selected.overrides.slots,
+                              [slot]: next,
+                            },
+                          })
+                        }}
+                      />
                       {local?.mediaUrl && (
                         <p className="text-muted-foreground truncate text-xs">
                           {local.mediaUrl.split("/").at(-1)}
@@ -464,7 +533,11 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                     ...selected.overrides.slots?.[pickingSlot],
                     mediaUrl: item.url,
                     fit: "cover",
-                    inheritance: selected.overrides.slots?.[pickingSlot]?.inheritance === "independent" ? "independent" : "extended",
+                    inheritance:
+                      selected.overrides.slots?.[pickingSlot]?.inheritance ===
+                      "independent"
+                        ? "independent"
+                        : "extended",
                   },
                 },
               })
