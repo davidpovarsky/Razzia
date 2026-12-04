@@ -91,3 +91,11 @@ Product 7bb42b5bfefc9008b0ab2d2027708309aa218d2b moves old screen cleanup before
 Actual Royal Quiz UI also reproduces the problem: Start, voting, Show results. Baseline reveal-bright play rejects AbortError without advancing; fixed playback advances at gain 0.9. Five actual UI checks pass per browser. Baseline source came directly from e09f4413 via a temporary Vite alias; product source was never reverted, and the temporary file was removed. The first WebKit attempt timed out at hover before playback; it is preserved, with a successful focused retry.
 
 Eight assertions per browser combine native and actual UI acceptance. They do not claim production deployment, human listening or a full gallery sweep.
+
+## Mute preserves the gallery music clock
+
+Product c9a35bacef2775c9ced9acc9e3c471da588ce5f8 fixes a reproduced mid-excerpt rewind: Mute/Unmute changed media position from 2.3566 to 2.0322 seconds and created a fresh play request. Muting past the 1,400 ms duration then unmuting also restarted the completed excerpt. Both baseline failures are retained.
+
+The existing hook now matches central-player mute semantics. Once background playback has started, mute keeps its existing element and deadline running at zero gain and cancels effects. Unmute restores gain without seeking or another play request. A never-activated mount/hover remains silent. The historical UI receipts above observed the former pause-on-mute implementation; silence remains required, while the new mute-clock receipts establish uninterrupted timing.
+
+Nine authored-transport assertions pass per browser (five mid-excerpt, four expiry while muted). Eleven actual Royal Quiz UI assertions also pass per browser: silent mount/hover, explicit Start, mid-voting mute continuity, manual mute retained through Replay/Start, restored gain, audible Replay, and source release on Close. There are twenty successful assertions per browser, including setup/teardown. No page errors were recorded. They establish real decoded media time and gain, not perceptual listening or a production deployment.

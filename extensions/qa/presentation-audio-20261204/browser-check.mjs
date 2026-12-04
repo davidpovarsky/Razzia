@@ -245,7 +245,53 @@ try {
       (await snap()).every((a) => a.paused),
       await snap(),
     )
-    if (mode.includes("pending")) {
+    if (mode.includes("mute")) {
+      await page.getByTestId("start-stage").click()
+      await page.waitForFunction(
+        () =>
+          window.__audioEvidence.audios.some(
+            (a) => !a.paused && a.currentTime > 2.35 && a.readyState >= 2,
+          ),
+        null,
+        { polling: 20 },
+      )
+      const before = (await snap()).find((a) => !a.paused)
+      const count = await page.evaluate(
+        () => window.__audioEvidence.plays.length,
+      )
+      await page.getByTestId("transport-mute").click()
+      await delay(mode.includes("expiry") ? 1550 : 200)
+      verify(
+        "Mute silences the active excerpt",
+        (await snap()).every((a) => a.paused || a.volume === 0),
+        await snap(),
+      )
+      await page.getByTestId("transport-mute").click()
+      await delay(120)
+      if (mode.includes("expiry")) {
+        verify(
+          "Unmute does not revive an excerpt completed while muted",
+          (await snap()).every((a) => a.paused),
+          await snap(),
+        )
+      } else {
+        const after = (await snap()).find((a) => !a.paused)
+        verify(
+          "Unmute preserves media position and play attempt",
+          after &&
+            after.time >= before.time &&
+            (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+              count,
+          { before, after },
+        )
+        await delay(850)
+        verify(
+          "Mute does not restart the authored duration limit",
+          (await snap()).every((a) => a.paused),
+          await snap(),
+        )
+      }
+    } else if (mode.includes("pending")) {
       const first = await page.evaluate(
         () => window.__audioEvidence.plays.length,
       )

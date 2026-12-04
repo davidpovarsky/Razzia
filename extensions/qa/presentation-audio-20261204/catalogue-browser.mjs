@@ -273,6 +273,44 @@ try {
       .getByTestId("catalogue-game-demo")
       .getAttribute("data-audio-url"),
   })
+  if (mode.includes("mute-clock")) {
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-testid="catalogue-game-demo"]')
+          ?.getAttribute("data-game-phase") === "voting",
+    )
+    await page.waitForTimeout(450)
+    const before = (await snap()).find((a) => !a.paused && a.volume > 0)
+    const count = await page.evaluate(
+      (url) =>
+        window.__catalogueAudio.plays.filter((p) => p.src === url).length,
+      before.src,
+    )
+    await page.getByTestId("catalogue-sound").click()
+    await page.waitForTimeout(200)
+    verify(
+      "UI Mute silences without losing the voting clock",
+      (await snap()).every((a) => a.paused || a.volume === 0),
+      await snap(),
+    )
+    await page.getByTestId("catalogue-sound").click()
+    await page.waitForTimeout(120)
+    const after = (await snap()).find(
+      (a) => a.src === before.src && !a.paused && a.volume > 0,
+    )
+    verify(
+      "UI Unmute keeps the same recording position and play attempt",
+      after &&
+        after.time >= before.time &&
+        (await page.evaluate(
+          (url) =>
+            window.__catalogueAudio.plays.filter((p) => p.src === url).length,
+          before.src,
+        )) === count,
+      { before, after },
+    )
+  }
   if (mode.includes("cue-boundary")) {
     await page.waitForFunction(
       () =>
@@ -316,15 +354,15 @@ try {
     await page.getByTestId("catalogue-sound").click()
     await page.waitForTimeout(100)
     verify(
-      "Explicit Mute pauses all audio",
-      (await snap()).every((a) => a.paused),
+      "Explicit Mute silences all audio",
+      (await snap()).every((a) => a.paused || a.volume === 0),
       await snap(),
     )
     await page.getByTestId("catalogue-replay").click()
     await page.waitForTimeout(100)
     verify(
       "Replay preserves explicit Mute",
-      (await snap()).every((a) => a.paused) &&
+      (await snap()).every((a) => a.paused || a.volume === 0) &&
         (await page
           .getByTestId("catalogue-game-demo")
           .getAttribute("data-audio-url")) === "",
@@ -334,7 +372,7 @@ try {
     await page.waitForTimeout(150)
     verify(
       "Start after Replay preserves explicit Mute",
-      (await snap()).every((a) => a.paused),
+      (await snap()).every((a) => a.paused || a.volume === 0),
       await snap(),
     )
     await page.getByTestId("catalogue-sound").click()
