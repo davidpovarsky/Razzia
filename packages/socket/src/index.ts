@@ -28,6 +28,9 @@ async function startServer() {
   readStartupOwnerSnapshot()
   recoverCreationReservations(resolveConfigRoot())
   initConfig()
+  // Complete raw owner snapshots and guarded journal recovery before opening
+  // the live account DB; raw file closes would release its POSIX locks.
+  recoverStartupOwnerJournals(readStartupOwnerSnapshot())
   checkAccountConfiguration()
   startActivity()
   startAccountActivityReconciliation()
@@ -43,9 +46,6 @@ async function startServer() {
       })
     }
   }
-
-  // Startup journal recovery: recover pending composite-save and media-delete transactions before accepting requests
-  recoverStartupOwnerJournals(readStartupOwnerSnapshot())
 
   process.on("uncaughtException", () => {
     console.error("Uncaught server exception")

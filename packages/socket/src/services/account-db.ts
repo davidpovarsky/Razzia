@@ -205,6 +205,16 @@ function captureOwnerFile(file: string, budget: { remaining: number }) {
 // the source DB/WAL/SHM. At most 16 MiB of metadata and three capture attempts.
 //
 export function readStartupOwnerSnapshot(): StartupOwnerSnapshot {
+  // A raw close of the DB or SHM file in this process releases SQLite's POSIX
+  // locks, even when its own connection remains open. Complete every startup
+  // snapshot before initializing that connection; never inspect it this way
+  // during live operation. See sqlite.org/howtocorrupt.html section 2.2.
+  if (db) {
+    throw new Error(
+      "Startup owner snapshot requires an unopened account database",
+    )
+  }
+
   for (let attempt = 0; ; attempt += 1) {
     try {
       return captureStartupOwners()

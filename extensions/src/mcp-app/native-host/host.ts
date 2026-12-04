@@ -127,6 +127,9 @@ async function runNativeStartup(configRoot: string): Promise<void> {
   accountDb.readStartupOwnerSnapshot()
   serverExt.recoverCreationReservations(resolved)
   configService.initConfig()
+  // Raw owner snapshots must finish before the live SQLite connection opens.
+  // Keep the fresh post-initialization snapshot and all recovery root guards.
+  serverExt.recoverStartupOwnerJournals(accountDb.readStartupOwnerSnapshot())
   accountDb.checkAccountConfiguration()
   const activity = await import("@razzia/socket/services/activity-runtime")
   activity.startActivity()
@@ -144,7 +147,6 @@ async function runNativeStartup(configRoot: string): Promise<void> {
       })
     }
   }
-  serverExt.recoverStartupOwnerJournals(accountDb.readStartupOwnerSnapshot())
 }
 
 function resolveEnabledConfiguration(options: NativeConsentHostOptions): {
