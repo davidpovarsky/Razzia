@@ -63,7 +63,8 @@
           "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
           "verification.json": "21a8d88e00009de2edd4ddce93fc3358e89e6c1c731e0c09b7c60121b13577b1"
         }
-      }
+      },
+      "testSource": "0765cc827d54a4297d6c25a468d55d136139f7a7"
     },
     {
       "mode": "installed-package",
@@ -125,7 +126,8 @@
           "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
           "verification.json": "21a8d88e00009de2edd4ddce93fc3358e89e6c1c731e0c09b7c60121b13577b1"
         }
-      }
+      },
+      "testSource": "0765cc827d54a4297d6c25a468d55d136139f7a7"
     },
     {
       "mode": "native-family",
@@ -196,7 +198,8 @@
           "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
           "verification.json": "d02ec00a659774f2011b8c97f79ff1263ac4cf3dec290c6b19374b773892d59f"
         }
-      }
+      },
+      "testSource": "3674858aa5557135f19c912119ff864f5c770504"
     },
     {
       "mode": "native-family",
@@ -267,7 +270,8 @@
           "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
           "verification.json": "d02ec00a659774f2011b8c97f79ff1263ac4cf3dec290c6b19374b773892d59f"
         }
-      }
+      },
+      "testSource": "3674858aa5557135f19c912119ff864f5c770504"
     }
   ],
   "screenshots": [
