@@ -115,7 +115,15 @@ export function resolveShowTheme(input: {
     : undefined
   const scopeMatches = Boolean(activeScope && installed)
 
-  if (input.scope !== undefined && !scopeMatches) {
+  // A saved card can retain overrides for a previously selected theme. Keep
+  // that valid scope dormant until its theme/version is selected again. It
+  // must not invalidate the current theme or make strict preview admission
+  // fall back to another renderer. Malformed scopes remain diagnostic.
+  if (
+    input.scope !== undefined &&
+    !scopeMatches &&
+    (!scoped.success || !installed)
+  ) {
     diagnostics.push({ code: "incompatible-scope" })
   }
 

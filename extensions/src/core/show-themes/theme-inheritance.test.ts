@@ -84,6 +84,35 @@ describe("theme visual inheritance", () => {
     expect(resolveShowTheme({ selection: { ...other, overrides: {} }, scope: moved, role: "manager" }).slots.question.inheritance).toBe("inherited")
   })
 
+  it("keeps valid saved scopes dormant without blocking another selected theme", () => {
+    const scope = updateScopedTheme(undefined, family, {
+      slots: { question: { inheritance: "independent", fill: { kind: "solid", color: "#123456" } } },
+    })
+    const before = structuredClone(scope)
+    const royal = { id: "royal-quiz", version: "1.1.0", overrides: {} }
+    for (const role of SHOW_THEME_ROLES) {
+      const theme = resolveShowTheme({ selection: royal, scope, role })
+      expect(theme.definition.id).toBe(royal.id)
+      expect(theme.diagnostics).toEqual([])
+      expect(theme.scopeOverrides).toEqual({})
+      expect(theme.slots.question.inheritance).toBe("inherited")
+      expect(theme.slots.question.fill).toBeUndefined()
+      const restored = resolveShowTheme({ selection: family, scope, role })
+      expect(restored.diagnostics).toEqual([])
+      expect(restored.slots.question).toMatchObject({ inheritance: "independent", fill: { kind: "solid", color: "#123456" } })
+    }
+    expect(scope).toEqual(before)
+  })
+
+  it("keeps malformed scopes and missing selected theme versions diagnostic", () => {
+    const malformed = { themeId: family.id, themeVersion: family.version, overrides: { slots: { question: { inheritance: "invalid" } } } }
+    expect(resolveShowTheme({ selection: family, scope: malformed, role: "manager" }).diagnostics).toContainEqual({ code: "incompatible-scope" })
+    const scope = updateScopedTheme(undefined, family, {})
+    const missing = resolveShowTheme({ selection: { ...family, version: "99.0.0" }, scope, role: "manager" })
+    expect(missing.diagnostics).toContainEqual({ code: "unknown-theme" })
+    expect(missing.diagnostics).toContainEqual({ code: "incompatible-scope" })
+  })
+
   it("rejects unknown modes and does not grant cross-theme override authority", () => {
     expect(themeOverridesSchema.safeParse({ slots: { closing: { inheritance: "anything" } } }).success).toBe(false)
     const foreign = updateScopedTheme(undefined, { id: "tadazz-classic", version: "1.0.0" }, { slots: { closing: { inheritance: "independent" } } })
