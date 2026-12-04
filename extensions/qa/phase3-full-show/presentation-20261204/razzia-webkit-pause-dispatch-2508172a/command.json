@@ -1,0 +1,12 @@
+{
+  "source": "2508172a900aca60b2bba8fa8f81a143a57cc1ae",
+  "qaHead": "41881521c38a8c65be005804e716e7330cc2c468",
+  "artifactSha256": "5d3c15474fabdc957231072a138796d6ac298cd19d2c70ac1c8113d5421a8777",
+  "command": [
+    "/opt/nodejs/bin/node",
+    "extensions/node_modules/tsx/dist/cli.mjs",
+    "extensions/qa/phase3-full-show/browser-verify.mjs"
+  ],
+  "startedAt": "2026-12-04T15:25:18.106992+00:00",
+  "change": "Record trusted pointer/click and pause acknowledgement before large DOM collection; preserve <3s guard; same product/widget bytes"
+}

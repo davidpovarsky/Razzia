@@ -1,0 +1,11 @@
+{
+  "source": "2508172a900aca60b2bba8fa8f81a143a57cc1ae",
+  "qaHead": "bdb7aaddc725ac24f9114ac46723cae576fd864b",
+  "command": [
+    "/opt/nodejs/bin/node",
+    "extensions/node_modules/tsx/dist/cli.mjs",
+    "extensions/qa/phase3-full-show/browser-verify.mjs"
+  ],
+  "startedAt": "2026-12-04T15:19:25.404334+00:00",
+  "diagnostic": "original iframe Razzia text, mixed image quiz and authored survey after shared clock repair"
+}

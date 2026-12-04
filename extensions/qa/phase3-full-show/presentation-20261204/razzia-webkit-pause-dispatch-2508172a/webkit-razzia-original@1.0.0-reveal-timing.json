@@ -1,0 +1,5914 @@
+{
+  "engine": "webkit",
+  "theme": "razzia-original@1.0.0",
+  "check": "Original iframe Try-a-Round reveal embargo, pause and replay",
+  "status": "PASS",
+  "claim": "Real issuer/MCP/AppBridge native iframe with zero-vote preview frames; does not claim nonzero result ramp or live votes",
+  "surfaces": [
+    {
+      "surface": "text",
+      "selectedIndex": 1,
+      "expectedVerdict": "incorrect",
+      "first": {
+        "at": 7705,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 0,
+        "paused": "false",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [
+          "rgb(230, 159, 0)",
+          "rgb(86, 180, 233)",
+          "rgb(61, 191, 160)",
+          "rgb(204, 121, 167)",
+          "rgb(0, 114, 178)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "textIcons": [
+          {
+            "index": 0,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 1,
+            "checks": 1,
+            "crosses": 0
+          },
+          {
+            "index": 2,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 3,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 4,
+            "checks": 0,
+            "crosses": 0
+          }
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "pausedStart": {
+        "at": 8429,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 749,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [
+          "rgb(230, 159, 0)",
+          "rgb(86, 180, 233)",
+          "rgb(61, 191, 160)",
+          "rgb(204, 121, 167)",
+          "rgb(0, 114, 178)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "textIcons": [
+          {
+            "index": 0,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 1,
+            "checks": 1,
+            "crosses": 0
+          },
+          {
+            "index": 2,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 3,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 4,
+            "checks": 0,
+            "crosses": 0
+          }
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "pausedEnd": {
+        "at": 11696,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 749,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [
+          "rgb(230, 159, 0)",
+          "rgb(86, 180, 233)",
+          "rgb(61, 191, 160)",
+          "rgb(204, 121, 167)",
+          "rgb(0, 114, 178)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "textIcons": [
+          {
+            "index": 0,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 1,
+            "checks": 1,
+            "crosses": 0
+          },
+          {
+            "index": 2,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 3,
+            "checks": 0,
+            "crosses": 0
+          },
+          {
+            "index": 4,
+            "checks": 0,
+            "crosses": 0
+          }
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "hostFrame": {
+        "mode": "quiz",
+        "results": [
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-0",
+            "count": 0,
+            "percent": 0,
+            "correct": true
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-1",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-2",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-3",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-4",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          }
+        ],
+        "theme": {
+          "id": "razzia-original",
+          "version": "1.0.0",
+          "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+          "audio": {},
+          "rendererId": "razzia-native-stage",
+          "slots": {
+            "firstPaint": {
+              "variantId": "razzia-original.firstPaint.default"
+            },
+            "opening": {
+              "variantId": "razzia-original.opening.default"
+            },
+            "lobby": {
+              "variantId": "razzia-original.lobby.default"
+            },
+            "question": {
+              "variantId": "razzia-original.question.default"
+            },
+            "answerCards": {
+              "variantId": "razzia-original.answerCards.default"
+            },
+            "voting": {
+              "variantId": "razzia-original.voting.default"
+            },
+            "timer": {
+              "variantId": "razzia-original.timer.default"
+            },
+            "voteLock": {
+              "variantId": "razzia-original.voteLock.default"
+            },
+            "resultsReveal": {
+              "variantId": "razzia-original.resultsReveal.default"
+            },
+            "leaderboard": {
+              "variantId": "razzia-original.leaderboard.default"
+            },
+            "rankUpdate": {
+              "variantId": "razzia-original.rankUpdate.default"
+            },
+            "zzTransition": {
+              "variantId": "razzia-original.zzTransition.default"
+            },
+            "interlude": {
+              "variantId": "razzia-original.interlude.default"
+            },
+            "closing": {
+              "variantId": "razzia-original.closing.default"
+            },
+            "personalResult": {
+              "variantId": "razzia-original.personalResult.default"
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "at": 6610,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 2204,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 6632,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 2328,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 6660,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 3067,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 6776,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 3177,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 7705,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 0,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 7936,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 209,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 8001,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 440,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 8309,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 749,
+          "paused": "true",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12928,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 767,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12954,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1110,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13056,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1217,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13166,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1331,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13279,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1444,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13393,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1558,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13506,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1671,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13620,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1785,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13733,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1899,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13846,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2011,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13960,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2125,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14073,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2238,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14190,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2352,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14300,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2466,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14414,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2579,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14528,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2692,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14640,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2806,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14754,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2919,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 0
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 0
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 14878,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3033,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [
+            "rgb(230, 159, 0)",
+            "rgb(86, 180, 233)",
+            "rgb(61, 191, 160)",
+            "rgb(204, 121, 167)",
+            "rgb(0, 114, 178)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 1
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 15037,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3033,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [
+            "rgb(5, 150, 105)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 1
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 15166,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3221,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [
+            "rgb(5, 150, 105)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 1
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 15185,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3347,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [
+            "rgb(5, 150, 105)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 1
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 15297,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3462,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [
+            "rgb(5, 150, 105)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 1
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 15860,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3593,
+          "paused": "true",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [
+            "rgb(5, 150, 105)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)",
+            "rgb(185, 28, 28)"
+          ],
+          "textPercentages": [
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ],
+            [
+              "0%"
+            ]
+          ],
+          "textIcons": [
+            {
+              "index": 0,
+              "checks": 1,
+              "crosses": 0
+            },
+            {
+              "index": 1,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 2,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 3,
+              "checks": 0,
+              "crosses": 1
+            },
+            {
+              "index": 4,
+              "checks": 0,
+              "crosses": 1
+            }
+          ],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [],
+          "nativeVerdicts": []
+        }
+      ],
+      "revealed": {
+        "at": 15473,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 3593,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [
+          "rgb(5, 150, 105)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "textIcons": [
+          {
+            "index": 0,
+            "checks": 1,
+            "crosses": 0
+          },
+          {
+            "index": 1,
+            "checks": 0,
+            "crosses": 1
+          },
+          {
+            "index": 2,
+            "checks": 0,
+            "crosses": 1
+          },
+          {
+            "index": 3,
+            "checks": 0,
+            "crosses": 1
+          },
+          {
+            "index": 4,
+            "checks": 0,
+            "crosses": 1
+          }
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "replayed": {
+        "at": 17373,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "controlEvents": [
+        {
+          "event": "requested",
+          "label": "embargo-pause",
+          "at": 7906,
+          "elapsed": 209,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "embargo-pause",
+          "at": 8225,
+          "elapsed": 440,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "embargo-pause",
+          "at": 8244,
+          "elapsed": 440,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "embargo-pause",
+          "at": 8278,
+          "elapsed": 749,
+          "paused": "true"
+        },
+        {
+          "event": "requested",
+          "label": "resume-after-hold",
+          "at": 12443,
+          "elapsed": 749,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "resume-after-hold",
+          "at": 12566,
+          "elapsed": 749,
+          "paused": "true",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "resume-after-hold",
+          "at": 12567,
+          "elapsed": 749,
+          "paused": "true",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "resume-after-hold",
+          "at": 12748,
+          "elapsed": 749,
+          "paused": "false"
+        },
+        {
+          "event": "requested",
+          "label": "freeze-after-reveal",
+          "at": 15176,
+          "elapsed": 3221,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "freeze-after-reveal",
+          "at": 15297,
+          "elapsed": 3462,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "freeze-after-reveal",
+          "at": 15412,
+          "elapsed": 3462,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "freeze-after-reveal",
+          "at": 15463,
+          "elapsed": 3593,
+          "paused": "true"
+        }
+      ]
+    },
+    {
+      "surface": "mixed-images",
+      "selectedIndex": 1,
+      "expectedVerdict": "incorrect",
+      "first": {
+        "at": 12175,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 0,
+        "paused": "false",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "pausedStart": {
+        "at": 12908,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 797,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "pausedEnd": {
+        "at": 16173,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 797,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "hostFrame": {
+        "mode": "quiz",
+        "results": [
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-0",
+            "count": 0,
+            "percent": 0,
+            "correct": true
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-1",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-2",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-3",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          },
+          {
+            "answerId": "preview-question-21c22532d5aebbb23f0fc14af0ad8e74e58a34de3e0c9343a2ccbd0617834502-answer-4",
+            "count": 0,
+            "percent": 0,
+            "correct": false
+          }
+        ],
+        "theme": {
+          "id": "razzia-original",
+          "version": "1.0.0",
+          "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+          "audio": {},
+          "rendererId": "razzia-native-stage",
+          "slots": {
+            "firstPaint": {
+              "variantId": "razzia-original.firstPaint.default"
+            },
+            "opening": {
+              "variantId": "razzia-original.opening.default"
+            },
+            "lobby": {
+              "variantId": "razzia-original.lobby.default"
+            },
+            "question": {
+              "variantId": "razzia-original.question.default"
+            },
+            "answerCards": {
+              "variantId": "razzia-original.answerCards.default"
+            },
+            "voting": {
+              "variantId": "razzia-original.voting.default"
+            },
+            "timer": {
+              "variantId": "razzia-original.timer.default"
+            },
+            "voteLock": {
+              "variantId": "razzia-original.voteLock.default"
+            },
+            "resultsReveal": {
+              "variantId": "razzia-original.resultsReveal.default"
+            },
+            "leaderboard": {
+              "variantId": "razzia-original.leaderboard.default"
+            },
+            "rankUpdate": {
+              "variantId": "razzia-original.rankUpdate.default"
+            },
+            "zzTransition": {
+              "variantId": "razzia-original.zzTransition.default"
+            },
+            "interlude": {
+              "variantId": "razzia-original.interlude.default"
+            },
+            "closing": {
+              "variantId": "razzia-original.closing.default"
+            },
+            "personalResult": {
+              "variantId": "razzia-original.personalResult.default"
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "at": 9722,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 6608,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 10045,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 7302,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 10727,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 7588,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 10752,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "elapsed": 8270,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12175,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 0,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12225,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 206,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12736,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 744,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13267,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 797,
+          "paused": "true",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17550,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 806,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17572,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1203,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17669,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1305,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17771,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1405,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17885,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1520,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17997,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1634,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18111,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1747,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18225,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1860,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18337,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 1973,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18459,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2087,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18588,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2191,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18667,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2302,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18780,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2416,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18893,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2529,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19014,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2642,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19107,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2743,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19222,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2858,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19335,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 2972,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19469,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3084,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ]
+        },
+        {
+          "at": 21151,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 3642,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ]
+        },
+        {
+          "at": 21175,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 4804,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ]
+        },
+        {
+          "at": 21277,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 4909,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ]
+        },
+        {
+          "at": 21600,
+          "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "elapsed": 4934,
+          "paused": "true",
+          "phase": "results",
+          "toolbar": "incorrect",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ]
+        }
+      ],
+      "revealed": {
+        "at": 21365,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 4934,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": [
+          {
+            "testId": "photo-card-choice-0",
+            "answerIndex": "0",
+            "correct": "true",
+            "text": "10%(0 votes)A"
+          },
+          {
+            "testId": "photo-card-choice-1",
+            "answerIndex": "1",
+            "correct": "false",
+            "text": "20%(0 votes)B"
+          },
+          {
+            "testId": "photo-card-choice-2",
+            "answerIndex": "2",
+            "correct": "false",
+            "text": "3C0%(0 votes)C"
+          },
+          {
+            "testId": "photo-card-choice-3",
+            "answerIndex": "3",
+            "correct": "false",
+            "text": "4D0%(0 votes)D"
+          },
+          {
+            "testId": "photo-card-choice-4",
+            "answerIndex": "4",
+            "correct": "false",
+            "text": "5E0%(0 votes)E"
+          }
+        ]
+      },
+      "replayed": {
+        "at": 23301,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "controlEvents": [
+        {
+          "event": "requested",
+          "label": "embargo-pause",
+          "at": 12141,
+          "elapsed": 0,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "embargo-pause",
+          "at": 12762,
+          "elapsed": 744,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "embargo-pause",
+          "at": 12766,
+          "elapsed": 744,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "embargo-pause",
+          "at": 12904,
+          "elapsed": 797,
+          "paused": "true"
+        },
+        {
+          "event": "requested",
+          "label": "resume-after-hold",
+          "at": 17050,
+          "elapsed": 797,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "resume-after-hold",
+          "at": 17143,
+          "elapsed": 797,
+          "paused": "true",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "resume-after-hold",
+          "at": 17145,
+          "elapsed": 797,
+          "paused": "true",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "resume-after-hold",
+          "at": 17252,
+          "elapsed": 797,
+          "paused": "false"
+        },
+        {
+          "event": "requested",
+          "label": "freeze-after-reveal",
+          "at": 21163,
+          "elapsed": 3642,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "freeze-after-reveal",
+          "at": 21280,
+          "elapsed": 4909,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "freeze-after-reveal",
+          "at": 21282,
+          "elapsed": 4909,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "freeze-after-reveal",
+          "at": 21324,
+          "elapsed": 4934,
+          "paused": "true"
+        }
+      ]
+    },
+    {
+      "surface": "survey-images",
+      "selectedIndex": 1,
+      "expectedVerdict": "survey",
+      "first": {
+        "at": 12041,
+        "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+        "elapsed": 119,
+        "paused": "false",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "pausedStart": {
+        "at": 12866,
+        "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+        "elapsed": 1074,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "pausedEnd": {
+        "at": 16133,
+        "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+        "elapsed": 1074,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": null,
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "hostFrame": {
+        "mode": "survey",
+        "results": [
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-0",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-1",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-2",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-3",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-4",
+            "count": 0,
+            "percent": 0
+          }
+        ],
+        "theme": {
+          "id": "razzia-original",
+          "version": "1.0.0",
+          "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+          "audio": {},
+          "rendererId": "razzia-native-stage",
+          "slots": {
+            "firstPaint": {
+              "variantId": "razzia-original.firstPaint.default"
+            },
+            "opening": {
+              "variantId": "razzia-original.opening.default"
+            },
+            "lobby": {
+              "variantId": "razzia-original.lobby.default"
+            },
+            "question": {
+              "variantId": "razzia-original.question.default"
+            },
+            "answerCards": {
+              "variantId": "razzia-original.answerCards.default"
+            },
+            "voting": {
+              "variantId": "razzia-original.voting.default"
+            },
+            "timer": {
+              "variantId": "razzia-original.timer.default"
+            },
+            "voteLock": {
+              "variantId": "razzia-original.voteLock.default"
+            },
+            "resultsReveal": {
+              "variantId": "razzia-original.resultsReveal.default"
+            },
+            "leaderboard": {
+              "variantId": "razzia-original.leaderboard.default"
+            },
+            "rankUpdate": {
+              "variantId": "razzia-original.rankUpdate.default"
+            },
+            "zzTransition": {
+              "variantId": "razzia-original.zzTransition.default"
+            },
+            "interlude": {
+              "variantId": "razzia-original.interlude.default"
+            },
+            "closing": {
+              "variantId": "razzia-original.closing.default"
+            },
+            "personalResult": {
+              "variantId": "razzia-original.personalResult.default"
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "at": 10056,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:answerCards",
+          "elapsed": 7317,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 10192,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:answerCards",
+          "elapsed": 7968,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 10495,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:answerCards",
+          "elapsed": 8093,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 10988,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:answerCards",
+          "elapsed": 8397,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 11025,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:answerCards",
+          "elapsed": 8890,
+          "paused": "false",
+          "phase": "answerCards",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [],
+          "photoBars": [],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12041,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 119,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12303,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 321,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12640,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 582,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 12664,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 919,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 13212,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 1074,
+          "paused": "true",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 17675,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 1074,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18079,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 1452,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18093,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 1855,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18225,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 1967,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18313,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2070,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18412,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2172,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18526,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2285,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18645,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2402,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18750,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2508,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18847,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2607,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 18960,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2720,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19074,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2834,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19189,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 2947,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": null,
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19308,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 3063,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "survey",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 19967,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 3699,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "survey",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 20042,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 3801,
+          "paused": "false",
+          "phase": "results",
+          "toolbar": "survey",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        },
+        {
+          "at": 20467,
+          "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+          "elapsed": 3883,
+          "paused": "true",
+          "phase": "results",
+          "toolbar": "survey",
+          "selected": "1",
+          "colors": [],
+          "textPercentages": [],
+          "textIcons": [],
+          "photoPercentages": [
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)",
+            "0%(0 votes)"
+          ],
+          "photoBars": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ],
+          "leaders": [],
+          "photoImages": [
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "decoded": true
+            },
+            {
+              "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "decoded": true
+            }
+          ],
+          "nativeVerdicts": []
+        }
+      ],
+      "revealed": {
+        "at": 20179,
+        "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:results",
+        "elapsed": 3883,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "survey",
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "replayed": {
+        "at": 22156,
+        "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "controlEvents": [
+        {
+          "event": "requested",
+          "label": "embargo-pause",
+          "at": 12008,
+          "elapsed": 119,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "embargo-pause",
+          "at": 12689,
+          "elapsed": 919,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "embargo-pause",
+          "at": 12793,
+          "elapsed": 919,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "embargo-pause",
+          "at": 12822,
+          "elapsed": 1074,
+          "paused": "true"
+        },
+        {
+          "event": "requested",
+          "label": "resume-after-hold",
+          "at": 17145,
+          "elapsed": 1074,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "resume-after-hold",
+          "at": 17219,
+          "elapsed": 1074,
+          "paused": "true",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "resume-after-hold",
+          "at": 17297,
+          "elapsed": 1074,
+          "paused": "true",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "resume-after-hold",
+          "at": 17338,
+          "elapsed": 1074,
+          "paused": "false"
+        },
+        {
+          "event": "requested",
+          "label": "freeze-after-reveal",
+          "at": 19977,
+          "elapsed": 3699,
+          "disabled": false
+        },
+        {
+          "event": "pointerdown",
+          "label": "freeze-after-reveal",
+          "at": 20105,
+          "elapsed": 3801,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click",
+          "label": "freeze-after-reveal",
+          "at": 20107,
+          "elapsed": 3801,
+          "paused": "false",
+          "trusted": true
+        },
+        {
+          "event": "click-resolved",
+          "label": "freeze-after-reveal",
+          "at": 20143,
+          "elapsed": 3883,
+          "paused": "true"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "text: choosing answer is local",
+      "passed": true
+    },
+    {
+      "name": "text: projection keeps actual zero-vote preview data",
+      "passed": true
+    },
+    {
+      "name": "text: reached results before correctness deadline",
+      "passed": true,
+      "observed": 749
+    },
+    {
+      "name": "text: toolbar hides verdict during embargo",
+      "passed": true,
+      "observed": {
+        "first": null,
+        "paused": null
+      }
+    },
+    {
+      "name": "text: no text correct or incorrect colors during embargo",
+      "passed": true,
+      "observed": [
+        "rgb(230, 159, 0)",
+        "rgb(86, 180, 233)",
+        "rgb(61, 191, 160)",
+        "rgb(204, 121, 167)",
+        "rgb(0, 114, 178)"
+      ]
+    },
+    {
+      "name": "text: pause freezes authoritative elapsed",
+      "passed": true,
+      "observed": {
+        "start": 749,
+        "end": 749
+      }
+    },
+    {
+      "name": "text: paused hold never discloses verdict",
+      "passed": true,
+      "observed": {
+        "toolbar": null,
+        "colors": [
+          "rgb(230, 159, 0)",
+          "rgb(86, 180, 233)",
+          "rgb(61, 191, 160)",
+          "rgb(204, 121, 167)",
+          "rgb(0, 114, 178)"
+        ]
+      }
+    },
+    {
+      "name": "text: quiz has no Audience Favourite badge",
+      "passed": true
+    },
+    {
+      "name": "text: toolbar reveals correct stored verdict after 3 seconds",
+      "passed": true,
+      "observed": {
+        "elapsed": 3593,
+        "toolbar": "incorrect",
+        "expected": "incorrect"
+      }
+    },
+    {
+      "name": "text: native text verdict becomes visible",
+      "passed": true,
+      "observed": [
+        "rgb(5, 150, 105)",
+        "rgb(185, 28, 28)",
+        "rgb(185, 28, 28)",
+        "rgb(185, 28, 28)",
+        "rgb(185, 28, 28)"
+      ]
+    },
+    {
+      "name": "text: Replay clears selected verdict and old correctness",
+      "passed": true,
+      "observed": {
+        "at": 17373,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      }
+    },
+    {
+      "name": "text: all sampled early frames preserve the embargo",
+      "passed": true,
+      "observed": {
+        "samples": 22,
+        "violations": []
+      }
+    },
+    {
+      "name": "text: reveal and replay preserve authored data and revision",
+      "passed": true
+    },
+    {
+      "name": "mixed-images: real semantic edit saves exactly one revision",
+      "passed": true,
+      "observed": {
+        "before": 1,
+        "after": 2
+      }
+    },
+    {
+      "name": "mixed-images: choosing answer is local",
+      "passed": true
+    },
+    {
+      "name": "mixed-images: projection keeps actual zero-vote preview data",
+      "passed": true
+    },
+    {
+      "name": "mixed-images: reached results before correctness deadline",
+      "passed": true,
+      "observed": 797
+    },
+    {
+      "name": "mixed-images: toolbar hides verdict during embargo",
+      "passed": true,
+      "observed": {
+        "first": null,
+        "paused": null
+      }
+    },
+    {
+      "name": "mixed-images: no text correct or incorrect colors during embargo",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "mixed-images: pause freezes authoritative elapsed",
+      "passed": true,
+      "observed": {
+        "start": 797,
+        "end": 797
+      }
+    },
+    {
+      "name": "mixed-images: paused hold never discloses verdict",
+      "passed": true,
+      "observed": {
+        "toolbar": null,
+        "colors": []
+      }
+    },
+    {
+      "name": "mixed-images: quiz has no Audience Favourite badge",
+      "passed": true
+    },
+    {
+      "name": "mixed-images: toolbar reveals correct stored verdict after 3 seconds",
+      "passed": true,
+      "observed": {
+        "elapsed": 4934,
+        "toolbar": "incorrect",
+        "expected": "incorrect"
+      }
+    },
+    {
+      "name": "mixed-images: original mixed images decode",
+      "passed": true,
+      "observed": [
+        {
+          "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+          "decoded": true
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "name": "mixed-images: native image cards reveal stored correctness after 3 seconds",
+      "passed": true,
+      "observed": {
+        "expected": [
+          "0"
+        ],
+        "actual": [
+          {
+            "testId": "photo-card-choice-0",
+            "answerIndex": "0",
+            "correct": "true",
+            "text": "10%(0 votes)A"
+          },
+          {
+            "testId": "photo-card-choice-1",
+            "answerIndex": "1",
+            "correct": "false",
+            "text": "20%(0 votes)B"
+          },
+          {
+            "testId": "photo-card-choice-2",
+            "answerIndex": "2",
+            "correct": "false",
+            "text": "3C0%(0 votes)C"
+          },
+          {
+            "testId": "photo-card-choice-3",
+            "answerIndex": "3",
+            "correct": "false",
+            "text": "4D0%(0 votes)D"
+          },
+          {
+            "testId": "photo-card-choice-4",
+            "answerIndex": "4",
+            "correct": "false",
+            "text": "5E0%(0 votes)E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed-images: Replay clears selected verdict and old correctness",
+      "passed": true,
+      "observed": {
+        "at": 23301,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      }
+    },
+    {
+      "name": "mixed-images: all sampled early frames preserve the embargo",
+      "passed": true,
+      "observed": {
+        "samples": 22,
+        "violations": []
+      }
+    },
+    {
+      "name": "mixed-images: reveal and replay preserve authored data and revision",
+      "passed": true
+    },
+    {
+      "name": "survey-images: real semantic edit saves exactly one revision",
+      "passed": true,
+      "observed": {
+        "before": 2,
+        "after": 3
+      }
+    },
+    {
+      "name": "survey-images: choosing answer is local",
+      "passed": true
+    },
+    {
+      "name": "survey-images: projection keeps actual zero-vote preview data",
+      "passed": true
+    },
+    {
+      "name": "survey-images: reached results before correctness deadline",
+      "passed": true,
+      "observed": 1074
+    },
+    {
+      "name": "survey-images: toolbar hides verdict during embargo",
+      "passed": true,
+      "observed": {
+        "first": null,
+        "paused": null
+      }
+    },
+    {
+      "name": "survey-images: no text correct or incorrect colors during embargo",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "survey-images: pause freezes authoritative elapsed",
+      "passed": true,
+      "observed": {
+        "start": 1074,
+        "end": 1074
+      }
+    },
+    {
+      "name": "survey-images: paused hold never discloses verdict",
+      "passed": true,
+      "observed": {
+        "toolbar": null,
+        "colors": []
+      }
+    },
+    {
+      "name": "survey-images: quiz has no Audience Favourite badge",
+      "passed": true
+    },
+    {
+      "name": "survey-images: toolbar reveals correct stored verdict after 3 seconds",
+      "passed": true,
+      "observed": {
+        "elapsed": 3883,
+        "toolbar": "survey",
+        "expected": "survey"
+      }
+    },
+    {
+      "name": "survey-images: original mixed images decode",
+      "passed": true,
+      "observed": [
+        {
+          "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+          "decoded": true
+        },
+        {
+          "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "name": "survey-images: actual authored survey never declares a correct answer",
+      "passed": true,
+      "observed": {
+        "actual": [],
+        "toolbar": "survey",
+        "results": [
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-0",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-1",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-2",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-3",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "answerId": "preview-question-6b6b817ac1c8a62f587ba476c1ffa99f5bdd1928c9fe9f9433cad5468c2395bc-answer-4",
+            "count": 0,
+            "percent": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "survey-images: Replay clears selected verdict and old correctness",
+      "passed": true,
+      "observed": {
+        "at": 22156,
+        "chapter": "preview-card-b6a19b2455d98fa4bab8472676aa11a9a2dc3d42903c9615163e6def2f513ddb:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "textIcons": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      }
+    },
+    {
+      "name": "survey-images: all sampled early frames preserve the embargo",
+      "passed": true,
+      "observed": {
+        "samples": 18,
+        "violations": []
+      }
+    },
+    {
+      "name": "survey-images: reveal and replay preserve authored data and revision",
+      "passed": true
+    }
+  ]
+}

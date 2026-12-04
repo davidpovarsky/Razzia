@@ -1,0 +1,471 @@
+{
+  "productSource": "2508172a900aca60b2bba8fa8f81a143a57cc1ae",
+  "qaSource": "41881521c38a8c65be005804e716e7330cc2c468",
+  "status": "PASS",
+  "checksPerEngine": 43,
+  "totalDistinctEngineChecks": 86,
+  "acceptedReceipts": {
+    "chromium": "razzia-reveal-after-2508172a/chromium-razzia-original@1.0.0-reveal-timing.json",
+    "webkit": "razzia-webkit-pause-dispatch-2508172a/webkit-razzia-original@1.0.0-reveal-timing.json"
+  },
+  "sourceProof": {
+    "source": "2508172a900aca60b2bba8fa8f81a143a57cc1ae",
+    "physicalSourcesMatchProductPin": true,
+    "sourceCount": 1015,
+    "rendererBuildId": "e6e1d8240fa73b5d23282dc84896ec58811522f598178a8be3e0607b91300ed3",
+    "artifactSha256": "5d3c15474fabdc957231072a138796d6ac298cd19d2c70ac1c8113d5421a8777"
+  },
+  "scope": "Actual original issuer/MCP/AppBridge iframe, authored quiz and survey, zero votes, actual semantic image save and decode. Not nonzero/live vote or visual completeness acceptance.",
+  "engines": [
+    {
+      "engine": "chromium",
+      "surfaces": [
+        {
+          "surface": "text",
+          "firstClockMs": 82,
+          "firstVerdict": null,
+          "pausedClockMs": 213,
+          "holdWallMs": 3270.600000023842,
+          "revealedClockMs": 3259,
+          "revealedVerdict": "incorrect",
+          "nativeVerdicts": [],
+          "sampleCount": 45,
+          "controlEvents": []
+        },
+        {
+          "surface": "mixed-images",
+          "firstClockMs": 109,
+          "firstVerdict": null,
+          "pausedClockMs": 277,
+          "holdWallMs": 3257.0,
+          "revealedClockMs": 3166,
+          "revealedVerdict": "incorrect",
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ],
+          "sampleCount": 42,
+          "controlEvents": []
+        },
+        {
+          "surface": "survey-images",
+          "firstClockMs": 0,
+          "firstVerdict": null,
+          "pausedClockMs": 146,
+          "holdWallMs": 3257.2999999523163,
+          "revealedClockMs": 3105,
+          "revealedVerdict": "survey",
+          "nativeVerdicts": [],
+          "sampleCount": 39,
+          "controlEvents": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "surfaces": [
+        {
+          "surface": "text",
+          "firstClockMs": 0,
+          "firstVerdict": null,
+          "pausedClockMs": 749,
+          "holdWallMs": 3267,
+          "revealedClockMs": 3593,
+          "revealedVerdict": "incorrect",
+          "nativeVerdicts": [],
+          "sampleCount": 32,
+          "controlEvents": [
+            {
+              "event": "requested",
+              "label": "embargo-pause",
+              "at": 7906,
+              "elapsed": 209,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "embargo-pause",
+              "at": 8225,
+              "elapsed": 440,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "embargo-pause",
+              "at": 8244,
+              "elapsed": 440,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "embargo-pause",
+              "at": 8278,
+              "elapsed": 749,
+              "paused": "true"
+            },
+            {
+              "event": "requested",
+              "label": "resume-after-hold",
+              "at": 12443,
+              "elapsed": 749,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "resume-after-hold",
+              "at": 12566,
+              "elapsed": 749,
+              "paused": "true",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "resume-after-hold",
+              "at": 12567,
+              "elapsed": 749,
+              "paused": "true",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "resume-after-hold",
+              "at": 12748,
+              "elapsed": 749,
+              "paused": "false"
+            },
+            {
+              "event": "requested",
+              "label": "freeze-after-reveal",
+              "at": 15176,
+              "elapsed": 3221,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "freeze-after-reveal",
+              "at": 15297,
+              "elapsed": 3462,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "freeze-after-reveal",
+              "at": 15412,
+              "elapsed": 3462,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "freeze-after-reveal",
+              "at": 15463,
+              "elapsed": 3593,
+              "paused": "true"
+            }
+          ]
+        },
+        {
+          "surface": "mixed-images",
+          "firstClockMs": 0,
+          "firstVerdict": null,
+          "pausedClockMs": 797,
+          "holdWallMs": 3265,
+          "revealedClockMs": 4934,
+          "revealedVerdict": "incorrect",
+          "nativeVerdicts": [
+            {
+              "testId": "photo-card-choice-0",
+              "answerIndex": "0",
+              "correct": "true",
+              "text": "10%(0 votes)A"
+            },
+            {
+              "testId": "photo-card-choice-1",
+              "answerIndex": "1",
+              "correct": "false",
+              "text": "20%(0 votes)B"
+            },
+            {
+              "testId": "photo-card-choice-2",
+              "answerIndex": "2",
+              "correct": "false",
+              "text": "3C0%(0 votes)C"
+            },
+            {
+              "testId": "photo-card-choice-3",
+              "answerIndex": "3",
+              "correct": "false",
+              "text": "4D0%(0 votes)D"
+            },
+            {
+              "testId": "photo-card-choice-4",
+              "answerIndex": "4",
+              "correct": "false",
+              "text": "5E0%(0 votes)E"
+            }
+          ],
+          "sampleCount": 31,
+          "controlEvents": [
+            {
+              "event": "requested",
+              "label": "embargo-pause",
+              "at": 12141,
+              "elapsed": 0,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "embargo-pause",
+              "at": 12762,
+              "elapsed": 744,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "embargo-pause",
+              "at": 12766,
+              "elapsed": 744,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "embargo-pause",
+              "at": 12904,
+              "elapsed": 797,
+              "paused": "true"
+            },
+            {
+              "event": "requested",
+              "label": "resume-after-hold",
+              "at": 17050,
+              "elapsed": 797,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "resume-after-hold",
+              "at": 17143,
+              "elapsed": 797,
+              "paused": "true",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "resume-after-hold",
+              "at": 17145,
+              "elapsed": 797,
+              "paused": "true",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "resume-after-hold",
+              "at": 17252,
+              "elapsed": 797,
+              "paused": "false"
+            },
+            {
+              "event": "requested",
+              "label": "freeze-after-reveal",
+              "at": 21163,
+              "elapsed": 3642,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "freeze-after-reveal",
+              "at": 21280,
+              "elapsed": 4909,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "freeze-after-reveal",
+              "at": 21282,
+              "elapsed": 4909,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "freeze-after-reveal",
+              "at": 21324,
+              "elapsed": 4934,
+              "paused": "true"
+            }
+          ]
+        },
+        {
+          "surface": "survey-images",
+          "firstClockMs": 119,
+          "firstVerdict": null,
+          "pausedClockMs": 1074,
+          "holdWallMs": 3267,
+          "revealedClockMs": 3883,
+          "revealedVerdict": "survey",
+          "nativeVerdicts": [],
+          "sampleCount": 27,
+          "controlEvents": [
+            {
+              "event": "requested",
+              "label": "embargo-pause",
+              "at": 12008,
+              "elapsed": 119,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "embargo-pause",
+              "at": 12689,
+              "elapsed": 919,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "embargo-pause",
+              "at": 12793,
+              "elapsed": 919,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "embargo-pause",
+              "at": 12822,
+              "elapsed": 1074,
+              "paused": "true"
+            },
+            {
+              "event": "requested",
+              "label": "resume-after-hold",
+              "at": 17145,
+              "elapsed": 1074,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "resume-after-hold",
+              "at": 17219,
+              "elapsed": 1074,
+              "paused": "true",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "resume-after-hold",
+              "at": 17297,
+              "elapsed": 1074,
+              "paused": "true",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "resume-after-hold",
+              "at": 17338,
+              "elapsed": 1074,
+              "paused": "false"
+            },
+            {
+              "event": "requested",
+              "label": "freeze-after-reveal",
+              "at": 19977,
+              "elapsed": 3699,
+              "disabled": false
+            },
+            {
+              "event": "pointerdown",
+              "label": "freeze-after-reveal",
+              "at": 20105,
+              "elapsed": 3801,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click",
+              "label": "freeze-after-reveal",
+              "at": 20107,
+              "elapsed": 3801,
+              "paused": "false",
+              "trusted": true
+            },
+            {
+              "event": "click-resolved",
+              "label": "freeze-after-reveal",
+              "at": 20143,
+              "elapsed": 3883,
+              "paused": "true"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "retainedInitialWebkitFailure": {
+    "status": "FAIL",
+    "failedChecks": [
+      {
+        "name": "mixed-images: reached results before correctness deadline",
+        "passed": false,
+        "observed": 3628
+      },
+      {
+        "name": "mixed-images: toolbar hides verdict during embargo",
+        "passed": false,
+        "observed": {
+          "first": null,
+          "paused": "incorrect"
+        }
+      },
+      {
+        "name": "mixed-images: paused hold never discloses verdict",
+        "passed": false,
+        "observed": {
+          "toolbar": "incorrect",
+          "colors": []
+        }
+      }
+    ],
+    "explanation": "Mixed-image pause was acknowledged at3628ms; the <3s guard correctly rejected the attempt. Every sampled earlier frame remained undisclosed. Retry recorded trusted pointer/click and moved large DOM sampling after pause; product/widget bytes unchanged."
+  },
+  "visualFollowup": {
+    "owner": "themes_animation coordinated by root",
+    "issue": "Mixed image/text cards show ImageOff placeholders for intentionally text-only answers and very shallow image region beneath result overlay.",
+    "screenshot": "razzia-reveal-after-2508172a/chromium-razzia-original@1.0.0-mixed-images-revealed.png",
+    "sha256": "fcaad09cf3bcd049040beebc5506fd4c34b0211b374700466a78f071d759da82"
+  }
+}

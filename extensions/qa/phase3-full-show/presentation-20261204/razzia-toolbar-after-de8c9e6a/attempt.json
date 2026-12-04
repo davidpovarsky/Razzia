@@ -1,0 +1,7 @@
+{
+  "productSource": "de8c9e6a0574ffdcd74c506203c6145fecc16116",
+  "browserRun": false,
+  "buildRun": false,
+  "reason": "QA-only merge conflict against the earlier cherry-picked harness. Incoming harness delta fromfc450 was empty; resolved by retaining current owned QA. The complete250 product repair was then tested instead.",
+  "claim": "No de8 browser acceptance."
+}
