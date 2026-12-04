@@ -225,7 +225,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const [playersModalOpen, setPlayersModalOpen] = useState(false)
   const tieRequestPendingRef = useRef(false)
   const reduced = useMemo(prefersReducedMotion, [])
-  const serverClockOffset = useServerClockOffset()
+  const sampledServerClockOffset = useServerClockOffset()
+  const serverClockOffset = sampledServerClockOffset ?? 0
   const status = useMemo(() => {
     if (manager && managerState.status) {
       return {
@@ -300,7 +301,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const personalResultReady = useResultRevealReady(
     extensionState,
     sourceScene.kind === "player-result",
-    serverClockOffset,
+    sampledServerClockOffset,
   )
   const scene: ShowScene =
     sourceScene.kind === "player-result" && !personalResultReady
@@ -753,7 +754,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const packageReveal = usePackageRevealClock({
     active: Boolean(theme.definition.sandbox) && scene.kind === "results",
     identity: packageRevealIdentity,
-    elapsedMs: resultPlaybackElapsed(extensionState, serverClockOffset),
+    elapsedMs: resultPlaybackElapsed(extensionState, sampledServerClockOffset),
     startedAt:
       extensionState?.phase === "responses"
         ? extensionState.startedAt - serverClockOffset
@@ -1709,7 +1710,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                       countdownRemainingMs: pausedCountdownRemainingMs,
                       resultElapsedMs: resultPlaybackElapsed(
                         extensionState,
-                        serverClockOffset,
+                        sampledServerClockOffset,
                       ),
                     }}
                     fitRevision={isHostPresenting ? 1 : 0}

@@ -4,12 +4,16 @@ import { useSocket } from "../../contexts/socket-context"
 /** Use the same midpoint sample for every server-owned presentation clock. */
 export function useServerClockOffset(enabled = true) {
   const { socket, isConnected } = useSocket()
-  const [serverClockOffset, setServerClockOffset] = useState(0)
+  const [sampledClock, setSampledClock] = useState<{
+    connection: string | undefined
+    offset: number
+  }>()
   useEffect(() => {
     if (!isConnected || !enabled) {
       return
     }
 
+    const connection = socket.id
     let alive = true
     let bestRtt = Infinity
     const sample = () => {
@@ -20,7 +24,10 @@ export function useServerClockOffset(enabled = true) {
 
         if (alive && Number.isFinite(serverNow) && rtt < bestRtt) {
           bestRtt = rtt
-          setServerClockOffset(serverNow - (sent + received) / 2)
+          setSampledClock({
+            connection,
+            offset: serverNow - (sent + received) / 2,
+          })
         }
       })
     }
@@ -34,5 +41,7 @@ export function useServerClockOffset(enabled = true) {
       clearTimeout(third)
     }
   }, [isConnected, socket, enabled])
-  return serverClockOffset
+  return enabled && isConnected && sampledClock?.connection === socket.id
+    ? sampledClock?.offset
+    : undefined
 }

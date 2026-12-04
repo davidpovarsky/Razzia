@@ -66,3 +66,12 @@ it("keeps personal correctness embargoed through pause and split status delivery
   ).toBe(true)
   expect(resultRevealReady(null, 0, 50000)).toBe(true)
 })
+
+it("uses only the authoritative sample until the connection clock is acknowledged", () => {
+  expect(resultPlaybackElapsed(snapshot(), undefined, 500000)).toBe(1200)
+  expect(resultRevealReady(snapshot(), undefined, 500000)).toBe(false)
+  expect(
+    resultPlaybackElapsed({ ...snapshot(), extras: {} }, undefined, 500000),
+  ).toBe(0)
+  expect(resultRevealReady(null, undefined, 500000)).toBe(true)
+})

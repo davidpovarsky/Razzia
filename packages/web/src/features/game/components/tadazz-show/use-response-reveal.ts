@@ -161,9 +161,15 @@ export function useResponseReveal(
         revealDistribution?.revealStartedAt ??
         (clientStartedAtRef.current || now)
 
+      const legacyElapsed =
+        revealDistribution?.revealStartedAt === undefined
+          ? Math.max(0, now - startedAt)
+          : serverClockOffset === undefined
+            ? 0
+            : Math.max(0, now + serverClockOffset - startedAt)
       const elapsed =
         resultPlaybackElapsed(extensionState, serverClockOffset, now) ??
-        Math.max(0, now + serverClockOffset - startedAt)
+        legacyElapsed
       const nextState = calculateRevealState(
         {
           timelineKey,
