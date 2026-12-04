@@ -46,6 +46,39 @@ export async function verifyRevealTiming({
   const frameChild = () =>
     page.frames().find((f) => f.url().endsWith("/widget"))
   const snapshot = () => frameChild().evaluate(() => window.__revealSnapshot())
+  const clickPlayback = async (label) => {
+    await frameChild().evaluate((label) => {
+      const scope =
+        document.querySelector('[data-testid="full-show-native-surface"]')
+          ?.shadowRoot ?? document
+      const stage = scope.querySelector("[data-full-show-chapter]")
+      const button =
+        document.querySelector('[data-testid="full-show-pause"]') ??
+        scope.querySelector('[data-testid="full-show-pause"]')
+      window.__pauseCurrentRequest = label
+      window.__pauseProbeEvents.push({
+        event: "requested",
+        label,
+        at: performance.now(),
+        elapsed: Number(stage?.getAttribute("data-playback-elapsed") ?? -1),
+        disabled: button?.disabled ?? null,
+      })
+    }, label)
+    await iframe.getByTestId("full-show-pause").click()
+    await frameChild().evaluate(() => {
+      const scope =
+        document.querySelector('[data-testid="full-show-native-surface"]')
+          ?.shadowRoot ?? document
+      const stage = scope.querySelector("[data-full-show-chapter]")
+      window.__pauseProbeEvents.push({
+        event: "click-resolved",
+        label: window.__pauseCurrentRequest,
+        at: performance.now(),
+        elapsed: Number(stage?.getAttribute("data-playback-elapsed") ?? -1),
+        paused: stage?.getAttribute("data-playback-paused"),
+      })
+    })
+  }
   const waitElapsed = async (ms) =>
     frameChild().waitForFunction(
       (target) => {
@@ -61,6 +94,30 @@ export async function verifyRevealTiming({
         document.querySelector('[data-testid="full-show-native-surface"]')
           ?.shadowRoot ?? document
       window.__revealSamples = []
+      window.__pauseProbeEvents = []
+      const recordControlEvent = (event) => {
+        if (
+          !event
+            .composedPath()
+            .some(
+              (node) =>
+                node instanceof Element &&
+                node.getAttribute("data-testid") === "full-show-pause",
+            )
+        )
+          return
+        const stage = root().querySelector("[data-full-show-chapter]")
+        window.__pauseProbeEvents.push({
+          event: event.type,
+          label: window.__pauseCurrentRequest ?? null,
+          at: performance.now(),
+          elapsed: Number(stage?.getAttribute("data-playback-elapsed") ?? -1),
+          paused: stage?.getAttribute("data-playback-paused"),
+          trusted: event.isTrusted,
+        })
+      }
+      document.addEventListener("pointerdown", recordControlEvent, true)
+      document.addEventListener("click", recordControlEvent, true)
       window.__revealSnapshot = () => {
         const scope = root(),
           stage = scope.querySelector("[data-full-show-chapter]")
@@ -207,17 +264,29 @@ export async function verifyRevealTiming({
       await startProbe()
       const before = await snapshot()
       if (before.paused === "true")
-        await iframe.getByTestId("full-show-pause").click()
+        await clickPlayback("ensure-running-before-reveal")
       await iframe.getByTestId("full-show-demo-reveal").click()
       await iframe
         .locator(
           '[data-full-show-chapter="' + chapter("results", ordinal).id + '"]',
         )
         .waitFor()
-      const first = await snapshot()
-      if (first.paused !== "true")
-        await iframe.getByTestId("full-show-pause").click()
+      const alreadyPaused = await frameChild().evaluate(() => {
+        const scope =
+          document.querySelector('[data-testid="full-show-native-surface"]')
+            ?.shadowRoot ?? document
+        return (
+          scope
+            .querySelector("[data-full-show-chapter]")
+            ?.getAttribute("data-playback-paused") === "true"
+        )
+      })
+      if (!alreadyPaused) await clickPlayback("embargo-pause")
       const pausedStart = await snapshot()
+      const first = await frameChild().evaluate(() =>
+        window.__revealSamples.find((sample) => sample.phase === "results"),
+      )
+      assert(first, "Original result frame must have been sampled before pause")
       const raw = readFrame()._meta[FULL_SHOW_META_V3]
       assert.equal(raw.content.kind, "question")
       const chosen = raw.content.frame.results.find(
@@ -298,9 +367,9 @@ export async function verifyRevealTiming({
           ),
           animations: "allow",
         })
-      await iframe.getByTestId("full-show-pause").click()
+      await clickPlayback("resume-after-hold")
       await waitElapsed(3100)
-      await iframe.getByTestId("full-show-pause").click()
+      await clickPlayback("freeze-after-reveal")
       const revealed = await snapshot()
       report.revealed = revealed
       check(
@@ -382,6 +451,9 @@ export async function verifyRevealTiming({
         window.__revealProbeRunning = false
       })
       report.samples = await frameChild().evaluate(() => window.__revealSamples)
+      report.controlEvents = await frameChild().evaluate(
+        () => window.__pauseProbeEvents,
+      )
       const early = report.samples.filter(
         (s) => s.phase === "results" && s.elapsed >= 0 && s.elapsed < 3000,
       )
