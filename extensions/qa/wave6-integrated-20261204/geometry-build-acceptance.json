@@ -1,0 +1,111 @@
+{
+  "sourceBeforeManifest": "3644391df236bfce8a3902df423e9c4508a79756",
+  "sourceGeometry": "772a0f3b433d9e0fdc7211acb8cb14c351c28cd5",
+  "startedAt": "2026-12-04T02:33:40.448250+00:00",
+  "steps": [
+    {
+      "name": "geometry-extension-tests",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "src/presentation/tadazz-v4/results-labels.test.ts",
+        "src/presentation/tadazz-v4/text-answer-layout.test.ts",
+        "src/core/show-library/catalog-preview-admission.test.ts",
+        "src/presentation/family-mixup/calm-interims.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/extensions",
+      "exitCode": 0,
+      "seconds": 8.13
+    },
+    {
+      "name": "web-types",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 12.14
+    },
+    {
+      "name": "preview-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/qa/build-application-preview.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 3.94
+    },
+    {
+      "name": "site-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-production-site.mjs",
+        "--out-dir",
+        "/mnt/development/projects/tadazz-wave6-fixed-assets-20261204-44c78323/site"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 18.1
+    },
+    {
+      "name": "widget-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/src/mcp-app/widget/build-full-show.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 47.89
+    },
+    {
+      "name": "host-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-native-host.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 16.15
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-04T02:35:26.803403+00:00",
+  "status": " M extensions/src/core/show-library/application-preview-build.json\n",
+  "manifestVerified": true,
+  "artifactFiles": [
+    {
+      "path": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/extensions/src/core/show-library/application-preview-build.json",
+      "bytes": 1754,
+      "sha256": "d3894e1ff00dbcea7dae86d941997be3b94083931aa1102e943a62fc516c2c1b"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/extensions/dist/application-preview/renderer.mjs",
+      "bytes": 3262522,
+      "sha256": "c20cbaeae748f972935a03d009fe06d9ea90abcdf15cd7f9387643467f94743b"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/extensions/dist/application-preview/renderer.css",
+      "bytes": 494505,
+      "sha256": "f54e3d9e647657895448aecccaeb497564324bdd1b2e16234716167318badc6f"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/extensions/src/mcp-app/widget/dist/full-show-artifact.json",
+      "bytes": 272097,
+      "sha256": "9fdef18a40623477582d063c059297697aa5920561961c7990e12243b8b45fb9"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-wave6-fixed-assets-20261204-44c78323/site/index.html",
+      "bytes": 3720,
+      "sha256": "ef61c03fca5d1c9334ff488cd33cd3d73c5d0fb221ae6c330daf9744fa7c5450"
+    }
+  ],
+  "browserAcceptance": "Source772 one-file geometry: Chromium146 +WebKit146 distinct accepted states. Exact new-binary broad sweep pending; earlier6aea focused239 retained at original source."
+}
