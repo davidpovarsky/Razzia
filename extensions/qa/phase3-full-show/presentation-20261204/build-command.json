@@ -1,0 +1,8 @@
+{
+  "source": "e7074437a8f29fb30d02e154189b445a6530d4bf",
+  "command": [
+    "/opt/nodejs/bin/node",
+    "extensions/src/mcp-app/widget/build-full-show.mjs"
+  ],
+  "startedAt": "2026-12-04T14:07:28.863984+00:00"
+}

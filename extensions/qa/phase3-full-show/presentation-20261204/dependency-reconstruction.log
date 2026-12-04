@@ -1,0 +1,5 @@
+. linked 9 dependencies
+Traceback (most recent call last):
+  File "/mnt/development/projects/tadazz-presentation-engine-20261204-bf69699b/.engine-evidence/prepare-deps.py", line 29, in <module>
+    raise RuntimeError("Ambiguous or missing dependency: " + name)
+RuntimeError: Ambiguous or missing dependency: esbuild
