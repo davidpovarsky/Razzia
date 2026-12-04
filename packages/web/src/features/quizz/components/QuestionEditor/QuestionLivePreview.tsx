@@ -11,6 +11,8 @@ import {
 } from "@razzia/extensions/core"
 import {
   calculateRevealState,
+  RESULT_PERCENTAGE_MS,
+  RESULT_CORRECT_EMPHASIS_MS,
   NativeRazziaQuestion,
   NativeQuestionHeading,
   LiveEditorStagePreview,
@@ -99,6 +101,9 @@ export function QuestionLivePreview({
   const [playback, setPlayback] = useState(() => previewClock.snapshot())
   const [previousQuestionId, setPreviousQuestionId] =
     useState(currentQuestionId)
+  const survey = (question.playMode ?? gameMode) === "survey"
+  const resultDurationMs =
+    RESULT_PERCENTAGE_MS + (survey ? 0 : RESULT_CORRECT_EMPHASIS_MS)
 
   if (currentQuestionId !== previousQuestionId) {
     setPreviousQuestionId(currentQuestionId)
@@ -122,6 +127,10 @@ export function QuestionLivePreview({
     let timer: ReturnType<typeof setTimeout> | undefined = undefined
     const tick = () => {
       const current = previewClock.snapshot()
+      const finishAt =
+        current.deadlineMs === null
+          ? null
+          : current.deadlineMs + resultDurationMs
       setPlayback(current)
 
       if (current.elapsedMs >= QUESTION_LEAD_IN_MS) {
@@ -132,21 +141,18 @@ export function QuestionLivePreview({
         )
       }
 
-      if (
-        current.deadlineMs !== null &&
-        current.elapsedMs >= current.deadlineMs
-      ) {
+      if (finishAt !== null && current.elapsedMs >= finishAt) {
         setCanvasEditing(true)
       }
 
-      if (
-        current.deadlineMs === null ||
-        current.elapsedMs < current.deadlineMs
-      ) {
+      if (finishAt === null || current.elapsedMs < finishAt) {
         const boundary =
           current.elapsedMs < QUESTION_LEAD_IN_MS
             ? QUESTION_LEAD_IN_MS
-            : current.deadlineMs
+            : current.deadlineMs !== null &&
+                current.elapsedMs < current.deadlineMs
+              ? current.deadlineMs
+              : finishAt
         timer = setTimeout(
           tick,
           boundary === null
@@ -158,7 +164,14 @@ export function QuestionLivePreview({
     tick()
 
     return () => clearTimeout(timer)
-  }, [animatedQuestion, question, previewClock, replay, setCanvasEditing])
+  }, [
+    animatedQuestion,
+    question,
+    previewClock,
+    replay,
+    resultDurationMs,
+    setCanvasEditing,
+  ])
   useEffect(() => () => cancelPresentation.current(), [])
   useEffect(() => {
     if (!visible) {
@@ -270,7 +283,6 @@ export function QuestionLivePreview({
         defaultValue: "Answer {{number}}",
       }),
   )
-  const survey = (question.playMode ?? gameMode) === "survey"
   const Answer = QUESTION_PRESENTATIONS[question.type].AnswerComponent
   const key = `${currentQuestionId}:${replay}`
   const resultData = {
@@ -351,6 +363,16 @@ export function QuestionLivePreview({
     )
   }
 
+  // A result frame starts at zero after voting; manual tabs retain their final snapshot.
+  const previewElapsedMs =
+    animatedQuestion === question
+      ? phase === "results"
+        ? Math.max(0, playback.elapsedMs - (playback.deadlineMs ?? 0))
+        : playback.elapsedMs
+      : phase === "results"
+        ? resultDurationMs
+        : 0
+
   const stageContent = (
     <StudioCanvasEditor>
       <ShowThemeScope theme={theme}>
@@ -412,9 +434,7 @@ export function QuestionLivePreview({
                 locale={defaults.presentationLocale ?? i18n.language}
                 timeline={timeline}
                 paused={animatedQuestion !== question}
-                elapsedMs={
-                  animatedQuestion === question ? playback.elapsedMs : 0
-                }
+                elapsedMs={previewElapsedMs}
                 deadlineMs={votingDeadlineMs}
                 replay={replay}
                 mediaRevealed={revealed}
@@ -471,6 +491,13 @@ export function QuestionLivePreview({
                         extensionState={{
                           epoch: replay,
                           questionId: currentQuestionId,
+                          pause: {
+                            paused: animatedQuestion !== question,
+                            remainingMs: null,
+                            deadline: null,
+                            phase: "responses",
+                            epoch: replay,
+                          },
                           extras: {
                             stageAnimations: perQuestion?.stageAnimations,
                             questionEntrance: perQuestion?.questionEntrance,
@@ -482,16 +509,19 @@ export function QuestionLivePreview({
                           isSurvey: survey,
                           revealDistribution: undefined,
                           targetPercentages: percentages,
-                          elapsedMs:
-                            animatedQuestion === question
-                              ? playback.elapsedMs
-                              : 0,
-                          timelineState: calculateRevealState({
-                            timelineKey: key,
-                            targetPercentages: percentages,
-                            reducedMotion: true,
-                            isSurvey: survey,
-                          }),
+                          elapsedMs: previewElapsedMs,
+                          timelineState: calculateRevealState(
+                            {
+                              timelineKey: key,
+                              startedAt: 0,
+                              targetPercentages: percentages,
+                              reducedMotion:
+                                Boolean(reducedMotion) ||
+                                animatedQuestion !== question,
+                              isSurvey: survey,
+                            },
+                            previewElapsedMs,
+                          ),
                         }}
                       />
                     ))}
