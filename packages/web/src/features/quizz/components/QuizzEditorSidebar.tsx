@@ -10,6 +10,7 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type Announcements,
 } from "@dnd-kit/core"
 import {
   restrictToFirstScrollableAncestor,
@@ -192,7 +193,7 @@ const QuizzEditorSidebar = () => {
                   : t("extensions:studio.accessibility.dragCancel"),
               onDragCancel: () =>
                 t("extensions:studio.accessibility.dragCancel"),
-            },
+            } satisfies Announcements,
           }}
           sensors={sensors}
           collisionDetection={closestCenter}

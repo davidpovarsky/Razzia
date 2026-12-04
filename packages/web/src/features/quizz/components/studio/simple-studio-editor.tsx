@@ -6,6 +6,7 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type Announcements,
 } from "@dnd-kit/core"
 import {
   restrictToFirstScrollableAncestor,
@@ -815,7 +816,7 @@ export function SimpleStudioEditor() {
                   : t("extensions:studio.accessibility.dragCancel"),
               onDragCancel: () =>
                 t("extensions:studio.accessibility.dragCancel"),
-            },
+            } satisfies Announcements,
           }}
         >
           <SortableContext items={ids} strategy={verticalListSortingStrategy}>
