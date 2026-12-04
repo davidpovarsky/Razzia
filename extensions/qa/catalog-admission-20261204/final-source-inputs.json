@@ -1,0 +1,38 @@
+[
+  {
+    "path": "extensions/src/core/media-library-catalog.ts",
+    "sha256": "982644a833c58a4c360174da84df8cf9523f78f49561b17285df36abd5ba784d"
+  },
+  {
+    "path": "extensions/src/core/show-library/application-preview-input.ts",
+    "sha256": "397c13dab44db1b8ff0893a26dcd62c54285914c426dd073723f1abb631d17e5"
+  },
+  {
+    "path": "extensions/src/core/show-themes/audio.ts",
+    "sha256": "e4623f9c769d63d8e5168624dbf9a1d837c64da29ab10068114730592e0dc043"
+  },
+  {
+    "path": "extensions/src/core/show-themes/resolve.ts",
+    "sha256": "acf57ec0d1b59cde5c8a7bce2c6a6a892ea5cd0cf3d35a3cd41725bb466d2958"
+  },
+  {
+    "path": "extensions/src/presentation/show-library-preview/studio-preview-admission.ts",
+    "sha256": "3ff0d46fc197dc0b777db5578888ccf72fad769ed55ac47e159fd52e808aecb9"
+  },
+  {
+    "path": "extensions/src/server/show-themes/application-composition-admission.ts",
+    "sha256": "b95a0a53066738926fe8cd629401349dd8a7319ae5a4adfd81c1ea2cac83c045"
+  },
+  {
+    "path": "extensions/src/site/components/game-preview/application-session.ts",
+    "sha256": "b17c747e229190c8cdccfbba13b4eef3aab963fcf61da271d75d530e1c41f462"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/theme-audio-options.tsx",
+    "sha256": "18d2aa8ba7cff5b937927249c3200c66b65d9f18ce9014b1948c2716c44cce4c"
+  },
+  {
+    "path": "extensions/src/core/show-library/catalog-preview-admission.test.ts",
+    "sha256": "9c10cc3757ec71696e9abeb2d781a5463b0040ba6a711411eb8a5249408065de"
+  }
+]

@@ -1,0 +1,9 @@
+from pathlib import Path
+import subprocess
+p=Path(__file__).resolve().parents[3];q=Path(__file__).resolve().parent
+files=['extensions/src/core/media-library-catalog.ts', 'extensions/src/core/show-library/application-preview-input.ts', 'extensions/src/core/show-themes/audio.ts', 'extensions/src/core/show-themes/resolve.ts', 'extensions/src/presentation/show-library-preview/studio-preview-admission.ts', 'extensions/src/server/show-themes/application-composition-admission.ts', 'extensions/src/site/components/game-preview/application-session.ts', 'packages/web/src/features/quizz/components/studio/theme-audio-options.tsx', 'extensions/src/core/show-library/catalog-preview-admission.test.ts']
+tests=['src/core/show-library/catalog-preview-admission.test.ts', 'src/core/show-library/application-preview-input.test.ts', 'src/presentation/show-library-preview/studio-preview-admission.test.ts', 'src/core/show-themes/history-audio.test.ts', 'src/core/show-themes/platform-audio-inheritance.test.ts', 'src/core/platform-audio-defaults.test.ts', 'src/core/media-library-catalog.test.ts', 'src/site/tests/application-preview-navigation-races.test.ts']
+jobs=[("accepted-lint",[str(p/"node_modules/.bin/oxlint"),"--format=json",*files],p),("accepted-unit",["node",str(p/"extensions/node_modules/vitest/vitest.mjs"),"run","--config",str(p/"extensions/qa/catalog-inventory-20261204/vitest.config.mts"),*tests],p/"extensions"),("accepted-web-typecheck",["node",str(p/"packages/web/node_modules/typescript/bin/tsc"),"--project",str(p/"packages/web/tsconfig.app.json"),"--noEmit","--tsBuildInfoFile",str(q/"accepted-web.tsbuildinfo")],p)]
+for name,cmd,cwd in jobs:
+ with (q/(name+".log")).open("wb") as out:r=subprocess.run(cmd,cwd=cwd,stdout=out,stderr=subprocess.STDOUT)
+ (q/(name+".exit")).write_text(str(r.returncode))

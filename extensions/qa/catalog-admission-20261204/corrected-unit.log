@@ -1,0 +1,12 @@
+RUN  v5.0.3 /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions
+
+ ✓ src/core/show-library/catalog-preview-admission.test.ts (11 tests) 3366ms
+   ✓ catalogue selections across actual preview admission boundaries (11)
+     ✓ admits all exact catalogue entries without manufacturing an account-media receipt 2457ms
+     ✓ updates the real session appearance while keeping uploaded-media authorization separate 327ms
+     ✓ admits pinned Studio selections and separately authorizes an uploaded file 343ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  01:14:57
+   Duration  6.25s (tests 56%, transform 32%, import 13%)

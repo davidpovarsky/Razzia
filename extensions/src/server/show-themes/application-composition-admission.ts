@@ -1,3 +1,4 @@
+import { findBuiltinMediaCatalogItem } from "../../core/media-library-catalog"
 import { z } from "zod"
 import { getApplicationPreviewManifest } from "../../core/show-library/application-preview-resolve"
 import { resolveApplicationTemplate } from "../../core/show-library/application-library"
@@ -99,7 +100,7 @@ export function admitApplicationComposition(
     if (typeof value === "string" && /url$/iu.test(key) && value) {
       if (value.startsWith("/media/")) {
         urls.add(value)
-      } else if (!builtins.has(value)) {
+      } else if (!builtins.has(value) && !findBuiltinMediaCatalogItem(value)) {
         throw new Error("theme-builder:unbound-asset")
       }
     }

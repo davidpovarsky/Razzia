@@ -1,0 +1,25 @@
+{
+  "baseRevision": "5cc754cd3d54f5ace742ead6909072d8abcded37",
+  "baselineStructuralStyleDiagnostics": 45,
+  "currentWholeFileDiagnostics": 43,
+  "newDiagnostics": [],
+  "removedStructuralStyleDiagnostics": [
+    [
+      "extensions/src/presentation/show-library-preview/studio-preview-admission.ts",
+      "eslint(curly)",
+      "Expected { after 'if' condition.",
+      "Replace `requested.add(value)` with `{requested.add(value)}`.",
+      "if (value.startsWith(\"/media/\")) requested.add(value)"
+    ],
+    [
+      "extensions/src/presentation/show-library-preview/studio-preview-admission.ts",
+      "eslint(curly)",
+      "Expected { after 'if' condition.",
+      "Replace `throw new SiteApiError(403, \"preview-composition-asset-denied\")` with `{throw new SiteApiError(403, \"preview-composition-asset-denied\")}`.",
+      "throw new SiteApiError(403, \"preview-composition-asset-denied\")"
+    ]
+  ],
+  "baselineCopyUnresolvedImportTypeDiagnosticsExcluded": 654,
+  "note": "Whole-file lint still exits1 on inherited structural/style diagnostics. Every remaining diagnostic matches exact unchanged baseline source text/rule/message. Baseline copies lack relative imports; their additional type diagnostics are not production findings or claimed fixed. Current full web TypeScript passes independently.",
+  "status": "no-new-diagnostics"
+}

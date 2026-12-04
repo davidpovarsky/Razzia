@@ -1,3 +1,4 @@
+import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { z } from "zod"
 import { tadaShowV1Schema } from "../show-authoring-schema"
 import { createShowThemeRegistry } from "../show-themes/registry"
@@ -123,7 +124,8 @@ export function normalizeApplicationPreviewDraft(
     if (
       typeof value === "string" &&
       ((/url$/iu.test(key) && value !== "") || value.startsWith("/media/")) &&
-      !permitted.has(value)
+      !permitted.has(value) &&
+      !findBuiltinMediaCatalogItem(value)
     ) {
       throw new Error("Unbound account preview asset")
     }

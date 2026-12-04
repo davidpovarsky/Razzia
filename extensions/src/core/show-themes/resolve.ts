@@ -1,4 +1,5 @@
 import type { BackgroundTreatment } from "../background-treatment"
+import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../product-branding"
 import { platformThemeAudio } from "./platform-audio"
 import type { ShowThemeDefinition } from "./definition"
@@ -52,8 +53,10 @@ export interface ResolvedShowTheme {
   >
 }
 
-const isCustomMedia = (url: string) =>
-  url.startsWith("/media/") || url.startsWith("https://")
+const isCustomMedia = (url: string, type: "audio" | "image") =>
+  url.startsWith("/media/") ||
+  url.startsWith("https://") ||
+  findBuiltinMediaCatalogItem(url)?.type === type
 function mergeSelections<T extends { variantId?: string; mediaUrl?: string }>(
   ...sources: Array<T | undefined>
 ): T {
@@ -144,7 +147,7 @@ export function resolveShowTheme(input: {
 
       if (
         mediaUrl &&
-        (spec.customMedia === "none" || !isCustomMedia(mediaUrl))
+        (spec.customMedia === "none" || !isCustomMedia(mediaUrl, "image"))
       ) {
         diagnostics.push({ code: "disallowed-media", slot })
         mediaUrl = undefined
@@ -217,8 +220,13 @@ export function resolveShowTheme(input: {
       }
 
       const variant = selected ?? fallback
+      const catalogueMedia = choice.mediaUrl
+        ? findBuiltinMediaCatalogItem(choice.mediaUrl)
+        : undefined
       const permittedMedia =
-        choice.mediaUrl && spec.customMedia && isCustomMedia(choice.mediaUrl)
+        choice.mediaUrl &&
+        spec.customMedia &&
+        isCustomMedia(choice.mediaUrl, "audio")
 
       if (choice.mediaUrl && !permittedMedia) {
         diagnostics.push({ code: "disallowed-media", slot: event })
@@ -241,6 +249,11 @@ export function resolveShowTheme(input: {
         {
           ...effective,
           silent,
+          // New catalogue one-shots must not inherit a looping theme variant.
+          // Existing tracks without an authored loop policy retain their role.
+          loop: permittedMedia
+            ? (catalogueMedia?.loop ?? effective.loop)
+            : effective.loop,
           volume: choice.volume ?? effective.volume,
           url: silent ? undefined : url,
         },

@@ -1,0 +1,236 @@
+{
+  "at": "2026-12-04T01:41:38.646Z",
+  "scope": "Actual ThemeAudioOptions + shared MediaLibrary selection + real theme resolver + unsaved draft normalizer + existing AudioCuePlayer. Local synthetic account/query context only; no live room or private data. Not a full-stage visual or human listening claim.",
+  "checks": [
+    {
+      "name": "initial editor controls and catalogue do not autoplay",
+      "passed": true
+    },
+    {
+      "name": "actual permitted theme controls select catalogue music and SFX and normalize the unsaved draft",
+      "passed": true
+    },
+    {
+      "name": "selected catalogue background resolves and decodes at the measured1600x900",
+      "passed": true
+    },
+    {
+      "name": "shared runtime plays the selected real MP3 without inheriting looping music",
+      "passed": true
+    },
+    {
+      "name": "shared runtime plays the selected real Kenney effect once to natural completion",
+      "passed": true
+    },
+    {
+      "name": "gallery expiry stays suppressed while catalogue music continues",
+      "passed": true
+    },
+    {
+      "name": "shared Pause stops all actual playback",
+      "passed": true
+    },
+    {
+      "name": "shared owner resumes and releases every player on unmount",
+      "passed": true
+    },
+    {
+      "name": "no runtime errors;3 exact selection associations handled by isolated fixture with no mutating network calls",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "blockedRequests": [],
+  "complete": true,
+  "browser": "148.0.7778.97",
+  "associations": [
+    {
+      "quizId": "qa-media-show",
+      "item": {
+        "name": "oga-troubadour-back-to-nature.mp3",
+        "url": "/tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3",
+        "type": "audio",
+        "addedAt": 1796348502081,
+        "library": {
+          "category": "music",
+          "tags": [
+            "Back To Nature",
+            "OpenGameArt",
+            "Fantasy",
+            "troubadour"
+          ],
+          "durationSeconds": 167.967347,
+          "loop": false
+        }
+      }
+    },
+    {
+      "quizId": "qa-media-show",
+      "item": {
+        "name": "kenney-interface-click-001.wav",
+        "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-001.wav",
+        "type": "audio",
+        "addedAt": 1796348503332,
+        "library": {
+          "category": "sfx",
+          "tags": [
+            "Click 001",
+            "Kenney",
+            "Interface",
+            "click"
+          ],
+          "durationSeconds": 0.09712018140589569,
+          "loop": false
+        }
+      }
+    },
+    {
+      "quizId": "qa-media-show",
+      "item": {
+        "name": "tadazz-crowd.webp",
+        "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+        "type": "image",
+        "addedAt": 1796348504443,
+        "library": {
+          "category": "background",
+          "tags": [
+            "Spotlight Purple",
+            "Tadazz",
+            "Purple",
+            "Spotlight",
+            "Celebration"
+          ],
+          "mood": "Celebration"
+        }
+      }
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/fixture.css",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/fixture.js",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/motion/backdrop.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/sounds/tadazz-reveal-bright-20261108.mp3",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/sounds/tadazz-confirm-20261108.mp3",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/v4/show-stage.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/v4/show-stage.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/motion/backdrop.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-story.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-family.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-team.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/sfx/kenney-interface-click-001.wav",
+      "status": null
+    },
+    {
+      "method": "GET",
+      "path": "/tadazz-show/library/20261204/sfx/kenney-interface-click-001.wav",
+      "status": null
+    }
+  ],
+  "fixtureCssSha256": "8798e68c32bf213ddeca2d76796e145218b6968a1caa0057b804f16a9d116d4c"
+}

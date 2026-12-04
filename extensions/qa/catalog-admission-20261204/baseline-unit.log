@@ -1,0 +1,112 @@
+RUN  v5.0.3 /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions
+
+ ❯ src/core/show-library/catalog-preview-admission.test.ts (11 tests | 5 failed) 571ms
+   ❯ catalogue selections across actual preview admission boundaries (11)
+     × preserves exact music, SFX and backgrounds through resolution without inherited loops 22ms
+     × admits all exact catalogue entries without manufacturing an account-media receipt 71ms
+     × updates the real session appearance while keeping uploaded-media authorization separate 158ms
+     × admits pinned Studio selections and separately authorizes an uploaded file 25ms
+     × admits server publication without reading catalogue assets as account uploads 36ms
+     ✓ rejects unregistered URLs and alternate spellings: /tadazz-show/library/20261204/music/not-in-catalogue.mp3 83ms
+     ✓ rejects unregistered URLs and alternate spellings: /tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3?version=other 28ms
+     ✓ rejects unregistered URLs and alternate spellings: /tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3#segment 24ms
+     ✓ rejects unregistered URLs and alternate spellings: /tadazz-show/LIBRARY/20261204/music/oga-troubadour-back-to-nature.mp3 85ms
+     ✓ rejects unregistered URLs and alternate spellings: https://foreign.invalid/tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3 29ms
+     ✓ does not grant caller receipts or override an event that forbids custom media 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/show-library/catalog-preview-admission.test.ts > catalogue selections across actual preview admission boundaries > preserves exact music, SFX and backgrounds through resolution without inherited loops
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "disallowed-media",
++     "slot": "question",
++   },
++   {
++     "code": "disallowed-media",
++     "slot": "answersMusic",
++   },
++   {
++     "code": "disallowed-media",
++     "slot": "answerSelected",
++   },
++ ]
+
+ ❯ src/core/show-library/catalog-preview-admission.test.ts:91:31
+     89|   it("preserves exact music, SFX and backgrounds through resolution wi…
+     90|     const theme = resolveShowTheme({ selection: source().show.defaults…
+     91|     expect(theme.diagnostics).toEqual([])
+       |                               ^
+     92|     expect(theme.audio.answersMusic).toMatchObject({ url: music.url, l…
+     93|     expect(theme.audio.answerSelected).toMatchObject({ url: effect.url…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/core/show-library/catalog-preview-admission.test.ts > catalogue selections across actual preview admission boundaries > admits all exact catalogue entries without manufacturing an account-media receipt
+Error: Unbound account preview asset
+ ❯ visit src/core/show-library/application-preview-input.ts:128:13
+    126|       !permitted.has(value)
+    127|     ) {
+    128|       throw new Error("Unbound account preview asset")
+       |             ^
+    129|     }
+    130|
+ ❯ src/core/show-library/application-preview-input.ts:137:9
+ ❯ visit src/core/show-library/application-preview-input.ts:136:29
+ ❯ src/core/show-library/application-preview-input.ts:137:9
+ ❯ visit src/core/show-library/application-preview-input.ts:136:29
+ ❯ src/core/show-library/application-preview-input.ts:137:9
+ ❯ visit src/core/show-library/application-preview-input.ts:136:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/core/show-library/catalog-preview-admission.test.ts > catalogue selections across actual preview admission boundaries > updates the real session appearance while keeping uploaded-media authorization separate
+Error: Unsupported preview theme
+ ❯ Object.setAppearance src/site/components/game-preview/application-session.ts:702:15
+    700|         theme.diagnostics.length
+    701|       ) {
+    702|         throw new Error("Unsupported preview theme")
+       |               ^
+    703|       }
+    704|
+ ❯ src/core/show-library/catalog-preview-admission.test.ts:127:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/core/show-library/catalog-preview-admission.test.ts > catalogue selections across actual preview admission boundaries > admits pinned Studio selections and separately authorizes an uploaded file
+Error: preview-theme-unavailable
+ ❯ Module.loadStudioPreviewAdmission src/presentation/show-library-preview/studio-preview-admission.ts:138:11
+    136|   const theme = resolveShowTheme({ selection, registry, role: "manager…
+    137|   if (theme.diagnostics.length) {
+    138|     throw new SiteApiError(409, "preview-theme-unavailable")
+       |           ^
+    139|   }
+    140|
+ ❯ src/core/show-library/catalog-preview-admission.test.ts:143:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/core/show-library/catalog-preview-admission.test.ts > catalogue selections across actual preview admission boundaries > admits server publication without reading catalogue assets as account uploads
+Error: theme-builder:unsupported-family
+ ❯ Module.admitApplicationComposition src/server/show-themes/application-composition-admission.ts:77:13
+     75|       ].includes(theme.definition.rendererId)
+     76|     ) {
+     77|       throw new Error("theme-builder:unsupported-family")
+       |             ^
+     78|     }
+     79|
+ ❯ src/core/show-library/catalog-preview-admission.test.ts:153:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  01:12:50
+   Duration  3.39s (transform 58%, import 24%, tests 18%)

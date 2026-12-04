@@ -1,3 +1,4 @@
+import { findBuiltinMediaCatalogItem } from "../../../core/media-library-catalog"
 // oxlint-disable typescript/no-unnecessary-condition -- Disposal and generation change across awaits and callbacks; keep cancellation guards.
 import { createDemoClock } from "../../../presentation/show-library-preview/demo-clock"
 import { assertApplicationPreviewPlan } from "../../../core/show-library/application-preview-resolve"
@@ -718,7 +719,10 @@ export function createApplicationPreviewSession(options: {
         ) {
           if (assetValue.startsWith("/media/")) {
             requested.add(assetValue)
-          } else if (!builtins.has(assetValue)) {
+          } else if (
+            !builtins.has(assetValue) &&
+            !findBuiltinMediaCatalogItem(assetValue)
+          ) {
             throw new Error("Unbound preview asset")
           }
         }

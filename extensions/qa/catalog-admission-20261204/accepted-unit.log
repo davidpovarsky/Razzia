@@ -1,0 +1,29 @@
+RUN  v5.0.3 /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions
+
+ ✓ src/core/show-library/application-preview-input.test.ts (26 tests) 3141ms
+   ✓ account application preview source binding (26)
+     ✓ resolves every public catalogue game through its exact bundled theme and shared production renderer 2200ms
+ ✓ src/core/show-library/catalog-preview-admission.test.ts (11 tests) 4393ms
+   ✓ catalogue selections across actual preview admission boundaries (11)
+     ✓ admits all exact catalogue entries without manufacturing an account-media receipt 3225ms
+     ✓ updates the real session appearance while keeping uploaded-media authorization separate 389ms
+     ✓ admits pinned Studio selections and separately authorizes an uploaded file 471ms
+ ✓ src/presentation/show-library-preview/studio-preview-admission.test.ts (9 tests) 1295ms
+   ✓ Studio theme admission (9)
+     ✓ admits exact published native templates 551ms
+     ✓ reuses exact published-pin access and authorizes current account media 424ms
+ ✓ src/core/show-themes/platform-audio-inheritance.test.ts (9 tests) 758ms
+ ✓ src/core/media-library-catalog.test.ts (5 tests) 651ms
+   ✓ optional source-qualified library catalogue (5)
+     ✓ binds every served asset to its actual bytes, SHA256 and declared container 561ms
+ ✓ src/site/tests/application-preview-navigation-races.test.ts (4 tests) 548ms
+ ✓ src/core/platform-audio-defaults.test.ts (7 tests) 50ms
+ ✓ src/core/show-themes/history-audio.test.ts (6 tests) 31ms
+
+ Test Files  8 passed (8)
+      Tests  77 passed (77)
+   Start at  01:44:14
+   Duration  11.31s (tests 54%, import 30%, transform 16%)
+
+    Isolate  8 workers spawned · ~225ms startup each (spawn + environment, per file)
+             at least ~674ms faster with isolate: false — reuses workers across files instead of one per file

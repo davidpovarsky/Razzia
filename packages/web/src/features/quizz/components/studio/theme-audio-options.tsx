@@ -5,6 +5,7 @@ import {
   type ShowThemeAudioEvent,
   type ThemeOverrides,
   showThemeText,
+  BUILT_IN_MEDIA_CATALOG,
 } from "@razzia/extensions/core"
 
 import Button from "@razzia/web/components/Button"
@@ -200,11 +201,18 @@ export function ThemeAudioOptions({
           open={picker}
           onOpenChange={setPicker}
           acceptType="audio"
-          allowedBuiltinUrls={spec.variants.flatMap((item) =>
-            theme.definition.assets
-              .filter((asset) => asset.id === item.assetId)
-              .map((asset) => asset.url),
-          )}
+          allowedBuiltinUrls={[
+            ...spec.variants.flatMap((item) =>
+              theme.definition.assets
+                .filter((asset) => asset.id === item.assetId)
+                .map((asset) => asset.url),
+            ),
+            ...(spec.customMedia
+              ? BUILT_IN_MEDIA_CATALOG.items
+                  .filter((item) => item.type === "audio")
+                  .map((item) => item.url)
+              : []),
+          ]}
           onSelect={(item) => {
             const approved = spec.variants.find((choice) =>
               theme.definition.assets.some(

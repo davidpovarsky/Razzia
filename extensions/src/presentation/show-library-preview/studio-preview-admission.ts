@@ -1,3 +1,4 @@
+import { findBuiltinMediaCatalogItem } from "../../core/media-library-catalog"
 import { z } from "zod"
 import { getClientId } from "@razzia/web/lib/session"
 import { createAccountPreviewAccess } from "../../site/components/game-preview/account-provider"
@@ -154,9 +155,11 @@ export async function loadStudioPreviewAdmission({
     const requested = new Set<string>(mediaUrls)
     const check = (value: unknown, key = "") => {
       if (typeof value === "string" && /url$/iu.test(key) && value) {
-        if (value.startsWith("/media/")) requested.add(value)
-        else if (!builtins.has(value))
+        if (value.startsWith("/media/")) {
+          requested.add(value)
+        } else if (!builtins.has(value) && !findBuiltinMediaCatalogItem(value)) {
           throw new SiteApiError(403, "preview-composition-asset-denied")
+        }
       }
       if (Array.isArray(value)) value.forEach((item) => check(item))
       else if (value && typeof value === "object") {

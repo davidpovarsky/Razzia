@@ -76,4 +76,23 @@ export const builtinMediaCatalogSchema = z
   )
 
 /** Optional choices only: this registry never changes saved selections or defaults. */
-export const BUILT_IN_MEDIA_CATALOG = builtinMediaCatalogSchema.parse(catalog)
+const parsedCatalog = builtinMediaCatalogSchema.parse(catalog)
+for (const item of parsedCatalog.items) {
+  Object.freeze(item.moodIds)
+  Object.freeze(item.tags)
+  Object.freeze(item)
+}
+Object.freeze(parsedCatalog.items)
+
+export const BUILT_IN_MEDIA_CATALOG = Object.freeze(parsedCatalog)
+
+const catalogByUrl = new Map(
+  BUILT_IN_MEDIA_CATALOG.items.map((item) => [item.url, item]),
+)
+
+/** Exact source-controlled URL and fingerprint only; never a public-prefix grant. */
+export function findBuiltinMediaCatalogItem(
+  url: string,
+): Readonly<BuiltinMediaCatalogItem> | undefined {
+  return catalogByUrl.get(url)
+}

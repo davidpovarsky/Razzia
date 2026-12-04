@@ -1,3 +1,4 @@
+import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import type { ResolvedShowTheme } from "./resolve"
 import { platformThemeAudio } from "./platform-audio"
 import { isSafeThemeAssetUrl, type ShowThemeAudioEvent } from "./selection"
@@ -117,6 +118,7 @@ export function themeAllowsAudioUrl(
     spec.customMedia &&
     (url.startsWith("/media/") ||
       url.startsWith("https://") ||
+      findBuiltinMediaCatalogItem(url)?.type === "audio" ||
       isPlatformSoundtrackUrl(url))
   )
 }

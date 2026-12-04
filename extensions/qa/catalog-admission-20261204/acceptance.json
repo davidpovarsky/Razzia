@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "atUtc": "2026-12-04T01:46:07.184195+00:00",
+  "baseRevision": "5cc754cd3d54f5ace742ead6909072d8abcded37",
+  "status": "accepted-scoped-with-inherited-lint-limit",
+  "unitTests": 77,
+  "newAdmissionTests": 11,
+  "browserChecks": 9,
+  "webTypeScriptPassed": true,
+  "newLintDiagnostics": 0,
+  "inheritedWholeFileLintDiagnostics": 43,
+  "sourceInputs": [
+    {
+      "path": "extensions/src/core/media-library-catalog.ts",
+      "sha256": "982644a833c58a4c360174da84df8cf9523f78f49561b17285df36abd5ba784d"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-input.ts",
+      "sha256": "397c13dab44db1b8ff0893a26dcd62c54285914c426dd073723f1abb631d17e5"
+    },
+    {
+      "path": "extensions/src/core/show-themes/audio.ts",
+      "sha256": "e4623f9c769d63d8e5168624dbf9a1d837c64da29ab10068114730592e0dc043"
+    },
+    {
+      "path": "extensions/src/core/show-themes/resolve.ts",
+      "sha256": "acf57ec0d1b59cde5c8a7bce2c6a6a892ea5cd0cf3d35a3cd41725bb466d2958"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/studio-preview-admission.ts",
+      "sha256": "3ff0d46fc197dc0b777db5578888ccf72fad769ed55ac47e159fd52e808aecb9"
+    },
+    {
+      "path": "extensions/src/server/show-themes/application-composition-admission.ts",
+      "sha256": "b95a0a53066738926fe8cd629401349dd8a7319ae5a4adfd81c1ea2cac83c045"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/application-session.ts",
+      "sha256": "b17c747e229190c8cdccfbba13b4eef3aab963fcf61da271d75d530e1c41f462"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-audio-options.tsx",
+      "sha256": "18d2aa8ba7cff5b937927249c3200c66b65d9f18ce9014b1948c2716c44cce4c"
+    },
+    {
+      "path": "extensions/src/core/show-library/catalog-preview-admission.test.ts",
+      "sha256": "9c10cc3757ec71696e9abeb2d781a5463b0040ba6a711411eb8a5249408065de"
+    }
+  ],
+  "browserScope": "Actual ThemeAudioOptions + shared MediaLibrary selection + real theme resolver + unsaved draft normalizer + existing AudioCuePlayer. Local synthetic account/query context only; no live room or private data. Not a full-stage visual or human listening claim.",
+  "limits": [
+    "Chromium only; no human listening or full-stage visual acceptance in this follow-up.",
+    "Server publication unit fixture isolates runtime-file availability; actual binary admission belongs to parent release gates.",
+    "Existing whole-file lint remains nonzero; exact baseline comparison is scoped.",
+    "No production/customer mutation;3 browser selection associations use isolated fake account context."
+  ],
+  "publicInventorySha256": "4b75c97849cdc1a8dd00fdbbdbc5b8be1035934cdfbf142eac04e4224603b162",
+  "evidence": [
+    {
+      "path": "final-source-inputs.json",
+      "bytes": 1495,
+      "sha256": "3f31c00e32fe1ba5581230c3caaba4b9ab1f8f606a5ec8984e550bcb90669c69"
+    },
+    {
+      "path": "accepted-unit.log",
+      "bytes": 1871,
+      "sha256": "39576d15d1972febbcf53df6919bb83ace841758b58ff186c970e6eb834c5dec"
+    },
+    {
+      "path": "accepted-unit.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "accepted-web-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accepted-web-typecheck.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "accepted-lint.log",
+      "bytes": 15317,
+      "sha256": "41b0f48ab14319339c26b6373aaf2cd6bf49183968c6d81a4447d4b8e5bb291a"
+    },
+    {
+      "path": "lint-delta.json",
+      "bytes": 1349,
+      "sha256": "ecb81f9be15eec8ea5ec1d3401ed205bfa793f8834ef3b040e161f4ca9f26370"
+    },
+    {
+      "path": "browser-results.json",
+      "bytes": 6284,
+      "sha256": "05a9aef10ca66108851fdd19d2612ef287ecfaa1ced975cb5ecca1e61bcf35da"
+    },
+    {
+      "path": "actual-consumer-desktop.jpg",
+      "bytes": 47555,
+      "sha256": "80b6c309a044cb7997d00779430baec67adaa316f1f7efabdb0c3f01d63126cc"
+    },
+    {
+      "path": "baseline-unit.log",
+      "bytes": 5900,
+      "sha256": "b39d9ac55301dc82c5abdd51a3edb1f7900e7a0fa3bf2fb875e0a4762de23b81"
+    },
+    {
+      "path": "fixed-unit.log",
+      "bytes": 5079,
+      "sha256": "29d02c190d3ef8d2efa02afb864345fb74ed899218eb05aadf9a5d3cae593388"
+    },
+    {
+      "path": "initial-browser-results.json",
+      "bytes": 9312,
+      "sha256": "c3b9d64424ce6372630790dfc5b9ecaf764c0e15bed29e8d8a5e0f1adda63642"
+    }
+  ],
+  "rawLintLogSha256": "becd657999d068926db09bbc9f8176ca773ddb196125726bbf00b3da82cbd7c3"
+}
