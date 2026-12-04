@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-04T14:30:20.800688+00:00",
+  "clockCommit": "3fa7ead0c936dbcb0e7b2295cc2b1bb57f44fc7c",
+  "colorCommit": "2d26ff3cc03717279fbaea0903d08a18e279f550",
+  "sourceHashes": {
+    "extensions/src/presentation/package-runtime/reveal-clock.ts": "9d8bb10f3b0a9a65aed234eb672331175912d8832675c5e497c211f8b3dd681e",
+    "extensions/src/presentation/package-runtime/reveal-clock.test.ts": "45084facb52a88598fb39b00a29b0acbdab03744057de49c260e1baf29034729",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts": "799cfa18408c015af3839f71a72dee46f621fe28efdf547a13dbb99d13dbd396",
+    "extensions/src/presentation/tadazz-v4/types.ts": "c26a96631d3a7c09a6e88007552c4b392f885a8292e7bb4f0dd9a4ca17ada9ca",
+    "extensions/src/presentation/tadazz-v4/live-playback.ts": "127444d4a2f237744b2914c6b82e688390a7d0a16b5781ad79cd9a708fd5fc1b",
+    "extensions/src/presentation/tadazz-v4/live-playback.test.ts": "c183545188bb774e1cd8fbe792cb082a3dcae9a472d7935f59300f1b60b591eb",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "7a0627ff7a4cecc4c7c62c0883511ac00fc96343e2bb07a131e9099016b3ee33",
+    "extensions/src/presentation/tadazz-v4/motion.ts": "9be3826ed173f15fc834f8c8a12d57c3fce4686400b95be08ae35dff9297d05d"
+  },
+  "files": [
+    {
+      "path": "evidence/after-chromium/paused-at-server-time.png",
+      "bytes": 382839,
+      "sha256": "5e3562cd369517d4474f0c4b5b1a46746888960aed2427de35535b3cfc0ba440"
+    },
+    {
+      "path": "evidence/after-chromium/receipt.json",
+      "bytes": 7923,
+      "sha256": "c24df774b1d895ae0a3a5490d8e076e0c13e3ade89c518a5156b30f11a63adef"
+    },
+    {
+      "path": "evidence/after-webkit/paused-at-server-time.png",
+      "bytes": 390441,
+      "sha256": "d22ed1fbc6d9bbde23719a3ecccc7db77865eb05d7c62a820eea954e9142f6ea"
+    },
+    {
+      "path": "evidence/after-webkit/receipt.json",
+      "bytes": 7142,
+      "sha256": "60a359011362021ba0bc9e37f0ff59cf8fa27e9bac9c26b1b1220152632973a7"
+    },
+    {
+      "path": "evidence/before-chromium/paused-with-incorrectly-visible-answer.png",
+      "bytes": 392292,
+      "sha256": "e19d8a3a81c3498b682665b590c32684e8c46638f0cdd1962c2cf1e5fc49670d"
+    },
+    {
+      "path": "evidence/before-chromium/receipt.json",
+      "bytes": 5406,
+      "sha256": "4d088ab10b61a335b131601d48c886edf797a2cbfa0acc289aae166d4a70255c"
+    },
+    {
+      "path": "evidence/before-color-chromium/paused-border-transition.png",
+      "bytes": 383079,
+      "sha256": "c2a7ed9a5a3e7a95322a16bea6127842449b43eb9d8eeb8ddc9a090e2aa2a763"
+    },
+    {
+      "path": "evidence/before-color-chromium/receipt.json",
+      "bytes": 8005,
+      "sha256": "f4cc0267636df7f77ca89b8de9b54b475921a415887b68dcca80296eac9ec46e"
+    },
+    {
+      "path": "evidence/focused-tests.log",
+      "bytes": 770,
+      "sha256": "981085a91f1b238c7ea5742e9898e824fe2564eba2cde6cb3d1fe3e580ef1cf2"
+    },
+    {
+      "path": "evidence/harness-absent-stage/after-chromium.log",
+      "bytes": 358,
+      "sha256": "d72370d21eee6a3027751d9fd717690f22e7d2040ed191cc775291228ab26d2e"
+    },
+    {
+      "path": "evidence/harness-absent-stage/receipt.json",
+      "bytes": 5921,
+      "sha256": "7dc3dce26ab63ca0a131512c71347f814d73825da137c9dcf0bf1743f4fb9c79"
+    },
+    {
+      "path": "evidence/harness-float-precision/after-chromium.log",
+      "bytes": 375,
+      "sha256": "eef6df28fd8a3af237af29aa92d3f8766fdd4f3526b67d6e1fff65d2e36f1a0c"
+    },
+    {
+      "path": "evidence/harness-float-precision/receipt.json",
+      "bytes": 5429,
+      "sha256": "487f6a98a2b8af2df5429a614be48fc78bb9bbb8bbdcd5a5995c29990c24a596"
+    },
+    {
+      "path": "evidence/harness-transition-longhand/receipt.json",
+      "bytes": 8219,
+      "sha256": "64a7d81441a126013374b654069f74e4abb904bed2197be33df999d66bd305cb"
+    },
+    {
+      "path": "evidence/web-typecheck.json",
+      "bytes": 234,
+      "sha256": "c4c5dd8a564b898dd575001eac52a152794f014c35e36e4eac68e2452bfb12bb"
+    }
+  ]
+}

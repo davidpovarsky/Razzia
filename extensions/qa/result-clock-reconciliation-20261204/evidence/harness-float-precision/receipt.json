@@ -1,0 +1,193 @@
+{
+  "at": "2026-12-04T14:17:42.611Z",
+  "status": "failed",
+  "engine": "chromium",
+  "baseline": false,
+  "head": "dafd3244265a13a8c7eab7831b8e9890d1778956",
+  "sourceHashes": {
+    "extensions/src/presentation/package-runtime/reveal-clock.ts": "9d8bb10f3b0a9a65aed234eb672331175912d8832675c5e497c211f8b3dd681e",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts": "799cfa18408c015af3839f71a72dee46f621fe28efdf547a13dbb99d13dbd396",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "7a0627ff7a4cecc4c7c62c0883511ac00fc96343e2bb07a131e9099016b3ee33",
+    "extensions/src/presentation/tadazz-v4/motion.ts": "9ccfc0318f10c893544ee3317de74f9a576bc9c0377f5a3a744032e39e04ba72"
+  },
+  "fixtureSha256": "2d9e3b3009085c302b038514d0804b673d94d41c5a5d6c3079abcf6f0a71f499",
+  "checks": [],
+  "observations": [
+    {
+      "test": "delayed authoritative pause after local reveal",
+      "locallyAhead": {
+        "at": 3876.800000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 835.8999999761581
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 838
+          },
+          {
+            "name": "survey-reveal",
+            "identity": "1:survey-reveal",
+            "volume": 0.9,
+            "package": true,
+            "at": 1128.800000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 3787
+          },
+          {
+            "name": "top-pick-reveal",
+            "identity": "1:top-pick-reveal",
+            "volume": 0.7,
+            "package": true,
+            "at": 3845
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ],
+        "nativeClock": {
+          "currentTime": 3099.802,
+          "playState": "running"
+        },
+        "packageElapsed": 3003,
+        "package": "correct"
+      },
+      "authoritativePause": {
+        "at": 3920.800000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 835.8999999761581
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 838
+          },
+          {
+            "name": "survey-reveal",
+            "identity": "1:survey-reveal",
+            "volume": 0.9,
+            "package": true,
+            "at": 1128.800000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 3787
+          },
+          {
+            "name": "top-pick-reveal",
+            "identity": "1:top-pick-reveal",
+            "volume": 0.7,
+            "package": true,
+            "at": 3845
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "8%",
+          "4%",
+          "23%",
+          "4%"
+        ],
+        "nativeClock": {
+          "currentTime": 1134.9999999999998,
+          "playState": "paused"
+        },
+        "packageElapsed": 1135,
+        "package": "audience"
+      }
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 1134.9999999999998\n- 1135\n     ^\n\n    at file:///mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/result-clock-reconciliation-20261204/browser-check.mjs:192:12"
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-04T14:17:57.805126+00:00",
+  "exit": 0,
+  "sourceCommit": "3fa7ead0c936dbcb0e7b2295cc2b1bb57f44fc7c",
+  "command": "node node_modules/typescript/bin/tsc -p packages/web/tsconfig.app.json --noEmit",
+  "output": ""
+}

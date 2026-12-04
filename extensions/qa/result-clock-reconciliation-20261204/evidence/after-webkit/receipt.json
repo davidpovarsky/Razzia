@@ -1,0 +1,245 @@
+{
+  "at": "2026-12-04T14:27:30.206Z",
+  "status": "passed",
+  "engine": "webkit",
+  "baseline": false,
+  "colorBaseline": false,
+  "head": "3fa7ead0c936dbcb0e7b2295cc2b1bb57f44fc7c",
+  "sourceHashes": {
+    "extensions/src/presentation/package-runtime/reveal-clock.ts": "9d8bb10f3b0a9a65aed234eb672331175912d8832675c5e497c211f8b3dd681e",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts": "799cfa18408c015af3839f71a72dee46f621fe28efdf547a13dbb99d13dbd396",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "7a0627ff7a4cecc4c7c62c0883511ac00fc96343e2bb07a131e9099016b3ee33",
+    "extensions/src/presentation/tadazz-v4/motion.ts": "9be3826ed173f15fc834f8c8a12d57c3fce4686400b95be08ae35dff9297d05d"
+  },
+  "fixtureSha256": "d94533e60e584dcd49da39c9d9011eaf86047d3badf126522273fe8c4b20188e",
+  "checks": [
+    "delayed authoritative pause rewinds percentages, native accent, badges and aria before paint and holds both clocks for 3.2 real seconds",
+    "resume starts from the server's remaining interval and both clocks cross the 3000 ms milestone",
+    "same semantic result with a new transport connection seeks silently without replaying scene or result cues",
+    "later authoritative paused samples obey 2999/3000 ms exactly",
+    "deactivation discards the old package stopwatch before same-identity activation",
+    "authoritative paused correction restores the embargo with reducedMotion=false",
+    "authoritative paused correction restores the embargo with reducedMotion=true"
+  ],
+  "observations": [
+    {
+      "test": "delayed authoritative pause after local reveal",
+      "locallyAhead": {
+        "at": 5537,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 2250
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 2270
+          },
+          {
+            "name": "survey-reveal",
+            "identity": "1:survey-reveal",
+            "volume": 0.9,
+            "package": true,
+            "at": 2482
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 5276
+          },
+          {
+            "name": "top-pick-reveal",
+            "identity": "1:top-pick-reveal",
+            "volume": 0.7,
+            "package": true,
+            "at": 5289
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ],
+        "cardStyles": [
+          {
+            "classes": "fm-choice choice-slot tz-card is-incorrect",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          },
+          {
+            "classes": "fm-choice choice-slot tz-card is-incorrect",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          },
+          {
+            "classes": "fm-choice choice-slot tz-card is-favourite is-correct",
+            "borderColor": "rgb(37, 73, 199)",
+            "transitions": []
+          },
+          {
+            "classes": "fm-choice choice-slot tz-card is-incorrect",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          }
+        ],
+        "nativeClock": {
+          "currentTime": 3264,
+          "playState": "running"
+        },
+        "packageElapsed": 3012,
+        "package": "correct"
+      },
+      "authoritativePause": {
+        "at": 5805,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 2250
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 2270
+          },
+          {
+            "name": "survey-reveal",
+            "identity": "1:survey-reveal",
+            "volume": 0.9,
+            "package": true,
+            "at": 2482
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 5276
+          },
+          {
+            "name": "top-pick-reveal",
+            "identity": "1:top-pick-reveal",
+            "volume": 0.7,
+            "package": true,
+            "at": 5289
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "8%",
+          "4%",
+          "23%",
+          "4%"
+        ],
+        "cardStyles": [
+          {
+            "classes": "fm-choice choice-slot tz-card",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          },
+          {
+            "classes": "fm-choice choice-slot tz-card",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          },
+          {
+            "classes": "fm-choice choice-slot tz-card",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          },
+          {
+            "classes": "fm-choice choice-slot tz-card",
+            "borderColor": "rgb(245, 202, 119)",
+            "transitions": []
+          }
+        ],
+        "nativeClock": {
+          "currentTime": 1135,
+          "playState": "paused"
+        },
+        "packageElapsed": 1135,
+        "package": "audience"
+      }
+    }
+  ],
+  "errors": [],
+  "missing": []
+}
