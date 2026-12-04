@@ -1,0 +1,50 @@
+{
+  "source": "2ead858dd084d2f92feef45cd910c26bb3f471e4",
+  "startedAt": "2026-12-04T03:34:16.916155+00:00",
+  "steps": [
+    {
+      "name": "host-control-tests",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "--project",
+        "web",
+        "packages/web/src/features/game/components/host-command-channel.test.ts",
+        "packages/web/src/features/game/components/host-presentation-controller.test.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 8.62
+    },
+    {
+      "name": "wire-contract-tests",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "--project",
+        "common",
+        "packages/common/src/validators/socket-extension-contract.test.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 2.57
+    },
+    {
+      "name": "family-title-tests",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "extensions/vitest.config.ts",
+        "extensions/src/presentation/family-mixup/calm-interims.test.ts"
+      ],
+      "exitCode": 1,
+      "seconds": 1.35
+    }
+  ]
+}

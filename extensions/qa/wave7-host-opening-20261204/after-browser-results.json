@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-04T03:38:13.990Z",
+  "baseline": false,
+  "sourceBase": "0c7e90769d156413d7dc71eee260a79143740bcf",
+  "status": "passed",
+  "scope": "Actual first-party PlatformGameOpening/ManagerControlToolbar/keyboard with controlled Socket.IO ACK faults; unrelated audio/settings chrome omitted. Separate native flow uses full application.",
+  "checks": [
+    {
+      "name": "opening start awaits its matching ACK beyond the prior 1000 ms timer",
+      "passed": true
+    },
+    {
+      "name": "authoritative opening-stage snapshot cannot unlock a command before ACK",
+      "passed": true
+    },
+    {
+      "name": "opening pointer, toolbar and keyboard share one in-flight mutation lock",
+      "passed": true
+    },
+    {
+      "name": "synchronous transport loss cannot buffer an opening click before React catches up",
+      "passed": true
+    },
+    {
+      "name": "timeout feedback and stale opening ACK cannot release a newer request",
+      "passed": true
+    },
+    {
+      "name": "disconnect/reconnect clears opening pending work without replay or accepting the old ACK",
+      "passed": true
+    },
+    {
+      "name": "enhanced lobby start uses canonical NEXT_SCREEN with ACK and no legacy callback",
+      "passed": true
+    },
+    {
+      "name": "the lobby retains its old callback only without an enhanced room identity",
+      "passed": true
+    },
+    {
+      "name": "opening skip rejection is visible privately and is never auto retried",
+      "passed": true
+    },
+    {
+      "name": "native fullscreen standby has no private Start or toolbar, while double-Right and Escape still work",
+      "passed": true
+    },
+    {
+      "name": "paused opening and audience surfaces cannot issue start or skip",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "files": [
+    {
+      "path": "packages/web/src/features/game/components/PlatformGameOpening.tsx",
+      "sha256": "39020ea9e5fa4b92977ee11ff07b18a24f44152ccccd732750f5fd56ff088fe8"
+    },
+    {
+      "path": "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
+      "sha256": "d071dd41e7684a86551c89048a61c7776bbff11439edff0b913239f128880e5b"
+    }
+  ],
+  "bundles": {
+    "js": "4ccb87c95ddcf6ed5f6171eeff50f3996eef211a64716aa4b65b8d2bd5d384b6",
+    "css": "dc7ff03ac3260d8a7d9ffea5ae6f4a40dad3e454cdc67bb7a08d3541efda9fbf"
+  }
+}

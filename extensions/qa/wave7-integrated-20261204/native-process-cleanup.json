@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "processes": {
+    "backend": {
+      "pid": 469080,
+      "returncode": 0
+    },
+    "frontend": {
+      "pid": 469081,
+      "returncode": 143
+    }
+  }
+}

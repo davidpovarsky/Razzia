@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-04T03:37:59.892Z",
+  "baseline": false,
+  "sourceBase": "00241c6e8cfd6f336965a2416d411b1b17902c2a",
+  "status": "passed",
+  "scope": "Actual first-party toolbar and keyboard/fullscreen hooks in Chromium; controlled ACK/connection fault injection. Not real server gameplay or PSTN.",
+  "checks": [
+    {
+      "name": "disconnected toolbar action never enters the offline send buffer",
+      "passed": true
+    },
+    {
+      "name": "toolbar remains pending after 800ms until the authoritative ACK",
+      "passed": true
+    },
+    {
+      "name": "pointer and keyboard share the same in-flight mutation lock",
+      "passed": true
+    },
+    {
+      "name": "presence/clock seq snapshots do not release a command awaiting its ACK",
+      "passed": true
+    },
+    {
+      "name": "stale ACK after timeout cannot clear a newer pending request",
+      "passed": true
+    },
+    {
+      "name": "reconnect cannot finish a double press begun before disconnect",
+      "passed": true
+    },
+    {
+      "name": "rejection and timeout are visible in private toolbar without auto retry",
+      "passed": true
+    },
+    {
+      "name": "a second key in a new epoch cannot confirm the old epoch before passive effects",
+      "passed": true
+    },
+    {
+      "name": "history never relabels a delayed snapshot as the newly selected question",
+      "passed": true
+    },
+    {
+      "name": "input and actual confirmation modal retain keyboard ownership",
+      "passed": true
+    },
+    {
+      "name": "native fullscreen hides private controls while double-Enter and single-Escape still work",
+      "passed": true
+    },
+    {
+      "name": "fullscreen rejection restores management controls and reports its existing error",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    {
+      "name": "disconnected-private-toolbar.png",
+      "sha256": "2acac4c855b0469b88410a65b3bc2d5528fb92a5da9571818e0c9c3fa0879662"
+    }
+  ],
+  "files": [
+    {
+      "path": "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
+      "sha256": "d071dd41e7684a86551c89048a61c7776bbff11439edff0b913239f128880e5b"
+    },
+    {
+      "path": "packages/web/src/features/game/components/host-presentation-controller.ts",
+      "sha256": "add70cc8764ea041897ee938a077a14a04b541c910adb4387790682527d60e6a"
+    },
+    {
+      "path": "packages/web/src/features/game/components/host-command-channel.ts",
+      "sha256": "c98695260a859dbba2ca8d4297c84363a508f35009b7b97670a9d9badb62d29e"
+    },
+    {
+      "path": "packages/web/src/features/game/components/use-host-game-command.ts",
+      "sha256": "fb5bcd88208c6571c243c383fd435ef49f8e5b10144918ca1ca19fc9e171688d"
+    }
+  ],
+  "bundles": {
+    "js": "a627b39524555d0c0c693d8037697e1fddce45619373cabe6c201029245dcd04",
+    "css": "bdd2e06dc41f8a7f4c3ed8fe1292973f4f34f45224ccb078bccb1ed36633140a"
+  }
+}

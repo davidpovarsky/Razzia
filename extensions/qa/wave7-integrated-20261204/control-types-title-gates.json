@@ -1,0 +1,48 @@
+{
+  "source": "2ead858dd084d2f92feef45cd910c26bb3f471e4",
+  "inheritedPassed": [
+    "../checks.json:host-control-tests",
+    "../checks.json:wire-contract-tests"
+  ],
+  "steps": [
+    {
+      "name": "family-title-tests",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "vitest.config.ts",
+        "src/presentation/family-mixup/calm-interims.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323/extensions",
+      "exitCode": 0,
+      "seconds": 4.04
+    },
+    {
+      "name": "web-app-types",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 12.91
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 0.07
+    }
+  ],
+  "passed": true
+}
