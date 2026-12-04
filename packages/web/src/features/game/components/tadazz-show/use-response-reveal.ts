@@ -1,3 +1,5 @@
+import { resultPlaybackElapsed } from "./result-playback-clock"
+import { useServerClockOffset } from "./use-server-clock-offset"
 import type { ManagerStatusDataMap } from "@razzia/common/types/game/status"
 import type {
   AnswerVisual,
@@ -19,6 +21,7 @@ export function useResponseReveal(
   sfxResults: () => unknown,
 ) {
   const { question, answers, responses, solutions, type } = data
+  const serverClockOffset = useServerClockOffset()
   const { questionStates } = useQuestionStore()
   const soundPlayedRef = useRef(false)
   // Detect prefers-reduced-motion
@@ -158,15 +161,18 @@ export function useResponseReveal(
         revealDistribution?.revealStartedAt ??
         (clientStartedAtRef.current || now)
 
+      const elapsed =
+        resultPlaybackElapsed(extensionState, serverClockOffset, now) ??
+        Math.max(0, now + serverClockOffset - startedAt)
       const nextState = calculateRevealState(
         {
           timelineKey,
           targetPercentages,
-          startedAt,
+          startedAt: 0,
           reducedMotion: prefersReducedMotion,
           isSurvey,
         },
-        now,
+        elapsed,
       )
 
       setTimelineState(nextState)
@@ -187,7 +193,7 @@ export function useResponseReveal(
         }
       }
 
-      if (nextState.stage !== "revealed") {
+      if (nextState.stage !== "revealed" && !extensionState?.pause?.paused) {
         rafId = requestAnimationFrame(tick)
       }
     }
@@ -204,7 +210,8 @@ export function useResponseReveal(
     prefersReducedMotion,
     isSurvey,
     sfxResults,
-    extensionState?.gameId,
+    extensionState,
+    serverClockOffset,
   ])
 
   return {

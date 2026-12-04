@@ -1,3 +1,4 @@
+import { RESULT_PERCENTAGE_MS } from "../../../../../../../extensions/src/presentation/reveal-timeline"
 import type { ExtensionStateEnvelope } from "@razzia/extensions/core"
 
 /** The server freezes result time during pause, including a newly joined display. */
@@ -28,4 +29,19 @@ export function resultPlaybackElapsed(
   return state.pause?.paused
     ? 0
     : Math.max(0, now + serverClockOffset - state.startedAt)
+}
+
+/** Personal verdicts share the public percentage embargo, including socket delivery races. */
+export function resultRevealReady(
+  state: ExtensionStateEnvelope | null | undefined,
+  serverClockOffset: number,
+  now = Date.now(),
+): boolean {
+  if (!state) return true
+  if (state.phase === "question" || state.phase === "prepared") return false
+  if (state.phase !== "responses") return true
+  return (
+    (resultPlaybackElapsed(state, serverClockOffset, now) ?? 0) >=
+    RESULT_PERCENTAGE_MS
+  )
 }

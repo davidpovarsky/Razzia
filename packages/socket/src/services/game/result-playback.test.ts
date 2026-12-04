@@ -81,3 +81,36 @@ it("restarts the result clock for replay and never adds it to a different phase"
     session.getStateSnapshot("spectator", []).extras.resultPlayback,
   ).toMatchObject({ elapsedMs: 700 })
 })
+
+it("history inspection retains the running clock and a paused Replay starts a new epoch", () => {
+  const { session, command } = createSession()
+  vi.advanceTimersByTime(1200)
+  session.handleCommand(
+    {
+      v: 1,
+      gameId: session.gameId,
+      action: "VIEW_HISTORY",
+      requestId: crypto.randomUUID(),
+      payload: { questionIndex: 0, epoch: session.currentEpoch },
+    },
+    true,
+  )
+  expect(
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
+  ).toMatchObject({ elapsedMs: 1200 })
+  command("PAUSE_GAME")
+  vi.advanceTimersByTime(9000)
+  const previousEpoch = session.currentEpoch
+  session.onReplayCheckpoint(0)
+  expect(session.currentEpoch).toBeGreaterThan(previousEpoch)
+  expect(
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
+  ).toBeUndefined()
+  command("RESUME_GAME")
+  session.onQuestionStart(0)
+  vi.advanceTimersByTime(500)
+  session.setPhase("responses")
+  expect(
+    session.getStateSnapshot("spectator", []).extras.resultPlayback,
+  ).toMatchObject({ elapsedMs: 0 })
+})
