@@ -1,0 +1,327 @@
+{
+  "at": "2026-12-04T12:58:00.447Z",
+  "engine": "chromium",
+  "status": "failed",
+  "quizId": "xRba-HC9JcUcw5e2q5zBJ",
+  "questionIds": [
+    "02b93931-80d3-4ab4-83ef-d94238ded769",
+    "37a3f611-0cf9-4532-9f06-7e6c66959087"
+  ],
+  "source": "6692d1fe341fc931ff1d47ce61b662ebc35e875d",
+  "runtimeSource": "root integration7d34a8e3 matching verified pin; QA-only copy uncommitted",
+  "checks": [
+    "actual account-auth login and native API creation; Classic thumbnails ready",
+    "game theme selected in original editor and retained after native save/reload",
+    "extended fill persists across all question phases and thumbnail retains Family identity; next question stays inherited"
+  ],
+  "observations": [
+    {
+      "stage": "game theme",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      }
+    },
+    {
+      "stage": "extended",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "extended rendered",
+      "previews": [
+        {
+          "key": "Q01",
+          "theme": "family-mixup",
+          "inheritance": "extended",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "none",
+            "linear-gradient(rgb(22, 35, 76), rgb(22, 35, 76))"
+          ]
+        },
+        {
+          "key": "Q02",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "independent",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "failureDom": "Back to my games\nMore\nParticipants\nLaunch\nEditor help\nSaved\nPlay\nSave\nQuestion\nAnswers\nResults\nQUESTION\n01\n/ 02\n01:00\nWhich theme should this question inherit?\n1\nFirst answer\n2\nSecond answer\n3\nThird answer\n4\nFourth answer\nVOTING OPEN\nQuestions\nQuiz question\nWhich theme should this question inherit?\n1\nQUESTION\n01\n/ 02\n01:00\nWhich theme should this question inherit?\n1\nFirst answer\n2\nSecond answer\n3\nThird answer\n4\nFourth answer\nVOTING OPEN\n\nWhich theme should this question inherit?\n\nQuiz question\nDoes the next question keep the game theme?\n2\nPresentation inheritance chromium QA\nQUESTION\n02\n/ 02\n01:00\nDoes the next question keep the game theme?\n1\nInherited\n2\nIndependent\nVOTING OPEN\n\nDoes the next question keep the game theme?\n\nQuiz question\nEdit\nScreen type\nQuiz question\nPoll\nMedia\nAnimation\nTransition\nOpening\nClosing\nCountdown\nLeaderboard\nInterim Results\nAnswer Recap\nQuestion\nAnswers\n1\nCorrect answer\nText\nImage\nBoth\n2\nCorrect answer\nText\nImage\nBoth\n3\nCorrect answer\nText\nImage\nBoth\n4\nCorrect answer\nText\nImage\nBoth\nAdd answer\nAnswer time\nsec\nAdd media\nSound & effects\nAdvanced options\nLayers",
+      "testIds": [
+        "studio-header",
+        "editor-exit-btn",
+        "studio-navigation-menu",
+        "studio-tab-participants",
+        "studio-tab-launch",
+        "studio-help-button",
+        "editor-save-status",
+        "editor-preview-btn",
+        "editor-save-btn",
+        "editor-workspace",
+        "editor-panel-toggle-timeline",
+        "editor-panel-toggle-edit",
+        "editor-workspace-canvas",
+        "question-live-preview",
+        "question-preview-phase-question",
+        "question-preview-phase-answers",
+        "question-preview-phase-results",
+        "question-preview-replay",
+        "studio-stage-frame",
+        "studio-canvas-editor",
+        "question-preview-native-stage",
+        "editor-preview-viewport",
+        "stage-fit-container",
+        "tadazz-stage-viewport",
+        "tadazz-stage",
+        "tadazz-backdrop",
+        "tadazz-timer",
+        "tadazz-question-panel",
+        "tadazz-card-0",
+        "tadazz-card-1",
+        "tadazz-card-2",
+        "tadazz-card-3",
+        "tadazz-status",
+        "tadazz-intro-screen",
+        "tadazz-finale-screen",
+        "tadazz-winner-name",
+        "tadazz-custom-screen",
+        "audio-cue-player-state",
+        "editor-panel-timeline",
+        "editor-timeline",
+        "studio-add-controls",
+        "studio-add-kind-select",
+        "studio-add-card-btn",
+        "editor-question-card-0",
+        "editor-question-select",
+        "editor-question-card-1",
+        "editor-panel-edit",
+        "studio-element-inspector",
+        "studio-screen-form",
+        "studio-card-type-bar",
+        "studio-card-type-select",
+        "answer-delete-0",
+        "answer-text-0",
+        "answer-visual-controls-0",
+        "answer-display-mode-0",
+        "answer-mode-0-text",
+        "answer-mode-0-image",
+        "answer-mode-0-both",
+        "answer-delete-1",
+        "answer-text-1",
+        "answer-visual-controls-1",
+        "answer-display-mode-1",
+        "answer-mode-1-text",
+        "answer-mode-1-image",
+        "answer-mode-1-both",
+        "answer-delete-2",
+        "answer-text-2",
+        "answer-visual-controls-2",
+        "answer-display-mode-2",
+        "answer-mode-2-text",
+        "answer-mode-2-image",
+        "answer-mode-2-both",
+        "answer-delete-3",
+        "answer-text-3",
+        "answer-visual-controls-3",
+        "answer-display-mode-3",
+        "answer-mode-3-text",
+        "answer-mode-3-image",
+        "answer-mode-3-both",
+        "card-audio-config",
+        "question-config",
+        "answer-type-single",
+        "answer-type-multi",
+        "answer-type-estimation",
+        "question-advanced-settings",
+        "system-question-lead-in",
+        "studio-card-inheritance",
+        "background-fill-controls",
+        "background-fill-kind",
+        "background-fill-first",
+        "background-fill-swatch",
+        "background-fill-reset",
+        "background-treatment-controls",
+        "background-brightness",
+        "background-blur",
+        "background-auto-contrast",
+        "panel-reveal",
+        "reveal-effect-select"
+      ]
+    }
+  ],
+  "errors": [
+    "Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://react.dev/link/setstate-in-render QuizzEditorSession StudioEditorProvider StudioEditorProvider"
+  ],
+  "network": [
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/workspaces"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'family-mixup'\n- null\n\n    at <anonymous> (/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/editor-inheritance-20261204/browser-check.mts:76:9)"
+}

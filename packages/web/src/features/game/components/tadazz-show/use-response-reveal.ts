@@ -1,3 +1,5 @@
+import { resultPlaybackElapsed } from "./result-playback-clock"
+import { useServerClockOffset } from "./use-server-clock-offset"
 import type { ManagerStatusDataMap } from "@razzia/common/types/game/status"
 import type {
   AnswerVisual,
@@ -19,6 +21,7 @@ export function useResponseReveal(
   sfxResults: () => unknown,
 ) {
   const { question, answers, responses, solutions, type } = data
+  const serverClockOffset = useServerClockOffset()
   const { questionStates } = useQuestionStore()
   const soundPlayedRef = useRef(false)
   // Detect prefers-reduced-motion
@@ -111,24 +114,26 @@ export function useResponseReveal(
 
   const clientStartedAtRef = useRef(0)
   const [prevQuestionKey, setPrevQuestionKey] = useState(currentQuestionKey)
+  const initialElapsedMs =
+    resultPlaybackElapsed(extensionState, serverClockOffset) ?? 0
+  const [elapsedMs, setElapsedMs] = useState(initialElapsedMs)
   const [timelineState, setTimelineState] = useState(() => {
-    const startedAt = revealDistribution?.revealStartedAt ?? Date.now()
-
     return calculateRevealState(
       {
         timelineKey,
         targetPercentages,
-        startedAt,
+        startedAt: 0,
         reducedMotion: prefersReducedMotion,
         isSurvey,
       },
-      startedAt,
+      initialElapsedMs,
     )
   })
 
   // Clear old answer bars, coloring, and animation state immediately on question or epoch changes
   if (prevQuestionKey !== currentQuestionKey) {
     setPrevQuestionKey(currentQuestionKey)
+    setElapsedMs(0)
 
     setTimelineState(
       calculateRevealState(
@@ -158,18 +163,28 @@ export function useResponseReveal(
         revealDistribution?.revealStartedAt ??
         (clientStartedAtRef.current || now)
 
+      const legacyElapsed =
+        revealDistribution?.revealStartedAt === undefined
+          ? Math.max(0, now - startedAt)
+          : serverClockOffset === undefined
+            ? 0
+            : Math.max(0, now + serverClockOffset - startedAt)
+      const elapsed =
+        resultPlaybackElapsed(extensionState, serverClockOffset, now) ??
+        legacyElapsed
       const nextState = calculateRevealState(
         {
           timelineKey,
           targetPercentages,
-          startedAt,
+          startedAt: 0,
           reducedMotion: prefersReducedMotion,
           isSurvey,
         },
-        now,
+        elapsed,
       )
 
       setTimelineState(nextState)
+      setElapsedMs(elapsed)
 
       // Trigger SFX on transition into revealed stage (only when not managed by GameWrapper's AudioCuePlayer)
       if (
@@ -187,7 +202,7 @@ export function useResponseReveal(
         }
       }
 
-      if (nextState.stage !== "revealed") {
+      if (nextState.stage !== "revealed" && !extensionState?.pause?.paused) {
         rafId = requestAnimationFrame(tick)
       }
     }
@@ -204,7 +219,8 @@ export function useResponseReveal(
     prefersReducedMotion,
     isSurvey,
     sfxResults,
-    extensionState?.gameId,
+    extensionState,
+    serverClockOffset,
   ])
 
   return {
@@ -213,5 +229,6 @@ export function useResponseReveal(
     revealDistribution,
     targetPercentages,
     timelineState,
+    elapsedMs,
   }
 }

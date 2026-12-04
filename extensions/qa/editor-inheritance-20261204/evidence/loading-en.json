@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-04T13:32:57.477Z",
+  "status": "passed",
+  "locale": "en",
+  "source": "842d2d066c592a40a605dd97eef4c8d234f91801",
+  "liveEditorSourceSha256": "ec5ab3e84a6a74f579590fbd0cab3278c28b74f4f9772849d191d64332eb09be",
+  "quizId": "Jre1SoqlamfKpzwyDhrCc",
+  "blocked": 1,
+  "modulePath": "/@fs/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+  "during": {
+    "loading": "Loading...",
+    "fallbackReason": null,
+    "legacyNodes": 0,
+    "nativeNodes": 0,
+    "text": "Loading..."
+  },
+  "after": {
+    "loading": 0,
+    "fallback": 0,
+    "native": "family-mixup"
+  },
+  "errors": []
+}

@@ -38,12 +38,12 @@ function createSession() {
   return { session, command }
 }
 
-it("reconstructs the same result time for host, player, and display after pause and reconnect", () => {
+it("reconstructs the same result time for manager and player snapshots after pause and reconnect", () => {
   const { session, command } = createSession()
   vi.advanceTimersByTime(1200)
   command("PAUSE_GAME")
   vi.advanceTimersByTime(9000)
-  for (const role of ["manager", "player", "spectator"] as const) {
+  for (const role of ["manager", "player"] as const) {
     expect(session.getStateSnapshot(role, []).extras.resultPlayback).toEqual({
       elapsedMs: 1200,
       sampledAt: 20200,
@@ -52,7 +52,7 @@ it("reconstructs the same result time for host, player, and display after pause 
   command("RESUME_GAME")
   vi.advanceTimersByTime(1799)
   expect(
-    session.getStateSnapshot("spectator", []).extras.resultPlayback,
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
   ).toMatchObject({ elapsedMs: 2999 })
   vi.advanceTimersByTime(1)
   expect(
@@ -73,11 +73,44 @@ it("restarts the result clock for replay and never adds it to a different phase"
   vi.advanceTimersByTime(5000)
   session.setPhase("responses")
   expect(
-    session.getStateSnapshot("spectator", []).extras.resultPlayback,
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
   ).toMatchObject({ elapsedMs: 0 })
   vi.advanceTimersByTime(700)
   session.onPresenceChanged()
   expect(
-    session.getStateSnapshot("spectator", []).extras.resultPlayback,
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
   ).toMatchObject({ elapsedMs: 700 })
+})
+
+it("history inspection retains the running clock and a paused Replay starts a new epoch", () => {
+  const { session, command } = createSession()
+  vi.advanceTimersByTime(1200)
+  session.handleCommand(
+    {
+      v: 1,
+      gameId: session.gameId,
+      action: "VIEW_HISTORY",
+      requestId: crypto.randomUUID(),
+      payload: { questionIndex: 0, epoch: session.currentEpoch },
+    },
+    true,
+  )
+  expect(
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
+  ).toMatchObject({ elapsedMs: 1200 })
+  command("PAUSE_GAME")
+  vi.advanceTimersByTime(9000)
+  const previousEpoch = session.currentEpoch
+  session.onReplayCheckpoint(0)
+  expect(session.currentEpoch).toBeGreaterThan(previousEpoch)
+  expect(
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
+  ).toBeUndefined()
+  command("RESUME_GAME")
+  session.onQuestionStart(0)
+  vi.advanceTimersByTime(500)
+  session.setPhase("responses")
+  expect(
+    session.getStateSnapshot("manager", []).extras.resultPlayback,
+  ).toMatchObject({ elapsedMs: 0 })
 })

@@ -1,0 +1,103 @@
+{
+  "mode": "catalogue-transport-mute-fixed",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:18:12.629Z",
+  "catalogueSources": {
+    "hook": "5f591b03bd49b6f3c46799268f9659638cfdab58fed1f9a46d2498d00f25aa75",
+    "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Mute silences the active excerpt",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 2.955849,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Unmute preserves media position and play attempt",
+      "ok": true,
+      "evidence": {
+        "before": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 2.372933,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        },
+        "after": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 3.233688,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        }
+      }
+    },
+    {
+      "name": "Mute does not restart the authored duration limit",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 3.378112,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Authored gallery transport releases audio on close",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 3.378112,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:18:18.198Z"
+}

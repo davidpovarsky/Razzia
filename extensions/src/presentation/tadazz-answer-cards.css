@@ -205,6 +205,11 @@ button.tdz-answer-card:not(:disabled):hover {
 }
 .tdz-answer-card__leader-tag {
   position: absolute;
+  z-index: 2;
+  max-width: calc(100% - clamp(44px, 4vw, 64px));
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.2;
   top: 8px;
   right: 8px;
   border-radius: 100px;

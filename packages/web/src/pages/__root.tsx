@@ -2,7 +2,12 @@ import ErrorPage from "@razzia/web/components/ErrorPage"
 import NotFound from "@razzia/web/components/NotFound"
 import { SocketProvider } from "@razzia/web/features/game/contexts/socket-context"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { createRootRoute, Outlet, useLocation } from "@tanstack/react-router"
+import {
+  createRootRoute,
+  Outlet,
+  useLocation,
+  type ErrorComponentProps,
+} from "@tanstack/react-router"
 import { Tooltip } from "radix-ui"
 import { useEffect, useLayoutEffect } from "react"
 
@@ -53,7 +58,7 @@ export const Route = createRootRoute({
       </SocketProvider>
     </QueryClientProvider>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: ({ error }: ErrorComponentProps) => (
     <div className="bg-secondary antialiased">
       <ErrorPage error={error} />
     </div>

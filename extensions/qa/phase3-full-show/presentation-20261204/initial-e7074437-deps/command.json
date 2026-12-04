@@ -1,0 +1,11 @@
+{
+  "source": "e7074437a8f29fb30d02e154189b445a6530d4bf",
+  "command": [
+    "/opt/nodejs/bin/node",
+    "extensions/node_modules/tsx/dist/cli.mjs",
+    "extensions/qa/phase3-full-show/browser-verify.mjs"
+  ],
+  "startedAt": "2026-12-04T14:30:41.839681+00:00",
+  "diagnostic": "version-admission",
+  "browserExecutable": "/opt/credit-monitor/browser/chrome"
+}

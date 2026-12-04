@@ -1,0 +1,26 @@
+{
+  "mode": "catalogue-start-baseline",
+  "engine": "chromium",
+  "game": "family-mixup",
+  "sourceSha256": "612fe8457412d2695c10fa5e1813918d55ae6011c356549cb02a757511584098",
+  "startedAt": "2026-12-04T12:43:32.645Z",
+  "ok": false,
+  "failure": "TimeoutError: page.waitForFunction: Timeout 8000ms exceeded.",
+  "html": "Close fixture\nThe Great Family Mix-Up!\nRound 1 of 6 · Question 1 of 48 · 18s\nExpand\nClose\nFamily Mix-Up!\nQUESTION\n01\n/ 48\n00:18\nThe whole family is finally ready to leave the house. What happens next?\n1\nSomeone suddenly gets hungry\n2\nSomeone forgot something\n3\nSomeone can't find their shoes\n4\nEveryone actually leaves!\nVOTING OPEN\nPrevious\nNext\nReplay\nEnable sound\nDetails",
+  "audio": [],
+  "playCalls": [],
+  "checks": [
+    {
+      "name": "Mount remains silent",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Hover does not enable audio",
+      "ok": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T12:43:47.937Z"
+}

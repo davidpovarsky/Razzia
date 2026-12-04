@@ -1,0 +1,30 @@
+{
+  "base": "6692d1fe341fc931ff1d47ce61b662ebc35e875d",
+  "files": {
+    "extensions/src/core/show-themes/resolve.ts": "be0bf00bc9117b576b95d5eed124697c19f4106e854687677e2d6707f3733a20",
+    "extensions/src/core/show-themes/show-themes.test.ts": "07621c9ee3c44fa9b892e9f752b975794f653bf650b9fd34e54b3082eadc3b3a",
+    "extensions/src/core/show-themes/theme-inheritance.test.ts": "2529f4c2a79f0e925f689ffe5a8622f7a286d6929cd47215c62b6d0ce6888e8e",
+    "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx": "114e9ee97c671d3a0f14e8799740272ef9e68aed0abacab47959e1b096474f03"
+  },
+  "harness": "5c6fa8da956ecff085b7bf4986a7f4204be5ac06e48f6c3d1ca731473a792d69",
+  "runtimeSource": "7d34a8e3",
+  "runtimeJs": "8c0e7c6c12ceebc0a24e7b1fe13eeddcf2fbc9117d55fe7400b5c1ba4ccf141e",
+  "runtimeCss": "2472a52c59888d1a1fcb9cb2328586de56d559a8a55866879aef3cafcf584480",
+  "fixCommit": "842d2d066c592a40a605dd97eef4c8d234f91801",
+  "loadingFixCommit": "dfb98d716f76fd7abd15bd6a034702d594681afc",
+  "loadingFileSha256": "ec5ab3e84a6a74f579590fbd0cab3278c28b74f4f9772849d191d64332eb09be",
+  "webkitHarnessSha256": "993ac39b23adaf25a5f2adccd76cccd14a82a2904ea40b0073726f4dd15ab04d",
+  "runtimeFiles": {
+    "registry.json": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+    "renderer.mjs": "8c0e7c6c12ceebc0a24e7b1fe13eeddcf2fbc9117d55fe7400b5c1ba4ccf141e",
+    "artifact.json": "4f7a1b361e549577ae2d93d46802b5bc3c767a30b542db2dff650715c6c11da1",
+    "renderer.css": "2472a52c59888d1a1fcb9cb2328586de56d559a8a55866879aef3cafcf584480",
+    "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
+    "verification.json": "d2a3df34cf40cc7316a7f07afd7d7cdb68a6a58b1cded74067f37147cb9d321e"
+  },
+  "publishedHarnessSha256": {
+    "browser-check.mts": "d602d1100f6739f5fe368173d97c179cb20bd46b0da8a810e432ec90cc339010",
+    "history-check.mts": "ad2a9eb1f323a0fdab0bf2da1b8b6d0ed123be019ef6d58fcebcc63506d3ed17",
+    "loading-check.mts": "0634af275505452655aaae26439c99aa41edc43ca254d68b1ec50f6838fd625a"
+  }
+}

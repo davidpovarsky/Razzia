@@ -1,0 +1,23 @@
+✔ current audio projection preserves the selected pack mix without its metadata or future private recordings (16.782124ms)
+✔ manual question recordings and silence take precedence for the current cue and bed (2.142866ms)
+✔ scene custom recording and mute govern both inherited intro cue and soundtrack (3.639755ms)
+✔ all current phase shapes remain finite JSON and Classic defaults never require generic semantic admission (18.264317ms)
+✔ current private and unqualified custom recordings fail through the existing host admission boundary (2.649437ms)
+✔ actual issuer frame omits future theme audio and retains preview-purpose and family qualification (663.733434ms)
+✔ original families admit only their own exact generated PNG backgrounds and WAV audio (1041.895762ms)
+✔ original public references preserve version, operation, URL and deployment-byte restrictions (706.255425ms)
+✔ reviewed built-ins resolve actual source bytes under both existing native families (880.122242ms)
+✔ family, purpose, exact hash and exact URL bindings reject cross-context input (2.226769ms)
+✔ current public-reference permissions never confer asset-byte export rights (2.848821ms)
+✔ JSON reference export revalidates exact reviewed public assets, purpose and family (726.137563ms)
+✔ changed deployed bytes and a forged manifest cannot reuse an earlier admission (4.540103ms)
+✔ bounded discovery localizes the reviewed five pictures and never admits generic SVG (7.394296ms)
+✔ reviewed assets follow exact registered upgraded versions without cross-version grants (577.470661ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8192.562096

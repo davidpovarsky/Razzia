@@ -1,0 +1,247 @@
+{
+  "mode": "catalogue-transport-fade-scene-shared-acceptance",
+  "browserName": "webkit",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+  "startedAt": "2026-12-04T13:44:15.213Z",
+  "catalogueSources": {
+    "hook": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409",
+    "resolver": "601d0c765df5ef9a8c3437fbdf08402e413966e7607deda4d5e73e97de986337"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 2,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        }
+      ]
+    },
+    {
+      "name": "Authored fade begins below final gain",
+      "ok": true,
+      "evidence": {
+        "initial": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 3.557081777,
+          "duration": 32.306270833,
+          "paused": false,
+          "ended": false,
+          "volume": 0.06052083149552345,
+          "ready": 4
+        },
+        "target": 0.875
+      }
+    },
+    {
+      "name": "Authored fade gain rises while media advances",
+      "ok": true,
+      "evidence": {
+        "initial": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 3.557081777,
+          "duration": 32.306270833,
+          "paused": false,
+          "ended": false,
+          "volume": 0.06052083149552345,
+          "ready": 4
+        },
+        "middle": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 3.97433771,
+          "duration": 32.306270833,
+          "paused": false,
+          "ended": false,
+          "volume": 0.3726041615009308,
+          "ready": 4
+        },
+        "target": 0.875
+      }
+    },
+    {
+      "name": "Authored fade reaches calibrated target",
+      "ok": true,
+      "evidence": {
+        "settled": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 4.986345612,
+          "duration": 32.306270833,
+          "paused": false,
+          "ended": false,
+          "volume": 0.875,
+          "ready": 4
+        },
+        "target": 0.875
+      }
+    },
+    {
+      "name": "Authored gallery transport releases audio on close",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.875,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.7,
+          "ready": 0
+        },
+        {
+          "i": 3,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8999999761581421,
+          "ready": 0
+        },
+        {
+          "i": 4,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.800000011920929,
+          "ready": 0
+        },
+        {
+          "i": 5,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.699999988079071,
+          "ready": 0
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:44:19.023Z"
+}

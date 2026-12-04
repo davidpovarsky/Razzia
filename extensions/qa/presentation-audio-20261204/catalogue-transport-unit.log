@@ -1,0 +1,10 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions
+
+ ✓ src/site/tests/catalogue-audio-policy.test.ts (26 tests) 41ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  12:55:11
+   Duration  2.57s (transform 69%, import 29%, tests 2%, worker 1%)
+

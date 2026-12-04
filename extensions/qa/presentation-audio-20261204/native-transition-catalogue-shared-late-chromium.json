@@ -1,0 +1,709 @@
+{
+  "mode": "native-transition-catalogue-shared-late",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+  "startedAt": "2026-12-04T13:50:24.242Z",
+  "catalogueHookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409",
+  "ok": true,
+  "checks": [
+    {
+      "name": "Native previous-screen effect advances",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.7,
+          "ready": 0
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.121717,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Native layout entrance cue survives screen boundary",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0.11086,
+          "duration": 34.909093,
+          "paused": false,
+          "ended": false,
+          "volume": 0.5,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.189222,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Native transition cancels the old screen effect",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0.138395,
+          "duration": 34.909093,
+          "paused": false,
+          "ended": false,
+          "volume": 0.5,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.189222,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Shared gallery owner preserves participant effects",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0.035384,
+          "duration": 0.28,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.189222,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Foreign surface events cannot trigger gallery audio",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0.223211,
+          "duration": 0.28,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.189222,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Shared gallery owner still suppresses timer completion",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0.28,
+          "duration": 0.28,
+          "paused": true,
+          "ended": true,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.189222,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Shared gallery owner releases all channels",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 0
+        },
+        {
+          "i": 3,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 0
+        },
+        {
+          "i": 4,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 0
+        },
+        {
+          "i": 5,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 0
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        }
+      ]
+    },
+    {
+      "name": "A late callback from a closed preview cannot restart audio",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 0
+        },
+        {
+          "i": 3,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 0
+        },
+        {
+          "i": 4,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 0
+        },
+        {
+          "i": 5,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 0
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:50:27.423Z"
+}

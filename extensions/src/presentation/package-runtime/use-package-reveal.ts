@@ -15,6 +15,7 @@ import {
 export function usePackageRevealClock(input: {
   active: boolean
   identity: string
+  transportKey?: string
   startedAt?: number
   elapsedMs?: number
   paused: boolean
@@ -26,6 +27,7 @@ export function usePackageRevealClock(input: {
   const {
     active,
     identity,
+    transportKey,
     startedAt,
     elapsedMs: initialElapsedMs,
     paused,
@@ -35,6 +37,7 @@ export function usePackageRevealClock(input: {
   const clock = active
     ? advancePackageRevealClock(sample, {
         identity,
+        transportKey,
         now: Date.now(),
         startedAt,
         elapsedMs: initialElapsedMs,
@@ -44,6 +47,8 @@ export function usePackageRevealClock(input: {
 
   useEffect(() => {
     if (!active) {
+      clockRef.current = null
+      setSample(null)
       return
     }
 
@@ -51,6 +56,7 @@ export function usePackageRevealClock(input: {
     const update = () => {
       const current = advancePackageRevealClock(clockRef.current, {
         identity,
+        transportKey,
         now: Date.now(),
         startedAt,
         elapsedMs: initialElapsedMs,
@@ -84,6 +90,7 @@ export function usePackageRevealClock(input: {
   }, [
     active,
     identity,
+    transportKey,
     startedAt,
     initialElapsedMs,
     paused,
@@ -105,6 +112,7 @@ export function usePackageRevealClock(input: {
 
 export function usePackageRevealAudio(input: {
   identity: string
+  transportKey?: string
   stage?: PackageRevealStage
   elapsedMs?: number
   enabled: boolean
@@ -112,7 +120,15 @@ export function usePackageRevealAudio(input: {
   reducedMotion?: boolean
 }) {
   const previous = useRef<PackageRevealAudioState | null>(null)
-  const { identity, stage, elapsedMs, enabled, paused, reducedMotion } = input
+  const {
+    identity,
+    transportKey,
+    stage,
+    elapsedMs,
+    enabled,
+    paused,
+    reducedMotion,
+  } = input
 
   useEffect(() => {
     if (stage === undefined || elapsedMs === undefined) {
@@ -121,6 +137,7 @@ export function usePackageRevealAudio(input: {
 
     const transition = packageRevealAudioTransition(previous.current, {
       identity,
+      transportKey,
       stage,
       elapsedMs,
       enabled,
@@ -140,7 +157,7 @@ export function usePackageRevealAudio(input: {
         }),
       )
     }
-  }, [identity, stage, elapsedMs, enabled, paused, reducedMotion])
+  }, [identity, transportKey, stage, elapsedMs, enabled, paused, reducedMotion])
 }
 
 /** Side effects follow the preview's native clock and the same result metadata. */

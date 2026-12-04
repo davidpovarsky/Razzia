@@ -1,0 +1,367 @@
+{
+  "at": "2026-12-04T13:05:41.074Z",
+  "engine": "chromium",
+  "status": "failed",
+  "quizId": "EXjhPD4qDvqLequ91jj8J",
+  "questionIds": [
+    "77131add-621a-4137-aa8f-ebe2fe3f59ed",
+    "2fab3f97-d77e-4eb0-9672-41496880bee0"
+  ],
+  "source": "6692d1fe341fc931ff1d47ce61b662ebc35e875d",
+  "runtimeSource": "root integration7d34a8e3 matching verified pin; QA-only copy uncommitted",
+  "checks": [
+    "actual account-auth login and native API creation; Classic thumbnails ready",
+    "game theme selected in original editor and retained after native save/reload",
+    "extended fill persists across all question phases and thumbnail retains Family identity; next question stays inherited",
+    "independent saved",
+    "explicit independent selection removes inherited backdrop and decoration while keeping native Family controls; next question stays inherited"
+  ],
+  "observations": [
+    {
+      "stage": "game theme",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      }
+    },
+    {
+      "stage": "extended",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "extended",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "extended rendered",
+      "previews": [
+        {
+          "key": "Q01",
+          "theme": "family-mixup",
+          "inheritance": "extended",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "none",
+            "linear-gradient(rgb(22, 35, 76), rgb(22, 35, 76))"
+          ]
+        },
+        {
+          "key": "Q02",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "independent",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "independent",
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "independent rendered",
+      "previews": [
+        {
+          "key": "Q01",
+          "theme": "family-mixup",
+          "inheritance": "independent",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "none",
+            "linear-gradient(rgb(22, 35, 76), rgb(22, 35, 76))"
+          ]
+        },
+        {
+          "key": "Q02",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        }
+      ]
+    },
+    {
+      "failureDom": "Back to my games\nMore\nParticipants\nLaunch\nEditor help\nSaved\nPlay\nSave\nQuestion\nAnswers\nResults\nWhich theme should this question inherit?\n1\n\nFirst answer\n\n2\n\nSecond answer\n\n3\n\nThird answer\n\n4\n\nFourth answer\n\nTime\n60\nQuestions\nQuiz question\nWhich theme should this question inherit?\n1\nWhich theme should this question inherit?\nTheme preview is unavailable\n\nWhich theme should this question inherit?\n\nQuiz question\nDoes the next question keep the game theme?\n2\nRoyal Quiz\nROUND 1\nQUESTION\n2 / 2\nDoes the next question keep the game theme?\n01\nInherited\n02\nIndependent\nTIME LEFT\n01:00\nVOTING OPEN\n\nDoes the next question keep the game theme?\n\nQuiz question\nEdit\nScreen type\nQuiz question\nPoll\nMedia\nAnimation\nTransition\nOpening\nClosing\nCountdown\nLeaderboard\nInterim Results\nAnswer Recap\nQuestion\nAnswers\n1\nCorrect answer\nText\nImage\nBoth\n2\nCorrect answer\nText\nImage\nBoth\n3\nCorrect answer\nText\nImage\nBoth\n4\nCorrect answer\nText\nImage\nBoth\nAdd answer\nAnswer time\nsec\nAdd media\nSound & effects\nAdvanced options\nLayers",
+      "testIds": [
+        "studio-header",
+        "editor-exit-btn",
+        "studio-navigation-menu",
+        "studio-tab-participants",
+        "studio-tab-launch",
+        "studio-help-button",
+        "editor-save-status",
+        "editor-preview-btn",
+        "editor-save-btn",
+        "editor-workspace",
+        "editor-panel-toggle-timeline",
+        "editor-panel-toggle-edit",
+        "editor-workspace-canvas",
+        "question-live-preview",
+        "question-preview-phase-question",
+        "question-preview-phase-answers",
+        "question-preview-phase-results",
+        "question-preview-replay",
+        "studio-stage-frame",
+        "studio-canvas-editor",
+        "question-preview-native-stage",
+        "editor-preview-viewport",
+        "stage-fit-container",
+        "native-game-surface",
+        "product-logo",
+        "question-preview-title",
+        "answer-badge-0",
+        "answer-badge-1",
+        "answer-badge-2",
+        "answer-badge-3",
+        "audience-cooldown",
+        "editor-panel-timeline",
+        "editor-timeline",
+        "studio-add-controls",
+        "studio-add-kind-select",
+        "studio-add-card-btn",
+        "editor-question-card-0",
+        "editor-question-select",
+        "editor-question-card-1",
+        "tadazz-stage-viewport",
+        "tadazz-stage",
+        "tadazz-backdrop",
+        "approved-question-counter",
+        "tadazz-question-panel",
+        "tadazz-card-0",
+        "tadazz-card-1",
+        "tadazz-timer",
+        "tadazz-status",
+        "tadazz-intro-screen",
+        "tadazz-finale-screen",
+        "tadazz-winner-name",
+        "tadazz-custom-screen",
+        "audio-cue-player-state",
+        "editor-panel-edit",
+        "studio-element-inspector",
+        "studio-screen-form",
+        "studio-card-type-bar",
+        "studio-card-type-select",
+        "answer-delete-0",
+        "answer-text-0",
+        "answer-visual-controls-0",
+        "answer-display-mode-0",
+        "answer-mode-0-text",
+        "answer-mode-0-image",
+        "answer-mode-0-both",
+        "answer-delete-1",
+        "answer-text-1",
+        "answer-visual-controls-1",
+        "answer-display-mode-1",
+        "answer-mode-1-text",
+        "answer-mode-1-image",
+        "answer-mode-1-both",
+        "answer-delete-2",
+        "answer-text-2",
+        "answer-visual-controls-2",
+        "answer-display-mode-2",
+        "answer-mode-2-text",
+        "answer-mode-2-image",
+        "answer-mode-2-both",
+        "answer-delete-3",
+        "answer-text-3",
+        "answer-visual-controls-3",
+        "answer-display-mode-3",
+        "answer-mode-3-text",
+        "answer-mode-3-image",
+        "answer-mode-3-both",
+        "card-audio-config",
+        "question-config",
+        "answer-type-single",
+        "answer-type-multi",
+        "answer-type-estimation",
+        "question-advanced-settings",
+        "system-question-lead-in",
+        "studio-card-inheritance",
+        "background-fill-controls",
+        "background-fill-kind",
+        "background-treatment-controls",
+        "background-brightness",
+        "background-blur",
+        "background-auto-contrast",
+        "panel-reveal",
+        "reveal-effect-select"
+      ]
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/workspaces"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 403,
+      "path": "/@fs/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/workspaces"
+    }
+  ],
+  "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByTestId('editor-question-card-0').locator('[data-preview-theme]')\nExpected: \"royal-quiz\"\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByTestId('editor-question-card-0').locator('[data-preview-theme]') with timeout 30000ms\n  - waiting for getByTestId('editor-question-card-0').locator('[data-preview-theme]')\n\n    at captureRawStack (/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright-core@1.64.0/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveAttribute (/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at expectPreview (/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/editor-inheritance-20261204/browser-check.mts:39:105)\n    at chooseTheme (/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/editor-inheritance-20261204/browser-check.mts:45:9)\n    at async <anonymous> (/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/editor-inheritance-20261204/browser-check.mts:83:35)"
+}

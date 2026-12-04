@@ -19,7 +19,7 @@ export const isManagedClientCode = (value: string): boolean =>
   /^[0-9]{6}$/u.test(value)
 
 /** Dedicated cookie transport never reads, refreshes or sends an owner token. */
-async function clientRequest<T>(
+export async function clientRequest<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {

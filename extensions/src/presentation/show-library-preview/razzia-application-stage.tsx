@@ -322,6 +322,7 @@ export function RazziaApplicationStage({
                 isSurvey: card.kind === "survey",
                 revealDistribution: undefined,
                 targetPercentages: percentages,
+                elapsedMs: frame.clock.elapsedMs,
                 timelineState: calculateRevealState(
                   {
                     timelineKey: key,

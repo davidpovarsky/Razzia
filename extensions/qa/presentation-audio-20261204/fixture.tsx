@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import {
@@ -16,7 +16,24 @@ declare global {
     audioQa: any
   }
 }
+function initialAudio() {
+  const audio = createPlatformAudioExtras()
+  if (new URLSearchParams(location.search).has("autoplayProbe"))
+    audio.effects = {
+      "round-launch": {
+        mode: "custom",
+        url: "/tadazz-show/music/cutie-patootie.mp3",
+        volume: 0.4,
+      },
+    }
+  return audio
+}
 function Fixture() {
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("autoplayProbe"))
+      window.audioQa.emit("round-launch", "natural-mount-before-automation")
+  }, [])
+
   const [props, setProps] = useState<AudioCuePlayerProps>({
     gameId: "audio-qa",
     activeCardKey: "q1",
@@ -24,11 +41,12 @@ function Fixture() {
     phase: "scene",
     screenKey: "screen-1",
     showTrack: null,
-    audioExtras: createPlatformAudioExtras(),
+    audioExtras: initialAudio(),
     showControls: true,
   })
   window.audioQa = {
     ready: true,
+    unmount: () => root.unmount(),
     configure: (patch: Partial<AudioCuePlayerProps>) =>
       flushSync(() => setProps((p) => ({ ...p, ...patch }))),
     audio: () => createPlatformAudioExtras(),
@@ -55,6 +73,14 @@ function Fixture() {
   return (
     <div>
       <h1>Actual Tadazz audio engine acceptance</h1>
+      <button
+        data-testid="request-effect"
+        onClick={() =>
+          window.audioQa.emit("round-launch", `gesture:${Date.now()}`)
+        }
+      >
+        Request test effect
+      </button>
       <AudioCuePlayer {...props} />
     </div>
   )

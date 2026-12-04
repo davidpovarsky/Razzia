@@ -29,7 +29,7 @@ export function ChoiceResultsView({
   data: ManagerStatusDataMap["SHOW_RESPONSES"]
   extensionState: Pick<
     ExtensionStateEnvelope,
-    "extras" | "questionId" | "epoch"
+    "extras" | "questionId" | "epoch" | "pause"
   > | null
   reveal: ReturnType<typeof useResponseReveal>
   hideHeading?: boolean
@@ -41,6 +41,7 @@ export function ChoiceResultsView({
     revealDistribution,
     targetPercentages,
     timelineState,
+    elapsedMs,
   } = reveal
   const { t } = useTranslation()
   const { isRevealed } = timelineState
@@ -133,6 +134,9 @@ export function ChoiceResultsView({
                 responses={responses}
                 percentages={targetPercentages}
                 resultStage
+                revealState={timelineState}
+                revealPaused={Boolean(extensionState?.pause?.paused)}
+                revealElapsedMs={elapsedMs}
                 serverRevealStartedAt={revealDistribution?.revealStartedAt}
                 epochKey={animationEpochKey}
                 animations={stageAnimations}

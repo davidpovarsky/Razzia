@@ -89,6 +89,8 @@ export class TadazzV4Motion {
   private scene: TadazzV4Scene = "question"
   private countdownSweep: Animation | null = null
   private resultSweep: Animation | null = null
+  private resultEffects: Animation[] = []
+  private resultRepaint: (() => void) | null = null
   private countdownTotal = 0
   private countdownUsesDeadlineAnchor = false
   private pausedCountdownRemainingMs: number | undefined = undefined
@@ -112,6 +114,8 @@ export class TadazzV4Motion {
     this.active = []
     this.countdownSweep = null
     this.resultSweep = null
+    this.resultEffects = []
+    this.resultRepaint = null
     this.countdownUsesDeadlineAnchor = false
     this.pausedCountdownRemainingMs = undefined
     this.finalizers = []
@@ -176,6 +180,23 @@ export class TadazzV4Motion {
         /* Stale */
       }
     })
+  }
+  /** Seek existing result choreography without replaying a scene or result cue. */
+  syncResults(elapsedMs: number) {
+    if (
+      this.scene !== "survey-results" ||
+      !this.resultSweep ||
+      !Number.isFinite(elapsedMs)
+    )
+      return
+    for (const animation of this.resultEffects) {
+      try {
+        animation.currentTime = Math.max(0, elapsedMs)
+      } catch {
+        /* Stale effect */
+      }
+    }
+    this.resultRepaint?.()
   }
   setReducedMotion(on: boolean) {
     this.config.reducedMotion = on
@@ -983,6 +1004,7 @@ export class TadazzV4Motion {
       easing: "linear",
     })
     this.active.push(a)
+    this.resultEffects.push(a)
     const time = a.timeline?.currentTime
     if (typeof time === "number") a.startTime = time
     if (elapsedMs > 0) a.currentTime = elapsedMs
@@ -1042,20 +1064,28 @@ export class TadazzV4Motion {
     }
     // useLayoutEffect runs before the results frame is painted: neutralize
     // the final React classes and badges until the authoritative milestone.
-    for (const [i, slot] of cards.entries()) {
-      slot.classList.remove("is-favourite", "is-correct", "is-incorrect")
-      if (accessibleLabels[i] !== null)
-        slot.setAttribute(
-          "aria-label",
-          data.answers?.[i]?.title ?? data.answers?.[i]?.alt ?? String(i + 1),
-        )
-      const badge = query(slot, ".answer-result-badge")
-      if (badge) {
-        badge.style.visibility = "hidden"
-        badge.style.opacity = "0"
-        badge.setAttribute("aria-hidden", "true")
+    const conceal = () => {
+      for (const [i, slot] of cards.entries()) {
+        slot.classList.remove("is-favourite", "is-correct", "is-incorrect")
+        if (accessibleLabels[i] !== null)
+          slot.setAttribute(
+            "aria-label",
+            data.answers?.[i]?.title ?? data.answers?.[i]?.alt ?? String(i + 1),
+          )
+        const badge = query(slot, ".answer-result-badge")
+        if (badge) {
+          badge.style.visibility = "hidden"
+          badge.style.opacity = "0"
+          badge.setAttribute("aria-hidden", "true")
+        }
+        // An implicit color transition must not freeze at its old verdict style.
+        // The authored WAAPI choreography is separate and remains untouched.
+        for (const animation of slot.getAnimations({ subtree: true })) {
+          if ("transitionProperty" in animation) animation.cancel()
+        }
       }
     }
+    conceal()
     paint(
       this.config.reducedMotion
         ? 1
@@ -1111,34 +1141,43 @@ export class TadazzV4Motion {
     }
     const { token } = this
     let didReveal = false
-    const finish = () => {
-      if (token !== this.token || didReveal) return
-      didReveal = true
-      paint(1)
-      reveal()
-      if (quiz && initialElapsedMs < RESULT_PERCENTAGE_MS)
-        this.cue("top-pick-reveal")
-    }
-    const tick = () => {
-      if (token !== this.token || didReveal) return
+    let cueConsumed = initialElapsedMs >= RESULT_PERCENTAGE_MS
+    let tickQueued = false
+    const sample = (emitCue = true) => {
+      if (token !== this.token) return
       const progress = ease(
         Number(clock.currentTime ?? initialElapsedMs) / RESULT_PERCENTAGE_MS,
       )
-      if (progress >= 1 || clock.playState === "finished") {
-        finish()
+      if (progress >= 1) {
+        paint(1)
+        reveal()
+        if (!didReveal && emitCue && quiz && !cueConsumed)
+          this.cue("top-pick-reveal")
+        didReveal = true
+        if (quiz || !emitCue) cueConsumed = true
       } else {
+        if (didReveal) conceal()
+        didReveal = false
         paint(this.config.reducedMotion ? 1 : progress)
-        this.tick(tick)
+      }
+      if (!didReveal && !tickQueued) {
+        tickQueued = true
+        this.tick(() => {
+          tickQueued = false
+          sample()
+        })
       }
     }
+    this.resultRepaint = () => sample(false)
     this.finalizers.push(() => {
       paint(1)
       reveal()
       didReveal = true
+      cueConsumed = true
     })
-    void clock.finished.then(finish).catch(() => undefined)
+    void clock.finished.then(() => sample()).catch(() => undefined)
     if (initialElapsedMs === 0) this.cue("survey-reveal")
-    tick()
+    sample()
   }
   private topPick(data: TadazzV4Data) {
     const root = this.root()

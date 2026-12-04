@@ -1,6 +1,9 @@
 import { expect, it } from "vitest"
 import type { ExtensionStateEnvelope } from "@razzia/extensions/core"
-import { resultPlaybackElapsed } from "./result-playback-clock"
+import {
+  resultPlaybackElapsed,
+  resultRevealReady,
+} from "./result-playback-clock"
 
 const snapshot = (paused = false): ExtensionStateEnvelope => ({
   v: 1,
@@ -38,4 +41,37 @@ it("ignores unrelated phases and falls back for old running servers", () => {
   expect(resultPlaybackElapsed({ ...snapshot(), extras: {} }, 500, 11000)).toBe(
     1500,
   )
+})
+
+it("keeps personal correctness embargoed through pause and split status delivery", () => {
+  const paused = snapshot(true)
+  expect(resultRevealReady(paused, 500, 50000)).toBe(false)
+  expect(resultRevealReady({ ...paused, phase: "question" }, 500, 50000)).toBe(
+    false,
+  )
+  expect(resultRevealReady({ ...paused, phase: "prepared" }, 500, 50000)).toBe(
+    false,
+  )
+  expect(resultRevealReady(snapshot(), 500, 12499)).toBe(false)
+  expect(resultRevealReady(snapshot(), 500, 12500)).toBe(true)
+  expect(
+    resultRevealReady(
+      {
+        ...paused,
+        extras: { resultPlayback: { elapsedMs: 3000, sampledAt: 50000 } },
+      },
+      500,
+      50000,
+    ),
+  ).toBe(true)
+  expect(resultRevealReady(null, 0, 50000)).toBe(true)
+})
+
+it("uses only the authoritative sample until the connection clock is acknowledged", () => {
+  expect(resultPlaybackElapsed(snapshot(), undefined, 500000)).toBe(1200)
+  expect(resultRevealReady(snapshot(), undefined, 500000)).toBe(false)
+  expect(
+    resultPlaybackElapsed({ ...snapshot(), extras: {} }, undefined, 500000),
+  ).toBe(0)
+  expect(resultRevealReady(null, undefined, 500000)).toBe(true)
 })

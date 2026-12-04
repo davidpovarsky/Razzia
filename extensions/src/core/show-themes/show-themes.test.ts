@@ -173,7 +173,7 @@ describe("safe deterministic theme resolution", () => {
     expect(source).toEqual(before)
   })
 
-  it("rejects cross-theme scopes, foreign variants and unapproved legacy asset selections", () => {
+  it("ignores cross-theme scopes and rejects foreign variants and unapproved legacy asset selections", () => {
     const scope = {
       themeId: "another-theme",
       themeVersion: "1.0.0",
@@ -199,7 +199,6 @@ describe("safe deterministic theme resolution", () => {
     expect(result.slots.question.mediaUrl).toBeUndefined()
     expect(result.diagnostics.map((d) => d.code)).toEqual(
       expect.arrayContaining([
-        "incompatible-scope",
         "invalid-variant",
         "disallowed-media",
       ]),

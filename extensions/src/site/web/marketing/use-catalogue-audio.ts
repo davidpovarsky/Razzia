@@ -1,21 +1,30 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import {
+  createElement,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import type { AudioExtras } from "../../../core/quiz-extras"
 import type { SoundtrackSlotId } from "../../../core/constants"
 import type { CardAudioOverrides } from "../../../core/card-appearance"
 import type { SceneAudio } from "../../../core/studio-timeline-schema"
-import { resolveGameAudioEffect } from "../../../presentation/game-audio-effects"
 import { resolveCatalogueAudioTrack } from "./catalogue-audio-policy"
 import {
   resolveShowTheme,
   type ShowThemeSelection,
 } from "../../../core/show-themes"
 import { applyThemeAudioDefaults } from "../../../core/show-themes/audio"
+import { ShowThemeScope } from "../../../presentation/show-themes/context"
 import {
-  calibratedMusicVolume,
-  shouldSuppressAudioEffect,
+  AudioCuePlayer,
+  type AudioControlState,
 } from "../../../presentation/audio-cue-player"
 
-/** Public solo play shares the installed game's mix, with one bed and one effect owner. */
+/** Adapt existing gallery controls/events to the shared presentation audio owner. */
 export function useCatalogueAudio({
   enabled,
   slot,
@@ -47,14 +56,6 @@ export function useCatalogueAudio({
     () => applyThemeAudioDefaults(manager, audio),
     [manager, audio],
   )
-  const music = useRef<HTMLAudioElement | null>(null)
-  const effect = useRef<HTMLAudioElement | null>(null)
-  const enabledRef = useRef(enabled)
-  enabledRef.current = enabled
-  const lastEffect = useRef({ url: "", at: 0 })
-  const [closedScreenKey, setClosedScreenKey] = useState<string | null>(null)
-  const closed = closedScreenKey === screenKey
-  const playedActions = useRef(new Set<string>())
   const track = useMemo(
     () =>
       resolveCatalogueAudioTrack({
@@ -65,119 +66,97 @@ export function useCatalogueAudio({
       }),
     [resolved, slot, cardAudioCues, sceneAudio],
   )
+  const ownerId = useId()
+  const [events] = useState(() => new EventTarget())
+  const controlsRef = useRef<AudioControlState | null>(null)
+  const enabledRef = useRef(enabled)
+  enabledRef.current = enabled
+  const [activated, setActivated] = useState(enabled)
+  const [closedScreenKey, setClosedScreenKey] = useState<string | null>(null)
+  const closed = closedScreenKey === screenKey
+  const playedActions = useRef(new Set<string>())
+  const sequence = useRef(0)
 
   useEffect(() => {
-    effect.current?.pause()
-    effect.current?.removeAttribute("src")
-    effect.current?.load()
-    setClosedScreenKey(null)
-    playedActions.current.clear()
-    lastEffect.current = { url: "", at: 0 }
-  }, [screenKey])
-
-  useEffect(() => {
-    if (!enabled || !track || closed) {
-      music.current?.pause()
-      music.current?.removeAttribute("src")
-
-      if (!enabled) {
-        effect.current?.pause()
-        effect.current?.removeAttribute("src")
-      }
-
-      return
-    }
-
-    const element = music.current ?? new Audio()
-    music.current = element
-    element.pause()
-    element.src = track.url
-    element.loop = track.loop
-    element.volume = calibratedMusicVolume(track.url, track.volume)
-    element.currentTime = track.startOffsetSeconds
-    void element.play().catch(() => {
-      // A later direct action or the sound switch can unlock browser playback.
-    })
-
-    return () => element.pause()
-  }, [enabled, track, screenKey, closed])
-
-  useEffect(
+    if (enabled) setActivated(true)
+  }, [enabled])
+  useLayoutEffect(
     () => () => {
-      music.current?.pause()
-      effect.current?.pause()
-      music.current?.removeAttribute("src")
-      effect.current?.removeAttribute("src")
+      setClosedScreenKey(null)
+      playedActions.current.clear()
     },
-    [],
+    [screenKey],
   )
-
+  const captureControls = useCallback((controls: AudioControlState) => {
+    controlsRef.current = controls
+    return null
+  }, [])
+  const unlockAudio = useCallback(() => {
+    if (controlsRef.current?.blocked) controlsRef.current.unlock()
+  }, [])
   const playEffect = useCallback(
     (name: string, identity?: string) => {
-      if (name === "curtains-closed") {
-        music.current?.pause()
-        setClosedScreenKey(screenKey)
-      }
-
+      if (name === "curtains-closed") setClosedScreenKey(screenKey)
       if (
         !enabledRef.current ||
         (identity && playedActions.current.has(identity))
-      ) {
+      )
         return
-      }
-
-      const role =
-        name === "answer-selected" || name === "answer-submitted"
-          ? player
-          : manager
-      const cue = resolveGameAudioEffect({
-        name,
-        audioContext: "gallery-preview",
-        theme: role,
-        audio,
-        cardAudioCues,
-        sceneEffects: sceneAudio?.effects,
-      })
-
-      if (!cue?.url || cue.volume <= 0) {
-        return
-      }
-
-      const currentMusic = music.current
-      const playingUrls =
-        currentMusic && !currentMusic.paused && !currentMusic.ended
-          ? [currentMusic.getAttribute("src") ?? ""]
-          : []
-
-      if (
-        shouldSuppressAudioEffect({
-          name,
-          url: cue.url,
-          playingUrls,
-          lastEffect: lastEffect.current,
-          now: Date.now(),
-        })
-      ) {
-        return
-      }
-
-      if (identity) {
-        playedActions.current.add(identity)
-      }
-
-      lastEffect.current = { url: cue.url, at: Date.now() }
-      const element = effect.current ?? new Audio()
-      effect.current = element
-      element.pause()
-      element.src = cue.url
-      element.volume = cue.volume
-      element.currentTime = 0
-      void element.play().catch(() => {
-        /* A rejected playback request leaves the current demo state unchanged. */
-      })
+      if (identity) playedActions.current.add(identity)
+      sequence.current += 1
+      events.dispatchEvent(
+        new CustomEvent("tadazz:sfx", {
+          detail: {
+            name,
+            identity: [ownerId, sequence.current, identity ?? name].join(":"),
+          },
+        }),
+      )
     },
-    [manager, player, screenKey, audio, cardAudioCues, sceneAudio?.effects],
+    [events, ownerId, screenKey],
   )
 
-  return { playEffect, musicUrl: enabled && !closed ? (track?.url ?? "") : "" }
+  const cueId =
+    slot === "question"
+      ? "showQuestion"
+      : slot === "results"
+        ? "revealResults"
+        : slot === "voting"
+          ? "answersMusic"
+          : undefined
+  const audioPlayer = createElement(
+    "div",
+    { hidden: true, "data-testid": "catalogue-shared-audio" },
+    createElement(ShowThemeScope, {
+      theme: manager,
+      children: createElement(AudioCuePlayer, {
+        audioContext: "gallery-preview",
+        eventTarget: events,
+        interactionTheme: player,
+        muted: !enabled,
+        autoPlay: enabled || activated,
+        stageOwnsReveal: true,
+        cueId,
+        audioExtras: audio,
+        cardAudioCues,
+        sceneAudio,
+        soundtrackSlot: slot,
+        gameId: ownerId,
+        activeCardKey: screenKey,
+        screenKey,
+        continuityKey: screenKey,
+        phase: "catalogue",
+        showTrack: closed ? null : undefined,
+        showControls: true,
+        renderControls: captureControls,
+        onEnded: () => setClosedScreenKey(screenKey),
+      }),
+    }),
+  )
+  return {
+    playEffect,
+    musicUrl: enabled && !closed ? (track?.url ?? "") : "",
+    audioPlayer,
+    unlockAudio,
+  }
 }

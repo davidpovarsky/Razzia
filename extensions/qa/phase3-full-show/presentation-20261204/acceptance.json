@@ -1,0 +1,65 @@
+{
+  "productSource": "e7074437a8f29fb30d02e154189b445a6530d4bf",
+  "qaHarness": "fc450170eab9d93cea9300988d0c3ec90c5ad30b",
+  "receipt": "initial-e7074437-deps/receipt.json",
+  "receiptSha256": "0ed1c40fe4fd8a86aa4c0fbb4afc0cfba688152b5620f4d4c8d75544806d0abf",
+  "widgetManifestSha256": "c569ae3828df1cda6ee97d0ca629038b98ecaca80fa4bb51ed32284617095215",
+  "widgetHtmlSha256": "043cef128ca99d10d2b027162f7aa3365be8247fb79ed581ee90b3dc230d34a8",
+  "rendererBuildId": "6f6c4972b0d8086b4a82929b072b1c4417542af225fdef09472c85b206d56e3d",
+  "sourceHashesUnchanged": true,
+  "sdkFrames": 90,
+  "registeredRefs": 18,
+  "browserChecks": 108,
+  "phaseViews": 40,
+  "audioSequences": 8,
+  "screenshots": 16,
+  "cases": [
+    {
+      "receipt": "initial-e7074437-deps/chromium-family-mixup@1.1.0-version-admission.json",
+      "sha256": "88810a1336a879c6e941fa029b78576140ecb6f3da2284c1ac3e27a9a0c4dd27",
+      "engine": "chromium",
+      "theme": "family-mixup@1.1.0",
+      "checks": 27,
+      "phaseViews": 10,
+      "audioSequences": 2
+    },
+    {
+      "receipt": "initial-e7074437-deps/chromium-royal-quiz@1.0.0-version-admission.json",
+      "sha256": "854c19ab4debb0a925302f786caa7a77370c6ff1cc1fadaa219fd89d53b12151",
+      "engine": "chromium",
+      "theme": "royal-quiz@1.0.0",
+      "checks": 27,
+      "phaseViews": 10,
+      "audioSequences": 2
+    },
+    {
+      "receipt": "initial-e7074437-deps/webkit-family-mixup@1.1.0-version-admission.json",
+      "sha256": "303749eb997b8fd7362ddc60489e45cc8151a94b3ce1c37b59a75e314f5a217a",
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "checks": 27,
+      "phaseViews": 10,
+      "audioSequences": 2
+    },
+    {
+      "receipt": "initial-e7074437-deps/webkit-royal-quiz@1.0.0-version-admission.json",
+      "sha256": "1547732c3eaaecfdbfcb7bfce704e9feacfbfe43a63910e2005440ea6ec7e54c",
+      "engine": "webkit",
+      "theme": "royal-quiz@1.0.0",
+      "checks": 27,
+      "phaseViews": 10,
+      "audioSequences": 2
+    }
+  ],
+  "visualInspection": [
+    {
+      "file": "initial-e7074437-deps/chromium-family-mixup@1.1.0-he-voting.png",
+      "sha256": "5882010773ce8971928d3daea5fb7e398426587421059506bb573347c9500e6c"
+    },
+    {
+      "file": "initial-e7074437-deps/chromium-royal-quiz@1.0.0-en-results.png",
+      "sha256": "1ffd1ccda622f957583b5264d53da285f3e9ebb88dd3eec0dd1fc0c0f95ff29d"
+    }
+  ],
+  "claim": "Isolated original issuer/MCP/AppBridge/native iframe; not production, human listening, physical-device or actual ChatGPT/Claude host acceptance"
+}

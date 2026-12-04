@@ -1,3 +1,5 @@
+import { useServerClockOffset } from "./use-server-clock-offset"
+import { useResultRevealReady } from "./use-result-reveal-ready"
 import { resultPlaybackElapsed } from "./result-playback-clock"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
@@ -223,36 +225,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const [playersModalOpen, setPlayersModalOpen] = useState(false)
   const tieRequestPendingRef = useRef(false)
   const reduced = useMemo(prefersReducedMotion, [])
-  const [serverClockOffset, setServerClockOffset] = useState(0)
-  useEffect(() => {
-    if (!isConnected) {
-      return
-    }
-
-    let alive = true
-    let bestRtt = Infinity
-    const sample = () => {
-      const sent = Date.now()
-      socket.emit("extensions:clock", (serverNow) => {
-        const received = Date.now()
-        const rtt = received - sent
-
-        if (alive && Number.isFinite(serverNow) && rtt < bestRtt) {
-          bestRtt = rtt
-          setServerClockOffset(serverNow - (sent + received) / 2)
-        }
-      })
-    }
-    sample()
-    const second = setTimeout(sample, 250)
-    const third = setTimeout(sample, 750)
-
-    return () => {
-      alive = false
-      clearTimeout(second)
-      clearTimeout(third)
-    }
-  }, [isConnected, socket])
+  const sampledServerClockOffset = useServerClockOffset()
+  const serverClockOffset = sampledServerClockOffset ?? 0
   const status = useMemo(() => {
     if (manager && managerState.status) {
       return {
@@ -276,7 +250,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   }, [manager, managerState.status, rawStatus, playerStatus])
   const questionReveal = extensionState?.extras.reveal as
     (QuestionReveal & { isRevealed?: boolean }) | undefined
-  const scene = useMemo(() => {
+  const sourceScene = useMemo(() => {
     const next = reconcileThemeScene(
       computeShowScene({
         role,
@@ -324,6 +298,19 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     theme,
     questionReveal,
   ])
+  const personalResultReady = useResultRevealReady(
+    extensionState,
+    sourceScene.kind === "player-result",
+    sampledServerClockOffset,
+  )
+  const scene: ShowScene =
+    sourceScene.kind === "player-result" && !personalResultReady
+      ? {
+          kind: "wait",
+          key: `wait:result-embargo:${sourceScene.key}`,
+          text: "game:answerNoted",
+        }
+      : sourceScene
   const sceneIdentity = useMemo(
     () => showSceneTransitionIdentity(scene),
     [scene],
@@ -767,7 +754,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const packageReveal = usePackageRevealClock({
     active: Boolean(theme.definition.sandbox) && scene.kind === "results",
     identity: packageRevealIdentity,
-    elapsedMs: resultPlaybackElapsed(extensionState, serverClockOffset),
+    transportKey: socket.id,
+    elapsedMs: resultPlaybackElapsed(extensionState, sampledServerClockOffset),
     startedAt:
       extensionState?.phase === "responses"
         ? extensionState.startedAt - serverClockOffset
@@ -781,6 +769,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   })
   usePackageRevealAudio({
     identity: packageRevealIdentity,
+    transportKey: socket.id,
     stage: packageReveal.stage,
     elapsedMs: packageReveal.elapsedMs,
     enabled: Boolean(theme.definition.sandbox) && role !== "player",
@@ -1719,11 +1708,12 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     overlay={overlay}
                     reducedMotion={reduced}
                     livePlayback={{
+                      transportKey: socket.id,
                       paused: isPaused,
                       countdownRemainingMs: pausedCountdownRemainingMs,
                       resultElapsedMs: resultPlaybackElapsed(
                         extensionState,
-                        serverClockOffset,
+                        sampledServerClockOffset,
                       ),
                     }}
                     fitRevision={isHostPresenting ? 1 : 0}

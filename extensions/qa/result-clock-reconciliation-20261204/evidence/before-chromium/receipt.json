@@ -1,0 +1,198 @@
+{
+  "at": "2026-12-04T14:13:23.588Z",
+  "status": "passed",
+  "engine": "chromium",
+  "baseline": true,
+  "head": "dafd3244265a13a8c7eab7831b8e9890d1778956",
+  "sourceHashes": {
+    "extensions/src/presentation/package-runtime/reveal-clock.ts": "3e8f6e4154b3062dcd566f6b340f6a86086af237b3a2cdbfd73ed7814bfa3183",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts": "416f732e0eba4e8961700a52da46cd74a98e31e89d102fbe623d4d36ab4ac3b5",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "f49fc23baef33922eff8e22ed7f9329977dd198cf19ba5d24070bb53eb591047",
+    "extensions/src/presentation/tadazz-v4/motion.ts": "436b0f1e4b048cd7e86df259649cc07d43c3bc2f38229d63cb5720301b387036"
+  },
+  "fixtureSha256": "b089027315c7bb9f810f1ab1e0d7a99977a18d1be42f95480f763134df8a38a4",
+  "checks": [
+    "REPRODUCED: both existing clocks retain local correctness after an authoritative pause at 1135 ms"
+  ],
+  "observations": [
+    {
+      "test": "delayed authoritative pause after local reveal",
+      "locallyAhead": {
+        "at": 4372.600000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 1333.1000000238419
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 1336.6000000238419
+          },
+          {
+            "name": "survey-reveal",
+            "identity": "1:survey-reveal",
+            "volume": 0.9,
+            "package": true,
+            "at": 1831.6000000238419
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 4255.300000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "identity": "1:top-pick-reveal",
+            "volume": 0.7,
+            "package": true,
+            "at": 4345.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ],
+        "nativeClock": {
+          "currentTime": 3133.2019999999998,
+          "playState": "running"
+        },
+        "packageElapsed": 3001,
+        "package": "correct"
+      },
+      "authoritativePause": {
+        "at": 4475.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 1333.1000000238419
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 1336.6000000238419
+          },
+          {
+            "name": "survey-reveal",
+            "identity": "1:survey-reveal",
+            "volume": 0.9,
+            "package": true,
+            "at": 1831.6000000238419
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 4255.300000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "identity": "1:top-pick-reveal",
+            "volume": 0.7,
+            "package": true,
+            "at": 4345.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ],
+        "nativeClock": {
+          "currentTime": 3166.5020000000004,
+          "playState": "paused"
+        },
+        "packageElapsed": 3070,
+        "package": "correct"
+      }
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions
+
+ ✓ src/core/show-themes/theme-inheritance.test.ts (10 tests) 207ms
+ ✓ src/core/show-themes/show-themes.test.ts (22 tests) 501ms
+   ✓ show theme manifest and immutable registry (8)
+     ✓ registers one real complete Classic with verified bundled asset hashes 391ms
+ ✓ src/presentation/show-themes/theme-inheritance-render.test.ts (4 tests) 163ms
+
+ Test Files  3 passed (3)
+      Tests  36 passed (36)
+   Start at  13:08:05
+   Duration  5.00s (transform 47%, import 44%, tests 9%)
+
+  Transform  transforming modules took 4.64s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

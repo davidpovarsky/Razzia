@@ -36,6 +36,23 @@ afterEach(() => {
 })
 
 describe("joining a game", () => {
+  it.each([false, true])(
+    "declares actual presentation capability on join and reconnect (extensions=%s)",
+    (enhanced) => {
+      const quiz = createQuizz([createQuestion()])
+      if (enhanced) Object.assign(quiz, { id: crypto.randomUUID() })
+      const { game, createSocket, lastEvent } = setup(quiz, ["Alice"])
+      const mode = enhanced ? "extensions" : "legacy"
+      expect(lastEvent("alice", EVENTS.GAME.SUCCESS_JOIN)?.data).toMatchObject({
+        presentationMode: mode,
+      })
+      game.reconnect(createSocket("alice-reconnected", "alice"))
+      expect(
+        lastEvent("alice-reconnected", EVENTS.PLAYER.SUCCESS_RECONNECT)?.data,
+      ).toMatchObject({ presentationMode: mode, gameId: game.gameId })
+    },
+  )
+
   it("requires a username unless usernames are generated", () => {
     const { game, createSocket } = setup(createQuizz([createQuestion()]), [])
 

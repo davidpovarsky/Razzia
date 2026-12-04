@@ -1590,47 +1590,40 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       scenes,
     ],
   )
+  // Extras is the saved document. Keep these updaters pure: React may replay
+  // them during render, so updating the parent from a local state updater is
+  // unsafe. The existing extras synchronization mirrors the committed values.
   const updateSceneConfig = useCallback(
     (sceneId: string, updates: Partial<SceneConfig>) => {
-      setScenes((prev) => {
-        const existing = prev[sceneId] as SceneConfig | undefined
+      setExtras((previous) => {
+        if (!previous || !isQuizExtrasV2(previous)) return previous
+        const existing = previous.scenes[sceneId] as SceneConfig | undefined
 
-        if (!existing) {
-          return prev
+        if (!existing) return previous
+
+        return {
+          ...previous,
+          scenes: {
+            ...previous.scenes,
+            [sceneId]: { ...existing, ...updates } as SceneConfig,
+          },
         }
-
-        const updated = {
-          ...existing,
-          ...updates,
-        } as SceneConfig
-        const nextScenes = {
-          ...prev,
-          [sceneId]: updated,
-        }
-        syncToExtras(timeline, nextScenes, {
-          defaults,
-        })
-
-        return nextScenes
       })
     },
-    [timeline, defaults, syncToExtras],
+    [setExtras],
   )
   const updateDefaults = useCallback(
     (updates: Partial<StudioDefaults>) => {
-      setDefaults((prev) => {
-        const next = {
-          ...prev,
-          ...updates,
-        }
-        syncToExtras(timeline, scenes, {
-          defaults: next,
-        })
+      setExtras((previous) => {
+        if (!previous || !isQuizExtrasV2(previous)) return previous
 
-        return next
+        return {
+          ...previous,
+          defaults: { ...previous.defaults, ...updates },
+        }
       })
     },
-    [timeline, scenes, syncToExtras],
+    [setExtras],
   )
   const bulkApplyQuestionMode = useCallback(
     (mode: "quiz" | "survey") => {

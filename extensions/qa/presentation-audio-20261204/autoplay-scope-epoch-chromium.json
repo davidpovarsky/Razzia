@@ -1,0 +1,528 @@
+{
+  "mode": "autoplay-scope-epoch",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T12:32:43.741Z",
+  "boundary": "epoch",
+  "ok": false,
+  "failure": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByTestId('host-enable-audio') to be visible\n",
+  "failureAudio": [
+    {
+      "i": 0,
+      "src": null,
+      "time": 0,
+      "duration": null,
+      "paused": true,
+      "ended": false,
+      "volume": 1,
+      "ready": 0
+    },
+    {
+      "i": 1,
+      "src": null,
+      "time": 0,
+      "duration": null,
+      "paused": true,
+      "ended": false,
+      "volume": 1,
+      "ready": 0
+    },
+    {
+      "i": 2,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "time": 11.603053,
+      "duration": 32.306271,
+      "paused": false,
+      "ended": false,
+      "volume": 0.4,
+      "ready": 4
+    },
+    {
+      "i": 3,
+      "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+      "time": 0,
+      "duration": 1.1,
+      "paused": true,
+      "ended": false,
+      "volume": 0.9,
+      "ready": 4
+    },
+    {
+      "i": 4,
+      "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "time": 0,
+      "duration": 2.53,
+      "paused": true,
+      "ended": false,
+      "volume": 0.8,
+      "ready": 4
+    },
+    {
+      "i": 5,
+      "src": "/sounds/tadazz-confirm-20261108.mp3",
+      "time": 0,
+      "duration": 0.28,
+      "paused": true,
+      "ended": false,
+      "volume": 0.7,
+      "ready": 4
+    },
+    {
+      "i": 6,
+      "src": null,
+      "time": 0,
+      "duration": null,
+      "paused": true,
+      "ended": false,
+      "volume": 0.27,
+      "ready": 0
+    },
+    {
+      "i": 7,
+      "src": "/tadazz-show/music/epic-main-menu.mp3",
+      "time": 0,
+      "duration": 34.909093,
+      "paused": true,
+      "ended": false,
+      "volume": 0,
+      "ready": 4
+    }
+  ],
+  "playCalls": [
+    {
+      "at": 3499.300000011921,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 0.4,
+      "timeAtPlay": 0,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 3514.399999976158,
+          "time": 0,
+          "ready": 0,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "playing",
+          "at": 3848.5,
+          "time": 0,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 4100.800000011921,
+          "time": 0.17362,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 4365.800000011921,
+          "time": 0.438695,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 4630.699999988079,
+          "time": 0.703634,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 4901,
+          "time": 0.973859,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 5163.699999988079,
+          "time": 1.236528,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 5427.699999988079,
+          "time": 1.500519,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 5693.5,
+          "time": 1.766328,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 5962.5,
+          "time": 2.035336,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 6225.099999964237,
+          "time": 2.298049,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 6490.199999988079,
+          "time": 2.563005,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 6761.5,
+          "time": 2.834378,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 7021.699999988079,
+          "time": 3.094644,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 7287.5,
+          "time": 3.360433,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 7554.399999976158,
+          "time": 3.627118,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 7822.5,
+          "time": 3.895375,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 8083.899999976158,
+          "time": 4.156757,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 8351.399999976158,
+          "time": 4.424222,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 8615.099999964237,
+          "time": 4.687986,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 8885.399999976158,
+          "time": 4.958166,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 9148.899999976158,
+          "time": 5.221762,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 9412.399999976158,
+          "time": 5.485242,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 9677.800000011921,
+          "time": 5.750655,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 9943.399999976158,
+          "time": 6.016339,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 10208.899999976158,
+          "time": 6.28175,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 10474.399999976158,
+          "time": 6.547347,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 10740.099999964237,
+          "time": 6.812968,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 11009.899999976158,
+          "time": 7.082768,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 11273.5,
+          "time": 7.346434,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 11540.5,
+          "time": 7.613303,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 11802.599999964237,
+          "time": 7.875438,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 12069.699999988079,
+          "time": 8.142519,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 12333.800000011921,
+          "time": 8.406724,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 12602.5,
+          "time": 8.675385,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 12865.099999964237,
+          "time": 8.937924,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 13131.399999976158,
+          "time": 9.204259,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 13396.399999976158,
+          "time": 9.469244,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 13662,
+          "time": 9.734847,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 13928.399999976158,
+          "time": 10.001314,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 14193.199999988079,
+          "time": 10.26611,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 14458.899999976158,
+          "time": 10.531587,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 14724.5,
+          "time": 10.797376,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 14990.099999964237,
+          "time": 11.062863,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 15255.899999976158,
+          "time": 11.328711,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        },
+        {
+          "event": "timeupdate",
+          "at": 15521.5,
+          "time": 11.594324,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4
+        }
+      ],
+      "resolvedAt": 3848.699999988079
+    }
+  ],
+  "checks": [],
+  "errors": [],
+  "finishedAt": "2026-12-04T12:32:59.317Z"
+}

@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-04T14:00:49.779Z",
+  "status": "passed",
+  "engine": "chromium",
+  "head": "36922f4ff23ce224d534fc745e2326c4d0eb6ee1",
+  "sourceHashes": {
+    "extensions/src/presentation/tadazz-answer-cards.tsx": "bbecc78c50bfab32108ba694312ef8b10ac8dd3a7a45343607306f77a925331d",
+    "extensions/src/presentation/tadazz-answer-cards.css": "a370fac6cb20e77794fc5f77d5e7bcc0e4865d88d8dc4eb09d172530822a2aaf",
+    "extensions/src/presentation/reveal-timeline.ts": "6c69ec31da880e6f5db8aaaf8d5a5aae3934d03d75ea8ff30ef1ae488e3735f2",
+    "packages/web/src/components/Button.tsx": "8e17f24b55f5e112f8dcb64b3592d11e22da981d5d8e671217e9328009c63e10"
+  },
+  "jsSha256": "9f891afc5276280010de582bbfb5e9b6ea9b77843d00872027226f08cd737804",
+  "checks": [
+    "controlled reconnect freezes exact percentages, accessible labels, CSS time and favourite across 3.2 real seconds; no component RAF",
+    "authored eight-second CSS entrance resumes and freezes again at the authoritative sample",
+    "survey favourite starts at 3000 ms and never becomes a correct-answer signal",
+    "mobile English and Hebrew favourite pills remain in front of photos without clipping or number overlap",
+    "epoch replay clears prior favourite; reconstruction seeks authored motion without restarting at transparent zero",
+    "Reduced Motion removes movement but retains the information embargo",
+    "switching from the existing uncontrolled path cancels its RAF before controlled playback takes over",
+    "unmount leaves no component RAF or CSS animation"
+  ],
+  "observations": [
+    {
+      "test": "paused reconnect at 1500 ms",
+      "first": {
+        "at": 728,
+        "rafRequests": 0,
+        "state": "animating",
+        "percentages": [
+          "70%",
+          "18%"
+        ],
+        "bars": [
+          "70%",
+          "18%"
+        ],
+        "aria": [
+          "1. First choice, 80 votes, 70%",
+          "2. Second choice, 20 votes, 18%"
+        ],
+        "leaders": [],
+        "correct": 0,
+        "controls": [
+          "razzia",
+          "razzia"
+        ],
+        "animations": [
+          {
+            "currentTime": 1500,
+            "playState": "paused",
+            "opacity": "0.729206"
+          },
+          {
+            "currentTime": 1500,
+            "playState": "paused",
+            "opacity": "0.729206"
+          }
+        ],
+        "overflow": false
+      },
+      "held": {
+        "at": 3958.7000000476837,
+        "rafRequests": 0,
+        "state": "animating",
+        "percentages": [
+          "70%",
+          "18%"
+        ],
+        "bars": [
+          "70%",
+          "18%"
+        ],
+        "aria": [
+          "1. First choice, 80 votes, 70%",
+          "2. Second choice, 20 votes, 18%"
+        ],
+        "leaders": [],
+        "correct": 0,
+        "controls": [
+          "razzia",
+          "razzia"
+        ],
+        "animations": [
+          {
+            "currentTime": 1500,
+            "playState": "paused",
+            "opacity": "0.729206"
+          },
+          {
+            "currentTime": 1500,
+            "playState": "paused",
+            "opacity": "0.729206"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "test": "milestone",
+      "final": {
+        "at": 4965.100000023842,
+        "rafRequests": 0,
+        "state": "revealed",
+        "percentages": [
+          "80%",
+          "20%"
+        ],
+        "bars": [
+          "80%",
+          "20%"
+        ],
+        "aria": [
+          "1. First choice, 80 votes, 80%",
+          "2. Second choice, 20 votes, 20%"
+        ],
+        "leaders": [
+          "0"
+        ],
+        "correct": 0,
+        "controls": [
+          "razzia",
+          "razzia"
+        ],
+        "animations": [
+          {
+            "currentTime": 3000,
+            "playState": "paused",
+            "opacity": "0.927812"
+          },
+          {
+            "currentTime": 3000,
+            "playState": "paused",
+            "opacity": "0.927812"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "test": "leader badge foreground and number separation",
+      "englishBadge": {
+        "text": "Audience Favourite",
+        "foreground": true,
+        "overlapsNumber": false,
+        "clipped": false
+      },
+      "hebrewBadge": {
+        "text": "בחירת הקהל המובילה",
+        "foreground": true,
+        "overlapsNumber": false,
+        "clipped": false
+      }
+    }
+  ],
+  "errors": []
+}

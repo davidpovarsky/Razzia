@@ -6,6 +6,7 @@ import {
   issueCode,
   consumeCode,
 } from "../../packages/socket/src/services/account-auth"
+import { closeAccountDb } from "../../packages/socket/src/services/account-db"
 import { ensureAccountStorage } from "../../packages/socket/src/services/account-directory"
 const config = process.env.CONFIG_PATH && resolve(process.env.CONFIG_PATH)
 
@@ -38,4 +39,6 @@ process.env.TADAZZ_THEME_WORKSPACE_GRANTS = JSON.stringify({
   [author]: { [author]: ["author"] },
   [reviewer]: { [author]: ["review"] },
 })
+// Release the seed connection before the native startup backup opens storage.
+closeAccountDb()
 await import("../../packages/socket/src/index")

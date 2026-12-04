@@ -81,6 +81,8 @@ export default defineConfig({
     "package-runtime.spec.ts",
     "package-runtime-load.spec.ts",
     "managed-clients.spec.ts",
+    "managed-client-native-preview.spec.ts",
+    "managed-client-preview.spec.ts",
   ],
   outputDir: "test-results/package-runtime",
   timeout: 240_000,

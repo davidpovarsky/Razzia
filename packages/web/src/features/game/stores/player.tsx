@@ -1,3 +1,4 @@
+import type { GamePresentationMode } from "@razzia/common/types/game/socket"
 import { QUIZZ_MODES } from "@razzia/common/constants"
 import type { QuizzMode } from "@razzia/common/types/game"
 import type { StatusDataMap } from "@razzia/common/types/game/status"
@@ -13,6 +14,7 @@ interface PlayerState<T> {
   gameId: string | null
   inviteCode: string | null
   gameMode: QuizzMode
+  presentationMode: GamePresentationMode | null
   generatedUsernames: boolean
   joinTicket: string | null
   player: PlayerInfo | null
@@ -32,6 +34,7 @@ const initialState: PlayerState<StatusDataMap> = {
   gameId: null,
   inviteCode: null,
   gameMode: QUIZZ_MODES.QUIZ,
+  presentationMode: null,
   generatedUsernames: false,
   joinTicket: null,
   player: null,

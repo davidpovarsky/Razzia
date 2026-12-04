@@ -1,0 +1,593 @@
+{
+  "at": "2026-12-04T13:14:55.475Z",
+  "engine": "chromium",
+  "status": "passed",
+  "quizId": "Jre1SoqlamfKpzwyDhrCc",
+  "questionIds": [
+    "cf7f4a49-ce48-425e-a07f-86a01a271cfe",
+    "889b7083-6ca1-4c42-a286-3c9824c9b6d9"
+  ],
+  "source": "6692d1fe341fc931ff1d47ce61b662ebc35e875d",
+  "runtimeSource": "root integration7d34a8e3 matching verified pin; QA-only copy uncommitted",
+  "checks": [
+    "actual account-auth login and native API creation; Classic thumbnails ready",
+    "game theme selected in original editor and retained after native save/reload",
+    "extended fill persists across all question phases and thumbnail retains Family identity; next question stays inherited",
+    "independent saved",
+    "explicit independent selection removes inherited backdrop and decoration while keeping native Family controls; next question stays inherited",
+    "switching themes isolates incompatible card overrides and returning restores saved Family override",
+    "explicit inherited selection restores actual Family renderer and persists after reload",
+    "scene title and duration edits coexist in authoritative saved document after reload",
+    "no caught or uncaught JavaScript errors during editor sequence"
+  ],
+  "observations": [
+    {
+      "stage": "game theme",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      }
+    },
+    {
+      "stage": "extended",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "extended",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "extended",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "extended",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "extended",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "extended rendered",
+      "previews": [
+        {
+          "key": "Q01",
+          "theme": "family-mixup",
+          "inheritance": "extended",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "none",
+            "linear-gradient(rgb(22, 35, 76), rgb(22, 35, 76))"
+          ]
+        },
+        {
+          "key": "Q02",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "independent",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "independent rendered",
+      "previews": [
+        {
+          "key": "Q01",
+          "theme": "family-mixup",
+          "inheritance": "independent",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "none",
+            "linear-gradient(rgb(22, 35, 76), rgb(22, 35, 76))"
+          ]
+        },
+        {
+          "key": "Q02",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "Royal",
+      "defaults": {
+        "id": "royal-quiz",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "Family restored",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "independent",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "inherited restored",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "inherited rendered",
+      "previews": [
+        {
+          "key": "Q01",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        },
+        {
+          "key": "Q02",
+          "theme": "family-mixup",
+          "inheritance": "inherited",
+          "original": "family-mixup",
+          "ready": "true",
+          "fallback": false,
+          "fills": [
+            "initial",
+            "initial",
+            "url(\"/tadazz-show/family-mixup/stage-bright.webp\")"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "transition edits",
+      "defaults": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "overrides": {},
+        "legacyPolicy": "preserve-saved"
+      },
+      "first": {
+        "themeId": "family-mixup",
+        "themeVersion": "1.1.0",
+        "overrides": {
+          "slots": {
+            "question": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "answerCards": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "voting": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            },
+            "resultsReveal": {
+              "inheritance": "inherited",
+              "treatment": {
+                "autoContrast": true
+              },
+              "fill": {
+                "kind": "solid",
+                "color": "#16234c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "native transition persisted",
+      "scene": {
+        "id": "aa3ec911-1eda-4927-a6f4-52042e4b9a5e",
+        "kind": "transition",
+        "title": "Inherited transition title",
+        "description": "",
+        "durationMs": 7000,
+        "advance": "auto"
+      }
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/workspaces"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/workspaces"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/workspaces"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    },
+    {
+      "status": 404,
+      "path": "/branding/theme.json"
+    },
+    {
+      "status": 404,
+      "path": "/api/themes/catalog"
+    },
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    }
+  ]
+}

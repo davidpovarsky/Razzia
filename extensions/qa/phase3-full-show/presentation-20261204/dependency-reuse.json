@@ -1,0 +1,10 @@
+{
+  "originalCommonDependencyLink": "/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/packages/common/node_modules",
+  "originalLinkTargetExisted": false,
+  "readOnlyEntryLinks": 0,
+  "existingZod": "/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/zod@4.6.6/node_modules/zod",
+  "version": "4.6.6",
+  "sharedDirectoriesModified": false,
+  "priorAttempt": "job_bb0703523620 failed before mutation: original common dependency target missing",
+  "priorBrowserAttempt": "job_171f47f4ae46 stopped before browser: no rebuild receipt"
+}

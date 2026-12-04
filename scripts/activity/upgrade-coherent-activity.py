@@ -9,6 +9,7 @@ import fcntl
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import stat
 import subprocess
@@ -85,6 +86,110 @@ def verify_cleaned_predecessor(root, live):
          and receipt.get("success") is True and receipt.get("container") == live["Id"]
          and receipt.get("image") == live["Image"], "Predecessor cleaned-fixture provenance differs")
     return {"cleanedFixtureStateSha256": sha(state_raw), "priorDeploymentReceiptSha256": sha(receipt_raw)}
+
+
+def verify_coherent_predecessor(root, live, seen=None):
+    """Follow private qualified receipts back to a real cleaned predecessor.
+
+    A later normal release has no fixture-cleanup state of its own. Its exact
+    successful upgrade receipt and qualification must prove the unchanged source
+    databases and bind the preceding release; never manufacture a cleanup state.
+    """
+    path = recovery.private_directory(root)
+    seen = frozenset() if seen is None else seen
+    need(path not in seen and len(seen) < 32, "Predecessor chain is cyclic or too deep")
+    seen = seen | {path}
+    state = path / "production-fixture-state.private.json"
+    if state.exists() or state.is_symlink():
+        # An existing invalid state cannot fall through to the normal path.
+        return verify_cleaned_predecessor(path, live)
+
+    receipt_raw = activity.private_bytes(path / "deployment-result.json")
+    qualification_raw = activity.private_bytes(path / "qualification.json")
+    manifest_raw = activity.private_bytes(path / "release.json")
+    plan_raw = activity.private_bytes(path / "activity-upgrade.json")
+    receipt, qualified = json.loads(receipt_raw), json.loads(qualification_raw)
+    manifest, plan = json.loads(manifest_raw), json.loads(plan_raw)
+    need(receipt.get("format") == "tadazz-activity-upgrade-v1"
+         and receipt.get("container") == live["Id"] and receipt.get("image") == live["Image"]
+         and all(receipt.get(key) is True for key in (
+             "success", "admissionResumed", "gateCleanupVerified", "sourceRowsUnchanged",
+             "customerFilesUnchanged", "existingSecretsPreserved", "onlyRevisionEnvironmentChanged",
+             "caddyConfigurationUnchanged", "phoneGatewayUnchanged", "phoneProxyUnchanged")),
+         "Predecessor normal-upgrade receipt is not complete or current")
+    guard = receipt.get("accountRecovery", {})
+    need(all(guard.get(key) is True for key in (
+             "prepared", "normalCoherentUpgrade", "allSourceRowsPreservedAcrossStop"))
+         and guard.get("fixtureMutation") is False
+         and guard.get("databaseReplacedOrRestored") is False,
+         "Predecessor did not use the normal coherent database guard")
+    prior = {"Id": receipt.get("previousContainer"), "Image": receipt.get("previousImage")}
+    need(isinstance(prior["Id"], str) and re.fullmatch(r"[a-f0-9]{64}", prior["Id"])
+         and isinstance(prior["Image"], str) and re.fullmatch(r"sha256:[a-f0-9]{64}", prior["Image"])
+         and prior["Id"] != live["Id"], "Predecessor previous identity is invalid")
+    revision = receipt.get("revision")
+    bundle = manifest.get("bundle", {})
+    need(isinstance(revision, str) and re.fullmatch(r"[a-f0-9]{40}", revision)
+         and manifest.get("format") == "tadazz-integrated-release-v1"
+         and qualified.get("qualified") is True
+         and qualified.get("productionDataMounted") is False
+         and qualified.get("productionChanged") is False
+         and qualified.get("image") == live["Image"]
+         and qualified.get("revision") == manifest.get("revision") == revision
+         and qualified.get("baseContainer") == manifest.get("baseContainer") == prior["Id"]
+         and qualified.get("baseImage") == manifest.get("baseImage") == prior["Image"]
+         and qualified.get("manifestSha256") == sha(manifest_raw)
+         and bundle.get("name") == "integrated-release.tgz"
+         and qualified.get("bundleSha256") == bundle.get("sha256"),
+         "Predecessor exact candidate qualification differs")
+    bundle_raw = activity.private_bytes(path / "integrated-release.tgz")
+    need(len(bundle_raw) == bundle.get("bytes") and sha(bundle_raw) == bundle.get("sha256"),
+         "Predecessor qualified bundle changed")
+    need(set(plan) == {"format", "fixtureRoot", "phoneProxy"}
+         and plan.get("format") == "tadazz-activity-upgrade-v1"
+         and isinstance(plan.get("fixtureRoot"), str) and Path(plan["fixtureRoot"]).is_absolute(),
+         "Predecessor upgrade plan differs")
+    accepted = qualified.get("upgrade", {})
+    need(all(accepted.get(key) is True for key in (
+             "qualified", "postStartupExternalRevocationVerified", "secretsPreserved",
+             "nativeAdmissionHoldRequired"))
+         and accepted.get("productionDataMounted") is False
+         and accepted.get("planSha256") == sha(plan_raw),
+         "Predecessor operator qualification is incomplete")
+    operators = {
+        "upgradeAdapterSha256": "upgrade-coherent-activity.py",
+        "genericUpgradeBaseSha256": "upgrade-activity.py",
+        "activityPrimitivesSha256": "deploy-activity.py",
+        "gateSha256": "release-gate.py",
+        "recoverySha256": "recover-account-wal.py",
+        "walEvidenceSha256": "wal-evidence.py",
+        "baseHelperSha256": "deploy-integrated.py",
+        "baseOpsSha256": "deploy_base.py",
+        "phoneManifestSha256": "phone-proxy-manifest.json",
+    }
+    for binding, filename in operators.items():
+        operator = path / filename
+        info = operator.lstat()
+        need(stat.S_ISREG(info.st_mode) and not operator.is_symlink()
+             and info.st_uid == os.geteuid() and info.st_nlink == 1
+             and not info.st_mode & 0o022
+             and accepted.get(binding) == sha(operator.read_bytes()),
+             "Predecessor reviewed input changed: " + filename)
+    preflight = json.loads(activity.private_bytes(path / "coherent-account-preflight.json"))
+    inodes = json.loads(activity.private_bytes(path / "coherent-candidate-inodes.json"))
+    need(preflight.get("nativeNamedInodesVerified") is True
+         and preflight.get("fixtureMutation") is False
+         and inodes.get("namedMainInodesPreserved") is True,
+         "Predecessor database identity evidence is incomplete")
+    predecessor = verify_coherent_predecessor(plan["fixtureRoot"], prior, seen)
+    need(all(accepted.get(key) == value for key, value in predecessor.items()),
+         "Predecessor chain bindings changed")
+    return {
+        "priorDeploymentReceiptSha256": sha(receipt_raw),
+        "priorUpgradeQualificationSha256": sha(qualification_raw),
+        "priorUpgradeManifestSha256": sha(manifest_raw),
+        "predecessorChainSha256": sha(upgrade.canonical(predecessor)),
+    }
 
 class CoherentAccountGuard:
     def __init__(self, live, config, root):
@@ -172,7 +277,7 @@ class CoherentUpgradeRelease(upgrade.UpgradeRelease):
         super().__init__(root, base_helper, Path(__file__))
         live = self.base.current(self.value)
         self.bindings.update({"genericUpgradeBaseSha256": sha((HERE / "upgrade-activity.py").read_bytes()),
-                              **verify_cleaned_predecessor(self.plan["fixtureRoot"], live)})
+                              **verify_coherent_predecessor(self.plan["fixtureRoot"], live)})
         self.config = source_config(live)
         need(self.config == self.base.CONFIG_PATH, "Reviewed deployment mount differs")
 
@@ -182,7 +287,7 @@ class CoherentUpgradeRelease(upgrade.UpgradeRelease):
         return super().stage()
 
     def create_account_guard(self, live):
-        verify_cleaned_predecessor(self.plan["fixtureRoot"], live)
+        verify_coherent_predecessor(self.plan["fixtureRoot"], live)
         return CoherentAccountGuard(live, self.config, self.root)
 
     def establish_baseline(self, guard, live, flag, gate, stop, snapshot):

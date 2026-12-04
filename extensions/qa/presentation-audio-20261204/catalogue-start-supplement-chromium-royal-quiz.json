@@ -1,0 +1,117 @@
+{
+  "mode": "catalogue-start-supplement",
+  "engine": "chromium",
+  "game": "royal-quiz",
+  "firstAction": "start",
+  "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe",
+  "startedAt": "2026-12-04T12:48:06.674Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "Mount remains silent",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Hover does not enable audio",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Explicit start enables decoded music",
+      "ok": true,
+      "evidence": {
+        "audio": [
+          {
+            "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+            "time": 0.089523,
+            "volume": 0.26,
+            "paused": false,
+            "ready": 4
+          }
+        ],
+        "source": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3"
+      }
+    },
+    {
+      "name": "Explicit Mute pauses all audio",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0.168447,
+          "volume": 0.26,
+          "paused": true,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Replay preserves explicit Mute",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0.168447,
+          "volume": 0.26,
+          "paused": true,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Start after Replay preserves explicit Mute",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0.168447,
+          "volume": 0.26,
+          "paused": true,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Explicit Unmute restores real media advancement",
+      "ok": true,
+      "evidence": [
+        {
+          "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+          "time": 0.094188,
+          "volume": 0.26,
+          "paused": false,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Replay retains enabled music",
+      "ok": true,
+      "evidence": [
+        {
+          "src": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+          "time": 0.104544,
+          "volume": 0.2,
+          "paused": false,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Close releases the gallery audio elements",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0.269287,
+          "volume": 0.2,
+          "paused": true,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T12:48:19.926Z"
+}

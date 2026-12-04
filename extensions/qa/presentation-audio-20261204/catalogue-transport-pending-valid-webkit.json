@@ -1,0 +1,83 @@
+{
+  "mode": "catalogue-transport-pending-valid",
+  "browserName": "webkit",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:02:38.496Z",
+  "catalogueSources": {
+    "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+    "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Authored gallery excerpt waits for actual delayed loading",
+      "ok": true,
+      "evidence": {
+        "at": 1350,
+        "src": "/tadazz-show/music/cutie-patootie.mp3",
+        "volume": 1,
+        "timeAtPlay": 2,
+        "samples": []
+      }
+    },
+    {
+      "name": "Abandoned pending play cannot close the next scene",
+      "ok": true,
+      "evidence": {
+        "abandoned": {
+          "at": 1350,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "volume": 1,
+          "timeAtPlay": 2,
+          "samples": [],
+          "rejectedAt": 1586,
+          "errorName": "AbortError"
+        },
+        "current": [
+          {
+            "i": 0,
+            "src": "/tadazz-show/music/epic-main-menu.mp3",
+            "time": 5.284703635,
+            "duration": 34.951836734,
+            "paused": false,
+            "ended": false,
+            "volume": 0.3499999940395355,
+            "ready": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Authored gallery transport releases audio on close",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 5.284703635,
+          "duration": 34.951836734,
+          "paused": true,
+          "ended": false,
+          "volume": 0.3499999940395355,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:02:42.220Z"
+}

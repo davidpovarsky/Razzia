@@ -1,0 +1,318 @@
+{
+  "mode": "catalogue-shared-cue-boundary",
+  "engine": "webkit",
+  "game": "royal-quiz",
+  "firstAction": "start",
+  "sourceSha256": "6901b36fd77a0cc28c79ae02e6f6a8d00956ce0ac112f23b8c9c6a189caeacda",
+  "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409",
+  "startedAt": "2026-12-04T13:48:31.130Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "Mount remains silent",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0,
+          "volume": 1,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": "/tadazz-show/originals/royal-quiz/reveal.wav",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": "/tadazz-show/originals/royal-quiz/timer-end.wav",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": "/tadazz-show/originals/royal-quiz/reveal.wav",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        }
+      ]
+    },
+    {
+      "name": "Hover does not enable audio",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0,
+          "volume": 1,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 4
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": "/tadazz-show/originals/royal-quiz/reveal.wav",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 4
+        },
+        {
+          "src": "/tadazz-show/originals/royal-quiz/timer-end.wav",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 4
+        },
+        {
+          "src": "/tadazz-show/originals/royal-quiz/reveal.wav",
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 4
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        }
+      ]
+    },
+    {
+      "name": "Explicit start enables decoded music",
+      "ok": true,
+      "evidence": {
+        "audio": [
+          {
+            "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+            "time": 0.097352088,
+            "volume": 0,
+            "paused": false,
+            "ready": 4
+          },
+          {
+            "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+            "time": 0.094198327,
+            "volume": 0.03319999948143959,
+            "paused": false,
+            "ready": 4
+          },
+          {
+            "src": null,
+            "time": 0,
+            "volume": 0.7,
+            "paused": true,
+            "ready": 0
+          },
+          {
+            "src": "/tadazz-show/originals/royal-quiz/reveal.wav",
+            "time": 0,
+            "volume": 0.8999999761581421,
+            "paused": true,
+            "ready": 4
+          },
+          {
+            "src": "/tadazz-show/originals/royal-quiz/timer-end.wav",
+            "time": 0,
+            "volume": 0.800000011920929,
+            "paused": true,
+            "ready": 4
+          },
+          {
+            "src": "/tadazz-show/originals/royal-quiz/reveal.wav",
+            "time": 0,
+            "volume": 0.699999988079071,
+            "paused": true,
+            "ready": 4
+          },
+          {
+            "src": null,
+            "time": 0,
+            "volume": 0.27,
+            "paused": true,
+            "ready": 0
+          },
+          {
+            "src": "/tadazz-show/music/epic-main-menu.mp3",
+            "time": 0,
+            "volume": 0,
+            "paused": true,
+            "ready": 4
+          }
+        ],
+        "source": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3"
+      }
+    },
+    {
+      "name": "Native result entrance effect advances after real UI transition",
+      "ok": true,
+      "evidence": {
+        "plays": [
+          {
+            "at": 19237,
+            "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+            "volume": 0.9,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "playing",
+                "at": 19508,
+                "time": 0.007632615,
+                "ready": 4,
+                "paused": false,
+                "volume": 0.8999999761581421
+              },
+              {
+                "event": "timeupdate",
+                "at": 19753,
+                "time": 0.25310682,
+                "ready": 4,
+                "paused": false,
+                "volume": 0.8999999761581421
+              }
+            ],
+            "resolvedAt": 19508
+          },
+          {
+            "at": 19263,
+            "src": "/tadazz-show/music/cutie-patootie.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 19331,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "volume": 0.22499999999999998
+              },
+              {
+                "event": "playing",
+                "at": 19491,
+                "time": 0.001974554,
+                "ready": 4,
+                "paused": false,
+                "volume": 0.22499999403953552
+              },
+              {
+                "event": "timeupdate",
+                "at": 19739,
+                "time": 0.250828982,
+                "ready": 4,
+                "paused": false,
+                "volume": 0.22499999403953552
+              }
+            ],
+            "resolvedAt": 19491
+          }
+        ],
+        "phase": "results"
+      }
+    },
+    {
+      "name": "Close releases the gallery audio elements",
+      "ok": true,
+      "evidence": [
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.3799999952316284,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.22499999403953552,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.7,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.8999999761581421,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.800000011920929,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.699999988079071,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0.27,
+          "paused": true,
+          "ready": 0
+        },
+        {
+          "src": null,
+          "time": 0,
+          "volume": 0,
+          "paused": true,
+          "ready": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:48:53.621Z"
+}

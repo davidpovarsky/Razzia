@@ -1,0 +1,103 @@
+{
+  "mode": "catalogue-transport-pending-valid",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:02:31.058Z",
+  "catalogueSources": {
+    "hook": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+    "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Authored gallery excerpt waits for actual delayed loading",
+      "ok": true,
+      "evidence": {
+        "at": 790.8999999761581,
+        "src": "/tadazz-show/music/cutie-patootie.mp3",
+        "volume": 1,
+        "timeAtPlay": 2,
+        "samples": [
+          {
+            "event": "timeupdate",
+            "at": 794,
+            "time": 2,
+            "ready": 0,
+            "paused": false,
+            "ended": false,
+            "volume": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Abandoned pending play cannot close the next scene",
+      "ok": true,
+      "evidence": {
+        "abandoned": {
+          "at": 790.8999999761581,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "volume": 1,
+          "timeAtPlay": 2,
+          "samples": [
+            {
+              "event": "timeupdate",
+              "at": 794,
+              "time": 2,
+              "ready": 0,
+              "paused": false,
+              "ended": false,
+              "volume": 1
+            }
+          ],
+          "rejectedAt": 846.5,
+          "errorName": "AbortError"
+        },
+        "current": [
+          {
+            "i": 0,
+            "src": "/tadazz-show/music/epic-main-menu.mp3",
+            "time": 5.267241,
+            "duration": 34.909093,
+            "paused": false,
+            "ended": false,
+            "volume": 0.35,
+            "ready": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Authored gallery transport releases audio on close",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 5.293445,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0.35,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:02:34.008Z"
+}

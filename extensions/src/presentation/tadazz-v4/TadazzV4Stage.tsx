@@ -15,7 +15,11 @@ import {
   StageSceneV4,
   ZWipeV4,
 } from "./components"
-import { showThemeStyle, useOptionalShowTheme, ThemeVisualSlotProvider } from "../show-themes/context"
+import {
+  showThemeStyle,
+  useOptionalShowTheme,
+  ThemeVisualSlotProvider,
+} from "../show-themes/context"
 import { themeSlotForStageScene } from "../show-themes/scene"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
@@ -27,6 +31,7 @@ import { TadazzV4Motion } from "./motion"
 import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
+  resultElapsedMsToReconcile,
 } from "./live-playback"
 import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
@@ -231,15 +236,26 @@ export const TadazzV4Stage = forwardRef<
     onCovered?: () => void | Promise<void>
     resolve: (ok: boolean) => void
   } | null>(null)
+  const previousLivePlayback = useRef<typeof livePlayback>(undefined)
+  const liveResultElapsedMs = livePlayback?.resultElapsedMs
+  const liveTransportKey = livePlayback?.transportKey
   const livePaused = livePlayback?.paused
   const liveCountdownRemainingMs = livePlayback?.countdownRemainingMs
   useLayoutEffect(() => {
+    const previous = previousLivePlayback.current
+    previousLivePlayback.current = livePlaybackRef.current
     if (livePaused === undefined) {
       return
     }
 
-    // Freeze an existing live scene in place. New scene engines separately
-    // reconstruct the paused snapshot below, before the browser paints it.
+    // Reconcile only authority boundaries. Presence snapshots retain the running
+    // choreography; delayed pause/reconnect restores the information embargo.
+    const resultElapsedMs = resultElapsedMsToReconcile(
+      previous,
+      livePlaybackRef.current,
+    )
+    if (resultElapsedMs !== undefined)
+      engineRef.current?.syncResults(resultElapsedMs)
     if (livePaused) {
       engineRef.current?.pause(liveCountdownRemainingMs)
       wipeEngineRef.current?.pause()
@@ -247,7 +263,12 @@ export const TadazzV4Stage = forwardRef<
       engineRef.current?.resume()
       wipeEngineRef.current?.resume()
     }
-  }, [livePaused, liveCountdownRemainingMs])
+  }, [
+    livePaused,
+    liveCountdownRemainingMs,
+    liveResultElapsedMs,
+    liveTransportKey,
+  ])
   const wipe = useCallback(
     (onCovered?: () => void | Promise<void>): Promise<boolean> => {
       wipeEngineRef.current?.stop()
@@ -568,77 +589,82 @@ export const TadazzV4Stage = forwardRef<
       data-testid="tadazz-stage-viewport"
     >
       <ThemeVisualSlotProvider value={visualSlot}>
-      <div
-        ref={stageRef}
-        className={["tzv4-stage", isShow && "stage-show"]
-          .filter(Boolean)
-          .join(" ")}
-        data-theme-palette={paletteTheme?.definition.id}
-        data-theme-inheritance={inheritance}
-        data-theme-slot={visualSlot}
-        data-original-family={originalFamily}
-        data-original-theme={originalFamily}
-        data-original-version={
-          originalFamily ? theme?.definition.version : undefined
-        }
-        data-v4-scene={view?.scene ?? "idle"}
-        data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
-        data-question-key={data.questionKey ?? ""}
-        data-reduced-motion={reducedMotion ? "true" : "false"}
-        style={stageStyle}
-        data-testid="tadazz-stage"
-      >
-        {originalFamily ? (
-          <style data-original-theme-styles>
-            {originalThemeCss}
-            {familyMixupCss}
-          </style>
-        ) : null}
-        <StageBackdropV4 scene={scene} data={data} assetBase={assetBase} reducedMotion={reducedMotion} />
-        {inheritance !== "independent" && <div className="veil" />}
-        {underlay as ReactNode}
-        {originalFamily ? (
-          <OriginalThemeAtmosphere family={originalFamily} />
-        ) : inheritance !== "independent" ? (
-          <StageAmbientV4 />
-        ) : null}
-        {view &&
-          data.eventArtworkUrl &&
-          ![
-            "company-opening",
-            "grand-opening",
-            "grand-finale",
-            "story-assembly",
-            "story-live",
-          ].includes(view.scene) && (
-            <img
-              className="stage-teaser"
-              src={data.eventArtworkUrl}
-              alt={data.photoAlt || ""}
-            />
-          )}
-        <div className="tzv4-scene-root" key={view?.contentRevision}>
-          {sceneContent}
-        </div>
-        {customScreen ? (
-          <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
-        ) : null}
-        {overlay as ReactNode}
-        <div className="tzv4-fx-root" aria-hidden="true" />
-        <div className="tzv4-screen-flash" aria-hidden="true" />
-        {wipeRev > 0 && (
-          <div
-            ref={wipeLayerRef}
-            className="tzv4-wipe-layer"
-            aria-hidden="true"
-            data-testid="tadazz-v4-wipe-layer"
-          >
-            <ZWipeV4 />
-            <div className="tzv4-fx-root" />
-            <div className="tzv4-screen-flash" />
+        <div
+          ref={stageRef}
+          className={["tzv4-stage", isShow && "stage-show"]
+            .filter(Boolean)
+            .join(" ")}
+          data-theme-palette={paletteTheme?.definition.id}
+          data-theme-inheritance={inheritance}
+          data-theme-slot={visualSlot}
+          data-original-family={originalFamily}
+          data-original-theme={originalFamily}
+          data-original-version={
+            originalFamily ? theme?.definition.version : undefined
+          }
+          data-v4-scene={view?.scene ?? "idle"}
+          data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
+          data-question-key={data.questionKey ?? ""}
+          data-reduced-motion={reducedMotion ? "true" : "false"}
+          style={stageStyle}
+          data-testid="tadazz-stage"
+        >
+          {originalFamily ? (
+            <style data-original-theme-styles>
+              {originalThemeCss}
+              {familyMixupCss}
+            </style>
+          ) : null}
+          <StageBackdropV4
+            scene={scene}
+            data={data}
+            assetBase={assetBase}
+            reducedMotion={reducedMotion}
+          />
+          {inheritance !== "independent" && <div className="veil" />}
+          {underlay as ReactNode}
+          {originalFamily ? (
+            <OriginalThemeAtmosphere family={originalFamily} />
+          ) : inheritance !== "independent" ? (
+            <StageAmbientV4 />
+          ) : null}
+          {view &&
+            data.eventArtworkUrl &&
+            ![
+              "company-opening",
+              "grand-opening",
+              "grand-finale",
+              "story-assembly",
+              "story-live",
+            ].includes(view.scene) && (
+              <img
+                className="stage-teaser"
+                src={data.eventArtworkUrl}
+                alt={data.photoAlt || ""}
+              />
+            )}
+          <div className="tzv4-scene-root" key={view?.contentRevision}>
+            {sceneContent}
           </div>
-        )}
-      </div>
+          {customScreen ? (
+            <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
+          ) : null}
+          {overlay as ReactNode}
+          <div className="tzv4-fx-root" aria-hidden="true" />
+          <div className="tzv4-screen-flash" aria-hidden="true" />
+          {wipeRev > 0 && (
+            <div
+              ref={wipeLayerRef}
+              className="tzv4-wipe-layer"
+              aria-hidden="true"
+              data-testid="tadazz-v4-wipe-layer"
+            >
+              <ZWipeV4 />
+              <div className="tzv4-fx-root" />
+              <div className="tzv4-screen-flash" />
+            </div>
+          )}
+        </div>
       </ThemeVisualSlotProvider>
     </div>
   )

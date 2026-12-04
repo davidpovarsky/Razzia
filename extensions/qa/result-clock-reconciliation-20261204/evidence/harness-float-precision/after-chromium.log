@@ -1,0 +1,1 @@
+{"engine":"chromium","baseline":false,"status":"failed","checks":0,"failure":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 1134.9999999999998\n- 1135\n     ^\n\n    at file:///mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/result-clock-reconciliation-20261204/browser-check.mjs:192:12"}

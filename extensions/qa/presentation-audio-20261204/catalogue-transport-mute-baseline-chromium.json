@@ -1,0 +1,167 @@
+{
+  "mode": "catalogue-transport-mute-baseline",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:15:54.359Z",
+  "catalogueSources": {
+    "hook": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7",
+    "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+  },
+  "ok": false,
+  "failure": "Error: Unmute preserves media position and play attempt",
+  "failureAudio": [
+    {
+      "i": 0,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "time": 2.036729,
+      "duration": 32.306271,
+      "paused": false,
+      "ended": false,
+      "volume": 1,
+      "ready": 4
+    }
+  ],
+  "playCalls": [
+    {
+      "at": 827.8999999761581,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 1,
+      "timeAtPlay": 2,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 832.5999999642372,
+          "time": 2,
+          "ready": 0,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "timeupdate",
+          "at": 962.8999999761581,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "playing",
+          "at": 962.8999999761581,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "timeupdate",
+          "at": 1213.5,
+          "time": 2.199206,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        }
+      ],
+      "resolvedAt": 963.0999999642372
+    },
+    {
+      "at": 1663,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 1,
+      "timeAtPlay": 2,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 1670.699999988079,
+          "time": 2,
+          "ready": 0,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "timeupdate",
+          "at": 1682.2999999523163,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "playing",
+          "at": 1682.3999999761581,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        }
+      ],
+      "resolvedAt": 1682.3999999761581
+    }
+  ],
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Mute silences the active excerpt",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 2.398946,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Unmute preserves media position and play attempt",
+      "ok": false,
+      "evidence": {
+        "before": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 2.356622,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        },
+        "after": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 2.032249,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:15:56.177Z"
+}

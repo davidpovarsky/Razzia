@@ -1,5 +1,6 @@
 import build from "../../../core/show-library/application-preview-build.json" with { type: "json" }
 import type { ApplicationPreviewFrame } from "../../../core/show-library/application-preview-schema"
+import { managedClientHeaders } from "@razzia/web/lib/managed-client-session"
 import { getToken } from "@razzia/web/lib/session"
 
 export interface ApplicationPreviewMount {
@@ -22,7 +23,7 @@ let loaded: { key: string; module: NativeModule; css: string } | undefined =
 
 export async function loadApplicationPreviewRuntime(
   signal: AbortSignal,
-  publicExample = false,
+  publicExample: boolean | "managed-client" = false,
 ) {
   if (!build.available) {
     throw new Error("Unbuilt preview runtime")
@@ -49,17 +50,23 @@ export async function loadApplicationPreviewRuntime(
 
   const read = async (name: string) => {
     const file = files.find((entry) => entry.name === name)
-    const token = getToken()
+    const token = publicExample ? undefined : getToken()
 
     if (!file || (!token && !publicExample)) {
       throw new Error("Preview unavailable")
     }
 
     const response = await fetch(
-      `/api/extensions/preview/${publicExample ? "public-runtime" : "runtime"}/${file.sha256}/${name}`,
+      publicExample === "managed-client"
+        ? `/api/client-access/preview/runtime/${file.sha256}/${name}`
+        : `/api/extensions/preview/${publicExample ? "public-runtime" : "runtime"}/${file.sha256}/${name}`,
       {
         headers:
-          token && !publicExample ? { Authorization: `Bearer ${token}` } : {},
+          publicExample === "managed-client"
+            ? managedClientHeaders()
+            : token && !publicExample
+              ? { Authorization: `Bearer ${token}` }
+              : {},
         signal,
         credentials: "same-origin",
         cache: "no-store",

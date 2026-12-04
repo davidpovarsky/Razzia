@@ -1,0 +1,23 @@
+{
+  "acceptedSource": "4813cb917bbf73f3aac8a4dee332234028f7bc26",
+  "unchangedFiles": [
+    {
+      "path": "extensions/src/core/sound-packs.ts",
+      "sameAsAcceptedCommit": true,
+      "sha256": "8290a0e36db79b2b24aefc0c1314a2cc8dd6b13725890e4957b7d1ebbb9cc7cd"
+    },
+    {
+      "path": "packages/socket/src/api/routes/sound-packs.ts",
+      "sameAsAcceptedCommit": true,
+      "sha256": "cd023a530901ebc0ca4ed4905116ba1b9f53716e52d8d6938ec8df0ae2776520"
+    },
+    {
+      "path": "packages/socket/src/services/sound-packs.ts",
+      "sameAsAcceptedCommit": true,
+      "sha256": "ccf64d32ff4018ab4dc553fb901ef20cfee56d849f9df1d65a0884c153164b2e"
+    }
+  ],
+  "currentSettingsSha256": "903e3a23e1d8a04c6f27628e6dee4a7d285f93215e6480605393575557fe3e98",
+  "acceptedUiReceipt": "extensions/qa/mood-presets-20261204/acceptance.json",
+  "acceptedEditorModelLog": "extensions/qa/mood-presets-20261204/receipts/final-unit.log"
+}

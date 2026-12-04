@@ -1,0 +1,23 @@
+{
+  "mode": "catalogue-cue-boundary-fixed",
+  "engine": "webkit",
+  "game": "royal-quiz",
+  "firstAction": "start",
+  "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe",
+  "hookSha256": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7",
+  "startedAt": "2026-12-04T13:09:24.534Z",
+  "ok": false,
+  "failure": "TimeoutError: locator.hover: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByTestId('catalogue-native-stage')\n    - locator resolved to <div dir=\"ltr\" class=\"catalogue-player-frame\" data-testid=\"catalogue-native-stage\">…</div>\n  - attempting hover action\n    - waiting for element to be visible and stable\n    - element is visible and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing hover action\n",
+  "html": "Close fixture\nThe Crown Challenge\n18 rounds\nExpand\nClose\nThe Crown Challenge\nPrevious\nStart\nReplay\nEnable sound\nDetails",
+  "audio": [],
+  "playCalls": [],
+  "checks": [
+    {
+      "name": "Mount remains silent",
+      "ok": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:09:58.947Z"
+}

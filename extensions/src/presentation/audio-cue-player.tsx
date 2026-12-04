@@ -1,5 +1,6 @@
 import { PlatformButton } from "./platform-controls"
 import type { AudioPlaybackContext } from "../core/audio-playback-context"
+import type { ResolvedShowTheme } from "../core/show-themes/resolve"
 import { resolveGameAudioEffect } from "./game-audio-effects"
 import { PLATFORM_SFX_BY_CUE } from "../core/show-themes/platform-audio"
 import {
@@ -213,6 +214,12 @@ export interface AudioControlState {
 export interface AudioCuePlayerProps {
   /** Local presentation policy; never modifies the saved pack or game. */
   audioContext?: AudioPlaybackContext
+  /** Optional local event bus for embedded players, isolated from other surfaces. */
+  eventTarget?: EventTarget
+  /** An embedded solo player may own both manager and participant effects. */
+  interactionTheme?: ResolvedShowTheme
+  /** Controlled mute for an existing surface toolbar; clock ownership is unchanged. */
+  muted?: boolean
   /** Player role: process permitted interaction effects, without a second music engine. */
   eventOnly?: boolean
   // Timed stage soundtrack, played by this same master pause/mute/volume owner.
@@ -330,6 +337,9 @@ function resolveSoundtrack(
  */
 export const AudioCuePlayer = ({
   audioContext = "gameplay",
+  eventTarget,
+  interactionTheme,
+  muted: controlledMuted,
   eventOnly = false,
   showTrack,
   stageOwnsReveal = false,
@@ -505,7 +515,7 @@ export const AudioCuePlayer = ({
   const [localMuted, setLocalMuted] = useState(false)
   const [localVolume, setLocalVolume] = useState(1)
   const [localPaused, setLocalPaused] = useState(initiallyPaused)
-  const muted = sharedPreferences?.muted ?? localMuted
+  const muted = controlledMuted ?? sharedPreferences?.muted ?? localMuted
   const setMuted = sharedPreferences?.setMuted ?? setLocalMuted
   const masterVolume = sharedPreferences?.volume ?? localVolume
   const setMasterVolume = sharedPreferences?.setVolume ?? setLocalVolume
@@ -1594,8 +1604,54 @@ export const AudioCuePlayer = ({
     userPaused,
     synchronizeShowTrack,
   ])
+  // Layout-time native cues must read this render, before passive listeners refresh.
+  const cueContextRef = useRef({
+    paused,
+    userPaused,
+    muted,
+    masterVolume,
+    eventOnly,
+    audioBlocked,
+    theme,
+    interactionTheme,
+    suppliedAudioExtras,
+    cardAudioCues,
+    sceneAudio,
+    phase,
+    audioContext,
+  })
+  cueContextRef.current = {
+    paused,
+    userPaused,
+    muted,
+    masterVolume,
+    eventOnly,
+    audioBlocked,
+    theme,
+    interactionTheme,
+    suppliedAudioExtras,
+    cardAudioCues,
+    sceneAudio,
+    phase,
+    audioContext,
+  }
   useEffect(() => {
     const handleCue = (event: Event) => {
+      const {
+        paused,
+        userPaused,
+        muted,
+        masterVolume,
+        eventOnly,
+        audioBlocked,
+        theme,
+        interactionTheme,
+        suppliedAudioExtras,
+        cardAudioCues,
+        sceneAudio,
+        phase,
+        audioContext,
+      } = cueContextRef.current
       if (paused || userPaused || muted) {
         return
       }
@@ -1629,7 +1685,13 @@ export const AudioCuePlayer = ({
         audio: suppliedAudioExtras,
         cardAudioCues: phase === "scene" ? undefined : cardAudioCues,
         sceneEffects: sceneAudio?.effects,
-        theme,
+        theme:
+          interactionTheme &&
+          (detail.name === "answer-selected" ||
+            detail.name === "answer-submitted" ||
+            detail.name?.startsWith("personal-"))
+            ? interactionTheme
+            : theme,
         fallbackUrl: detail.url,
         fallbackVolume: detail.volume,
       })
@@ -1805,17 +1867,20 @@ export const AudioCuePlayer = ({
         onError(error)
       })
     }
-    window.addEventListener("tadazz:sfx", handleCue)
+    const events = eventTarget ?? window
+    events.addEventListener("tadazz:sfx", handleCue)
     const stopTimer = () => {
       tickRef.current?.pause()
     }
-    window.addEventListener("tadazz:timer-stop", stopTimer)
+    events.addEventListener("tadazz:timer-stop", stopTimer)
 
     return () => {
-      window.removeEventListener("tadazz:sfx", handleCue)
-      window.removeEventListener("tadazz:timer-stop", stopTimer)
+      events.removeEventListener("tadazz:sfx", handleCue)
+      events.removeEventListener("tadazz:timer-stop", stopTimer)
     }
   }, [
+    eventTarget,
+    interactionTheme,
     masterVolume,
     muted,
     onError,
@@ -2010,10 +2075,11 @@ export const AudioCuePlayer = ({
     }
   }, [masterVolume, muted, paused, userPaused])
   useEffect(() => {
-    window.addEventListener("tadazz:audio-unlock", unlock)
+    const events = eventTarget ?? window
+    events.addEventListener("tadazz:audio-unlock", unlock)
 
-    return () => window.removeEventListener("tadazz:audio-unlock", unlock)
-  }, [unlock])
+    return () => events.removeEventListener("tadazz:audio-unlock", unlock)
+  }, [eventTarget, unlock])
 
   const selectTrack = (value: string) => {
     const choice = trackChoices.find((track) => track.value === value)
