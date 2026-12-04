@@ -412,5 +412,52 @@
         "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2"
       }
     ]
+  },
+  "catalogueExplicitPlayback": {
+    "productCommit": "6b88d4256673abe0feeb49d7a48d353bd4580f89",
+    "cases": [
+      {
+        "receipt": "catalogue-start-fixed-chromium-family-mixup.json",
+        "game": "family-mixup",
+        "browser": "chromium",
+        "passed": 9,
+        "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
+      },
+      {
+        "receipt": "catalogue-start-fixed-webkit-family-mixup.json",
+        "game": "family-mixup",
+        "browser": "webkit",
+        "passed": 9,
+        "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
+      },
+      {
+        "receipt": "catalogue-replay-supplement-chromium-family-mixup.json",
+        "game": "family-mixup",
+        "browser": "chromium",
+        "passed": 4,
+        "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
+      },
+      {
+        "receipt": "catalogue-replay-supplement-webkit-family-mixup.json",
+        "game": "family-mixup",
+        "browser": "webkit",
+        "passed": 4,
+        "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
+      },
+      {
+        "receipt": "catalogue-start-supplement-chromium-royal-quiz.json",
+        "game": "royal-quiz",
+        "browser": "chromium",
+        "passed": 9,
+        "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
+      },
+      {
+        "receipt": "catalogue-start-supplement-webkit-royal-quiz.json",
+        "game": "royal-quiz",
+        "browser": "webkit",
+        "passed": 9,
+        "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe"
+      }
+    ]
   }
 }
