@@ -1,0 +1,203 @@
+{
+  "format": {
+    "exitCode": 0,
+    "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+  },
+  "at": "2026-12-04T02:29:21.971989+00:00",
+  "sourceBase": "6aea3009f019180069131b42bc3530f964d6dec8",
+  "productFiles": [
+    {
+      "path": "extensions/src/presentation/original-themes/approved-theme.css",
+      "sha256": "f78f4c8eb39f404f44a3961814408563712c43d6d8e8037b3627ced05e695c70"
+    }
+  ],
+  "scope": "One CSS file: bounded OriginalTheme caption grid and slot sizing; image-result badge above number row with existing40px pill/icon/colors. No authored game, gameplay authority or audio changes.",
+  "diagnosis": [
+    "Classic answer-title height103px/padding overrode a theme slot through equal CSS specificity. Implicit auto grid row enlarged beyond the visible card; text fitting measured the wrong height.",
+    "Narrow image badge width reserved an entire side-by-side number region; its16px minimum label required130 logical pixels but only88 were available in Retro. The marker now has its own row above the number and may use the card width."
+  ],
+  "baselineProof": {
+    "revision": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+    "unchangedSource": [
+      {
+        "file": "extensions/src/presentation/original-themes/approved-theme.css",
+        "baselineSha256": "59ef13ef8def2d75292ff9d850af201048ad664258d4ca5e53944e97e26014b9",
+        "candidateSha256": "59ef13ef8def2d75292ff9d850af201048ad664258d4ca5e53944e97e26014b9"
+      },
+      {
+        "file": "extensions/src/presentation/original-themes/original-themes.css",
+        "baselineSha256": "a7a1d01ab59fb4abd97c3df49a9bdb3a67d4d074b574421443be9a2563520027",
+        "candidateSha256": "a7a1d01ab59fb4abd97c3df49a9bdb3a67d4d074b574421443be9a2563520027"
+      },
+      {
+        "file": "extensions/src/presentation/original-themes/OriginalThemeScene.tsx",
+        "baselineSha256": "2dc2c281e9741a5c2cabcc15e5a6c3826ebb9abc372683849318c491aad40dc3",
+        "candidateSha256": "2dc2c281e9741a5c2cabcc15e5a6c3826ebb9abc372683849318c491aad40dc3"
+      },
+      {
+        "file": "extensions/src/presentation/stage-fit-text.tsx",
+        "baselineSha256": "c1ae0ef16e6fcd31b241b57f0f28788075ae433cd887aca6e46fda9c3a7d2a54",
+        "candidateSha256": "c1ae0ef16e6fcd31b241b57f0f28788075ae433cd887aca6e46fda9c3a7d2a54"
+      }
+    ],
+    "nativeBadgeOverflowReproduced": true,
+    "badgeProbeSha256": "c5eb226c6682921591eee155d900eca38eba653d76fe4aa3f2106a47e71b9bbf",
+    "note": "All three desktop caption failures and Royal/Neon mobile reproduced. Retro mobile did not exceed the prior3-screen-pixel tolerance; that observation remains in raw receipts."
+  },
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "148.0.7778.97",
+      "initialMainLabelCases": 140,
+      "initialPassed": 134,
+      "initialBadgeFailures": 6,
+      "targetedImageResultRetestPassed": 18,
+      "combinedDistinctPassingFrames": 146,
+      "reproducedOldBaseline": [
+        {
+          "game": "royal-quiz",
+          "viewport": "desktop",
+          "reproduced": true
+        },
+        {
+          "game": "neon-arcade",
+          "viewport": "desktop",
+          "reproduced": true
+        },
+        {
+          "game": "retro-tv",
+          "viewport": "desktop",
+          "reproduced": true
+        },
+        {
+          "game": "royal-quiz",
+          "viewport": "mobile",
+          "reproduced": true
+        },
+        {
+          "game": "neon-arcade",
+          "viewport": "mobile",
+          "reproduced": true
+        },
+        {
+          "game": "retro-tv",
+          "viewport": "mobile",
+          "reproduced": false
+        }
+      ],
+      "pageErrors": [],
+      "blockedRequests": [],
+      "receipts": [
+        {
+          "path": "geometry-chromium-initial.json",
+          "sha256": "c5ecb57c07e9f0918eaf276795e66a8449a3c0c6639e323e0873db9fb3d57987"
+        },
+        {
+          "path": "geometry-chromium-badge-final.json",
+          "sha256": "0db84639d66f215f4655ec3c8a50d3c778822683d9e0e16d9990ce148dda5d9c"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "initialMainLabelCases": 140,
+      "initialPassed": 134,
+      "initialBadgeFailures": 6,
+      "targetedImageResultRetestPassed": 18,
+      "combinedDistinctPassingFrames": 146,
+      "reproducedOldBaseline": [
+        {
+          "game": "royal-quiz",
+          "viewport": "desktop",
+          "reproduced": true
+        },
+        {
+          "game": "neon-arcade",
+          "viewport": "desktop",
+          "reproduced": true
+        },
+        {
+          "game": "retro-tv",
+          "viewport": "desktop",
+          "reproduced": true
+        },
+        {
+          "game": "royal-quiz",
+          "viewport": "mobile",
+          "reproduced": true
+        },
+        {
+          "game": "neon-arcade",
+          "viewport": "mobile",
+          "reproduced": true
+        },
+        {
+          "game": "retro-tv",
+          "viewport": "mobile",
+          "reproduced": false
+        }
+      ],
+      "pageErrors": [],
+      "blockedRequests": [],
+      "receipts": [
+        {
+          "path": "geometry-webkit-initial.json",
+          "sha256": "3df777d8516f3475d5bc25640c283c89fbd13f685db66bac1113e1f7fafd34ff"
+        },
+        {
+          "path": "geometry-webkit-badge-final.json",
+          "sha256": "8c99042a273fb5034d827c1436d932741192a555848672a5b952d0a928fea58a"
+        }
+      ]
+    }
+  ],
+  "types": {
+    "project": "packages/web/tsconfig.app.json",
+    "exitCode": 0,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unchangedTypeScriptSinceCheck": true
+  },
+  "fullSweepBeforeFix": [
+    {
+      "engine": "chromium",
+      "passed": 1225,
+      "failed": 104,
+      "unvisited": 433,
+      "overlappingFailureCategories": {
+        "phaseMappingOracle": 59,
+        "textlessCinemaOracle": 10,
+        "decodeReadinessSample": 1,
+        "actualCaptionGeometry": 44,
+        "other": 0
+      },
+      "receiptSha256": "533e6fb7d9edfbf4e5a5d8710b2598985f93c7cb89362456eb13d2e5801eb6bf"
+    },
+    {
+      "engine": "webkit",
+      "passed": 1226,
+      "failed": 103,
+      "unvisited": 433,
+      "overlappingFailureCategories": {
+        "phaseMappingOracle": 59,
+        "textlessCinemaOracle": 10,
+        "decodeReadinessSample": 0,
+        "actualCaptionGeometry": 44,
+        "other": 0
+      },
+      "receiptSha256": "c2f8118f24a1c17a94a379da9efba8791d48dbdc562d7fee4da00ebe07072889"
+    }
+  ],
+  "verificationMethod": "Exact pinned0bb and6aea native application renderers; final CSS proof appends only the three changed rules verbatim. Parent must rebuild the exact product artifact and complete the881-phase sweep on that revision.",
+  "visualReview": [
+    "probe-scoped-fix.jpg",
+    "screenshots/geometry-chromium-badge-final/retro-tv-desktop-48-fixed.jpg",
+    "screenshots/geometry-webkit-badge-final/magic-storybook-mobile-31-fixed.jpg"
+  ],
+  "limitations": [
+    "Not a claim that the full881-phase parent has passed. Initial full sweep and bounded early stops are preserved.",
+    "Final release-binary equivalence awaits parent build of this CSS commit.",
+    "Browser WebKit27.2 is not a physical iPad/Safari hardware test.",
+    "No human music audition, private account, phone/PSTN, live room or score mutation."
+  ]
+}

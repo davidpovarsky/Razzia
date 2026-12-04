@@ -1,0 +1,229 @@
+{
+  "variants": [
+    {
+      "name": "baseline",
+      "css": "",
+      "value": [
+        {
+          "class": "answer-result-badge",
+          "text": "Correct answer",
+          "rect": {
+            "x": 712.6666870117188,
+            "y": 449.3333435058594,
+            "right": 808,
+            "bottom": 476,
+            "width": 95.33331298828125,
+            "height": 26.666656494140625
+          },
+          "clientWidth": 139,
+          "scrollWidth": 170,
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "fontSize": "27px"
+        },
+        {
+          "class": "answer-result-label",
+          "text": "Correct answer",
+          "rect": {
+            "x": 740.6666870117188,
+            "y": 453.3333435058594,
+            "right": 799.3333740234375,
+            "bottom": 472,
+            "width": 58.66668701171875,
+            "height": 18.666656494140625
+          },
+          "clientWidth": 88,
+          "scrollWidth": 130,
+          "clientHeight": 28,
+          "scrollHeight": 28,
+          "fontSize": "27px",
+          "fitOverflow": "true"
+        },
+        {
+          "class": "stage-fit-text",
+          "text": "Correct answer",
+          "rect": {
+            "x": 740.6666870117188,
+            "y": 456.2708435058594,
+            "right": 799.3333740234375,
+            "bottom": 469.0625,
+            "width": 58.66668701171875,
+            "height": 12.791656494140625
+          },
+          "clientWidth": 88,
+          "scrollWidth": 130,
+          "clientHeight": 19,
+          "scrollHeight": 19,
+          "fontSize": "16px"
+        },
+        {
+          "class": "",
+          "text": "",
+          "rect": {
+            "x": 721.3333740234375,
+            "y": 455.3333435058594,
+            "right": 736,
+            "bottom": 470,
+            "width": 14.6666259765625,
+            "height": 14.666656494140625
+          },
+          "clientWidth": 22,
+          "scrollWidth": 22,
+          "clientHeight": 22,
+          "scrollHeight": 22,
+          "fontSize": "27px"
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "css": ".tzv4-stage[data-original-version=\"1.1.0\"] .ap-world .og-answers[data-images=\"true\"] .answer-result-badge{gap:4px;padding-inline:6px}.tzv4-stage[data-original-version=\"1.1.0\"] .ap-world .og-answers[data-images=\"true\"] .answer-result-badge>svg{width:16px;height:16px;flex-basis:16px}",
+      "value": [
+        {
+          "class": "answer-result-badge",
+          "text": "Correct answer",
+          "rect": {
+            "x": 712.6666870117188,
+            "y": 449.3333435058594,
+            "right": 808,
+            "bottom": 476,
+            "width": 95.33331298828125,
+            "height": 26.666656494140625
+          },
+          "clientWidth": 139,
+          "scrollWidth": 156,
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "fontSize": "27px"
+        },
+        {
+          "class": "answer-result-label",
+          "text": "Correct answer",
+          "rect": {
+            "x": 731.3333740234375,
+            "y": 453.3333435058594,
+            "right": 802.6666870117188,
+            "bottom": 472,
+            "width": 71.33331298828125,
+            "height": 18.666656494140625
+          },
+          "clientWidth": 107,
+          "scrollWidth": 130,
+          "clientHeight": 28,
+          "scrollHeight": 28,
+          "fontSize": "27px",
+          "fitOverflow": "true"
+        },
+        {
+          "class": "stage-fit-text",
+          "text": "Correct answer",
+          "rect": {
+            "x": 731.3333740234375,
+            "y": 456.2708435058594,
+            "right": 802.6666870117188,
+            "bottom": 469.0625,
+            "width": 71.33331298828125,
+            "height": 12.791656494140625
+          },
+          "clientWidth": 107,
+          "scrollWidth": 130,
+          "clientHeight": 19,
+          "scrollHeight": 19,
+          "fontSize": "16px"
+        },
+        {
+          "class": "",
+          "text": "",
+          "rect": {
+            "x": 718,
+            "y": 457.3333435058594,
+            "right": 728.6666870117188,
+            "bottom": 468,
+            "width": 10.66668701171875,
+            "height": 10.666656494140625
+          },
+          "clientWidth": 16,
+          "scrollWidth": 16,
+          "clientHeight": 16,
+          "scrollHeight": 16,
+          "fontSize": "27px"
+        }
+      ]
+    },
+    {
+      "name": "compact-space",
+      "css": ".tzv4-stage[data-original-version=\"1.1.0\"] .ap-world .og-answers[data-images=\"true\"] .answer-result-badge{gap:4px;padding-inline:6px}.tzv4-stage[data-original-version=\"1.1.0\"] .ap-world .og-answers[data-images=\"true\"] .answer-result-badge>svg{width:16px;height:16px;flex-basis:16px}.tzv4-stage[data-original-version=\"1.1.0\"] .ap-world .og-answers[data-images=\"true\"] .answer-result-badge{max-width:calc(100% - 96px);inset-inline-end:6px}",
+      "value": [
+        {
+          "class": "answer-result-badge",
+          "text": "Correct answer",
+          "rect": {
+            "x": 708.6666870117188,
+            "y": 449.3333435058594,
+            "right": 812,
+            "bottom": 476,
+            "width": 103.33331298828125,
+            "height": 26.666656494140625
+          },
+          "clientWidth": 151,
+          "scrollWidth": 156,
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "fontSize": "27px"
+        },
+        {
+          "class": "answer-result-label",
+          "text": "Correct answer",
+          "rect": {
+            "x": 727.3333740234375,
+            "y": 453.3333435058594,
+            "right": 806.6666870117188,
+            "bottom": 472,
+            "width": 79.33331298828125,
+            "height": 18.666656494140625
+          },
+          "clientWidth": 119,
+          "scrollWidth": 130,
+          "clientHeight": 28,
+          "scrollHeight": 28,
+          "fontSize": "27px",
+          "fitOverflow": "true"
+        },
+        {
+          "class": "stage-fit-text",
+          "text": "Correct answer",
+          "rect": {
+            "x": 727.3333740234375,
+            "y": 456.2708435058594,
+            "right": 806.6666870117188,
+            "bottom": 469.0625,
+            "width": 79.33331298828125,
+            "height": 12.791656494140625
+          },
+          "clientWidth": 119,
+          "scrollWidth": 130,
+          "clientHeight": 19,
+          "scrollHeight": 19,
+          "fontSize": "16px"
+        },
+        {
+          "class": "",
+          "text": "",
+          "rect": {
+            "x": 714,
+            "y": 457.3333435058594,
+            "right": 724.6666870117188,
+            "bottom": 468,
+            "width": 10.66668701171875,
+            "height": 10.666656494140625
+          },
+          "clientWidth": 16,
+          "scrollWidth": 16,
+          "clientHeight": 16,
+          "scrollHeight": 16,
+          "fontSize": "27px"
+        }
+      ]
+    }
+  ]
+}

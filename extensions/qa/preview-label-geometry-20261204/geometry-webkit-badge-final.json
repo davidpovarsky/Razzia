@@ -1,0 +1,2257 @@
+{
+  "startedAt": "2026-12-04T02:25:07.483Z",
+  "engine": "webkit",
+  "attempt": "badge-final",
+  "revision": "6aea3009f019180069131b42bc3530f964d6dec8",
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3262076,
+      "sha256": "7e4851988fdf20270163048339b58cedf0ff773f48e65159ca20ed73ecb3b9e8"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 494505,
+      "sha256": "f54e3d9e647657895448aecccaeb497564324bdd1b2e16234716167318badc6f"
+    }
+  ],
+  "baselineRevision": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "baselineRenderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3177490,
+      "sha256": "44d5d18feaa644abec379bf8cadc60848b21d6dd13b6de5ebf25e93c78c66b95"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 493121,
+      "sha256": "3a49cf733f015b0d6221c29dbc477e68d878f742be7360a7791903b0e9f65bfe"
+    }
+  ],
+  "qualification": "Actual unmodified pinned0bb and6aea renderers reproduce the inherited defect. After checks use the exact6aea renderer with only two scoped CSS rules derived verbatim from the isolated product patch. No source data edits; final compiled revision must subsequently repeat acceptance.",
+  "patchSha256": "d17e800490b2b339e16ac8ccab5ac5642979025547d20a5d35310f5b4a2c3e53",
+  "sourceCssSha256": "f78f4c8eb39f404f44a3961814408563712c43d6d8e8037b3627ced05e695c70",
+  "baseline": [],
+  "checks": [
+    {
+      "game": "royal-quiz",
+      "viewport": "desktop",
+      "index": 16,
+      "chapterId": "royal-square:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which shape has four equal sides and four right angles?",
+          "rect": {
+            "x": 264,
+            "y": 290.875,
+            "width": 752,
+            "height": 100.25,
+            "right": 1016,
+            "bottom": 391.125
+          },
+          "container": {
+            "x": 222.6666717529297,
+            "y": 267.3333435058594,
+            "width": 834.6666870117188,
+            "height": 147.33331298828125,
+            "right": 1057.3333587646484,
+            "bottom": 414.6666564941406
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 132,
+            "y": 588.1979370117188,
+            "width": 226,
+            "height": 36.9375,
+            "right": 358,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 120,
+            "y": 453.3333435058594,
+            "width": 250,
+            "height": 217.33334350585938,
+            "right": 370,
+            "bottom": 670.6666870117188
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 395.3333435058594,
+            "y": 588.1979370117188,
+            "width": 225.99996948242188,
+            "height": 36.9375,
+            "right": 621.3333129882812,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 383.3333435058594,
+            "y": 453.3333435058594,
+            "width": 249.99996948242188,
+            "height": 217.33334350585938,
+            "right": 633.3333129882812,
+            "bottom": 670.6666870117188
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 658.6666870117188,
+            "y": 588.1979370117188,
+            "width": 226,
+            "height": 36.9375,
+            "right": 884.6666870117188,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 453.3333435058594,
+            "width": 250,
+            "height": 217.33334350585938,
+            "right": 896.6666870117188,
+            "bottom": 670.6666870117188
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 922,
+            "y": 588.1979370117188,
+            "width": 226,
+            "height": 36.9375,
+            "right": 1148,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 910,
+            "y": 453.3333435058594,
+            "width": 250,
+            "height": 217.33334350585938,
+            "right": 1160,
+            "bottom": 670.6666870117188
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/royal-quiz-desktop-16-fixed.jpg"
+    },
+    {
+      "game": "royal-quiz",
+      "viewport": "desktop",
+      "index": 48,
+      "chapterId": "royal-circle:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which pictured shape has no corners?",
+          "rect": {
+            "x": 264,
+            "y": 311.0833435058594,
+            "width": 752,
+            "height": 59.83331298828125,
+            "right": 1016,
+            "bottom": 370.9166564941406
+          },
+          "container": {
+            "x": 222.6666717529297,
+            "y": 267.3333435058594,
+            "width": 834.6666870117188,
+            "height": 147.33331298828125,
+            "right": 1057.3333587646484,
+            "bottom": 414.6666564941406
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 132,
+            "y": 588.1979370117188,
+            "width": 226,
+            "height": 36.9375,
+            "right": 358,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 120,
+            "y": 453.3333435058594,
+            "width": 250,
+            "height": 217.33334350585938,
+            "right": 370,
+            "bottom": 670.6666870117188
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 395.3333435058594,
+            "y": 588.1979370117188,
+            "width": 225.99996948242188,
+            "height": 36.9375,
+            "right": 621.3333129882812,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 383.3333435058594,
+            "y": 453.3333435058594,
+            "width": 249.99996948242188,
+            "height": 217.33334350585938,
+            "right": 633.3333129882812,
+            "bottom": 670.6666870117188
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 658.6666870117188,
+            "y": 588.1979370117188,
+            "width": 226,
+            "height": 36.9375,
+            "right": 884.6666870117188,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 453.3333435058594,
+            "width": 250,
+            "height": 217.33334350585938,
+            "right": 896.6666870117188,
+            "bottom": 670.6666870117188
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 922,
+            "y": 588.1979370117188,
+            "width": 226,
+            "height": 36.9375,
+            "right": 1148,
+            "bottom": 625.1354370117188
+          },
+          "container": {
+            "x": 910,
+            "y": 453.3333435058594,
+            "width": 250,
+            "height": 217.33334350585938,
+            "right": 1160,
+            "bottom": 670.6666870117188
+          }
+        }
+      ]
+    },
+    {
+      "game": "neon-arcade",
+      "viewport": "desktop",
+      "index": 80,
+      "chapterId": "neon-icon:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which icon belongs to a vehicle that travels on rails?",
+          "rect": {
+            "x": 256,
+            "y": 290.21875,
+            "width": 768,
+            "height": 92.89584350585938,
+            "right": 1024,
+            "bottom": 383.1145935058594
+          },
+          "container": {
+            "x": 214.6666717529297,
+            "y": 266.6666564941406,
+            "width": 850.6666870117188,
+            "height": 140,
+            "right": 1065.3333587646484,
+            "bottom": 406.6666564941406
+          }
+        },
+        {
+          "text": "Bicycle",
+          "rect": {
+            "x": 230.6666717529297,
+            "y": 572.8645629882812,
+            "width": 177.6666717529297,
+            "height": 36.9375,
+            "right": 408.3333435058594,
+            "bottom": 609.8020629882812
+          },
+          "container": {
+            "x": 219.3333282470703,
+            "y": 428,
+            "width": 200.3333282470703,
+            "height": 226.66668701171875,
+            "right": 419.6666564941406,
+            "bottom": 654.6666870117188
+          }
+        },
+        {
+          "text": "Boat",
+          "rect": {
+            "x": 444.3333435058594,
+            "y": 572.8645629882812,
+            "width": 177.66665649414062,
+            "height": 36.9375,
+            "right": 622,
+            "bottom": 609.8020629882812
+          },
+          "container": {
+            "x": 433,
+            "y": 428,
+            "width": 200.33331298828125,
+            "height": 226.66668701171875,
+            "right": 633.3333129882812,
+            "bottom": 654.6666870117188
+          }
+        },
+        {
+          "text": "Train",
+          "rect": {
+            "x": 658,
+            "y": 572.8645629882812,
+            "width": 177.66668701171875,
+            "height": 36.9375,
+            "right": 835.6666870117188,
+            "bottom": 609.8020629882812
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 428,
+            "width": 200.33331298828125,
+            "height": 226.66668701171875,
+            "right": 847,
+            "bottom": 654.6666870117188
+          }
+        },
+        {
+          "text": "Rocket",
+          "rect": {
+            "x": 871.6666870117188,
+            "y": 572.8645629882812,
+            "width": 177.66668701171875,
+            "height": 36.9375,
+            "right": 1049.3333740234375,
+            "bottom": 609.8020629882812
+          },
+          "container": {
+            "x": 860.3333129882812,
+            "y": 428,
+            "width": 200.33331298828125,
+            "height": 226.66668701171875,
+            "right": 1060.6666259765625,
+            "bottom": 654.6666870117188
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/neon-arcade-desktop-80-fixed.jpg"
+    },
+    {
+      "game": "retro-tv",
+      "viewport": "desktop",
+      "index": 48,
+      "chapterId": "retro-picture:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which pictured object usually has two wheels and pedals?",
+          "rect": {
+            "x": 306,
+            "y": 317.125,
+            "width": 668,
+            "height": 91.08334350585938,
+            "right": 974,
+            "bottom": 408.2083435058594
+          },
+          "container": {
+            "x": 279.3333435058594,
+            "y": 294.6666564941406,
+            "width": 721.3333740234375,
+            "height": 136,
+            "right": 1000.6667175292969,
+            "bottom": 430.6666564941406
+          }
+        },
+        {
+          "text": "Train",
+          "rect": {
+            "x": 288.6666564941406,
+            "y": 581.53125,
+            "width": 148.66668701171875,
+            "height": 36.9375,
+            "right": 437.3333435058594,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 277.3333435058594,
+            "y": 456.6666564941406,
+            "width": 171.33331298828125,
+            "height": 206.66665649414062,
+            "right": 448.6666564941406,
+            "bottom": 663.3333129882812
+          }
+        },
+        {
+          "text": "Boat",
+          "rect": {
+            "x": 473.3333435058594,
+            "y": 581.53125,
+            "width": 148.66665649414062,
+            "height": 36.9375,
+            "right": 622,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 462,
+            "y": 456.6666564941406,
+            "width": 171.33331298828125,
+            "height": 206.66665649414062,
+            "right": 633.3333129882812,
+            "bottom": 663.3333129882812
+          }
+        },
+        {
+          "text": "Bicycle",
+          "rect": {
+            "x": 658,
+            "y": 581.53125,
+            "width": 148.66668701171875,
+            "height": 36.9375,
+            "right": 806.6666870117188,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 456.6666564941406,
+            "width": 171.33331298828125,
+            "height": 206.66665649414062,
+            "right": 818,
+            "bottom": 663.3333129882812
+          }
+        },
+        {
+          "text": "Rocket",
+          "rect": {
+            "x": 842.6666870117188,
+            "y": 581.53125,
+            "width": 148.6666259765625,
+            "height": 36.9375,
+            "right": 991.3333129882812,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 831.3333129882812,
+            "y": 456.6666564941406,
+            "width": 171.3333740234375,
+            "height": 206.66665649414062,
+            "right": 1002.6666870117188,
+            "bottom": 663.3333129882812
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/retro-tv-desktop-48-fixed.jpg"
+    },
+    {
+      "game": "retro-tv",
+      "viewport": "desktop",
+      "index": 80,
+      "chapterId": "retro-weather:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which prop would keep the rain off you on the way to the studio?",
+          "rect": {
+            "x": 306,
+            "y": 317.125,
+            "width": 668,
+            "height": 91.08334350585938,
+            "right": 974,
+            "bottom": 408.2083435058594
+          },
+          "container": {
+            "x": 279.3333435058594,
+            "y": 294.6666564941406,
+            "width": 721.3333740234375,
+            "height": 136,
+            "right": 1000.6667175292969,
+            "bottom": 430.6666564941406
+          }
+        },
+        {
+          "text": "A balloon",
+          "rect": {
+            "x": 288.6666564941406,
+            "y": 581.53125,
+            "width": 148.66668701171875,
+            "height": 36.9375,
+            "right": 437.3333435058594,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 277.3333435058594,
+            "y": 456.6666564941406,
+            "width": 171.33331298828125,
+            "height": 206.66665649414062,
+            "right": 448.6666564941406,
+            "bottom": 663.3333129882812
+          }
+        },
+        {
+          "text": "A leaf",
+          "rect": {
+            "x": 473.3333435058594,
+            "y": 581.53125,
+            "width": 148.66665649414062,
+            "height": 36.9375,
+            "right": 622,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 462,
+            "y": 456.6666564941406,
+            "width": 171.33331298828125,
+            "height": 206.66665649414062,
+            "right": 633.3333129882812,
+            "bottom": 663.3333129882812
+          }
+        },
+        {
+          "text": "An umbrella",
+          "rect": {
+            "x": 658,
+            "y": 581.53125,
+            "width": 148.66668701171875,
+            "height": 36.9375,
+            "right": 806.6666870117188,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 456.6666564941406,
+            "width": 171.33331298828125,
+            "height": 206.66665649414062,
+            "right": 818,
+            "bottom": 663.3333129882812
+          }
+        },
+        {
+          "text": "A star",
+          "rect": {
+            "x": 842.6666870117188,
+            "y": 581.53125,
+            "width": 148.6666259765625,
+            "height": 36.9375,
+            "right": 991.3333129882812,
+            "bottom": 618.46875
+          },
+          "container": {
+            "x": 831.3333129882812,
+            "y": 456.6666564941406,
+            "width": 171.3333740234375,
+            "height": 206.66665649414062,
+            "right": 1002.6666870117188,
+            "bottom": 663.3333129882812
+          }
+        }
+      ]
+    },
+    {
+      "game": "magic-storybook",
+      "viewport": "desktop",
+      "index": 31,
+      "chapterId": "story-gate-shape:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "A sign says: choose the shape with exactly three sides. Which opens the gate?",
+          "rect": {
+            "x": 263.3333435058594,
+            "y": 297.5104064941406,
+            "width": 753.3333740234375,
+            "height": 80.97918701171875,
+            "right": 1016.6667175292969,
+            "bottom": 378.4895935058594
+          },
+          "container": {
+            "x": 222,
+            "y": 274,
+            "width": 836,
+            "height": 128,
+            "right": 1058,
+            "bottom": 402
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 242.6666717529297,
+            "y": 583.53125,
+            "width": 171.6666717529297,
+            "height": 36.9375,
+            "right": 414.3333435058594,
+            "bottom": 620.46875
+          },
+          "container": {
+            "x": 231.3333282470703,
+            "y": 438.6666564941406,
+            "width": 194.3333282470703,
+            "height": 226.66665649414062,
+            "right": 425.6666564941406,
+            "bottom": 665.3333129882812
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 450.3333435058594,
+            "y": 583.53125,
+            "width": 171.66665649414062,
+            "height": 36.9375,
+            "right": 622,
+            "bottom": 620.46875
+          },
+          "container": {
+            "x": 439,
+            "y": 438.6666564941406,
+            "width": 194.33331298828125,
+            "height": 226.66665649414062,
+            "right": 633.3333129882812,
+            "bottom": 665.3333129882812
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 658,
+            "y": 583.53125,
+            "width": 171.66668701171875,
+            "height": 36.9375,
+            "right": 829.6666870117188,
+            "bottom": 620.46875
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 438.6666564941406,
+            "width": 194.33331298828125,
+            "height": 226.66665649414062,
+            "right": 841,
+            "bottom": 665.3333129882812
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 865.6666870117188,
+            "y": 583.53125,
+            "width": 171.66668701171875,
+            "height": 36.9375,
+            "right": 1037.3333740234375,
+            "bottom": 620.46875
+          },
+          "container": {
+            "x": 854.3333129882812,
+            "y": 438.6666564941406,
+            "width": 194.33331298828125,
+            "height": 226.66665649414062,
+            "right": 1048.6666259765625,
+            "bottom": 665.3333129882812
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/magic-storybook-desktop-31-fixed.jpg"
+    },
+    {
+      "game": "sports-arena",
+      "viewport": "desktop",
+      "index": 48,
+      "chapterId": "arena-wheels:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which pictured vehicle is used in cycling?",
+          "rect": {
+            "x": 210,
+            "y": 385.3020935058594,
+            "width": 860,
+            "height": 56.05206298828125,
+            "right": 1070,
+            "bottom": 441.3541564941406
+          },
+          "container": {
+            "x": 168.6666717529297,
+            "y": 346.6666564941406,
+            "width": 942.6666870117188,
+            "height": 133.33334350585938,
+            "right": 1111.3333587646484,
+            "bottom": 480
+          }
+        },
+        {
+          "text": "Boat",
+          "rect": {
+            "x": 138,
+            "y": 611.53125,
+            "width": 224,
+            "height": 36.9375,
+            "right": 362,
+            "bottom": 648.46875
+          },
+          "container": {
+            "x": 126.66666412353516,
+            "y": 506.6666564941406,
+            "width": 246.66668701171875,
+            "height": 186.66665649414062,
+            "right": 373.3333511352539,
+            "bottom": 693.3333129882812
+          }
+        },
+        {
+          "text": "Train",
+          "rect": {
+            "x": 398,
+            "y": 611.53125,
+            "width": 224,
+            "height": 36.9375,
+            "right": 622,
+            "bottom": 648.46875
+          },
+          "container": {
+            "x": 386.6666564941406,
+            "y": 506.6666564941406,
+            "width": 246.66665649414062,
+            "height": 186.66665649414062,
+            "right": 633.3333129882812,
+            "bottom": 693.3333129882812
+          }
+        },
+        {
+          "text": "Rocket",
+          "rect": {
+            "x": 658,
+            "y": 611.53125,
+            "width": 224,
+            "height": 36.9375,
+            "right": 882,
+            "bottom": 648.46875
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 506.6666564941406,
+            "width": 246.6666259765625,
+            "height": 186.66665649414062,
+            "right": 893.3333129882812,
+            "bottom": 693.3333129882812
+          }
+        },
+        {
+          "text": "Bicycle",
+          "rect": {
+            "x": 918,
+            "y": 611.53125,
+            "width": 224,
+            "height": 36.9375,
+            "right": 1142,
+            "bottom": 648.46875
+          },
+          "container": {
+            "x": 906.6666870117188,
+            "y": 506.6666564941406,
+            "width": 246.66668701171875,
+            "height": 186.66665649414062,
+            "right": 1153.3333740234375,
+            "bottom": 693.3333129882812
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/sports-arena-desktop-48-fixed.jpg"
+    },
+    {
+      "game": "mystery-noir",
+      "viewport": "desktop",
+      "index": 16,
+      "chapterId": "noir-symbol:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "The witness drew a shape with four equal sides and four right angles. Which clue matches?",
+          "rect": {
+            "x": 289.3333435058594,
+            "y": 302.1979064941406,
+            "width": 701.3333740234375,
+            "height": 79.60418701171875,
+            "right": 990.6667175292969,
+            "bottom": 381.8020935058594
+          },
+          "container": {
+            "x": 248,
+            "y": 278.6666564941406,
+            "width": 784,
+            "height": 126.66668701171875,
+            "right": 1032,
+            "bottom": 405.3333435058594
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 262,
+            "y": 592.8645629882812,
+            "width": 163,
+            "height": 36.9375,
+            "right": 425,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 251.3333282470703,
+            "y": 447.3333435058594,
+            "width": 184.3333282470703,
+            "height": 226.66665649414062,
+            "right": 435.6666564941406,
+            "bottom": 674
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 459.6666564941406,
+            "y": 592.8645629882812,
+            "width": 163.00003051757812,
+            "height": 36.9375,
+            "right": 622.6666870117188,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 449,
+            "y": 447.3333435058594,
+            "width": 184.33331298828125,
+            "height": 226.66665649414062,
+            "right": 633.3333129882812,
+            "bottom": 674
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 657.3333129882812,
+            "y": 592.8645629882812,
+            "width": 163,
+            "height": 36.9375,
+            "right": 820.3333129882812,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 447.3333435058594,
+            "width": 184.33331298828125,
+            "height": 226.66665649414062,
+            "right": 831,
+            "bottom": 674
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 855,
+            "y": 592.8645629882812,
+            "width": 163,
+            "height": 36.9375,
+            "right": 1018,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 844.3333129882812,
+            "y": 447.3333435058594,
+            "width": 184.33331298828125,
+            "height": 226.66665649414062,
+            "right": 1028.6666259765625,
+            "bottom": 674
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/mystery-noir-desktop-16-fixed.jpg"
+    },
+    {
+      "game": "mystery-noir",
+      "viewport": "desktop",
+      "index": 48,
+      "chapterId": "noir-rain:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "The missing object kept the witness dry in the rain. Which picture fits?",
+          "rect": {
+            "x": 289.3333435058594,
+            "y": 302.1979064941406,
+            "width": 701.3333740234375,
+            "height": 79.60418701171875,
+            "right": 990.6667175292969,
+            "bottom": 381.8020935058594
+          },
+          "container": {
+            "x": 248,
+            "y": 278.6666564941406,
+            "width": 784,
+            "height": 126.66668701171875,
+            "right": 1032,
+            "bottom": 405.3333435058594
+          }
+        },
+        {
+          "text": "Balloon",
+          "rect": {
+            "x": 262,
+            "y": 592.8645629882812,
+            "width": 163,
+            "height": 36.9375,
+            "right": 425,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 251.3333282470703,
+            "y": 447.3333435058594,
+            "width": 184.3333282470703,
+            "height": 226.66665649414062,
+            "right": 435.6666564941406,
+            "bottom": 674
+          }
+        },
+        {
+          "text": "Umbrella",
+          "rect": {
+            "x": 459.6666564941406,
+            "y": 592.8645629882812,
+            "width": 163.00003051757812,
+            "height": 36.9375,
+            "right": 622.6666870117188,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 449,
+            "y": 447.3333435058594,
+            "width": 184.33331298828125,
+            "height": 226.66665649414062,
+            "right": 633.3333129882812,
+            "bottom": 674
+          }
+        },
+        {
+          "text": "Leaf",
+          "rect": {
+            "x": 657.3333129882812,
+            "y": 592.8645629882812,
+            "width": 163,
+            "height": 36.9375,
+            "right": 820.3333129882812,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 646.6666870117188,
+            "y": 447.3333435058594,
+            "width": 184.33331298828125,
+            "height": 226.66665649414062,
+            "right": 831,
+            "bottom": 674
+          }
+        },
+        {
+          "text": "Cloud",
+          "rect": {
+            "x": 855,
+            "y": 592.8645629882812,
+            "width": 163,
+            "height": 36.9375,
+            "right": 1018,
+            "bottom": 629.8020629882812
+          },
+          "container": {
+            "x": 844.3333129882812,
+            "y": 447.3333435058594,
+            "width": 184.33331298828125,
+            "height": 226.66665649414062,
+            "right": 1028.6666259765625,
+            "bottom": 674
+          }
+        }
+      ]
+    },
+    {
+      "game": "royal-quiz",
+      "viewport": "mobile",
+      "index": 16,
+      "chapterId": "royal-square:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which shape has four equal sides and four right angles?",
+          "rect": {
+            "x": 80.63333129882812,
+            "y": 130.41197204589844,
+            "width": 228.73333740234375,
+            "height": 30.492721557617188,
+            "right": 309.3666687011719,
+            "bottom": 160.90469360351562
+          },
+          "container": {
+            "x": 68.06111145019531,
+            "y": 123.25138854980469,
+            "width": 253.87779235839844,
+            "height": 44.81388854980469,
+            "right": 321.93890380859375,
+            "bottom": 168.06527709960938
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 40.483333587646484,
+            "y": 220.8477020263672,
+            "width": 68.74166870117188,
+            "height": 11.235153198242188,
+            "right": 109.22500228881836,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 36.83333206176758,
+            "y": 179.82638549804688,
+            "width": 76.04167175292969,
+            "height": 66.10556030273438,
+            "right": 112.87500381469727,
+            "bottom": 245.93194580078125
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 120.58055877685547,
+            "y": 220.8477020263672,
+            "width": 68.74166107177734,
+            "height": 11.235153198242188,
+            "right": 189.3222198486328,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 116.93055725097656,
+            "y": 179.82638549804688,
+            "width": 76.04167175292969,
+            "height": 66.10556030273438,
+            "right": 192.97222900390625,
+            "bottom": 245.93194580078125
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 200.6777801513672,
+            "y": 220.8477020263672,
+            "width": 68.74165344238281,
+            "height": 11.235153198242188,
+            "right": 269.41943359375,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 179.82638549804688,
+            "width": 76.04168701171875,
+            "height": 66.10556030273438,
+            "right": 273.0694580078125,
+            "bottom": 245.93194580078125
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 280.7749938964844,
+            "y": 220.8477020263672,
+            "width": 68.74166870117188,
+            "height": 11.235153198242188,
+            "right": 349.51666259765625,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 277.125,
+            "y": 179.82638549804688,
+            "width": 76.04165649414062,
+            "height": 66.10556030273438,
+            "right": 353.1666564941406,
+            "bottom": 245.93194580078125
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/royal-quiz-mobile-16-fixed.jpg"
+    },
+    {
+      "game": "royal-quiz",
+      "viewport": "mobile",
+      "index": 48,
+      "chapterId": "royal-circle:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which pictured shape has no corners?",
+          "rect": {
+            "x": 80.63333129882812,
+            "y": 136.55868530273438,
+            "width": 228.73333740234375,
+            "height": 18.199295043945312,
+            "right": 309.3666687011719,
+            "bottom": 154.7579803466797
+          },
+          "container": {
+            "x": 68.06111145019531,
+            "y": 123.25138854980469,
+            "width": 253.87779235839844,
+            "height": 44.81388854980469,
+            "right": 321.93890380859375,
+            "bottom": 168.06527709960938
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 40.483333587646484,
+            "y": 220.8477020263672,
+            "width": 68.74166870117188,
+            "height": 11.235153198242188,
+            "right": 109.22500228881836,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 36.83333206176758,
+            "y": 179.82638549804688,
+            "width": 76.04167175292969,
+            "height": 66.10556030273438,
+            "right": 112.87500381469727,
+            "bottom": 245.93194580078125
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 120.58055877685547,
+            "y": 220.8477020263672,
+            "width": 68.74166107177734,
+            "height": 11.235153198242188,
+            "right": 189.3222198486328,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 116.93055725097656,
+            "y": 179.82638549804688,
+            "width": 76.04167175292969,
+            "height": 66.10556030273438,
+            "right": 192.97222900390625,
+            "bottom": 245.93194580078125
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 200.6777801513672,
+            "y": 220.8477020263672,
+            "width": 68.74165344238281,
+            "height": 11.235153198242188,
+            "right": 269.41943359375,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 179.82638549804688,
+            "width": 76.04168701171875,
+            "height": 66.10556030273438,
+            "right": 273.0694580078125,
+            "bottom": 245.93194580078125
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 280.7749938964844,
+            "y": 220.8477020263672,
+            "width": 68.74166870117188,
+            "height": 11.235153198242188,
+            "right": 349.51666259765625,
+            "bottom": 232.08285522460938
+          },
+          "container": {
+            "x": 277.125,
+            "y": 179.82638549804688,
+            "width": 76.04165649414062,
+            "height": 66.10556030273438,
+            "right": 353.1666564941406,
+            "bottom": 245.93194580078125
+          }
+        }
+      ]
+    },
+    {
+      "game": "neon-arcade",
+      "viewport": "mobile",
+      "index": 80,
+      "chapterId": "neon-icon:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which icon belongs to a vehicle that travels on rails?",
+          "rect": {
+            "x": 78.19999694824219,
+            "y": 130.21237182617188,
+            "width": 233.59999084472656,
+            "height": 28.255813598632812,
+            "right": 311.79998779296875,
+            "bottom": 158.4681854248047
+          },
+          "container": {
+            "x": 65.62777709960938,
+            "y": 123.04861450195312,
+            "width": 258.74444580078125,
+            "height": 42.58332824707031,
+            "right": 324.3722229003906,
+            "bottom": 165.63194274902344
+          }
+        },
+        {
+          "text": "Bicycle",
+          "rect": {
+            "x": 70.49444580078125,
+            "y": 216.18380737304688,
+            "width": 54.04027557373047,
+            "height": 11.235153198242188,
+            "right": 124.53472137451172,
+            "bottom": 227.41896057128906
+          },
+          "container": {
+            "x": 67.04722595214844,
+            "y": 172.12083435058594,
+            "width": 60.934715270996094,
+            "height": 68.94444274902344,
+            "right": 127.98194122314453,
+            "bottom": 241.06527709960938
+          }
+        },
+        {
+          "text": "Boat",
+          "rect": {
+            "x": 135.48472595214844,
+            "y": 216.18380737304688,
+            "width": 54.04026794433594,
+            "height": 11.235153198242188,
+            "right": 189.52499389648438,
+            "bottom": 227.41896057128906
+          },
+          "container": {
+            "x": 132.03750610351562,
+            "y": 172.12083435058594,
+            "width": 60.934722900390625,
+            "height": 68.94444274902344,
+            "right": 192.97222900390625,
+            "bottom": 241.06527709960938
+          }
+        },
+        {
+          "text": "Train",
+          "rect": {
+            "x": 200.47500610351562,
+            "y": 216.18380737304688,
+            "width": 54.04026794433594,
+            "height": 11.235153198242188,
+            "right": 254.51527404785156,
+            "bottom": 227.41896057128906
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 172.12083435058594,
+            "width": 60.934722900390625,
+            "height": 68.94444274902344,
+            "right": 257.9624938964844,
+            "bottom": 241.06527709960938
+          }
+        },
+        {
+          "text": "Rocket",
+          "rect": {
+            "x": 265.46527099609375,
+            "y": 216.18380737304688,
+            "width": 54.040283203125,
+            "height": 11.235153198242188,
+            "right": 319.50555419921875,
+            "bottom": 227.41896057128906
+          },
+          "container": {
+            "x": 262.01806640625,
+            "y": 172.12083435058594,
+            "width": 60.934722900390625,
+            "height": 68.94444274902344,
+            "right": 322.9527893066406,
+            "bottom": 241.06527709960938
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/neon-arcade-mobile-80-fixed.jpg"
+    },
+    {
+      "game": "retro-tv",
+      "viewport": "mobile",
+      "index": 48,
+      "chapterId": "retro-picture:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which pictured object usually has two wheels and pedals?",
+          "rect": {
+            "x": 93.40833282470703,
+            "y": 138.39634704589844,
+            "width": 203.183349609375,
+            "height": 27.704513549804688,
+            "right": 296.59168243408203,
+            "bottom": 166.10086059570312
+          },
+          "container": {
+            "x": 85.29722595214844,
+            "y": 131.56527709960938,
+            "width": 219.4055633544922,
+            "height": 41.366668701171875,
+            "right": 304.7027893066406,
+            "bottom": 172.93194580078125
+          }
+        },
+        {
+          "text": "Train",
+          "rect": {
+            "x": 88.1361083984375,
+            "y": 218.81991577148438,
+            "width": 45.219451904296875,
+            "height": 11.23516845703125,
+            "right": 133.35556030273438,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 84.68888854980469,
+            "y": 180.84027099609375,
+            "width": 52.1138916015625,
+            "height": 62.861114501953125,
+            "right": 136.8027801513672,
+            "bottom": 243.70138549804688
+          }
+        },
+        {
+          "text": "Boat",
+          "rect": {
+            "x": 144.30555725097656,
+            "y": 218.81991577148438,
+            "width": 45.21943664550781,
+            "height": 11.23516845703125,
+            "right": 189.52499389648438,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 140.85833740234375,
+            "y": 180.84027099609375,
+            "width": 52.1138916015625,
+            "height": 62.861114501953125,
+            "right": 192.97222900390625,
+            "bottom": 243.70138549804688
+          }
+        },
+        {
+          "text": "Bicycle",
+          "rect": {
+            "x": 200.47500610351562,
+            "y": 218.81991577148438,
+            "width": 45.21943664550781,
+            "height": 11.23516845703125,
+            "right": 245.69444274902344,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 180.84027099609375,
+            "width": 52.1138916015625,
+            "height": 62.861114501953125,
+            "right": 249.14166259765625,
+            "bottom": 243.70138549804688
+          }
+        },
+        {
+          "text": "Rocket",
+          "rect": {
+            "x": 256.6444396972656,
+            "y": 218.81991577148438,
+            "width": 45.219451904296875,
+            "height": 11.23516845703125,
+            "right": 301.8638916015625,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 253.1972198486328,
+            "y": 180.84027099609375,
+            "width": 52.11387634277344,
+            "height": 62.861114501953125,
+            "right": 305.31109619140625,
+            "bottom": 243.70138549804688
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/retro-tv-mobile-48-fixed.jpg"
+    },
+    {
+      "game": "retro-tv",
+      "viewport": "mobile",
+      "index": 80,
+      "chapterId": "retro-weather:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which prop would keep the rain off you on the way to the studio?",
+          "rect": {
+            "x": 93.40833282470703,
+            "y": 138.39634704589844,
+            "width": 203.183349609375,
+            "height": 27.704513549804688,
+            "right": 296.59168243408203,
+            "bottom": 166.10086059570312
+          },
+          "container": {
+            "x": 85.29722595214844,
+            "y": 131.56527709960938,
+            "width": 219.4055633544922,
+            "height": 41.366668701171875,
+            "right": 304.7027893066406,
+            "bottom": 172.93194580078125
+          }
+        },
+        {
+          "text": "A balloon",
+          "rect": {
+            "x": 88.1361083984375,
+            "y": 218.81991577148438,
+            "width": 45.219451904296875,
+            "height": 11.23516845703125,
+            "right": 133.35556030273438,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 84.68888854980469,
+            "y": 180.84027099609375,
+            "width": 52.1138916015625,
+            "height": 62.861114501953125,
+            "right": 136.8027801513672,
+            "bottom": 243.70138549804688
+          }
+        },
+        {
+          "text": "A leaf",
+          "rect": {
+            "x": 144.30555725097656,
+            "y": 218.81991577148438,
+            "width": 45.21943664550781,
+            "height": 11.23516845703125,
+            "right": 189.52499389648438,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 140.85833740234375,
+            "y": 180.84027099609375,
+            "width": 52.1138916015625,
+            "height": 62.861114501953125,
+            "right": 192.97222900390625,
+            "bottom": 243.70138549804688
+          }
+        },
+        {
+          "text": "An umbrella",
+          "rect": {
+            "x": 200.47500610351562,
+            "y": 218.81991577148438,
+            "width": 45.21943664550781,
+            "height": 11.23516845703125,
+            "right": 245.69444274902344,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 180.84027099609375,
+            "width": 52.1138916015625,
+            "height": 62.861114501953125,
+            "right": 249.14166259765625,
+            "bottom": 243.70138549804688
+          }
+        },
+        {
+          "text": "A star",
+          "rect": {
+            "x": 256.6444396972656,
+            "y": 218.81991577148438,
+            "width": 45.219451904296875,
+            "height": 11.23516845703125,
+            "right": 301.8638916015625,
+            "bottom": 230.05508422851562
+          },
+          "container": {
+            "x": 253.1972198486328,
+            "y": 180.84027099609375,
+            "width": 52.11387634277344,
+            "height": 62.861114501953125,
+            "right": 305.31109619140625,
+            "bottom": 243.70138549804688
+          }
+        }
+      ]
+    },
+    {
+      "game": "magic-storybook",
+      "viewport": "mobile",
+      "index": 31,
+      "chapterId": "story-gate-shape:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "A sign says: choose the shape with exactly three sides. Which opens the gate?",
+          "rect": {
+            "x": 80.43055725097656,
+            "y": 132.4302520751953,
+            "width": 229.13890075683594,
+            "height": 24.63116455078125,
+            "right": 309.5694580078125,
+            "bottom": 157.06141662597656
+          },
+          "container": {
+            "x": 67.85832977294922,
+            "y": 125.27916717529297,
+            "width": 254.2833251953125,
+            "height": 38.933326721191406,
+            "right": 322.1416549682617,
+            "bottom": 164.21249389648438
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 74.14444732666016,
+            "y": 219.42825317382812,
+            "width": 52.21527862548828,
+            "height": 11.235153198242188,
+            "right": 126.35972595214844,
+            "bottom": 230.6634063720703
+          },
+          "container": {
+            "x": 70.69721984863281,
+            "y": 175.3652801513672,
+            "width": 59.10972595214844,
+            "height": 68.94444274902344,
+            "right": 129.80694580078125,
+            "bottom": 244.30972290039062
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 137.30972290039062,
+            "y": 219.42825317382812,
+            "width": 52.21527099609375,
+            "height": 11.235153198242188,
+            "right": 189.52499389648438,
+            "bottom": 230.6634063720703
+          },
+          "container": {
+            "x": 133.8625030517578,
+            "y": 175.3652801513672,
+            "width": 59.10972595214844,
+            "height": 68.94444274902344,
+            "right": 192.97222900390625,
+            "bottom": 244.30972290039062
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 200.47500610351562,
+            "y": 219.42825317382812,
+            "width": 52.21527099609375,
+            "height": 11.235153198242188,
+            "right": 252.69027709960938,
+            "bottom": 230.6634063720703
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 175.3652801513672,
+            "width": 59.1097412109375,
+            "height": 68.94444274902344,
+            "right": 256.13751220703125,
+            "bottom": 244.30972290039062
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 263.6402893066406,
+            "y": 219.42825317382812,
+            "width": 52.21527099609375,
+            "height": 11.235153198242188,
+            "right": 315.8555603027344,
+            "bottom": 230.6634063720703
+          },
+          "container": {
+            "x": 260.19305419921875,
+            "y": 175.3652801513672,
+            "width": 59.109710693359375,
+            "height": 68.94444274902344,
+            "right": 319.3027648925781,
+            "bottom": 244.30972290039062
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/magic-storybook-mobile-31-fixed.jpg"
+    },
+    {
+      "game": "sports-arena",
+      "viewport": "mobile",
+      "index": 48,
+      "chapterId": "arena-wheels:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "Which pictured vehicle is used in cycling?",
+          "rect": {
+            "x": 64.20833587646484,
+            "y": 159.133544921875,
+            "width": 261.58331298828125,
+            "height": 17.049179077148438,
+            "right": 325.7916488647461,
+            "bottom": 176.18272399902344
+          },
+          "container": {
+            "x": 51.636112213134766,
+            "y": 147.38194274902344,
+            "width": 286.727783203125,
+            "height": 40.55555725097656,
+            "right": 338.36389541625977,
+            "bottom": 187.9375
+          }
+        },
+        {
+          "text": "Boat",
+          "rect": {
+            "x": 42.30833435058594,
+            "y": 227.94491577148438,
+            "width": 68.13333129882812,
+            "height": 11.23516845703125,
+            "right": 110.44166564941406,
+            "bottom": 239.18008422851562
+          },
+          "container": {
+            "x": 38.86111068725586,
+            "y": 196.04861450195312,
+            "width": 75.02777099609375,
+            "height": 56.77777099609375,
+            "right": 113.88888168334961,
+            "bottom": 252.82638549804688
+          }
+        },
+        {
+          "text": "Train",
+          "rect": {
+            "x": 121.39167022705078,
+            "y": 227.94491577148438,
+            "width": 68.1333236694336,
+            "height": 11.23516845703125,
+            "right": 189.52499389648438,
+            "bottom": 239.18008422851562
+          },
+          "container": {
+            "x": 117.94444274902344,
+            "y": 196.04861450195312,
+            "width": 75.02778625488281,
+            "height": 56.77777099609375,
+            "right": 192.97222900390625,
+            "bottom": 252.82638549804688
+          }
+        },
+        {
+          "text": "Rocket",
+          "rect": {
+            "x": 200.47500610351562,
+            "y": 227.94491577148438,
+            "width": 68.13333129882812,
+            "height": 11.23516845703125,
+            "right": 268.60833740234375,
+            "bottom": 239.18008422851562
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 196.04861450195312,
+            "width": 75.02777099609375,
+            "height": 56.77777099609375,
+            "right": 272.0555419921875,
+            "bottom": 252.82638549804688
+          }
+        },
+        {
+          "text": "Bicycle",
+          "rect": {
+            "x": 279.5583190917969,
+            "y": 227.94491577148438,
+            "width": 68.13336181640625,
+            "height": 11.23516845703125,
+            "right": 347.6916809082031,
+            "bottom": 239.18008422851562
+          },
+          "container": {
+            "x": 276.1111145019531,
+            "y": 196.04861450195312,
+            "width": 75.02777099609375,
+            "height": 56.77777099609375,
+            "right": 351.1388854980469,
+            "bottom": 252.82638549804688
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/sports-arena-mobile-48-fixed.jpg"
+    },
+    {
+      "game": "mystery-noir",
+      "viewport": "mobile",
+      "index": 16,
+      "chapterId": "noir-symbol:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "The witness drew a shape with four equal sides and four right angles. Which clue matches?",
+          "rect": {
+            "x": 88.3388900756836,
+            "y": 133.8560333251953,
+            "width": 213.32220458984375,
+            "height": 24.212936401367188,
+            "right": 301.66109466552734,
+            "bottom": 158.0689697265625
+          },
+          "container": {
+            "x": 75.76667022705078,
+            "y": 126.6986083984375,
+            "width": 238.4666748046875,
+            "height": 38.52778625488281,
+            "right": 314.2333450317383,
+            "bottom": 165.2263946533203
+          }
+        },
+        {
+          "text": "Circle",
+          "rect": {
+            "x": 80.0250015258789,
+            "y": 222.26715087890625,
+            "width": 49.57917022705078,
+            "height": 11.235153198242188,
+            "right": 129.6041717529297,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 76.78055572509766,
+            "y": 178.0013885498047,
+            "width": 56.06806182861328,
+            "height": 68.94444274902344,
+            "right": 132.84861755371094,
+            "bottom": 246.94583129882812
+          }
+        },
+        {
+          "text": "Star",
+          "rect": {
+            "x": 140.1486053466797,
+            "y": 222.26715087890625,
+            "width": 49.57917785644531,
+            "height": 11.235153198242188,
+            "right": 189.727783203125,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 136.90415954589844,
+            "y": 178.0013885498047,
+            "width": 56.06806945800781,
+            "height": 68.94444274902344,
+            "right": 192.97222900390625,
+            "bottom": 246.94583129882812
+          }
+        },
+        {
+          "text": "Square",
+          "rect": {
+            "x": 200.272216796875,
+            "y": 222.26715087890625,
+            "width": 49.57917785644531,
+            "height": 11.235153198242188,
+            "right": 249.8513946533203,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 178.0013885498047,
+            "width": 56.06806945800781,
+            "height": 68.94444274902344,
+            "right": 253.09584045410156,
+            "bottom": 246.94583129882812
+          }
+        },
+        {
+          "text": "Triangle",
+          "rect": {
+            "x": 260.3958435058594,
+            "y": 222.26715087890625,
+            "width": 49.57916259765625,
+            "height": 11.235153198242188,
+            "right": 309.9750061035156,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 257.1513977050781,
+            "y": 178.0013885498047,
+            "width": 56.06805419921875,
+            "height": 68.94444274902344,
+            "right": 313.2194519042969,
+            "bottom": 246.94583129882812
+          }
+        }
+      ],
+      "screenshot": "screenshots/geometry-webkit-badge-final/mystery-noir-mobile-16-fixed.jpg"
+    },
+    {
+      "game": "mystery-noir",
+      "viewport": "mobile",
+      "index": 48,
+      "chapterId": "noir-rain:results",
+      "phase": "results",
+      "passed": true,
+      "issues": [],
+      "answerCount": 4,
+      "images": 4,
+      "badges": 1,
+      "numbers": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "textRuns": [
+        {
+          "text": "The missing object kept the witness dry in the rain. Which picture fits?",
+          "rect": {
+            "x": 88.3388900756836,
+            "y": 133.8560333251953,
+            "width": 213.32220458984375,
+            "height": 24.212936401367188,
+            "right": 301.66109466552734,
+            "bottom": 158.0689697265625
+          },
+          "container": {
+            "x": 75.76667022705078,
+            "y": 126.6986083984375,
+            "width": 238.4666748046875,
+            "height": 38.52778625488281,
+            "right": 314.2333450317383,
+            "bottom": 165.2263946533203
+          }
+        },
+        {
+          "text": "Balloon",
+          "rect": {
+            "x": 80.0250015258789,
+            "y": 222.26715087890625,
+            "width": 49.57917022705078,
+            "height": 11.235153198242188,
+            "right": 129.6041717529297,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 76.78055572509766,
+            "y": 178.0013885498047,
+            "width": 56.06806182861328,
+            "height": 68.94444274902344,
+            "right": 132.84861755371094,
+            "bottom": 246.94583129882812
+          }
+        },
+        {
+          "text": "Umbrella",
+          "rect": {
+            "x": 140.1486053466797,
+            "y": 222.26715087890625,
+            "width": 49.57917785644531,
+            "height": 11.235153198242188,
+            "right": 189.727783203125,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 136.90415954589844,
+            "y": 178.0013885498047,
+            "width": 56.06806945800781,
+            "height": 68.94444274902344,
+            "right": 192.97222900390625,
+            "bottom": 246.94583129882812
+          }
+        },
+        {
+          "text": "Leaf",
+          "rect": {
+            "x": 200.272216796875,
+            "y": 222.26715087890625,
+            "width": 49.57917785644531,
+            "height": 11.235153198242188,
+            "right": 249.8513946533203,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 197.02777099609375,
+            "y": 178.0013885498047,
+            "width": 56.06806945800781,
+            "height": 68.94444274902344,
+            "right": 253.09584045410156,
+            "bottom": 246.94583129882812
+          }
+        },
+        {
+          "text": "Cloud",
+          "rect": {
+            "x": 260.3958435058594,
+            "y": 222.26715087890625,
+            "width": 49.57916259765625,
+            "height": 11.235153198242188,
+            "right": 309.9750061035156,
+            "bottom": 233.50230407714844
+          },
+          "container": {
+            "x": 257.1513977050781,
+            "y": 178.0013885498047,
+            "width": 56.06805419921875,
+            "height": 68.94444274902344,
+            "right": 313.2194519042969,
+            "bottom": 246.94583129882812
+          }
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "game": "royal-quiz",
+      "viewport": "desktop",
+      "index": 16,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/royal-quiz-desktop-16-fixed.jpg",
+      "sha256": "51e305a6f88b67761bca27ace2c59b8dc1c0965164d81cf0077ee94facad214b",
+      "bytes": 157940
+    },
+    {
+      "game": "neon-arcade",
+      "viewport": "desktop",
+      "index": 80,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/neon-arcade-desktop-80-fixed.jpg",
+      "sha256": "05140f832b88537b3aa5c6a78b3c020f849351ed9dd4da1b3d381669c9738071",
+      "bytes": 167096
+    },
+    {
+      "game": "retro-tv",
+      "viewport": "desktop",
+      "index": 48,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/retro-tv-desktop-48-fixed.jpg",
+      "sha256": "483463317290b443b6746232dffc397fd5bf1484e727be9fec148a0708cf69f0",
+      "bytes": 197952
+    },
+    {
+      "game": "magic-storybook",
+      "viewport": "desktop",
+      "index": 31,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/magic-storybook-desktop-31-fixed.jpg",
+      "sha256": "3f5776807b6eb2ff49d816cc2d3cd0287a7cb317f639326afed63104d0eafb2d",
+      "bytes": 204556
+    },
+    {
+      "game": "sports-arena",
+      "viewport": "desktop",
+      "index": 48,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/sports-arena-desktop-48-fixed.jpg",
+      "sha256": "bb9ff20a05b22005c8022d723f37c64c78904f0e93c9ef52d2488675b5883ce3",
+      "bytes": 185292
+    },
+    {
+      "game": "mystery-noir",
+      "viewport": "desktop",
+      "index": 16,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/mystery-noir-desktop-16-fixed.jpg",
+      "sha256": "78bb96ed09bca84abad51328e94c40e16700152df2b00e27fb15f4802e823b7f",
+      "bytes": 150749
+    },
+    {
+      "game": "royal-quiz",
+      "viewport": "mobile",
+      "index": 16,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/royal-quiz-mobile-16-fixed.jpg",
+      "sha256": "4ad126d6fc94162297b119d589234c956e02ee049c1aea6bcefe35cc7e48d0ce",
+      "bytes": 36256
+    },
+    {
+      "game": "neon-arcade",
+      "viewport": "mobile",
+      "index": 80,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/neon-arcade-mobile-80-fixed.jpg",
+      "sha256": "efa8afa9d8e32cb30ba4b4dd168d1e38e71a7814951c4376c9c6d538afca3558",
+      "bytes": 38409
+    },
+    {
+      "game": "retro-tv",
+      "viewport": "mobile",
+      "index": 48,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/retro-tv-mobile-48-fixed.jpg",
+      "sha256": "930bf302e9d6714ebf1a0a0b13e064297cee3aec425d2fcb5b1ba0cfb8c69d17",
+      "bytes": 40412
+    },
+    {
+      "game": "magic-storybook",
+      "viewport": "mobile",
+      "index": 31,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/magic-storybook-mobile-31-fixed.jpg",
+      "sha256": "21ffdbb9c6e5aaea21e832a7f2ec153966efb3b36b882d96ef3027b28efce27b",
+      "bytes": 41540
+    },
+    {
+      "game": "sports-arena",
+      "viewport": "mobile",
+      "index": 48,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/sports-arena-mobile-48-fixed.jpg",
+      "sha256": "e79df9d2d9fd5a4e4dc6e8be9fc0a3633e1c575051ba1f7d712bf3e6bb208fd7",
+      "bytes": 40393
+    },
+    {
+      "game": "mystery-noir",
+      "viewport": "mobile",
+      "index": 16,
+      "patched": true,
+      "file": "screenshots/geometry-webkit-badge-final/mystery-noir-mobile-16-fixed.jpg",
+      "sha256": "5a5c0a52d6bc45293b96b0d2f5fd49417ce8b866fbbe30d619ae768c8927fde7",
+      "bytes": 34075
+    }
+  ],
+  "pageErrors": [],
+  "blockedRequests": [],
+  "complete": true,
+  "inheritedSource": [
+    {
+      "file": "extensions/src/presentation/original-themes/approved-theme.css",
+      "baselineSha256": "59ef13ef8def2d75292ff9d850af201048ad664258d4ca5e53944e97e26014b9",
+      "candidateSha256": "59ef13ef8def2d75292ff9d850af201048ad664258d4ca5e53944e97e26014b9"
+    },
+    {
+      "file": "extensions/src/presentation/original-themes/original-themes.css",
+      "baselineSha256": "a7a1d01ab59fb4abd97c3df49a9bdb3a67d4d074b574421443be9a2563520027",
+      "candidateSha256": "a7a1d01ab59fb4abd97c3df49a9bdb3a67d4d074b574421443be9a2563520027"
+    },
+    {
+      "file": "extensions/src/presentation/original-themes/OriginalThemeScene.tsx",
+      "baselineSha256": "2dc2c281e9741a5c2cabcc15e5a6c3826ebb9abc372683849318c491aad40dc3",
+      "candidateSha256": "2dc2c281e9741a5c2cabcc15e5a6c3826ebb9abc372683849318c491aad40dc3"
+    },
+    {
+      "file": "extensions/src/presentation/stage-fit-text.tsx",
+      "baselineSha256": "c1ae0ef16e6fcd31b241b57f0f28788075ae433cd887aca6e46fda9c3a7d2a54",
+      "candidateSha256": "c1ae0ef16e6fcd31b241b57f0f28788075ae433cd887aca6e46fda9c3a7d2a54"
+    }
+  ],
+  "browser": "27.2",
+  "finishedAt": "2026-12-04T02:26:37.634Z"
+}

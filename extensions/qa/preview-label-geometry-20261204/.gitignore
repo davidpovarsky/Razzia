@@ -1,0 +1,14 @@
+baseline/fixture.js
+baseline/public-export.cjs
+baseline/metafile.json
+baseline/server.log
+baseline/requests.jsonl
+baseline/public-sources/
+*-supervisor.log
+*.exit
+geometry-probe.log
+geometry-scoped-probe.log
+geometry-cascade-probe.log
+badge-probe.log
+badge-above-number-probe.log
+baseline-badge-probe.log

@@ -1,0 +1,154 @@
+{
+  "variants": [
+    {
+      "name": "baseline",
+      "css": "",
+      "value": [
+        {
+          "class": "answer-result-badge",
+          "text": "Correct answer",
+          "rect": {
+            "x": 712.6666870117188,
+            "y": 449.3333435058594,
+            "right": 808,
+            "bottom": 476,
+            "width": 95.33331298828125,
+            "height": 26.666656494140625
+          },
+          "clientWidth": 139,
+          "scrollWidth": 170,
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "fontSize": "27px"
+        },
+        {
+          "class": "answer-result-label",
+          "text": "Correct answer",
+          "rect": {
+            "x": 740.6666870117188,
+            "y": 453.3333435058594,
+            "right": 799.3333740234375,
+            "bottom": 472,
+            "width": 58.66668701171875,
+            "height": 18.666656494140625
+          },
+          "clientWidth": 88,
+          "scrollWidth": 130,
+          "clientHeight": 28,
+          "scrollHeight": 28,
+          "fontSize": "27px",
+          "fitOverflow": "true"
+        },
+        {
+          "class": "stage-fit-text",
+          "text": "Correct answer",
+          "rect": {
+            "x": 740.6666870117188,
+            "y": 456.2708435058594,
+            "right": 799.3333740234375,
+            "bottom": 469.0625,
+            "width": 58.66668701171875,
+            "height": 12.791656494140625
+          },
+          "clientWidth": 88,
+          "scrollWidth": 130,
+          "clientHeight": 19,
+          "scrollHeight": 19,
+          "fontSize": "16px"
+        },
+        {
+          "class": "",
+          "text": "",
+          "rect": {
+            "x": 721.3333740234375,
+            "y": 455.3333435058594,
+            "right": 736,
+            "bottom": 470,
+            "width": 14.6666259765625,
+            "height": 14.666656494140625
+          },
+          "clientWidth": 22,
+          "scrollWidth": 22,
+          "clientHeight": 22,
+          "scrollHeight": 22,
+          "fontSize": "27px"
+        }
+      ]
+    },
+    {
+      "name": "above-number",
+      "css": ".tzv4-stage[data-original-version=\"1.1.0\"] .ap-world .og-answers[data-images=\"true\"] .answer-result-badge{max-width:calc(100% - 24px);inset-block-start:-30px}",
+      "value": [
+        {
+          "class": "answer-result-badge",
+          "text": "Correct answer",
+          "rect": {
+            "x": 676.4896240234375,
+            "y": 438.66668701171875,
+            "right": 808,
+            "bottom": 465.3333435058594,
+            "width": 131.5103759765625,
+            "height": 26.666656494140625
+          },
+          "clientWidth": 193,
+          "scrollWidth": 193,
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "fontSize": "27px"
+        },
+        {
+          "class": "answer-result-label",
+          "text": "Correct answer",
+          "rect": {
+            "x": 704.4896240234375,
+            "y": 442.66668701171875,
+            "right": 799.3333740234375,
+            "bottom": 461.3333435058594,
+            "width": 94.84375,
+            "height": 18.666656494140625
+          },
+          "clientWidth": 142,
+          "scrollWidth": 142,
+          "clientHeight": 28,
+          "scrollHeight": 28,
+          "fontSize": "27px",
+          "fitOverflow": "false"
+        },
+        {
+          "class": "stage-fit-text",
+          "text": "Correct answer",
+          "rect": {
+            "x": 704.4896240234375,
+            "y": 444.97918701171875,
+            "right": 799.3333740234375,
+            "bottom": 459.0208435058594,
+            "width": 94.84375,
+            "height": 14.041656494140625
+          },
+          "clientWidth": 142,
+          "scrollWidth": 142,
+          "clientHeight": 21,
+          "scrollHeight": 21,
+          "fontSize": "17.5684px"
+        },
+        {
+          "class": "",
+          "text": "",
+          "rect": {
+            "x": 685.15625,
+            "y": 444.66668701171875,
+            "right": 699.8229370117188,
+            "bottom": 459.3333435058594,
+            "width": 14.66668701171875,
+            "height": 14.666656494140625
+          },
+          "clientWidth": 22,
+          "scrollWidth": 22,
+          "clientHeight": 22,
+          "scrollHeight": 22,
+          "fontSize": "27px"
+        }
+      ]
+    }
+  ]
+}
