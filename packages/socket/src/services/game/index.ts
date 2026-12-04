@@ -1322,13 +1322,38 @@ class Game {
     this.broadcastHostPresence()
   }
 
-  selectAnswer(socket: Socket, answerIds: number[]) {
+  selectAnswer(
+    socket: Socket,
+    answerIds: number[],
+    scope?: { epoch?: number; questionId?: string },
+  ) {
     if (!this.allowsBrowserPhoneIdentity(getClientId(socket))) {
       return { accepted: false, reason: "phone_protocol_required" }
     }
 
     if (this.showCoordinator?.isSceneActive()) {
       return { accepted: false, reason: "scene_active" as const }
+    }
+
+    // Legacy clients omit both fields. Supplied identities belong to the public
+    // extension session, not RoundManager's separate cancellation generation.
+    if (scope?.epoch !== undefined || scope?.questionId !== undefined) {
+      if (
+        !Number.isSafeInteger(scope.epoch) ||
+        (scope.epoch ?? -1) < 0 ||
+        !scope.questionId ||
+        !this.extensionSession
+      ) {
+        return { accepted: false, reason: "invalid_answer_scope" }
+      }
+
+      if (scope.epoch !== this.extensionSession.currentEpoch) {
+        return { accepted: false, reason: "stale_epoch" }
+      }
+
+      if (scope.questionId !== this.extensionSession.getCurrentQuestionId()) {
+        return { accepted: false, reason: "stale_question" }
+      }
     }
 
     return this.round.selectAnswer(socket, answerIds)

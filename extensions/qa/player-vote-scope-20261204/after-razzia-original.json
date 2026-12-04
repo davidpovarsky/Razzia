@@ -1,0 +1,516 @@
+{
+  "status": "passed",
+  "baseline": false,
+  "themeId": "razzia-original",
+  "harnessSha256": "2ab34bbb9a0106a7efa77b9aeda05ffd7292fd06b1373ee3f3924c77728eae62",
+  "head": "b972ffb3c8dec9fa17b3ebdcb552b32ce4237e8a",
+  "browser": "148.0.7778.97",
+  "sourceHashes": {
+    "packages/common/src/validators/socket.ts": "193810cf777561d24b1a472196478fa415d25cd9e8a10210cbc96dbc78396d8b",
+    "packages/socket/src/handlers/game.ts": "bb4462434cd4b08d4b497d444393ca776c5bf2c760b9d1cc292dba3c0a40ebf0",
+    "packages/socket/src/services/game/index.ts": "cf7c4f3087647f446374403047efdd71a33e0b8b316b05e020e4bcdf59480e20",
+    "packages/web/src/features/game/components/states/Answers.tsx": "e6cbaece172434688a38e0763d4b529a59a92145b57ffaaf70762e4b07c92598",
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": "d217c82b12fe61fc8ce8b23cf80a8877568bea9c361f79a9a93918078e643ee4",
+    "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+    "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+    "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+    "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+    "packages/web/src/features/game/components/GameWrapper.tsx": "b762105273e9eb1a969a7fe12d3aa53bd4a532fbadc6377f95567d6e6140ab10"
+  },
+  "checks": [
+    {
+      "name": "native authenticated manager, browser player and independent display reach real voting",
+      "passed": true,
+      "detail": {
+        "themeId": "razzia-original",
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "syntheticOnly": true
+      }
+    },
+    {
+      "name": "a genuine delayed Q1 payload cannot be accepted as a Q2 answer",
+      "passed": true,
+      "detail": {
+        "oldQuestion": {
+          "epoch": 1,
+          "questionId": "219c2d43-b75d-4114-8c01-4b1488699191"
+        },
+        "newQuestion": {
+          "epoch": 2,
+          "questionId": "846eb1fd-93a1-4efb-a6ad-4c5805291ed0"
+        },
+        "payload": {
+          "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+          "data": {
+            "answerKeys": [
+              0
+            ],
+            "epoch": 1,
+            "questionId": "219c2d43-b75d-4114-8c01-4b1488699191"
+          }
+        },
+        "result": {
+          "accepted": false,
+          "reason": "stale_epoch"
+        }
+      }
+    },
+    {
+      "name": "an offline browser answer never enters the Socket.IO send buffer",
+      "passed": true,
+      "detail": {
+        "bufferedVotes": 0,
+        "answerEnabledWhileOffline": false
+      }
+    },
+    {
+      "name": "a delayed successful ACK cannot lock or select an answer in a reopened question",
+      "passed": true,
+      "detail": {
+        "ackEpoch": 4,
+        "reopened": {
+          "oldEpoch": 4,
+          "newEpoch": 5
+        },
+        "enabledAfterOldAck": true
+      }
+    },
+    {
+      "name": "a delayed successful ACK cannot emit a submission sound for an expired epoch",
+      "passed": true,
+      "detail": {
+        "sfxBefore": 0,
+        "sfxAfter": 0
+      }
+    },
+    {
+      "name": "a missing ACK releases the real input after its bound without replaying the answer",
+      "passed": true,
+      "detail": {
+        "elapsedMs": 3382,
+        "packetsAfterTimeout": 2
+      }
+    },
+    {
+      "name": "an expired attempt cannot become a new vote after reopening the same question",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "reason": "stale_epoch"
+      }
+    },
+    {
+      "name": "the current accepted vote still emits exactly one native submission sound",
+      "passed": true,
+      "detail": {
+        "currentSfxBefore": 0,
+        "currentSfxAfter": 1
+      }
+    },
+    {
+      "name": "a deliberate current-epoch answer still earns one score after the fault scenarios",
+      "passed": true,
+      "detail": {
+        "correct": true,
+        "message": "game:correct",
+        "points": 996,
+        "myPoints": 996,
+        "rank": 1,
+        "aheadOfMe": null
+      }
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "commands": [
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "epoch": 0,
+          "phase": "lobby"
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-NEXT_SCREEN-1796358655368-261caa13-2b62-4dcd-8d6e-3e296365083b"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358655441,
+      "ackId": "5",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796358655877
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "epoch": 0,
+          "phase": "lobby"
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-NEXT_SCREEN-1796358657217-c9dc7cd8-cc54-4cc1-980e-879ef86d3e39"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358657309,
+      "ackId": "7",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796358658099
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "lobby",
+          "epoch": 0
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-NEXT_SCREEN-1796358671440-ad3c4ae9-2e93-47ab-9a40-587d2d67ba3d"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358671583,
+      "ackId": "11",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796358672115
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 0,
+          "epoch": 1
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-END_ANSWER_TIMER-1796358682160-8f3aa9bc-c947-48d3-8733-76592ad232ba"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358682415,
+      "ackId": "12",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796358682998
+    },
+    {
+      "command": {
+        "action": "NEXT_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 1
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-NEXT_SCREEN-1796358684164-22be4fd0-480f-4f9a-8124-6b7947f10609"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358684295,
+      "ackId": "13",
+      "ack": {
+        "success": true,
+        "action": "NEXT_SCREEN"
+      },
+      "ackAt": 1796358684808
+    },
+    {
+      "command": {
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "data": {
+          "answerKeys": [
+            0
+          ],
+          "epoch": 1,
+          "questionId": "219c2d43-b75d-4114-8c01-4b1488699191"
+        }
+      },
+      "role": "player",
+      "event": "player:selectedAnswer",
+      "at": 1796358688702,
+      "ackId": "0",
+      "ack": {
+        "accepted": false,
+        "reason": "stale_epoch"
+      },
+      "ackAt": 1796358688712
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 1,
+          "epoch": 2
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-END_ANSWER_TIMER-1796358688994-d61476a0-d482-4fdc-9add-4391187cb6e0"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358689152,
+      "ackId": "14",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796358689409
+    },
+    {
+      "command": {
+        "action": "PREVIOUS_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 2,
+          "confirmed": true
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-PREVIOUS_SCREEN-1796358690899-e3fb3320-b139-4f27-9716-26bab5b9771d"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358691104,
+      "ackId": "15",
+      "ack": {
+        "success": true,
+        "action": "PREVIOUS_SCREEN"
+      },
+      "ackAt": 1796358692086
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 1,
+          "epoch": 3
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-END_ANSWER_TIMER-1796358695888-f2afc6e1-8adf-4784-956b-623778aca4e0"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358695986,
+      "ackId": "16",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796358696201
+    },
+    {
+      "command": {
+        "action": "PREVIOUS_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 3,
+          "confirmed": true
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-PREVIOUS_SCREEN-1796358697645-94f01ca2-23bb-4fc5-b313-8a7f7a27820f"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358697879,
+      "ackId": "17",
+      "ack": {
+        "success": true,
+        "action": "PREVIOUS_SCREEN"
+      },
+      "ackAt": 1796358699083
+    },
+    {
+      "command": {
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "data": {
+          "answerKeys": [
+            0
+          ],
+          "epoch": 4,
+          "questionId": "846eb1fd-93a1-4efb-a6ad-4c5805291ed0"
+        }
+      },
+      "role": "player",
+      "event": "player:selectedAnswer",
+      "at": 1796358702022,
+      "ackId": "1",
+      "ack": {
+        "accepted": true
+      },
+      "ackAt": 1796358702054
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 1,
+          "epoch": 4
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-END_ANSWER_TIMER-1796358702309-e92fbd57-3188-42b4-9038-6577a96cb9a7"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358702515,
+      "ackId": "18",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796358702879
+    },
+    {
+      "command": {
+        "action": "PREVIOUS_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 4,
+          "confirmed": true
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-PREVIOUS_SCREEN-1796358704286-e32b02fd-8aa6-4e4a-8013-6b67ca7579d6"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358704519,
+      "ackId": "19",
+      "ack": {
+        "success": true,
+        "action": "PREVIOUS_SCREEN"
+      },
+      "ackAt": 1796358705587
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 1,
+          "epoch": 5
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-END_ANSWER_TIMER-1796358712321-b53dcdc3-6c76-446a-8137-009529f122c1"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358712491,
+      "ackId": "20",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796358712690
+    },
+    {
+      "command": {
+        "action": "PREVIOUS_SCREEN",
+        "payload": {
+          "phase": "responses",
+          "epoch": 5,
+          "confirmed": true
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-PREVIOUS_SCREEN-1796358713957-7585e115-123f-4a08-97f6-c1fe207e1a5f"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358714174,
+      "ackId": "21",
+      "ack": {
+        "success": true,
+        "action": "PREVIOUS_SCREEN"
+      },
+      "ackAt": 1796358715174
+    },
+    {
+      "command": {
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "data": {
+          "answerKeys": [
+            0
+          ],
+          "epoch": 5,
+          "questionId": "846eb1fd-93a1-4efb-a6ad-4c5805291ed0"
+        }
+      },
+      "role": "player",
+      "event": "player:selectedAnswer",
+      "at": 1796358718407,
+      "ackId": "2",
+      "ack": {
+        "accepted": false,
+        "reason": "stale_epoch"
+      },
+      "ackAt": 1796358718409
+    },
+    {
+      "command": {
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "data": {
+          "answerKeys": [
+            0
+          ],
+          "epoch": 6,
+          "questionId": "846eb1fd-93a1-4efb-a6ad-4c5805291ed0"
+        }
+      },
+      "role": "player",
+      "event": "player:selectedAnswer",
+      "at": 1796358718471,
+      "ackId": "3",
+      "ack": {
+        "accepted": true
+      },
+      "ackAt": 1796358718514
+    },
+    {
+      "command": {
+        "action": "END_ANSWER_TIMER",
+        "payload": {
+          "questionIndex": 1,
+          "epoch": 6
+        },
+        "v": 1,
+        "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+        "requestId": "host-END_ANSWER_TIMER-1796358718705-51e80a77-3fb7-4fbd-aa55-261f0c21c249"
+      },
+      "role": "host",
+      "event": "extensions:command",
+      "at": 1796358718822,
+      "ackId": "22",
+      "ack": {
+        "success": true,
+        "action": "END_ANSWER_TIMER"
+      },
+      "ackAt": 1796358718990
+    }
+  ],
+  "connectionCounts": {
+    "host": 1,
+    "player": 2,
+    "display": 1
+  },
+  "gameId": "01a23f51-c38e-726d-87f6-8ca987c2572d",
+  "loopbackOnly": true,
+  "productionAcceptance": false,
+  "scope": "Original web/socket gameplay with QA-only delay of genuine vote/ACK and actual Socket.IO disconnect; synthetic accounts and game only"
+}

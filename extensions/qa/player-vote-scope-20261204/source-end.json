@@ -1,0 +1,16 @@
+{
+  "packages/common/src/validators/socket.ts": "193810cf777561d24b1a472196478fa415d25cd9e8a10210cbc96dbc78396d8b",
+  "packages/common/src/validators/player-answer-scope.test.ts": "98001994537342fb7953c810e77554f93223d936089db79eb8d9c17247d6830a",
+  "packages/socket/src/handlers/game.ts": "bb4462434cd4b08d4b497d444393ca776c5bf2c760b9d1cc292dba3c0a40ebf0",
+  "packages/socket/src/services/game/index.ts": "cf7c4f3087647f446374403047efdd71a33e0b8b316b05e020e4bcdf59480e20",
+  "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+  "packages/web/src/features/game/components/states/Answers.tsx": "e6cbaece172434688a38e0763d4b529a59a92145b57ffaaf70762e4b07c92598",
+  "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": "d217c82b12fe61fc8ce8b23cf80a8877568bea9c361f79a9a93918078e643ee4",
+  "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+  "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+  "packages/web/src/features/game/components/player-answer-channel.test.ts": "2052dbce913e35378d5fa102a8e31027ab9731a0e74faee30cde04fcf1190bdf",
+  "packages/web/src/features/game/components/player-answer-transport.test.ts": "748040618880a9119be32b4cc950f72eb077ab54fc7f816130010a05991b2d2c",
+  "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+  "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+  "packages/web/src/features/game/components/GameWrapper.tsx": "b762105273e9eb1a969a7fe12d3aa53bd4a532fbadc6377f95567d6e6140ab10"
+}

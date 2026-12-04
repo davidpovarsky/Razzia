@@ -128,7 +128,7 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
       reason: "unauthorized",
     }
     withPlayerGame(gameId, socket, (game) => {
-      result = game.selectAnswer(socket, data.answerKeys)
+      result = game.selectAnswer(socket, data.answerKeys, data)
     })
     ack?.(result)
   })

@@ -1,4 +1,4 @@
-import { shouldShowLobbyPin } from "@razzia/extensions/core"
+import { PlayerAnswerProvider } from "./player-answer-provider"
 import { NativePublicContent } from "./tadazz-show/NativePublicContent"
 import {
   NativeGameFrame,
@@ -23,6 +23,7 @@ import {
   RAZZIA_THEME_ID,
   readPlatformOpening,
   isOriginalThemeId,
+  shouldShowLobbyPin,
 } from "@razzia/extensions/core"
 import { PlatformGameOpening } from "./PlatformGameOpening"
 import { PlatformGameClosing } from "./PlatformGameClosing"
@@ -81,6 +82,7 @@ import {
   useRef,
   useState,
   type PropsWithChildren,
+  type ReactNode,
   type RefObject,
 } from "react"
 import toast from "react-hot-toast"
@@ -107,7 +109,7 @@ const GameWrapperView = ({
 }) => {
   const effectiveRole: ViewRole = manager ? "manager" : (viewRole ?? "player")
   const { isConnected } = useSocket()
-  const { player, gameMode } = usePlayerStore()
+  const { player, gameMode, gameId: playerGameId } = usePlayerStore()
   const { players, inviteCode, locked, status, hostPresence } =
     useManagerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
@@ -387,6 +389,32 @@ const GameWrapperView = ({
     </ExtensionStateProvider>
   )
 
+  const withPlayerAnswerOwner = (content: ReactNode) => (
+    <PlayerAnswerProvider
+      gameId={playerGameId}
+      epoch={extensionState?.epoch}
+      questionId={extensionState?.questionId}
+      localQuestionKey={
+        extensionState?.questionId ?? String(questionStates?.current ?? "")
+      }
+      active={
+        effectiveRole === "player" &&
+        Boolean(player) &&
+        (extensionState
+          ? extensionState.gameId === playerGameId &&
+            extensionState.phase === "question"
+          : statusName === STATUS.SELECT_ANSWER || statusName === STATUS.WAIT)
+      }
+      enabled={
+        effectiveRole === "player" &&
+        statusName === STATUS.SELECT_ANSWER &&
+        !extensionState?.pause?.paused
+      }
+    >
+      {content}
+    </PlayerAnswerProvider>
+  )
+
   // Product opening lives outside both the native and cinematic theme renderers.
   // Once the server reaches lobby/running, reconnecting never replays the ident.
   const platformOpening = readPlatformOpening(
@@ -399,7 +427,7 @@ const GameWrapperView = ({
     effectiveRole !== "player" &&
     (platformOpening.stage === "standby" || platformOpening.stage === "opening")
   ) {
-    return (
+    return withPlayerAnswerOwner(
       <ExtensionStateProvider value={extensionState}>
         <ViewRoleContext.Provider value={effectiveRole}>
           <PlatformGameOpening
@@ -411,12 +439,12 @@ const GameWrapperView = ({
             onExit={onBack ?? defaultExit}
           />
         </ViewRoleContext.Provider>
-      </ExtensionStateProvider>
+      </ExtensionStateProvider>,
     )
   }
 
   if (usesCinematicStage) {
-    return (
+    return withPlayerAnswerOwner(
       <PlatformGameClosing extensionState={extensionState} role={effectiveRole}>
         <ShowThemeRenderer
           envelope={extensionState}
@@ -445,11 +473,11 @@ const GameWrapperView = ({
             presentationRootRef: () => undefined,
           }}
         />
-      </PlatformGameClosing>
+      </PlatformGameClosing>,
     )
   }
 
-  return (
+  return withPlayerAnswerOwner(
     <PlatformGameClosing extensionState={extensionState} role={effectiveRole}>
       <NativeGameFrame
         onRoot={() => undefined}
@@ -563,10 +591,12 @@ const GameWrapperView = ({
                                 {(!isEnhancedQuiz ||
                                   shouldShowLobbyPin(
                                     extensionState?.extras.lobbyFullShow as
-                                      { showPin?: boolean; pinRequired?: boolean } | undefined,
-                                  )) && (
-                                  <span>{inviteCode}</span>
-                                )}
+                                      | {
+                                          showPin?: boolean
+                                          pinRequired?: boolean
+                                        }
+                                      | undefined,
+                                  )) && <span>{inviteCode}</span>}
                               </>
                             )}
                             <RoomLockButton className="-mx-1 rounded-md p-1 hover:bg-white/20" />
@@ -650,7 +680,7 @@ const GameWrapperView = ({
           )}
         </div>
       </NativeGameFrame>
-    </PlatformGameClosing>
+    </PlatformGameClosing>,
   )
 }
 const GameWrapper = (props: Props) => {

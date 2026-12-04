@@ -100,6 +100,7 @@ import { resolveMonotonicCooldownDeadline } from "./cooldown-sync"
 import { useTimerBeeps } from "./use-timer-beeps"
 import { useTadazzRawStatus } from "./raw-status-context"
 import { TadazzAnswerPad } from "./TadazzAnswerPad"
+import { usePlayerAnswer } from "../use-player-answer"
 import { LiveParticipation } from "./LiveParticipation"
 import {
   TadazzConnectingScreen,
@@ -737,9 +738,29 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const isPlayer = role === "player" && Boolean(player)
   const [selected, setSelected] = useState<number[]>([])
   const [submitted, setSubmitted] = useState(false)
-  const [answerPending, setAnswerPending] = useState(false)
   const selectionSoundSequence = useRef(0)
   const questionKey = "question" in scene ? scene.question.key : null
+  const votingAllowed =
+    isPlayer && !submitted && !isPaused && votingOpen && scene.kind === "voting"
+  const {
+    connected: answerConnected,
+    pending: answerPending,
+    ready: answerReady,
+    sendAnswer,
+  } = usePlayerAnswer({
+    gameId: playerGameId,
+    epoch: extensionState?.epoch,
+    questionId: extensionState?.questionId,
+    localQuestionKey: extensionState?.questionId ?? String(currentQuestionNumber ?? ""),
+    active:
+      isPlayer &&
+      (extensionState
+        ? extensionState.phase === "question"
+        : scene.kind === "voting" || scene.kind === "wait"),
+    enabled: votingAllowed,
+  })
+  const canPlayerAnswer =
+    votingAllowed && answerConnected && answerReady && !answerPending
   const packageRevealIdentity = `${showGameId}:${questionKey ?? extensionState?.questionId ?? scene.key}:${extensionState?.epoch ?? 0}:results`
   const packageReveal = usePackageRevealClock({
     active: Boolean(theme.definition.sandbox) && scene.kind === "results",
@@ -836,71 +857,37 @@ function TadazzShowContent(props: TadazzShowViewProps) {
 
     setSelected([])
     setSubmitted(false)
-    setAnswerPending(false)
     stageRef.current?.setSelectedOptions([])
-  }, [questionKey, scene.kind])
+  }, [questionKey, scene.kind, extensionState?.epoch])
   const submit = useCallback(
     (answerKeys: number[]) => {
-      if (
-        !isPlayer ||
-        !playerGameId ||
-        submitted ||
-        answerPending ||
-        isPaused ||
-        !votingOpen ||
-        scene.kind !== "voting"
-      ) {
+      if (!canPlayerAnswer || scene.kind !== "voting") {
         return
       }
 
-      setAnswerPending(true)
-      socket.emit(
-        EVENTS.PLAYER.SELECTED_ANSWER,
-        {
-          gameId: playerGameId,
-          data: {
-            answerKeys,
-          },
-        },
-        (result) => {
-          setAnswerPending(false)
+      sendAnswer(answerKeys, () => {
+        window.dispatchEvent(
+          new CustomEvent("tadazz:sfx", {
+            detail: {
+              name: "answer-submitted",
+              identity: `${showGameId}:${extensionState?.epoch ?? 0}:${questionKey}:submitted`,
+              volume: 0.2,
+            },
+          }),
+        )
+        setSubmitted(true)
+        setSelected(answerKeys)
+        stageRef.current?.setSelectedOptions(answerKeys)
 
-          if (!result.accepted) {
-            return
-          }
-
-          window.dispatchEvent(
-            new CustomEvent("tadazz:sfx", {
-              detail: {
-                name: "answer-submitted",
-                identity: `${showGameId}:${extensionState?.epoch ?? 0}:${questionKey}:submitted`,
-                volume: 0.2,
-              },
-            }),
-          )
-          setSubmitted(true)
-          setSelected(answerKeys)
-          stageRef.current?.setSelectedOptions(answerKeys)
-
-          if (
-            role === "player" &&
-            scene.kind === "voting" &&
-            scene.questionType !== "estimation"
-          ) {
-            void stageRef.current?.showChosen?.(answerKeys)
-          }
-        },
-      )
+        if (role === "player" && scene.questionType !== "estimation") {
+          void stageRef.current?.showChosen?.(answerKeys)
+        }
+      })
     },
     [
-      answerPending,
-      isPaused,
-      votingOpen,
-      isPlayer,
-      playerGameId,
-      submitted,
+      canPlayerAnswer,
       scene,
-      socket,
+      sendAnswer,
       showGameId,
       extensionState?.epoch,
       questionKey,
@@ -909,6 +896,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   )
   const toggle = useCallback(
     (index: number) => {
+      if (!canPlayerAnswer) {
+        return
+      }
+
       selectionSoundSequence.current += 1
       window.dispatchEvent(
         new CustomEvent("tadazz:sfx", {
@@ -927,7 +918,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         return next
       })
     },
-    [showGameId, extensionState?.epoch, questionKey],
+    [canPlayerAnswer, showGameId, extensionState?.epoch, questionKey],
   )
   const onSelectOption = useCallback(
     (index: number) => {
@@ -1668,14 +1659,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 sequence={extensionState?.seq ?? 0}
                 role={role}
                 paused={isPaused}
-                canAnswer={
-                  isPlayer &&
-                  scene.kind === "voting" &&
-                  votingOpen &&
-                  !submitted &&
-                  !answerPending &&
-                  !isPaused
-                }
+                canAnswer={canPlayerAnswer}
                 voteLocked={
                   isPlayer &&
                   (submitted ||
@@ -1722,14 +1706,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     backdropOverlayOpacity={backdrop?.overlayOpacity}
                     backdropTreatment={backdrop?.treatment}
                     backdropFill={backdrop?.fill}
-                    interactive={
-                      isPlayer &&
-                      scene.kind === "voting" &&
-                      !submitted &&
-                      !answerPending &&
-                      !isPaused &&
-                      !showPad
-                    }
+                    interactive={canPlayerAnswer && !showPad}
                     multiSelect={
                       scene.kind === "voting" && scene.questionType === "multi"
                     }
@@ -1754,14 +1731,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     backdropOverlayOpacity={backdrop?.overlayOpacity}
                     backdropTreatment={backdrop?.treatment}
                     backdropFill={backdrop?.fill}
-                    interactive={
-                      isPlayer &&
-                      scene.kind === "voting" &&
-                      !submitted &&
-                      !answerPending &&
-                      !isPaused &&
-                      !showPad
-                    }
+                    interactive={canPlayerAnswer && !showPad}
                     multiSelect={
                       scene.kind === "voting" && scene.questionType === "multi"
                     }
@@ -1826,7 +1796,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
               options={scene.options}
               selected={selected}
               submitted={submitted}
-              disabled={!isPlayer || isPaused || !votingOpen || answerPending}
+              disabled={!canPlayerAnswer}
               onToggle={toggle}
               onSubmit={submit}
             />
@@ -1841,12 +1811,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                   size="sm"
                   type="button"
                   className="font-display"
-                  disabled={
-                    selected.length === 0 ||
-                    isPaused ||
-                    !votingOpen ||
-                    answerPending
-                  }
+                  disabled={selected.length === 0 || !canPlayerAnswer}
                   onClick={() => submit([...selected].sort((a, b) => a - b))}
                 >
                   {t("game:confirm")}
