@@ -264,6 +264,8 @@ export interface TadazzV4StageHandle {
 /** Authoritative live state; absent for imperative preview pause/seek callers. */
 export interface TadazzV4LivePlayback {
   paused: boolean
+  /** Connection identity, separate from the semantic result/replay identity. */
+  transportKey?: string
   countdownRemainingMs?: number
   /** Elapsed results time from the server, frozen while paused. */
   resultElapsedMs?: number

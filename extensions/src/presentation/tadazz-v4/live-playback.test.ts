@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
+  resultElapsedMsToReconcile,
 } from "./live-playback"
 import { TADAZZ_V4_SCENES } from "./types"
 
@@ -137,5 +138,57 @@ describe("authoritative live pause during scene reconstruction", () => {
         countdownRemainingMs,
       })
     }
+  })
+})
+
+describe("existing live result transport reconciliation", () => {
+  it("keeps normal presence snapshots stable while honoring paused snapshots and edges", () => {
+    const running = { paused: false, resultElapsedMs: 3200, transportKey: "a" }
+    expect(
+      resultElapsedMsToReconcile(running, { ...running, resultElapsedMs: 600 }),
+    ).toBeUndefined()
+    const paused = { ...running, paused: true, resultElapsedMs: 1135 }
+    expect(resultElapsedMsToReconcile(running, paused)).toBe(1135)
+    expect(
+      resultElapsedMsToReconcile(paused, { ...paused, resultElapsedMs: 1200 }),
+    ).toBe(1200)
+    expect(
+      resultElapsedMsToReconcile(paused, {
+        ...paused,
+        paused: false,
+        resultElapsedMs: 1300,
+      }),
+    ).toBe(1300)
+  })
+  it("seeks new connections and rejects unavailable or invalid samples", () => {
+    const previous = { paused: false, resultElapsedMs: 3200, transportKey: "a" }
+    expect(
+      resultElapsedMsToReconcile(previous, {
+        ...previous,
+        transportKey: "b",
+        resultElapsedMs: 700,
+      }),
+    ).toBe(700)
+    expect(
+      resultElapsedMsToReconcile(undefined, {
+        paused: false,
+        resultElapsedMs: 0,
+      }),
+    ).toBe(0)
+    expect(
+      resultElapsedMsToReconcile(previous, { paused: true }),
+    ).toBeUndefined()
+    expect(
+      resultElapsedMsToReconcile(previous, {
+        paused: true,
+        resultElapsedMs: Number.NaN,
+      }),
+    ).toBeUndefined()
+    expect(
+      resultElapsedMsToReconcile(previous, {
+        paused: true,
+        resultElapsedMs: -1,
+      }),
+    ).toBe(0)
   })
 })

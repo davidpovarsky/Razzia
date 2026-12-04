@@ -9,40 +9,45 @@ export type PackageRevealStage = "pending" | "audience" | "correct"
 
 export interface PackageRevealClock {
   identity: string
+  transportKey?: string
   elapsedMs: number
   sampledAt: number
   paused: boolean
 }
 
-/** A host clock anchored once to the server result; presence sequences cannot rewind it. */
+/** Server transport edges may correct the clock; ordinary presence updates cannot rewind it. */
 export function advancePackageRevealClock(
   previous: PackageRevealClock | null,
   input: {
     identity: string
+    transportKey?: string
     now: number
     startedAt?: number
     elapsedMs?: number
     paused: boolean
   },
 ): PackageRevealClock {
-  const elapsedMs =
-    previous?.identity === input.identity
+  const sameResult = previous?.identity === input.identity
+  const reconnected =
+    input.transportKey !== undefined &&
+    input.transportKey !== previous?.transportKey
+  const authoritative =
+    Number.isFinite(input.elapsedMs) &&
+    (!sameResult ||
+      input.paused ||
+      input.paused !== previous?.paused ||
+      reconnected)
+  const elapsedMs = authoritative
+    ? Math.max(0, input.elapsedMs ?? 0)
+    : sameResult
       ? previous.elapsedMs +
         (previous.paused ? 0 : Math.max(0, input.now - previous.sampledAt))
-      : Math.max(
-          0,
-          Number.isFinite(input.elapsedMs)
-            ? (input.elapsedMs ?? 0)
-            : input.now - (input.startedAt ?? input.now),
-        )
-
+      : Math.max(0, input.now - (input.startedAt ?? input.now))
   return {
     identity: input.identity,
+    transportKey: input.transportKey,
     elapsedMs,
-    sampledAt:
-      previous?.identity === input.identity
-        ? Math.max(previous.sampledAt, input.now)
-        : input.now,
+    sampledAt: sameResult ? Math.max(previous.sampledAt, input.now) : input.now,
     paused: input.paused,
   }
 }
@@ -68,14 +73,17 @@ export function packageRevealStage(input: {
 
 export interface PackageRevealAudioState {
   identity: string
+  transportKey?: string
   stage: PackageRevealStage
+  highestStage?: PackageRevealStage
 }
 
-/** Reconnect and throttled tabs observe the current result without replaying a burst. */
+/** Reconnect and corrected clocks never replay previously observed result cues. */
 export function packageRevealAudioTransition(
   previous: PackageRevealAudioState | null,
   input: {
     identity: string
+    transportKey?: string
     stage: PackageRevealStage
     elapsedMs: number
     enabled: boolean
@@ -83,34 +91,36 @@ export function packageRevealAudioTransition(
     reducedMotion?: boolean
   },
 ) {
+  const order = { pending: 0, audience: 1, correct: 2 } as const
+  const current = previous?.identity === input.identity ? previous : undefined
+  const highest = current?.highestStage ?? current?.stage
   const state: PackageRevealAudioState = {
     identity: input.identity,
+    transportKey: input.transportKey,
     stage: input.stage,
+    highestStage:
+      highest && order[highest] > order[input.stage] ? highest : input.stage,
   }
-  const current =
-    previous?.identity === input.identity ? previous.stage : undefined
-
+  const reconnected =
+    current !== undefined &&
+    input.transportKey !== undefined &&
+    input.transportKey !== current.transportKey
   if (
     !input.enabled ||
     input.paused ||
     input.reducedMotion ||
-    current === undefined ||
-    current === input.stage ||
-    input.stage === "pending"
-  ) {
+    !current ||
+    reconnected ||
+    input.stage === "pending" ||
+    (highest !== undefined && order[input.stage] <= order[highest])
+  )
     return { state, cue: undefined }
-  }
-
   const cue = input.stage === "correct" ? "top-pick-reveal" : "survey-reveal"
   const at =
     input.stage === "correct"
       ? PACKAGE_REVEAL_TIMING.correctMs
       : PACKAGE_REVEAL_TIMING.audienceMs
-
-  return {
-    state,
-    cue: input.elapsedMs <= at + 500 ? cue : undefined,
-  }
+  return { state, cue: input.elapsedMs <= at + 500 ? cue : undefined }
 }
 
 export interface PackageTimerAudioState {

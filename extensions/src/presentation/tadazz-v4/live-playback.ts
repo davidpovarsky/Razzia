@@ -45,3 +45,17 @@ export function scenePlaybackFor(
     countdownRemainingMs,
   }
 }
+
+/** Reconcile authoritative transport edges without restarting ordinary running snapshots. */
+export function resultElapsedMsToReconcile(
+  previous: TadazzV4LivePlayback | undefined,
+  next: TadazzV4LivePlayback | undefined,
+): number | undefined {
+  if (!next || !Number.isFinite(next.resultElapsedMs)) return undefined
+  const reconnected =
+    next.transportKey !== undefined &&
+    next.transportKey !== previous?.transportKey
+  return next.paused || next.paused !== previous?.paused || reconnected
+    ? Math.max(0, next.resultElapsedMs ?? 0)
+    : undefined
+}

@@ -125,10 +125,10 @@ describe("host-owned package result milestones", () => {
       now: 20000,
       paused: false,
     })
-    expect(resume.elapsedMs).toBe(1500)
+    expect(resume.elapsedMs).toBe(2999)
     const progress = advancePackageRevealClock(resume, {
       identity: initial.identity,
-      now: 21500,
+      now: 20001,
       paused: false,
     })
     expect(progress.elapsedMs).toBe(3000)
@@ -340,5 +340,156 @@ describe("package preview native audio clock", () => {
         }).cue,
       ).toBeUndefined()
     }
+  })
+})
+
+describe("authoritative package clock reconciliation", () => {
+  it("restores the server embargo on a delayed pause and resumes from its sample", () => {
+    const local = advancePackageRevealClock(null, {
+      identity: "q",
+      now: 4000,
+      elapsedMs: 3200,
+      paused: false,
+    })
+    const held = advancePackageRevealClock(local, {
+      identity: "q",
+      now: 4100,
+      elapsedMs: 1135,
+      paused: true,
+    })
+    expect(held.elapsedMs).toBe(1135)
+    expect(
+      packageRevealStage({ elapsedMs: held.elapsedMs, hasCorrectAnswer: true }),
+    ).toBe("audience")
+    const stillHeld = advancePackageRevealClock(held, {
+      identity: "q",
+      now: 9000,
+      elapsedMs: 1135,
+      paused: true,
+    })
+    expect(stillHeld.elapsedMs).toBe(1135)
+    const resumed = advancePackageRevealClock(stillHeld, {
+      identity: "q",
+      now: 10000,
+      elapsedMs: 1150,
+      paused: false,
+    })
+    expect(resumed.elapsedMs).toBe(1150)
+    const presence = advancePackageRevealClock(resumed, {
+      identity: "q",
+      now: 10100,
+      elapsedMs: 0,
+      paused: false,
+    })
+    expect(presence.elapsedMs).toBe(1250)
+  })
+  it("seeks the same result only when the transport connection changes", () => {
+    const local = advancePackageRevealClock(null, {
+      identity: "q",
+      transportKey: "first",
+      now: 4000,
+      elapsedMs: 3200,
+      paused: false,
+    })
+    const sameConnection = advancePackageRevealClock(local, {
+      identity: "q",
+      transportKey: "first",
+      now: 4100,
+      elapsedMs: 600,
+      paused: false,
+    })
+    expect(sameConnection.elapsedMs).toBe(3300)
+    const reconnected = advancePackageRevealClock(sameConnection, {
+      identity: "q",
+      transportKey: "second",
+      now: 4200,
+      elapsedMs: 600,
+      paused: false,
+    })
+    expect(reconnected.identity).toBe("q")
+    expect(reconnected.elapsedMs).toBe(600)
+    expect(
+      advancePackageRevealClock(reconnected, {
+        identity: "q",
+        transportKey: "second",
+        now: 4300,
+        elapsedMs: 20,
+        paused: false,
+      }).elapsedMs,
+    ).toBe(700)
+  })
+  it("keeps invalid authoritative samples out of an existing clock", () => {
+    const initial = advancePackageRevealClock(null, {
+      identity: "q",
+      now: 1000,
+      elapsedMs: 500,
+      paused: false,
+    })
+    expect(
+      advancePackageRevealClock(initial, {
+        identity: "q",
+        now: 1100,
+        elapsedMs: Number.NaN,
+        paused: true,
+      }).elapsedMs,
+    ).toBe(600)
+    expect(
+      advancePackageRevealClock(initial, {
+        identity: "q",
+        now: 1100,
+        elapsedMs: -10,
+        paused: true,
+      }).elapsedMs,
+    ).toBe(0)
+  })
+  it("does not replay result audio when a reconciled clock moves backwards", () => {
+    const input = {
+      identity: "q",
+      transportKey: "first",
+      enabled: true,
+      paused: false,
+    }
+    const audience = packageRevealAudioTransition(
+      { identity: "q", stage: "pending" },
+      { ...input, stage: "audience", elapsedMs: 201 },
+    )
+    expect(audience.cue).toBeUndefined()
+    const correct = packageRevealAudioTransition(audience.state, {
+      ...input,
+      stage: "correct",
+      elapsedMs: 3000,
+    })
+    expect(correct.cue).toBe("top-pick-reveal")
+    const rewind = packageRevealAudioTransition(correct.state, {
+      ...input,
+      paused: true,
+      stage: "audience",
+      elapsedMs: 1135,
+    })
+    expect(rewind.cue).toBeUndefined()
+    expect(
+      packageRevealAudioTransition(rewind.state, {
+        ...input,
+        stage: "correct",
+        elapsedMs: 3000,
+      }).cue,
+    ).toBeUndefined()
+  })
+  it("silently observes a new connection without changing semantic audio identity", () => {
+    const previous = {
+      identity: "q",
+      transportKey: "old",
+      stage: "audience" as const,
+    }
+    const reconnect = packageRevealAudioTransition(previous, {
+      identity: "q",
+      transportKey: "new",
+      stage: "correct",
+      elapsedMs: 3001,
+      enabled: true,
+      paused: false,
+    })
+    expect(reconnect.state.identity).toBe("q")
+    expect(reconnect.cue).toBeUndefined()
   })
 })
