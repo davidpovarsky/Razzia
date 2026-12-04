@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react"
 import { useReducedMotion } from "motion/react"
+import { useTranslation } from "react-i18next"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import { applicationCardThemeScope } from "../../core/show-library/application-composition-pin"
 import type { ShowThemeRegistry } from "../../core/show-themes/registry"
@@ -78,13 +79,24 @@ function ReadyEditorStage({
   themeRegistry?: ShowThemeRegistry
 }) {
   const [unavailable, setUnavailable] = useState(false)
+  const { t } = useTranslation()
 
   if (unavailable) {
     return fallback
   }
 
   return (
-    <Suspense fallback={fallback}>
+    <Suspense
+      fallback={
+        <div
+          data-editor-preview-loading
+          role="status"
+          className="relative flex h-full min-h-0 w-full flex-1 items-center justify-center text-center"
+        >
+          {t("common:loading", { lng: frame.locale })}
+        </div>
+      }
+    >
       <ApplicationPreviewStage
         frame={frame}
         themeRegistry={themeRegistry}
