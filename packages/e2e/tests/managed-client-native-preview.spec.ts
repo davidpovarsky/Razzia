@@ -507,6 +507,15 @@ test("assigned client rehearses a built-in native game with private audio, then 
           void observed.__qaObservedVerdict({ kind: "personal-correct-cue" })
       })
     })
+    let nativeResultGeometry:
+      | {
+          position: string
+          labelFits: boolean
+          overlaps: string[]
+          winnerFont: number
+          siblingFont: number
+        }
+      | undefined
     let pausedResultMs: number | undefined
     try {
       const player = await participantContext.newPage()
@@ -631,6 +640,58 @@ test("assigned client rehearses a built-in native game with private audio, then 
       await expect(display.locator(".is-correct")).toHaveCount(1, {
         timeout: 8000,
       })
+      nativeResultGeometry = await display.evaluate(() => {
+        const winner = document.querySelector<HTMLElement>(
+          '[data-v4-choice="1"]',
+        )!
+        const badge = winner.querySelector<HTMLElement>(".answer-result-badge")!
+        const label = winner.querySelector<HTMLElement>(".answer-result-label")!
+        const title = winner.querySelector<HTMLElement>(
+          ".answer-title .stage-fit-text",
+        )!
+        const siblingTitle = document.querySelector<HTMLElement>(
+          '[data-v4-choice="0"] .answer-title .stage-fit-text',
+        )!
+        const rect = badge.getBoundingClientRect()
+        const textRect = label.getBoundingClientRect()
+        const overlaps = [
+          ".answer-title",
+          ".result-percentage",
+          ".result-track",
+          ".answer-index",
+        ].filter((selector) => {
+          const element = winner.querySelector(selector)
+          if (!element) return true
+          const other = element.getBoundingClientRect()
+          return (
+            Math.min(rect.right, other.right) -
+              Math.max(rect.left, other.left) >
+              0.5 &&
+            Math.min(rect.bottom, other.bottom) -
+              Math.max(rect.top, other.top) >
+              0.5
+          )
+        })
+        return {
+          position: getComputedStyle(badge).position,
+          labelFits:
+            textRect.left >= rect.left - 0.5 &&
+            textRect.right <= rect.right + 0.5 &&
+            textRect.top >= rect.top - 0.5 &&
+            textRect.bottom <= rect.bottom + 0.5,
+          overlaps,
+          winnerFont: Number.parseFloat(getComputedStyle(title).fontSize),
+          siblingFont: Number.parseFloat(
+            getComputedStyle(siblingTitle).fontSize,
+          ),
+        }
+      })
+      expect(nativeResultGeometry.position).toBe("absolute")
+      expect(nativeResultGeometry.labelFits).toBe(true)
+      expect(nativeResultGeometry.overlaps).toEqual([])
+      expect(nativeResultGeometry.winnerFont).toBeGreaterThanOrEqual(
+        nativeResultGeometry.siblingFont - 0.5,
+      )
       expect(
         await display.evaluate(
           () =>
@@ -683,6 +744,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
           sourceParity: true,
           sourceUnchanged: true,
           pausedLiveResultMs: pausedResultMs,
+          nativeResultGeometry,
           prematureVerdicts,
           playerReconnectedWhilePaused: true,
           liveRoles: ["host", "spectator", "player"],
