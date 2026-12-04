@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "mode": "production_synthetic_tenant_phase1",
+  "applicationRevision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+  "productionUrl": "https://tadazz.com/studio/activity",
+  "completedAt": "2026-12-04T08:10:54.427Z",
+  "passedGroups": 6,
+  "pageErrors": 0,
+  "runnerSha256": "cbe0e00479ff2be600aa5e37b86329a482d58296c6f436fa01f914dcbae358ba",
+  "workerSha256": "9ead3a16d6430eab97aa3dfd98db1c214f236b5e7a3aad2fe58335c5b70cb50b",
+  "runtime": {
+    "playwright": "1.64.0",
+    "chromium": "156.0.8078.4",
+    "revision": 1248
+  },
+  "report": {
+    "path": "docs/activity-intelligence/production-ui-95c5b524.md",
+    "sha256": "55d630e84a526dcabbc0dc4661d6c08b8b28d82464a34ef28a43db50fabcad90"
+  },
+  "visualReview": {
+    "reviewer": "e_admin_ui",
+    "result": "passed",
+    "images": [
+      "synthetic-customer-timeline.png",
+      "synthetic-funnel.png",
+      "synthetic-live-detail.png",
+      "synthetic-overview-desktop.png",
+      "synthetic-overview-hebrew-ipad.png",
+      "synthetic-overview-mobile.png",
+      "synthetic-scoped-errors.png"
+    ]
+  },
+  "privacyReview": {
+    "result": "passed",
+    "customerData": "synthetic QA only",
+    "credentials": "absent",
+    "pngTextMetadata": "absent"
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 513,
+      "sha256": "c8aa6ba85be183b581c9658d63816a5c6adde7e436f7dc4e117a313102871fd3"
+    },
+    {
+      "name": "release-handoff.json",
+      "bytes": 417,
+      "sha256": "b64eb3eeb9a5993caa41bb0756536b4ef30e625ce67f2a88ee296996e97a344d"
+    },
+    {
+      "name": "result.json",
+      "bytes": 1411,
+      "sha256": "4de1178bed80bec4696930307403738d5d221e20b5a88ae99dcfa710186289e2"
+    },
+    {
+      "name": "synthetic-customer-timeline.png",
+      "bytes": 329604,
+      "sha256": "806f45f9bd5ffd8becc9b040c8716be9346dc095552ad230afe944e8659b7640"
+    },
+    {
+      "name": "synthetic-funnel.png",
+      "bytes": 283014,
+      "sha256": "efd956f4ec211ec2fee9b47e5d8154052a166fc6a52a146195949a336201a24e"
+    },
+    {
+      "name": "synthetic-live-detail.png",
+      "bytes": 217163,
+      "sha256": "050eca0f48fe4b3a5d0fcb072dc630798f2cd8b20e116cd7e19d300d6ec2c38f"
+    },
+    {
+      "name": "synthetic-overview-desktop.png",
+      "bytes": 282141,
+      "sha256": "fcfee3557e1ed0df53560cb416a2e7ce9db8641fd464ad1983152440abcfbe4d"
+    },
+    {
+      "name": "synthetic-overview-hebrew-ipad.png",
+      "bytes": 204636,
+      "sha256": "f257f5cc7da1c2307c06e89ab6c971071e0d79808cf6cea67feb2497624fc8ed"
+    },
+    {
+      "name": "synthetic-overview-mobile.png",
+      "bytes": 88250,
+      "sha256": "d33bd265f76de04e090db758d411d845889fc9b5c0396a0ad5046ffb471cc2a8"
+    },
+    {
+      "name": "synthetic-scoped-errors.png",
+      "bytes": 297719,
+      "sha256": "ad1ba62dd4331ef9a6df418fe33b140d3f4fd3cc5a9dd6a6ccdd3ce491cb5c7b"
+    },
+    {
+      "name": "worker-receipt.json",
+      "bytes": 435,
+      "sha256": "514d5591c21e10142a20c4a2602e18b8331e7f154ccff4dbc10ad3ee16f37da6"
+    }
+  ]
+}

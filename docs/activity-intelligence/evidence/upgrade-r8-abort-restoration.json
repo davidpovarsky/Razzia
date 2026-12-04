@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "task": "1221154715625729",
+  "applicationRevision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+  "attempt": "r8",
+  "finalAcceptance": false,
+  "activation": {
+    "admissionResumed": false,
+    "failureType": "RuntimeError",
+    "format": "tadazz-activity-upgrade-v1",
+    "image": "sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712",
+    "maintenanceRetainedForRecovery": true,
+    "previousContainer": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "previousImage": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "recoveryFailedBeforeBaseline": true,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "startedAt": 1796370026.1138823,
+    "success": false,
+    "transaction": "14a1dd491ebb41859c7e5719cfb69e13"
+  },
+  "worker": {
+    "phase": "activate",
+    "startedAt": 1796370025.6766605,
+    "pid": 3464316,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "success": false,
+    "exitCode": 1,
+    "finishedAt": 1796370029.2176027
+  },
+  "refusal": {
+    "reason": "A named source sidecar appeared; refusing recovery",
+    "location": "recover-account-wal.py: prepare, before any source file open/capture/SQLite or container stop",
+    "sourceRecoveryStarted": false,
+    "sourceDataMutated": false
+  },
+  "gate": {
+    "ready": true,
+    "remainingConnections": 0,
+    "activeRooms": 0,
+    "nativeAdmissionHeldBeforeBarrier": true,
+    "nginxConfigurationUnchanged": true,
+    "nativeProcessUnchanged": true,
+    "ownedRulesRestorationVerified": true,
+    "restorationErrors": [],
+    "maintenanceRetainedForAccountRecovery": true,
+    "checkedAt": 1796370029.0001862
+  },
+  "restoration": {
+    "success": true,
+    "finishedAt": 1796370200.3082805,
+    "failedTransaction": "14a1dd491ebb41859c7e5719cfb69e13",
+    "originalContainer": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "originalImage": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "originalNativePid": 3453433,
+    "originalNativeStartTicks": 260394689,
+    "sameOriginalProcessNeverStopped": true,
+    "sourceRecoveryNeverOpenedOrMutated": true,
+    "namedSidecarsUntouched": true,
+    "ownedAdmissionRulesAbsent": true,
+    "originalCaddyRuntimeRestored": true,
+    "persistentCaddyUnchanged": true,
+    "ownedNativeFlagRemoved": true,
+    "admissionResumed": true,
+    "publicHealthStatus": 200
+  },
+  "namedGeneration": {
+    "observedAt": 1796370314.3315225,
+    "noLiveSqliteConnectionOpened": true,
+    "stableDoubleRead": true,
+    "rollbackJournalAbsent": true,
+    "namedWalEmpty": true,
+    "walBytes": 0,
+    "shmBytes": 32768,
+    "shmSha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+    "header": {
+      "headerCopiesEqual": true,
+      "version": 3007000,
+      "change": 0,
+      "initialized": 1,
+      "bigEndianChecksum": 0,
+      "pageSize": 0,
+      "mxFrame": 0,
+      "nPage": 0,
+      "headerChecksumValid": true,
+      "checkpointBackfill": 0
+    },
+    "externalHolderCount": 0,
+    "sourceLockCount": 0
+  },
+  "availabilityNote": "The owned public maintenance response was retained after refusal and removed by verified pre-stop restoration about three minutes later. The same original native process remained running throughout. This attempt is not presented as an uninterrupted HTTP rollout."
+}

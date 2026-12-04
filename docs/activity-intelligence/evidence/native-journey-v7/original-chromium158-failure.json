@@ -1,0 +1,13 @@
+{
+  "error": "TimeoutError: page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n  - waiting for fonts to load...\n  - fonts loaded\n",
+  "stack": "page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n  - waiting for fonts to load...\n  - fonts loaded\n\n    at capture (/mnt/development/projects/tadazz-activity-intelligence-20261204-8202013c/scripts/activity/journey-acceptance.mjs:96:16)\n    at /mnt/development/projects/tadazz-activity-intelligence-20261204-8202013c/scripts/activity/journey-acceptance.mjs:326:9",
+  "checks": [
+    "Native authenticated quiz create, edit, save and readback; real persisted producer events",
+    "Client entry opened with consent; no accepted-code or room-success event inferred from a page view",
+    "Real browser code redemption, assigned library and consent-session continuity"
+  ],
+  "pageErrors": [],
+  "captureFailed": true,
+  "quizId": "DerPeZpO8-jO8iBVtot2C",
+  "clientId": "d3a6cfae-7b84-47bf-ac23-c3f4f499846a"
+}

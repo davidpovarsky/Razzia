@@ -1,0 +1,10 @@
+{
+  "mode": "production_synthetic_tenant_phase1",
+  "completedAt": "2026-12-04T06:04:44.080Z",
+  "stage": "default-and-consent",
+  "code": "acceptance-deadline",
+  "checks": [
+    "Verified synthetic account and exact single-tenant administrator scope"
+  ],
+  "pageErrors": 0
+}

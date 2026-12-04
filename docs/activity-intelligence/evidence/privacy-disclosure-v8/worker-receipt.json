@@ -1,0 +1,17 @@
+{
+  "owner": "e_admin_ui",
+  "mode": "synthetic_isolated_privacy_disclosure",
+  "runnerSha256": "8212a20a5d431186b9608e796209ba67aef999ff9df498bae04258b227f31b9d",
+  "sourceHashes": {
+    "extensions/src/site/web/marketing/legal-policies.public.ts": "e815c5b4e66e109ad2d12843b325c8dc711dd30ea71dbba3b62f03ecf2ceed4d",
+    "extensions/src/site/web/activity/ActivityPrivacy.tsx": "4a4b520ebcfb3e1aedfb76873db92a56760527ded742d63436e68218dd8b223e"
+  },
+  "workerPid": 981347,
+  "status": "completed",
+  "startedAt": "2026-12-04T07:19:10Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "remainingOwnedPids": [],
+  "completedAt": "2026-12-04T07:19:59Z",
+  "success": true
+}

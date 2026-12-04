@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic_acceptance_real_journey",
+  "applicationRevision": "6af32610a0d2f2e8c183defdbc6a4d184caff270",
+  "completedAt": "2026-12-04T06:50:59.631Z",
+  "passedGroups": 8,
+  "pageErrors": 0,
+  "runnerSha256": "c49547355b2b320b916e9ac82133bedbc43f0a5ccca0737f9068a7a8243972a3",
+  "runtime": {
+    "playwright": "1.64.0",
+    "chromium": "156.0.8078.4",
+    "browserRevision": 1248,
+    "executableKind": "official_chromium_headless_shell"
+  },
+  "originalAttempt": {
+    "status": "failed",
+    "completedGroups": 3,
+    "failure": "owned-preview screenshot timeout",
+    "browser": "Sparticuz Chromium158",
+    "receipt": "original-chromium158-failure.json"
+  },
+  "visualReview": {
+    "reviewer": "e_admin_ui",
+    "result": "passed",
+    "scope": "Both original synthetic viewport PNGs; visible Room ended and original owned preview"
+  },
+  "privacyReview": {
+    "result": "passed",
+    "jsonSecretsAndJwt": "absent",
+    "emails": "reserved synthetic example.test only",
+    "pngTextMetadata": "absent",
+    "realCustomerData": "absent"
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2585,
+      "sha256": "12bc689bcefc5e8f8f319d2a6c8e21af08b913afc8d3f8e1a9733f44cfff44a0"
+    },
+    {
+      "name": "original-chromium158-failure.json",
+      "bytes": 1092,
+      "sha256": "c330432b72223fa8a9eb313f640b75d8f6f56af965f554060ce2e798a38c100d"
+    },
+    {
+      "name": "result.json",
+      "bytes": 8674,
+      "sha256": "f327a42d5b0c99fe10524c31912da32daef3eebba05d693af1b813c69ae146bd"
+    },
+    {
+      "name": "synthetic-client-timeline.png",
+      "bytes": 300123,
+      "sha256": "dfaca8c9248971aef7baacf87c3029e0ac08996388f918c69e5360a9e5ae15e3"
+    },
+    {
+      "name": "synthetic-owned-preview.png",
+      "bytes": 768069,
+      "sha256": "1d0a272b8d42e0998ed488fe8e112abcb276afc930fbb942245280a5678befe1"
+    },
+    {
+      "name": "worker-receipt.json",
+      "bytes": 356,
+      "sha256": "0b0c129870dd434343f4667c7c7814a93652c9b548d3c77f879c99621ddfd14e"
+    }
+  ]
+}

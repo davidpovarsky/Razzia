@@ -1,0 +1,331 @@
+{
+  "mode": "synthetic_acceptance_real_journey",
+  "completedAt": "2026-12-04T06:50:59.631Z",
+  "checks": [
+    "Native authenticated quiz create, edit, save and readback; real persisted producer events",
+    "Client entry opened with consent; no accepted-code or room-success event inferred from a page view",
+    "Real browser code redemption, assigned library and consent-session continuity",
+    "Original owned preview reaches ready renderer; source retrieval and browser viewing remain separate from live rooms",
+    "Client launches exactly one real room; an authenticated participant joins through admission ticket and Socket.IO",
+    "Real room start, participant answer, host progression and final result; started/ended metrics verified",
+    "All journey business events marked automated_test, excluded from customer totals, emitted once and free of code/content/credentials",
+    "Admin authorized directory name search and client timeline render the actual completed game"
+  ],
+  "quizId": "FD_dnNRsryKzSqRSjfpKe",
+  "clientId": "ef121f2e-603b-43fb-9b0e-f1f6e1eae6c4",
+  "roomId": "01a23fd1-c7ac-7058-b4e0-64666b036daa",
+  "events": [
+    {
+      "name": "room.ended",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": "live",
+      "metadata": {
+        "participantCount": 1,
+        "peakParticipants": 1,
+        "durationMs": 3559,
+        "status": "ended",
+        "reasonCode": "none"
+      }
+    },
+    {
+      "name": "room.started",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": "live",
+      "metadata": {
+        "participantCount": 1,
+        "peakParticipants": 1,
+        "status": "playing"
+      }
+    },
+    {
+      "name": "player.joined",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": "live",
+      "metadata": {
+        "participantCount": 1,
+        "peakParticipants": 1,
+        "status": "lobby",
+        "transport": "web"
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 8.18,
+        "statusCode": 200,
+        "available": true
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 5.74,
+        "statusCode": 200,
+        "available": true
+      }
+    },
+    {
+      "name": "page.viewed",
+      "source": "browser",
+      "evidence": "browser_observed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "pageKey": "game"
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 4.13,
+        "statusCode": 200,
+        "available": true
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 2.35,
+        "statusCode": 200,
+        "available": true
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 27.48,
+        "statusCode": 201,
+        "available": true
+      }
+    },
+    {
+      "name": "client.interaction.observed",
+      "source": "browser",
+      "evidence": "browser_observed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "pageKey": "client_games",
+        "action": "launch"
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 58.43,
+        "statusCode": 201,
+        "available": true
+      }
+    },
+    {
+      "name": "client.game.opened",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": "live",
+      "metadata": {
+        "pageKey": "game"
+      }
+    },
+    {
+      "name": "game.launched",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": "live",
+      "metadata": {
+        "status": "lobby"
+      }
+    },
+    {
+      "name": "room.created",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": "live",
+      "metadata": {
+        "participantCount": 0,
+        "peakParticipants": 0,
+        "status": "lobby"
+      }
+    },
+    {
+      "name": "editor.previewed",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": "preview",
+      "metadata": {
+        "pageKey": "editor"
+      }
+    },
+    {
+      "name": "editor.previewed",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": "preview",
+      "metadata": {
+        "pageKey": "editor"
+      }
+    },
+    {
+      "name": "editor.previewed",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": "preview",
+      "metadata": {
+        "pageKey": "editor"
+      }
+    },
+    {
+      "name": "client.interaction.observed",
+      "source": "browser",
+      "evidence": "browser_observed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "pageKey": "client_games",
+        "action": "continue"
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 4.83,
+        "statusCode": 200,
+        "available": true
+      }
+    },
+    {
+      "name": "health.sample",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "observed",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "component": "api",
+        "latencyMs": 11.09,
+        "statusCode": 200,
+        "available": true
+      }
+    },
+    {
+      "name": "client.code.redeemed",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "provenance": "managed_client_sessions",
+        "method": "code"
+      }
+    },
+    {
+      "name": "client.game.assigned",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "provenance": "managed_client_games",
+        "assignmentCount": 1
+      }
+    },
+    {
+      "name": "editor.saved",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "itemCount": 1
+      }
+    },
+    {
+      "name": "editor.created",
+      "source": "server",
+      "evidence": "server_confirmed",
+      "outcome": "success",
+      "actorClass": "automated_test",
+      "mode": null,
+      "metadata": {
+        "itemCount": 1
+      }
+    }
+  ],
+  "pageErrors": [],
+  "fixture": {
+    "mode": "synthetic_acceptance",
+    "adminId": "dec7d3c4-e26c-4cba-b8e6-6511d435aec9",
+    "customerId": "e40f3d54-a555-4ef5-b82e-3373ceebde42",
+    "adminEmail": "activity-admin@example.test",
+    "customerEmail": "activity-customer@example.test",
+    "port": 49481
+  }
+}

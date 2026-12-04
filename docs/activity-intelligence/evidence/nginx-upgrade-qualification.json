@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "task": "1221154715625729",
+  "applicationRevision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+  "scope": "Isolated exact-base-image nginx configuration qualification; no production data or live configuration mutations.",
+  "initialStage": {
+    "success": false,
+    "reason": "Qualification fixture omitted actual nginx runtime directories and root lacked DAC override across the image-owned runtime prefix.",
+    "exactDiagnostic": {
+      "id": "7c47d7575e57bfc8759eaa7f679ce5a7d2f0536324da394266444d2aa1bc6569",
+      "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+      "network": "none",
+      "mounts": [],
+      "exitCode": 1,
+      "stderr": "nginx: [alert] could not open error log file: open() \"/var/lib/nginx/logs/error.log\" failed (13: Permission denied)\nnginx: the configuration file /etc/nginx/nginx.conf syntax is ok\n2026/12/04 07:26:25 [emerg] 1#1: open() \"/run/nginx/nginx.pid\" failed (2: No such file or directory)\nnginx: configuration file /etc/nginx/nginx.conf test failed\n",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0
+    },
+    "noPublicMutation": {
+      "unchangedBaseRunning": true,
+      "nativeDrainFlagPresent": false,
+      "stagedImageDirectoryPresent": false,
+      "qualificationPresent": false,
+      "deploymentReceiptPresent": false,
+      "ownedIsolatedNginxNames": ""
+    }
+  },
+  "nonRootProbe": {
+    "success": false,
+    "user": "100:101",
+    "reason": "The unchanged /etc/nginx/http.d/00-tadazz-security-headers.conf is root-readable; nginx configuration testing as the worker user cannot read it.",
+    "ownedFixtureRemoved": true
+  },
+  "acceptedProbe": {
+    "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "network": "none",
+    "readOnlyRootfs": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "user": "",
+    "bindMountCount": 0,
+    "tmpfs": {
+      "/run/nginx": "rw,nosuid,nodev,size=1048576,mode=0755,uid=0,gid=0",
+      "/var/lib/nginx": "rw,nosuid,nodev,size=1048576,mode=0755,uid=0,gid=0",
+      "/var/lib/nginx/logs": "rw,nosuid,nodev,size=1048576,mode=0755,uid=0,gid=0",
+      "/var/lib/nginx/tmp": "rw,nosuid,nodev,size=1048576,mode=0755,uid=0,gid=0",
+      "/var/lib/nginx/tmp/client_body": "rw,nosuid,nodev,size=1048576,mode=0700,uid=100,gid=101",
+      "/var/lib/nginx/tmp/fastcgi": "rw,nosuid,nodev,size=1048576,mode=0700,uid=100,gid=101",
+      "/var/lib/nginx/tmp/proxy": "rw,nosuid,nodev,size=1048576,mode=0700,uid=100,gid=101",
+      "/var/lib/nginx/tmp/scgi": "rw,nosuid,nodev,size=1048576,mode=0700,uid=100,gid=101",
+      "/var/lib/nginx/tmp/uwsgi": "rw,nosuid,nodev,size=1048576,mode=0700,uid=100,gid=101",
+      "/var/log/nginx": "rw,nosuid,nodev,size=1048576,mode=0755,uid=0,gid=0"
+    },
+    "exitCode": 0,
+    "stderr": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n",
+    "configurationSha256": "d030430a03077f5a4d9c6b1c5b1082810e7f57930ba61c8e5b5f7f8e711493d0",
+    "stdoutBytes": 18270,
+    "finishedAt": 1796369509.6151783,
+    "success": true,
+    "ownedFixtureRemoved": true
+  }
+}

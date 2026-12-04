@@ -93,6 +93,20 @@ let browser,
 let captureFailed = false
 const capture = async (page, path) => {
   try {
+    let foregroundDeadline
+    try {
+      await Promise.race([
+        page.bringToFront(),
+        new Promise((_, reject) => {
+          foregroundDeadline = setTimeout(
+            () => reject(new Error("Screenshot foreground timed out")),
+            10000,
+          )
+        }),
+      ])
+    } finally {
+      clearTimeout(foregroundDeadline)
+    }
     await page.screenshot({
       path,
       fullPage: false,

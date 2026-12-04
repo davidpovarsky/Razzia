@@ -1,0 +1,20 @@
+{
+  "mode": "synthetic_isolated_privacy_disclosure_acceptance",
+  "completedAt": "2026-12-04T07:19:59.196Z",
+  "checks": [
+    "en: translated notice expands and scrolls from the keyboard, uses the correct language/direction, fits the viewport and creates no optional event or cookie",
+    "en: keyboard-activated policy link reaches the published anchored disclosure; choosing essential only still creates no optional event or identifier",
+    "he: translated notice expands and scrolls from the keyboard, uses the correct language/direction, fits the viewport and creates no optional event or cookie",
+    "he: keyboard-activated policy link reaches the published anchored disclosure; choosing essential only still creates no optional event or identifier"
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "synthetic-privacy-notice-en.png",
+    "synthetic-published-privacy-policy.png",
+    "synthetic-privacy-notice-he.png"
+  ],
+  "sourceHashes": {
+    "extensions/src/site/web/marketing/legal-policies.public.ts": "e815c5b4e66e109ad2d12843b325c8dc711dd30ea71dbba3b62f03ecf2ceed4d",
+    "extensions/src/site/web/activity/ActivityPrivacy.tsx": "4a4b520ebcfb3e1aedfb76873db92a56760527ded742d63436e68218dd8b223e"
+  }
+}

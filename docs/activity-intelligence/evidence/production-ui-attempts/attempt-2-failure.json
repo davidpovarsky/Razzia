@@ -1,0 +1,16 @@
+{
+  "mode": "production_synthetic_tenant_phase1",
+  "completedAt": "2026-12-04T06:12:35.663Z",
+  "stage": "default-and-consent",
+  "substep": "response-inspections",
+  "code": "activity-response-finish-timeout",
+  "checks": [
+    "Verified synthetic account and exact single-tenant administrator scope"
+  ],
+  "pageErrors": 0,
+  "cancelledResponses": 0,
+  "responseProblem": {
+    "endpoint": "collect",
+    "code": "activity-response-finish-timeout"
+  }
+}

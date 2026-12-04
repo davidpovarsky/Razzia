@@ -1,0 +1,13 @@
+{
+  "owner": "e_admin_ui",
+  "runnerSha256": "c49547355b2b320b916e9ac82133bedbc43f0a5ccca0737f9068a7a8243972a3",
+  "workerPid": 925809,
+  "status": "completed",
+  "startedAt": "2026-12-04T06:50:05Z",
+  "nodePid": 925810,
+  "exitCode": 0,
+  "timedOut": false,
+  "remainingOwnedPids": [],
+  "cleanupRequired": false,
+  "completedAt": "2026-12-04T06:51:03Z"
+}

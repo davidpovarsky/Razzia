@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "purpose": "Reproduce the same-process raw snapshot releasing native SQLite file locks",
+  "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+  "runtime": { "node": "v24.22.1", "sqlite": "3.53.4" },
+  "isolation": {
+    "syntheticOnly": true,
+    "network": "none",
+    "readOnlyContainerRoot": true,
+    "productionMounts": false,
+    "productionProcessChanges": false,
+    "droppedCapabilities": "ALL",
+    "noNewPrivileges": true
+  },
+  "checks": [
+    {
+      "variant": "control",
+      "afterCreate": { "namedWalAndShm": [true, true], "nativeDisabled": 0, "nativeSessionValid": true },
+      "afterRevoke": { "namedWalAndShm": [true, true], "nativeDisabled": 1, "nativeSessionValid": false },
+      "freshConnectionAfterRevoke": { "disabled": 1, "sessions": 0 },
+      "exit": 0
+    },
+    {
+      "variant": "raw-all",
+      "afterCreate": { "namedWalAndShm": [false, false], "nativeDisabled": 0, "nativeSessionValid": true },
+      "afterRevoke": { "namedWalAndShm": [false, false], "nativeDisabled": 0, "nativeSessionValid": true },
+      "freshConnectionAfterRevoke": { "disabled": 1, "sessions": 0 },
+      "exit": 0
+    }
+  ],
+  "ownedContainersRemoved": true,
+  "ownedTemporaryDirectoryRemoved": true,
+  "conclusion": "Closing raw main/WAL/SHM descriptors from the SQLite-owning process permits external connection cleanup to detach live sidecars; native authentication then retains a different view from fresh connections.",
+  "primaryReference": "https://www.sqlite.org/howtocorrupt.html#posix_advisory_locks_canceled_by_a_separate_thread_doing_close_",
+  "scope": "This is isolated reproduction evidence, not a receipt of production recovery or post-fix revocation."
+}

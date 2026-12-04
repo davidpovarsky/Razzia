@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic_isolated_privacy_disclosure_acceptance",
+  "completedAt": "2026-12-04T07:19:59.196Z",
+  "passedGroups": 4,
+  "pageErrors": 0,
+  "sourceHashes": {
+    "extensions/src/site/web/marketing/legal-policies.public.ts": "e815c5b4e66e109ad2d12843b325c8dc711dd30ea71dbba3b62f03ecf2ceed4d",
+    "extensions/src/site/web/activity/ActivityPrivacy.tsx": "4a4b520ebcfb3e1aedfb76873db92a56760527ded742d63436e68218dd8b223e"
+  },
+  "runnerSha256": "8212a20a5d431186b9608e796209ba67aef999ff9df498bae04258b227f31b9d",
+  "runtime": {
+    "playwright": "1.64.0",
+    "chromium": "156.0.8078.4",
+    "revision": 1248
+  },
+  "visualReview": {
+    "reviewer": "e_admin_ui",
+    "result": "passed",
+    "screenshots": [
+      "synthetic-privacy-notice-en.png",
+      "synthetic-published-privacy-policy.png",
+      "synthetic-privacy-notice-he.png"
+    ]
+  },
+  "privacyReview": "passed; public disclosure and empty login forms only; no credentials/customer data",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2240,
+      "sha256": "f2368c31f8c2d348356ae4ab33bd225f03c9f1bf148979fc689a351a12f8c801"
+    },
+    {
+      "name": "result.json",
+      "bytes": 1217,
+      "sha256": "5c7a2e07afe218251f3d7625bea408bf5ee4d7e6a98de06f32012dc1277bb07a"
+    },
+    {
+      "name": "synthetic-privacy-notice-en.png",
+      "bytes": 201457,
+      "sha256": "84b5f1f4e5b1228ccff9f39aea6e2fd335754d8c6895f09d3936279396f8bec9"
+    },
+    {
+      "name": "synthetic-privacy-notice-he.png",
+      "bytes": 87173,
+      "sha256": "8ad487e4a1b0d8a8050f195680b9cf2bfdde819857f135a630a877180264981a"
+    },
+    {
+      "name": "synthetic-published-privacy-policy.png",
+      "bytes": 178892,
+      "sha256": "fda76457bf05e190eb36a61d0ad3914375b9a9bbf4eef57e5036a94f7aeb4595"
+    },
+    {
+      "name": "worker-receipt.json",
+      "bytes": 663,
+      "sha256": "7aba13f3fe500ecd45b26051f9bc0dce52bf2a19fb949a6eda02dec61014e8f4"
+    }
+  ]
+}

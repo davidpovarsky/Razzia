@@ -1,0 +1,432 @@
+{
+  "format": "tadazz.activity.final-production-acceptance.v1",
+  "finalAcceptance": true,
+  "assembledAtUtc": "2026-12-04T08:25:59.314Z",
+  "task": {
+    "asana": "1221154715625729",
+    "url": "https://app.asana.com/1/1219597879016953/project/1219846276680200/task/1221154715625729"
+  },
+  "publicInterface": "https://tadazz.com/studio/activity",
+  "publicHebrewInterface": "https://tadazz.com/studio/activity?lng=he",
+  "source": {
+    "repository": "davidpovarsky/Razzia",
+    "branch": "chatgpt/tadazz-activity-intelligence-20261204-8202013c",
+    "applicationRevision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "publishedOperatorRevision": "796758bbdb35ca2122e8eb125be7e1ef64bbaab1",
+    "interveningProductionRevisionIntegrated": "9d92aa5891af7fe9bcfc14009ee5b831d025aa22",
+    "initialActivityMergeRevision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+    "accountStartupLockFixRevision": "6af32610a0d2f2e8c183defdbc6a4d184caff270",
+    "finalEvidenceCommitContainsThisReceipt": true,
+    "unrelatedMainHistoryRewritten": false
+  },
+  "artifact": {
+    "archive": "integrated-release.tgz",
+    "bytes": 11120737,
+    "sha256": "5ac7e559a9e2a3eb71050f07598ae85f9519553db0616cab2b72ee3666a11d52",
+    "manifestSha256": "534cf45248fd9459f9d24cfabd5dc28eda2ec2717045aa25c173fd67f19bebc9",
+    "nativeHostSha256": "f1e2b5a45a24f9247134744095d8525c25f829d753838eb8992737b141af7d05",
+    "applicationFiles": 129,
+    "sourceInputHashesVerified": 1731,
+    "encryptedApplicationArchiveVerifiedByReadbackAndIndependentRestore": true,
+    "customerConfigurationOrBackupIncludedInArchive": false,
+    "upgradeOperatorSha256": "67e3529a2b315b7ddada1327750ce125cff8f1145defeb43e930583fc1f2bbd2",
+    "recoveryHelperSha256": "db11c331b72e06b07f3358fd684868f9b273a73f46b464249c1cc8ca1abfb210"
+  },
+  "qualification": {
+    "qualified": true,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "image": "sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712",
+    "baseContainer": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "baseImage": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "bundleSha256": "5ac7e559a9e2a3eb71050f07598ae85f9519553db0616cab2b72ee3666a11d52",
+    "manifestSha256": "534cf45248fd9459f9d24cfabd5dc28eda2ec2717045aa25c173fd67f19bebc9",
+    "checkedRoutes": 138
+  },
+  "deployment": {
+    "accountRecovery": {
+      "allNonFixtureTablesPreserved": true,
+      "databaseReplacedOrRestored": false,
+      "finalNonFixtureViewsEqual": true,
+      "finalOrphanStatePreserved": true,
+      "orphanWalReplayVerified": true,
+      "ownedFixturesRevoked": true,
+      "prepared": true
+    },
+    "admissionResumed": true,
+    "caddyConfigurationUnchanged": true,
+    "checkedRoutes": 138,
+    "container": "3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920",
+    "customerFilesUnchanged": true,
+    "existingSecretsPreserved": true,
+    "finishedAt": 1796371540.4320824,
+    "format": "tadazz-activity-upgrade-v1",
+    "gateCleanupVerified": true,
+    "gateTransaction": "fae169bea0b444c3ab3a10d9b70923e2",
+    "image": "sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712",
+    "onlyRevisionEnvironmentChanged": true,
+    "phoneGatewayUnchanged": true,
+    "phoneProxyUnchanged": true,
+    "previousContainer": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "previousImage": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "privateBackupSha256": "56f4b1cb48a04ef6da07729401b1674f3cf0c09de4bda487fff89b1b3ef2f165",
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "sourceRowsUnchanged": true,
+    "startedAt": 1796371519.9774492,
+    "success": true,
+    "transaction": "0c9845c316db436cb2d807cd2db15a7c",
+    "completedAtUtc": "2026-12-04T08:05:40.432Z",
+    "completedAtUserTimezone": "2026-12-04T10:05:40.432+02:00",
+    "userTimezone": "Asia/Hebron",
+    "durationSeconds": 20.455,
+    "activeGameForcedToStop": false
+  },
+  "accountRecovery": {
+    "allNonFixtureTablesPreserved": true,
+    "at": 1796371523.9492493,
+    "databaseReplacedOrRestored": false,
+    "finalNonFixtureViewsEqual": true,
+    "finalOrphanStatePreserved": true,
+    "fixtureAccountsDisabled": true,
+    "fixtureSessionsRemoved": true,
+    "namedGenerationMode": "empty_readonly",
+    "namedGenerationPreserved": true,
+    "oldNativeProcessStoppedBeforeMutation": true,
+    "previousContainer": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "sourceTables": 10,
+    "success": true
+  },
+  "actualProductionUi": {
+    "success": true,
+    "completedAtUtc": "2026-12-04T08:10:54.427Z",
+    "passedGroups": 6,
+    "checks": [
+      "Verified synthetic account and exact single-tenant administrator scope",
+      "Production environment/customer defaults exclude QA; optional page observation begins only after consent",
+      "Actual consented page navigation arrives through live SSE; stored evidence and pause/resume verified",
+      "All five scoped views and client timeline reachable; global infrastructure stays restricted",
+      "Cross-tenant filter denied in the native UI; reset restores production/customer defaults",
+      "390px mobile navigation/fit and 834px Hebrew RTL verified with labelled synthetic screenshots"
+    ],
+    "consentedCollectorPosts": 3,
+    "acceptedCollectorPosts": 3,
+    "pageErrors": 0,
+    "cancelledResponses": 0,
+    "syntheticTenantOnly": true,
+    "realOwnerSessionMinted": false,
+    "allOwnedBrowserProcessesClosed": true,
+    "report": "../production-ui-95c5b524.md",
+    "manifest": "production-ui-95c5b524/manifest.json",
+    "manifestSha256": "2022fe7de0147b6f96db1bf119706530f542868c6384b5408155212fec081322",
+    "resultSha256": "4de1178bed80bec4696930307403738d5d221e20b5a88ae99dcfa710186289e2",
+    "originalScreenshotCount": 7,
+    "originalScreenshotHashes": [
+      {
+        "name": "synthetic-customer-timeline.png",
+        "bytes": 329604,
+        "sha256": "806f45f9bd5ffd8becc9b040c8716be9346dc095552ad230afe944e8659b7640"
+      },
+      {
+        "name": "synthetic-funnel.png",
+        "bytes": 283014,
+        "sha256": "efd956f4ec211ec2fee9b47e5d8154052a166fc6a52a146195949a336201a24e"
+      },
+      {
+        "name": "synthetic-live-detail.png",
+        "bytes": 217163,
+        "sha256": "050eca0f48fe4b3a5d0fcb072dc630798f2cd8b20e116cd7e19d300d6ec2c38f"
+      },
+      {
+        "name": "synthetic-overview-desktop.png",
+        "bytes": 282141,
+        "sha256": "fcfee3557e1ed0df53560cb416a2e7ce9db8641fd464ad1983152440abcfbe4d"
+      },
+      {
+        "name": "synthetic-overview-hebrew-ipad.png",
+        "bytes": 204636,
+        "sha256": "f257f5cc7da1c2307c06e89ab6c971071e0d79808cf6cea67feb2497624fc8ed"
+      },
+      {
+        "name": "synthetic-overview-mobile.png",
+        "bytes": 88250,
+        "sha256": "d33bd265f76de04e090db758d411d845889fc9b5c0396a0ad5046ffb471cc2a8"
+      },
+      {
+        "name": "synthetic-scoped-errors.png",
+        "bytes": 297719,
+        "sha256": "ad1ba62dd4331ef9a6df418fe33b140d3f4fd3cc5a9dd6a6ccdd3ce491cb5c7b"
+      }
+    ]
+  },
+  "actualProductionApiAndPrivacy": {
+    "success": true,
+    "startedAt": 1796371947,
+    "finishedAt": 1796371948,
+    "checks": {
+      "boundedReadOnlyPrivacyAndAggregateChecks": true,
+      "consentCookieClearedAndDeniedBatchRejected": true,
+      "consentedDurableSingleEventAndAggregate": true,
+      "scopedAdministratorAndDenials": true,
+      "scopedReadbackAndCustomerDefaultExclusion": true
+    },
+    "privacy": {
+      "prohibitedKeys": 0,
+      "invalidPseudonyms": 0,
+      "inconsistentCountry": 0,
+      "invalidBrowserEvidence": 0,
+      "rawCredentialMatches": 0,
+      "pendingRawCredentialMatches": 0,
+      "missingDailyAggregates": 0,
+      "queryOnly": true,
+      "maximumEventSample": 5000,
+      "maximumPendingSample": 1000
+    },
+    "geography": {
+      "countryPresent": true,
+      "independentCountryAccuracyAsserted": false,
+      "observedSource": "local_geoip"
+    },
+    "persistedSyntheticPageObservations": 1,
+    "duplicateAttempts": 1,
+    "businessWriteRoutesAllowed": false
+  },
+  "actualProductionExport": {
+    "success": true,
+    "completedAt": 1796372022.6428695,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "container": "3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920",
+    "syntheticTenantOnly": true,
+    "exactPreviouslyVerifiedEvent": true,
+    "csvRows": 1,
+    "jsonRows": 1,
+    "allowedColumns": [
+      "accountId",
+      "actorClass",
+      "clientId",
+      "countryCode",
+      "countrySource",
+      "environment",
+      "eventId",
+      "evidence",
+      "mode",
+      "name",
+      "occurredAt",
+      "outcome",
+      "quizId",
+      "roomId",
+      "source",
+      "tenantId"
+    ],
+    "metadataAndSessionExcluded": true,
+    "credentialsAbsent": true,
+    "anonymous401": true,
+    "ordinaryManager403": true,
+    "foreignTenant403": true,
+    "auditRecordsAdded": 2,
+    "businessDataWrites": false,
+    "activityExportAuditRecorded": true
+  },
+  "actualUnexpiredAuthorizationRevocation": {
+    "success": true,
+    "startedAt": 1796372089.8498645,
+    "finishedAt": 1796372090.04957,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "container": "3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920",
+    "image": "sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712",
+    "fixtureAccountsDisabled": true,
+    "ownedSessionsRemoved": true,
+    "customerRowsPreserved": true,
+    "loopbackSameTokenHttp401Verified": true,
+    "publicSameTokenStatuses": [
+      401,
+      401,
+      401,
+      401
+    ],
+    "bothTokensUnexpiredDuringAllChecks": true,
+    "earliestTokenExpiry": 1796373398,
+    "remainingValiditySeconds": 1307,
+    "sameNativePidAcrossExternalWritesAndRevocation": true,
+    "nativePid": 3467873,
+    "nativeStartTicks": "261202438",
+    "accountFileInodesUnchanged": true,
+    "noDeletedAccountDescriptors": true,
+    "newReleaseTokenFilesRemoved": true,
+    "previousReleaseOwnedCredentialFilesRemoved": true,
+    "previousFailedStatePreservedPrivately": true,
+    "oldExpiredTokensNotUsedAsDefectClosureEvidence": true,
+    "publicHealthStatus": 200
+  },
+  "credentialRetirement": {
+    "success": true,
+    "productionFixtureAccountsDisabled": true,
+    "productionOwnedSessionsAbsent": true,
+    "currentAndPreviousOwnedProductionCredentialFilesRemoved": true,
+    "intermediateProductionWindowsAndCloudTransferCopiesRemoved": true,
+    "initialCloudQaCredentialsRemoved": true,
+    "finalCloudQaRemoval": {
+      "success": true,
+      "finishedAt": 1796372127.7311172,
+      "ownedCloudAdminTokenAndManifestRemoved": true,
+      "qaDirectoryRemoved": true,
+      "matchedRecordedOwnershipHashes": true,
+      "productionCredentialsAlreadyRevokedByRoot": true
+    },
+    "finalCloudQaRemovalCompletedAtUtc": "2026-12-04T08:15:27.731Z",
+    "allOwnedTemporaryCredentialCopiesRemoved": true,
+    "originalRevocationReceiptCloudPendingAtThatTime": true,
+    "originalRevocationReceiptUnmodified": true,
+    "chronology": "The immutable 08:14:50 revocation receipt recorded cloud cleanup pending. The separate 08:15:27 hash-and-ownership-verified receipt completed that cleanup; final credential retirement is complete."
+  },
+  "finalOperationalSnapshot": {
+    "success": true,
+    "observedAt": 1796372229.5801015,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "container": "3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920",
+    "image": "sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712",
+    "publicHealthStatus": 200,
+    "admissionResumed": true,
+    "activeRooms": 0,
+    "sameNativeProcessSincePreQa": true,
+    "noDeletedAccountDescriptors": true,
+    "sourceAndCustomerPreservationReceiptVerified": true,
+    "oldAndNewProductionCredentialFilesAbsent": true,
+    "originalPhoneGatewayUnchanged": true,
+    "sipAdapterUnchanged": true,
+    "phoneProxyVerified": true,
+    "caddyConfigurationUnchanged": true,
+    "geoIpDatabaseUnchanged": true,
+    "activityDatabaseQuickCheck": "ok",
+    "durableEventRowsPresent": true,
+    "queueDepth": 1,
+    "caddyPrivateLogPermissions": true,
+    "caddyMinimizedLogSampleCount": 100,
+    "caddyForbiddenFieldsAbsent": true,
+    "verifiedPublicAssets": 69,
+    "verifiedPublicAssetBytes": 49448854,
+    "allPublicAssetHashesMatched": true
+  },
+  "subsequentReadOnlyQueueObservation": {
+    "success": true,
+    "readOnly": true,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "samples": [
+      {
+        "observedAt": 1796372662.027098,
+        "queueDepth": 0,
+        "oldestAgeMilliseconds": null,
+        "maximumPendingAttempts": null
+      }
+    ],
+    "emptyQueueObserved": true,
+    "continuousZeroBacklogAsserted": false
+  },
+  "publicAssetPreservation": {
+    "success": true,
+    "startedAt": 1796371842.6235573,
+    "finishedAt": 1796371843.443677,
+    "revision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+    "verifiedAssets": 69,
+    "verifiedBytes": 49448854,
+    "allExpectedHashesMatched": true
+  },
+  "runtimeConfiguration": {
+    "existingSecretsPreserved": true,
+    "onlyReleaseRevisionEnvironmentChanged": true,
+    "caddyConfigurationSha256": "81f2bd44e3ea00e8ec4cd94dc5caf757b4f72d9b057eaeff74319d55d09f82d9",
+    "geoIpSha256": "bc3e1d4aba594b783ebb6f3cf554e63eacad55d9324c0d4e544b4c6d499356df",
+    "originalPhoneGatewayUnchanged": true,
+    "originalSipAdapterUnchanged": true,
+    "activityPhoneProxyVerified": true,
+    "historicalCallStateComplete": false,
+    "activeCallCount": null,
+    "gatewayRestartSafetyAsserted": false,
+    "eventsAndAccessAuditRetentionDays": 90,
+    "anonymousDailyAggregateRetentionDays": 365,
+    "optionalBrowserCollectionRequiresConsent": true,
+    "sessionCookieMaxAgeMinutes": 30,
+    "actualConfiguredBacklogWarningSeconds": 30,
+    "actualConfiguredBacklogCriticalSeconds": 120,
+    "actualConfiguredFreeSpaceWarningMiB": 512,
+    "noExternalAnalyticsSdkAdded": true
+  },
+  "testBoundaries": {
+    "correctiveNativeSourceRevision": "6af32610a0d2f2e8c183defdbc6a4d184caff270",
+    "correctiveNativeSourceTests": {
+      "commonAndSocket": 198,
+      "extensions": 226,
+      "phone": 44
+    },
+    "originalV7JourneyCaptureReceiptStillFailed": true,
+    "separateSuccessfulNativeJourney": {
+      "passedGroups": 8,
+      "completedAtUtc": "2026-12-04T06:50:59Z",
+      "sourceRevision": "6af32610a0d2f2e8c183defdbc6a4d184caff270",
+      "actualBusinessOperations": true,
+      "directEventSeeding": false
+    },
+    "final95c5NarrowBuildStepsPassed": 9,
+    "finalRendererJavaScriptAndCssByteIdenticalToExercisedNativeBuild": true,
+    "finalDisclosureUiGroupsPassed": 4,
+    "priorCompleteReleaseHelperSuitePassed": 138,
+    "subsequentFinalFocusedUpgradeSuitePassed": 15,
+    "subsequentFinalFocusedRecoverySuitePassed": 28,
+    "overlappingSuitesNotSummed": true,
+    "fullNativeJourneyRerunOnFinalDisclosureRevisionAsserted": false
+  },
+  "availability": {
+    "noActiveGameStopped": true,
+    "originalGatewayAndSipProcessesRemainedRunning": true,
+    "uninterruptedHttpServiceAsserted": false,
+    "initialBootstrapHadTransient502Responses": true,
+    "r8MaintenanceApproximateSeconds": 180,
+    "r8OriginalServiceRestoredAtUtc": "2026-12-04T07:43:20Z",
+    "r8OldNativeProcessNeverStopped": true,
+    "r9FinalAdmissionResumed": true
+  },
+  "preservedHistory": [
+    {
+      "path": "initial-production-acceptance.json",
+      "meaning": "Initial release UI/API passed; session revocation failed. Not relabeled as full acceptance."
+    },
+    {
+      "path": "account-wal-lock-reproduction.json",
+      "meaning": "Exact-image synthetic reproduction of same-process raw-file snapshot releasing SQLite locks."
+    },
+    {
+      "path": "nginx-upgrade-qualification.json",
+      "meaning": "R7 isolated nginx qualification failure and the independently qualified constrained fixture."
+    },
+    {
+      "path": "upgrade-r8-abort-restoration.json",
+      "meaning": "R8 failed closed before process stop/SQLite mutation; exact original service restored; finalAcceptance remains false."
+    },
+    {
+      "path": "native-journey-v7/README.md",
+      "meaning": "Fresh successful journey is separate from the original failed Chromium capture receipt."
+    }
+  ],
+  "interpretationLimits": [
+    "These results prove the recorded checks and observations, not a historical availability SLA or continuous zero backlog.",
+    "Production QA used explicitly synthetic tenant identities; customer defaults exclude their events.",
+    "Browser observations and inferred inactivity remain distinct from native accepted actions and verified provider/ledger facts.",
+    "Historical reconciliation uses genuine source records; unknown earlier activity, country, device and identity remain unknown.",
+    "The local GeoIP country was present with provenance; independent accuracy of that individual country result was not asserted.",
+    "The privacy scan is bounded and read-only; the log redaction check covers the recorded 100-entry sample.",
+    "No real customer charge or PSTN test call was created. Provider/signature/duplicate/failure behavior is covered by controlled integration tests.",
+    "Playback requested does not prove it was heard. Incomplete historical call coverage is not converted into an invented zero active-call count.",
+    "Revenue is currency-preserving and follows verified ledger/provider facts; no exchange-rate conversion or net-after-fees claim.",
+    "Durable acceptance begins when persistence succeeds; disk-full or unavailable storage can reject collection and mark health degraded.",
+    "TLS and private file permissions were checked; database at-rest encryption or blanket legal compliance is not asserted.",
+    "No production credentials, raw customer rows, raw IP addresses, private configuration or production backup bytes are included in this receipt."
+  ],
+  "immutableSourceReceiptSha256": {
+    "deployment-result.json": "6987b4df345ffe71355cd61b33638dc8426617e85e1ea837ab24b4b41e0e2221",
+    "account-wal-repair.json": "b5a6428706dfc8d320c0d12054a8f9d2315c74791ba1b3a608a4088b97125901",
+    "qualification.json": "f3d31463113831f9c1dafa1b1d4e65f929483b50039749fa2d22a4df261539c0",
+    "production-phase2-result.private.json": "22afe9bf95e1fb4354563883f91971d745cb106393f36c6ffb4c1244d5f26eea",
+    "production-export-acceptance.json": "fc67e6fd259142116246a185f32b6be1eca0c35c80e2818e6549312881e2b4eb",
+    "production-final-revocation-acceptance.json": "bc364a6ea5a8ee596fb3b0b038444743bd3bf2e169f96abe2716dc12acbcc2d7",
+    "production-final-operational-acceptance.json": "3f22fa83812407d405e9b791e206dace6313dda1a4579ca4558e25cb300e4580",
+    "public-assets-acceptance.json": "1707ada2d2fef3fc21262458b9ca360683a38d76e45e3971945c87f9c8f936e9"
+  }
+}

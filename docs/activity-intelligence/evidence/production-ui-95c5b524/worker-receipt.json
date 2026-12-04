@@ -1,0 +1,14 @@
+{
+  "expectedApplicationRevision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+  "owner": "e_admin_ui",
+  "runnerSha256": "cbe0e00479ff2be600aa5e37b86329a482d58296c6f436fa01f914dcbae358ba",
+  "workerPid": 1117257,
+  "status": "completed",
+  "startedAt": "2026-12-04T08:10:34Z",
+  "nodePid": 1117258,
+  "exitCode": 0,
+  "timedOut": false,
+  "remainingOwnedPids": [],
+  "cleanupRequired": false,
+  "completedAt": "2026-12-04T08:10:55Z"
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "task": "1221154715625729",
+  "stage": "initial-production-release-and-acceptance",
+  "finalAcceptance": false,
+  "closureBlockedBy": "Native QA revocation was not immediately visible because inherited startup raw-file reads invalidated SQLite locks; corrective release required.",
+  "deployment": {
+    "success": true,
+    "revision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+    "container": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "previousContainer": "95125c4a29a7926ed7ed9fc9b256ee2b751d496dc520f005bb5cb659f2b98cee",
+    "previousImage": "sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e",
+    "startedAt": 1796363444.9267795,
+    "finishedAt": 1796363463.0012486,
+    "checkedRoutes": 138,
+    "sourceRowsUnchanged": true,
+    "customerFilesUnchanged": true,
+    "nonActivityEnvironmentUnchanged": true,
+    "phoneGatewayUnchanged": true,
+    "nativeAdmissionHeld": true,
+    "admissionResumed": true,
+    "gateCleanupVerified": true,
+    "caddyLoggingPersistent": true,
+    "caddyRedactionVerified": true,
+    "redactedLogRecordsChecked": 1
+  },
+  "publicPreservedAssets": {
+    "success": true,
+    "startedAt": 1796364489.3631806,
+    "finishedAt": 1796364490.1294107,
+    "container": "d986cb5b34081b8ad826ea0441337fc4e11868678335b3ff0fcdd2c40ec18636",
+    "image": "sha256:8dc65f42176b522bc5de7bdaaa74874a758480fbb6b9e70cc68257ed9767b303",
+    "applicationRevision": "1dc278d934e3ad07f01255553e3f395c6fe3a94a",
+    "verifiedAssets": 69,
+    "verifiedBytes": 49448854,
+    "failure": null
+  },
+  "scopedApiAcceptance": {
+    "success": true,
+    "startedAt": 1796364885,
+    "finishedAt": 1796364886,
+    "checks": {
+      "scopedAdministratorAndDenials": true,
+      "consentedDurableSingleEventAndAggregate": true,
+      "scopedReadbackAndCustomerDefaultExclusion": true,
+      "consentCookieClearedAndDeniedBatchRejected": true,
+      "boundedReadOnlyPrivacyAndAggregateChecks": true
+    },
+    "persistedSyntheticPageObservations": 1,
+    "duplicateAttempts": 1,
+    "databaseWriteOperations": 0,
+    "businessWriteRoutesAllowed": false,
+    "privacy": {
+      "prohibitedKeys": 0,
+      "invalidPseudonyms": 0,
+      "inconsistentCountry": 0,
+      "invalidBrowserEvidence": 0,
+      "rawCredentialMatches": 0,
+      "pendingRawCredentialMatches": 0,
+      "missingDailyAggregates": 0,
+      "queryOnly": true
+    },
+    "geography": {
+      "observedSource": "local_geoip",
+      "countryPresent": true,
+      "independentCountryAccuracyAsserted": false
+    }
+  },
+  "minimizedExport": {
+    "success": true,
+    "completedAt": 1796364966.2682858,
+    "syntheticTenantOnly": true,
+    "exactPreviouslyVerifiedEvent": true,
+    "csvRows": 1,
+    "jsonRows": 1,
+    "allowedColumns": [
+      "accountId",
+      "actorClass",
+      "clientId",
+      "countryCode",
+      "countrySource",
+      "environment",
+      "eventId",
+      "evidence",
+      "mode",
+      "name",
+      "occurredAt",
+      "outcome",
+      "quizId",
+      "roomId",
+      "source",
+      "tenantId"
+    ],
+    "metadataAndSessionExcluded": true,
+    "credentialsAbsent": true,
+    "anonymous401": true,
+    "ordinaryManager403": true,
+    "foreignTenant403": true,
+    "auditRecordsAdded": 2,
+    "businessDataWrites": false,
+    "activityExportAuditRecorded": true
+  },
+  "browserAcceptance": {
+    "result": "production-ui-r3/result.json",
+    "passedGroups": 6,
+    "screenshots": 7,
+    "browserErrors": 0,
+    "syntheticTenantOnly": true
+  },
+  "revocationFailure": {
+    "state": "revoked_unverified",
+    "diskFixturesDisabled": true,
+    "diskOwnedSessionsAbsent": true,
+    "actualHttp": [
+      {
+        "identity": "admin",
+        "origin": "loopback",
+        "path": "/api/accounts/me",
+        "status": 200,
+        "contentType": "application/json",
+        "bodyBytes": 136,
+        "jsonKeys": [
+          "email",
+          "id",
+          "verified"
+        ]
+      },
+      {
+        "identity": "admin",
+        "origin": "loopback",
+        "path": "/api/activity/capabilities",
+        "status": 200,
+        "contentType": "application/json",
+        "bodyBytes": 218,
+        "jsonKeys": [
+          "browserTracking",
+          "enabled",
+          "environment",
+          "maximumExportRows",
+          "role",
+          "schemaVersion",
+          "scope",
+          "tenantIds"
+        ]
+      },
+      {
+        "identity": "admin",
+        "origin": "public",
+        "path": "/api/accounts/me",
+        "status": 200,
+        "contentType": "application/json",
+        "bodyBytes": 136,
+        "jsonKeys": [
+          "email",
+          "id",
+          "verified"
+        ]
+      },
+      {
+        "identity": "admin",
+        "origin": "public",
+        "path": "/api/activity/capabilities",
+        "status": 200,
+        "contentType": "application/json",
+        "bodyBytes": 218,
+        "jsonKeys": [
+          "browserTracking",
+          "enabled",
+          "environment",
+          "maximumExportRows",
+          "role",
+          "schemaVersion",
+          "scope",
+          "tenantIds"
+        ]
+      },
+      {
+        "identity": "manager",
+        "origin": "loopback",
+        "path": "/api/accounts/me",
+        "status": 200,
+        "contentType": "application/json",
+        "bodyBytes": 136,
+        "jsonKeys": [
+          "email",
+          "id",
+          "verified"
+        ]
+      },
+      {
+        "identity": "manager",
+        "origin": "loopback",
+        "path": "/api/activity/capabilities",
+        "status": 403,
+        "contentType": "application/json",
+        "bodyBytes": 35,
+        "jsonKeys": [
+          "error"
+        ]
+      },
+      {
+        "identity": "manager",
+        "origin": "public",
+        "path": "/api/accounts/me",
+        "status": 200,
+        "contentType": "application/json",
+        "bodyBytes": 136,
+        "jsonKeys": [
+          "email",
+          "id",
+          "verified"
+        ]
+      },
+      {
+        "identity": "manager",
+        "origin": "public",
+        "path": "/api/activity/capabilities",
+        "status": 403,
+        "contentType": "application/json",
+        "bodyBytes": 35,
+        "jsonKeys": [
+          "error"
+        ]
+      }
+    ]
+  },
+  "privatePreservation": {
+    "success": true,
+    "unrelatedAllTablesEqual": true,
+    "tableCount": 10,
+    "diskIntegrity": "ok",
+    "nativeIntegrity": "ok",
+    "noLiveDatabaseOpenedOrMutated": true
+  },
+  "reproductionEvidence": "account-wal-lock-reproduction.json"
+}

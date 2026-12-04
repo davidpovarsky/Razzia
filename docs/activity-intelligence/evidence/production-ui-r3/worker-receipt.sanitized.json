@@ -1,0 +1,11 @@
+{
+  "owner": "e_admin_ui",
+  "runnerSha256": "cbe0e00479ff2be600aa5e37b86329a482d58296c6f436fa01f914dcbae358ba",
+  "status": "completed",
+  "startedAt": "2026-12-04T06:15:09Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "cleanupRequired": false,
+  "completedAt": "2026-12-04T06:15:49Z",
+  "remainingOwnedProcessCount": 0
+}

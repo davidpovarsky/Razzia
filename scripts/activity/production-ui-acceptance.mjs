@@ -15,14 +15,21 @@ const require = createRequire(
 const { chromium, expect } = require("@playwright/test")
 const checks = [],
   pending = new Set(),
-  statuses = new Set()
+  statuses = new Set(),
+  latestRequests = new WeakMap(),
+  requestFailures = new WeakMap(),
+  inspectedRequests = new WeakSet(),
+  acceptedPageIds = new Set()
 let browser,
   context,
   page,
   token = "",
   output,
   stage = "configuration",
-  fatal = ""
+  fatal = "",
+  substep = "configuration",
+  responseProblem = null,
+  cancelledResponses = 0
 let consent = false,
   collectorPosts = 0,
   acceptedPosts = 0,
@@ -47,8 +54,45 @@ const privateText = (path) => {
   assert(stat.isFile() && (stat.mode & 0o077) === 0, "private-file-permissions")
   return readFileSync(path, "utf8")
 }
+const bounded = async (promise, code, milliseconds = 10000) => {
+  let deadline
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        deadline = setTimeout(() => {
+          const error = new Error(code)
+          error.safeCode = code
+          reject(error)
+        }, milliseconds)
+      }),
+    ])
+  } finally {
+    clearTimeout(deadline)
+  }
+}
+const progress = (name) => {
+  substep = name
+  console.log(`STEP ${stage}: ${name}`)
+  writeReport("progress.json", {
+    mode: "production_synthetic_tenant_phase1",
+    stage,
+    substep,
+    observedAt: new Date().toISOString(),
+    completedChecks: checks.length,
+    pendingResponses: pending.size,
+    acceptedPosts,
+    pageErrors,
+    cancelledResponses,
+  })
+}
 const awaitResponses = async () => {
-  await Promise.all([...pending])
+  progress("response-inspections")
+  await bounded(
+    Promise.all([...pending]),
+    "activity-response-drain-timeout",
+    16000,
+  )
   assert(!fatal, fatal || "response-boundary")
 }
 const writeReport = (name, report) => {
@@ -59,7 +103,10 @@ const writeReport = (name, report) => {
 }
 const timer = setTimeout(() => {
   fatal = "acceptance-deadline"
-  void browser?.close()
+  if (browser)
+    void bounded(browser.close(), "deadline-browser-close-timeout").catch(
+      () => {},
+    )
 }, 8 * 60_000)
 timer.unref()
 
@@ -228,6 +275,26 @@ try {
       pageErrors++
     }),
   )
+  context.on("request", (request) => {
+    const url = new URL(request.url())
+    if (
+      url.origin !== BASE ||
+      !url.pathname.startsWith("/api/activity/") ||
+      request.method() !== "GET"
+    )
+      return
+    try {
+      const tab = request.frame().page()
+      const latest = latestRequests.get(tab) ?? new Map()
+      latest.set(url.pathname, request)
+      latestRequests.set(tab, latest)
+    } catch {
+      /* Service-worker requests are disabled for this QA context. */
+    }
+  })
+  context.on("requestfailed", (request) => {
+    requestFailures.set(request, request.failure()?.errorText ?? "")
+  })
   context.on("response", (response) => {
     const url = new URL(response.url())
     if (url.origin !== BASE || !url.pathname.startsWith("/api/activity/"))
@@ -237,24 +304,55 @@ try {
       url.pathname.endsWith("/collect") &&
       response.request().method() === "POST" &&
       response.status() === 202
-    )
+    ) {
       acceptedPosts++
+      for (const event of response.request().postDataJSON().events)
+        if (event.name === "page.viewed") acceptedPageIds.add(event.eventId)
+    }
     statuses.add(
       `${url.pathname.replace(/\/customer\/[^/]+\/timeline$/u, "/customer/:id/timeline")}:${response.status()}`,
     )
     if (
       !response.ok() ||
+      (url.pathname === "/api/activity/collect" &&
+        response.request().method() === "POST") ||
       url.pathname.endsWith("/stream") ||
       url.pathname.endsWith("/export")
     )
       return
-    const job = (async () => {
-      // Changing filters can cancel an older response before its body finishes.
-      if (await response.finished()) return
-      const body = await response.json()
+    const request = response.request()
+    const cancelledAndSuperseded = () => {
+      const failed =
+        requestFailures.get(request) ?? request.failure()?.errorText
+      let newer
+      try {
+        newer = latestRequests.get(request.frame().page())?.get(url.pathname)
+      } catch {
+        return false
+      }
+      return (
+        failed === "net::ERR_ABORTED" &&
+        newer &&
+        newer !== request &&
+        new URL(newer.url()).search !== url.search
+      )
+    }
+    const inspection = (async () => {
+      const completionError = await bounded(
+        response.finished(),
+        "activity-response-finish-timeout",
+        7500,
+      )
+      if (completionError) fail("activity-response-completion-error")
+      const body = await bounded(
+        response.json(),
+        "activity-response-body-timeout",
+        7500,
+      )
       if (
         url.pathname.endsWith("/overview") &&
-        response.request().frame().page() === page
+        request.frame().page() === page &&
+        latestRequests.get(page)?.get(url.pathname) === request
       )
         lastOverview = body
       if (Array.isArray(body.items)) {
@@ -267,18 +365,31 @@ try {
           fatal = "qa-classification-mismatch"
         if (url.pathname.endsWith("/events")) eventCount = body.items.length
       }
-    })().catch(() => {
-      fatal ||= "activity-response-unreadable"
+      inspectedRequests.add(request)
+    })()
+    const job = bounded(
+      inspection,
+      "activity-response-inspection-timeout",
+      15000,
+    ).catch((error) => {
+      if (cancelledAndSuperseded()) {
+        cancelledResponses++
+        return
+      }
+      fatal ||= error.safeCode || "activity-response-unreadable"
+      responseProblem = { endpoint: url.pathname.split("/")[3], code: fatal }
     })
     pending.add(job)
     void job.finally(() => pending.delete(job))
   })
   page = await context.newPage()
   const go = async (locale = "en") => {
+    progress(`navigate-${locale}`)
     await page.goto(`${BASE}/studio/activity?lng=${locale}`, {
       waitUntil: "domcontentloaded",
     })
     assert(new URL(page.url()).origin === BASE, "unexpected-origin")
+    progress(`heading-${locale}`)
     await page
       .getByRole("heading", {
         name: locale === "he" ? "תמונת פעילות" : "Activity intelligence",
@@ -288,12 +399,14 @@ try {
     await awaitResponses()
   }
   const advanced = async () => {
+    progress("advanced-filters")
     if (!(await page.getByLabel("Environment", { exact: true }).count()))
       await page
         .getByRole("button", { name: "More filters", exact: true })
         .click()
   }
   const syntheticFilters = async (source = "all") => {
+    progress(`synthetic-filters-${source}`)
     await page
       .getByLabel("Activity type", { exact: true })
       .selectOption("automated_test")
@@ -311,8 +424,39 @@ try {
     await page
       .getByRole("button", { name: "Fewer filters", exact: true })
       .click()
+    progress("verify-current-filter-response")
+    const selectedTab = await page
+      .getByRole("tab", { selected: true })
+      .innerText()
+    assert(
+      ["Overview", "Live activity"].includes(selectedTab),
+      "unexpected-filter-view",
+    )
+    const path =
+      selectedTab === "Live activity"
+        ? "/api/activity/events"
+        : "/api/activity/overview"
+    await expect
+      .poll(
+        () => {
+          const request = latestRequests.get(page)?.get(path)
+          if (!request || !inspectedRequests.has(request)) return false
+          const query = new URL(request.url()).searchParams
+          return (
+            query.get("actorClass") === "automated_test" &&
+            query.get("tenantId") === QA &&
+            query.get("environment") === "production" &&
+            query.get("source") === source &&
+            query.get("name") === (source === "browser" ? "page.viewed" : null)
+          )
+        },
+        { timeout: 20000 },
+      )
+      .toBe(true)
+    await awaitResponses()
   }
   const capture = async (name) => {
+    progress(`capture-${name}-loading`)
     await expect(
       page
         .getByRole("tabpanel")
@@ -323,11 +467,17 @@ try {
       page.locator('.activity-intelligence [role="alert"]:visible'),
     ).toHaveCount(0)
     assert(pageErrors === 0, "browser-page-error")
-    await page.addStyleTag({
-      content:
-        'body::after{content:"SYNTHETIC QA · tenant scoped · production";position:fixed;top:0;right:0;z-index:2147483647;background:#5b21b6;color:white;font:11px sans-serif;padding:5px 10px;pointer-events:none}',
-    })
-    await page.bringToFront()
+    progress(`capture-${name}-label`)
+    await bounded(
+      page.addStyleTag({
+        content:
+          'body::after{content:"SYNTHETIC QA · tenant scoped · production";position:fixed;top:0;right:0;z-index:2147483647;background:#5b21b6;color:white;font:11px sans-serif;padding:5px 10px;pointer-events:none}',
+      }),
+      "capture-label-timeout",
+    )
+    progress(`capture-${name}-foreground`)
+    await bounded(page.bringToFront(), "capture-foreground-timeout")
+    progress(`capture-${name}-screenshot`)
     await page.screenshot({
       path: resolve(output, name),
       fullPage: false,
@@ -359,6 +509,43 @@ try {
     .click()
   await expect.poll(() => acceptedPosts, { timeout: 20000 }).toBeGreaterThan(0)
   await syntheticFilters("browser")
+  // Keepalive POST completion is not a durable receipt. Verify this fresh
+  // context's exact page event through the authorised stored-event API instead.
+  progress("verify-new-consented-event-stored")
+  assert(acceptedPageIds.size > 0, "no-accepted-page-observation")
+  const storedUrl = new URL(
+    latestRequests.get(page).get("/api/activity/overview").url(),
+  )
+  storedUrl.pathname = "/api/activity/events"
+  storedUrl.searchParams.set("limit", "200")
+  const storedResponse = await context.request.get(storedUrl.href, {
+    headers: auth,
+    maxRedirects: 0,
+    timeout: 10000,
+  })
+  assert(storedResponse.status() === 200, "consented-event-readback-denied")
+  const storedBody = await bounded(
+    storedResponse.json(),
+    "consented-event-readback-timeout",
+  )
+  assert(
+    Array.isArray(storedBody.items) &&
+      storedBody.items.every(
+        (item) =>
+          item.tenantId === QA &&
+          item.actorClass === "automated_test" &&
+          item.environment === "production" &&
+          item.source === "browser",
+      ),
+    "consented-event-readback-scope",
+  )
+  assert(
+    storedBody.items.some(
+      (item) =>
+        acceptedPageIds.has(item.eventId) && item.name === "page.viewed",
+    ),
+    "new-consented-event-not-stored",
+  )
   await expect(
     page.getByText("No confirmed payments in this period", { exact: true }),
   ).toBeVisible()
@@ -462,6 +649,7 @@ try {
   const denied = page.waitForResponse((response) => {
     const url = new URL(response.url())
     return (
+      url.origin === BASE &&
       url.pathname === "/api/activity/overview" &&
       url.searchParams.get("tenantId") === fixture.foreignTenantId
     )
@@ -545,6 +733,7 @@ try {
     collectorPosts,
     acceptedPosts,
     pageErrors,
+    cancelledResponses,
     statuses: [...statuses],
     phase2:
       "Session/cookie revocation and broader API checks are release-owner controlled; not executed by this runner.",
@@ -557,14 +746,30 @@ try {
     mode: "production_synthetic_tenant_phase1",
     completedAt: new Date().toISOString(),
     stage,
+    substep,
     code,
     checks,
     pageErrors,
+    cancelledResponses,
+    responseProblem,
   })
   console.error(`Production QA acceptance stopped: ${code}`)
   process.exitCode = 1
 } finally {
   clearTimeout(timer)
-  await browser?.close().catch(() => {})
+  if (browser) {
+    progress("browser-close")
+    try {
+      await bounded(browser.close(), "browser-close-timeout")
+    } catch {
+      process.exitCode = 1
+      writeReport("cleanup-failure.json", {
+        stage,
+        substep,
+        code: "browser-close-timeout",
+        completedAt: new Date().toISOString(),
+      })
+    }
+  }
   token = ""
 }

@@ -1,0 +1,9 @@
+{
+  "applicationRevision": "95c5b524575d3925d4a0f0df83637e3729a64c58",
+  "deploymentCompletedAt": "2026-12-04T08:05:40Z",
+  "container": "3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920",
+  "image": "sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712",
+  "fixtureExpiresAt": "2026-12-04T08:36:38Z",
+  "rootHandoffVerified": true,
+  "mode": "production_synthetic_tenant_phase1"
+}

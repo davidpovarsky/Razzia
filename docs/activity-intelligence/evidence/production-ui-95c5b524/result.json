@@ -1,0 +1,31 @@
+{
+  "mode": "production_synthetic_tenant_phase1",
+  "completedAt": "2026-12-04T08:10:54.427Z",
+  "accountId": "f29cae0c-7a1b-4c6e-9f1d-20ae630b9d42",
+  "environment": "production",
+  "checks": [
+    "Verified synthetic account and exact single-tenant administrator scope",
+    "Production environment/customer defaults exclude QA; optional page observation begins only after consent",
+    "Actual consented page navigation arrives through live SSE; stored evidence and pause/resume verified",
+    "All five scoped views and client timeline reachable; global infrastructure stays restricted",
+    "Cross-tenant filter denied in the native UI; reset restores production/customer defaults",
+    "390px mobile navigation/fit and 834px Hebrew RTL verified with labelled synthetic screenshots"
+  ],
+  "collectorPosts": 3,
+  "acceptedPosts": 3,
+  "pageErrors": 0,
+  "cancelledResponses": 0,
+  "statuses": [
+    "/api/activity/collect:200",
+    "/api/activity/capabilities:200",
+    "/api/activity/overview:200",
+    "/api/activity/collect:202",
+    "/api/activity/events:200",
+    "/api/activity/stream:200",
+    "/api/activity/customers:200",
+    "/api/activity/customers/f29cae0c-7a1b-4c6e-9f1d-20ae630b9d42/timeline:200",
+    "/api/activity/funnel:200",
+    "/api/activity/overview:403"
+  ],
+  "phase2": "Session/cookie revocation and broader API checks are release-owner controlled; not executed by this runner."
+}
