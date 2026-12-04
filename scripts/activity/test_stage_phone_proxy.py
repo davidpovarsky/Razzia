@@ -75,7 +75,14 @@ class PhoneProxyStageTests(unittest.TestCase):
         self.assertNotIn("UNRELATED_BILLING_SECRET", values)
         self.assertEqual(values["TADAZZ_ACTIVITY_PROXY_REVISION"], stage.ARTIFACT)
 
-    def test_newline_duplicate_or_wrong_callback_is_rejected_without_echoing_value(self):
+    def test_identical_legacy_port_duplicate_is_unambiguous_and_is_not_copied(self):
+        values = stage.proxy_environment(["TADA_PILOT_SECRET=" + SECRET,
+            "TADA_RAZZIA_API_URL=http://127.0.0.1:3000/api/games/pilot-phone",
+            "TADA_PILOT_PORT=38991", "TADA_PILOT_PORT=38991"])
+        self.assertNotIn("TADA_PILOT_PORT", values)
+        self.assertEqual(values["TADAZZ_ACTIVITY_PROXY_PORT"], "38992")
+
+    def test_newline_conflicting_duplicate_or_wrong_callback_is_rejected_without_echoing_value(self):
         valid = ["TADA_PILOT_SECRET=" + SECRET, "TADA_RAZZIA_API_URL=http://127.0.0.1:3000/api/games/pilot-phone"]
         for values in [valid + ["TADA_PILOT_SECRET=foreign"],
                        ["TADA_PILOT_SECRET=" + SECRET + "\nINJECTED=true", valid[1]],

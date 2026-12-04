@@ -111,9 +111,14 @@ def source_from_gateway(gateway):
 
 
 def proxy_environment(gateway_env, aliases=None):
-    keys = [item.partition("=")[0] for item in gateway_env]
-    need(len(keys) == len(set(keys)) and all("=" in item for item in gateway_env), "Ambiguous source gateway environment")
-    source = dict(item.split("=", 1) for item in gateway_env)
+    need(all("=" in item for item in gateway_env), "Malformed source gateway environment")
+    source = {}
+    for item in gateway_env:
+        key, value = item.split("=", 1)
+        # The inspected gateway repeats TADA_PILOT_PORT with identical bytes.
+        # No interpretation or old-runtime mutation is needed for equal values.
+        need(key not in source or source[key] == value, "Ambiguous source gateway environment")
+        source[key] = value
     retained = {key: source[key] for key in ["TADA_PILOT_SECRET", "TADA_PILOT_INTERNAL_SECRET", "TADA_RAZZIA_API_URL"] if key in source}
     need(len(retained.get("TADA_PILOT_SECRET", "")) >= 32 and
          len(retained.get("TADA_PILOT_INTERNAL_SECRET") or retained["TADA_PILOT_SECRET"]) >= 32, "Existing gateway credential unavailable")
