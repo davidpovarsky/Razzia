@@ -2,6 +2,7 @@ import {
   createExtensionRoutes,
   createNativeCreationPort,
 } from "@razzia/extensions/server"
+import { readStoredPreviewPackage } from "../services/stored-preview-package"
 import { accountsEnabled, activeAccount } from "../services/account-scope"
 import { resolveConfigRoot } from "../services/config-scope"
 import { auth } from "@razzia/socket/api/routes/auth"
@@ -49,6 +50,10 @@ const extensionRoutes = createExtensionRoutes(
     saveQuizz,
     deleteQuizz,
     listMedia,
+    readPackageContext: (show, assets) => {
+      const owner = activeAccount()
+      return owner ? readStoredPreviewPackage(owner, show, assets) : undefined
+    },
     readInstalledMedia: (name) => {
       const owner = activeAccount()
 

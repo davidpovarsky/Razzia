@@ -1,3 +1,4 @@
+import { applicationPackagePreviewSchema } from "../../../core/show-library/application-package-preview"
 import { requireLibraryValue } from "../../../core/show-library/required"
 // oxlint-disable typescript/no-unnecessary-condition -- Persisted optional theme fields are checked at the runtime account boundary.
 import { z } from "zod"
@@ -26,9 +27,10 @@ import {
   parseBuilderDocument,
 } from "../../../components/theme-builder/document"
 
-const sourceSchema = z.strictObject({
+export const sourceSchema = z.strictObject({
   source: previewSourceSchema,
   show: tadaShowV1Schema,
+  packageContext: applicationPackagePreviewSchema.optional(),
   assets: z
     .array(
       z.strictObject({
@@ -42,7 +44,7 @@ const sourceSchema = z.strictObject({
   sampleData: z.literal(true),
   scopeIds: z.record(z.string().max(160), z.uuid()),
 })
-const mediaBindingsSchema = sourceSchema.shape.assets
+export const mediaBindingsSchema = sourceSchema.shape.assets
 
 /** No private cache. Every open and chapter change rechecks the current account. */
 export function createAccountPreviewAccess(
@@ -177,9 +179,21 @@ export function createAccountPreviewProvider(
   accountId: string,
   purpose: "playback" | "poster" = "playback",
 ): GamePreviewProvider {
-  const access = createAccountPreviewAccess(accountId, purpose)
-  const { readSource: read, readComposition } = access
+  return createStoredGamePreviewProvider(() =>
+    createAccountPreviewAccess(accountId, purpose),
+  )
+}
 
+export type StoredGamePreviewAccess = Pick<
+  ReturnType<typeof createAccountPreviewAccess>,
+  "readSource" | "readComposition" | "authorizeMedia"
+>
+
+/** The source authorization changes; renderer, engine, clock and lifecycle do not. */
+export function createStoredGamePreviewProvider(
+  createAccess: (quizId: string) => StoredGamePreviewAccess,
+  runtimeMode: Parameters<typeof loadApplicationPreviewRuntime>[1] = false,
+): GamePreviewProvider {
   return {
     async open(
       selection,
@@ -193,10 +207,25 @@ export function createAccountPreviewProvider(
         return { status: "unavailable", reason: "source-unavailable" }
       }
 
+      const access = createAccess(selection.quizId)
+      const { readSource: read, readComposition } = access
+
       try {
         const source = await read(selection.quizId, signal)
+        let packageContext = source.packageContext
+        let packageReceiptAt = Date.now()
+        const packageBinding = (context: typeof packageContext) => {
+          if (!context) return undefined
+          const { runtimeUrls: _tickets, ...immutable } = context
+          return JSON.stringify(immutable)
+        }
         const draft = normalizeApplicationPreviewDraft(
-          { source: source.source, show: source.show, assets: source.assets },
+          {
+            source: source.source,
+            show: source.show,
+            assets: source.assets,
+            ...(packageContext ? { packageContext } : {}),
+          },
           { role: "spectator", ...preferences },
         )
         const plan = resolveApplicationPreviewPlan(draft)
@@ -241,7 +270,7 @@ export function createAccountPreviewProvider(
               },
             }
           : undefined
-        const runtime = await loadApplicationPreviewRuntime(signal)
+        const runtime = await loadApplicationPreviewRuntime(signal, runtimeMode)
         signal.throwIfAborted()
         const session = createApplicationPreviewSession({
           fullPlayback: true,
@@ -251,6 +280,9 @@ export function createAccountPreviewProvider(
           plan,
           preferences,
           runtime,
+          ...(packageContext
+            ? { getPackageContext: () => packageContext }
+            : {}),
           authorizeMedia: (urls, nextSignal) =>
             access.authorizeMedia(urls, nextSignal),
           revalidate: async (nextSignal) => {
@@ -259,9 +291,16 @@ export function createAccountPreviewProvider(
             if (
               latest.source.immutableRevision !==
                 source.source.immutableRevision ||
-              JSON.stringify(latest.assets) !== JSON.stringify(source.assets)
+              JSON.stringify(latest.assets) !== JSON.stringify(source.assets) ||
+              packageBinding(latest.packageContext) !==
+                packageBinding(source.packageContext)
             ) {
               throw new SiteApiError(409, "preview-source-changed")
+            }
+
+            if (Date.now() - packageReceiptAt > 240_000) {
+              packageContext = latest.packageContext
+              packageReceiptAt = Date.now()
             }
 
             if (pin) {

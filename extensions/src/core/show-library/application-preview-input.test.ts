@@ -37,6 +37,54 @@ function source() {
   }
 }
 describe("account application preview source binding", () => {
+  it("retains additional authored media while binding every installed theme asset exactly", () => {
+    const input = source()
+    const packageContext = {
+      uploadId: "stored-upload",
+      revision: 1,
+      sourceDigest: "c".repeat(64),
+      buildDigest: "d".repeat(64),
+      definitions: [],
+      runtimeUrls: {},
+      assets: input.assets,
+    }
+    const retained = {
+      url: "/media/other.png#authored",
+      bytes: 32,
+      sha256: "e".repeat(64),
+    }
+    const draft = normalizeApplicationPreviewDraft(
+      {
+        ...input,
+        assets: [...input.assets, retained],
+        packageContext,
+      },
+      context,
+    )
+    expect(draft.assets).toHaveLength(2)
+    expect(draft.packageContext?.assets).toHaveLength(1)
+    expect(() =>
+      normalizeApplicationPreviewDraft(
+        {
+          ...input,
+          assets: [retained],
+          packageContext,
+        },
+        context,
+      ),
+    ).toThrow("Package preview media receipt changed")
+    expect(() =>
+      normalizeApplicationPreviewDraft(
+        {
+          ...input,
+          assets: [{ ...input.assets[0], sha256: "f".repeat(64) }],
+          packageContext,
+        },
+        context,
+      ),
+    ).toThrow("Package preview media receipt changed")
+  })
+
   it.each(["authored-recap-marker", "t=1.5,3", "section%3Arecap"])(
     "preserves the exact owner audio fragment %s through preview normalization and native conversion",
     (fragment) => {

@@ -7,6 +7,8 @@ import {
   accountsEnabled,
   withAccount,
 } from "@razzia/socket/services/account-scope"
+import { readManagedClientClaims } from "@razzia/socket/services/managed-client-session"
+import { managedClientPreviewMediaOwner } from "@razzia/socket/services/managed-client-preview"
 import { verifyToken } from "@razzia/socket/services/auth"
 import {
   allowedMediaName,
@@ -63,6 +65,17 @@ export const readRoomMedia = async (c: Context<ApiEnv, "/raw/:name">) => {
         }
       } catch {
         /* Try active room ticket */
+      }
+    }
+
+    if (!ownerId) {
+      const client = await readManagedClientClaims(c)
+      if (client) {
+        try {
+          ownerId = await managedClientPreviewMediaOwner(client, name)
+        } catch {
+          // A revoked client session grants no media; active room ACL still applies.
+        }
       }
     }
 

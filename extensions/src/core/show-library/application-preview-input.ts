@@ -107,7 +107,14 @@ export function normalizeApplicationPreviewDraft(
 
   if (
     source.packageContext &&
-    canonicalJson(source.packageContext.assets) !== canonicalJson(source.assets)
+    source.packageContext.assets.some((asset) => {
+      const retained = source.assets.find((item) => item.url === asset.url)
+      return (
+        !retained ||
+        retained.sha256 !== asset.sha256 ||
+        retained.bytes !== asset.bytes
+      )
+    })
   ) {
     throw new Error("Package preview media receipt changed")
   }

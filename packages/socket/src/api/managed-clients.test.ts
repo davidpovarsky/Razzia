@@ -5,6 +5,8 @@ import { request as nodeRequest } from "node:http"
 import { fileURLToPath } from "node:url"
 import {
   mkdirSync,
+  existsSync,
+  readdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -138,6 +140,9 @@ async function exchange(code: string) {
   expect(header).toContain("HttpOnly")
   expect(header).toContain("SameSite=Lax")
   expect(header).toContain("Path=/")
+  expect(response.headers.getSetCookie()).toEqual(
+    expect.arrayContaining([expect.stringMatching(/^tdz_theme_preview=;/u)]),
+  )
   const cookie = header?.split(";")[0]
   expect(cookie).toBeDefined()
 
@@ -668,6 +673,7 @@ describe("managed-client HTTP/native boundaries", () => {
   })
 
   it("launches the original installed custom theme with its music/media and charges/saves under its owner", async () => {
+    vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "true")
     const store = packageStore()
     const principal = {
       userId: owner,
@@ -724,6 +730,38 @@ describe("managed-client HTTP/native boundaries", () => {
     )
     const created = await createClient()
     const { cookie } = await exchange(created.code)
+    const preview = await request(`/client-access/games/${quizId}/preview`, {
+      managed: true,
+      cookie,
+    })
+    expect(preview.status).toBe(200)
+    const source = (await preview.json()) as {
+      packageContext: { definitions: ShowThemeDefinition[]; assets: unknown[] }
+      assets: unknown[]
+    }
+    expect(source.packageContext.definitions).toEqual([theme])
+    expect(source.assets).toEqual(source.packageContext.assets)
+    const ownerPreview = await request(
+      `/extensions/preview/quizzes/${quizId}`,
+      { bearer: token },
+    )
+    expect(ownerPreview.status).toBe(200)
+    expect(await ownerPreview.json()).toEqual(source)
+    expect(
+      (await request(music!.url.replace("/media/", "/media/raw/"), { cookie }))
+        .status,
+    ).toBe(200)
+    const themeAssets = await request(
+      `/client-access/games/${quizId}/preview/assets`,
+      {
+        method: "POST",
+        managed: true,
+        cookie,
+        body: { urls: [music!.url] },
+      },
+    )
+    expect(themeAssets.status).toBe(200)
+    expect(Registry.getInstance().getAllGames()).toHaveLength(0)
     const launched = await launch(cookie)
     expect(launched.status).toBe(201)
     const room = (await launched.json()) as ManagedClientLaunchResponse
@@ -1427,4 +1465,204 @@ it("revalidates an ordinary owner's retained authority after display conversion 
     await io.close()
     setIo(fake.io)
   }
+})
+
+describe("assigned-client native preview", () => {
+  beforeEach(() => vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "true"))
+
+  it("projects the identical owner source without creating rooms, games or sidecars", async () => {
+    const created = await createClient()
+    const { cookie } = await exchange(created.code)
+    const capture = () =>
+      withAccount(owner, () => {
+        const files = [getPath("quizz"), getPath("extensions/quizzes")]
+        return files.flatMap((dir) =>
+          existsSync(dir)
+            ? readdirSync(dir)
+                .sort()
+                .map((name) => [name, readFileSync(join(dir, name), "utf8")])
+            : [],
+        )
+      })
+    const before = await capture()
+    const ownerSource = await request(`/extensions/preview/quizzes/${quizId}`, {
+      bearer: token,
+    })
+    expect(ownerSource.status).toBe(200)
+    const preview = await request(`/client-access/games/${quizId}/preview`, {
+      managed: true,
+      cookie,
+    })
+    expect(preview.status).toBe(200)
+    expect(preview.headers.get("Cache-Control")).toBe("no-store")
+    const projected = await preview.json()
+    expect(projected).toEqual(await ownerSource.json())
+    expect(JSON.stringify(projected)).not.toContain(owner)
+    expect(Registry.getInstance().getAllGames()).toHaveLength(0)
+    expect(await capture()).toEqual(before)
+  })
+
+  it("refuses unassigned, foreign and forged source/asset requests", async () => {
+    const created = await createClient()
+    const { cookie } = await exchange(created.code)
+    for (const id of [secondId, strangerQuizId, "not-a-game"]) {
+      const preview = await request(`/client-access/games/${id}/preview`, {
+        managed: true,
+        cookie,
+      })
+      expect(preview.status).toBe(404)
+      const assets = await request(
+        `/client-access/games/${id}/preview/assets`,
+        {
+          method: "POST",
+          managed: true,
+          cookie,
+          body: { urls: [] },
+        },
+      )
+      expect(assets.status).toBe(404)
+    }
+    expect(
+      (
+        await request(`/client-access/games/${quizId}/preview`, {
+          bearer: token,
+        })
+      ).status,
+    ).toBe(401)
+    expect(
+      (
+        await request(`/client-access/games/${quizId}/preview`, {
+          managed: true,
+          cookie,
+          managedValue: "owner",
+        })
+      ).status,
+    ).toBe(401)
+    expect(
+      (
+        await request(`/client-access/games/${quizId}/preview/assets`, {
+          method: "POST",
+          managed: true,
+          cookie,
+          origin: "https://other.invalid",
+          body: { urls: [] },
+        })
+      ).status,
+    ).toBe(401)
+  })
+
+  it("serves only media referenced by current assigned shows and revokes it on unassignment", async () => {
+    const assignedId = (
+      await withAccount(owner, () =>
+        saveQuizz(
+          createQuizz([
+            createQuestion({
+              media: { type: "image", url: "/media/assigned.png#t=1" },
+            }),
+          ]),
+        ),
+      )
+    ).id
+    await withAccount(owner, () => {
+      mkdirSync(getPath("media"), { recursive: true })
+      writeFileSync(getPath("media/assigned.png"), "owner assigned image")
+      writeFileSync(getPath("media/unassigned.png"), "owner private image")
+    })
+    await withAccount(stranger, () => {
+      mkdirSync(getPath("media"), { recursive: true })
+      writeFileSync(getPath("media/assigned.png"), "foreign private image")
+    })
+    const created = await createClient([assignedId])
+    const { cookie } = await exchange(created.code)
+    const preview = await request(
+      `/client-access/games/${assignedId}/preview`,
+      { managed: true, cookie },
+    )
+    expect(preview.status).toBe(200)
+    expect(await preview.json()).toMatchObject({
+      assets: [{ url: "/media/assigned.png#t=1", bytes: 20 }],
+    })
+    const media = await request("/media/raw/assigned.png", { cookie })
+    expect(media.status).toBe(200)
+    expect(await media.text()).toBe("owner assigned image")
+    expect(
+      (await request("/media/raw/unassigned.png", { cookie })).status,
+    ).toBeGreaterThanOrEqual(400)
+    const admitted = await request(
+      `/client-access/games/${assignedId}/preview/assets`,
+      {
+        method: "POST",
+        managed: true,
+        cookie,
+        body: { urls: ["/media/assigned.png#t=1"] },
+      },
+    )
+    expect(admitted.status).toBe(200)
+    for (const url of [
+      "/media/unassigned.png",
+      "/media/assigned.png#changed",
+      "/media/../secret.png",
+    ]) {
+      expect(
+        (
+          await request(`/client-access/games/${assignedId}/preview/assets`, {
+            method: "POST",
+            managed: true,
+            cookie,
+            body: { urls: [url] },
+          })
+        ).status,
+      ).toBe(404)
+    }
+    expect(
+      (
+        await request(`/managed-clients/${created.client.id}/games`, {
+          method: "PUT",
+          bearer: token,
+          body: { gameIds: [] },
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await request(`/client-access/games/${assignedId}/preview`, {
+          managed: true,
+          cookie,
+        })
+      ).status,
+    ).toBe(404)
+    expect(
+      (await request("/media/raw/assigned.png", { cookie })).status,
+    ).toBeGreaterThanOrEqual(400)
+    expect(Registry.getInstance().getAllGames()).toHaveLength(0)
+  })
+
+  it("invalidates an existing preview when the client code is rotated", async () => {
+    const created = await createClient()
+    const { cookie } = await exchange(created.code)
+    expect(
+      (
+        await request(`/client-access/games/${quizId}/preview`, {
+          managed: true,
+          cookie,
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await request(`/managed-clients/${created.client.id}/rotate-code`, {
+          method: "POST",
+          bearer: token,
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await request(`/client-access/games/${quizId}/preview`, {
+          managed: true,
+          cookie,
+        })
+      ).status,
+    ).toBe(401)
+  })
 })

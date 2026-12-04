@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useMemo,
   useState,
   type SubmitEvent,
 } from "react"
@@ -45,6 +46,9 @@ import {
   useManagedClientText,
   type ManagedClientTextKey,
 } from "../../locales/clients"
+import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
+import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
+import { createManagedClientPreviewProvider } from "../../components/game-preview/managed-client-provider"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
 import styles from "./managed-clients.css?inline"
 
@@ -302,6 +306,10 @@ function ClientGameLibrary({
   onSignOut: () => void
 }) {
   const t = useManagedClientText()
+  const previewProvider = useMemo(
+    () => createManagedClientPreviewProvider(session.client.id),
+    [session.client.id],
+  )
   const games = useQuery({
     queryKey: gamesKey(session.client.id),
     queryFn: ({ signal }) => readManagedClientGames(signal),
@@ -444,81 +452,93 @@ function ClientGameLibrary({
   }
 
   return (
-    <section className="client-library" data-testid="client-game-library">
-      <header className="client-library-header">
-        <h1>{t("libraryTitle")}</h1>
-        <p className="client-muted">{t("libraryDescription")}</p>
-        <div className="client-actions">
-          <Button
-            disabled={Boolean(opening) || signingOut || games.isFetching}
-            onClick={() => void games.refetch()}
-          >
-            <RefreshCw size={18} aria-hidden="true" />
-            {t("refresh")}
-          </Button>
-          <Button
-            disabled={Boolean(opening)}
-            loading={signingOut}
-            onClick={() => void signOut()}
-          >
-            <LogOut size={18} aria-hidden="true" />
-            {t("signOut")}
-          </Button>
-        </div>
-      </header>
-      {error && <p role="alert">{t(error)}</p>}
-      {games.isPending && (
-        <StatusState kind="loading" title={t("loadingGames")} />
-      )}
-      {games.isError && (
-        <StatusState
-          kind="error"
-          title={t("error")}
-          action={
-            <Button onClick={() => void games.refetch()}>{t("retry")}</Button>
-          }
-        />
-      )}
-      {games.isSuccess && (
-        <div className="client-game-grid">
-          {games.data.games.map((game) => (
-            <Card
-              key={game.id}
-              className="client-game-card"
-              data-testid="client-game-card"
+    <InlineGamePreviewBoundary
+      isolate
+      provider={previewProvider}
+      routeKey={session.client.id}
+    >
+      <section className="client-library" data-testid="client-game-library">
+        <header className="client-library-header">
+          <h1>{t("libraryTitle")}</h1>
+          <p className="client-muted">{t("libraryDescription")}</p>
+          <div className="client-actions">
+            <Button
+              disabled={Boolean(opening) || signingOut || games.isFetching}
+              onClick={() => void games.refetch()}
             >
-              <h2>{game.title || t("unknownGame")}</h2>
-              <div className="client-access-form">
-                <p className="client-muted">
-                  {t("questionCount", { count: game.questionCount })}
-                </p>
-                {game.customTheme && <Badge>{t("customTheme")}</Badge>}
-                {!game.available && (
-                  <p>
-                    {t(
-                      game.unavailableReason === "theme-unavailable"
-                        ? "themeUnavailable"
-                        : "gameUnavailable",
-                    )}
-                  </p>
-                )}
-              </div>
-              <Button
-                variant="primary"
-                loading={opening === game.id}
-                disabled={!game.available || Boolean(opening) || signingOut}
-                onClick={() => void start(game)}
+              <RefreshCw size={18} aria-hidden="true" />
+              {t("refresh")}
+            </Button>
+            <Button
+              disabled={Boolean(opening)}
+              loading={signingOut}
+              onClick={() => void signOut()}
+            >
+              <LogOut size={18} aria-hidden="true" />
+              {t("signOut")}
+            </Button>
+          </div>
+        </header>
+        {error && <p role="alert">{t(error)}</p>}
+        {games.isPending && (
+          <StatusState kind="loading" title={t("loadingGames")} />
+        )}
+        {games.isError && (
+          <StatusState
+            kind="error"
+            title={t("error")}
+            action={
+              <Button onClick={() => void games.refetch()}>{t("retry")}</Button>
+            }
+          />
+        )}
+        {games.isSuccess && (
+          <div className="client-game-grid">
+            {games.data.games.map((game) => (
+              <Card
+                key={game.id}
+                className="client-game-card"
+                data-testid="client-game-card"
               >
-                <Play size={18} aria-hidden="true" />
-                {t(opening === game.id ? "opening" : "start")}
-              </Button>
-            </Card>
-          ))}
-          {!games.data.games.length && (
-            <StatusState kind="empty" title={t("noGames")} />
-          )}
-        </div>
-      )}
-    </section>
+                <GamePreviewSurface
+                  selection={{ kind: "account-owned", quizId: game.id }}
+                  label={game.title || t("unknownGame")}
+                  disabled={!game.available || Boolean(opening) || signingOut}
+                >
+                  <h2>{game.title || t("unknownGame")}</h2>
+                </GamePreviewSurface>
+                <div className="client-access-form">
+                  <p className="client-muted">
+                    {t("questionCount", { count: game.questionCount })}
+                  </p>
+                  {game.customTheme && <Badge>{t("customTheme")}</Badge>}
+                  {!game.available && (
+                    <p>
+                      {t(
+                        game.unavailableReason === "theme-unavailable"
+                          ? "themeUnavailable"
+                          : "gameUnavailable",
+                      )}
+                    </p>
+                  )}
+                </div>
+                <Button
+                  variant="primary"
+                  loading={opening === game.id}
+                  disabled={!game.available || Boolean(opening) || signingOut}
+                  onClick={() => void start(game)}
+                >
+                  <Play size={18} aria-hidden="true" />
+                  {t(opening === game.id ? "opening" : "start")}
+                </Button>
+              </Card>
+            ))}
+            {!games.data.games.length && (
+              <StatusState kind="empty" title={t("noGames")} />
+            )}
+          </div>
+        )}
+      </section>
+    </InlineGamePreviewBoundary>
   )
 }

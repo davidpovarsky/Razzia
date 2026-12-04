@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { ownedMediaPath } from "../owned-media-reference"
 import { showThemeDefinitionSchema } from "../show-themes/definition"
 import { themeIdSchema } from "../show-themes/selection"
 import { packageDigestSchema } from "../packages/manifest"
@@ -7,7 +8,7 @@ export const packagePreviewAssetSchema = z.strictObject({
   url: z
     .string()
     .max(2048)
-    .regex(/^\/media\/[A-Za-z0-9_-]+\.[a-z0-9]+$/u),
+    .refine((value) => ownedMediaPath(value) !== null),
   sha256: packageDigestSchema,
   bytes: z.number().int().positive().max(100_000_000),
 })

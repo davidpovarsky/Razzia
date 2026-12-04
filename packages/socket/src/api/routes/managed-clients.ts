@@ -1,3 +1,4 @@
+import { readApplicationPreviewRuntime } from "@razzia/extensions/server"
 import { getConnInfo } from "@hono/node-server/conninfo"
 import { managedClientLoginValidator } from "@razzia/common/validators/managed-clients"
 import { apiFactory } from "@razzia/socket/api/factory"
@@ -26,6 +27,11 @@ import {
   ManagedClientFailure,
   ManagedClientStore,
 } from "@razzia/socket/services/managed-clients"
+import {
+  readManagedClientPreview,
+  readManagedClientPreviewAppearance,
+  readManagedClientPreviewAssets,
+} from "@razzia/socket/services/managed-client-preview"
 import { grantMediaForGuest } from "@razzia/socket/services/media-access"
 import type { Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
@@ -241,6 +247,43 @@ export const clientAccess = apiFactory
   })
   .get("/games", async (c) =>
     c.json(await listManagedClientGames(c.get("claims"))),
+  )
+  .get("/preview/runtime/:digest/:name", (c) => {
+    requireManagedClientPrincipal(c.get("claims"))
+    if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true")
+      return c.json({ error: "client-game-unavailable" }, 404)
+    const runtime = readApplicationPreviewRuntime(
+      c.req.param("digest"),
+      c.req.param("name"),
+    )
+    c.header("X-Content-Type-Options", "nosniff")
+    return runtime
+      ? c.body(runtime.bytes as unknown as ArrayBuffer, 200, {
+          "Content-Type": runtime.type,
+        })
+      : c.json({ error: "client-game-unavailable" }, 404)
+  })
+  .get("/games/:quizId/preview", async (c) =>
+    c.json(
+      await readManagedClientPreview(c.get("claims"), c.req.param("quizId")),
+    ),
+  )
+  .get("/games/:quizId/preview/appearance", async (c) =>
+    c.json(
+      await readManagedClientPreviewAppearance(
+        c.get("claims"),
+        c.req.param("quizId"),
+      ),
+    ),
+  )
+  .post("/games/:quizId/preview/assets", smallBody, async (c) =>
+    c.json(
+      await readManagedClientPreviewAssets(
+        c.get("claims"),
+        c.req.param("quizId"),
+        await readJson(c),
+      ),
+    ),
   )
   .post("/games/:quizId/launch", smallBody, async (c) => {
     const result = await launchManagedClientGame(

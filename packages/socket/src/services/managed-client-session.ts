@@ -145,6 +145,7 @@ export const managedClientSessionResponse = (
 export function clearPriorMediaAccess(c: Context): void {
   deleteCookie(c, "tdz_media_auth", { path: "/media" })
   deleteCookie(c, "tdz_room", { path: "/media" })
+  deleteCookie(c, "tdz_theme_preview", { path: "/media" })
 }
 
 export async function retireManagedClientCookie(c: Context): Promise<void> {

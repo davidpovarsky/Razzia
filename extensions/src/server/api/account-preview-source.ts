@@ -1,3 +1,7 @@
+import {
+  applicationPackagePreviewSchema,
+  type ApplicationPackagePreview,
+} from "../../core/show-library/application-package-preview"
 import fs from "node:fs"
 import path from "node:path"
 import { createHash } from "node:crypto"
@@ -44,6 +48,10 @@ export class PreviewSourceError extends Error {
 export type AccountPreviewInjections = Pick<StorageInjections, "getPath"> & {
   /** Same authenticated owner and installed-media boundary as native /media. */
   readInstalledMedia?: (name: string) => { bytes: Uint8Array } | null
+  readPackageContext?: (
+    show: ReturnType<typeof projectAccountPreviewContent>["show"],
+    assets: readonly { url: string; bytes: number; sha256: string }[],
+  ) => ApplicationPackagePreview | undefined
 }
 
 function readFile(file: string, maxBytes: number): Buffer {
@@ -293,6 +301,19 @@ function bindAccountPreviewSource(
     ...readAccountPreviewAssets(injections, [...urls]),
     ...builtinAssets,
   ]
+  const packageInput = injections.readPackageContext?.(show, assets)
+  const packageContext = packageInput
+    ? applicationPackagePreviewSchema.parse(packageInput)
+    : undefined
+  for (const asset of packageContext?.assets ?? []) {
+    const existing = assets.find((item) => item.url === asset.url)
+    if (
+      existing &&
+      (existing.sha256 !== asset.sha256 || existing.bytes !== asset.bytes)
+    )
+      throw new PreviewSourceError(409)
+    if (!existing) assets.push(asset)
+  }
 
   if (
     assets.length > 256 ||
@@ -301,7 +322,7 @@ function bindAccountPreviewSource(
     throw new PreviewSourceError(422)
   }
 
-  return { ...result, assets }
+  return { ...result, assets, ...(packageContext ? { packageContext } : {}) }
 }
 
 /** Existing tenant files and installed-media authorization only; no URL fetch. */
