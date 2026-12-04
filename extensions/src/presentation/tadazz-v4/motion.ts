@@ -88,6 +88,7 @@ export class TadazzV4Motion {
   private token = 0
   private scene: TadazzV4Scene = "question"
   private countdownSweep: Animation | null = null
+  private resultSweep: Animation | null = null
   private countdownTotal = 0
   private countdownUsesDeadlineAnchor = false
   private pausedCountdownRemainingMs: number | undefined = undefined
@@ -110,6 +111,7 @@ export class TadazzV4Motion {
     }
     this.active = []
     this.countdownSweep = null
+    this.resultSweep = null
     this.countdownUsesDeadlineAnchor = false
     this.pausedCountdownRemainingMs = undefined
     this.finalizers = []
@@ -971,6 +973,7 @@ export class TadazzV4Motion {
     duration: number,
     delay = 0,
     fill: FillMode = "both",
+    elapsedMs = 0,
   ): Animation | null {
     if (!node || typeof node.animate !== "function") return null
     const a = node.animate(frames, {
@@ -982,6 +985,7 @@ export class TadazzV4Motion {
     this.active.push(a)
     const time = a.timeline?.currentTime
     if (typeof time === "number") a.startTime = time
+    if (elapsedMs > 0) a.currentTime = elapsedMs
     void a.finished.catch(() => undefined)
     return a
   }
@@ -993,6 +997,9 @@ export class TadazzV4Motion {
     const winners = new Set(topIndicesFor(data, cards.length))
     const quiz = data.mode === "quiz" && Boolean(data.solutions?.length)
     const showPercentages = data.showPercentages !== false
+    const initialElapsedMs = Number.isFinite(data.resultElapsedMs)
+      ? Math.max(0, data.resultElapsedMs ?? 0)
+      : 0
     const accessibleLabels = cards.map((slot) =>
       slot.getAttribute("aria-label"),
     )
@@ -1033,12 +1040,6 @@ export class TadazzV4Motion {
         }
       })
     }
-    if (this.config.reducedMotion) {
-      paint(1)
-      reveal()
-      return
-    }
-
     // useLayoutEffect runs before the results frame is painted: neutralize
     // the final React classes and badges until the authoritative milestone.
     for (const [i, slot] of cards.entries()) {
@@ -1055,19 +1056,28 @@ export class TadazzV4Motion {
         badge.setAttribute("aria-hidden", "true")
       }
     }
-    paint(0)
+    paint(
+      this.config.reducedMotion
+        ? 1
+        : ease(initialElapsedMs / RESULT_PERCENTAGE_MS),
+    )
     const clock = this.resultEffect(
       query(root, '[data-v4="answer-cards"]') ?? root,
       [{ opacity: 1 }, { opacity: 1 }],
-      RESULT_PERCENTAGE_MS,
+      RESULT_PERCENTAGE_MS + (quiz ? RESULT_CORRECT_EMPHASIS_MS : 0),
+      0,
+      "both",
+      initialElapsedMs,
     )
+    this.resultSweep = clock
+    if (clock) clock.id = "tadazz-result-clock"
     if (!clock) {
       paint(1)
       reveal()
       return
     }
 
-    if (quiz) {
+    if (quiz && !this.config.reducedMotion) {
       for (const [i, slot] of cards.entries()) {
         if (winners.has(i)) {
           // Stacking is animated with the card, not by changing grid geometry.
@@ -1080,6 +1090,7 @@ export class TadazzV4Motion {
             RESULT_CORRECT_EMPHASIS_MS,
             RESULT_PERCENTAGE_MS,
             "none",
+            initialElapsedMs,
           )
         } else if (this.config.originalFamily === "family-mixup") {
           this.resultEffect(
@@ -1093,6 +1104,7 @@ export class TadazzV4Motion {
             RESULT_CORRECT_EMPHASIS_MS,
             RESULT_PERCENTAGE_MS,
             "none",
+            initialElapsedMs,
           )
         }
       }
@@ -1104,15 +1116,18 @@ export class TadazzV4Motion {
       didReveal = true
       paint(1)
       reveal()
-      if (quiz) this.cue("top-pick-reveal")
+      if (quiz && initialElapsedMs < RESULT_PERCENTAGE_MS)
+        this.cue("top-pick-reveal")
     }
     const tick = () => {
       if (token !== this.token || didReveal) return
-      const progress = ease(clock.effect?.getComputedTiming().progress ?? 0)
+      const progress = ease(
+        Number(clock.currentTime ?? initialElapsedMs) / RESULT_PERCENTAGE_MS,
+      )
       if (progress >= 1 || clock.playState === "finished") {
         finish()
       } else {
-        paint(progress)
+        paint(this.config.reducedMotion ? 1 : progress)
         this.tick(tick)
       }
     }
@@ -1122,7 +1137,7 @@ export class TadazzV4Motion {
       didReveal = true
     })
     void clock.finished.then(finish).catch(() => undefined)
-    this.cue("survey-reveal")
+    if (initialElapsedMs === 0) this.cue("survey-reveal")
     tick()
   }
   private topPick(data: TadazzV4Data) {
@@ -2167,6 +2182,7 @@ export class TadazzV4Motion {
       for (const animation of this.active) {
         if (
           animation === this.countdownSweep ||
+          animation === this.resultSweep ||
           animation.effect?.getTiming().iterations === Infinity
         ) {
           continue
@@ -2182,9 +2198,12 @@ export class TadazzV4Motion {
 
     // A reduced-motion frame is already at its final decorative state. Waiting
     // for a browser's hidden-element finish notification would reintroduce a
-    // rendering dependency; only the genuine countdown may still be pending.
+    // rendering dependency; only genuine countdown/result clocks remain pending.
     const pending = this.config.reducedMotion
-      ? this.active.filter((animation) => animation === this.countdownSweep)
+      ? this.active.filter(
+          (animation) =>
+            animation === this.countdownSweep || animation === this.resultSweep,
+        )
       : this.active
 
     return Promise.allSettled(pending.map((a) => a.finished)).then(

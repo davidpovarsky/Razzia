@@ -1,0 +1,115 @@
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/full-show.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:25:7:
+      25 │ import "./full-show.css"
+         ╵        ~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/source-layout.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:32:7:
+      32 │ import "./source-layout.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/tadazz-v4.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:33:7:
+      33 │ import "./tadazz-v4.css"
+         ╵        ~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/reference-story/SeatingPlan.tsx:10:7:
+      10 │ import "./reference-stages.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/editor-workspace.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/editor-workspace.tsx:13:7:
+      13 │ import "./editor-workspace.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-answer-cards.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-answer-cards.tsx:21:7:
+      21 │ import "./tadazz-answer-cards.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-backdrop.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-backdrop.tsx:3:7:
+      3 │ import "./tadazz-backdrop.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-leaderboard.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-leaderboard.tsx:9:7:
+      9 │ import "./tadazz-leaderboard.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-zz-transition.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-zz-transition.tsx:2:7:
+      2 │ import "./tadazz-zz-transition.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx:32:7:
+      32 │ import "./tadazz-motion-kit.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx:33:7:
+      33 │ import "./tadazz-show-adaptations.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-show/guess-off-stage.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx:34:7:
+      34 │ import "./guess-off-stage.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/room-join/native-compact.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/room-join/index.ts:7:7:
+      7 │ import "./native-compact.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-show/question-transition.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-show/question-transition.tsx:4:7:
+      4 │ import "./question-transition.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/background/background-treatment.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/background/BackgroundTreatmentLayers.tsx:13:7:
+      13 │ import "./background-treatment.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-show/TadazzStage.tsx:49:7:
+      49 │ import "./tadazz-motion-kit.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-show/TadazzStage.tsx:50:7:
+      50 │ import "./tadazz-show-adaptations.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/room-join/live-players.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/room-join/live-players.tsx:2:7:
+      2 │ import "./live-players.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/reference-story/ReferenceStoryScene.tsx:9:7:
+      9 │ import "./reference-stages.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~
+
+{"mode":"native-transition-passive","browserName":"chromium","sections":["effects","scopes","music","cues","controls","duration"],"effectStart":0,"sourceSha256":"c4562eb606477676188ca6c970c74e0031d3cb69e09110611ef2a5a9c5387db2","startedAt":"2026-12-04T12:25:14.667Z","ok":false,"failure":"TimeoutError: page.waitForFunction: Timeout 3000ms exceeded.","failureAudio":[{"i":0,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":1,"ready":0},{"i":1,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":1,"ready":0},{"i":2,"src":"/sounds/tadazz-silky-transition-20261108.mp3","time":0.7,"duration":0.7,"paused":true,"ended":true,"volume":0.8,"ready":4},{"i":3,"src":"/sounds/tadazz-reveal-bright-20261108.mp3","time":0,"duration":1.1,"paused":true,"ended":false,"volume":0.9,"ready":4},{"i":4,"src":"/sounds/tadazz-timer-end-368edc1d9522.mp3","time":0,"duration":2.53,"paused":true,"ended":false,"volume":0.8,"ready":4},{"i":5,"src":"/tadazz-show/music/cutie-patootie.mp3","time":0.301375,"duration":32.306271,"paused":true,"ended":false,"volume":0.4,"ready":4},{"i":6,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":0.27,"ready":0},{"i":7,"src":"/tadazz-show/music/epic-main-menu.mp3","time":0,"duration":34.909093,"paused":true,"ended":false,"volume":0,"ready":4}],"playCalls":[{"at":4061.899999976158,"src":"/tadazz-show/music/cutie-patootie.mp3","volume":0.4,"timeAtPlay":0,"samples":[{"event":"timeupdate","at":4071.199999988079,"time":0,"ready":0,"paused":false,"ended":false,"volume":0.4},{"event":"playing","at":4118.300000011921,"time":0.000381,"ready":3,"paused":false,"ended":false,"volume":0.4},{"event":"timeupdate","at":4367.800000011921,"time":0.208012,"ready":4,"paused":false,"ended":false,"volume":0.4},{"event":"timeupdate","at":4503.600000023842,"time":0.301375,"ready":4,"paused":true,"ended":false,"volume":0.4},{"event":"pause","at":4503.600000023842,"time":0.301375,"ready":4,"paused":true,"ended":false,"volume":0.4}]},{"at":4445.100000023842,"src":"/tadazz-show/music/epic-main-menu.mp3","volume":0.5,"timeAtPlay":0,"samples":[{"event":"timeupdate","at":4498.899999976158,"time":0,"ready":0,"paused":true,"ended":false,"volume":0.5},{"event":"timeupdate","at":4503.199999988079,"time":0,"ready":0,"paused":true,"ended":false,"volume":0.5},{"event":"pause","at":4503.199999988079,"time":0,"ready":0,"paused":true,"ended":false,"volume":0.5}]},{"at":6475.100000023842,"src":"/sounds/tadazz-silky-transition-20261108.mp3","volume":0.8,"timeAtPlay":0,"samples":[{"event":"timeupdate","at":6488.899999976158,"time":0,"ready":0,"paused":false,"ended":false,"volume":0.8},{"event":"playing","at":6541.600000023842,"time":0,"ready":4,"paused":false,"ended":false,"volume":0.8},{"event":"timeupdate","at":6787.600000023842,"time":0.174484,"ready":4,"paused":false,"ended":false,"volume":0.8},{"event":"timeupdate","at":7057.399999976158,"time":0.444162,"ready":4,"paused":false,"ended":false,"volume":0.8},{"event":"timeupdate","at":7317.600000023842,"time":0.7,"ready":4,"paused":true,"ended":true,"volume":0.8},{"event":"pause","at":7317.699999988079,"time":0.7,"ready":4,"paused":true,"ended":true,"volume":0.8},{"event":"ended","at":7317.699999988079,"time":0.7,"ready":4,"paused":true,"ended":true,"volume":0.8}]}],"checks":[{"name":"Native previous-screen effect advances","ok":true,"evidence":[{"i":0,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":1,"ready":0},{"i":1,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":1,"ready":0},{"i":2,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":0.7,"ready":0},{"i":3,"src":"/sounds/tadazz-reveal-bright-20261108.mp3","time":0,"duration":1.1,"paused":true,"ended":false,"volume":0.9,"ready":4},{"i":4,"src":"/sounds/tadazz-timer-end-368edc1d9522.mp3","time":0,"duration":2.53,"paused":true,"ended":false,"volume":0.8,"ready":4},{"i":5,"src":"/tadazz-show/music/cutie-patootie.mp3","time":0.142786,"duration":32.306271,"paused":false,"ended":false,"volume":0.4,"ready":4},{"i":6,"src":null,"time":0,"duration":null,"paused":true,"ended":false,"volume":0.27,"ready":0},{"i":7,"src":"/tadazz-show/music/epic-main-menu.mp3","time":0,"duration":34.909093,"paused":true,"ended":false,"volume":0,"ready":4}]}],"errors":[],"finishedAt":"2026-12-04T12:25:22.291Z"}

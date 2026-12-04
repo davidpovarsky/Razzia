@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-04T12:27:42.149Z",
+  "status": "passed",
+  "baseline": false,
+  "source": "3f7e213617f61443e25f0b66f7c8e273e23ca94c",
+  "jsSha256": "a93a284f24c6e25253d544524c0542f735d104af2d6db31b3fe195458fb19d2a",
+  "checks": [
+    "New account selects its own published theme after previous request aborts; stale response cannot apply"
+  ],
+  "observations": {
+    "selected": [
+      {
+        "account": "synthetic-b",
+        "value": {
+          "selection": {
+            "id": "razzia-original",
+            "version": "1.0.0",
+            "overrides": {}
+          },
+          "pin": {
+            "workspaceId": "22222222-2222-4222-8222-222222222222",
+            "documentId": "theme-b",
+            "version": "1.0.0",
+            "digest": "b48d670366ae2a71844eb22447caf16b7ac216d99028655e3bbc02c3bb814350",
+            "rendererBuildSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    ],
+    "pending": [],
+    "requests": [
+      {
+        "method": "GET",
+        "pathname": "/api/themes/workspaces"
+      },
+      {
+        "method": "GET",
+        "pathname": "/api/themes/builder/11111111-1111-4111-8111-111111111111/publications"
+      },
+      {
+        "method": "GET",
+        "pathname": "/api/themes/builder/11111111-1111-4111-8111-111111111111/documents/theme-a/published/1.0.0"
+      },
+      {
+        "method": "GET",
+        "pathname": "/api/themes/workspaces"
+      },
+      {
+        "method": "GET",
+        "pathname": "/api/themes/builder/22222222-2222-4222-8222-222222222222/publications"
+      },
+      {
+        "method": "GET",
+        "pathname": "/api/themes/builder/22222222-2222-4222-8222-222222222222/documents/theme-b/published/1.0.0"
+      }
+    ]
+  },
+  "errors": []
+}

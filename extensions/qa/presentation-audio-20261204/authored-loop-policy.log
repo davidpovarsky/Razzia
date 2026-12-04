@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b
+
+No test files found, exiting with code 1
+
+filter: extensions/src/presentation/tadazz-audio-policy.test.ts
+
+ common
+
+include: packages/common/src/**/*.test.ts
+exclude:  **/node_modules/**, **/.git/**
+
+ socket
+
+include: packages/socket/src/**/*.test.ts
+exclude:  **/node_modules/**, **/.git/**
+
+ web
+
+include: packages/web/src/**/*.test.ts
+exclude:  **/node_modules/**, **/.git/**

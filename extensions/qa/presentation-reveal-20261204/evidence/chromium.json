@@ -1,0 +1,7957 @@
+{
+  "at": "2026-12-04T12:14:41.224Z",
+  "status": "passed",
+  "baseline": false,
+  "engine": "chromium",
+  "source": "2e5b37d8cfebc28b1e0384f36192471a4133c6b1",
+  "jsSha256": "91fff61bf5aca055b7a3cd85f4d7bcb09c2c94a974b44ecf2d53c9c1c15ea225",
+  "checks": [
+    "reduced motion keeps initial correctness, badge, aria and cue embargo",
+    "reduced native and package clocks advance to correctness after three real seconds without premature completion",
+    "reduced-motion quiz keeps the full five-second scene duration",
+    "tadazz-classic@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-classic@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "family-mixup@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "family-mixup@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "family-mixup@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "family-mixup@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-electric-social@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-electric-social@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-midnight-club@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-midnight-club@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-storybook-grove@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-storybook-grove@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-colour-pop@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-colour-pop@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-curiosity-lab@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-curiosity-lab@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-golden-hour@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-golden-hour@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-family-fiesta@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-family-fiesta@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-discovery-lab@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-discovery-lab@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-team-together@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "tadazz-team-together@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "royal-quiz@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "royal-quiz@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "neon-arcade@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "neon-arcade@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "retro-tv@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "retro-tv@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "magic-storybook@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "magic-storybook@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "crystal-future@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "crystal-future@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "carnival-pop@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "carnival-pop@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "sports-arena@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "sports-arena@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "mystery-noir@1.0.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "mystery-noir@1.0.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "royal-quiz@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "royal-quiz@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "neon-arcade@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "neon-arcade@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "retro-tv@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "retro-tv@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "magic-storybook@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "magic-storybook@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "sports-arena@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "sports-arena@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "mystery-noir@1.1.0 / reduced=false: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "mystery-noir@1.1.0 / reduced=true: 1500,2999,3000,5000 ms, correct badge, aria and cue",
+    "survey percentages and favourite without correctness, reduced=false",
+    "survey percentages and favourite without correctness, reduced=true",
+    "paused reconnect at 1500 ms freezes all information; resume reveals at the remaining milestone",
+    "late paused reconstruction seeks directly without replaying a verdict sound",
+    "Family real-time accent grows above neighbours for two seconds, paused time excluded, then returns to baseline",
+    "skip settles, replay resets the embargo, and unmount cancels all old effects"
+  ],
+  "observations": [
+    {
+      "test": "reduced-motion initial",
+      "initial": {
+        "at": 854.4000000357628,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 810.7000000476837
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 813
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ],
+        "package": "pending"
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-classic",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 6025.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:2",
+            "questionNumber": 1,
+            "at": 5801.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:2",
+            "questionNumber": 1,
+            "at": 5802.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 6303.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:2",
+            "questionNumber": 1,
+            "at": 5801.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:2",
+            "questionNumber": 1,
+            "at": 5802.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:2",
+            "questionNumber": 1,
+            "at": 6237.300000011921
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-classic",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 6626.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:3",
+            "questionNumber": 1,
+            "at": 6430.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:3",
+            "questionNumber": 1,
+            "at": 6431.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 6790.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:3",
+            "questionNumber": 1,
+            "at": 6430.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:3",
+            "questionNumber": 1,
+            "at": 6431.400000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:3",
+            "questionNumber": 1,
+            "at": 6764.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 6911.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:4",
+            "questionNumber": 1,
+            "at": 6848.300000011921
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:4",
+            "questionNumber": 1,
+            "at": 6849.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 6987.800000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:4",
+            "questionNumber": 1,
+            "at": 6848.300000011921
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:4",
+            "questionNumber": 1,
+            "at": 6849.400000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:4",
+            "questionNumber": 1,
+            "at": 6970
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 7124,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:5",
+            "questionNumber": 1,
+            "at": 7040.300000011921
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:5",
+            "questionNumber": 1,
+            "at": 7041.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 7185.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:5",
+            "questionNumber": 1,
+            "at": 7040.300000011921
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:5",
+            "questionNumber": 1,
+            "at": 7041.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:5",
+            "questionNumber": 1,
+            "at": 7163
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 7315,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:6",
+            "questionNumber": 1,
+            "at": 7234.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:6",
+            "questionNumber": 1,
+            "at": 7235.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 7374.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:6",
+            "questionNumber": 1,
+            "at": 7234.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:6",
+            "questionNumber": 1,
+            "at": 7235.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:6",
+            "questionNumber": 1,
+            "at": 7352.800000011921
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 7548.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:7",
+            "questionNumber": 1,
+            "at": 7442
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:7",
+            "questionNumber": 1,
+            "at": 7443.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 7623.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:7",
+            "questionNumber": 1,
+            "at": 7442
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:7",
+            "questionNumber": 1,
+            "at": 7443.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:7",
+            "questionNumber": 1,
+            "at": 7597.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-electric-social",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 7884.800000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:8",
+            "questionNumber": 1,
+            "at": 7678.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:8",
+            "questionNumber": 1,
+            "at": 7678.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 8075.800000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:8",
+            "questionNumber": 1,
+            "at": 7678.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:8",
+            "questionNumber": 1,
+            "at": 7678.900000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:8",
+            "questionNumber": 1,
+            "at": 8013.800000011921
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-electric-social",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 8384.300000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:9",
+            "questionNumber": 1,
+            "at": 8190
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:9",
+            "questionNumber": 1,
+            "at": 8190.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 8473.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:9",
+            "questionNumber": 1,
+            "at": 8190
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:9",
+            "questionNumber": 1,
+            "at": 8190.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:9",
+            "questionNumber": 1,
+            "at": 8445.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-midnight-club",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 8740,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:10",
+            "questionNumber": 1,
+            "at": 8551.300000011921
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:10",
+            "questionNumber": 1,
+            "at": 8552
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 8965.600000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:10",
+            "questionNumber": 1,
+            "at": 8551.300000011921
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:10",
+            "questionNumber": 1,
+            "at": 8552
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:10",
+            "questionNumber": 1,
+            "at": 8886.300000011921
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-midnight-club",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 9305,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:11",
+            "questionNumber": 1,
+            "at": 9091.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:11",
+            "questionNumber": 1,
+            "at": 9092
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 9400.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:11",
+            "questionNumber": 1,
+            "at": 9091.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:11",
+            "questionNumber": 1,
+            "at": 9092
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:11",
+            "questionNumber": 1,
+            "at": 9367.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-storybook-grove",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 9799.300000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:12",
+            "questionNumber": 1,
+            "at": 9494.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:12",
+            "questionNumber": 1,
+            "at": 9495.800000011921
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 10032.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:12",
+            "questionNumber": 1,
+            "at": 9494.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:12",
+            "questionNumber": 1,
+            "at": 9495.800000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:12",
+            "questionNumber": 1,
+            "at": 9968.800000011921
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-storybook-grove",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 10355.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:13",
+            "questionNumber": 1,
+            "at": 10159.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:13",
+            "questionNumber": 1,
+            "at": 10159.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 10457.800000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:13",
+            "questionNumber": 1,
+            "at": 10159.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:13",
+            "questionNumber": 1,
+            "at": 10159.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:13",
+            "questionNumber": 1,
+            "at": 10431.300000011921
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-colour-pop",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 10754.300000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:14",
+            "questionNumber": 1,
+            "at": 10542.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:14",
+            "questionNumber": 1,
+            "at": 10543.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 11036,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:14",
+            "questionNumber": 1,
+            "at": 10542.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:14",
+            "questionNumber": 1,
+            "at": 10543.200000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:14",
+            "questionNumber": 1,
+            "at": 10974.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-colour-pop",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 11373.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:15",
+            "questionNumber": 1,
+            "at": 11146.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:15",
+            "questionNumber": 1,
+            "at": 11147
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 11456.300000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:15",
+            "questionNumber": 1,
+            "at": 11146.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:15",
+            "questionNumber": 1,
+            "at": 11147
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:15",
+            "questionNumber": 1,
+            "at": 11429.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-curiosity-lab",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 11870,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:16",
+            "questionNumber": 1,
+            "at": 11564.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:16",
+            "questionNumber": 1,
+            "at": 11564.800000011921
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 12137.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:16",
+            "questionNumber": 1,
+            "at": 11564.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:16",
+            "questionNumber": 1,
+            "at": 11564.800000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:16",
+            "questionNumber": 1,
+            "at": 12107.5
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-curiosity-lab",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 12574.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:17",
+            "questionNumber": 1,
+            "at": 12260.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:17",
+            "questionNumber": 1,
+            "at": 12260.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 12679.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:17",
+            "questionNumber": 1,
+            "at": 12260.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:17",
+            "questionNumber": 1,
+            "at": 12260.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:17",
+            "questionNumber": 1,
+            "at": 12648.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-golden-hour",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 13019.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:18",
+            "questionNumber": 1,
+            "at": 12757
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:18",
+            "questionNumber": 1,
+            "at": 12758.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 13334.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:18",
+            "questionNumber": 1,
+            "at": 12757
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:18",
+            "questionNumber": 1,
+            "at": 12758.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:18",
+            "questionNumber": 1,
+            "at": 13278.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-golden-hour",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 13657.300000011921,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:19",
+            "questionNumber": 1,
+            "at": 13474.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:19",
+            "questionNumber": 1,
+            "at": 13475.600000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 13741.600000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:19",
+            "questionNumber": 1,
+            "at": 13474.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:19",
+            "questionNumber": 1,
+            "at": 13475.600000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:19",
+            "questionNumber": 1,
+            "at": 13715.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-family-fiesta",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 14016.600000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:20",
+            "questionNumber": 1,
+            "at": 13810
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:20",
+            "questionNumber": 1,
+            "at": 13811
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 14221.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:20",
+            "questionNumber": 1,
+            "at": 13810
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:20",
+            "questionNumber": 1,
+            "at": 13811
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:20",
+            "questionNumber": 1,
+            "at": 14181.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-family-fiesta",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 14512.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:21",
+            "questionNumber": 1,
+            "at": 14341.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:21",
+            "questionNumber": 1,
+            "at": 14342.300000011921
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 14660,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:21",
+            "questionNumber": 1,
+            "at": 14341.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:21",
+            "questionNumber": 1,
+            "at": 14342.300000011921
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:21",
+            "questionNumber": 1,
+            "at": 14625.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-discovery-lab",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 15006.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:22",
+            "questionNumber": 1,
+            "at": 14715.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:22",
+            "questionNumber": 1,
+            "at": 14716.600000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 15370.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:22",
+            "questionNumber": 1,
+            "at": 14715.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:22",
+            "questionNumber": 1,
+            "at": 14716.600000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:22",
+            "questionNumber": 1,
+            "at": 15315.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-discovery-lab",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 15794.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:23",
+            "questionNumber": 1,
+            "at": 15574.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:23",
+            "questionNumber": 1,
+            "at": 15574.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 15893.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:23",
+            "questionNumber": 1,
+            "at": 15574.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:23",
+            "questionNumber": 1,
+            "at": 15574.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:23",
+            "questionNumber": 1,
+            "at": 15864.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-team-together",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 16188.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:24",
+            "questionNumber": 1,
+            "at": 15981.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:24",
+            "questionNumber": 1,
+            "at": 15982.5
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 16398.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:24",
+            "questionNumber": 1,
+            "at": 15981.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:24",
+            "questionNumber": 1,
+            "at": 15982.5
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:24",
+            "questionNumber": 1,
+            "at": 16328.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "tadazz-team-together",
+        "version": "1.0.0",
+        "renderer": "tadazz-classic-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 16646,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:25",
+            "questionNumber": 1,
+            "at": 16510.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:25",
+            "questionNumber": 1,
+            "at": 16511.30000001192
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 16805.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:25",
+            "questionNumber": 1,
+            "at": 16510.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:25",
+            "questionNumber": 1,
+            "at": 16511.30000001192
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:25",
+            "questionNumber": 1,
+            "at": 16779.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "royal-quiz",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 17068.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:26",
+            "questionNumber": 1,
+            "at": 16928.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:26",
+            "questionNumber": 1,
+            "at": 16929.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 17142.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:26",
+            "questionNumber": 1,
+            "at": 16928.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:26",
+            "questionNumber": 1,
+            "at": 16929.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:26",
+            "questionNumber": 1,
+            "at": 17119.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "royal-quiz",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 17297.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:27",
+            "questionNumber": 1,
+            "at": 17205.80000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:27",
+            "questionNumber": 1,
+            "at": 17206.80000001192
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 17356.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:27",
+            "questionNumber": 1,
+            "at": 17205.80000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:27",
+            "questionNumber": 1,
+            "at": 17206.80000001192
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:27",
+            "questionNumber": 1,
+            "at": 17336.80000001192
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "neon-arcade",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 17542.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:28",
+            "questionNumber": 1,
+            "at": 17421.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:28",
+            "questionNumber": 1,
+            "at": 17422.600000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 17633.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:28",
+            "questionNumber": 1,
+            "at": 17421.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:28",
+            "questionNumber": 1,
+            "at": 17422.600000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:28",
+            "questionNumber": 1,
+            "at": 17614.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "neon-arcade",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 17821.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:29",
+            "questionNumber": 1,
+            "at": 17685.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:29",
+            "questionNumber": 1,
+            "at": 17686
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 17881.80000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:29",
+            "questionNumber": 1,
+            "at": 17685.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:29",
+            "questionNumber": 1,
+            "at": 17686
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:29",
+            "questionNumber": 1,
+            "at": 17862.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "retro-tv",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 18059.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:30",
+            "questionNumber": 1,
+            "at": 17937
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:30",
+            "questionNumber": 1,
+            "at": 17937.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 18132.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:30",
+            "questionNumber": 1,
+            "at": 17937
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:30",
+            "questionNumber": 1,
+            "at": 17937.700000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:30",
+            "questionNumber": 1,
+            "at": 18112.30000001192
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "retro-tv",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 18280.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:31",
+            "questionNumber": 1,
+            "at": 18182.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:31",
+            "questionNumber": 1,
+            "at": 18183.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 18348.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:31",
+            "questionNumber": 1,
+            "at": 18182.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:31",
+            "questionNumber": 1,
+            "at": 18183.200000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:31",
+            "questionNumber": 1,
+            "at": 18329
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "magic-storybook",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 18527,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:32",
+            "questionNumber": 1,
+            "at": 18408.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:32",
+            "questionNumber": 1,
+            "at": 18408.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 18599.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:32",
+            "questionNumber": 1,
+            "at": 18408.200000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:32",
+            "questionNumber": 1,
+            "at": 18408.700000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:32",
+            "questionNumber": 1,
+            "at": 18579.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "magic-storybook",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 18746.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:33",
+            "questionNumber": 1,
+            "at": 18656
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:33",
+            "questionNumber": 1,
+            "at": 18656.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 18799.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:33",
+            "questionNumber": 1,
+            "at": 18656
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:33",
+            "questionNumber": 1,
+            "at": 18656.400000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:33",
+            "questionNumber": 1,
+            "at": 18779
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "crystal-future",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 18995.600000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:34",
+            "questionNumber": 1,
+            "at": 18862.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:34",
+            "questionNumber": 1,
+            "at": 18863.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 19140,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:34",
+            "questionNumber": 1,
+            "at": 18862.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:34",
+            "questionNumber": 1,
+            "at": 18863.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:34",
+            "questionNumber": 1,
+            "at": 19114
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "crystal-future",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 19375.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:35",
+            "questionNumber": 1,
+            "at": 19209.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:35",
+            "questionNumber": 1,
+            "at": 19210.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 19451.80000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:35",
+            "questionNumber": 1,
+            "at": 19209.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:35",
+            "questionNumber": 1,
+            "at": 19210.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:35",
+            "questionNumber": 1,
+            "at": 19432.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "carnival-pop",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 19747.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:36",
+            "questionNumber": 1,
+            "at": 19504.600000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:36",
+            "questionNumber": 1,
+            "at": 19505.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 19807.30000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:36",
+            "questionNumber": 1,
+            "at": 19504.600000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:36",
+            "questionNumber": 1,
+            "at": 19505.200000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:36",
+            "questionNumber": 1,
+            "at": 19789.30000001192
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "carnival-pop",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 19930.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:37",
+            "questionNumber": 1,
+            "at": 19853.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:37",
+            "questionNumber": 1,
+            "at": 19854
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 19982.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:37",
+            "questionNumber": 1,
+            "at": 19853.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:37",
+            "questionNumber": 1,
+            "at": 19854
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:37",
+            "questionNumber": 1,
+            "at": 19964.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "sports-arena",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 20158.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:38",
+            "questionNumber": 1,
+            "at": 20041
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:38",
+            "questionNumber": 1,
+            "at": 20041.600000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 20240.80000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:38",
+            "questionNumber": 1,
+            "at": 20041
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:38",
+            "questionNumber": 1,
+            "at": 20041.600000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:38",
+            "questionNumber": 1,
+            "at": 20227
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "sports-arena",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 20377.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:39",
+            "questionNumber": 1,
+            "at": 20299.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:39",
+            "questionNumber": 1,
+            "at": 20299.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 20432,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:39",
+            "questionNumber": 1,
+            "at": 20299.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:39",
+            "questionNumber": 1,
+            "at": 20299.400000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:39",
+            "questionNumber": 1,
+            "at": 20412.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "mystery-noir",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 20615.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:40",
+            "questionNumber": 1,
+            "at": 20488.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:40",
+            "questionNumber": 1,
+            "at": 20489.30000001192
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 20686.80000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:40",
+            "questionNumber": 1,
+            "at": 20488.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:40",
+            "questionNumber": 1,
+            "at": 20489.30000001192
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:40",
+            "questionNumber": 1,
+            "at": 20670.600000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "mystery-noir",
+        "version": "1.0.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 20833.30000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:41",
+            "questionNumber": 1,
+            "at": 20737.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:41",
+            "questionNumber": 1,
+            "at": 20738
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 20900.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:41",
+            "questionNumber": 1,
+            "at": 20737.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:41",
+            "questionNumber": 1,
+            "at": 20738
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:41",
+            "questionNumber": 1,
+            "at": 20878.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "royal-quiz",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 21110.30000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:42",
+            "questionNumber": 1,
+            "at": 21008.30000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:42",
+            "questionNumber": 1,
+            "at": 21008.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 21182.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:42",
+            "questionNumber": 1,
+            "at": 21008.30000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:42",
+            "questionNumber": 1,
+            "at": 21008.900000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:42",
+            "questionNumber": 1,
+            "at": 21164.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "royal-quiz",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 21351.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:43",
+            "questionNumber": 1,
+            "at": 21240.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:43",
+            "questionNumber": 1,
+            "at": 21241.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 21414.5,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:43",
+            "questionNumber": 1,
+            "at": 21240.700000047684
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:43",
+            "questionNumber": 1,
+            "at": 21241.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:43",
+            "questionNumber": 1,
+            "at": 21395.80000001192
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "neon-arcade",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 21659.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:44",
+            "questionNumber": 1,
+            "at": 21504.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:44",
+            "questionNumber": 1,
+            "at": 21504.80000001192
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 21731,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:44",
+            "questionNumber": 1,
+            "at": 21504.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:44",
+            "questionNumber": 1,
+            "at": 21504.80000001192
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:44",
+            "questionNumber": 1,
+            "at": 21712.600000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "neon-arcade",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 21891,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:45",
+            "questionNumber": 1,
+            "at": 21788.80000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:45",
+            "questionNumber": 1,
+            "at": 21789.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 21949,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:45",
+            "questionNumber": 1,
+            "at": 21788.80000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:45",
+            "questionNumber": 1,
+            "at": 21789.200000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:45",
+            "questionNumber": 1,
+            "at": 21928.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "retro-tv",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 22156.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:46",
+            "questionNumber": 1,
+            "at": 22035
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:46",
+            "questionNumber": 1,
+            "at": 22035.700000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 22232.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:46",
+            "questionNumber": 1,
+            "at": 22035
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:46",
+            "questionNumber": 1,
+            "at": 22035.700000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:46",
+            "questionNumber": 1,
+            "at": 22213.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "retro-tv",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 22380,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:47",
+            "questionNumber": 1,
+            "at": 22289.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:47",
+            "questionNumber": 1,
+            "at": 22289.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 22449.30000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:47",
+            "questionNumber": 1,
+            "at": 22289.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:47",
+            "questionNumber": 1,
+            "at": 22289.900000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:47",
+            "questionNumber": 1,
+            "at": 22429.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "magic-storybook",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 22669.80000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:48",
+            "questionNumber": 1,
+            "at": 22521.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:48",
+            "questionNumber": 1,
+            "at": 22522.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 22732.30000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:48",
+            "questionNumber": 1,
+            "at": 22521.5
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:48",
+            "questionNumber": 1,
+            "at": 22522.200000047684
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:48",
+            "questionNumber": 1,
+            "at": 22712
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "magic-storybook",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 22883.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:49",
+            "questionNumber": 1,
+            "at": 22789.600000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:49",
+            "questionNumber": 1,
+            "at": 22790
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 22948.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:49",
+            "questionNumber": 1,
+            "at": 22789.600000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:49",
+            "questionNumber": 1,
+            "at": 22790
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:49",
+            "questionNumber": 1,
+            "at": 22929.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "sports-arena",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 23144.400000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:50",
+            "questionNumber": 1,
+            "at": 23005.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:50",
+            "questionNumber": 1,
+            "at": 23005.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 23215.200000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:50",
+            "questionNumber": 1,
+            "at": 23005.100000023842
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:50",
+            "questionNumber": 1,
+            "at": 23005.900000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:50",
+            "questionNumber": 1,
+            "at": 23195.400000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "sports-arena",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 23337.700000047684,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:51",
+            "questionNumber": 1,
+            "at": 23267.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:51",
+            "questionNumber": 1,
+            "at": 23267.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 23400.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:51",
+            "questionNumber": 1,
+            "at": 23267.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:51",
+            "questionNumber": 1,
+            "at": 23267.900000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:51",
+            "questionNumber": 1,
+            "at": 23378.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "mystery-noir",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": false,
+      "middle": {
+        "at": 23594,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:52",
+            "questionNumber": 1,
+            "at": 23466.30000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:52",
+            "questionNumber": 1,
+            "at": 23466.900000035763
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "10%",
+          "5%",
+          "30%",
+          "5%"
+        ]
+      },
+      "correct": {
+        "at": 23652.600000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:52",
+            "questionNumber": 1,
+            "at": 23466.30000001192
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:52",
+            "questionNumber": 1,
+            "at": 23466.900000035763
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:52",
+            "questionNumber": 1,
+            "at": 23629.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "theme-milestones",
+      "theme": {
+        "id": "mystery-noir",
+        "version": "1.1.0",
+        "renderer": "tadazz-original-stage",
+        "slots": [
+          "firstPaint",
+          "opening",
+          "lobby",
+          "question",
+          "answerCards",
+          "voting",
+          "timer",
+          "voteLock",
+          "resultsReveal",
+          "leaderboard",
+          "rankUpdate",
+          "zzTransition",
+          "interlude",
+          "closing",
+          "personalResult"
+        ]
+      },
+      "reduced": true,
+      "middle": {
+        "at": 23820.100000023842,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:53",
+            "questionNumber": 1,
+            "at": 23727.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:53",
+            "questionNumber": 1,
+            "at": 23728.100000023842
+          }
+        ],
+        "completed": [],
+        "correct": [],
+        "favourite": [],
+        "labels": [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      },
+      "correct": {
+        "at": 23881.900000035763,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:53",
+            "questionNumber": 1,
+            "at": 23727.400000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:53",
+            "questionNumber": 1,
+            "at": 23728.100000023842
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:53",
+            "questionNumber": 1,
+            "at": 23862.200000047684
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    },
+    {
+      "test": "real-time Family after pause",
+      "accent": {
+        "transform": "matrix(1.14, 0, 0, 1.14, 0, -12)",
+        "z": "40"
+      },
+      "sample": {
+        "at": 33560.30000001192,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:58",
+            "questionNumber": 1,
+            "at": 27648.900000035763
+          },
+          {
+            "name": "survey-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:58",
+            "questionNumber": 1,
+            "at": 27649.80000001192
+          },
+          {
+            "name": "top-pick-reveal",
+            "scene": "survey-results",
+            "questionKey": "qa:58",
+            "questionNumber": 1,
+            "at": 32879.40000003576
+          }
+        ],
+        "completed": [],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

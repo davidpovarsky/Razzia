@@ -301,62 +301,51 @@ describe("P0 Tadazz soundtrack policy", () => {
     expect(html).toContain('data-audio-loop="true"')
   })
 
-  it("loops every stage soundtrack but preserves the twelve-second non-looping intro", () => {
+  it("preserves authored loop and duration settings in every soundtrack slot", () => {
     const slots = [
       "openingIntro",
       "lobby",
       "roundStart",
       "question",
+      "voting",
       "results",
       "leaderboard",
       "recap",
       "finale",
     ] as const
-    const extras = {
-      cues: {},
-      soundtrack: Object.fromEntries(
-        slots.map((slot) => [
-          slot,
-          {
-            mode: "media",
-            url: `/media/${slot}.mp3`,
-            volume: 0.35,
-            loop: false,
-            fadeMs: 0,
-            startOffsetSeconds: 0,
-            maxDurationMs: 4500,
-          },
-        ]),
-      ),
-    } as unknown as AudioExtras
-    for (const slot of [
-      "lobby",
-      "roundStart",
-      "question",
-      "results",
-      "leaderboard",
-      "recap",
-      "finale",
-    ] as const) {
-      const html = renderToString(
-        createElement(AudioCuePlayer, {
-          audioExtras: extras,
-          soundtrackSlot: slot,
-          gameId: "tzila",
-          autoPlay: false,
-        }),
-      )
-      expect(html, slot).toContain('data-audio-loop="true"')
+    for (const loop of [false, true]) {
+      const extras = {
+        cues: {},
+        soundtrack: Object.fromEntries(
+          slots.map((slot) => [
+            slot,
+            {
+              mode: "media",
+              url: `/media/${slot}.mp3`,
+              volume: 0.35,
+              loop,
+              fadeMs: 0,
+              startOffsetSeconds: 0,
+              maxDurationMs: 4500,
+            },
+          ]),
+        ),
+      } as unknown as AudioExtras
+      for (const slot of slots) {
+        const html = renderToString(
+          createElement(AudioCuePlayer, {
+            audioExtras: extras,
+            soundtrackSlot: slot,
+            gameId: "tzila",
+            autoPlay: false,
+          }),
+        )
+        expect(html, `${slot}, loop=${loop}`).toContain(
+          `data-audio-loop="${loop}"`,
+        )
+        expect(html, slot).toContain('data-audio-max-duration="4500"')
+      }
     }
-    const opening = renderToString(
-      createElement(AudioCuePlayer, {
-        audioExtras: extras,
-        soundtrackSlot: "openingIntro",
-        gameId: "tzila",
-        autoPlay: false,
-      }),
-    )
-    expect(opening).toContain('data-audio-loop="false"')
   })
   it("keeps one continuity group across results and interim results", () => {
     const results = resolveTadazzAudioPolicy({ statusName: "SHOW_RESPONSES" })

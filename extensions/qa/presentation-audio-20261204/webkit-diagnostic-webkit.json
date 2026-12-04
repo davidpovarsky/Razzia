@@ -1,0 +1,183 @@
+{
+  "mode": "webkit-diagnostic",
+  "browserName": "webkit",
+  "sourceSha256": "b0c4745ab50576bd6e6ffaf63f33e9ac146dcb4c156b5e29d649f94a4eb99fbf",
+  "startedAt": "2026-12-04T12:08:01.265Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "Effect decodes and advances before screen change",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "time": 0.17916069,
+          "duration": 0.744,
+          "paused": false,
+          "ended": false,
+          "volume": 0.800000011920929,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.149387755,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8999999761581421,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.56,
+          "paused": true,
+          "ended": false,
+          "volume": 0.800000011920929,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": 0.313469387,
+          "paused": true,
+          "ended": false,
+          "volume": 0.699999988079071,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.951836734,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Changing screen cancels previous one-shots",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "time": 0.17916069,
+          "duration": 0.744,
+          "paused": true,
+          "ended": false,
+          "volume": 0.800000011920929,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.149387755,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8999999761581421,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.56,
+          "paused": true,
+          "ended": false,
+          "volume": 0.800000011920929,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": 0.313469387,
+          "paused": true,
+          "ended": false,
+          "volume": 0.699999988079071,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.951836734,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T12:08:02.800Z"
+}

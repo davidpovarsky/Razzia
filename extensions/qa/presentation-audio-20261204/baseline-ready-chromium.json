@@ -1,0 +1,184 @@
+{
+  "mode": "baseline-ready",
+  "browserName": "chromium",
+  "sourceSha256": "c965d51d1da2112890b40608e860f1cd977124ce6067483361117994d18cf8ec",
+  "startedAt": "2026-12-04T11:59:21.804Z",
+  "ok": false,
+  "failure": "Error: Changing screen cancels previous one-shots",
+  "checks": [
+    {
+      "name": "Effect decodes and advances before screen change",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.111965,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": 0.28,
+          "paused": true,
+          "ended": false,
+          "volume": 0.7,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Changing screen cancels previous one-shots",
+      "ok": false,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.279112,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": 0.28,
+          "paused": true,
+          "ended": false,
+          "volume": 0.7,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T11:59:24.117Z"
+}

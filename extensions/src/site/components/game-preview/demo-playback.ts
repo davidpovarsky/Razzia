@@ -1,8 +1,13 @@
+import {
+  RESULT_PERCENTAGE_MS,
+  RESULT_CORRECT_EMPHASIS_MS,
+} from "../../../presentation/reveal-timeline"
 import type { PreviewChapter, PreviewSource } from "./contracts"
 
 /**
  * A gallery demonstration supplies a presenter for manual milestones.
- * Authored durations remain unchanged. Readonly rehearsals may explicitly
+ * Authored timing is preserved except that automatic results must finish both
+ * platform reveal phases before leaving. Readonly rehearsals may explicitly
  * opt into simulated manual milestones; live game controls are unaffected.
  */
 export function demoPlaybackDuration(
@@ -11,8 +16,12 @@ export function demoPlaybackDuration(
   hasMedia: boolean,
   fullPlayback = false,
 ): number | null {
+  const resultDuration = RESULT_PERCENTAGE_MS + RESULT_CORRECT_EMPHASIS_MS
+
   if (chapter.duration.kind === "known") {
-    return chapter.duration.milliseconds
+    return chapter.phase === "results"
+      ? Math.max(chapter.duration.milliseconds, resultDuration)
+      : chapter.duration.milliseconds
   }
 
   if (source.kind !== "published-demo" && !fullPlayback) {
@@ -33,7 +42,7 @@ export function demoPlaybackDuration(
   }
 
   if (chapter.phase === "results") {
-    return 4_500
+    return resultDuration
   }
 
   if (chapter.phase === "leaderboard" || chapter.phase === "closing") {

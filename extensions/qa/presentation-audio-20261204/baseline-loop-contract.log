@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions
+
+ ❯ src/presentation/tadazz-audio-policy.baseline.test.ts (16 tests | 1 failed | 15 skipped) 45ms
+   ❯ P0 Tadazz soundtrack policy (13)
+     ↓ retains the finale bed across separately delivered closing and native status snapshots
+     ↓ gives server start ticks sole effect ownership while retaining round-start music
+     ↓ starts the active voting music despite a delayed previous-scene cue and music payload
+     ↓ makes the approved results recording audible without changing other music or SFX
+     ↓ connects every authored show scene independently of a previous question's base status
+     ↓ never lets a stale timer cue replace a question, results or round soundtrack
+     ↓ plays the selected results bed, then the authored original spotlight bed, without replacing reveal SFX
+     ↓ uses an authored question timer track instead of the global voting bed
+     × loops every stage soundtrack but preserves the twelve-second non-looping intro 42ms
+     ↓ keeps one continuity group across results and interim results
+     ↓ maps lobby, voting, leaderboard/tie, recap and finale deterministically
+     ↓ maps audible show cues to real assets and keeps decorative impact silent
+     ↓ resolves the preserved Goldy/Tzila voting configuration without changing URL, gain, enabled state or loop
+   ↓ native question audio handoff (3)
+     ↓ defers the native SHOW_QUESTION cue while its extension snapshot is still prepared
+     ↓ rejects mismatched question snapshots in either arrival order
+     ↓ permits the same question again after replay preparation and preserves legacy missing IDs
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/presentation/tadazz-audio-policy.baseline.test.ts > P0 Tadazz soundtrack policy > loops every stage soundtrack but preserves the twelve-second non-looping intro
+AssertionError: lobby: expected '<span class="sr-only" data-testid="au…' to contain 'data-audio-loop="true"'
+
+Expected: "data-audio-loop="true""
+Received: "<span class="sr-only" data-testid="audio-cue-player-state" data-sfx-ducked="false" data-cue-id="none" data-soundtrack-slot="lobby" data-should-play="true" data-audio-url="/media/lobby.mp3" data-audio-identity="tzila:soundtrack:lobby:/media/lobby.mp3" data-audio-loop="false" data-audio-start-offset="0" data-audio-max-duration="4500" data-audio-blocked="false" data-audio-error="false" data-audio-paused="false"></span>"
+
+ ❯ src/presentation/tadazz-audio-policy.baseline.test.ts:349:26
+    347|         }),
+    348|       )
+    349|       expect(html, slot).toContain('data-audio-loop="true"')
+       |                          ^
+    350|     }
+    351|     const opening = renderToString(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  12:09:03
+   Duration  3.37s (transform 64%, import 35%, tests 1%)

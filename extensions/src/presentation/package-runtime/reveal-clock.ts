@@ -21,6 +21,7 @@ export function advancePackageRevealClock(
     identity: string
     now: number
     startedAt?: number
+    elapsedMs?: number
     paused: boolean
   },
 ): PackageRevealClock {
@@ -28,7 +29,12 @@ export function advancePackageRevealClock(
     previous?.identity === input.identity
       ? previous.elapsedMs +
         (previous.paused ? 0 : Math.max(0, input.now - previous.sampledAt))
-      : Math.max(0, input.now - (input.startedAt ?? input.now))
+      : Math.max(
+          0,
+          Number.isFinite(input.elapsedMs)
+            ? (input.elapsedMs ?? 0)
+            : input.now - (input.startedAt ?? input.now),
+        )
 
   return {
     identity: input.identity,
@@ -46,10 +52,6 @@ export function packageRevealStage(input: {
   hasCorrectAnswer: boolean
   reducedMotion?: boolean
 }): PackageRevealStage {
-  if (input.reducedMotion) {
-    return input.hasCorrectAnswer ? "correct" : "audience"
-  }
-
   if (input.elapsedMs < PACKAGE_REVEAL_TIMING.audienceMs) {
     return "pending"
   }

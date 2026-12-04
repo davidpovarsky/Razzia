@@ -478,6 +478,7 @@ export function PackageApplicationPreviewStage({
             }
           />
           <AudioCuePlayer
+            audioContext={frame.audioContext}
             eventOnly={frame.role === "player"}
             stageOwnsReveal
             showTrack={showTrack}

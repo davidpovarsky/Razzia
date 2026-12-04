@@ -116,6 +116,7 @@ export class ExtensionGameSession {
   private manualLeaderboardRequested = false
   private interludeAttempt = 0
   private interludePausedAt: number | null = null
+  private responsesPausedAt: number | null = null
   private completedInterludeId: string | null = null
   private latestRevealDistribution: RevealDistributionSnapshot | null = null
   private viewingHistoryIndex: number | null = null
@@ -281,6 +282,7 @@ export class ExtensionGameSession {
     this.completedInterludeId = null
     this.seq += 1
     this.startedAt = Date.now()
+    this.responsesPausedAt = null
   }
 
   onPresenceChanged(): void {
@@ -328,6 +330,7 @@ export class ExtensionGameSession {
     this.phase = "question"
     this.seq += 1
     this.startedAt = Date.now()
+    this.responsesPausedAt = null
     this.manualLeaderboardRequested = false
     this.viewingHistoryIndex = null
   }
@@ -342,6 +345,7 @@ export class ExtensionGameSession {
     this.currentQuestionIndex = questionIndex
     this.phase = "prepared"
     this.startedAt = Date.now()
+    this.responsesPausedAt = null
     this.manualLeaderboardRequested = false
     this.latestRevealDistribution = null
     this.viewingHistoryIndex = null
@@ -360,6 +364,7 @@ export class ExtensionGameSession {
     this.phase = phase
     this.seq += 1
     this.startedAt = Date.now()
+    this.responsesPausedAt = null
   }
 
   getTeamAssignments(): Map<string, string> {
@@ -785,6 +790,17 @@ export class ExtensionGameSession {
           deadline: null,
         })
 
+    if (effectivePhase === "responses") {
+      const sampledAt = Date.now()
+      extrasPayload.resultPlayback = {
+        elapsedMs: Math.max(
+          0,
+          (this.responsesPausedAt ?? sampledAt) - this.startedAt,
+        ),
+        sampledAt,
+      }
+    }
+
     return {
       v: 1,
       gameId: this.gameId,
@@ -873,6 +889,10 @@ export class ExtensionGameSession {
           this.interludePausedAt = Date.now()
         }
 
+        if (this.phase === "responses") {
+          this.responsesPausedAt = Date.now()
+        }
+
         this.seq += 1
 
         break
@@ -883,6 +903,11 @@ export class ExtensionGameSession {
 
         if (!ok) {
           throw new Error("errors:extensions.resumeFailed")
+        }
+
+        if (this.phase === "responses" && this.responsesPausedAt !== null) {
+          this.startedAt += Date.now() - this.responsesPausedAt
+          this.responsesPausedAt = null
         }
 
         if (this.phase === "interlude" && this.interludePausedAt !== null) {

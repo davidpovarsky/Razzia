@@ -53,6 +53,9 @@ export function PublishedCompositionSelect({
   const request = useRef<AbortController | null>(null)
   useEffect(() => {
     setChoices([])
+    // A canceled publication belongs to the previous account. Its finally
+    // callback intentionally cannot update state, so release that pending gate.
+    setPending(false)
     setFailed(false)
 
     if (!enabled || !accountId) {

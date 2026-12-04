@@ -90,6 +90,8 @@ export interface TadazzV4Data {
   counts?: number[]
   /** Authoritative server percentages. Only derive from counts when absent. */
   percentages?: number[]
+  /** Elapsed authoritative result time, excluding pauses; used on reconstruction. */
+  resultElapsedMs?: number
   /** Server-authoritative winner indices, for ties and nonstandard scoring. */
   winnerIndices?: number[]
   /** Scoring mode: "survey" (default) uses audience-favourite styling; "quiz" uses correct/incorrect styling. */
@@ -263,6 +265,8 @@ export interface TadazzV4StageHandle {
 export interface TadazzV4LivePlayback {
   paused: boolean
   countdownRemainingMs?: number
+  /** Elapsed results time from the server, frozen while paused. */
+  resultElapsedMs?: number
 }
 
 export interface TadazzV4StageProps {

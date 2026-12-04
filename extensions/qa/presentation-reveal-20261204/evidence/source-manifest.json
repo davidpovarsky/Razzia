@@ -1,0 +1,18 @@
+{
+  "productCommit": "3f7e213617f61443e25f0b66f7c8e273e23ca94c",
+  "sourceAtPackaging": "f8e8f6be8c44073009e4e8c05de23128845678c3",
+  "sourceHashes": {
+    "extensions/src/presentation/package-runtime/reveal-clock.test.ts": "056f353da18a381fbdfbc8b5669def2c0b0b5b23f368c3f57abf2e7a96f439e3",
+    "extensions/src/presentation/package-runtime/reveal-clock.ts": "3e8f6e4154b3062dcd566f6b340f6a86086af237b3a2cdbfd73ed7814bfa3183",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts": "416f732e0eba4e8961700a52da46cd74a98e31e89d102fbe623d4d36ab4ac3b5",
+    "extensions/src/presentation/reveal-timeline.test.ts": "343c55de5580b9dd7408a807a304d7805e03965ace89195093b1a736798b67f6",
+    "extensions/src/presentation/reveal-timeline.ts": "6c69ec31da880e6f5db8aaaf8d5a5aae3934d03d75ea8ff30ef1ae488e3735f2",
+    "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx": "4b11eb8a9e10ec2b6a6234a4c2cfbcc1029c96e73a5a68f0c4e7b4761805e19d",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "f49fc23baef33922eff8e22ed7f9329977dd198cf19ba5d24070bb53eb591047",
+    "extensions/src/presentation/tadazz-v4/live-playback.test.ts": "3013403dc4af3eea982ac9ff8896e93f6439526c04408b25ffb7a17650f2b707",
+    "extensions/src/presentation/tadazz-v4/live-playback.ts": "916f2f45583d62f997cf7488be17bf4cb718492881184d52b2ec19499c468ad4",
+    "extensions/src/presentation/tadazz-v4/motion.ts": "436b0f1e4b048cd7e86df259649cc07d43c3bc2f38229d63cb5720301b387036",
+    "extensions/src/presentation/tadazz-v4/types.ts": "99e6ad97e93dd8639d920a6ba42becb43792408c6dd13c235c29ee23d0bf2313"
+  },
+  "fixtureSha256": "91fff61bf5aca055b7a3cd85f4d7bcb09c2c94a974b44ecf2d53c9c1c15ea225"
+}

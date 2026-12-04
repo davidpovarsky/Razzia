@@ -1,0 +1,1 @@
+{"mode":"matrix","browserName":"webkit","sourceSha256":"b0c4745ab50576bd6e6ffaf63f33e9ac146dcb4c156b5e29d649f94a4eb99fbf","startedAt":"2026-12-04T12:06:09.983Z","ok":false,"failure":"TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.","checks":[],"errors":[],"finishedAt":"2026-12-04T12:06:27.542Z"}

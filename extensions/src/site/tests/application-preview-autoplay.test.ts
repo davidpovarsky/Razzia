@@ -100,9 +100,9 @@ describe("published gallery playback through presenter-controlled milestones", (
     expect(phase()).toBe("voting")
     await vi.advanceTimersByTimeAsync(20_000)
     expect(phase()).toBe("results")
-    await vi.advanceTimersByTimeAsync(4_500)
+    await vi.advanceTimersByTimeAsync(5_000)
     expect(session.snapshot().chapterId).toBe("question-2:question")
-    await vi.advanceTimersByTimeAsync(26_500)
+    await vi.advanceTimersByTimeAsync(27_000)
     expect(session.snapshot()).toMatchObject({
       ended: true,
       clock: { paused: true },
@@ -122,6 +122,23 @@ describe("published gallery playback through presenter-controlled milestones", (
     )
     expect(vi.getTimerCount()).toBe(0)
   })
+
+  it.each([true, false])(
+    "keeps the complete result reveal before automatic advance (published=%s)",
+    async (published) => {
+      const { session } = fixture(published, true)
+      const { signal } = new AbortController()
+      await session.mount({} as HTMLElement, { muted: true })
+      await session.seekChapter("question-1:results", signal)
+      await session.play()
+      await vi.advanceTimersByTimeAsync(2_999)
+      expect(session.snapshot().chapterId).toBe("question-1:results")
+      await vi.advanceTimersByTimeAsync(2_000)
+      expect(session.snapshot().chapterId).toBe("question-1:results")
+      await vi.advanceTimersByTimeAsync(1)
+      expect(session.snapshot().chapterId).toBe("question-2:question")
+    },
+  )
 
   it("preserves authored manual timing for an account-owned editor preview", async () => {
     const { session, phase } = fixture(false)
@@ -153,9 +170,9 @@ describe("published gallery playback through presenter-controlled milestones", (
     expect(phase()).toBe("voteLocked")
     await vi.advanceTimersByTimeAsync(750)
     expect(phase()).toBe("results")
-    await vi.advanceTimersByTimeAsync(4_500)
+    await vi.advanceTimersByTimeAsync(5_000)
     expect(session.snapshot().chapterId).toBe("question-2:question")
-    await vi.advanceTimersByTimeAsync(28_000)
+    await vi.advanceTimersByTimeAsync(28_500)
     expect(session.snapshot()).toMatchObject({
       ended: true,
       clock: { paused: true },
@@ -192,7 +209,7 @@ describe("published gallery playback through presenter-controlled milestones", (
       clock: { elapsedMs: 2_000, paused: true },
     })
     await session.play()
-    await vi.advanceTimersByTimeAsync(2_499)
+    await vi.advanceTimersByTimeAsync(2_999)
     expect(session.snapshot().chapterId).toBe("question-1:results")
     await vi.advanceTimersByTimeAsync(1)
     expect(session.snapshot().chapterId).toBe("question-2:question")
@@ -229,6 +246,40 @@ describe("published gallery playback through presenter-controlled milestones", (
       chapterId: before.chapterId,
       clock: { elapsedMs: 4000, paused: true },
     })
+  })
+
+  it("holds a short automatic result for both phases without shortening authored dwell time", () => {
+    for (const kind of ["published-demo", "account-owned"] as const) {
+      expect(
+        demoPlaybackDuration(
+          { kind },
+          {
+            phase: "results",
+            duration: { kind: "known", milliseconds: 1_000 },
+          },
+          false,
+          true,
+        ),
+      ).toBe(5_000)
+      expect(
+        demoPlaybackDuration(
+          { kind },
+          {
+            phase: "results",
+            duration: { kind: "known", milliseconds: 10_000 },
+          },
+          false,
+          true,
+        ),
+      ).toBe(10_000)
+    }
+    expect(
+      demoPlaybackDuration(
+        { kind: "account-owned" },
+        { phase: "results", duration: { kind: "manual" } },
+        false,
+      ),
+    ).toBeNull()
   })
 
   it("keeps authored video end and known durations authoritative", () => {

@@ -1,3 +1,4 @@
+import { resultPlaybackElapsed } from "./result-playback-clock"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
 import NativeButton from "@razzia/web/components/Button"
@@ -751,7 +752,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     gameId: playerGameId,
     epoch: extensionState?.epoch,
     questionId: extensionState?.questionId,
-    localQuestionKey: extensionState?.questionId ?? String(currentQuestionNumber ?? ""),
+    localQuestionKey:
+      extensionState?.questionId ?? String(currentQuestionNumber ?? ""),
     active:
       isPlayer &&
       (extensionState
@@ -765,6 +767,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const packageReveal = usePackageRevealClock({
     active: Boolean(theme.definition.sandbox) && scene.kind === "results",
     identity: packageRevealIdentity,
+    elapsedMs: resultPlaybackElapsed(extensionState, serverClockOffset),
     startedAt:
       extensionState?.phase === "responses"
         ? extensionState.startedAt - serverClockOffset
@@ -1718,6 +1721,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     livePlayback={{
                       paused: isPaused,
                       countdownRemainingMs: pausedCountdownRemainingMs,
+                      resultElapsedMs: resultPlaybackElapsed(
+                        extensionState,
+                        serverClockOffset,
+                      ),
                     }}
                     fitRevision={isHostPresenting ? 1 : 0}
                   />

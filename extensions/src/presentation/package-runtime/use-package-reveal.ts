@@ -16,6 +16,7 @@ export function usePackageRevealClock(input: {
   active: boolean
   identity: string
   startedAt?: number
+  elapsedMs?: number
   paused: boolean
   hasCorrectAnswer: boolean
   reducedMotion: boolean
@@ -26,6 +27,7 @@ export function usePackageRevealClock(input: {
     active,
     identity,
     startedAt,
+    elapsedMs: initialElapsedMs,
     paused,
     hasCorrectAnswer,
     reducedMotion,
@@ -35,6 +37,7 @@ export function usePackageRevealClock(input: {
         identity,
         now: Date.now(),
         startedAt,
+        elapsedMs: initialElapsedMs,
         paused,
       })
     : null
@@ -50,12 +53,13 @@ export function usePackageRevealClock(input: {
         identity,
         now: Date.now(),
         startedAt,
+        elapsedMs: initialElapsedMs,
         paused,
       })
       clockRef.current = current
       setSample(current)
 
-      if (paused || reducedMotion) {
+      if (paused) {
         return
       }
 
@@ -77,7 +81,15 @@ export function usePackageRevealClock(input: {
     update()
 
     return () => clearTimeout(timer)
-  }, [active, identity, startedAt, paused, hasCorrectAnswer, reducedMotion])
+  }, [
+    active,
+    identity,
+    startedAt,
+    initialElapsedMs,
+    paused,
+    hasCorrectAnswer,
+    reducedMotion,
+  ])
 
   return {
     elapsedMs: clock?.elapsedMs,

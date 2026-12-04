@@ -6,9 +6,9 @@ import {
 import { TADAZZ_V4_SCENES } from "./types"
 
 describe("authoritative live pause during scene reconstruction", () => {
-  it("settles a late paused result and every other non-countdown snapshot", () => {
+  it("settles only decorative paused snapshots", () => {
     for (const scene of TADAZZ_V4_SCENES.filter(
-      (value) => value !== "countdown",
+      (value) => value !== "countdown" && value !== "survey-results",
     )) {
       expect(
         scenePlaybackFor(scene, {
@@ -22,6 +22,31 @@ describe("authoritative live pause during scene reconstruction", () => {
         countdownRemainingMs: undefined,
       })
     }
+  })
+
+  it("holds result information at its authoritative position without skipping motion on resume", () => {
+    for (const resultElapsedMs of [0, 1500, 2999, 3000, 5000]) {
+      expect(
+        scenePlaybackFor("survey-results", {
+          reducedMotion: false,
+          livePlayback: { paused: true, resultElapsedMs },
+        }),
+      ).toMatchObject({
+        reducedMotion: false,
+        settleScene: false,
+        pauseAfterCommit: true,
+      })
+    }
+    expect(
+      scenePlaybackFor("survey-results", {
+        reducedMotion: true,
+        livePlayback: { paused: true, resultElapsedMs: 1500 },
+      }),
+    ).toMatchObject({
+      reducedMotion: true,
+      settleScene: false,
+      pauseAfterCommit: true,
+    })
   })
 
   it("finishes countdown decoration while retaining the exact frozen real clock", () => {

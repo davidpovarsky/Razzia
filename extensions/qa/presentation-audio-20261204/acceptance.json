@@ -1,0 +1,391 @@
+{
+  "baseCommit": "2e5b37d8cfebc28b1e0384f36192471a4133c6b1",
+  "productCommits": [
+    "82d7d667fa672d4ba2105e6732b7c19ddd62dc0c",
+    "ba210deb936e1489edebe905ba35a31d64f5dfe3"
+  ],
+  "finalPlayerSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "semanticEvents": {
+    "total": 32,
+    "audible": 29,
+    "intentionalSilence": [
+      "answer-selected",
+      "personal-incorrect",
+      "personal-survey"
+    ]
+  },
+  "musicRoles": 9,
+  "legacyCues": 9,
+  "browsers": {
+    "chromium": {
+      "distinctPassedAssertions": 75,
+      "runs": [
+        {
+          "receipt": "matrix-chromium.json",
+          "runCompletedSuccessfully": true,
+          "passedAssertions": 62,
+          "sourceSha256": "b0c4745ab50576bd6e6ffaf63f33e9ac146dcb4c156b5e29d649f94a4eb99fbf",
+          "failure": null
+        },
+        {
+          "receipt": "matrix-supplement-chromium.json",
+          "runCompletedSuccessfully": true,
+          "passedAssertions": 14,
+          "sourceSha256": "7b8d50bb3279ed78b741943757b71a1017b91e634c3fe3fcb31c9b52808cbf8f",
+          "failure": null
+        },
+        {
+          "receipt": "native-transition-layout-chromium.json",
+          "runCompletedSuccessfully": true,
+          "passedAssertions": 3,
+          "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+          "failure": null
+        }
+      ],
+      "assertions": {
+        "Effect decodes and advances before screen change": [
+          "matrix-chromium.json",
+          "matrix-supplement-chromium.json"
+        ],
+        "Changing screen cancels previous one-shots": [
+          "matrix-chromium.json",
+          "matrix-supplement-chromium.json"
+        ],
+        "Catalog covers nine music roles, nine cues and32 semantic effects": [
+          "matrix-chromium.json",
+          "matrix-supplement-chromium.json"
+        ],
+        "Explicit silence for effect answer-selected": ["matrix-chromium.json"],
+        "Decoded semantic effect answer-submitted": ["matrix-chromium.json"],
+        "Decoded semantic effect timer-start": ["matrix-chromium.json"],
+        "Decoded semantic effect timer-tick": ["matrix-chromium.json"],
+        "Decoded semantic effect timer-urgent": ["matrix-chromium.json"],
+        "Decoded semantic effect timer-final": ["matrix-chromium.json"],
+        "Decoded semantic effect timer-ended": ["matrix-chromium.json"],
+        "Decoded semantic effect vote-locked": ["matrix-chromium.json"],
+        "Decoded semantic effect countdown-ended": ["matrix-chromium.json"],
+        "Decoded semantic effect survey-reveal": ["matrix-chromium.json"],
+        "Decoded semantic effect top-pick-reveal": ["matrix-chromium.json"],
+        "Decoded semantic effect story-begin": ["matrix-chromium.json"],
+        "Decoded semantic effect wipe-covered": ["matrix-chromium.json"],
+        "Decoded semantic effect company-ident": ["matrix-chromium.json"],
+        "Decoded semantic effect tadazz-welcome": ["matrix-chromium.json"],
+        "Decoded semantic effect opening-portal": ["matrix-chromium.json"],
+        "Decoded semantic effect opening-logo": ["matrix-chromium.json"],
+        "Decoded semantic effect directory-loaded": ["matrix-chromium.json"],
+        "Decoded semantic effect phone-ready": ["matrix-chromium.json"],
+        "Decoded semantic effect readiness-grid": ["matrix-chromium.json"],
+        "Decoded semantic effect round-launch": ["matrix-chromium.json"],
+        "Decoded semantic effect story-progress-update": [
+          "matrix-chromium.json"
+        ],
+        "Decoded semantic effect story-assembled": ["matrix-chromium.json"],
+        "Decoded semantic effect story-live-hold": ["matrix-chromium.json"],
+        "Decoded semantic effect finale-impact": ["matrix-chromium.json"],
+        "Decoded semantic effect curtains-closed": ["matrix-chromium.json"],
+        "Decoded semantic effect podium1": ["matrix-chromium.json"],
+        "Decoded semantic effect podium2": ["matrix-chromium.json"],
+        "Decoded semantic effect podium3": ["matrix-chromium.json"],
+        "Decoded semantic effect personal-correct": ["matrix-chromium.json"],
+        "Explicit silence for effect personal-incorrect": [
+          "matrix-chromium.json"
+        ],
+        "Explicit silence for effect personal-survey": ["matrix-chromium.json"],
+        "Cancel stale effect on screenKey": ["matrix-chromium.json"],
+        "Cancel stale effect on activeCardKey": ["matrix-chromium.json"],
+        "Cancel stale effect on epoch": ["matrix-chromium.json"],
+        "Cancel stale effect on gameId": ["matrix-chromium.json"],
+        "Cancel stale effect on scenePlayback": ["matrix-chromium.json"],
+        "Music openingIntro decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music lobby decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music roundStart decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music question decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music voting decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music results decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music leaderboard decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music recap decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Music finale decodes with one settled background owner": [
+          "matrix-chromium.json"
+        ],
+        "Foreground media ducks continuing background": [
+          "matrix-chromium.json"
+        ],
+        "Background restores after foreground media": ["matrix-chromium.json"],
+        "Host pause retains actual media position": ["matrix-chromium.json"],
+        "Host resume advances existing position": ["matrix-chromium.json"],
+        "Mute silences all active channels": ["matrix-chromium.json"],
+        "Master volume affects actual background gain": [
+          "matrix-chromium.json"
+        ],
+        "Host live selection changes recording without persistence": [
+          "matrix-chromium.json"
+        ],
+        "Next screen resumes automatic soundtrack": ["matrix-chromium.json"],
+        "Gallery suppresses timer-ended before defaults/overrides": [
+          "matrix-chromium.json"
+        ],
+        "Gallery suppresses vote-locked before defaults/overrides": [
+          "matrix-chromium.json"
+        ],
+        "Editor/live keep decoded timer completion cue": [
+          "matrix-chromium.json"
+        ],
+        "Skipping cancels timer end and clears ducking": [
+          "matrix-chromium.json"
+        ],
+        "Page teardown completes": [
+          "matrix-chromium.json",
+          "matrix-supplement-chromium.json"
+        ],
+        "Decoded legacy cue start": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue showQuestion": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue answersMusic": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue answerPressed": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue revealResults": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue leaderboard": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue podium1": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue podium2": ["matrix-supplement-chromium.json"],
+        "Decoded legacy cue podium3": ["matrix-supplement-chromium.json"],
+        "Authored voting duration stops actual looping media": [
+          "matrix-supplement-chromium.json"
+        ],
+        "Native previous-screen effect advances": [
+          "native-transition-layout-chromium.json"
+        ],
+        "Native layout entrance cue survives screen boundary": [
+          "native-transition-layout-chromium.json"
+        ],
+        "Native transition cancels the old screen effect": [
+          "native-transition-layout-chromium.json"
+        ]
+      }
+    },
+    "webkit": {
+      "distinctPassedAssertions": 75,
+      "runs": [
+        {
+          "receipt": "matrix-ready-webkit.json",
+          "runCompletedSuccessfully": false,
+          "passedAssertions": 15,
+          "sourceSha256": "b0c4745ab50576bd6e6ffaf63f33e9ac146dcb4c156b5e29d649f94a4eb99fbf",
+          "failure": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded."
+        },
+        {
+          "receipt": "matrix-observed-deps-webkit.json",
+          "runCompletedSuccessfully": false,
+          "passedAssertions": 24,
+          "sourceSha256": "7b8d50bb3279ed78b741943757b71a1017b91e634c3fe3fcb31c9b52808cbf8f",
+          "failure": "TimeoutError: page.waitForFunction: Timeout 12000ms exceeded."
+        },
+        {
+          "receipt": "matrix-controls-webkit.json",
+          "runCompletedSuccessfully": true,
+          "passedAssertions": 40,
+          "sourceSha256": "7b8d50bb3279ed78b741943757b71a1017b91e634c3fe3fcb31c9b52808cbf8f",
+          "failure": null
+        },
+        {
+          "receipt": "native-transition-layout-webkit.json",
+          "runCompletedSuccessfully": true,
+          "passedAssertions": 3,
+          "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+          "failure": null
+        }
+      ],
+      "assertions": {
+        "Effect decodes and advances before screen change": [
+          "matrix-ready-webkit.json",
+          "matrix-observed-deps-webkit.json",
+          "matrix-controls-webkit.json"
+        ],
+        "Changing screen cancels previous one-shots": [
+          "matrix-ready-webkit.json",
+          "matrix-observed-deps-webkit.json",
+          "matrix-controls-webkit.json"
+        ],
+        "Catalog covers nine music roles, nine cues and32 semantic effects": [
+          "matrix-ready-webkit.json",
+          "matrix-observed-deps-webkit.json",
+          "matrix-controls-webkit.json"
+        ],
+        "Explicit silence for effect answer-selected": [
+          "matrix-ready-webkit.json"
+        ],
+        "Decoded semantic effect answer-submitted": [
+          "matrix-ready-webkit.json"
+        ],
+        "Decoded semantic effect timer-start": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect timer-tick": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect timer-urgent": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect timer-final": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect timer-ended": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect vote-locked": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect countdown-ended": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect survey-reveal": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect top-pick-reveal": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect story-begin": ["matrix-ready-webkit.json"],
+        "Decoded semantic effect wipe-covered": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect company-ident": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect tadazz-welcome": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect opening-portal": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect opening-logo": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect directory-loaded": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect phone-ready": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect readiness-grid": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect round-launch": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect story-progress-update": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect story-assembled": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect story-live-hold": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect finale-impact": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect curtains-closed": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Decoded semantic effect podium1": ["matrix-observed-deps-webkit.json"],
+        "Decoded semantic effect podium2": ["matrix-observed-deps-webkit.json"],
+        "Decoded semantic effect podium3": ["matrix-observed-deps-webkit.json"],
+        "Decoded semantic effect personal-correct": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Explicit silence for effect personal-incorrect": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Explicit silence for effect personal-survey": [
+          "matrix-observed-deps-webkit.json"
+        ],
+        "Cancel stale effect on screenKey": [
+          "matrix-observed-deps-webkit.json",
+          "matrix-controls-webkit.json"
+        ],
+        "Cancel stale effect on activeCardKey": ["matrix-controls-webkit.json"],
+        "Cancel stale effect on epoch": ["matrix-controls-webkit.json"],
+        "Cancel stale effect on gameId": ["matrix-controls-webkit.json"],
+        "Cancel stale effect on scenePlayback": ["matrix-controls-webkit.json"],
+        "Music openingIntro decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music lobby decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music roundStart decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music question decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music voting decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music results decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music leaderboard decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music recap decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Music finale decodes with one settled background owner": [
+          "matrix-controls-webkit.json"
+        ],
+        "Decoded legacy cue start": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue showQuestion": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue answersMusic": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue answerPressed": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue revealResults": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue leaderboard": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue podium1": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue podium2": ["matrix-controls-webkit.json"],
+        "Decoded legacy cue podium3": ["matrix-controls-webkit.json"],
+        "Foreground media ducks continuing background": [
+          "matrix-controls-webkit.json"
+        ],
+        "Background restores after foreground media": [
+          "matrix-controls-webkit.json"
+        ],
+        "Host pause retains actual media position": [
+          "matrix-controls-webkit.json"
+        ],
+        "Host resume advances existing position": [
+          "matrix-controls-webkit.json"
+        ],
+        "Mute silences all active channels": ["matrix-controls-webkit.json"],
+        "Master volume affects actual background gain": [
+          "matrix-controls-webkit.json"
+        ],
+        "Host live selection changes recording without persistence": [
+          "matrix-controls-webkit.json"
+        ],
+        "Next screen resumes automatic soundtrack": [
+          "matrix-controls-webkit.json"
+        ],
+        "Gallery suppresses timer-ended before defaults/overrides": [
+          "matrix-controls-webkit.json"
+        ],
+        "Gallery suppresses vote-locked before defaults/overrides": [
+          "matrix-controls-webkit.json"
+        ],
+        "Editor/live keep decoded timer completion cue": [
+          "matrix-controls-webkit.json"
+        ],
+        "Skipping cancels timer end and clears ducking": [
+          "matrix-controls-webkit.json"
+        ],
+        "Authored voting duration stops actual looping media": [
+          "matrix-controls-webkit.json"
+        ],
+        "Page teardown completes": ["matrix-controls-webkit.json"],
+        "Native previous-screen effect advances": [
+          "native-transition-layout-webkit.json"
+        ],
+        "Native layout entrance cue survives screen boundary": [
+          "native-transition-layout-webkit.json"
+        ],
+        "Native transition cancels the old screen effect": [
+          "native-transition-layout-webkit.json"
+        ]
+      }
+    }
+  }
+}

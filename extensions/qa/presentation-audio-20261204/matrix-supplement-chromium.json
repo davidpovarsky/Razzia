@@ -1,0 +1,1167 @@
+{
+  "mode": "matrix-supplement",
+  "browserName": "chromium",
+  "sections": [
+    "cues",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "7b8d50bb3279ed78b741943757b71a1017b91e634c3fe3fcb31c9b52808cbf8f",
+  "startedAt": "2026-12-04T12:20:00.356Z",
+  "inventory": {
+    "music": [
+      {
+        "id": "openingIntro",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+          "volume": 0.65,
+          "loop": false,
+          "fadeMs": 0,
+          "startOffsetSeconds": 0,
+          "maxDurationMs": 12000
+        }
+      },
+      {
+        "id": "lobby",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+          "volume": 0.2,
+          "loop": true,
+          "fadeMs": 650,
+          "startOffsetSeconds": 0
+        }
+      },
+      {
+        "id": "roundStart",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-prepare-to-fight-20261106.mp3",
+          "volume": 0.46,
+          "loop": true,
+          "fadeMs": 650,
+          "startOffsetSeconds": 0
+        }
+      },
+      {
+        "id": "question",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+          "volume": 0.26,
+          "loop": true,
+          "fadeMs": 650,
+          "startOffsetSeconds": 0
+        }
+      },
+      {
+        "id": "voting"
+      },
+      {
+        "id": "results",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/cutie-patootie.mp3",
+          "volume": 0.3,
+          "loop": true,
+          "fadeMs": 400,
+          "startOffsetSeconds": 0
+        }
+      },
+      {
+        "id": "leaderboard",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-boss-battle-20261106.mp3",
+          "volume": 0.35,
+          "loop": true,
+          "fadeMs": 650,
+          "startOffsetSeconds": 0
+        }
+      },
+      {
+        "id": "recap",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-fantasy-orchestral-20261106.mp3",
+          "volume": 0.3,
+          "loop": true,
+          "fadeMs": 650,
+          "startOffsetSeconds": 0
+        }
+      },
+      {
+        "id": "finale",
+        "setting": {
+          "mode": "media",
+          "url": "/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+          "volume": 0.5,
+          "loop": true,
+          "fadeMs": 650,
+          "startOffsetSeconds": 0
+        }
+      }
+    ],
+    "cues": [
+      {
+        "id": "start",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/boump.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "showQuestion",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "answersMusic",
+        "setting": {
+          "source": "media",
+          "url": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "volume": 0.38,
+          "enabled": true,
+          "loop": true
+        }
+      },
+      {
+        "id": "answerPressed",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "revealResults",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "leaderboard",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/snearRoll.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "podium1",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/first.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "podium2",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/second.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      },
+      {
+        "id": "podium3",
+        "setting": {
+          "source": "media",
+          "url": "/sounds/three.mp3",
+          "volume": 0.8,
+          "enabled": true,
+          "loop": false
+        }
+      }
+    ],
+    "effects": [
+      {
+        "id": "answer-selected",
+        "setting": {
+          "volume": 0,
+          "loop": false
+        }
+      },
+      {
+        "id": "answer-submitted",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "timer-start",
+        "setting": {
+          "url": "/sounds/boump.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "timer-tick",
+        "setting": {
+          "url": "/sounds/tadazz-timer-tick-20261108.mp3",
+          "volume": 0.27,
+          "loop": false
+        }
+      },
+      {
+        "id": "timer-urgent",
+        "setting": {
+          "url": "/sounds/tadazz-timer-urgent-20261108.mp3",
+          "volume": 0.34,
+          "loop": false
+        }
+      },
+      {
+        "id": "timer-final",
+        "setting": {
+          "url": "/sounds/tadazz-timer-final-20261108.mp3",
+          "volume": 0.42,
+          "loop": false
+        }
+      },
+      {
+        "id": "timer-ended",
+        "setting": {
+          "url": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "vote-locked",
+        "setting": {
+          "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "countdown-ended",
+        "setting": {
+          "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "survey-reveal",
+        "setting": {
+          "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "volume": 0.9,
+          "loop": false
+        }
+      },
+      {
+        "id": "top-pick-reveal",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.7,
+          "loop": false
+        }
+      },
+      {
+        "id": "story-begin",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "wipe-covered",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "company-ident",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "tadazz-welcome",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "opening-portal",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "opening-logo",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "directory-loaded",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "phone-ready",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "readiness-grid",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "round-launch",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "story-progress-update",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "story-assembled",
+        "setting": {
+          "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "story-live-hold",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "finale-impact",
+        "setting": {
+          "url": "/sounds/first.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "curtains-closed",
+        "setting": {
+          "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "podium1",
+        "setting": {
+          "url": "/sounds/first.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "podium2",
+        "setting": {
+          "url": "/sounds/second.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "podium3",
+        "setting": {
+          "url": "/sounds/three.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "personal-correct",
+        "setting": {
+          "url": "/sounds/tadazz-confirm-20261108.mp3",
+          "volume": 0.8,
+          "loop": false
+        }
+      },
+      {
+        "id": "personal-incorrect",
+        "setting": {
+          "volume": 0,
+          "loop": false
+        }
+      },
+      {
+        "id": "personal-survey",
+        "setting": {
+          "volume": 0,
+          "loop": false
+        }
+      }
+    ]
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "Effect decodes and advances before screen change",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.479684,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": 0.28,
+          "paused": true,
+          "ended": false,
+          "volume": 0.7,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Changing screen cancels previous one-shots",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 1,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 1,
+          "ready": 0
+        },
+        {
+          "i": 2,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.531763,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.4,
+          "ready": 4
+        },
+        {
+          "i": 3,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0,
+          "duration": 1.1,
+          "paused": true,
+          "ended": false,
+          "volume": 0.9,
+          "ready": 4
+        },
+        {
+          "i": 4,
+          "src": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+          "time": 0,
+          "duration": 2.53,
+          "paused": true,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4
+        },
+        {
+          "i": 5,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0,
+          "duration": 0.28,
+          "paused": true,
+          "ended": false,
+          "volume": 0.7,
+          "ready": 4
+        },
+        {
+          "i": 6,
+          "src": null,
+          "time": 0,
+          "duration": null,
+          "paused": true,
+          "ended": false,
+          "volume": 0.27,
+          "ready": 0
+        },
+        {
+          "i": 7,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0,
+          "duration": 34.909093,
+          "paused": true,
+          "ended": false,
+          "volume": 0,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Catalog covers nine music roles, nine cues and32 semantic effects",
+      "ok": true,
+      "evidence": {
+        "music": 9,
+        "cues": 9,
+        "effects": 32
+      }
+    },
+    {
+      "name": "Decoded legacy cue start",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 1,
+          "src": "/sounds/boump.mp3",
+          "time": 0.275988,
+          "duration": 0.301859,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 3568.899999976158,
+            "src": "/sounds/boump.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 3569.899999976158,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 3613.599999964237,
+                "time": 0.007322,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 3862.199999988079,
+                "time": 0.190825,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.768
+              }
+            ]
+          }
+        },
+        "url": "/sounds/boump.mp3",
+        "expected": "/sounds/boump.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue showQuestion",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 0,
+          "src": "/sounds/tadazz-silky-transition-20261108.mp3",
+          "time": 0.286681,
+          "duration": 0.7,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 4029.699999988079,
+            "src": "/sounds/tadazz-silky-transition-20261108.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 4030.300000011921,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 4132.599999964237,
+                "time": 0.010357,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 4362.300000011921,
+                "time": 0.175631,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.6592
+              }
+            ]
+          }
+        },
+        "url": "/sounds/tadazz-silky-transition-20261108.mp3",
+        "expected": "/sounds/tadazz-silky-transition-20261108.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue answersMusic",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 1,
+          "src": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.263195,
+          "duration": 108,
+          "paused": false,
+          "ended": false,
+          "volume": 0.38,
+          "ready": 4,
+          "attempt": {
+            "at": 4539.899999976158,
+            "src": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+            "volume": 0.38,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 4559,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0.38
+              },
+              {
+                "event": "playing",
+                "at": 4645.599999964237,
+                "time": 0,
+                "ready": 3,
+                "paused": false,
+                "ended": false,
+                "volume": 0.38
+              },
+              {
+                "event": "timeupdate",
+                "at": 4894.5,
+                "time": 0.18748,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.38
+              }
+            ]
+          }
+        },
+        "url": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+        "expected": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue answerPressed",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 0,
+          "src": "/sounds/tadazz-confirm-20261108.mp3",
+          "time": 0.28,
+          "duration": 0.28,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 5019.699999988079,
+            "src": "/sounds/tadazz-confirm-20261108.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 5020.5,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 5037.800000011921,
+                "time": 0.001557,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 5284,
+                "time": 0.192444,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.7712
+              },
+              {
+                "event": "timeupdate",
+                "at": 5384.399999976158,
+                "time": 0.28,
+                "ready": 4,
+                "paused": true,
+                "ended": true,
+                "volume": 0.8
+              },
+              {
+                "event": "pause",
+                "at": 5384.399999976158,
+                "time": 0.28,
+                "ready": 4,
+                "paused": true,
+                "ended": true,
+                "volume": 0.8
+              },
+              {
+                "event": "ended",
+                "at": 5384.399999976158,
+                "time": 0.28,
+                "ready": 4,
+                "paused": true,
+                "ended": true,
+                "volume": 0.8
+              }
+            ]
+          }
+        },
+        "url": "/sounds/tadazz-confirm-20261108.mp3",
+        "expected": "/sounds/tadazz-confirm-20261108.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue revealResults",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 1,
+          "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+          "time": 0.251173,
+          "duration": 1.1,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 5465.399999976158,
+            "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 5468.800000011921,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 5483.399999976158,
+                "time": 0.004393,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 5741.5,
+                "time": 0.18551,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.7712
+              }
+            ]
+          }
+        },
+        "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+        "expected": "/sounds/tadazz-reveal-bright-20261108.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue leaderboard",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 0,
+          "src": "/sounds/snearRoll.mp3",
+          "time": 0.269649,
+          "duration": 24.375,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 5860.899999976158,
+            "src": "/sounds/snearRoll.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 5861.599999964237,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 5920.5,
+                "time": 0.000923,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 6182.899999976158,
+                "time": 0.204156,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.8
+              }
+            ]
+          }
+        },
+        "url": "/sounds/snearRoll.mp3",
+        "expected": "/sounds/snearRoll.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue podium1",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 1,
+          "src": "/sounds/first.mp3",
+          "time": 0.258819,
+          "duration": 4.04898,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 6360.199999988079,
+            "src": "/sounds/first.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 6363.699999988079,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 6447.399999976158,
+                "time": 0.002095,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 6696.800000011921,
+                "time": 0.188032,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.7712
+              }
+            ]
+          }
+        },
+        "url": "/sounds/first.mp3",
+        "expected": "/sounds/first.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue podium2",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 0,
+          "src": "/sounds/second.mp3",
+          "time": 0.27777,
+          "duration": 4.8,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 6822,
+            "src": "/sounds/second.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 6829.399999976158,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 6926.899999976158,
+                "time": 0.01001,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 7164.699999988079,
+                "time": 0.183138,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.6464000000000001
+              }
+            ]
+          }
+        },
+        "url": "/sounds/second.mp3",
+        "expected": "/sounds/second.mp3"
+      }
+    },
+    {
+      "name": "Decoded legacy cue podium3",
+      "ok": true,
+      "evidence": {
+        "active": {
+          "i": 1,
+          "src": "/sounds/three.mp3",
+          "time": 0.264976,
+          "duration": 3.75,
+          "paused": false,
+          "ended": false,
+          "volume": 0.8,
+          "ready": 4,
+          "attempt": {
+            "at": 7323.300000011921,
+            "src": "/sounds/three.mp3",
+            "volume": 0,
+            "timeAtPlay": 0,
+            "samples": [
+              {
+                "event": "timeupdate",
+                "at": 7323.899999976158,
+                "time": 0,
+                "ready": 0,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "playing",
+                "at": 7381.899999976158,
+                "time": 0.000402,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0
+              },
+              {
+                "event": "timeupdate",
+                "at": 7631.800000011921,
+                "time": 0.202255,
+                "ready": 4,
+                "paused": false,
+                "ended": false,
+                "volume": 0.768
+              }
+            ]
+          }
+        },
+        "url": "/sounds/three.mp3",
+        "expected": "/sounds/three.mp3"
+      }
+    },
+    {
+      "name": "Authored voting duration stops actual looping media",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 1.325223,
+          "duration": 32.306271,
+          "paused": true,
+          "ended": false,
+          "volume": 0.875,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Page teardown completes",
+      "ok": true,
+      "evidence": {
+        "pageErrors": []
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T12:20:10.282Z"
+}

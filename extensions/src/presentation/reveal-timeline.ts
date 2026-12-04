@@ -45,18 +45,19 @@ export function calculateRevealState(
     reducedMotion = false,
   } = options
 
-  // Reduced motion: immediate final result
-  if (reducedMotion) {
+  const elapsed = Math.max(0, now - startedAt)
+  const totalRevealDelay = barDurationMs + pauseDurationMs
+
+  // Accessibility suppresses interpolation, never the information milestone.
+  // Every viewer receives correctness at the same point in the result phase.
+  if (reducedMotion && elapsed < totalRevealDelay) {
     return {
-      stage: "revealed",
+      stage: elapsed < barDurationMs ? "animating" : "paused",
       progress: 1,
-      isRevealed: true,
+      isRevealed: false,
       displayPercentages: { ...targetPercentages },
     }
   }
-
-  const elapsed = Math.max(0, now - startedAt)
-  const totalRevealDelay = barDurationMs + pauseDurationMs
 
   // Reconnect or elapsed past total reveal time: snapshot immediately in final revealed state
   if (elapsed >= totalRevealDelay) {

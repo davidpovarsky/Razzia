@@ -156,6 +156,8 @@ export const TadazzV4StageAdapter = forwardRef<
   const selectedRef = useRef<number[]>([])
   const reducedMotionRef = useRef(reducedMotion)
   reducedMotionRef.current = reducedMotion
+  const livePlaybackRef = useRef(livePlayback)
+  livePlaybackRef.current = livePlayback
   const showPercentagesRef = useRef(true)
   const lastRevealInputRef = useRef<StageRevealInput | null>(null)
   const votingSceneRef = useRef<string | null>(null)
@@ -573,6 +575,7 @@ export const TadazzV4StageAdapter = forwardRef<
           interactive: false,
           counts,
           percentages: input.percentages,
+          resultElapsedMs: livePlaybackRef.current?.resultElapsedMs,
           mode: input.mode,
           solutions: input.solutions,
           note: input.note ?? q.note,

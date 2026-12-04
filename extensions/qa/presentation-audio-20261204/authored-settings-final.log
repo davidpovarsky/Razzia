@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions
+
+ ✓ src/presentation/tadazz-audio-policy.test.ts (16 tests) 119ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  12:18:54
+   Duration  14.19s (transform 67%, import 32%, tests 1%)
+
+  Transform  transforming modules took 8.43s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

@@ -15,7 +15,8 @@ export function pausedCountdownRemainingMsFor(
 /**
  * A newly committed live scene is a snapshot when its game is already paused.
  * Finish its decoration so the director can reconstruct all authoritative
- * content. The real countdown remains a paused clock, including at zero.
+ * content. Countdown and result information clocks keep their frozen position;
+ * pausing must not reveal the correct answer before its milestone.
  * Preview pause/seek deliberately retains its explicit reconstruction lifecycle.
  */
 export function scenePlaybackFor(
@@ -27,16 +28,19 @@ export function scenePlaybackFor(
   },
 ) {
   const livePaused = options.livePlayback?.paused === true
+  const hasInformationClock =
+    scene === "countdown" || scene === "survey-results"
   const countdownRemainingMs = pausedCountdownRemainingMsFor(
     options.livePlayback,
     options.imperativeRemainingMs,
   )
 
   return {
-    reducedMotion: options.reducedMotion || livePaused,
-    settleScene: livePaused && scene !== "countdown",
+    reducedMotion:
+      options.reducedMotion || (livePaused && scene !== "survey-results"),
+    settleScene: livePaused && !hasInformationClock,
     pauseAfterCommit: options.livePlayback
-      ? livePaused && scene === "countdown"
+      ? livePaused && hasInformationClock
       : countdownRemainingMs !== undefined,
     countdownRemainingMs,
   }

@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-04T12:00:31.340Z",
+  "status": "passed",
+  "baseline": true,
+  "engine": "chromium",
+  "source": "2e5b37d8cfebc28b1e0384f36192471a4133c6b1",
+  "jsSha256": "7acb71202c03cee3ea90cfb8a200cfcc501a33399746211534e5d8a187f97c0f",
+  "checks": [
+    "REPRODUCED: native and package reduced-motion reveal correctness immediately"
+  ],
+  "observations": [
+    {
+      "test": "reduced-motion initial",
+      "initial": {
+        "at": 1820.6000000238419,
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "qa:1",
+            "questionNumber": 1,
+            "at": 1670.7000000476837
+          }
+        ],
+        "completed": [
+          1708.4000000357628
+        ],
+        "correct": [
+          "2"
+        ],
+        "favourite": [
+          "2"
+        ],
+        "labels": [
+          "Answer One, 20%",
+          "Answer Two, 10%",
+          "Answer Three, Correct answer, 60%",
+          "Answer Four, 10%"
+        ],
+        "badges": [
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          },
+          {
+            "hidden": "false",
+            "visible": "visible",
+            "opacity": "1"
+          },
+          {
+            "hidden": "true",
+            "visible": "hidden",
+            "opacity": "0"
+          }
+        ],
+        "percentages": [
+          "20%",
+          "10%",
+          "60%",
+          "10%"
+        ],
+        "package": "correct"
+      }
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

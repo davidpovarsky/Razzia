@@ -22,7 +22,28 @@ describe("host-owned package result milestones", () => {
         hasCorrectAnswer: true,
         reducedMotion: true,
       }),
+    ).toBe("pending")
+    expect(
+      packageRevealStage({
+        elapsedMs: 2999,
+        hasCorrectAnswer: true,
+        reducedMotion: true,
+      }),
+    ).toBe("audience")
+    expect(
+      packageRevealStage({
+        elapsedMs: 3000,
+        hasCorrectAnswer: true,
+        reducedMotion: true,
+      }),
     ).toBe("correct")
+    expect(
+      packageRevealStage({
+        elapsedMs: 5000,
+        hasCorrectAnswer: false,
+        reducedMotion: true,
+      }),
+    ).toBe("audience")
   })
 
   it("anchors a new result to server time and ignores later snapshot timestamps", () => {
@@ -87,6 +108,45 @@ describe("host-owned package result milestones", () => {
         paused: false,
       }).elapsedMs,
     ).toBe(400)
+  })
+
+  it("reconstructs frozen server elapsed time without counting the disconnected pause", () => {
+    const initial = advancePackageRevealClock(null, {
+      identity: "q:paused-reconnect",
+      startedAt: 1000,
+      elapsedMs: 1500,
+      now: 15000,
+      paused: true,
+    })
+    expect(initial.elapsedMs).toBe(1500)
+    const resume = advancePackageRevealClock(initial, {
+      identity: initial.identity,
+      elapsedMs: 2999,
+      now: 20000,
+      paused: false,
+    })
+    expect(resume.elapsedMs).toBe(1500)
+    const progress = advancePackageRevealClock(resume, {
+      identity: initial.identity,
+      now: 21500,
+      paused: false,
+    })
+    expect(progress.elapsedMs).toBe(3000)
+    expect(
+      packageRevealStage({
+        elapsedMs: progress.elapsedMs,
+        hasCorrectAnswer: true,
+      }),
+    ).toBe("correct")
+    expect(
+      advancePackageRevealClock(null, {
+        identity: "q:new",
+        now: 2000,
+        startedAt: 1000,
+        elapsedMs: Number.NaN,
+        paused: false,
+      }).elapsedMs,
+    ).toBe(1000)
   })
 
   it("emits each reveal once and never replays old cues on reconnect or background catch-up", () => {

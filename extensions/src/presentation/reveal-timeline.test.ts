@@ -89,16 +89,21 @@ describe("A4: Cinematic Percentage Reveal Timeline & Reducer (Maya V3)", () => {
   })
 
   describe("Accessibility & Reduced Motion", () => {
-    it("reducedMotion=true: immediately snaps to final revealed state without motion", () => {
-      // At start timestamp
-      const state = calculateRevealState(
-        { ...baseOptions, reducedMotion: true },
-        10000,
-      )
-      expect(state.stage).toBe("revealed")
-      expect(state.progress).toBe(1)
-      expect(state.isRevealed).toBe(true)
-      expect(state.displayPercentages[0]).toBe(75)
+    it("reduced motion removes interpolation without advancing the reveal milestone", () => {
+      const options = {
+        timelineKey: "reduced:1",
+        targetPercentages: { 0: 75, 1: 25 },
+        startedAt: 10000,
+        reducedMotion: true,
+      }
+      for (const elapsed of [0, 1500, 2999]) {
+        const state = calculateRevealState(options, 10000 + elapsed)
+        expect(state.isRevealed).toBe(false)
+        expect(state.stage).toBe("animating")
+        expect(state.displayPercentages).toEqual(options.targetPercentages)
+      }
+      expect(calculateRevealState(options, 13000).isRevealed).toBe(true)
+      expect(calculateRevealState(options, 15000).isRevealed).toBe(true)
     })
   })
 

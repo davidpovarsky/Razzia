@@ -1,0 +1,719 @@
+import { build } from "esbuild"
+import { chromium, webkit } from "@playwright/test"
+import fs from "node:fs"
+import path from "node:path"
+import http from "node:http"
+import { fileURLToPath } from "node:url"
+import { createHash } from "node:crypto"
+const dir = path.dirname(fileURLToPath(import.meta.url)),
+  root = path.resolve(dir, "../../..")
+const mode = process.argv[2] ?? "baseline",
+  browserName = process.argv[3] ?? "chromium"
+const sections = new Set(
+  (
+    process.env.AUDIO_QA_SECTIONS ??
+    "effects,scopes,music,cues,controls,duration"
+  ).split(","),
+)
+const hash = (p) =>
+  createHash("sha256").update(fs.readFileSync(p)).digest("hex")
+const bundle = path.join(dir, "fixture.js")
+await build({
+  absWorkingDir: root,
+  entryPoints: [path.join(dir, process.env.AUDIO_QA_FIXTURE ?? "fixture.tsx")],
+  outfile: bundle,
+  bundle: true,
+  platform: "browser",
+  format: "esm",
+  target: "es2022",
+  jsx: "automatic",
+  minify: true,
+  tsconfig: path.join(root, "extensions/tsconfig.json"),
+  define: { "process.env.NODE_ENV": '"production"' },
+  loader: { ".woff2": "dataurl", ".css": "text" },
+  alias: {
+    zod: path.join(root, "extensions/node_modules/zod/index.js"),
+    "@razzia/extensions": path.join(root, "extensions/src"),
+    "@razzia/common": path.join(root, "packages/common/src"),
+    "@razzia/web": path.join(root, "packages/web/src"),
+  },
+})
+const roots = [
+  path.join(root, "packages/web/public"),
+  path.join(root, "extensions/site/public"),
+  path.join(root, "extensions/src/site/public"),
+]
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://local").pathname)
+  if (pathname === "/") {
+    res.setHeader("Content-Type", "text/html")
+    res.end(
+      '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
+    )
+    return
+  }
+  let file =
+    pathname === "/fixture.js"
+      ? bundle
+      : roots
+          .map((p) => path.resolve(p, "." + pathname))
+          .find(
+            (p) =>
+              roots.some((r) => p.startsWith(r + path.sep)) &&
+              fs.existsSync(p) &&
+              fs.statSync(p).isFile(),
+          )
+  if (!file) {
+    res.statusCode = 404
+    res.end()
+    return
+  }
+  const size = fs.statSync(file).size,
+    ext = path.extname(file)
+  res.setHeader(
+    "Content-Type",
+    ext === ".js"
+      ? "text/javascript"
+      : ext === ".mp3"
+        ? "audio/mpeg"
+        : ext === ".wav"
+          ? "audio/wav"
+          : "application/octet-stream",
+  )
+  res.setHeader("Accept-Ranges", "bytes")
+  const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? "")
+  if (range) {
+    const start = Number(range[1]),
+      end = Math.min(size - 1, range[2] ? Number(range[2]) : size - 1)
+    res.statusCode = 206
+    res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`)
+    res.setHeader("Content-Length", end - start + 1)
+    fs.createReadStream(file, { start, end }).pipe(res)
+  } else {
+    res.setHeader("Content-Length", size)
+    fs.createReadStream(file).pipe(res)
+  }
+})
+await new Promise((r) => server.listen(0, "127.0.0.1", r))
+const origin = "http://127.0.0.1:" + server.address().port
+const browser = await (browserName === "webkit" ? webkit : chromium).launch(
+  browserName === "webkit"
+    ? { headless: true }
+    : {
+        headless: true,
+        executablePath:
+          process.env.TADAZZ_QA_CHROMIUM ??
+          "/opt/credit-monitor/browser/chrome",
+        args: [
+          "--no-sandbox",
+          "--disable-dev-shm-usage",
+          "--autoplay-policy=no-user-gesture-required",
+        ],
+      },
+)
+const page = await browser.newPage(),
+  errors = [],
+  checks = []
+page.setDefaultTimeout(12000)
+page.on("pageerror", (e) => errors.push(e.message))
+await page.addInitScript(() => {
+  const audios = [],
+    plays = [],
+    Original = window.Audio,
+    latest = new WeakMap()
+  window.__audioEvidence = { audios, plays }
+  window.Audio = function (src) {
+    const a = new Original(src)
+    audios.push(a)
+    for (const event of ["playing", "timeupdate", "ended", "pause", "error"]) {
+      a.addEventListener(event, () => {
+        const attempt = latest.get(a)
+        if (attempt && attempt.src === a.getAttribute("src"))
+          attempt.samples.push({
+            event,
+            at: performance.now(),
+            time: a.currentTime,
+            ready: a.readyState,
+            paused: a.paused,
+            ended: a.ended,
+            volume: a.volume,
+          })
+      })
+    }
+    return a
+  }
+  window.Audio.prototype = Original.prototype
+  const play = HTMLMediaElement.prototype.play
+  HTMLMediaElement.prototype.play = function () {
+    if (this instanceof HTMLAudioElement) {
+      const attempt = {
+        at: performance.now(),
+        src: this.getAttribute("src"),
+        volume: this.volume,
+        timeAtPlay: this.currentTime,
+        samples: [],
+      }
+      plays.push(attempt)
+      latest.set(this, attempt)
+    }
+    return play.call(this)
+  }
+})
+const snap = () =>
+  page.evaluate(() =>
+    window.__audioEvidence.audios.map((a, i) => ({
+      i,
+      src: a.getAttribute("src"),
+      time: a.currentTime,
+      duration: a.duration,
+      paused: a.paused,
+      ended: a.ended,
+      volume: a.volume,
+      ready: a.readyState,
+      error: a.error?.message,
+    })),
+  )
+const delay = (ms) => page.waitForTimeout(ms)
+const verify = (name, ok, evidence) => {
+  checks.push({ name, ok, evidence })
+  if (!ok) throw new Error(name)
+}
+let result = {
+  mode,
+  browserName,
+  sections: [...sections],
+  effectStart: Number(process.env.AUDIO_QA_EFFECT_START ?? 0),
+  sourceSha256: hash(
+    path.join(root, "extensions/src/presentation/audio-cue-player.tsx"),
+  ),
+  startedAt: new Date().toISOString(),
+}
+try {
+  if (mode.startsWith("native-transition")) {
+    await page.goto(origin)
+    await page.waitForFunction(() => window.nativeQa?.ready)
+    await page.getByTestId("old-screen-cue").click()
+    await page.waitForFunction(
+      () =>
+        window.__audioEvidence.audios.some(
+          (a) =>
+            a.getAttribute("src") === "/tadazz-show/music/cutie-patootie.mp3" &&
+            !a.paused &&
+            a.currentTime > 0.1,
+        ),
+      null,
+      { polling: 20 },
+    )
+    verify("Native previous-screen effect advances", true, await snap())
+    await page.getByTestId("native-transition").click()
+    await page.waitForFunction(
+      () =>
+        window.__audioEvidence.audios.some(
+          (a) =>
+            a.getAttribute("src") === "/tadazz-show/music/epic-main-menu.mp3" &&
+            !a.paused &&
+            a.currentTime > 0.1 &&
+            a.volume > 0,
+        ),
+      null,
+      { polling: 20, timeout: 3000 },
+    )
+    verify(
+      "Native layout entrance cue survives screen boundary",
+      true,
+      await snap(),
+    )
+    verify(
+      "Native transition cancels the old screen effect",
+      (await snap())
+        .filter((a) => a.src === "/tadazz-show/music/cutie-patootie.mp3")
+        .every((a) => a.paused),
+      await snap(),
+    )
+  } else {
+    await page.goto(origin)
+    await page.waitForFunction(() => window.audioQa?.ready)
+    await page.evaluate(() => {
+      const a = window.audioQa.audio()
+      a.effects = {
+        "round-launch": {
+          mode: "custom",
+          url: "/tadazz-show/music/cutie-patootie.mp3",
+          volume: 0.4,
+        },
+      }
+      window.audioQa.configure({ audioExtras: a })
+    })
+    await delay(40)
+    await page.evaluate(() => window.audioQa.emit("round-launch", "leak-probe"))
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-testid="host-enable-audio"]') ||
+        window.__audioEvidence.audios.some(
+          (a) => !a.paused && a.currentTime > 0.1 && a.volume > 0,
+        ),
+      null,
+      { timeout: 15000 },
+    )
+    if (await page.getByTestId("host-enable-audio").isVisible())
+      await page.getByTestId("host-enable-audio").click()
+    await page.waitForFunction(
+      () =>
+        window.__audioEvidence.audios.some(
+          (a) => !a.paused && a.currentTime > 0.1 && a.volume > 0,
+        ),
+      null,
+      { timeout: 15000 },
+    )
+    let before = await snap()
+    verify(
+      "Effect decodes and advances before screen change",
+      before.some(
+        (a) =>
+          a.src === "/tadazz-show/music/cutie-patootie.mp3" &&
+          !a.paused &&
+          a.time > 0.1 &&
+          a.volume > 0,
+      ),
+      before,
+    )
+    await page.evaluate(() =>
+      window.audioQa.configure({ screenKey: "screen-2" }),
+    )
+    await delay(150)
+    let after = await snap()
+    verify(
+      "Changing screen cancels previous one-shots",
+      after.every((a) => a.paused || a.volume === 0),
+      after,
+    )
+
+    if (mode.includes("matrix")) {
+      const configure = async (patch) => {
+        await page.evaluate((p) => window.audioQa.configure(p), patch)
+        await delay(60)
+      }
+      const waitPlaying = async (url, after) => {
+        const args = { url, after }
+        const observed = ({ url, after }) => {
+          if (after !== undefined)
+            return window.__audioEvidence.plays
+              .slice(after)
+              .some(
+                (p) =>
+                  p.src === url &&
+                  p.samples.some(
+                    (s) =>
+                      s.time - p.timeAtPlay > 0.025 &&
+                      s.ready >= 2 &&
+                      s.at - p.at >= 25,
+                  ),
+              )
+          return window.__audioEvidence.audios.some(
+            (a) =>
+              a.getAttribute("src") === url &&
+              !a.paused &&
+              a.currentTime > 0.025 &&
+              a.readyState >= 2,
+          )
+        }
+        await page.waitForFunction(
+          ({ url, after }) =>
+            document.querySelector('[data-testid="host-enable-audio"]') ||
+            (after !== undefined
+              ? window.__audioEvidence.plays
+                  .slice(after)
+                  .some(
+                    (p) =>
+                      p.src === url &&
+                      p.samples.some(
+                        (s) =>
+                          s.time - p.timeAtPlay > 0.025 &&
+                          s.ready >= 2 &&
+                          s.at - p.at >= 25,
+                      ),
+                  )
+              : window.__audioEvidence.audios.some(
+                  (a) =>
+                    a.getAttribute("src") === url &&
+                    !a.paused &&
+                    a.currentTime > 0.025 &&
+                    a.readyState >= 2,
+                )),
+          args,
+          { timeout: 12000, polling: 20 },
+        )
+        if (await page.getByTestId("host-enable-audio").isVisible())
+          await page.getByTestId("host-enable-audio").click()
+        await page.waitForFunction(observed, args, {
+          timeout: 12000,
+          polling: 20,
+        })
+        const current = (await snap()).find((a) => a.src === url)
+        const attempt =
+          after === undefined
+            ? undefined
+            : await page.evaluate(
+                ({ url, after }) =>
+                  window.__audioEvidence.plays
+                    .slice(after)
+                    .find(
+                      (p) =>
+                        p.src === url &&
+                        p.samples.some(
+                          (s) =>
+                            s.time - p.timeAtPlay > 0.025 &&
+                            s.ready >= 2 &&
+                            s.at - p.at >= 25,
+                        ),
+                    ),
+                args,
+              )
+        return { ...current, attempt }
+      }
+      let epoch = 2
+      const inventory = await page.evaluate(() => window.audioQa.inventory())
+      result.inventory = inventory
+      verify(
+        "Catalog covers nine music roles, nine cues and32 semantic effects",
+        inventory.music.length === 9 &&
+          inventory.cues.length === 9 &&
+          inventory.effects.length === 32,
+        {
+          music: inventory.music.length,
+          cues: inventory.cues.length,
+          effects: inventory.effects.length,
+        },
+      )
+      await page.evaluate(() =>
+        window.audioQa.configure({ audioExtras: window.audioQa.audio() }),
+      )
+      await delay(60)
+      if (sections.has("effects"))
+        for (const { id, setting } of inventory.effects.slice(
+          Number(process.env.AUDIO_QA_EFFECT_START ?? 0),
+        )) {
+          await configure({ epoch: ++epoch, screenKey: "effect-" + id })
+          const beforePlays = await page.evaluate(
+            () => window.__audioEvidence.plays.length,
+          )
+          await page.evaluate(
+            (n) => window.audioQa.emit(n, "matrix-effect-" + n),
+            id,
+          )
+          if (!setting?.url || setting.volume === 0) {
+            await delay(100)
+            verify(
+              "Explicit silence for effect " + id,
+              (await page.evaluate(
+                () => window.__audioEvidence.plays.length,
+              )) === beforePlays,
+              setting,
+            )
+          } else {
+            const active = await waitPlaying(setting.url, beforePlays)
+            verify(
+              "Decoded semantic effect " + id,
+              !!active && active.volume > 0,
+              { ...active, expected: setting.url },
+            )
+          }
+        }
+      if (sections.has("scopes"))
+        for (const transition of [
+          { screenKey: "next-screen" },
+          { activeCardKey: "next-question" },
+          { epoch: ++epoch },
+          { gameId: "next-game" },
+          {
+            scenePlayback: {
+              completionScope: "new-authored-scene",
+              startedAt: Date.now(),
+              elapsedMs: 0,
+            },
+          },
+        ]) {
+          await configure({
+            audioExtras: await page.evaluate(() => {
+              const a = window.audioQa.audio()
+              a.effects = {
+                "round-launch": {
+                  mode: "custom",
+                  url: "/tadazz-show/music/cutie-patootie.mp3",
+                  volume: 0.4,
+                },
+              }
+              return a
+            }),
+            epoch: ++epoch,
+          })
+          await page.evaluate(
+            (i) => window.audioQa.emit("round-launch", "scope-" + i),
+            epoch,
+          )
+          await waitPlaying("/tadazz-show/music/cutie-patootie.mp3")
+          await configure(transition)
+          verify(
+            "Cancel stale effect on " + Object.keys(transition)[0],
+            (await snap()).every((a) => a.paused || a.volume === 0),
+            await snap(),
+          )
+        }
+      await page.evaluate(() =>
+        window.audioQa.configure({
+          audioExtras: window.audioQa.audio(),
+          scenePlayback: undefined,
+          showTrack: undefined,
+          cueId: undefined,
+          phase: "scene",
+          paused: false,
+          autoPlay: true,
+          audioContext: "gameplay",
+        }),
+      )
+      await delay(60)
+      if (sections.has("music"))
+        for (const { id } of inventory.music) {
+          await configure({
+            soundtrackSlot: id,
+            continuityKey: "music-" + id,
+            screenKey: "music-" + id,
+            epoch: ++epoch,
+          })
+          const url = await page
+            .getByTestId("audio-cue-player-state")
+            .getAttribute("data-audio-url")
+          const active = await waitPlaying(url)
+          await delay(750)
+          const state = await snap(),
+            playing = state.filter((a) => !a.paused && a.volume > 0)
+          verify(
+            "Music " + id + " decodes with one settled background owner",
+            playing.length === 1 && playing[0].src === url,
+            { url, active, settled: playing },
+          )
+        }
+
+      await configure({
+        soundtrackSlot: undefined,
+        continuityKey: undefined,
+        stageOwnsReveal: false,
+      })
+      if (sections.has("cues"))
+        for (const { id, setting } of inventory.cues) {
+          const beforePlays = await page.evaluate(
+            () => window.__audioEvidence.plays.length,
+          )
+          await configure({ cueId: id, screenKey: "cue-" + id, epoch: ++epoch })
+          const url = await page
+            .getByTestId("audio-cue-player-state")
+            .getAttribute("data-audio-url")
+          const active = await waitPlaying(url, beforePlays)
+          verify(
+            "Decoded legacy cue " + id,
+            active.volume > 0 && url === setting.url,
+            { active, url, expected: setting.url },
+          )
+        }
+      await configure({ cueId: undefined })
+
+      if (sections.has("controls")) {
+        await configure({
+          soundtrackSlot: "lobby",
+          continuityKey: "control-lobby",
+          screenKey: "control-lobby",
+          epoch: ++epoch,
+        })
+        let url = await page
+          .getByTestId("audio-cue-player-state")
+          .getAttribute("data-audio-url")
+        await waitPlaying(url)
+        await delay(800)
+        let normal = (await snap()).find((a) => a.src === url && !a.paused)
+        await configure({ hasCompetingMedia: true })
+        let ducked = (await snap()).find((a) => a.src === url && !a.paused)
+        verify(
+          "Foreground media ducks continuing background",
+          !!normal &&
+            !!ducked &&
+            Math.abs(ducked.volume / normal.volume - 0.22) < 0.02,
+          { normal, ducked },
+        )
+        await configure({ hasCompetingMedia: false })
+        let restored = (await snap()).find((a) => a.src === url && !a.paused)
+        verify(
+          "Background restores after foreground media",
+          Math.abs(restored.volume - normal.volume) < 0.01 &&
+            restored.time >= normal.time,
+          { normal, restored },
+        )
+        await page.getByTestId("host-toggle-audio-pause").click()
+        await delay(100)
+        let paused = (await snap()).find((a) => a.src === url)
+        await delay(300)
+        let held = (await snap()).find((a) => a.src === url)
+        verify(
+          "Host pause retains actual media position",
+          paused.paused &&
+            held.paused &&
+            Math.abs(held.time - paused.time) < 0.025,
+          { paused, held },
+        )
+        await page.getByTestId("host-toggle-audio-pause").click()
+        await waitPlaying(url)
+        await delay(200)
+        let resumed = (await snap()).find((a) => a.src === url && !a.paused)
+        verify(
+          "Host resume advances existing position",
+          resumed.time > held.time + 0.04,
+          { held, resumed },
+        )
+        await page.getByTestId("host-toggle-audio-mute").click()
+        await delay(80)
+        verify(
+          "Mute silences all active channels",
+          (await snap()).every((a) => a.paused || a.volume === 0),
+          await snap(),
+        )
+        await page.getByTestId("host-toggle-audio-mute").click()
+        await delay(100)
+        await page.getByTestId("host-audio-volume").fill("0.4")
+        await delay(80)
+        let volume = (await snap()).find((a) => a.src === url && !a.paused)
+        verify(
+          "Master volume affects actual background gain",
+          Math.abs(volume.volume - normal.volume * 0.4) < 0.015,
+          { normal, volume },
+        )
+        await page.getByTestId("host-audio-track-select").selectOption("finale")
+        await delay(850)
+        let picked = await page
+          .getByTestId("audio-cue-player-state")
+          .getAttribute("data-audio-url")
+        await waitPlaying(picked)
+        verify(
+          "Host live selection changes recording without persistence",
+          picked !== url,
+          { before: url, picked },
+        )
+        await configure({ screenKey: "after-manual", epoch: ++epoch })
+        await delay(850)
+        verify(
+          "Next screen resumes automatic soundtrack",
+          (await page
+            .getByTestId("audio-cue-player-state")
+            .getAttribute("data-audio-url")) === url,
+          {
+            expected: url,
+            actual: await page
+              .getByTestId("audio-cue-player-state")
+              .getAttribute("data-audio-url"),
+          },
+        )
+        await page.evaluate(() =>
+          window.audioQa.configure({
+            showTrack: null,
+            soundtrackSlot: undefined,
+            cueId: undefined,
+            phase: "scene",
+            audioContext: "gallery-preview",
+            audioExtras: window.audioQa.audio(),
+          }),
+        )
+        await delay(80)
+        for (const event of ["timer-ended", "vote-locked"]) {
+          const before = await page.evaluate(
+            () => window.__audioEvidence.plays.length,
+          )
+          await page.evaluate(
+            (n) => window.audioQa.emit(n, "gallery-suppressed-" + n),
+            event,
+          )
+          await delay(100)
+          verify(
+            "Gallery suppresses " + event + " before defaults/overrides",
+            (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+              before,
+            {
+              event,
+              before,
+              after: await page.evaluate(
+                () => window.__audioEvidence.plays.length,
+              ),
+            },
+          )
+        }
+        await configure({ audioContext: "gameplay", epoch: ++epoch })
+        await page.evaluate(() =>
+          window.audioQa.emit("timer-ended", "gameplay-positive"),
+        )
+        await waitPlaying("/sounds/tadazz-timer-end-368edc1d9522.mp3")
+        verify(
+          "Editor/live keep decoded timer completion cue",
+          true,
+          await snap(),
+        )
+        await configure({ screenKey: "stop-timer-effect", epoch: ++epoch })
+        verify(
+          "Skipping cancels timer end and clears ducking",
+          (await snap()).every((a) => a.paused || a.volume === 0) &&
+            (await page
+              .getByTestId("audio-cue-player-state")
+              .getAttribute("data-sfx-ducked")) === "false",
+          await snap(),
+        )
+      }
+      if (sections.has("duration")) {
+        await page.evaluate(() => {
+          const audio = window.audioQa.audio()
+          audio.soundtrack.voting = {
+            mode: "media",
+            url: "/tadazz-show/music/cutie-patootie.mp3",
+            volume: 0.35,
+            loop: true,
+            fadeMs: 0,
+            startOffsetSeconds: 0,
+            maxDurationMs: 1400,
+          }
+          window.audioQa.configure({
+            showTrack: undefined,
+            soundtrackSlot: "voting",
+            screenKey: "duration-check",
+            audioExtras: audio,
+          })
+        })
+        await waitPlaying("/tadazz-show/music/cutie-patootie.mp3")
+        await delay(1700)
+        const limited = (await snap()).filter(
+          (a) =>
+            a.src === "/tadazz-show/music/cutie-patootie.mp3" && a.time > 1,
+        )
+        verify(
+          "Authored voting duration stops actual looping media",
+          limited.length > 0 && limited.every((a) => a.paused && a.time < 1.7),
+          limited,
+        )
+      }
+      await page.goto("about:blank")
+      verify("Page teardown completes", true, { pageErrors: errors })
+    }
+  }
+  result.ok = true
+} catch (e) {
+  result.ok = false
+  result.failure = String(e)
+  result.failureAudio = await snap()
+  result.playCalls = await page.evaluate(() => window.__audioEvidence?.plays)
+} finally {
+  result.checks = checks
+  result.errors = errors
+  result.finishedAt = new Date().toISOString()
+  fs.writeFileSync(
+    path.join(dir, `${mode}-${browserName}.json`),
+    JSON.stringify(result, null, 2),
+  )
+  console.log(JSON.stringify(result))
+  await browser.close()
+  server.close()
+  if (!result.ok) process.exitCode = 1
+}

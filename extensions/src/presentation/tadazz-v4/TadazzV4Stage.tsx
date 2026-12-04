@@ -448,11 +448,15 @@ export const TadazzV4Stage = forwardRef<
     let alive = true
     const playing = engine.play(view.scene, {
       ...view.data,
+      ...(view.scene === "survey-results" &&
+      livePlaybackRef.current?.resultElapsedMs !== undefined
+        ? { resultElapsedMs: livePlaybackRef.current.resultElapsedMs }
+        : {}),
       showPercentages: view.data.showPercentages ?? showPercentagesRef.current,
     })
 
-    // A paused live snapshot must paint its final authoritative results now,
-    // while a real countdown keeps its frozen remainder instead of finishing.
+    // Decorative scenes may settle immediately. Countdown and result snapshots
+    // retain the authoritative frozen time, without exposing future information.
     if (playback.settleScene) {
       engine.finishAll()
     } else if (playback.pauseAfterCommit) {

@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions
+
+ ❯ src/presentation/tadazz-audio-policy.baseline.test.ts (16 tests | 1 failed | 15 skipped) 275ms
+   ❯ P0 Tadazz soundtrack policy (13)
+     ↓ retains the finale bed across separately delivered closing and native status snapshots
+     ↓ gives server start ticks sole effect ownership while retaining round-start music
+     ↓ starts the active voting music despite a delayed previous-scene cue and music payload
+     ↓ makes the approved results recording audible without changing other music or SFX
+     ↓ connects every authored show scene independently of a previous question's base status
+     ↓ never lets a stale timer cue replace a question, results or round soundtrack
+     ↓ plays the selected results bed, then the authored original spotlight bed, without replacing reveal SFX
+     ↓ uses an authored question timer track instead of the global voting bed
+     × preserves authored loop and duration settings in every soundtrack slot 248ms
+     ↓ keeps one continuity group across results and interim results
+     ↓ maps lobby, voting, leaderboard/tie, recap and finale deterministically
+     ↓ maps audible show cues to real assets and keeps decorative impact silent
+     ↓ resolves the preserved Goldy/Tzila voting configuration without changing URL, gain, enabled state or loop
+   ↓ native question audio handoff (3)
+     ↓ defers the native SHOW_QUESTION cue while its extension snapshot is still prepared
+     ↓ rejects mismatched question snapshots in either arrival order
+     ↓ permits the same question again after replay preparation and preserves legacy missing IDs
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/presentation/tadazz-audio-policy.baseline.test.ts > P0 Tadazz soundtrack policy > preserves authored loop and duration settings in every soundtrack slot
+AssertionError: voting: expected '<span class="sr-only" data-testid="au…' to contain 'data-audio-max-duration="4500"'
+
+Expected: "data-audio-max-duration="4500""
+Received: "<span class="sr-only" data-testid="audio-cue-player-state" data-sfx-ducked="false" data-cue-id="answersMusic" data-soundtrack-slot="voting" data-should-play="true" data-audio-url="/media/voting.mp3" data-audio-identity="tzila:voting-stage:question:0:/media/voting.mp3" data-audio-loop="false" data-audio-start-offset="0" data-audio-max-duration="" data-audio-blocked="false" data-audio-error="false" data-audio-paused="false"></span>"
+
+ ❯ src/presentation/tadazz-audio-policy.baseline.test.ts:344:28
+    342|         )
+    343|         expect(html, `${slot}, loop=${loop}`).toContain(`data-audio-lo…
+    344|         expect(html, slot).toContain('data-audio-max-duration="4500"')
+       |                            ^
+    345|       }
+    346|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  12:18:36
+   Duration  12.33s (transform 66%, import 32%, tests 2%)
+
+  Transform  transforming modules took 7.34s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
