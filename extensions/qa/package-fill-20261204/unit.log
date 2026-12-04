@@ -1,0 +1,14 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-background-fill-20261204-44c78323/extensions[39m
+
+ [32m✓[39m src/presentation/package-runtime/scene-continuity.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/presentation/package-runtime/projection.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m src/presentation/package-runtime/background-fill-image.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 468[2mms[22m[39m
+   [32m✓[39m trusted package background PNGs [2m(20)[22m
+     [33m[2m✓[22m[39m bounds cache bytes as well as entry count[33m 385[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m40 passed[39m[22m[90m (40)[39m
+[2m   Start at [22m 03:36:39
+[2m   Duration [22m 2.57s[2m (import 46%, transform 34%, tests 16%, worker 4%)[22m
+

@@ -1,0 +1,15 @@
+{
+  "package": "socket.io-client",
+  "version": "4.8.4",
+  "source": "/mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client/build/esm/socket.js",
+  "sourceSha256": "778fe1104b05b1a19a36b67b82cedebf517fb34bc82941e499809ec171d4ca4d",
+  "publicTypeDeclaration": "/mnt/development/projects/tadazz-calm-interims-20261203/node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client/build/esm/socket.d.ts",
+  "publicTypeSha256": "d342d8a9aca5fe4eca8f7396a81298a80875f9668eb8bc721ad43695cb671d71",
+  "observed": {
+    "sendBufferIsPublic": true,
+    "expiredPingCanQueueAfterConnectedRead": true,
+    "volatileOnlyDiscardsForNonWritableTransport": true,
+    "nativeTimeoutRetiresOwnAckAndBufferedPacket": true
+  },
+  "productBoundary": "No private ping or ACK map access; remove only exact newly allocated outgoing vote object from the public queue. ACK map/private heartbeat stubbing only in isolated installed-library tests."
+}

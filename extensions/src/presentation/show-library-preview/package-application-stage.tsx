@@ -16,7 +16,10 @@ import {
 } from "../../core/show-library/full-show-preview-timeline"
 import { authoredShowToNativeBundleDraft } from "../../core/show-authoring-convert"
 import { createShowThemeRegistry } from "../../core/show-themes/registry"
-import { resolveShowTheme } from "../../core/show-themes/resolve"
+import {
+  resolveShowTheme,
+  resolveThemeBackdrop,
+} from "../../core/show-themes/resolve"
 import type { CueId } from "../../core/constants"
 import { createDefaultShowTheme } from "../../core/show-themes/selection"
 import { ThemeSandboxHost } from "../package-runtime/ThemeSandboxHost"
@@ -36,6 +39,8 @@ import { previewNativeLabels } from "./i18n"
 import { packagePreviewScene } from "./package-preview-scene"
 import { packageRevealStage } from "../package-runtime/reveal-clock"
 import { PackagePreviewAudioEffects } from "../package-runtime/use-package-reveal"
+import { usePackageBackgroundFill } from "../package-runtime/use-package-background-fill"
+import { themeSlotForScene } from "../show-themes/scene"
 
 const phaseCues: Partial<Record<RuntimeSnapshot["phase"], CueId>> = {
   question: "showQuestion",
@@ -130,6 +135,21 @@ export function PackageApplicationPreviewStage({
       phase === "closing" ||
       unsupportedQuestion ||
       !packageUsesSandboxForPhase(theme.definition.sandbox?.slots, phase))
+  const scene =
+    chapter && card && native.ok && native.bundleDraft
+      ? packagePreviewScene(frame, chapter)
+      : null
+  const backdrop = scene
+    ? resolveThemeBackdrop(
+        theme,
+        themeSlotForScene(scene),
+        frame.stagePhase ? undefined : card?.background,
+      )
+    : undefined
+  const { observeViewport, result: fillImage } = usePackageBackgroundFill(
+    sandbox && !platformSlot ? backdrop?.fill : undefined,
+    sandbox && !platformSlot,
+  )
   const [readyUrl, setReadyUrl] = useState("")
   const imagesKey = JSON.stringify(
     card && (card.kind === "quiz" || card.kind === "survey")
@@ -228,12 +248,17 @@ export function PackageApplicationPreviewStage({
       theme.diagnostics.length ||
       !native.ok ||
       !native.bundleDraft ||
+      fillImage.status === "unavailable" ||
       (sandbox &&
         !platformSlot &&
         (!runtimeUrl || !theme.definition.sandbox?.roles.includes(frame.role)))
     ) {
       callbacks.current.onUnavailable()
-    } else if (readyUrl === runtimeUrl && images.key === imagesKey) {
+    } else if (
+      fillImage.status !== "pending" &&
+      readyUrl === runtimeUrl &&
+      images.key === imagesKey
+    ) {
       callbacks.current.onCommitted()
     }
   }, [
@@ -250,12 +275,14 @@ export function PackageApplicationPreviewStage({
     imagesKey,
     frame.role,
     frame.clock.epoch,
+    fillImage.status,
   ])
 
   if (
     !context ||
     !chapter ||
     !card ||
+    !scene ||
     !native.ok ||
     !native.bundleDraft ||
     theme.diagnostics.length
@@ -281,12 +308,36 @@ export function PackageApplicationPreviewStage({
     })
   }
 
+  if (fillImage.status === "unavailable") {
+    return (
+      <div
+        ref={observeViewport}
+        data-runtime-error={fillImage.reason}
+        role="status"
+        style={{ width: "100%", height: "100%" }}
+      >
+        {labels.i18n.t("extensions:packages.runtimeFailed")}
+      </div>
+    )
+  }
+
+  if (fillImage.status === "pending") {
+    return (
+      <div
+        ref={observeViewport}
+        data-preview-ready="false"
+        data-background-fill-pending
+        aria-busy="true"
+        style={{ width: "100%", height: "100%" }}
+      />
+    )
+  }
+
   if (!runtimeUrl || images.key !== imagesKey) {
     return null
   }
 
   const now = Date.now()
-  const scene = packagePreviewScene(frame, chapter)
   const count = frame.show.cards.filter(
     (item) => item.kind === "quiz" || item.kind === "survey",
   ).length
@@ -309,6 +360,8 @@ export function PackageApplicationPreviewStage({
     paused: frame.clock.paused,
     voteLocked: phase === "voteLocked",
     images: images.urls,
+    backgroundFillImage:
+      fillImage.status === "ready" ? fillImage.image : undefined,
     questionNumber,
     questionCount: count,
     phaseElapsedMs: frame.clock.elapsedMs,
@@ -387,6 +440,7 @@ export function PackageApplicationPreviewStage({
     <I18nextProvider i18n={labels.i18n}>
       <ShowThemeScope theme={theme}>
         <div
+          ref={observeViewport}
           data-native-application-preview
           data-preview-engine="tadazz-sandbox-stage"
           data-preview-ready={readyUrl === runtimeUrl}

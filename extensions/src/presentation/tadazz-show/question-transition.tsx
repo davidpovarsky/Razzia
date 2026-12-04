@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react"
+import type { CardBackgroundOverride } from "../../core/card-appearance"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import "./question-transition.css"
 
 export function TadazzQuestionTransition({
@@ -8,15 +10,21 @@ export function TadazzQuestionTransition({
 }: {
   label: string
   paused?: boolean
-  backdrop?: { url?: string; fit?: string; position?: string }
+  backdrop?: Partial<CardBackgroundOverride>
 }) {
-  const style: CSSProperties | undefined = backdrop?.url
-    ? {
-        backgroundImage: 'url("' + backdrop.url.replaceAll('"', "%22") + '")',
-        backgroundSize: backdrop.fit ?? "cover",
-        backgroundPosition: backdrop.position ?? "center",
-      }
+  const hasLayers = Boolean(backdrop?.fill ?? backdrop?.treatment)
+  const image = backdrop?.url
+    ? `url(${JSON.stringify(backdrop.url)})`
     : undefined
+  const style: CSSProperties | undefined =
+    backdrop?.url || hasLayers
+      ? {
+          backgroundImage: hasLayers ? "none" : image,
+          backgroundSize: backdrop?.fit ?? "cover",
+          backgroundPosition: backdrop?.position ?? "center",
+          ...(hasLayers ? { overflow: "hidden" } : {}),
+        }
+      : undefined
 
   return (
     <div
@@ -25,7 +33,23 @@ export function TadazzQuestionTransition({
       data-paused={paused || undefined}
       style={style}
     >
-      <div className="tdz-question-transition-title">{label}</div>
+      {hasLayers && (
+        <BackgroundTreatmentLayers
+          url={backdrop?.url}
+          fill={backdrop?.fill}
+          fit={backdrop?.fit}
+          position={backdrop?.position}
+          overlayOpacity={backdrop?.overlayOpacity}
+          treatment={backdrop?.treatment}
+          reducedMotion={paused}
+        />
+      )}
+      <div
+        className="tdz-question-transition-title"
+        style={hasLayers ? { position: "relative" } : undefined}
+      >
+        {label}
+      </div>
     </div>
   )
 }

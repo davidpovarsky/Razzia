@@ -1,5 +1,10 @@
 {
   "lobbyJoin": {
+    "playerDisplay": "Spielernamen auf dem Bildschirm",
+    "hidePlayers": "Namen ausblenden",
+    "connectedPlayers": "Nur verbundene Spieler",
+    "registeredPlayers": "Alle vorab registrierten Spieler",
+    "animateConnections": "Spieler beim Verbinden animieren",
     "title": "Spielbeitritt",
     "channels": "Teilnahmewege",
     "phoneOnly": "Nur Telefon",
@@ -1012,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "Designübernahme",
+      "themeDefault": "Themenvorgabe",
+      "inherited": "Übernommen",
+      "extended": "Erweitert",
+      "independent": "Unabhängig",
+      "independentHelp": "Dieser Bildschirm übernimmt den Themenhintergrund nicht. Die gemeinsame Spiellogik bleibt erhalten."
+    },
     "title": "Show-Design",
     "classicDescription": "Die aktuelle Goldy-Show mit ihren ursprünglichen Bewegungen und Medien.",
     "default": "Designstandard",
@@ -1269,5 +1282,35 @@
     "automaticContrast": "Automatischer Kontrast",
     "automaticDescription": "Passt die Hintergrundüberlagerung an, damit der Text gut lesbar bleibt.",
     "reset": "Anpassungen zurücksetzen"
+  },
+  "backgroundFill": {
+    "title": "Hintergrundfarbe",
+    "type": "Hintergrundtyp",
+    "imageOrTheme": "Bild oder Themenhintergrund",
+    "solid": "Einfarbig",
+    "gradient": "Farbverlauf",
+    "color": "Farbe",
+    "firstColor": "Erste Farbe",
+    "secondColor": "Zweite Farbe",
+    "angle": "Richtung",
+    "reset": "Farbanpassung zurücksetzen"
+  },
+  "moodPresets": {
+    "title": "Stimmungsvorlagen",
+    "description": "Wähle einen Musikmix und optional einen Hintergrund. Einzelne Einstellungen kannst du anschließend anpassen.",
+    "music": "Musikmix anwenden",
+    "background": "Hintergrund anwenden",
+    "apply": "Auswahl anwenden",
+    "reset": "Standardwerte wiederherstellen",
+    "listen": "{{name}} anhören",
+    "stop": "{{name}} stoppen",
+    "backgroundPreview": "Hintergrundvorschau: {{name}}",
+    "overridesKept": "Deine individuellen Einstellungen für Musik, Stille und Karten bleiben erhalten.",
+    "names": {
+      "classic": "Klassische Quizshow",
+      "elegant": "Elegant",
+      "fun-playful": "Fröhlich und verspielt",
+      "dramatic": "Dramatisch"
+    }
   }
 }

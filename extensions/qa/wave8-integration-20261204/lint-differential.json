@@ -1,0 +1,13 @@
+{
+  "baselineRevision": "9d92aa5891af7fe9bcfc14009ee5b831d025aa22",
+  "baselineDiagnostics": 52,
+  "currentDiagnostics": 50,
+  "matchedPreexisting": 50,
+  "newDiagnostics": [],
+  "newCount": 0,
+  "method": "exact file/rule/severity/message plus whitespace-normalized labeled source snippets; multiplicity preserved",
+  "sourceStability": {
+    "unchanged": true,
+    "files": 61
+  }
+}

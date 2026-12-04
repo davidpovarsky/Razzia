@@ -248,11 +248,7 @@ export function AnswerSlotV4({
       data-answer-layout={hasImage ? "image" : "text"}
       data-result={result ? "true" : "false"}
       aria-pressed={interactive ? Boolean(selected) : undefined}
-      aria-label={
-        interactive
-          ? `${index + 1} ${displayTitle}`
-          : undefined
-      }
+      aria-label={interactive ? `${index + 1} ${displayTitle}` : undefined}
       onClick={interactive ? () => onSelect?.(index) : undefined}
     >
       <article className="answer-card">
@@ -1033,24 +1029,28 @@ export function StageBackdropV4({
       data-testid="tadazz-backdrop"
       data-studio-element="background"
       style={{
-        backgroundImage: data.backgroundTreatment
-          ? "none"
-          : [
-              data.backgroundOverlayOpacity && data.backgroundOverlayOpacity > 0
-                ? `linear-gradient(rgba(0, 0, 0, ${data.backgroundOverlayOpacity}), rgba(0, 0, 0, ${data.backgroundOverlayOpacity}))`
-                : undefined,
-              ...[...new Set([url, fallback])]
-                .filter((value): value is string => Boolean(value))
-                .map((value) => `url("${value.replaceAll('"', "%22")}")`),
-            ]
-              .filter(Boolean)
-              .join(", "),
+        backgroundImage:
+          data.backgroundTreatment || data.backgroundFill
+            ? "none"
+            : [
+                data.backgroundOverlayOpacity &&
+                data.backgroundOverlayOpacity > 0
+                  ? `linear-gradient(rgba(0, 0, 0, ${data.backgroundOverlayOpacity}), rgba(0, 0, 0, ${data.backgroundOverlayOpacity}))`
+                  : undefined,
+                ...[...new Set([url, fallback])]
+                  .filter((value): value is string => Boolean(value))
+                  .map((value) => `url("${value.replaceAll('"', "%22")}")`),
+              ]
+                .filter(Boolean)
+                .join(", "),
         backgroundSize: data.backgroundFit ?? "cover",
         backgroundPosition: data.backgroundPosition ?? "center",
-        ...(data.backgroundTreatment ? { overflow: "hidden" } : {}),
+        ...(data.backgroundTreatment || data.backgroundFill
+          ? { overflow: "hidden" }
+          : {}),
       }}
     >
-      {data.backgroundTreatment && (
+      {(data.backgroundTreatment ?? data.backgroundFill) && (
         <BackgroundTreatmentLayers
           url={url ?? undefined}
           fallbackUrl={fallback}
@@ -1058,6 +1058,7 @@ export function StageBackdropV4({
           position={data.backgroundPosition}
           overlayOpacity={data.backgroundOverlayOpacity}
           treatment={data.backgroundTreatment}
+          fill={data.backgroundFill}
           foreground={theme?.definition.tokens.foreground}
           reducedMotion={reducedMotion}
         />

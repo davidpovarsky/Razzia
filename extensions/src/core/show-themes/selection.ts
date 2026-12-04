@@ -1,3 +1,4 @@
+import { backgroundFillSchema } from "../background-fill"
 import { backgroundTreatmentSchema } from "../background-treatment"
 import { z } from "zod"
 
@@ -99,13 +100,18 @@ export const themeInheritanceSchema = z.enum([
 
 export type ThemeInheritance = z.infer<typeof themeInheritanceSchema>
 
-const visualSelection = z.strictObject({
-  inheritance: themeInheritanceSchema.optional(),
-  variantId: identifier.optional(),
-  mediaUrl: themeAssetUrlSchema.optional(),
-  fit: z.enum(["cover", "contain"]).optional(),
-  treatment: backgroundTreatmentSchema.optional(),
-})
+const visualSelection = z
+  .strictObject({
+    inheritance: themeInheritanceSchema.optional(),
+    variantId: identifier.optional(),
+    mediaUrl: themeAssetUrlSchema.optional(),
+    fit: z.enum(["cover", "contain"]).optional(),
+    treatment: backgroundTreatmentSchema.optional(),
+    fill: backgroundFillSchema.optional(),
+  })
+  .refine((value) => !(value.mediaUrl && value.fill), {
+    message: "A visual selection cannot contain both an image and a color fill",
+  })
 const audioSelection = z.strictObject({
   variantId: identifier.optional(),
   mediaUrl: themeAssetUrlSchema.optional(),
@@ -204,6 +210,7 @@ export function resetThemeSection(
           delete value.variantId
         } else {
           delete value.mediaUrl
+          delete value.fill
           delete value.fit
           delete value.treatment
           delete value.inheritance

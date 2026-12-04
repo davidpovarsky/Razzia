@@ -23,7 +23,17 @@ export const clientEventValidators = {
   [EVENTS.PLAYER.RECONNECT]: gameMessageValidator,
   [EVENTS.PLAYER.LEAVE]: gameMessageValidator,
   [EVENTS.PLAYER.SELECTED_ANSWER]: gameMessageValidator.extend({
-    data: z.object({ answerKeys: answerKeysValidator }),
+    data: z
+      .object({
+        answerKeys: answerKeysValidator,
+        epoch: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).optional(),
+        questionId: z.string().min(1).optional(),
+      })
+      .refine(
+        ({ epoch, questionId }) =>
+          (epoch === undefined) === (questionId === undefined),
+        "Answer epoch and questionId must be supplied together",
+      ),
   }),
   [EVENTS.SPECTATOR.JOIN]: gameMessageValidator,
   [EVENTS.SPECTATOR.LEAVE]: gameMessageValidator,

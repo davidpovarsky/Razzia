@@ -22,10 +22,8 @@ import QuestionDialog from "@razzia/web/features/game/components/QuestionDialog"
 import QuestionEntrance from "@razzia/web/features/game/components/QuestionEntrance"
 
 import { useViewRole } from "@razzia/web/features/game/contexts/view-role-context"
-import {
-  useEvent,
-  useSocket,
-} from "@razzia/web/features/game/contexts/socket-context"
+import { useEvent } from "@razzia/web/features/game/contexts/socket-context"
+import { usePlayerAnswer } from "../use-player-answer"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { SFX } from "@razzia/web/features/game/utils/constants"
 import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
@@ -60,7 +58,6 @@ const Answers = ({
   data,
   hideHeading = false,
 }: Props & { data?: { remainingTime?: number } }) => {
-  const { socket } = useSocket()
   const { player, gameId } = usePlayerStore()
   const { questionStates } = useQuestionStore()
   const viewRole = useViewRole()
@@ -84,8 +81,21 @@ const Answers = ({
     Boolean(effectiveExtensionState?.pause?.paused),
   )
   const platformAudio = Boolean(effectiveExtensionState?.gameId)
-  const canSubmit =
+  const votingAllowed =
     roleCanSubmit && nativeVotingOpen && !effectiveExtensionState?.pause?.paused
+  const { connected, pending, ready, sendAnswer } = usePlayerAnswer({
+    gameId,
+    epoch: effectiveExtensionState?.epoch,
+    questionId: effectiveExtensionState?.questionId,
+    localQuestionKey:
+      effectiveExtensionState?.questionId ??
+      `${questionStates?.current ?? ""}:${question}`,
+    active:
+      roleCanSubmit &&
+      (!effectiveExtensionState || effectiveExtensionState.phase === "question"),
+    enabled: votingAllowed,
+  })
+  const canSubmit = votingAllowed && connected && ready && !pending
   const { t } = useTranslation()
   const { width } = useScreenSize()
   const { isUltraCompact } = useStageFit()
@@ -123,39 +133,22 @@ const Answers = ({
       return
     }
 
-    if (platformAudio && effectiveExtensionState) {
-      const { epoch, questionId } = effectiveExtensionState
-      socket.emit(
-        EVENTS.PLAYER.SELECTED_ANSWER,
-        {
-          gameId,
-          data: { answerKeys },
-        },
-        (result) => {
-          if (result.accepted) {
-            window.dispatchEvent(
-              new CustomEvent("tadazz:sfx", {
-                detail: {
-                  name: "answer-submitted",
-                  identity: `${gameId}:${epoch}:${questionId ?? question}:submitted`,
-                  volume: 0.2,
-                },
-              }),
-            )
-          }
-        },
-      )
-
-      return
-    }
-
-    socket.emit(EVENTS.PLAYER.SELECTED_ANSWER, {
-      gameId,
-      data: {
-        answerKeys,
-      },
+    sendAnswer(answerKeys, () => {
+      if (platformAudio && effectiveExtensionState) {
+        const { epoch, questionId } = effectiveExtensionState
+        window.dispatchEvent(
+          new CustomEvent("tadazz:sfx", {
+            detail: {
+              name: "answer-submitted",
+              identity: `${gameId}:${epoch}:${questionId ?? question}:submitted`,
+              volume: 0.2,
+            },
+          }),
+        )
+      } else {
+        sfxPop()
+      }
     })
-    sfxPop()
   }
 
   useEffect(() => {

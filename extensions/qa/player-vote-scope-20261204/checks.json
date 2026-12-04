@@ -1,0 +1,78 @@
+{
+  "focused-tests": {
+    "exit": 0,
+    "seconds": 20.04,
+    "command": [
+      "node",
+      "extensions/node_modules/vitest/vitest.mjs",
+      "run",
+      "--config",
+      "vitest.config.ts",
+      "--maxWorkers",
+      "2",
+      "packages/common/src/validators/player-answer-scope.test.ts",
+      "packages/web/src/features/game/components/player-answer-channel.test.ts",
+      "packages/web/src/features/game/components/player-answer-transport.test.ts",
+      "packages/socket/src/services/game/player-answer-scope.test.ts",
+      "packages/socket/src/services/game/theme-vote-completion.test.ts",
+      "packages/socket/src/services/game/game.test.ts",
+      "packages/socket/src/handlers/end-answer-timer.test.ts"
+    ]
+  },
+  "web-types": {
+    "exit": 0,
+    "seconds": 11.63,
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/web/tsconfig.app.json",
+      "--noEmit"
+    ]
+  },
+  "socket-types": {
+    "exit": 0,
+    "seconds": 5.74,
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/socket/tsconfig.json",
+      "--noEmit"
+    ]
+  },
+  "authored-lint": {
+    "exit": 0,
+    "seconds": 4.9,
+    "command": [
+      "node_modules/.bin/oxlint",
+      "packages/common/src/validators/socket.ts",
+      "packages/common/src/validators/player-answer-scope.test.ts",
+      "packages/socket/src/handlers/game.ts",
+      "packages/socket/src/services/game/index.ts",
+      "packages/socket/src/services/game/player-answer-scope.test.ts",
+      "packages/web/src/features/game/components/states/Answers.tsx",
+      "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "packages/web/src/features/game/components/player-answer-channel.ts",
+      "packages/web/src/features/game/components/player-answer-transport.ts",
+      "packages/web/src/features/game/components/player-answer-channel.test.ts",
+      "packages/web/src/features/game/components/player-answer-transport.test.ts",
+      "packages/web/src/features/game/components/use-player-answer.ts",
+      "packages/web/src/features/game/components/player-answer-provider.tsx",
+      "packages/web/src/features/game/components/GameWrapper.tsx"
+    ]
+  },
+  "diff-check": {
+    "exit": 0,
+    "seconds": 0.07,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ]
+  },
+  "source-stability": {
+    "exit": 0,
+    "files": 14
+  }
+}

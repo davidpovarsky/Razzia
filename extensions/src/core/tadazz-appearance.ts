@@ -1,3 +1,4 @@
+import type { BackgroundFill } from "./background-fill"
 import type { BackgroundTreatment } from "./background-treatment"
 import { z } from "zod"
 import { isSafeMediaUrl, safeMediaUrlSchema } from "./media"
@@ -37,6 +38,7 @@ export interface TadazzBackdropState {
   position: BackgroundPosition
   overlayOpacity: number
   treatment?: BackgroundTreatment
+  fill?: BackgroundFill
 }
 
 /** Order is critical: cinematic full-screen > per-card background > show opt-in > legacy. */
@@ -66,10 +68,14 @@ export function resolveTadazzStageBackground(input: {
 
   const effectiveCard = resolveEffectiveCardBackground(cardBackground)
 
-  if (effectiveCard.mode === "card" && effectiveCard.url) {
+  if (
+    effectiveCard.mode === "card" &&
+    (effectiveCard.url || effectiveCard.fill)
+  ) {
     return {
       source: "card",
       url: effectiveCard.url,
+      ...(effectiveCard.fill ? { fill: effectiveCard.fill } : {}),
       fit: effectiveCard.fit,
       position: effectiveCard.position,
       overlayOpacity: effectiveCard.overlayOpacity,

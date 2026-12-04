@@ -278,7 +278,7 @@ function currentQuestionTeamScores(
     return undefined
   }
 
-  const {extras} = envelope
+  const { extras } = envelope
   const selection = asRecord(asRecord(extras.defaults).showTheme)
   const raw = extras.teamScores
 
@@ -872,12 +872,13 @@ export function resolveStageBackdrop(
     (scene?.background as CardBackgroundOverride | undefined)
   const effective = resolveEffectiveCardBackground(raw)
 
-  if (effective.mode !== "card" || !effective.url) {
+  if (effective.mode !== "card" || (!effective.url && !effective.fill)) {
     return null
   }
 
   return {
     url: effective.url,
+    ...(effective.fill ? { fill: effective.fill } : {}),
     fit: effective.fit === "contain" ? "contain" : "cover",
     position: effective.position,
     overlayOpacity: effective.overlayOpacity,

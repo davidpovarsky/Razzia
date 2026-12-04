@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "baseCommit": "b972ffb3c8dec9fa17b3ebdcb552b32ce4237e8a",
+  "branch": "chatgpt/tadazz-player-vote-scope-20261204",
+  "sourceHashes": {
+    "packages/common/src/validators/socket.ts": "193810cf777561d24b1a472196478fa415d25cd9e8a10210cbc96dbc78396d8b",
+    "packages/common/src/validators/player-answer-scope.test.ts": "98001994537342fb7953c810e77554f93223d936089db79eb8d9c17247d6830a",
+    "packages/socket/src/handlers/game.ts": "bb4462434cd4b08d4b497d444393ca776c5bf2c760b9d1cc292dba3c0a40ebf0",
+    "packages/socket/src/services/game/index.ts": "cf7c4f3087647f446374403047efdd71a33e0b8b316b05e020e4bcdf59480e20",
+    "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+    "packages/web/src/features/game/components/states/Answers.tsx": "e6cbaece172434688a38e0763d4b529a59a92145b57ffaaf70762e4b07c92598",
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": "d217c82b12fe61fc8ce8b23cf80a8877568bea9c361f79a9a93918078e643ee4",
+    "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+    "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+    "packages/web/src/features/game/components/player-answer-channel.test.ts": "2052dbce913e35378d5fa102a8e31027ab9731a0e74faee30cde04fcf1190bdf",
+    "packages/web/src/features/game/components/player-answer-transport.test.ts": "748040618880a9119be32b4cc950f72eb077ab54fc7f816130010a05991b2d2c",
+    "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+    "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+    "packages/web/src/features/game/components/GameWrapper.tsx": "b762105273e9eb1a969a7fe12d3aa53bd4a532fbadc6377f95567d6e6140ab10"
+  },
+  "focusedTests": 68,
+  "nativeBefore": {
+    "themes": 2,
+    "checks": 12,
+    "reproducedFailures": 6
+  },
+  "nativeAfter": {
+    "themes": 2,
+    "checks": 18,
+    "failures": 0
+  },
+  "harnessSha256": "2ab34bbb9a0106a7efa77b9aeda05ffd7292fd06b1373ee3f3924c77728eae62",
+  "images": {
+    "before/razzia-original/after-delayed-ack-new-epoch.png": {
+      "sha256": "499c8d045275c04770fe3b4d9355488d79fe1955f0d788e93dbdeac86186dd5d",
+      "bytes": 163026
+    },
+    "before/razzia-original/after-delayed-question-packet.png": {
+      "sha256": "57bed6012749b04916b96a99b4bc85b847c65509c17e9e4a951c206f6c1a003a",
+      "bytes": 176799
+    },
+    "before/razzia-original/offline-answer-control.png": {
+      "sha256": "790835607d447f3cfad3da892ea8547f3bfe4ce8363ff26a2d18b8da6dc47afa",
+      "bytes": 163145
+    },
+    "before/tadazz-classic/after-delayed-ack-new-epoch.png": {
+      "sha256": "ea719223ca0c660c64beabfa0d93c6a61f7d6c5235764706cf09abf84264e655",
+      "bytes": 106807
+    },
+    "before/tadazz-classic/after-delayed-question-packet.png": {
+      "sha256": "e241a6b95fdb85d329a10252fa76108ea7967b1f9c34b61f203ecae97db1073b",
+      "bytes": 124924
+    },
+    "before/tadazz-classic/offline-answer-control.png": {
+      "sha256": "8a0c6c979e16cab9c7e66e20ead9e75433e7f7ce373486379e4d93e2d27eba2f",
+      "bytes": 106713
+    },
+    "after/razzia-original/after-delayed-ack-new-epoch.png": {
+      "sha256": "790835607d447f3cfad3da892ea8547f3bfe4ce8363ff26a2d18b8da6dc47afa",
+      "bytes": 163145
+    },
+    "after/razzia-original/after-delayed-question-packet.png": {
+      "sha256": "5872966b7d7b2df8f3e66ad972f4ecdf176144dae75a060b4323b31cc6b5ba6d",
+      "bytes": 162536
+    },
+    "after/razzia-original/offline-answer-control.png": {
+      "sha256": "5872966b7d7b2df8f3e66ad972f4ecdf176144dae75a060b4323b31cc6b5ba6d",
+      "bytes": 162536
+    },
+    "after/tadazz-classic/after-delayed-ack-new-epoch.png": {
+      "sha256": "14caa5e83bfe03202996a8b70c84cbe7904bd80ff25a93663631643a3baa99a9",
+      "bytes": 107002
+    },
+    "after/tadazz-classic/after-delayed-question-packet.png": {
+      "sha256": "85ffa5ffd8ab764a8ddc9e273525030a7295c0a5f4cc6aa7dd60428ca722a787",
+      "bytes": 106371
+    },
+    "after/tadazz-classic/offline-answer-control.png": {
+      "sha256": "85ffa5ffd8ab764a8ddc9e273525030a7295c0a5f4cc6aa7dd60428ca722a787",
+      "bytes": 106371
+    }
+  },
+  "productionAcceptance": false,
+  "privateOrCustomerDataMutation": false,
+  "phoneProtocolChanged": false,
+  "scoringOrTimerRulesChanged": false,
+  "legacyCompatibility": "Both identity fields remain optional as a pair. Scope-absent older clients retain their previous server contract.",
+  "remaining": [
+    "Root integration/deployment",
+    "Mixed browser/phone control simulation",
+    "Actual owner-room and physical PSTN/projector acceptance"
+  ]
+}

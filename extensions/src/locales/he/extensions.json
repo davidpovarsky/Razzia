@@ -1017,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "ירושת עיצוב",
+      "themeDefault": "ברירת המחדל של הערכה",
+      "inherited": "ירושה מלאה",
+      "extended": "ירושה עם הרחבות",
+      "independent": "עיצוב עצמאי",
+      "independentHelp": "מסך זה אינו יורש את רקע הערכה. מנוע המשחק נשאר משותף."
+    },
     "title": "ערכת הנושא של המופע",
     "classicDescription": "המופע של Goldy עם ההנפשות והקבצים המקוריים שלו.",
     "default": "ברירת המחדל של הערכה",
@@ -1274,5 +1282,35 @@
     "automaticContrast": "ניגודיות אוטומטית",
     "automaticDescription": "התאמה של שכבת ההצללה לרקע כדי לשמור על טקסט קריא.",
     "reset": "איפוס ההתאמות"
+  },
+  "backgroundFill": {
+    "title": "צבע רקע",
+    "type": "סוג רקע",
+    "imageOrTheme": "תמונה או רקע הערכה",
+    "solid": "צבע אחיד",
+    "gradient": "גרדיאנט",
+    "color": "צבע",
+    "firstColor": "צבע ראשון",
+    "secondColor": "צבע שני",
+    "angle": "כיוון",
+    "reset": "איפוס התאמת הצבע"
+  },
+  "moodPresets": {
+    "title": "מצבי אווירה",
+    "description": "בחירת מיקס מוזיקלי ורקע לפי הצורך. אפשר להמשיך להתאים כל הגדרה בנפרד.",
+    "music": "החלת המיקס המוזיקלי",
+    "background": "החלת הרקע",
+    "apply": "להחיל בחירות",
+    "reset": "איפוס לברירות המחדל",
+    "listen": "האזנה ל{{name}}",
+    "stop": "עצירת {{name}}",
+    "backgroundPreview": "תצוגת הרקע: {{name}}",
+    "overridesKept": "הבחירות הפרטניות במוזיקה, בשקט ובהגדרות הכרטיסים נשמרות.",
+    "names": {
+      "classic": "שעשועון קלאסי",
+      "elegant": "אלגנטי",
+      "fun-playful": "כיפי ומשחקי",
+      "dramatic": "דרמטי"
+    }
   }
 }

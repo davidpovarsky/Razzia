@@ -1,0 +1,283 @@
+{
+  "sourceFiles": [
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx",
+      "sha256": "8687929b8e2b91f1f0549512c2d7fcc9ab95425e43f4518d0c558cfc2f5bd8f2",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "sha256": "88b7f932a8238626caadd732b4605f0ec8315df887fd687da8acf2c9537d1185",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "sha256": "cf287e3aaae90f579c94ba61df728d3246042fef4b9329446f9366e4e022a6cf",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "sha256": "c589b025ccb02a2196a57779f2448b57dc1083e751e782499e5c9b926a3c7787",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "sha256": "58b304ab380cb96ae6ebd4d349d1b2c8b158bcad8aa0231340c140adecc22ef3",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "sha256": "a17e6e3aef7669bf15070cfe52d43e2c4d2b1fdc00639c05ac864fdd1085e6d4",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "sha256": "93b10b420fd663b9864ecb4314c39829ab8b382231b0d7cde6599f1c418212d0",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "sha256": "c9718124a58d433869fd2d9f9910871abb5db965231aa551b4d6244bc16edfa1",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "sha256": "bf1e48144d9a624b57b87f453197ce8a0cbb094c4817d51b6295cb549a1767f6",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "sha256": "fb6c9a2697edc0a221b369f6d0599feae02d9012d9a128d395cd718e12dd2c62",
+      "unchanged": true
+    }
+  ],
+  "dictionaryPreservation": [
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "priorSha256": "f6312194705fb3d11f1aea13d72461bddf4d817c57ca1f861e1b222ff1d6f369",
+      "afterSha256": "88b7f932a8238626caadd732b4605f0ec8315df887fd687da8acf2c9537d1185",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "priorSha256": "a5700bda40c1ecbdc211fef9acb9b6967476726c246fd4a788369dfaa8237634",
+      "afterSha256": "cf287e3aaae90f579c94ba61df728d3246042fef4b9329446f9366e4e022a6cf",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "priorSha256": "6d233256f90803878a42652050f52e05488284844b870f31022e831bebe1e743",
+      "afterSha256": "c589b025ccb02a2196a57779f2448b57dc1083e751e782499e5c9b926a3c7787",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "priorSha256": "0744971a1f60f6faac6b48c8faf4e989f985931c7e8da9fb98624f34895da4e3",
+      "afterSha256": "58b304ab380cb96ae6ebd4d349d1b2c8b158bcad8aa0231340c140adecc22ef3",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "priorSha256": "b54751a51e0c3ef6d129113df215a0b6560d75de9356aa8dc9c345f83866347f",
+      "afterSha256": "a17e6e3aef7669bf15070cfe52d43e2c4d2b1fdc00639c05ac864fdd1085e6d4",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "priorSha256": "6a9ef0cfad1f484b73f6f70eff82ca5b760f70349b566c5bdd9286f41841a144",
+      "afterSha256": "93b10b420fd663b9864ecb4314c39829ab8b382231b0d7cde6599f1c418212d0",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "priorSha256": "7f5c97cecda4be6231a56faea6f8e47414d6c6112cafa653d8b0ccb2c795a9bc",
+      "afterSha256": "c9718124a58d433869fd2d9f9910871abb5db965231aa551b4d6244bc16edfa1",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "priorSha256": "b710e470e8fcc90d77ffeab00a660d169c8308e9c8083098e0412a710c06915c",
+      "afterSha256": "bf1e48144d9a624b57b87f453197ce8a0cbb094c4817d51b6295cb549a1767f6",
+      "allOtherParsedValuesUnchanged": true
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "priorSha256": "18f0c21871cf5a99af865dd9329c9533c7b3a654fac500ac936a26755df9a8ad",
+      "afterSha256": "fb6c9a2697edc0a221b369f6d0599feae02d9012d9a128d395cd718e12dd2c62",
+      "allOtherParsedValuesUnchanged": true
+    }
+  ],
+  "unitTests": 12,
+  "unitFiles": 2,
+  "sourceLint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "browserLocales": 9,
+  "browser": [
+    {
+      "locale": "en",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Design inheritance",
+      "options": [
+        "Theme default",
+        "Inherited",
+        "Extended",
+        "Independent"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "he",
+      "passed": true,
+      "direction": "rtl",
+      "accessibleName": "ירושת עיצוב",
+      "options": [
+        "ברירת המחדל של הערכה",
+        "ירושה מלאה",
+        "ירושה עם הרחבות",
+        "עיצוב עצמאי"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "fr",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Héritage du style",
+      "options": [
+        "Valeur par défaut du thème",
+        "Hérité",
+        "Étendu",
+        "Indépendant"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "de",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Designübernahme",
+      "options": [
+        "Themenvorgabe",
+        "Übernommen",
+        "Erweitert",
+        "Unabhängig"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "es",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Herencia de diseño",
+      "options": [
+        "Predeterminado del tema",
+        "Heredado",
+        "Ampliado",
+        "Independiente"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "it",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Ereditarietà del design",
+      "options": [
+        "Predefinito del tema",
+        "Ereditato",
+        "Esteso",
+        "Indipendente"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "ja",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "デザインの継承",
+      "options": [
+        "テーマの既定値",
+        "継承",
+        "拡張",
+        "独立"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "tr",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Tasarım devralma",
+      "options": [
+        "Tema varsayılanı",
+        "Devralınan",
+        "Genişletilmiş",
+        "Bağımsız"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    },
+    {
+      "locale": "vi",
+      "passed": true,
+      "direction": "ltr",
+      "accessibleName": "Kế thừa thiết kế",
+      "options": [
+        "Mặc định của chủ đề",
+        "Kế thừa",
+        "Mở rộng",
+        "Độc lập"
+      ],
+      "keyboard": "Space → End → Enter; Enter → Home → Enter",
+      "focusRestored": true,
+      "realScopeMutationAndReset": true
+    }
+  ],
+  "scope": "Actual ThemeScopeControls, StudioSelect/Radix, core theme inheritance and i18next dictionaries with synthetic editor state. Unrelated media/audio/fill controls are omitted. DOM/keyboard/locale proof; fixture CSS is not product styling or complete editor/customer acceptance.",
+  "preexistingGapFixed": {
+    "keys": [
+      "lobbyJoin.playerDisplay",
+      "lobbyJoin.hidePlayers",
+      "lobbyJoin.connectedPlayers",
+      "lobbyJoin.registeredPlayers",
+      "lobbyJoin.animateConnections"
+    ],
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "tr",
+      "vi"
+    ],
+    "consumer": "packages/web/src/features/game/components/GameSettingsModal/LobbyPresentationSettings.tsx"
+  },
+  "visualReview": [
+    "Hebrew and German fixture screenshots directly inspected: readable labels and descriptions, visible focus, no clipping in shown fixture."
+  ],
+  "productFrozen": true,
+  "productionChanged": false,
+  "limitations": [
+    "Synthetic editor state and fixture CSS; no claim of full signed-in editor workflow or full production styling.",
+    "Lobby labels are wired through the existing real consumer and verified by locale parity; no new lobby behavior was changed."
+  ]
+}

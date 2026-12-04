@@ -23,6 +23,7 @@ import { useStudioEditor } from "./studio-editor-context"
 import { ThemeAudioOptions } from "./theme-audio-options"
 import { sceneSoundEvents } from "./sound-pack-editor-model"
 import { StudioSelect } from "./studio-select"
+import { BackgroundFillControls } from "./background-fill-controls"
 import { BackgroundTreatmentControls } from "./background-treatment-controls"
 import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 
@@ -226,34 +227,32 @@ export function ThemeScopeControls({
           {section === "background" && (
             <>
               <label className="text-xs font-medium">
-                {i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"}
+                {t("extensions:themes.designInheritance.label")}
               </label>
               <StudioSelect
                 value={local.slots?.[slot]?.inheritance ?? "__inherit"}
                 ariaLabel={
-                  i18n.dir() === "rtl" ? "ירושת עיצוב" : "Design inheritance"
+                  t("extensions:themes.designInheritance.label")
                 }
                 dataTestId="studio-card-inheritance"
                 items={[
                   {
                     value: "__inherit",
                     label:
-                      i18n.dir() === "rtl"
-                        ? "ברירת המחדל של הערכה"
-                        : "Theme default",
+                      t("extensions:themes.designInheritance.themeDefault"),
                   },
                   {
                     value: "inherited",
-                    label: i18n.dir() === "rtl" ? "ירושה מלאה" : "Inherited",
+                    label: t("extensions:themes.designInheritance.inherited"),
                   },
                   {
                     value: "extended",
                     label:
-                      i18n.dir() === "rtl" ? "ירושה עם הרחבות" : "Extended",
+                      t("extensions:themes.designInheritance.extended"),
                   },
                   {
                     value: "independent",
-                    label: i18n.dir() === "rtl" ? "עיצוב עצמאי" : "Independent",
+                    label: t("extensions:themes.designInheritance.independent"),
                   },
                 ]}
                 onChange={(value) => {
@@ -274,9 +273,7 @@ export function ThemeScopeControls({
               />
               {theme.slots[slot].inheritance === "independent" && (
                 <p className="text-muted-foreground text-xs">
-                  {i18n.dir() === "rtl"
-                    ? "מסך זה אינו יורש את רקע הערכה. מנוע המשחק נשאר משותף."
-                    : "This screen does not inherit the theme backdrop. Game logic remains shared."}
+                  {t("extensions:themes.designInheritance.independentHelp")}
                 </p>
               )}
             </>
@@ -330,6 +327,34 @@ export function ThemeScopeControls({
                 {t("extensions:themes.customMedia")}
               </Button>
             )}
+          {section === "background" && (
+            <BackgroundFillControls
+              value={theme.slots[slot].fill}
+              canReset={backgroundSlots.some(
+                (key) => local.slots?.[key]?.fill !== undefined,
+              )}
+              onChange={(fill) => {
+                const slots = { ...local.slots }
+                for (const key of backgroundSlots) {
+                  const next = { ...slots[key] }
+
+                  if (fill) {
+                    next.fill = fill
+                    delete next.mediaUrl
+                    next.inheritance =
+                      next.inheritance === "independent"
+                        ? "independent"
+                        : "extended"
+                  } else {
+                    delete next.fill
+                  }
+
+                  slots[key] = next
+                }
+                change({ ...local, slots })
+              }}
+            />
+          )}
           {section === "background" && (
             <BackgroundTreatmentControls
               value={theme.slots[slot].treatment}
@@ -390,6 +415,7 @@ export function ThemeScopeControls({
             change(local, false, {
               ...card?.background,
               url: item.url,
+              fill: undefined,
               fit: "cover",
               position: "center",
               overlayOpacity: 0,
@@ -404,6 +430,7 @@ export function ThemeScopeControls({
             slots[key] = {
               ...slots[key],
               mediaUrl: item.url,
+              fill: undefined,
               fit: "cover",
               inheritance:
                 slots[key]?.inheritance === "independent"

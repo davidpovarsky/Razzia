@@ -12,6 +12,7 @@ import { createPortal } from "react-dom"
 import { STATUS } from "@razzia/common/types/game/status"
 import {
   RAZZIA_THEME_ID,
+  backgroundFillImage,
   type ExtensionStateEnvelope,
   type ResolvedShowTheme,
   type ShowThemeSlotId,
@@ -72,16 +73,19 @@ export function showViewportStyle(
   const slotName = viewportSlot(envelope, status),
     slot = theme.slots[slotName]
   const backdrop = resolveThemeBackdrop(theme, slotName)
-  const url =
-    backdrop.url ??
-    (slot.inheritance === "independent"
-      ? undefined
-      : (themeAdapterAsset(theme, "showBackdrop") ??
-        themeAdapterAsset(theme, "questionBackdrop")))
+  const fillImage = backgroundFillImage(backdrop.fill)
+  const url = backdrop.fill
+    ? undefined
+    : (backdrop.url ??
+      (slot.inheritance === "independent"
+        ? undefined
+        : (themeAdapterAsset(theme, "showBackdrop") ??
+          themeAdapterAsset(theme, "questionBackdrop"))))
 
   return {
     backgroundColor: theme.definition.tokens.background,
-    backgroundImage: url ? `url(${JSON.stringify(url)})` : "none",
+    backgroundImage:
+      fillImage ?? (url ? `url(${JSON.stringify(url)})` : "none"),
     backgroundSize: backdrop.fit,
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
@@ -105,14 +109,17 @@ export function ShowViewportFrame({
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
   const slotName = viewportSlot(envelope, statusName)
   const backdrop = resolveThemeBackdrop(theme, slotName)
+  const fill =
+    theme.definition.id === RAZZIA_THEME_ID ? undefined : backdrop.fill
   const treatment =
     theme.definition.id === RAZZIA_THEME_ID ? undefined : backdrop.treatment
-  const backdropUrl =
-    backdrop.url ??
-    (theme.slots[slotName].inheritance === "independent"
-      ? undefined
-      : (themeAdapterAsset(theme, "showBackdrop") ??
-        themeAdapterAsset(theme, "questionBackdrop")))
+  const backdropUrl = fill
+    ? undefined
+    : (backdrop.url ??
+      (theme.slots[slotName].inheritance === "independent"
+        ? undefined
+        : (themeAdapterAsset(theme, "showBackdrop") ??
+          themeAdapterAsset(theme, "questionBackdrop"))))
 
   return (
     <section
@@ -120,7 +127,7 @@ export function ShowViewportFrame({
       ref={ref}
       style={{
         ...showViewportStyle(theme, envelope, statusName),
-        ...(treatment
+        ...(treatment || fill
           ? {
               position: "relative",
               isolation: "isolate",
@@ -131,7 +138,7 @@ export function ShowViewportFrame({
       }}
       data-theme-viewport={theme.definition.id}
     >
-      {treatment && (
+      {(treatment ?? fill) && (
         <div
           aria-hidden="true"
           style={{
@@ -148,6 +155,7 @@ export function ShowViewportFrame({
             position={backdrop.position}
             overlayOpacity={backdrop.overlayOpacity}
             treatment={treatment}
+            fill={fill}
             foreground={theme.definition.tokens.foreground}
           />
         </div>

@@ -1,0 +1,872 @@
+{
+  "diagnostics": [
+    {
+      "message": "'teams' is already declared in the upper scope.",
+      "code": "eslint(no-shadow)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-shadow.html",
+      "help": "Consider renaming 'teams' to avoid shadowing the variable from the outer scope.",
+      "filename": "extensions/src/presentation/tadazz-show/presentation-scene.ts",
+      "labels": [
+        {
+          "label": "'teams' is declared here",
+          "span": {
+            "offset": 23691,
+            "length": 5,
+            "line": 800,
+            "column": 13
+          }
+        },
+        {
+          "label": "shadowed declaration is here",
+          "span": {
+            "offset": 15948,
+            "length": 5,
+            "line": 557,
+            "column": 9
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 6257,
+            "length": 200,
+            "line": 177,
+            "column": 32
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 7066,
+            "length": 302,
+            "line": 202,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 7194,
+            "length": 174,
+            "line": 204,
+            "column": 9
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 7250,
+            "length": 118,
+            "line": 206,
+            "column": 11
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `void stage.current?.showCustomScreen()` with `{void stage.current?.showCustomScreen()}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 10596,
+            "length": 38,
+            "line": 319,
+            "column": 21
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'else'.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `void stage.current?.showIntro()` with `{void stage.current?.showIntro()}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 10644,
+            "length": 31,
+            "line": 320,
+            "column": 10
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 11628,
+            "length": 37,
+            "line": 359,
+            "column": 37
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return enterAuthoredCard(0)` with `{return enterAuthoredCard(0)}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 15891,
+            "length": 27,
+            "line": 511,
+            "column": 21
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return` with `{return}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 16282,
+            "length": 6,
+            "line": 519,
+            "column": 36
+          }
+        }
+      ]
+    },
+    {
+      "message": "Use Object destructuring.",
+      "code": "eslint(prefer-destructuring)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-destructuring.html",
+      "help": "Use object destructuring rather than direct member access.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 16306,
+            "length": 9,
+            "line": 520,
+            "column": 18
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17044,
+            "length": 178,
+            "line": 547,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17096,
+            "length": 126,
+            "line": 549,
+            "column": 11
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return reveal()` with `{return reveal()}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17370,
+            "length": 15,
+            "line": 559,
+            "column": 42
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return restart()` with `{return restart()}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17427,
+            "length": 16,
+            "line": 560,
+            "column": 42
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return` with `{return}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 21754,
+            "length": 6,
+            "line": 698,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return` with `{return}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22108,
+            "length": 6,
+            "line": 709,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return` with `{return}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22316,
+            "length": 6,
+            "line": 715,
+            "column": 47
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return` with `{return}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22933,
+            "length": 6,
+            "line": 731,
+            "column": 69
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected { after 'if' condition.",
+      "code": "eslint(curly)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.html",
+      "help": "Replace `return restart()` with `{return restart()}`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23826,
+            "length": 16,
+            "line": 764,
+            "column": 24
+          }
+        }
+      ]
+    },
+    {
+      "message": "Do not nest ternary expressions.",
+      "code": "eslint(no-nested-ternary)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html",
+      "help": "Refactor nested ternary expressions into if-else statements for better readability.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 31155,
+            "length": 483,
+            "line": 969,
+            "column": 17
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 10580,
+            "length": 54,
+            "line": 319,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 15875,
+            "length": 43,
+            "line": 511,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 15923,
+            "length": 19,
+            "line": 512,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 16251,
+            "length": 37,
+            "line": 519,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 16293,
+            "length": 22,
+            "line": 520,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 16789,
+            "length": 34,
+            "line": 537,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17008,
+            "length": 6,
+            "line": 543,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17392,
+            "length": 51,
+            "line": 560,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17530,
+            "length": 62,
+            "line": 562,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17669,
+            "length": 57,
+            "line": 565,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 17737,
+            "length": 35,
+            "line": 567,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 21765,
+            "length": 41,
+            "line": 699,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22119,
+            "length": 30,
+            "line": 710,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22327,
+            "length": 33,
+            "line": 716,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22556,
+            "length": 4,
+            "line": 720,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22819,
+            "length": 39,
+            "line": 729,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22869,
+            "length": 70,
+            "line": 731,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22944,
+            "length": 27,
+            "line": 732,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22976,
+            "length": 47,
+            "line": 733,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23364,
+            "length": 12,
+            "line": 743,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23584,
+            "length": 48,
+            "line": 752,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23849,
+            "length": 71,
+            "line": 765,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23997,
+            "length": 25,
+            "line": 770,
+            "column": 7
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 24105,
+            "length": 4,
+            "line": 774,
+            "column": 5
+          }
+        }
+      ]
+    },
+    {
+      "message": "Cannot access refs during render",
+      "code": "react(refs)",
+      "severity": "warning",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/react/refs.html",
+      "help": "React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected",
+      "note": "React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/refs",
+      "filename": "packages/web/src/features/game/components/tadazz-show/PackageStage.tsx",
+      "labels": [
+        {
+          "label": "Cannot access ref value during render",
+          "span": {
+            "offset": 10893,
+            "length": 23,
+            "line": 359,
+            "column": 25
+          }
+        }
+      ]
+    },
+    {
+      "message": "Unnecessary optional chain on a non-nullish value.",
+      "code": "typescript(no-unnecessary-condition)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.html",
+      "help": "The checked value has type `Record<string, unknown>`. Remove the optional chain; the value cannot be `null` or `undefined`.",
+      "filename": "extensions/src/presentation/show-themes/viewport.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 950,
+            "length": 29,
+            "line": 35,
+            "column": 19
+          }
+        }
+      ]
+    },
+    {
+      "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+      "code": "typescript(no-unnecessary-condition)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.html",
+      "help": "The checked value has type `number`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 22779,
+            "length": 15,
+            "line": 727,
+            "column": 21
+          }
+        }
+      ]
+    },
+    {
+      "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+      "code": "typescript(no-unnecessary-condition)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.html",
+      "help": "The checked value has type `number`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23148,
+            "length": 15,
+            "line": 737,
+            "column": 23
+          }
+        }
+      ]
+    },
+    {
+      "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+      "code": "typescript(no-unnecessary-condition)",
+      "severity": "error",
+      "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.html",
+      "help": "The checked value has type `number`.",
+      "filename": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "labels": [
+        {
+          "span": {
+            "offset": 23521,
+            "length": 15,
+            "line": 748,
+            "column": 12
+          }
+        }
+      ]
+    }
+  ],
+  "number_of_files": 61,
+  "number_of_rules": 233,
+  "threads_count": 2,
+  "start_time": 8.508397874
+}

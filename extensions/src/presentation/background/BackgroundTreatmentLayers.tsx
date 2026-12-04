@@ -5,13 +5,26 @@ import {
   type BackgroundSample,
   type BackgroundTreatment,
 } from "../../core/background-treatment"
+import {
+  backgroundFillImage,
+  backgroundFillSamples,
+  type BackgroundFill,
+} from "../../core/background-fill"
 import "./background-treatment.css"
 
-interface PaintedImage {
+interface PaintedSource {
   url?: string
-  previous?: string
+  fillImage?: string
+  fillKind?: BackgroundFill["kind"]
+}
+
+interface PaintedImage extends PaintedSource {
+  previous?: PaintedSource
   samples?: BackgroundSample[]
 }
+
+const sourceKey = (source: PaintedSource) =>
+  source.fillImage ?? source.url ?? "__none"
 
 function sampleImage(image: HTMLImageElement): BackgroundSample[] | undefined {
   try {
@@ -46,6 +59,7 @@ function sampleImage(image: HTMLImageElement): BackgroundSample[] | undefined {
 /** Shared by live, editor and gallery backdrops; never filters foreground UI. */
 export function BackgroundTreatmentLayers({
   url,
+  fill,
   fallbackUrl,
   fit = "cover",
   position = "center",
@@ -56,6 +70,7 @@ export function BackgroundTreatmentLayers({
   onUnavailable,
 }: {
   url?: string
+  fill?: BackgroundFill
   fallbackUrl?: string
   fit?: "cover" | "contain"
   position?: "center" | "top" | "bottom" | "left" | "right"
@@ -65,7 +80,15 @@ export function BackgroundTreatmentLayers({
   reducedMotion?: boolean
   onUnavailable?: (url: string) => void
 }) {
-  const [painted, setPainted] = useState<PaintedImage>({ url })
+  const fillImage = backgroundFillImage(fill)
+  const fillKind = fillImage ? fill?.kind : undefined
+  const solidColor =
+    fillImage && fill?.kind === "solid" ? fill.color : undefined
+  const [painted, setPainted] = useState<PaintedImage>({
+    url: fillImage ? undefined : url,
+    fillImage,
+    fillKind,
+  })
   const [systemReducedMotion, setSystemReducedMotion] = useState(false)
   const animate = !reducedMotion && !systemReducedMotion
   const automatic = treatment?.autoContrast === true
@@ -87,8 +110,46 @@ export function BackgroundTreatmentLayers({
     let active = true
     const requests: HTMLImageElement[] = []
 
+    const commitSource = (
+      next: PaintedSource,
+      samples?: BackgroundSample[],
+    ) => {
+      if (!active) {
+        return
+      }
+
+      setPainted((previous) => ({
+        ...next,
+        ...(animate &&
+        (previous.url || previous.fillImage) &&
+        sourceKey(previous) !== sourceKey(next)
+          ? {
+              previous: {
+                url: previous.url,
+                fillImage: previous.fillImage,
+                fillKind: previous.fillKind,
+              },
+            }
+          : {}),
+        ...(samples ? { samples } : {}),
+      }))
+    }
+
+    if (fillImage) {
+      commitSource(
+        { fillImage, fillKind },
+        automatic && solidColor
+          ? backgroundFillSamples({ kind: "solid", color: solidColor })
+          : undefined,
+      )
+
+      return () => {
+        active = false
+      }
+    }
+
     if (!url) {
-      setPainted({ url: fallbackUrl })
+      commitSource({ url: fallbackUrl })
 
       return () => {
         active = false
@@ -102,13 +163,7 @@ export function BackgroundTreatmentLayers({
       }
 
       const samples = automatic && canSample ? sampleImage(image) : undefined
-      setPainted((previous) => ({
-        url: source,
-        ...(animate && previous.url && previous.url !== source
-          ? { previous: previous.url }
-          : {}),
-        ...(samples ? { samples } : {}),
-      }))
+      commitSource({ url: source }, samples)
     }
     const unavailable = () => {
       if (!active) {
@@ -162,7 +217,7 @@ export function BackgroundTreatmentLayers({
         image.src = ""
       }
     }
-  }, [url, fallbackUrl, automatic, animate])
+  }, [url, fillImage, fillKind, solidColor, fallbackUrl, automatic, animate])
 
   useEffect(() => {
     if (!painted.previous) {
@@ -180,7 +235,7 @@ export function BackgroundTreatmentLayers({
     }, 200)
 
     return () => window.clearTimeout(timer)
-  }, [painted.url, painted.previous, animate])
+  }, [painted.url, painted.fillImage, painted.previous, animate])
 
   const scrim = useMemo(
     () =>
@@ -206,15 +261,17 @@ export function BackgroundTreatmentLayers({
       overlayOpacity,
     ],
   )
-  const imageStyle = (source: string | undefined): CSSProperties => ({
+  const imageStyle = (source: PaintedSource): CSSProperties => ({
     position: "absolute",
     inset: 0,
     pointerEvents: "none",
     backgroundImage:
-      [...new Set([source, fallbackUrl])]
+      source.fillImage ??
+      ([...new Set([source.url, fallbackUrl])]
         .filter((item): item is string => Boolean(item))
         .map((item) => `url(${JSON.stringify(item)})`)
-        .join(", ") || "none",
+        .join(", ") ||
+        "none"),
     backgroundSize: fit,
     backgroundPosition: position,
     backgroundRepeat: "no-repeat",
@@ -231,11 +288,12 @@ export function BackgroundTreatmentLayers({
         />
       )}
       <div
-        key={painted.url ?? "__none"}
+        key={sourceKey(painted)}
         aria-hidden="true"
         data-backdrop-image
+        data-backdrop-fill={painted.fillKind}
         data-backdrop-fade={painted.previous && animate ? "true" : undefined}
-        style={imageStyle(painted.url)}
+        style={imageStyle(painted)}
       />
       <div
         aria-hidden="true"

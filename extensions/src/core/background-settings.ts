@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { backgroundFillSchema } from "./background-fill"
 import { backgroundTreatmentSchema } from "./background-treatment"
 
 export const BACKGROUND_FITS = ["cover", "contain"] as const
@@ -24,4 +25,5 @@ export const backgroundPresentationSchema = z.strictObject({
   position: backgroundPositionSchema.default("center"),
   overlayOpacity: z.number().min(0).max(0.85).default(0.35),
   treatment: backgroundTreatmentSchema.optional(),
+  fill: backgroundFillSchema.optional(),
 })

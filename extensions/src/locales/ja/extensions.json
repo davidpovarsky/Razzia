@@ -1,5 +1,10 @@
 {
   "lobbyJoin": {
+    "playerDisplay": "画面に表示するプレイヤー名",
+    "hidePlayers": "名前を非表示",
+    "connectedPlayers": "接続中のプレイヤーのみ",
+    "registeredPlayers": "事前登録済みの全プレイヤー",
+    "animateConnections": "プレイヤーの接続時にアニメーションを表示",
     "title": "参加方法",
     "channels": "参加手段",
     "phoneOnly": "電話のみ",
@@ -1012,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "デザインの継承",
+      "themeDefault": "テーマの既定値",
+      "inherited": "継承",
+      "extended": "拡張",
+      "independent": "独立",
+      "independentHelp": "この画面ではテーマの背景を継承しません。ゲームのロジックは共通です。"
+    },
     "title": "ショーのテーマ",
     "classicDescription": "現在のGoldyショーの動きと素材をそのまま使用します。",
     "default": "テーマの既定値",
@@ -1269,5 +1282,35 @@
     "automaticContrast": "自動コントラスト",
     "automaticDescription": "背景の重ね合わせを調整し、文字を読みやすくします。",
     "reset": "調整をリセット"
+  },
+  "backgroundFill": {
+    "title": "背景色",
+    "type": "背景の種類",
+    "imageOrTheme": "画像またはテーマの背景",
+    "solid": "単色",
+    "gradient": "グラデーション",
+    "color": "色",
+    "firstColor": "最初の色",
+    "secondColor": "次の色",
+    "angle": "方向",
+    "reset": "色の設定をリセット"
+  },
+  "moodPresets": {
+    "title": "雰囲気のプリセット",
+    "description": "音楽ミックスと任意の背景を選び、必要に応じて各設定を個別に調整できます。",
+    "music": "音楽ミックスを適用",
+    "background": "背景を適用",
+    "apply": "選択を適用",
+    "reset": "初期設定に戻す",
+    "listen": "{{name}}を試聴",
+    "stop": "{{name}}を停止",
+    "backgroundPreview": "背景のプレビュー：{{name}}",
+    "overridesKept": "個別に設定した音楽、消音、カードの設定は保持されます。",
+    "names": {
+      "classic": "クラシックなクイズ番組",
+      "elegant": "エレガント",
+      "fun-playful": "楽しく遊び心のある",
+      "dramatic": "ドラマチック"
+    }
   }
 }

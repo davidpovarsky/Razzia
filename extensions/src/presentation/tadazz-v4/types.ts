@@ -1,3 +1,4 @@
+import type { BackgroundFill } from "../../core/background-fill"
 import type { BackgroundTreatment } from "../../core/background-treatment"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import type { BackgroundPosition } from "../../core/card-appearance"
@@ -140,6 +141,7 @@ export interface TadazzV4Data {
   backgroundPosition?: BackgroundPosition
   backgroundOverlayOpacity?: number
   backgroundTreatment?: BackgroundTreatment
+  backgroundFill?: BackgroundFill
 }
 
 const questionScenes = new Set<TadazzV4Scene>([

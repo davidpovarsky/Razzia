@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "receipts": [
+    {
+      "name": "mount, hover and preset selection are silent and do not edit the game",
+      "passed": true,
+      "milliseconds": 619
+    },
+    {
+      "name": "explicit audition decodes the approved recording with the existing audio owner",
+      "passed": true,
+      "milliseconds": 1131
+    },
+    {
+      "name": "ordinary soundtrack preview replaces mood playback, then game change disposes playback",
+      "passed": true,
+      "milliseconds": 1896
+    },
+    {
+      "name": "apply music changes only inherited pack and retains explicit mute/card settings",
+      "passed": true,
+      "milliseconds": 423
+    },
+    {
+      "name": "background-only apply/reset is explicit and does not change the music pack",
+      "passed": true,
+      "milliseconds": 1511
+    },
+    {
+      "name": "reset restores default pack while retaining individual silence and card settings",
+      "passed": true,
+      "milliseconds": 473
+    },
+    {
+      "name": "translated controls and bounded width at 390px: de",
+      "passed": true,
+      "milliseconds": 564
+    },
+    {
+      "name": "translated controls and bounded width at 390px: en",
+      "passed": true,
+      "milliseconds": 464
+    },
+    {
+      "name": "translated controls and bounded width at 390px: es",
+      "passed": true,
+      "milliseconds": 488
+    },
+    {
+      "name": "translated controls and bounded width at 390px: fr",
+      "passed": true,
+      "milliseconds": 448
+    },
+    {
+      "name": "translated controls and bounded width at 390px: he",
+      "passed": true,
+      "milliseconds": 232
+    },
+    {
+      "name": "translated controls and bounded width at 390px: it",
+      "passed": true,
+      "milliseconds": 945
+    },
+    {
+      "name": "translated controls and bounded width at 390px: ja",
+      "passed": true,
+      "milliseconds": 330
+    },
+    {
+      "name": "translated controls and bounded width at 390px: tr",
+      "passed": true,
+      "milliseconds": 522
+    },
+    {
+      "name": "translated controls and bounded width at 390px: vi",
+      "passed": true,
+      "milliseconds": 359
+    }
+  ],
+  "errors": [],
+  "scope": "Actual SoundPackSettings and MoodPresetSettings with synthetic authoring/session adapters; real owned audio decode; background callback contract only, no theme renderer integration; Chromium only; no production/private writes"
+}

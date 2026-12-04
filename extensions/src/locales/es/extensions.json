@@ -1,5 +1,10 @@
 {
   "lobbyJoin": {
+    "playerDisplay": "Nombres de jugadores en pantalla",
+    "hidePlayers": "Ocultar nombres",
+    "connectedPlayers": "Solo jugadores conectados",
+    "registeredPlayers": "Todos los jugadores registrados previamente",
+    "animateConnections": "Animar al jugador cuando se conecta",
     "title": "Acceso a la partida",
     "channels": "Métodos de acceso",
     "phoneOnly": "Solo teléfono",
@@ -1012,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "Herencia de diseño",
+      "themeDefault": "Predeterminado del tema",
+      "inherited": "Heredado",
+      "extended": "Ampliado",
+      "independent": "Independiente",
+      "independentHelp": "Esta pantalla no hereda el fondo del tema. La lógica del juego sigue siendo compartida."
+    },
     "title": "Tema del espectáculo",
     "classicDescription": "El espectáculo Goldy actual con sus movimientos y recursos originales.",
     "default": "Valor del tema",
@@ -1269,5 +1282,35 @@
     "automaticContrast": "Contraste automático",
     "automaticDescription": "Ajusta la capa del fondo para que el texto se lea con claridad.",
     "reset": "Restablecer ajustes"
+  },
+  "backgroundFill": {
+    "title": "Color de fondo",
+    "type": "Tipo de fondo",
+    "imageOrTheme": "Imagen o fondo del tema",
+    "solid": "Color uniforme",
+    "gradient": "Degradado",
+    "color": "Color",
+    "firstColor": "Primer color",
+    "secondColor": "Segundo color",
+    "angle": "Dirección",
+    "reset": "Restablecer el color"
+  },
+  "moodPresets": {
+    "title": "Ambientes predefinidos",
+    "description": "Elige una mezcla musical y un fondo opcional. Después puedes ajustar cada opción por separado.",
+    "music": "Aplicar mezcla musical",
+    "background": "Aplicar fondo",
+    "apply": "Aplicar selección",
+    "reset": "Restablecer valores predeterminados",
+    "listen": "Escuchar {{name}}",
+    "stop": "Detener {{name}}",
+    "backgroundPreview": "Vista previa del fondo: {{name}}",
+    "overridesKept": "Se conservan tus ajustes individuales de música, silencio y tarjetas.",
+    "names": {
+      "classic": "Concurso clásico",
+      "elegant": "Elegante",
+      "fun-playful": "Divertido y alegre",
+      "dramatic": "Dramático"
+    }
   }
 }

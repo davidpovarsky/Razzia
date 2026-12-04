@@ -1,3 +1,4 @@
+import type { BackgroundFill } from "../../core/background-fill"
 import type { BackgroundTreatment } from "../../core/background-treatment"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
@@ -51,6 +52,7 @@ export function RazziaApplicationStage({
   backdropPosition = "center",
   backdropOverlayOpacity = 0,
   backdropTreatment,
+  backdropFill,
   onCommitted,
 }: {
   frame: ApplicationPreviewFrame
@@ -65,6 +67,7 @@ export function RazziaApplicationStage({
   backdropPosition?: BackgroundPosition
   backdropOverlayOpacity?: number
   backdropTreatment?: BackgroundTreatment
+  backdropFill?: BackgroundFill
 }) {
   const viewport = useRef<HTMLDivElement>(null)
   const virtual = useRef<HTMLDivElement>(null)
@@ -439,7 +442,7 @@ export function RazziaApplicationStage({
           position: "relative",
           overflow: "hidden",
           backgroundImage:
-            backdropUrl && !backdropTreatment
+            backdropUrl && !backdropTreatment && !backdropFill
               ? [
                   backdropOverlayOpacity > 0
                     ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
@@ -453,13 +456,14 @@ export function RazziaApplicationStage({
           backgroundPosition: backdropPosition,
         }}
       >
-        {backdropTreatment && (
+        {(backdropTreatment ?? backdropFill) && (
           <BackgroundTreatmentLayers
             url={backdropUrl}
             fit={backdropFit}
             position={backdropPosition}
             overlayOpacity={backdropOverlayOpacity}
             treatment={backdropTreatment}
+            fill={backdropFill}
             foreground={theme.definition.tokens.foreground}
             reducedMotion={frame.reducedMotion || frame.clock.paused}
           />

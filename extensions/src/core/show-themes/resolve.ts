@@ -1,3 +1,4 @@
+import type { BackgroundFill } from "../background-fill"
 import type { BackgroundTreatment } from "../background-treatment"
 import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../product-branding"
@@ -41,6 +42,7 @@ export interface ResolvedShowTheme {
       mediaUrl?: string
       fit?: "cover" | "contain"
       treatment?: BackgroundTreatment
+      fill?: BackgroundFill
       inheritance: ThemeInheritance
       inheritanceExplicit: boolean
     }
@@ -57,9 +59,9 @@ const isCustomMedia = (url: string, type: "audio" | "image") =>
   url.startsWith("/media/") ||
   url.startsWith("https://") ||
   findBuiltinMediaCatalogItem(url)?.type === type
-function mergeSelections<T extends { variantId?: string; mediaUrl?: string }>(
-  ...sources: Array<T | undefined>
-): T {
+function mergeSelections<
+  T extends { variantId?: string; mediaUrl?: string; fill?: BackgroundFill },
+>(...sources: Array<T | undefined>): T {
   let result = {} as T
   for (const source of sources) {
     if (!source) {
@@ -67,7 +69,11 @@ function mergeSelections<T extends { variantId?: string; mediaUrl?: string }>(
     }
     // Choosing a new source replaces the earlier source's volume/fit/mute too.
 
-    if (source.variantId !== undefined || source.mediaUrl !== undefined) {
+    if (
+      source.variantId !== undefined ||
+      source.mediaUrl !== undefined ||
+      source.fill !== undefined
+    ) {
       result = {} as T
     }
 
@@ -177,7 +183,7 @@ export function resolveShowTheme(input: {
       const inheritance =
         explicitInheritance ??
         variant.inheritance ??
-        (mediaUrl || choice.treatment ? "extended" : "inherited")
+        (mediaUrl || choice.fill || choice.treatment ? "extended" : "inherited")
 
       return [
         slot,
@@ -189,6 +195,9 @@ export function resolveShowTheme(input: {
             variant.inheritance !== undefined,
           ...(mediaUrl && inheritance !== "inherited"
             ? { mediaUrl, fit: choice.fit ?? "cover" }
+            : {}),
+          ...(choice.fill && inheritance !== "inherited"
+            ? { fill: choice.fill }
             : {}),
           ...(choice.treatment && inheritance !== "inherited"
             ? { treatment: choice.treatment }
@@ -298,7 +307,13 @@ export function themeSlotAsset(
   const selection = theme.slots[slot]
 
   if (kind === "backgroundAssetId") {
-    if (selection.mediaUrl) {return selection.mediaUrl}
+    if (selection.fill) {
+      return undefined
+    }
+
+    if (selection.mediaUrl) {
+      return selection.mediaUrl
+    }
 
     if (
       selection.inheritance === "independent" &&
@@ -306,8 +321,9 @@ export function themeSlotAsset(
         (variant) =>
           variant.id === selection.id && variant.inheritance === "independent",
       )
-    )
-      {return undefined}
+    ) {
+      return undefined
+    }
   }
 
   return theme.definition.assets.find((asset) => asset.id === selection[kind])
@@ -345,18 +361,28 @@ export function resolveThemeBackdrop(
     position?: "center" | "top" | "bottom" | "left" | "right"
     overlayOpacity?: number
     treatment?: BackgroundTreatment
+    fill?: BackgroundFill
   } | null,
 ) {
   const visual = theme.slots[slot]
   const allowAuthored =
     visual.inheritance !== "inherited" || !visual.inheritanceExplicit
-  const local =
-    theme.scopeOverrides.roles?.[theme.role]?.slots?.[slot]?.mediaUrl ??
-    theme.scopeOverrides.slots?.[slot]?.mediaUrl
+  const localChoices = [
+    theme.scopeOverrides.roles?.[theme.role]?.slots?.[slot],
+    theme.scopeOverrides.slots?.[slot],
+  ]
+  const hasLocalSource = localChoices.some(
+    (value) => value?.mediaUrl || value?.fill,
+  )
 
-  if (allowAuthored && authored?.url && !(local && visual.mediaUrl)) {
+  if (
+    allowAuthored &&
+    (authored?.url || authored?.fill) &&
+    !(hasLocalSource && (visual.mediaUrl || visual.fill))
+  ) {
     return {
-      url: authored.url,
+      url: authored.fill ? undefined : (authored.url ?? undefined),
+      ...(authored.fill ? { fill: authored.fill } : {}),
       fit: authored.fit ?? "cover",
       position: authored.position ?? "center",
       overlayOpacity: authored.overlayOpacity ?? 0,
@@ -368,6 +394,7 @@ export function resolveThemeBackdrop(
 
   return {
     url: themeSlotAsset(theme, slot, "backgroundAssetId"),
+    ...(visual.fill ? { fill: visual.fill } : {}),
     fit: visual.fit ?? "cover",
     position: "center",
     overlayOpacity: 0,

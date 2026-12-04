@@ -1,0 +1,112 @@
+{
+  "format": "tadazz-mood-presets-checkpoint-v1",
+  "createdAt": "2026-12-04T03:00:55.515826+00:00",
+  "task": "1219846911648446",
+  "baseRevision": "6aea3009f019180069131b42bc3530f964d6dec8",
+  "productFiles": [
+    {
+      "path": "packages/web/src/features/quizz/components/studio/mood-preset-model.ts",
+      "bytes": 4849,
+      "sha256": "04263fbe1c58cebcacfc97933522b43bf99080f99b0c5b0ee99540d057a1f983"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/mood-preset-settings.tsx",
+      "bytes": 5698,
+      "sha256": "bbf36259e6294d3656f2d2b48677c73797584a8b3693bbf78b1a833fe5ffafe3"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/mood-preset-model.test.ts",
+      "bytes": 8625,
+      "sha256": "d98e24a36ef2c98408141ce0f44651f1c5cb05dbe21a2bdb75d73cb8c7974a5b"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/sound-pack-settings.tsx",
+      "bytes": 24966,
+      "sha256": "903e3a23e1d8a04c6f27628e6dee4a7d285f93215e6480605393575557fe3e98"
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "bytes": 66617,
+      "sha256": "a4df2d81de1a245173bae54aad9144f3fd3d04fefc0fb68a824fc056378ac75e"
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "bytes": 61894,
+      "sha256": "a9f6f78746231434526acb9877c70240e17316ebae8173c668a9e201cd9dc9df"
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "bytes": 67344,
+      "sha256": "8965ea67fd5954f5b858def8dcbaec82353b00a48fd9134e271e22c2c0243a5f"
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "bytes": 68528,
+      "sha256": "ae32ee2ecee814da6e5cdf61dcd6b4a37e4ab143acd12f5e70041cbf7669400d"
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "bytes": 78358,
+      "sha256": "c983c2d4715c068f47eb4d0e1ce20b1ffaf861e458a899d4f2dc2ac0116d7ffb"
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "bytes": 66179,
+      "sha256": "dd0d909f8848a87cc66d855a4de9b64ee036851c4b39b1573e97ecb137494d1b"
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "bytes": 74461,
+      "sha256": "7f906a6366f654cfcc97566e50b32d81d37addd2d50532d122f9a1c8aae5eec6"
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "bytes": 66014,
+      "sha256": "1bafdce3d21dc87ae54aab1666a871907bed76b4537d53c401fe68a429b6f0ef"
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "bytes": 74011,
+      "sha256": "ef163c8c852272744550377ad28e9caaf41e6491c5c0ff9125381532ba14b524"
+    }
+  ],
+  "localeSubtreeOnly": "moodPresets",
+  "unit": {
+    "passed": 30,
+    "new": 14,
+    "existing": 16,
+    "returncode": 0
+  },
+  "fullWebTypes": {
+    "returncode": 0,
+    "seconds": 18.01,
+    "dependencyLinkOnly": true
+  },
+  "lint": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "browser": {
+    "groups": 16,
+    "returncode": 0,
+    "seconds": 21.84,
+    "actualChromium": true,
+    "actualOwnedAudioDecode": true,
+    "syntheticAuthoringSession": true,
+    "externalRequestsBlocked": true,
+    "backgroundCallbackOnly": true
+  },
+  "visualReview": {
+    "heMobile": "pass",
+    "enDesktop": "pass",
+    "initialFixtureVisualRejectionPreserved": true
+  },
+  "peerReview": "read-only audio ownership and inheritance; no new blocker",
+  "pending": [
+    "parent typed-fill callback and combined renderer validation",
+    "release build and live deployment",
+    "subjective owner listening and physical acceptance"
+  ],
+  "productionChanged": false,
+  "privateRecordsChanged": false
+}

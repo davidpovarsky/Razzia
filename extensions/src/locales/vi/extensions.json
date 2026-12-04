@@ -1,5 +1,10 @@
 {
   "lobbyJoin": {
+    "playerDisplay": "Tên người chơi trên màn hình",
+    "hidePlayers": "Ẩn tên",
+    "connectedPlayers": "Chỉ người chơi đang kết nối",
+    "registeredPlayers": "Tất cả người chơi đã đăng ký trước",
+    "animateConnections": "Hiển thị hoạt ảnh khi người chơi kết nối",
     "title": "Tham gia trò chơi",
     "channels": "Cách tham gia",
     "phoneOnly": "Chỉ qua điện thoại",
@@ -1012,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "Kế thừa thiết kế",
+      "themeDefault": "Mặc định của chủ đề",
+      "inherited": "Kế thừa",
+      "extended": "Mở rộng",
+      "independent": "Độc lập",
+      "independentHelp": "Màn hình này không kế thừa nền của chủ đề. Logic trò chơi vẫn được dùng chung."
+    },
     "title": "Chủ đề chương trình",
     "classicDescription": "Chương trình Goldy hiện tại với chuyển động và tài nguyên gốc.",
     "default": "Mặc định của chủ đề",
@@ -1269,5 +1282,35 @@
     "automaticContrast": "Tương phản tự động",
     "automaticDescription": "Điều chỉnh lớp phủ nền để giúp văn bản dễ đọc.",
     "reset": "Đặt lại điều chỉnh"
+  },
+  "backgroundFill": {
+    "title": "Màu nền",
+    "type": "Loại nền",
+    "imageOrTheme": "Hình ảnh hoặc nền chủ đề",
+    "solid": "Màu đơn",
+    "gradient": "Chuyển màu",
+    "color": "Màu",
+    "firstColor": "Màu thứ nhất",
+    "secondColor": "Màu thứ hai",
+    "angle": "Hướng",
+    "reset": "Đặt lại màu"
+  },
+  "moodPresets": {
+    "title": "Bầu không khí có sẵn",
+    "description": "Chọn bản phối nhạc và nền tùy chọn, sau đó điều chỉnh riêng từng thiết lập theo nhu cầu.",
+    "music": "Áp dụng bản phối nhạc",
+    "background": "Áp dụng nền",
+    "apply": "Áp dụng lựa chọn",
+    "reset": "Khôi phục mặc định",
+    "listen": "Nghe thử {{name}}",
+    "stop": "Dừng {{name}}",
+    "backgroundPreview": "Xem trước nền: {{name}}",
+    "overridesKept": "Các thiết lập riêng về nhạc, im lặng và thẻ của bạn được giữ nguyên.",
+    "names": {
+      "classic": "Trò chơi truyền hình cổ điển",
+      "elegant": "Thanh lịch",
+      "fun-playful": "Vui nhộn",
+      "dramatic": "Kịch tính"
+    }
   }
 }

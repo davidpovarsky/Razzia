@@ -1,4 +1,5 @@
 import type { ShowScene } from "../tadazz-show/presentation-scene"
+import type { BackgroundFill } from "../../core/background-fill"
 
 export interface PackageScenePresentation {
   scene: ShowScene
@@ -8,6 +9,7 @@ export interface PackageScenePresentation {
   remainingMs: number
   deadline: number | null
   backgroundUrl?: string
+  backgroundFill?: BackgroundFill
   phaseElapsedMs?: number
   revealStage?: "pending" | "audience" | "correct"
 }
@@ -38,7 +40,12 @@ export function createPackageSceneContinuity() {
         current?.scene.kind === "voting" &&
         current.questionId === next.questionId
       ) {
-        current = { ...next, scene: current.scene }
+        current = {
+          ...next,
+          scene: current.scene,
+          backgroundUrl: current.backgroundUrl,
+          backgroundFill: current.backgroundFill,
+        }
 
         return { presentation: current, holding: true }
       }

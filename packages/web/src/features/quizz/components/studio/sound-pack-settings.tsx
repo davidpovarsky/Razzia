@@ -29,6 +29,8 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { ensureSession, getClientId } from "@razzia/web/lib/session"
 import { StudioSelect } from "./studio-select"
+import { MoodPresetSettings } from "./mood-preset-settings"
+import { moodPresetId, type MoodBackgroundFill } from "./mood-preset-model"
 
 type Choice =
   | { kind: "soundtrack"; id: SoundtrackSlotId }
@@ -51,7 +53,13 @@ function withoutKey<T>(
 }
 
 /** One game-independent sound pack, with optional explicit game overrides. */
-export function SoundPackSettings() {
+interface SoundPackSettingsProps {
+  onMoodBackgroundChange?: (fill: MoodBackgroundFill | null) => void
+}
+
+export function SoundPackSettings({
+  onMoodBackgroundChange,
+}: SoundPackSettingsProps = {}) {
   const { t } = useTranslation()
   const { extras, setExtras, quizzId } = useQuizzEditor()
   const owner = getClientId()
@@ -668,6 +676,15 @@ export function SoundPackSettings() {
           <Music className="size-5" />
           {t("extensions:audioPacks.title")}
         </h2>
+        <MoodPresetSettings
+          key={`${owner}:${quizzId}`}
+          audio={source}
+          onChangeAudio={update}
+          onChangeBackground={onMoodBackgroundChange}
+          onPreview={preview}
+          onStopPreview={stopPreview}
+          previewing={previewing}
+        />
         <StudioSelect
           value={selected.id}
           dataTestId="studio-sound-pack-select"
@@ -681,10 +698,16 @@ export function SoundPackSettings() {
               update((audio) => selectSoundPack(audio, pack))
             }
           }}
-          items={available.map((pack) => ({
-            value: pack.id,
-            label: pack.name,
-          }))}
+          items={available.map((pack) => {
+            const mood = moodPresetId({ packId: pack.id })
+
+            return {
+              value: pack.id,
+              label: mood
+                ? t(`extensions:moodPresets.names.${mood}`)
+                : pack.name,
+            }
+          })}
         />
         {catalogFailed && (
           <div

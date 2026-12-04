@@ -64,57 +64,61 @@ export function LegacyStageBackdrops({
             />
           </div>
         )}
-      {showCustomCardBackground && effectiveBackground.url && (
-        <div
-          data-testid="stage-card-background"
-          data-bg-url={effectiveBackground.url}
-          data-bg-fit={effectiveBackground.fit}
-          data-bg-position={effectiveBackground.position}
-          className={clsx(
-            "pointer-events-none inset-0 z-[1] overflow-hidden",
-            contained ? "absolute" : "fixed",
-          )}
-        >
-          {effectiveBackground.treatment ? (
-            <BackgroundTreatmentLayers
-              url={effectiveBackground.url}
-              fit={effectiveBackground.fit}
-              position={effectiveBackground.position}
-              overlayOpacity={effectiveBackground.overlayOpacity}
-              treatment={effectiveBackground.treatment}
-              onUnavailable={setCardBgErrorUrl}
-            />
-          ) : (
-            <>
-              <img
-                src={effectiveBackground.url}
-                alt=""
-                onError={() =>
-                  setCardBgErrorUrl(effectiveBackground.url ?? null)
-                }
-                className={clsx(
-                  "pointer-events-none h-full w-full select-none",
-                  effectiveBackground.fit === "contain"
-                    ? "object-contain"
-                    : "object-cover",
-                  effectiveBackground.position === "top" && "object-top",
-                  effectiveBackground.position === "bottom" && "object-bottom",
-                  effectiveBackground.position === "left" && "object-left",
-                  effectiveBackground.position === "right" && "object-right",
-                  effectiveBackground.position === "center" && "object-center",
-                )}
+      {showCustomCardBackground &&
+        (effectiveBackground.url || effectiveBackground.fill) && (
+          <div
+            data-testid="stage-card-background"
+            data-bg-url={effectiveBackground.url}
+            data-bg-fit={effectiveBackground.fit}
+            data-bg-position={effectiveBackground.position}
+            className={clsx(
+              "pointer-events-none inset-0 z-[1] overflow-hidden",
+              contained ? "absolute" : "fixed",
+            )}
+          >
+            {effectiveBackground.treatment || effectiveBackground.fill ? (
+              <BackgroundTreatmentLayers
+                url={effectiveBackground.url}
+                fit={effectiveBackground.fit}
+                position={effectiveBackground.position}
+                overlayOpacity={effectiveBackground.overlayOpacity}
+                treatment={effectiveBackground.treatment}
+                fill={effectiveBackground.fill}
+                onUnavailable={setCardBgErrorUrl}
               />
-              {effectiveBackground.overlayOpacity > 0 && (
-                <div
-                  data-testid="stage-card-background-overlay"
-                  className="pointer-events-none absolute inset-0 bg-black"
-                  style={{ opacity: effectiveBackground.overlayOpacity }}
+            ) : (
+              <>
+                <img
+                  src={effectiveBackground.url}
+                  alt=""
+                  onError={() =>
+                    setCardBgErrorUrl(effectiveBackground.url ?? null)
+                  }
+                  className={clsx(
+                    "pointer-events-none h-full w-full select-none",
+                    effectiveBackground.fit === "contain"
+                      ? "object-contain"
+                      : "object-cover",
+                    effectiveBackground.position === "top" && "object-top",
+                    effectiveBackground.position === "bottom" &&
+                      "object-bottom",
+                    effectiveBackground.position === "left" && "object-left",
+                    effectiveBackground.position === "right" && "object-right",
+                    effectiveBackground.position === "center" &&
+                      "object-center",
+                  )}
                 />
-              )}
-            </>
-          )}
-        </div>
-      )}
+                {effectiveBackground.overlayOpacity > 0 && (
+                  <div
+                    data-testid="stage-card-background-overlay"
+                    className="pointer-events-none absolute inset-0 bg-black"
+                    style={{ opacity: effectiveBackground.overlayOpacity }}
+                  />
+                )}
+              </>
+            )}
+          </div>
+        )}
     </>
   )
 }

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Package fill acceptance</title><style>body{margin:0;background:white}p{margin:0 0 8px;font:14px sans-serif}</style></head><body><div id="root"></div>
+<script>
+window.packageFillDraws=0;window.packageFillObservers=0;
+const originalEncode=HTMLCanvasElement.prototype.toDataURL;
+const countedEncode=function(...args){window.packageFillDraws+=1;return originalEncode.apply(this,args)};
+HTMLCanvasElement.prototype.toDataURL=countedEncode;
+window.restorePackageEncoder=()=>{HTMLCanvasElement.prototype.toDataURL=countedEncode};
+const OriginalResizeObserver=window.ResizeObserver;
+window.ResizeObserver=class extends OriginalResizeObserver{constructor(callback){super(callback);this.active=false}observe(...args){if(!this.active){window.packageFillObservers+=1;this.active=true}return super.observe(...args)}disconnect(){if(this.active){window.packageFillObservers-=1;this.active=false}return super.disconnect()}};
+</script><script type="module" src="/fixture.tsx"></script></body></html>
