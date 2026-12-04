@@ -95,11 +95,31 @@ export function useCatalogueAudio({
     element.loop = track.loop
     element.volume = calibratedMusicVolume(track.url, track.volume)
     element.currentTime = track.startOffsetSeconds
-    void element.play().catch(() => {
-      // A later direct action or the sound switch can unlock browser playback.
-    })
+    let active = true
+    let durationTimer: number | undefined
+    void element
+      .play()
+      .then(() => {
+        if (!active || music.current !== element || !track.maxDurationMs) {
+          return
+        }
+        // Count the authored excerpt from actual playback, not a pending load.
+        // Completion remains scoped to this screen so unmute cannot replay it.
+        durationTimer = window.setTimeout(() => {
+          if (!active || music.current !== element) return
+          element.pause()
+          setClosedScreenKey(screenKey)
+        }, track.maxDurationMs)
+      })
+      .catch(() => {
+        // A later direct action or the sound switch can unlock browser playback.
+      })
 
-    return () => element.pause()
+    return () => {
+      active = false
+      if (durationTimer !== undefined) window.clearTimeout(durationTimer)
+      element.pause()
+    }
   }, [enabled, track, screenKey, closed])
 
   useEffect(

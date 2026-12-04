@@ -120,6 +120,34 @@ describe("catalogue uses the game's shared audio configuration", () => {
     expect(base).toEqual(before)
   })
 
+  it.each([0, 3.5])(
+    "keeps an authored scene offset of %s seconds",
+    (startOffsetSeconds) => {
+      expect(
+        resolveCatalogueAudioTrack({
+          slot: "leaderboard",
+          audio: audio(),
+          sceneAudio: {
+            mode: "custom",
+            url: "/media/scene.mp3",
+            volume: 0.19,
+            loop: false,
+            startOffsetSeconds,
+          },
+        })?.startOffsetSeconds,
+      ).toBe(startOffsetSeconds)
+    },
+  )
+
+  it("retains an authored stage maximum duration for the playback owner", () => {
+    const base = audio()
+    base.soundtrack!.voting!.maxDurationMs = 1400
+    expect(
+      resolveCatalogueAudioTrack({ slot: "voting", audio: base })
+        ?.maxDurationMs,
+    ).toBe(1400)
+  })
+
   it("does not use a fallback after an explicitly muted pack stage", () => {
     const base = audio()
     base.soundtrack!.voting = {

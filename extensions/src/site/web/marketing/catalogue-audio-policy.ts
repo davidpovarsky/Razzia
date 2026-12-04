@@ -12,6 +12,7 @@ export interface CatalogueAudioTrack {
   volume: number
   loop: boolean
   startOffsetSeconds: number
+  maxDurationMs?: number
 }
 
 /** Resolve the same screen > card > configured stage > pack precedence as live. */
@@ -35,7 +36,7 @@ export function resolveCatalogueAudioTrack({
       url: sceneAudio.url,
       volume: sceneAudio.volume,
       loop: sceneAudio.loop,
-      startOffsetSeconds: 0,
+      startOffsetSeconds: sceneAudio.startOffsetSeconds ?? 0,
     }
   }
 
