@@ -1,0 +1,291 @@
+{
+  "format": "tadazz-client-live-acceptance-v1",
+  "isolatedOnly": true,
+  "freshCompilationClaimed": false,
+  "cases": [
+    {
+      "mode": "installed-package",
+      "browser": "chromium",
+      "attempt": 10,
+      "reportSha256": "95183a8733a61ffb38bbbfa95568f328bd7ad48206e98912d6a2e50ae5a5dfc3",
+      "stats": {
+        "startTime": "2026-12-04T14:46:08.173Z",
+        "duration": 237008.828,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "observations": {
+        "browser": "chromium",
+        "sourceParity": true,
+        "sourceUnchanged": true,
+        "pausedLiveResultMs": 1378,
+        "prematureVerdicts": [],
+        "playerReconnectedWhilePaused": true,
+        "liveRoles": [
+          "host",
+          "spectator",
+          "player"
+        ],
+        "privateAudio": {
+          "status": 200,
+          "duration": 1,
+          "channels": 1,
+          "rate": 44100,
+          "observedPlayback": {
+            "time": 0.551225,
+            "volume": 0.2,
+            "sampledAt": 37371.19999998808,
+            "advancedTime": 0.605036,
+            "observedForMs": 53.80000001192093,
+            "readyState": 4,
+            "looped": false
+          }
+        },
+        "phases": [
+          "opening",
+          "voting",
+          "results",
+          "closing"
+        ],
+        "credentialLeaks": [],
+        "errors": []
+      },
+      "artifact": {
+        "productSource": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+        "testSource": "cb232437165e27483bc39f557bf1c8260db58cf7",
+        "files": {
+          "registry.json": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+          "renderer.mjs": "4bfa106579e2f6a19435c7d9746430e596735ea3ae6b3c232cfb3ca2170e8c9c",
+          "artifact.json": "430c055406455e011737c3abec376d6472de2df983265bbc2937efe93eb24188",
+          "renderer.css": "2391ef41620e683e996bcb20d9cc02a15a01311f7775dd9ef008deb1eec2944c",
+          "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
+          "verification.json": "21a8d88e00009de2edd4ddce93fc3358e89e6c1c731e0c09b7c60121b13577b1"
+        }
+      }
+    },
+    {
+      "mode": "installed-package",
+      "browser": "webkit",
+      "attempt": 4,
+      "reportSha256": "e23fb62a9e78f73d42552b86d9771b7e9ccb0414a97a0aa14e96ab6228c2ea25",
+      "stats": {
+        "startTime": "2026-12-04T14:50:08.194Z",
+        "duration": 121056.382,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "observations": {
+        "browser": "webkit",
+        "sourceParity": true,
+        "sourceUnchanged": true,
+        "pausedLiveResultMs": 538,
+        "prematureVerdicts": [],
+        "playerReconnectedWhilePaused": true,
+        "liveRoles": [
+          "host",
+          "spectator",
+          "player"
+        ],
+        "privateAudio": {
+          "status": 200,
+          "duration": 0.9998866213151928,
+          "channels": 1,
+          "rate": 44100,
+          "observedPlayback": {
+            "time": 0.335885344,
+            "volume": 0.20000000298023224,
+            "sampledAt": 32623,
+            "advancedTime": 0.668021535,
+            "observedForMs": 332,
+            "readyState": 4,
+            "looped": false
+          }
+        },
+        "phases": [
+          "opening",
+          "voting",
+          "results",
+          "closing"
+        ],
+        "credentialLeaks": [],
+        "errors": []
+      },
+      "artifact": {
+        "productSource": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+        "testSource": "cb232437165e27483bc39f557bf1c8260db58cf7",
+        "files": {
+          "registry.json": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+          "renderer.mjs": "4bfa106579e2f6a19435c7d9746430e596735ea3ae6b3c232cfb3ca2170e8c9c",
+          "artifact.json": "430c055406455e011737c3abec376d6472de2df983265bbc2937efe93eb24188",
+          "renderer.css": "2391ef41620e683e996bcb20d9cc02a15a01311f7775dd9ef008deb1eec2944c",
+          "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
+          "verification.json": "21a8d88e00009de2edd4ddce93fc3358e89e6c1c731e0c09b7c60121b13577b1"
+        }
+      }
+    },
+    {
+      "mode": "native-family",
+      "browser": "chromium",
+      "attempt": 12,
+      "reportSha256": "9358e58d09f9dd58b3a1b4af2640ca605131d46da4969590fe327318fa81ef6b",
+      "stats": {
+        "startTime": "2026-12-04T15:07:10.708Z",
+        "duration": 215277.898,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "observations": {
+        "browser": "chromium",
+        "sourceParity": true,
+        "sourceUnchanged": true,
+        "pausedLiveResultMs": 1281,
+        "nativeResultGeometry": {
+          "position": "absolute",
+          "labelFits": true,
+          "overlaps": [],
+          "winnerFont": 32.8984,
+          "siblingFont": 32.8984
+        },
+        "prematureVerdicts": [],
+        "playerReconnectedWhilePaused": true,
+        "liveRoles": [
+          "host",
+          "spectator",
+          "player"
+        ],
+        "privateAudio": {
+          "status": 200,
+          "duration": 3,
+          "channels": 1,
+          "rate": 44100,
+          "observedPlayback": {
+            "time": 0.1101,
+            "volume": 0.55,
+            "sampledAt": 16592.69999998808,
+            "advancedTime": 0.282612,
+            "observedForMs": 166.19999998807907,
+            "readyState": 4,
+            "looped": false
+          }
+        },
+        "previewPhases": [
+          "question",
+          "answerCards",
+          "voting"
+        ],
+        "credentialLeaks": [],
+        "errors": []
+      },
+      "artifact": {
+        "productBase": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+        "productAdditions": [
+          "cb5e2baa599e1355ef11af0214768dbcea609dca"
+        ],
+        "testSource": "3674858aa5557135f19c912119ff864f5c770504",
+        "files": {
+          "registry.json": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+          "renderer.mjs": "748f5a415b4cf3a564f20e9f654dd40ecf004ed35cf0a04e36c2e0cd2101c1a0",
+          "artifact.json": "21fcfd0e2757c7ac802792bc409ecd435297acecae68187db824dbafcf324c19",
+          "renderer.css": "1c0b27ee1b08cb93950a219d63f1487b2da40eb975a82a31e9ae37c6c8bef304",
+          "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
+          "verification.json": "d02ec00a659774f2011b8c97f79ff1263ac4cf3dec290c6b19374b773892d59f"
+        }
+      }
+    },
+    {
+      "mode": "native-family",
+      "browser": "webkit",
+      "attempt": 5,
+      "reportSha256": "df62e1115349c03997e28075f993b5c2e7bbb7185ba21b52fd8b210dbc222091",
+      "stats": {
+        "startTime": "2026-12-04T15:01:27.602Z",
+        "duration": 290388.164,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "observations": {
+        "browser": "webkit",
+        "sourceParity": true,
+        "sourceUnchanged": true,
+        "pausedLiveResultMs": 1709,
+        "nativeResultGeometry": {
+          "position": "absolute",
+          "labelFits": true,
+          "overlaps": [],
+          "winnerFont": 32.898438,
+          "siblingFont": 32.898438
+        },
+        "prematureVerdicts": [],
+        "playerReconnectedWhilePaused": true,
+        "liveRoles": [
+          "host",
+          "spectator",
+          "player"
+        ],
+        "privateAudio": {
+          "status": 200,
+          "duration": 2.9998866213151927,
+          "channels": 1,
+          "rate": 44100,
+          "observedPlayback": {
+            "time": 0.259583943,
+            "volume": 0.550000011920929,
+            "sampledAt": 58416,
+            "advancedTime": 0.479391343,
+            "observedForMs": 220,
+            "readyState": 4,
+            "looped": false
+          }
+        },
+        "previewPhases": [
+          "question",
+          "answerCards",
+          "voting"
+        ],
+        "credentialLeaks": [],
+        "errors": []
+      },
+      "artifact": {
+        "productBase": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+        "productAdditions": [
+          "cb5e2baa599e1355ef11af0214768dbcea609dca"
+        ],
+        "testSource": "3674858aa5557135f19c912119ff864f5c770504",
+        "files": {
+          "registry.json": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+          "renderer.mjs": "748f5a415b4cf3a564f20e9f654dd40ecf004ed35cf0a04e36c2e0cd2101c1a0",
+          "artifact.json": "21fcfd0e2757c7ac802792bc409ecd435297acecae68187db824dbafcf324c19",
+          "renderer.css": "1c0b27ee1b08cb93950a219d63f1487b2da40eb975a82a31e9ae37c6c8bef304",
+          "original-definitions.mjs": "17d672ca37345d4298fe3b159de628fec7d995b3fa5cf9d8af5b3b22bfe5de51",
+          "verification.json": "d02ec00a659774f2011b8c97f79ff1263ac4cf3dec290c6b19374b773892d59f"
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "chromium-assigned-client-projector-results.png",
+      "sha256": "3e4ed81abb9b223e575db3942b677b9518e049e4c5fa155065c4225903814c32"
+    },
+    {
+      "file": "chromium-assigned-client-player-results.png",
+      "sha256": "ea2b773dcb2329846108faa2bc21fd10bf25c6a2dc4a5e769e3712ae211d0ec5"
+    },
+    {
+      "file": "webkit-assigned-client-projector-results.png",
+      "sha256": "64bbe66f747b000b55678ba3d6de78210da6f96d6ad082159e59c606f6f40a2a"
+    },
+    {
+      "file": "webkit-assigned-client-player-results.png",
+      "sha256": "adf2c9711fef3f705ccfc00aaac5e1fde1b020b9cd2c703ba985739e3c27c427"
+    }
+  ]
+}
