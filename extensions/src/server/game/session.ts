@@ -202,6 +202,22 @@ export class ExtensionGameSession {
     return this.phase
   }
 
+  /** The same paused server clock used by every native result projection. */
+  getResultPlaybackSnapshot() {
+    return this.phase === "responses" ? this.sampleResultPlayback() : undefined
+  }
+
+  private sampleResultPlayback() {
+    const sampledAt = Date.now()
+    return {
+      elapsedMs: Math.max(
+        0,
+        (this.responsesPausedAt ?? sampledAt) - this.startedAt,
+      ),
+      sampledAt,
+    }
+  }
+
   get isManualLeaderboardRequested(): boolean {
     return this.manualLeaderboardRequested
   }
@@ -791,14 +807,7 @@ export class ExtensionGameSession {
         })
 
     if (effectivePhase === "responses") {
-      const sampledAt = Date.now()
-      extrasPayload.resultPlayback = {
-        elapsedMs: Math.max(
-          0,
-          (this.responsesPausedAt ?? sampledAt) - this.startedAt,
-        ),
-        sampledAt,
-      }
+      extrasPayload.resultPlayback = this.sampleResultPlayback()
     }
 
     return {

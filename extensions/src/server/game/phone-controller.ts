@@ -12,6 +12,7 @@ import {
   resolveQuestionPlayMode,
 } from "../../core/index"
 import { isQuestionSupportedOnPstn } from "../../telephony/index"
+import { RESULT_PERCENTAGE_MS } from "../../presentation/reveal-timeline"
 import type { GameRoster } from "./roster/index"
 import type { ExtensionGameSession } from "./session"
 import type { StudioShowCoordinator } from "./studio-show-coordinator"
@@ -220,6 +221,29 @@ export class GamePhoneController {
     }
   }
 
+  private resultForGateway(rosterPlayerId: string | undefined, points: number) {
+    const verdict = rosterPlayerId
+      ? (this.roster.verdicts.get(rosterPlayerId) ?? null)
+      : null
+    // A survey never gives a personal correct/incorrect verdict to the gateway.
+    if (this.round.isSurvey()) return { lastVerdict: null, points }
+    const session = this.extensionSession
+    if (!verdict || !session || verdict.epoch !== session.currentEpoch) {
+      return { lastVerdict: verdict, points }
+    }
+    const phase = session.currentPhase
+    const waitingForReveal =
+      phase === "question" ||
+      phase === "prepared" ||
+      (phase === "responses" &&
+        (session.getResultPlaybackSnapshot()?.elapsedMs ?? 0) <
+          RESULT_PERCENTAGE_MS)
+    // Project the previous total until the shared reveal boundary; do not change scores.
+    return waitingForReveal
+      ? { lastVerdict: null, points: points - verdict.points }
+      : { lastVerdict: verdict, points }
+  }
+
   getQuestionStateForGateway(rosterPlayerId?: string) {
     const pstn = this.getCurrentQuestionPstnSupport()
 
@@ -230,9 +254,10 @@ export class GamePhoneController {
       const player = entry?.clientId
         ? this.playerManager.findByClientId(entry.clientId)
         : undefined
-      const verdict = rosterPlayerId
-        ? (this.roster.verdicts.get(rosterPlayerId) ?? null)
-        : null
+      const result = this.resultForGateway(
+        rosterPlayerId,
+        player?.points ?? entry?.points ?? 0,
+      )
 
       return {
         gameId: this.gameId,
@@ -243,8 +268,8 @@ export class GamePhoneController {
         questionIndex: this.round.currentQuestionIndex,
         acceptingAnswers: false,
         answeredCurrentQuestion: true,
-        points: player?.points ?? entry?.points ?? 0,
-        lastVerdict: verdict,
+        points: result.points,
+        lastVerdict: result.lastVerdict,
         answersCount: pstn.answersCount,
         maxAnswerIndex: pstn.maxAnswerIndex,
         isSurvey: pstn.isSurvey,
@@ -262,9 +287,10 @@ export class GamePhoneController {
       ? this.playerManager.findByClientId(entry.clientId)
       : undefined
     const answered = player ? this.round.hasPlayerAnswered(player.id) : false
-    const verdict = rosterPlayerId
-      ? (this.roster.verdicts.get(rosterPlayerId) ?? null)
-      : null
+    const result = this.resultForGateway(
+      rosterPlayerId,
+      player?.points ?? entry?.points ?? 0,
+    )
 
     return {
       gameId: this.gameId,
@@ -275,8 +301,8 @@ export class GamePhoneController {
       questionIndex: this.round.currentQuestionIndex,
       acceptingAnswers: this.round.isCurrentlyAcceptingAnswers,
       answeredCurrentQuestion: answered,
-      points: player?.points ?? entry?.points ?? 0,
-      lastVerdict: verdict,
+      points: result.points,
+      lastVerdict: result.lastVerdict,
       answersCount: pstn.answersCount,
       maxAnswerIndex: pstn.maxAnswerIndex,
       isSurvey: pstn.isSurvey,
@@ -422,7 +448,10 @@ export class GamePhoneController {
 
     // Note: if this was the last connected player to answer, RoundManager immediately
     // aborts cooldown and runs showResults() synchronously or right after!
-    const verdict = this.roster.verdicts.get(rosterPlayerId)
+    const verdict = this.resultForGateway(
+      rosterPlayerId,
+      player.points,
+    ).lastVerdict
 
     if (verdict?.epoch === epoch) {
       return {
@@ -543,7 +572,10 @@ export class GamePhoneController {
           displayName: existingPlayer.username,
           phoneE164: rosterEntry.phoneE164,
           reconnected: true,
-          points: existingPlayer.points,
+          points: this.resultForGateway(
+            rosterEntry.rosterPlayerId,
+            existingPlayer.points,
+          ).points,
         }
       }
     }

@@ -15,7 +15,7 @@ import { mintToken } from "@razzia/socket/services/auth"
 import { getPath, initConfig, saveQuizz } from "@razzia/socket/services/config"
 import { setIo } from "@razzia/socket/services/io"
 import Registry from "@razzia/socket/services/registry"
-import type Game from "@razzia/socket/services/game"
+import Game from "@razzia/socket/services/game"
 import { createFakeIo } from "@razzia/socket/test/fake-io"
 import {
   createEstimationQuestion,
@@ -753,4 +753,227 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     expect(revealDist?.options?.[0].count).toBe(1)
     expect(revealDist?.options?.[1].count).toBe(0)
   })
+  it.each([false, true])(
+    "withholds phone verdict and points through the authoritative reveal, pause and redial boundary (endOnAllAnswered=%s)",
+    async (endOnAllAnswered) => {
+      const question = createQuestion({
+        answers: ["Correct", "Other"],
+        solutions: [0],
+        cooldown: 3,
+        time: 60,
+      })
+      const { id: quizzId } = saveQuizz(createQuizz([question]))
+      const created = await request("/games", {
+        method: "POST",
+        token: managerToken,
+        body: { quizzId },
+      })
+      expect(created.ok).toBe(true)
+      const { gameId, inviteCode } = await json<{
+        gameId: string
+        inviteCode: string
+      }>(created)
+      const game = Registry.getInstance().getGameById(gameId)!
+      const phone = "+972590000001"
+      let callId = "phone-reveal-initial"
+      const joined = await request("/games/pilot-phone", {
+        method: "POST",
+        body: { action: "join_or_poll", inviteCode, callId, phone },
+      })
+      expect(joined.status).toBe(StatusCodes.OK)
+      const { rosterPlayerId } = await json<{ rosterPlayerId: string }>(joined)
+      game.updateSettings({ endOnAllAnswered })
+      await startPersistedGame(game, question)
+      const epoch = game.getCurrentQuestionPstnSupport().epoch
+      const vote = await request("/games/pilot-phone", {
+        method: "POST",
+        body: {
+          action: "answer",
+          gameId,
+          rosterPlayerId,
+          callId,
+          phone,
+          answerIndex: 0,
+          epoch,
+        },
+      })
+      expect(vote.status).toBe(StatusCodes.OK)
+      const acknowledged = await json<{
+        accepted: boolean
+        correct?: boolean
+        verdictPending?: boolean
+      }>(vote)
+      expect(acknowledged).toMatchObject({
+        accepted: true,
+        verdictPending: true,
+      })
+      expect(acknowledged.correct).toBeUndefined()
+      if (!endOnAllAnswered) game.advance()
+      await vi.advanceTimersByTimeAsync(1000)
+      expect(game.roundManager.currentStepName).toBe("reveal")
+      const snapshot = () =>
+        runtimeIo.lastEvent("manager", EXTENSION_EVENTS.STATE)
+          ?.data as ExtensionStateEnvelope
+      expect(snapshot().phase).toBe("responses")
+      expect(
+        (snapshot().extras.resultPlayback as { elapsedMs: number }).elapsedMs,
+      ).toBeLessThan(3000)
+      const poll = async () => {
+        const response = await request("/games/pilot-phone", {
+          method: "POST",
+          body: {
+            action: "join_or_poll",
+            gameId,
+            rosterPlayerId,
+            callId,
+            phone,
+          },
+        })
+        expect(response.status).toBe(StatusCodes.OK)
+        return json<{
+          state: {
+            points: number
+            lastVerdict: {
+              epoch: number
+              correct: boolean
+              points: number
+            } | null
+          }
+        }>(response)
+      }
+      const beforeReveal = await poll()
+      expect(beforeReveal.state.lastVerdict).toBeNull()
+      expect(beforeReveal.state.points).toBe(0)
+      const command = (action: "PAUSE_GAME" | "RESUME_GAME") =>
+        game.handleExtensionCommand({
+          v: 1,
+          gameId,
+          requestId: crypto.randomUUID(),
+          action,
+          payload: { epoch },
+        })
+      command("PAUSE_GAME")
+      expect(game.roundManager.isPaused).toBe(true)
+      const pausedElapsed = (
+        snapshot().extras.resultPlayback as { elapsedMs: number }
+      ).elapsedMs
+      await vi.advanceTimersByTimeAsync(9000)
+      expect((await poll()).state.lastVerdict).toBeNull()
+      const hungUp = await request("/games/pilot-phone", {
+        method: "POST",
+        body: { action: "hangup", gameId, rosterPlayerId, callId, phone },
+      })
+      expect(hungUp.status).toBe(StatusCodes.OK)
+      callId = "phone-reveal-redial"
+      const redialed = await poll()
+      expect(redialed.state.lastVerdict).toBeNull()
+      expect(redialed.state.points).toBe(0)
+      command("RESUME_GAME")
+      await vi.advanceTimersByTimeAsync(2999 - pausedElapsed)
+      expect((await poll()).state.lastVerdict).toBeNull()
+      await vi.advanceTimersByTimeAsync(1)
+      const revealed = await poll()
+      expect(revealed.state.lastVerdict).toMatchObject({ correct: true, epoch })
+      expect(revealed.state.points).toBeGreaterThan(0)
+    },
+  )
+  it.each(["legacy quiz", "survey"] as const)(
+    "preserves %s phone result semantics",
+    async (kind) => {
+      const survey = kind === "survey"
+      const question = createQuestion({
+        answers: ["First", "Second"],
+        solutions: survey ? [] : [0],
+        ...(survey ? { playMode: "survey" as const } : {}),
+        cooldown: 3,
+        time: 60,
+      })
+      let game: Game
+      if (survey) {
+        const { id: quizzId } = saveQuizz(
+          createQuizz([question], QUIZZ_MODES.SURVEY),
+        )
+        const created = await request("/games", {
+          method: "POST",
+          token: managerToken,
+          body: { quizzId },
+        })
+        expect(created.ok).toBe(true)
+        const room = await json<{ gameId: string }>(created)
+        game = Registry.getInstance().getGameById(room.gameId)!
+      } else {
+        game = new Game(runtimeIo.io, "manager", createQuizz([question]))
+        Registry.getInstance().addGame(game)
+      }
+      const phone = survey ? "+972590000002" : "+972590000003"
+      const callId = survey ? "survey-reveal" : "legacy-reveal"
+      const joined = await request("/games/pilot-phone", {
+        method: "POST",
+        body: {
+          action: "join_or_poll",
+          inviteCode: game.inviteCode,
+          callId,
+          phone,
+        },
+      })
+      expect(joined.status).toBe(StatusCodes.OK)
+      const { rosterPlayerId } = await json<{ rosterPlayerId: string }>(joined)
+      game.updateSettings({ endOnAllAnswered: false })
+      if (survey) {
+        await startPersistedGame(game, question)
+      } else {
+        const started = game.start(runtimeIo.createSocket("manager"))
+        await vi.advanceTimersByTimeAsync(
+          FIRST_QUESTION_DELAY_MS + QUESTION_LEAD_IN_MS,
+        )
+        await started
+      }
+      const epoch = game.getCurrentQuestionPstnSupport().epoch
+      const response = await request("/games/pilot-phone", {
+        method: "POST",
+        body: {
+          action: "answer",
+          gameId: game.gameId,
+          rosterPlayerId,
+          callId,
+          phone,
+          answerIndex: 0,
+          epoch,
+        },
+      })
+      expect(response.status).toBe(StatusCodes.OK)
+      expect(await json(response)).toMatchObject({
+        accepted: true,
+        ...(survey ? { isSurvey: true } : {}),
+      })
+      game.advance()
+      await vi.advanceTimersByTimeAsync(survey ? 4000 : 1000)
+      const polled = await request("/games/pilot-phone", {
+        method: "POST",
+        body: {
+          action: "join_or_poll",
+          gameId: game.gameId,
+          rosterPlayerId,
+          callId,
+          phone,
+        },
+      })
+      expect(polled.status).toBe(StatusCodes.OK)
+      const { state } = await json<{
+        state: {
+          points: number
+          isSurvey: boolean
+          lastVerdict: { correct: boolean } | null
+        }
+      }>(polled)
+      if (survey) {
+        expect(state.isSurvey).toBe(true)
+        expect(state.lastVerdict).toBeNull()
+        expect(state.points).toBe(0)
+      } else {
+        expect(state.lastVerdict).toMatchObject({ correct: true })
+        expect(state.points).toBeGreaterThan(0)
+      }
+    },
+  )
 })
