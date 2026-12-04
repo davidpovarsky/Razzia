@@ -165,7 +165,7 @@ export function projectFullShowAudioV3({
           },
         }
       : {}),
-    ...(track ? { soundtrack: track } : {}),
+    ...(track ? { soundtrack: { ...track } } : {}),
     effects,
   }
   for (const setting of [
@@ -179,6 +179,18 @@ export function projectFullShowAudioV3({
 
     // These immutable engine assets are byte-pinned by the host manifest.
     if (!platformUrls.has(setting.url)) {
+      // Native manifests use repository-relative audio URLs, while the reviewed
+      // MCP asset authority uses canonical public URLs. Normalize only a URL
+      // declared by this exact native theme; the same family/hash/byte checks
+      // still decide admission. Every projected setting above is a fresh copy.
+      if (
+        setting.url.startsWith("/") &&
+        theme.definition.assets.some(
+          (asset) => asset.kind === "audio" && asset.url === setting.url,
+        )
+      ) {
+        setting.url = `https://tadazz.com${setting.url}`
+      }
       admitAudio(setting.url)
     }
   }

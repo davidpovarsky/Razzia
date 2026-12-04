@@ -15,6 +15,7 @@ import {
 import { createFullShowConsumerV3 } from "../../src/mcp-app/client/full-show-frame.ts"
 import { createFullShowPlayback } from "../../src/mcp-app/client/full-show-playback.ts"
 import { fullShowVotingVolume } from "../../src/mcp-app/client/full-show-audio.ts"
+import { getNativeShowLibrary } from "../../src/core/show-library/native-library.ts"
 import { tadaShowV1Schema } from "../../src/core/show-authoring-schema.ts"
 import { after, before, test } from "node:test"
 import { createFirstPartyOAuth } from "../../src/mcp-app/first-party/oauth.ts"
@@ -1194,4 +1195,91 @@ test("semantic silhouette projection survives the actual full-show wire without 
     JSON.stringify(wire),
     /PRIVATE_NOTE_|FUTURE_QUESTION_[0134]|authoredShowJson|accountId|grantId/u,
   )
+})
+
+test("full-show accepts every exact advertised native theme version", async () => {
+  const root = resolve(fileURLToPath(new URL("../../../", import.meta.url)))
+  const manifestPath =
+    process.env.TADAZZ_MCP_VERSION_ASSET_MANIFEST ??
+    fileURLToPath(
+      new URL(
+        "../../src/mcp-app/widget/dist/full-show-artifact.json",
+        import.meta.url,
+      ),
+    )
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"))
+  const assets = createBuiltinAssetResolver({
+    origin: "https://tadazz.com",
+    publicAssets: manifest.publicAssets,
+    verifyCurrentAsset(entry) {
+      const file = resolve(root, entry.path)
+      const stat = lstatSync(file)
+      if (!stat.isFile() || stat.isSymbolicLink()) return false
+      const bytes = readFileSync(file)
+      return (
+        bytes.length === entry.bytes &&
+        createHash("sha256").update(bytes).digest("hex") === entry.sha256
+      )
+    },
+  })
+  for (const family of [...getNativeShowLibrary().families].sort(
+    (a, b) =>
+      Number(b.ref.id === "family-mixup" && b.ref.version === "1.1.0") -
+      Number(a.ref.id === "family-mixup" && a.ref.version === "1.1.0"),
+  )) {
+    const data = show(
+      `Exact native theme ${family.ref.id} ${family.ref.version}`,
+    )
+    const trustedDefaults = tadaShowV1Schema.parse({
+      ...data,
+      defaults: { showTheme: family.ref },
+    }).defaults
+    const authoring = { ...policy, trustedDefaults, semantic: { assets } }
+    const drafts = issuer.draftRepository(authoring)
+    const normalized = normalizeDraft(JSON.stringify(data), authoring)
+    const record = await drafts.create(a, normalized, mutation(normalized))
+    const preview = createFullShowPreviewPortV3(
+      { drafts, authoring },
+      { rendererBuildId, assertAssets: () => Promise.resolve() },
+    )
+    const initial = await preview
+      .render(a, selection(record))
+      .catch((cause) => {
+        throw new Error(
+          `Native theme ${family.ref.id}@${family.ref.version} initial frame`,
+          { cause },
+        )
+      })
+    for (const chapter of initial.inventory.chapters.filter(
+      (item) => item.questionOrdinal === 1,
+    )) {
+      const frame = await preview.render(a, {
+        ...selection(record),
+        chapterId: chapter.id,
+      })
+      assert.equal(frame.theme.id, family.ref.id)
+      assert.equal(frame.theme.version, family.ref.version)
+      assert.equal(frame.theme.definitionSha256, family.definitionSha256)
+      assert.equal(frame.theme.rendererId, family.definition.rendererId)
+      assert.equal(frame.inventory.selectedChapterId, chapter.id)
+      assert(frame.content.kind === "question")
+      assert.equal(frame.content.frame.phase, chapter.kind)
+      assert.equal(
+        fullShowFrameV3Schema.safeParse({
+          ...frame,
+          theme: { ...frame.theme, version: "99.0.0" },
+        }).success,
+        false,
+      )
+    }
+    if (family.ref.id === "razzia-original") {
+      assert.equal(
+        fullShowFrameV3Schema.safeParse({
+          ...initial,
+          theme: { ...initial.theme, version: "1.1.0" },
+        }).success,
+        false,
+      )
+    }
+  }
 })

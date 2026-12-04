@@ -9,6 +9,7 @@ import {
   createBuiltinAssetResolver,
   type BuiltinPublicAssetPin,
 } from "../../src/mcp-app/native-host/builtin-asset-policy.ts"
+import { getNativeShowLibrary } from "../../src/core/show-library/native-library.ts"
 import { REVIEWED_BUILTIN_ASSETS } from "../../src/mcp-app/native-host/reviewed-builtin-assets.ts"
 import {
   semanticAssetChoiceSchema,
@@ -485,4 +486,36 @@ test("bounded discovery localizes the reviewed five pictures and never admits ge
     assets.resolveAsset({ ...choice.ref, assetId: "uploaded-svg" }, selected),
     undefined,
   )
+})
+
+test("reviewed assets follow exact registered upgraded versions without cross-version grants", () => {
+  const assets = factory()
+  for (const family of getNativeShowLibrary().families.filter(
+    (item) => item.ref.version !== "1.0.0",
+  )) {
+    for (const purpose of ["background", "audio"] as const) {
+      const selected: SemanticAssetContext = {
+        ...context(purpose, family.ref.id),
+        theme: family.ref,
+      }
+      const previous = assets.listAssets(context(purpose, family.ref.id), "en")
+      const choices = assets.listAssets(selected, "en")
+      assert.equal(choices.length, previous.length)
+      for (const choice of choices) {
+        assert.equal(choice.ref.theme.version, family.ref.version)
+        assert(assets.resolveAsset(choice.ref, selected))
+        assert.equal(
+          assets.resolveAsset(choice.ref, context(purpose, family.ref.id)),
+          undefined,
+        )
+        assert.equal(
+          assets.resolveAsset(choice.ref, {
+            ...selected,
+            theme: { ...family.ref, version: "99.0.0" },
+          }),
+          undefined,
+        )
+      }
+    }
+  }
 })

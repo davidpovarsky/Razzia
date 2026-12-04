@@ -1,5 +1,5 @@
 import { REVIEWED_BUILTIN_ASSETS } from "./reviewed-builtin-assets.ts"
-import { isOriginalThemeId } from "../../core/show-themes/original-theme-families.ts"
+import { findNativeShowLibraryFamily } from "../../core/show-library/native-library.ts"
 import type {
   ResolvedSemanticAsset,
   SemanticAssetChoice,
@@ -128,10 +128,7 @@ function currentContext(context: SemanticAssetContext): boolean {
     (context.operation === "store" ||
       context.operation === "preview" ||
       context.operation === "json-reference-export") &&
-    context.theme.version === "1.0.0" &&
-    (context.theme.id === "tadazz-classic" ||
-      context.theme.id === "razzia-original" ||
-      isOriginalThemeId(context.theme.id))
+    Boolean(findNativeShowLibraryFamily(context.theme))
   )
 }
 

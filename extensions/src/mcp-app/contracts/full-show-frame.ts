@@ -15,9 +15,11 @@ import {
 import {
   SHOW_THEME_SLOTS,
   SHOW_THEME_AUDIO_EVENTS,
+  themeVersionSchema,
 } from "../../core/show-themes/selection.ts"
 import { nativePreviewVisualSettingsV2Schema } from "../../core/show-library/native-preview-renderer-v2-schema.ts"
 import { digest } from "./schemas.ts"
+import { findNativeShowLibraryFamily } from "../../core/show-library/native-library.ts"
 import {
   ORIGINAL_THEME_IDS,
   isOriginalThemeId,
@@ -126,7 +128,7 @@ export const fullShowPresentationV3Schema = z.strictObject({
 export const fullShowThemeV3Schema = z
   .strictObject({
     id: z.enum(["tadazz-classic", "razzia-original", ...ORIGINAL_THEME_IDS]),
-    version: z.literal("1.0.0"),
+    version: themeVersionSchema,
     definitionSha256: digest,
     audio: z
       .partialRecord(z.enum(SHOW_THEME_AUDIO_EVENTS), audioSelection)
@@ -148,6 +150,14 @@ export const fullShowThemeV3Schema = z
     ),
   })
   .superRefine((theme, ctx) => {
+    // Match an exact bundled version. Catalog upgrades must not be rejected by
+    // a stale literal, and an arbitrary semantic version grants no renderer.
+    if (!findNativeShowLibraryFamily(theme)) {
+      ctx.addIssue({
+        code: "custom",
+        message: "full-show:unregistered-theme-version",
+      })
+    }
     const legacyRenderer =
       theme.id === "tadazz-classic"
         ? "tadazz-classic-stage"
