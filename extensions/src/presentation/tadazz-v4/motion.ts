@@ -1078,6 +1078,11 @@ export class TadazzV4Motion {
           badge.style.opacity = "0"
           badge.setAttribute("aria-hidden", "true")
         }
+        // An implicit color transition must not freeze at its old verdict style.
+        // The authored WAAPI choreography is separate and remains untouched.
+        for (const animation of slot.getAnimations({ subtree: true })) {
+          if ("transitionProperty" in animation) animation.cancel()
+        }
       }
     }
     conceal()
