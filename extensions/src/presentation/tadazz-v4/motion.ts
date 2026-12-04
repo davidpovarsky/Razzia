@@ -1014,7 +1014,9 @@ export class TadazzV4Motion {
         [
           {
             opacity: 0,
-            transform: "translate3d(0,24px,0) scale(.8)",
+            transform: this.config.originalFamily === "family-mixup"
+              ? "none"
+              : "translate3d(0,24px,0) scale(.8)",
           },
           {
             opacity: 1,
@@ -1100,7 +1102,20 @@ export class TadazzV4Motion {
             delay: winnerTagDelay,
           },
         )
-        if (this.config.originalFamily === "family-mixup") return
+        if (this.config.originalFamily === "family-mixup") {
+          if (slot.classList.contains("is-correct")) {
+            this.animate(
+              query(slot, ".fm-answer-title .stage-fit-text") ?? query(slot, ".fm-answer-image"),
+              [
+                { scale: 1, filter: "none" },
+                { scale: 1.07, filter: "brightness(1.22)", offset: 0.42 },
+                { scale: 1, filter: "none" },
+              ],
+              { duration: 950, delay: winnerLiftDelay, easing: V4_EASE_DRAMATIC },
+            )
+          }
+          return
+        }
         this.animate(
           slot,
           [
