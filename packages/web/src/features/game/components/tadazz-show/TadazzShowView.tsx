@@ -754,6 +754,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const packageReveal = usePackageRevealClock({
     active: Boolean(theme.definition.sandbox) && scene.kind === "results",
     identity: packageRevealIdentity,
+    transportKey: socket.id,
     elapsedMs: resultPlaybackElapsed(extensionState, sampledServerClockOffset),
     startedAt:
       extensionState?.phase === "responses"
@@ -768,6 +769,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   })
   usePackageRevealAudio({
     identity: packageRevealIdentity,
+    transportKey: socket.id,
     stage: packageReveal.stage,
     elapsedMs: packageReveal.elapsedMs,
     enabled: Boolean(theme.definition.sandbox) && role !== "player",
@@ -1706,6 +1708,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     overlay={overlay}
                     reducedMotion={reduced}
                     livePlayback={{
+                      transportKey: socket.id,
                       paused: isPaused,
                       countdownRemainingMs: pausedCountdownRemainingMs,
                       resultElapsedMs: resultPlaybackElapsed(
