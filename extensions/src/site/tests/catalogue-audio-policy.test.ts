@@ -139,6 +139,25 @@ describe("catalogue uses the game's shared audio configuration", () => {
     },
   )
 
+  it.each([0, 1200])(
+    "keeps an authored scene fade of %s milliseconds",
+    (fadeMs) => {
+      expect(
+        resolveCatalogueAudioTrack({
+          slot: "leaderboard",
+          audio: audio(),
+          sceneAudio: {
+            mode: "custom",
+            url: "/media/scene.mp3",
+            volume: 0.19,
+            loop: false,
+            fadeMs,
+          },
+        })?.fadeMs,
+      ).toBe(fadeMs)
+    },
+  )
+
   it("retains an authored stage maximum duration for the playback owner", () => {
     const base = audio()
     base.soundtrack!.voting!.maxDurationMs = 1400

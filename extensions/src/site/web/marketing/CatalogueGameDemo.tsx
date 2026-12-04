@@ -150,10 +150,12 @@ function CataloguePlayer({
     // Start/Replay is the explicit playback gesture. Commit the audio owner
     // inside that gesture while preserving a deliberate mute for this game.
     flushSync(() => setSound(true))
+    unlockAudio()
   }
   const toggleSound = () => {
     soundPreference.current = !sound
     flushSync(() => setSound(!sound))
+    if (!sound) unlockAudio()
   }
   const [reducedMotion, setReducedMotion] = useState(false)
   const mounted = useRef(true)
@@ -224,7 +226,7 @@ function CataloguePlayer({
     visualSlot,
     activeCard?.background,
   )
-  const { playEffect, musicUrl } = useCatalogueAudio({
+  const { playEffect, musicUrl, audioPlayer, unlockAudio } = useCatalogueAudio({
     enabled: sound,
     slot:
       phase === "checkpoint" && currentAuthoredScene?.kind === "answerRecap"
@@ -844,6 +846,7 @@ function CataloguePlayer({
         aria-label={t(demo.metadata.title)}
         style={showThemeStyle(theme)}
       >
+        {audioPlayer}
         <style>{nativeStageCss}</style>
         <GameViewer
           onClose={onClose}
