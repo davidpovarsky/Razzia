@@ -489,7 +489,7 @@ export type LobbyPhoneRegion = z.infer<typeof lobbyPhoneRegionSchema>
 export const defaultLobbyPresentation = {
   joinMode: "phone-only",
   phoneRegion: "uk",
-  showPin: false,
+  showPin: true,
   playerDisplay: "registered",
 } as const satisfies LobbyPresentation
 

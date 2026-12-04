@@ -15,6 +15,7 @@ export const gamePreviewCss = `
 .game-preview-audition>label{display:grid;gap:6px;flex:1 1 14rem;min-width:0}
 .game-preview-audition select{width:100%;min-width:0;min-height:44px;margin:0;color:inherit;background:var(--preview-surface);border:1px solid var(--preview-border);padding:6px;border-radius:4px}
 .game-preview-timeline{position:relative;flex:1 1 12rem;min-width:0}
+.game-preview-slide-picker{display:block;max-width:min(100%,24rem);width:100%;padding:4px 8px;margin:0 0 5px;border:1px solid #ffffff45;border-radius:6px;background:#201833;color:#fff;font-size:12px;text-overflow:ellipsis}
 .game-preview-timeline input{display:block;width:100%;height:20px;margin:0;touch-action:none;cursor:pointer;accent-color:var(--preview-action)}
 .game-preview-timeline input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .game-preview-timeline output{display:block;font-size:11px;line-height:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
