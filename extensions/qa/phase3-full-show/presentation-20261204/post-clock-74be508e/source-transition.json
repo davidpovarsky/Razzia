@@ -1,0 +1,30 @@
+{
+  "from": "e7074437a8f29fb30d02e154189b445a6530d4bf",
+  "to": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "changed": [
+    "extensions/src/presentation/package-runtime/reveal-clock.test.ts",
+    "extensions/src/presentation/package-runtime/reveal-clock.ts",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts",
+    "extensions/src/presentation/show-library-preview/razzia-application-stage.tsx",
+    "extensions/src/presentation/tadazz-v4/live-playback.test.ts",
+    "extensions/src/presentation/tadazz-v4/live-playback.ts",
+    "extensions/src/presentation/tadazz-v4/motion.ts",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+    "extensions/src/presentation/tadazz-v4/types.ts",
+    "packages/common/src/types/game/socket.ts",
+    "packages/web/src/features/game/components/states/Result.tsx",
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+    "packages/web/src/features/game/stores/player.tsx",
+    "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx",
+    "packages/web/src/pages/party/$gameId.tsx"
+  ],
+  "added": [
+    "packages/web/src/features/game/utils/player-presentation.test.ts",
+    "packages/web/src/features/game/utils/player-presentation.ts"
+  ],
+  "removed": [],
+  "oldRendererBuildId": "6f6c4972b0d8086b4a82929b072b1c4417542af225fdef09472c85b206d56e3d",
+  "newRendererBuildId": "2d39d00da90cf59b3375cd750649d52462e563c090240059d648461e15a782bb",
+  "physicalSourcesMatchProductPin": true,
+  "sourcePinMismatches": []
+}

@@ -1,0 +1,1212 @@
+{
+  "kind": "real issuer + official MCP client + AppBridge + sandboxed native Stage",
+  "claim": "Isolated fixture validation; not ChatGPT installation or production consent",
+  "sha": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "widgetManifestSha256": "6fd662937fa7ed5e457df62be10b7cd7b0a7073a1d672dfd5832cb7b0bc712d8",
+  "widgetHtmlSha256": "1c93ba40fa3959394467862e73f2a6263449670618c669dbb063c6285aa9fe5e",
+  "sourceHashesUnchanged": true,
+  "diagnosticMode": "version-admission",
+  "productionChanged": false,
+  "customerMountAccessed": false,
+  "oauthSession": {
+    "kind": "actual-issuer-oauth-refresh",
+    "scheduler": "wall-clock",
+    "accessTokenLifetimeSeconds": 300,
+    "refreshCount": 0,
+    "rejected": false,
+    "automaticReauthorization": false,
+    "refreshes": []
+  },
+  "network": "none",
+  "transport": "Loopback HTTP plus exact hash-verified public-asset interception; no outbound network",
+  "outboundDenied": [],
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "148.0.7778.97",
+      "outcomes": [
+        {
+          "name": "chromium / family-mixup@1.1.0 version admission, localized phases and native audio",
+          "status": "FAIL",
+          "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R\", waiting until \"load\"\n",
+          "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+          "budgetMs": 180000,
+          "ms": 13840
+        },
+        {
+          "name": "chromium / royal-quiz@1.0.0 version admission, localized phases and native audio",
+          "status": "FAIL",
+          "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG\", waiting until \"load\"\n",
+          "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+          "budgetMs": 180000,
+          "ms": 11723
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "qaBackend": "headless",
+      "headless": true,
+      "outcomes": [
+        {
+          "name": "webkit / family-mixup@1.1.0 version admission, localized phases and native audio",
+          "status": "FAIL",
+          "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('html[data-host-ready=true]') to be visible\n",
+          "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('html[data-host-ready=true]') to be visible\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:960:58)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+          "budgetMs": 180000,
+          "ms": 20004
+        },
+        {
+          "name": "webkit / royal-quiz@1.0.0 version admission, localized phases and native audio",
+          "status": "FAIL",
+          "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=kqTi4ayr1-kESypMa_W7rjpW\", waiting until \"load\"\n",
+          "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=kqTi4ayr1-kESypMa_W7rjpW\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+          "budgetMs": 180000,
+          "ms": 11954
+        }
+      ]
+    }
+  ],
+  "registeredVersionAdmission": [
+    {
+      "theme": "tadazz-classic@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "8c02f48f298894cef9a05cd5ec96ce2a24b409e6438899e9408e458659c1512d",
+      "definitionSha256": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+      "rendererId": "tadazz-classic-stage"
+    },
+    {
+      "theme": "tadazz-classic@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "389b505f9801a88effd574d0e06a7b27788f918f2ba131a2600614db3b1f1315",
+      "definitionSha256": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+      "rendererId": "tadazz-classic-stage"
+    },
+    {
+      "theme": "tadazz-classic@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "2654464d43d1e0397987779dca0aec76498893befa861203d7e5c46ce68bc5d7",
+      "definitionSha256": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+      "rendererId": "tadazz-classic-stage"
+    },
+    {
+      "theme": "tadazz-classic@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "083fe2f3376bc122866fa940b010e38e9a52939177f5962032fd1e1a228afa7d",
+      "definitionSha256": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+      "rendererId": "tadazz-classic-stage"
+    },
+    {
+      "theme": "tadazz-classic@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "25577723dd068ec1ba5686cef2dfa4c0675bb6f1caf9eeb5b46607ae6630a67f",
+      "definitionSha256": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+      "rendererId": "tadazz-classic-stage"
+    },
+    {
+      "theme": "razzia-original@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "b0119954e5a5614fbc52e9cdcc07c7dc141f0f4caa1ba36a300591cd452129b0",
+      "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+      "rendererId": "razzia-native-stage"
+    },
+    {
+      "theme": "razzia-original@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "a11f20755e2676b3f6bf740bb8211d58cbcb73ac84a5f52cd3ff44a05438e42b",
+      "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+      "rendererId": "razzia-native-stage"
+    },
+    {
+      "theme": "razzia-original@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "5f08179b55b07b97351915bc08373c9844e0a81814bc017cc8377a0544e41dfa",
+      "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+      "rendererId": "razzia-native-stage"
+    },
+    {
+      "theme": "razzia-original@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "e162e0f8afc1c7bcc7bc8eb6778910bac9641c1d893c2e8c00bd3b7fe5adaa9f",
+      "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+      "rendererId": "razzia-native-stage"
+    },
+    {
+      "theme": "razzia-original@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "f6695ae0911a4ca0a3601badda23190620fd6a0a576c0bbda6902f43c38682e1",
+      "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+      "rendererId": "razzia-native-stage"
+    },
+    {
+      "theme": "royal-quiz@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "fb7fcc65d94385aec1826489bb280f74f7db26557a9945085bba3929c19df94a",
+      "definitionSha256": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "845f7d955a4f674b129f667a594b554327133d155bea8610aea752062065cb43",
+      "definitionSha256": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "56099357c9b62a7337db084f93faf8f9c036d897f281d9884e9c4d3ba80f8ec4",
+      "definitionSha256": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "a7dfe1751fe2d75318bef78655475a922a3537db1496f2f7f8ddd6f739b083b8",
+      "definitionSha256": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "3b05b0b04725030cae16b7bcfd5c131addc5936f5fee9726be8971b9dd67b290",
+      "definitionSha256": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "dc1fd5867f37f728fc7ec073dae2fbd5c5bec85ca00dcb9b2f01240d58cf206c",
+      "definitionSha256": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "6006a2ac369f9b1ab5425bad9133f678cd53464bf4998cb479594bc50803fd61",
+      "definitionSha256": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "610f3e137c8f66997c9eecf12b28d76e8fc1a617819e2049bc3d56ad718dd141",
+      "definitionSha256": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "d5a03cdce8ed13e8239c2b55b343011cc0d59480312f68440ae56d7a82e9cff1",
+      "definitionSha256": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "1981933fca2078b07607769d6ffe20e43c7481cac09a556069caf55476142645",
+      "definitionSha256": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "98602304e593a83a78cec6f69ab1f4da4055dbc660a0162afbe9d3629dff3e48",
+      "definitionSha256": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "15237bb790bda6fed721b292db83c55a0470a5d93382d7ad4390e2098392d1dd",
+      "definitionSha256": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "ae225f553024d5d055b5c09b2d729df756b2bc2003d0398aefecf4d022b5a205",
+      "definitionSha256": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "41245bed9604161e14aa81638b4e0bf58ba706028f07efa1eb7d8f1fcf123944",
+      "definitionSha256": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "6c77fae1b52b39ef7bdb5d5334d62c285c82fabd900753720008001758c1e363",
+      "definitionSha256": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "2db9fabc367cd73a85165add65b35de5e3bf768c7ab393591f3d46474744ca33",
+      "definitionSha256": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "f3c7d79b7c576b8cdd35b5e52c176bea137c2a807d65dd09a2e04398e5fe9a8b",
+      "definitionSha256": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "8efc2a512a962b7e82efdcc95e982140ad21d15187dbd0926c5d062711b6b8c1",
+      "definitionSha256": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "c14289de0774af59c7884e53c13b2766a98faa7931b1f72347f14ed71e19f9ce",
+      "definitionSha256": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "80d79c34a6a78774a078563378f077112a1b8e4b2852258d8e5bd4bbfabddf27",
+      "definitionSha256": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "crystal-future@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "f5926e9424a631f29527164014640fdfd876169c387812a9ea9eec6e25b62436",
+      "definitionSha256": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "crystal-future@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "d3620e6cb4c97798f1db8adc6307d93687e029d3fb870bd17c5bc8ccd83fbb27",
+      "definitionSha256": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "crystal-future@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "c9bcf35091805b132e6542727e6b765ba5d0a29b2b16d603ca47357c74130d9b",
+      "definitionSha256": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "crystal-future@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "7fd524e3888d279cd872fe9da8658d5a21eaaff6c222ec27b7bf03d1d8c00c62",
+      "definitionSha256": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "crystal-future@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "2f2acbeb2d434645d34cd7e474691e38445e8cb901a008dfb6d85021951095fb",
+      "definitionSha256": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "carnival-pop@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "1aaa82c551fc66ff015ffb7d655a212e2dc5263f2c0e5934c5d0de1574f4f3fe",
+      "definitionSha256": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "carnival-pop@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "0805109476d7f2c73b2faddccac052f962eac4a6f4e75ead51b0d20a05b64965",
+      "definitionSha256": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "carnival-pop@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "1accac3cf1b86cc98c35b021bf3e3c0cc360493fa793f13b35ec8f2b6a413ac0",
+      "definitionSha256": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "carnival-pop@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "4e5b2cb4d63e31684f88fd88d0f443cbbb584d88ac40f4cc66e352d8dbb90894",
+      "definitionSha256": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "carnival-pop@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "6f7dcb13854e5272dd79321266f8d5b6fdf308ebde2118a1de20e27916b70de9",
+      "definitionSha256": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "ea7b0f5cae2101757ee614b0f8bc1d94ea3954c7f978c45283dd518cb553d1ec",
+      "definitionSha256": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "d14e8c36f5e31b253e2d0018e35dc9bbb62894d24f55a1f0296fdefe7f8b8848",
+      "definitionSha256": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "4743dae202f0fc9b51e3886bace3c10b62e8449ebfa01be84dcea052e4d86ff4",
+      "definitionSha256": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "083efec8840060b524281bc6d86485df0f9e927492e9c40b09bb3046253c0448",
+      "definitionSha256": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "17d22d9801847767626c4ba876633a6011918b95433e7758b7c92c94721436f0",
+      "definitionSha256": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "ba652b047e8997cd1075f9ee6b4555ff97461b0295e5665da77c29b12232726b",
+      "definitionSha256": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "48973894edeb09e6f932e38757ac7435eaccfc4a388080bc16698cf458101de1",
+      "definitionSha256": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "7190dfa9f1bee10956bb3699b747ae6c04089127a357a7448b62657e77d3dd76",
+      "definitionSha256": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "74a50d45ff0ebebc2d52730bf3aa755c0631df115beba4e9d13dc8a351605131",
+      "definitionSha256": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "6c52856a13a0073781eb22f71892cff9e005bc364e5066780b27c6f8b3ea60bb",
+      "definitionSha256": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "7d98df0388c9e0f0c7fbab27acbceb0b8d2fc5e82e2d5f4407903882a84619b4",
+      "definitionSha256": "2ddccfde679843299b51479bef2e9edf6c11bcaad1dab3b8601bb24a60a7681f",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "dbd861ac342b2404b4b1e9b61e030a5dbb1fe8c4f3d8b65a2323deb19e66d7b3",
+      "definitionSha256": "2ddccfde679843299b51479bef2e9edf6c11bcaad1dab3b8601bb24a60a7681f",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "f76eea890005844e0d547d30d297a90c946600d95d4e9ff56a869b5a0cd996e6",
+      "definitionSha256": "2ddccfde679843299b51479bef2e9edf6c11bcaad1dab3b8601bb24a60a7681f",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "5f6e028e663788064332cc8fc62243fe4c593da4b0d08f88bee141f9575be50c",
+      "definitionSha256": "2ddccfde679843299b51479bef2e9edf6c11bcaad1dab3b8601bb24a60a7681f",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "royal-quiz@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "3d6c9a066c5134f397b358d21c91c832931f4426f7f0f4b5456d8d64fefbd771",
+      "definitionSha256": "2ddccfde679843299b51479bef2e9edf6c11bcaad1dab3b8601bb24a60a7681f",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "35708568d1e837cd7b20987009954a22ed16d26e7b7e13e9c7dd58a8e47b470e",
+      "definitionSha256": "72e5c06a03eb9aa83c9c771f6f3ed5600baa72b360b54ebf4025246d66bb0ccc",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "59eb70d9e550bcceadf6783e7519bc18e9f34e927f578c62a8c91cd5ccdbe582",
+      "definitionSha256": "72e5c06a03eb9aa83c9c771f6f3ed5600baa72b360b54ebf4025246d66bb0ccc",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "e4c0c27eae35c996ae8dac89146195398473c2796d670060d0bc171a6ad3b20b",
+      "definitionSha256": "72e5c06a03eb9aa83c9c771f6f3ed5600baa72b360b54ebf4025246d66bb0ccc",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "38f9db5b984ec48f4b15d3cc4186635f913715b1d3b2da4db35b1ff84a5c472a",
+      "definitionSha256": "72e5c06a03eb9aa83c9c771f6f3ed5600baa72b360b54ebf4025246d66bb0ccc",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "neon-arcade@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "6cb6cbacc88654ba7a9cca31cece8323d48dac18b89044ed96beedbff1b3d637",
+      "definitionSha256": "72e5c06a03eb9aa83c9c771f6f3ed5600baa72b360b54ebf4025246d66bb0ccc",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "812df6e4e3517f88fb736f21e313a80a4e2b22f03e114a433b77a09e0f2f718a",
+      "definitionSha256": "c82a3e9dc27a6f8a07f7223eed6b659de9132a762253ea855c29ff26cbcde1ab",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "0c161abe9b7e02723a0708148b47bfdde6994fe0e13b6632ff98ea41656e93ed",
+      "definitionSha256": "c82a3e9dc27a6f8a07f7223eed6b659de9132a762253ea855c29ff26cbcde1ab",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "ad83cd564f9b5c232bf4ad8a0901e06c1d4ea34109efef7bda856faa9a866e64",
+      "definitionSha256": "c82a3e9dc27a6f8a07f7223eed6b659de9132a762253ea855c29ff26cbcde1ab",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "aa708b8a7110b1f467dff0d400ee356163cea6536c2d2d0fb0998bdc095a8563",
+      "definitionSha256": "c82a3e9dc27a6f8a07f7223eed6b659de9132a762253ea855c29ff26cbcde1ab",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "retro-tv@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "097b0b0842514a822f8eac0f35187bf602519ad25ccd71241c6cb44d99dd87ca",
+      "definitionSha256": "c82a3e9dc27a6f8a07f7223eed6b659de9132a762253ea855c29ff26cbcde1ab",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "f1ae4261b300dbf999f33e04d42b53bebc844141de2ba2da3d25ee569ab7c724",
+      "definitionSha256": "a47e10ffeaf93fb65102dde7a71fc101ccc049b5662da0bfbe91022735dc123a",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "2d7a2703173df6aeda7a046a5e2bc30482238c5720c90f7d8e654fd5d1b930e5",
+      "definitionSha256": "a47e10ffeaf93fb65102dde7a71fc101ccc049b5662da0bfbe91022735dc123a",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "c455fd77e3f4b0f7aa673036b14579d29e1c5b2d1ae2eb53532c67d9168c6e0c",
+      "definitionSha256": "a47e10ffeaf93fb65102dde7a71fc101ccc049b5662da0bfbe91022735dc123a",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "8d2c02dde4d4d8b85a1b35d055c2cf20cf89eb0b046b756ebe86fce8f2d87c62",
+      "definitionSha256": "a47e10ffeaf93fb65102dde7a71fc101ccc049b5662da0bfbe91022735dc123a",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "magic-storybook@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "fd3de2164036ad64d6d0d80c086e0a9c4f972c75028b103a63c4de018ea45aac",
+      "definitionSha256": "a47e10ffeaf93fb65102dde7a71fc101ccc049b5662da0bfbe91022735dc123a",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "93cddcc2e0824753eba76bd4441074e03da3dada86fa981a7708d525599110b6",
+      "definitionSha256": "bf282cc2c0c1dec1508471c80bfba7c1edbcfd3ec25e9683b0a25f0bf04bed78",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "f7a982fa965716da612bba77a7b8d2d137cb1f952bd789b77aacf8b0b8ec5fee",
+      "definitionSha256": "bf282cc2c0c1dec1508471c80bfba7c1edbcfd3ec25e9683b0a25f0bf04bed78",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "1c51c14e52d073ac5f4e5dd2dfa3b5017e313845649e5668c631ce417d5b29f7",
+      "definitionSha256": "bf282cc2c0c1dec1508471c80bfba7c1edbcfd3ec25e9683b0a25f0bf04bed78",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "59589ac4bded7f7e756555403b2125c8c52ac3c5da51cb22f3e559500d169368",
+      "definitionSha256": "bf282cc2c0c1dec1508471c80bfba7c1edbcfd3ec25e9683b0a25f0bf04bed78",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "sports-arena@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "ec2ba3ceb3d8dd9fb2596c2fe8b3ba5928d197293f002173f3df27b8e4dc9d77",
+      "definitionSha256": "bf282cc2c0c1dec1508471c80bfba7c1edbcfd3ec25e9683b0a25f0bf04bed78",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "1f0d16dd04a980672903c09c26e999a36426ef129c8f33387865aca27a77852b",
+      "definitionSha256": "f2035b77061335119f79f5d785421585cbedcccc1af8a97157abf6a86e741712",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "97156e392909ba5903b946ce2effc23fae7c0d51e200204c85f0775ff0c6f20d",
+      "definitionSha256": "f2035b77061335119f79f5d785421585cbedcccc1af8a97157abf6a86e741712",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "9643e20fd73d43f502ebcd350bacba4baf97c3dacc31078a224d2bb551560044",
+      "definitionSha256": "f2035b77061335119f79f5d785421585cbedcccc1af8a97157abf6a86e741712",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "2fbd8e1f9c3c969e86b9af5ef554b7864dd8d92e74032cacd8413bfd99eeac65",
+      "definitionSha256": "f2035b77061335119f79f5d785421585cbedcccc1af8a97157abf6a86e741712",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "mystery-noir@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "53404813237d6af6b819442f7cb91ba337edfc6e25db30f2f5c4c0f517cc2928",
+      "definitionSha256": "f2035b77061335119f79f5d785421585cbedcccc1af8a97157abf6a86e741712",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "b8674c9b6e857ff1b7e77627e0f254199a34e81b0bd95e6bfd01de1603d0027d",
+      "definitionSha256": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "b97d550f2751f189f3d693b2e3f4ebbeb11263af4e0403af80c7d5c4c0a5d4b3",
+      "definitionSha256": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "e53373f16f8aabbceed08db6f0edc05c80e614f064d959ebd35596fc87ecc37e",
+      "definitionSha256": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "95925dfaefefd2825da8828dd2a163a3bc6f84988c5ab736c549ebf471a12d01",
+      "definitionSha256": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.0.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "5297765cd777fafe90d0ebd1ce0eb620292a41519b5ef763b4d607d6d6eaa7e0",
+      "definitionSha256": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "frameDigest": "4bf42c8ae8502b22de5559cbc859bdd0ad6bca685a19f08a5f86eb33daec1b41",
+      "definitionSha256": "cc06cbb6b1257ee36a2ac5f52390880fd43dd53fadb7f768e76a63cb9211cd54",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "frameDigest": "f3f73e4019713fac41eafcdb28b3b8a88d388e2f1c7bbfa888df3cc380bc044b",
+      "definitionSha256": "cc06cbb6b1257ee36a2ac5f52390880fd43dd53fadb7f768e76a63cb9211cd54",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "frameDigest": "3637259c2abcd466391544986d67fd21f8571675375db34955ff6007d66a793d",
+      "definitionSha256": "cc06cbb6b1257ee36a2ac5f52390880fd43dd53fadb7f768e76a63cb9211cd54",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "frameDigest": "e535b8576a21072c0e778877ec4b97e5a777446195d02878ef968e260e98cc9c",
+      "definitionSha256": "cc06cbb6b1257ee36a2ac5f52390880fd43dd53fadb7f768e76a63cb9211cd54",
+      "rendererId": "tadazz-original-stage"
+    },
+    {
+      "theme": "family-mixup@1.1.0",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "frameDigest": "7ed240e5a82d3141a379bf1b5a9ffd94588942de9cfee11f45cdebc6c5d67d91",
+      "definitionSha256": "cc06cbb6b1257ee36a2ac5f52390880fd43dd53fadb7f768e76a63cb9211cd54",
+      "rendererId": "tadazz-original-stage"
+    }
+  ],
+  "requestedRefs": [
+    "family-mixup@1.1.0",
+    "royal-quiz@1.0.0"
+  ],
+  "requestedLocales": [
+    "he",
+    "en"
+  ],
+  "requiredChecks": [
+    "sdk / all registered version refs / five phases",
+    "chromium / family-mixup@1.1.0 version admission, localized phases and native audio",
+    "chromium / royal-quiz@1.0.0 version admission, localized phases and native audio",
+    "webkit / family-mixup@1.1.0 version admission, localized phases and native audio",
+    "webkit / royal-quiz@1.0.0 version admission, localized phases and native audio"
+  ],
+  "failureCount": 4,
+  "rendererBuildId": "2d39d00da90cf59b3375cd750649d52462e563c090240059d648461e15a782bb",
+  "artifactSha256": "1c93ba40fa3959394467862e73f2a6263449670618c669dbb063c6285aa9fe5e",
+  "entries": [
+    {
+      "name": "sdk / all registered version refs / five phases",
+      "status": "PASS",
+      "budgetMs": 300000,
+      "ms": 109541
+    },
+    {
+      "name": "chromium / family-mixup@1.1.0 version admission, localized phases and native audio",
+      "status": "FAIL",
+      "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R\", waiting until \"load\"\n",
+      "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+      "budgetMs": 180000,
+      "ms": 13840
+    },
+    {
+      "name": "chromium / royal-quiz@1.0.0 version admission, localized phases and native audio",
+      "status": "FAIL",
+      "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG\", waiting until \"load\"\n",
+      "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+      "budgetMs": 180000,
+      "ms": 11723
+    },
+    {
+      "name": "webkit / family-mixup@1.1.0 version admission, localized phases and native audio",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('html[data-host-ready=true]') to be visible\n",
+      "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('html[data-host-ready=true]') to be visible\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:960:58)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+      "budgetMs": 180000,
+      "ms": 20004
+    },
+    {
+      "name": "webkit / royal-quiz@1.0.0 version admission, localized phases and native audio",
+      "status": "FAIL",
+      "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=kqTi4ayr1-kESypMa_W7rjpW\", waiting until \"load\"\n",
+      "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=kqTi4ayr1-kESypMa_W7rjpW\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9",
+      "budgetMs": 180000,
+      "ms": 11954
+    }
+  ],
+  "observations": [
+    {
+      "engine": "chromium",
+      "theme": "family-mixup@1.1.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:48:04.943Z",
+      "reason": "navigate host",
+      "url": "about:blank",
+      "status": "no-host",
+      "finishedAt": "2026-12-04T14:48:04.945Z"
+    },
+    {
+      "engine": "chromium",
+      "theme": "family-mixup@1.1.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:48:18.735Z",
+      "reason": "close version-admission context",
+      "url": "http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R",
+      "status": "drained",
+      "receipt": {
+        "documentId": "e6e45cc1-a075-4caa-a5ca-4fe431b7cffa",
+        "url": "http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R",
+        "status": "drained",
+        "startedAt": "2026-12-04T14:48:18.786Z",
+        "finishedAt": "2026-12-04T14:48:18.787Z",
+        "elapsedMs": 1,
+        "initial": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "remaining": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "sentReplies": 0,
+        "cancelledReplies": 0,
+        "rejectedNewCalls": 0,
+        "requestEvents": [
+          {
+            "at": "2026-12-04T14:48:17.174Z",
+            "path": "/qa/initial",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T14:48:18.704Z",
+            "path": "/qa/initial",
+            "status": "completed"
+          }
+        ],
+        "errors": []
+      },
+      "finishedAt": "2026-12-04T14:48:18.842Z"
+    },
+    {
+      "engine": "chromium",
+      "theme": "royal-quiz@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:48:24.695Z",
+      "reason": "navigate host",
+      "url": "about:blank",
+      "status": "no-host",
+      "finishedAt": "2026-12-04T14:48:24.695Z"
+    },
+    {
+      "engine": "chromium",
+      "theme": "royal-quiz@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:48:36.356Z",
+      "reason": "close version-admission context",
+      "url": "http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG",
+      "status": "drained",
+      "receipt": {
+        "documentId": "2f8c8d32-c2a0-4958-8e5c-f4f25b3041d9",
+        "url": "http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG",
+        "status": "drained",
+        "startedAt": "2026-12-04T14:48:37.882Z",
+        "finishedAt": "2026-12-04T14:48:37.895Z",
+        "elapsedMs": 12.199999988079071,
+        "initial": {
+          "http": 1,
+          "handlers": 0,
+          "initialization": 1,
+          "replies": 0,
+          "connecting": false
+        },
+        "remaining": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "sentReplies": 0,
+        "cancelledReplies": 0,
+        "rejectedNewCalls": 0,
+        "requestEvents": [
+          {
+            "at": "2026-12-04T14:48:36.152Z",
+            "path": "/qa/initial",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T14:48:37.892Z",
+            "path": "/qa/initial",
+            "status": "completed"
+          }
+        ],
+        "errors": []
+      },
+      "finishedAt": "2026-12-04T14:48:37.906Z"
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:48:48.414Z",
+      "reason": "navigate host",
+      "url": "about:blank",
+      "status": "no-host",
+      "finishedAt": "2026-12-04T14:48:48.414Z"
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:49:08.381Z",
+      "reason": "close version-admission context",
+      "url": "http://127.0.0.1:39445/host?scenario=N7H5J5V7yUeoRB_PujaYwE-P",
+      "status": "drained",
+      "receipt": {
+        "documentId": "5c56e536-5a50-4830-858f-1beacf1871b6",
+        "url": "http://127.0.0.1:39445/host?scenario=N7H5J5V7yUeoRB_PujaYwE-P",
+        "status": "drained",
+        "startedAt": "2026-12-04T14:49:08.759Z",
+        "finishedAt": "2026-12-04T14:49:10.541Z",
+        "elapsedMs": 1781,
+        "initial": {
+          "http": 1,
+          "handlers": 1,
+          "initialization": 0,
+          "replies": 1,
+          "connecting": false
+        },
+        "remaining": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "sentReplies": 1,
+        "cancelledReplies": 0,
+        "rejectedNewCalls": 0,
+        "requestEvents": [
+          {
+            "at": "2026-12-04T14:49:03.985Z",
+            "path": "/qa/initial",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T14:49:05.529Z",
+            "path": "/qa/initial",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T14:49:08.432Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T14:49:10.530Z",
+            "path": "/qa/call",
+            "status": "completed"
+          }
+        ],
+        "errors": []
+      },
+      "finishedAt": "2026-12-04T14:49:10.582Z"
+    },
+    {
+      "engine": "webkit",
+      "theme": "royal-quiz@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:49:16.948Z",
+      "reason": "navigate host",
+      "url": "about:blank",
+      "status": "no-host",
+      "finishedAt": "2026-12-04T14:49:16.948Z"
+    },
+    {
+      "engine": "webkit",
+      "theme": "royal-quiz@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T14:49:28.855Z",
+      "reason": "close version-admission context",
+      "url": "http://127.0.0.1:39445/host?scenario=kqTi4ayr1-kESypMa_W7rjpW",
+      "status": "drained",
+      "receipt": {
+        "documentId": "2387bfc3-943a-45ea-a02f-c8a327a8ea59",
+        "url": "http://127.0.0.1:39445/host?scenario=kqTi4ayr1-kESypMa_W7rjpW",
+        "status": "drained",
+        "startedAt": "2026-12-04T14:49:29.450Z",
+        "finishedAt": "2026-12-04T14:49:29.458Z",
+        "elapsedMs": 9,
+        "initial": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "remaining": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "sentReplies": 0,
+        "cancelledReplies": 0,
+        "rejectedNewCalls": 0,
+        "requestEvents": [],
+        "errors": []
+      },
+      "finishedAt": "2026-12-04T14:49:29.471Z"
+    }
+  ],
+  "rendererFixtures": [],
+  "calls": [
+    {
+      "name": "get_game_draft_summary",
+      "inputRevision": 1,
+      "inputDigest": "c23156c9fb4800b75a64fdeb329d2b375e56b2a917966b67c40b891492d6492d",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "c71a341d-6a56-49f0-b496-74c196aed2aa",
+        "data": {
+          "draftId": "cdfra1BvLzDjn9b4iMbU49ebT___nJLr",
+          "revision": 1,
+          "summary": {
+            "title": "Full show family-mixup@1.1.0 webkit",
+            "cardCount": 8,
+            "questionCount": 5,
+            "themeId": "family-mixup",
+            "themeVersion": "1.1.0",
+            "diagnostics": []
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "resources": [
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "path": "/tadazz-show/v4/tadazz-brand-logo.png",
+      "admitted": true
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "path": "/tadazz-show/family-mixup/stage-bright.webp",
+      "admitted": true
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "path": "/tadazz-show/family-mixup/family-emblem-jewish-20261203.webp",
+      "admitted": true
+    }
+  ],
+  "requestFailures": [],
+  "pageErrorEvents": [],
+  "qaRequestEvents": [
+    {
+      "at": "2026-12-04T14:48:17.243Z",
+      "engine": "chromium",
+      "theme": "family-mixup@1.1.0",
+      "activeCheck": "chromium / family-mixup@1.1.0 version admission, localized phases and native audio",
+      "activeStep": "chromium / family-mixup@1.1.0 version admission, localized phases and native audio",
+      "documentUrl": "http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R",
+      "url": "http://127.0.0.1:39445/qa/initial?scenario=jOl-SlKo44SS6K_bjwvX1n2R",
+      "method": "GET",
+      "responseAt": "2026-12-04T14:48:18.718Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T14:48:36.333Z",
+      "engine": "chromium",
+      "theme": "royal-quiz@1.0.0",
+      "activeCheck": "chromium / royal-quiz@1.0.0 version admission, localized phases and native audio",
+      "activeStep": "chromium / royal-quiz@1.0.0 version admission, localized phases and native audio",
+      "documentUrl": "http://127.0.0.1:39445/host?scenario=MTxg1gVnbBDxFtY15_hQrGoG",
+      "url": "http://127.0.0.1:39445/qa/initial?scenario=MTxg1gVnbBDxFtY15_hQrGoG",
+      "method": "GET",
+      "responseAt": "2026-12-04T14:48:37.882Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T14:49:03.999Z",
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "activeCheck": "webkit / family-mixup@1.1.0 version admission, localized phases and native audio",
+      "activeStep": "webkit / family-mixup@1.1.0 version admission, localized phases and native audio",
+      "documentUrl": "http://127.0.0.1:39445/host?scenario=N7H5J5V7yUeoRB_PujaYwE-P",
+      "url": "http://127.0.0.1:39445/qa/initial?scenario=N7H5J5V7yUeoRB_PujaYwE-P",
+      "method": "GET",
+      "responseAt": "2026-12-04T14:49:05.554Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T14:49:08.453Z",
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "activeCheck": null,
+      "activeStep": null,
+      "documentUrl": "http://127.0.0.1:39445/host?scenario=N7H5J5V7yUeoRB_PujaYwE-P",
+      "url": "http://127.0.0.1:39445/qa/call?scenario=N7H5J5V7yUeoRB_PujaYwE-P",
+      "method": "POST",
+      "responseAt": "2026-12-04T14:49:10.362Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    }
+  ],
+  "requests": [
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "url": "https://tadazz.com/tadazz-show/v4/tadazz-brand-logo.png"
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "url": "https://tadazz.com/tadazz-show/family-mixup/stage-bright.webp"
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "url": "https://tadazz.com/tadazz-show/family-mixup/family-emblem-jewish-20261203.webp"
+    },
+    {
+      "engine": "webkit",
+      "theme": "family-mixup@1.1.0",
+      "url": "https://tadazz.com/sounds/tadazz-reveal-bright-20261108.mp3"
+    }
+  ]
+}

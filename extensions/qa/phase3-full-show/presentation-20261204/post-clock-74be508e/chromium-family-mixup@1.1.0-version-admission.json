@@ -1,0 +1,18 @@
+{
+  "engine": "chromium",
+  "theme": "family-mixup@1.1.0",
+  "check": "MCP exact version admission, localized five-phase rendering and actual native audio",
+  "ref": {
+    "id": "family-mixup",
+    "version": "1.1.0"
+  },
+  "definitionSha256": "cc06cbb6b1257ee36a2ac5f52390880fd43dd53fadb7f768e76a63cb9211cd54",
+  "rendererId": "tadazz-original-stage",
+  "status": "FAIL",
+  "claim": "Isolated original issuer/MCP/AppBridge/native iframe; not production or human listening",
+  "checks": [],
+  "phases": [],
+  "audio": [],
+  "error": "TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R\", waiting until \"load\"\n",
+  "stack": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:39445/host?scenario=jOl-SlKo44SS6K_bjwvX1n2R\", waiting until \"load\"\n\n    at loadNativeChapter (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:959:20)\n    at async verifyVersionAdmission (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/version-admission.mjs:97:9)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:999:15\n    at async run (/mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:680:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:995:9"
+}

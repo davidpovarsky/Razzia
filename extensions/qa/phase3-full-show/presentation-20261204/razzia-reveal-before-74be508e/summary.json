@@ -1,0 +1,409 @@
+{
+  "source": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "status": "FAIL",
+  "failedChecks": [
+    {
+      "name": "text: toolbar hides verdict during embargo",
+      "passed": false,
+      "observed": {
+        "first": "incorrect",
+        "paused": "incorrect"
+      }
+    },
+    {
+      "name": "text: no text correct or incorrect colors during embargo",
+      "passed": false,
+      "observed": [
+        "rgb(230, 159, 0)",
+        "rgb(86, 180, 233)",
+        "rgb(61, 191, 160)",
+        "rgb(204, 121, 167)",
+        "rgb(0, 114, 178)"
+      ]
+    },
+    {
+      "name": "text: paused hold never discloses verdict",
+      "passed": false,
+      "observed": {
+        "toolbar": "incorrect",
+        "colors": [
+          "rgb(5, 150, 105)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)"
+        ]
+      }
+    },
+    {
+      "name": "mixed-images: toolbar hides verdict during embargo",
+      "passed": false,
+      "observed": {
+        "first": "incorrect",
+        "paused": "incorrect"
+      }
+    },
+    {
+      "name": "mixed-images: paused hold never discloses verdict",
+      "passed": false,
+      "observed": {
+        "toolbar": "incorrect",
+        "colors": []
+      }
+    }
+  ],
+  "passedChecks": 20,
+  "browserErrors": [],
+  "surfaces": [
+    {
+      "surface": "text",
+      "selectedIndex": 1,
+      "expectedVerdict": "incorrect",
+      "first": {
+        "at": 11770,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 0,
+        "paused": "false",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [
+          "rgb(230, 159, 0)",
+          "rgb(86, 180, 233)",
+          "rgb(61, 191, 160)",
+          "rgb(204, 121, 167)",
+          "rgb(0, 114, 178)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "pausedStart": {
+        "at": 12363.5,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 812,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [
+          "rgb(5, 150, 105)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "pausedEnd": {
+        "at": 15646.300000011921,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 812,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [
+          "rgb(5, 150, 105)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "revealed": {
+        "at": 18991.400000035763,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 3415,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [
+          "rgb(5, 150, 105)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)",
+          "rgb(185, 28, 28)"
+        ],
+        "textPercentages": [
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ],
+          [
+            "0%"
+          ]
+        ],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "replayed": {
+        "at": 22318,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "sampleCount": 53,
+      "firstNativeColorDisclosure": {
+        "elapsed": 283,
+        "at": 11813.300000011921
+      }
+    },
+    {
+      "surface": "mixed-images",
+      "selectedIndex": 1,
+      "expectedVerdict": "incorrect",
+      "first": {
+        "at": 25827.599999964237,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 31,
+        "paused": "false",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "pausedStart": {
+        "at": 26466.099999964237,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 717,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "pausedEnd": {
+        "at": 29733.30000001192,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 717,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "revealed": {
+        "at": 33058.59999996424,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+        "elapsed": 3303,
+        "paused": "true",
+        "phase": "results",
+        "toolbar": "incorrect",
+        "selected": "1",
+        "colors": [],
+        "textPercentages": [],
+        "photoPercentages": [
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)",
+          "0%(0 votes)"
+        ],
+        "photoBars": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "leaders": [],
+        "photoImages": [
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+            "decoded": true
+          },
+          {
+            "src": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+            "decoded": true
+          }
+        ],
+        "nativeVerdicts": []
+      },
+      "replayed": {
+        "at": 36413.39999997616,
+        "chapter": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+        "elapsed": 0,
+        "paused": "true",
+        "phase": "question",
+        "toolbar": null,
+        "selected": "",
+        "colors": [],
+        "textPercentages": [],
+        "photoPercentages": [],
+        "photoBars": [],
+        "leaders": [],
+        "photoImages": [],
+        "nativeVerdicts": []
+      },
+      "sampleCount": 45,
+      "firstNativeColorDisclosure": null
+    }
+  ],
+  "scope": "Original issuer/AppBridge iframe, zero-vote preview; not fabricated live vote totals. Additional whole-sequence and native image correctness assertions added to QA source after this baseline receipt."
+}

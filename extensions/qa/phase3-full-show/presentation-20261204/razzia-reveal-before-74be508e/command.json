@@ -1,0 +1,11 @@
+{
+  "source": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "command": [
+    "/opt/nodejs/bin/node",
+    "extensions/node_modules/tsx/dist/cli.mjs",
+    "extensions/qa/phase3-full-show/browser-verify.mjs"
+  ],
+  "startedAt": "2026-12-04T15:08:10.258972+00:00",
+  "skippedPreviouslyAcceptedSDK90": true,
+  "diagnostic": "original iframe Razzia reveal timing"
+}

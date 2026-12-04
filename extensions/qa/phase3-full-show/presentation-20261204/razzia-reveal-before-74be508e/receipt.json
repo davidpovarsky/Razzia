@@ -1,0 +1,1430 @@
+{
+  "kind": "real issuer + official MCP client + AppBridge + sandboxed native Stage",
+  "claim": "Isolated fixture validation; not ChatGPT installation or production consent",
+  "sha": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "widgetManifestSha256": "6fd662937fa7ed5e457df62be10b7cd7b0a7073a1d672dfd5832cb7b0bc712d8",
+  "widgetHtmlSha256": "1c93ba40fa3959394467862e73f2a6263449670618c669dbb063c6285aa9fe5e",
+  "sourceHashesUnchanged": true,
+  "diagnosticMode": "version-admission",
+  "productionChanged": false,
+  "customerMountAccessed": false,
+  "oauthSession": {
+    "kind": "actual-issuer-oauth-refresh",
+    "scheduler": "wall-clock",
+    "accessTokenLifetimeSeconds": 300,
+    "refreshCount": 0,
+    "rejected": false,
+    "automaticReauthorization": false,
+    "refreshes": []
+  },
+  "network": "none",
+  "transport": "Loopback HTTP plus exact hash-verified public-asset interception; no outbound network",
+  "outboundDenied": [],
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "148.0.7778.97",
+      "outcomes": [
+        {
+          "name": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: [{\"name\":\"text: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"text: no text correct or incorrect colors during embargo\",\"passed\":false,\"observed\":[\"rgb(230, 159, 0)\",\"rgb(86, 180, 233)\",\"rgb(61, 191, 160)\",\"rgb(204, 121, 167)\",\"rgb(0, 114, 178)\"]},{\"name\":\"text: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[\"rgb(5, 150, 105)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\"]}},{\"name\":\"mixed-images: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"mixed-images: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[]}}]\n\n'FAIL' !== 'PASS'\n",
+          "stack": "AssertionError [ERR_ASSERTION]: [{\"name\":\"text: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"text: no text correct or incorrect colors during embargo\",\"passed\":false,\"observed\":[\"rgb(230, 159, 0)\",\"rgb(86, 180, 233)\",\"rgb(61, 191, 160)\",\"rgb(204, 121, 167)\",\"rgb(0, 114, 178)\"]},{\"name\":\"text: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[\"rgb(5, 150, 105)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\"]}},{\"name\":\"mixed-images: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"mixed-images: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[]}}]\n\n'FAIL' !== 'PASS'\n\n    at verifyRevealTiming (file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/reveal-timing.mjs:348:12)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:1034:15\n    at async run (file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:686:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:1030:9",
+          "budgetMs": 180000,
+          "ms": 65502
+        }
+      ]
+    }
+  ],
+  "registeredVersionAdmission": [],
+  "registeredVersionAdmissionSkipped": true,
+  "requestedRefs": [
+    "razzia-original@1.0.0"
+  ],
+  "requestedLocales": [
+    "he",
+    "en"
+  ],
+  "requiredChecks": [
+    "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing"
+  ],
+  "failureCount": 1,
+  "rendererBuildId": "2d39d00da90cf59b3375cd750649d52462e563c090240059d648461e15a782bb",
+  "artifactSha256": "1c93ba40fa3959394467862e73f2a6263449670618c669dbb063c6285aa9fe5e",
+  "entries": [
+    {
+      "name": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: [{\"name\":\"text: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"text: no text correct or incorrect colors during embargo\",\"passed\":false,\"observed\":[\"rgb(230, 159, 0)\",\"rgb(86, 180, 233)\",\"rgb(61, 191, 160)\",\"rgb(204, 121, 167)\",\"rgb(0, 114, 178)\"]},{\"name\":\"text: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[\"rgb(5, 150, 105)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\"]}},{\"name\":\"mixed-images: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"mixed-images: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[]}}]\n\n'FAIL' !== 'PASS'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: [{\"name\":\"text: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"text: no text correct or incorrect colors during embargo\",\"passed\":false,\"observed\":[\"rgb(230, 159, 0)\",\"rgb(86, 180, 233)\",\"rgb(61, 191, 160)\",\"rgb(204, 121, 167)\",\"rgb(0, 114, 178)\"]},{\"name\":\"text: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[\"rgb(5, 150, 105)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\",\"rgb(185, 28, 28)\"]}},{\"name\":\"mixed-images: toolbar hides verdict during embargo\",\"passed\":false,\"observed\":{\"first\":\"incorrect\",\"paused\":\"incorrect\"}},{\"name\":\"mixed-images: paused hold never discloses verdict\",\"passed\":false,\"observed\":{\"toolbar\":\"incorrect\",\"colors\":[]}}]\n\n'FAIL' !== 'PASS'\n\n    at verifyRevealTiming (file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/reveal-timing.mjs:348:12)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:1034:15\n    at async run (file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:686:5)\n    at async file:///mnt/development/projects/tadazz-presentation-audio-20261204-bf69699b/extensions/qa/phase3-full-show/browser-verify.mjs:1030:9",
+      "budgetMs": 180000,
+      "ms": 65502
+    }
+  ],
+  "observations": [
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T15:08:35.724Z",
+      "reason": "navigate host",
+      "url": "about:blank",
+      "status": "no-host",
+      "finishedAt": "2026-12-04T15:08:35.724Z"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "check": "version native readiness",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "locale": "en",
+      "documentReadyMs": 2575,
+      "hostReadyMs": 9097,
+      "nativeReadyMs": 11730,
+      "readinessBudgetMs": 45000
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T15:09:00.944Z",
+      "reason": "navigate host",
+      "url": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "status": "drained",
+      "receipt": {
+        "documentId": "3890002a-b393-40b7-a316-f4b15e9552c8",
+        "url": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+        "status": "drained",
+        "startedAt": "2026-12-04T15:09:00.963Z",
+        "finishedAt": "2026-12-04T15:09:00.964Z",
+        "elapsedMs": 1.2000000476837158,
+        "initial": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "remaining": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "sentReplies": 3,
+        "cancelledReplies": 0,
+        "rejectedNewCalls": 0,
+        "requestEvents": [
+          {
+            "at": "2026-12-04T15:08:42.953Z",
+            "path": "/qa/initial",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:08:44.751Z",
+            "path": "/qa/initial",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:08:45.281Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:08:46.756Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:08:48.350Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:08:49.497Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:08:57.795Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:00.138Z",
+            "path": "/qa/call",
+            "status": "completed"
+          }
+        ],
+        "errors": []
+      },
+      "finishedAt": "2026-12-04T15:09:00.982Z"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "check": "version native readiness",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "locale": "en",
+      "documentReadyMs": 2869,
+      "hostReadyMs": 12228,
+      "nativeReadyMs": 14927,
+      "readinessBudgetMs": 45000
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "check": "host document lifecycle",
+      "at": "2026-12-04T15:09:41.223Z",
+      "reason": "close version-admission context",
+      "url": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "status": "drained",
+      "receipt": {
+        "documentId": "f3ddd59b-9f22-43f5-b6c5-c2d25a70bb49",
+        "url": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+        "status": "drained",
+        "startedAt": "2026-12-04T15:09:41.226Z",
+        "finishedAt": "2026-12-04T15:09:41.227Z",
+        "elapsedMs": 1.399999976158142,
+        "initial": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "remaining": {
+          "http": 0,
+          "handlers": 0,
+          "initialization": 0,
+          "replies": 0,
+          "connecting": false
+        },
+        "sentReplies": 10,
+        "cancelledReplies": 0,
+        "rejectedNewCalls": 0,
+        "requestEvents": [
+          {
+            "at": "2026-12-04T15:09:11.521Z",
+            "path": "/qa/initial",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:13.132Z",
+            "path": "/qa/initial",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:13.618Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:14.601Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:17.140Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:17.151Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:17.164Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:17.174Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:18.208Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:20.422Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:21.864Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:22.280Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:23.022Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:23.831Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:23.873Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:26.235Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:26.400Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:27.568Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:28.366Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:29.247Z",
+            "path": "/qa/call",
+            "status": "completed"
+          },
+          {
+            "at": "2026-12-04T15:09:37.659Z",
+            "path": "/qa/call",
+            "status": "started"
+          },
+          {
+            "at": "2026-12-04T15:09:39.818Z",
+            "path": "/qa/call",
+            "status": "completed"
+          }
+        ],
+        "errors": []
+      },
+      "finishedAt": "2026-12-04T15:09:41.237Z"
+    }
+  ],
+  "rendererFixtures": [],
+  "calls": [
+    {
+      "name": "get_game_draft_summary",
+      "inputRevision": 1,
+      "inputDigest": "e2fddd8a39faaf051e10739c193e06c378000c8d286de48a0c90ec9dc89bdfae",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "9ed9354d-bcc2-401d-9b83-7cfc8df677a3",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "summary": {
+            "title": "Full show razzia-original@1.0.0 chromium",
+            "cardCount": 8,
+            "questionCount": 5,
+            "themeId": "razzia-original",
+            "themeVersion": "1.0.0",
+            "diagnostics": []
+          }
+        }
+      }
+    },
+    {
+      "name": "preview_show",
+      "inputRevision": 1,
+      "inputDigest": "8c3998f588c3eafdb80c6bf0c60cf8214bf90f7da3c3752324124315ff86ae4d",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "656b7f44-2595-409d-b297-29e27eaa199f",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "title": "Full show razzia-original@1.0.0 chromium",
+          "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "chapterCount": 28,
+          "frameDigest": "89fbf4103de6dd9990e422401159b1ea6f715c06f5373eb5851ec2b8b77630b4"
+        }
+      }
+    },
+    {
+      "name": "preview_show",
+      "inputRevision": 1,
+      "inputDigest": "c7c3af40256ebc8b81c787d50beea49538ab3baad7e50e0f3dd5d37ceefcf32d",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "d5c6b9b6-f63e-4a8e-984c-699845520c01",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "title": "Full show razzia-original@1.0.0 chromium",
+          "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+          "chapterCount": 28,
+          "frameDigest": "6ff0707a8cacc774fe98bd3cc22a73a7dbe8917e63e8b287abec313189e35b38"
+        }
+      }
+    },
+    {
+      "name": "get_game_draft_summary",
+      "inputRevision": 1,
+      "inputDigest": "e2fddd8a39faaf051e10739c193e06c378000c8d286de48a0c90ec9dc89bdfae",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "77496d0b-2906-4fec-afb3-88d77e29ebc6",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "summary": {
+            "title": "Full show razzia-original@1.0.0 chromium",
+            "cardCount": 8,
+            "questionCount": 5,
+            "themeId": "razzia-original",
+            "themeVersion": "1.0.0",
+            "diagnostics": []
+          }
+        }
+      }
+    },
+    {
+      "name": "list_editing_assets",
+      "inputRevision": 1,
+      "inputDigest": "d256e12bbb0ce23ab5d1f7dfe033d4e93c2e04d7588017fd6c945330ffa855b9",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "5e395500-92e3-40fa-b71c-114358d4b59d",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "purpose": "background",
+          "assets": [
+            {
+              "ref": {
+                "assetId": "classic-backdrop",
+                "sha256": "39615d76461d456e303bdb4c90d7a1c0ec38c3beb7d679ea66b8d28c91bf6085",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/razzia-original/background.png",
+              "mime": "image/png",
+              "label": "Native background · classic-backdrop"
+            },
+            {
+              "ref": {
+                "assetId": "tadazz-reference-purple-background",
+                "sha256": "2f6912d851d8600e08d9a47d58e73dd40144fe30a908b82d10b3ba4036554321",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/v4/question-bg.webp",
+              "mime": "image/webp",
+              "label": "Purple background"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "list_editing_assets",
+      "inputRevision": 1,
+      "inputDigest": "5f9c4f4b968b2aa0ba8de5c3d3f03a123d2f85528928ee0f54865da96d5948ba",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "8c8f43c2-9dd1-4f03-9d8b-c2faeb4569a8",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "purpose": "audio",
+          "assets": [
+            {
+              "ref": {
+                "assetId": "platform-voting",
+                "sha256": "bbd4db307419437e490b9285e594a0c15a30c29de87a384c36567e0c36201f3d",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-voting"
+            },
+            {
+              "ref": {
+                "assetId": "platform-openingIntro",
+                "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+              "mime": "audio/wav",
+              "label": "Native audio · platform-openingIntro"
+            },
+            {
+              "ref": {
+                "assetId": "platform-lobby",
+                "sha256": "432f9dc04fbbcffe9f14e5559e2d17a9167d7a2ca5fb5bc887543200ad6248a8",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-lobby"
+            },
+            {
+              "ref": {
+                "assetId": "platform-roundStart",
+                "sha256": "755aa38c6583016480671354bde7aabf2f1ada789eb2c99b3e2504e507cf4ed6",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-prepare-to-fight-20261106.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-roundStart"
+            },
+            {
+              "ref": {
+                "assetId": "platform-question",
+                "sha256": "6a9821e5320933dd0b4445847911287563ec794cf0162291b882ffbb07fa1ebc",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-question"
+            },
+            {
+              "ref": {
+                "assetId": "platform-leaderboard",
+                "sha256": "84cb8fc344ae1d52a9c8d25d38a633137994a9632c8a68568f38418a5a3f1960",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-boss-battle-20261106.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-leaderboard"
+            },
+            {
+              "ref": {
+                "assetId": "platform-recap",
+                "sha256": "8bc3c4df066c16916bd6a44008bcbd571e06396f4b335013e9c11c81d6239c15",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-fantasy-orchestral-20261106.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-recap"
+            },
+            {
+              "ref": {
+                "assetId": "platform-finale",
+                "sha256": "b0ae9562d2c9c8e3a5d445789ed9e1f6f0b201bdc2b57f07897eac9a03a66c36",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · platform-finale"
+            },
+            {
+              "ref": {
+                "assetId": "classic-transition",
+                "sha256": "4c3c0a5b880c5a1eae787c3895fae6a4cab4b4b7538eadb3b0b66955ce87e104",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-silky-transition-20261108.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-transition"
+            },
+            {
+              "ref": {
+                "assetId": "classic-reveal",
+                "sha256": "f264ded0b6135806df49240840de23054d936c0bf0c3c0b26c6efb2d4d234823",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-reveal-bright-20261108.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-reveal"
+            },
+            {
+              "ref": {
+                "assetId": "classic-confirm",
+                "sha256": "2d9152323b9061b99512b8876da2d26dac250ce17c3c7f132c62a6fbcba7da94",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-confirm-20261108.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-confirm"
+            },
+            {
+              "ref": {
+                "assetId": "classic-voting",
+                "sha256": "d1ebc0f3046aa0916ba5f2604df4f1f8f4087402d4d237ce75fa21f0a1de3cc6",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/answersMusic.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-voting"
+            },
+            {
+              "ref": {
+                "assetId": "classic-timer",
+                "sha256": "368edc1d95220e8255c853850f02b447a128c06b59e1a8756fb02b6b9f4ab8e4",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-timer-end-368edc1d9522.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-timer"
+            },
+            {
+              "ref": {
+                "assetId": "classic-tick",
+                "sha256": "efcd6b041fc7f13e565e30a6ee878965d5caab7d29aa6ad86b657dbf3444c275",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-timer-tick-20261108.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-tick"
+            },
+            {
+              "ref": {
+                "assetId": "classic-urgent",
+                "sha256": "dcb2f17e811e0107cd324b541fecdd1334fd2dd19b8a9f8fed7feb0302960047",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-timer-urgent-20261108.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-urgent"
+            },
+            {
+              "ref": {
+                "assetId": "classic-final",
+                "sha256": "623deeb6e312c17f6feeb4d2fad8482d4c967055f7a5df975a84f8962e03630e",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/tadazz-timer-final-20261108.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-final"
+            },
+            {
+              "ref": {
+                "assetId": "classic-leaderboard",
+                "sha256": "0928c8cf6063808a14e674a04aa370a29941c802c41c4e31e471e00ca3701212",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/snearRoll.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-leaderboard"
+            },
+            {
+              "ref": {
+                "assetId": "classic-first",
+                "sha256": "9fcd09708b798984a0d2ad7edb46efaad5cc4bda7123ee06133fa99c476f6e90",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/first.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-first"
+            },
+            {
+              "ref": {
+                "assetId": "classic-second",
+                "sha256": "75e490e301325354d62fb2f44876a90999e3da322e064961876fe9973a9f1cdb",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/second.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-second"
+            },
+            {
+              "ref": {
+                "assetId": "classic-third",
+                "sha256": "374b3a93f05832dd1544e645d69413b82272fdf8f88416ffc23c3a30686ea997",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/three.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-third"
+            },
+            {
+              "ref": {
+                "assetId": "classic-story-mixer",
+                "sha256": "672dd07f229b8c36f9c56484975fad7e28bedff9623fea049d2ca475022e84f8",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/story/672dd07f229b8c36.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-story-mixer"
+            },
+            {
+              "ref": {
+                "assetId": "classic-story-reveal",
+                "sha256": "9db4acdc6c4e411ced75f9c85b31b136a775a9ea43543f867a2976da1f1fd36b",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/story/9db4acdc6c4e411c.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-story-reveal"
+            },
+            {
+              "ref": {
+                "assetId": "classic-results-music",
+                "sha256": "1c3cafcf431726d25105ed8346271a9e69e35bdb09d40e418c55d46b6272f80c",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/cutie-patootie.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-results-music"
+            },
+            {
+              "ref": {
+                "assetId": "classic-results-fallback",
+                "sha256": "36377deb75d643232d583e509126919ec8feeb14a16dee734b1a9cbc778adf36",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/music/epic-main-menu.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · classic-results-fallback"
+            },
+            {
+              "ref": {
+                "assetId": "razzia-audio-opening",
+                "sha256": "4569d220e4dfd88a61390ea3139806021dd015eabac73fa23dac311295c63224",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/boump.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · razzia-audio-opening"
+            },
+            {
+              "ref": {
+                "assetId": "razzia-audio-answerSubmitted",
+                "sha256": "14a1a33ddf0b7b1a5b45cf3c6e4f87892ae6bc09ca06c4a12df43b0ba2972d5b",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/answersSound.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · razzia-audio-answerSubmitted"
+            },
+            {
+              "ref": {
+                "assetId": "razzia-audio-revealResults",
+                "sha256": "851de7da474e2bd62978bcde5ef4f3fbca67eb4fdb4396751d6e95d0b5695382",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/sounds/results.mp3",
+              "mime": "audio/mpeg",
+              "label": "Native audio · razzia-audio-revealResults"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "list_editing_assets",
+      "inputRevision": 1,
+      "inputDigest": "e548bce945ad7f835e1f9d50cf0310a6cabe9f4944c843eea6bbe5861c6821b5",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "09b167db-2c11-424e-894d-cf464e4b878c",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 1,
+          "purpose": "answer-image",
+          "assets": [
+            {
+              "ref": {
+                "assetId": "tadazz-reference-card-dog",
+                "sha256": "e7c59ed107687236ca2975b6c63150ddb53d6d0e38295d69f079d383a377fa5a",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/v4/cards/dog.svg",
+              "mime": "image/svg+xml",
+              "label": "Dog",
+              "alt": "Dog"
+            },
+            {
+              "ref": {
+                "assetId": "tadazz-reference-card-lamplighter",
+                "sha256": "64347234d0627c91643abdbcab2073d30837a7ca45f20163de0c6d7f39a87b3b",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg",
+              "mime": "image/svg+xml",
+              "label": "Lamplighter",
+              "alt": "Lamplighter"
+            },
+            {
+              "ref": {
+                "assetId": "tadazz-reference-card-pirate",
+                "sha256": "686c5abfdfa22e39d44347725bd2b67555f7b9b0f22b09b96c90270b488a16bb",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/v4/cards/pirate.svg",
+              "mime": "image/svg+xml",
+              "label": "Pirate",
+              "alt": "Pirate"
+            },
+            {
+              "ref": {
+                "assetId": "tadazz-reference-card-shadchan",
+                "sha256": "0fb4004f0f9e8cfac27f12bc67f49eb9bc84fdb99308d18243d6992e935bd564",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/v4/cards/shadchan.svg",
+              "mime": "image/svg+xml",
+              "label": "Matchmaker",
+              "alt": "Matchmaker"
+            },
+            {
+              "ref": {
+                "assetId": "tadazz-reference-card-therapist",
+                "sha256": "3f6cbb9afac04b7728b7d8ac31d2bde7a1649ccc08c7db6477e32415f0461bbe",
+                "theme": {
+                  "id": "razzia-original",
+                  "version": "1.0.0"
+                }
+              },
+              "publicUrl": "https://tadazz.com/tadazz-show/v4/cards/therapist.svg",
+              "mime": "image/svg+xml",
+              "label": "Therapist",
+              "alt": "Therapist"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "list_themes",
+      "inputDigest": "b37f0a674b93e604963e33b892d5f81d641731f74b3d785fbcc4c8ab9bab3fad",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "d140c3ab-db21-4e96-bc14-360355549f61",
+        "data": {
+          "items": [
+            {
+              "themeId": "tadazz-classic",
+              "version": "1.0.0",
+              "title": "TADAZZ Classic",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "razzia-original",
+              "version": "1.0.0",
+              "title": "Razzia Original",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "royal-quiz",
+              "version": "1.0.0",
+              "title": "Royal Quiz",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "neon-arcade",
+              "version": "1.0.0",
+              "title": "Neon Arcade",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "retro-tv",
+              "version": "1.0.0",
+              "title": "Retro TV",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "magic-storybook",
+              "version": "1.0.0",
+              "title": "Magic Storybook",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "crystal-future",
+              "version": "1.0.0",
+              "title": "Crystal Future",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "carnival-pop",
+              "version": "1.0.0",
+              "title": "Carnival Pop",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "sports-arena",
+              "version": "1.0.0",
+              "title": "Sports Arena",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "mystery-noir",
+              "version": "1.0.0",
+              "title": "Mystery Noir",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "royal-quiz",
+              "version": "1.1.0",
+              "title": "Royal Quiz",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "neon-arcade",
+              "version": "1.1.0",
+              "title": "Neon Arcade",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "retro-tv",
+              "version": "1.1.0",
+              "title": "Retro TV",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "magic-storybook",
+              "version": "1.1.0",
+              "title": "Magic Storybook",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "sports-arena",
+              "version": "1.1.0",
+              "title": "Sports Arena",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "mystery-noir",
+              "version": "1.1.0",
+              "title": "Mystery Noir",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "family-mixup",
+              "version": "1.0.0",
+              "title": "Family Mix-Up",
+              "previewAvailable": false,
+              "exportPermitted": false
+            },
+            {
+              "themeId": "family-mixup",
+              "version": "1.1.0",
+              "title": "Family Mix-Up",
+              "previewAvailable": false,
+              "exportPermitted": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "apply_game_edit",
+      "inputRevision": 1,
+      "inputDigest": "5976aaaed6805d66f1ab6a12b358d76938eddef0a8d01a3cc24d78cbed910759",
+      "patchKind": "set-answer-pictures",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "6ae77553-03d5-4490-afb5-541939d6d363",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 2,
+          "summary": {
+            "title": "Full show razzia-original@1.0.0 chromium",
+            "cardCount": 8,
+            "questionCount": 5,
+            "themeId": "razzia-original",
+            "themeVersion": "1.0.0",
+            "diagnostics": []
+          },
+          "undoOperationId": "634462a9-d308-4a9a-9770-a33455aca742"
+        }
+      }
+    },
+    {
+      "name": "preview_show",
+      "inputRevision": 2,
+      "inputDigest": "a67a685606300f67fa7faafe26ac10dec7da8866d86bc6f9539a9d6e252b9a74",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "bec7237a-41c0-4f37-8cb8-0e83dcd5571b",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 2,
+          "title": "Full show razzia-original@1.0.0 chromium",
+          "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+          "chapterCount": 28,
+          "frameDigest": "d8a8a53cdc54a2a19f79447baf5d6cc32d7a5591a62fdc371e156e6ba86735f5"
+        }
+      }
+    },
+    {
+      "name": "get_game_draft_summary",
+      "inputRevision": 2,
+      "inputDigest": "3bb23a17c300a9843301c24bf36cf5d76c296b19f755e7fea03db6010b5dd52a",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "344fea10-c61e-40e7-a381-31ef84fa1198",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 2,
+          "summary": {
+            "title": "Full show razzia-original@1.0.0 chromium",
+            "cardCount": 8,
+            "questionCount": 5,
+            "themeId": "razzia-original",
+            "themeVersion": "1.0.0",
+            "diagnostics": []
+          },
+          "undoOperationId": "634462a9-d308-4a9a-9770-a33455aca742"
+        }
+      }
+    },
+    {
+      "name": "preview_show",
+      "inputRevision": 2,
+      "inputDigest": "4539c9d796ef69a91b4142c470c67c1619f8af82da66af618737ac9d283850e9",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "19947ffe-2ddb-483c-b6f7-0557bacaf3da",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 2,
+          "title": "Full show razzia-original@1.0.0 chromium",
+          "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+          "chapterCount": 28,
+          "frameDigest": "1006642dd1c513b8b50aa97e2732f5a26392f6b323cf2b2e1000c45b851051cd"
+        }
+      }
+    },
+    {
+      "name": "preview_show",
+      "inputRevision": 2,
+      "inputDigest": "977dae520c2969971247e7dfed46194f08ec612cd2d7e535e7af05a8e7f92cd4",
+      "result": {
+        "contractVersion": "0.1.0",
+        "ok": true,
+        "correlationId": "d2b3cb44-b0cb-4e86-a1dc-333ce532a4f5",
+        "data": {
+          "draftId": "MezoSVyh-AgkXiPT_DxNZJrE6E8HvMjB",
+          "revision": 2,
+          "title": "Full show razzia-original@1.0.0 chromium",
+          "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+          "chapterCount": 28,
+          "frameDigest": "e7edaa3f2a14bde92b1bba5983961164c0e4610d51d86deba5c717d3bf0c77b1"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "resources": [
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "path": "/tadazz-show/razzia-original/background.png",
+      "admitted": true
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "path": "/tadazz-show/razzia-original/background.png",
+      "admitted": true
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "path": "/tadazz-show/v4/cards/dog.svg",
+      "admitted": true
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "path": "/tadazz-show/v4/cards/lamplighter.svg",
+      "admitted": true
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "path": "/tadazz-show/v4/cards/dog.svg",
+      "admitted": true
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "path": "/tadazz-show/v4/cards/lamplighter.svg",
+      "admitted": true
+    }
+  ],
+  "requestFailures": [],
+  "pageErrorEvents": [],
+  "qaRequestEvents": [
+    {
+      "at": "2026-12-04T15:08:42.972Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/initial?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "GET",
+      "responseAt": "2026-12-04T15:08:44.792Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:08:45.304Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:08:46.788Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:08:48.360Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "Native ready razzia-original@1.0.0 answerCards",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:08:49.511Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:08:57.811Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP preview_show",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:00.145Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:11.537Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP preview_show",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/initial?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "GET",
+      "responseAt": "2026-12-04T15:09:13.150Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:13.628Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP preview_show",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:14.752Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:17.145Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "Native ready razzia-original@1.0.0 answerCards",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:20.409Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:17.172Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "Native ready razzia-original@1.0.0 answerCards",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:21.804Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:20.397Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP list_editing_assets",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:22.195Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:20.404Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP list_editing_assets",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:22.278Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:23.032Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP list_themes",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:23.844Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:23.902Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP apply_game_edit",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:26.255Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:26.428Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP preview_show",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:27.590Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:28.378Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP get_game_draft_summary",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:29.256Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    },
+    {
+      "at": "2026-12-04T15:09:37.668Z",
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "activeCheck": "chromium / razzia-original@1.0.0 native Try-a-Round reveal timing",
+      "activeStep": "HTTP preview_show",
+      "documentUrl": "http://127.0.0.1:39277/host?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "url": "http://127.0.0.1:39277/qa/call?scenario=Fe6n_CnXdNQC5L3ZBkkJRimN",
+      "method": "POST",
+      "responseAt": "2026-12-04T15:09:39.824Z",
+      "status": 200,
+      "contentType": "application/json",
+      "allowOrigin": null
+    }
+  ],
+  "requests": [
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "url": "https://tadazz.com/tadazz-show/razzia-original/background.png"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "url": "https://tadazz.com/tadazz-show/razzia-original/background.png"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "url": "https://tadazz.com/tadazz-show/v4/cards/dog.svg"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "url": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "url": "https://tadazz.com/tadazz-show/v4/cards/dog.svg"
+    },
+    {
+      "engine": "chromium",
+      "theme": "razzia-original@1.0.0",
+      "url": "https://tadazz.com/tadazz-show/v4/cards/lamplighter.svg"
+    }
+  ]
+}
