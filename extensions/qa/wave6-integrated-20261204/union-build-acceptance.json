@@ -1,0 +1,232 @@
+{
+  "at": "2026-12-04T02:58:38.535067+00:00",
+  "sourceBeforeManifest": "43b20c4e85dabaee0414d27d7f47e4ed54762c22",
+  "mergedSource": "632d31d6ec67e4299df7683d10b7cecd50640317",
+  "preservedLiveRevision": "b67d7835a6760f6003e91c7d23188cdf9152c8c9",
+  "geometrySource": "772a0f3b433d9e0fdc7211acb8cb14c351c28cd5",
+  "transportFix": "43b20c4e85dabaee0414d27d7f47e4ed54762c22",
+  "tests": {
+    "extensionTests": {
+      "log": ".wave-evidence/union-release/final-extension-tests.log",
+      "bytes": 23551,
+      "sha256": "66f82234113f30cb8c6f27574e6d68f601f7b33590637e0dc822c6b5229c68a8",
+      "summary": [
+        "Test Files  30 passed (30)",
+        "Tests  331 passed (331)",
+        "Duration  39.96s (import 51%, transform 25%, tests 22%, worker 1%)"
+      ]
+    },
+    "webTests": {
+      "log": ".wave-evidence/union-release/final-web-tests.log",
+      "bytes": 1095,
+      "sha256": "92db3337b5ba30ec030dc46db7d403d6f59bf9b21ed94f35c9fd11f37dc250b8",
+      "summary": [
+        "Test Files  2 passed (2)",
+        "Tests  12 passed (12)",
+        "Duration  4.59s (transform 76%, import 23%, tests 1%)"
+      ]
+    },
+    "wireContractTests": {
+      "log": ".wave-evidence/union-transport-fix/contract-tests.log",
+      "bytes": 550,
+      "sha256": "3e29d8b4f846f13b511cad13d74285dea71acf9b8722085781d629caec799e9f",
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  4 passed (4)",
+        "Duration  585ms (import 52%, transform 39%, tests 6%, worker 2%)"
+      ]
+    }
+  },
+  "buildGates": [
+    {
+      "name": "final-web-node-types",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.node.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 0.56
+    },
+    {
+      "name": "final-socket-types",
+      "argv": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/socket/tsconfig.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 7.54
+    },
+    {
+      "name": "final-preview-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/qa/build-application-preview.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 5.38
+    },
+    {
+      "name": "final-site-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-production-site.mjs",
+        "--out-dir",
+        "/mnt/development/projects/tadazz-wave6-union43-assets-20261204-44c78323/site"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 13.65
+    },
+    {
+      "name": "final-widget-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/src/mcp-app/widget/build-full-show.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 15.3
+    },
+    {
+      "name": "final-host-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-native-host.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+      "exitCode": 0,
+      "seconds": 2.82
+    }
+  ],
+  "additionalGates": [
+    {
+      "name": "contract-tests",
+      "exitCode": 0,
+      "seconds": 1.4
+    },
+    {
+      "name": "web-types",
+      "exitCode": 0,
+      "seconds": 14.59
+    },
+    {
+      "name": "diff-check",
+      "exitCode": 0,
+      "seconds": 0.02
+    }
+  ],
+  "artifacts": {
+    "applicationPreviewManifest": {
+      "bytes": 1754,
+      "sha256": "3accd9b78af781c76fa136f205ae3f78b352d2cec815c930a618c71b953cf2a3"
+    },
+    "siteIndex": {
+      "bytes": 3720,
+      "sha256": "db5296b5fc9fb20b9109e8932113427e8e9e97babde53e028f534ba1a299de50"
+    },
+    "nativeHost": {
+      "bytes": 2864452,
+      "sha256": "a44a86adb33a404ffb145d50947e66567ac88f6a1bec115b5f31f17158df026d"
+    },
+    "nativeHostReceipt": {
+      "bytes": 151591,
+      "sha256": "247667868409a40a6cc605bbf4ccaac7d467f6879bbf474befdd282ee2911495"
+    },
+    "widgetFiles": {
+      "full-show.js": {
+        "bytes": 3211480,
+        "sha256": "f78b1fa083b01dad072dd6e9d1bb1394767190568184027499ff3b09b59542da"
+      },
+      "full-show-artifact.json": {
+        "bytes": 272296,
+        "sha256": "b146f1f22deb37a5364dad3d5484bd82577fc3584bab688b291ae62726f4124d"
+      },
+      "full-show.css": {
+        "bytes": 508025,
+        "sha256": "0a8ca0202c7a4e156216556765a15a702fcdd707a4873176767ccd58746bb333"
+      },
+      "full-show-entry-inputs.json": {
+        "bytes": 810523,
+        "sha256": "4a2fc8af02c366ad4f80966849c2704d437068cd1fb210237485ba7a335c3167"
+      },
+      "full-show.html": {
+        "bytes": 3719743,
+        "sha256": "9c44048a58e4ab8778f40d6c72138067a577bf67ebb4cd1f1af91681cdc7cd3a"
+      }
+    }
+  },
+  "runtime": {
+    "format": "tadazz-application-preview-build",
+    "available": true,
+    "files": [
+      {
+        "name": "renderer.mjs",
+        "bytes": 3264702,
+        "sha256": "0e16eab5ff5313c179d9c976e20ed7d4ea7618dab97441e94f5e247a8ca6b70d"
+      },
+      {
+        "name": "renderer.css",
+        "bytes": 495539,
+        "sha256": "b3f509f04fadb6ba3eea54122dfa6cf169953f7e6271a280b6d245a084d72793"
+      }
+    ],
+    "pins": [
+      {
+        "portVersion": 3,
+        "identityRuleVersion": 2,
+        "registry": {
+          "id": "tadazz-native-application",
+          "version": "1.0.0"
+        },
+        "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+        "renderer": {
+          "id": "tadazz-classic-stage",
+          "version": "1.0.0"
+        },
+        "rendererBuildSha256": "b3b2ae2f79a778ba2a09e65a2e73c39240ba42432966d58ca1921a2e47d0b681"
+      },
+      {
+        "portVersion": 3,
+        "identityRuleVersion": 2,
+        "registry": {
+          "id": "tadazz-native-application",
+          "version": "1.0.0"
+        },
+        "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+        "renderer": {
+          "id": "razzia-native-stage",
+          "version": "1.0.0"
+        },
+        "rendererBuildSha256": "b3b2ae2f79a778ba2a09e65a2e73c39240ba42432966d58ca1921a2e47d0b681"
+      },
+      {
+        "portVersion": 3,
+        "identityRuleVersion": 2,
+        "registry": {
+          "id": "tadazz-native-application",
+          "version": "1.0.0"
+        },
+        "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+        "renderer": {
+          "id": "tadazz-original-stage",
+          "version": "1.0.0"
+        },
+        "rendererBuildSha256": "b3b2ae2f79a778ba2a09e65a2e73c39240ba42432966d58ca1921a2e47d0b681"
+      }
+    ]
+  },
+  "status": "build-verified; exact browser and production staging gates pending",
+  "limitations": [
+    "Original owner-room and real PSTN acceptance remain open",
+    "No scores, roster, billing/pricing or production secrets modified by this source merge"
+  ]
+}
