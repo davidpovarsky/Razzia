@@ -300,6 +300,7 @@ class Game {
       io,
       gameId: this.gameId,
       gameMode: quizz.gameMode,
+      presentationMode: this.extensionSession ? "extensions" : "legacy",
       getManagerId: () => this._manager.id,
       isStarted: () => this.started,
     })
@@ -1080,12 +1081,14 @@ class Game {
           gameId: this.gameId,
           username: existingPlayer.username,
           gameMode: this.gameMode,
+          presentationMode: this.extensionSession ? "extensions" : "legacy",
         })
 
         if (this.started) {
           socket.emit(EVENTS.PLAYER.SUCCESS_RECONNECT, {
             gameId: this.gameId,
             gameMode: this.gameMode,
+            presentationMode: this.extensionSession ? "extensions" : "legacy",
             currentQuestion: this.round.getReconnectInfo(),
             status,
             player: {
@@ -1378,6 +1381,7 @@ class Game {
     socket.emit(EVENTS.PLAYER.SUCCESS_RECONNECT, {
       gameId: this.gameId,
       gameMode: this.gameMode,
+      presentationMode: this.extensionSession ? "extensions" : "legacy",
       currentQuestion: this.round.getReconnectInfo(),
       status,
       player: { username: player.username, points: player.points },

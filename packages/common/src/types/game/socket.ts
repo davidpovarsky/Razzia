@@ -15,6 +15,8 @@ import {
 } from "socket.io"
 import type { z } from "zod"
 
+export type GamePresentationMode = "extensions" | "legacy"
+
 export interface SocketData {
   clientId: string
   role: SessionRole
@@ -51,6 +53,8 @@ export interface ServerToClientEvents {
     gameId: string
     username: string
     gameMode: QuizzMode
+    /** Real server session capability; absent only on pre-capability servers. */
+    presentationMode?: GamePresentationMode
   }) => void
   [EVENTS.GAME.TOTAL_PLAYERS]: (_count: number) => void
   [EVENTS.GAME.ERROR_MESSAGE]: (_message: string) => void
@@ -67,6 +71,8 @@ export interface ServerToClientEvents {
   [EVENTS.PLAYER.SUCCESS_RECONNECT]: (_data: {
     gameId: string
     gameMode: QuizzMode
+    /** Real server session capability; absent only on pre-capability servers. */
+    presentationMode?: GamePresentationMode
     status: { name: Status; data: StatusDataMap[Status] }
     player: { username: string; points: number }
     currentQuestion: GameUpdateQuestion | null

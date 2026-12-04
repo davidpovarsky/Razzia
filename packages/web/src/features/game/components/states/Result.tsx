@@ -1,3 +1,4 @@
+import { playerResultSnapshotReady } from "../../utils/player-presentation"
 import Wait from "./Wait"
 import { useResultRevealReady } from "../tadazz-show/use-result-reveal-ready"
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
@@ -15,9 +16,12 @@ interface Props {
 const Result = ({
   data: { correct, message, points, myPoints, rank, aheadOfMe },
 }: Props) => {
-  const { updatePlayer } = usePlayerStore()
+  const { updatePlayer, presentationMode, gameId } = usePlayerStore()
   const extensionState = useExtensionState()
-  const revealReady = useResultRevealReady(extensionState)
+  const clockReady = useResultRevealReady(extensionState)
+  const revealReady =
+    clockReady &&
+    playerResultSnapshotReady(presentationMode, gameId, extensionState)
 
   const [sfxResults] = useSound(SFX.RESULTS_SOUND, {
     volume: 0.2,

@@ -1,3 +1,4 @@
+import { reconnectPlayerBeforeResult } from "@razzia/web/features/game/utils/player-presentation"
 import { EVENTS } from "@razzia/common/constants"
 import { STATUS } from "@razzia/common/types/game/status"
 import PlayerGameView from "@razzia/web/features/game/components/PlayerGameView"
@@ -53,10 +54,16 @@ const PlayerGamePage = () => {
 
   useEvent(
     EVENTS.GAME.SUCCESS_JOIN,
-    ({ gameId: joinedGameId, username, gameMode }) => {
+    ({
+      gameId: joinedGameId,
+      username,
+      gameMode,
+      presentationMode = "legacy",
+    }) => {
       updatePlayer({
         gameId: joinedGameId,
         gameMode,
+        presentationMode,
         joinTicket: null,
         player: { username, points: 0 },
         status: createStatus(STATUS.WAIT, { text: "game:waitingForPlayers" }),
@@ -69,6 +76,7 @@ const PlayerGamePage = () => {
     ({
       gameId: reconnectGameId,
       gameMode,
+      presentationMode = "legacy",
       status: reconnectStatus,
       player,
       currentQuestion,
@@ -76,8 +84,13 @@ const PlayerGamePage = () => {
       updatePlayer({
         gameId: reconnectGameId,
         gameMode,
+        presentationMode,
         status: createStatus(reconnectStatus.name, reconnectStatus.data),
-        player,
+        player: reconnectPlayerBeforeResult(
+          presentationMode,
+          reconnectStatus,
+          player,
+        ),
       })
       setQuestionStates(currentQuestion)
     },
