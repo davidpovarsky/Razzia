@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-phone-reveal-20261204-bf69699b
+
+ ✓  socket  packages/socket/src/api/pilot-phone.test.ts (8 tests) 396ms
+ ✓  socket  packages/socket/src/services/game/game.test.ts (34 tests) 182ms
+ ✓  socket  packages/socket/src/services/game/result-playback.test.ts (3 tests) 34ms
+
+ Test Files  3 passed (3)
+      Tests  45 passed (45)
+   Start at  15:28:48
+   Duration  18.59s (transform 56%, import 39%, tests 4%, setup 1%)
+
+  Transform   socket  transforming modules took 9.64s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,43 @@
+{
+  "productCommit": "5a5d5802a5c491bd75b65f9c9674920a2460215a",
+  "baseProduct": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "sources": {
+    "extensions/src/server/game/phone-controller.ts": "4c743f72f54e7bdd7d717b5d8caf0948077fea3f84dda347f9888d1094dafa92",
+    "extensions/src/server/game/session.ts": "eda9ed5cb7d76b11f5796ea7e738a77e514c9eb26636edd31e8bfbab7f566c14",
+    "packages/socket/src/api/pilot-phone.test.ts": "98e9e3038b4105d9a1500f51a1922f18ac07630e809e1599a96b254de14e9c93"
+  },
+  "tests": {
+    "mountedPhoneApi": 8,
+    "game": 34,
+    "resultPlayback": 3,
+    "total": 45
+  },
+  "typecheck": {
+    "step": "socket-typecheck-after-local-dependency-link",
+    "exitCode": 0,
+    "seconds": 20.03
+  },
+  "scope": {
+    "mountedNativeApi": true,
+    "realGameService": true,
+    "syntheticOnly": true,
+    "controlledTestTime": true,
+    "physicalPstnCall": false,
+    "productionMutation": false
+  },
+  "reproduction": {
+    "resultPhase": "responses",
+    "expectedLastVerdict": null,
+    "observedCorrectBeforeFix": true,
+    "observedPointsBeforeFix": 1000
+  },
+  "boundaries": {
+    "hiddenAtElapsedMs": 2999,
+    "revealedAtElapsedMs": 3000,
+    "pauseWallMs": 9000,
+    "normalHangupRedial": true,
+    "lastAnswerAutoClose": true,
+    "surveyNeutrality": true,
+    "explicitLegacyCompatibility": true
+  }
+}

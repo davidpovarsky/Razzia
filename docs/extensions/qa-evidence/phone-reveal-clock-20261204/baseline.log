@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-phone-reveal-20261204-bf69699b
+
+ ❯  socket  packages/socket/src/api/pilot-phone.test.ts (5 tests | 1 failed | 4 skipped) 187ms
+   ❯ POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance) (5)
+     ↓ A01: accepts answerIndex 4 for 5-answer survey and tallies 5th vote correctly
+     ↓ A02: bounds validation (2..5), rejects invalid indices, unsupported types, and enforces phone limits
+     ↓ enforces TADA_PILOT_SECRET when configured
+     ↓ allows telephone participant to revote after Previous Screen reopens question in new epoch
+     × withholds phone verdict and points through the authoritative reveal, pause and redial boundary 170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   socket  packages/socket/src/api/pilot-phone.test.ts > POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance) > withholds phone verdict and points through the authoritative reveal, pause and redial boundary
+AssertionError: expected { epoch: 1, correct: true, …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "correct": true,
+  "epoch": 1,
+  "points": 1000,
+}
+
+ ❯ packages/socket/src/api/pilot-phone.test.ts:834:44
+    832|     }
+    833|     const beforeReveal = await poll()
+    834|     expect(beforeReveal.state.lastVerdict).toBeNull()
+       |                                            ^
+    835|     expect(beforeReveal.state.points).toBe(0)
+    836|     const command = (action: "PAUSE_GAME" | "RESUME_GAME") =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  15:11:11
+   Duration  7.47s (transform 68%, import 29%, tests 3%)
+
+  Transform   socket  transforming modules took 4.86s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
