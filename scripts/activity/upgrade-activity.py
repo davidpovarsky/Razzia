@@ -297,6 +297,20 @@ class UpgradeRelease(activity.ActivityRelease):
         finally:
             activity.ACTIVITY_PROBE = original_probe
 
+    def create_account_guard(self, live):
+        recovery_module = module_at(self.recovery_path, "activity_owned_account_recovery")
+        return recovery_module.OwnedAccountWalRecovery(fixture_root=self.plan["fixtureRoot"], recovery_root=self.root,
+                                                       expected_container=live["Id"], expected_image=live["Image"])
+
+    def establish_baseline(self, recovery, live, flag, gate, stop, snapshot):
+        return recover_before_candidate(recovery, live, flag, gate, stop, snapshot)
+
+    def safe_pre_stop_refusal(self, recovery, live):
+        return False
+
+    def verify_candidate_account_guard(self, recovery, observed):
+        pass
+
     def activate(self):
         value = self.value
         live = self.base.current(value)
@@ -335,9 +349,7 @@ class UpgradeRelease(activity.ActivityRelease):
             native_status=lambda: json.loads(activity.local_probe("/api/internal/activity-release", key=key)),
             expected_container=live["Id"], expected_image=live["Image"], release_dir=self.root,
             room_evidence=self.ops._registry_count_evidence)
-        recovery_module = module_at(self.recovery_path, "activity_owned_account_recovery")
-        recovery = recovery_module.OwnedAccountWalRecovery(fixture_root=self.plan["fixtureRoot"], recovery_root=self.root,
-                                                          expected_container=live["Id"], expected_image=live["Image"])
+        recovery = self.create_account_guard(live)
         report = {"format": "tadazz-activity-upgrade-v1", "success": False, "transaction": transaction,
                   "revision": value["revision"], "image": candidate, "previousImage": live["Image"],
                   "previousContainer": live["Id"], "startedAt": time.time()}
@@ -363,7 +375,7 @@ class UpgradeRelease(activity.ActivityRelease):
                 self.base.require_name_available(self.base.FAILED)
                 live = self.base.current(value)
                 try:
-                    (source_paths, before_sources, before_assets), report["accountRecovery"] = recover_before_candidate(
+                    (source_paths, before_sources, before_assets), report["accountRecovery"] = self.establish_baseline(
                         recovery, live, flag, gate, lambda: self.base.set_running(live["Id"], False), baseline)
                     coherent = True
                     payload = dict(live["Config"])
@@ -378,6 +390,7 @@ class UpgradeRelease(activity.ActivityRelease):
                     observed = self.ops.inspect(replacement_id)
                     need(observed["Image"] == candidate and observed["Config"]["Env"] == environment and
                          observed["Mounts"] == live["Mounts"] and observed["HostConfig"] == live["HostConfig"], "Runtime preservation failed")
+                    self.verify_candidate_account_guard(recovery, observed)
                     flag.verify()
                     status = json.loads(activity.local_probe("/api/internal/activity-release", key=key))
                     need(status.get("draining") is True and status.get("activeRooms") == 0, "Candidate admission is not held")
@@ -415,9 +428,13 @@ class UpgradeRelease(activity.ActivityRelease):
                         caddyConfigurationUnchanged=True, phoneGatewayUnchanged=True, phoneProxyUnchanged=True)
                 except BaseException:
                     if not coherent:
-                        hold_required = True
-                        gate.restore_target = gate.gated
-                        report["recoveryFailedBeforeBaseline"] = True
+                        if self.safe_pre_stop_refusal(recovery, live):
+                            gate.restore_target = gate.original
+                            report["preStopRefusalOriginalPreserved"] = True
+                        else:
+                            hold_required = True
+                            gate.restore_target = gate.gated
+                            report["recoveryFailedBeforeBaseline"] = True
                     else:
                         try:
                             gate.close_public()
