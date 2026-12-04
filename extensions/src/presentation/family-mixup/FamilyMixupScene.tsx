@@ -425,6 +425,7 @@ export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
     case "inside 13 castlewood":
       return "castlewood"
 
+    case "our family up close":
     case "the freunds up close":
       return "freunds"
 
