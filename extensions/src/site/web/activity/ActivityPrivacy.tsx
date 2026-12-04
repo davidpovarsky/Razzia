@@ -10,6 +10,8 @@ import {
   observeActivity,
 } from "./browser-telemetry"
 import { useActivityText } from "./i18n"
+import { activityPrivacyNotice } from "../marketing/legal-policies.public"
+import { SiteLink } from "../shared/SiteLink"
 import styles from "./activity-privacy.css?inline"
 
 const EDITOR_IDLE_MS = 15 * 60_000
@@ -37,6 +39,8 @@ export function ActivityPrivacy() {
   const controller = browserActivity()
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
   const { t, dir } = useActivityText()
+  const noticeLanguage = dir === "rtl" ? "he" : "en"
+  const notice = activityPrivacyNotice[noticeLanguage]
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   })
@@ -192,6 +196,7 @@ export function ActivityPrivacy() {
           className="activity-privacy-card"
           role="region"
           aria-label={t("privacy")}
+          style={{ maxBlockSize: "calc(100dvh - 28px)", overflowY: "auto" }}
         >
           <header>
             <ShieldCheck size={21} />
@@ -208,6 +213,24 @@ export function ActivityPrivacy() {
           </header>
           <p>{t("consentText")}</p>
           <p className="activity-privacy-essential">{t("consentEssential")}</p>
+          <details lang={noticeLanguage} dir={dir}>
+            <summary>{notice.heading}</summary>
+            <div
+              role="region"
+              aria-label={notice.heading}
+              tabIndex={0}
+              style={{ maxBlockSize: "30dvh", overflowY: "auto" }}
+            >
+              {notice.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </details>
+          <p>
+            <SiteLink href="/?view=privacy#legal-privacy-activity-measurement">
+              {t("privacyLink")}
+            </SiteLink>
+          </p>
           {state.failed && <p role="status">{t("consentFailed")}</p>}
           <div className="activity-privacy-actions">
             <Button variant="secondary" onClick={() => choose("denied")}>

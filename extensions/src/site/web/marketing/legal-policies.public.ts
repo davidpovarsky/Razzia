@@ -1,12 +1,42 @@
 import { validateLegalPolicies } from "./legal-policies"
 
-/** Complete English policy text and public seller details approved by the owner. */
+/** Factual Activity notice in the two supported interface languages. The full
+ * English policy and the localized consent panel share these same disclosures. */
+export const activityPrivacyNotice = {
+  en: {
+    heading: "Activity measurement and your choices — 4 December 2026",
+    paragraphs: [
+      "Tadazz records minimized account and client access, editing and game-room activity, participant counts, telephone connection outcomes, verified payment outcomes and technical errors to operate, secure and troubleshoot the service. These records can include event times and outcomes, account, client, game and room identifiers, provider and line labels, and payment amounts and currencies. Access is restricted to authorized administrators within their permitted scope.",
+      "Optional browsing measurement starts only after you choose Allow optional measurement. It records coarse page labels, device and browser categories, referring website origins without the full address, approved campaign labels, preview and checkout-opening observations, and an editor-inactivity estimate after 15 minutes without interaction and without an observed save or launch. A consented visit can be linked to your signed-in account or client session. Session and call identifiers use keyed pseudonyms; these records are not anonymous.",
+      "When trusted connection information is available, a local lookup can provide an approximate country. The activity record stores the country, not the raw IP address; missing or untrusted information stays unknown. Country, a session or a page opening does not identify the person using a device. Activity measurement does not retain question text, images, keystrokes, call recordings, full caller numbers, payment-card details, raw passwords, access codes or authentication tokens. It does not use fingerprinting, session replay or cross-site tracking. A recorded telephone playback request does not establish that someone heard the audio.",
+      "After permission, a first-party HttpOnly cookie named tadazz_activity_session can identify the optional measurement session for up to 30 minutes from its creation. No optional measurement cookie, event identifier or event queue is created before permission. A separate local browser preference remembers only your allow or decline choice until you change it or clear site data; it is not an analytics identifier.",
+      "The default retention is 90 days for minimized activity and access-audit records, and up to 365 days for daily counts without account, client or session identifiers. These periods can be configured according to operational need. Retention runs at service startup and hourly, so removal is not instantaneous at the cutoff. Saved content, account and purchase records, support information and operational backups remain subject to their separate purposes and the retention section of this policy.",
+      "You can decline with Essential only. To withdraw later, open Privacy preferences on the site or in the Studio sidebar and choose Turn off optional measurement. This immediately stops new optional observations and discards unsent events. The browser asks the server to delete the optional cookie; if that request cannot complete, the panel reports the problem and the cookie remains subject to its normal expiry. Withdrawal does not erase records already collected or the operational records needed for the service. Contact hello@tadazz.com for access, deletion or other privacy requests; the existing rights and retention sections also apply.",
+    ],
+  },
+  he: {
+    heading: "מדידת פעילות והבחירה שלכם — 4 בדצמבר 2026",
+    paragraphs: [
+      "Tadazz מתעדת מידע מצומצם על גישה לחשבונות וללקוחות, עריכה ופעילות בחדרי משחק, מספרי משתתפים, תוצאות חיבורי טלפון, תוצאות תשלום מאומתות ותקלות טכניות, לצורך הפעלת השירות, אבטחתו ואבחון תקלות. הרשומות עשויות לכלול זמני אירועים ותוצאות, מזהי חשבון, לקוח, משחק וחדר, תוויות ספק וקו, וסכומי תשלום ומטבעות. הגישה מוגבלת למנהלים מורשים ובהתאם להיקף ההרשאה שלהם.",
+      "מדידת גלישה אופציונלית מתחילה רק לאחר בחירה באישור מדידה אופציונלית. היא מתעדת סוגי עמודים כלליים, קטגוריות מכשיר ודפדפן, אתרי הפניה ללא הכתובת המלאה, תוויות קמפיין מאושרות, תצפיות על תצוגה מקדימה ופתיחת מסך תשלום, והערכה של חוסר פעילות בעורך לאחר 15 דקות ללא פעולה וללא שמירה או הפעלה שנצפו. ביקור שנמדד בהסכמה עשוי להיות מקושר לחשבון המחובר או לסשן הלקוח שלכם. מזהי סשנים ושיחות מוחלפים במזהים המחושבים באמצעות מפתח סודי; הרשומות אינן אנונימיות.",
+      "כשזמין מידע מחיבור מהימן, חיפוש מקומי עשוי לספק מדינה משוערת. רשומת הפעילות שומרת את המדינה ולא את כתובת ה-IP הגולמית; מידע חסר או לא מהימן נשאר לא ידוע. מדינה, סשן או פתיחת עמוד אינם מזהים את האדם שמשתמש במכשיר. מדידת הפעילות אינה שומרת תוכן שאלות, תמונות, הקשות, הקלטות שיחה, מספרי מתקשרים מלאים, פרטי כרטיס תשלום, סיסמאות גולמיות, קודי גישה או אסימוני אימות. היא אינה משתמשת בטביעת אצבע דיגיטלית, בשחזור סשנים או במעקב בין אתרים. תיעוד של בקשת השמעה בטלפון אינו מעיד שמישהו שמע את השמע.",
+      "לאחר אישור, עוגיית צד ראשון מסוג HttpOnly בשם tadazz_activity_session יכולה לזהות את סשן המדידה האופציונלית למשך עד 30 דקות ממועד יצירתה. לפני האישור לא נוצרים עוגיית מדידה אופציונלית, מזהה אירוע או תור אירועים. העדפה מקומית נפרדת בדפדפן זוכרת רק את הבחירה לאשר או לדחות, עד לשינויה או לניקוי נתוני האתר; היא אינה מזהה אנליטי.",
+      "ברירת המחדל היא שמירה למשך 90 ימים של רשומות פעילות ויומן גישה מצומצמים, ועד 365 ימים של ספירות יומיות ללא מזהי חשבון, לקוח או סשן. ניתן להתאים תקופות אלה לצורך תפעולי. פעולת המחיקה לפי תקופת השמירה רצה באתחול השירות ומדי שעה, ולכן המחיקה אינה מיידית ברגע ההגעה למועד. תוכן שמור, רשומות חשבון ורכישה, מידע לתמיכה וגיבויים תפעוליים כפופים למטרותיהם הנפרדות ולסעיף השמירה במדיניות זו.",
+      "אפשר לדחות באמצעות ״חיוני בלבד״. לביטול מאוחר יותר, פתחו את ״העדפות פרטיות״ באתר או בסרגל הצד של Studio ובחרו ״כיבוי מדידה אופציונלית״. הפעולה מפסיקה מיד תצפיות אופציונליות חדשות ומשליכה אירועים שטרם נשלחו. הדפדפן מבקש מהשרת למחוק את העוגייה האופציונלית; אם הבקשה אינה מצליחה, החלונית מציגה את הבעיה והעוגייה עדיין כפופה לתפוגתה הרגילה. הביטול אינו מוחק רשומות שכבר נאספו או רשומות תפעוליות הנדרשות לשירות. לבקשות גישה, מחיקה או פניות פרטיות אחרות, פנו ל-hello@tadazz.com; גם סעיפי הזכויות והשמירה הקיימים במדיניות חלים.",
+    ],
+  },
+}
+
+/** Original seller/terms/refunds copy was approved on 2026-11-26T22:42:28Z in
+ * the payment setup chat. The factual Activity amendment is separately covered
+ * by the owner's implementation authorization for task 1221154715625729. */
 const approvedPolicyBundle: unknown = {
   status: "approved",
-  version: "2026-11-29-1",
-  effectiveDate: "2026-11-29",
-  approvedAt: "2026-11-26T22:42:28Z",
-  approvedBy: "Owner via explicit approval in the Tadazz payment setup chat",
+  version: "2026-12-04-activity-1",
+  effectiveDate: "2026-12-04",
+  approvedAt: "2026-12-04T07:13:40Z",
+  approvedBy:
+    "Owner-authorized factual Activity implementation: Asana 1221154715625729, conversation conv-8202013c303143fdb365b1d47184b411; original approved provisions preserved",
   locale: "en",
   seller: {
     name: "Golda Sterling trading as Tadazz",
@@ -139,6 +169,11 @@ const approvedPolicyBundle: unknown = {
             "You have the right to object to processing based on legitimate interests, including for reasons relating to your particular situation. Contact hello@tadazz.com to exercise this right or another privacy right.",
             "You may complain to the UK Information Commissioner's Office at https://ico.org.uk/ or to another competent regulator. Providing the information necessary to operate an account or event is required for those features; without it, we may be unable to provide them.",
           ],
+        },
+        {
+          id: "activity-measurement",
+          heading: activityPrivacyNotice.en.heading,
+          paragraphs: activityPrivacyNotice.en.paragraphs,
         },
         {
           id: "updates",

@@ -60,9 +60,9 @@ describe("legal policy publication", () => {
     expect(validateLegalPolicies(publishedLegalPolicies).errors).toEqual([])
     expect(publishedLegalPolicies).toMatchObject({
       status: "approved",
-      version: "2026-11-29-1",
-      effectiveDate: "2026-11-29",
-      approvedAt: "2026-11-26T22:42:28Z",
+      version: "2026-12-04-activity-1",
+      effectiveDate: "2026-12-04",
+      approvedAt: "2026-12-04T07:13:40Z",
       seller: {
         name: "Golda Sterling trading as Tadazz",
         contactEmail: "hello@tadazz.com",
