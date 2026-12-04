@@ -54,6 +54,7 @@ export const FamilyShowTitleProvider = FamilyShowTitle.Provider
 
 export function FamilyBrand() {
   const title = useContext(FamilyShowTitle)
+
   return (
     <div className="fm-brand">
       <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />
@@ -73,6 +74,7 @@ export function FamilyEmblem({ hero = false }: { hero?: boolean }) {
   const emblem = definition.assets.find(
     (asset) => asset.id === "family-mixup.family-emblem",
   )?.url
+
   return (
     <div
       className={`fm-emblem ${hero ? "fm-emblem-hero" : ""}`}
@@ -98,6 +100,7 @@ export function FamilyFrame({
   const visual = theme?.slots[activeSlot]
   const independent = visual?.inheritance === "independent"
   const dark = !independent && visual?.surfaceTone === "dark"
+
   return (
     <div
       className={`fm-world ${dark ? "fm-dark" : ""} ${className}`}
@@ -119,10 +122,14 @@ function FamilyClock({
   scene: TadazzV4Scene
   motionOwned: boolean
 }) {
-  if (scene !== "countdown") return null
+  if (scene !== "countdown") {
+    return null
+  }
+
   const seconds = Math.ceil(
     Math.max(0, data.remainingSeconds ?? data.seconds ?? 0),
   )
+
   return (
     <div
       className="fm-clock countdown-floater"
@@ -181,11 +188,14 @@ function FamilyAnswers({
     !result &&
     !["chosen", "vote-locked"].includes(scene),
   )
-  const tag = quiz
-    ? labels.correctAnswer
-    : favourites.length > 1
-      ? labels.jointAudienceFavourite
-      : labels.audienceFavourite
+  let tag = labels.audienceFavourite
+
+  if (quiz) {
+    tag = labels.correctAnswer
+  } else if (favourites.length > 1) {
+    tag = labels.jointAudienceFavourite
+  }
+
   return (
     <div
       className={`fm-answers answers ${data.questionImage ? "photo-options" : ""}`}
@@ -201,6 +211,7 @@ function FamilyAnswers({
         const label =
           answer.title || answer.alt || `${labels.choiceLabel} ${index + 1}`
         const percent = Math.round(percentages[index])
+
         return (
           <PlatformButton
             key={index}
@@ -312,21 +323,35 @@ function FamilyQuestion({
   const labels = labelsFor(data)
   // Explicit answer explanations remain available; generic demo filler does not.
   const note = results ? presentationNote(data.note) : ""
-  const size =
-    question.length > 180
-      ? 41
-      : question.length > 110
-        ? 49
-        : question.length > 65
-          ? 60
-          : 74
+  let size = 74
+
+  if (question.length > 180) {
+    size = 41
+  } else if (question.length > 110) {
+    size = 49
+  } else if (question.length > 65) {
+    size = 60
+  }
+
   let status = labels.votingOpen
-  if (scene === "question") status = labels.focus
-  if (scene === "chosen") status = labels.choiceSelected
-  if (scene === "vote-locked") status = labels.votesLocked
-  if (results)
+
+  if (scene === "question") {
+    status = labels.focus
+  }
+
+  if (scene === "chosen") {
+    status = labels.choiceSelected
+  }
+
+  if (scene === "vote-locked") {
+    status = labels.votesLocked
+  }
+
+  if (results) {
     status =
       data.mode === "quiz" ? labels.correctAnswer : labels.audienceResults
+  }
+
   return (
     <FamilyFrame
       slot={themeSlotForStageScene(scene)}
@@ -397,38 +422,69 @@ export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
   switch (title?.trim().toLowerCase().replace(/\s+/g, " ")) {
     case "inside 13 castlewood":
       return "castlewood"
+
     case "the freunds up close":
       return "freunds"
+
     case "family legends":
       return "legends"
+
     case "the family archives":
       return "archives"
+
     case "secrets & surprises":
       return "secrets"
+
     case "the family verdict":
       return "verdict"
+
     default:
       return undefined
   }
 }
+
 function FamilyFeatureArt({
   art,
   paused = false,
+  celebrate = false,
 }: {
   art: FamilyInterimArt | "leaderboard" | "winner"
   paused?: boolean
+  celebrate?: boolean
 }) {
   if (art === "winner" || art === "leaderboard") {
     return (
       <div
         className="fm-feature-art fm-trophy-art"
         data-family-art={art}
+        data-winner-paused={paused}
         aria-hidden="true"
       >
         <GoldTrophy paused={paused} polished className="fm-gold-trophy" />
+        {celebrate && (
+          <div className="fm-trophy-burst" aria-hidden="true">
+            {Array.from({ length: 28 }, (_, index) => (
+              <i
+                className="fm-trophy-spark"
+                key={index}
+                style={
+                  {
+                    "--fm-spark-start": `${36 + ((index * 17) % 29)}%`,
+                    "--fm-spark-x": `${Math.round(Math.sin(index * 2.4) * 210)}px`,
+                    "--fm-spark-rise": `${160 + (index % 7) * 25}px`,
+                    "--fm-spark-delay": `${(index % 9) * 130}ms`,
+                    "--fm-spark-duration": `${1700 + (index % 5) * 180}ms`,
+                    "--fm-spark-size": `${5 + (index % 4) * 2}px`,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </div>
+        )}
       </div>
     )
   }
+
   return (
     <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
       <img src={interimArtwork[art].url} alt="" />
@@ -445,14 +501,31 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   const closing = scene.kind === "closing"
   const decorated = scene.kind === "transition"
   const art = decorated ? familyInterimArt(scene.title) : undefined
+  let heading: ReactNode = scene.title
+
+  if (familyOpening) {
+    heading = (
+      <>
+        Family
+        <br />
+        <em>Mix-Up!</em>
+      </>
+    )
+  } else if (decorated) {
+    heading = (
+      <StageFitText
+        as="span"
+        text={scene.title ?? ""}
+        className="fm-feature-fit"
+        minFontSize={54}
+      />
+    )
+  }
+
   return (
     <FamilyFrame
       slot={themeSlotForSceneKind(scene.kind)}
-      className={
-        (decorated ? "fm-feature-event fm-calm " : "") +
-        (art ? "fm-refined-interim " : "") +
-        `fm-event ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`
-      }
+      className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section
         className="fm-event-copy interlude-panel"
@@ -463,22 +536,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
           data-studio-element="title"
           dir="auto"
         >
-          {familyOpening ? (
-            <>
-              Family
-              <br />
-              <em>Mix-Up!</em>
-            </>
-          ) : decorated ? (
-            <StageFitText
-              as="span"
-              text={scene.title ?? ""}
-              className="fm-feature-fit"
-              minFontSize={54}
-            />
-          ) : (
-            scene.title
-          )}
+          {heading}
         </h1>
         {!usesDemoCopy &&
           (scene.subtitle || scene.description) &&
@@ -504,6 +562,7 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
   const labels = labelsFor(data)
   const entries = [...(data.teams ?? [])].sort((a, b) => b.score - a.score)
   const pages = familyLeaderboardPages(entries, data.page)
+
   return (
     <FamilyFrame
       slot="leaderboard"
@@ -534,12 +593,12 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
           >
             {pageEntries.map((entry, index) => {
               const rank = pageIndex * 4 + index + 1
+
               return (
                 <div
-                  className={
-                    "fm-team team-row tz-leader-row" +
-                    (rank === 1 ? " fm-first" : "")
-                  }
+                  className={`fm-team team-row tz-leader-row ${
+                    rank === 1 ? "fm-first" : ""
+                  }`}
                   key={entry.id ?? rank}
                   data-id={entry.id ?? String(rank)}
                   data-fm-rank={rank}
@@ -550,9 +609,7 @@ function FamilyLeaderboard({ data }: { data: TadazzV4Data }) {
                   </strong>
                   <span
                     className="team-score tz-team-score"
-                    aria-label={
-                      entry.score.toLocaleString() + " " + labels.points
-                    }
+                    aria-label={`${entry.score.toLocaleString()} ${labels.points}`}
                   >
                     <span
                       className="fm-score-value"
@@ -586,7 +643,7 @@ export function FamilyMixupScene({
   data: TadazzV4Data
   motionOwnsCountdownText?: boolean
 }) {
-  if (questions.has(scene))
+  if (questions.has(scene)) {
     return (
       <FamilyQuestion
         data={data}
@@ -594,6 +651,7 @@ export function FamilyMixupScene({
         motionOwned={motionOwnsCountdownText}
       />
     )
+  }
 
   if (scene === "round-recap") {
     return (
@@ -621,8 +679,11 @@ export function FamilyMixupScene({
     )
   }
 
-  if (scene === "leaderboard") return <FamilyLeaderboard data={data} />
-  if (scene === "interlude")
+  if (scene === "leaderboard") {
+    return <FamilyLeaderboard data={data} />
+  }
+
+  if (scene === "interlude") {
     return (
       <FamilyMixupEvent
         scene={{
@@ -633,9 +694,11 @@ export function FamilyMixupScene({
         }}
       />
     )
+  }
+
   // Reuse the actual Creating Worlds logo-and-curtain sequence, on its
   // original stage background, rather than a second Family winner card.
-  if (scene === "grand-finale")
+  if (scene === "grand-finale") {
     return (
       <div
         className="full-show-root fm-branded-finale"
@@ -644,7 +707,9 @@ export function FamilyMixupScene({
         <FullShowSceneView scene={scene} data={data} />
       </div>
     )
-  if (isFullShowScene(scene))
+  }
+
+  if (isFullShowScene(scene)) {
     return (
       <FamilyFrame
         slot={themeSlotForStageScene(scene)}
@@ -653,12 +718,15 @@ export function FamilyMixupScene({
         <FullShowSceneView scene={scene} data={data} />
       </FamilyFrame>
     )
+  }
+
   if (scene === "top-pick") {
     const indices =
       data.topIndex !== undefined && data.topIndex !== null
         ? [data.topIndex]
         : topIndicesFor(data, data.answers?.length ?? 0)
     const answer = indices.length === 1 ? data.answers?.[indices[0]] : undefined
+
     return (
       <FamilyMixupEvent
         scene={{
@@ -669,6 +737,7 @@ export function FamilyMixupScene({
       />
     )
   }
+
   return (
     <FamilyMixupEvent
       scene={{ kind: "transition", title: data.title, subtitle: data.subtitle }}
@@ -686,6 +755,7 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
     "#f59338",
     "#e9b5f3",
   ]
+
   return (
     <>
       <div
@@ -708,10 +778,10 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
             key={index}
             style={
               {
-                "--fm-glint-x": 69 + ((index * 37) % 21) + "%",
-                "--fm-glint-y": 25 + ((index * 17) % 37) + "%",
-                "--fm-glint-delay": 250 + index * 335 + "ms",
-                "--fm-glint-size": 18 + (index % 4) * 9 + "px",
+                "--fm-glint-x": `${69 + ((index * 37) % 21)}%`,
+                "--fm-glint-y": `${25 + ((index * 17) % 37)}%`,
+                "--fm-glint-delay": `${250 + index * 335}ms`,
+                "--fm-glint-size": `${18 + (index % 4) * 9}px`,
               } as CSSProperties
             }
           />
@@ -722,16 +792,14 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
             className="fm-winner-confetti"
             style={
               {
-                left: ((index * 137.507764) % 100) + "%",
+                left: `${(index * 137.507764) % 100}%`,
                 background: colors[index % colors.length],
                 width: 9 + (index % 4) * 3,
                 height: 14 + (index % 5) * 3,
-                "--fm-fall-delay": 400 + (index % 19) * 115 + "ms",
-                "--fm-fall-duration": 2700 + (index % 8) * 190 + "ms",
-                "--fm-fall-drift":
-                  Math.round(Math.sin(index * 2.4) * 120) + "px",
-                "--fm-fall-spin":
-                  (index % 2 ? -1 : 1) * (180 + (index % 7) * 100) + "deg",
+                "--fm-fall-delay": `${400 + (index % 19) * 115}ms`,
+                "--fm-fall-duration": `${2700 + (index % 8) * 190}ms`,
+                "--fm-fall-drift": `${Math.round(Math.sin(index * 2.4) * 120)}px`,
+                "--fm-fall-spin": `${(index % 2 ? -1 : 1) * (180 + (index % 7) * 100)}deg`,
               } as CSSProperties
             }
           />
@@ -775,7 +843,7 @@ export function FamilyMixupWinner({
       slot="closing"
       className="fm-champion fm-feature-winner fm-calm"
     >
-      <section className="fm-event-copy">
+      <section className="fm-event-copy" data-winner-paused={paused}>
         {name && title && !repeatsHeading && (
           <h2
             className="fm-event-title fm-winner-heading"
@@ -813,7 +881,11 @@ export function FamilyMixupWinner({
           </p>
         )}
       </section>
-      <FamilyFeatureArt art="winner" paused={paused} />
+      <FamilyFeatureArt
+        art="winner"
+        paused={paused}
+        celebrate={Boolean(name)}
+      />
       {name && <FamilyWinnerCelebration paused={paused} />}
     </FamilyFrame>
   )

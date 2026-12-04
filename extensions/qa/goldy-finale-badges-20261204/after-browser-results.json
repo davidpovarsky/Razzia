@@ -1,0 +1,3432 @@
+{
+  "at": "2026-12-04T01:39:31.794Z",
+  "status": "passed",
+  "baseline": false,
+  "sourceBase": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "scope": "Actual first-party Family stage adapter, trophy canvas, theme renderers and shared badge, local synthetic data only. Not authenticated original-game acceptance or server winner selection. The existing platform curtain owner is outside this isolated fixture.",
+  "files": [
+    {
+      "path": "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+      "sha256": "3f43c313b7eeb6a1a9b338eb18c345ccbcc57e3029ffdcd980b48feec8eb93b1",
+      "bytes": 26873
+    },
+    {
+      "path": "extensions/src/presentation/family-mixup/family-mixup.css",
+      "sha256": "652a45d47f0a285a0b776c25afb1b291700ed85de8043527b855925f8e6e237b",
+      "bytes": 57665
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/GoldTrophy.tsx",
+      "sha256": "40221a7ea62c52c477817c1888dbcfae89091d91c916cb1ff4a3f1d10692e2ca",
+      "bytes": 9085
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+      "sha256": "5fea936b74b05eaa3e612e8e6c736f0afacaff237c2691929df5f9856a8f36cc",
+      "bytes": 64045
+    }
+  ],
+  "bundles": [
+    {
+      "name": "fixture.mjs",
+      "sha256": "4ae359a46f8386eee325c484206380e64be4f1e7337be6c480a153efa40a420a"
+    },
+    {
+      "name": "fixture.css",
+      "sha256": "919c57af57f92d965970d45cc5d90df0ad11bdfdec4f7e292178721ebc90eeb1"
+    }
+  ],
+  "checks": [
+    "actual Family adapter shows supplied score/name with a static background and the existing continuous celebration",
+    "true 3D trophy rotates on a transparent canvas; bowl sparks/confetti repeat and never cover the winner text layer",
+    "pause freezes the exact existing plaque, cup, confetti and spark clocks; resume continues without a reveal restart",
+    "a live reduced-motion preference change hides effects and freezes/restarts the trophy without remounting",
+    "supplied tied/long winner name remains inside the podium without changing score or winner selection",
+    "no-winner state uses the existing thank-you fallback, with no fabricated score or victory particles",
+    "manual transition retains the separate original Creating Worlds grand-finale stage, with winner screen hidden",
+    "the existing Freunds interim retains separate Family event/art classes and authored title",
+    "leaderboard retains its first-place class and clean trophy without winner-only particles or timing changes",
+    "family-mixup / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 1280px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 1280px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 1280px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "family-mixup / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "tadazz-classic / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "royal-quiz / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "neon-arcade / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "retro-tv / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "magic-storybook / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "crystal-future / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "carnival-pop / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "sports-arena / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 390px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 390px / {\"count\":3,\"images\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 390px / {\"count\":5,\"survey\":true,\"long\":true}: badge and every percentage fit without content overlap",
+    "mystery-noir / 390px / {\"count\":2,\"questionImage\":true}: badge and every percentage fit without content overlap",
+    "no browser exceptions or missing source assets"
+  ],
+  "observations": [
+    {
+      "initial": {
+        "name": "QA Champion",
+        "score": "4,800POINTS",
+        "sparkCount": 28,
+        "confetti": 72,
+        "spotlightCount": 2,
+        "background": "none"
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 1280,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 1280,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 1280,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "linear-gradient(color(srgb 0.917412 1 0.486118), rgb(228, 255, 87))",
+            "fg": "rgb(41, 19, 69)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "tadazz-classic",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.944941 1 0.504471), rgb(237, 255, 93))",
+            "fg": "rgb(36, 16, 61)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "royal-quiz",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.782824), rgb(255, 240, 184))",
+            "fg": "rgb(8, 23, 49)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "neon-arcade",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.972471 0.828706 1), rgb(246, 199, 255))",
+            "fg": "rgb(7, 22, 42)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "retro-tv",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.651294 0.379059 0.314824), rgb(141, 52, 31))",
+            "fg": "rgb(255, 244, 210)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "magic-storybook",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.954118 0.785882), rgb(255, 240, 185))",
+            "fg": "rgb(13, 66, 70)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "crystal-future",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 0.770588 0.972471 1), rgb(180, 246, 255))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "carnival-pop",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.590118), rgb(255, 225, 121))",
+            "fg": "rgb(20, 12, 35)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "sports-arena",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.908235 0.645176), rgb(255, 225, 139))",
+            "fg": "rgb(11, 23, 37)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 390,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 390,
+      "scenario": {
+        "count": 3,
+        "images": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "9%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "91%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 390,
+      "scenario": {
+        "count": 5,
+        "survey": true,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Audience favourite",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "1%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "99%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "mystery-noir",
+      "width": 390,
+      "scenario": {
+        "count": 2,
+        "questionImage": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "27px",
+            "bg": "linear-gradient(color(srgb 1 0.914353 0.788941), rgb(255, 227, 186))",
+            "fg": "rgb(26, 16, 18)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "family-winner.png",
+      "bytes": 515190,
+      "sha256": "4604be80ac696061a907a9fc60b6ac1f585430f787dd832b3a7908676062e665"
+    },
+    {
+      "name": "family-tied-long-name.png",
+      "bytes": 529148,
+      "sha256": "ab964981a6ddd51c8e8476b188152969669d5bf400adb8c650cdd89241fea5a6"
+    },
+    {
+      "name": "family-mixup-1280-4-results.png",
+      "bytes": 392493,
+      "sha256": "5aef920f8ae283d789a475f495ddc93dd58d3bbc73f58ab9cd4235fadfcf0050"
+    },
+    {
+      "name": "family-mixup-390-4-results.png",
+      "bytes": 85752,
+      "sha256": "e8a1a0c3a4505375e072e0332541d47697b4ed16becbe640c8ccad338653563f"
+    },
+    {
+      "name": "family-mixup-390-3-results.png",
+      "bytes": 85056,
+      "sha256": "5b269fbfc7de8e1a999b62e9d043bf466a9958683d9c3931a46d9630e0e8d9a5"
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

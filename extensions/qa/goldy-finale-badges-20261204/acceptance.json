@@ -1,0 +1,86 @@
+{
+  "status": "LOCAL_RENDERER_QUALIFIED_PRODUCTION_ACCEPTANCE_PENDING",
+  "sourceBase": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "taskIds": [
+    "1221150885678999",
+    "1221142637559504"
+  ],
+  "productFiles": [
+    {
+      "path": "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+      "sha256": "3f43c313b7eeb6a1a9b338eb18c345ccbcc57e3029ffdcd980b48feec8eb93b1",
+      "bytes": 26873
+    },
+    {
+      "path": "extensions/src/presentation/family-mixup/family-mixup.css",
+      "sha256": "652a45d47f0a285a0b776c25afb1b291700ed85de8043527b855925f8e6e237b",
+      "bytes": 57665
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/GoldTrophy.tsx",
+      "sha256": "40221a7ea62c52c477817c1888dbcfae89091d91c916cb1ff4a3f1d10692e2ca",
+      "bytes": 9085
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+      "sha256": "5fea936b74b05eaa3e612e8e6c736f0afacaff237c2691929df5f9856a8f36cc",
+      "bytes": 64045
+    }
+  ],
+  "browserCheckGroups": 90,
+  "geometryCases": 80,
+  "finalCaptures": [
+    {
+      "name": "family-winner.png",
+      "bytes": 515190,
+      "sha256": "4604be80ac696061a907a9fc60b6ac1f585430f787dd832b3a7908676062e665"
+    },
+    {
+      "name": "family-tied-long-name.png",
+      "bytes": 529148,
+      "sha256": "ab964981a6ddd51c8e8476b188152969669d5bf400adb8c650cdd89241fea5a6"
+    },
+    {
+      "name": "family-mixup-1280-4-results.png",
+      "bytes": 392493,
+      "sha256": "5aef920f8ae283d789a475f495ddc93dd58d3bbc73f58ab9cd4235fadfcf0050"
+    },
+    {
+      "name": "family-mixup-390-4-results.png",
+      "bytes": 85752,
+      "sha256": "e8a1a0c3a4505375e072e0332541d47697b4ed16becbe640c8ccad338653563f"
+    },
+    {
+      "name": "family-mixup-390-3-results.png",
+      "bytes": 85056,
+      "sha256": "5b269fbfc7de8e1a999b62e9d043bf466a9958683d9c3931a46d9630e0e8d9a5"
+    }
+  ],
+  "fixtureBundles": [
+    {
+      "name": "fixture.mjs",
+      "sha256": "4ae359a46f8386eee325c484206380e64be4f1e7337be6c480a153efa40a420a"
+    },
+    {
+      "name": "fixture.css",
+      "sha256": "919c57af57f92d965970d45cc5d90df0ad11bdfdec4f7e292178721ebc90eeb1"
+    }
+  ],
+  "focusedTests": 23,
+  "focusedFiles": 4,
+  "sourceLint": "passed (2 files, 0 errors, 0 warnings)",
+  "webAppTypes": "passed; later changes only explicit class separators/whitespace and isolated QA fixture",
+  "visualReview": "Before/after actual Family winner, long supplied tied name, desktop neon badge and portrait image answers inspected. Portrait is the existing letterboxed stage.",
+  "notChanged": [
+    "server scoring and positive-score winner contract",
+    "customer quiz data and saved results",
+    "four leaderboard timings",
+    "existing Creating Worlds curtain owner"
+  ],
+  "remaining": [
+    "exact integrated four-build production outputs",
+    "authenticated original Chani positive-score winner and host/audience visual acceptance",
+    "actual full branded curtain transition after a completed celebration",
+    "all task-specific editor/live/PSTN acceptance outside this isolated renderer fixture"
+  ]
+}

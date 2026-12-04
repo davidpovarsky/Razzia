@@ -2199,7 +2199,7 @@
 }
 
 .tzv4-stage[data-original-family="family-mixup"]
-  .fm-feature-winner:has(.fm-winner-celebration[data-winner-paused="false"])
+  .fm-feature-winner:has(.fm-winner-celebration)
   .fm-champion-plaque {
   animation:
     fm-calm-title-in 800ms 220ms ease-out both,
@@ -2212,5 +2212,73 @@
   }
   45% {
     filter: drop-shadow(0 0 32px #ffcf71bb);
+  }
+}
+
+/* The name stays above foreground confetti; the gold plinth adds depth below it. */
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-winner .fm-event-copy {
+  z-index: 9;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-winner .fm-champion-plaque {
+  position: relative;
+  isolation: isolate;
+  border-color: #ffe28a;
+  background: linear-gradient(140deg, #8b4bca 0%, #5e278f 55%, #3d175e 100%);
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-winner .fm-champion-plaque::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -3% -35px;
+  height: 34px;
+  border: 3px solid #ffe7a1;
+  border-radius: 8px 8px 38px 38px;
+  background: linear-gradient(180deg, #fff5ca, #eab343 38%, #a3661d 41%, #db9d32 78%, #ffda78);
+  box-shadow: 0 10px 0 #744619, 0 20px 25px #43264a44;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-winner .fm-name-fit {
+  font-size: 108px;
+  font-weight: 900;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-feature-winner .fm-trophy-art {
+  right: 30px;
+  width: 690px;
+  height: 750px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-trophy-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-trophy-spark {
+  position: absolute;
+  top: 18%;
+  left: var(--fm-spark-start);
+  width: var(--fm-spark-size);
+  height: var(--fm-spark-size);
+  border-radius: 50%;
+  opacity: 0;
+  background: #ffe9a0;
+  box-shadow: 0 0 4px #fff9dc, 0 0 13px #ffc448;
+  animation: fm-trophy-spark-rise var(--fm-spark-duration) var(--fm-spark-delay) ease-out infinite;
+}
+@keyframes fm-trophy-spark-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }
+  9% { opacity: 1; }
+  65% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(var(--fm-spark-x), calc(-1 * var(--fm-spark-rise)), 0) scale(0.15); }
+}
+/* Pause the same animation instances; do not remove and replay their reveal. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-feature-winner [data-winner-paused="true"] :is(.fm-winner-heading, .fm-champion-plaque, .fm-trophy-spark) {
+  animation-play-state: paused;
+}
+.tzv4-stage[data-original-family="family-mixup"][data-reduced-motion="true"] .fm-trophy-burst {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzv4-stage[data-original-family="family-mixup"] .fm-trophy-burst {
+    display: none;
   }
 }

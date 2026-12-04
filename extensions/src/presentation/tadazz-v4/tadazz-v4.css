@@ -2669,7 +2669,11 @@
   border: 2px solid var(--result-badge-border, #24103d);
   border-radius: 999px;
   color: var(--result-badge-color, #24103d);
-  background: var(--result-badge-bg, #edff5d);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--result-badge-bg, #edff5d) 78%, white),
+    var(--result-badge-bg, #edff5d)
+  );
   font-family: "Rubik Variable", Rubik, Arial, sans-serif;
   font-size: 27px;
   font-weight: 850;
@@ -2678,7 +2682,11 @@
   text-align: center;
   text-transform: none;
   text-shadow: none;
-  box-shadow: 0 2px 6px #0005;
+  box-shadow:
+    inset 0 1px 0 #ffffffcc,
+    0 0 0 1px var(--result-badge-color, #24103d),
+    0 3px 7px #0005,
+    0 0 18px color-mix(in srgb, var(--result-badge-glow, var(--result-badge-bg, #edff5d)) 65%, transparent);
   pointer-events: none;
 }
 .tzv4-stage .answer-result-badge > svg {
@@ -2710,9 +2718,10 @@
   --result-badge-bg: var(--lime);
 }
 .tzv4-stage .fm-world {
-  --result-badge-bg: #2549c7;
-  --result-badge-color: #fffdf4;
-  --result-badge-border: #fffdf4;
+  --result-badge-bg: #e4ff57;
+  --result-badge-color: #291345;
+  --result-badge-border: #fbffd5;
+  --result-badge-glow: #d7ff3f;
 }
 .tzv4-stage .og-world {
   --result-badge-bg: var(--og-accent);

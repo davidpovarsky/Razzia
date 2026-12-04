@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-04T01:07:56.626Z",
+  "status": "passed",
+  "baseline": true,
+  "sourceBase": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "scope": "Actual first-party Family stage adapter, trophy canvas, theme renderers and shared badge, local synthetic data only. Not authenticated original-game acceptance or server winner selection. The existing platform curtain owner is outside this isolated fixture.",
+  "files": [
+    {
+      "path": "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+      "sha256": "f240ba1acbced6f40e550b06ff4013643fcfaec2da01d6b429480c66225e9c33",
+      "bytes": 25898
+    },
+    {
+      "path": "extensions/src/presentation/family-mixup/family-mixup.css",
+      "sha256": "1515754e3aa556ab5495a0294101af1c6dc98f0cdae3aadcf94ba87ec1f467e3",
+      "bytes": 55254
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/GoldTrophy.tsx",
+      "sha256": "81dec21941c6cfe12cd6995e7597fbb8d102f211f9d0dfa1d6f27747fdd0f7b6",
+      "bytes": 7631
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+      "sha256": "c87362d383cc21f6699216d66b56e5eaf2e08e039b5458b092a30c6b1d72b9ec",
+      "bytes": 63716
+    }
+  ],
+  "bundles": [
+    {
+      "name": "fixture.mjs",
+      "sha256": "ac1878e5e3038df1147f0b7a30cfb9f988c4d7fb45d92b536b7f8fedff4a3c7c"
+    },
+    {
+      "name": "fixture.css",
+      "sha256": "908c2a4b418e555a146e65bfcfa3a736cb199cce03f9656bed0f3572b6609ace"
+    }
+  ],
+  "checks": [
+    "actual Family adapter shows supplied score/name with a static background and the existing continuous celebration",
+    "family-mixup / 1280px / {\"count\":4,\"long\":true}: badge and every percentage fit without content overlap",
+    "no browser exceptions or missing source assets"
+  ],
+  "observations": [
+    {
+      "initial": {
+        "name": "QA Champion",
+        "score": "4,800POINTS",
+        "sparkCount": 0,
+        "confetti": 72,
+        "spotlightCount": 2,
+        "background": "none"
+      }
+    },
+    {
+      "theme": "family-mixup",
+      "width": 1280,
+      "scenario": {
+        "count": 4,
+        "long": true
+      },
+      "geometry": {
+        "badges": [
+          {
+            "text": "Correct answer",
+            "conflicts": [],
+            "labelFits": true,
+            "font": "28px",
+            "bg": "none",
+            "fg": "rgb(255, 253, 244)",
+            "withinViewport": true
+          }
+        ],
+        "percentages": [
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "0%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          },
+          {
+            "text": "100%",
+            "fits": true,
+            "whiteSpace": "nowrap"
+          }
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "family-winner.png",
+      "bytes": 489386,
+      "sha256": "65072ddaedb2e43318cf56ce301cdc969345988a7d4a943120d2dd5890b5e8dd"
+    },
+    {
+      "name": "family-mixup-1280-4-results.png",
+      "bytes": 390525,
+      "sha256": "4c2791e9030448551467bd6f4e3352aa0286266cac0c48c162820850391707d5"
+    }
+  ],
+  "errors": [],
+  "missing": []
+}
