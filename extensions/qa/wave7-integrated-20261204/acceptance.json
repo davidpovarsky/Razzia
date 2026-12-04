@@ -1,0 +1,116 @@
+{
+  "sourceBeforeManifestCommit": "f38df07d2628c4e591d3e750450654a7b2c2409d",
+  "baseProduction": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+  "acceptedAt": "2026-12-04T04:06:33.818158+00:00",
+  "productChanges": [
+    "shared connected host ACK channel including existing JUMP_TIMELINE",
+    "opening/lobby ACK and private fullscreen controls",
+    "approved Our Family Up Close illustration alias",
+    "scoped Family picture-answer row clearance"
+  ],
+  "sourceCommits": [
+    "0c7e90769d156413d7dc71eee260a79143740bcf",
+    "b972ffb3c8dec9fa17b3ebdcb552b32ce4237e8a",
+    "453ab0af75301fec32fdb6ab5ad7f0e8ddd68402",
+    "5349e2b51388ad6d8f10051521fd3d9fd6bcc148"
+  ],
+  "gates": {
+    "hostUnitTests": 18,
+    "wireContractTests": 4,
+    "familyTitleTests": 11,
+    "webAppTypes": "PASS",
+    "commandBrowserFaults": 12,
+    "openingBrowserFaults": 11,
+    "nativeWebSocketGroups": 17,
+    "compiledChromiumGeometry": 16,
+    "compiledWebKitGeometry": 16,
+    "previewSiteWidgetHostBuilds": "PASS"
+  },
+  "nativeJumpDetails": {
+    "name": "real slide selector enters the shared ACK lock, preserves target and advances exactly one epoch; bounded timeout ownership is respected",
+    "passed": true,
+    "detail": {
+      "admission": {
+        "elapsedMs": 259,
+        "primary": true,
+        "previous": true,
+        "jump": true
+      },
+      "locked": {
+        "elapsedMs": 2772,
+        "primary": true,
+        "previous": true,
+        "jump": true,
+        "feedback": ""
+      },
+      "timedOut": false,
+      "fromEpoch": 4,
+      "targetEpoch": 5,
+      "keyboardPendingGate": "separate12-group actual component fault receipt"
+    }
+  },
+  "nativeCommands": {
+    "total": 14,
+    "acknowledged": 14,
+    "intentionalEmptyLobbyRejections": 1
+  },
+  "previewManifestSha256": "eb6e2f25cf004d79a6da8e028f88176d8583e574376e52f4c082ca966cff9a13",
+  "evidenceFiles": {
+    "build-checks.json": {
+      "bytes": 1454,
+      "sha256": "0c4ebdf9862612bcb1ad1c3e3cf145a03992a6ffec0f1f8a21f67823efa7603d"
+    },
+    "control-types-title-gates.json": {
+      "bytes": 1274,
+      "sha256": "abd1b151ca8b420ec525dc88513a9dd44b10df9905f69ff1ddb55e474f2daaa6"
+    },
+    "initial-control-gates.json": {
+      "bytes": 1292,
+      "sha256": "071d5072773ceb5427c88bf24625cba9d52144d86a4e32a0870e050a1e77fdfb"
+    },
+    "native-integrated-controls.json": {
+      "bytes": 14634,
+      "sha256": "50e61d845c23848b4304c4257fe7f20193117f306f9a294abf3810940fe5abfd"
+    },
+    "native-process-cleanup.json": {
+      "bytes": 173,
+      "sha256": "4f8cbfe59b4ab42d7a7a6d689f6f792464770cf5d4270c9725b31de850022f64"
+    },
+    "preview-geometry/acceptance.json": {
+      "bytes": 5386,
+      "sha256": "0d4f59f955c155dcf344d8ae813080b912516c56028a86f9b09df1ab35599ea2"
+    },
+    "preview-geometry/application-preview-build.json": {
+      "bytes": 1754,
+      "sha256": "eb6e2f25cf004d79a6da8e028f88176d8583e574376e52f4c082ca966cff9a13"
+    },
+    "preview-geometry/candidate-server-snapshot.json": {
+      "bytes": 33951,
+      "sha256": "5a275cbcc6bf1300e8fe053e048711808586e7d3676c4329abe7d8aa42b9531f"
+    },
+    "preview-geometry/native-wave7-critical-f38df07d-chromium.json": {
+      "bytes": 205068,
+      "sha256": "f3bcdfac81306aa78b68ba6a14065eda1f5070ce3760328891eb6eced39599c2"
+    },
+    "preview-geometry/native-wave7-critical-f38df07d-webkit.json": {
+      "bytes": 205260,
+      "sha256": "4b0514a2472ba32ec1c0623584ab5435c727e38d670d012136124d9d07791c4b"
+    },
+    "preview-geometry/native-wave7-critical.mjs": {
+      "bytes": 6635,
+      "sha256": "4a41598d90681fb93c94ea1c282fffdd984f90cfa6c1f332baa66c916b19b325"
+    }
+  },
+  "diagnosticsPreserved": [
+    "Initial extension test invocation used wrong cwd; corrected invocation passed11 tests.",
+    "Native launcher1 lacked existing e2e dependency link; linked installed compatible extensions dependencies, no installation.",
+    "Native attempt2 awaited voting after heldACK timer expired; actual timeout feedback was correct.",
+    "Native attempt3 shared helper skipped a slowly mounting login after2s; final harness awaits actual prompt/config and asserts ordinary form submission.",
+    "Native attempt4 under4CPU/load16 delivered ACK after its3s contract; final harness captures admission immediately and correctly verifies ACK-or-timeout ownership. No product timeout relaxation."
+  ],
+  "limits": [
+    "Not yet a production deployment.",
+    "Original Chani content title update and signed-in room/PSTN/physical owner acceptance remain separate.",
+    "Full paused-gallery matrix retains reviewed prior-source observations; exactcompiled release gate is32 focusedstates, not a fresh3524-state sweep."
+  ]
+}

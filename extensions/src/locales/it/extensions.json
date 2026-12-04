@@ -263,7 +263,10 @@
     "spaceKey": "Spazio",
     "endOnAllAnswered": "Termina il tempo quando tutti hanno risposto",
     "endOnAllAnsweredDesc": "Disattivato per impostazione predefinita: mantieni tutto il tempo. Se attivato, termina quando tutti i giocatori attualmente connessi hanno risposto.",
-    "restartShortcut": "Ricomincia la domanda attuale; cancella le sue risposte e il punteggio."
+    "restartShortcut": "Ricomincia la domanda attuale; cancella le sue risposte e il punteggio.",
+    "commandDisconnected": "Connessione interrotta. Riconnettiti prima di controllare il gioco.",
+    "commandTimeout": "Nessuna conferma ricevuta. Controlla il gioco prima di riprovare.",
+    "commandRejected": "Il gioco non ha accettato questa azione. Controlla lo stato attuale."
   },
   "reveal": {
     "votes": "{{count}} voti",

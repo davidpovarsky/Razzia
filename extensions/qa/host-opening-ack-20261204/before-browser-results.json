@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-04T03:11:27.187Z",
+  "baseline": true,
+  "sourceBase": "0c7e90769d156413d7dc71eee260a79143740bcf",
+  "status": "failed",
+  "scope": "Actual first-party PlatformGameOpening/ManagerControlToolbar/keyboard with controlled Socket.IO ACK faults; unrelated audio/settings chrome omitted. Separate native flow uses full application.",
+  "checks": [
+    {
+      "name": "opening start awaits its matching ACK beyond the prior 1000 ms timer",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:58:12\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:56:3"
+    },
+    {
+      "name": "authoritative opening-stage snapshot cannot unlock a command before ACK",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:64:12\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:62:3"
+    },
+    {
+      "name": "opening pointer, toolbar and keyboard share one in-flight mutation lock",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:69:12\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:67:3"
+    },
+    {
+      "name": "synchronous transport loss cannot buffer an opening click before React catches up",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:74:12\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:72:3"
+    },
+    {
+      "name": "timeout feedback and stale opening ACK cannot release a newer request",
+      "passed": false,
+      "error": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByTestId('host-command-feedback').getByText(/No acknowledgement/) to be visible\n\n    at /mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:79:85\n    at async run (/mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:77:3"
+    },
+    {
+      "name": "disconnect/reconnect clears opening pending work without replay or accepting the old ACK",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:87:12\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:84:3"
+    },
+    {
+      "name": "enhanced lobby start uses canonical NEXT_SCREEN with ACK and no legacy callback",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:93:42\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:91:3"
+    },
+    {
+      "name": "the lobby retains its old callback only without an enhanced room identity",
+      "passed": true
+    },
+    {
+      "name": "opening skip rejection is visible privately and is never auto retried",
+      "passed": false,
+      "error": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByTestId('host-command-feedback').getByText(/did not accept/) to be visible\n\n    at /mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:103:81\n    at async run (/mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:101:3"
+    },
+    {
+      "name": "native fullscreen standby has no private Start or toolbar, while double-Right and Escape still work",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:109:12\n    at async run (file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:52:45)\n    at async file:///mnt/development/projects/tadazz-host-opening-ack-20261204/extensions/qa/host-opening-ack-20261204/browser-check.mjs:106:3"
+    },
+    {
+      "name": "paused opening and audience surfaces cannot issue start or skip",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "files": [
+    {
+      "path": "packages/web/src/features/game/components/PlatformGameOpening.tsx",
+      "sha256": "519324faa534ec99def9278369ee69f7e61f6ddaabb7672ba167c716f6f8833c"
+    },
+    {
+      "path": "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
+      "sha256": "4bbfdf6e39b0954ea0db701ebe2dddc4cb2bde3246df43eb4ad7674c6a943086"
+    }
+  ],
+  "bundles": {
+    "js": "667b661448cbe0e3859583ecfa4b10b983dbba6f0fc6de22baea29d35cb5202b",
+    "css": "26f2a2f4e631261022a4a311010c947111fb5c31e01a2d28eb0dfb3dac06096b"
+  }
+}

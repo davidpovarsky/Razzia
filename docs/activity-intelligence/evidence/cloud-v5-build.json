@@ -1,0 +1,177 @@
+{
+  "success": true,
+  "sourceParents": [
+    "85db6fed7f86edec3e43c2118a8233c88a574a4b",
+    "9d92aa5891af7fe9bcfc14009ee5b831d025aa22"
+  ],
+  "node": "v24.22.0",
+  "steps": [
+    {
+      "name": "preview",
+      "exitCode": 0,
+      "seconds": 8.47,
+      "log": "preview.log"
+    },
+    {
+      "name": "typecheck-socket",
+      "exitCode": 0,
+      "seconds": 9.9,
+      "log": "typecheck-socket.log"
+    },
+    {
+      "name": "typecheck-extensions",
+      "exitCode": 0,
+      "seconds": 39.04,
+      "log": "typecheck-extensions.log"
+    },
+    {
+      "name": "typecheck-web-app",
+      "exitCode": 0,
+      "seconds": 13.08,
+      "log": "typecheck-web-app.log"
+    },
+    {
+      "name": "typecheck-web-node",
+      "exitCode": 0,
+      "seconds": 0.37,
+      "log": "typecheck-web-node.log"
+    },
+    {
+      "name": "tests-common-socket",
+      "exitCode": 0,
+      "seconds": 21.28,
+      "log": "tests-common-socket.log"
+    },
+    {
+      "name": "tests-extensions",
+      "exitCode": 0,
+      "seconds": 8.5,
+      "log": "tests-extensions.log"
+    },
+    {
+      "name": "tests-phone",
+      "exitCode": 0,
+      "seconds": 1.07,
+      "log": "tests-phone.log"
+    },
+    {
+      "name": "design-check",
+      "exitCode": 0,
+      "seconds": 0.12,
+      "log": "design-check.log"
+    },
+    {
+      "name": "tokens-check",
+      "exitCode": 0,
+      "seconds": 0.17,
+      "log": "tokens-check.log"
+    },
+    {
+      "name": "catalog-check",
+      "exitCode": 0,
+      "seconds": 0.77,
+      "log": "catalog-check.log"
+    },
+    {
+      "name": "site",
+      "exitCode": 0,
+      "seconds": 10.41,
+      "log": "site.log"
+    },
+    {
+      "name": "widget",
+      "exitCode": 0,
+      "seconds": 25.93,
+      "log": "widget.log"
+    },
+    {
+      "name": "host",
+      "exitCode": 0,
+      "seconds": 2.53,
+      "log": "host.log"
+    }
+  ],
+  "rootSafety": {
+    "exitCode": 0,
+    "startedAt": 1796359647.0704694,
+    "finishedAt": 1796359650.9638708,
+    "skipFree": true,
+    "testFileSha256": "e40a12645937aa03aa523a61ccc9b13559c287120b34a8e4d9dc408c785b2a4a",
+    "output": "...................................................................\n----------------------------------------------------------------------\nRan 67 tests in 3.440s\n\nOK\n"
+  },
+  "nativeJourney": {
+    "worker": {
+      "exitCode": 1,
+      "startedAt": 1796360112.5163717,
+      "finishedAt": 1796360242.325332,
+      "browserRuntime": "Sparticuz Chromium158",
+      "capture": "bounded viewport, animations disabled, original DOM assertions"
+    },
+    "status": "seven_business_checks_passed_capture_failed",
+    "checks": [
+      "Native authenticated quiz create, edit, save and readback; real persisted producer events",
+      "Client entry opened with consent; no accepted-code or room-success event inferred from a page view",
+      "Real browser code redemption, assigned library and consent-session continuity",
+      "Original owned preview reaches ready renderer; source retrieval and browser viewing remain separate from live rooms",
+      "Client launches exactly one real room; an authenticated participant joins through admission ticket and Socket.IO",
+      "Real room start, participant answer, host progression and final result; started/ended metrics verified",
+      "All journey business events marked automated_test, excluded from customer totals, emitted once and free of code/content/credentials"
+    ],
+    "pageErrors": []
+  },
+  "independentTimelineCapture": {
+    "mode": "synthetic_acceptance_timeline_capture",
+    "priorJourney": {
+      "status": "failed_capture",
+      "receiptSha256": "9a23a4e5b07bfb027dd97bd34acd48bd865bcb4a767709189c4e90b376ef2ab9",
+      "completedChecks": [
+        "Native authenticated quiz create, edit, save and readback; real persisted producer events",
+        "Client entry opened with consent; no accepted-code or room-success event inferred from a page view",
+        "Real browser code redemption, assigned library and consent-session continuity",
+        "Original owned preview reaches ready renderer; source retrieval and browser viewing remain separate from live rooms",
+        "Client launches exactly one real room; an authenticated participant joins through admission ticket and Socket.IO",
+        "Real room start, participant answer, host progression and final result; started/ended metrics verified",
+        "All journey business events marked automated_test, excluded from customer totals, emitted once and free of code/content/credentials"
+      ],
+      "pageErrors": 0,
+      "clientId": "5d1eb912-444c-4a97-bd58-212326746434",
+      "roomId": "01a23f68-c051-719d-877a-30ea5dae5a3f",
+      "quizId": "A0O-omyrdVijen43uwkpx"
+    },
+    "accountId": "20b17111-d770-4423-ad9d-6dd6fea52c1c",
+    "browserVersion": "158.0.8127.0",
+    "geometry": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1641
+      },
+      "devicePixelRatio": 1,
+      "visibility": "visible"
+    },
+    "status": "passed",
+    "completedAt": "2026-12-04T05:04:53.790Z",
+    "checks": [
+      "Fresh single-page browser authenticated against the retained verified synthetic test fixture",
+      "Exact prior client timeline contains the persisted server-confirmed completed room and renders without alerts",
+      "Fresh browser captured the tested timeline viewport successfully"
+    ],
+    "pageErrors": 0,
+    "screenshot": {
+      "file": "synthetic-retained-client-timeline.png",
+      "bytes": 291016,
+      "sha256": "01408b59d7e292fd1fda90693e945944e1aeaa935e06624231ea0a9596829156",
+      "width": 1440,
+      "height": 1000
+    },
+    "qualification": "This is a separate timeline-capture acceptance. The original journey remains a failed-capture attempt with seven completed checks; gameplay was not repeated here."
+  },
+  "resolvedValidationIssues": [
+    "Synthetic fixture inherited setgid from TMPDIR; test fixture normalizes its own mode and still proves production rejects setgid.",
+    "Chromium capture after gameplay timed out with zero browser page errors. The original failed receipt is retained; a fresh single-page browser independently verified and captured that exact persisted client/room timeline. Standard Chrome launch failed and is not reported as a pass."
+  ],
+  "finishedAt": 1796360824.4276805
+}

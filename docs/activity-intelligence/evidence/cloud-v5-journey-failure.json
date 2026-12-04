@@ -1,0 +1,18 @@
+{
+  "error": "TimeoutError: page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n  - waiting for fonts to load...\n  - fonts loaded\n",
+  "stack": "page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n  - waiting for fonts to load...\n  - fonts loaded\n\n    at capture (/mnt/development/projects/tadazz-activity-intelligence-20261204-8202013c/scripts/activity/journey-acceptance.mjs:96:16)\n    at /mnt/development/projects/tadazz-activity-intelligence-20261204-8202013c/scripts/activity/journey-acceptance.mjs:549:9",
+  "checks": [
+    "Native authenticated quiz create, edit, save and readback; real persisted producer events",
+    "Client entry opened with consent; no accepted-code or room-success event inferred from a page view",
+    "Real browser code redemption, assigned library and consent-session continuity",
+    "Original owned preview reaches ready renderer; source retrieval and browser viewing remain separate from live rooms",
+    "Client launches exactly one real room; an authenticated participant joins through admission ticket and Socket.IO",
+    "Real room start, participant answer, host progression and final result; started/ended metrics verified",
+    "All journey business events marked automated_test, excluded from customer totals, emitted once and free of code/content/credentials"
+  ],
+  "pageErrors": [],
+  "captureFailed": true,
+  "quizId": "A0O-omyrdVijen43uwkpx",
+  "clientId": "5d1eb912-444c-4a97-bd58-212326746434",
+  "roomId": "01a23f68-c051-719d-877a-30ea5dae5a3f"
+}

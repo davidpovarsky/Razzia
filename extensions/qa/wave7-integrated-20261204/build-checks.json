@@ -1,0 +1,49 @@
+{
+  "sourceBeforeManifest": "f38df07d2628c4e591d3e750450654a7b2c2409d",
+  "preservedLiveRevision": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+  "startedAt": "2026-12-04T03:39:59.819734+00:00",
+  "steps": [
+    {
+      "name": "preview-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/qa/build-application-preview.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 4.74
+    },
+    {
+      "name": "site-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-production-site.mjs",
+        "--out-dir",
+        "/mnt/development/projects/tadazz-wave7-f38-assets-20261204-44c78323/site"
+      ],
+      "exitCode": 0,
+      "seconds": 10.33
+    },
+    {
+      "name": "widget-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/src/mcp-app/widget/build-full-show.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 16.83
+    },
+    {
+      "name": "host-build",
+      "argv": [
+        "/usr/local/bin/node",
+        "extensions/deployment/build-native-host.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.74
+    }
+  ],
+  "passed": true,
+  "endedAt": "2026-12-04T03:40:34.468763+00:00",
+  "assetDirectory": "/mnt/development/projects/tadazz-wave7-f38-assets-20261204-44c78323",
+  "trackedChanges": " M extensions/src/core/show-library/application-preview-build.json\n?? extensions/qa/wave7-host-command-20261204/\n?? extensions/qa/wave7-host-opening-20261204/\n"
+}

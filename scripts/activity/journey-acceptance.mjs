@@ -90,6 +90,20 @@ let browser,
   clientId,
   room,
   playerToken
+let captureFailed = false
+const capture = async (page, path) => {
+  try {
+    await page.screenshot({
+      path,
+      fullPage: false,
+      animations: "disabled",
+      timeout: 15000,
+    })
+  } catch (error) {
+    captureFailed = true
+    throw error
+  }
+}
 const call = async (
   path,
   body,
@@ -309,10 +323,7 @@ try {
   expect((await events()).some((event) => event.name === "room.created")).toBe(
     false,
   )
-  await ownerPage.screenshot({
-    path: resolve(output, "synthetic-owned-preview.png"),
-    fullPage: true,
-  })
+  await capture(ownerPage, resolve(output, "synthetic-owned-preview.png"))
   mark(
     "Original owned preview reaches ready renderer; source retrieval and browser viewing remain separate from live rooms",
   )
@@ -532,10 +543,10 @@ try {
   await expect(
     ownerPage.getByRole("button", { name: "Details: Room ended", exact: true }),
   ).toBeVisible()
-  await ownerPage.screenshot({
-    path: resolve(output, "synthetic-client-timeline.png"),
-    fullPage: true,
-  })
+  await ownerPage
+    .getByRole("button", { name: "Details: Room ended", exact: true })
+    .scrollIntoViewIfNeeded()
+  await capture(ownerPage, resolve(output, "synthetic-client-timeline.png"))
   mark(
     "Admin authorized directory name search and client timeline render the actual completed game",
   )
@@ -580,20 +591,7 @@ try {
   )
   console.log(JSON.stringify({ passed: checks.length, output }))
 } catch (error) {
-  if (ownerPage)
-    await ownerPage
-      .screenshot({
-        path: resolve(output, "synthetic-owner-failure.png"),
-        fullPage: true,
-      })
-      .catch(() => {})
-  if (clientPage)
-    await clientPage
-      .screenshot({
-        path: resolve(output, "synthetic-client-failure.png"),
-        fullPage: true,
-      })
-      .catch(() => {})
+  process.exitCode = 1
   writeFileSync(
     resolve(output, "failure.json"),
     JSON.stringify(
@@ -602,6 +600,7 @@ try {
         stack: error.stack,
         checks,
         pageErrors,
+        captureFailed,
         quizId,
         clientId,
         roomId: room?.gameId,
@@ -611,9 +610,28 @@ try {
     ),
   )
   console.error(error)
-  process.exitCode = 1
+  // Persist the failure first. A failed capture is never retried or treated as a pass.
+  if (!captureFailed) {
+    for (const [page, name] of [
+      [ownerPage, "synthetic-owner-failure.png"],
+      [clientPage, "synthetic-client-failure.png"],
+    ]) {
+      if (!page) continue
+      try {
+        await page.screenshot({
+          path: resolve(output, name),
+          fullPage: false,
+          animations: "disabled",
+          timeout: 3000,
+        })
+      } catch {
+        // The original failure receipt is already durable; stop diagnostic captures.
+        break
+      }
+    }
+  }
 } finally {
   for (const socket of sockets) socket.disconnect()
-  await browser?.close()
   for (const child of children) child.kill("SIGTERM")
+  await browser?.close()
 }

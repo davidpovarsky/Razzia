@@ -1,0 +1,32 @@
+{
+  "sourceBase": "0c7e90769d156413d7dc71eee260a79143740bcf",
+  "sourceHashes": {
+    "packages/web/src/features/game/components/PlatformGameOpening.tsx": "39020ea9e5fa4b92977ee11ff07b18a24f44152ccccd732750f5fd56ff088fe8",
+    "packages/web/src/features/game/components/ManagerControlToolbar.tsx": "e73e2f8e4e468945485cf9a74a3758b858a7bde168090ac23fbae546817abfe6",
+    "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx": "0ee00ac1356812e9effc0690d746da1331f9e05e9b9b75f47cf548713290ae9c"
+  },
+  "gates": {
+    "fullWebTypeScript": "passed",
+    "ownedSourceLint": {
+      "files": 3,
+      "warnings": 0,
+      "errors": 0
+    },
+    "faultChromium": {
+      "baselineFailed": 9,
+      "total": 11,
+      "candidatePassed": 11
+    },
+    "nativeOriginalWebSocket": {
+      "passed": 15,
+      "commands": 14,
+      "successfulAcks": 13,
+      "intentionalEmptyLobbyRejection": 1,
+      "pageErrors": 0
+    },
+    "gitDiffCheck": "passed"
+  },
+  "productionAcceptance": false,
+  "pstnAcceptance": false,
+  "windowsMirrorAcceptance": false
+}

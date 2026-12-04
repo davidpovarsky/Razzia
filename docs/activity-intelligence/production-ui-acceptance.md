@@ -39,7 +39,7 @@ The runner validates the account and exact tenant-scoped capabilities before ent
 
 Only consented optional collector POSTs containing page observations or naturally occurring browser-error observations are permitted. A request guard aborts other browser writes. The runner does not create rooms, games, clients, payments, purchases, email or fake successful business events. It writes no activity events directly. Normal server audit records from authorized reads remain possible.
 
-Artifacts contain sanitized check results/status codes and synthetic screenshots. The runner never saves browser state, HAR, trace, tokens, cookies, full page text, response bodies or raw exception stacks. Any identity/scope/classification mismatch stops acceptance without a failure screenshot. An eight-minute deadline bounds execution; all browser contexts close on exit.
+Artifacts contain sanitized check results/status codes and labelled viewport screenshots. Captures preserve the tested viewport dimensions, disable CSS animations only during capture, and have a 15-second timeout. A capture failure fails acceptance; it is never retried as a successful result. Font readiness and DOM assertions remain active. The runner never saves browser state, HAR, trace, tokens, cookies, full page text, response bodies or raw exception stacks. Any identity/scope/classification mismatch stops acceptance without a failure screenshot. An eight-minute deadline bounds execution; all browser contexts close on exit.
 
 ## Release-owner phase 2
 

@@ -1,0 +1,131 @@
+{
+  "createdAt": "2026-12-04T03:57:21.640543+00:00",
+  "sourceHeadAtBuildAndTest": "f38df07d2628c4e591d3e750450654a7b2c2409d",
+  "sourceRoot": "/mnt/development/projects/tadazz-wave6-integration-20261204-44c78323",
+  "candidateServer": {
+    "source": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/full-preview-acceptance-20261204/candidate-f38df07d/candidate-server.json",
+    "snapshot": "candidate-server-snapshot.json",
+    "sha256": "5a275cbcc6bf1300e8fe053e048711808586e7d3676c4329abe7d8aa42b9531f",
+    "origin": "http://127.0.0.1:34735",
+    "pid": 448316
+  },
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3268458,
+      "sha256": "f020853593d8fe0245d24451bb9fed68f7cfde87479da075d477fd986b3dc05d"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 495724,
+      "sha256": "73798c3cd0ea908749a7d3be3fb30b570e539b317fab520658086751bcd2b331"
+    }
+  ],
+  "generatedManifestSha256": "eb6e2f25cf004d79a6da8e028f88176d8583e574376e52f4c082ca966cff9a13",
+  "compiledSourceInputsVerified": 79,
+  "generatedManifestNotYetCommittedAtTest": true,
+  "sourceProductDiff": {
+    "commit": "5349e2b51388ad6d8f10051521fd3d9fd6bcc148",
+    "integratedCommit": "f38df07d2628c4e591d3e750450654a7b2c2409d",
+    "path": "extensions/src/presentation/family-mixup/family-mixup.css",
+    "description": "Only image-answer grid rows with a question picture, excluding five-answer grid: row gap64px; existing numbering, result bars and pulse kept."
+  },
+  "results": {
+    "chromium": {
+      "file": "native-wave7-critical-f38df07d-chromium.json",
+      "sha256": "f3bcdfac81306aa78b68ba6a14065eda1f5070ce3760328891eb6eced39599c2",
+      "checks": 16,
+      "browser": "148.0.7778.97",
+      "familyFailuresResolved": [
+        {
+          "game": "family-mixup",
+          "viewport": "desktop",
+          "index": 33,
+          "chapterId": "family-q06:results"
+        },
+        {
+          "game": "family-mixup",
+          "viewport": "desktop",
+          "index": 210,
+          "chapterId": "family-q39:results"
+        },
+        {
+          "game": "family-mixup",
+          "viewport": "mobile",
+          "index": 33,
+          "chapterId": "family-q06:results"
+        },
+        {
+          "game": "family-mixup",
+          "viewport": "mobile",
+          "index": 210,
+          "chapterId": "family-q39:results"
+        }
+      ]
+    },
+    "webkit": {
+      "file": "native-wave7-critical-f38df07d-webkit.json",
+      "sha256": "4b0514a2472ba32ec1c0623584ab5435c727e38d670d012136124d9d07791c4b",
+      "checks": 16,
+      "browser": "27.2",
+      "familyFailuresResolved": [
+        {
+          "game": "family-mixup",
+          "viewport": "desktop",
+          "index": 33,
+          "chapterId": "family-q06:results"
+        },
+        {
+          "game": "family-mixup",
+          "viewport": "desktop",
+          "index": 210,
+          "chapterId": "family-q39:results"
+        },
+        {
+          "game": "family-mixup",
+          "viewport": "mobile",
+          "index": 33,
+          "chapterId": "family-q06:results"
+        },
+        {
+          "game": "family-mixup",
+          "viewport": "mobile",
+          "index": 210,
+          "chapterId": "family-q39:results"
+        }
+      ]
+    }
+  },
+  "manualVisualReview": [
+    {
+      "path": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/full-preview-acceptance-20261204/screenshots/native-wave7-critical-f38df07d-chromium/family-mixup-desktop-33.jpg",
+      "sha256": "49aa6941f79520be4567e08cb18958750e16375dedfcd66562641e4b388369f8",
+      "observation": "Original authored picture and answer order preserved; correct-answer badge clears the upper number plate at this viewport."
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/full-preview-acceptance-20261204/screenshots/native-wave7-critical-f38df07d-chromium/family-mixup-desktop-210.jpg",
+      "sha256": "f634606f460b34c63df02610098af17b3a6569c333c03f7be0b7289372a8261e",
+      "observation": "Original authored picture and answer order preserved; correct-answer badge clears the upper number plate at this viewport."
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/full-preview-acceptance-20261204/screenshots/native-wave7-critical-f38df07d-webkit/family-mixup-mobile-210.jpg",
+      "sha256": "0c4d06bc283f1eb6c7cbbace6f6ca4ec3cbaa9e52a51d0f79a12e7db76a8fb38",
+      "observation": "Original authored picture and answer order preserved; correct-answer badge clears the upper number plate at this viewport."
+    }
+  ],
+  "execution": {
+    "nativeCompiledRuntime": true,
+    "cssInjection": false,
+    "rendererReplacement": false,
+    "publicSourcesRewritten": false,
+    "externalOrMutatingRequests": 0
+  },
+  "limits": [
+    "32 actual compiled states across two browsers, not a repeat of all881 chapters.",
+    "Family inherited overlap baselines and 240 source-CSS checks remain in the separate Family checkpoint.",
+    "Public provider/native-stage acceptance is not a private/editor/live-game end-to-end claim.",
+    "No production activation is claimed by this receipt; the release owner verifies final deployment.",
+    "The copied runner is the exact executed script and retains its pre-existing baseline case-inventory path."
+  ],
+  "accepted": true
+}

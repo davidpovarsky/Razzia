@@ -39,15 +39,17 @@ describe("calm Family interim artwork", () => {
       expect(html).not.toContain(".gif")
     })
   }
-  it("matches the new Family round title to its transparent tree illustration", () => {
-    const title = "The Freunds Up Close"
-    expect(familyInterimArt(title)).toBe("freunds")
-    const html = renderToString(
-      createElement(FamilyMixupEvent, { scene: { kind: "transition", title } }),
-    )
-    expect(html).toContain("/interims/refined/freunds-up-close.webp")
-    expect(html).toContain(title)
-  })
+  it.each(["The Freunds Up Close", "Our Family Up Close"])(
+    "matches %s to its transparent tree illustration",
+    (title) => {
+      expect(familyInterimArt(title)).toBe("freunds")
+      const html = renderToString(
+        createElement(FamilyMixupEvent, { scene: { kind: "transition", title } }),
+      )
+      expect(html).toContain("/interims/refined/freunds-up-close.webp")
+      expect(html).toContain(title)
+    },
+  )
 
   it("normalizes whitespace and case, and preserves the default emblem for unknown titles", () => {
     expect(familyInterimArt("  FAMILY   LEGENDS ")).toBe("legends")

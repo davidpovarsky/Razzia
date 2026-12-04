@@ -263,7 +263,10 @@
     "spaceKey": "スペース",
     "endOnAllAnswered": "全員が回答したらタイマーを終了",
     "endOnAllAnsweredDesc": "初期設定はオフで、制限時間をすべて使います。オンの場合、現在接続中の全員が回答すると早く終了します。",
-    "restartShortcut": "現在の質問をやり直し、その回答と得点を消去します。"
+    "restartShortcut": "現在の質問をやり直し、その回答と得点を消去します。",
+    "commandDisconnected": "接続が切れました。ゲームを操作する前に再接続してください。",
+    "commandTimeout": "確認応答がありません。再試行する前にゲームの状態を確認してください。",
+    "commandRejected": "この操作は受け付けられませんでした。ゲームの現在の状態を確認してください。"
   },
   "reveal": {
     "votes": "{{count}} 票",

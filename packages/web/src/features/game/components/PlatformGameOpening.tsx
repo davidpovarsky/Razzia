@@ -1,6 +1,4 @@
-// oxlint-disable react/set-state-in-effect -- Synchronize the authoritative room clock and command acknowledgement with this transient platform surface.
 import {
-  EXTENSION_EVENTS,
   PLATFORM_CURTAIN_LEFT_URL,
   PLATFORM_CURTAIN_RIGHT_URL,
   PLATFORM_OPENING_DURATION_MS,
@@ -25,9 +23,9 @@ import {
 import { STATUS } from "@razzia/common/types/game/status"
 import { Play, SkipForward } from "lucide-react"
 import { useReducedMotion } from "motion/react"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { useSocket } from "../contexts/socket-context"
+import { useHostGameCommand } from "./use-host-game-command"
 import ManagerControlToolbar from "./ManagerControlToolbar"
 import GameSettingsModal from "@razzia/web/features/game/components/GameSettingsModal"
 import HostGuestJoinToggle from "./HostGuestJoinToggle"
@@ -57,10 +55,9 @@ export function PlatformGameOpening({
   const { t } = useTranslation()
   const tx = useTadazzShellText()
   const reducedMotion = useReducedMotion() ?? false
-  const { socket, isConnected } = useSocket()
-  const [pending, setPending] = useState(false)
-  const pendingRef = useRef(false)
-  const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const { isConnected, isPending, sendCommand } = useHostGameCommand(
+    extensionState.gameId,
+  )
   const paused = extensionState.pause?.paused ?? false
   const { now, clockOffset } = usePlatformClock(
     launch.stage === "opening",
@@ -82,18 +79,7 @@ export function PlatformGameOpening({
 
   useEffect(() => {
     preloadOpeningAssets()
-
-    return () => {
-      if (pendingTimer.current) {
-        clearTimeout(pendingTimer.current)
-      }
-    }
   }, [])
-
-  useEffect(() => {
-    pendingRef.current = false
-    setPending(false)
-  }, [launch.stage])
 
   const frame = platformOpeningFrame(
     launch,
@@ -120,29 +106,18 @@ export function PlatformGameOpening({
         }
       : null
   const advance = () => {
-    if (!manager || !isConnected || pendingRef.current || paused) {
+    if (!manager || !isConnected || isPending || paused) {
       return
     }
 
-    pendingRef.current = true
-    setPending(true)
-    window.dispatchEvent(new Event("tadazz:audio-unlock"))
-    socket.emit(EXTENSION_EVENTS.COMMAND, {
-      v: 1,
-      gameId: extensionState.gameId,
-      requestId: crypto.randomUUID(),
-      action: "NEXT_SCREEN",
-      payload: { epoch: extensionState.epoch, phase: extensionState.phase },
-    })
-
-    if (pendingTimer.current) {
-      clearTimeout(pendingTimer.current)
+    if (
+      sendCommand({
+        action: "NEXT_SCREEN",
+        payload: { epoch: extensionState.epoch, phase: extensionState.phase },
+      })
+    ) {
+      window.dispatchEvent(new Event("tadazz:audio-unlock"))
     }
-
-    pendingTimer.current = setTimeout(() => {
-      pendingRef.current = false
-      setPending(false)
-    }, 1000)
   }
 
   return (
@@ -210,12 +185,12 @@ export function PlatformGameOpening({
             alt="TADAZZ!"
             data-testid="platform-opening-logo"
           />
-          {manager && launch.stage === "standby" && (
+          {manager && !isHostPresenting && launch.stage === "standby" && (
             <Button
               variant="primary"
               size="lg"
               onClick={advance}
-              disabled={!isConnected || pending}
+              disabled={!isConnected || isPending || paused}
               data-testid="platform-opening-start"
             >
               <Play aria-hidden="true" />
@@ -228,7 +203,7 @@ export function PlatformGameOpening({
             <Button
               size="sm"
               onClick={advance}
-              disabled={!isConnected || pending || paused}
+              disabled={!isConnected || isPending || paused}
               data-testid="platform-opening-skip"
             >
               <SkipForward aria-hidden="true" />

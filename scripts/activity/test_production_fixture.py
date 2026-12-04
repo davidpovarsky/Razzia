@@ -168,6 +168,10 @@ class FixtureTests(unittest.TestCase):
         with self.assertRaises(RuntimeError): fixture.database(self.db_path)
 
     def test_entry_requires_successful_preservation_receipt_and_exact_running_candidate(self):
+        # Shared TMPDIR parents can pass their setgid bit to new directories.
+        # Establish the exact private-release precondition, including special bits.
+        self.root.chmod(0o700)
+        canonical_root = self.root.resolve(strict=True)
         container, image = "a" * 64, "sha256:" + "b" * 64
         config = self.root / "config"
         config.mkdir(mode=0o700)
@@ -184,7 +188,7 @@ class FixtureTests(unittest.TestCase):
         original_stat = Path.stat
         def owned_stat(value, *args, **kwargs):
             result = original_stat(value, *args, **kwargs)
-            if value == self.root:
+            if value in {self.root, canonical_root}:
                 fields = list(result)
                 fields[4] = 0
                 return os.stat_result(fields)
@@ -192,6 +196,10 @@ class FixtureTests(unittest.TestCase):
         with patch.object(fixture.os, "geteuid", return_value=0), patch.object(Path, "stat", owned_stat), patch.object(fixture, "private_read", side_effect=lambda p: p.read_bytes()):
             with patch.object(fixture.subprocess, "run", return_value=SimpleNamespace(returncode=0, stdout=json.dumps([live]))):
                 fixture.ProductionFixture(self.root, container, image)
+                self.root.chmod(0o2700)
+                with self.assertRaisesRegex(RuntimeError, "root-owned and private"):
+                    fixture.ProductionFixture(self.root, container, image)
+                self.root.chmod(0o700)
                 (config / "tadazz-release-drain.json").write_text("{}")
                 with self.assertRaises(RuntimeError): fixture.ProductionFixture(self.root, container, image)
                 (config / "tadazz-release-drain.json").unlink()

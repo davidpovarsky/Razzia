@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "at": 1796359229,
+  "ourHeadUnchanged": "85db6fed7f86edec3e43c2118a8233c88a574a4b",
+  "mergeHead": "9d92aa5891af7fe9bcfc14009ee5b831d025aa22",
+  "mergeBase": "a3a3f5b7e007efb026714bf19a56031914c98d46",
+  "sourceCommitted": false,
+  "unresolvedConflicts": 0,
+  "overlap": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ],
+  "generatedManifestPolicy": "Retained exact pre-merge bytes; root builder must regenerate",
+  "preservedActivityChanges": 139,
+  "preservedIncomingChanges": 109,
+  "verifiedIndexPaths": 14255,
+  "diffCheckExit": 0,
+  "rootOwnsBuildCommitAndDeployment": true
+}

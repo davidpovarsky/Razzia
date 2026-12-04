@@ -46,15 +46,27 @@ describe("P0 host presentation keyboard map", () => {
 
   it("requires two matching presses inside the half-second window", () => {
     expect(DOUBLE_PRESS_WINDOW_MS).toBe(500)
-    expect(isDoublePress(null, "ArrowRight", 1000)).toBe(false)
+    expect(isDoublePress(null, { chord: "ArrowRight" }, 1000)).toBe(false)
     expect(
-      isDoublePress({ chord: "ArrowRight", until: 1500 }, "ArrowRight", 1300),
+      isDoublePress(
+        { chord: "ArrowRight", until: 1500 },
+        { chord: "ArrowRight" },
+        1300,
+      ),
     ).toBe(true)
     expect(
-      isDoublePress({ chord: "ArrowRight", until: 1500 }, "ArrowLeft", 1300),
+      isDoublePress(
+        { chord: "ArrowRight", until: 1500 },
+        { chord: "ArrowLeft" },
+        1300,
+      ),
     ).toBe(false)
     expect(
-      isDoublePress({ chord: "ArrowRight", until: 1500 }, "ArrowRight", 1501),
+      isDoublePress(
+        { chord: "ArrowRight", until: 1500 },
+        { chord: "ArrowRight" },
+        1501,
+      ),
     ).toBe(false)
   })
 
@@ -98,5 +110,26 @@ describe("P0 host presentation keyboard map", () => {
         },
       } as unknown as KeyboardEvent),
     ).toBe(true)
+  })
+
+  it("requires the same room, epoch and connection even before effects can reset a confirmation", () => {
+    const scope = JSON.stringify(["room-one", 7, 0])
+    const previous = { chord: "ArrowRight", until: 1500, scope }
+    expect(isDoublePress(previous, { chord: "ArrowRight", scope }, 1300)).toBe(
+      true,
+    )
+    for (const nextScope of [
+      JSON.stringify(["room-two", 7, 0]),
+      JSON.stringify(["room-one", 8, 0]),
+      JSON.stringify(["room-one", 7, 1]),
+    ]) {
+      expect(
+        isDoublePress(
+          previous,
+          { chord: "ArrowRight", scope: nextScope },
+          1300,
+        ),
+      ).toBe(false)
+    }
   })
 })

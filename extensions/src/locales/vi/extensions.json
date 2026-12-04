@@ -263,7 +263,10 @@
     "spaceKey": "Phím cách",
     "endOnAllAnswered": "Kết thúc giờ khi tất cả đã trả lời",
     "endOnAllAnsweredDesc": "Mặc định tắt: giữ đủ thời gian. Khi bật, kết thúc sớm khi tất cả người chơi hiện đang kết nối đã trả lời.",
-    "restartShortcut": "Bắt đầu lại câu hỏi hiện tại; xóa câu trả lời và điểm của câu này."
+    "restartShortcut": "Bắt đầu lại câu hỏi hiện tại; xóa câu trả lời và điểm của câu này.",
+    "commandDisconnected": "Đã mất kết nối. Hãy kết nối lại trước khi điều khiển trò chơi.",
+    "commandTimeout": "Chưa nhận được xác nhận. Kiểm tra trò chơi trước khi thử lại.",
+    "commandRejected": "Trò chơi không chấp nhận thao tác này. Hãy kiểm tra trạng thái hiện tại."
   },
   "reveal": {
     "votes": "{{count}} lượt bình chọn",

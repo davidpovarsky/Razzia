@@ -1,5 +1,5 @@
 /** Isolated synthetic-account acceptance server. Never loads production data. */
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { createRequire } from "node:module"
 import { pathToFileURL } from "node:url"
@@ -37,19 +37,64 @@ const { getAccountDb } =
 const { withAccount } =
   await import("../../packages/socket/src/services/account-scope")
 const { initConfig } = await import("../../packages/socket/src/services/config")
-const admin = await registerAccount(
-  "activity-admin@example.test",
-  "Activity-Acceptance-2026!",
-)
-const customer = await registerAccount(
-  "activity-customer@example.test",
-  "Activity-Acceptance-2026!",
-)
-for (const account of [admin, customer]) {
-  getAccountDb()
-    .prepare("UPDATE accounts SET verified_at=? WHERE id=?")
-    .run(Date.now(), account.id)
-  await withAccount(account.id, () => initConfig())
+const reuse = process.env.ACTIVITY_FIXTURE_REUSE === "1"
+let admin: { id: string; email: string },
+  customer: { id: string; email: string }
+if (reuse) {
+  const existing = JSON.parse(
+    readFileSync(resolve(process.env.CONFIG_PATH, "fixture.json"), "utf8"),
+  )
+  if (
+    existing.mode !== "synthetic_acceptance" ||
+    existing.adminEmail !== "activity-admin@example.test" ||
+    existing.customerEmail !== "activity-customer@example.test" ||
+    typeof existing.adminId !== "string" ||
+    typeof existing.customerId !== "string" ||
+    existing.adminId === existing.customerId
+  )
+    throw new Error(
+      "Reuse requires the exact existing synthetic fixture manifest",
+    )
+  const known = getAccountDb().prepare(
+    "SELECT id,email,verified_at,disabled FROM accounts WHERE id=? AND email=?",
+  )
+  const accounts = [
+    known.get(existing.adminId, existing.adminEmail),
+    known.get(existing.customerId, existing.customerEmail),
+  ] as Array<
+    | {
+        id: string
+        email: string
+        verified_at: number | null
+        disabled: number
+      }
+    | undefined
+  >
+  if (
+    accounts.some(
+      (account) => !account || !account.verified_at || account.disabled !== 0,
+    )
+  )
+    throw new Error(
+      "Reuse requires matching verified active synthetic accounts",
+    )
+  admin = { id: accounts[0]!.id, email: accounts[0]!.email }
+  customer = { id: accounts[1]!.id, email: accounts[1]!.email }
+} else {
+  admin = await registerAccount(
+    "activity-admin@example.test",
+    "Activity-Acceptance-2026!",
+  )
+  customer = await registerAccount(
+    "activity-customer@example.test",
+    "Activity-Acceptance-2026!",
+  )
+  for (const account of [admin, customer]) {
+    getAccountDb()
+      .prepare("UPDATE accounts SET verified_at=? WHERE id=?")
+      .run(Date.now(), account.id)
+    await withAccount(account.id, () => initConfig())
+  }
 }
 Object.assign(process.env, {
   TADAZZ_ACTIVITY_ADMINS: admin.id,
@@ -99,11 +144,12 @@ const receipt = {
   customerEmail: customer.email,
   port,
 }
-writeFileSync(
-  resolve(process.env.CONFIG_PATH, "fixture.json"),
-  JSON.stringify(receipt, null, 2),
-  { mode: 0o600 },
-)
+if (!reuse)
+  writeFileSync(
+    resolve(process.env.CONFIG_PATH, "fixture.json"),
+    JSON.stringify(receipt, null, 2),
+    { mode: 0o600 },
+  )
 server.listen(port, "127.0.0.1", () =>
   console.log(
     JSON.stringify({ listening: port, mode: "synthetic_acceptance" }),

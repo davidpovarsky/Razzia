@@ -1,0 +1,50 @@
+{
+  "mode": "synthetic_acceptance_timeline_capture",
+  "priorJourney": {
+    "status": "failed_capture",
+    "receiptSha256": "9a23a4e5b07bfb027dd97bd34acd48bd865bcb4a767709189c4e90b376ef2ab9",
+    "completedChecks": [
+      "Native authenticated quiz create, edit, save and readback; real persisted producer events",
+      "Client entry opened with consent; no accepted-code or room-success event inferred from a page view",
+      "Real browser code redemption, assigned library and consent-session continuity",
+      "Original owned preview reaches ready renderer; source retrieval and browser viewing remain separate from live rooms",
+      "Client launches exactly one real room; an authenticated participant joins through admission ticket and Socket.IO",
+      "Real room start, participant answer, host progression and final result; started/ended metrics verified",
+      "All journey business events marked automated_test, excluded from customer totals, emitted once and free of code/content/credentials"
+    ],
+    "pageErrors": 0,
+    "clientId": "5d1eb912-444c-4a97-bd58-212326746434",
+    "roomId": "01a23f68-c051-719d-877a-30ea5dae5a3f",
+    "quizId": "A0O-omyrdVijen43uwkpx"
+  },
+  "accountId": "20b17111-d770-4423-ad9d-6dd6fea52c1c",
+  "browserVersion": "158.0.8127.0",
+  "geometry": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "width": 1440,
+      "height": 1641
+    },
+    "devicePixelRatio": 1,
+    "visibility": "visible"
+  },
+  "status": "passed",
+  "completedAt": "2026-12-04T05:04:53.790Z",
+  "checks": [
+    "Fresh single-page browser authenticated against the retained verified synthetic test fixture",
+    "Exact prior client timeline contains the persisted server-confirmed completed room and renders without alerts",
+    "Fresh browser captured the tested timeline viewport successfully"
+  ],
+  "pageErrors": 0,
+  "screenshot": {
+    "file": "synthetic-retained-client-timeline.png",
+    "bytes": 291016,
+    "sha256": "01408b59d7e292fd1fda90693e945944e1aeaa935e06624231ea0a9596829156",
+    "width": 1440,
+    "height": 1000
+  },
+  "qualification": "This is a separate timeline-capture acceptance. The original journey remains a failed-capture attempt with seven completed checks; gameplay was not repeated here."
+}

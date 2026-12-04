@@ -1,0 +1,5 @@
+{"viewport":"desktop","index":33,"passed":true,"errors":[],"beforeOverlaps":[{"badge":"Correct answer","number":"2"}]}
+{"viewport":"desktop","index":210,"passed":true,"errors":[],"beforeOverlaps":[{"badge":"Correct answer","number":"2"}]}
+{"viewport":"mobile","index":33,"passed":true,"errors":[],"beforeOverlaps":[{"badge":"Correct answer","number":"2"}]}
+{"viewport":"mobile","index":210,"passed":true,"errors":[],"beforeOverlaps":[{"badge":"Correct answer","number":"2"}]}
+{"engine":"chromium","complete":true,"checks":120,"failures":0}

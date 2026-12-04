@@ -268,7 +268,10 @@
     "spaceKey": "Space",
     "endOnAllAnswered": "End timer when everyone has answered",
     "endOnAllAnsweredDesc": "Off by default: keep the full timer. When enabled, finish early once all currently connected players have answered.",
-    "restartShortcut": "Restart the current question; clears its answers and score."
+    "restartShortcut": "Restart the current question; clears its answers and score.",
+    "commandDisconnected": "Disconnected. Reconnect before controlling the game.",
+    "commandTimeout": "No acknowledgement received. Check the game before trying again.",
+    "commandRejected": "The game did not accept this action. Check its current state."
   },
   "reveal": {
     "votes": "{{count}} votes",

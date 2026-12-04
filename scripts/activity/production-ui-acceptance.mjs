@@ -319,12 +319,21 @@ try {
         .getByText(/^(?:Loading activity…|טוען פעילות…)$/u),
     ).toHaveCount(0)
     await awaitResponses()
+    await expect(
+      page.locator('.activity-intelligence [role="alert"]:visible'),
+    ).toHaveCount(0)
     assert(pageErrors === 0, "browser-page-error")
     await page.addStyleTag({
       content:
         'body::after{content:"SYNTHETIC QA · tenant scoped · production";position:fixed;top:0;right:0;z-index:2147483647;background:#5b21b6;color:white;font:11px sans-serif;padding:5px 10px;pointer-events:none}',
     })
-    await page.screenshot({ path: resolve(output, name), fullPage: true })
+    await page.bringToFront()
+    await page.screenshot({
+      path: resolve(output, name),
+      fullPage: false,
+      animations: "disabled",
+      timeout: 15000,
+    })
   }
 
   stage = "default-and-consent"

@@ -104,3 +104,31 @@ required. Runtime JSON matched `/etc/caddy/Caddyfile`; service start/reload use
 that file. Exactly three app proxy handlers target `127.0.0.1:3000`, and one
 existing phone proxy targets `127.0.0.1:38991`. All unrelated virtual hosts and
 upstreams must survive the final logging/proxy delta unchanged.
+
+
+## Final concurrent production reconciliation
+
+At 04:36 UTC the exact-base gate detected production revision
+`9d92aa5891af7fe9bcfc14009ee5b831d025aa22`, container
+`95125c4a29a7926ed7ed9fc9b256ee2b751d496dc520f005bb5cb659f2b98cee`, image
+`sha256:fb79fe1840fa71fd842505392216868dd6dd810d4e4e35b8bbf12bc0c492084e`.
+The v4 staging attempt stopped before mutation. The task branch now merges all
+five intervening host-control, opening, Family-artwork and layout commits.
+The exact index union preserved 139 Activity paths and 109 incoming non-generated
+paths across 14,255 tracked paths. The sole overlap was the generated preview
+manifest, rebuilt from the merged source. Environment, HostConfig, mounts and
+Caddy bytes were observed unchanged. A shared Heartbeat advisory identifies
+this integration and release owner; an advisory is not proof of acknowledgement.
+
+Merged-source TypeScript, integration, telephony, TDS, site, widget, native host
+and the complete native browser game journey were rerun. The production fixture
+test was corrected to normalize its own inherited setgid directory while still
+proving the production constructor rejects it. All 67 root safety tests pass.
+Seven native business-journey groups completed with zero page errors. The
+original screenshot failure remains explicit. A separate fresh single-page
+browser then verified the exact retained customer/room evidence and captured
+the timeline. This combines real gameplay evidence with independent UI
+readback; it does not relabel the failed original capture as a passing run.
+The original failed serverless-browser capture receipt remains in private build
+output; it is not reported as a pass. Final production acceptance is recorded
+separately after activation and scoped QA session cleanup.
