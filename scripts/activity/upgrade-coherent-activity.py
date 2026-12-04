@@ -145,8 +145,15 @@ class CoherentAccountGuard:
     def verify_candidate(self, observed):
         self.verify_main_inodes()
         current = native_db_identities(self.check_running(observed), self.config)
-        need(all(current.get(name) == inode for name, inode in self.main_inodes.items()),
-             "Candidate native database identity changed")
+        # Required account/billing/activity descriptors are checked by native_db_identities.
+        # An optional database may be opened lazily after startup; the named file
+        # must still retain its inode, and every open descriptor must match it.
+        changed = sorted(name for name, inode in self.main_inodes.items()
+                         if name in current and current[name] != inode)
+        need(not changed, "Candidate native database identity changed: " + ", ".join(changed))
+        activity.private_write(self.root / "coherent-candidate-inodes.json",
+            {"namedMainInodesPreserved": True, "openedDatabaseNames": sorted(current),
+             "notYetOpenMainNames": sorted(set(self.main_inodes) - set(current))})
 
     def safe_pre_stop_refusal(self, live):
         if self.stop_attempted:

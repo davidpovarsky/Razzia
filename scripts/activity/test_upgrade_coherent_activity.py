@@ -96,6 +96,25 @@ class CoherentTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"Source rows changed"):g.establish(self.live,self.flag,self.gate,stop_with_change,self.snapshot)
             self.assertFalse(g.safe_pre_stop_refusal(self.live))
 
+    def test_optional_database_lazy_open_preserves_named_inode(self):
+        path=self.config/"optional.sqlite"
+        path.write_bytes(b"existing optional database")
+        prior={**self.inodes,"optional.sqlite":mod.identity(path.stat())}
+        with patch.object(mod,"inspect",side_effect=self.inspect),patch.object(mod,"native_db_identities",return_value=self.inodes):
+            g=mod.CoherentAccountGuard(self.live,self.config,self.root)
+            g.main_inodes=prior
+            g.verify_candidate(self.live)
+            receipt=json.loads((self.root/"coherent-candidate-inodes.json").read_text())
+            self.assertEqual(receipt["notYetOpenMainNames"],["optional.sqlite"])
+            self.assertTrue(receipt["namedMainInodesPreserved"])
+
+    def test_candidate_open_descriptor_difference_rejected(self):
+        current={**self.inodes,"tadazz-accounts.sqlite":(-1,-1)}
+        with patch.object(mod,"inspect",side_effect=self.inspect),patch.object(mod,"native_db_identities",return_value=current):
+            g=mod.CoherentAccountGuard(self.live,self.config,self.root)
+            g.main_inodes=self.inodes.copy()
+            with self.assertRaisesRegex(RuntimeError,"identity changed"):g.verify_candidate(self.live)
+
     def test_candidate_inode_replacement_rejected(self):
         with patch.object(mod,"inspect",side_effect=self.inspect),patch.object(mod,"native_db_identities",return_value=self.inodes):
             g=mod.CoherentAccountGuard(self.live,self.config,self.root)
