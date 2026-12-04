@@ -40,7 +40,8 @@ export interface RosterImportResult {
   fatalError?: string
 }
 
-const MAX_IMPORT_BYTES = 5 * 1024 * 1024
+export const MAX_ROSTER_IMPORT_BYTES = 5 * 1024 * 1024
+
 const MAX_IMPORT_ROWS = 2000
 const MAX_INFLATED_BYTES = 25 * 1024 * 1024
 const MAX_WORKBOOK_ENTRIES = 50
@@ -657,7 +658,7 @@ export interface ParsedCell {
 export function parseXlsxCells(buffer: Uint8Array): ParsedCell[][] {
   const buf = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer)
 
-  if (buf.byteLength > MAX_IMPORT_BYTES) {
+  if (buf.byteLength > MAX_ROSTER_IMPORT_BYTES) {
     throw new Error("errors:extensions.fileTooLarge")
   }
 
@@ -998,6 +999,17 @@ function makeFailureResult(
   }
 }
 
+/** Preserve the parser's existing error result without allocating an oversized file. */
+export function createRosterImportTooLargeResult(
+  filename: string,
+): RosterImportResult {
+  return makeFailureResult(
+    filename,
+    "errors:extensions.fileTooLarge",
+    "File exceeds maximum allowed size of 5 MB",
+  )
+}
+
 function validateParsedGrid(
   filename: string,
   grid: ParsedCell[][],
@@ -1232,12 +1244,8 @@ export function parseRosterImportFile(
       ? utf8Encoder.encode(content).byteLength
       : content.byteLength
 
-  if (byteLength > MAX_IMPORT_BYTES) {
-    return makeFailureResult(
-      filename,
-      "errors:extensions.fileTooLarge",
-      "File exceeds maximum allowed size of 5 MB",
-    )
+  if (byteLength > MAX_ROSTER_IMPORT_BYTES) {
+    return createRosterImportTooLargeResult(filename)
   }
 
   if (byteLength === 0) {

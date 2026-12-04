@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-roster-envelope-20261204-44c78323
+
+ ❯  socket  packages/socket/src/api/extensions/roster-import-security.test.ts (20 tests | 1 failed | 19 skipped) 186ms
+   ❯ roster import authenticated envelope (20)
+     ↓ rejects missing session before reading even an oversized body
+     ↓ rejects forged session before reading even an oversized body
+     ↓ rejects player session before reading even an oversized body
+     ↓ rejects another host before reading even an oversized body
+     ↓ keeps missing rooms private before reading a body
+     ↓ rejects a declared oversized envelope without reading its stream
+     ↓ stops the actual oversized stream with content-length undefined
+     ↓ stops the actual oversized stream with content-length 1
+     ↓ stops the actual oversized stream with content-length 6992556
+     ↓ rejects a single oversized chunk before reading any following data
+     ↓ accepts an exact envelope boundary and preserves preview-only behavior
+     ↓ accepts a valid request split into tiny chunks despite a false small declared length
+     ↓ preserves a complete 5 MiB file and the maximum escaped filename within the envelope
+     × rejects a decoded file one byte too large before allocating its Base64 buffer 168ms
+     ↓ retains the full 2,000-row csv import and explicit synthetic commit
+     ↓ retains the full 2,000-row xlsx import and explicit synthetic commit
+     ↓ preserves the downloadable XLSX template
+     ↓ preserves the existing error for broken.xlsx
+     ↓ preserves the existing error for unsupported.txt
+     ↓ preserves malformed JSON rejection
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Start at  04:54:33
+   Duration  6.39s (transform 67%, import 30%, tests 3%)
+
+  Transform   socket  transforming modules took 4.12s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   socket  packages/socket/src/api/extensions/roster-import-security.test.ts > roster import authenticated envelope > rejects a decoded file one byte too large before allocating its Base64 buffer
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/socket/src/api/extensions/roster-import-security.test.ts:225:75
+    223|
+    224|     expect(response.status).toBe(400)
+    225|     expect(from.mock.calls.filter((call) => call[1] === "base64").leng…
+       |                                                                           ^
+    226|     expect(await response.json()).toMatchObject({
+    227|       error: "File exceeds maximum allowed size of 5 MB",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
