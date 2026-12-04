@@ -910,6 +910,16 @@
       "sfx": "Effetti sonori",
       "background": "Sfondi",
       "other": "Senza categoria"
+    },
+    "moodNames": {
+      "calm": "Calmo",
+      "tension": "Tensione",
+      "dramatic": "Drammatico",
+      "playful": "Giocoso",
+      "mystery": "Mistero",
+      "celebration": "Celebrazione",
+      "neutral": "Neutro",
+      "countdown": "Conto alla rovescia"
     }
   },
   "stageFit": {

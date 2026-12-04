@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "publicPrefix": "/tadazz-show/library/20261204/",
+  "auditionPath": "/tadazz-show/library/20261204/audition.html",
+  "allNewFiles": [
+    {
+      "url": "/tadazz-show/library/20261204/LICENSES.md",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/LICENSES.md",
+      "bytes": 2957,
+      "sha256": "ab8cede331a3fd412a838cf6f86a966ca570e2e14c89fe0f8249a5c2fa4a292e",
+      "contentType": "text/plain"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/audition.css",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/audition.css",
+      "bytes": 1870,
+      "sha256": "b8f09e2d82ae038e7a530506021262285abc13f99fd62e7fd9d4b4e0e4166f11",
+      "contentType": "text/css"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/audition.html",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/audition.html",
+      "bytes": 1436,
+      "sha256": "3d8aee59f51601212d63a2163b15b2a532e9b58e77ad4585f6d7ab9264b4ca1b",
+      "contentType": "text/html"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/audition.js",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/audition.js",
+      "bytes": 4004,
+      "sha256": "43d56f56f6480ed4900839d5693a123331794719180243437c12f15353e384a7",
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp",
+      "bytes": 15724,
+      "sha256": "2d48538052c452ae050f520dff868c45b3238a7be720915a1c332ad0ee909db8",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp",
+      "bytes": 9118,
+      "sha256": "992035ffed15c31be695cb95109fd99c192751012937f8a5e4db36166f0d45e0",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "bytes": 10706,
+      "sha256": "1e46607b46046fe8565a4d36347dbefd80ec5b4eb8cba8088b3f1e8c7fb5dd3c",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp",
+      "bytes": 17728,
+      "sha256": "b4cbc69a6fe92c2113223dfd988ab461c13973a687c9bab08570bb04cbc484fa",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-family.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-family.webp",
+      "bytes": 9442,
+      "sha256": "4d756ae0226fc90215f8f430bb9f8e71822e5315ce1688f5c96937aaa46b6d36",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp",
+      "bytes": 12558,
+      "sha256": "1ecd78d6f9db266d01f76d53666f5e3b4146ab6aacd5b118de48535c827ac8b9",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp",
+      "bytes": 9864,
+      "sha256": "cdbb30a2131bf5ba79cd6d04374b3c334b360706f48d6a74b0829d5d577f55f9",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp",
+      "bytes": 11996,
+      "sha256": "610ed78708aba3f8c60537aba8da4236f6c4f4dba92debd06a6ae2efa6ac33e3",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-story.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-story.webp",
+      "bytes": 8390,
+      "sha256": "5b0eb4b15462a8980ab3256930664a5da0bb33abe5b932ef222e7e1d57792ca2",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-team.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-team.webp",
+      "bytes": 8142,
+      "sha256": "6dd785239966f2b9d9481918f1b8d1528254c1f58d7b297ce7e398c904714927",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp",
+      "bytes": 10034,
+      "sha256": "52f75a126892d1fa4e220026bc18ff2533f098f6b3a0bd55b5454dc1f3112718",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/catalog.json",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/catalog.json",
+      "bytes": 49869,
+      "sha256": "f1b26303bb2793c710244476734a1c26ebead8d346bcfda2986dc11d2b80e49b",
+      "contentType": "application/json"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/licenses/kenney-interface-License.txt",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/licenses/kenney-interface-License.txt",
+      "bytes": 550,
+      "sha256": "1a2d0f1e2926b1de6f90c843c27a3101cf212ec29fb07d563cbc339a2329ea81",
+      "contentType": "text/plain"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/licenses/kenney-jingles-License.txt",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/licenses/kenney-jingles-License.txt",
+      "bytes": 459,
+      "sha256": "928540f4227f7704e4e3ca9f99d9690a9e1022a0434e93103157455147ac7a65",
+      "contentType": "text/plain"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3",
+      "bytes": 4005558,
+      "sha256": "cfb332dcc775e88221a670da83f7fc42605513b07469d274232d220bca126a94",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-fairy-lights.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-fairy-lights.mp3",
+      "bytes": 3597984,
+      "sha256": "69e097323029b1f1cd7613273a365486a8a4fe9e63bff8cf394924e89dad3ef7",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-homestead.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-homestead.mp3",
+      "bytes": 3211704,
+      "sha256": "c9986a734f9a2448d9d771484f3e1bd89676541684b10d0a9ca6b440b031e72c",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-jaunt.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-jaunt.mp3",
+      "bytes": 2858881,
+      "sha256": "029af03165bef6884ae24926aeca2a6edba0d56b881bb64695acd6e7c5d008fc",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-snow-day.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-snow-day.mp3",
+      "bytes": 3053654,
+      "sha256": "7013750fdb352c3ea4a14dfdd1128cc7b186262489a019e335654b4ecd83f53d",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-springly-sprigs.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-springly-sprigs.mp3",
+      "bytes": 3265628,
+      "sha256": "016eb173f3a7706557a9bb7bb59735b070aa999c8f2e732f1cc81b5fa2ce869e",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-wandering-woodlands.mp3",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/music/oga-troubadour-wandering-woodlands.mp3",
+      "bytes": 3703198,
+      "sha256": "ba2b8f63c9836fc87a4c90fe9b720913cdf005f2711ed165f9b2108f547031cc",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-bong-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-bong-001.wav",
+      "bytes": 10622,
+      "sha256": "50c0e342c3807fb45ac260a2579efebe424f6cb5cc33a659e7726b541a8734cf",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-click-001.wav",
+      "bytes": 8610,
+      "sha256": "e26ef092569b2dfd92c37351a7c0b66b75bde5b7e57adc9ce326033e05706b03",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-click-002.wav",
+      "bytes": 1068,
+      "sha256": "afa47453b4416e7fe8fe14789b69ca1333aba7faf679b6f63f19f260ddb086c5",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-003.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-click-003.wav",
+      "bytes": 672,
+      "sha256": "424dc765322b0e46e83289715f0472a0a1b9239fbf5c9ad7c4e7c71acd8572d3",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-004.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-click-004.wav",
+      "bytes": 1964,
+      "sha256": "bc24f80f16bb7674555803b7234f4e9e9fc8375afd032e14df9d3c6546a0b7c1",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-close-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-close-001.wav",
+      "bytes": 13078,
+      "sha256": "3a00dfa9a3fcf94e541576c14ec757701a9f6d0bc3a6c76fae2c7e48df0d72c0",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-close-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-close-002.wav",
+      "bytes": 27720,
+      "sha256": "9fa7c1f036c8d2cbba14f9fd5a044bca96b11175dea2af623bc36f3e64056443",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-001.wav",
+      "bytes": 25608,
+      "sha256": "fb41fa16fc915508db5fa7b55ef93ea28236b85651e428a6aecc63c88a0f6466",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-002.wav",
+      "bytes": 47584,
+      "sha256": "fc6fb3ec0e214ea17e378789fcdc3005b052ac13c16ab986f0862a6fa3905d1d",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-003.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-003.wav",
+      "bytes": 28446,
+      "sha256": "5a12458216a72b0c58159d03544a51a45276a1826338d97c9a5c50a486383aa5",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-004.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-004.wav",
+      "bytes": 43298,
+      "sha256": "a0e3945f01911cc87a619e1c2f32ef5c4e3cc8320c881f6031d16c8ecf07aa3e",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-maximize-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-maximize-001.wav",
+      "bytes": 22834,
+      "sha256": "14464316022f3f459591001fd8d6297dcee28c7b3436073357ced1340da89860",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-maximize-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-maximize-002.wav",
+      "bytes": 22824,
+      "sha256": "1cea7965aa529c36ffb47ae6c151260a8a08703d3e219d49814de79bdf51bc3c",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-minimize-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-minimize-001.wav",
+      "bytes": 22834,
+      "sha256": "25e407733367940a962aa9bead8f9e54ed220c67f0ed2ae69aa4bb92b293c2ee",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-minimize-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-minimize-002.wav",
+      "bytes": 22824,
+      "sha256": "e1b48391975fa6452573ffe53ebbe79dfa3b7e678c3fe0a8ff75c084dc10fb7d",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-open-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-open-001.wav",
+      "bytes": 13078,
+      "sha256": "595cf5f1ad1a7634aff0a5700caad43212873b3ef16277bbb862fc0f09ac3918",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-open-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-open-002.wav",
+      "bytes": 27720,
+      "sha256": "d50f7f7215e1c4de51d7877e52fe2a380fe536dd84625cb9adc541adda999f00",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-pluck-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-pluck-001.wav",
+      "bytes": 17600,
+      "sha256": "14f2e6822db46a01def50d38e54d2475f474bcaee969df1c185dd56a09d5784e",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-pluck-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-pluck-002.wav",
+      "bytes": 28560,
+      "sha256": "4a4f4e695b698872d00500b2a962fe9c0f08ed37c6756e32ee1ddb40b80e0254",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-question-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-question-001.wav",
+      "bytes": 43322,
+      "sha256": "3e7f9b1f00b5c37610238dd00137d4515b23e8b1dae7bfdb933877ac9388de46",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-question-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-question-002.wav",
+      "bytes": 29372,
+      "sha256": "bf10dde56b5c9d98a2359b334d38a64e0f9867736eb864b08925bb6d15ff075d",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-select-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-select-001.wav",
+      "bytes": 7168,
+      "sha256": "e1e0d1e248dcda4e1675a00e763a3210d4705663d5adb09824ed05e257e84f39",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-select-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-select-002.wav",
+      "bytes": 7168,
+      "sha256": "4cce3c423bfc6d974a91e79b53e1faa4c5fc5de35e50dc2f1bdb5b23bbdde787",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-switch-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-switch-001.wav",
+      "bytes": 29736,
+      "sha256": "9579607ab41110f1d00f1c617201090d8c8ba607e05ab219b1209d35115ddeff",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-switch-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-switch-002.wav",
+      "bytes": 30592,
+      "sha256": "6d1b8419dcad723b4521eecc76561f7cc30b81056508748d3bdccd9ce53a6614",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-tick-001.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-tick-001.wav",
+      "bytes": 3898,
+      "sha256": "a0ba7ba6a57e0926c0c6733b7045f023f2631e97ed8da190dd2fc75354ca367f",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-tick-002.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-tick-002.wav",
+      "bytes": 1836,
+      "sha256": "0d7ab9605df42e89701342003de99eeb39e92212c21af34d0023e5978b0d8f45",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-tick-004.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-interface-tick-004.wav",
+      "bytes": 4908,
+      "sha256": "224c467c9c5523777b4b4601c222a2b68a9003a6efa02d9d30c849f5cee7e9aa",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-nes00.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-nes00.wav",
+      "bytes": 309652,
+      "sha256": "13b9e599475e528faa9e889cd3fee9e91051cfcb4343e8c64ae06eedfdac0c7f",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi00.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi00.wav",
+      "bytes": 87216,
+      "sha256": "5260e58e49e87921938a59c0f38441f50b1211c614ff5eaa789f296732cf3997",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi01.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi01.wav",
+      "bytes": 175992,
+      "sha256": "0633c52e0dfd9d6c341fdd0f77b8c4d54c68906a76f89031dd7b964902ba19ac",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi02.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi02.wav",
+      "bytes": 168636,
+      "sha256": "586b338dcbd04385b27509a40a0700f2e6fbeec11da3de3b3c70ec490cdc8a00",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi03.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi03.wav",
+      "bytes": 202352,
+      "sha256": "05b3559ceb8ce424d343b6c82b975002667d6193c61e457269f55a38fb7f784b",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-sax00.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-sax00.wav",
+      "bytes": 64844,
+      "sha256": "6ce2a4665368824e396fa62ddd50496fbbdf297e9e134bac9f628f052f4fb3c2",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-steel00.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-steel00.wav",
+      "bytes": 164592,
+      "sha256": "15fb8298b0de79201971e79f06f0d794c8f51e9af2a6158a5583c4629243ff2a",
+      "contentType": "audio/wav"
+    },
+    {
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-steel01.wav",
+      "repoPath": "packages/web/public/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-steel01.wav",
+      "bytes": 242648,
+      "sha256": "f989f60f99b323c5ca54aaee29562ccf63ded87357ce7002da337ba332e6fcee",
+      "contentType": "audio/wav"
+    }
+  ],
+  "newFileCount": 61,
+  "newBytes": 25842330,
+  "requiredExistingFiles": [
+    {
+      "url": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "bytes": 5231002,
+      "sha256": "6a9821e5320933dd0b4445847911287563ec794cf0162291b882ffbb07fa1ebc",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+      "bytes": 2161415,
+      "sha256": "bbd4db307419437e490b9285e594a0c15a30c29de87a384c36567e0c36201f3d",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-boss-battle-20261106.mp3",
+      "bytes": 3046160,
+      "sha256": "84cb8fc344ae1d52a9c8d25d38a633137994a9632c8a68568f38418a5a3f1960",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-prepare-to-fight-20261106.mp3",
+      "bytes": 2426921,
+      "sha256": "755aa38c6583016480671354bde7aabf2f1ada789eb2c99b3e2504e507cf4ed6",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "bytes": 2156220,
+      "sha256": "b0ae9562d2c9c8e3a5d445789ed9e1f6f0b201bdc2b57f07897eac9a03a66c36",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+      "bytes": 2553620,
+      "sha256": "432f9dc04fbbcffe9f14e5559e2d17a9167d7a2ca5fb5bc887543200ad6248a8",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-fantasy-orchestral-20261106.mp3",
+      "bytes": 3914876,
+      "sha256": "8bc3c4df066c16916bd6a44008bcbd571e06396f4b335013e9c11c81d6239c15",
+      "contentType": "audio/mpeg",
+      "preserve": true
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "bytes": 2116310,
+      "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07",
+      "contentType": "audio/wav",
+      "preserve": true
+    }
+  ],
+  "notes": [
+    "Include every file listed, including catalog.json, audition CSS/JS and license notices.",
+    "These are optional choices; do not remove or replace any current public assets, track selections, private media or saved games.",
+    "All new playback/image URLs are local; source/credit links are optional external navigation."
+  ]
+}

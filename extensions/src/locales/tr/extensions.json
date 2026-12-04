@@ -910,6 +910,16 @@
       "sfx": "Ses efektleri",
       "background": "Arka planlar",
       "other": "Kategorisiz"
+    },
+    "moodNames": {
+      "calm": "Sakin",
+      "tension": "Gerilim",
+      "dramatic": "Dramatik",
+      "playful": "Eğlenceli",
+      "mystery": "Gizem",
+      "celebration": "Kutlama",
+      "neutral": "Nötr",
+      "countdown": "Geri sayım"
     }
   },
   "stageFit": {

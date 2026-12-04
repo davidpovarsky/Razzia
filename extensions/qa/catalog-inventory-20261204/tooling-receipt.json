@@ -1,0 +1,46 @@
+{
+  "tool": "ffmpeg",
+  "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "binary": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/catalog-inventory-20261204/tooling/ffmpeg-6.1.1/usr/bin/ffmpeg",
+  "ffprobe": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/catalog-inventory-20261204/tooling/ffmpeg-6.1.1/usr/bin/ffprobe",
+  "libraryPath": "/mnt/development/projects/tadazz-rich-media-picker-20261203/extensions/qa/catalog-inventory-20261204/tooling/ffmpeg-6.1.1/usr/lib/x86_64-linux-gnu",
+  "packages": [
+    {
+      "file": "ffmpeg_7%3a6.1.1-3ubuntu5_amd64.deb",
+      "bytes": 1878920,
+      "sha256": "1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17"
+    },
+    {
+      "file": "libavdevice60_7%3a6.1.1-3ubuntu5_amd64.deb",
+      "bytes": 82320,
+      "sha256": "62c55a1209332142eb01488894b3443060e59b44940189469ac7f8fbe03406ca"
+    },
+    {
+      "file": "libcdio-cdda2t64_10.2+2.0.1-1.1build2_amd64.deb",
+      "bytes": 16486,
+      "sha256": "9651b439c9f8134052602cf5c03c5216e826bc6782a07baf1745d4dac411b109"
+    },
+    {
+      "file": "libcdio-paranoia2t64_10.2+2.0.1-1.1build2_amd64.deb",
+      "bytes": 16570,
+      "sha256": "4ca9df983c50971bf42a60ffb9072faa4b6af785bd0e3592d3511f37cc540503"
+    },
+    {
+      "file": "libcdio19t64_2.1.0-4.1ubuntu1.2_amd64.deb",
+      "bytes": 62360,
+      "sha256": "afe010f4b8fd43751e774889347d9f271bb327f3ba4a402443e679e0a6ebe50d"
+    },
+    {
+      "file": "libxcb-shape0_1.15-1ubuntu2_amd64.deb",
+      "bytes": 6100,
+      "sha256": "ad57fed687ec9c2a4808b8e30ab1753d57daeddc9ad7fb883bfa0701f6da57c8"
+    },
+    {
+      "file": "libxv1_2%3a1.0.11-1.1build1_amd64.deb",
+      "bytes": 10672,
+      "sha256": "ddf5c60268d58fe0c57e80f241d6fa5e73ae2096a137c4d2de42f97cb379ece6"
+    }
+  ],
+  "extractedAtUtc": "2026-12-04T00:34:57.070157+00:00",
+  "installation": "Official Ubuntu packages verified against apt metadata then extracted into this isolated QA directory; no system installation and no production changes."
+}

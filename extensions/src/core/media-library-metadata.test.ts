@@ -20,6 +20,7 @@ const theme = showThemeRegistry
 const builtin = () =>
   buildBuiltinMedia({
     theme,
+    catalog: [],
     pack: resolveSoundPack(undefined),
     translate: (key) => key,
   })
@@ -92,7 +93,12 @@ describe("bounded shared MediaLibrary metadata and taxonomy", () => {
   })
   it("keeps declared Classic effects while excluding uploaded pack URLs from built-ins", () => {
     const pack = resolveSoundPack(undefined)
-    const original = buildBuiltinMedia({ theme, pack, translate: (key) => key })
+    const original = buildBuiltinMedia({
+      theme,
+      pack,
+      catalog: [],
+      translate: (key) => key,
+    })
     expect(
       original.some(
         (item) =>
@@ -103,6 +109,7 @@ describe("bounded shared MediaLibrary metadata and taxonomy", () => {
     pack.effects["timer-tick"].url = "/media/customer-tick.wav"
     const customized = buildBuiltinMedia({
       theme,
+      catalog: [],
       pack,
       translate: (key) => key,
     })
@@ -143,6 +150,7 @@ describe("bounded shared MediaLibrary metadata and taxonomy", () => {
     }
     const unverified = buildBuiltinMedia({
       theme: altered,
+      catalog: [],
       pack: resolveSoundPack(undefined),
       translate: (key) => key,
     })

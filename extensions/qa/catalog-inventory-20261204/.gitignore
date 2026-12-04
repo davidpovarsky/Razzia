@@ -1,0 +1,11 @@
+candidate-originals/
+selected-sfx-originals/
+tooling/
+source-pages/*.html
+source-pages/*-License.txt
+*.raw
+*.tsbuildinfo
+.vite-cache/
+inventory-bundle.mjs
+picker-fixture/browser-output/
+picker-fixture/fixture-locales.json

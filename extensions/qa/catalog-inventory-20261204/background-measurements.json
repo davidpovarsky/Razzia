@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "browser": "148.0.7778.97",
+  "method": "Raster sample at 640x360; worst-pixel white text contrast with a constant 65% black scrim; technical reference only, not a real projector test and not a change to game defaults.",
+  "items": [
+    {
+      "url": "/tadazz-show/gallery/crowd-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 8.937935311123036,
+      "withBlackScrim65PercentWorst": 17.485505563943914
+    },
+    {
+      "url": "/tadazz-show/gallery/quiz-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 6.106939529976988,
+      "withBlackScrim65PercentWorst": 15.862156025927984
+    },
+    {
+      "url": "/tadazz-show/gallery/story-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 5.338290388379584,
+      "withBlackScrim65PercentWorst": 15.254850331317408
+    },
+    {
+      "url": "/tadazz-show/gallery/picture-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 6.765508133722069,
+      "withBlackScrim65PercentWorst": 16.323813537611386
+    },
+    {
+      "url": "/tadazz-show/gallery/truth-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 5.624292483107876,
+      "withBlackScrim65PercentWorst": 15.52253079295593
+    },
+    {
+      "url": "/tadazz-show/gallery/finale-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 5.889336143285598,
+      "withBlackScrim65PercentWorst": 15.712062672170276
+    },
+    {
+      "url": "/tadazz-show/gallery/family-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 5.996805524048312,
+      "withBlackScrim65PercentWorst": 15.801828789485436
+    },
+    {
+      "url": "/tadazz-show/gallery/classroom-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 6.25306526200176,
+      "withBlackScrim65PercentWorst": 15.974166710101889
+    },
+    {
+      "url": "/tadazz-show/gallery/team-backdrop.png",
+      "naturalWidth": 1600,
+      "naturalHeight": 900,
+      "rawWhiteContrastWorst": 6.64984830612898,
+      "withBlackScrim65PercentWorst": 16.240670186378487
+    },
+    {
+      "url": "/tadazz-show/originals/crystal-future/backdrop.png",
+      "naturalWidth": 1920,
+      "naturalHeight": 1080,
+      "rawWhiteContrastWorst": 6.014459680581207,
+      "withBlackScrim65PercentWorst": 15.82066732820178
+    },
+    {
+      "url": "/tadazz-show/originals/carnival-pop/backdrop.png",
+      "naturalWidth": 1920,
+      "naturalHeight": 1080,
+      "rawWhiteContrastWorst": 3.090664860057014,
+      "withBlackScrim65PercentWorst": 12.589643619002675
+    }
+  ],
+  "complete": true
+}

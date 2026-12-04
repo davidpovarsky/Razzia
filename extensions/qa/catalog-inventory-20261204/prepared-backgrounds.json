@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "startedAtUtc": "2026-12-04T00:41:01.646825+00:00",
+  "items": [
+    {
+      "id": "tadazz-background-crowd",
+      "title": "Spotlight Purple",
+      "category": "background",
+      "moods": [
+        "celebration"
+      ],
+      "tags": [
+        "Purple",
+        "Spotlight"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 10706,
+      "sha256": "1e46607b46046fe8565a4d36347dbefd80ec5b4eb8cba8088b3f1e8c7fb5dd3c",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/crowd-backdrop.png",
+      "sourceSha256": "cfcf740185d8ea3fceb6aec1ab41cd5e610eb8047577f07ab74ad08a32458a61",
+      "sourceBytes": 835183,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-quiz",
+      "title": "Midnight Quiz",
+      "category": "background",
+      "moods": [
+        "mystery"
+      ],
+      "tags": [
+        "Navy",
+        "Art Deco"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 11996,
+      "sha256": "610ed78708aba3f8c60537aba8da4236f6c4f4dba92debd06a6ae2efa6ac33e3",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/quiz-backdrop.png",
+      "sourceSha256": "7ab696a8198b8e7e81c964cf311dd45d2989a24e99dcc685156cc932a58ff03d",
+      "sourceBytes": 734295,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-story",
+      "title": "Woodland Story",
+      "category": "background",
+      "moods": [
+        "calm"
+      ],
+      "tags": [
+        "Green",
+        "Story"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-story.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-story.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 8390,
+      "sha256": "5b0eb4b15462a8980ab3256930664a5da0bb33abe5b932ef222e7e1d57792ca2",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/story-backdrop.png",
+      "sourceSha256": "25dcb1b0fbf29a3704cebdf3bde28b2d1303f4dab402dc44274660ff0f6ffad8",
+      "sourceBytes": 901875,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-picture",
+      "title": "Picture Play",
+      "category": "background",
+      "moods": [
+        "playful"
+      ],
+      "tags": [
+        "Blue",
+        "Geometric"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 9864,
+      "sha256": "cdbb30a2131bf5ba79cd6d04374b3c334b360706f48d6a74b0829d5d577f55f9",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/picture-backdrop.png",
+      "sourceSha256": "b074c5cbcb9fe6ade519b2bab7ad3017a2ef3d51fdb6e4adb441de9dbf9c9e40",
+      "sourceBytes": 749990,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-truth",
+      "title": "Teal Discovery",
+      "category": "background",
+      "moods": [
+        "neutral"
+      ],
+      "tags": [
+        "Teal",
+        "Geometric"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 10034,
+      "sha256": "52f75a126892d1fa4e220026bc18ff2533f098f6b3a0bd55b5454dc1f3112718",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/truth-backdrop.png",
+      "sourceSha256": "2cbc4b2a003c008fef54642023bc48d464d89695be24b2acbeb38267f5a22821",
+      "sourceBytes": 686251,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-finale",
+      "title": "Finale Lights",
+      "category": "background",
+      "moods": [
+        "dramatic"
+      ],
+      "tags": [
+        "Plum",
+        "Spotlight"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 12558,
+      "sha256": "1ecd78d6f9db266d01f76d53666f5e3b4146ab6aacd5b118de48535c827ac8b9",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/finale-backdrop.png",
+      "sourceSha256": "ef1d48e912d19dd1421b3a77ef77eb9221f1c5fd8880fcba8aecea00c21b6d7e",
+      "sourceBytes": 768508,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-family",
+      "title": "Family Celebration",
+      "category": "background",
+      "moods": [
+        "playful"
+      ],
+      "tags": [
+        "Rose",
+        "Bunting"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-family.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-family.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 9442,
+      "sha256": "4d756ae0226fc90215f8f430bb9f8e71822e5315ce1688f5c96937aaa46b6d36",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/family-backdrop.png",
+      "sourceSha256": "81661db1335b650938936bf8702c98192101b6e2d946504e74530f02a5676d23",
+      "sourceBytes": 749007,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-classroom",
+      "title": "Learning Blue",
+      "category": "background",
+      "moods": [
+        "neutral"
+      ],
+      "tags": [
+        "Blue",
+        "Science"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 9118,
+      "sha256": "992035ffed15c31be695cb95109fd99c192751012937f8a5e4db36166f0d45e0",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/classroom-backdrop.png",
+      "sourceSha256": "84c60d60ddc6705014f4076988cbc4fdb5d30fbd056bda8c07355ea00502d8f2",
+      "sourceBytes": 940184,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-team",
+      "title": "Together Teal",
+      "category": "background",
+      "moods": [
+        "calm"
+      ],
+      "tags": [
+        "Teal",
+        "Team"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-team.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-team.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 8142,
+      "sha256": "6dd785239966f2b9d9481918f1b8d1528254c1f58d7b297ce7e398c904714927",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/gallery/team-backdrop.png",
+      "sourceSha256": "d25d1daa7fa72f142186961f0fcd0ad4f25d854b489e84d7e98d6d2aa4330cd2",
+      "sourceBytes": 722035,
+      "provenance": "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-crystal",
+      "title": "Crystal Future",
+      "category": "background",
+      "moods": [
+        "mystery"
+      ],
+      "tags": [
+        "Navy",
+        "Geometric"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 17728,
+      "sha256": "b4cbc69a6fe92c2113223dfd988ab461c13973a687c9bab08570bb04cbc484fa",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/originals/crystal-future/backdrop.png",
+      "sourceSha256": "e3144117a6605907a8cc875dcff0bdcc10143fe82153cf58eff99feaf94429f0",
+      "sourceBytes": 775296,
+      "provenance": "Original vector geometry authored for this Tadazz family. Reproducible SVG sources and offline Linux rasterization: extensions/qa/original-themes/generate-artwork.ts; no external artwork or fonts downloaded.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 1,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    },
+    {
+      "id": "tadazz-background-carnival",
+      "title": "Carnival Party",
+      "category": "background",
+      "moods": [
+        "celebration"
+      ],
+      "tags": [
+        "Purple",
+        "Bunting"
+      ],
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp",
+      "file": "packages/web/public/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp",
+      "format": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 15724,
+      "sha256": "2d48538052c452ae050f520dff868c45b3238a7be720915a1c332ad0ee909db8",
+      "creator": "Tadazz original artwork",
+      "license": "Owner-Authorized-Original",
+      "sourceUrl": "/tadazz-show/originals/carnival-pop/backdrop.png",
+      "sourceSha256": "df0bb818ea6cfdec8f1d83bdee246bd003679c7b6ed8da4afa2bc6881520f815",
+      "sourceBytes": 525426,
+      "provenance": "Original vector geometry authored for this Tadazz family. Reproducible SVG sources and offline Linux rasterization: extensions/qa/original-themes/generate-artwork.ts; no external artwork or fonts downloaded.",
+      "preparation": {
+        "aspect": "16:9",
+        "width": 1600,
+        "height": 900,
+        "format": "WebP",
+        "quality": 88,
+        "compressionLevel": 6,
+        "colorGain": 0.7,
+        "reason": "Prepare an optional library copy with bounded size; original/default art is unchanged. Carnival margin decorations needed lower brightness for a white-text contrast margin."
+      },
+      "visualMoodBasis": "Curator visual review of actual artwork; mood is an editorial choice, not a source-license claim."
+    }
+  ],
+  "complete": true,
+  "finishedAtUtc": "2026-12-04T00:41:06.602091+00:00"
+}

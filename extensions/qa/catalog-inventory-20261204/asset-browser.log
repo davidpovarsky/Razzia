@@ -1,0 +1,65 @@
+{"passed":"audition page opens silently and uses one native media element"}
+{"passed":"oga-artisticdude-determination native metadata, playback and cleanup"}
+{"passed":"oga-emma-ma-determined-pursuit native metadata, playback and cleanup"}
+{"passed":"oga-subspaceaudio-boss-battle-music native metadata, playback and cleanup"}
+{"passed":"oga-basil-prepare-to-fight native metadata, playback and cleanup"}
+{"passed":"oga-cynicmusic-epic-endgame-cinematic native metadata, playback and cleanup"}
+{"passed":"oga-cleytonkauffman-exploration-theme native metadata, playback and cleanup"}
+{"passed":"oga-joth-fantasy-orchestral-theme native metadata, playback and cleanup"}
+{"passed":"oga-nene-production-theme-intro native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-back-to-nature native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-fairy-lights native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-homestead native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-jaunt native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-snow-day native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-springly-sprigs native metadata, playback and cleanup"}
+{"passed":"oga-troubadour-wandering-woodlands native metadata, playback and cleanup"}
+{"passed":"kenney-interface-click-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-click-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-click-003 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-click-004 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-confirmation-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-confirmation-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-confirmation-003 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-confirmation-004 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-tick-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-tick-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-tick-004 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-select-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-select-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-switch-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-switch-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-open-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-open-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-close-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-close-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-maximize-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-maximize-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-minimize-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-minimize-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-question-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-question-002 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-bong-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-pluck-001 native metadata, playback and cleanup"}
+{"passed":"kenney-interface-pluck-002 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-pizzi00 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-pizzi01 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-pizzi02 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-pizzi03 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-steel00 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-steel01 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-sax00 native metadata, playback and cleanup"}
+{"passed":"kenney-jingle-jingles-nes00 native metadata, playback and cleanup"}
+{"passed":"native audition volume, mute, pause and Stop remain local"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-story.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-family.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-team.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp decodes at prepared aspect and measured white-text contrast >=4.5"}
+{"passed":"Hebrew music and background review stay within the mobile viewport"}

@@ -915,6 +915,16 @@
       "sfx": "אפקטים קוליים",
       "background": "רקעים",
       "other": "ללא קטגוריה"
+    },
+    "moodNames": {
+      "calm": "רגוע",
+      "tension": "מתח",
+      "dramatic": "דרמטי",
+      "playful": "משעשע",
+      "mystery": "מסתורין",
+      "celebration": "חגיגי",
+      "neutral": "ניטרלי",
+      "countdown": "ספירה לאחור"
     }
   },
   "stageFit": {

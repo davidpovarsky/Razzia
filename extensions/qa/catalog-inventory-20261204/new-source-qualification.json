@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checkedAtUtc": "2026-12-04T00:59:34.099400+00:00",
+  "musicPage": {
+    "url": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+    "creator": "troubadour",
+    "license": "CC0-1.0",
+    "pageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+    "files": [
+      "back_to_nature.mp3",
+      "fairy_lights.mp3",
+      "homestead.mp3",
+      "jaunt.mp3",
+      "snow_day.mp3",
+      "springly_sprigs.mp3",
+      "wandering_woodlands.mp3"
+    ],
+    "statement": "The official page marks this submission CC0 and attaches these exact seven selected MP3 files."
+  },
+  "kenneyPacks": [
+    {
+      "id": "kenney-interface",
+      "sourcePage": "https://kenney.nl/assets/interface-sounds",
+      "archiveSha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+      "archiveBytes": 834536,
+      "licenseFiles": [
+        {
+          "archivePath": "License.txt",
+          "snapshot": "source-pages/kenney-interface-License.txt",
+          "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+          "text": "\t\r\n\r\n\tInterface Sounds (1.0)\r\n\r\n\tCreated/distributed by Kenney (www.kenney.nl)\r\n\tCreation date: 11-02-2020\r\n\r\n\t\t\t------------------------------\r\n\r\n\tLicense: (Creative Commons Zero, CC0)\r\n\thttp://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n\tThis content is free to use in personal, educational and commercial projects.\r\r\n\tSupport us by crediting Kenney or www.kenney.nl (this is not mandatory)\r\n\r\n\t\t\t------------------------------\r\n\r\n\tDonate:   http://support.kenney.nl\r\n\tPatreon:  http://patreon.com/kenney/\r\n\r\n\tFollow on Twitter for updates:\r\n\thttp://twitter.com/KenneyNL"
+        }
+      ],
+      "selected": true
+    },
+    {
+      "id": "kenney-jingles",
+      "sourcePage": "https://kenney.nl/assets/music-jingles",
+      "archiveSha256": "b729ba57959bd58793d2c5cafa348aaf2655d354f3da35ec4729e03ec77197b8",
+      "archiveBytes": 1239525,
+      "licenseFiles": [
+        {
+          "archivePath": "License.txt",
+          "snapshot": "source-pages/kenney-jingles-License.txt",
+          "sha256": "373b1c880ee6c7a83c1ccf209f251cf45fc9ea9b1f0330844fa7be64a401adc4",
+          "text": "\t\r\n\r\n\tMusic Jingles\r\n\r\n\tby  Kenney Vleugels (Kenney.nl)\r\n\r\n\t\t\t------------------------------\r\n\r\n\tLicense (Creative Commons Zero, CC0)\r\n\thttp://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n\tYou may use these assets in personal and commercial projects.\r\n\tCredit (Kenney or www.kenney.nl) would be nice but is not mandatory.\r\n\r\n\t\t\t------------------------------\r\n\r\n\tDonate:   http://support.kenney.nl\r\n\tRequest:  http://request.kenney.nl\r\n\r\n\tFollow on Twitter for updates:\r\n\t@KenneyNL"
+        }
+      ],
+      "selected": true
+    },
+    {
+      "id": "kenney-ui",
+      "sourcePage": "https://kenney.nl/assets/ui-audio",
+      "archiveSha256": "946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6",
+      "archiveBytes": 411949,
+      "licenseFiles": [
+        {
+          "archivePath": "License.txt",
+          "snapshot": "source-pages/kenney-ui-License.txt",
+          "sha256": "4f88ab3c885c87874834441a0d009cea8942f57461d7b870be65cf4e31362073",
+          "text": "\t\r\n\r\n\tUI SFX Set\r\n\r\n\tby  Kenney Vleugels (Kenney.nl)\r\n\r\n\t\t\t------------------------------\r\n\r\n\tLicense (Creative Commons Zero, CC0)\r\n\thttp://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n\tYou may use these assets in personal and commercial projects.\r\n\tCredit (Kenney or www.kenney.nl) would be nice but is not mandatory.\r\n\r\n\t\t\t------------------------------\r\n\r\n\tDonate:   http://support.kenney.nl\r\n\tRequest:  http://request.kenney.nl\r\n\r\n\tFollow on Twitter for updates:\r\n\t@KenneyNL"
+        }
+      ],
+      "selected": false
+    }
+  ],
+  "limitations": [
+    "Enclosed notices and attached files establish the recorded source declaration; no new subjective listening approval is asserted.",
+    "The existing eight tracks additionally retain the explicit owner permission from 2026-11-06."
+  ]
+}

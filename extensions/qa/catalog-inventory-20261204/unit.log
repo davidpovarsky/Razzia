@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-rich-media-picker-20261203/extensions
+
+ ✓ src/core/media-audio-preview.test.ts (11 tests) 49ms
+ ✓ src/core/media-library-metadata.test.ts (7 tests) 39ms
+ ✓ src/core/media-library-catalog.test.ts (5 tests) 816ms
+   ✓ optional source-qualified library catalogue (5)
+     ✓ binds every served asset to its actual bytes, SHA256 and declared container 714ms
+ ✓ src/server/media-library-metadata.test.ts (4 tests) 87ms
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  00:50:19
+   Duration  4.85s (transform 43%, import 43%, tests 13%, worker 1%)
+
+  Transform  transforming modules took 3.27s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

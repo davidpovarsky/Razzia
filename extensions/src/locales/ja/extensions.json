@@ -910,6 +910,16 @@
       "sfx": "効果音",
       "background": "背景",
       "other": "未分類"
+    },
+    "moodNames": {
+      "calm": "穏やか",
+      "tension": "緊張感",
+      "dramatic": "ドラマチック",
+      "playful": "楽しい",
+      "mystery": "ミステリー",
+      "celebration": "お祝い",
+      "neutral": "ニュートラル",
+      "countdown": "カウントダウン"
     }
   },
   "stageFit": {

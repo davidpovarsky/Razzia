@@ -1,0 +1,17 @@
+{"passed":"opening shared picker and rendering thumbnails never starts audio"}
+{"passed":"uploaded audio decodes, progresses, measures duration and never invents seamless looping"}
+{"passed":"volume, mute, pause and resume control the actual audition"}
+{"passed":"switching files stops and detaches the previous audio owner"}
+{"passed":"Stop releases the selected media source"}
+{"passed":"authored metadata and measured duration use the existing association contract without inventing unknown fields"}
+{"passed":"category, mood and authored tag search combine correctly"}
+{"passed":"grid and list expose the same selection and audition actions"}
+{"passed":"failed audio exposes a localized recoverable error"}
+{"passed":"externally closing during loading cannot revive audio"}
+{"passed":"built-in audition uses the same real playback owner"}
+{"passed":"declared built-in backgrounds preview at their aspect ratio with an optional readability scrim"}
+{"passed":"Escape closes the dialog and restores opener focus"}
+{"passed":"field type and explicit builtin restrictions disable both selection and audition"}
+{"passed":"Hebrew mobile RTL remains within viewport and unmount releases audio"}
+{"passed":"selection preserves the shared callback contract, closes the dialog and releases audition"}
+{"passed":"all nine locale surfaces render translated picker labels"}

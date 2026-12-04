@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "acceptedAtUtc": "2026-12-04T00:59:34.130906+00:00",
+  "baseRevision": "85d5bfb06e6c4aac6f2808996de24e295350f114",
+  "sourceInventoryRevision": "2a157094d9500298259d04890bad69b3bc33ff79",
+  "taskIds": [
+    "1219846804616266",
+    "1219846829138626",
+    "1219846829128574",
+    "1219846829138818",
+    "1219846882824208"
+  ],
+  "status": "technical-checkpoint-ready-with-explicit-listening-and-subcategory-limits",
+  "counts": {
+    "catalogue": 62,
+    "music": 15,
+    "preservedOwnerTracks": 8,
+    "newMusic": 7,
+    "kenneySfx": 36,
+    "preparedBackgrounds": 11,
+    "newPublicFiles": 61,
+    "newPublicBytes": 25842330
+  },
+  "gates": {
+    "unitAndPersistence": {
+      "passed": 27,
+      "newCatalogueTests": 5,
+      "files": 4,
+      "receipt": "unit.log"
+    },
+    "catalogueAfterTypeOnlyLintFix": {
+      "passed": 5,
+      "receipt": "catalog-unit-accepted.log"
+    },
+    "fullWebTypeScript": {
+      "passed": true,
+      "project": "packages/web/tsconfig.app.json"
+    },
+    "ownedTypeScriptLint": {
+      "passed": true,
+      "files": 5,
+      "warnings": 0,
+      "errors": 0
+    },
+    "nativeCatalogueBrowser": {
+      "passed": 65,
+      "audioFiles": 51,
+      "sfxNaturalEnds": 36,
+      "newMusicMidpointSeeksAndNativeLoopWraps": 7,
+      "backgrounds": 11,
+      "version": "148.0.7778.97"
+    },
+    "actualSharedPickerBrowser": {
+      "passed": 17,
+      "strictMode": true,
+      "localeCount": 9
+    },
+    "physicalFileIntegrity": {
+      "items": 62,
+      "matchesAllDeclaredHashesAndSizes": true
+    }
+  },
+  "normalization": {
+    "newMusic": "FFmpeg two-pass EBU R128; seven encoded outputs measured -20.00 to -19.97 LUFS and maximum true peak no higher than -4.18 dBTP. Existing eight are untouched.",
+    "sfx": "Outer-silence trim with short retained edges, 3ms/10ms fades, PCM RMS target -25 dBFS and sample-peak ceiling -9 dBFS; short cue normalization is not described as LUFS.",
+    "backgrounds": "11 original art variants prepared to 1600x900 WebP quality88. Worst sampled white-text contrast across final images >=5.20884458. Carnival received 0.7 RGB gain in the optional prepared copy; existing art unchanged."
+  },
+  "limits": [
+    "No subjective audio listening is claimed: the native media tool explicitly reported that this model cannot receive audio input.",
+    "Music mood assignment and seamless-loop quality await the short listening handoff. Native loop-wrap mechanics passed; seamlessLoop remains unset.",
+    "No applause-labelled recording was found in the inspected official Kenney packs; musical jingles are not relabelled as applause.",
+    "Tzila prior authorized MP3 remains byte-identical; its specific earlier conversion receipt is not linked to the newer November6 output.",
+    "Browser contrast/viewport evidence is not a physical projector or WebKit/phone test.",
+    "Parent owns release builds, deployment overlay inclusion and live verification. This source checkpoint does not claim production release."
+  ],
+  "sourceInputs": [
+    {
+      "path": "extensions/src/core/index.ts",
+      "sha256": "d91f7b5486418e1a40e79b824276bb00305f1b1f412f538e51dadedfdf62d02b"
+    },
+    {
+      "path": "extensions/src/core/media-library-catalog.json",
+      "sha256": "3207b7c34880187260cf2f939d6acb99a4e4016e247418851616ab22e8faa70d"
+    },
+    {
+      "path": "extensions/src/core/media-library-catalog.test.ts",
+      "sha256": "1bdc7543ffa0119df96c9015fd91a27afea8e89a6bb1cf1e624c10b1d87f8f41"
+    },
+    {
+      "path": "extensions/src/core/media-library-catalog.ts",
+      "sha256": "f3edee2aa242bc1844a7f7ee820abc7bc52a33d36b80ca462fa60a7dc9a228d8"
+    },
+    {
+      "path": "extensions/src/core/media-library-metadata.test.ts",
+      "sha256": "6a9fd2bfd83513c468a7a69cbee1648b5558e239b6cdf313a1523ffc466472f4"
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "sha256": "7e82cbe1fab172d63a6cbda997e0f6c80e2f139d734cede7eaba71f8d87df7c9"
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "sha256": "4915b909b280fbe904440835e768c398f1d19ea8690dea3c4615a0efc5bf19d0"
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "sha256": "6022e145cc2a5d3ede5705775ea662f530d8dd2a1c2810240cbd25564f421135"
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "sha256": "a1fbafee7b177f8ba92a02aac221bb9cd396861c9d29daa52c36fed7feb8b694"
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "sha256": "97b2b82b35e5fa5ddd41590c6048e14526b43810a2621785369d228023949cd6"
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "sha256": "3e9b504debc026298c8827cac52ac672f2f68eb1a34f00b7751f23e3d3a0ecb1"
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "sha256": "dc4408fe614147c780ed4bf693611fe8c703dd89a9cbd929de4a05c8140613b9"
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "sha256": "6b39f4954e3aaa33dbaf32b31535d0272f54db9f49247e4b40a2ef59a6fd7bea"
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "sha256": "9bb4d0ea473d2eecbe6bac664901086db9d8fab5918a320d64ed458062fadf84"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/media-library-model.ts",
+      "sha256": "626ac72faaa9eb2670cfc90aa1e735ac2c42016c73e47356c323b0e44ab4dc32"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "static-public-inventory.json",
+      "sha256": "4b75c97849cdc1a8dd00fdbbdbc5b8be1035934cdfbf142eac04e4224603b162"
+    },
+    {
+      "path": "catalog-manifest.json",
+      "sha256": "b32fb5e795016195d2430bab7206d648eec426d5c9fcd55b9b518d4f79762f6e"
+    },
+    {
+      "path": "inventory-files.json",
+      "sha256": "9cc3aa477f9a18e1340f93fa71a0c412e8e24d6635148a9806c365c917a00994"
+    },
+    {
+      "path": "audio-decode.json",
+      "sha256": "b160d3514f781abac1075f08905502fa22f64e888ba074592d8ae04f2e1a1b63"
+    },
+    {
+      "path": "processed-assets.json",
+      "sha256": "28ae4458c78982f4e261db7f969d222d64ee2b1577a489ffcbae4811a62fc38d"
+    },
+    {
+      "path": "prepared-backgrounds.json",
+      "sha256": "007d62076b07ffd193a432617ef1be5e6a5cc190f001c69dad5522df78eab7dd"
+    },
+    {
+      "path": "owner-track-source-qualification.json",
+      "sha256": "633246dd7ea236a6756adfbf1b70e33d58a635a47398573d859736e3647279b2"
+    },
+    {
+      "path": "new-source-qualification.json",
+      "sha256": "70a27471b5eba3a7ed526438080ebb4af225d39fbe87ebe2484c0e0f791b419d"
+    },
+    {
+      "path": "catalog-browser-results.json",
+      "sha256": "834c9d26c30e374943e07255e789a39e8a99f9312ab71fe4bf458da0dd44c15e"
+    },
+    {
+      "path": "picker-fixture/browser-results.json",
+      "sha256": "bbfa4ff187c222eee427d879df61bd95d58c40c9b6112c15d1e9768b303a276e"
+    },
+    {
+      "path": "unit.log",
+      "sha256": "13e51703267fd7a67f47d587ab86237abf41f62b08a0e4302e9d9aa36d8bbdbd"
+    },
+    {
+      "path": "catalog-unit-accepted.log",
+      "sha256": "4dffc3225c7e1f19774b6afd6d1ab25962f19b8711305d9cb1b0be1018d1ee04"
+    },
+    {
+      "path": "lint-accepted.log",
+      "sha256": "ba4f8c46d49416f5e5cbf55c94935d97a2ab5dd769b8ca828a51aed146eeb54e"
+    },
+    {
+      "path": "web-typecheck.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "catalog-audition-desktop.jpg",
+      "sha256": "1c1d78bf60ab4945aa7f70bb771a7483fe242014c27a34f0c56af725559e6c36",
+      "bytes": 131607
+    },
+    {
+      "path": "catalog-backgrounds-desktop.jpg",
+      "sha256": "66f029e7f33d47c4c2419b3d8b8cf4d805797d4f64da31d2db9c38f465fdefad",
+      "bytes": 98459
+    },
+    {
+      "path": "catalog-backgrounds-mobile.jpg",
+      "sha256": "a658c2cc18547a835cd886474d24b9fec47dab5c2bbd847faea02c1517f7dc78",
+      "bytes": 120053
+    },
+    {
+      "path": "picker-fixture/browser-output/picker-desktop-background.jpg",
+      "sha256": "4476159f880b6713e8073d7df187e55c267fcc960cbba166c58f5013cfb36d16",
+      "bytes": 87217
+    },
+    {
+      "path": "picker-fixture/browser-output/picker-mobile-hebrew-audio.jpg",
+      "sha256": "0edffd00cccd15ca0f7e376e6cce0d309923a7e66789f950e5a0fed59be7a890",
+      "bytes": 34587
+    }
+  ],
+  "rawLogs": [
+    {
+      "path": "unit.log.raw",
+      "sha256": "3749899cd5b4ed3876c5a9b0dc36f1e4985b42fd7b0a56061853fa2aa82757c7"
+    },
+    {
+      "path": "catalog-unit-accepted.log.raw",
+      "sha256": "282414e169c8db27d8fb9808baeab3ec367029d9723dea235da763c051b6821e"
+    }
+  ]
+}

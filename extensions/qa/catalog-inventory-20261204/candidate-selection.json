@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "selectedAtUtc": "2026-12-04T00:29:40.758578+00:00",
+  "purpose": "Bounded candidate acquisition after official source/license inspection. Not production approval; decode, volume, loop and audition qualification remain required.",
+  "preserveExisting": true,
+  "music": [
+    {
+      "id": "oga-troubadour-back-to-nature",
+      "file": "back_to_nature.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/back_to_nature.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    },
+    {
+      "id": "oga-troubadour-fairy-lights",
+      "file": "fairy_lights.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/fairy_lights.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    },
+    {
+      "id": "oga-troubadour-homestead",
+      "file": "homestead.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/homestead.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    },
+    {
+      "id": "oga-troubadour-jaunt",
+      "file": "jaunt.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/jaunt.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    },
+    {
+      "id": "oga-troubadour-snow-day",
+      "file": "snow_day.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/snow_day.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    },
+    {
+      "id": "oga-troubadour-springly-sprigs",
+      "file": "springly_sprigs.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/springly_sprigs.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    },
+    {
+      "id": "oga-troubadour-wandering-woodlands",
+      "file": "wandering_woodlands.mp3",
+      "sourcePage": "https://opengameart.org/content/fantasy-song-pack-volume-1",
+      "downloadUrl": "https://opengameart.org/sites/default/files/wandering_woodlands.mp3",
+      "creator": "troubadour",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "9ac61d850cd3d40d473ec18fa922324f5827a3c994d7e837cd6232c0ba04853c",
+      "selectionReason": "Attached file explicitly covered by the page CC0 dedication; selected from the small fantasy instrumental collection to assess quieter/playful complementary choices. Mood and seamless-loop claims remain unassigned before audition."
+    }
+  ],
+  "sfxPacks": [
+    {
+      "id": "kenney-interface",
+      "sourcePage": "https://kenney.nl/assets/interface-sounds",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "491e5c059aec8244998707844f4d02bcd159269396c51d631e6f5a1f05eb23ae",
+      "selectionReason": "Official Kenney asset pack with explicit CC0 license; inspect enclosed file list/license before selecting several dozen individual cues."
+    },
+    {
+      "id": "kenney-jingles",
+      "sourcePage": "https://kenney.nl/assets/music-jingles",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "4e9262faab46bae6d8699dda34e51ae2f4d1f78a158af6cd9802c150f3239d6a",
+      "selectionReason": "Official Kenney asset pack with explicit CC0 license; inspect enclosed file list/license before selecting several dozen individual cues."
+    },
+    {
+      "id": "kenney-ui",
+      "sourcePage": "https://kenney.nl/assets/ui-audio",
+      "sourceLicense": "CC0-1.0",
+      "sourcePageSha256": "b64562365eb8083c061a031fd572999437cda39dc23f4b91cb0ff989ac5fc618",
+      "selectionReason": "Official Kenney asset pack with explicit CC0 license; inspect enclosed file list/license before selecting several dozen individual cues."
+    }
+  ]
+}

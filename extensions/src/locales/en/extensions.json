@@ -915,7 +915,17 @@
     "mute": "Mute",
     "volume": "Preview volume",
     "showScrim": "Show readability scrim",
-    "previewFailed": "This media could not be previewed."
+    "previewFailed": "This media could not be previewed.",
+    "moodNames": {
+      "calm": "Calm",
+      "tension": "Tension",
+      "dramatic": "Dramatic",
+      "playful": "Playful",
+      "mystery": "Mystery",
+      "celebration": "Celebration",
+      "neutral": "Neutral",
+      "countdown": "Countdown"
+    }
   },
   "stageFit": {
     "warningTitle": "Stage Fit Notice",

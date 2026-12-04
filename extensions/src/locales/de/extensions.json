@@ -910,6 +910,16 @@
       "sfx": "Soundeffekte",
       "background": "Hintergründe",
       "other": "Ohne Kategorie"
+    },
+    "moodNames": {
+      "calm": "Ruhig",
+      "tension": "Spannung",
+      "dramatic": "Dramatisch",
+      "playful": "Verspielt",
+      "mystery": "Geheimnisvoll",
+      "celebration": "Feierlich",
+      "neutral": "Neutral",
+      "countdown": "Countdown"
     }
   },
   "stageFit": {

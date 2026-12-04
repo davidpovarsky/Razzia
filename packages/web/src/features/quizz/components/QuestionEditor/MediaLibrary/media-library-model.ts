@@ -2,6 +2,8 @@ import type { UploadedMedia } from "@razzia/common/types/game"
 import {
   BUILT_IN_SOUNDS_LIST,
   BUILT_IN_SOUND_PACKS,
+  BUILT_IN_MEDIA_CATALOG,
+  type BuiltinMediaCatalogItem,
   PLATFORM_AUDIO_ASSETS,
   type MediaLibraryMetadata,
   type ResolvedSoundPack,
@@ -52,12 +54,14 @@ export function buildBuiltinMedia({
   translate,
   locale = "en",
   legacy = false,
+  catalog = BUILT_IN_MEDIA_CATALOG.items,
 }: {
   theme: ShowThemeDefinition
   pack: ResolvedSoundPack
   translate: (key: string) => string
   locale?: string
   legacy?: boolean
+  catalog?: readonly BuiltinMediaCatalogItem[]
 }): MediaLibraryItem[] {
   const items = new Map<string, MediaLibraryItem>()
   const byAsset = new Map(theme.assets.map((asset) => [asset.id, asset]))
@@ -165,6 +169,7 @@ export function buildBuiltinMedia({
     })
   }
   const declaredBuiltinUrls = new Set([
+    ...catalog.map((item) => item.url),
     ...BUILT_IN_SOUNDS_LIST.map((item) => item.url),
     ...PLATFORM_AUDIO_ASSETS.map((item) => item.url),
     ...theme.assets.map((item) => item.url),
@@ -268,6 +273,48 @@ export function buildBuiltinMedia({
       library: {
         category: "background",
         tags: cleanTags([themeName, ...labels]),
+      },
+    })
+  }
+
+  for (const entry of catalog) {
+    const moods = entry.moodIds.map((mood) =>
+      translate(`extensions:mediaLibrary.moodNames.${mood}`),
+    )
+    const tags = cleanTags([entry.title, ...entry.tags, ...moods])
+    const previous = items.get(entry.url)
+
+    if (previous) {
+      // Preserve each existing role and loop policy while adding measured facts.
+      previous.library.durationSeconds ??= entry.durationSeconds
+      previous.library.mood ??= moods[0]
+      previous.library.tags = cleanTags([
+        ...(previous.library.tags ?? []),
+        ...tags,
+      ])
+      previous.label = `${previous.label} · ${entry.title}`
+
+      continue
+    }
+
+    add({
+      name: entry.url.split("/").at(-1) ?? entry.id,
+      label: entry.title,
+      url: entry.url,
+      type: entry.type,
+      builtIn: true,
+      categories: [entry.category],
+      library: {
+        category: entry.category,
+        tags,
+        ...(moods[0] ? { mood: moods[0] } : {}),
+        ...(entry.durationSeconds !== undefined
+          ? { durationSeconds: entry.durationSeconds }
+          : {}),
+        ...(entry.loop !== undefined ? { loop: entry.loop } : {}),
+        ...(entry.seamlessLoop !== undefined
+          ? { seamlessLoop: entry.seamlessLoop }
+          : {}),
       },
     })
   }

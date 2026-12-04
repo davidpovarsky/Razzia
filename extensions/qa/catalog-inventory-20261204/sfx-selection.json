@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "count": 36,
+  "basis": "Names and use tags follow the official Kenney archive entries. These 36 selections are technically qualified; subjective timbre/jingle role acceptance remains in the listening handoff. No applause-labelled source exists in these inspected packs, so applause coverage is not claimed.",
+  "items": [
+    {
+      "id": "kenney-interface-click-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/click_001.ogg",
+      "title": "Click 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "click"
+      ]
+    },
+    {
+      "id": "kenney-interface-click-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/click_002.ogg",
+      "title": "Click 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "click"
+      ]
+    },
+    {
+      "id": "kenney-interface-click-003",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/click_003.ogg",
+      "title": "Click 003",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "click"
+      ]
+    },
+    {
+      "id": "kenney-interface-click-004",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/click_004.ogg",
+      "title": "Click 004",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "click"
+      ]
+    },
+    {
+      "id": "kenney-interface-confirmation-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/confirmation_001.ogg",
+      "title": "Confirmation 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "answer",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "kenney-interface-confirmation-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/confirmation_002.ogg",
+      "title": "Confirmation 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "answer",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "kenney-interface-confirmation-003",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/confirmation_003.ogg",
+      "title": "Confirmation 003",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "answer",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "kenney-interface-confirmation-004",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/confirmation_004.ogg",
+      "title": "Confirmation 004",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "answer",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "kenney-interface-tick-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/tick_001.ogg",
+      "title": "Tick 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "countdown",
+        "tick"
+      ]
+    },
+    {
+      "id": "kenney-interface-tick-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/tick_002.ogg",
+      "title": "Tick 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "countdown",
+        "tick"
+      ]
+    },
+    {
+      "id": "kenney-interface-tick-004",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/tick_004.ogg",
+      "title": "Tick 004",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "countdown",
+        "tick"
+      ]
+    },
+    {
+      "id": "kenney-interface-select-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/select_001.ogg",
+      "title": "Select 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "answer",
+        "selection"
+      ]
+    },
+    {
+      "id": "kenney-interface-select-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/select_002.ogg",
+      "title": "Select 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "answer",
+        "selection"
+      ]
+    },
+    {
+      "id": "kenney-interface-switch-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/switch_001.ogg",
+      "title": "Switch 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "switch"
+      ]
+    },
+    {
+      "id": "kenney-interface-switch-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/switch_002.ogg",
+      "title": "Switch 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "switch"
+      ]
+    },
+    {
+      "id": "kenney-interface-open-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/open_001.ogg",
+      "title": "Open 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "open"
+      ]
+    },
+    {
+      "id": "kenney-interface-open-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/open_002.ogg",
+      "title": "Open 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "open"
+      ]
+    },
+    {
+      "id": "kenney-interface-close-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/close_001.ogg",
+      "title": "Close 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "close"
+      ]
+    },
+    {
+      "id": "kenney-interface-close-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/close_002.ogg",
+      "title": "Close 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "close"
+      ]
+    },
+    {
+      "id": "kenney-interface-maximize-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/maximize_001.ogg",
+      "title": "Maximize 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "reveal"
+      ]
+    },
+    {
+      "id": "kenney-interface-maximize-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/maximize_002.ogg",
+      "title": "Maximize 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition",
+        "reveal"
+      ]
+    },
+    {
+      "id": "kenney-interface-minimize-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/minimize_001.ogg",
+      "title": "Minimize 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition"
+      ]
+    },
+    {
+      "id": "kenney-interface-minimize-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/minimize_002.ogg",
+      "title": "Minimize 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "transition"
+      ]
+    },
+    {
+      "id": "kenney-interface-question-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/question_001.ogg",
+      "title": "Question 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "question"
+      ]
+    },
+    {
+      "id": "kenney-interface-question-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/question_002.ogg",
+      "title": "Question 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "question"
+      ]
+    },
+    {
+      "id": "kenney-interface-bong-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/bong_001.ogg",
+      "title": "Bong 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "chime"
+      ]
+    },
+    {
+      "id": "kenney-interface-pluck-001",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/pluck_001.ogg",
+      "title": "Pluck 001",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "pluck"
+      ]
+    },
+    {
+      "id": "kenney-interface-pluck-002",
+      "pack": "kenney-interface",
+      "archivePath": "Audio/pluck_002.ogg",
+      "title": "Pluck 002",
+      "tags": [
+        "Kenney",
+        "Interface",
+        "pluck"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi00",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Pizzicato jingles/jingles_PIZZI00.ogg",
+      "title": "Pizzicato Jingle 00",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Pizzicato"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi01",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Pizzicato jingles/jingles_PIZZI01.ogg",
+      "title": "Pizzicato Jingle 01",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Pizzicato"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi02",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Pizzicato jingles/jingles_PIZZI02.ogg",
+      "title": "Pizzicato Jingle 02",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Pizzicato"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi03",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Pizzicato jingles/jingles_PIZZI03.ogg",
+      "title": "Pizzicato Jingle 03",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Pizzicato"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-steel00",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Steel jingles/jingles_STEEL00.ogg",
+      "title": "Steel Jingle 00",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Steel"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-steel01",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Steel jingles/jingles_STEEL01.ogg",
+      "title": "Steel Jingle 01",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Steel"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-sax00",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/Sax jingles/jingles_SAX00.ogg",
+      "title": "Sax Jingle 00",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "Sax"
+      ]
+    },
+    {
+      "id": "kenney-jingle-jingles-nes00",
+      "pack": "kenney-jingles",
+      "archivePath": "Audio/8-Bit jingles/jingles_NES00.ogg",
+      "title": "8-Bit Jingle 00",
+      "tags": [
+        "Kenney",
+        "Jingle",
+        "8-Bit"
+      ]
+    }
+  ]
+}

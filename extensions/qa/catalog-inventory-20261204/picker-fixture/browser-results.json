@@ -1,0 +1,82 @@
+{
+  "browser": "148.0.7778.97",
+  "origin": "http://127.0.0.1:39829",
+  "fixture": "Actual shared MediaLibrary and audio controller; only query/editor data and upload callback are isolated. Real generated WAV decoding, real built-in assets, actual Tailwind CSS. StrictMode enabled.",
+  "checks": [
+    {
+      "name": "opening shared picker and rendering thumbnails never starts audio",
+      "passed": true
+    },
+    {
+      "name": "uploaded audio decodes, progresses, measures duration and never invents seamless looping",
+      "passed": true
+    },
+    {
+      "name": "volume, mute, pause and resume control the actual audition",
+      "passed": true
+    },
+    {
+      "name": "switching files stops and detaches the previous audio owner",
+      "passed": true
+    },
+    {
+      "name": "Stop releases the selected media source",
+      "passed": true
+    },
+    {
+      "name": "authored metadata and measured duration use the existing association contract without inventing unknown fields",
+      "passed": true
+    },
+    {
+      "name": "category, mood and authored tag search combine correctly",
+      "passed": true
+    },
+    {
+      "name": "grid and list expose the same selection and audition actions",
+      "passed": true
+    },
+    {
+      "name": "failed audio exposes a localized recoverable error",
+      "passed": true
+    },
+    {
+      "name": "externally closing during loading cannot revive audio",
+      "passed": true
+    },
+    {
+      "name": "built-in audition uses the same real playback owner",
+      "passed": true
+    },
+    {
+      "name": "declared built-in backgrounds preview at their aspect ratio with an optional readability scrim",
+      "passed": true
+    },
+    {
+      "name": "Escape closes the dialog and restores opener focus",
+      "passed": true
+    },
+    {
+      "name": "field type and explicit builtin restrictions disable both selection and audition",
+      "passed": true
+    },
+    {
+      "name": "Hebrew mobile RTL remains within viewport and unmount releases audio",
+      "passed": true
+    },
+    {
+      "name": "selection preserves the shared callback contract, closes the dialog and releases audition",
+      "passed": true
+    },
+    {
+      "name": "all nine locale surfaces render translated picker labels",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "browser-output/picker-desktop-background.jpg",
+    "browser-output/picker-mobile-hebrew-audio.jpg"
+  ],
+  "pageErrors": [],
+  "complete": true,
+  "passed": true
+}

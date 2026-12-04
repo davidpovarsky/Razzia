@@ -910,6 +910,16 @@
       "sfx": "Hiệu ứng âm thanh",
       "background": "Hình nền",
       "other": "Chưa phân loại"
+    },
+    "moodNames": {
+      "calm": "Êm dịu",
+      "tension": "Căng thẳng",
+      "dramatic": "Kịch tính",
+      "playful": "Vui tươi",
+      "mystery": "Bí ẩn",
+      "celebration": "Ăn mừng",
+      "neutral": "Trung tính",
+      "countdown": "Đếm ngược"
     }
   },
   "stageFit": {

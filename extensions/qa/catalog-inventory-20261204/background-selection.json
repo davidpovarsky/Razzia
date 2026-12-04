@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "sourceRevision": "2a157094d9500298259d04890bad69b3bc33ff79",
+  "count": 11,
+  "items": [
+    {
+      "url": "/tadazz-show/gallery/crowd-backdrop.png",
+      "sha256": "cfcf740185d8ea3fceb6aec1ab41cd5e610eb8047577f07ab74ad08a32458a61",
+      "bytes": 835183,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/quiz-backdrop.png",
+      "sha256": "7ab696a8198b8e7e81c964cf311dd45d2989a24e99dcc685156cc932a58ff03d",
+      "bytes": 734295,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/story-backdrop.png",
+      "sha256": "25dcb1b0fbf29a3704cebdf3bde28b2d1303f4dab402dc44274660ff0f6ffad8",
+      "bytes": 901875,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/picture-backdrop.png",
+      "sha256": "b074c5cbcb9fe6ade519b2bab7ad3017a2ef3d51fdb6e4adb441de9dbf9c9e40",
+      "bytes": 749990,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/truth-backdrop.png",
+      "sha256": "2cbc4b2a003c008fef54642023bc48d464d89695be24b2acbeb38267f5a22821",
+      "bytes": 686251,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/finale-backdrop.png",
+      "sha256": "ef1d48e912d19dd1421b3a77ef77eb9221f1c5fd8880fcba8aecea00c21b6d7e",
+      "bytes": 768508,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/family-backdrop.png",
+      "sha256": "81661db1335b650938936bf8702c98192101b6e2d946504e74530f02a5676d23",
+      "bytes": 749007,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/classroom-backdrop.png",
+      "sha256": "84c60d60ddc6705014f4076988cbc4fdb5d30fbd056bda8c07355ea00502d8f2",
+      "bytes": 940184,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/gallery/team-backdrop.png",
+      "sha256": "d25d1daa7fa72f142186961f0fcd0ad4f25d854b489e84d7e98d6d2aa4330cd2",
+      "bytes": 722035,
+      "provenance": [
+        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/originals/crystal-future/backdrop.png",
+      "sha256": "e3144117a6605907a8cc875dcff0bdcc10143fe82153cf58eff99feaf94429f0",
+      "bytes": 775296,
+      "provenance": [
+        "Original vector geometry authored for this Tadazz family. Reproducible SVG sources and offline Linux rasterization: extensions/qa/original-themes/generate-artwork.ts; no external artwork or fonts downloaded."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    },
+    {
+      "url": "/tadazz-show/originals/carnival-pop/backdrop.png",
+      "sha256": "df0bb818ea6cfdec8f1d83bdee246bd003679c7b6ed8da4afa2bc6881520f815",
+      "bytes": 525426,
+      "provenance": [
+        "Original vector geometry authored for this Tadazz family. Reproducible SVG sources and offline Linux rasterization: extensions/qa/original-themes/generate-artwork.ts; no external artwork or fonts downloaded."
+      ],
+      "rights": "owner-authorized-original",
+      "mood": null
+    }
+  ]
+}

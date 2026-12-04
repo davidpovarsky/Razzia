@@ -1,0 +1,808 @@
+{
+  "schema": 1,
+  "startedAtUtc": "2026-12-04T00:52:02.432Z",
+  "fixture": "Actual public audition page, local immutable catalogue files, native media with real byte ranges, no private API or writes.",
+  "checks": [
+    {
+      "name": "audition page opens silently and uses one native media element",
+      "passed": true
+    },
+    {
+      "name": "oga-artisticdude-determination native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-emma-ma-determined-pursuit native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-subspaceaudio-boss-battle-music native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-basil-prepare-to-fight native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-cynicmusic-epic-endgame-cinematic native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-cleytonkauffman-exploration-theme native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-joth-fantasy-orchestral-theme native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-nene-production-theme-intro native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-back-to-nature native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-fairy-lights native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-homestead native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-jaunt native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-snow-day native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-springly-sprigs native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "oga-troubadour-wandering-woodlands native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-click-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-click-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-click-003 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-click-004 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-confirmation-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-confirmation-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-confirmation-003 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-confirmation-004 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-tick-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-tick-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-tick-004 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-select-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-select-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-switch-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-switch-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-open-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-open-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-close-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-close-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-maximize-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-maximize-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-minimize-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-minimize-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-question-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-question-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-bong-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-pluck-001 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-interface-pluck-002 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-pizzi00 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-pizzi01 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-pizzi02 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-pizzi03 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-steel00 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-steel01 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-sax00 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "kenney-jingle-jingles-nes00 native metadata, playback and cleanup",
+      "passed": true
+    },
+    {
+      "name": "native audition volume, mute, pause and Stop remain local",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-story.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-family.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-team.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp decodes at prepared aspect and measured white-text contrast >=4.5",
+      "passed": true
+    },
+    {
+      "name": "Hebrew music and background review stay within the mobile viewport",
+      "passed": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "oga-artisticdude-determination",
+      "url": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 220.290612,
+      "declaredDurationSeconds": 220.29061224489797
+    },
+    {
+      "id": "oga-emma-ma-determined-pursuit",
+      "url": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 108,
+      "declaredDurationSeconds": 108
+    },
+    {
+      "id": "oga-subspaceaudio-boss-battle-music",
+      "url": "/tadazz-show/music/platform/tadazz-boss-battle-20261106.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 123.429637,
+      "declaredDurationSeconds": 123.42963718820862
+    },
+    {
+      "id": "oga-basil-prepare-to-fight",
+      "url": "/tadazz-show/music/platform/tadazz-prepare-to-fight-20261106.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 123,
+      "declaredDurationSeconds": 123
+    },
+    {
+      "id": "oga-cynicmusic-epic-endgame-cinematic",
+      "url": "/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 91.207846,
+      "declaredDurationSeconds": 91.20784580498866
+    },
+    {
+      "id": "oga-cleytonkauffman-exploration-theme",
+      "url": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 134.4,
+      "declaredDurationSeconds": 134.4
+    },
+    {
+      "id": "oga-joth-fantasy-orchestral-theme",
+      "url": "/tadazz-show/music/platform/tadazz-fantasy-orchestral-20261106.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 191.686531,
+      "declaredDurationSeconds": 191.6865306122449
+    },
+    {
+      "id": "oga-nene-production-theme-intro",
+      "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 11.9961,
+      "declaredDurationSeconds": 11.99609977324263
+    },
+    {
+      "id": "oga-troubadour-back-to-nature",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-back-to-nature.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 167.932245,
+      "declaredDurationSeconds": 167.967347,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "oga-troubadour-fairy-lights",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-fairy-lights.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 160.085556,
+      "declaredDurationSeconds": 160.130612,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "oga-troubadour-homestead",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-homestead.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 147.286327,
+      "declaredDurationSeconds": 147.330612,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "oga-troubadour-jaunt",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-jaunt.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 144.006757,
+      "declaredDurationSeconds": 144.039184,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "oga-troubadour-snow-day",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-snow-day.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 146.698458,
+      "declaredDurationSeconds": 146.729796,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "oga-troubadour-springly-sprigs",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-springly-sprigs.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 142.211814,
+      "declaredDurationSeconds": 142.262857,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "oga-troubadour-wandering-woodlands",
+      "url": "/tadazz-show/library/20261204/music/oga-troubadour-wandering-woodlands.mp3",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 167.737279,
+      "declaredDurationSeconds": 167.78449,
+      "midpointSeek": true,
+      "nativeLoopWrap": true,
+      "seamlessLoopClaim": false
+    },
+    {
+      "id": "kenney-interface-click-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.09712,
+      "declaredDurationSeconds": 0.09712018140589569,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-click-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.01161,
+      "declaredDurationSeconds": 0.011609977324263039,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-click-003",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-003.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.00712,
+      "declaredDurationSeconds": 0.007120181405895692,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-click-004",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-click-004.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.021769,
+      "declaredDurationSeconds": 0.021768707482993196,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-confirmation-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.289841,
+      "declaredDurationSeconds": 0.28984126984126984,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-confirmation-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.539002,
+      "declaredDurationSeconds": 0.5390022675736962,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-confirmation-003",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-003.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.322018,
+      "declaredDurationSeconds": 0.3220181405895692,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-confirmation-004",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-confirmation-004.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.490408,
+      "declaredDurationSeconds": 0.4904081632653061,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-tick-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-tick-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.043696,
+      "declaredDurationSeconds": 0.043696145124716555,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-tick-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-tick-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.020317,
+      "declaredDurationSeconds": 0.020317460317460317,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-tick-004",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-tick-004.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.055147,
+      "declaredDurationSeconds": 0.05514739229024943,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-select-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-select-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.040385,
+      "declaredDurationSeconds": 0.04038548752834467,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-select-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-select-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.040385,
+      "declaredDurationSeconds": 0.04038548752834467,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-switch-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-switch-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.168322,
+      "declaredDurationSeconds": 0.1683219954648526,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-switch-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-switch-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.173175,
+      "declaredDurationSeconds": 0.17317460317460318,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-open-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-open-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.147778,
+      "declaredDurationSeconds": 0.14777777777777779,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-open-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-open-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.313787,
+      "declaredDurationSeconds": 0.31378684807256235,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-close-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-close-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.147778,
+      "declaredDurationSeconds": 0.14777777777777779,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-close-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-close-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.313787,
+      "declaredDurationSeconds": 0.31378684807256235,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-maximize-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-maximize-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.25839,
+      "declaredDurationSeconds": 0.25839002267573696,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-maximize-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-maximize-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.258277,
+      "declaredDurationSeconds": 0.2582766439909297,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-minimize-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-minimize-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.25839,
+      "declaredDurationSeconds": 0.25839002267573696,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-minimize-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-minimize-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.258277,
+      "declaredDurationSeconds": 0.2582766439909297,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-question-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-question-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.49068,
+      "declaredDurationSeconds": 0.4906802721088435,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-question-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-question-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.332517,
+      "declaredDurationSeconds": 0.3325170068027211,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-bong-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-bong-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.119932,
+      "declaredDurationSeconds": 0.11993197278911565,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-pluck-001",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-pluck-001.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.099524,
+      "declaredDurationSeconds": 0.09952380952380953,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-interface-pluck-002",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-interface-pluck-002.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.161655,
+      "declaredDurationSeconds": 0.16165532879818595,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi00",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi00.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.494172,
+      "declaredDurationSeconds": 0.494172335600907,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi01",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi01.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.997438,
+      "declaredDurationSeconds": 0.997437641723356,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi02",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi02.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.955737,
+      "declaredDurationSeconds": 0.9557369614512472,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-pizzi03",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-pizzi03.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 1.146871,
+      "declaredDurationSeconds": 1.1468707482993197,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-steel00",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-steel00.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.932812,
+      "declaredDurationSeconds": 0.9328117913832199,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-steel01",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-steel01.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 1.375306,
+      "declaredDurationSeconds": 1.3753061224489795,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-sax00",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-sax00.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 0.367347,
+      "declaredDurationSeconds": 0.3673469387755102,
+      "naturalEnd": true
+    },
+    {
+      "id": "kenney-jingle-jingles-nes00",
+      "url": "/tadazz-show/library/20261204/sfx/kenney-jingle-jingles-nes00.wav",
+      "decoded": true,
+      "playback": true,
+      "durationSeconds": 1.755147,
+      "declaredDurationSeconds": 1.7551473922902494,
+      "naturalEnd": true
+    }
+  ],
+  "backgrounds": [
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crowd.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 8.917116985961881
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-quiz.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 6.091576896309089
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-story.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 5.2088445828635885
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-picture.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 6.675539616384225
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-truth.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 5.542829030181154
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-finale.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 5.8709812156343215
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-family.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 5.86928338079848
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-classroom.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 6.202508092487026
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-team.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 6.465125829144252
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-crystal.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 6.2012698030961815
+    },
+    {
+      "url": "/tadazz-show/library/20261204/backgrounds/tadazz-carnival.webp",
+      "width": 1600,
+      "height": 900,
+      "minimumWhiteContrast": 5.730285641104052
+    }
+  ],
+  "errors": [],
+  "complete": true,
+  "browser": "148.0.7778.97",
+  "origin": "http://127.0.0.1:37613",
+  "passed": true,
+  "finishedAtUtc": "2026-12-04T00:52:40.732Z"
+}
