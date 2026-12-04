@@ -1,4 +1,6 @@
 import NativeButton from "../../../../packages/web/src/components/Button"
+import { nativePreviewThemeBindingV2Schema } from "../../core/show-library/native-preview-renderer-v2-schema"
+import { RESULT_PERCENTAGE_MS } from "../../presentation/reveal-timeline"
 import { useCallback, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import type { FullShowFrameV3 } from "../contracts/full-show-frame.ts"
@@ -111,13 +113,18 @@ export function FullShowDemoQuestionV3({
   let resultLabel: string | null = null
   let resultKind: "survey" | "correct" | "incorrect" = "survey"
 
-  if (labels && selected && frame.phase === "results") {
+  if (
+    labels &&
+    selected &&
+    frame.phase === "results" &&
+    playback.clock.elapsedMs >= RESULT_PERCENTAGE_MS
+  ) {
     resultLabel = labels.survey
 
-    if (result?.correct === true) {
+    if (frame.question.mode === "quiz" && result?.correct === true) {
       resultLabel = labels.correct
       resultKind = "correct"
-    } else if (result?.correct === false) {
+    } else if (frame.question.mode === "quiz" && result?.correct === false) {
       resultLabel = labels.incorrect
       resultKind = "incorrect"
     }
@@ -153,7 +160,7 @@ export function FullShowDemoQuestionV3({
               frame: nativeFrame,
               locale: input.inventory.context.locale,
               reducedMotion,
-              themeBinding: {
+              themeBinding: nativePreviewThemeBindingV2Schema.parse({
                 format: "tadazz-native-preview-theme",
                 schemaVersion: 2,
                 portVersion: 3,
@@ -167,7 +174,7 @@ export function FullShowDemoQuestionV3({
                 compositionDocumentSha256: hashJson(input.theme),
                 slots: input.theme.slots,
                 settings: content.visualSettings,
-              },
+              }),
             }}
           />
         </NativeStageViewportV3>
