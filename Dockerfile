@@ -33,6 +33,7 @@ RUN apk add --no-cache nginx nodejs supervisor
 
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY extensions/deployment/nginx-server.conf /etc/nginx/tadazz/server.conf
+COPY extensions/deployment/nginx-security-http.conf /etc/nginx/http.d/00-tadazz-security-headers.conf
 COPY docker/supervisord.conf /etc/supervisord.conf
 
 COPY --from=builder /app/packages/web/dist /app/web

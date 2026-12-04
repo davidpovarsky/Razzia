@@ -9,6 +9,7 @@ import {
 import { SESSION_ROLES } from "@razzia/common/constants"
 import { Button, Card, PlatformScope } from "../../platform-ui"
 import { currentAccount, type Account } from "../../site/adapters/client"
+import { hasFrameAncestorsNonePolicy } from "../../site/oauth-consent-headers"
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
 import { createOAuthConsentClient, type ConsentInspection } from "./client"
 import { consentText } from "./strings"
@@ -157,8 +158,8 @@ export function OAuthConsentPage({
       if (
         !headers.ok ||
         headers.headers.get("referrer-policy")?.trim() !== "no-referrer" ||
-        !/(?:^|;)\s*frame-ancestors\s+'none'\s*(?:;|$)/iu.test(
-          headers.headers.get("content-security-policy") ?? "",
+        !hasFrameAncestorsNonePolicy(
+          headers.headers.get("content-security-policy"),
         )
       ) {
         throw new Error("oauth-consent:page-policy-unavailable")

@@ -3,6 +3,7 @@
 
 Set NGINX_BINARY to an existing binary; no package or service is installed.
 """
+import json
 import os
 from pathlib import Path
 import pwd
@@ -25,14 +26,22 @@ BASE_CSP = "object-src 'none'; base-uri 'self'"
 
 class Upstream(BaseHTTPRequestHandler):
     def do_GET(self):
-        consent = self.path == "/api/oauth/consent"
+        consent = self.path in ("/api/oauth/consent", "/api/oauth/multiple", "/api/oauth/permissive")
         self.send_response(503 if self.path == "/api/failure" else 200)
         self.send_header("Content-Type", "text/html" if consent or self.path == "/api/mcp/ui" else "application/json")
         if consent:
-            self.send_header("Content-Security-Policy", "frame-ancestors 'none'")
+            if self.path == "/api/oauth/multiple":
+                self.send_header("Content-Security-Policy", "default-src 'self'")
+            policy = "frame-ancestors 'self'" if self.path == "/api/oauth/permissive" else "frame-ancestors 'none'"
+            self.send_header("Content-Security-Policy", policy)
             self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(b"<script>window.inlineWidget=true</script>" if self.path == "/api/mcp/ui" else b'{"status":"ok"}')
+        if self.command != "HEAD":
+            self.wfile.write(b"<script>window.inlineWidget=true</script>" if self.path == "/api/mcp/ui" else b'{"status":"ok"}')
+
+    do_HEAD = do_GET
 
     def log_message(self, *_args):
         pass
@@ -84,7 +93,8 @@ class PublicHeaders(unittest.TestCase):
             "fastcgi_temp_path " + str(cls.prefix / "fastcgi") + ";\n"
             "uwsgi_temp_path " + str(cls.prefix / "uwsgi") + ";\n"
             "scgi_temp_path " + str(cls.prefix / "scgi") + ";\n"
-            + server + "\n}\n"
+            + (ROOT / "extensions/deployment/nginx-security-http.conf").read_text()
+            + "\n" + server + "\n}\n"
         )
         command = [BINARY, "-e", "stderr", "-p", str(cls.prefix), "-c", str(cls.configuration)]
         syntax = subprocess.run(command + ["-t"], capture_output=True, text=True)
@@ -116,9 +126,9 @@ class PublicHeaders(unittest.TestCase):
                 cls.process.wait(timeout=5)
 
     @classmethod
-    def fetch(cls, path, host="tadazz.com"):
+    def fetch(cls, path, host="tadazz.com", method="GET"):
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        request = urllib.request.Request("http://127.0.0.1:" + str(cls.port) + path, headers={"Host": host})
+        request = urllib.request.Request("http://127.0.0.1:" + str(cls.port) + path, headers={"Host": host}, method=method)
         try:
             response = opener.open(request, timeout=5)
         except urllib.error.HTTPError as error:
@@ -126,11 +136,12 @@ class PublicHeaders(unittest.TestCase):
         with response:
             return response.status, response.headers, response.read()
 
-    def assert_defaults(self, headers):
+    def assert_defaults(self, headers, referrer="strict-origin-when-cross-origin"):
         self.assertEqual(headers["Strict-Transport-Security"], "max-age=31536000")
         self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
-        self.assertEqual(headers["Referrer-Policy"], "strict-origin-when-cross-origin")
-        self.assertIn(BASE_CSP, headers.get_all("Content-Security-Policy", []))
+        self.assertEqual(headers.get_all("Referrer-Policy"), [referrer])
+        self.assertEqual(len(headers.get_all("Content-Security-Policy", [])), 1)
+        self.assertIn(BASE_CSP, headers["Content-Security-Policy"])
 
     def test_spa_shell_and_deep_link_keep_security_and_revalidation(self):
         for path in ["/", "/index.html", "/studio/games"]:
@@ -162,9 +173,39 @@ class PublicHeaders(unittest.TestCase):
     def test_consent_keeps_its_existing_stronger_framing_policy(self):
         status, headers, _body = self.fetch("/api/oauth/consent")
         self.assertEqual(status, 200)
-        self.assert_defaults(headers)
-        self.assertIn("frame-ancestors 'none'", headers.get_all("Content-Security-Policy", []))
+        self.assert_defaults(headers, referrer="no-referrer")
+        self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
         self.assertEqual(headers["X-Frame-Options"], "DENY")
+        self.assert_consent_parser(headers, True)
+
+    def assert_consent_parser(self, headers, accepted):
+        module = (ROOT / "extensions/src/site/oauth-consent-headers.ts").as_uri()
+        script = "import { hasFrameAncestorsNonePolicy } from " + json.dumps(module) + "; process.exit(hasFrameAncestorsNonePolicy(process.argv[1]) ? 0 : 1)"
+        result = subprocess.run(["node", "--input-type=module", "-e", script,
+                                 headers["Content-Security-Policy"]], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0 if accepted else 1, result.stderr)
+
+    def test_consent_head_keeps_single_no_referrer_and_framing(self):
+        status, headers, body = self.fetch("/api/oauth/consent", method="HEAD")
+        self.assertEqual(status, 200)
+        self.assertEqual(body, b"")
+        self.assert_defaults(headers, referrer="no-referrer")
+        self.assertEqual(headers["Cache-Control"], "no-store")
+        self.assert_consent_parser(headers, True)
+
+    def test_multiple_upstream_csp_policies_are_preserved(self):
+        status, headers, _body = self.fetch("/api/oauth/multiple")
+        self.assertEqual(status, 200)
+        self.assert_defaults(headers, referrer="no-referrer")
+        self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
+        self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
+        self.assert_consent_parser(headers, True)
+
+    def test_baseline_does_not_fabricate_missing_consent_framing(self):
+        status, headers, _body = self.fetch("/api/oauth/permissive")
+        self.assertEqual(status, 200)
+        self.assert_defaults(headers, referrer="no-referrer")
+        self.assert_consent_parser(headers, False)
 
     def test_mcp_inline_widgets_and_third_party_frames_are_not_blanket_blocked(self):
         status, headers, body = self.fetch("/api/mcp/ui")

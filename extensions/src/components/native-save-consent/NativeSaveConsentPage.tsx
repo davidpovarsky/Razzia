@@ -10,6 +10,7 @@ import {
 import { SESSION_ROLES } from "@razzia/common/constants"
 import { Button, Card, PlatformScope } from "../../platform-ui"
 import { currentAccount, type Account } from "../../site/adapters/client"
+import { hasFrameAncestorsNonePolicy } from "../../site/oauth-consent-headers"
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
 import {
   createNativeSaveConsentClient,
@@ -153,8 +154,8 @@ export function NativeSaveConsentPage({
         !/(?:^|,)\s*no-store\s*(?:,|$)/iu.test(
           policy.headers.get("cache-control") ?? "",
         ) ||
-        !/(?:^|;)\s*frame-ancestors\s+'none'\s*(?:;|$)/iu.test(
-          policy.headers.get("content-security-policy") ?? "",
+        !hasFrameAncestorsNonePolicy(
+          policy.headers.get("content-security-policy"),
         )
       ) {
         throw new Error("native-save-consent:page-policy-unavailable")

@@ -1,0 +1,21 @@
+{
+  "baseline": "119aee5ff6d8566327b9438b642094d1575d8da1",
+  "realNginxCases": 11,
+  "parserCases": 18,
+  "receipts": {
+    "nginx.log": {
+      "sha256": "c2fa03f4083f8cb81db56e2ca85ee449a00905bc79b66566b5545b97053930eb",
+      "bytes": 1625
+    },
+    "parser.log": {
+      "sha256": "c298c62e6857dbbd0c059e363a90d0d0130bd6288ce6591bde97dad65ad43d36",
+      "bytes": 540
+    },
+    "lint.log": {
+      "sha256": "167ee0958d9e491cce773b198b3be4b8622973b793aaa106f9786b356fb8ef22",
+      "bytes": 91
+    }
+  },
+  "productionChanged": false,
+  "fullIntegrationBuild": false
+}

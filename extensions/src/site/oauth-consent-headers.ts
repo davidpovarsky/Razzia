@@ -9,3 +9,18 @@ export const oauthConsentSecurityHeaders = Object.freeze({
   "Referrer-Policy": "no-referrer",
   "Cache-Control": "no-store",
 })
+
+/**
+ * Fetch joins enforced CSP fields with commas. Policies intersect, while the
+ * browser uses only the first occurrence of a directive within each policy.
+ */
+export function hasFrameAncestorsNonePolicy(value: string | null): boolean {
+  return (value ?? "").split(",").some((policy) => {
+    const directive = policy
+      .split(";")
+      .map((part) => part.trim().split(/\s+/u))
+      .find((tokens) => tokens[0]?.toLowerCase() === "frame-ancestors")
+
+    return directive?.length === 2 && directive[1]?.toLowerCase() === "'none'"
+  })
+}
