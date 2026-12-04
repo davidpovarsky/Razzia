@@ -482,6 +482,10 @@ export function QuestionLivePreview({
                           isSurvey: survey,
                           revealDistribution: undefined,
                           targetPercentages: percentages,
+                          elapsedMs:
+                            animatedQuestion === question
+                              ? playback.elapsedMs
+                              : 0,
                           timelineState: calculateRevealState({
                             timelineKey: key,
                             targetPercentages: percentages,
