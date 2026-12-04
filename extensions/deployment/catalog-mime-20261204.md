@@ -1,0 +1,7 @@
+# Catalog MIME contract — 4 December 2026
+
+The live image MIME table maps JavaScript to application/javascript and has no WAV or Markdown entry. The pinned catalog contract requires text/javascript, audio/wav and text/plain respectively. A dated public-prefix location provides the nine required extension mappings and returns an error for missing catalog files instead of the SPA shell. One exact location covers the already published platform intro WAV listed in the preservation inventory. Existing file bytes, all other routes, upstream proxy policies and security-header inheritance are preserved.
+
+The isolated test uses the real Nginx binary and the actual server include plus HTTP maps. Seventeen tests pass: thirteen retained security/consent/MCP tests and four MIME/scope regressions, including GET and HEAD for all nine extensions, missing-file behavior, the preserved WAV and unchanged outside routes. The red run is retained in .catalog-mime-evidence/red.log; its failures establish the missing MIME and SPA-fallback behavior before the fix. The green log and source hash are pinned in catalog-mime-20261204.json.
+
+This is source-only evidence. The release owner must package both reviewed Nginx includes physically, run nginx -t in the actual candidate image, and qualify every catalog file against its exact bytes, SHA256 and MIME before activation. No live service, private data or setting was changed here.

@@ -1,0 +1,18 @@
+{
+  "baseRevision": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "testCommand": "NGINX_BINARY=<existing binary> python3 extensions/deployment/test_security_headers.py -v",
+  "tests": 17,
+  "passed": 17,
+  "newRegressions": 4,
+  "catalogExtensions": 9,
+  "methods": [
+    "GET",
+    "HEAD"
+  ],
+  "securityHeaderChecksPreserved": 13,
+  "redLogSha256": "ded5457351cc3557fe6e53b8e0a20485132c6b1a796ee0c07cc5bbb3df602f60",
+  "greenLogSha256": "5062ce55bade9139b0a1615184d497a00112c30b43c0f09aff32ab0f74b10acb",
+  "nginxServerSha256": "940b6be761752ae2f0c5d3c2d66e4e578ed0a634e61f8abe192d14b06d1026d3",
+  "productionChanged": false,
+  "actualImageQualification": "NOT_RUN; release owner required"
+}

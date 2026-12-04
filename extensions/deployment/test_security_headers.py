@@ -76,6 +76,18 @@ class PublicHeaders(unittest.TestCase):
         (cls.web / "assets").mkdir(parents=True)
         (cls.web / "index.html").write_text("<!doctype html><title>Fixture SPA</title>")
         (cls.web / "assets/app-abcdefgh.js").write_text("window.fixture=true")
+        cls.catalog_types = {"html": "text/html", "css": "text/css", "js": "text/javascript",
+                             "json": "application/json", "webp": "image/webp", "mp3": "audio/mpeg",
+                             "wav": "audio/wav", "txt": "text/plain", "md": "text/plain"}
+        for extension in cls.catalog_types:
+            file = cls.web / ("tadazz-show/library/20261204/fixture." + extension)
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(("catalog-fixture-" + extension).encode())
+        legacy = cls.web / "tadazz-show/music/platform/tadazz-production-intro-20261106.wav"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_bytes(b"existing-wav-fixture")
+        (cls.web / "outside.js").write_bytes(b"outside-js")
+        (cls.web / "outside.wav").write_bytes(b"outside-wav")
         (cls.prefix / "config/branding").mkdir(parents=True)
         (cls.prefix / "config/branding/fixture.svg").write_text("<svg/>")
         cls.upstream = ThreadingHTTPServer(("127.0.0.1", 0), Upstream)
@@ -112,7 +124,7 @@ class PublicHeaders(unittest.TestCase):
             "error_log stderr error;\n"
             "pid " + str(cls.prefix / "nginx.pid") + ";\n"
             "events { worker_connections 128; }\n"
-            "http { access_log off; default_type text/plain;\n"
+            "http { access_log off; default_type text/plain; types { application/javascript js; }\n"
             "client_body_temp_path " + str(cls.prefix / "body") + ";\n"
             "proxy_temp_path " + str(cls.prefix / "proxy") + ";\n"
             "fastcgi_temp_path " + str(cls.prefix / "fastcgi") + ";\n"
@@ -277,6 +289,42 @@ class PublicHeaders(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertNotIn("Strict-Transport-Security", headers)
                 self.assertEqual(headers.get_all("X-Content-Type-Options"), ["nosniff"])
+
+    def test_catalog_content_types_and_headers_on_get_and_head(self):
+        for extension, expected in self.catalog_types.items():
+            for method in ("GET", "HEAD"):
+                with self.subTest(extension=extension, method=method):
+                    path = "/tadazz-show/library/20261204/fixture." + extension
+                    status, headers, body = self.fetch(path, method=method)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(headers.get_all("Content-Type"), [expected])
+                    self.assert_defaults(headers)
+                    self.assertEqual(body, b"" if method == "HEAD" else ("catalog-fixture-" + extension).encode())
+
+    def test_missing_catalog_file_cannot_fall_back_to_spa(self):
+        for path in ("/tadazz-show/library/20261204/missing.js",
+                     "/tadazz-show/library/20261204/missing.wav",
+                     "/tadazz-show/library/20261204/"):
+            with self.subTest(path=path):
+                status, headers, body = self.fetch(path)
+                self.assertIn(status, (403, 404))
+                self.assertNotIn(b"Fixture SPA", body)
+                self.assert_defaults(headers)
+
+    def test_preserved_platform_wav_has_its_exact_audio_type(self):
+        status, headers, body = self.fetch("/tadazz-show/music/platform/tadazz-production-intro-20261106.wav")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get_all("Content-Type"), ["audio/wav"])
+        self.assertEqual(body, b"existing-wav-fixture")
+        self.assert_defaults(headers)
+
+    def test_catalog_mime_overrides_do_not_change_other_static_routes(self):
+        for path, expected in (("/outside.js", "application/javascript"), ("/outside.wav", "text/plain")):
+            with self.subTest(path=path):
+                status, headers, _body = self.fetch(path)
+                self.assertEqual(status, 200)
+                self.assertEqual(headers.get_all("Content-Type"), [expected])
+                self.assert_defaults(headers)
 
     def test_internal_media_aliases_remain_unavailable(self):
         for path in ["/__private_media/fixture", "/__legacy_media/fixture"]:
