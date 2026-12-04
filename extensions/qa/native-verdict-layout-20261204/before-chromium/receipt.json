@@ -1,0 +1,371 @@
+{
+  "at": "2026-12-04T14:48:11.317Z",
+  "status": "passed",
+  "engine": "chromium",
+  "baseline": true,
+  "colorBaseline": false,
+  "head": "74be508e60e8c9c978e1b3b37bc577cab60bf0f2",
+  "sourceHashes": {
+    "extensions/src/presentation/tadazz-v4/tadazz-v4.css": "1347d7832004e458a52e73e252800af39ba34e50a6f4fcd20e5ee704b2a30b2b",
+    "extensions/src/presentation/family-mixup/family-mixup.css": "ab3202f3224ec029cce0f636b7d9ed03b66a71adbe02f910209a9c7f71231df6",
+    "packages/web/src/components/Button.tsx": "8e17f24b55f5e112f8dcb64b3592d11e22da981d5d8e671217e9328009c63e10",
+    "extensions/src/presentation/platform-controls.tsx": "29e505427d5270f620f7e6772114a197606368f1360fba01faceb29cd72a8f27",
+    "extensions/src/presentation/package-runtime/use-package-reveal.ts": "799cfa18408c015af3839f71a72dee46f621fe28efdf547a13dbb99d13dbd396",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "7a0627ff7a4cecc4c7c62c0883511ac00fc96343e2bb07a131e9099016b3ee33",
+    "extensions/src/presentation/tadazz-v4/motion.ts": "9be3826ed173f15fc834f8c8a12d57c3fce4686400b95be08ae35dff9297d05d"
+  },
+  "fixtureSha256": "532dbeb0207a76f852016ca41540f5d432261dad62d73e782d928d92c54b51fe",
+  "checks": [
+    "reproduced in-flow verdict label and shrunken winner text under the native Button wrapper",
+    "zero JavaScript errors and missing assets"
+  ],
+  "observations": [
+    {
+      "test": "first reveal with actual platform Button",
+      "state": {
+        "cards": [
+          {
+            "index": "0",
+            "source": "razzia",
+            "correct": false,
+            "card": {
+              "x": 172,
+              "y": 346.66668701171875,
+              "width": 457.3333740234375,
+              "height": 68.66665649414062,
+              "right": 629.3333740234375,
+              "bottom": 415.3333435058594
+            },
+            "badge": {
+              "x": 174,
+              "y": 398.66668701171875,
+              "width": 453.3333740234375,
+              "height": 14.666656494140625,
+              "right": 627.3333740234375,
+              "bottom": 413.3333435058594
+            },
+            "title": {
+              "x": 234,
+              "y": 355.3333435058594,
+              "width": 380,
+              "height": 36.666656494140625,
+              "right": 614,
+              "bottom": 392
+            },
+            "percentage": {
+              "x": 371.3333435058594,
+              "y": 382.66668701171875,
+              "width": 58.666656494140625,
+              "height": 20,
+              "right": 430,
+              "bottom": 402.66668701171875
+            },
+            "bar": {
+              "x": 174,
+              "y": 406,
+              "width": 453.3333740234375,
+              "height": 7.333343505859375,
+              "right": 627.3333740234375,
+              "bottom": 413.3333435058594
+            },
+            "number": {
+              "x": 154.88946533203125,
+              "y": 364.66668701171875,
+              "width": 70.2210693359375,
+              "height": 50.666656494140625,
+              "right": 225.11053466796875,
+              "bottom": 415.3333435058594
+            },
+            "label": null,
+            "badgePosition": "static",
+            "badgeHidden": "true",
+            "badgeVisibility": "hidden",
+            "badgeDisplay": "block",
+            "titleSize": "40.9062px",
+            "badgeParent": "DIV",
+            "cardTransform": "none",
+            "labelText": "",
+            "percentageText": "0%"
+          },
+          {
+            "index": "1",
+            "source": "razzia",
+            "correct": true,
+            "card": {
+              "x": 636.1151733398438,
+              "y": 339.7967529296875,
+              "width": 486.43634033203125,
+              "height": 73.03634643554688,
+              "right": 1122.551513671875,
+              "bottom": 412.8330993652344
+            },
+            "badge": {
+              "x": 638.242431640625,
+              "y": 375.25128173828125,
+              "width": 482.181884765625,
+              "height": 35.45452880859375,
+              "right": 1120.42431640625,
+              "bottom": 410.705810546875
+            },
+            "title": {
+              "x": 702.0606689453125,
+              "y": 349.014892578125,
+              "width": 404.1817626953125,
+              "height": 19.145477294921875,
+              "right": 1106.242431640625,
+              "bottom": 368.1603698730469
+            },
+            "percentage": {
+              "x": 848.13330078125,
+              "y": 378.087646484375,
+              "width": 62.40008544921875,
+              "height": 21.272705078125,
+              "right": 910.5333862304688,
+              "bottom": 399.3603515625
+            },
+            "bar": {
+              "x": 638.242431640625,
+              "y": 402.9058532714844,
+              "width": 482.181884765625,
+              "height": 7.799957275390625,
+              "right": 1120.42431640625,
+              "bottom": 410.705810546875
+            },
+            "number": {
+              "x": 617.915771484375,
+              "y": 358.94219970703125,
+              "width": 74.689697265625,
+              "height": 53.890899658203125,
+              "right": 692.60546875,
+              "bottom": 412.8330993652344
+            },
+            "label": {
+              "x": 638.242431640625,
+              "y": 390.8512878417969,
+              "width": 482.181884765625,
+              "height": 19.854522705078125,
+              "right": 1120.42431640625,
+              "bottom": 410.705810546875
+            },
+            "badgePosition": "static",
+            "badgeHidden": "false",
+            "badgeVisibility": "visible",
+            "badgeDisplay": "block",
+            "titleSize": "20.5938px",
+            "badgeParent": "DIV",
+            "cardTransform": "matrix(1.06364, 0, 0, 1.06364, 0, -5.45455)",
+            "labelText": "Correct answer",
+            "percentageText": "100%"
+          },
+          {
+            "index": "2",
+            "source": "razzia",
+            "correct": false,
+            "card": {
+              "x": 172,
+              "y": 439.3333435058594,
+              "width": 457.3333740234375,
+              "height": 68.66665649414062,
+              "right": 629.3333740234375,
+              "bottom": 508
+            },
+            "badge": {
+              "x": 174,
+              "y": 491.3333435058594,
+              "width": 453.3333740234375,
+              "height": 14.666656494140625,
+              "right": 627.3333740234375,
+              "bottom": 506
+            },
+            "title": {
+              "x": 234,
+              "y": 448,
+              "width": 380,
+              "height": 36.66668701171875,
+              "right": 614,
+              "bottom": 484.66668701171875
+            },
+            "percentage": {
+              "x": 371.3333435058594,
+              "y": 475.3333435058594,
+              "width": 58.666656494140625,
+              "height": 20,
+              "right": 430,
+              "bottom": 495.3333435058594
+            },
+            "bar": {
+              "x": 174,
+              "y": 498.66668701171875,
+              "width": 453.3333740234375,
+              "height": 7.33331298828125,
+              "right": 627.3333740234375,
+              "bottom": 506
+            },
+            "number": {
+              "x": 154.88946533203125,
+              "y": 457.3333435058594,
+              "width": 70.2210693359375,
+              "height": 50.666656494140625,
+              "right": 225.11053466796875,
+              "bottom": 508
+            },
+            "label": null,
+            "badgePosition": "static",
+            "badgeHidden": "true",
+            "badgeVisibility": "hidden",
+            "badgeDisplay": "block",
+            "titleSize": "40.9062px",
+            "badgeParent": "DIV",
+            "cardTransform": "none",
+            "labelText": "",
+            "percentageText": "0%"
+          },
+          {
+            "index": "3",
+            "source": "razzia",
+            "correct": false,
+            "card": {
+              "x": 650.6666870117188,
+              "y": 439.3333435058594,
+              "width": 457.33331298828125,
+              "height": 68.66665649414062,
+              "right": 1108,
+              "bottom": 508
+            },
+            "badge": {
+              "x": 652.6666870117188,
+              "y": 491.3333435058594,
+              "width": 453.33331298828125,
+              "height": 14.666656494140625,
+              "right": 1106,
+              "bottom": 506
+            },
+            "title": {
+              "x": 712.6666870117188,
+              "y": 448,
+              "width": 380.00006103515625,
+              "height": 36.66668701171875,
+              "right": 1092.666748046875,
+              "bottom": 484.66668701171875
+            },
+            "percentage": {
+              "x": 850,
+              "y": 475.3333435058594,
+              "width": 58.66668701171875,
+              "height": 20,
+              "right": 908.6666870117188,
+              "bottom": 495.3333435058594
+            },
+            "bar": {
+              "x": 652.6666870117188,
+              "y": 498.66668701171875,
+              "width": 453.33331298828125,
+              "height": 7.33331298828125,
+              "right": 1106,
+              "bottom": 506
+            },
+            "number": {
+              "x": 633.55615234375,
+              "y": 457.3333435058594,
+              "width": 70.2210693359375,
+              "height": 50.666656494140625,
+              "right": 703.7772216796875,
+              "bottom": 508
+            },
+            "label": null,
+            "badgePosition": "static",
+            "badgeHidden": "true",
+            "badgeVisibility": "hidden",
+            "badgeDisplay": "block",
+            "titleSize": "40.9062px",
+            "badgeParent": "DIV",
+            "cardTransform": "none",
+            "labelText": "",
+            "percentageText": "0%"
+          },
+          {
+            "index": "4",
+            "source": "razzia",
+            "correct": false,
+            "card": {
+              "x": 172,
+              "y": 532,
+              "width": 936,
+              "height": 68.66668701171875,
+              "right": 1108,
+              "bottom": 600.6666870117188
+            },
+            "badge": {
+              "x": 174,
+              "y": 584,
+              "width": 932,
+              "height": 14.66668701171875,
+              "right": 1106,
+              "bottom": 598.6666870117188
+            },
+            "title": {
+              "x": 234,
+              "y": 540.6666870117188,
+              "width": 858.666748046875,
+              "height": 36.66668701171875,
+              "right": 1092.666748046875,
+              "bottom": 577.3333740234375
+            },
+            "percentage": {
+              "x": 610.6666870117188,
+              "y": 568,
+              "width": 58.66668701171875,
+              "height": 20,
+              "right": 669.3333740234375,
+              "bottom": 588
+            },
+            "bar": {
+              "x": 174,
+              "y": 591.3333740234375,
+              "width": 932,
+              "height": 7.33331298828125,
+              "right": 1106,
+              "bottom": 598.6666870117188
+            },
+            "number": {
+              "x": 154.88946533203125,
+              "y": 550,
+              "width": 70.2210693359375,
+              "height": 50.66668701171875,
+              "right": 225.11053466796875,
+              "bottom": 600.6666870117188
+            },
+            "label": null,
+            "badgePosition": "static",
+            "badgeHidden": "true",
+            "badgeVisibility": "hidden",
+            "badgeDisplay": "block",
+            "titleSize": "40.9062px",
+            "badgeParent": "DIV",
+            "cardTransform": "none",
+            "labelText": "",
+            "percentageText": "0%"
+          }
+        ],
+        "clock": [
+          {
+            "at": 3200,
+            "state": "paused"
+          }
+        ],
+        "cues": [
+          {
+            "name": "scene:survey-results",
+            "scene": "survey-results",
+            "questionKey": "badge:1",
+            "questionNumber": 1,
+            "at": 4610.800000011921
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "errors": [],
+  "missing": []
+}
