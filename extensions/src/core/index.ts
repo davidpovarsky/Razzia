@@ -12,6 +12,8 @@ export * from "./card-appearance"
 
 export * from "./background-treatment"
 
+export * from "./background-fill"
+
 export * from "./media-library-catalog"
 
 export * from "./card-media-references"

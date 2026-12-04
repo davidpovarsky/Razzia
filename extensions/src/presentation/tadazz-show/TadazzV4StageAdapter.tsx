@@ -100,6 +100,7 @@ export const TadazzV4StageAdapter = forwardRef<
     backdropPosition = "center",
     backdropOverlayOpacity = 0,
     backdropTreatment,
+    backdropFill,
     interactive = false,
     multiSelect = false,
     onSelectOption,
@@ -200,8 +201,11 @@ export const TadazzV4StageAdapter = forwardRef<
       : 5
   useEffect(() => () => recapPagerRef.current?.dispose(), [])
   useEffect(() => {
-    if (livePlayback?.paused === true) {recapPagerRef.current?.pause()}
-    else if (livePlayback?.paused === false) {recapPagerRef.current?.resume()}
+    if (livePlayback?.paused === true) {
+      recapPagerRef.current?.pause()
+    } else if (livePlayback?.paused === false) {
+      recapPagerRef.current?.resume()
+    }
   }, [livePlayback?.paused])
   const onModeChangeRef = useRef(onModeChange)
   onModeChangeRef.current = onModeChange
@@ -221,6 +225,7 @@ export const TadazzV4StageAdapter = forwardRef<
     backdropPosition,
     backdropOverlayOpacity,
     backdropTreatment,
+    backdropFill,
   })
   interactivePropsRef.current = {
     interactive,
@@ -232,6 +237,7 @@ export const TadazzV4StageAdapter = forwardRef<
     backdropPosition,
     backdropOverlayOpacity,
     backdropTreatment,
+    backdropFill,
   }
   useEffect(() => {
     v4Ref.current?.patchData({
@@ -243,6 +249,7 @@ export const TadazzV4StageAdapter = forwardRef<
       backgroundPosition: backdropPosition,
       backgroundOverlayOpacity: backdropOverlayOpacity,
       backgroundTreatment: backdropTreatment,
+      backgroundFill: backdropFill,
       labels: v4Labels,
     })
   }, [
@@ -254,6 +261,7 @@ export const TadazzV4StageAdapter = forwardRef<
     backdropPosition,
     backdropOverlayOpacity,
     backdropTreatment,
+    backdropFill,
     v4Labels,
   ])
   const buildQuestionData = useCallback(
@@ -290,6 +298,7 @@ export const TadazzV4StageAdapter = forwardRef<
         backgroundPosition: p.backdropPosition,
         backgroundOverlayOpacity: p.backdropOverlayOpacity,
         backgroundTreatment: p.backdropTreatment,
+        backgroundFill: p.backdropFill,
         labels: v4LabelsRef.current,
         showPercentages: showPercentagesRef.current,
         ...over,
@@ -404,7 +413,7 @@ export const TadazzV4StageAdapter = forwardRef<
         )
       },
       updateQuestionTeams(questionKey, teams) {
-        const {current} = questionRef
+        const { current } = questionRef
 
         if (
           !current ||
@@ -604,6 +613,7 @@ export const TadazzV4StageAdapter = forwardRef<
           backgroundPosition: p.backdropPosition,
           backgroundOverlayOpacity: p.backdropOverlayOpacity,
           backgroundTreatment: p.backdropTreatment,
+          backgroundFill: p.backdropFill,
           labels: v4LabelsRef.current,
         })
 
@@ -712,12 +722,17 @@ export const TadazzV4StageAdapter = forwardRef<
               ? (index: number) =>
                   interactivePropsRef.current.onResolveStoryTie?.(index)
               : undefined,
-          backgroundUrl: data.backgroundUrl ?? p.backdropUrl,
+          backgroundUrl: data.backgroundFill
+            ? undefined
+            : (data.backgroundUrl ?? p.backdropUrl),
           backgroundFit: data.backgroundFit ?? p.backdropFit,
           backgroundPosition: data.backgroundPosition ?? p.backdropPosition,
           backgroundOverlayOpacity:
             data.backgroundOverlayOpacity ?? p.backdropOverlayOpacity,
           backgroundTreatment: data.backgroundTreatment ?? p.backdropTreatment,
+          backgroundFill: data.backgroundUrl
+            ? undefined
+            : (data.backgroundFill ?? p.backdropFill),
           labels: v4LabelsRef.current,
         })
       },
@@ -753,6 +768,7 @@ export const TadazzV4StageAdapter = forwardRef<
           backgroundPosition: p.backdropPosition,
           backgroundOverlayOpacity: p.backdropOverlayOpacity,
           backgroundTreatment: p.backdropTreatment,
+          backgroundFill: p.backdropFill,
           labels: v4LabelsRef.current,
         })
       },
@@ -799,6 +815,7 @@ export const TadazzV4StageAdapter = forwardRef<
           backgroundPosition: p.backdropPosition,
           backgroundOverlayOpacity: p.backdropOverlayOpacity,
           backgroundTreatment: p.backdropTreatment,
+          backgroundFill: p.backdropFill,
           labels: v4LabelsRef.current,
         })
       },
@@ -819,6 +836,7 @@ export const TadazzV4StageAdapter = forwardRef<
           backgroundPosition: p.backdropPosition,
           backgroundOverlayOpacity: p.backdropOverlayOpacity,
           backgroundTreatment: p.backdropTreatment,
+          backgroundFill: p.backdropFill,
           labels: v4LabelsRef.current,
         })
       },
@@ -999,6 +1017,7 @@ export const TadazzV4StageAdapter = forwardRef<
         backgroundPosition: backdropPosition,
         backgroundOverlayOpacity: backdropOverlayOpacity,
         backgroundTreatment: backdropTreatment,
+        backgroundFill: backdropFill,
         labels: v4Labels,
       }}
       reducedMotion={reducedMotion}

@@ -1,0 +1,223 @@
+{
+  "checkpointOnly": true,
+  "sourceBase": "6aea3009f019180069131b42bc3530f964d6dec8",
+  "savedAt": "2026-12-04T04:28:44.774852+00:00",
+  "sourceInputs": [
+    {
+      "path": "extensions/src/core/background-fill.test.ts",
+      "sha256": "ef03788660d46947fbaa7b021908d0c60cd213f69a7e1822316e4a29f294d443"
+    },
+    {
+      "path": "extensions/src/core/background-fill.ts",
+      "sha256": "f9baf66a5dd46b1821d0f912981da7640963c41ec41d9de9a6a8d81e440bd471"
+    },
+    {
+      "path": "extensions/src/core/background-settings.ts",
+      "sha256": "6a45c3e43bd2500c89fc1331872b214791b6205def9198c401d5e6d8f5c2976a"
+    },
+    {
+      "path": "extensions/src/core/card-appearance.ts",
+      "sha256": "99914fdc161e39d459a67cbf2b502aa5455bc2cd885b87697bc2592a68137718"
+    },
+    {
+      "path": "extensions/src/core/index.ts",
+      "sha256": "ea79842d8e748bad66956ffef9cca091352a24e649835f53e17c5be43faa3647"
+    },
+    {
+      "path": "extensions/src/core/media.ts",
+      "sha256": "e67330a463d34329989fa49f22e11ae206c0ec09d73f05d05b305b40d58ff495"
+    },
+    {
+      "path": "extensions/src/core/show-themes/resolve.ts",
+      "sha256": "e282dded90034bb56e0159b4a014aeebdc815770e21457d012288d3729d994da"
+    },
+    {
+      "path": "extensions/src/core/show-themes/selection.ts",
+      "sha256": "d56418c800150e3878a29ab1581f9321e4bd77ad9c39cac2e5ed6e0ebe50d2d4"
+    },
+    {
+      "path": "extensions/src/core/tadazz-appearance.ts",
+      "sha256": "b26441b3469825b21d0b2f516e5d2433bf8543a996dcd2302f023074a0269fba"
+    },
+    {
+      "path": "extensions/src/locales/de/extensions.json",
+      "sha256": "58b304ab380cb96ae6ebd4d349d1b2c8b158bcad8aa0231340c140adecc22ef3"
+    },
+    {
+      "path": "extensions/src/locales/en/extensions.json",
+      "sha256": "88b7f932a8238626caadd732b4605f0ec8315df887fd687da8acf2c9537d1185"
+    },
+    {
+      "path": "extensions/src/locales/es/extensions.json",
+      "sha256": "a17e6e3aef7669bf15070cfe52d43e2c4d2b1fdc00639c05ac864fdd1085e6d4"
+    },
+    {
+      "path": "extensions/src/locales/fr/extensions.json",
+      "sha256": "c589b025ccb02a2196a57779f2448b57dc1083e751e782499e5c9b926a3c7787"
+    },
+    {
+      "path": "extensions/src/locales/he/extensions.json",
+      "sha256": "cf287e3aaae90f579c94ba61df728d3246042fef4b9329446f9366e4e022a6cf"
+    },
+    {
+      "path": "extensions/src/locales/it/extensions.json",
+      "sha256": "93b10b420fd663b9864ecb4314c39829ab8b382231b0d7cde6599f1c418212d0"
+    },
+    {
+      "path": "extensions/src/locales/ja/extensions.json",
+      "sha256": "c9718124a58d433869fd2d9f9910871abb5db965231aa551b4d6244bc16edfa1"
+    },
+    {
+      "path": "extensions/src/locales/tr/extensions.json",
+      "sha256": "bf1e48144d9a624b57b87f453197ce8a0cbb094c4817d51b6295cb549a1767f6"
+    },
+    {
+      "path": "extensions/src/locales/vi/extensions.json",
+      "sha256": "fb6c9a2697edc0a221b369f6d0599feae02d9012d9a128d395cd718e12dd2c62"
+    },
+    {
+      "path": "extensions/src/presentation/background/BackgroundTreatmentLayers.tsx",
+      "sha256": "353a4bcf051c4c29b541f37fdb8758668cf57c292aca760068e339e469c25985"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.test.ts",
+      "sha256": "132257491204f6d83d9c14b4cede7b40a61a7cf27a55fffe0995bdb242bdeb5d"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.ts",
+      "sha256": "0703b73b943e57af529d83a3e4251d27598c3377e632dd86b06ae03532c658aa"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/projection.ts",
+      "sha256": "81287932348ba9eb0174c7b74f6ba5866abe416eb786c026dabb1d82bc6b6f40"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/scene-continuity.ts",
+      "sha256": "54b7b91749478ea70a859ca7f4378b7255a4b377c04f6dff958a95d5cd7a64ed"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/use-package-background-fill.ts",
+      "sha256": "2e59574157fb4159b5d281649f0d42760ef354bfbf65e00515773e75dcf791e6"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "sha256": "afe26f9f0db2db56edd4dfab1b5b5f94b8e9e014297d9c2c3e260adf378fd395"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-application-stage.tsx",
+      "sha256": "ac8eb567f36a9850cf83041992bd145bdcfe5e28c57d863edbbd3e3e162508de"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/razzia-application-stage.tsx",
+      "sha256": "deb45a88706087967f8aa7d43e7fc613d76b3ffaaedf23dce681788283bf6f4d"
+    },
+    {
+      "path": "extensions/src/presentation/show-themes/viewport.test.ts",
+      "sha256": "51fcc4d3a5cda0710259f05825538e81d9337d0c81c1efa42afb375789afc1d6"
+    },
+    {
+      "path": "extensions/src/presentation/show-themes/viewport.tsx",
+      "sha256": "66b82a2c8041d8ba07c2c657697c292351cad2ba979c06ea683edc2164ff8fec"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzOpening.tsx",
+      "sha256": "6d8dfa39a4e10a4ecb5d4d1520f2cc29d210cf3eaf2f14d80b9f85ecdccd0a30"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzStage.tsx",
+      "sha256": "90b1268f3607bc1403bd525a95b6b4f1147a69e17c6d06bdf6c03d09e14aabb7"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "sha256": "7be636b44ea22f380ff266088bb68c77f0aca12417d5ebd4bc9b1f8be608ef4d"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/presentation-scene.ts",
+      "sha256": "7d7546724f2671c0470cddc8fc0d54ffcde9f1339a4ef4f461b740ffb3bc1852"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/question-transition.tsx",
+      "sha256": "f5199c52d621018470c5123f636a4f4c852ea0d692c5efefca127f35dd28a5f1"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+      "sha256": "19a2cddf2ef42f093ad5f56a5d51dd88e7cf065643a1f4dbb610de755103018a"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/types.ts",
+      "sha256": "63c96b043b720ff7dd27a2d8f7e547887ebbf2e53d093dc096e87b9d9c571955"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "sha256": "612fe8457412d2695c10fa5e1813918d55ae6011c356549cb02a757511584098"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/ClassicShowThemePreview.tsx",
+      "sha256": "06b63c51de300740156749806a447fc82435d825fc69c224a1d832c4bc499a4a"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/PackageStage.tsx",
+      "sha256": "29961a7e9a8422f4cb8ae401ff84571f7c3558c917c16bbb10bac18ad5dcad42"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzScreens.tsx",
+      "sha256": "ec4658c0f88a6df72942a291a99c02c7424bd78272ff107badba97bf4227540c"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "sha256": "0886975c36d21b3f86b13cdd93d7659575bc72d1d436d47785dcc5b464dc7606"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/legacy-stage-elements.tsx",
+      "sha256": "7da5a226bf3f28a30a2e100412de2a1f832affd5851f365747fbdb4a7a3d401c"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/use-legacy-presentation.ts",
+      "sha256": "dbbc03b615110caaeea3cc2ef930a099d84075d83dfb623affde3af7b26dd2cd"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardBackgroundConfig.tsx",
+      "sha256": "699150e28e92e3a7904f8ffd1ebecfbce5efc3bf9e4159d9ca8949b0ae3593d2"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx",
+      "sha256": "864a3e7a052656259ce12df87d1f9ab9b08827f62993ff5599afd74837cbb702"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/EditorGameBackdrop.tsx",
+      "sha256": "4249d2a5be2a1a28b1aec88487e89f62f803eda1b97e548964854177a5100448"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/background-fill-controls.tsx",
+      "sha256": "a908fe453d85d97dea0bf17418b581997ccde3f4c6319af19e63d546a5e8f784"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/show-theme-preview.tsx",
+      "sha256": "1c237c7a9414bc8355626baabb539bb081c0be824dfe1a36eb59359fdeaf436f"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+      "sha256": "eb6ecfeca3b88cfdc50fd758d9b763d8cd474fc56d238f64c8e491da8a6576a3"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx",
+      "sha256": "8687929b8e2b91f1f0549512c2d7fcc9ab95425e43f4518d0c558cfc2f5bd8f2"
+    }
+  ],
+  "verified": {
+    "coreAndInheritanceUnitExitCode": 0,
+    "fullWebAppTypesExitCode": 0,
+    "diffCheckExitCode": 0,
+    "newConsumerLintErrorsAfterViewportWhitespaceFix": 0,
+    "packageUnitTests": 40,
+    "packageRasterBrowserGroups": 14,
+    "inheritanceLocaleUnitTests": 12,
+    "inheritanceActualBrowserLocales": 9
+  },
+  "remainingGates": [
+    "Touched-file lint differential against original baseline",
+    "Combined compiled preview/site build and native fill browser acceptance",
+    "Integration on current 9d92 wave with mood background wiring"
+  ],
+  "productionChanged": false
+}

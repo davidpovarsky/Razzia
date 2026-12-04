@@ -23,6 +23,8 @@ import {
   type ShowScene,
 } from "@razzia/extensions/presentation"
 import type { RuntimeSnapshot } from "@razzia/extensions/core"
+import type { BackgroundFill } from "@razzia/extensions/core/background-fill"
+import { usePackageBackgroundFill } from "@razzia/extensions/presentation/package-runtime/use-package-background-fill"
 import { requestAuthHeaders } from "@razzia/web/lib/request-auth"
 import type { PublicLobbyDirectory } from "./lobby-directory"
 
@@ -55,6 +57,7 @@ export function PackageStage({
   onSubmit,
   onFallback,
   backgroundUrl: incomingBackgroundUrl,
+  backgroundFill: incomingBackgroundFill,
   trustedOverlay,
   lobbyData,
   phaseElapsedMs: incomingPhaseElapsedMs,
@@ -78,6 +81,7 @@ export function PackageStage({
   children: ReactNode
   onFallback: () => void
   backgroundUrl?: string
+  backgroundFill?: BackgroundFill
   trustedOverlay?: ReactNode
   lobbyData?: PublicLobbyDirectory
   phaseElapsedMs?: number
@@ -103,6 +107,7 @@ export function PackageStage({
     remainingMs: incomingRemainingMs,
     deadline: incomingDeadline,
     backgroundUrl: incomingBackgroundUrl,
+    backgroundFill: incomingBackgroundFill,
     phaseElapsedMs: incomingPhaseElapsedMs,
     revealStage: incomingRevealStage,
   })
@@ -114,11 +119,21 @@ export function PackageStage({
     remainingMs,
     deadline,
     backgroundUrl,
+    backgroundFill,
     phaseElapsedMs,
     revealStage,
   } = presentation
   const canAnswer = incomingCanAnswer && !holding
   const phase = packageRuntimePhase(scene, voteLocked)
+  const sandboxSupported = Boolean(
+    pin &&
+    packageUsesSandboxForPhase(theme.definition.sandbox?.slots, phase) &&
+    theme.definition.sandbox?.roles.includes(role),
+  )
+  const { observeViewport, result: fillImage } = usePackageBackgroundFill(
+    sandboxSupported ? backgroundFill : undefined,
+    Boolean(pin),
+  )
   const questionFamily =
     scene.kind === "question" ||
     scene.kind === "voting" ||
@@ -201,7 +216,7 @@ export function PackageStage({
         )
       : []),
     questionImage ?? "",
-    backgroundUrl ?? "",
+    backgroundFill ? "" : (backgroundUrl ?? ""),
   ].join("|")
   const imageUrls = useMemo(
     () => [...new Set(imageKey.split("|").filter(Boolean))],
@@ -327,17 +342,15 @@ export function PackageStage({
     }
   }, [sourceDigest, imageUrls, assetKey])
   const [questionAdmission] = useState(() => createPackageQuestionAdmission())
-  const sandboxSupported = Boolean(
-    pin &&
-    packageUsesSandboxForPhase(theme.definition.sandbox?.slots, phase) &&
-    theme.definition.sandbox?.roles.includes(role),
-  )
   const capabilityPending = capability.status === "pending"
   const capabilityUnavailable = capability.status === "unavailable"
   const url = capability.status === "ready" ? capability.url : ""
-  const assetsPending = imageUrls.length > 0 && assetState?.key !== assetKey
+  const assetsPending =
+    (imageUrls.length > 0 && assetState?.key !== assetKey) ||
+    fillImage.status === "pending"
   const assetsUnavailable =
-    assetState?.key === assetKey && assetState.unavailable
+    (assetState?.key === assetKey && assetState.unavailable) ||
+    fillImage.status === "unavailable"
   const pending =
     sandboxSupported &&
     !capabilityUnavailable &&
@@ -427,6 +440,8 @@ export function PackageStage({
         paused,
         images,
         backgroundUrl,
+        backgroundFillImage:
+          fillImage.status === "ready" ? fillImage.image : undefined,
         lobby: lobbyData,
         phaseElapsedMs,
         revealStage,
@@ -464,6 +479,7 @@ export function PackageStage({
       phase,
       voteLocked,
       backgroundUrl,
+      fillImage,
       lobbyData,
       phaseElapsedMs,
       revealStage,
@@ -485,6 +501,7 @@ export function PackageStage({
     if (awaitingSandbox) {
       return (
         <div
+          ref={observeViewport}
           className="h-full w-full"
           data-testid="package-runtime-loading"
           aria-busy="true"
@@ -495,20 +512,31 @@ export function PackageStage({
     if (assetsUnavailable && pin) {
       return (
         <div
+          ref={observeViewport}
           className="h-full w-full"
           data-testid="package-runtime-fallback"
-          data-runtime-error="ASSET_PROJECTION_UNAVAILABLE"
+          data-runtime-error={
+            fillImage.status === "unavailable"
+              ? fillImage.reason
+              : "ASSET_PROJECTION_UNAVAILABLE"
+          }
         >
           {children}
         </div>
       )
     }
 
-    return children
+    return pin ? (
+      <div ref={observeViewport} className="relative h-full w-full">
+        {children}
+      </div>
+    ) : (
+      children
+    )
   }
 
   return (
-    <div className="relative h-full w-full">
+    <div ref={observeViewport} className="relative h-full w-full">
       <ThemeSandboxHost
         key={frameKey}
         url={url}

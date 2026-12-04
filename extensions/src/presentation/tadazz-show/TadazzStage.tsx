@@ -1,3 +1,4 @@
+import type { BackgroundFill } from "../../core/background-fill"
 import type { BackgroundTreatment } from "../../core/background-treatment"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import type { BackgroundPosition } from "../../core/card-appearance"
@@ -233,6 +234,7 @@ export interface TadazzStageProps {
   backdropPosition?: BackgroundPosition
   backdropOverlayOpacity?: number
   backdropTreatment?: BackgroundTreatment
+  backdropFill?: BackgroundFill
   /** Player role: option cards become buttons while voting is open. */
   interactive?: boolean
   multiSelect?: boolean
@@ -289,6 +291,7 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
       backdropPosition = "center",
       backdropOverlayOpacity = 0,
       backdropTreatment,
+      backdropFill,
       interactive = false,
       multiSelect = false,
       onSelectOption,
@@ -1185,22 +1188,24 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
       Boolean(q && q.options.length > 0) &&
       model.statusMode !== "locked" &&
       model.statusMode !== "results"
-    const backdropStyle: CSSProperties | undefined = backdropUrl
-      ? {
-          backgroundImage: backdropTreatment
-            ? "none"
-            : [
-                backdropOverlayOpacity > 0
-                  ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
-                  : undefined,
-                `url("${backdropUrl.replace(/"/g, "%22")}")`,
-              ]
-                .filter(Boolean)
-                .join(", "),
-          backgroundSize: backdropFit,
-          backgroundPosition: backdropPosition,
-        }
-      : undefined
+    const backdropStyle: CSSProperties | undefined =
+      backdropUrl || backdropFill
+        ? {
+            backgroundImage:
+              backdropTreatment || backdropFill
+                ? "none"
+                : [
+                    backdropOverlayOpacity > 0
+                      ? `linear-gradient(rgba(0, 0, 0, ${backdropOverlayOpacity}), rgba(0, 0, 0, ${backdropOverlayOpacity}))`
+                      : undefined,
+                    `url("${backdropUrl?.replace(/"/g, "%22") ?? ""}")`,
+                  ]
+                    .filter(Boolean)
+                    .join(", "),
+            backgroundSize: backdropFit,
+            backgroundPosition: backdropPosition,
+          }
+        : undefined
 
     return (
       <div
@@ -1221,13 +1226,14 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
             style={backdropStyle}
             data-testid="tadazz-backdrop"
           >
-            {backdropTreatment && (
+            {(backdropTreatment ?? backdropFill) && (
               <BackgroundTreatmentLayers
                 url={backdropUrl ?? undefined}
                 fit={backdropFit}
                 position={backdropPosition}
                 overlayOpacity={backdropOverlayOpacity}
                 treatment={backdropTreatment}
+                fill={backdropFill}
                 reducedMotion={reducedMotion}
               />
             )}
@@ -1315,9 +1321,7 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                       data-testid={`tadazz-card-${i}`}
                       aria-pressed={canSelect ? isSelected : undefined}
                       aria-label={
-                        canSelect
-                          ? `${i + 1} ${opt.label}`
-                          : undefined
+                        canSelect ? `${i + 1} ${opt.label}` : undefined
                       }
                       onClick={
                         canSelect ? () => onSelectOption?.(i) : undefined

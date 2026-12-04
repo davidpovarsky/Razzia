@@ -1044,6 +1044,7 @@ function CataloguePlayer({
               backdropPosition={visualBackdrop.position}
               backdropOverlayOpacity={visualBackdrop.overlayOpacity}
               backdropTreatment={visualBackdrop.treatment}
+              backdropFill={visualBackdrop.fill}
               interactive={!showMobileQuestion && !showMobileRecap}
               onSelectOption={choose}
               onCue={onCue}

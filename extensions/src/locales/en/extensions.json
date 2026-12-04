@@ -1017,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "Design inheritance",
+      "themeDefault": "Theme default",
+      "inherited": "Inherited",
+      "extended": "Extended",
+      "independent": "Independent",
+      "independentHelp": "This screen does not inherit the theme backdrop. Game logic remains shared."
+    },
     "title": "Show theme",
     "classicDescription": "The current Goldy show with its original motion and assets.",
     "default": "Theme default",
@@ -1274,5 +1282,17 @@
     "automaticContrast": "Automatic contrast",
     "automaticDescription": "Adjust the background overlay to help the text stay readable.",
     "reset": "Reset adjustments"
+  },
+  "backgroundFill": {
+    "title": "Background color",
+    "type": "Background type",
+    "imageOrTheme": "Image or theme background",
+    "solid": "Solid color",
+    "gradient": "Gradient",
+    "color": "Color",
+    "firstColor": "First color",
+    "secondColor": "Second color",
+    "angle": "Direction",
+    "reset": "Reset color override"
   }
 }

@@ -1,5 +1,10 @@
 {
   "lobbyJoin": {
+    "playerDisplay": "Ekrandaki oyuncu adları",
+    "hidePlayers": "Adları gizle",
+    "connectedPlayers": "Yalnızca bağlı oyuncular",
+    "registeredPlayers": "Önceden kayıtlı tüm oyuncular",
+    "animateConnections": "Oyuncu bağlandığında animasyon göster",
     "title": "Oyuna katılım",
     "channels": "Katılım yolları",
     "phoneOnly": "Yalnızca telefon",
@@ -1012,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "Tasarım devralma",
+      "themeDefault": "Tema varsayılanı",
+      "inherited": "Devralınan",
+      "extended": "Genişletilmiş",
+      "independent": "Bağımsız",
+      "independentHelp": "Bu ekran temanın arka planını devralmaz. Oyun mantığı ortak kalır."
+    },
     "title": "Gösteri teması",
     "classicDescription": "Özgün hareketleri ve varlıklarıyla mevcut Goldy gösterisi.",
     "default": "Tema varsayılanı",
@@ -1269,5 +1282,17 @@
     "automaticContrast": "Otomatik kontrast",
     "automaticDescription": "Metnin okunabilirliğini korumak için arka plan katmanını ayarlar.",
     "reset": "Ayarları sıfırla"
+  },
+  "backgroundFill": {
+    "title": "Arka plan rengi",
+    "type": "Arka plan türü",
+    "imageOrTheme": "Resim veya tema arka planı",
+    "solid": "Düz renk",
+    "gradient": "Renk geçişi",
+    "color": "Renk",
+    "firstColor": "İlk renk",
+    "secondColor": "İkinci renk",
+    "angle": "Yön",
+    "reset": "Renk ayarını sıfırla"
   }
 }

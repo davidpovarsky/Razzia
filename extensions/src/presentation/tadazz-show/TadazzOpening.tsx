@@ -9,6 +9,8 @@ import {
 } from "./lottie-plate"
 import { TADAZZ_BACKDROP_URL } from "./TadazzStage"
 import { isSafeThemeAssetUrl } from "../../core/show-themes/selection"
+import type { CardBackgroundOverride } from "../../core/card-appearance"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 
 export const TADAZZ_OPENING_VIDEO_URL =
   "/tadazz-show/opening/Animate_gameshow_stage_loop_c01e8a8a_1080p.mp4"
@@ -76,6 +78,7 @@ export interface TadazzOpeningProps {
   elapsedMs?: number
   paused?: boolean
   backdropUrl?: string
+  backdrop?: Partial<CardBackgroundOverride>
   videoUrl?: string
   lottieUrl?: string
   eventArtworkUrl?: string
@@ -92,6 +95,7 @@ export function TadazzOpening({
   elapsedMs,
   paused = false,
   backdropUrl = TADAZZ_BACKDROP_URL,
+  backdrop,
   videoUrl = TADAZZ_OPENING_VIDEO_URL,
   lottieUrl = TADAZZ_OPENING_LOTTIE_URL,
   eventArtworkUrl,
@@ -283,12 +287,25 @@ export function TadazzOpening({
       />
       {brandTransitionActive && (
         <>
-          <img
-            className="tz-opening-poster"
-            src={backdropUrl}
-            alt=""
-            aria-hidden="true"
-          />
+          {(backdrop?.fill ?? backdrop?.treatment) ? (
+            <div className="tz-opening-poster" aria-hidden="true">
+              <BackgroundTreatmentLayers
+                url={backdrop.fill ? undefined : (backdrop.url ?? backdropUrl)}
+                fill={backdrop.fill}
+                fit={backdrop.fit}
+                position={backdrop.position}
+                overlayOpacity={backdrop.overlayOpacity}
+                treatment={backdrop.treatment}
+              />
+            </div>
+          ) : (
+            <img
+              className="tz-opening-poster"
+              src={backdrop?.url ?? backdropUrl}
+              alt=""
+              aria-hidden="true"
+            />
+          )}
           {!videoFailed && (
             <video
               ref={videoRef}

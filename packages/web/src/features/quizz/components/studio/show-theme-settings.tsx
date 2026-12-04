@@ -21,6 +21,7 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import ConfigField from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
+import { BackgroundFillControls } from "./background-fill-controls"
 import { BackgroundTreatmentControls } from "./background-treatment-controls"
 import { ThemeAudioOptions } from "./theme-audio-options"
 import { ShowThemePreview } from "./show-theme-preview"
@@ -371,8 +372,11 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                         onChange={(value) => {
                           const next = { ...local }
 
-                          if (value === "__inherit") {delete next.inheritance}
-                          else {next.inheritance = value as ThemeInheritance}
+                          if (value === "__inherit") {
+                            delete next.inheritance
+                          } else {
+                            next.inheritance = value as ThemeInheritance
+                          }
 
                           update({
                             ...selected.overrides,
@@ -443,6 +447,32 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                           {t("extensions:themes.customMedia")}
                         </Button>
                       )}
+                      <BackgroundFillControls
+                        value={theme.slots[slot].fill}
+                        canReset={local?.fill !== undefined}
+                        onChange={(fill) => {
+                          const next = { ...local }
+
+                          if (fill) {
+                            next.fill = fill
+                            delete next.mediaUrl
+                            next.inheritance =
+                              next.inheritance === "independent"
+                                ? "independent"
+                                : "extended"
+                          } else {
+                            delete next.fill
+                          }
+
+                          update({
+                            ...selected.overrides,
+                            slots: {
+                              ...selected.overrides.slots,
+                              [slot]: next,
+                            },
+                          })
+                        }}
+                      />
                       <BackgroundTreatmentControls
                         value={theme.slots[slot].treatment}
                         canReset={local?.treatment !== undefined}
@@ -532,6 +562,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                   [pickingSlot]: {
                     ...selected.overrides.slots?.[pickingSlot],
                     mediaUrl: item.url,
+                    fill: undefined,
                     fit: "cover",
                     inheritance:
                       selected.overrides.slots?.[pickingSlot]?.inheritance ===

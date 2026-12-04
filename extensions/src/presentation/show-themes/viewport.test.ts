@@ -47,6 +47,36 @@ describe("show viewport backdrop ownership", () => {
     })
     expect(JSON.stringify(theme)).toBe(before)
   })
+  it.each([
+    { kind: "solid", color: "#16335a" },
+    { kind: "linear-gradient", from: "#16234c", to: "#713c8f", angle: 135 },
+  ] as const)(
+    "renders an authored $kind without a fallback image or theme mutation",
+    (fill) => {
+      const theme = resolveShowTheme({
+        role: "manager",
+        selection: {
+          id: "tadazz-classic",
+          version: "1.0.0",
+          overrides: { slots: { question: { fill } } },
+        },
+      })
+      const before = JSON.stringify(theme)
+      const style = showViewportStyle(theme, null, STATUS.SHOW_QUESTION)
+      expect(style?.backgroundImage).toMatch(/^linear-gradient/u)
+      expect(style?.backgroundImage).not.toContain("url(")
+
+      if (fill.kind === "solid") {
+        expect(style?.backgroundImage).toContain(fill.color)
+      } else {
+        expect(style?.backgroundImage).toContain("135deg")
+        expect(style?.backgroundImage).toContain(fill.from)
+        expect(style?.backgroundImage).toContain(fill.to)
+      }
+
+      expect(JSON.stringify(theme)).toBe(before)
+    },
+  )
   it("resolves live status slots and scene priority without advancing the game", () => {
     expect(viewportSlot(null)).toBe("firstPaint")
     expect(viewportSlot(null, STATUS.SHOW_ROOM)).toBe("lobby")

@@ -1,0 +1,14 @@
+
+  ! react(refs): Cannot access refs during render
+     ,-[packages/web/src/features/game/components/tadazz-show/PackageStage.tsx:359:25]
+ 358 |     (capabilityPending ||
+ 359 |       (assetsPending && mountedFrameKey.current !== frameKey))
+     :                         ^^^^^^^^^^^|^^^^^^^^^^^
+     :                                    `-- Cannot access ref value during render
+ 360 |   const available = Boolean(
+     `----
+  help: React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/refs
+
+Found 1 warning and 0 errors.
+Finished in 20.3s on 7 files with 233 rules using 4 threads.

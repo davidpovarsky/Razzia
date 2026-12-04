@@ -3,6 +3,7 @@ import {
   resolveTadazzStageBackground,
 } from "@razzia/extensions/core"
 import { showViewportStyle } from "@razzia/extensions/presentation"
+import { BackgroundTreatmentLayers } from "@razzia/extensions/presentation/background/BackgroundTreatmentLayers"
 import { STATUS } from "@razzia/common/types/game/status"
 import defaultBackground from "@razzia/web/assets/background.png"
 import { getBranding } from "@razzia/web/branding"
@@ -43,6 +44,10 @@ export function EditorGameBackdrop() {
   })
   const themeStyle = showViewportStyle(theme, null, STATUS.SHOW_QUESTION)
   const useExplicit = backdrop.source !== "original" || !themeStyle
+  const hasLayers = useExplicit && Boolean(backdrop.fill ?? backdrop.treatment)
+  const imageBackground = backdrop.url
+    ? `url(${JSON.stringify(backdrop.url)})`
+    : undefined
 
   return (
     <div
@@ -53,9 +58,7 @@ export function EditorGameBackdrop() {
       style={
         useExplicit
           ? {
-              backgroundImage: backdrop.url
-                ? `url(${JSON.stringify(backdrop.url)})`
-                : undefined,
+              backgroundImage: hasLayers ? "none" : imageBackground,
               backgroundSize: backdrop.fit,
               backgroundPosition: backdrop.position,
               backgroundColor: theme.definition.tokens.background,
@@ -64,7 +67,19 @@ export function EditorGameBackdrop() {
       }
       aria-hidden="true"
     >
-      {useExplicit && backdrop.overlayOpacity > 0 && (
+      {hasLayers && (
+        <BackgroundTreatmentLayers
+          url={backdrop.url}
+          fill={backdrop.fill}
+          fit={backdrop.fit}
+          position={backdrop.position}
+          overlayOpacity={backdrop.overlayOpacity}
+          treatment={backdrop.treatment}
+          foreground={theme.definition.tokens.foreground}
+          reducedMotion
+        />
+      )}
+      {useExplicit && !hasLayers && backdrop.overlayOpacity > 0 && (
         <div
           style={{
             position: "absolute",

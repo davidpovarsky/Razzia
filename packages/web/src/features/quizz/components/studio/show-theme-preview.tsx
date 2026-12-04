@@ -5,8 +5,9 @@ import {
   showThemeStyle,
   type TadazzV4Scene,
   EditorReadonlyPreview,
+  themeSlotForStageScene,
 } from "@razzia/extensions/presentation"
-import { resolveShowTheme } from "@razzia/extensions/core"
+import { resolveShowTheme, resolveThemeBackdrop } from "@razzia/extensions/core"
 import { useReducedMotion } from "motion/react"
 import {
   useQuizzEditor,
@@ -49,6 +50,11 @@ function LegacyShowThemePreview() {
   const question = questions.at(currentIndex) ?? questions.at(0)
   const visuals =
     extras?.perQuestion[questionIds[currentIndex]]?.answerVisuals ?? []
+  const backdrop = resolveThemeBackdrop(
+    theme,
+    themeSlotForStageScene(scene),
+    extras?.perQuestion[questionIds[currentIndex]]?.background,
+  )
 
   if (!question?.question.trim()) {
     return null
@@ -82,8 +88,12 @@ function LegacyShowThemePreview() {
           reducedMotion={reducedMotion}
           initialScene={scene}
           initialData={{
-            backgroundUrl: theme.slots.question.mediaUrl,
-            backgroundFit: theme.slots.question.fit,
+            backgroundUrl: backdrop.url,
+            backgroundFill: backdrop.fill,
+            backgroundFit: backdrop.fit,
+            backgroundPosition: backdrop.position,
+            backgroundOverlayOpacity: backdrop.overlayOpacity,
+            backgroundTreatment: backdrop.treatment,
             question: question.question,
             answers: question.answers.map((title, index) => ({
               title,

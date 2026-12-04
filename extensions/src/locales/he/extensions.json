@@ -1017,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "ירושת עיצוב",
+      "themeDefault": "ברירת המחדל של הערכה",
+      "inherited": "ירושה מלאה",
+      "extended": "ירושה עם הרחבות",
+      "independent": "עיצוב עצמאי",
+      "independentHelp": "מסך זה אינו יורש את רקע הערכה. מנוע המשחק נשאר משותף."
+    },
     "title": "ערכת הנושא של המופע",
     "classicDescription": "המופע של Goldy עם ההנפשות והקבצים המקוריים שלו.",
     "default": "ברירת המחדל של הערכה",
@@ -1274,5 +1282,17 @@
     "automaticContrast": "ניגודיות אוטומטית",
     "automaticDescription": "התאמה של שכבת ההצללה לרקע כדי לשמור על טקסט קריא.",
     "reset": "איפוס ההתאמות"
+  },
+  "backgroundFill": {
+    "title": "צבע רקע",
+    "type": "סוג רקע",
+    "imageOrTheme": "תמונה או רקע הערכה",
+    "solid": "צבע אחיד",
+    "gradient": "גרדיאנט",
+    "color": "צבע",
+    "firstColor": "צבע ראשון",
+    "secondColor": "צבע שני",
+    "angle": "כיוון",
+    "reset": "איפוס התאמת הצבע"
   }
 }

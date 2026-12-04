@@ -1661,6 +1661,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 )}
                 roomId={extensionState?.gameId ?? ""}
                 backgroundUrl={backdrop?.url}
+                backgroundFill={backdrop?.fill}
                 trustedOverlay={overlay}
                 questionId={extensionState?.questionId ?? ""}
                 epoch={extensionState?.epoch ?? 0}
@@ -1720,6 +1721,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     backdropPosition={backdrop?.position}
                     backdropOverlayOpacity={backdrop?.overlayOpacity}
                     backdropTreatment={backdrop?.treatment}
+                    backdropFill={backdrop?.fill}
                     interactive={
                       isPlayer &&
                       scene.kind === "voting" &&
@@ -1751,6 +1753,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     backdropPosition={backdrop?.position}
                     backdropOverlayOpacity={backdrop?.overlayOpacity}
                     backdropTreatment={backdrop?.treatment}
+                    backdropFill={backdrop?.fill}
                     interactive={
                       isPlayer &&
                       scene.kind === "voting" &&
@@ -1955,9 +1958,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                           }}
                         >
                           {!managerState.locked &&
-                            shouldShowLobbyPin(readPublicLobbyDirectory(
-                              extensionState?.extras.lobbyFullShow,
-                            )) && (
+                            shouldShowLobbyPin(
+                              readPublicLobbyDirectory(
+                                extensionState?.extras.lobbyFullShow,
+                              ),
+                            ) && (
                               <>
                                 <span>{managerState.inviteCode}</span>
                               </>

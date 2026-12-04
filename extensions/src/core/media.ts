@@ -147,7 +147,10 @@ export const interludeSchema = z
     song: interludeSongSchema.optional(),
     mediaEndFallbackMs: z.number().int().min(500).max(600000).optional(),
     background: backgroundPresentationSchema
-      .extend({ url: safeMediaUrlSchema })
+      .extend({ url: safeMediaUrlSchema.optional() })
+      .refine((value) => Boolean(value.url) !== Boolean(value.fill), {
+        message: "A background requires one image URL or one color fill",
+      })
       .optional(),
   })
   .superRefine((data, ctx) => {

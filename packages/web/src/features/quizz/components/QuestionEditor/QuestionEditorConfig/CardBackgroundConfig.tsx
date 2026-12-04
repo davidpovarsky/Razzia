@@ -6,6 +6,7 @@ import {
 } from "@razzia/extensions/core"
 import { useStudioEditor } from "@razzia/web/features/quizz/components/studio/studio-editor-context"
 import { ThemeScopeControls } from "@razzia/web/features/quizz/components/studio/theme-scope-controls"
+import { BackgroundFillControls } from "@razzia/web/features/quizz/components/studio/background-fill-controls"
 import { BackgroundTreatmentControls } from "@razzia/web/features/quizz/components/studio/background-treatment-controls"
 import { BackgroundTreatmentLayers } from "@razzia/extensions/presentation/background/BackgroundTreatmentLayers"
 import type { UploadedMedia } from "@razzia/common/types/game"
@@ -87,6 +88,7 @@ const LegacyCardBackgroundConfig = ({
     updateBackground({
       ...activeBackground,
       url: item.url,
+      fill: undefined,
       fit: activeBackground?.fit ?? "cover",
       position: activeBackground?.position ?? "center",
       overlayOpacity: activeBackground?.overlayOpacity ?? 0.35,
@@ -117,7 +119,7 @@ const LegacyCardBackgroundConfig = ({
     })
   }
 
-  const hasCustom = Boolean(activeBackground?.url)
+  const hasCustom = Boolean(activeBackground?.url || activeBackground?.fill)
 
   return (
     <ConfigSection
@@ -205,16 +207,41 @@ const LegacyCardBackgroundConfig = ({
           </div>
         )}
 
-        {hasCustom && activeBackground?.url && (
+        <BackgroundFillControls
+          value={activeBackground?.fill}
+          canReset={activeBackground?.fill !== undefined}
+          onChange={(fill) => {
+            if (!fill) {
+              updateBackground(
+                activeBackground?.url
+                  ? { ...activeBackground, fill: undefined }
+                  : undefined,
+              )
+
+              return
+            }
+
+            updateBackground({
+              ...activeBackground,
+              url: undefined,
+              fill,
+              fit: activeBackground?.fit ?? "cover",
+              position: activeBackground?.position ?? "center",
+              overlayOpacity: activeBackground?.overlayOpacity ?? 0.35,
+            })
+          }}
+        />
+        {hasCustom && activeBackground && (
           <>
             <div className="border-accent relative aspect-video w-full overflow-hidden rounded-xl border bg-black/40">
-              {activeBackground.treatment ? (
+              {activeBackground.treatment || activeBackground.fill ? (
                 <BackgroundTreatmentLayers
                   url={activeBackground.url}
                   fit={activeBackground.fit}
                   position={activeBackground.position}
                   overlayOpacity={activeBackground.overlayOpacity}
                   treatment={activeBackground.treatment}
+                  fill={activeBackground.fill}
                 />
               ) : (
                 <>
@@ -290,8 +317,11 @@ const LegacyCardBackgroundConfig = ({
               onChange={(treatment) => {
                 const next = { ...activeBackground }
 
-                if (treatment) {next.treatment = treatment}
-                else {delete next.treatment}
+                if (treatment) {
+                  next.treatment = treatment
+                } else {
+                  delete next.treatment
+                }
 
                 updateBackground(next)
               }}

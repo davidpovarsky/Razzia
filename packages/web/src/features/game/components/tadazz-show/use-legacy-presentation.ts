@@ -71,8 +71,9 @@ export function useLegacyPresentation({
   const [cardBgErrorUrl, setCardBgErrorUrl] = useState<string | null>(null)
   const showCustomCardBackground =
     effectiveBackground.mode === "card" &&
-    Boolean(effectiveBackground.url) &&
-    cardBgErrorUrl !== effectiveBackground.url
+    (Boolean(effectiveBackground.fill) ||
+      (Boolean(effectiveBackground.url) &&
+        cardBgErrorUrl !== effectiveBackground.url))
 
   const [tadazzImageUnavailable, setTadazzImageUnavailable] = useState(false)
   const tadazzSettings = (

@@ -20,6 +20,7 @@ import {
   showThemeStyle,
   showViewportStyle,
 } from "@razzia/extensions/presentation"
+import { BackgroundTreatmentLayers } from "@razzia/extensions/presentation/background/BackgroundTreatmentLayers"
 import { STATUS } from "@razzia/common/types/game/status"
 import {
   QUESTION_LEAD_IN_MS,
@@ -250,6 +251,11 @@ export function QuestionLivePreview({
     background.source === "original"
       ? showViewportStyle(theme, null, STATUS.SHOW_QUESTION)
       : undefined
+  const hasBackgroundLayers =
+    !fallbackBackground && Boolean(background.fill ?? background.treatment)
+  const imageBackground = background.url
+    ? `url(${JSON.stringify(background.url)})`
+    : undefined
   const title =
     question.question ||
     t(
@@ -363,16 +369,31 @@ export function QuestionLivePreview({
               className="bg-secondary absolute inset-0"
               style={
                 fallbackBackground ?? {
-                  backgroundImage: background.url
-                    ? `url(${JSON.stringify(background.url)})`
-                    : undefined,
+                  backgroundImage: hasBackgroundLayers
+                    ? "none"
+                    : imageBackground,
                   backgroundSize: background.fit,
                   backgroundPosition:
                     perQuestion?.background?.position ?? "center",
                 }
               }
-            />
-            {background.overlayOpacity > 0 && (
+            >
+              {hasBackgroundLayers && (
+                <BackgroundTreatmentLayers
+                  url={background.url}
+                  fill={background.fill}
+                  fit={background.fit}
+                  position={background.position}
+                  overlayOpacity={background.overlayOpacity}
+                  treatment={background.treatment}
+                  foreground={theme.definition.tokens.foreground}
+                  reducedMotion={
+                    Boolean(reducedMotion) || animatedQuestion !== question
+                  }
+                />
+              )}
+            </div>
+            {!hasBackgroundLayers && background.overlayOpacity > 0 && (
               <div
                 className="pointer-events-none absolute inset-0 bg-black"
                 style={{

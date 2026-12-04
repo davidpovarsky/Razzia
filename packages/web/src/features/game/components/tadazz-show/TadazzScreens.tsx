@@ -10,7 +10,7 @@ import {
   TadazzStartTitleScreen,
   TadazzQuestionTransition,
 } from "@razzia/extensions/presentation"
-import type { Interlude } from "@razzia/extensions/core"
+import type { CardBackgroundOverride, Interlude } from "@razzia/extensions/core"
 
 import { useEvent } from "@razzia/web/features/game/contexts/socket-context"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
@@ -151,7 +151,7 @@ export function TadazzPreparedScreen({
 }: {
   questionNumber: number
   paused?: boolean
-  backdrop?: { url?: string; fit?: string; position?: string }
+  backdrop?: Partial<CardBackgroundOverride>
 }) {
   const tx = useTadazzShellText()
 

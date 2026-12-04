@@ -1,0 +1,146 @@
+{
+  "success": true,
+  "receipts": [
+    {
+      "name": "mount without fill allocates no canvas and keeps the existing protocol",
+      "passed": true,
+      "milliseconds": 53
+    },
+    {
+      "name": "solid fill decodes as a real bounded PNG and enters the existing backgroundImage field",
+      "passed": true,
+      "milliseconds": 1653,
+      "detail": {
+        "width": 512,
+        "height": 288,
+        "maximumChannelDifference": 0,
+        "meanChannelDifference": 0
+      }
+    },
+    {
+      "name": "sixty real React clock renders do not rerasterize or replace the PNG",
+      "passed": true,
+      "milliseconds": 1111
+    },
+    {
+      "name": "equivalent fill objects use the same cache entry",
+      "passed": true,
+      "milliseconds": 412
+    },
+    {
+      "name": "landscape native CSS and package PNG agree at 0 degrees",
+      "passed": true,
+      "milliseconds": 3081,
+      "detail": {
+        "width": 512,
+        "height": 288,
+        "maximumChannelDifference": 1,
+        "meanChannelDifference": 0.0681590377547611
+      }
+    },
+    {
+      "name": "landscape native CSS and package PNG agree at 90 degrees",
+      "passed": true,
+      "milliseconds": 3990,
+      "detail": {
+        "width": 512,
+        "height": 288,
+        "maximumChannelDifference": 1,
+        "meanChannelDifference": 0.06582024724356833
+      }
+    },
+    {
+      "name": "landscape native CSS and package PNG agree at 135 degrees",
+      "passed": true,
+      "milliseconds": 2542,
+      "detail": {
+        "width": 512,
+        "height": 288,
+        "maximumChannelDifference": 1,
+        "meanChannelDifference": 0.0926606526339236
+      }
+    },
+    {
+      "name": "portrait geometry agrees with native CSS instead of stretching a 16:9 gradient",
+      "passed": true,
+      "milliseconds": 1632,
+      "detail": {
+        "width": 288,
+        "height": 512,
+        "maximumChannelDifference": 1,
+        "meanChannelDifference": 0.09199242677358281
+      }
+    },
+    {
+      "name": "real resized portrait box is sampled proportionally within the pixel bound",
+      "passed": true,
+      "milliseconds": 1325,
+      "detail": {
+        "width": 360,
+        "height": 800,
+        "maximumChannelDifference": 2,
+        "meanChannelDifference": 0.44570576768719183
+      }
+    },
+    {
+      "name": "large stage remains bounded to 512 by 288",
+      "passed": true,
+      "milliseconds": 585
+    },
+    {
+      "name": "reset removes the fill without creating an image or retaining typed data",
+      "passed": true,
+      "milliseconds": 202
+    },
+    {
+      "name": "invalid raw CSS fails explicitly without a canvas or network request",
+      "passed": true,
+      "milliseconds": 128
+    },
+    {
+      "name": "encoder failure is recorded and a later explicit valid selection recovers",
+      "passed": true,
+      "milliseconds": 353
+    },
+    {
+      "name": "unmount disconnects the viewport observer",
+      "passed": true,
+      "milliseconds": 125
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "source": [
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.ts",
+      "sha256": "0703b73b943e57af529d83a3e4251d27598c3377e632dd86b06ae03532c658aa",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/use-package-background-fill.ts",
+      "sha256": "2e59574157fb4159b5d281649f0d42760ef354bfbf65e00515773e75dcf791e6",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/projection.ts",
+      "sha256": "81287932348ba9eb0174c7b74f6ba5866abe416eb786c026dabb1d82bc6b6f40",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/scene-continuity.ts",
+      "sha256": "54b7b91749478ea70a859ca7f4378b7255a4b377c04f6dff958a95d5cd7a64ed",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-application-stage.tsx",
+      "sha256": "ac8eb567f36a9850cf83041992bd145bdcfe5e28c57d863edbbd3e3e162508de",
+      "unchanged": true
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/PackageStage.tsx",
+      "sha256": "29961a7e9a8422f4cb8ae401ff84571f7c3558c917c16bbb10bac18ad5dcad42",
+      "unchanged": true
+    }
+  ],
+  "scope": "Actual trusted raster helper, viewport hook, native canvas decode, CSS/PNG pixels and existing snapshot projection. Synthetic component fixture; no production, private customer, complete package renderer or PSTN acceptance."
+}

@@ -1,5 +1,10 @@
 {
   "lobbyJoin": {
+    "playerDisplay": "Nomi dei giocatori sullo schermo",
+    "hidePlayers": "Nascondi i nomi",
+    "connectedPlayers": "Solo giocatori connessi",
+    "registeredPlayers": "Tutti i giocatori preregistrati",
+    "animateConnections": "Anima un giocatore quando si connette",
     "title": "Accesso alla partita",
     "channels": "Modalità di accesso",
     "phoneOnly": "Solo telefono",
@@ -1012,6 +1017,14 @@
     }
   },
   "themes": {
+    "designInheritance": {
+      "label": "Ereditarietà del design",
+      "themeDefault": "Predefinito del tema",
+      "inherited": "Ereditato",
+      "extended": "Esteso",
+      "independent": "Indipendente",
+      "independentHelp": "Questa schermata non eredita lo sfondo del tema. La logica di gioco rimane condivisa."
+    },
     "title": "Tema dello spettacolo",
     "classicDescription": "Lo spettacolo Goldy attuale con movimenti e risorse originali.",
     "default": "Valore del tema",
@@ -1269,5 +1282,17 @@
     "automaticContrast": "Contrasto automatico",
     "automaticDescription": "Regola il livello sullo sfondo per mantenere leggibile il testo.",
     "reset": "Ripristina regolazioni"
+  },
+  "backgroundFill": {
+    "title": "Colore di sfondo",
+    "type": "Tipo di sfondo",
+    "imageOrTheme": "Immagine o sfondo del tema",
+    "solid": "Colore uniforme",
+    "gradient": "Sfumatura",
+    "color": "Colore",
+    "firstColor": "Primo colore",
+    "secondColor": "Secondo colore",
+    "angle": "Direzione",
+    "reset": "Ripristina colore"
   }
 }

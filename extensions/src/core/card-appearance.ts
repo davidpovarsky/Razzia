@@ -1,3 +1,4 @@
+import { backgroundFillSchema, type BackgroundFill } from "./background-fill"
 import type { BackgroundTreatment } from "./background-treatment"
 import {
   backgroundPresentationSchema,
@@ -22,11 +23,11 @@ export {
   type BackgroundPosition,
 } from "./background-settings"
 
-export const cardBackgroundOverrideSchema = backgroundPresentationSchema.extend(
-  {
-    url: safeMediaUrlSchema,
-  },
-)
+export const cardBackgroundOverrideSchema = backgroundPresentationSchema
+  .extend({ url: safeMediaUrlSchema.optional() })
+  .refine((value) => Boolean(value.url) !== Boolean(value.fill), {
+    message: "A background requires one image URL or one color fill",
+  })
 
 export type CardBackgroundOverride = z.infer<
   typeof cardBackgroundOverrideSchema
@@ -47,8 +48,25 @@ export const resolveEffectiveCardBackground = (
   position: BackgroundPosition
   overlayOpacity: number
   treatment?: BackgroundTreatment
+  fill?: BackgroundFill
 } => {
+  const fill = backgroundFillSchema.safeParse(cardBackground?.fill)
+
+  if (fill.success && !cardBackground?.url) {
+    return {
+      mode: "card",
+      fill: fill.data,
+      fit: cardBackground?.fit ?? "cover",
+      position: cardBackground?.position ?? "center",
+      overlayOpacity: cardBackground?.overlayOpacity ?? 0.35,
+      ...(cardBackground?.treatment
+        ? { treatment: cardBackground.treatment }
+        : {}),
+    }
+  }
+
   if (
+    !cardBackground?.fill &&
     cardBackground?.url &&
     cardBackground.url.trim().length > 0 &&
     isSafeMediaUrl(cardBackground.url)
@@ -570,7 +588,7 @@ export const isQuestionCardBlankForConversion = (
   } | null,
   perQuestionExtra?: {
     answerVisuals?: Array<{ url?: string }>
-    background?: { url?: string }
+    background?: { url?: string; fill?: BackgroundFill }
     audioCues?: {
       showQuestion?: { mode?: string; url?: string }
       answersMusic?: { mode?: string; url?: string }
@@ -621,8 +639,9 @@ export const isQuestionCardBlankForConversion = (
   }
 
   if (
-    perQuestionExtra.background?.url &&
-    perQuestionExtra.background.url.trim().length > 0
+    perQuestionExtra.background?.fill ||
+    (perQuestionExtra.background?.url &&
+      perQuestionExtra.background.url.trim().length > 0)
   ) {
     return false
   }

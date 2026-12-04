@@ -6,6 +6,7 @@ import {
 } from "@razzia/extensions/presentation"
 import {
   themeSlotAsset,
+  resolveThemeBackdrop,
   type ResolvedShowTheme,
   type ShowThemeSlotId,
 } from "@razzia/extensions/core"
@@ -47,11 +48,21 @@ export function ClassicShowThemePreview({
   const poster = theme.definition.assets.find(
     (asset) => asset.id === theme.definition.posterAssetId,
   )?.url
+  const backdrop = resolveThemeBackdrop(theme, slot)
+  const backgroundData = {
+    backgroundUrl: backdrop.url,
+    backgroundFill: backdrop.fill,
+    backgroundFit: backdrop.fit,
+    backgroundPosition: backdrop.position,
+    backgroundOverlayOpacity: backdrop.overlayOpacity,
+    backgroundTreatment: backdrop.treatment,
+  }
 
   if (slot === "opening") {
     return (
       <TadazzV4Stage
         reducedMotion={reducedMotion}
+        initialData={backgroundData}
         customScreen={
           reducedMotion ? (
             <img
@@ -61,6 +72,7 @@ export function ClassicShowThemePreview({
             />
           ) : (
             <TadazzOpening
+              backdrop={backdrop}
               backdropUrl={themeSlotAsset(
                 theme,
                 "opening",
@@ -97,10 +109,7 @@ export function ClassicShowThemePreview({
         totalQuestions: 1,
         seconds: 10,
         remainingSeconds: 10,
-        backgroundUrl:
-          theme.slots[slot].mediaUrl ??
-          themeAdapterAsset(theme, "showBackdrop"),
-        backgroundFit: theme.slots[slot].fit,
+        ...backgroundData,
         teams: [1, 2].map((index) => ({
           id: String(index),
           name: String(index),

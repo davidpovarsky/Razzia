@@ -1,0 +1,94 @@
+{
+  "scope": "Delegated editor and imported-package typed-background support; root owns surrounding fill/mood integration and commit.",
+  "sourceBase": "6aea3009f019180069131b42bc3530f964d6dec8",
+  "files": [
+    {
+      "path": "packages/web/src/features/quizz/components/studio/EditorGameBackdrop.tsx",
+      "bytes": 3284,
+      "sha256": "4249d2a5be2a1a28b1aec88487e89f62f803eda1b97e548964854177a5100448"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx",
+      "bytes": 23765,
+      "sha256": "864a3e7a052656259ce12df87d1f9ab9b08827f62993ff5599afd74837cbb702"
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/PackageStage.tsx",
+      "bytes": 17251,
+      "sha256": "29961a7e9a8422f4cb8ae401ff84571f7c3558c917c16bbb10bac18ad5dcad42"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/projection.ts",
+      "bytes": 9242,
+      "sha256": "81287932348ba9eb0174c7b74f6ba5866abe416eb786c026dabb1d82bc6b6f40"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/scene-continuity.ts",
+      "bytes": 1990,
+      "sha256": "54b7b91749478ea70a859ca7f4378b7255a4b377c04f6dff958a95d5cd7a64ed"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-application-stage.tsx",
+      "bytes": 16819,
+      "sha256": "ac8eb567f36a9850cf83041992bd145bdcfe5e28c57d863edbbd3e3e162508de"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.ts",
+      "bytes": 7091,
+      "sha256": "0703b73b943e57af529d83a3e4251d27598c3377e632dd86b06ae03532c658aa"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/use-package-background-fill.ts",
+      "bytes": 1767,
+      "sha256": "2e59574157fb4159b5d281649f0d42760ef354bfbf65e00515773e75dcf791e6"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.test.ts",
+      "bytes": 13236,
+      "sha256": "132257491204f6d83d9c14b4cede7b40a61a7cf27a55fffe0995bdb242bdeb5d"
+    }
+  ],
+  "unit": {
+    "tests": 40,
+    "files": 3,
+    "returncode": 0,
+    "command": [
+      "node",
+      "../node_modules/vitest/vitest.mjs",
+      "run",
+      "--config",
+      "vitest.config.ts",
+      "src/presentation/package-runtime/background-fill-image.test.ts",
+      "src/presentation/package-runtime/projection.test.ts",
+      "src/presentation/package-runtime/scene-continuity.test.ts"
+    ],
+    "cwd": "extensions",
+    "seconds": 3.78
+  },
+  "webTypes": {
+    "returncode": 0,
+    "seconds": 19.18
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "PackageStage existing mountedFrameKey.current render access; unchanged from HEAD."
+  },
+  "browser": {
+    "passed": 14,
+    "total": 14,
+    "scope": "Actual trusted raster helper, viewport hook, native canvas decode, CSS/PNG pixels and existing snapshot projection. Synthetic component fixture; no production, private customer, complete package renderer or PSTN acceptance.",
+    "sourceUnchanged": true,
+    "errors": []
+  },
+  "consumerReview": {
+    "live": "Fill follows continuity, disables superseded image fetch, uses actual viewport in loading/native/frame wrappers, bounded PNG existing DTO, explicit native-fallback reason.",
+    "unsaved": "Same resolved slot/card fill, measured initial placeholder, ready PNG in existing backgroundImage, unavailable callback with recorded reason.",
+    "protocolExpansion": false
+  },
+  "limits": [
+    "Browser fixture exercises the actual raster helper, viewport hook, native PNG decode, projection and CSS parity. It is not a complete imported SDK/PackageStage acceptance run.",
+    "No production, owner account, original customer game, physical projector or PSTN action."
+  ],
+  "frozen": true
+}
