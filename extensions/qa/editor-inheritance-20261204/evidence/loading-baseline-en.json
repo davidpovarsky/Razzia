@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-04T13:30:12.235Z",
+  "status": "failed",
+  "locale": "en",
+  "source": "842d2d066c592a40a605dd97eef4c8d234f91801",
+  "liveEditorSourceSha256": "e51f7c39eb4d637f45fb83e5f9e93a2a25e2d56cedd85b01c6017123cdc64f95",
+  "quizId": "Jre1SoqlamfKpzwyDhrCc",
+  "blocked": 1,
+  "modulePath": "/@fs/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+  "during": {
+    "loading": null,
+    "fallbackReason": "renderer-unavailable",
+    "legacyNodes": 1,
+    "nativeNodes": 0,
+    "text": "Which theme should this question inherit? 1First answer  2Second answer  3Third answer  4Fourth answer Time60"
+  },
+  "after": {
+    "loading": 0,
+    "fallback": 0,
+    "native": "family-mixup"
+  },
+  "errors": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Valid native preview must show a localized loading status while its module is pending\n    at <anonymous> (/mnt/development/projects/tadazz-presentation-themes-20261204-bf69699b/extensions/qa/editor-inheritance-20261204/loading-check.mts:61:3)"
+}
