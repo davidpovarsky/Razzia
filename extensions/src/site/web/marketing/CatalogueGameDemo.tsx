@@ -144,6 +144,17 @@ function CataloguePlayer({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [sound, setSound] = useState(false)
+  const soundPreference = useRef<boolean | null>(null)
+  const enableSoundForPlayback = () => {
+    if (soundPreference.current === false) return
+    // Start/Replay is the explicit playback gesture. Commit the audio owner
+    // inside that gesture while preserving a deliberate mute for this game.
+    flushSync(() => setSound(true))
+  }
+  const toggleSound = () => {
+    soundPreference.current = !sound
+    flushSync(() => setSound(!sound))
+  }
   const [reducedMotion, setReducedMotion] = useState(false)
   const mounted = useRef(true)
   const revealRef = useRef<(choice?: number) => Promise<void>>(() =>
@@ -911,7 +922,12 @@ function CataloguePlayer({
                     phase === "transition" ||
                     phase === "question" ||
                     (phase === "media" && !mediaProblem),
-                  onClick: () => run(next),
+                  onClick: () => {
+                    if (nextState === "start" || nextState === "replay") {
+                      enableSoundForPlayback()
+                    }
+                    run(next)
+                  },
                   testId: "catalogue-next",
                 }}
                 replay={
@@ -922,13 +938,16 @@ function CataloguePlayer({
                           busy ||
                           phase === "transition" ||
                           phase === "question",
-                        onClick: () => run(restart),
+                        onClick: () => {
+                          enableSoundForPlayback()
+                          run(restart)
+                        },
                         testId: "catalogue-replay",
                       }
                 }
                 sound={{
                   enabled: sound,
-                  onClick: () => setSound((value) => !value),
+                  onClick: toggleSound,
                   testId: "catalogue-sound",
                 }}
               />
