@@ -249,7 +249,7 @@ export function AnswerSlotV4({
       aria-pressed={interactive ? Boolean(selected) : undefined}
       aria-label={
         interactive
-          ? `${String.fromCharCode(65 + index)} ${displayTitle}`
+          ? `${index + 1} ${displayTitle}`
           : undefined
       }
       onClick={interactive ? () => onSelect?.(index) : undefined}
@@ -267,7 +267,10 @@ export function AnswerSlotV4({
                 decoding="async"
                 onError={() => {
                   setFailedImage(answer.imageUrl ?? null)
-                  if (answer.imageUrl) onImageError?.(answer.imageUrl)
+
+                  if (answer.imageUrl) {
+                    onImageError?.(answer.imageUrl)
+                  }
                 }}
               />
             </div>
@@ -630,6 +633,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
   const audienceLabel =
     winners.length > 1 ? tx.jointAudienceFavourite : tx.audienceFavourite
   const resultLabel = quiz ? tx.correctAnswer : audienceLabel
+
   return (
     <div
       className="photo-question"
@@ -682,6 +686,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
           ]
             .filter(Boolean)
             .join(" ")
+
           return (
             <PlatformButton
               type="button"
@@ -695,14 +700,14 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
               data-index={i}
               data-testid={`tadazz-card-${i}`}
               aria-pressed={canSelect ? selected.has(i) : undefined}
-              aria-label={title}
+              aria-label={`${i + 1} ${title}`}
               onClick={canSelect ? () => data.onSelectOption?.(i) : undefined}
             >
               <span
                 className="photo-choice-label"
                 data-studio-element={`answer-badge:${i}`}
               >
-                {String.fromCharCode(65 + i)}
+                {i + 1}
               </span>
               {hasImage(answer) && answer.imageUrl && (
                 <img

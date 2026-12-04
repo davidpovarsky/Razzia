@@ -1,0 +1,48 @@
+{
+  "base": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "task": "1219886202109160",
+  "status": "source-and-local-browser-passed",
+  "browserChecks": 13,
+  "focusedTests": 11,
+  "webTypes": 0,
+  "lint": 0,
+  "productionDeployed": false,
+  "sourceFiles": [
+    {
+      "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+      "bytes": 29788,
+      "sha256": "4f9fe94de6689956bdc9e750fafe9b699d341872c799577d0537fa1e94807071"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzStage.tsx",
+      "bytes": 50189,
+      "sha256": "6e3dd5e3d71212cfa7ffe606404c6608d42f81088c8d0e41bd2f389ac1c1544a"
+    },
+    {
+      "path": "packages/web/src/features/game/utils/answer-style.ts",
+      "bytes": 455,
+      "sha256": "7a2ea2860763726a69cbfd236091429a2f24e85b82dd050e16c8fb5d93c6cc97"
+    },
+    {
+      "path": "packages/web/src/features/game/components/PhotoCardGrid.tsx",
+      "bytes": 30690,
+      "sha256": "28c9825ca3e93ffb9589c60063edb32957dccd2db5240fe419e00c856af4ec3e"
+    },
+    {
+      "path": "packages/web/src/features/questions/single/components/SingleAnswers.tsx",
+      "bytes": 2675,
+      "sha256": "0b365507ac4d3a5a72c50ca5f19c5bcfb7e4f007be8dde8b1f955e0bc947dddd"
+    },
+    {
+      "path": "packages/web/src/features/game/components/PreparedAnswers.tsx",
+      "bytes": 825,
+      "sha256": "fe1c17d79843523e24af03975dbb5d906865749454705a22674a69d92fe4c7c8"
+    }
+  ],
+  "browserReceiptSha256": "423871930241ce393afbdcfc2853dced46793432ede6bfd613b80a910b3763aa",
+  "visualReview": "v4-photo-voting.png inspected, numeric badges readable",
+  "remaining": [
+    "Integrated build and safe deployment",
+    "Owner live acceptance where required"
+  ]
+}

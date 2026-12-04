@@ -1299,7 +1299,7 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                       aria-pressed={canSelect ? isSelected : undefined}
                       aria-label={
                         canSelect
-                          ? `${String.fromCharCode(65 + i)} ${opt.label}`
+                          ? `${i + 1} ${opt.label}`
                           : undefined
                       }
                       onClick={

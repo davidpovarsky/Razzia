@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-04T00:48:59.395Z",
+  "status": "passed",
+  "sourceBase": "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e",
+  "scope": "Actual first-party V4 photo/card stage, legacy motion stage, original Razzia answer/prepared components, and shared PhotoCardGrid. Local synthetic data; not production, server scoring or PSTN acceptance. Original style classes are asserted unchanged; no claim of complete Razzia visual styling from this isolated harness.",
+  "browser": "/opt/credit-monitor/browser/chrome",
+  "bundles": [
+    {
+      "name": "fixture.mjs",
+      "sha256": "4b500651fd5a8f6678d8113e24cf926701f14e8d29ba0e298cf579cbae25df75"
+    },
+    {
+      "name": "fixture.css",
+      "sha256": "a1658c7ea351385f7f9af5dfa266cd1313b6a9ec2181330d21bf08b568f9ee41"
+    }
+  ],
+  "files": [
+    {
+      "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+      "bytes": 29788,
+      "sha256": "4f9fe94de6689956bdc9e750fafe9b699d341872c799577d0537fa1e94807071"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzStage.tsx",
+      "bytes": 50189,
+      "sha256": "6e3dd5e3d71212cfa7ffe606404c6608d42f81088c8d0e41bd2f389ac1c1544a"
+    },
+    {
+      "path": "packages/web/src/features/game/utils/answer-style.ts",
+      "bytes": 455,
+      "sha256": "7a2ea2860763726a69cbfd236091429a2f24e85b82dd050e16c8fb5d93c6cc97"
+    },
+    {
+      "path": "packages/web/src/features/game/components/PhotoCardGrid.tsx",
+      "bytes": 30690,
+      "sha256": "28c9825ca3e93ffb9589c60063edb32957dccd2db5240fe419e00c856af4ec3e"
+    },
+    {
+      "path": "packages/web/src/features/questions/single/components/SingleAnswers.tsx",
+      "bytes": 2675,
+      "sha256": "0b365507ac4d3a5a72c50ca5f19c5bcfb7e4f007be8dde8b1f955e0bc947dddd"
+    },
+    {
+      "path": "packages/web/src/features/game/components/PreparedAnswers.tsx",
+      "bytes": 825,
+      "sha256": "fe1c17d79843523e24af03975dbb5d906865749454705a22674a69d92fe4c7c8"
+    }
+  ],
+  "checks": [
+    "v4-photo: four numeric answer controls retain zero-based click payloads 0–3",
+    "v4-photo: locked/result view does not gain voting authority; photo labels remain numeric",
+    "v4-cards: four numeric answer controls retain zero-based click payloads 0–3",
+    "v4-cards: locked/result view does not gain voting authority; photo labels remain numeric",
+    "motion: four numeric answer controls retain zero-based click payloads 0–3",
+    "motion: locked/result view does not gain voting authority; photo labels remain numeric",
+    "razzia: four numeric answer controls retain zero-based click payloads 0–3",
+    "razzia: locked/result view does not gain voting authority; photo labels remain numeric",
+    "razzia-photo: four numeric answer controls retain zero-based click payloads 0–3",
+    "razzia-photo: locked/result view does not gain voting authority; photo labels remain numeric",
+    "original Razzia prepared view retains digits 1–4 and every original color class",
+    "portrait photo question preserves numeric labels for the current five-answer engine capacity",
+    "no browser runtime exceptions"
+  ],
+  "errors": [],
+  "missingAssets": [
+    "/favicon.ico"
+  ],
+  "screenshots": [
+    {
+      "name": "v4-photo-voting.png",
+      "bytes": 638953,
+      "sha256": "3cb95d8d6c1435e21b5f1cbe48d145c932a9497d595de0559536df6cc4b896bc"
+    },
+    {
+      "name": "v4-cards-voting.png",
+      "bytes": 748945,
+      "sha256": "849581e2753229c1528d2863212f2777ceac8766e3cd6051409b7e535fe39d19"
+    },
+    {
+      "name": "motion-voting.png",
+      "bytes": 367439,
+      "sha256": "7e8914e69df34ccac9f6a0f5329f53019333de8efc6140e5fb88225abf4df6b8"
+    },
+    {
+      "name": "razzia-voting.png",
+      "bytes": 9057,
+      "sha256": "f1b0eb6a759c8a99b04208307cba41d8be72926e1e6b49036341192df669f30a"
+    },
+    {
+      "name": "razzia-photo-voting.png",
+      "bytes": 15349,
+      "sha256": "10e9e04338b74bd4e7cf8325bc33c90bcec2eb9c8d3a8bf9ac0f9717cc95dccd"
+    },
+    {
+      "name": "v4-photo-portrait-five.png",
+      "bytes": 97336,
+      "sha256": "0fe61851f8c38eae62c17063ca7492d5530c54546123d0840109cd9f46bf77cd"
+    }
+  ]
+}
