@@ -13,8 +13,10 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import stat
+import struct
 import subprocess
 import sys
 import time
@@ -53,6 +55,72 @@ def private_directory(path):
     need(stat.S_ISDIR(info.st_mode) and not path.is_symlink() and info.st_uid == os.geteuid()
          and stat.S_IMODE(info.st_mode) == 0o700, "Recovery directory must be owned and private")
     return path.resolve(strict=True)
+
+
+def empty_named_evidence(wal, shm):
+    """Only the initialized zero-frame index reproduced by a read-only opener.
+
+    A read-only last connection can leave an empty WAL/SHM pair (SQLite WAL
+    format section 1.4). This is not permission to ignore another generation's
+    commits: every byte must equal the canonical, native-endian empty index.
+    """
+    need(type(wal) is bytes and type(shm) is bytes and wal == b"" and len(shm) == 32768,
+         "Named WAL generation is not the proven empty pair")
+    order = "<" if sys.byteorder == "little" else ">"
+    header = bytearray(48)
+    struct.pack_into(order + "I", header, 0, 3007000)
+    header[12] = 1  # isInit; all generation, page, frame, salt fields stay zero.
+    a = b = 0
+    for x, y in struct.iter_unpack(order + "II", header[:40]):
+        a = (a + x + b) & 0xffffffff
+        b = (b + y + a) & 0xffffffff
+    struct.pack_into(order + "II", header, 40, a, b)
+    expected = bytearray(32768)
+    expected[:48] = expected[48:96] = header
+    struct.pack_into(order + "5I", expected, 100, 0, *([0xffffffff] * 4))
+    need(shm == bytes(expected), "Named SHM is not the validated initialized zero-frame index")
+    return {"mode": "empty_readonly", "walBytes": 0, "shmBytes": len(shm),
+            "walSha256": sha(wal), "shmSha256": sha(shm), "formatVersion": 3007000,
+            "committedFrames": 0, "databasePages": 0, "backfilledFrames": 0,
+            "dualShmHeadersVerified": True, "zeroFrameIndexVerified": True}
+
+
+def no_external_named_access(identities, *, proc_root=Path("/proc")):
+    """Metadata only; never open SQLite or any live source through SQLite."""
+    identities = set(identities)
+    if not identities:
+        return
+    for process in proc_root.iterdir():
+        if not process.name.isdigit() or int(process.name) == os.getpid():
+            continue
+        try:
+            entries = list((process / "fd").iterdir())
+        except FileNotFoundError:
+            continue
+        except OSError:
+            raise RuntimeError("Named sidecar process ownership is unavailable") from None
+        for entry in entries:
+            try:
+                info = entry.stat()
+            except FileNotFoundError:
+                continue
+            except OSError:
+                raise RuntimeError("Named sidecar descriptor ownership is unavailable") from None
+            need((info.st_dev, info.st_ino) not in identities, "An external process holds a named source sidecar")
+    devices = {(os.major(dev), os.minor(dev), inode) for dev, inode in identities}
+    for line in (proc_root / "locks").read_text().splitlines():
+        matches = re.findall(r"\b([0-9a-fA-F]+):([0-9a-fA-F]+):(\d+)\b", line)
+        need(len(matches) == 1, "Source lock ownership is unavailable")
+        major, minor, inode = matches[0]
+        need((int(major, 16), int(minor, 16), int(inode)) not in devices,
+             "A source lock protects the named sidecar generation")
+
+
+def optional_lstat(path):
+    try:
+        return path.lstat()
+    except FileNotFoundError:
+        return None
 
 
 def row_digest(row):
@@ -145,11 +213,82 @@ class OwnedAccountWalRecovery:
         self.state_sha = sha(raw)
         self.expected = None
         self.pinned_fds = {}
+        self.named_fds = {}
+        self.named_generation = None
 
     def close(self):
-        for fd in getattr(self, "pinned_fds", {}).values():
-            os.close(fd)
+        for handles in (getattr(self, "pinned_fds", {}), getattr(self, "named_fds", {})):
+            for fd in handles.values():
+                os.close(fd)
         self.pinned_fds = {}
+        self.named_fds = {}
+
+    def read_named(self):
+        values = {}
+        for name, fd in getattr(self, "named_fds", {}).items():
+            info = os.fstat(fd)
+            need(stat.S_ISREG(info.st_mode) and info.st_size <= 128 * 1024 * 1024,
+                 "Pinned named file is unexpected or exceeds the reviewed bound")
+            values[name] = os.pread(fd, info.st_size + 1, 0)
+            need(len(values[name]) == info.st_size, "Named source size changed during capture")
+        return values
+
+    def pin_named_generation(self):
+        need(not getattr(self, "named_fds", {}), "Named sidecars are already pinned")
+        need(optional_lstat(Path(str(self.db_path) + "-journal")) is None,
+             "A source rollback journal exists; refusing recovery")
+        paths = {"named.wal": Path(str(self.db_path) + "-wal"), "named.shm": Path(str(self.db_path) + "-shm")}
+        infos = {name: optional_lstat(path) for name, path in paths.items()}
+        self.named_fds, self.named_paths, self.named_identities = {}, paths, {}
+        if all(info is None for info in infos.values()):
+            self.named_generation = {"mode": "absent"}
+            return self.named_generation
+        need(all(info is not None for info in infos.values()), "Named source sidecars are incomplete")
+        for name, path in paths.items():
+            info = infos[name]
+            need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and
+                 info.st_size == (0 if name == "named.wal" else 32768),
+                 "Named source sidecar is not a regular bounded empty-generation file")
+            fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
+            self.named_fds[name] = fd
+            opened = os.fstat(fd)
+            need((opened.st_dev, opened.st_ino) == (info.st_dev, info.st_ino), "Named sidecar identity changed while pinning")
+            self.named_identities[name] = {key: getattr(info, key) for key in
+                ("st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid", "st_mtime_ns", "st_ctime_ns")}
+        values = self.read_named()
+        need(self.read_named() == values, "Named generation changed during stable capture")
+        self.named_generation = empty_named_evidence(values["named.wal"], values["named.shm"])
+        self.verify_named_generation(values=values)
+        return self.named_generation
+
+    def verify_named_generation(self, *, after_stop=False, values=None):
+        need(optional_lstat(Path(str(self.db_path) + "-journal")) is None,
+             "A source rollback journal appeared; refusing recovery")
+        mode = self.named_generation["mode"]
+        for name, path in self.named_paths.items():
+            current = optional_lstat(path)
+            if mode == "absent":
+                need(current is None, "A new named source generation appeared")
+                continue
+            before = self.named_identities[name]
+            pinned = os.fstat(self.named_fds[name])
+            need(all(getattr(pinned, key) == before[key] for key in before if key != "st_ctime_ns"),
+                 "Pinned named source generation changed")
+            need(pinned.st_nlink in ((0, 1) if after_stop else (1,)), "Named source link ownership changed")
+            if current is None:
+                need(after_stop and pinned.st_nlink == 0, "Named source disappeared before verified stop")
+            else:
+                need(stat.S_ISREG(current.st_mode) and current.st_nlink == 1 and
+                     all(getattr(current, key) == before[key] for key in before),
+                     "Named source path identity or bytes changed")
+        if mode == "absent":
+            return self.named_generation
+        values = self.read_named() if values is None else values
+        need(self.read_named() == values, "Named generation changed during verification")
+        evidence = empty_named_evidence(values["named.wal"], values["named.shm"])
+        need(evidence == self.named_generation, "Named generation no longer matches its preserved evidence")
+        no_external_named_access((info["st_dev"], info["st_ino"]) for info in self.named_identities.values())
+        return evidence
 
     def read_pinned(self):
         values = {}
@@ -199,8 +338,7 @@ class OwnedAccountWalRecovery:
                           "/app/config/tadazz-accounts.sqlite-wal (deleted)",
                           "/app/config/tadazz-accounts.sqlite-shm (deleted)"}
         need(set(fds) == expected_paths, "Observed orphan WAL layout changed; inspect before recovery")
-        for suffix in ("-wal", "-shm", "-journal"):
-            need(not Path(str(self.db_path) + suffix).exists(), "A named source sidecar appeared; refusing recovery")
+        self.pin_named_generation()
         info = self.db_path.lstat()
         native_info = fds["/app/config/tadazz-accounts.sqlite"].stat()
         need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and not self.db_path.is_symlink()
@@ -219,9 +357,11 @@ class OwnedAccountWalRecovery:
                  and (name != "main.sqlite" or (opened.st_dev, opened.st_ino) == self.db_identity)
                  and (name == "main.sqlite" or opened.st_nlink == 0), "Pinned source inode changed")
         first = self.read_pinned()
-        fingerprints = {name: {"bytes": len(value), "sha256": sha(value)} for name, value in first.items()}
+        named = self.read_named()
+        fingerprints = {name: {"bytes": len(value), "sha256": sha(value)} for name, value in {**first, **named}.items()}
         need(self.read_pinned() == first, "Account files changed during stable preservation")
-        for name, value in first.items():
+        self.verify_named_generation(values=named)
+        for name, value in {**first, **named}.items():
             create_private(capture / name, value)
         validator_path = Path(__file__).with_name("wal-evidence.py")
         spec = importlib.util.spec_from_file_location("owned_wal_evidence", validator_path)
@@ -246,10 +386,12 @@ class OwnedAccountWalRecovery:
         drain_flag.verify()
         need(native_process(self.container) == (self.pid, self.start_ticks), "Native process changed during recovery preparation")
         need(sha(self.fixture.private_read(self.fixture_root / self.fixture.STATE)) == self.state_sha, "Fixture ownership state changed")
+        self.verify_named_generation(values=named)
         self.expected = logical["disk"]["nonFixture"]
         self.prepare_receipt = {"prepared": True, "at": time.time(), "container": self.container,
             "image": self.image, "fingerprints": fingerprints, "logical": logical, "walEvidence": wal_evidence,
             "allNonFixtureTablesEqual": True, "sourceTables": len(self.expected["tables"]),
+            "namedGeneration": self.named_generation, "namedIdentities": self.named_identities,
             "nativeAdmissionHeld": True, "noLiveDatabaseConnectionOpened": True, "orphanWalReplayVerified": True}
         create_private(self.root / "account-wal-prepared.private.json", self.prepare_receipt)
         return {key: self.prepare_receipt[key] for key in ("prepared", "allNonFixtureTablesEqual", "sourceTables", "nativeAdmissionHeld", "noLiveDatabaseConnectionOpened", "orphanWalReplayVerified")}
@@ -257,11 +399,20 @@ class OwnedAccountWalRecovery:
     def preserve_after_stop(self):
         """Persist and compare the final orphan state before opening live SQLite."""
         values = self.read_pinned()
-        need(self.read_pinned() == values, "Pinned source still changes after native process stopped")
+        named = self.read_named()
         folder = self.root / "account-wal-after-stop-private"
         folder.mkdir(mode=0o700)
-        for name, value in values.items():
+        for name, value in {**values, **named}.items():
             create_private(folder / name, value)
+        second, second_named = self.read_pinned(), self.read_named()
+        if second != values or second_named != named:
+            changed = folder / "changed-second-read"
+            changed.mkdir(mode=0o700)
+            for name, value in {**second, **second_named}.items():
+                create_private(changed / name, value)
+        need(second == values, "Pinned source still changes after native process stopped")
+        need(second_named == named, "Pinned named generation changes after native stop")
+        named_evidence = self.verify_named_generation(after_stop=True, values=named)
         wal = self.validator.validate_wal_evidence(values["orphan.wal"], values["orphan.shm"]) if values["orphan.wal"] else None
         logical = {}
         for label, replay in (("disk", False), ("native", wal is not None)):
@@ -275,11 +426,14 @@ class OwnedAccountWalRecovery:
         # All final native commits must be represented on disk and retain the
         # already reviewed customer view. Divergence is preserved, never reset.
         receipt = {"capturedAt": time.time(), "walEvidence": wal, "logical": logical,
-                   "fingerprints": {name: {"bytes": len(value), "sha256": sha(value)} for name, value in values.items()}}
+                   "namedGeneration": named_evidence,
+                   "fingerprints": {name: {"bytes": len(value), "sha256": sha(value)} for name, value in {**values, **named}.items()}}
         create_private(self.root / "account-wal-after-stop.private.json", receipt)
         need(logical["disk"]["nonFixture"] == logical["native"]["nonFixture"] == self.expected,
              "Final non-fixture source divergence requires separate recovery; keep maintenance held")
-        return {"finalOrphanStatePreserved": True, "finalNonFixtureViewsEqual": True}
+        self.verify_named_generation(after_stop=True, values=named)
+        return {"finalOrphanStatePreserved": True, "finalNonFixtureViewsEqual": True,
+                "namedGenerationPreserved": True, "namedGenerationMode": named_evidence["mode"]}
 
     def repair_stopped(self, live=None):
         need(self.expected is not None, "Stable recovery must be prepared before stopping")
