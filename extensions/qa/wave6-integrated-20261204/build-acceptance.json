@@ -1,0 +1,82 @@
+{
+  "format": "tadazz-wave6-build-acceptance-v1",
+  "sourceBeforeManifest": "9b84cbb97e25a97f833858917f551215b5ff8c34",
+  "tests": {
+    "final-extension-tests": [
+      "Test Files  30 passed (30)",
+      "Tests  330 passed (330)"
+    ],
+    "final-web-tests": [
+      "Test Files  2 passed (2)",
+      "Tests  12 passed (12)"
+    ]
+  },
+  "steps": [
+    {
+      "name": "final-extension-tests",
+      "exitCode": 0,
+      "seconds": 18.94
+    },
+    {
+      "name": "final-web-tests",
+      "exitCode": 0,
+      "seconds": 2.73
+    },
+    {
+      "name": "final-web-app-types",
+      "exitCode": 0,
+      "seconds": 11.28
+    },
+    {
+      "name": "final-web-node-types",
+      "exitCode": 0,
+      "seconds": 0.37
+    },
+    {
+      "name": "final-socket-types",
+      "exitCode": 0,
+      "seconds": 5.2
+    },
+    {
+      "name": "final-preview-build",
+      "exitCode": 0,
+      "seconds": 5.22
+    },
+    {
+      "name": "final-site-build",
+      "exitCode": 0,
+      "seconds": 8.95
+    },
+    {
+      "name": "final-widget-build",
+      "exitCode": 0,
+      "seconds": 12.67
+    },
+    {
+      "name": "final-host-build",
+      "exitCode": 0,
+      "seconds": 1.93
+    }
+  ],
+  "previewManifestSha256": "204e518b04f0d3b9b297472a7c86347f110bf2ccded524df2da016b5ac8c5733",
+  "previewFiles": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3262076,
+      "sha256": "7e4851988fdf20270163048339b58cedf0ff773f48e65159ca20ed73ecb3b9e8"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 494505,
+      "sha256": "f54e3d9e647657895448aecccaeb497564324bdd1b2e16234716167318badc6f"
+    }
+  ],
+  "widgetArtifactSha256": "4ebbc81cd7ca6ed19623fc38c774ed06da6e01c9cefe7ddd9137d78f22518560",
+  "nativeHostArtifactSha256": "29029ed91b4865d1a4cd22fac5b732fb08c6a118ada0e1cedd69b0e91864a465",
+  "siteIndexSha256": "9a3ecea204b400eb938772b9aebd65097840d4ef0efebf7e0e75426488af6841",
+  "catalogInventorySha256": "4b75c97849cdc1a8dd00fdbbdbc5b8be1035934cdfbf142eac04e4224603b162",
+  "productionDeployed": false,
+  "originalCustomerRoomAcceptance": false,
+  "actualPhoneCallsPerformed": false,
+  "browserAcceptance": "Separate integrated browser receipt is required before deployment."
+}
