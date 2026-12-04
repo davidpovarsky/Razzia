@@ -10,6 +10,11 @@ import {
   familyLeaderboardReveal,
   rollingLeaderboardScore,
 } from "../family-mixup/leaderboard-reveal"
+import {
+  RESULT_PERCENTAGE_MS,
+  RESULT_CORRECT_EMPHASIS_MS,
+} from "../reveal-timeline"
+import { correctRevealFrames } from "../original-themes/correct-reveal-motion"
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
   originalThemeMotion,
@@ -958,214 +963,167 @@ export class TadazzV4Motion {
       })
     }
   }
-  private results(data: TadazzV4Data) {
-    const keepCards = Boolean(data.cardsAlreadyOnStage)
+  /** Fixed result clock, independent of theme entrance speed. The native
+   * animations remain owned by this engine for pause, seek and cancellation. */
+  private resultEffect(
+    node: Element | null,
+    frames: Keyframe[],
+    duration: number,
+    delay = 0,
+    fill: FillMode = "both",
+  ): Animation | null {
+    if (!node || typeof node.animate !== "function") return null
+    const a = node.animate(frames, {
+      duration,
+      delay,
+      fill,
+      easing: "linear",
+    })
+    this.active.push(a)
+    const time = a.timeline?.currentTime
+    if (typeof time === "number") a.startTime = time
+    void a.finished.catch(() => undefined)
+    return a
+  }
 
-    if (!keepCards) {
-      this.questionMotion(40)
-      this.cardsMotion(185)
+  private results(data: TadazzV4Data) {
+    const root = this.root()
+    const cards = all(root, ".choice-slot")
+    const percentages = percentagesFor(data, cards.length)
+    const winners = new Set(topIndicesFor(data, cards.length))
+    const quiz = data.mode === "quiz" && Boolean(data.solutions?.length)
+    const showPercentages = data.showPercentages !== false
+    const accessibleLabels = cards.map((slot) =>
+      slot.getAttribute("aria-label"),
+    )
+    const reveal = () => {
+      for (const [i, slot] of cards.entries()) {
+        const correct = winners.has(i)
+        slot.classList.toggle("is-favourite", correct)
+        slot.classList.toggle("is-correct", quiz && correct)
+        slot.classList.toggle("is-incorrect", quiz && !correct)
+        const label = accessibleLabels[i]
+        if (label !== null && label !== undefined)
+          slot.setAttribute("aria-label", label)
+        const badge = query(slot, ".answer-result-badge")
+        if (badge && correct) {
+          badge.style.visibility = "visible"
+          badge.style.opacity = "1"
+          badge.setAttribute("aria-hidden", "false")
+        }
+      }
+    }
+    const paint = (progress: number) => {
+      cards.forEach((slot, i) => {
+        const number = query(slot, ".result-percentage")
+        const track = query(slot, ".result-track")
+        const fill = query(slot, ".result-track-fill")
+        if (number) {
+          number.textContent = showPercentages
+            ? `${Math.round(percentages[i] * progress)}%`
+            : ""
+          number.style.visibility = showPercentages ? "visible" : "hidden"
+          number.style.opacity = showPercentages ? "1" : "0"
+        }
+        if (track) track.style.opacity = "1"
+        if (fill) {
+          fill.style.transition = "none"
+          fill.style.transformOrigin = "left center"
+          fill.style.transform = `scaleX(${(percentages[i] * progress) / 100})`
+        }
+      })
+    }
+    if (this.config.reducedMotion) {
+      paint(1)
+      reveal()
+      return
     }
 
-    const cards = all(this.root(), ".choice-slot")
-    const percentages = percentagesFor(data, cards.length)
-    const winners = topIndicesFor(data, cards.length)
-    const showPercentages = data.showPercentages !== false
-    const animated: Array<{
-      node: HTMLElement
-      target: number
-      animation: Animation
-    }> = []
-    const baseDelay = keepCards ? 150 : 1400
-    const winnerTagDelay = keepCards ? 1400 : 2650
-    const winnerLiftDelay = keepCards ? 1310 : 2560
-    cards.forEach((slot, i) => {
-      if (keepCards) {
-        this.animate(
-          slot,
-          [
-            {
-              opacity: 0.84,
-              transform: "translate3d(0,0,0) scale(.98)",
-            },
-            {
-              opacity: 1,
-              transform: "translate3d(0,0,0) scale(1)",
-            },
-          ],
-          {
-            duration: 320,
-            delay: 0,
-          },
+    // useLayoutEffect runs before the results frame is painted: neutralize
+    // the final React classes and badges until the authoritative milestone.
+    for (const [i, slot] of cards.entries()) {
+      slot.classList.remove("is-favourite", "is-correct", "is-incorrect")
+      if (accessibleLabels[i] !== null)
+        slot.setAttribute(
+          "aria-label",
+          data.answers?.[i]?.title ?? data.answers?.[i]?.alt ?? String(i + 1),
         )
+      const badge = query(slot, ".answer-result-badge")
+      if (badge) {
+        badge.style.visibility = "hidden"
+        badge.style.opacity = "0"
+        badge.setAttribute("aria-hidden", "true")
       }
+    }
+    paint(0)
+    const clock = this.resultEffect(
+      query(root, '[data-v4="answer-cards"]') ?? root,
+      [{ opacity: 1 }, { opacity: 1 }],
+      RESULT_PERCENTAGE_MS,
+    )
+    if (!clock) {
+      paint(1)
+      reveal()
+      return
+    }
 
-      const number = query(slot, ".result-percentage")
-      const track = query(slot, ".result-track")
-      const fill = query(slot, ".result-track-fill")
-
-      if (number) {
-        number.textContent = "0%"
-        number.style.visibility = showPercentages ? "visible" : "hidden"
-      }
-
-      const delay = baseDelay + i * 80
-      this.animate(
-        number,
-        [
-          {
-            opacity: 0,
-            transform: this.config.originalFamily === "family-mixup"
-              ? "none"
-              : "translate3d(0,24px,0) scale(.8)",
-          },
-          {
-            opacity: 1,
-            transform: "translate3d(0,0,0) scale(1)",
-          },
-        ],
-        {
-          duration: 560,
-          delay,
-        },
-      )
-      this.animate(
-        track,
-        [
-          {
-            opacity: 0,
-          },
-          {
-            opacity: 1,
-          },
-        ],
-        {
-          duration: 480,
-          delay: Math.max(0, delay - 100),
-        },
-      )
-      const fillAnimation = this.animate(
-        fill,
-        [
-          {
-            transform: "scaleX(0)",
-          },
-          {
-            transform: `scaleX(${Math.max(0.003, percentages[i] / 100)})`,
-          },
-        ],
-        {
-          duration: 1070,
-          delay: delay + 80,
-          easing: "cubic-bezier(.2,.85,.18,1)",
-        },
-      )
-
-      if (showPercentages && number && fillAnimation) {
-        const target = Math.round(percentages[i])
-        animated.push({
-          node: number,
-          target,
-          animation: fillAnimation,
-        })
-        this.finalizers.push(() => {
-          number.textContent = `${target}%`
-          number.style.opacity = "1"
-          number.style.visibility = "visible"
-
-          if (track) {
-            track.style.opacity = "1"
-          }
-
-          if (fill) {
-            fill.style.transform = `scaleX(${Math.max(0.003, percentages[i] / 100)})`
-            fill.style.transformOrigin = "left center"
-          }
-        })
-      }
-
-      if (winners.includes(i)) {
-        slot.classList.add("is-favourite")
-        this.animate(
-          query(slot, ".answer-result-badge"),
-          [
-            {
-              opacity: 0,
-              transform: "scale(.94)",
-            },
-            {
-              opacity: 1,
-              transform: "none",
-            },
-          ],
-          {
-            duration: 680,
-            delay: winnerTagDelay,
-          },
-        )
-        if (this.config.originalFamily === "family-mixup") {
-          if (slot.classList.contains("is-correct")) {
-            this.animate(
-              query(slot, ".fm-answer-title .stage-fit-text") ?? query(slot, ".fm-answer-image"),
-              [
-                { scale: 1, filter: "none" },
-                { scale: 1.07, filter: "brightness(1.22)", offset: 0.42 },
-                { scale: 1, filter: "none" },
-              ],
-              { duration: 950, delay: winnerLiftDelay, easing: V4_EASE_DRAMATIC },
-            )
-          }
-          return
+    if (quiz) {
+      for (const [i, slot] of cards.entries()) {
+        if (winners.has(i)) {
+          // Stacking is animated with the card, not by changing grid geometry.
+          const frames = correctRevealFrames(this.config.originalFamily).map(
+            (frame) => ({ ...frame, zIndex: 40 }),
+          )
+          this.resultEffect(
+            slot,
+            frames,
+            RESULT_CORRECT_EMPHASIS_MS,
+            RESULT_PERCENTAGE_MS,
+            "none",
+          )
+        } else if (this.config.originalFamily === "family-mixup") {
+          this.resultEffect(
+            slot,
+            [
+              { opacity: 1 },
+              { opacity: 0.68, offset: 0.22 },
+              { opacity: 0.68, offset: 0.76 },
+              { opacity: 1 },
+            ],
+            RESULT_CORRECT_EMPHASIS_MS,
+            RESULT_PERCENTAGE_MS,
+            "none",
+          )
         }
-        this.animate(
-          slot,
-          [
-            {
-              transform: "translate3d(0,0,0) scale(1)",
-            },
-            {
-              transform: "translate3d(0,-17px,0) scale(1.027)",
-              offset: 0.68,
-            },
-            {
-              transform: "translate3d(0,-9px,0) scale(1.016)",
-            },
-          ],
-          {
-            duration: 730,
-            delay: winnerLiftDelay,
-            easing: V4_EASE_DRAMATIC,
-          },
-        )
       }
-    })
+    }
     const { token } = this
+    let didReveal = false
+    const finish = () => {
+      if (token !== this.token || didReveal) return
+      didReveal = true
+      paint(1)
+      reveal()
+      if (quiz) this.cue("top-pick-reveal")
+    }
     const tick = () => {
-      if (token !== this.token) {
-        return
-      }
-
-      let running = false
-      for (const item of animated) {
-        const progress = ease(
-          item.animation.effect?.getComputedTiming().progress ?? 0,
-        )
-        item.node.textContent = `${Math.round(item.target * progress)}%`
-
-        if (item.animation.playState !== "finished") {
-          running = true
-        }
-      }
-
-      if (running) {
+      if (token !== this.token || didReveal) return
+      const progress = ease(clock.effect?.getComputedTiming().progress ?? 0)
+      if (progress >= 1 || clock.playState === "finished") {
+        finish()
+      } else {
+        paint(progress)
         this.tick(tick)
       }
     }
-
-    if (animated.length) {
-      tick()
-    }
-
-    this.cue("survey-reveal", keepCards ? 200 : 1450)
+    this.finalizers.push(() => {
+      paint(1)
+      reveal()
+      didReveal = true
+    })
+    void clock.finished.then(finish).catch(() => undefined)
+    this.cue("survey-reveal")
+    tick()
   }
   private topPick(data: TadazzV4Data) {
     const root = this.root()

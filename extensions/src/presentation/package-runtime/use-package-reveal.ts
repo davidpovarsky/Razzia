@@ -59,10 +59,16 @@ export function usePackageRevealClock(input: {
         return
       }
 
-      const next = [
-        PACKAGE_REVEAL_TIMING.audienceMs,
-        ...(hasCorrectAnswer ? [PACKAGE_REVEAL_TIMING.correctMs] : []),
-      ].find((milestone) => milestone > current.elapsedMs)
+      const next =
+        current.elapsedMs < PACKAGE_REVEAL_TIMING.correctMs
+          ? Math.min(
+              PACKAGE_REVEAL_TIMING.correctMs,
+              Math.max(
+                PACKAGE_REVEAL_TIMING.audienceMs,
+                (Math.floor(current.elapsedMs / 100) + 1) * 100,
+              ),
+            )
+          : undefined
 
       if (next !== undefined) {
         timer = setTimeout(update, next - current.elapsedMs + 1)

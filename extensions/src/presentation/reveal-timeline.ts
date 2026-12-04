@@ -1,3 +1,10 @@
+/** Platform-owned reveal phases; no theme can shorten these milestones. */
+export const RESULT_PERCENTAGE_MS = 3000
+export const RESULT_CORRECT_EMPHASIS_MS = 2000
+
+export const resultPercentageProgress = (elapsedMs: number): number =>
+  Math.max(0, Math.min(1, elapsedMs / RESULT_PERCENTAGE_MS))
+
 export interface RevealTimelineState {
   stage: "animating" | "paused" | "revealed"
   // Value between 0 and 1
@@ -9,9 +16,9 @@ export interface RevealTimelineState {
 export interface RevealTimelineOptions {
   timelineKey: string
   targetPercentages: Record<number, number>
-  // Range: 650..1000 ms, default 800ms
+  // Optional authored/test override; default platform timing is 3000 ms
   barDurationMs?: number
-  // Range: 200..350 ms, default 250ms
+  // Optional pause; default is no extra delay
   pauseDurationMs?: number
   startedAt?: number
   isSurvey?: boolean
@@ -32,8 +39,8 @@ export function calculateRevealState(
 ): RevealTimelineState {
   const {
     targetPercentages,
-    barDurationMs = 800,
-    pauseDurationMs = 250,
+    barDurationMs = RESULT_PERCENTAGE_MS,
+    pauseDurationMs = 0,
     startedAt = now,
     reducedMotion = false,
   } = options

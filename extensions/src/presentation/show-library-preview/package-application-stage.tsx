@@ -366,6 +366,7 @@ export function PackageApplicationPreviewStage({
     questionCount: count,
     phaseElapsedMs: frame.clock.elapsedMs,
     revealStage,
+    reducedMotion: frame.reducedMotion,
     lobby: {
       ...projectLobbyJoin(frame.show.defaults?.lobby),
       instructions: frame.show.defaults?.lobby?.instructions,

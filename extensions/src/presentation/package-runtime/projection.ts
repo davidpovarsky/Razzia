@@ -1,6 +1,7 @@
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import type { PublicFullShowData } from "../../core/studio-timeline-schema"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
+import { resultPercentageProgress } from "../reveal-timeline"
 import { storyElapsedSeconds } from "../tadazz-v4/reference-story/story-clock"
 import { isPackageBackgroundFillImage } from "./background-fill-image"
 
@@ -20,6 +21,7 @@ export interface PackageSceneProjectionInput {
   finalLeaderboard?: boolean
   phaseElapsedMs?: number
   revealStage?: RuntimeSnapshot["revealStage"]
+  reducedMotion?: boolean
   /** Only the already-public lobby directory, never raw roster records. */
   lobby?: Pick<PublicFullShowData, "dialNumber" | "instructions" | "roster">
 }
@@ -179,6 +181,12 @@ export function projectPackageScene(
 
     return undefined
   })()
+  const percentageProgress =
+    input.phaseElapsedMs !== undefined &&
+    input.revealStage === "audience" &&
+    !input.reducedMotion
+      ? resultPercentageProgress(input.phaseElapsedMs)
+      : 1
   const answers: RuntimeSnapshot["answers"] = interim
     ? interim.options.slice(0, 64).map((option, index) => ({
         id: String(option.answerIndex ?? index),
@@ -199,11 +207,12 @@ export function projectPackageScene(
         ...(scene.kind === "results" && input.revealStage !== "pending"
           ? {
               percent:
-                scene.reveal.percentages?.[index] ??
-                (scene.reveal.counts.reduce((sum, count) => sum + count, 0) > 0
-                  ? ((scene.reveal.counts[index] ?? 0) * 100) /
-                    scene.reveal.counts.reduce((sum, count) => sum + count, 0)
-                  : 0),
+                (scene.reveal.percentages?.[index] ??
+                  (scene.reveal.counts.reduce((sum, count) => sum + count, 0) >
+                  0
+                    ? ((scene.reveal.counts[index] ?? 0) * 100) /
+                      scene.reveal.counts.reduce((sum, count) => sum + count, 0)
+                    : 0)) * percentageProgress,
               votes: scene.reveal.counts[index] ?? 0,
               ...(scene.reveal.mode === "quiz" &&
               (input.revealStage === undefined ||
