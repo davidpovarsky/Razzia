@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-04T14:03:21.444393+00:00",
+  "clockCommit": "36922f4ff23ce224d534fc745e2326c4d0eb6ee1",
+  "badgeCommit": "7fe107778432d27dfc15cfa60af5424464cc4e1b",
+  "typeCommit": "86c10b4e3ac4612410867156fc381517d9574e42",
+  "sourceHashes": {
+    "extensions/src/presentation/tadazz-answer-cards.tsx": "bbecc78c50bfab32108ba694312ef8b10ac8dd3a7a45343607306f77a925331d",
+    "extensions/src/presentation/tadazz-answer-cards.css": "a370fac6cb20e77794fc5f77d5e7bcc0e4865d88d8dc4eb09d172530822a2aaf",
+    "extensions/src/presentation/reveal-timeline.ts": "6c69ec31da880e6f5db8aaaf8d5a5aae3934d03d75ea8ff30ef1ae488e3735f2",
+    "packages/web/src/components/Button.tsx": "8e17f24b55f5e112f8dcb64b3592d11e22da981d5d8e671217e9328009c63e10"
+  },
+  "files": [
+    {
+      "path": "evidence/before-badge-layer/chromium-mobile-favourite.png",
+      "bytes": 58381,
+      "sha256": "ecd04d998348c7a19177686d4315473318f7d3dd73e7108b297b533c87e73b50"
+    },
+    {
+      "path": "evidence/before-badge-layer/chromium-receipt.json",
+      "bytes": 3815,
+      "sha256": "c36d026cb53e3a075c607a27e88ba4106e80f28f7603ed41c293f1536b44f4f5"
+    },
+    {
+      "path": "evidence/before-badge-layer/webkit-mobile-favourite.png",
+      "bytes": 44173,
+      "sha256": "2bf2e552a6d7cd58860fd7fd04503570594dc772c2b4e9f2a631cd26f8048ab8"
+    },
+    {
+      "path": "evidence/before-badge-layer/webkit-receipt.json",
+      "bytes": 3799,
+      "sha256": "ed7af73d21a36c233957e3945331b9b662fd795af0bb8478d898deea537f69e9"
+    },
+    {
+      "path": "evidence/chromium/mobile-favourite-he.png",
+      "bytes": 59253,
+      "sha256": "ff7b2fabcccbfe3c5db26e46082c94938ce21d4d3f218cabe51ebbc07e9423d2"
+    },
+    {
+      "path": "evidence/chromium/mobile-favourite.png",
+      "bytes": 59271,
+      "sha256": "b0d2bd9b73ace6642747278d6788baceb3ca8839b9c51a800dd342bcc2f7c439"
+    },
+    {
+      "path": "evidence/chromium/mobile-paused.png",
+      "bytes": 50204,
+      "sha256": "005b05a23be706e297be11e92f7aa43a39ae7f560e3074c05259a2e8cf4af7d1"
+    },
+    {
+      "path": "evidence/chromium/receipt.json",
+      "bytes": 4469,
+      "sha256": "821e1eaa1b5262000cf5bf0f111fca3c1b89a0ab4f5ad01911acfbe91591ab93"
+    },
+    {
+      "path": "evidence/focused-tests.log",
+      "bytes": 634,
+      "sha256": "6e3afe839b1763bfb7ce96647a384fb76a178c690fec1b95ddfe7a648a53ce10"
+    },
+    {
+      "path": "evidence/web-typecheck.json",
+      "bytes": 228,
+      "sha256": "1137228d591713de1a8f55da16b5b263be9151953958e47d659ddbd175f1dc0a"
+    },
+    {
+      "path": "evidence/webkit/mobile-favourite-he.png",
+      "bytes": 46786,
+      "sha256": "c2fc072927cd21b04fbb8be26715eb7cbf2ac20e62cc6a1e5d097318a88315da"
+    },
+    {
+      "path": "evidence/webkit/mobile-favourite.png",
+      "bytes": 46714,
+      "sha256": "bbd2fab066ea00a77bee82d766363f5ed8c57c1c924b9bd3a80879e0126bfc85"
+    },
+    {
+      "path": "evidence/webkit/mobile-paused.png",
+      "bytes": 35782,
+      "sha256": "807a443cfbebb60162d92384cb318df5129767d15e0b17b94e376545249feb3a"
+    },
+    {
+      "path": "evidence/webkit/receipt.json",
+      "bytes": 4440,
+      "sha256": "3a41eafa06ef0a0cf3972cff794c0dc78763e4ae4dfa81defee8af9bf7f4b0e6"
+    }
+  ]
+}
