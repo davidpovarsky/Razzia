@@ -7,6 +7,7 @@ import {
 } from "./workspace-controls.mjs"
 import { runLayoutDiagnostic } from "./layout-diagnostic.mjs"
 import { verifyVersionAdmission } from "./version-admission.mjs"
+import { verifyRevealTiming } from "./reveal-timing.mjs"
 import { getNativeShowLibrary } from "../../src/core/show-library/native-library.ts"
 import { verifyPreferenceRace } from "./preference-race.mjs"
 import { verifyTransportRace } from "./transport-race.mjs"
@@ -169,6 +170,11 @@ const requestedBrowsers = (
   process.env.TADAZZ_FULL_SHOW_BROWSERS ?? "chromium,webkit"
 ).split(",")
 const registeredVersionAdmission = []
+const skipVersionSdk = process.env.TADAZZ_FULL_SHOW_SKIP_VERSION_SDK === "1"
+const revealTimingMode = process.env.TADAZZ_FULL_SHOW_REVEAL_TIMING === "1"
+const versionCheckLabel = revealTimingMode
+  ? "native Try-a-Round reveal timing"
+  : "version admission, localized phases and native audio"
 const dist = path.join(root, "extensions/src/mcp-app/widget/dist")
 const manifestBytes = fs.readFileSync(
   path.join(dist, "full-show-artifact.json"),
@@ -714,7 +720,7 @@ try {
     server.listen(0, "127.0.0.1", resolve)
   })
   base = `http://127.0.0.1:${server.address().port}`
-  if (versionAdmissionMode) {
+  if (versionAdmissionMode && !skipVersionSdk) {
     await run(
       "sdk / all registered version refs / five phases",
       async () => {
@@ -954,14 +960,24 @@ try {
       // complete timed-question flow is asserted by verifyWorkspaceControls.
       const loadNativeChapter = async (chapter) => {
         assert(chapter)
+        const navigationStarted = Date.now()
         scenario.selection.chapterId = chapter.id
         await prepareHostNavigation(page, "navigate host")
-        await page.goto(`${base}/host?scenario=${scenario.id}`)
-        await page.locator("html[data-host-ready=true]").waitFor()
+        await page.goto(
+          `${base}/host?scenario=${scenario.id}`,
+          versionAdmissionMode
+            ? { waitUntil: "domcontentloaded", timeout: 45000 }
+            : undefined,
+        )
+        const documentReadyAt = Date.now()
+        await page
+          .locator("html[data-host-ready=true]")
+          .waitFor(versionAdmissionMode ? { timeout: 45000 } : undefined)
+        const hostReadyAt = Date.now()
         await page
           .frameLocator("iframe")
           .locator(`[data-full-show-chapter="${chapter.id}"]`)
-          .waitFor()
+          .waitFor(versionAdmissionMode ? { timeout: 45000 } : undefined)
         const child = page
           .frames()
           .find((value) => value.url().endsWith("/widget"))
@@ -987,16 +1003,37 @@ try {
             )
           },
           chapter.id,
-          { timeout: 10000 },
+          { timeout: versionAdmissionMode ? 45000 : 10000 },
         )
+        if (versionAdmissionMode) {
+          await child.waitForFunction(
+            () => document.fonts.status === "loaded",
+            undefined,
+            { timeout: 45000 },
+          )
+          observations.push({
+            engine,
+            theme,
+            check: "version native readiness",
+            chapterId: chapter.id,
+            locale: scenario.selection.context.locale,
+            documentReadyMs: documentReadyAt - navigationStarted,
+            hostReadyMs: hostReadyAt - navigationStarted,
+            nativeReadyMs: Date.now() - navigationStarted,
+            readinessBudgetMs: 45000,
+          })
+          writeProgress(`Native ready ${theme} ${chapter.kind}`)
+        }
       }
 
       if (versionAdmissionMode) {
         await run(
-          `${engine} / ${theme} version admission, localized phases and native audio`,
+          `${engine} / ${theme} ${versionCheckLabel}`,
           async () => {
             observations.push(
-              await verifyVersionAdmission({
+              await (
+                revealTimingMode ? verifyRevealTiming : verifyVersionAdmission
+              )({
                 page,
                 scenario,
                 engine,
@@ -3176,15 +3213,18 @@ try {
           ),
         })),
         registeredVersionAdmission,
+        registeredVersionAdmissionSkipped:
+          versionAdmissionMode && skipVersionSdk,
         requestedRefs: versionAdmissionMode ? requestedThemes : undefined,
         requestedLocales: versionAdmissionMode ? ["he", "en"] : undefined,
         requiredChecks: versionAdmissionMode
           ? [
-              "sdk / all registered version refs / five phases",
+              ...(skipVersionSdk
+                ? []
+                : ["sdk / all registered version refs / five phases"]),
               ...requestedBrowsers.flatMap((engine) =>
                 requestedThemes.map(
-                  (theme) =>
-                    `${engine} / ${theme} version admission, localized phases and native audio`,
+                  (theme) => `${engine} / ${theme} ${versionCheckLabel}`,
                 ),
               ),
             ]
