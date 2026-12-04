@@ -47,6 +47,7 @@ export const clientEventValidators = {
       "END_OR_SKIP_INTERLUDE",
       "ADVANCE_TIMELINE_SCENE",
       "SKIP_TIMELINE_SCENE",
+      "JUMP_TIMELINE",
     ]),
     payload: z.unknown().optional(),
     requestId: z.string().min(1),
