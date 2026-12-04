@@ -550,11 +550,22 @@ function isSameLobbyPhoneLine(number: string, shared: string): boolean {
   const actual = digits(number)
   const configured = digits(shared)
 
-  if (!actual || !configured) return false
-  if (actual === configured) return true
+  if (!actual || !configured) {
+    return false
+  }
+
+  if (actual === configured) {
+    return true
+  }
 
   const country = getLobbyPhoneRegion(shared)
-  const prefix = country === "il" ? "972" : country === "uk" ? "44" : undefined
+  let prefix: string | undefined = undefined
+
+  if (country === "il") {
+    prefix = "972"
+  } else if (country === "uk") {
+    prefix = "44"
+  }
 
   return Boolean(prefix && actual.startsWith("0") && prefix + actual.slice(1) === configured)
 }

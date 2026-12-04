@@ -21,6 +21,7 @@ describe("live background envelope", () => {
         durationMs: 5000,
         advance: "manual",
         background: interlude,
+        song: { url: "/media/interlude-song.mp3", volume: 0.6, loop: false },
       },
     }
     const before = JSON.stringify(extras)
@@ -31,14 +32,24 @@ describe("live background envelope", () => {
     ).toEqual(question)
     session.onInterludeStart(0)
     for (const role of ["manager", "player"] as const) {
-      expect(session.getStateSnapshot(role, []).extras.cardBackground).toEqual(
-        interlude,
-      )
+      const snapshot = session.getStateSnapshot(role, [])
+      expect(snapshot.extras.cardBackground).toEqual(interlude)
+      expect(snapshot.extras.sceneAudio).toEqual({
+        mode: "custom",
+        url: "/media/interlude-song.mp3",
+        volume: 0.6,
+        loop: false,
+      })
+      expect(snapshot.extras.interludeId).toBeTruthy()
+      expect(snapshot.extras.sceneElapsedMs).toBeGreaterThanOrEqual(0)
     }
     session.onQuestionStart(0)
     expect(
       session.getStateSnapshot("player", []).extras.cardBackground,
     ).toEqual(question)
+    expect(session.getStateSnapshot("manager", []).extras).not.toHaveProperty(
+      "sceneAudio",
+    )
     expect(JSON.stringify(extras)).toBe(before)
   })
 

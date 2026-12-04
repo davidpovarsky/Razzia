@@ -350,6 +350,8 @@ describe("optional background adjustments", () => {
           durationMs: 4000,
           advance: "manual",
           background,
+          song: { url: "/media/interlude-song.mp3", volume: 0.6, loop: false },
+          mediaEndFallbackMs: 18000,
         },
       }
       const before = JSON.stringify(legacy)
@@ -360,6 +362,13 @@ describe("optional background adjustments", () => {
       )
       const [scene] = Object.values(migrated.scenes)
       expect(scene.background).toEqual(background)
+      expect(scene.audio).toEqual({
+        mode: "custom",
+        url: "/media/interlude-song.mp3",
+        volume: 0.6,
+        loop: false,
+      })
+      expect(scene.mediaEndFallbackMs).toBe(18000)
 
       if (scene.kind !== "transition" && scene.kind !== "media") {
         throw new Error("Unexpected migrated scene")
