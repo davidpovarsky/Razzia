@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-roster-envelope-20261204-44c78323
+
+ ❯  socket  packages/socket/src/api/extensions/roster-import-security.test.ts (20 tests | 5 failed | 15 skipped) 350ms
+   ❯ roster import authenticated envelope (20)
+     ↓ rejects missing session before reading even an oversized body
+     ↓ rejects forged session before reading even an oversized body
+     ↓ rejects player session before reading even an oversized body
+     ↓ rejects another host before reading even an oversized body
+     ↓ keeps missing rooms private before reading a body
+     × rejects a declared oversized envelope without reading its stream 37ms
+     × stops the actual oversized stream with content-length undefined 48ms
+     × stops the actual oversized stream with content-length 1 54ms
+     × stops the actual oversized stream with content-length 6992556 47ms
+     ↓ rejects a single oversized chunk before reading any following data
+     ↓ accepts an exact envelope boundary and preserves preview-only behavior
+     ↓ accepts a valid request split into tiny chunks despite a false small declared length
+     ↓ preserves a complete 5 MiB file and the maximum escaped filename within the envelope
+     × rejects a decoded file one byte too large before allocating its Base64 buffer 151ms
+     ↓ retains the full 2,000-row csv import and explicit synthetic commit
+     ↓ retains the full 2,000-row xlsx import and explicit synthetic commit
+     ↓ preserves the downloadable XLSX template
+     ↓ preserves the existing error for broken.xlsx
+     ↓ preserves the existing error for unsupported.txt
+     ↓ preserves malformed JSON rejection
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 15 skipped (20)
+   Start at  04:53:25
+   Duration  7.67s (transform 65%, import 30%, tests 5%)
+
+  Transform   socket  transforming modules took 4.86s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   socket  packages/socket/src/api/extensions/roster-import-security.test.ts > roster import authenticated envelope > rejects a declared oversized envelope without reading its stream
+AssertionError: expected 400 to be 413 // Object.is equality
+
+- Expected
++ Received
+
+- 413
++ 400
+
+ ❯ packages/socket/src/api/extensions/roster-import-security.test.ts:148:29
+    146|     })
+    147|
+    148|     expect(response.status).toBe(413)
+       |                             ^
+    149|     expect(await response.json()).toMatchObject({ error: "errors:exten…
+    150|     expect(stream.state.pulls).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL   socket  packages/socket/src/api/extensions/roster-import-security.test.ts > roster import authenticated envelope > stops the actual oversized stream with content-length undefined
+ FAIL   socket  packages/socket/src/api/extensions/roster-import-security.test.ts > roster import authenticated envelope > stops the actual oversized stream with content-length 1
+ FAIL   socket  packages/socket/src/api/extensions/roster-import-security.test.ts > roster import authenticated envelope > stops the actual oversized stream with content-length 6992556
+AssertionError: expected 400 to be 413 // Object.is equality
+
+- Expected
++ Received
+
+- 413
++ 400
+
+ ❯ packages/socket/src/api/extensions/roster-import-security.test.ts:162:31
+    160|       const response = await request(stream.body, { token: managerToke…
+    161|
+    162|       expect(response.status).toBe(413)
+       |                               ^
+    163|       expect(await response.json()).toMatchObject({ error: "errors:ext…
+    164|       expect(stream.state.pulls).toBe(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL   socket  packages/socket/src/api/extensions/roster-import-security.test.ts > roster import authenticated envelope > rejects a decoded file one byte too large before allocating its Base64 buffer
+AssertionError: expected { …(2) } to match object { …(2) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": "errors:extensions.fileTooLarge",
++   "error": "File exceeds maximum allowed size of 5 MB",
+    "importResult": {
+-     "fatalError": "errors:extensions.fileTooLarge",
++     "fatalError": "File exceeds maximum allowed size of 5 MB",
+      "validCount": 0,
+    },
+  }
+
+ ❯ packages/socket/src/api/extensions/roster-import-security.test.ts:225:35
+    223|
+    224|     expect(response.status).toBe(400)
+    225|     expect(await response.json()).toMatchObject({
+       |                                   ^
+    226|       error: "errors:extensions.fileTooLarge",
+    227|       importResult: { fatalError: "errors:extensions.fileTooLarge", va…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+

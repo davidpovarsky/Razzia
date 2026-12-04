@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "baseRevision": "9d92aa5891af7fe9bcfc14009ee5b831d025aa22",
+  "branch": "chatgpt/tadazz-roster-envelope-20261204-44c78323",
+  "createdAtUtc": "2026-12-04T05:05:04.013688+00:00",
+  "status": "SOURCE_VERIFIED_NOT_DEPLOYED",
+  "sourceSha256": {
+    "extensions/src/core/roster-import.ts": "4991963447c91d7c8d129090bbaec7acaa01c3d9eab6a535107a290e2d49d8ef",
+    "packages/socket/src/api/extensions/game-routes.ts": "c13360169fb2042a58aa5f013698455882e2c66adce1e91de47a4d214a3c95db",
+    "packages/socket/src/api/extensions/roster-import-body.ts": "9fba17116ceacc32023fbb6ee5011a4865100115493e6516d9a03fad01f58910",
+    "packages/socket/src/api/extensions/roster-import-security.test.ts": "92a8caf91770b6704f840e131d6f7ba61c2df6dd043314328ee9f05378d10d85"
+  },
+  "limits": {
+    "fileBytes": 5242880,
+    "requestBytes": 6992556,
+    "rowsUnchanged": 2000,
+    "blockBytes": 65536,
+    "maximumBlocks": 107
+  },
+  "focusedTests": 21,
+  "existingParserTests": 8,
+  "baseline": {
+    "envelopeFailures": 4,
+    "allocationFailure": 1,
+    "correctedLegacyErrorExpectation": true,
+    "logs": [
+      "baseline.log",
+      "baseline-decoder.log"
+    ]
+  },
+  "gates": {
+    "source-focused-final": {
+      "name": "source-focused-final",
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "socket",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts"
+      ],
+      "returncode": 0,
+      "seconds": 8.376,
+      "inputSha256": {
+        "extensions/src/core/roster-import.ts": "4991963447c91d7c8d129090bbaec7acaa01c3d9eab6a535107a290e2d49d8ef",
+        "packages/socket/src/api/extensions/game-routes.ts": "c13360169fb2042a58aa5f013698455882e2c66adce1e91de47a4d214a3c95db",
+        "packages/socket/src/api/extensions/roster-import-body.ts": "9fba17116ceacc32023fbb6ee5011a4865100115493e6516d9a03fad01f58910",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts": "92a8caf91770b6704f840e131d6f7ba61c2df6dd043314328ee9f05378d10d85"
+      }
+    },
+    "parser-final": {
+      "name": "parser-final",
+      "command": [
+        "/usr/local/bin/node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/core/roster.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-roster-envelope-20261204-44c78323/extensions",
+      "returncode": 0,
+      "seconds": 3.673
+    },
+    "source-types-final": {
+      "name": "source-types-final",
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/socket/tsconfig.json",
+        "--noEmit"
+      ],
+      "returncode": 0,
+      "seconds": 5.411,
+      "inputSha256": {
+        "extensions/src/core/roster-import.ts": "4991963447c91d7c8d129090bbaec7acaa01c3d9eab6a535107a290e2d49d8ef",
+        "packages/socket/src/api/extensions/game-routes.ts": "c13360169fb2042a58aa5f013698455882e2c66adce1e91de47a4d214a3c95db",
+        "packages/socket/src/api/extensions/roster-import-body.ts": "9fba17116ceacc32023fbb6ee5011a4865100115493e6516d9a03fad01f58910",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts": "92a8caf91770b6704f840e131d6f7ba61c2df6dd043314328ee9f05378d10d85"
+      }
+    },
+    "source-lint-final": {
+      "name": "source-lint-final",
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/oxlint/bin/oxlint",
+        "extensions/src/core/roster-import.ts",
+        "packages/socket/src/api/extensions/game-routes.ts",
+        "packages/socket/src/api/extensions/roster-import-body.ts",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts"
+      ],
+      "returncode": 0,
+      "seconds": 6.119,
+      "inputSha256": {
+        "extensions/src/core/roster-import.ts": "4991963447c91d7c8d129090bbaec7acaa01c3d9eab6a535107a290e2d49d8ef",
+        "packages/socket/src/api/extensions/game-routes.ts": "c13360169fb2042a58aa5f013698455882e2c66adce1e91de47a4d214a3c95db",
+        "packages/socket/src/api/extensions/roster-import-body.ts": "9fba17116ceacc32023fbb6ee5011a4865100115493e6516d9a03fad01f58910",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts": "92a8caf91770b6704f840e131d6f7ba61c2df6dd043314328ee9f05378d10d85"
+      }
+    },
+    "source-format-final": {
+      "name": "source-format-final",
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "extensions/src/core/roster-import.ts",
+        "packages/socket/src/api/extensions/game-routes.ts",
+        "packages/socket/src/api/extensions/roster-import-body.ts",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts"
+      ],
+      "returncode": 0,
+      "seconds": 1.588,
+      "inputSha256": {
+        "extensions/src/core/roster-import.ts": "4991963447c91d7c8d129090bbaec7acaa01c3d9eab6a535107a290e2d49d8ef",
+        "packages/socket/src/api/extensions/game-routes.ts": "c13360169fb2042a58aa5f013698455882e2c66adce1e91de47a4d214a3c95db",
+        "packages/socket/src/api/extensions/roster-import-body.ts": "9fba17116ceacc32023fbb6ee5011a4865100115493e6516d9a03fad01f58910",
+        "packages/socket/src/api/extensions/roster-import-security.test.ts": "92a8caf91770b6704f840e131d6f7ba61c2df6dd043314328ee9f05378d10d85"
+      }
+    }
+  },
+  "productionWrites": false,
+  "privateRosterWrites": false,
+  "parentSecurityTasksRemainOpen": true,
+  "remainingScope": [
+    "Other API/parsed-roster stream bounds",
+    "Global/tenant request and upload fairness",
+    "Storage and media quotas",
+    "Production acceptance after root integration/deployment"
+  ],
+  "evidenceSha256": {
+    "baseline.log": "3e53121fa73b9bc8cef01b05d79014bd16e295c26e3af024a0adb44e61fcfb53",
+    "baseline-decoder.log": "98673fb377fb8c5cdbcdc124646e7ca51d97d7d6e78982f836e941c058df6022",
+    "focused.log": "88183531dcf43d608677d47f5174c478567bb9a1fcb04c0c5cc5697a55d89f99",
+    "parser.log": "d39f7aa493cec5a8e3edc7d43fc050a8c0bce7b04403283f2befa75406410b23",
+    "types.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "lint.log": "a937b1c66dc0cb69d6bd7daa5b896217654c37866c9338ca9c8cb8ba97d640cb",
+    "format.log": "6d83a3564f7f607a548332e41eaafbcd07cb5356c80db107b0460bd253c93ea0"
+  }
+}

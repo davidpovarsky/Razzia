@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-roster-envelope-20261204-44c78323
+
+ ✓  socket  packages/socket/src/api/extensions/roster-import-security.test.ts (21 tests) 761ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  05:03:59
+   Duration  7.23s (transform 64%, import 25%, tests 11%)
+
+  Transform   socket  transforming modules took 4.45s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+

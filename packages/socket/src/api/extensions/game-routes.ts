@@ -3,6 +3,8 @@ import { zValidator } from "@hono/zod-validator"
 import { bodyLimit } from "hono/body-limit"
 import { requirePilotBackendSecret } from "@razzia/socket/services/pilot-auth"
 import {
+  MAX_ROSTER_IMPORT_BYTES,
+  createRosterImportTooLargeResult,
   normalizePhoneE164,
   parseRosterImportFile,
   rosterParticipantSchema,
@@ -27,6 +29,7 @@ import {
 } from "@razzia/socket/services/activity-phone"
 import type { ActivityContext } from "@razzia/socket/services/activity-instrumentation"
 import { recordActivity } from "@razzia/socket/services/activity-runtime"
+import { rosterImportBodyLimit } from "./roster-import-body"
 
 const upsertRosterBodySchema = z.object({
   rosterPlayerId: z.string().min(1).max(64).optional(),
@@ -288,6 +291,7 @@ export const gameExtensionRoutes = apiFactory
   .post(
     "/:gameId/roster/import",
     requireRoomHost,
+    rosterImportBodyLimit,
     zValidator("json", importRosterBodySchema, i18nHook),
     (c) => {
       const game = Registry.getInstance().getGameById(c.req.param("gameId"))
@@ -298,7 +302,6 @@ export const gameExtensionRoutes = apiFactory
 
       const { filename, contentBase64, commit, phoneInviteOnly } =
         c.req.valid("json")
-      const buffer = Buffer.from(contentBase64, "base64")
       const snapshot = game.getHostPresenceSnapshot()
       const existingParticipants = snapshot.players
         .filter((p) => p.phoneE164 !== null)
@@ -308,11 +311,16 @@ export const gameExtensionRoutes = apiFactory
           phoneE164: p.phoneE164,
         }))
 
-      const importResult = parseRosterImportFile(
-        new Uint8Array(buffer),
-        filename,
-        existingParticipants,
-      )
+      // Buffer.byteLength is an allocation-free upper bound for Base64 input.
+      // Keep the original parser result/error contract for an oversized file.
+      const importResult =
+        Buffer.byteLength(contentBase64, "base64") > MAX_ROSTER_IMPORT_BYTES
+          ? createRosterImportTooLargeResult(filename)
+          : parseRosterImportFile(
+              new Uint8Array(Buffer.from(contentBase64, "base64")),
+              filename,
+              existingParticipants,
+            )
 
       if (!importResult.ok) {
         return c.json(

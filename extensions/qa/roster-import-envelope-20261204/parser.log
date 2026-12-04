@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /mnt/development/projects/tadazz-roster-envelope-20261204-44c78323/extensions
+
+ ✓ src/core/roster.test.ts (8 tests) 81ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:58:53
+   Duration  2.83s (transform 62%, import 34%, tests 3%)
+
+
