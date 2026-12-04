@@ -453,6 +453,13 @@ try {
       await snap(),
     )
   } else if (mode.startsWith("native-transition")) {
+    if (mode.includes("catalogue"))
+      result.catalogueHookSha256 = hash(
+        path.join(
+          root,
+          "extensions/src/site/web/marketing/use-catalogue-audio.ts",
+        ),
+      )
     await page.goto(origin)
     await page.waitForFunction(() => window.nativeQa?.ready)
     await page.getByTestId("old-screen-cue").click()

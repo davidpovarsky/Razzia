@@ -1,0 +1,31 @@
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/full-show.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:25:7:
+      25 │ import "./full-show.css"
+         ╵        ~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/source-layout.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:32:7:
+      32 │ import "./source-layout.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/tadazz-v4.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:33:7:
+      33 │ import "./tadazz-v4.css"
+         ╵        ~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/background/background-treatment.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/background/BackgroundTreatmentLayers.tsx:13:7:
+      13 │ import "./background-treatment.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/reference-story/ReferenceStoryScene.tsx:9:7:
+      9 │ import "./reference-stages.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~
+
+{"mode":"native-transition-catalogue-layout","browserName":"chromium","sections":["effects","scopes","music","cues","controls","duration"],"effectStart":0,"sourceSha256":"1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2","startedAt":"2026-12-04T13:06:42.646Z","catalogueHookSha256":"fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7","ok":true,"checks":[{"name":"Native previous-screen effect advances","ok":true,"evidence":[{"i":0,"src":"/tadazz-show/music/cutie-patootie.mp3","time":0.112912,"duration":32.306271,"paused":false,"ended":false,"volume":0.4,"ready":4}]},{"name":"Native layout entrance cue survives screen boundary","ok":true,"evidence":[{"i":0,"src":"/tadazz-show/music/epic-main-menu.mp3","time":0.109795,"duration":34.909093,"paused":false,"ended":false,"volume":0.5,"ready":4}]},{"name":"Native transition cancels the old screen effect","ok":true,"evidence":[{"i":0,"src":"/tadazz-show/music/epic-main-menu.mp3","time":0.117154,"duration":34.909093,"paused":false,"ended":false,"volume":0.5,"ready":4}]}],"errors":[],"finishedAt":"2026-12-04T13:06:44.413Z"}

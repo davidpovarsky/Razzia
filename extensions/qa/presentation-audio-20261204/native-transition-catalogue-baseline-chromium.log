@@ -1,0 +1,31 @@
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/full-show.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:25:7:
+      25 │ import "./full-show.css"
+         ╵        ~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/source-layout.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:32:7:
+      32 │ import "./source-layout.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/tadazz-v4.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx:33:7:
+      33 │ import "./tadazz-v4.css"
+         ╵        ~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/background/background-treatment.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/background/BackgroundTreatmentLayers.tsx:13:7:
+      13 │ import "./background-treatment.css"
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Ignoring this import because "extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css" was marked as having no side effects [ignored-bare-import]
+
+    extensions/src/presentation/tadazz-v4/reference-story/ReferenceStoryScene.tsx:9:7:
+      9 │ import "./reference-stages.css"
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~
+
+{"mode":"native-transition-catalogue-baseline","browserName":"chromium","sections":["effects","scopes","music","cues","controls","duration"],"effectStart":0,"sourceSha256":"1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2","startedAt":"2026-12-04T13:05:44.253Z","ok":false,"failure":"TimeoutError: page.waitForFunction: Timeout 3000ms exceeded.","failureAudio":[{"i":0,"src":"/sounds/tadazz-silky-transition-20261108.mp3","time":0.7,"duration":0.7,"paused":true,"ended":true,"volume":0.8,"ready":4}],"playCalls":[{"at":1209,"src":"/tadazz-show/music/cutie-patootie.mp3","volume":0.4,"timeAtPlay":0,"samples":[{"event":"timeupdate","at":1217,"time":0,"ready":0,"paused":false,"ended":false,"volume":0.4},{"event":"playing","at":1367.699999988079,"time":0.001647,"ready":4,"paused":false,"ended":false,"volume":0.4},{"event":"timeupdate","at":1522.199999988079,"time":0.114038,"ready":4,"paused":false,"ended":false,"volume":0.4}],"resolvedAt":1369.699999988079},{"at":1628.3999999761581,"src":"/tadazz-show/music/epic-main-menu.mp3","volume":0.5,"timeAtPlay":0,"samples":[],"rejectedAt":1638.300000011921,"errorName":"AbortError"},{"at":3662.399999976158,"src":"/sounds/tadazz-silky-transition-20261108.mp3","volume":0.8,"timeAtPlay":0,"samples":[{"event":"timeupdate","at":3664,"time":0,"ready":0,"paused":false,"ended":false,"volume":0.8},{"event":"playing","at":3699,"time":0,"ready":4,"paused":false,"ended":false,"volume":0.8},{"event":"timeupdate","at":3957.699999988079,"time":0.174734,"ready":4,"paused":false,"ended":false,"volume":0.8},{"event":"timeupdate","at":4223.300000011921,"time":0.440411,"ready":4,"paused":false,"ended":false,"volume":0.8},{"event":"timeupdate","at":4489.199999988079,"time":0.7,"ready":4,"paused":true,"ended":true,"volume":0.8},{"event":"pause","at":4489.300000011921,"time":0.7,"ready":4,"paused":true,"ended":true,"volume":0.8},{"event":"ended","at":4489.300000011921,"time":0.7,"ready":4,"paused":true,"ended":true,"volume":0.8}],"resolvedAt":3699.100000023842}],"checks":[{"name":"Native previous-screen effect advances","ok":true,"evidence":[{"i":0,"src":"/tadazz-show/music/cutie-patootie.mp3","time":0.124416,"duration":32.306271,"paused":false,"ended":false,"volume":0.4,"ready":4}]}],"errors":[],"finishedAt":"2026-12-04T13:05:48.997Z"}

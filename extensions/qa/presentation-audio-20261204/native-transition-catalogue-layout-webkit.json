@@ -1,0 +1,69 @@
+{
+  "mode": "native-transition-catalogue-layout",
+  "browserName": "webkit",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:06:48.190Z",
+  "catalogueHookSha256": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7",
+  "ok": true,
+  "checks": [
+    {
+      "name": "Native previous-screen effect advances",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 0.11189207,
+          "duration": 32.306270833,
+          "paused": false,
+          "ended": false,
+          "volume": 0.4000000059604645,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Native layout entrance cue survives screen boundary",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0.124613397,
+          "duration": 34.951836734,
+          "paused": false,
+          "ended": false,
+          "volume": 0.5,
+          "ready": 4
+        }
+      ]
+    },
+    {
+      "name": "Native transition cancels the old screen effect",
+      "ok": true,
+      "evidence": [
+        {
+          "i": 0,
+          "src": "/tadazz-show/music/epic-main-menu.mp3",
+          "time": 0.135955094,
+          "duration": 34.951836734,
+          "paused": false,
+          "ended": false,
+          "volume": 0.5,
+          "ready": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:06:50.109Z"
+}

@@ -534,5 +534,40 @@
       "catalogue-transport-pending-fixed-webkit.json",
       "catalogue-transport-pending-ready-chromium.json"
     ]
+  },
+  "catalogueNativeCueBoundary": {
+    "productCommit": "7bb42b5bfefc9008b0ab2d2027708309aa218d2b",
+    "assertionsPerBrowser": 8,
+    "cases": [
+      {
+        "receipt": "native-transition-catalogue-layout-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 3,
+        "hookSha256": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7"
+      },
+      {
+        "receipt": "catalogue-cue-boundary-fixed-chromium-royal-quiz.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "hookSha256": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7"
+      },
+      {
+        "receipt": "native-transition-catalogue-layout-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 3,
+        "hookSha256": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7"
+      },
+      {
+        "receipt": "catalogue-cue-boundary-retry-webkit-royal-quiz.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "hookSha256": "fd67ae8050668242c8bd3413dfe343421efd8b7f3dd715502b9a258e8914e0c7"
+      }
+    ],
+    "failedBaselines": [
+      "native-transition-catalogue-baseline-chromium.json",
+      "catalogue-cue-boundary-baseline-chromium-royal-quiz.json"
+    ],
+    "failedSetupAttempt": "catalogue-cue-boundary-fixed-webkit-royal-quiz.json"
   }
 }

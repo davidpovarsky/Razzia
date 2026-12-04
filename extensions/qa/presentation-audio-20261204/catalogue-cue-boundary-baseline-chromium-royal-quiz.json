@@ -1,0 +1,433 @@
+{
+  "mode": "catalogue-cue-boundary-baseline",
+  "engine": "chromium",
+  "game": "royal-quiz",
+  "firstAction": "start",
+  "sourceSha256": "33c1c877c231eaa0c0f87199e1c4507f68850ce060c42b504bb8af65b1d7c7fe",
+  "hookSha256": "7bc344470e63c2ae5b58b6e91e41d5eea56a161f01cbfa620af17f9f6ec4ccab",
+  "startedAt": "2026-12-04T13:10:54.735Z",
+  "ok": false,
+  "failure": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.",
+  "html": "Close fixture\nThe Crown Challenge\nRound 1 of 18\nExpand\nClose\nRoyal Quiz\nROUND 1\nQUESTION\n1 / 18\nWhich Italian city is famous for its canals and gondolas?\n01\nVenice\nCorrect answer\n02\nMilan\n03\nTurin\n04\nBologna\nCorrect answer\nPrevious\nNext\nReplay\nMute\nDetails",
+  "audio": [
+    {
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "time": 5.968835,
+      "volume": 0.75,
+      "paused": false
+    },
+    {
+      "src": "/sounds/tadazz-confirm-20261108.mp3",
+      "time": 0.28,
+      "volume": 0.7,
+      "paused": true
+    }
+  ],
+  "playCalls": [
+    {
+      "at": 20868.100000023842,
+      "src": "/tadazz-show/music/platform/tadazz-exploration-20261106.mp3",
+      "volume": 0.2,
+      "timeAtPlay": 0,
+      "samples": [],
+      "rejectedAt": 21075.5,
+      "errorName": "AbortError"
+    },
+    {
+      "at": 21072.400000035763,
+      "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "volume": 0.26,
+      "timeAtPlay": 0,
+      "samples": [],
+      "rejectedAt": 21172.30000001192,
+      "errorName": "AbortError"
+    },
+    {
+      "at": 21172.100000023842,
+      "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "volume": 0.26,
+      "timeAtPlay": 0,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 21239.30000001192,
+          "time": 0,
+          "ready": 0,
+          "paused": false,
+          "volume": 0.26
+        },
+        {
+          "event": "playing",
+          "at": 21999,
+          "time": 0,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.26
+        },
+        {
+          "event": "timeupdate",
+          "at": 22097.5,
+          "time": 0.042267,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.26
+        },
+        {
+          "event": "timeupdate",
+          "at": 22363.900000035763,
+          "time": 0.308649,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.26
+        },
+        {
+          "event": "timeupdate",
+          "at": 22633,
+          "time": 0.577756,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.26
+        },
+        {
+          "event": "timeupdate",
+          "at": 22894.80000001192,
+          "time": 0.839474,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.26
+        },
+        {
+          "event": "timeupdate",
+          "at": 23160.400000035763,
+          "time": 1.105187,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.26
+        }
+      ],
+      "resolvedAt": 21999.100000023842
+    },
+    {
+      "at": 23480.200000047684,
+      "src": "/tadazz-show/originals/royal-quiz/voting-bed.wav",
+      "volume": 0.38,
+      "timeAtPlay": 0,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 23521.900000035763,
+          "time": 0,
+          "ready": 0,
+          "paused": false,
+          "volume": 0.38
+        },
+        {
+          "event": "playing",
+          "at": 23886.900000035763,
+          "time": 0.022014,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.38
+        }
+      ],
+      "resolvedAt": 23887
+    },
+    {
+      "at": 24083.900000035763,
+      "src": "/sounds/tadazz-reveal-bright-20261108.mp3",
+      "volume": 0.9,
+      "timeAtPlay": 0,
+      "samples": [],
+      "rejectedAt": 24131,
+      "errorName": "AbortError"
+    },
+    {
+      "at": 24108.700000047684,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 0.75,
+      "timeAtPlay": 0,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 24210.400000035763,
+          "time": 0,
+          "ready": 0,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "playing",
+          "at": 24298.900000035763,
+          "time": 0,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 24545.30000001192,
+          "time": 0.165381,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 24801.30000001192,
+          "time": 0.42139,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 25066.200000047684,
+          "time": 0.686328,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 25332.200000047684,
+          "time": 0.952267,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 25598.900000035763,
+          "time": 1.219012,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 25865,
+          "time": 1.485102,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 26133.400000035763,
+          "time": 1.753514,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 26402.600000023842,
+          "time": 2.022722,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 26666.200000047684,
+          "time": 2.286288,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 26964.30000001192,
+          "time": 2.58436,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 27224.5,
+          "time": 2.844578,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 27489.30000001192,
+          "time": 3.109373,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 27766.400000035763,
+          "time": 3.386521,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 28043.600000023842,
+          "time": 3.663703,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 28302.30000001192,
+          "time": 3.922438,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 28567.900000035763,
+          "time": 4.188055,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 28832.900000035763,
+          "time": 4.452968,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 29139.700000047684,
+          "time": 4.759821,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 29400.400000035763,
+          "time": 5.020443,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 29660.5,
+          "time": 5.280571,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 29926.900000035763,
+          "time": 5.546899,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        },
+        {
+          "event": "timeupdate",
+          "at": 30194.700000047684,
+          "time": 5.814727,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.75
+        }
+      ],
+      "resolvedAt": 24299
+    },
+    {
+      "at": 26900.400000035763,
+      "src": "/sounds/tadazz-confirm-20261108.mp3",
+      "volume": 0.7,
+      "timeAtPlay": 0,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 26934.400000035763,
+          "time": 0,
+          "ready": 0,
+          "paused": false,
+          "volume": 0.7
+        },
+        {
+          "event": "playing",
+          "at": 27008.5,
+          "time": 0,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.7
+        },
+        {
+          "event": "timeupdate",
+          "at": 27283.5,
+          "time": 0.228211,
+          "ready": 4,
+          "paused": false,
+          "volume": 0.7
+        },
+        {
+          "event": "timeupdate",
+          "at": 27375.5,
+          "time": 0.28,
+          "ready": 4,
+          "paused": true,
+          "volume": 0.7
+        },
+        {
+          "event": "pause",
+          "at": 27375.600000023842,
+          "time": 0.28,
+          "ready": 4,
+          "paused": true,
+          "volume": 0.7
+        },
+        {
+          "event": "ended",
+          "at": 27375.600000023842,
+          "time": 0.28,
+          "ready": 4,
+          "paused": true,
+          "volume": 0.7
+        }
+      ],
+      "resolvedAt": 27008.600000023842
+    }
+  ],
+  "checks": [
+    {
+      "name": "Mount remains silent",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Hover does not enable audio",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Explicit start enables decoded music",
+      "ok": true,
+      "evidence": {
+        "audio": [
+          {
+            "src": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+            "time": 0.109061,
+            "volume": 0.26,
+            "paused": false,
+            "ready": 4
+          }
+        ],
+        "source": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3"
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:11:27.661Z"
+}

@@ -83,3 +83,11 @@ There are 13 successful assertions in each browser across three fresh sessions: 
 The transport fixture renders the production useCatalogueAudio hook with controlled authored inputs and an explicit Start gesture. It does not claim another full UI sweep; the actual CatalogueGameDemo Start/Replay controls are covered by the separate 22-check-per-browser acceptance above. The delayed-load test uses an actual 900 ms HTTP delay on the unchanged approved media path. The old request rejects with AbortError, while the new scene advances past the abandoned deadline. Earlier pending-fixed and pending-ready receipts are retained as setup failures: a query string appended to a built-in recording was correctly rejected by the existing theme allowlist, so no playback request was made. Only the test server/fixture changed to resolve this; product allowlists were preserved.
 
 Reproduce the three focused modes with AUDIO_QA_FIXTURE=catalogue-transport.tsx, then browser-check.mjs catalogue-transport-duration-fixed, catalogue-transport-offset-fixed, or catalogue-transport-pending-valid and a browser name. These are local source acceptance receipts, not a claim of production deployment or perceptual listening.
+
+## Native entrance cue ownership in Try a Round
+
+Product 7bb42b5bfefc9008b0ab2d2027708309aa218d2b moves old screen cleanup before native layout callbacks. The real TadazzV4Stage/useCatalogueAudio fixture baseline starts its new company-opening cue then aborts it at time zero. After the fix, three assertions pass in each browser: previous effect advances, new entrance advances, previous effect stops.
+
+Actual Royal Quiz UI also reproduces the problem: Start, voting, Show results. Baseline reveal-bright play rejects AbortError without advancing; fixed playback advances at gain 0.9. Five actual UI checks pass per browser. Baseline source came directly from e09f4413 via a temporary Vite alias; product source was never reverted, and the temporary file was removed. The first WebKit attempt timed out at hover before playback; it is preserved, with a successful focused retry.
+
+Eight assertions per browser combine native and actual UI acceptance. They do not claim production deployment, human listening or a full gallery sweep.

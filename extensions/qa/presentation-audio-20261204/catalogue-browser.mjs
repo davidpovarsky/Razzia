@@ -33,6 +33,17 @@ const result = {
   sourceSha256: createHash("sha256")
     .update(fs.readFileSync(source))
     .digest("hex"),
+  hookSha256: createHash("sha256")
+    .update(
+      fs.readFileSync(
+        process.env.AUDIO_QA_BASELINE_HOOK ??
+          path.join(
+            root,
+            "extensions/src/site/web/marketing/use-catalogue-audio.ts",
+          ),
+      ),
+    )
+    .digest("hex"),
   startedAt: new Date().toISOString(),
 }
 let server, browser, page
@@ -96,6 +107,14 @@ try {
     resolve: {
       dedupe: ["react", "react-dom"],
       alias: [
+        ...(process.env.AUDIO_QA_BASELINE_HOOK
+          ? [
+              {
+                find: "./use-catalogue-audio",
+                replacement: process.env.AUDIO_QA_BASELINE_HOOK,
+              },
+            ]
+          : []),
         {
           find: "zod",
           replacement: path.join(root, "extensions/node_modules/zod/index.js"),
@@ -144,23 +163,61 @@ try {
   await page.addInitScript(() => {
     const audios = [],
       plays = [],
-      Original = window.Audio
+      Original = window.Audio,
+      latest = new WeakMap()
     window.__catalogueAudio = { audios, plays }
     window.Audio = function (src) {
       const a = new Original(src)
       audios.push(a)
+      for (const event of [
+        "playing",
+        "timeupdate",
+        "ended",
+        "pause",
+        "error",
+      ]) {
+        a.addEventListener(event, () => {
+          const attempt = latest.get(a)
+          if (attempt && attempt.src === a.getAttribute("src"))
+            attempt.samples.push({
+              event,
+              at: performance.now(),
+              time: a.currentTime,
+              ready: a.readyState,
+              paused: a.paused,
+              volume: a.volume,
+            })
+        })
+      }
       return a
     }
     window.Audio.prototype = Original.prototype
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
-      if (this instanceof HTMLAudioElement)
-        plays.push({
+      if (this instanceof HTMLAudioElement) {
+        const attempt = {
           at: performance.now(),
           src: this.getAttribute("src"),
           volume: this.volume,
-        })
-      return play.call(this)
+          timeAtPlay: this.currentTime,
+          samples: [],
+        }
+        plays.push(attempt)
+        latest.set(this, attempt)
+      }
+      const promise = play.call(this)
+      const attempt = latest.get(this)
+      if (attempt)
+        promise.then(
+          () => {
+            attempt.resolvedAt = performance.now()
+          },
+          (error) => {
+            attempt.rejectedAt = performance.now()
+            attempt.errorName = error?.name
+          },
+        )
+      return promise
     }
   })
   const snap = () =>
@@ -216,7 +273,46 @@ try {
       .getByTestId("catalogue-game-demo")
       .getAttribute("data-audio-url"),
   })
-  if (firstAction === "start") {
+  if (mode.includes("cue-boundary")) {
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-testid="catalogue-game-demo"]')
+          ?.getAttribute("data-game-phase") === "voting",
+    )
+    const prior = await page.evaluate(
+      () => window.__catalogueAudio.plays.length,
+    )
+    await page.getByTestId("catalogue-next").click()
+    await page.waitForFunction(
+      (index) =>
+        window.__catalogueAudio.plays
+          .slice(index)
+          .some(
+            (p) =>
+              p.src === "/sounds/tadazz-reveal-bright-20261108.mp3" &&
+              p.samples.some(
+                (s) =>
+                  s.time - p.timeAtPlay > 0.025 && s.ready >= 2 && s.volume > 0,
+              ),
+          ),
+      prior,
+      { polling: 20, timeout: 6000 },
+    )
+    verify(
+      "Native result entrance effect advances after real UI transition",
+      true,
+      await page.evaluate(
+        (index) => ({
+          plays: window.__catalogueAudio.plays.slice(index),
+          phase: document
+            .querySelector('[data-testid="catalogue-game-demo"]')
+            ?.getAttribute("data-game-phase"),
+        }),
+        prior,
+      ),
+    )
+  } else if (firstAction === "start") {
     await page.getByTestId("catalogue-sound").click()
     await page.waitForTimeout(100)
     verify(
