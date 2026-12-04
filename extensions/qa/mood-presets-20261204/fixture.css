@@ -1,0 +1,5 @@
+@import "../../../packages/web/src/index.css";
+@import "../../../packages/web/src/features/quizz/components/studio/studio-next.css";
+@import "../../../packages/web/node_modules/@fontsource-variable/rubik/wght.css";
+@source "../../../packages/web/src";
+@source "../../src";

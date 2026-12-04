@@ -1294,5 +1294,23 @@
     "secondColor": "Second color",
     "angle": "Direction",
     "reset": "Reset color override"
+  },
+  "moodPresets": {
+    "title": "Mood presets",
+    "description": "Choose a music mix and an optional background, then adjust individual settings as needed.",
+    "music": "Apply music mix",
+    "background": "Apply background",
+    "apply": "Apply choices",
+    "reset": "Reset defaults",
+    "listen": "Listen to {{name}}",
+    "stop": "Stop {{name}}",
+    "backgroundPreview": "Background preview: {{name}}",
+    "overridesKept": "Your individual music, silence and card settings are preserved.",
+    "names": {
+      "classic": "Classic Game Show",
+      "elegant": "Elegant",
+      "fun-playful": "Fun & Playful",
+      "dramatic": "Dramatic"
+    }
   }
 }

@@ -1294,5 +1294,23 @@
     "secondColor": "次の色",
     "angle": "方向",
     "reset": "色の設定をリセット"
+  },
+  "moodPresets": {
+    "title": "雰囲気のプリセット",
+    "description": "音楽ミックスと任意の背景を選び、必要に応じて各設定を個別に調整できます。",
+    "music": "音楽ミックスを適用",
+    "background": "背景を適用",
+    "apply": "選択を適用",
+    "reset": "初期設定に戻す",
+    "listen": "{{name}}を試聴",
+    "stop": "{{name}}を停止",
+    "backgroundPreview": "背景のプレビュー：{{name}}",
+    "overridesKept": "個別に設定した音楽、消音、カードの設定は保持されます。",
+    "names": {
+      "classic": "クラシックなクイズ番組",
+      "elegant": "エレガント",
+      "fun-playful": "楽しく遊び心のある",
+      "dramatic": "ドラマチック"
+    }
   }
 }

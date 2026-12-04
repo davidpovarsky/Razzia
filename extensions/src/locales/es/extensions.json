@@ -1294,5 +1294,23 @@
     "secondColor": "Segundo color",
     "angle": "Dirección",
     "reset": "Restablecer el color"
+  },
+  "moodPresets": {
+    "title": "Ambientes predefinidos",
+    "description": "Elige una mezcla musical y un fondo opcional. Después puedes ajustar cada opción por separado.",
+    "music": "Aplicar mezcla musical",
+    "background": "Aplicar fondo",
+    "apply": "Aplicar selección",
+    "reset": "Restablecer valores predeterminados",
+    "listen": "Escuchar {{name}}",
+    "stop": "Detener {{name}}",
+    "backgroundPreview": "Vista previa del fondo: {{name}}",
+    "overridesKept": "Se conservan tus ajustes individuales de música, silencio y tarjetas.",
+    "names": {
+      "classic": "Concurso clásico",
+      "elegant": "Elegante",
+      "fun-playful": "Divertido y alegre",
+      "dramatic": "Dramático"
+    }
   }
 }

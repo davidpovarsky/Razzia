@@ -1294,5 +1294,23 @@
     "secondColor": "İkinci renk",
     "angle": "Yön",
     "reset": "Renk ayarını sıfırla"
+  },
+  "moodPresets": {
+    "title": "Hazır atmosferler",
+    "description": "Bir müzik miksi ve isteğe bağlı arka plan seçin, ardından her ayarı ayrı ayrı düzenleyin.",
+    "music": "Müzik miksini uygula",
+    "background": "Arka planı uygula",
+    "apply": "Seçimleri uygula",
+    "reset": "Varsayılanları geri yükle",
+    "listen": "{{name}} dinle",
+    "stop": "{{name}} durdur",
+    "backgroundPreview": "Arka plan önizlemesi: {{name}}",
+    "overridesKept": "Müzik, sessizlik ve kartlar için kişisel ayarlarınız korunur.",
+    "names": {
+      "classic": "Klasik Yarışma",
+      "elegant": "Zarif",
+      "fun-playful": "Eğlenceli ve Neşeli",
+      "dramatic": "Dramatik"
+    }
   }
 }

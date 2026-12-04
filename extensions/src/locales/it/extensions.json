@@ -1294,5 +1294,23 @@
     "secondColor": "Secondo colore",
     "angle": "Direzione",
     "reset": "Ripristina colore"
+  },
+  "moodPresets": {
+    "title": "Atmosfere predefinite",
+    "description": "Scegli un mix musicale e uno sfondo facoltativo, poi modifica le singole impostazioni secondo le tue esigenze.",
+    "music": "Applica il mix musicale",
+    "background": "Applica lo sfondo",
+    "apply": "Applica le scelte",
+    "reset": "Ripristina i valori predefiniti",
+    "listen": "Ascolta {{name}}",
+    "stop": "Interrompi {{name}}",
+    "backgroundPreview": "Anteprima dello sfondo: {{name}}",
+    "overridesKept": "Le impostazioni personali di musica, silenzio e schede vengono mantenute.",
+    "names": {
+      "classic": "Quiz televisivo classico",
+      "elegant": "Elegante",
+      "fun-playful": "Divertente e giocoso",
+      "dramatic": "Drammatico"
+    }
   }
 }

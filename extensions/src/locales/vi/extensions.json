@@ -1294,5 +1294,23 @@
     "secondColor": "Màu thứ hai",
     "angle": "Hướng",
     "reset": "Đặt lại màu"
+  },
+  "moodPresets": {
+    "title": "Bầu không khí có sẵn",
+    "description": "Chọn bản phối nhạc và nền tùy chọn, sau đó điều chỉnh riêng từng thiết lập theo nhu cầu.",
+    "music": "Áp dụng bản phối nhạc",
+    "background": "Áp dụng nền",
+    "apply": "Áp dụng lựa chọn",
+    "reset": "Khôi phục mặc định",
+    "listen": "Nghe thử {{name}}",
+    "stop": "Dừng {{name}}",
+    "backgroundPreview": "Xem trước nền: {{name}}",
+    "overridesKept": "Các thiết lập riêng về nhạc, im lặng và thẻ của bạn được giữ nguyên.",
+    "names": {
+      "classic": "Trò chơi truyền hình cổ điển",
+      "elegant": "Thanh lịch",
+      "fun-playful": "Vui nhộn",
+      "dramatic": "Kịch tính"
+    }
   }
 }

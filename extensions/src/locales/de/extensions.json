@@ -1294,5 +1294,23 @@
     "secondColor": "Zweite Farbe",
     "angle": "Richtung",
     "reset": "Farbanpassung zurücksetzen"
+  },
+  "moodPresets": {
+    "title": "Stimmungsvorlagen",
+    "description": "Wähle einen Musikmix und optional einen Hintergrund. Einzelne Einstellungen kannst du anschließend anpassen.",
+    "music": "Musikmix anwenden",
+    "background": "Hintergrund anwenden",
+    "apply": "Auswahl anwenden",
+    "reset": "Standardwerte wiederherstellen",
+    "listen": "{{name}} anhören",
+    "stop": "{{name}} stoppen",
+    "backgroundPreview": "Hintergrundvorschau: {{name}}",
+    "overridesKept": "Deine individuellen Einstellungen für Musik, Stille und Karten bleiben erhalten.",
+    "names": {
+      "classic": "Klassische Quizshow",
+      "elegant": "Elegant",
+      "fun-playful": "Fröhlich und verspielt",
+      "dramatic": "Dramatisch"
+    }
   }
 }
