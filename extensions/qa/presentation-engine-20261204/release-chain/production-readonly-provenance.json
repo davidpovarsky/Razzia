@@ -1,0 +1,14 @@
+{
+  "readOnly": true,
+  "productionMutation": false,
+  "container": "8c5bfe39a659cce84ba4dd83752a953b5c98f8dbaa9dcca49a366df8183b8339",
+  "image": "sha256:d1be77321d4e3330c1f19ef1995ae6fa4747b205feb5cfd8c26742ab375c4131",
+  "predecessorVerified": true,
+  "bindings": {
+    "priorDeploymentReceiptSha256": "8abe8f0f886b53adbe9678c142ff990deb8da19923bec776a615c1cc8b4ae13d",
+    "priorUpgradeQualificationSha256": "ed175be95a78408f9abe6893d020876cf163bf8190929f51550d4c82745fbb3e",
+    "priorUpgradeManifestSha256": "8d8f9c64ebdc27ab9c9b942dda2e4abe99418e3266a0ee857dd701fde5320716",
+    "predecessorChainSha256": "46d0307c8af8c2ac656662d12c88f55f5b1597a3cbc2e98b486d28e989c3aa8b"
+  },
+  "observedAt": 1796392550.7538526
+}
