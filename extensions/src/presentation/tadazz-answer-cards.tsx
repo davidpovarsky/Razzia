@@ -1,6 +1,7 @@
 import { PlatformButton } from "./platform-controls"
 import {
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -57,6 +58,12 @@ export interface TadazzSurveyCardsProps {
   percentages?: Record<number, number>
   resultStage?: boolean
   serverRevealStartedAt?: number
+  /** An authoritative reveal owner supplies progress; no local RAF is started. */
+  revealState?: RevealTimelineState
+  /** Freeze authored entrance motion while the controlled reveal is paused. */
+  revealPaused?: boolean
+  /** Seek authored CSS entrance motion from the same authoritative clock. */
+  revealElapsedMs?: number
   epochKey: string
   selectedKey?: number | null
   onSubmit?: (index: number) => void
@@ -85,6 +92,9 @@ export function TadazzSurveyCards({
   percentages,
   resultStage = false,
   serverRevealStartedAt,
+  revealState,
+  revealPaused = false,
+  revealElapsedMs,
   epochKey,
   selectedKey = null,
   onSubmit,
@@ -98,6 +108,7 @@ export function TadazzSurveyCards({
   resultsAriaLabel,
   className,
 }: TadazzSurveyCardsProps) {
+  const cardsRef = useRef<HTMLDivElement>(null)
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({})
   const target = useMemo(
     () =>
@@ -116,6 +127,7 @@ export function TadazzSurveyCards({
     null,
   )
   const lastResetEpochRef = useRef<string | null>(null)
+  const controlledReveal = revealState !== undefined
 
   useEffect(() => {
     setImageErrors({})
@@ -131,7 +143,7 @@ export function TadazzSurveyCards({
   }, [])
 
   useEffect(() => {
-    if (!resultStage) {
+    if (!resultStage || controlledReveal) {
       return
     }
 
@@ -190,6 +202,7 @@ export function TadazzSurveyCards({
   }, [
     epochKey,
     resultStage,
+    controlledReveal,
     serverRevealStartedAt,
     target,
     reduceMotion,
@@ -214,21 +227,52 @@ export function TadazzSurveyCards({
   )
   const leaders = new Set(ranking.winners.map((w) => w.answerIndex))
   const currentReveal =
-    revealEpoch === epochKey
+    revealState ??
+    (revealEpoch === epochKey
       ? reveal
       : {
           stage: "animating" as const,
           progress: 0,
           isRevealed: false,
           displayPercentages: {} as Record<number, number>,
-        }
+        })
   const isFinal = resultStage && currentReveal.isRevealed
   const slot = resultStage
     ? animations.resultsRevealEntrance
     : animations.answerEntrance
 
+  useLayoutEffect(() => {
+    if (
+      !resultStage ||
+      !controlledReveal ||
+      revealElapsedMs === undefined ||
+      !Number.isFinite(revealElapsedMs)
+    ) {
+      return
+    }
+
+    // Reconstruct a paused result at its real position, rather than freezing a
+    // fresh entrance at transparent zero. The reveal owner supplies every sample.
+    for (const animation of cardsRef.current?.getAnimations({
+      subtree: true,
+    }) ?? []) {
+      animation.currentTime = Math.max(0, revealElapsedMs)
+    }
+  }, [
+    controlledReveal,
+    epochKey,
+    resultStage,
+    revealElapsedMs,
+    reduceMotion,
+    slot.preset,
+    slot.durationMs,
+    slot.staggerMs,
+    slot.timing,
+  ])
+
   return (
     <div
+      ref={cardsRef}
       role="group"
       aria-label={resultStage ? resultsAriaLabel : choicesAriaLabel}
       className={`tdz-answer-cards ${className ?? ""}`}
@@ -269,7 +313,15 @@ export function TadazzSurveyCards({
                 onSubmit?.(index)
               }
             }}
-            style={animated ? motionStyle(slot, index) : undefined}
+            style={
+              animated
+                ? {
+                    ...motionStyle(slot, index),
+                    animationPlayState:
+                      resultStage && revealPaused ? "paused" : undefined,
+                  }
+                : undefined
+            }
             className={clsx(
               "tdz-answer-card disabled:opacity-100",
               animated && "tdz-answer-card--motion",
@@ -278,7 +330,7 @@ export function TadazzSurveyCards({
               isLeader && "tdz-answer-card--leader",
             )}
             aria-pressed={!resultStage ? isSelected : undefined}
-            aria-label={`${index + 1}. ${caption}${resultStage ? `, ${votes}${votesLabel ? ` ${votesLabel(votes)}` : ""}, ${target[index] ?? 0}%` : ""}`}
+            aria-label={`${index + 1}. ${caption}${resultStage ? `, ${votes}${votesLabel ? ` ${votesLabel(votes)}` : ""}, ${percent ?? 0}%` : ""}`}
           >
             <span className="tdz-answer-card__number" aria-hidden="true">
               {index + 1}

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { TadazzQuestionFrame, TadazzSurveyCards } from "./tadazz-answer-cards"
+import { calculateRevealState } from "./reveal-timeline"
 
 const answers = [
   "Pirate",
@@ -79,6 +80,56 @@ describe("Tadazz reusable survey layout", () => {
     )
     expect(html).toContain('aria-label="Available responses"')
     expect(html).not.toContain("Audience favourite")
+  })
+  it("uses controlled progress immediately and keeps aria percentages in step", () => {
+    const revealState = calculateRevealState(
+      {
+        timelineKey: "paused-poll",
+        targetPercentages: { 0: 80, 1: 20 },
+        startedAt: 0,
+      },
+      1500,
+    )
+    const html = renderToStaticMarkup(
+      createElement(TadazzSurveyCards, {
+        answers: answers.slice(0, 2),
+        responses: [8, 2],
+        epochKey: "paused-poll",
+        resultStage: true,
+        revealState,
+        revealPaused: true,
+        leaderLabel: "Audience favourite",
+      }),
+    )
+    expect(html).toContain('aria-label="1. Pirate, 8, 70%"')
+    expect(html).toContain('data-testid="tadazz-percent-0">70%')
+    expect(html).toContain("width:70%")
+    expect(html).not.toContain("Audience favourite")
+    expect(html).not.toContain('data-leader="true"')
+  })
+  it("reveals the controlled favourite only at the platform milestone", () => {
+    const render = (elapsed: number) =>
+      renderToStaticMarkup(
+        createElement(TadazzSurveyCards, {
+          answers: answers.slice(0, 2),
+          responses: [8, 2],
+          epochKey: "poll",
+          resultStage: true,
+          revealState: calculateRevealState(
+            {
+              timelineKey: "poll",
+              targetPercentages: { 0: 80, 1: 20 },
+              startedAt: 0,
+              reducedMotion: true,
+            },
+            elapsed,
+          ),
+          leaderLabel: "Audience favourite",
+        }),
+      )
+    expect(render(2999)).not.toContain("Audience favourite")
+    expect(render(3000)).toContain("Audience favourite")
+    expect(render(3000)).not.toContain("Correct answer")
   })
   it("frames the question independently from the answers", () => {
     const html = renderToStaticMarkup(
