@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import type { AudioExtras } from "../../../core/quiz-extras"
 import type { SoundtrackSlotId } from "../../../core/constants"
 import type { CardAudioOverrides } from "../../../core/card-appearance"
@@ -66,14 +73,19 @@ export function useCatalogueAudio({
     [resolved, slot, cardAudioCues, sceneAudio],
   )
 
-  useEffect(() => {
-    effect.current?.pause()
-    effect.current?.removeAttribute("src")
-    effect.current?.load()
-    setClosedScreenKey(null)
-    playedActions.current.clear()
-    lastEffect.current = { url: "", at: 0 }
-  }, [screenKey])
+  // Native stages emit entrance cues during layout effects. Dispose the old
+  // screen during layout cleanup, before the next stage can start its cue.
+  useLayoutEffect(
+    () => () => {
+      effect.current?.pause()
+      effect.current?.removeAttribute("src")
+      effect.current?.load()
+      setClosedScreenKey(null)
+      playedActions.current.clear()
+      lastEffect.current = { url: "", at: 0 }
+    },
+    [screenKey],
+  )
 
   useEffect(() => {
     if (!enabled || !track || closed) {
