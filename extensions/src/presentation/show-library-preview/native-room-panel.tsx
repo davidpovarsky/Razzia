@@ -16,6 +16,7 @@ import {
   RoomQrCode as QRCodeSVG,
 } from "../room-join/view"
 import { useOnClickOutside } from "../../../../packages/web/src/hooks/useOnClickOutside"
+import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 
 /** Exact original room panel, with host authority supplied by the live wrapper. */
 export function NativeRazziaRoomPanel({
@@ -265,6 +266,8 @@ export function NativeClassicLobbyPanel({
     const roster = fullShowData?.roster ?? []
     const instructions = fullShowData?.instructions ?? []
     const hasDetails = roster.length > 0 || instructions.length > 0
+    const familyRoster =
+      theme?.definition.id === "family-mixup" && publicPlayers.length > 0
 
     return (
       <div
@@ -272,8 +275,12 @@ export function NativeClassicLobbyPanel({
         data-testid="tadazz-screen-lobby"
         data-join-mode="phone-only"
         data-has-details={hasDetails}
+        data-family-roster={familyRoster || undefined}
       >
         <section className="tz-phone-lobby-card" aria-labelledby={phoneHeadingId}>
+          {familyRoster && (
+            <img className="tz-phone-lobby-logo" src={TADAZZ_PRODUCT_LOGO_URL} alt="" />
+          )}
           <h1 className="tz-phone-lobby-title" id={phoneHeadingId}>
             {join.dialNumber
               ? tx("seating.call", "CALL TO JOIN")

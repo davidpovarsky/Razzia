@@ -231,6 +231,18 @@
 .tz-phone-lobby[data-has-details="true"] .tz-phone-lobby-card {
   top: 50px;
 }
+.tz-phone-lobby[data-family-roster] .tz-phone-lobby-card {
+  inset-inline: 250px;
+  padding-inline: 180px;
+}
+.tz-phone-lobby-logo {
+  position: absolute;
+  inset-block-start: 28px;
+  inset-inline-end: 25px;
+  width: 147px;
+  height: 95px;
+  object-fit: contain;
+}
 .tz-phone-lobby-title {
   margin: 0;
   color: inherit;

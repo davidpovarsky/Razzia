@@ -54,7 +54,7 @@ export function PreviewTimeline({
     return null
   }
 
-  const seek = (target: number) => {
+  const seek = (target: number, keepPlaying = false) => {
     const next = stops[target]
 
     if (next && canSeekChapter(session, next)) {
@@ -65,7 +65,7 @@ export function PreviewTimeline({
       requested.current = target
       setPendingIndex(target)
       const continuePlaying =
-        session.source.kind === "published-demo" &&
+        (keepPlaying || session.source.kind === "published-demo") &&
         !session.snapshot().clock.paused
       void run(async (s, signal) => {
         await s.seekChapter(next.id, signal)
@@ -86,9 +86,38 @@ export function PreviewTimeline({
   }
   const inputIndex = pendingIndex ?? index
   const inputChapter = stops[inputIndex] ?? chapter
+  const accountRehearsal = session.source.kind === "account-owned"
+  const slides = accountRehearsal
+    ? stops.flatMap((item, n) =>
+        item.authoredKey !== stops[n - 1]?.authoredKey &&
+        canSeekChapter(session, item)
+          ? [{ chapter: item, index: n }]
+          : [],
+      )
+    : []
+  const activeSlide = slides.find(
+    (entry) => entry.chapter.authoredKey === inputChapter.authoredKey,
+  )
 
   return (
     <div className="game-preview-timeline">
+      {slides.length > 1 && (
+        <select
+          className="game-preview-slide-picker"
+          aria-label={text("chapters")}
+          data-testid="game-preview-slide-picker"
+          disabled={controller.pending}
+          value={activeSlide?.index ?? ""}
+          onChange={(event) => seek(Number(event.currentTarget.value), true)}
+        >
+          {!activeSlide && <option value="">{text("chapters")}</option>}
+          {slides.map((entry, position) => (
+            <option key={entry.chapter.id} value={entry.index}>
+              {position + 1}. {entry.chapter.title}
+            </option>
+          ))}
+        </select>
+      )}
       <div className="game-preview-segments" aria-hidden="true">
         {stops.map((item, n) => (
           <span key={item.id} data-passed={n <= index || undefined} />

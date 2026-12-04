@@ -2707,7 +2707,8 @@
   white-space: nowrap;
   text-align: center;
 }
-.tzv4-stage[data-original-family] [data-v4-choice] > .answer-card {
+.tzv4-stage[data-original-family]:not([data-original-family="family-mixup"])
+  [data-v4-choice] > .answer-card {
   /* Reserve the same strip before and after the result is revealed. */
   padding-block-start: 28px !important;
 }

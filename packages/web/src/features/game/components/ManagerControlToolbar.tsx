@@ -6,11 +6,14 @@ import {
   type ActiveSceneData,
   type ExtensionCommand,
   type ExtensionStateEnvelope,
+  type SceneConfig,
+  type TimelineItem,
 } from "@razzia/extensions/core"
 import { formatHistoryItem } from "@razzia/extensions/presentation"
 import {
   AlertDialog,
   Button,
+  Dialog,
   PlatformScope,
   HostDisplayControls,
   PresentationControls,
@@ -22,7 +25,7 @@ import HostShortcutsDialog from "@razzia/web/features/game/components/HostShortc
 import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
 import { useSocket } from "@razzia/web/features/game/contexts/socket-context"
 import { isManagedClientMode } from "@razzia/web/lib/managed-client-session"
-import { History, LogOut, SkipForward } from "lucide-react"
+import { History, ListOrdered, LogOut, SkipForward } from "lucide-react"
 import { useCallback, useMemo, useState, type CSSProperties } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -122,6 +125,8 @@ export const ManagerControlToolbar = ({
   const { socket } = useSocket()
   const [isPending, setIsPending] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [jumpOpen, setJumpOpen] = useState(false)
+  const [jumpTarget, setJumpTarget] = useState<number>()
   const [restartConfirmOpen, setRestartConfirmOpen] = useState(false)
   const [selectedHistoryIndex, setSelectedHistoryIndex] = useState<
     number | null
@@ -170,6 +175,26 @@ export const ManagerControlToolbar = ({
   const isQuestionStage = !isScene && !isInterlude
   const canEndTimer = isQuestionStage && statusName === STATUS.SELECT_ANSWER
   const isPaused = Boolean(extensionState?.pause?.paused)
+  const currentStepIndex = (
+    extensionState?.extras.activeTimelineStep as { stepIndex?: number } | undefined
+  )?.stepIndex
+  const timeline = extensionState?.extras.timeline as TimelineItem[] | undefined
+  const scenes = extensionState?.extras.scenes as Record<string, SceneConfig> | undefined
+  let questionOrdinal = 0
+  const jumpTargets = timeline?.flatMap((item, index) => {
+    if (item.kind === "question") questionOrdinal += 1
+    if (currentStepIndex === undefined || index <= currentStepIndex) return []
+    const scene = item.kind === "question" ? undefined : scenes?.[item.sceneId]
+    return [{
+      index,
+      id: item.id,
+      label:
+        item.kind === "question"
+          ? t("extensions:host.questionNum", { num: questionOrdinal })
+          : ((scene && "title" in scene && scene.title) ||
+            t("extensions:host.slideNum", "Slide {{num}}", { num: index + 1 })),
+    }]
+  }) ?? []
 
   const sendCommand = useCallback(
     (
@@ -549,6 +574,73 @@ export const ManagerControlToolbar = ({
             copied={copiedDisplay}
             onPresent={onPresent}
           />
+
+          {currentStepIndex !== undefined && jumpTargets.length > 0 && (
+            <Dialog
+              title={t("extensions:host.jumpToSlide", "Jump to slide")}
+              description={t(
+                "extensions:host.jumpToSlideConfirm",
+                "This skips the slides in between and ends any vote still open. Scores already earned are kept.",
+              )}
+              open={jumpOpen}
+              onOpenChange={(open) => {
+                setJumpOpen(open)
+                setJumpTarget(undefined)
+              }}
+              trigger={
+                <Button
+                  size="sm"
+                  disabled={isPending || isPaused}
+                  data-testid="host-jump-to-slide"
+                  className="flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/20 px-3 py-1.5 text-xs font-semibold text-white"
+                >
+                  <ListOrdered className="size-4 shrink-0" aria-hidden="true" />
+                  {t("extensions:host.jumpToSlide", "Jump to slide")}
+                </Button>
+              }
+            >
+              <form
+                className="grid gap-4"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  if (
+                    epoch === undefined ||
+                    isPaused ||
+                    jumpTarget === undefined ||
+                    !jumpTargets.some(({ index }) => index === jumpTarget)
+                  ) return
+                  sendCommand({
+                    action: "JUMP_TIMELINE",
+                    payload: { stepIndex: jumpTarget, fromIndex: currentStepIndex, epoch },
+                  })
+                  setJumpOpen(false)
+                }}
+              >
+                <select
+                  aria-label={t("extensions:host.jumpToSlide", "Jump to slide")}
+                  data-testid="host-jump-target"
+                  className="bg-background text-foreground rounded-lg border px-3 py-2"
+                  value={jumpTarget ?? ""}
+                  onChange={(event) => setJumpTarget(Number(event.currentTarget.value))}
+                >
+                  <option value="" disabled>
+                    {t("extensions:host.chooseSlide", "Choose a slide")}
+                  </option>
+                  {jumpTargets.map(({ id, index, label }) => (
+                    <option key={id} value={index}>{index + 1}. {label}</option>
+                  ))}
+                </select>
+                <Button
+                  type="submit"
+                  className="justify-self-end"
+                  disabled={isPending || isPaused || jumpTarget === undefined ||
+                    !jumpTargets.some(({ index }) => index === jumpTarget)}
+                >
+                  {t("extensions:host.jumpToSlide", "Jump to slide")}
+                </Button>
+              </form>
+            </Dialog>
+          )}
 
           {/* Exit Button with confirmation when game in progress */}
           {isLobby || isFinished ? (

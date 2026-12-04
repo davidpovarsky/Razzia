@@ -268,6 +268,8 @@ function FamilyAnswers({
                   minFontSize={data.questionImage && !hasImages ? 24 : 12}
                 />
               )}
+            </span>
+            <span className="fm-choice-results">
               <span className="fm-result-line">
                 <span
                   className="result-percentage tz-result-number"
