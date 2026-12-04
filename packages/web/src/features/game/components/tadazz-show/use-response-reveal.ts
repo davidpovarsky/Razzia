@@ -114,24 +114,26 @@ export function useResponseReveal(
 
   const clientStartedAtRef = useRef(0)
   const [prevQuestionKey, setPrevQuestionKey] = useState(currentQuestionKey)
+  const initialElapsedMs =
+    resultPlaybackElapsed(extensionState, serverClockOffset) ?? 0
+  const [elapsedMs, setElapsedMs] = useState(initialElapsedMs)
   const [timelineState, setTimelineState] = useState(() => {
-    const startedAt = revealDistribution?.revealStartedAt ?? Date.now()
-
     return calculateRevealState(
       {
         timelineKey,
         targetPercentages,
-        startedAt,
+        startedAt: 0,
         reducedMotion: prefersReducedMotion,
         isSurvey,
       },
-      startedAt,
+      initialElapsedMs,
     )
   })
 
   // Clear old answer bars, coloring, and animation state immediately on question or epoch changes
   if (prevQuestionKey !== currentQuestionKey) {
     setPrevQuestionKey(currentQuestionKey)
+    setElapsedMs(0)
 
     setTimelineState(
       calculateRevealState(
@@ -182,6 +184,7 @@ export function useResponseReveal(
       )
 
       setTimelineState(nextState)
+      setElapsedMs(elapsed)
 
       // Trigger SFX on transition into revealed stage (only when not managed by GameWrapper's AudioCuePlayer)
       if (
@@ -226,5 +229,6 @@ export function useResponseReveal(
     revealDistribution,
     targetPercentages,
     timelineState,
+    elapsedMs,
   }
 }
