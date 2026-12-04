@@ -37,7 +37,7 @@ function Fixture() {
     showTrack: null,
     audioExtras: audio,
   })
-  const { playEffect } = useCatalogueAudio({
+  const { playEffect, audioPlayer } = useCatalogueAudio({
     enabled: true,
     slot: "question",
     screenKey: props.screenKey ?? "initial",
@@ -45,9 +45,34 @@ function Fixture() {
   })
   const emit = (name: string) =>
     playEffect(name, `native-qa:${props.epoch}:${name}`)
-  ;(window as any).nativeQa = { ready: true }
+  ;(window as any).nativeQa = { ready: true, emit }
   return (
     <>
+      {audioPlayer}
+      <button
+        data-testid="participant-cue"
+        onClick={() => emit("answer-submitted")}
+      >
+        Participant cue
+      </button>
+      <button
+        data-testid="foreign-cue"
+        onClick={() =>
+          window.dispatchEvent(
+            new CustomEvent("tadazz:sfx", {
+              detail: { name: "top-pick-reveal", identity: "foreign-surface" },
+            }),
+          )
+        }
+      >
+        Foreign cue
+      </button>
+      <button data-testid="gallery-timer" onClick={() => emit("timer-ended")}>
+        Gallery timer
+      </button>
+      <button data-testid="native-close" onClick={() => root.unmount()}>
+        Close
+      </button>
       <button
         data-testid="old-screen-cue"
         onClick={() => emit("top-pick-reveal")}
@@ -73,4 +98,5 @@ function Fixture() {
     </>
   )
 }
-createRoot(document.getElementById("root")!).render(<Fixture />)
+const root = createRoot(document.getElementById("root")!)
+root.render(<Fixture />)

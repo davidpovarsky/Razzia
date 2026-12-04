@@ -238,14 +238,56 @@ try {
         ),
       ),
     }
-    await page.goto(origin + (mode.includes("pending") ? "?slow=1" : ""))
+    await page.goto(
+      origin +
+        (mode.includes("pending")
+          ? "?slow=1"
+          : mode.includes("fade")
+            ? "?fade=1"
+            : ""),
+    )
     await page.waitForFunction(() => window.catalogueTransport?.ready)
     verify(
       "Authored gallery transport mounts silently",
       (await snap()).every((a) => a.paused),
       await snap(),
     )
-    if (mode.includes("mute")) {
+    if (mode.includes("fade")) {
+      const isScene = mode.includes("scene")
+      await page.getByTestId(isScene ? "start-scene" : "start-stage").click()
+      await page.waitForFunction(
+        (offset) =>
+          window.__audioEvidence.audios.some(
+            (a) =>
+              !a.paused && a.currentTime > offset + 0.04 && a.readyState >= 2,
+          ),
+        isScene ? 3.5 : 2,
+        { polling: 10 },
+      )
+      const initial = (await snap()).find((a) => !a.paused && a.time > 0)
+      const target = isScene ? 0.875 : 1
+      verify(
+        "Authored fade begins below final gain",
+        initial && initial.volume < target * 0.6,
+        { initial, target },
+      )
+      await delay(400)
+      const middle = (await snap()).find((a) => !a.paused && a.time > 0)
+      verify(
+        "Authored fade gain rises while media advances",
+        middle.volume > initial.volume &&
+          middle.volume < target &&
+          middle.time > initial.time,
+        { initial, middle, target },
+      )
+      await delay(1000)
+      const settled = (await snap()).find((a) => !a.paused && a.time > 0)
+      verify(
+        "Authored fade reaches calibrated target",
+        Math.abs(settled.volume - target) < 0.02,
+        { settled, target },
+      )
+    } else if (mode.includes("mute")) {
       await page.getByTestId("start-stage").click()
       await page.waitForFunction(
         () =>
@@ -546,6 +588,63 @@ try {
         .every((a) => a.paused),
       await snap(),
     )
+    if (mode.includes("catalogue-shared")) {
+      await page.getByTestId("participant-cue").click()
+      await page.waitForFunction(
+        () =>
+          window.__audioEvidence.audios.some(
+            (a) =>
+              a.getAttribute("src") === "/sounds/tadazz-confirm-20261108.mp3" &&
+              !a.paused &&
+              a.currentTime > 0.025 &&
+              a.volume > 0,
+          ),
+        null,
+        { polling: 10 },
+      )
+      verify(
+        "Shared gallery owner preserves participant effects",
+        true,
+        await snap(),
+      )
+      const count = await page.evaluate(
+        () => window.__audioEvidence.plays.length,
+      )
+      await page.getByTestId("foreign-cue").click()
+      await delay(100)
+      verify(
+        "Foreign surface events cannot trigger gallery audio",
+        (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+          count,
+        await snap(),
+      )
+      await page.getByTestId("gallery-timer").click()
+      await delay(100)
+      verify(
+        "Shared gallery owner still suppresses timer completion",
+        (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+          count,
+        await snap(),
+      )
+      await page.getByTestId("native-close").click()
+      await delay(100)
+      verify(
+        "Shared gallery owner releases all channels",
+        (await snap()).every((a) => a.paused && !a.src),
+        await snap(),
+      )
+      const closedCount = await page.evaluate(
+        () => window.__audioEvidence.plays.length,
+      )
+      await page.evaluate(() => window.nativeQa.emit("answer-submitted"))
+      await delay(120)
+      verify(
+        "A late callback from a closed preview cannot restart audio",
+        (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
+          closedCount && (await snap()).every((a) => a.paused && !a.src),
+        await snap(),
+      )
+    }
   } else {
     await page.goto(origin)
     await page.waitForFunction(() => window.audioQa?.ready)

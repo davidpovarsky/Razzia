@@ -1,0 +1,97 @@
+{
+  "mode": "catalogue-transport-fade-stage-baseline",
+  "browserName": "chromium",
+  "sections": [
+    "effects",
+    "scopes",
+    "music",
+    "cues",
+    "controls",
+    "duration"
+  ],
+  "effectStart": 0,
+  "sourceSha256": "1dc04e9859d725a80d1f964e6d86e1387f063dce8c4c87b6e70fd4a59bc975f2",
+  "startedAt": "2026-12-04T13:32:30.770Z",
+  "catalogueSources": {
+    "hook": "5f591b03bd49b6f3c46799268f9659638cfdab58fed1f9a46d2498d00f25aa75",
+    "resolver": "b925b33764dc9d6e95e7226c1218de789816b5ab2725801b91f3aeef1aa2f453"
+  },
+  "ok": false,
+  "failure": "Error: Authored fade begins below final gain",
+  "failureAudio": [
+    {
+      "i": 0,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "time": 2.055326,
+      "duration": 32.306271,
+      "paused": false,
+      "ended": false,
+      "volume": 1,
+      "ready": 4
+    }
+  ],
+  "playCalls": [
+    {
+      "at": 1179.9000000357628,
+      "src": "/tadazz-show/music/cutie-patootie.mp3",
+      "volume": 1,
+      "timeAtPlay": 2,
+      "samples": [
+        {
+          "event": "timeupdate",
+          "at": 1188,
+          "time": 2,
+          "ready": 0,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "timeupdate",
+          "at": 1496.300000011921,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        },
+        {
+          "event": "playing",
+          "at": 1496.7000000476837,
+          "time": 2,
+          "ready": 4,
+          "paused": false,
+          "ended": false,
+          "volume": 1
+        }
+      ],
+      "resolvedAt": 1497
+    }
+  ],
+  "checks": [
+    {
+      "name": "Authored gallery transport mounts silently",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Authored fade begins below final gain",
+      "ok": false,
+      "evidence": {
+        "initial": {
+          "i": 0,
+          "src": "/tadazz-show/music/cutie-patootie.mp3",
+          "time": 2.04715,
+          "duration": 32.306271,
+          "paused": false,
+          "ended": false,
+          "volume": 1,
+          "ready": 4
+        },
+        "target": 1
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-04T13:32:32.407Z"
+}

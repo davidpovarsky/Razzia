@@ -99,3 +99,15 @@ Product c9a35bacef2775c9ced9acc9e3c471da588ce5f8 fixes a reproduced mid-excerpt 
 The existing hook now matches central-player mute semantics. Once background playback has started, mute keeps its existing element and deadline running at zero gain and cancels effects. Unmute restores gain without seeking or another play request. A never-activated mount/hover remains silent. The historical UI receipts above observed the former pause-on-mute implementation; silence remains required, while the new mute-clock receipts establish uninterrupted timing.
 
 Nine authored-transport assertions pass per browser (five mid-excerpt, four expiry while muted). Eleven actual Royal Quiz UI assertions also pass per browser: silent mount/hover, explicit Start, mid-voting mute continuity, manual mute retained through Replay/Start, restored gain, audible Replay, and source release on Close. There are twenty successful assertions per browser, including setup/teardown. No page errors were recorded. They establish real decoded media time and gain, not perceptual listening or a production deployment.
+
+## Catalogue now uses the shared audio player
+
+Product commit: `e3df4c47da969fa8252d6ff81d2d20bcc5790b3a`.
+
+The catalogue adapter now renders the existing shared `AudioCuePlayer`; it no longer owns an `Audio` element or playback timers. Authored stage and scene fades, offsets, maximum duration, pending-play cancellation, mute continuity and effect cleanup therefore use the same transport as the editor and live renderer. The adapter only forwards toolbar state and semantic events through its own local event target. Shared-player optional props preserve the existing default callers. Cue context is refreshed during render so a native layout-effect entrance cue sees the current controls and theme.
+
+The preserved Chromium baselines show both authored 1200 ms fades starting at full gain. The corrected stage and scene probes observe low initial gain, rising gain and media time, calibrated final volume, and complete cleanup. All 39 existing transport and native-transition assertions pass on Chromium and WebKit. Actual catalogue UI sequences add 20 assertions per browser: Royal mute and replay (11), Royal result-cue transition (5), and fresh Family replay (4).
+
+The isolated native supplement repeats seven transition assertions and adds one late-callback-after-close assertion. Its retained callback cannot create audio after unmount. Foreign window effects cannot leak into the isolated player, and the gallery timer-ending effect remains suppressed. There are therefore **60 distinct successful assertions per browser**, not 67; the index records the overlap explicitly. The 28 resolver unit tests also pass.
+
+Receipts are listed under `sharedCataloguePlayer` in `acceptance.json`. They include real decoded media, advancing `currentTime`, nonzero gain, play promise results, and source hashes. This is controlled local browser acceptance, not a production release, physical Safari verification, or human listening approval.

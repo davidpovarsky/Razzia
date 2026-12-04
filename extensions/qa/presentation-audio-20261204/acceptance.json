@@ -618,5 +618,191 @@
       "catalogue-transport-mute-expiry-baseline-chromium.json"
     ],
     "semantics": "Never-activated mount stays silent. Once started, mute preserves background media/deadline at zero gain and cancels one-shots; unmute restores gain without restarting."
+  },
+  "sharedCataloguePlayer": {
+    "productCommit": "e3df4c47da969fa8252d6ff81d2d20bcc5790b3a",
+    "baseAssertionsPerBrowser": 59,
+    "nativeSupplementAssertionsPerBrowser": 8,
+    "nativeSupplementOverlapPerBrowser": 7,
+    "distinctCoveredAssertionsPerBrowser": 60,
+    "unitTests": {
+      "passed": 28,
+      "receipt": "catalogue-shared-policy-unit.log"
+    },
+    "cases": [
+      {
+        "receipt": "catalogue-transport-fade-stage-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-fade-scene-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-duration-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-offset-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 4,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-pending-valid-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 4,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-mute-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-mute-expiry-shared-acceptance-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 4,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "native-transition-catalogue-shared-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 7,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "native-transition-catalogue-shared-late-chromium.json",
+        "browser": "chromium",
+        "passedAssertions": 8,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-shared-mute-clock-chromium-royal-quiz.json",
+        "browser": "chromium",
+        "passedAssertions": 11,
+        "playerSha256": null,
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-shared-cue-boundary-chromium-royal-quiz.json",
+        "browser": "chromium",
+        "passedAssertions": 5,
+        "playerSha256": null,
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-shared-replay-chromium-family-mixup.json",
+        "browser": "chromium",
+        "passedAssertions": 4,
+        "playerSha256": null,
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-fade-stage-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-fade-scene-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-duration-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-offset-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 4,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-pending-valid-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 4,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-mute-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-transport-mute-expiry-shared-acceptance-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 4,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "native-transition-catalogue-shared-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 7,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "native-transition-catalogue-shared-late-webkit.json",
+        "browser": "webkit",
+        "passedAssertions": 8,
+        "playerSha256": "01061f255083fcde64771e287a17f07a7b39e1d35a966758abf4a4f35fde80bd",
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-shared-mute-clock-webkit-royal-quiz.json",
+        "browser": "webkit",
+        "passedAssertions": 11,
+        "playerSha256": null,
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-shared-cue-boundary-webkit-royal-quiz.json",
+        "browser": "webkit",
+        "passedAssertions": 5,
+        "playerSha256": null,
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      },
+      {
+        "receipt": "catalogue-shared-replay-webkit-family-mixup.json",
+        "browser": "webkit",
+        "passedAssertions": 4,
+        "playerSha256": null,
+        "hookSha256": "d577135647426d3ef69af1921510a544fa9010d3c64e07a1858aabf119405409"
+      }
+    ],
+    "failedBaselines": [
+      "catalogue-transport-fade-stage-baseline-chromium.json",
+      "catalogue-transport-fade-scene-baseline-chromium.json"
+    ],
+    "scope": "Shared AudioCuePlayer performs all playback; adapter only forwards toolbar state and local semantic events. Existing prior receipts remain versioned evidence, not new runs."
   }
 }

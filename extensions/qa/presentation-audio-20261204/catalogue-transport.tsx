@@ -14,9 +14,11 @@ function Fixture() {
       url: "/tadazz-show/music/cutie-patootie.mp3",
       volume: 0.4,
       loop: true,
-      fadeMs: 0,
+      fadeMs: new URLSearchParams(location.search).has("fade") ? 1200 : 0,
       startOffsetSeconds: 2,
-      maxDurationMs: 1400,
+      maxDurationMs: new URLSearchParams(location.search).has("fade")
+        ? 4000
+        : 1400,
     }
     return value
   }, [])
@@ -28,6 +30,7 @@ function Fixture() {
             url: new URLSearchParams(location.search).has("slow")
               ? "/tadazz-show/music/epic-main-menu.mp3"
               : "/tadazz-show/music/cutie-patootie.mp3",
+            fadeMs: new URLSearchParams(location.search).has("fade") ? 1200 : 0,
             volume: 0.35,
             loop: true,
             startOffsetSeconds: 3.5,
@@ -35,7 +38,7 @@ function Fixture() {
         : undefined,
     [mode],
   )
-  const { musicUrl } = useCatalogueAudio({
+  const { musicUrl, audioPlayer } = useCatalogueAudio({
     enabled,
     slot: mode === "stage" ? "voting" : "leaderboard",
     screenKey: `${mode}:${epoch}`,
@@ -51,6 +54,7 @@ function Fixture() {
     })
   return (
     <>
+      {audioPlayer}
       <button data-testid="start-stage" onClick={() => start("stage")}>
         Start authored stage
       </button>
