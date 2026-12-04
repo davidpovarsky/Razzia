@@ -39,8 +39,10 @@ export async function verifyRevealTiming({
     publish()
   }
   const iframe = page.frameLocator("iframe")
-  const chapter = (kind) =>
-    scenario.chapters.find((c) => c.questionOrdinal === 3 && c.kind === kind)
+  const chapter = (kind, ordinal = 3) =>
+    scenario.chapters.find(
+      (c) => c.questionOrdinal === ordinal && c.kind === kind,
+    )
   const frameChild = () =>
     page.frames().find((f) => f.url().endsWith("/widget"))
   const snapshot = () => frameChild().evaluate(() => window.__revealSnapshot())
@@ -148,9 +150,10 @@ export async function verifyRevealTiming({
   }
   try {
     scenario.selection.context.locale = "en"
-    for (const surface of ["text", "mixed-images"]) {
-      await loadNativeChapter(chapter("answerCards"))
-      if (surface === "mixed-images") {
+    for (const surface of ["text", "mixed-images", "survey-images"]) {
+      const ordinal = surface === "survey-images" ? 4 : 3
+      await loadNativeChapter(chapter("answerCards", ordinal))
+      if (surface !== "text") {
         const prior = await readRecord()
         await openWorkspacePanel(page, "edit")
         const details = iframe.locator(".widget-editor details")
@@ -207,7 +210,9 @@ export async function verifyRevealTiming({
         await iframe.getByTestId("full-show-pause").click()
       await iframe.getByTestId("full-show-demo-reveal").click()
       await iframe
-        .locator('[data-full-show-chapter="' + chapter("results").id + '"]')
+        .locator(
+          '[data-full-show-chapter="' + chapter("results", ordinal).id + '"]',
+        )
         .waitFor()
       const first = await snapshot()
       if (first.paused !== "true")
@@ -219,11 +224,13 @@ export async function verifyRevealTiming({
         (r) => r.answerId === raw.content.frame.choices[1].id,
       )
       const expected =
-        chosen?.correct === true
-          ? "correct"
-          : chosen?.correct === false
-            ? "incorrect"
-            : "survey"
+        raw.content.frame.question.mode === "survey"
+          ? "survey"
+          : chosen?.correct === true
+            ? "correct"
+            : chosen?.correct === false
+              ? "incorrect"
+              : "survey"
       await page.waitForTimeout(3250)
       const pausedEnd = await snapshot()
       const report = {
@@ -321,17 +328,31 @@ export async function verifyRevealTiming({
               ? [String(index)]
               : [],
         )
-        check(
-          surface +
-            ": native image cards reveal stored correctness after 3 seconds",
-          correctIndices.length > 0 &&
-            correctIndices.every((index) =>
-              revealed.nativeVerdicts.some(
-                (v) => v.answerIndex === index && v.correct === "true",
+        if (raw.content.frame.question.mode === "quiz")
+          check(
+            surface +
+              ": native image cards reveal stored correctness after 3 seconds",
+            correctIndices.length > 0 &&
+              correctIndices.every((index) =>
+                revealed.nativeVerdicts.some(
+                  (v) => v.answerIndex === index && v.correct === "true",
+                ),
               ),
-            ),
-          { expected: correctIndices, actual: revealed.nativeVerdicts },
-        )
+            { expected: correctIndices, actual: revealed.nativeVerdicts },
+          )
+        else
+          check(
+            surface +
+              ": actual authored survey never declares a correct answer",
+            correctIndices.length === 0 &&
+              revealed.nativeVerdicts.length === 0 &&
+              revealed.toolbar === "survey",
+            {
+              actual: revealed.nativeVerdicts,
+              toolbar: revealed.toolbar,
+              results: raw.content.frame.results,
+            },
+          )
       }
       await iframe
         .locator(".widget-native-stage")

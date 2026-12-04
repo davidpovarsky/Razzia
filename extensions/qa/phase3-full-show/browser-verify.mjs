@@ -504,6 +504,9 @@ async function scenarioFor(theme, engine) {
       { key: "private-opening", kind: "opening", title: `Opening ${theme}` },
       ...original.cards.map((card, i) => ({
         ...card,
+        ...(revealTimingMode && i === 3
+          ? { kind: "survey", correctAnswers: [] }
+          : {}),
         // Q3 hosts real audio edits across slower browser engines. Other cards
         // retain their short authored timers for automatic progression checks.
         timeSeconds: i === 2 ? 120 : card.timeSeconds,
@@ -1068,7 +1071,7 @@ try {
             )
             assert.equal(outboundDenied.length, 0)
           },
-          180000,
+          revealTimingMode ? 300000 : 180000,
         )
         await prepareHostNavigation(page, "close version-admission context")
         await context.close()
