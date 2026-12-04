@@ -118,8 +118,6 @@ export function useResponseReveal(
       {
         timelineKey,
         targetPercentages,
-        barDurationMs: 800,
-        pauseDurationMs: 250,
         startedAt,
         reducedMotion: prefersReducedMotion,
         isSurvey,
@@ -137,8 +135,6 @@ export function useResponseReveal(
         {
           timelineKey,
           targetPercentages,
-          barDurationMs: 800,
-          pauseDurationMs: 250,
           startedAt: 0,
           reducedMotion: prefersReducedMotion,
           isSurvey,
@@ -151,7 +147,7 @@ export function useResponseReveal(
   useEffect(() => {
     soundPlayedRef.current = false
     clientStartedAtRef.current = Date.now()
-  }, [currentQuestionKey, timelineKey])
+  }, [currentQuestionKey])
 
   useEffect(() => {
     let rafId = 0
@@ -166,8 +162,6 @@ export function useResponseReveal(
         {
           timelineKey,
           targetPercentages,
-          barDurationMs: 800,
-          pauseDurationMs: 250,
           startedAt,
           reducedMotion: prefersReducedMotion,
           isSurvey,

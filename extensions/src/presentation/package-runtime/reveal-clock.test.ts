@@ -13,8 +13,8 @@ describe("host-owned package result milestones", () => {
     expect(stage(0)).toBe("pending")
     expect(stage(199)).toBe("pending")
     expect(stage(200)).toBe("audience")
-    expect(stage(1449)).toBe("audience")
-    expect(stage(1450)).toBe("correct")
+    expect(stage(2999)).toBe("audience")
+    expect(stage(3000)).toBe("correct")
     expect(stage(9000, false)).toBe("audience")
     expect(
       packageRevealStage({
@@ -117,7 +117,7 @@ describe("host-owned package result milestones", () => {
     const correct = packageRevealAudioTransition(audience.state, {
       ...input,
       stage: "correct",
-      elapsedMs: 1451,
+      elapsedMs: 3001,
     })
     expect(correct.cue).toBe("top-pick-reveal")
     expect(

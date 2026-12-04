@@ -430,6 +430,7 @@ export function PackageStage({
         lobby: lobbyData,
         phaseElapsedMs,
         revealStage,
+        reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       }),
       ...(scene.kind === "lobby"
         ? {

@@ -172,8 +172,6 @@ export function TadazzSurveyCards({
         {
           timelineKey: epochKey,
           targetPercentages: target,
-          barDurationMs: 950,
-          pauseDurationMs: 180,
           startedAt,
           reducedMotion: reduceMotion,
           isSurvey,

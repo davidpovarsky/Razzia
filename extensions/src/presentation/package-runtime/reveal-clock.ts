@@ -1,6 +1,8 @@
+import { RESULT_PERCENTAGE_MS } from "../reveal-timeline"
+
 export const PACKAGE_REVEAL_TIMING = {
   audienceMs: 200,
-  correctMs: 1450,
+  correctMs: RESULT_PERCENTAGE_MS,
 } as const
 
 export type PackageRevealStage = "pending" | "audience" | "correct"

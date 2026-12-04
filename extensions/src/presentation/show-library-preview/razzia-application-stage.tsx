@@ -324,7 +324,7 @@ export function RazziaApplicationStage({
                     timelineKey: key,
                     targetPercentages: percentages,
                     startedAt: 0,
-                    reducedMotion: true,
+                    reducedMotion: frame.reducedMotion,
                     isSurvey: card.kind === "survey",
                   },
                   frame.clock.elapsedMs,

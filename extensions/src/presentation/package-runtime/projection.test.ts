@@ -272,6 +272,30 @@ describe("public package scene projection", () => {
     expect(at("correct").answers[1].correct).toBe(true)
   })
 
+  it("samples percentages over three seconds without publishing correctness early", () => {
+    const scene: ShowScene = {
+      kind: "results",
+      key: "result",
+      question,
+      questionType: "single",
+      reveal: { mode: "quiz", counts: [2, 6, 2], solutions: [1] },
+    }
+    const at = (elapsed: number, reducedMotion = false) =>
+      projectPackageScene({
+        scene,
+        serverTime: 18_000,
+        paused: false,
+        revealStage: elapsed < 3000 ? "audience" : "correct",
+        phaseElapsedMs: elapsed,
+        reducedMotion,
+      })
+    expect(at(0).answers[1].percent).toBe(0)
+    expect(at(1500).answers[1].percent).toBe(30)
+    expect(at(2999).answers[1].correct).toBeUndefined()
+    expect(at(3000).answers[1]).toMatchObject({ percent: 60, correct: true })
+    expect(at(0, true).answers[1].percent).toBe(60)
+  })
+
   it("retains the previous snapshot contract and accepts additive presentation metadata", () => {
     const previousSnapshot = {
       roomId: "room",

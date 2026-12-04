@@ -14,6 +14,19 @@ describe("A4: Cinematic Percentage Reveal Timeline & Reducer (Maya V3)", () => {
     startedAt: 10000,
   }
 
+  it("uses the platform three-second milestone by default", () => {
+    const options = {
+      timelineKey: "q:1",
+      targetPercentages: { 0: 100, 1: 0 },
+      startedAt: 10000,
+    }
+    expect(calculateRevealState(options, 10000).displayPercentages[0]).toBe(0)
+    expect(calculateRevealState(options, 11500).isRevealed).toBe(false)
+    expect(calculateRevealState(options, 12999).isRevealed).toBe(false)
+    expect(calculateRevealState(options, 13000).isRevealed).toBe(true)
+    expect(calculateRevealState(options, 15000).displayPercentages[0]).toBe(100)
+  })
+
   describe("Timeline Progression", () => {
     it("at t=0ms: bars at 0%, not revealed, stage animating", () => {
       const state = calculateRevealState(baseOptions, 10000)
