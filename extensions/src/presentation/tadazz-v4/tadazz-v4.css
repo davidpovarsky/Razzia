@@ -1397,6 +1397,25 @@
   border-radius: 40px;
   box-shadow: 0 0 13px #b753ff;
 }
+/* The reveal clock applies the verdict classes after the percentage sweep. */
+.tzv4-stage .choice-slot[data-v4-choice].is-correct {
+  --quiz-result-fill: #168442;
+  --quiz-result-track: #b9dfc7;
+}
+.tzv4-stage .choice-slot[data-v4-choice].is-incorrect {
+  --quiz-result-fill: #cb303a;
+  --quiz-result-track: #f4bcc0;
+}
+.tzv4-stage[data-v4-scene="survey-results"]
+  .choice-slot[data-v4-choice]:is(.is-correct, .is-incorrect) .result-track {
+  background: var(--quiz-result-track);
+}
+.tzv4-stage[data-v4-scene="survey-results"]
+  .choice-slot[data-v4-choice]:is(.is-correct, .is-incorrect)
+  .result-track > .result-track-fill {
+  background: var(--quiz-result-fill);
+  box-shadow: none;
+}
 .tzv4-stage .choice-slot.is-favourite {
   z-index: 5;
 }

@@ -232,7 +232,6 @@
   .fm-choice-number {
   background: linear-gradient(145deg, #ffdf83, #efb83f);
   box-shadow: 0 4px 0 #bd8b23;
-  color: #5a410c;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
@@ -1168,13 +1167,17 @@
   .fm-question {
   padding: 16px 38px;
 }
+.tzv4-stage[data-original-family="family-mixup"] .fm-world.fm-with-picture {
+  --fm-question-photo-top: 382px;
+  --fm-question-photo-height: 520px;
+}
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture
   .fm-question-image {
-  top: 382px;
+  top: var(--fm-question-photo-top);
   left: 190px;
   width: 800px;
-  height: 520px;
+  height: var(--fm-question-photo-height);
   padding: 8px;
   box-sizing: border-box;
   object-fit: contain;
@@ -1322,19 +1325,11 @@
 }
 
 /* Stable voting identities: result emphasis belongs to the card, never its number. */
-.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-choice {
-  --fm-number-ink: #fff;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world
-  .fm-choice[data-index="3"] {
-  --fm-number-ink: #5a410c;
-}
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world
   .fm-choice:is(.is-favourite, .is-selected, .is-correct, .is-incorrect)
   .fm-choice-number {
-  color: var(--fm-number-ink);
+  color: #fff;
   border-color: #fff9e9;
   text-shadow: none;
   filter: none;
@@ -2336,4 +2331,38 @@
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture .fm-answers[data-count="5"][data-images="true"] .fm-choice-body {
   grid-template-columns: 64px minmax(0, 1fr);
+}
+
+/* Text and percentage badges share a row, above the bar. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-question-world .fm-answers[data-images="false"] .fm-choice .fm-choice-body {
+  padding-block: 6px 17px;
+  padding-inline: 100px 130px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-question-world .fm-answers[data-images="false"]
+  .fm-choice .fm-choice-results .fm-result-line {
+  inset-block: 0 11px;
+  inset-inline: auto 10px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+/* Center shorter answer lists alongside the photo and fit four or five rows to its frame. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture .fm-answers[data-images="false"] {
+  top: var(--fm-question-photo-top);
+  height: var(--fm-question-photo-height);
+  align-content: center;
+  grid-auto-rows: 110px;
+  row-gap: 26px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture .fm-answers[data-images="false"][data-count="5"] {
+  grid-auto-rows: 88px;
+  row-gap: 20px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture .fm-answers[data-images="false"] .fm-choice .answer-result-badge {
+  inset-block-end: calc(100% - 13px);
 }
