@@ -4,30 +4,33 @@ import { siteLanguages, useSiteText } from "../../locales"
 import { galleryCatalogue, GameCard, type Game } from "./Catalogue"
 import { matchesCatalogueSearch } from "./catalogue-search"
 import { SiteButton } from "../shared/SiteButton"
+import { gameOccasions, getOccasion, matchesOccasion } from "./game-occasions"
 
 const key = "tadazz-gallery-filters-v1"
 function readFilters() {
   try {
     const value = JSON.parse(sessionStorage.getItem(key) ?? "{}")
     return {
-      audience: typeof value.audience === "string" ? value.audience : "All",
+      occasion: getOccasion(value.occasion)?.id ?? "",
 
       query: typeof value.query === "string" ? value.query : "",
     }
   } catch {
-    return { audience: "All", query: "" }
+    return { occasion: "", query: "" }
   }
 }
 
 /** Public and account galleries share the real catalogue, filters and cards. */
 export function ReadyMadeGames({
   search = "",
+  occasion,
   open,
   preview,
   useGame,
   installing,
 }: {
   search?: string
+  occasion?: string | null
   open: (game: Game) => void
   preview: (game: Game) => void
   useGame: (game: Game) => void
@@ -39,7 +42,12 @@ export function ReadyMadeGames({
     siteLanguages.find(
       (l) => l === (i18n.resolvedLanguage ?? i18n.language).split("-")[0],
     ) ?? "en"
-  const [filters, setFilters] = useState(readFilters)
+  const [filters, setFilters] = useState(() => ({
+    ...readFilters(),
+    ...(occasion !== undefined
+      ? { occasion: getOccasion(occasion)?.id ?? "" }
+      : {}),
+  }))
   useEffect(() => {
     try {
       sessionStorage.setItem(key, JSON.stringify(filters))
@@ -67,8 +75,7 @@ export function ReadyMadeGames({
   }
   const games = galleryCatalogue.filter(
     (game) =>
-      (filters.audience === "All" ||
-        game.audience.includes(filters.audience)) &&
+      (!filters.occasion || matchesOccasion(game.id, filters.occasion)) &&
       matchesCatalogueSearch(
         [
           t(game.title),
@@ -96,29 +103,28 @@ export function ReadyMadeGames({
           />
         </label>
       </div>
-      <div
-        className="catalogue-audience-filter"
-        role="group"
-        aria-label={t("Filter by audience")}
-      >
-        {[
-          "All",
-          "Families",
-          "Schools",
-          "Children",
-          "Adults",
-          "Organisations",
-        ].map((value) => (
-          <SiteButton
-            key={value}
-            className={`filter-btn ${filters.audience === value ? "active" : ""}`}
-            aria-pressed={filters.audience === value}
-            onClick={() => setFilters((f) => ({ ...f, audience: value }))}
-          >
-            {t(value === "All" ? "All games" : value)}
-          </SiteButton>
-        ))}
-      </div>
+      <label className="occasion-filter">
+        <span>{t("Occasion")}</span>
+        <select
+          value={filters.occasion}
+          onChange={(event) =>
+            setFilters((value) => ({ ...value, occasion: event.target.value }))
+          }
+        >
+          <option value="">{t("All games")}</option>
+          {gameOccasions
+            .filter((occasion) =>
+              galleryCatalogue.some((entry) =>
+                matchesOccasion(entry.id, occasion.id),
+              ),
+            )
+            .map(({ id, title }) => (
+              <option key={id} value={id}>
+                {t(title)}
+              </option>
+            ))}
+        </select>
+      </label>
       <div className="store-grid">
         {games.map((game) => (
           <GameCard
@@ -136,7 +142,7 @@ export function ReadyMadeGames({
           <p>{t("No games found")}</p>
           <SiteButton
             className="btn ghost"
-            onClick={() => setFilters({ audience: "All", query: "" })}
+            onClick={() => setFilters({ occasion: "", query: "" })}
           >
             {t("Clear filters")}
           </SiteButton>

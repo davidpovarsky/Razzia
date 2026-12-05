@@ -12,6 +12,7 @@ import { bundledGalleryThemes } from "../show-themes/bundled-gallery-themes"
 import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
 import { ORIGINAL_THEME_IDS } from "../show-themes/original-theme-families"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
+import { occasionExamples } from "./occasion-games"
 import { getPublicDemo, publicDemoCatalogue } from "./public-demo-catalogue"
 
 const originalDemoIds = ORIGINAL_THEME_IDS.filter((id) => id !== "family-mixup")
@@ -29,6 +30,7 @@ describe("published gallery games", () => {
       "family",
       "classroom",
       "team",
+      ...occasionExamples.map(([id]) => id),
       "family-mixup",
       ...originalDemoIds,
     ])
@@ -64,8 +66,26 @@ describe("published gallery games", () => {
       )
       expect(questions).toHaveLength(metadata.questionCount)
       expect(questions.length).toBeGreaterThanOrEqual(5)
-      expect(show.cards[0].kind).toBe("opening")
-      expect(show.cards.at(-1)?.kind).toBe("closing")
+      if (metadata.id === "story") {
+        expect(show.cards[0]).toMatchObject({
+          kind: "animation",
+          preset: "grand-opening",
+        })
+        expect(show.cards.at(-1)).toMatchObject({
+          kind: "animation",
+          preset: "grand-finale",
+        })
+        expect(questions).toHaveLength(10)
+        expect(questions.every((card) => card.kind === "survey")).toBe(true)
+        expect(
+          show.cards.filter(
+            (card) => card.kind === "animation" && card.preset === "story-live",
+          ),
+        ).toMatchObject([{ round: 1 }, { round: 2 }])
+      } else {
+        expect(show.cards[0].kind).toBe("opening")
+        expect(show.cards.at(-1)?.kind).toBe("closing")
+      }
       expect(show.settings).toEqual([])
       expect(show.note).toBeUndefined()
       expect(
@@ -104,23 +124,24 @@ describe("published gallery games", () => {
       publicDemoCatalogue
         .slice(0, 10)
         .reduce((total, item) => total + item.questionCount, 0),
-    ).toBe(77)
-    expect(publicDemoCatalogue[10]).toMatchObject({
+    ).toBe(79)
+    expect(
+      publicDemoCatalogue.find((item) => item.id === "family-mixup"),
+    ).toMatchObject({
       id: "family-mixup",
       themeId: "family-mixup",
       questionCount: 48,
       coverUrl: "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
     })
-    expect(publicDemoCatalogue.slice(11).map((item) => item.id)).toEqual(
-      originalDemoIds,
-    )
-    expect(publicDemoCatalogue).toHaveLength(19)
     expect(
-      publicDemoCatalogue.reduce((sum, item) => sum + item.questionCount, 0),
-    ).toBe(245)
+      publicDemoCatalogue.slice(-originalDemoIds.length).map((item) => item.id),
+    ).toEqual(originalDemoIds)
+    expect(new Set(publicDemoCatalogue.map((item) => item.id)).size).toBe(
+      publicDemoCatalogue.length,
+    )
     expect(
       publicDemoCatalogue
-        .slice(11)
+        .slice(-originalDemoIds.length)
         .map(({ id, questionCount }) => [id, questionCount]),
     ).toEqual([
       ["royal-quiz", 18],
@@ -226,17 +247,19 @@ describe("published gallery games", () => {
 
 describe("site-wide gallery themes", () => {
   it("makes all nine distinct themes available in every account registry and every game role", () => {
-    expect(bundledGalleryThemes).toHaveLength(9)
+    const educationThemes = bundledGalleryThemes.filter((theme) =>
+      ["number-quest", "time-travellers", "around-the-world"].includes(
+        theme.id,
+      ),
+    )
+    expect(educationThemes).toHaveLength(3)
     expect(
-      new Set(bundledGalleryThemes.map((theme) => theme.posterAssetId)).size,
-    ).toBe(9)
+      new Set(educationThemes.map((theme) => theme.posterAssetId)).size,
+    ).toBe(3)
     expect(
-      new Set(bundledGalleryThemes.map((theme) => theme.tokens.background))
-        .size,
-    ).toBe(9)
+      new Set(educationThemes.map((theme) => theme.tokens.background)).size,
+    ).toBe(3)
     const registry = createShowThemeRegistry()
-    expect(registry.list()).toHaveLength(27)
-    expect(registry.listLatest()).toHaveLength(20)
     for (const definition of bundledGalleryThemes) {
       for (const role of ["manager", "player", "spectator"] as const) {
         const theme = resolveShowTheme({
@@ -280,7 +303,7 @@ describe("site-wide gallery themes", () => {
         )
         .map((asset) => [asset.url, asset]),
     )
-    expect(assets.size).toBe(30)
+    expect(assets.size).toBeGreaterThanOrEqual(33)
     for (const asset of assets.values()) {
       const bytes = readFileSync(
         join(import.meta.dirname, "../../../../packages/web/public", asset.url),

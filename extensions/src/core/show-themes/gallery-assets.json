@@ -130,5 +130,29 @@
     "url": "/tadazz-show/gallery/picture-train.png",
     "sha256": "a747cefc8431f62e9c98529cd2f4fb2e507e8798bd4478fc24f908b4f984fbd9",
     "bytes": 17211
+  },
+  {
+    "name": "number-quest-backdrop",
+    "url": "/tadazz-show/gallery/number-quest-backdrop.png",
+    "sha256": "e40c18f9a3078acc3cf31a961e49a1142b21e37efda36e47372deb614bd4d1a2",
+    "bytes": 137677
+  },
+  {
+    "name": "time-travellers-backdrop",
+    "url": "/tadazz-show/gallery/time-travellers-backdrop.png",
+    "sha256": "4b103c58478019d64b2d5391803ebcf0d404b35bb029423b195bd0eec2969e33",
+    "bytes": 142760
+  },
+  {
+    "name": "around-the-world-backdrop",
+    "url": "/tadazz-show/gallery/around-the-world-backdrop.png",
+    "sha256": "53cd28486bd35e14da685272b5165474a5c8c872f0ebf41da23ba58e14af8141",
+    "bytes": 142053
+  },
+  {
+    "name": "story-builder-poster",
+    "url": "/tadazz-show/gallery/story-builder-backdrop.png",
+    "sha256": "2a9b5838016d41442079a2c3c533df6c1565a5e3f4ed40c1c8a4175640b7bbfd",
+    "bytes": 2410686
   }
 ]

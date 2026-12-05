@@ -271,6 +271,7 @@ export const authoredAnimationCardSchema = z
   .strictObject({
     key: z.string().min(1),
     kind: z.literal("animation"),
+    round: z.number().int().min(1).max(10).optional(),
     preset: z.string().max(64).default("spotlight"),
     title: z.string().max(120).optional(),
     durationMs: z.number().int().min(500).max(60000).default(3000),

@@ -12,6 +12,13 @@ const variables = (value: string) =>
   [...value.matchAll(/\{\{(\w+)\}\}/gu)].map((match) => match[1]).sort()
 describe("site locale contract", () => {
   const en = read("en")
+  it("preserves interpolation in the Hebrew refinement copy", () => {
+    for (const [key, value] of Object.entries(read("refinements.he"))) {
+      expect(Object.hasOwn(en, key), key).toBe(false)
+      expect(value.trim(), key).not.toBe("")
+      expect(variables(value), key).toEqual(variables(key))
+    }
+  })
   for (const language of [
     "en",
     "fr",

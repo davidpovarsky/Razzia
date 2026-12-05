@@ -23,9 +23,26 @@ interface CatalogState extends Catalog {
   failed: boolean
   retry: () => void
 }
+const standardDesigns = [
+  "tadazz-classic",
+  "family-mixup",
+  "royal-quiz",
+  "neon-arcade",
+  "magic-storybook",
+  "sports-arena",
+  "mystery-noir",
+  "school-files",
+  "story-builder",
+  "number-quest",
+  "time-travellers",
+  "around-the-world",
+]
+
 const bundled: Catalog = {
   registry: showThemeRegistry,
-  available: showThemeRegistry.listLatest(),
+  available: standardDesigns.flatMap((id) =>
+    showThemeRegistry.listLatest().filter((definition) => definition.id === id),
+  ),
 }
 const latestBundledPins = new Set(
   bundled.available.map((theme) => `${theme.id}@${theme.version}`),
@@ -104,14 +121,17 @@ export function InstalledThemeCatalogProvider({
 
         return {
           registry,
-          available: registry
-            .list()
-            .filter(
-              (value) =>
-                latestBundledPins.has(`${value.id}@${value.version}`) ||
-                (!showThemeRegistry.get(value.id, value.version) &&
-                  offered.has(`${value.id}@${value.version}`)),
-            ),
+          available: [
+            ...bundled.available,
+            ...registry
+              .list()
+              .filter(
+                (value) =>
+                  !showThemeRegistry.get(value.id, value.version) &&
+                  !latestBundledPins.has(`${value.id}@${value.version}`) &&
+                  offered.has(`${value.id}@${value.version}`),
+              ),
+          ],
         }
       })
       .then((catalog) => {

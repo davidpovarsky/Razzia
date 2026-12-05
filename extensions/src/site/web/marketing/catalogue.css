@@ -883,3 +883,39 @@
     font-size: 13px;
   }
 }
+
+.tds-scope .occasion-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-block: 0 1.25rem;
+}
+.tds-scope .occasion-filter select {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  border: 1px solid #777094;
+  border-radius: 0.65rem;
+  padding-inline: 0.75rem 1.5rem;
+  background: #24163e;
+  color: #fff;
+  font: inherit;
+}
+.tds-scope .occasion-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.tds-scope .occasion-card-link:hover h3 {
+  text-decoration: underline;
+}
+.tds-scope .occasion-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tds-scope .occasion-heading p,
+.tds-scope .occasion-cards p {
+  margin: 0.35rem 0 0;
+}

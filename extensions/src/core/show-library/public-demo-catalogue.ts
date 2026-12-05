@@ -1,5 +1,6 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
 import { quiz, poll, type Round } from "./public-demo-authoring"
+import { occasionExamples, occasionRounds } from "./occasion-games"
 import {
   familyMixupRounds,
   familyMixupDemoDefinition,
@@ -41,6 +42,7 @@ export interface PublicDemo {
 
 const rounds: Record<string, Round[]> = {
   ...originalThemeRounds,
+  ...occasionRounds,
   "family-mixup": familyMixupRounds,
   "great-guessoff": [
     poll(
@@ -259,6 +261,22 @@ const rounds: Record<string, Round[]> = {
         "They build something new",
         "They share their best ideas",
         "They try again as a team",
+      ],
+    }),
+    poll("surprise", "Who is waiting when our hero gets home?", {
+      answers: [
+        "An old friend",
+        "A curious neighbour",
+        "A tiny dragon",
+        "The whole village",
+      ],
+    }),
+    poll("discovery", "What did everyone learn on the adventure?", {
+      answers: [
+        "How to work together",
+        "How to share ideas",
+        "How to try again",
+        "How to ask for help",
       ],
     }),
     poll("ending", "How should our story end?", {
@@ -583,13 +601,13 @@ const definitions: Definition[] = [
   },
   {
     id: "story",
-    title: "Story Sparks",
+    title: "Story Builder",
     category: "Story",
     time: "10–20 min",
-    desc: "Build an imaginative adventure together: choose a hero, a magical place and a joyful ending. Every voice adds an idea.",
+    desc: "Let your audience create the story! Players vote for characters, locations and events, while the host brings their choices to life through a unique, improvised story.",
     audience: ["Children", "Families", "Schools"],
-    themeId: "tadazz-storybook-grove",
-    themeName: "Storybook Grove",
+    themeId: "story-builder",
+    themeName: "Story Builder",
     accent: "#f4c983",
     gradient: "linear-gradient(135deg,#12372b,#3a6553 60%,#a4825a)",
     visual: "rings",
@@ -648,13 +666,13 @@ const definitions: Definition[] = [
   },
   {
     id: "classroom",
-    title: "Classroom Quest",
+    title: "The Class Files",
     category: "Trivia",
     time: "10–20 min",
     desc: "A ready-to-play classroom adventure mixing maths, language, science and a final reflection. Designed for ages 8–12.",
     audience: ["Schools", "Children"],
-    themeId: "tadazz-discovery-lab",
-    themeName: "Discovery Lab",
+    themeId: "school-files",
+    themeName: "School Files",
     accent: "#8bdced",
     gradient: "linear-gradient(135deg,#102e58,#245a83 60%,#518e9e)",
     visual: "glyph",
@@ -672,15 +690,44 @@ const definitions: Definition[] = [
     gradient: "linear-gradient(135deg,#102e35,#27616a 60%,#7b7471)",
     visual: "orb",
   },
+  ...occasionExamples.map(
+    ([
+      id,
+      title,
+      desc,
+      themeId,
+      themeName,
+      visual,
+      accent,
+      background,
+    ]): Definition => ({
+      id,
+      title,
+      desc,
+      themeId,
+      themeName,
+      visual,
+      accent,
+      category: occasionRounds[id].every((card) => card.kind === "survey")
+        ? "Survey"
+        : "Trivia",
+      time: "8–15 min",
+      audience: ["Families", "Schools", "Organisations"],
+      gradient: `linear-gradient(135deg,${background},${accent})`,
+    }),
+  ),
   familyMixupDemoDefinition,
   ...originalThemeDemoDefinitions,
 ]
 
 export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
   definitions.map((item) => {
-    let coverUrl = `/tadazz-show/gallery/${item.id}-backdrop.png`
+    const illustration = occasionExamples.find(([id]) => id === item.id)?.[5]
+    let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
-    if (item.themeId === "family-mixup") {
+    if (item.id === "story") {
+      coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
+    } else if (item.themeId === "family-mixup") {
       coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
     } else if (isApprovedThemeId(item.themeId)) {
       coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
@@ -698,6 +745,44 @@ export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
     })
   }),
 )
+
+function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
+  const scene = (
+    preset: string,
+    round: number,
+    suffix: string | number = "main",
+    durationMs = 10000,
+    advance: "auto" | "manual" = "manual",
+  ): TadaShowV1["cards"][number] => ({
+    key: `${preset}-${round}-${suffix}`,
+    kind: "animation",
+    preset,
+    round,
+    durationMs,
+    advance,
+  })
+  const cards: TadaShowV1["cards"] = [
+    scene("grand-opening", 1, "intro", 4000, "auto"),
+  ]
+  for (const round of [1, 2]) {
+    cards.push(scene(round === 1 ? "round-one" : "round-two", round))
+    questions.slice((round - 1) * 5, round * 5).forEach((question, index) => {
+      cards.push(
+        question,
+        scene("tie-break", round, index),
+        scene("top-pick", round, index),
+      )
+    })
+    cards.push(
+      scene("round-recap", round),
+      scene("story-assembly", round, "main", 60000, "auto"),
+      scene("story-live", round),
+    )
+    if (round === 1) cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+  }
+  cards.push(scene("grand-finale", 2))
+  return cards
+}
 
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   const questions = structuredClone(rounds[metadata.id])
@@ -731,86 +816,91 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
       },
     },
     cards:
-      metadata.id === "family-mixup"
-        ? makeFamilyMixupCards(metadata, questions)
-        : isOriginalThemeId(metadata.themeId)
-          ? makeOriginalThemeCards(metadata, questions)
-          : [
-              {
-                key: "welcome",
-                kind: "opening",
-                title: metadata.title,
-                ...(metadata.id === "great-guessoff"
-                  ? {}
-                  : {
-                      subtitle:
-                        metadata.id === "story"
-                          ? "One room. Eight choices. A story made together."
-                          : "Choose your answer. Share the moment.",
-                    }),
-                durationMs: 4000,
-                advance: "auto",
-              },
-              ...questions.slice(0, 4),
-              {
-                key: "halfway",
-                kind: "transition",
-                title: transitionTitle,
-                ...(metadata.id === "great-guessoff"
-                  ? {}
-                  : {
-                      description:
-                        metadata.id === "story"
-                          ? "Our hero needs your imagination for the next chapter."
-                          : "There is still time for a surprise.",
-                    }),
-                durationMs: 2500,
-                advance: "auto",
-              },
-              ...questions.slice(4),
-              ...(allSurvey
-                ? [
-                    {
-                      key: "our-choices",
-                      kind: "answerRecap" as const,
-                      title:
-                        metadata.id === "story"
-                          ? "Our story choices"
-                          : "The room has spoken",
-                      mode: "mostSelected" as const,
-                      maxItemsPerPage: 4,
-                      showCounts: true,
-                      showPercentages: true,
-                      durationMs: 10000,
-                      advance: "manual" as const,
-                    },
-                  ]
-                : [
-                    {
-                      key: "final-scores",
-                      kind: "leaderboard" as const,
-                      title:
-                        metadata.id === "great-guessoff"
-                          ? "Final scores"
-                          : "Your moment to shine",
-                      durationMs: 6000,
-                      advance: "manual" as const,
-                    },
-                  ]),
-              {
-                key: "thank-you",
-                kind: "closing",
-                title:
-                  metadata.id === "story"
-                    ? "Every great story starts together"
-                    : "Thanks for playing together!",
-                ...(metadata.id === "great-guessoff"
-                  ? {}
-                  : { subtitle: "Keep the laughter. Take the memories." }),
-                durationMs: 5000,
-                advance: "manual",
-              },
-            ],
+      metadata.id === "story"
+        ? storyBuilderCards(questions)
+        : metadata.id === "family-mixup"
+          ? makeFamilyMixupCards(metadata, questions)
+          : isOriginalThemeId(metadata.themeId)
+            ? makeOriginalThemeCards(metadata, questions)
+            : [
+                {
+                  key: "welcome",
+                  kind: "opening",
+                  title:
+                    metadata.id === "classroom"
+                      ? "Class Files"
+                      : metadata.title,
+                  ...(metadata.id === "great-guessoff"
+                    ? {}
+                    : {
+                        subtitle:
+                          metadata.id === "story"
+                            ? "One room. Eight choices. A story made together."
+                            : "Choose your answer. Share the moment.",
+                      }),
+                  durationMs: 4000,
+                  advance: "auto",
+                },
+                ...questions.slice(0, 4),
+                {
+                  key: "halfway",
+                  kind: "transition",
+                  title: transitionTitle,
+                  ...(metadata.id === "great-guessoff"
+                    ? {}
+                    : {
+                        description:
+                          metadata.id === "story"
+                            ? "Our hero needs your imagination for the next chapter."
+                            : "There is still time for a surprise.",
+                      }),
+                  durationMs: 2500,
+                  advance: "auto",
+                },
+                ...questions.slice(4),
+                ...(allSurvey
+                  ? [
+                      {
+                        key: "our-choices",
+                        kind: "answerRecap" as const,
+                        title:
+                          metadata.id === "story"
+                            ? "Our story choices"
+                            : "The room has spoken",
+                        mode: "mostSelected" as const,
+                        maxItemsPerPage: 4,
+                        showCounts: true,
+                        showPercentages: true,
+                        durationMs: 10000,
+                        advance: "manual" as const,
+                      },
+                    ]
+                  : [
+                      {
+                        key: "final-scores",
+                        kind: "leaderboard" as const,
+                        title:
+                          metadata.id === "great-guessoff"
+                            ? "Final scores"
+                            : "Your moment to shine",
+                        durationMs: 6000,
+                        advance: "manual" as const,
+                      },
+                    ]),
+                {
+                  key: "thank-you",
+                  kind: "closing",
+                  title:
+                    metadata.id === "story"
+                      ? "Every great story starts together"
+                      : "Thanks for playing together!",
+                  ...(metadata.id === "great-guessoff"
+                    ? {}
+                    : { subtitle: "Keep the laughter. Take the memories." }),
+                  durationMs: 5000,
+                  advance: "manual",
+                },
+              ],
   }
 }
 

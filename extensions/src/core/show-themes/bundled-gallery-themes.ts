@@ -1,4 +1,5 @@
 import classicManifest from "./classic.manifest.json" with { type: "json" }
+import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
 import galleryAssets from "./gallery-assets.json" with { type: "json" }
 import {
   showThemeDefinitionSchema,
@@ -8,6 +9,9 @@ import {
 interface GalleryThemeStyle {
   id: string
   catalogueId: string
+  backdrop?: string
+  musicFamily?: string
+  useClassicArtwork?: boolean
   names: readonly string[]
   descriptions: readonly string[]
   background: string
@@ -41,6 +45,133 @@ const silentLabels = [
 ]
 
 const styles: readonly GalleryThemeStyle[] = [
+  {
+    id: "school-files",
+    catalogueId: "school-files",
+    backdrop: "classroom",
+    background: "#102e58",
+    mid: "#245a83",
+    accent: "#9ae9fd",
+    secondary: "#aedafb",
+    names: [
+      "School Files",
+      "School Files",
+      "School Files",
+      "School Files",
+      "School Files",
+      "School Files",
+      "School Files",
+      "School Files",
+      "תיקי בית הספר",
+    ],
+    descriptions: [
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "A fun, school-inspired design for class quizzes, reunions and educational events.",
+      "עיצוב כיתתי משעשע לחידונים, מפגשי מחזור ואירועי לימוד.",
+    ],
+  },
+  {
+    id: "number-quest",
+    catalogueId: "number-quest",
+    backdrop: "number-quest",
+    background: "#131a43",
+    mid: "#314c7a",
+    accent: "#bcff59",
+    secondary: "#8bd9ff",
+    names: [
+      "Number Quest",
+      "Number Quest",
+      "Number Quest",
+      "Number Quest",
+      "Number Quest",
+      "Number Quest",
+      "Number Quest",
+      "Number Quest",
+      "מסע המספרים",
+    ],
+    descriptions: [
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "Maths challenges, mental arithmetic and number puzzles.",
+      "אתגרי מתמטיקה, חשבון בעל פה וחידות מספרים.",
+    ],
+    musicFamily: "neon-arcade",
+  },
+  {
+    id: "time-travellers",
+    catalogueId: "time-travellers",
+    backdrop: "time-travellers",
+    background: "#392836",
+    mid: "#704150",
+    accent: "#ffd78d",
+    secondary: "#f3ac9e",
+    names: [
+      "Time Travellers",
+      "Time Travellers",
+      "Time Travellers",
+      "Time Travellers",
+      "Time Travellers",
+      "Time Travellers",
+      "Time Travellers",
+      "Time Travellers",
+      "נוסעים בזמן",
+    ],
+    descriptions: [
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "Explore history through fascinating people, discoveries and events.",
+      "גלו את ההיסטוריה דרך אנשים, תגליות ואירועים מרתקים.",
+    ],
+    musicFamily: "royal-quiz",
+  },
+  {
+    id: "around-the-world",
+    catalogueId: "around-the-world",
+    backdrop: "around-the-world",
+    background: "#0e374a",
+    mid: "#38635f",
+    accent: "#8bf7da",
+    secondary: "#8fcdf2",
+    names: [
+      "Around the World",
+      "Around the World",
+      "Around the World",
+      "Around the World",
+      "Around the World",
+      "Around the World",
+      "Around the World",
+      "Around the World",
+      "מסביב לעולם",
+    ],
+    descriptions: [
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "Discover countries, cities, landmarks and cultures.",
+      "גלו ארצות, ערים, אתרים ותרבויות.",
+    ],
+    musicFamily: "magic-storybook",
+  },
   {
     id: "tadazz-electric-social",
     catalogueId: "crowd",
@@ -318,7 +449,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   const rename = (value: string) =>
     value.replace(/^tadazz-classic\./u, `${style.id}.`)
   theme.id = style.id
-  theme.kind = "declarative"
+  theme.kind = style.useClassicArtwork ? "code-backed" : "declarative"
   theme.nameKey = `gallery:${style.catalogueId}.name`
   theme.descriptionKey = `gallery:${style.catalogueId}.description`
   theme.provenance =
@@ -340,29 +471,34 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     vi: localize(7),
     he: localize(8),
   }
-  theme.tokens = {
-    ...theme.tokens,
-    background: style.background,
-    foreground: "#fff9ef",
-    accent: style.accent,
-    fontId: "rubik",
-    imageSizing: "square-contain",
-    palette: {
-      night: style.background,
-      purple: style.mid,
-      violet: style.mid,
-      pink: style.secondary,
-      blue: style.secondary,
-      royal: style.mid,
-      lime: style.accent,
-      gold: style.accent,
-      cream: "#fff9ef",
-      ink: style.background,
-    },
+  if (!style.useClassicArtwork) {
+    theme.tokens = {
+      ...theme.tokens,
+      background: style.background,
+      foreground: "#fff9ef",
+      accent: style.accent,
+      fontId: "rubik",
+      imageSizing: "square-contain",
+      palette: {
+        night: style.background,
+        purple: style.mid,
+        violet: style.mid,
+        pink: style.secondary,
+        blue: style.secondary,
+        royal: style.mid,
+        lime: style.accent,
+        gold: style.accent,
+        cream: "#fff9ef",
+        ink: style.background,
+      },
+    }
   }
+  const backdrop = style.backdrop ?? style.catalogueId
   const extras = galleryAssets.filter(
     (asset) =>
-      asset.name === `${style.catalogueId}-backdrop` ||
+      (style.useClassicArtwork
+        ? asset.name === "story-builder-poster"
+        : asset.name === `${backdrop}-backdrop`) ||
       (style.catalogueId === "picture" &&
         asset.name.startsWith("picture-") &&
         asset.name !== "picture-backdrop"),
@@ -380,15 +516,19 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       preload: "slot" as const,
     })),
   )
-  const backdropId = `gallery-${style.catalogueId}-backdrop`
-  theme.posterAssetId = backdropId
-  theme.adapterAssets.questionBackdrop = backdropId
-  theme.adapterAssets.showBackdrop = backdropId
+  const backdropId = `gallery-${backdrop}-backdrop`
+  if (style.useClassicArtwork) {
+    theme.posterAssetId = "gallery-story-builder-poster"
+  } else {
+    theme.posterAssetId = backdropId
+    theme.adapterAssets.questionBackdrop = backdropId
+    theme.adapterAssets.showBackdrop = backdropId
+  }
   for (const slot of Object.values(theme.slots)) {
     slot.defaultVariantId = rename(slot.defaultVariantId)
     for (const variant of slot.variants) {
       variant.id = rename(variant.id)
-      variant.backgroundAssetId = backdropId
+      if (!style.useClassicArtwork) variant.backgroundAssetId = backdropId
     }
   }
   for (const event of Object.values(theme.audioEvents)) {
@@ -401,8 +541,52 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     cue.variantId = rename(cue.variantId)
   }
 
+  const music = originalAudioAssets.find(
+    (asset) =>
+      asset.family === style.musicFamily && asset.name === "voting-bed",
+  )
+  const voting = theme.audioEvents.answersMusic
+  const defaultVoting = voting.variants.find(
+    (variant) => variant.id === voting.defaultVariantId,
+  )
+  if (music && defaultVoting) {
+    const id = `${style.id}.voting-bed`
+    theme.assets.push({
+      id,
+      url: music.url,
+      kind: "audio",
+      sha256: music.sha256,
+      bytes: music.bytes,
+      rights: "owner-authorized",
+      provenance: "Existing Tadazz original theme voting music.",
+      preload: "slot",
+    })
+    defaultVoting.assetId = id
+  }
+
   return showThemeDefinitionSchema.parse(theme)
 }
 
 /** Built once from reviewed source; copied into each account/room registry. */
-export const bundledGalleryThemes = Object.freeze(styles.map(makeGalleryTheme))
+const storyName = "Story Builder"
+const storyDescription =
+  "An interactive storytelling experience where the audience decides what happens next."
+const storyBuilderTheme = makeGalleryTheme({
+  id: "story-builder",
+  catalogueId: "story-builder",
+  useClassicArtwork: true,
+  names: [...Array<string>(8).fill(storyName), "בונים סיפור"],
+  descriptions: [
+    ...Array<string>(8).fill(storyDescription),
+    "חוויה שבה הקהל בוחר מה יקרה בהמשך הסיפור.",
+  ],
+  background: classicManifest.tokens.background,
+  mid: classicManifest.tokens.palette.purple,
+  accent: classicManifest.tokens.accent,
+  secondary: classicManifest.tokens.palette.gold,
+})
+
+export const bundledGalleryThemes = Object.freeze([
+  ...styles.map(makeGalleryTheme),
+  storyBuilderTheme,
+])

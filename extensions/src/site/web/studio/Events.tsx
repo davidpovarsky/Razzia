@@ -344,7 +344,37 @@ export function Prepare({
                   })}
                 </p>
               )}
-              <p>{t("Preview to test your screen and sound.")}</p>
+              <p>
+                {t(
+                  "Use Preview to practise privately and check your picture and sound.",
+                )}
+              </p>
+              <details>
+                <summary>{t("Before you open the waiting room")}</summary>
+                <ul>
+                  <li>
+                    {t(
+                      "Save your latest changes and check the host computer’s internet connection.",
+                    )}
+                  </li>
+                  <li>
+                    {t(
+                      "Connect your projector or large screen and test the speakers.",
+                    )}
+                  </li>
+                  <li>
+                    {t(
+                      "Check that your package covers the number of guests playing.",
+                    )}{" "}
+                    <SiteLink href="/?view=pricing">{t("Pricing")}</SiteLink>
+                  </li>
+                  <li>
+                    {t(
+                      "Choose how guests will join. Use the displayed phone number and room PIN for telephone play, or share the QR code or link for web play.",
+                    )}
+                  </li>
+                </ul>
+              </details>
               {details.data?.extras?.roster && (
                 <p>
                   {t("{{count}} registered players", {
@@ -352,7 +382,11 @@ export function Prepare({
                   })}
                 </p>
               )}
-              <p>{t("Players join using the game code or QR link.")}</p>
+              <p>
+                {t(
+                  "Open the waiting room, let players join, then start the game when everyone is ready.",
+                )}
+              </p>
               <p role="note">
                 {t("A licence may be required for your group size.")}
               </p>

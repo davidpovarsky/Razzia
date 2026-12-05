@@ -33,6 +33,24 @@ import {
   useThemeCatalogStatus,
 } from "./installed-theme-catalog"
 
+const customerDescriptions: Record<string, string> = {
+  "tadazz-classic":
+    "The ultimate gameshow experience. Perfect for any occasion.",
+  "family-mixup":
+    "A warm, playful design for family celebrations and personal quizzes.",
+  "royal-quiz": "An elegant gameshow for special occasions and formal events.",
+  "neon-arcade":
+    "A colourful, high-energy design for parties, youth events and fast-paced challenges.",
+  "magic-storybook":
+    "An enchanting illustrated design for children and imaginative quizzes.",
+  "sports-arena":
+    "Bring out everyone's competitive spirit with an energetic stadium-style gameshow.",
+  "mystery-noir":
+    "A suspenseful, detective-inspired design for mysteries and challenges.",
+  "bms-memory-files":
+    "A fun, school-inspired design for class quizzes, reunions and educational events.",
+}
+
 const ThemePackageImporter = lazy(() =>
   import("@razzia/web/features/manager/components/packages/PackageManager").then(
     (module) => ({ default: module.PackageManager }),
@@ -244,21 +262,35 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                   }
                 >
                   <p className="text-foreground font-semibold">
-                    {showThemeText(
-                      definition,
-                      definition.nameKey,
-                      i18n.language,
-                      (key) => t(key),
-                    )}
+                    {definition.id === "bms-memory-files"
+                      ? t("School Files", { ns: "tadazzSite" })
+                      : showThemeText(
+                          definition,
+                          definition.nameKey,
+                          i18n.language,
+                          (key) => t(key),
+                        )}
                   </p>
                   <p className="text-muted-foreground text-xs">
-                    {showThemeText(
-                      definition,
-                      definition.descriptionKey,
-                      i18n.language,
-                      (key) => t(key),
-                    )}
+                    {customerDescriptions[definition.id]
+                      ? t(customerDescriptions[definition.id], {
+                          ns: "tadazzSite",
+                        })
+                      : showThemeText(
+                          definition,
+                          definition.descriptionKey,
+                          i18n.language,
+                          (key) => t(key),
+                        )}
                   </p>
+                  {definition.id === "story-builder" && (
+                    <p className="text-muted-foreground text-xs">
+                      {t(
+                        "For audience voting and storytelling, start with the ready-made Story Builder game. This design keeps your existing questions.",
+                        { ns: "tadazzSite" },
+                      )}
+                    </p>
+                  )}
                 </div>
                 <Button
                   type="button"

@@ -8,6 +8,7 @@ import {
   type TimelineItem,
 } from "@razzia/extensions/core"
 import { formatHistoryItem } from "@razzia/extensions/presentation"
+import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
 import {
   AlertDialog,
   Button,
@@ -21,6 +22,7 @@ import {
 import HistoryDialog from "@razzia/web/features/game/components/HistoryDialog"
 import HostShortcutsDialog from "@razzia/web/features/game/components/HostShortcutsDialog"
 import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
+import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { useHostGameCommand } from "./use-host-game-command"
 import { isManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { History, ListOrdered, LogOut, SkipForward } from "lucide-react"
@@ -126,6 +128,15 @@ export const ManagerControlToolbar = ({
   >(null)
 
   const gameId = extensionState?.gameId
+  const inviteCode = useManagerStore((state) =>
+    gameId && state.gameId === gameId ? state.inviteCode : undefined,
+  )
+  const roomLocked = useManagerStore((state) => state.locked)
+  const join = useRoomJoin({
+    inviteCode,
+    managerLocked: roomLocked,
+    envelope: extensionState,
+  })
   const commands = useHostGameCommand(gameId)
   const { sendCommand } = commands
   const isPending = commands.isPending || !commands.isConnected
@@ -284,7 +295,8 @@ export const ManagerControlToolbar = ({
         statusName !== STATUS.FINISHED &&
         statusName !== STATUS.SUMMARY
 
-  const isLobby = statusName === STATUS.SHOW_ROOM && !isScene && !isInterlude
+  const isWaitingRoom = statusName === STATUS.SHOW_ROOM
+  const isLobby = isWaitingRoom && !isScene && !isInterlude
   const launch = readPlatformOpening(extensionState?.extras.presentationLaunch)
   const isPreLobby = launch?.stage === "standby" || launch?.stage === "opening"
   const isFinished =
@@ -555,6 +567,25 @@ export const ManagerControlToolbar = ({
 
           {isLobby && !isPreLobby && (
             <RoomLockButton className="hover:bg-accent shrink-0 rounded-lg bg-white px-3 py-2 font-semibold text-black shadow-md" />
+          )}
+
+          {isWaitingRoom && !isPreLobby && !join.pending && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-sm font-semibold text-white">
+              {join.dialNumber && (
+                <span>
+                  {t("extensions:roster.phoneLabel")}{" "}
+                  <bdi dir="ltr">{join.dialNumber}</bdi>
+                </span>
+              )}
+              {join.showPin && (
+                <span>
+                  {t("game:gamePinLabel")}{" "}
+                  <bdi dir="ltr" data-testid="host-room-pin">
+                    {join.displayPin}
+                  </bdi>
+                </span>
+              )}
+            </div>
           )}
 
           <HostDisplayControls

@@ -3,10 +3,8 @@ import { SiteLink } from "../shared/SiteLink"
 import {
   asset,
   catalogue,
-  galleryCatalogue,
   catalogueCountLabel,
   Cover,
-  GameCard,
   type Game,
 } from "./Catalogue"
 import { corrections } from "../../themes/corrections"
@@ -37,6 +35,7 @@ import { siteText as t } from "../../locales"
 import { useTranslation } from "react-i18next"
 import { ReadyMadeGames } from "./ReadyMadeGames"
 import { HowToPlay } from "./HowToPlay"
+import { OccasionCards } from "./OccasionCards"
 import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import { getRole } from "@razzia/web/lib/session"
@@ -226,18 +225,6 @@ export function MarketingSite() {
       ))}
     </>
   )
-  const cards = (games: Game[]) =>
-    games.map((game) => (
-      <GameCard
-        key={game.id}
-        game={game}
-        open={() => open(game)}
-        preview={() => openPreview(game)}
-        useGame={() => void useGame(game)}
-        busy={installing !== null}
-      />
-    ))
-
   return (
     <InlineGamePreviewBoundary
       enabled
@@ -359,13 +346,13 @@ export function MarketingSite() {
                 <div className="wide cinema-hero">
                   <div className="cinema-copy">
                     <h1 className="cinema-title">
-                      {t("Make it a")}
+                      {t("Turn your event into a")}
                       <br />
-                      <span>{t("show.")}</span>
+                      <span>{t("live gameshow.")}</span>
                     </h1>
                     <p className="subhead">
                       {t(
-                        "Choose, create and host games for family gatherings, schools and events. You control the show; everyone plays along.",
+                        "Choose a game, personalize it and play together. Guests can join with ordinary phones, including kosher phones. No smartphone or app needed.",
                       )}
                     </p>
                     <div className="button-row cinema-buttons">
@@ -373,13 +360,13 @@ export function MarketingSite() {
                         className="btn btn-primary btn-lg"
                         onClick={() => go("store")}
                       >
-                        {t("Browse ready-made games")}
+                        {t("Find a game")}
                       </SiteButton>
                       <SiteButton
                         className="btn btn-outline btn-lg"
                         onClick={createGame}
                       >
-                        {t("Create a game")}
+                        {t("Create your own")}
                         <ArrowRight
                           className="site-directional-icon"
                           aria-hidden="true"
@@ -411,24 +398,7 @@ export function MarketingSite() {
                   <div className="hero-light-line" />
                 </div>
               </div>
-              <section className="section">
-                <div className="wrap">
-                  <div className="section-top">
-                    <h2 className="section-title">{t("Ready-made games")}</h2>
-                    <SiteButton className="link" onClick={() => go("store")}>
-                      {t("All games")}
-                      <ArrowRight
-                        className="site-directional-icon"
-                        aria-hidden="true"
-                        size={15}
-                      />
-                    </SiteButton>
-                  </div>
-                  <div className="featured-grid">
-                    {cards(galleryCatalogue.slice(0, 3))}
-                  </div>
-                </div>
-              </section>
+              <OccasionCards />
               <HowToPlay compact />
               <section className="section section-quiet">
                 <div className="wrap">
@@ -452,9 +422,13 @@ export function MarketingSite() {
           {view === "store" && (
             <div className="wrap">
               <section className="page-intro">
-                <h1 className="h1">{t("Ready-made games")}</h1>
+                <h1 className="h1">
+                  {t("Find the perfect game for your occasion")}
+                </h1>
               </section>
               <ReadyMadeGames
+                key={searchString}
+                occasion={new URLSearchParams(searchString).get("occasion")}
                 open={open}
                 preview={openPreview}
                 useGame={(game) => void useGame(game)}

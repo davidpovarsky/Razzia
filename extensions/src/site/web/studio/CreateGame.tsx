@@ -1,20 +1,57 @@
-import { useEffect } from "react"
+import { useRouterState } from "@tanstack/react-router"
 import { useSiteText } from "../../locales"
+import { SiteLink } from "../shared/SiteLink"
 import { MyGames } from "./MyGames"
 
 export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
   const t = useSiteText()
-  const importing =
-    new URLSearchParams(window.location.search).get("import") === "1"
-  useEffect(() => {
-    if (!importing) window.location.replace("/manager/quizz")
-  }, [importing])
-  return importing ? (
+  const importing = useRouterState({
+    select: (state) => {
+      const { import: importMode } = state.location.search
+      return importMode === 1 || importMode === "1"
+    },
+  })
+
+  if (importing) {
+    return (
+      <>
+        <h1>{t("Import questions")}</h1>
+        <p>
+          {t(
+            "Download the Excel example, keep its column headings, then upload your completed workbook. You can review and edit the questions before hosting.",
+          )}
+        </p>
+        <MyGames games={[]} search="" refresh={refresh} importOnly />
+      </>
+    )
+  }
+
+  return (
     <>
-      <h1>{t("Import a game")}</h1>
-      <MyGames games={[]} search="" refresh={refresh} importOnly />
+      <h1>{t("Create a game")}</h1>
+      <div className="games-grid">
+        <article className="editor-panel">
+          <h2>{t("Use a ready-made game")}</h2>
+          <p>{t("The easiest way to get started.")}</p>
+          <SiteLink primary className="btn" href="/studio/explore">
+            {t("Browse ready-made games")}
+          </SiteLink>
+        </article>
+        <article className="editor-panel">
+          <h2>{t("Create your own game")}</h2>
+          <p>{t("Write your own questions and choose a design.")}</p>
+          <SiteLink className="btn ghost" href="/manager/quizz">
+            {t("Start with a blank game")}
+          </SiteLink>
+        </article>
+        <article className="editor-panel">
+          <h2>{t("Import questions")}</h2>
+          <p>{t("Upload an existing spreadsheet.")}</p>
+          <SiteLink className="btn ghost" href="/studio/create?import=1">
+            {t("Import a spreadsheet")}
+          </SiteLink>
+        </article>
+      </div>
     </>
-  ) : (
-    <p role="status">{t("Please wait…")}</p>
   )
 }
