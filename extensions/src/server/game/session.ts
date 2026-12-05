@@ -1190,7 +1190,7 @@ export class ExtensionGameSession {
       }
 
       case "JUMP_TIMELINE": {
-        const ok = this.showCoordinator?.jumpForward(
+        const ok = this.showCoordinator?.jumpToStep(
           command.payload.stepIndex,
           command.payload.fromIndex,
           () => {

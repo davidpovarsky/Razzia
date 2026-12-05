@@ -147,8 +147,9 @@ describe("StudioShowCoordinator", () => {
     },
   ]
   const questionIds = [q1Id, q2Id, q3Id]
-  it("lets only the host jump forward and cancels the previous timer", () => {
+  it("lets only the host jump in either direction and cancels the previous timer", () => {
     const onStartQuestion = vi.fn()
+    const onReopenQuestion = vi.fn()
     const cancelActiveVote = vi.fn(() => true)
     const coordinator = new StudioShowCoordinator({
       timeline,
@@ -157,6 +158,7 @@ describe("StudioShowCoordinator", () => {
       defaults: dummyDefaults,
       callbacks: {
         onStartQuestion,
+        onReopenQuestion,
         onFinish: vi.fn(),
         onBroadcastState: vi.fn(),
       },
@@ -179,8 +181,35 @@ describe("StudioShowCoordinator", () => {
     expect(cancelActiveVote).toHaveBeenCalledTimes(1)
     vi.advanceTimersByTime(5000)
     expect(coordinator.currentIndex).toBe(3)
-    expect(coordinator.jumpForward(0, 3, cancelActiveVote)).toBe(false)
-    expect(coordinator.jumpForward(5, 0, cancelActiveVote)).toBe(false)
+    expect(coordinator.jumpToStep(3, 3, cancelActiveVote)).toBe(false)
+    expect(coordinator.jumpToStep(5, 0, cancelActiveVote)).toBe(false)
+    expect(coordinator.jumpToStep(timeline.length, 3, cancelActiveVote)).toBe(
+      false,
+    )
+    const backward = {
+      ...command,
+      payload: { stepIndex: 1, fromIndex: 3, epoch: coordinator.currentEpoch },
+      requestId: "backward-jump",
+    }
+    expect(() =>
+      session.handleCommand(
+        {
+          ...backward,
+          payload: {
+            ...backward.payload,
+            epoch: command.payload.epoch,
+          },
+        },
+        true,
+      ),
+    ).toThrow("staleEpoch")
+    expect(session.handleCommand(backward, true).success).toBe(true)
+    expect(coordinator.currentIndex).toBe(1)
+    expect(onReopenQuestion).toHaveBeenCalledExactlyOnceWith(0)
+    expect(cancelActiveVote).toHaveBeenCalledTimes(2)
+    expect(coordinator.jumpToStep(0, 1, cancelActiveVote)).toBe(true)
+    expect(coordinator.currentIndex).toBe(0)
+    expect(onReopenQuestion).toHaveBeenCalledTimes(1)
   })
 
   it("hands the paused terminal finale clock to the product ending without replay", () => {

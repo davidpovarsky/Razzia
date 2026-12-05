@@ -192,13 +192,15 @@ export const ManagerControlToolbar = ({
   const jumpTargets =
     timeline?.flatMap((item, index) => {
       if (item.kind === "question") questionOrdinal += 1
-      if (currentStepIndex === undefined || index <= currentStepIndex) return []
+      if (currentStepIndex === undefined || index === currentStepIndex)
+        return []
       const scene =
         item.kind === "question" ? undefined : scenes?.[item.sceneId]
       return [
         {
           index,
           id: item.id,
+          reopensQuestion: index < currentStepIndex && item.kind === "question",
           label:
             item.kind === "question"
               ? t("extensions:host.questionNum", { num: questionOrdinal })
@@ -209,6 +211,7 @@ export const ManagerControlToolbar = ({
         },
       ]
     }) ?? []
+  const selectedJump = jumpTargets.find(({ index }) => index === jumpTarget)
 
   // 1. End Timer action
   const handleEndTimer = useCallback(() => {
@@ -286,6 +289,7 @@ export const ManagerControlToolbar = ({
   const isPreLobby = launch?.stage === "standby" || launch?.stage === "opening"
   const isFinished =
     statusName === STATUS.FINISHED || statusName === STATUS.SUMMARY
+  const canJump = !isLobby && !isFinished && jumpTargets.length > 0
   const canPrevious = canPreviousAuthoritative && !isLobby && !isFinished
 
   const previousReason =
@@ -561,13 +565,20 @@ export const ManagerControlToolbar = ({
             onPresent={onPresent}
           />
 
-          {currentStepIndex !== undefined && jumpTargets.length > 0 && (
+          {currentStepIndex !== undefined && canJump && (
             <Dialog
               title={t("extensions:host.jumpToSlide", "Jump to slide")}
-              description={t(
-                "extensions:host.jumpToSlideConfirm",
-                "This skips the slides in between and ends any vote still open. Scores already earned are kept.",
-              )}
+              description={
+                selectedJump?.reopensQuestion
+                  ? t(
+                      "extensions:host.jumpToEarlierQuestionConfirm",
+                      "Jumping ends any vote still open. This question opens again and its previous answers and score are cleared. Other questions’ scores are kept.",
+                    )
+                  : t(
+                      "extensions:host.jumpToSlideConfirm",
+                      "Jumping ends any vote still open. Scores already earned are kept.",
+                    )
+              }
               open={jumpOpen}
               onOpenChange={(open) => {
                 setJumpOpen(open)
@@ -589,18 +600,12 @@ export const ManagerControlToolbar = ({
                 className="grid gap-4"
                 onSubmit={(event) => {
                   event.preventDefault()
-                  if (
-                    epoch === undefined ||
-                    isPaused ||
-                    jumpTarget === undefined ||
-                    !jumpTargets.some(({ index }) => index === jumpTarget)
-                  )
-                    return
+                  if (epoch === undefined || isPaused || !selectedJump) return
                   if (
                     sendCommand({
                       action: "JUMP_TIMELINE",
                       payload: {
-                        stepIndex: jumpTarget,
+                        stepIndex: selectedJump.index,
                         fromIndex: currentStepIndex,
                         epoch,
                       },
@@ -631,12 +636,7 @@ export const ManagerControlToolbar = ({
                 <Button
                   type="submit"
                   className="justify-self-end"
-                  disabled={
-                    isPending ||
-                    isPaused ||
-                    jumpTarget === undefined ||
-                    !jumpTargets.some(({ index }) => index === jumpTarget)
-                  }
+                  disabled={isPending || isPaused || !selectedJump}
                 >
                   {t("extensions:host.jumpToSlide", "Jump to slide")}
                 </Button>

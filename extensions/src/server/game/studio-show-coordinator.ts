@@ -129,13 +129,17 @@ export class StudioShowCoordinator {
     return this.runner.getCurrentStep()
   }
 
-  jumpForward(stepIndex: number, fromIndex: number, cancelRoundWork: () => void): boolean {
+  jumpToStep(
+    stepIndex: number,
+    fromIndex: number,
+    cancelRoundWork: () => void,
+  ): boolean {
     if (
       this.paused ||
       this.phase === "lobby" ||
       this.phase === "finished" ||
       fromIndex !== this.runner.index ||
-      stepIndex <= fromIndex ||
+      stepIndex === fromIndex ||
       !this.runner.getItem(stepIndex)
     ) {
       return false
@@ -152,11 +156,19 @@ export class StudioShowCoordinator {
 
     if (step.item.kind === "question") {
       this.phase = "question"
-      void this.callbacks.onStartQuestion(this.getQuestionIndex(step.item.questionId))
+      const questionIndex = this.getQuestionIndex(step.item.questionId)
+      if (stepIndex < fromIndex && this.callbacks.onReopenQuestion) {
+        void this.callbacks.onReopenQuestion(questionIndex)
+      } else {
+        void this.callbacks.onStartQuestion(questionIndex)
+      }
     } else {
       this.phase = "scene"
       if (step.advanceMode !== "manual") {
-        this.scheduleAutoAdvance(step.safetyTimeoutMs ?? step.durationMs, this.epoch)
+        this.scheduleAutoAdvance(
+          step.safetyTimeoutMs ?? step.durationMs,
+          this.epoch,
+        )
       }
       this.callbacks.onBroadcastState()
     }
