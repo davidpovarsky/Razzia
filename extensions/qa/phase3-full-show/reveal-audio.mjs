@@ -20,12 +20,15 @@ export async function verifyMcpRevealAudio({
 }) {
   const survey = process.env.TADAZZ_FULL_SHOW_AUDIO_MODE === "survey"
   const transport = process.env.TADAZZ_FULL_SHOW_AUDIO_TRANSPORT === "1"
+  const reducedMotion =
+    process.env.TADAZZ_FULL_SHOW_AUDIO_REDUCED_MOTION !== "0"
   const witness = {
     engine,
     theme,
     locale: "en",
     mode: survey ? "survey" : "quiz",
     transport,
+    reducedMotion,
     check: "Original MCP result cue ownership and timing",
     status: "running",
     claim:
@@ -42,11 +45,17 @@ export async function verifyMcpRevealAudio({
   try {
     const before = await readRecord()
     scenario.selection.context.locale = "en"
+    scenario.selection.context.reducedMotion = reducedMotion
+    await page.emulateMedia({
+      reducedMotion: reducedMotion ? "reduce" : "no-preference",
+    })
     const voting = scenario.chapters.find(
       (c) => c.questionOrdinal === (survey ? 4 : 3) && c.kind === "voting",
     )
     assert(voting)
     await loadNativeChapter(voting)
+    witness.actualFrameContext =
+      readFrame()._meta[FULL_SHOW_META_V3].inventory.context
     check(
       "Real authored fixture has the expected question mode",
       readFrame()._meta[FULL_SHOW_META_V3].content.frame.question.mode ===
@@ -437,6 +446,16 @@ export async function verifyMcpRevealAudio({
           ),
         early,
       )
+      // Replay intentionally returns to the question. Use the original voting
+      // controls again; waiting for results without choosing would test nothing.
+      await iframe.locator('[data-full-show-chapter$=":voting"]').waitFor()
+      await iframe.getByTestId("tadazz-card-0").click()
+      await iframe
+        .locator(
+          '[data-testid="full-show-demo-controls"][data-demo-selected-index="0"]',
+        )
+        .waitFor()
+      await iframe.getByTestId("full-show-demo-reveal").click()
       await child.waitForFunction(
         ({ at, url }) =>
           window.__mcpRevealAudio.mediaEvents.some(
