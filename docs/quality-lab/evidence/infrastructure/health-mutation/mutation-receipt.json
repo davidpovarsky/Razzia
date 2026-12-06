@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mutation": "suppress-background-health-failure",
+  "environment": "isolated-unit-mutation",
+  "killed": true,
+  "productAcceptance": false,
+  "beforeSha256": "ad962422c90430024588b63c0235447bb1655b492e5652955d4a4a1b85a75d1a",
+  "mutationSha256": "ecd25bb67a1b202be812069a606d151076f97777cd96cd7566f5b64a98277fbe",
+  "exitCode": 1,
+  "failedAssertions": 3,
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--project",
+    "socket",
+    "packages/socket/src/services/activity-runtime-health.test.ts",
+    "--reporter=json",
+    "--outputFile=/mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/infrastructure/health-mutation/vitest-mutation.json"
+  ],
+  "originalRestored": true
+}

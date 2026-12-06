@@ -1,0 +1,2215 @@
+{
+  "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "scope": "mechanical infrastructure references, not coverage or acceptance",
+  "jobs": [
+    {
+      "file": "extensions/src/mcp-app/native-host/host.ts",
+      "line": 533,
+      "source": "const timer = setTimeout(() => {"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/host.ts",
+      "line": 539,
+      "source": "timer.unref()"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 280,
+      "source": "const timer = setTimeout("
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 288,
+      "source": "timer.unref()"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 347,
+      "source": "const terminate = setTimeout(() => req.destroy(), 250)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 348,
+      "source": "terminate.unref()"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/production-entry.ts",
+      "line": 100,
+      "source": "const deadline = setTimeout(() => process.exit(1), 35000)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 403,
+      "source": "pending = setTimeout(run, 250)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 404,
+      "source": "pending.unref()"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 408,
+      "source": "const timer = setInterval(run, 10_000)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 409,
+      "source": "timer.unref()"
+    },
+    {
+      "file": "packages/socket/src/services/activity-reconcile.ts",
+      "line": 97,
+      "source": "timer=setInterval(()=>{try{reconcileAccountActivity()}catch{/* next bounded pass retries the unchanged durable cursor */}},30_000)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-runtime.ts",
+      "line": 97,
+      "source": "drainTimer = setInterval(() => {"
+    },
+    {
+      "file": "packages/socket/src/services/activity-runtime.ts",
+      "line": 105,
+      "source": "maintenanceTimer = setInterval(() => {"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1215,
+      "source": "this.managerGraceTimer = setTimeout(() => {"
+    },
+    {
+      "file": "packages/socket/src/services/registry.ts",
+      "line": 151,
+      "source": "this.cleanupInterval = setInterval(() => {"
+    }
+  ],
+  "routeRegistrations": [
+    {
+      "file": "extensions/src/mcp-app/native-host/builtin-asset-policy.ts",
+      "line": 198,
+      "source": "const pin = pins.get(`packages/web/public${asset.url}`)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/consent-routes.ts",
+      "line": 162,
+      "source": "headers.get(\"content-security-policy\"),"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/host.ts",
+      "line": 385,
+      "source": "isHtmlContentType(response.headers.get(\"content-type\"))"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/host.ts",
+      "line": 577,
+      "source": "sockets.delete(socket)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 16,
+      "source": "const incoming = nativeRequests.get(request)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 137,
+      "source": "const declaredLength = parsedHeaders.headers.get(\"content-length\")"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 251,
+      "source": "const activeMedia = mediaRequests.get(inFlight) ?? 0"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 352,
+      "source": "mediaRequests.set(inFlight, (mediaRequests.get(inFlight) ?? 1) - 1)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "line": 355,
+      "source": "inFlight.delete(work)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/production-artifacts.ts",
+      "line": 102,
+      "source": "const noFollowValue: unknown = Reflect.get(constants, \"O_NOFOLLOW\")"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/production-artifacts.ts",
+      "line": 264,
+      "source": "const pin = publicPins.get(asset.path)"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/production-config.ts",
+      "line": 130,
+      "source": "const noFollowValue: unknown = Reflect.get(constants, \"O_NOFOLLOW\")"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/static-site.ts",
+      "line": 283,
+      "source": ": request.headers.get(\"range\"),"
+    },
+    {
+      "file": "extensions/src/mcp-app/native-host/studio-games.ts",
+      "line": 44,
+      "source": "return native.get(input.quizId, input.expectedRevision)"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 153,
+      "source": "app.get(\"/lottie-wasm\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 169,
+      "source": "app.get(\"/catalogue\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 177,
+      "source": "app.get(\"/preview/public/:id\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 190,
+      "source": "app.get(\"/preview/public-runtime/:digest/:name\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 249,
+      "source": "app.get(\"/studio-capabilities\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 258,
+      "source": "app.get(\"/studio-games/:id\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 272,
+      "source": "return c.json(studioAuthoring.get(c.req.param(\"id\"), revision))"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 279,
+      "source": "app.post("
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 314,
+      "source": "app.post(\"/catalogue/:id/install\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 347,
+      "source": "app.get(\"/preview/quizzes/:id\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 383,
+      "source": "app.get(\"/preview/catalogue\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 395,
+      "source": "app.post("
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 424,
+      "source": "app.get(\"/preview/runtime/:digest/:name\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 448,
+      "source": "app.get(\"/quizzes/:id\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 476,
+      "source": "app.put(\"/quizzes/:id\", zValidator(\"json\", saveCompositeBodySchema), (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 560,
+      "source": "app.post(\"/quizzes\", zValidator(\"json\", createCompositeBodySchema), (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 597,
+      "source": "app.delete(\"/quizzes/:id\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 620,
+      "source": "app.get(\"/export/:id\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 643,
+      "source": "app.post(\"/import\", async (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 684,
+      "source": "app.get(\"/media/catalog\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 697,
+      "source": "app.post("
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 713,
+      "source": "app.post("
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 852,
+      "source": "app.get(\"/lottie/:name\", (c) => {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 899,
+      "source": "app.delete(\"/lottie/:name\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity-browser.ts",
+      "line": 29,
+      "source": "if (now - value.at >= 60_000) buckets.delete(entry)"
+    },
+    {
+      "file": "packages/socket/src/api/activity-browser.ts",
+      "line": 30,
+      "source": "const value = buckets.get(id)"
+    },
+    {
+      "file": "packages/socket/src/api/activity-browser.ts",
+      "line": 46,
+      "source": ".get(\"/\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/activity-browser.ts",
+      "line": 68,
+      "source": ".delete(\"/\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity-browser.ts",
+      "line": 78,
+      "source": ".post(\"/\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity-release.ts",
+      "line": 24,
+      "source": ".get(\"/\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/activity-release.ts",
+      "line": 32,
+      "source": ".post(\"/drain\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity-release.ts",
+      "line": 51,
+      "source": ".post(\"/resume\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 177,
+      "source": "if (now - v.at >= 60_000) buckets.delete(k)"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 179,
+      "source": "const bucket = buckets.get(key)"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 215,
+      "source": "router.get(\"/capabilities\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 216,
+      "source": "const admin = c.get(\"activityAdmin\")"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 234,
+      "source": "admin = c.get(\"activityAdmin\"),"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 254,
+      "source": "router.get(\"/overview\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 273,
+      "source": "router.get(\"/events\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 281,
+      "source": "router.get(\"/customers\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 301,
+      "source": "router.get(\"/customers/:id/timeline\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 320,
+      "source": "router.get(\"/funnel\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 342,
+      "source": "router.get(\"/health\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 356,
+      "source": "router.get(\"/export\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 409,
+      "source": "router.get(\"/stream\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 417,
+      "source": "if ((streams.get(ctx.admin.accountId) ?? 0) >= 2)"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 426,
+      "source": "(streams.get(ctx.admin.accountId) ?? 0) + 1,"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 505,
+      "source": "const remaining = (streams.get(ctx.admin.accountId) ?? 1) - 1"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 507,
+      "source": "else streams.delete(ctx.admin.accountId)"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 511,
+      "source": "router.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 94,
+      "source": ".get(\"/config\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 106,
+      "source": ".get(\"/catalog\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 111,
+      "source": ".post(\"/webhooks/paddle\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 122,
+      "source": ".post(\"/webhooks/creem\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 133,
+      "source": ".post(\"/webhooks/stripe\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 156,
+      "source": ".get(\"/\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 158,
+      "source": "...requireBilling().snapshot(c.get(\"claims\").sub),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 159,
+      "source": "legacyAccess: isLegacyBillingAccount(c.get(\"claims\").sub),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 162,
+      "source": ".post(\"/licences/assign\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 172,
+      "source": "const tenantId = c.get(\"claims\").sub"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 176,
+      "source": ".post(\"/checkout\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 187,
+      "source": "if (isLegacyBillingAccount(c.get(\"claims\").sub)) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 195,
+      "source": "const provider = billing.checkoutProvider(c.get(\"claims\").sub, body)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 198,
+      "source": "`billing:attempt:${provider}:${c.get(\"claims\").sub}:${body.requestId}`,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 218,
+      "source": "const checkout = await billing.createCheckout(c.get(\"claims\").sub, body)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 240,
+      "source": ".post(\"/portal\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 247,
+      "source": "return c.json(await billing.checkout.portal(c.get(\"claims\").sub))"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 249,
+      "source": ".get(\"/checkout/:transactionId\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 263,
+      "source": "if (!limitAction(`billing-status:${c.get(\"claims\").sub}`, 90, 60000)) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 268,
+      "source": "await billing.stripe.status(c.get(\"claims\").sub, transactionId),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 273,
+      "source": "if (!limitAction(`billing-status:${c.get(\"claims\").sub}`, 90, 60000)) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 278,
+      "source": "await billing.creem.status(c.get(\"claims\").sub, transactionId),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 286,
+      "source": ".get(c.get(\"claims\").sub, transactionId) as"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 304,
+      "source": ".post(\"/sync\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 305,
+      "source": "if (!limitAction(`billing-sync:${c.get(\"claims\").sub}`, 5, 60000)) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 309,
+      "source": "await requireBilling().reconcile(c.get(\"claims\").sub)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 311,
+      "source": "return c.json(requireBilling().snapshot(c.get(\"claims\").sub))"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 185,
+      "source": ".get(\"/:gameId/display-media\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 205,
+      "source": ".get(\"/:gameId/roster\", requireRoomHost, async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 208,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 218,
+      "source": ".patch("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 238,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 247,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 254,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 276,
+      "source": ".delete(\"/:gameId/roster/:rosterPlayerId\", requireRoomHost, (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 279,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 291,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 299,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 348,
+      "source": ".put("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 355,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 365,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 413,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/media-routes.ts",
+      "line": 161,
+      "source": "if (isSavedThemeMediaReferenced(c.get(\"claims\").sub, name)) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 96,
+      "source": "app.get(\"/capabilities\", requireManager, (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 99,
+      "source": "app.get(\"/runtime/:source/:themeId\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 144,
+      "source": ".get(owner, c.req.param(\"source\"))"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 195,
+      "source": "app.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 228,
+      "source": "app.get(\"/mcp-export/:ticket\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 277,
+      "source": "const key = `${c.get(\"claims\").sub}:${mutation ? \"write\" : \"read\"}`"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 280,
+      "source": "rateWindows.delete(id)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 283,
+      "source": "const window = rateWindows.get(key) ?? { start: now, count: 0 }"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 297,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 298,
+      "source": "c.req.header(\"X-Tadazz-Workspace\") ?? c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 300,
+      "source": "app.get(\"/\", (c) => c.json({ packages: packageStore().list(principal(c)) }))"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 301,
+      "source": "app.get(\"/save-consents/:requestId\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 302,
+      "source": "const p = themeWorkspacePrincipal(c.get(\"claims\").sub, c.get(\"claims\").sub)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 340,
+      "source": "app.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 352,
+      "source": "const p = themeWorkspacePrincipal(c.get(\"claims\").sub, c.get(\"claims\").sub),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 400,
+      "source": "app.get(\"/uploads/:upload/games/:gameId/preview\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 518,
+      "source": "app.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 531,
+      "source": "app.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 551,
+      "source": "app.get(\"/uploads/:upload\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 558,
+      "source": "app.get(\"/uploads/:upload/preview/:themeId\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 584,
+      "source": "app.post(\"/uploads/:upload/build\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 596,
+      "source": "app.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 610,
+      "source": "app.post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 629,
+      "source": "app.post(\"/uploads/:upload/rollback\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 634,
+      "source": "app.post(\"/uploads/:upload/export\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 642,
+      "source": "app.post(\"/uploads/:upload/games/:quizId/export\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 646,
+      "source": "if (p.tenantId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 665,
+      "source": "app.delete(\"/uploads/:upload\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 66,
+      "source": ".get(\"/\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 68,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 74,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 80,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 90,
+      "source": ".get(\"/drafts/:artifactId\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 92,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 100,
+      "source": ".put("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 112,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 127,
+      "source": ".put("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 132,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 145,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 151,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 188,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 194,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 206,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 218,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 232,
+      "source": ".get(\"/drafts/:artifactId/preview\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 234,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 242,
+      "source": "c.get(\"claims\"),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 257,
+      "source": ".get(\"/drafts/:artifactId/assets/:assetId\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 259,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 272,
+      "source": ".get(\"/audit\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 274,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 316,
+      "source": "const claims = c.get(\"claims\")"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 350,
+      "source": ".get(\"/workspaces\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 351,
+      "source": "c.json({ workspaces: themeWorkspaceAssignments(c.get(\"claims\").sub) }),"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 353,
+      "source": ".get(\"/catalog\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 354,
+      "source": "const owner = c.get(\"claims\").sub"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 381,
+      "source": ".route("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 394,
+      "source": ".route(\"/workspaces/:tenantId\", workspace)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 115,
+      "source": ".get(\"/health\", (c) => c.json({ status: \"ok\" }))"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 116,
+      "source": ".route(\"/internal/activity-release\", activityRelease)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 117,
+      "source": ".route(\"/activity/collect\", activityBrowser)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 118,
+      "source": ".route(\"/activity\", activity)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 119,
+      "source": ".route(\"/auth\", auth)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 120,
+      "source": ".route(\"/accounts\", accounts)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 121,
+      "source": ".route(\"/managed-clients\", managedClients)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 122,
+      "source": ".route(\"/client-access\", clientAccess)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 123,
+      "source": ".route(\"/contact\", contact)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 124,
+      "source": ".route(\"/billing\", billingRoutes)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 125,
+      "source": ".route(\"/quizz\", quizz)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 126,
+      "source": ".route(\"/results\", results)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 127,
+      "source": ".route(\"/games\", games)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 128,
+      "source": ".route(\"/media\", media)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 129,
+      "source": ".route(\"/sound-packs\", soundPacks)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 130,
+      "source": ".route(\"/extensions\", extensionRoutes)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 131,
+      "source": ".route(\"/themes\", themeRoutes)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 132,
+      "source": ".route(\"/packages\", packageRoutes)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 84,
+      "source": ".post(\"/register\", zValidator(\"json\", credentials), (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 111,
+      "source": ".post(\"/verify\", zValidator(\"json\", verifyBody), (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 134,
+      "source": ".post(\"/resend\", zValidator(\"json\", emailOnly), async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 144,
+      "source": ".post(\"/login\", zValidator(\"json\", credentials), (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 171,
+      "source": ".post(\"/forgot\", zValidator(\"json\", emailOnly), async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 176,
+      "source": ".post(\"/reset\", zValidator(\"json\", passwordReset), (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 194,
+      "source": ".get(\"/me\", requireManager, (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 195,
+      "source": "const account = getAccount(c.get(\"claims\").sub)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 106,
+      "source": ".get(\"/mode\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 112,
+      "source": ".route(\"/\", socialAuth)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 113,
+      "source": ".post(\"/session\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 159,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 196,
+      "source": ".post(\"/logout\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/contact.ts",
+      "line": 35,
+      "source": ".get(\"/config\", (c) => c.json({ available: contactMailAvailable() }))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/contact.ts",
+      "line": 36,
+      "source": ".post(\"/\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 37,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 51,
+      "source": "managerId: c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 55,
+      "source": "game.bindActivityContext(activityContextForClaims(c.get(\"claims\"), c))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 78,
+      "source": ".patch("
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 91,
+      "source": "if (!game || game.manager.clientId !== c.get(\"claims\").sub) {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 107,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 136,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 148,
+      "source": "const { sub } = c.get(\"claims\")"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 222,
+      "source": ".route(\"/\", gameExtensionRoutes)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 88,
+      "source": ".get(\"/\", async (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 89,
+      "source": "c.json(await new ManagedClientOwnerService().list(c.get(\"claims\").sub)),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 91,
+      "source": ".post(\"/\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 93,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 110,
+      "source": ".patch(\"/:id\", async (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 113,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 119,
+      "source": ".put(\"/:id/games\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 121,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 139,
+      "source": ".post(\"/:id/rotate-code\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 142,
+      "source": "c.get(\"claims\").sub,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 178,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 228,
+      "source": ".get(\"/session\", (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 231,
+      "source": "requireManagedClientPrincipal(c.get(\"claims\")),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 235,
+      "source": ".delete(\"/session\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 236,
+      "source": "const activity = activityContextForClaims(c.get(\"claims\"), c)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 248,
+      "source": ".get(\"/games\", async (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 249,
+      "source": "c.json(await listManagedClientGames(c.get(\"claims\"))),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 251,
+      "source": ".get(\"/preview/runtime/:digest/:name\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 252,
+      "source": "requireManagedClientPrincipal(c.get(\"claims\"))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 266,
+      "source": ".get(\"/games/:quizId/preview\", async (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 268,
+      "source": "await readManagedClientPreview(c.get(\"claims\"), c.req.param(\"quizId\")),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 271,
+      "source": ".get(\"/games/:quizId/preview/appearance\", async (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 274,
+      "source": "c.get(\"claims\"),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 279,
+      "source": ".post(\"/games/:quizId/preview/assets\", smallBody, async (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 282,
+      "source": "c.get(\"claims\"),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 288,
+      "source": ".post(\"/games/:quizId/launch\", smallBody, async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 290,
+      "source": "c.get(\"claims\"),"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 295,
+      "source": "requireManagedClientPrincipal(c.get(\"claims\"))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 298,
+      "source": "?.bindActivityContext(activityContextForClaims(c.get(\"claims\"), c))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/media.ts",
+      "line": 19,
+      "source": ".get(\"/raw/:name\", readRoomMedia)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/media.ts",
+      "line": 21,
+      "source": ".get(\"/\", (c) => c.json({ media: listMedia() }))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/media.ts",
+      "line": 22,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/api/routes/media.ts",
+      "line": 36,
+      "source": ".delete(\"/:name\", deleteReferencedMedia)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 19,
+      "source": ".get(\"/\", (c) => c.json({ quizz: getQuizzMeta() }))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 20,
+      "source": ".get(\"/:id\", (c) => c.json(getQuizzById(c.req.param(\"id\"))))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 21,
+      "source": ".post(\"/\", zValidator(\"json\", quizzValidator, i18nHook), (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 32,
+      "source": ".patch(\"/:id\", zValidator(\"json\", quizzValidator, i18nHook), (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 42,
+      "source": ".delete(\"/:id\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/results.ts",
+      "line": 13,
+      "source": ".get(\"/\", (c) => c.json({ results: getResultsMeta() }))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/results.ts",
+      "line": 14,
+      "source": ".get(\"/:id\", (c) => c.json(getResultById(c.req.param(\"id\"))))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/results.ts",
+      "line": 15,
+      "source": ".delete(\"/:id\", (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 96,
+      "source": "routes.post(\"/:provider/start\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 173,
+      "source": "parameters.get(\"state\") ?? undefined,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 180,
+      "source": "parameters.get(\"code\") ?? \"\","
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 200,
+      "source": "routes.get(\"/:provider/callback\", callback)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 201,
+      "source": "routes.post(\"/:provider/callback\", callback)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 203,
+      "source": "routes.post(\"/social/complete\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/social-auth.ts",
+      "line": 286,
+      "source": "routes.post(\"/social/cancel\", async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/sound-packs.ts",
+      "line": 47,
+      "source": ".get(\"/\", (c) => c.json(listSoundPacks()))"
+    },
+    {
+      "file": "packages/socket/src/api/routes/sound-packs.ts",
+      "line": 48,
+      "source": ".post("
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 47,
+      "source": ".get(canonicalEmail(email)) as RawAccount | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 52,
+      "source": ".get(id) as"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 78,
+      "source": ".get(key, now, cutoff, cutoff, cutoff, limit)"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 143,
+      "source": ".get(id, purpose) as { sent_at: number } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 199,
+      "source": ".get(user.id, purpose, Date.now()) as"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 240,
+      "source": ".get(user.id, purpose, digest, expiresAt, sentAt, Date.now())"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 400,
+      "source": ".get(sid, userId, Date.now())"
+    },
+    {
+      "file": "packages/socket/src/services/account-auth.ts",
+      "line": 415,
+      "source": ".get(sid, userId)"
+    },
+    {
+      "file": "packages/socket/src/services/account-directory.ts",
+      "line": 15,
+      "source": ".get(id) as"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 81,
+      "source": ".get(table),"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 149,
+      "source": ".all(this.cursors.get(key) ?? 0, limit) as unknown as Row[]"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 300,
+      "source": ".get(typeof objectId === \"string\" ? objectId : \"\") as"
+    },
+    {
+      "file": "packages/socket/src/services/activity-billing.ts",
+      "line": 310,
+      "source": ".get(objectId ?? \"\") as { tenant_id: string } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/activity-directory.ts",
+      "line": 21,
+      "source": "if(customer.clientId)record=db.prepare(\"SELECT name label FROM managed_clients WHERE id=? AND owner_id=?\").get(customer.clientId,customer.tenantId)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-directory.ts",
+      "line": 22,
+      "source": "else if(customer.accountId===customer.tenantId)record=db.prepare(\"SELECT email label FROM accounts WHERE id=?\").get(customer.accountId)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-geoip.ts",
+      "line": 45,
+      "source": "const format = db.prepare(\"SELECT value FROM geoip_meta WHERE key='format'\").get()?.value"
+    },
+    {
+      "file": "packages/socket/src/services/activity-geoip.ts",
+      "line": 52,
+      "source": "const row = statement.get(parsed.family, parsed.bytes)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-http.ts",
+      "line": 23,
+      "source": "const claims = (c as Context<ApiEnv>).get(\"claims\") as"
+    },
+    {
+      "file": "packages/socket/src/services/activity-instrumentation.ts",
+      "line": 32,
+      "source": "let correlationId = requestCorrelations.get(request)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-instrumentation.ts",
+      "line": 133,
+      "source": "const claims = request.get(\"claims\") as SessionClaims | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/activity-phone.ts",
+      "line": 22,
+      "source": "callLines.delete(oldest)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-phone.ts",
+      "line": 26,
+      "source": "const previous = callLines.get(key)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-phone.ts",
+      "line": 78,
+      "source": "const remembered = callLines.get(callId)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-privacy.ts",
+      "line": 299,
+      "source": "if (headers instanceof Headers) return headers.get(name)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-reconcile.ts",
+      "line": 22,
+      "source": "const row=this.target.db.prepare(\"SELECT value FROM activity_meta WHERE key='collection_started_at'\").get() as {value:string}|undefined"
+    },
+    {
+      "file": "packages/socket/src/services/activity-reconcile.ts",
+      "line": 31,
+      "source": "const row=this.target.db.prepare(\"SELECT value FROM activity_meta WHERE key=?\").get(cursorKey(source)) as {value:string}|undefined"
+    },
+    {
+      "file": "packages/socket/src/services/activity-runtime.ts",
+      "line": 38,
+      "source": "runtimeTaskFailures.delete(operation)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 123,
+      "source": ".get(this.subjectDigest(event.tenantId, key, value)) as Row | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 133,
+      "source": ".get(event.eventId, event.name, event.tenantId ?? \"\", event.dedupKey ?? null, event.eventId, event.name, event.tenantId ?? \"\", event.dedupKey ?? null)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 139,
+      "source": "const count = num(this.db.prepare(\"SELECT count(*) AS n FROM activity_outbox\").get() as Row, \"n\")"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 168,
+      "source": "const exists = this.db.prepare(\"SELECT 1 AS n FROM activity_outbox WHERE event_id=?\").get(event.eventId)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 245,
+      "source": "latestSequence(): number { return num(this.db.prepare(\"SELECT max(sequence) AS n FROM activity_events\").get() as Row,\"n\") }"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 248,
+      "source": "const first = this.db.prepare(\"SELECT min(occurred_at) AS n FROM activity_events\").get() as Row"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 249,
+      "source": "const start = this.db.prepare(\"SELECT value FROM activity_meta WHERE key='collection_started_at'\").get() as Row"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 268,
+      "source": "FROM activity_events WHERE ${sql}`).get(...values) as Row"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 327,
+      "source": "let state = states.get(actor)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 345,
+      "source": "const pending=this.db.prepare(\"SELECT count(*) n,min(accepted_at) oldest FROM activity_outbox\").get() as Row"
+    },
+    {
+      "file": "packages/socket/src/services/activity-store.ts",
+      "line": 356,
+      "source": "const last=this.db.prepare(\"SELECT value FROM activity_meta WHERE key='last_persisted_at'\").get() as Row|undefined"
+    },
+    {
+      "file": "packages/socket/src/services/billing.ts",
+      "line": 26,
+      "source": ".get(tenantId) as { created_at: number } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/contact-mail.ts",
+      "line": 64,
+      "source": "requests.delete(id)"
+    },
+    {
+      "file": "packages/socket/src/services/contact-mail.ts",
+      "line": 70,
+      "source": "const prior = requests.get(input.requestId)"
+    },
+    {
+      "file": "packages/socket/src/services/contact-mail.ts",
+      "line": 106,
+      "source": "requests.delete(input.requestId)"
+    },
+    {
+      "file": "packages/socket/src/services/game-launch.ts",
+      "line": 38,
+      "source": "creationRequests.get(game)?.requestId === input.requestId,"
+    },
+    {
+      "file": "packages/socket/src/services/game-launch.ts",
+      "line": 43,
+      "source": "creationRequests.get(existing)?.quizId !== input.quiz.id ||"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 425,
+      "source": "hostSocket: () => this.io.sockets.sockets.get(this.manager.id),"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 750,
+      "source": "return this.roster.get(rosterPlayerId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 883,
+      "source": "this.spectatorSocketIds.delete(socket.id)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1038,
+      "source": "this.roster.clientIndex.delete(oldClientId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1069,
+      "source": "const oldStatus = this.playerStatus.get(oldSocketId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1072,
+      "source": "this.playerStatus.delete(oldSocketId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1235,
+      "source": "this.playerStatus.delete(playerId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1359,
+      "source": "const status = this.playerStatus.get(oldSocketId) ??"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1376,
+      "source": "const oldStatus = this.playerStatus.get(oldSocketId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/index.ts",
+      "line": 1379,
+      "source": "this.playerStatus.delete(oldSocketId)"
+    },
+    {
+      "file": "packages/socket/src/services/game/round-manager.ts",
+      "line": 364,
+      "source": "const cp = this.checkpoints.get(targetIndex)"
+    },
+    {
+      "file": "packages/socket/src/services/game/round-manager.ts",
+      "line": 411,
+      "source": "return this.questionLedger.get(questionIndex)"
+    },
+    {
+      "file": "packages/socket/src/services/game/round-manager.ts",
+      "line": 547,
+      "source": "this.questionLedger.delete(targetIndex)"
+    },
+    {
+      "file": "packages/socket/src/services/game/round-manager.ts",
+      "line": 658,
+      "source": "const ledgerEntry = this.questionLedger.get(this.currentQuestion)"
+    },
+    {
+      "file": "packages/socket/src/services/legacy-manager-auth.ts",
+      "line": 42,
+      "source": "buckets.delete(key)"
+    },
+    {
+      "file": "packages/socket/src/services/legacy-manager-auth.ts",
+      "line": 52,
+      "source": "const bucket = buckets.get(key)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-games.ts",
+      "line": 33,
+      "source": "const client = new ManagedClientStore().get(principal.ownerId, principal.id)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-owner-cli.ts",
+      "line": 45,
+      "source": "const client = service.get(command.ownerId, command.clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-owner-cli.ts",
+      "line": 57,
+      "source": ": service.get(command.ownerId, command.clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-owner.ts",
+      "line": 50,
+      "source": "? showThemeRegistry.get(selection.id, selection.version)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-owner.ts",
+      "line": 136,
+      "source": "this.store.get(ownerId, clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-owner.ts",
+      "line": 150,
+      "source": "this.store.get(ownerId, clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-owner.ts",
+      "line": 180,
+      "source": "return this.store.get(ownerId, parse(clientIdSchema, id))"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-preview.ts",
+      "line": 171,
+      "source": "const client = new ManagedClientStore().get(principal.ownerId, principal.id)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-session.ts",
+      "line": 81,
+      "source": "target.searchParams.get(\"transport\") === \"polling\""
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 47,
+      "source": "return () => listeners.delete(listener)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 109,
+      "source": ".get(ownerId),"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 123,
+      "source": ".get(clientId, ownerId) as ClientRow | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 173,
+      "source": ".get(ownerId, requestId) as ClientRow | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 192,
+      "source": ".get(digest)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 212,
+      "source": ".get(ownerId, input.requestId) as { id: string } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 232,
+      "source": "return { client: this.get(ownerId, id), code: issued.code }"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 260,
+      "source": "return this.get(ownerId, clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 296,
+      "source": "return this.get(ownerId, clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 311,
+      "source": "const prior = this.get(ownerId, clientId)"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 335,
+      "source": "return { client: this.get(ownerId, clientId), changed: true }"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 356,
+      "source": "return { client: this.get(ownerId, clientId), code: issued.code }"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 381,
+      "source": ".get(key) as { period_at: number; attempts: number } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 441,
+      "source": ".get(this.keyedDigest(\"code\", code)) as ClientRow | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 481,
+      "source": ".get(sessionDigest(sessionId), clientId, this.now()) as"
+    },
+    {
+      "file": "packages/socket/src/services/managed-clients.ts",
+      "line": 504,
+      "source": ".get(clientId, ownerId, quizId),"
+    },
+    {
+      "file": "packages/socket/src/services/media.ts",
+      "line": 61,
+      "source": "const type = EXTENSION_TYPES.get(extname(name))"
+    },
+    {
+      "file": "packages/socket/src/services/social-identity.ts",
+      "line": 235,
+      "source": "let cached = this.cache.get(provider)"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 34,
+      "source": "url.searchParams.get(\"view\") === \"product\" &&"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 35,
+      "source": "/^[A-Za-z0-9_-]{1,160}$/u.test(url.searchParams.get(\"game\") ?? \"\")"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 37,
+      "source": "return `/?view=product&game=${encodeURIComponent(url.searchParams.get(\"game\")!)}`"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 112,
+      "source": ".get("
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 156,
+      "source": ".get(digest(\"handoff\", token), digest(\"browser\", browser), Date.now()) as"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 199,
+      "source": ".get(socialIssuer(provider), pending.subject) as"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 206,
+      "source": ".get(pending.email) as { id: string } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 222,
+      "source": ".get(pending.digest, Date.now())"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 236,
+      "source": ".get(pending.digest, Date.now())"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 242,
+      "source": ".get(socialIssuer(provider), pending.subject) as"
+    },
+    {
+      "file": "packages/socket/src/services/social-login-store.ts",
+      "line": 251,
+      "source": ".get(pending.email!) as { id: string } | undefined"
+    },
+    {
+      "file": "packages/socket/src/services/sound-packs.ts",
+      "line": 278,
+      "source": ".get(pack.id)"
+    },
+    {
+      "file": "packages/socket/src/services/sound-packs.ts",
+      "line": 293,
+      "source": ".get()"
+    },
+    {
+      "file": "packages/socket/src/services/stored-preview-package.ts",
+      "line": 32,
+      "source": "showThemeRegistry.get(selection.id, selection.version) ||"
+    },
+    {
+      "file": "packages/socket/src/services/stored-preview-package.ts",
+      "line": 76,
+      "source": "const existing = assets.get(asset.url)"
+    }
+  ],
+  "authBoundaries": [
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 130,
+      "source": "requireManagerMiddleware?: MiddlewareHandler,"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 213,
+      "source": "if (requireManagerMiddleware) {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 214,
+      "source": "app.use(\"*\", requireManagerMiddleware)"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 252,
+      "source": "if (!requireManagerMiddleware) {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 261,
+      "source": "if (!requireManagerMiddleware) {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 286,
+      "source": "if (!requireManagerMiddleware) {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 317,
+      "source": "if (!requireManagerMiddleware) {"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 351,
+      "source": "!requireManagerMiddleware ||"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 387,
+      "source": "!requireManagerMiddleware ||"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 406,
+      "source": "!requireManagerMiddleware ||"
+    },
+    {
+      "file": "extensions/src/server/api/routes.ts",
+      "line": 429,
+      "source": "!requireManagerMiddleware ||"
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 46,
+      "source": "export function resolveActivityAdmin("
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 194,
+      "source": "const admin = resolveActivityAdmin("
+    },
+    {
+      "file": "packages/socket/src/api/activity/index.ts",
+      "line": 445,
+      "source": "const current = resolveActivityAdmin("
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 13,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/extensions/billing-routes.ts",
+      "line": 147,
+      "source": ".use(\"*\", requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 13,
+      "source": "import { readClaims, requireRoomHost } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 205,
+      "source": ".get(\"/:gameId/roster\", requireRoomHost, async (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 220,
+      "source": "requireRoomHost,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 249,
+      "source": "requireRoomHost,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 276,
+      "source": ".delete(\"/:gameId/roster/:rosterPlayerId\", requireRoomHost, (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 293,
+      "source": "requireRoomHost,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/game-routes.ts",
+      "line": 350,
+      "source": "requireRoomHost,"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/media-routes.ts",
+      "line": 12,
+      "source": "import { verifyToken } from \"@razzia/socket/services/auth\""
+    },
+    {
+      "file": "packages/socket/src/api/extensions/media-routes.ts",
+      "line": 61,
+      "source": "const user = await verifyToken(managerCookie)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 20,
+      "source": "import { requireManager, readClaims } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 96,
+      "source": "app.get(\"/capabilities\", requireManager, (c) =>"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/package-routes.ts",
+      "line": 248,
+      "source": "app.use(\"*\", requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/roster-import-body.ts",
+      "line": 14,
+      "source": "* Mount after requireRoomHost and before zValidator. Content-Length is only an"
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 14,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/extensions/theme-routes.ts",
+      "line": 307,
+      "source": ".use(\"*\", requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 20,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/index.ts",
+      "line": 79,
+      "source": "requireManager,"
+    },
+    {
+      "file": "packages/socket/src/api/middleware.ts",
+      "line": 5,
+      "source": "import { verifyToken } from \"@razzia/socket/services/auth\""
+    },
+    {
+      "file": "packages/socket/src/api/middleware.ts",
+      "line": 11,
+      "source": "validManagedClientRequest,"
+    },
+    {
+      "file": "packages/socket/src/api/middleware.ts",
+      "line": 34,
+      "source": "return validManagedClientRequest(c) ? readManagedClientClaims(c) : undefined"
+    },
+    {
+      "file": "packages/socket/src/api/middleware.ts",
+      "line": 44,
+      "source": "const claims = await verifyToken(token)"
+    },
+    {
+      "file": "packages/socket/src/api/middleware.ts",
+      "line": 64,
+      "source": "export const requireManager = createMiddleware<ApiEnv>(async (c, next) => {"
+    },
+    {
+      "file": "packages/socket/src/api/middleware.ts",
+      "line": 81,
+      "source": "export const requireRoomHost = createMiddleware<ApiEnv>(async (c, next) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 20,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/routes/accounts.ts",
+      "line": 194,
+      "source": ".get(\"/me\", requireManager, (c) => {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 29,
+      "source": "verifyToken,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/auth.ts",
+      "line": 125,
+      "source": "const claims = await verifyToken(token)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 14,
+      "source": "requireManager,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 15,
+      "source": "requireRoomHost,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 39,
+      "source": "requireManager,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/games.ts",
+      "line": 80,
+      "source": "requireRoomHost,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 5,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 17,
+      "source": "validManagedClientRequest,"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 82,
+      "source": ".use(\"*\", requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/managed-clients.ts",
+      "line": 155,
+      "source": "if (!validManagedClientRequest(c) || !sameOriginClientRequest(c)) {"
+    },
+    {
+      "file": "packages/socket/src/api/routes/media.ts",
+      "line": 9,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/routes/media.ts",
+      "line": 20,
+      "source": ".use(requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 4,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/routes/quizz.ts",
+      "line": 18,
+      "source": ".use(requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/results.ts",
+      "line": 2,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/routes/results.ts",
+      "line": 12,
+      "source": ".use(requireManager)"
+    },
+    {
+      "file": "packages/socket/src/api/routes/sound-packs.ts",
+      "line": 4,
+      "source": "import { requireManager } from \"@razzia/socket/api/middleware\""
+    },
+    {
+      "file": "packages/socket/src/api/routes/sound-packs.ts",
+      "line": 25,
+      "source": ".use(\"*\", requireManager)"
+    },
+    {
+      "file": "packages/socket/src/services/activity-instrumentation.ts",
+      "line": 22,
+      "source": "import { verifyToken } from \"./auth\""
+    },
+    {
+      "file": "packages/socket/src/services/activity-instrumentation.ts",
+      "line": 167,
+      "source": "const claims = await verifyToken(token)"
+    },
+    {
+      "file": "packages/socket/src/services/auth.ts",
+      "line": 71,
+      "source": "export const verifyToken = async (token: string): Promise<SessionClaims> => {"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-session.ts",
+      "line": 6,
+      "source": "import { verifyToken } from \"./auth\""
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-session.ts",
+      "line": 25,
+      "source": "export const validManagedClientRequest = (c: Context): boolean =>"
+    },
+    {
+      "file": "packages/socket/src/services/managed-client-session.ts",
+      "line": 108,
+      "source": "const claims = await verifyToken(token)"
+    },
+    {
+      "file": "packages/socket/src/services/sound-packs.ts",
+      "line": 53,
+      "source": "/** Scope is supplied by requireManager; callers cannot select another owner. */"
+    }
+  ]
+}
