@@ -1,0 +1,107 @@
+{
+  "observed_via": "Parent-controlled read-only inspection; exact source receipts referenced where provided. No private account, caller or quiz IDs copied.",
+  "production": {
+    "source_sha": "c926b82aa6415461307daa4ed15ee3177390e97c",
+    "image_digest": "sha256:61633f489efa7451b044167c8b3f5cab3d499db4872ee3f85d538dc96718b29d",
+    "observed_at": "2026-12-06T22:12:00Z",
+    "precision": "Parent reported approximate minute of live release; later config timestamps below are exact seconds."
+  },
+  "catalog": {
+    "observed_at": "2026-12-06T22:21:15.067632Z",
+    "http_status": 200,
+    "receipt": "../evidence/production/public-billing-catalog.json",
+    "sha256": "cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7",
+    "enabled": true,
+    "configured": true,
+    "pricingPublished": true,
+    "environment": "live",
+    "currencies": [
+      "GBP",
+      "USD"
+    ],
+    "plans": [
+      {
+        "id": "single-20",
+        "participants": 20,
+        "GBP": 5000,
+        "USD": 6013
+      },
+      {
+        "id": "single-50",
+        "participants": 50,
+        "GBP": 7000,
+        "USD": 8351
+      },
+      {
+        "id": "single-100",
+        "participants": 100,
+        "GBP": 10000,
+        "USD": 10689
+      },
+      {
+        "id": "single-250",
+        "participants": 250,
+        "GBP": 20000,
+        "USD": 16702
+      }
+    ],
+    "shared_policy": {
+      "games": 1,
+      "phoneMinutes": 0,
+      "phoneUnlimited": true,
+      "validityDays": 30
+    },
+    "limitation": "Catalog claim only. Does not prove provider price, settlement, start or physical call behavior."
+  },
+  "lines": [
+    {
+      "id": "uk-shared",
+      "e164": "+443306131984",
+      "default_language_in_source": "en",
+      "source": "TADA_SHARED_PHONE_LINES.uk and gateway GLOBAL_LINES",
+      "config_observed_at": "2026-12-06T22:28:33Z",
+      "pstn_verified": false
+    },
+    {
+      "id": "il-shared",
+      "e164": "+972772263533",
+      "default_language_in_source": "he",
+      "source": "TADA_SHARED_PHONE_LINES.il and gateway GLOBAL_LINES",
+      "config_observed_at": "2026-12-06T22:28:33Z",
+      "pstn_verified": false
+    },
+    {
+      "id": "uk-aa",
+      "e164": "+443331124923",
+      "default_language_in_source": null,
+      "source": "tadazz-aa-sip-adapter TADA_AA_SIP_DID",
+      "config_observed_at": "2026-12-06T22:29:46Z",
+      "pstn_verified": false
+    }
+  ],
+  "gateway": {
+    "name": "tadazz-phone-gateway",
+    "image_digest": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e"
+  },
+  "activity_proxy": {
+    "name": "tadazz-phone-activity-proxy",
+    "image_digest": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e"
+  },
+  "aa_adapter": {
+    "name": "tadazz-aa-sip-adapter",
+    "image_digest": "sha256:376d5d9830b90bf1b3e214d635d4e8974551e7b6c8738fc90df02fba91d92a9b"
+  },
+  "routing": {
+    "observed_at": "2026-12-06T22:30:14Z",
+    "TADA_YEMOT_GLOBAL_JOIN": "1",
+    "active_game_or_invite_override_present": false,
+    "containers_checked": [
+      "tadazz",
+      "tadazz-phone-gateway",
+      "tadazz-aa-sip-adapter",
+      "tadazz-phone-activity-proxy"
+    ],
+    "legacy_dial_target_map": "Present, restricted to one existing content owner and two saved quizzes. Private IDs intentionally omitted; ignored by shared PIN path because gateway does not send dialedNumber.",
+    "conclusion": "No observed fallback override. Physical call acceptance still blocked."
+  }
+}

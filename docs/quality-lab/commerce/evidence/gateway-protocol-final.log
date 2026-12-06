@@ -1,0 +1,110 @@
+✔ collects six digits before admission and re-prompts for an unknown code (10.251145ms)
+✔ pins game and roster and maps only an eligible keypad digit into the authoritative epoch (4.530556ms)
+✔ suppresses an in-flight admission response after hangup and retries uncertain cleanup (1.501397ms)
+✔ a redial does not let delayed events from the previous bound call affect the new call (1.912228ms)
+✔ rejects withheld callers and stops a conflict before accepting or sending an answer (1.964534ms)
+✔ frees all 1,000 active slots immediately after a full call tier closes (114.83826ms)
+✔ retains pending game cleanup when replay tombstones turn over (1079.31782ms)
+✔ requires explicit safe configuration and uses authenticated local HTTP (246.513862ms)
+✔ plays a terminal cue after the last rejected room code (1.865831ms)
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.734Z join_audio sessions 1
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.749Z join_audio sessions 2
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.758Z join_audio sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.773Z {"channel":"443306131984","call":"72209530ac","epoch":1,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.774Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.783Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":1,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.784Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.790Z {"channel":"443306131984","call":"f9d60eea7b","epoch":1,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.790Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.796Z {"channel":"443306131984","call":"72209530ac","epoch":1,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.797Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.806Z {"channel":"443306131984","call":"72209530ac","epoch":2,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.806Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.812Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":2,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.812Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.818Z {"channel":"443306131984","call":"f9d60eea7b","epoch":2,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.818Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.824Z {"channel":"443306131984","call":"72209530ac","epoch":2,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.824Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.830Z {"channel":"443306131984","call":"72209530ac","epoch":3,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.830Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.836Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":3,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.836Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.841Z {"channel":"443306131984","call":"f9d60eea7b","epoch":3,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.842Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.848Z {"channel":"443306131984","call":"72209530ac","epoch":3,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.848Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.854Z {"channel":"443306131984","call":"72209530ac","epoch":4,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.854Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.860Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":4,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.860Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.870Z {"channel":"443306131984","call":"f9d60eea7b","epoch":4,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.870Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.875Z {"channel":"443306131984","call":"72209530ac","epoch":4,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.875Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.880Z {"channel":"443306131984","call":"72209530ac","epoch":5,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.880Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.885Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":5,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.885Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.889Z {"channel":"443306131984","call":"f9d60eea7b","epoch":5,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.890Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.895Z {"channel":"443306131984","call":"72209530ac","epoch":5,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.895Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.900Z {"channel":"443306131984","call":"72209530ac","epoch":6,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.900Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.905Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":6,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.905Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.910Z {"channel":"443306131984","call":"f9d60eea7b","epoch":6,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.910Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.918Z {"channel":"443306131984","call":"72209530ac","epoch":6,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.918Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.924Z {"channel":"443306131984","call":"72209530ac","epoch":7,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.924Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.929Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":7,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.929Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.934Z {"channel":"443306131984","call":"f9d60eea7b","epoch":7,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.934Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.938Z {"channel":"443306131984","call":"72209530ac","epoch":7,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.938Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.942Z {"channel":"443306131984","call":"72209530ac","epoch":8,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.942Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.947Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":8,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.947Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.952Z {"channel":"443306131984","call":"f9d60eea7b","epoch":8,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.952Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.956Z {"channel":"443306131984","call":"72209530ac","epoch":8,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.957Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.962Z {"channel":"443306131984","call":"72209530ac","epoch":9,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.962Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.971Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":9,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.971Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.976Z {"channel":"443306131984","call":"f9d60eea7b","epoch":9,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.976Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.982Z {"channel":"443306131984","call":"72209530ac","epoch":9,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.982Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.986Z {"channel":"443306131984","call":"72209530ac","epoch":10,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.987Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.991Z {"channel":"443306131984","call":"c1bc82a2b4","epoch":10,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.991Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:57.996Z {"channel":"443306131984","call":"f9d60eea7b","epoch":10,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:57.996Z survey_answer sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:58.001Z {"channel":"443306131984","call":"72209530ac","epoch":10,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.001Z inactive_or_duplicate sessions 3
+TADA_PHONE_ANSWER 2026-12-06T22:37:58.007Z {"channel":"443306131984","call":"72209530ac","epoch":11,"accepted":false,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.008Z inactive_or_duplicate sessions 3
+✔ three persistent calls vote once on each question without an intervening timeout poll (408.776332ms)
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.269Z join_confirmed_audio sessions 2
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.275Z join_confirmed_audio sessions 2
+TADA_PHONE_ANSWER 2026-12-06T22:37:58.284Z {"channel":"443306131984","call":"73891f44bd","epoch":1,"accepted":true,"reason":null,"status":200}
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.285Z correct sessions 2
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.290Z await_input sessions 2
+TADA_PHONE_CALLBACK 2026-12-06T22:37:58.300Z join_confirmed_audio sessions 2
+✔ global Yemot lines select language and join only the entered active room (215.969806ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2501.151773

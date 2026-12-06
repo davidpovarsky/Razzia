@@ -1,0 +1,5 @@
+packages/socket/src/api/tql-commercial-licence.test.ts 385ms
+packages/socket/src/test/tql-commercial-runtime.ts 78ms
+packages/socket/src/services/billing.ts 56ms (unchanged)
+extensions/src/server/billing/phone-meter.ts 85ms (unchanged)
+extensions/src/server/billing/tql-phone-reservation.test.ts 25ms (unchanged)

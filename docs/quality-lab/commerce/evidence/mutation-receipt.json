@@ -1,0 +1,208 @@
+[
+  {
+    "id": "zero-minute-gating",
+    "file": "extensions/src/server/billing/phone-meter.ts",
+    "before": "const unlimited = isEventLicence(game.plan_id)",
+    "after": "const unlimited = false",
+    "test": "TQL-03-NATIVE-20",
+    "expected": "First phone admission to a paid unlimited licence is rejected",
+    "base_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+    "original_sha256": "c940cd5c190b8bb899a73bce8fa23c5cf94b5d1fe7ecab08dcf361dab3520dc1",
+    "mutated_sha256": "84fc531ecdd91704696d7f6bf95778cb735e871a0e260956eeecec6e2a5e16ad",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/mutation-zero-minute-gating.json",
+      "-t",
+      "TQL-03-NATIVE-20"
+    ],
+    "started_utc": "2026-12-06T22:28:56.473049+00:00",
+    "finished_utc": "2026-12-06T22:30:31.619069+00:00",
+    "exit_code": 1,
+    "failures": [
+      {
+        "title": "TQL independent commercial licence acceptance (real HTTP and Socket.IO; simulated PSTN) TQL-03-NATIVE-20: shared mixed cap, actual host start, fresh-room repeat and expiry",
+        "messages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at /mnt/development/projects/tadazz-tql-commerce-20261207/packages/socket/src/api/tql-commercial-licence.test.ts:48:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+        ]
+      }
+    ],
+    "tests": {
+      "numTotalTests": 6,
+      "numPassedTests": 0,
+      "numFailedTests": 1,
+      "numPendingTests": 5,
+      "success": false
+    },
+    "detected": true,
+    "restored_sha256": "c940cd5c190b8bb899a73bce8fa23c5cf94b5d1fe7ecab08dcf361dab3520dc1",
+    "restored_exactly": true
+  },
+  {
+    "id": "cross-quiz-entitlement",
+    "file": "extensions/src/server/billing/entitlements.ts",
+    "before": "Boolean(quizId && g.sourceQuizId === quizId)",
+    "after": "Boolean(quizId)",
+    "test": "TQL-03-ISOLATION",
+    "expected": "Copied saved quiz wrongly creates a room with HTTP201 instead of400",
+    "base_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+    "original_sha256": "ec1741c0bb31a65307214cbc1288a452fa70df8dfaef5627c48e16bbdf697b5f",
+    "mutated_sha256": "137101e08130cec8301272c523c917b8565b04145687b2f5b017c96504ae1fd8",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/mutation-cross-quiz-entitlement.json",
+      "-t",
+      "TQL-03-ISOLATION"
+    ],
+    "started_utc": "2026-12-06T22:30:32.058284+00:00",
+    "finished_utc": "2026-12-06T22:31:12.098407+00:00",
+    "exit_code": 1,
+    "failures": [
+      {
+        "title": "TQL independent commercial licence acceptance (real HTTP and Socket.IO; simulated PSTN) TQL-03-ISOLATION: copied and foreign games cannot inherit a licence; concurrent assignment binds once",
+        "messages": [
+          "AssertionError: expected 201 to be 400 // Object.is equality\n    at /mnt/development/projects/tadazz-tql-commerce-20261207/packages/socket/src/api/tql-commercial-licence.test.ts:157:73\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+        ]
+      }
+    ],
+    "tests": {
+      "numTotalTests": 6,
+      "numPassedTests": 0,
+      "numFailedTests": 1,
+      "numPendingTests": 5,
+      "success": false
+    },
+    "detected": true,
+    "restored_sha256": "ec1741c0bb31a65307214cbc1288a452fa70df8dfaef5627c48e16bbdf697b5f",
+    "restored_exactly": true
+  },
+  {
+    "id": "participant-cap-plus-one",
+    "file": "extensions/src/server/billing/entitlements.ts",
+    "before": "this.count(gameId) >= game.participants",
+    "after": "this.count(gameId) > game.participants",
+    "test": "TQL-03-NATIVE-20",
+    "expected": "The first participant beyond the purchased mixed cap is wrongly admitted",
+    "base_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+    "original_sha256": "ec1741c0bb31a65307214cbc1288a452fa70df8dfaef5627c48e16bbdf697b5f",
+    "mutated_sha256": "29ee823883bffc739f08bf063fb46456a0e3eff04477f705bf1986e1ba46118c",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/mutation-participant-cap-plus-one.json",
+      "-t",
+      "TQL-03-NATIVE-20"
+    ],
+    "started_utc": "2026-12-06T22:31:12.155210+00:00",
+    "finished_utc": "2026-12-06T22:31:22.085485+00:00",
+    "exit_code": 1,
+    "failures": [
+      {
+        "title": "TQL independent commercial licence acceptance (real HTTP and Socket.IO; simulated PSTN) TQL-03-NATIVE-20: shared mixed cap, actual host start, fresh-room repeat and expiry",
+        "messages": [
+          "AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/index.C4tKZ0yW.js:2077:15)\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/index.C4tKZ0yW.js:1944:14)\n    at Proxy.methodWrapper (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:1737:25)\n    at /mnt/development/projects/tadazz-tql-commerce-20261207/packages/socket/src/api/tql-commercial-licence.test.ts:55:9\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+        ]
+      }
+    ],
+    "tests": {
+      "numTotalTests": 6,
+      "numPassedTests": 0,
+      "numFailedTests": 1,
+      "numPendingTests": 5,
+      "success": false
+    },
+    "detected": true,
+    "restored_sha256": "ec1741c0bb31a65307214cbc1288a452fa70df8dfaef5627c48e16bbdf697b5f",
+    "restored_exactly": true
+  },
+  {
+    "id": "rejected-call-marked-ended",
+    "file": "packages/socket/src/services/billing.ts",
+    "before": "cancelPhoneCallReservation(billing.database, gameId, callId)",
+    "after": "endPhoneCall(billing.database, gameId, callId)",
+    "test": "TQL-04-RETRY",
+    "expected": "A corrected retry on the same still-connected provider call is rejected",
+    "base_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+    "original_sha256": "bb41d331e0b6c10a351f83d6cf96e752c7b6afabb90f8831c20445ee6956c4fe",
+    "mutated_sha256": "34e9c2abe503dbe5b88e1a8005f250f60a05e3c7add5dfaeb6ca88ce592677ab",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/mutation-rejected-call-marked-ended.json",
+      "-t",
+      "TQL-04-RETRY"
+    ],
+    "started_utc": "2026-12-06T22:31:22.106138+00:00",
+    "finished_utc": "2026-12-06T22:31:36.771936+00:00",
+    "exit_code": 1,
+    "failures": [
+      {
+        "title": "TQL independent commercial licence acceptance (real HTTP and Socket.IO; simulated PSTN) TQL-04-RETRY: a corrected rejected admission can reuse the same still-connected provider call",
+        "messages": [
+          "AssertionError: expected { ok: false, \u2026(1) } to match object { ok: true }\n(1 matching property omitted from actual)\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/index.C4tKZ0yW.js:2050:10)\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/index.C4tKZ0yW.js:1944:14)\n    at Proxy.methodWrapper (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:1737:25)\n    at /mnt/development/projects/tadazz-tql-commerce-20261207/packages/socket/src/api/tql-commercial-licence.test.ts:123:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+        ]
+      }
+    ],
+    "tests": {
+      "numTotalTests": 6,
+      "numPassedTests": 0,
+      "numFailedTests": 1,
+      "numPendingTests": 5,
+      "success": false
+    },
+    "detected": true,
+    "restored_sha256": "bb41d331e0b6c10a351f83d6cf96e752c7b6afabb90f8831c20445ee6956c4fe",
+    "restored_exactly": true
+  },
+  {
+    "id": "restored-normal-source",
+    "base_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/mutation-restored-normal.json"
+    ],
+    "started_utc": "2026-12-06T22:31:36.773197+00:00",
+    "finished_utc": "2026-12-06T22:32:08.088798+00:00",
+    "exit_code": 0,
+    "failures": [],
+    "tests": {
+      "numTotalTests": 6,
+      "numPassedTests": 6,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    }
+  }
+]
