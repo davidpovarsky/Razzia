@@ -1,0 +1,49 @@
+{
+  "mode": "READ_ONLY_NO_SEND",
+  "config": {
+    "schemaVersion": 1,
+    "run_id": "tql-report-readonly-preview-20261207",
+    "to": "davidpovarski1@gmail.com",
+    "from": "accounts@send.goldypov.com",
+    "start_epoch": 1796600945,
+    "end_epoch": 1796694545,
+    "heartbeat_path": "/var/lib/project-heartbeat/latest.json",
+    "quality_report_path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+    "identity": {
+      "project": "Tadazz",
+      "project_id": "4859b77aa4fbf7b87f5b75a8e95db1a5",
+      "conversation_id": "conv-703cd917c1a946d7adc87853914a85d2",
+      "run": "chat-4530827812a2436c82b50b403a584149",
+      "agent_id": "agent-86734a17903b48738b17d568aead98b6",
+      "agent_kind": "chatgpt"
+    }
+  },
+  "observations": {
+    "capturedAt": "2026-12-06T23:49:05+00:00",
+    "heartbeat": {
+      "status": "STALE",
+      "fresh": false,
+      "completed": false,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "sha256": "a5a4727a68b61ec5f0a30dcfc9372f96e4c39d8be85f1e5d6eb4d663b938af80",
+      "state": "working",
+      "reportedAt": "2026-12-06T23:21:30+00:00",
+      "collectedAt": "2026-12-06T23:47:07+00:00",
+      "ageSeconds": 1655,
+      "collectorAgeSeconds": 118,
+      "stage": "W4: root1090/1090; repairing verified CI integration failures in isolated worktree",
+      "evidence": "Root4eaad2d5 build3/3 and1090corePASS; extensions/native18 gate active; own repair reproduces9fails then28pass for exports/locales/controls; PR21NO_GO; paidPSTN unavailable; originalCIlogs saved"
+    },
+    "quality": {
+      "status": "UNKNOWN",
+      "effectiveVerdict": "UNKNOWN",
+      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+      "error": "FileNotFoundError"
+    }
+  },
+  "preview": {
+    "slot": "preview",
+    "subject": "Tadazz Quality Lab — דיווח התקדמות — 2026-12-07 01:49:05 EET",
+    "text": "דיווח איכות אוטומטי בעברית\nריצה: tql-report-readonly-preview-20261207 | משבצת: preview\nמועד מתוכנן: 2026-12-07 01:49:05 EET | תמונת מצב נאספה: 2026-12-07 01:49:05 EET\nחלון הדיווח: 2026-12-07 01:49:05 EET עד 2026-12-08 03:49:05 EET\n\nמצב העבודה לפי Development Heartbeat:\nלא ניתן לקבוע שהסוכן הראשי פעיל כעת: אין דיווח עצמי עדכני ומאומת לזהות המדויקת.\nהדיווח האחרון נשמר מ־2026-12-06T23:21:30+00:00; מצב מדווח קודם: working; גיל 1655 שניות.\nשלב קודם, שאינו אישור לפעילות כעת: W4: root1090/1090; repairing verified CI integration failures in isolated worktree\nפעולת מנגנון הדיוור לבדה אינה מעידה שהצ'אט או עבודת הבדיקות פעילים.\n\nמצב האיכות לפי קובץ הדוח:\nUNKNOWN — הדוח חסר או אינו תקין; אין תוצאת קבלה מאומתת.\nסיבה: FileNotFoundError\n\nספירת הצלחות אינה מוכיחה היעדר תקלות. המדווח קורא ראיות ואינו מבצע בדיקות או מאשר פריסה.\nדוח האיכות המקורי: /mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json\nSHA-256 של קובץ הדוח: לא זמין\nSHA-256 של תמונת Heartbeat: a5a4727a68b61ec5f0a30dcfc9372f96e4c39d8be85f1e5d6eb4d663b938af80\nמשימת העל: https://app.asana.com/0/1219846276680200/1221203579710515"
+  }
+}

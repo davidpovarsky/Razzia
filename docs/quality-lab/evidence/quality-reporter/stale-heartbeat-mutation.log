@@ -1,0 +1,14 @@
+test_stale_root_even_fresh_collector_never_claims_current_activity (test_quality_reporter.QualityReporterTests.test_stale_root_even_fresh_collector_never_claims_current_activity) ... FAIL
+
+======================================================================
+FAIL: test_stale_root_even_fresh_collector_never_claims_current_activity (test_quality_reporter.QualityReporterTests.test_stale_root_even_fresh_collector_never_claims_current_activity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tql-reporter-negative-1150_vts/test_quality_reporter.py", line 114, in test_stale_root_even_fresh_collector_never_claims_current_activity
+    self.assertFalse(observed["fresh"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

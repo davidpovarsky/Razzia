@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-12-06T23:50:40.438950+00:00",
+  "mode": "READ_ONLY_NO_SEND",
+  "heartbeat": {
+    "status": "FRESH",
+    "fresh": true,
+    "completed": false,
+    "path": "/var/lib/project-heartbeat/latest.json",
+    "sha256": "ef0c931c1c4eabf0cc98be2802359b8e94ea8c7e65068a0032309a5408ae9192",
+    "state": "working",
+    "reportedAt": "2026-12-06T23:48:25+00:00",
+    "collectedAt": "2026-12-06T23:49:08+00:00",
+    "ageSeconds": 135,
+    "collectorAgeSeconds": 92,
+    "stage": "W5: repair integration contracts, fair checkout recovery, original browser retest; NO_GO",
+    "evidence": "Root4ea:1090PASS;extensions2859PASS16FAIL plus40motion rerunPASS;native18ChromePASS. Repair3types+webbuild+28contractsPASS. Checkout fairness/storage bugs under fix; PSTN/PSP blocked; PR21 draft."
+  }
+}

@@ -1,0 +1,17 @@
+test_wrong_provider_receipt_never_marks_accepted (test_quality_reporter.QualityReporterTests.test_wrong_provider_receipt_never_marks_accepted) ... FAIL
+
+======================================================================
+FAIL: test_wrong_provider_receipt_never_marks_accepted (test_quality_reporter.QualityReporterTests.test_wrong_provider_receipt_never_marks_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tql-reporter-negative-qq8qgu8m/test_quality_reporter.py", line 299, in test_wrong_provider_receipt_never_marks_accepted
+    self.assertEqual(result["status"], "delivery_unconfirmed")
+AssertionError: 'accepted' != 'delivery_unconfirmed'
+- accepted
++ delivery_unconfirmed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1)

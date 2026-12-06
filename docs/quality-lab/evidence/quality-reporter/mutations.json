@@ -1,0 +1,20 @@
+{
+  "source_sha256": "a02736277bf4ddfa0f9c6175a78ef173c9645b9429637bc3bf834ba422d0a3b3",
+  "productionTransportCalled": false,
+  "controls": [
+    {
+      "mutation": "stale-heartbeat",
+      "case": "test_stale_root_even_fresh_collector_never_claims_current_activity",
+      "returncode": 1,
+      "detected": true,
+      "isolatedTemporaryCopy": true
+    },
+    {
+      "mutation": "wrong-recipient",
+      "case": "test_wrong_provider_receipt_never_marks_accepted",
+      "returncode": 1,
+      "detected": true,
+      "isolatedTemporaryCopy": true
+    }
+  ]
+}
