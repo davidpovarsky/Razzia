@@ -1,0 +1,238 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [31m❯[39m src/site/tests/locales.test.ts [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 324[2mms[22m[39m
+   [31m❯[39m site locale contract [2m(18)[22m
+[31m     [31m×[31m preserves interpolation in the Hebrew refinement copy[39m[32m 20[2mms[22m[39m
+     [32m✓[39m en keeps ordinary platform branding title-case while retaining legacy translation keys[32m 25[2mms[22m[39m
+     [32m✓[39m fr keeps ordinary platform branding title-case while retaining legacy translation keys[32m 7[2mms[22m[39m
+     [32m✓[39m de keeps ordinary platform branding title-case while retaining legacy translation keys[32m 8[2mms[22m[39m
+     [32m✓[39m es keeps ordinary platform branding title-case while retaining legacy translation keys[32m 14[2mms[22m[39m
+     [32m✓[39m it keeps ordinary platform branding title-case while retaining legacy translation keys[32m 8[2mms[22m[39m
+     [32m✓[39m ja keeps ordinary platform branding title-case while retaining legacy translation keys[32m 8[2mms[22m[39m
+     [32m✓[39m tr keeps ordinary platform branding title-case while retaining legacy translation keys[32m 11[2mms[22m[39m
+     [32m✓[39m vi keeps ordinary platform branding title-case while retaining legacy translation keys[32m 9[2mms[22m[39m
+     [32m✓[39m he keeps ordinary platform branding title-case while retaining legacy translation keys[32m 9[2mms[22m[39m
+     [32m✓[39m fr covers all site keys and preserves interpolation[32m 28[2mms[22m[39m
+     [32m✓[39m de covers all site keys and preserves interpolation[32m 31[2mms[22m[39m
+     [32m✓[39m es covers all site keys and preserves interpolation[32m 30[2mms[22m[39m
+     [32m✓[39m it covers all site keys and preserves interpolation[32m 26[2mms[22m[39m
+     [32m✓[39m ja covers all site keys and preserves interpolation[32m 30[2mms[22m[39m
+     [32m✓[39m tr covers all site keys and preserves interpolation[32m 21[2mms[22m[39m
+     [32m✓[39m vi covers all site keys and preserves interpolation[32m 16[2mms[22m[39m
+     [32m✓[39m he covers all site keys and preserves interpolation[32m 16[2mms[22m[39m
+ [31m❯[39m src/site/tests/product-release-copy.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 42[2mms[22m[39m
+   [31m❯[39m owner-approved public catalogue copy [2m(14)[22m
+     [32m✓[39m perfect-pair retains the latest approved description after integration[32m 4[2mms[22m[39m
+     [32m✓[39m through-the-years retains the latest approved description after integration[32m 0[2mms[22m[39m
+     [32m✓[39m story retains the latest approved description after integration[32m 0[2mms[22m[39m
+     [32m✓[39m uses the approved celebration copy rather than a television promise[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the existing school game id while using its approved name and description[32m 2[2mms[22m[39m
+[31m     [31m×[31m en has explicit translations of the approved catalogue copy[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m fr has explicit translations of the approved catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m de has explicit translations of the approved catalogue copy[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m es has explicit translations of the approved catalogue copy[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m it has explicit translations of the approved catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m ja has explicit translations of the approved catalogue copy[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m tr has explicit translations of the approved catalogue copy[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m vi has explicit translations of the approved catalogue copy[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m he has explicit translations of the approved catalogue copy[39m[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/locales.test.ts[2m > [22msite locale contract[2m > [22mpreserves interpolation in the Hebrew refinement copy
+[31m[1mAssertionError[22m: School Files: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/site/tests/locales.test.ts:[2m17:43[22m[39m
+    [90m 15|[39m   it("preserves interpolation in the Hebrew refinement copy", () => {
+    [90m 16|[39m     for (const [key, value] of Object.entries(read("refinements.he")))…
+    [90m 17|[39m       expect(Object.hasOwn(en, key), key).toBe(false)
+    [90m   |[39m                                           [31m^[39m
+    [90m 18|[39m       expect(value.trim(), key).not.toBe("")
+    [90m 19|[39m       expect(variables(value), key).toEqual(variables(key))
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22men has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: en: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mfr has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: fr: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mde has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: de: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mes has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: es: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mit has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: it: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mja has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: ja: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mtr has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: tr: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mvi has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: vi: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mhe has explicit translations of the approved catalogue copy
+[31m[1mAssertionError[22m: he: Celebrate the chosson and kallah with memories, favourites and fun questions.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m65:54[22m[39m
+    [90m 63|[39m         ...latestApprovedCopy.map(({ description }) => description),
+    [90m 64|[39m       ])
+    [90m 65|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 66|[39m       expect(dictionary[birthdayCopy]).not.toMatch(
+    [90m 67|[39m         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m22 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 22:42:57
+[2m   Duration [22m 1.00s[2m (transform 54%, tests 34%, import 11%, worker 1%)[22m
+
