@@ -1,0 +1,48 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4910[2mms[22m[39m
+   [32m✓[39m TQL-11 real observers for coalesced answer presence [2m(2)[22m
+     [33m[2m✓[22m[39m delivers the latest answer state once and never replays an earlier phase after completion[33m 2746[2mms[22m[39m
+     [33m[2m✓[22m[39m cancels an outstanding answer presence notification when the real room is disposed[33m 1966[2mms[22m[39m
+ [31m❯[39m [30m[43m socket [49m[39m packages/socket/src/services/game/player-answer-scope.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 130[2mms[22m[39m
+   [31m❯[39m browser answer admission against the real native game [2m(4)[22m
+     [32m✓[39m rejects partial, wrong-question and wrong-epoch scope before mutating the round[32m 47[2mms[22m[39m
+     [32m✓[39m Previous invalidates the same question's prior epoch and rolls back its one score[32m 23[2mms[22m[39m
+     [32m✓[39m rejects an old question's delayed vote and retains old unscoped client compatibility[32m 22[2mms[22m[39m
+[31m     [31m×[31m does not mistake a legacy RoundManager generation for an authoritative extension identity[39m[32m 33[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/player-answer-scope.test.ts[2m > [22mbrowser answer admission against the real native game[2m > [22mdoes not mistake a legacy RoundManager generation for an authoritative extension identity
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m reachAnswers packages/socket/src/test/game-setup.ts:[2m40:59[22m[39m
+    [90m 38|[39m     )
+    [90m 39|[39m
+    [90m 40|[39m     expect(game.roundManager.isCurrentlyAcceptingAnswers).toBe(true)
+    [90m   |[39m                                                           [31m^[39m
+    [90m 41|[39m     expect(status(game.gameId)).toMatchObject({
+    [90m 42|[39m       name: STATUS.SELECT_ANSWER,
+[90m [2m❯[22m start packages/socket/src/test/game-setup.ts:[2m49:5[22m[39m
+[90m [2m❯[22m packages/socket/src/services/game/player-answer-scope.test.ts:[2m155:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 22:49:34
+[2m   Duration [22m 16.00s[2m (transform 39%, tests 33%, import 28%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 5.97s[39m[2m · 39% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/presence-observer-after/vitest.json

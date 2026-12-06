@@ -1,0 +1,432 @@
+{
+  "profileSha256": "d4cad843d3c78e92df0828b9b06f730fbcf7c252c59a2baacf3f181c25a7cfdb",
+  "profileBytes": 2603315,
+  "samples": 35223,
+  "observedMs": 45703.522,
+  "topSelf": [
+    {
+      "function": "(idle)",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 16929.58,
+      "samplePercent": 37.04
+    },
+    {
+      "function": "writev",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 3200.95,
+      "samplePercent": 7.0
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 2268.41,
+      "samplePercent": 4.96
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 1215.19,
+      "samplePercent": 2.66
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 1099.85,
+      "samplePercent": 2.41
+    },
+    {
+      "function": "writev",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 1047.79,
+      "samplePercent": 2.29
+    },
+    {
+      "function": "encodeAsString",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/index.js",
+      "line": 77,
+      "selfOrInclusiveMs": 972.89,
+      "samplePercent": 2.13
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 649.25,
+      "samplePercent": 1.42
+    },
+    {
+      "function": "encodeAsString",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/index.js",
+      "line": 77,
+      "selfOrInclusiveMs": 549.88,
+      "samplePercent": 1.2
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 504.68,
+      "samplePercent": 1.1
+    },
+    {
+      "function": "writev",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 480.56,
+      "samplePercent": 1.05
+    },
+    {
+      "function": "encodeAsString",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/index.js",
+      "line": 77,
+      "selfOrInclusiveMs": 423.22,
+      "samplePercent": 0.93
+    },
+    {
+      "function": "encodeAsString",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/index.js",
+      "line": 77,
+      "selfOrInclusiveMs": 416.92,
+      "samplePercent": 0.91
+    },
+    {
+      "function": "drain",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 32,
+      "selfOrInclusiveMs": 401.84,
+      "samplePercent": 0.88
+    },
+    {
+      "function": "writev",
+      "url": "",
+      "line": 0,
+      "selfOrInclusiveMs": 364.89,
+      "samplePercent": 0.8
+    },
+    {
+      "function": "hasBinary",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/is-binary.js",
+      "line": 28,
+      "selfOrInclusiveMs": 175.87,
+      "samplePercent": 0.38
+    },
+    {
+      "function": "callback",
+      "url": "node:internal/streams/writable",
+      "line": 766,
+      "selfOrInclusiveMs": 163.58,
+      "samplePercent": 0.36
+    },
+    {
+      "function": "WebSocket._onSentLast",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/engine.io@6.6.11/node_modules/engine.io/build/transports/websocket.js",
+      "line": 29,
+      "selfOrInclusiveMs": 147.72,
+      "samplePercent": 0.32
+    },
+    {
+      "function": "hasBinary",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/is-binary.js",
+      "line": 28,
+      "selfOrInclusiveMs": 138.01,
+      "samplePercent": 0.3
+    },
+    {
+      "function": "jobPromise",
+      "url": "node:internal/crypto/util",
+      "line": 873,
+      "selfOrInclusiveMs": 128.9,
+      "samplePercent": 0.28
+    }
+  ],
+  "topApplicationInclusive": [
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/handlers/game.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4120.97,
+      "samplePercent": 9.02
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/handlers/game.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4116.74,
+      "samplePercent": 9.01
+    },
+    {
+      "function": "join",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4111.65,
+      "samplePercent": 9.0
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/utils/game.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4081.04,
+      "samplePercent": 8.93
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/handlers/game.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4067.64,
+      "samplePercent": 8.9
+    },
+    {
+      "function": "selectAnswer",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4064.18,
+      "samplePercent": 8.89
+    },
+    {
+      "function": "selectAnswer",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/round-manager.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 4054.08,
+      "samplePercent": 8.87
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/handlers/game.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 3317.98,
+      "samplePercent": 7.26
+    },
+    {
+      "function": "setPlayerDisconnected",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 3263.6,
+      "samplePercent": 7.14
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-http.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2539.98,
+      "samplePercent": 5.56
+    },
+    {
+      "function": "recordActivity",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-runtime.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2484.21,
+      "samplePercent": 5.44
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/round-policy.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2429.21,
+      "samplePercent": 5.32
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2428.06,
+      "samplePercent": 5.31
+    },
+    {
+      "function": "broadcastHostPresence",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2426.9,
+      "samplePercent": 5.31
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 2318.76,
+      "samplePercent": 5.07
+    },
+    {
+      "function": "broadcastExtensionState",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2129.96,
+      "samplePercent": 4.66
+    },
+    {
+      "function": "broadcastSessionSnapshot",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/audience.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 2128.86,
+      "samplePercent": 4.66
+    },
+    {
+      "function": "broadcastHostPresence",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 1384.45,
+      "samplePercent": 3.03
+    },
+    {
+      "function": "emitActivity",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 1370.23,
+      "samplePercent": 3.0
+    },
+    {
+      "function": "recordActivityParticipant",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 1370.23,
+      "samplePercent": 3.0
+    }
+  ],
+  "topApplicationSelf": [
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 2268.41,
+      "samplePercent": 4.96
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 1215.19,
+      "samplePercent": 2.66
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 1099.85,
+      "samplePercent": 2.41
+    },
+    {
+      "function": "drain",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 32,
+      "selfOrInclusiveMs": 401.84,
+      "samplePercent": 0.88
+    },
+    {
+      "function": "sha256",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/core/show-library/digest.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 118.13,
+      "samplePercent": 0.26
+    },
+    {
+      "function": "sha256",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/core/show-library/digest.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 114.71,
+      "samplePercent": 0.25
+    },
+    {
+      "function": "enqueue",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 104.64,
+      "samplePercent": 0.23
+    },
+    {
+      "function": "ActivityStore",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 86.58,
+      "samplePercent": 0.19
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/session-bridge.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 52.77,
+      "samplePercent": 0.12
+    },
+    {
+      "function": "projectHostPresence",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/roster/presence.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 47.35,
+      "samplePercent": 0.1
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/core/show-themes/definition.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 40.45,
+      "samplePercent": 0.09
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/core/show-themes/definition.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 39.19,
+      "samplePercent": 0.09
+    },
+    {
+      "function": "recordActivity",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-runtime.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 36.63,
+      "samplePercent": 0.08
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/session-bridge.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 35.83,
+      "samplePercent": 0.08
+    },
+    {
+      "function": "syncScores",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/roster/index.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 34.57,
+      "samplePercent": 0.08
+    },
+    {
+      "function": "metric",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 32.27,
+      "samplePercent": 0.07
+    },
+    {
+      "function": "metric",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 31.14,
+      "samplePercent": 0.07
+    },
+    {
+      "function": "projectHostPresence",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/roster/presence.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 31.11,
+      "samplePercent": 0.07
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/activity-store.ts",
+      "line": 31,
+      "selfOrInclusiveMs": 29.71,
+      "samplePercent": 0.06
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/config.ts",
+      "line": 1,
+      "selfOrInclusiveMs": 24.98,
+      "samplePercent": 0.05
+    }
+  ]
+}

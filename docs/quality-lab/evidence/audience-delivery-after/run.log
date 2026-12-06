@@ -1,0 +1,16 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/player-answer-scope.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 22:43:37
+[2m   Duration [22m 17.94s[2m (transform 56%, import 41%, tests 2%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 9.70s[39m[2m · 56% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/audience-delivery-after/vitest.json

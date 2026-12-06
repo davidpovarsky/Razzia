@@ -1,0 +1,14 @@
+test_native_golden_browser_job_is_mandatory (test_quality_release_admission.ReleaseAdmission.test_native_golden_browser_job_is_mandatory) ... FAIL
+
+======================================================================
+FAIL: test_native_golden_browser_job_is_mandatory (test_quality_release_admission.ReleaseAdmission.test_native_golden_browser_job_is_mandatory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/test_quality_release_admission.py", line 59, in test_native_golden_browser_job_is_mandatory
+    with self.assertRaisesRegex(EvidenceError, "Missing required CI jobs: Quality Lab golden journey"):
+AssertionError: EvidenceError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

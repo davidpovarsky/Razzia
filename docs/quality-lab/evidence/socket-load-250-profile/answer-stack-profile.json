@@ -1,0 +1,223 @@
+{
+  "answerStackObservedMs": 4064.175,
+  "topSelf": [
+    {
+      "function": "encodeAsString",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/index.js",
+      "ms": 1087.71,
+      "answerStackPercent": 26.76
+    },
+    {
+      "function": "writev",
+      "url": "",
+      "ms": 1080.28,
+      "answerStackPercent": 26.58
+    },
+    {
+      "function": "hasBinary",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/is-binary.js",
+      "ms": 544.23,
+      "answerStackPercent": 13.39
+    },
+    {
+      "function": "",
+      "url": "",
+      "ms": 123.83,
+      "answerStackPercent": 3.05
+    },
+    {
+      "function": "apply",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-adapter@2.5.8/node_modules/socket.io-adapter/dist/in-memory-adapter.js",
+      "ms": 120.06,
+      "answerStackPercent": 2.95
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/session-bridge.ts",
+      "ms": 93.37,
+      "answerStackPercent": 2.3
+    },
+    {
+      "function": "writeToEngine",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io@4.8.4/node_modules/socket.io/dist/client.js",
+      "ms": 71.77,
+      "answerStackPercent": 1.77
+    },
+    {
+      "function": "isBinary",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/is-binary.js",
+      "ms": 69.66,
+      "answerStackPercent": 1.71
+    },
+    {
+      "function": "sendPacket",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/engine.io@6.6.11/node_modules/engine.io/build/socket.js",
+      "ms": 57.32,
+      "answerStackPercent": 1.41
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-adapter@2.5.8/node_modules/socket.io-adapter/dist/in-memory-adapter.js",
+      "ms": 50.76,
+      "answerStackPercent": 1.25
+    },
+    {
+      "function": "projectHostPresence",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/roster/presence.ts",
+      "ms": 47.35,
+      "answerStackPercent": 1.17
+    },
+    {
+      "function": "send",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/engine.io@6.6.11/node_modules/engine.io/build/transports/websocket.js",
+      "ms": 42.63,
+      "answerStackPercent": 1.05
+    },
+    {
+      "function": "clearBuffer",
+      "url": "node:internal/streams/writable",
+      "ms": 39.34,
+      "answerStackPercent": 0.97
+    },
+    {
+      "function": "flush",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/engine.io@6.6.11/node_modules/engine.io/build/socket.js",
+      "ms": 38.32,
+      "answerStackPercent": 0.94
+    },
+    {
+      "function": "syncScores",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/roster/index.ts",
+      "ms": 34.57,
+      "answerStackPercent": 0.85
+    },
+    {
+      "function": "write",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/engine.io@6.6.11/node_modules/engine.io/build/socket.js",
+      "ms": 30.46,
+      "answerStackPercent": 0.75
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "ms": 29.31,
+      "answerStackPercent": 0.72
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/round-manager.ts",
+      "ms": 29.03,
+      "answerStackPercent": 0.71
+    }
+  ],
+  "topInclusive": [
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/utils/game.ts",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "processTicksAndRejections",
+      "url": "node:internal/process/task_queues",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "emitUntyped",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io@4.8.4/node_modules/socket.io/dist/typed-events.js",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "emit",
+      "url": "node:events",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io@4.8.4/node_modules/socket.io/dist/socket.js",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "(root)",
+      "url": "",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/handlers/game.ts",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "selectAnswer",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "ms": 4064.18,
+      "answerStackPercent": 100.0
+    },
+    {
+      "function": "selectAnswer",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/round-manager.ts",
+      "ms": 4054.08,
+      "answerStackPercent": 99.75
+    },
+    {
+      "function": "emit",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io@4.8.4/node_modules/socket.io/dist/broadcast-operator.js",
+      "ms": 3622.45,
+      "answerStackPercent": 89.13
+    },
+    {
+      "function": "broadcast",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-adapter@2.5.8/node_modules/socket.io-adapter/dist/in-memory-adapter.js",
+      "ms": 3610.05,
+      "answerStackPercent": 88.83
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/round-policy.ts",
+      "ms": 2429.21,
+      "answerStackPercent": 59.77
+    },
+    {
+      "function": "",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "ms": 2428.06,
+      "answerStackPercent": 59.74
+    },
+    {
+      "function": "broadcastHostPresence",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "ms": 2426.9,
+      "answerStackPercent": 59.71
+    },
+    {
+      "function": "broadcastExtensionState",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/socket/src/services/game/index.ts",
+      "ms": 2129.96,
+      "answerStackPercent": 52.41
+    },
+    {
+      "function": "broadcastSessionSnapshot",
+      "url": "file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/game/audience.ts",
+      "ms": 2128.86,
+      "answerStackPercent": 52.38
+    },
+    {
+      "function": "_encode",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-adapter@2.5.8/node_modules/socket.io-adapter/dist/in-memory-adapter.js",
+      "ms": 1915.76,
+      "answerStackPercent": 47.14
+    },
+    {
+      "function": "encode",
+      "url": "file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/cjs/index.js",
+      "ms": 1722.01,
+      "answerStackPercent": 42.37
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T22:59:32.270803+00:00",
+  "sourceCommits": [
+    "0b357115dbab27c43cf63de336b43a66a67ae48f",
+    "9e282e790534efd36ce1e6b524663307d19e0fe9",
+    "7a89186a436bbf0cfe7087c73e3541d81b7ab903",
+    "b5d4a23aedad80230dbe04423ba00d7f9e57acb9"
+  ],
+  "environment": "isolated original-engine server, real Socket.IO protocol clients, existing original browser receipt reused without rerun",
+  "functionalBounded250": "PASS",
+  "responsiveness": "OPEN_P1",
+  "productionAcceptance": false,
+  "genericOriginalLedger": "FAIL:155 observed vs153; two additional managed previews require dedicated routing",
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/audience-delivery-after/run.log",
+      "sha256": "5544a1924170a60421af10e99de312eed086462aa8bbc44f37f241ddeb4d242a",
+      "bytes": 1200
+    },
+    {
+      "path": "docs/quality-lab/evidence/audience-delivery-after/vitest.json",
+      "sha256": "3f6778c926edc4a3a1435ac3f0e0809011d52a47b89d489bb1229a978c70dcb9",
+      "bytes": 3949
+    },
+    {
+      "path": "docs/quality-lab/evidence/audience-delivery-before/run.log",
+      "sha256": "5c8f2308d0449fa29ebd154a5049029b26c8ff3a2783603c0fa9ee8e76d4fc64",
+      "bytes": 2778
+    },
+    {
+      "path": "docs/quality-lab/evidence/audience-delivery-before/vitest.json",
+      "sha256": "5c3a35de43ac2d899ccc1e74e94068c54f64f2eb7eb27b3d310c177f6313d5e5",
+      "bytes": 3377
+    },
+    {
+      "path": "docs/quality-lab/evidence/audience-empty-mutation/receipt.json",
+      "sha256": "1c18129f0daf1c79ec04ab03b2c2307ab52660f32ff8ace07073e63f7dc8946c",
+      "bytes": 367
+    },
+    {
+      "path": "docs/quality-lab/evidence/audience-empty-mutation/run.log",
+      "sha256": "248115f57f7ffea3c71bb874374f6002c4e5638227bda5dbbc3d6ab365ebaa80",
+      "bytes": 146
+    },
+    {
+      "path": "docs/quality-lab/evidence/audience-empty-mutation/vitest.json",
+      "sha256": "11bf8e7116ca4704ba63746443cc027ff8ea0f763da70a7074c13566f40152b0",
+      "bytes": 3376
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/dedicated-list.txt",
+      "sha256": "319fb6360fae3f1b851daedf6ebc288f406320b935e9a3d85bccdf88fbe2a6b5",
+      "bytes": 177
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/dedicated-verification.json",
+      "sha256": "0e53e9181ba980229fdc3a43b1361b5b04747a65daf450eceb9bffc0789d3558",
+      "bytes": 173
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/existing-original-report-verification.json",
+      "sha256": "77502192dd292ead64cb445c9d75da72a5486a783a0e9faa304a76bd59aa3a0b",
+      "bytes": 859
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/missing-required-job-mutation.log",
+      "sha256": "6925169c1cbfe279adcc1a5c600b554e323d93157bc8d69450c0ba032dfe35ee",
+      "bytes": 900
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/original153-list.txt",
+      "sha256": "56fc2dcbcd9cac8888c4ae20ca31568ec2f8d22d274e99c9ddd28d4f51c91613",
+      "bytes": 23996
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/original153-verification-failed.log",
+      "sha256": "7091dcaa6926307631d28864f3dd3b0b68a63270c609e9722d70d5c54726c48d",
+      "bytes": 1255
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/receipt.json",
+      "sha256": "d46de271e2426c3bb0be2960a06e7aa9cf6c1f46035566c43c8494891423f60d",
+      "bytes": 770
+    },
+    {
+      "path": "docs/quality-lab/evidence/golden-ci-gates/tests.log",
+      "sha256": "014076b3f07511a76481968bc82125aefcfb6f103029be30ecccfdccf740cc70",
+      "bytes": 2878
+    },
+    {
+      "path": "docs/quality-lab/evidence/presence-observer-after/run.log",
+      "sha256": "60b5e4e4341bf44ae0d337bca4dabf5dbed47ea58e6211b7b9c4ef09066905f4",
+      "bytes": 3539
+    },
+    {
+      "path": "docs/quality-lab/evidence/presence-observer-after/vitest.json",
+      "sha256": "cf136f4487f2d66a967d1bc8973def9fc3d28f682bf801cc424047318b774e09",
+      "bytes": 5538
+    },
+    {
+      "path": "docs/quality-lab/evidence/presence-observer-before/run.log",
+      "sha256": "61286e53de71c6631ef1fd3bb794af56242350641afd1f3e48044025c7007ae2",
+      "bytes": 3924
+    },
+    {
+      "path": "docs/quality-lab/evidence/presence-observer-before/vitest.json",
+      "sha256": "021966e9afb2f51a23cb999f238cca3f503e4e4a4cc402d5e4b01a2627d2c96e",
+      "bytes": 4681
+    },
+    {
+      "path": "docs/quality-lab/evidence/presence-observer-native-time/run.log",
+      "sha256": "867511d20379ddf644de224c553bc6623963622f419c6ff0834fca4220217bab",
+      "bytes": 1216
+    },
+    {
+      "path": "docs/quality-lab/evidence/presence-observer-native-time/vitest.json",
+      "sha256": "ebc32f7d1b6db47bd0703195f7f43e95a8c31ca31830adcd41fef53a5e875e81",
+      "bytes": 4810
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt1/phase.txt",
+      "sha256": "8995e8bb07f84f0cdfffc663b740b3aa578c31ba1f40db32341d6bc11c0e58cd",
+      "bytes": 11
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt1/runner.log",
+      "sha256": "9ba6af34b8798f312f9dae2c8a833cf61add28e76eb842ff965e4c3bb2567e7d",
+      "bytes": 711
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt1/server-metrics.ndjson",
+      "sha256": "d99a0d03fb68f508ee2e5f61920c60f84085fd0569c5c78218b5d83a2ac3b852",
+      "bytes": 11504
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt1/server.log",
+      "sha256": "e8dc49855b711f1a9eb5ae219fef07064aa023313ab225003563521a573f62b6",
+      "bytes": 4080
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt1/socket-load.json",
+      "sha256": "884ff043a4a557e66e8b31256a5f8f7b4e379693c116a27a1583eb2c3935f0ca",
+      "bytes": 25796
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt2/phase.txt",
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+      "bytes": 18
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt2/runner.log",
+      "sha256": "cdfde29f0c9e0ab8510176ade3b921bd10d76d30db96deaf044629ca8b0de8df",
+      "bytes": 1014
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt2/server-metrics.ndjson",
+      "sha256": "85b047af119de5a5f9399c4a0021bb958bae095994daca1623e59ca14ddfd844",
+      "bytes": 6828
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt2/server.log",
+      "sha256": "b78e57f0f5f89c1726908b1c64fe7b21f25018a1364f37489481cf3c4dff0933",
+      "bytes": 4448
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-20-attempt2/socket-load.json",
+      "sha256": "204335bf4722f8291ab609a46f1bf5bef07a61a7c2162ed5702464632226e2c7",
+      "bytes": 45811
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after/phase.txt",
+      "sha256": "8e7e3ff9c84fb08d79d6544ae6803a0a68df5677ca4ea055db6d4f8cca09c768",
+      "bytes": 7
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after/runner.log",
+      "sha256": "a526572e951902223573a813bb13d61440850d42f7d2c5ff5566a48f5d17b826",
+      "bytes": 493
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after/server.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after/socket-load.json",
+      "sha256": "4894382f11baf495cf71e85e5dd722256a380c153339823c149460021908b150",
+      "bytes": 3062
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after2/phase.txt",
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+      "bytes": 18
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after2/runner.log",
+      "sha256": "6867d906f80bc961ea6db846fe1da7ef2a5ea0c117126885928b750750213cf6",
+      "bytes": 1018
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after2/server-metrics.ndjson",
+      "sha256": "4a315a0bcd70948b79a9b41fee938de8739027c923144795d1fbbce6cd03c377",
+      "bytes": 10078
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after2/server.log",
+      "sha256": "8b187cb50054363a63e139f8160a64cee80a3df057b62a32be7e1b1effb41162",
+      "bytes": 40880
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-after2/socket-load.json",
+      "sha256": "511f45a02d5a6d723057e67b944a914aff96662561e3144a722f954696212fae",
+      "bytes": 377770
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-attempt1/phase.txt",
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+      "bytes": 18
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-attempt1/runner.log",
+      "sha256": "057e34a1a8bd75652e653583145903da96d4f3c9e2e0f4505c3d97a2eced7a73",
+      "bytes": 1008
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-attempt1/server-metrics.ndjson",
+      "sha256": "50a6df79ec8613680de162477843bdacc21b644ea25225a22dc50f30cba56e68",
+      "bytes": 10848
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-attempt1/server.log",
+      "sha256": "acd3c1875994cf673c1ee7f7bb1fbfd8745a635a5578dc83c876456cdf3672cd",
+      "bytes": 40880
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-attempt1/socket-load.json",
+      "sha256": "7bfd899589568cd80922506f559433a21769fddee1f20db3eff99278ccd41e57",
+      "bytes": 377693
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-coalesced/phase.txt",
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+      "bytes": 18
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-coalesced/runner.log",
+      "sha256": "f0bee7c6b0092c948dc7dc0923f94b323dcc747e16bf17ce562019b61b3b63dd",
+      "bytes": 1023
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-coalesced/server-metrics.ndjson",
+      "sha256": "f078aa0b84c288c5b8ab0f9c6b4aae909bf2d93978402c6178e9d302f9844fec",
+      "bytes": 10400
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-coalesced/server.log",
+      "sha256": "0b44f485c615a4d0cb5a507ada25fd08a48c5932d70e5fcf40c5d3238398b33a",
+      "bytes": 40880
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-coalesced/socket-load.json",
+      "sha256": "570db4969e4574c508ea0fefac8d79d437333a4d9142d9fad922bcd54cc30ca8",
+      "bytes": 378183
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/answer-stack-profile.json",
+      "sha256": "fd38c9e280c53502f9eab295f3171d8446ab99b270aec26fcb98a424136a7fb0",
+      "bytes": 8368
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/cpu-profile-summary.json",
+      "sha256": "4e2ecee3d527467df1fe6aa6880a813f3285ca485c954957f262ed14020c34fd",
+      "bytes": 14832
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/original-server.cpuprofile",
+      "sha256": "d4cad843d3c78e92df0828b9b06f730fbcf7c252c59a2baacf3f181c25a7cfdb",
+      "bytes": 2603315
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/phase.txt",
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+      "bytes": 18
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/runner.log",
+      "sha256": "1625e8782dbc641ebebbd0c3352fc35dd71602202ebb5fabf9fcd3fb7370844a",
+      "bytes": 1023
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/server-metrics.ndjson",
+      "sha256": "760a3c346b4cfb81de856a34712c56c1b2fc7b375181fc5c7b206a911bd43424",
+      "bytes": 11540
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/server.log",
+      "sha256": "17bd04ae422302066e75d02acaa9afe0f20d92b46b3c8ac3832fad1551fbfb3a",
+      "bytes": 40880
+    },
+    {
+      "path": "docs/quality-lab/evidence/socket-load-250-profile/socket-load.json",
+      "sha256": "209d2aa1ac8cf3cf12abd4f1014073190459e165ea6c8b03502217f07173b29f",
+      "bytes": 379754
+    }
+  ]
+}

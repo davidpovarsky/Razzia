@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "lane": "quality-lab-golden",
+  "runtimePassed": true,
+  "actualExpected": 1,
+  "skipped": 0,
+  "flaky": 0,
+  "browser": "chromium",
+  "artifacts": [
+    {
+      "name": "native-wire-and-oracle",
+      "path": "attempt-4-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/attachments/native-wire-and-oracle-eed170bbbba275c0a6d04f105d9f79f093d422ec.json",
+      "sha256": "69b0fe8cd3f196fe7cb06f101629307d4aa353558354ac86d9218c87be637242",
+      "bytes": 511850
+    },
+    {
+      "name": "trace",
+      "path": "attempt-4-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip",
+      "sha256": "4125809149238c440b19329e3d7df757988ee5d01e7e6b4c54ff58884e5c6c06",
+      "bytes": 55831207
+    }
+  ],
+  "productionAcceptance": false,
+  "original153LedgerChanged": false
+}

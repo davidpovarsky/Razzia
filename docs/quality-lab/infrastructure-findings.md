@@ -87,3 +87,13 @@ restore and RTO/RPO, broad security/contract inventory, production alert deliver
 real PSTN, physical devices and exact deployed-image acceptance remain separate
 scenarios. They are not marked PASS by these checks. The master owns the unified
 registry, original inventory, final evidence aggregation and release verdict.
+
+## Bounded follow-up: actual storage, engine sockets and browser gate
+
+The actual durable-store crash/restore and bounded disk timings are recorded in
+activity-store-recovery.md. The actual 250-client, two-room original Socket.IO
+exercise and narrow fanout fixes are recorded in socket-load-investigation.md.
+The functional score/duplicate/reconnect ledger passed; multi-second event-loop
+responsiveness remains an OPEN P1 acceptance gap. The dedicated golden browser
+CI gate and a newly exposed 155-vs-153 generic-discovery mismatch are also recorded
+there. No production capacity, provider or deployed-image acceptance is implied.

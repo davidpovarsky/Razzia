@@ -1,0 +1,10 @@
+{
+  "lane": "quality-lab-golden",
+  "discoveryMatched": true,
+  "sourceCases": 1,
+  "projectExecutions": 1,
+  "projects": [
+    "chromium"
+  ],
+  "runtimeExecuted": false
+}

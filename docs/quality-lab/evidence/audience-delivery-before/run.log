@@ -1,0 +1,41 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [31m❯[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 175[2mms[22m[39m
+   [31m❯[39m TQL-11/13 exact audience delivery over real Socket.IO [2m(3)[22m
+[31m     [31m×[31m sends each audience socket once, preserving manager-only fields and excluding unrelated clients[39m[32m 102[2mms[22m[39m
+     [32m✓[39m never turns an empty recipient list into a server-wide audience broadcast[32m 28[2mms[22m[39m
+     [32m✓[39m delivers to the current connection after replacement without widening the audience[32m 26[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11/13 exact audience delivery over real Socket.IO[2m > [22msends each audience socket once, preserving manager-only fields and excluding unrelated clients
+[31m[1mAssertionError[22m: expected [ { v: 1, …(8) }, { v: 1, …(8) } ] to have a length of 1 but got 2[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m103:29[22m[39m
+    [90m101|[39m     expect(manager.states[0].extras).toHaveProperty("hostAudioLibrary")
+    [90m102|[39m     for (const member of [first, second, display]) {
+    [90m103|[39m       expect(member.states).toHaveLength(1)
+    [90m   |[39m                             [31m^[39m
+    [90m104|[39m       expect(member.states[0].extras).not.toHaveProperty(
+    [90m105|[39m         "hostLobbyPresentation",
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:43:11
+[2m   Duration [22m 6.93s[2m (transform 68%, import 28%, tests 3%, setup 1%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 4.52s[39m[2m · 68% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/audience-delivery-before/vitest.json

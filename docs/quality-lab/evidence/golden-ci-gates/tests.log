@@ -1,0 +1,24 @@
+test_another_browser_cannot_replace_chromium (test_quality_golden_ci.GoldenAdmission.test_another_browser_cannot_replace_chromium) ... ok
+test_discovery_identity_and_total_cannot_change (test_quality_golden_ci.GoldenAdmission.test_discovery_identity_and_total_cannot_change) ... ok
+test_exact_runtime_and_attachments_required (test_quality_golden_ci.GoldenAdmission.test_exact_runtime_and_attachments_required) ... ok
+test_missing_or_empty_artifact_blocks_admission (test_quality_golden_ci.GoldenAdmission.test_missing_or_empty_artifact_blocks_admission) ... ok
+test_no_cases_cannot_be_green (test_quality_golden_ci.GoldenAdmission.test_no_cases_cannot_be_green) ... ok
+test_retry_cannot_mask_a_failed_first_attempt (test_quality_golden_ci.GoldenAdmission.test_retry_cannot_mask_a_failed_first_attempt) ... ok
+test_skipped_case_cannot_be_green (test_quality_golden_ci.GoldenAdmission.test_skipped_case_cannot_be_green) ... ok
+test_wrong_score_oracle_blocks_admission (test_quality_golden_ci.GoldenAdmission.test_wrong_score_oracle_blocks_admission) ... ok
+test_complete_same_revision_source_admission_keeps_image_gate_explicit (test_quality_release_admission.ReleaseAdmission.test_complete_same_revision_source_admission_keeps_image_gate_explicit) ... ok
+test_foreign_job_cannot_qualify_this_candidate (test_quality_release_admission.ReleaseAdmission.test_foreign_job_cannot_qualify_this_candidate) ... ok
+test_missing_or_skipped_job_blocks_publishing (test_quality_release_admission.ReleaseAdmission.test_missing_or_skipped_job_blocks_publishing) ... ok
+test_missing_quality_acceptance_blocks_publishing (test_quality_release_admission.ReleaseAdmission.test_missing_quality_acceptance_blocks_publishing) ... ok
+test_native_golden_browser_job_is_mandatory (test_quality_release_admission.ReleaseAdmission.test_native_golden_browser_job_is_mandatory) ... ok
+test_newer_failed_run_cannot_reuse_an_older_green_run (test_quality_release_admission.ReleaseAdmission.test_newer_failed_run_cannot_reuse_an_older_green_run) ... ok
+test_original_operator_evidence_cannot_be_removed (test_quality_release_admission.ReleaseAdmission.test_original_operator_evidence_cannot_be_removed) ... ok
+test_quality_status_without_original_digest_is_denied (test_quality_release_admission.ReleaseAdmission.test_quality_status_without_original_digest_is_denied) ... ok
+test_status_for_old_revision_is_denied (test_quality_release_admission.ReleaseAdmission.test_status_for_old_revision_is_denied) ... ok
+test_untrusted_quality_author_is_denied (test_quality_release_admission.ReleaseAdmission.test_untrusted_quality_author_is_denied) ... ok
+test_workflow_with_same_name_at_other_path_is_denied (test_quality_release_admission.ReleaseAdmission.test_workflow_with_same_name_at_other_path_is_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.012s
+
+OK
