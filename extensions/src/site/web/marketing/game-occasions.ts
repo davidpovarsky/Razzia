@@ -62,7 +62,7 @@ export const gameOccasions: readonly GameOccasion[] = [
   {
     id: "bar-bat-mitzvah",
     title: "Bar/Bat Mitzvah",
-    games: ["birthday-quiz", "torah-quiz"],
+    games: ["the-big-12", "birthday-quiz", "torah-quiz"],
   },
   {
     id: "jewish-holidays",

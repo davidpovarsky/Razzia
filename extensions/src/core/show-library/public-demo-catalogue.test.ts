@@ -12,7 +12,7 @@ import { bundledGalleryThemes } from "../show-themes/bundled-gallery-themes"
 import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
 import { ORIGINAL_THEME_IDS } from "../show-themes/original-theme-families"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
-import { celebrationGames } from "./celebration-games"
+import { celebrationGame, celebrationGames, celebrationShow } from "./celebration-games"
 import { occasionExamples } from "./occasion-games"
 import { getPublicDemo, publicDemoCatalogue } from "./public-demo-catalogue"
 
@@ -137,6 +137,22 @@ describe("published gallery games", () => {
       ])
     },
   )
+
+  it("keeps Bas Mitzvah Torah answers accurate and personal facts editable", () => {
+    const game = celebrationGame("the-big-12")!
+    const cards = celebrationShow(game, { editable: true }).cards
+    const q12 = cards.find((card) => card.key === "question-12")
+    const q13 = cards.find((card) => card.key === "question-13")
+    expect(q12).toMatchObject({ kind: "quiz", correctAnswers: [1] })
+    expect(q13).toMatchObject({ kind: "quiz", correctAnswers: [2] })
+    expect(cards.find((card) => card.key === "question-20")).toMatchObject({
+      kind: "quiz",
+      note: expect.stringContaining("confirm the correct answer"),
+    })
+    expect(cards.filter((card) => card.kind === "survey").every(
+      (card) => card.maxPoints === 0 && card.correctAnswers?.length === 0,
+    )).toBe(true)
+  })
 
   it("keeps great-guessoff demo captions concise without non-JSON undefined values", () => {
     const show = getPublicDemo("great-guessoff")?.show

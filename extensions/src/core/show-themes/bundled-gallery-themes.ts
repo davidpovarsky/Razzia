@@ -449,6 +449,7 @@ const celebrationNames: Record<string, string> = {
   "perfect-pair": "הזוג המושלם",
   "birthday-spotlight": "יום הולדת באור הזרקורים",
   "through-the-years": "לאורך השנים",
+  "the-big-12": "בת מצווה — 12!",
 }
 
 function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {

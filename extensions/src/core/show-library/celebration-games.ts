@@ -57,13 +57,14 @@ export function celebrationShow(
         })
       }
 
+      const knownAnswer = game.verifiedAnswers?.[String(number) as keyof typeof game.verifiedAnswers]
       const card = isPoll
         ? poll(key, question, { answers })
-        : quiz(key, question, { answers, correct: 1 })
+        : quiz(key, question, { answers, correct: knownAnswer ?? 1 })
       cards.push({
         ...card,
         category: title,
-        ...(editable && !isPoll
+        ...(editable && !isPoll && knownAnswer === undefined
           ? {
               note: [
                 "Replace example choices and confirm the correct answer before hosting.",

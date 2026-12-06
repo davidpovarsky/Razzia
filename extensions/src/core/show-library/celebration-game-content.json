@@ -10,13 +10,40 @@
     "tribute": "Mazel Tov, [Chosson] & [Kallah]!",
     "wish": "Wishing you a lifetime of simcha, bracha and nachas.",
     "rounds": [
-      ["Once Upon a Time", "Before they were the chosson and kallah…"],
-      ["It’s All in the Family", "How well do you know the two families?"],
-      ["The Little Things", "It’s the little things that make us who we are."],
-      ["Looking Ahead", "What does the future have in store?"]
+      [
+        "Once Upon a Time",
+        "Before they were the chosson and kallah…"
+      ],
+      [
+        "It’s All in the Family",
+        "How well do you know the two families?"
+      ],
+      [
+        "The Little Things",
+        "It’s the little things that make us who we are."
+      ],
+      [
+        "Looking Ahead",
+        "What does the future have in store?"
+      ]
     ],
-    "polls": [5, 10, 15, 16, 17, 18, 19, 20],
-    "photos": [1, 7, 8, 12, 14],
+    "polls": [
+      5,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "photos": [
+      1,
+      7,
+      8,
+      12,
+      14
+    ],
     "privateKeys": [],
     "choices": {
       "1": [
@@ -25,7 +52,12 @@
         "Childhood photo C",
         "Childhood photo D"
       ],
-      "2": ["A teacher", "An artist", "A doctor", "A writer"],
+      "2": [
+        "A teacher",
+        "An artist",
+        "A doctor",
+        "A writer"
+      ],
       "3": [
         "Drawing",
         "Reading",
@@ -38,10 +70,26 @@
         "Came to school in fancy dress",
         "Wrote a class newspaper"
       ],
-      "5": ["The Chosson", "The Kallah"],
-      "6": ["8", "10", "12", "14"],
-      "7": ["The chosson’s family", "The kallah’s family"],
-      "8": ["Kugel", "Challah", "Apple cake", "Homemade soup"],
+      "5": [
+        "The Chosson",
+        "The Kallah"
+      ],
+      "6": [
+        "8",
+        "10",
+        "12",
+        "14"
+      ],
+      "7": [
+        "The chosson’s family",
+        "The kallah’s family"
+      ],
+      "8": [
+        "Kugel",
+        "Challah",
+        "Apple cake",
+        "Homemade soup"
+      ],
       "9": [
         "There’s always room for one more",
         "Take your time",
@@ -72,13 +120,36 @@
         "Remembering names",
         "Organising the outing"
       ],
-      "14": ["A good book", "A travel pillow", "A notebook", "A small camera"],
-      "15": ["The Chosson", "The Kallah"],
-      "16": ["The Chosson", "The Kallah"],
-      "17": ["The Chosson", "The Kallah"],
-      "18": ["The Chosson", "The Kallah"],
-      "19": ["The Chosson", "The Kallah"],
-      "20": ["The Chosson", "The Kallah"]
+      "14": [
+        "A good book",
+        "A travel pillow",
+        "A notebook",
+        "A small camera"
+      ],
+      "15": [
+        "The Chosson",
+        "The Kallah"
+      ],
+      "16": [
+        "The Chosson",
+        "The Kallah"
+      ],
+      "17": [
+        "The Chosson",
+        "The Kallah"
+      ],
+      "18": [
+        "The Chosson",
+        "The Kallah"
+      ],
+      "19": [
+        "The Chosson",
+        "The Kallah"
+      ],
+      "20": [
+        "The Chosson",
+        "The Kallah"
+      ]
     },
     "theme": {
       "background": "#183c34",
@@ -121,14 +192,40 @@
     "tribute": "Happy Birthday, [Name]!",
     "wish": "[Age] wonderful years. And so many more memories to make.",
     "rounds": [
-      ["Before Our Time", "Back to the beginning."],
-      ["Through the Years", "Every decade has a story."],
-      ["That’s So Bubby!", "How well do you know our birthday star?"],
-      ["In the Spotlight", "What would our birthday star say?"]
+      [
+        "Before Our Time",
+        "Back to the beginning."
+      ],
+      [
+        "Through the Years",
+        "Every decade has a story."
+      ],
+      [
+        "That’s So Bubby!",
+        "How well do you know our birthday star?"
+      ],
+      [
+        "In the Spotlight",
+        "What would our birthday star say?"
+      ]
     ],
-    "polls": [15, 19],
-    "photos": [1, 5, 7, 9, 13],
-    "privateKeys": [16, 17, 18, 20],
+    "polls": [
+      15,
+      19
+    ],
+    "photos": [
+      1,
+      5,
+      7,
+      9,
+      13
+    ],
+    "privateKeys": [
+      16,
+      17,
+      18,
+      20
+    ],
     "choices": {
       "1": [
         "Childhood photo A",
@@ -136,8 +233,18 @@
         "Childhood photo C",
         "Childhood photo D"
       ],
-      "2": ["London", "Manchester", "Jerusalem", "New York"],
-      "3": ["A teacher", "A baker", "A nurse", "A shopkeeper"],
+      "2": [
+        "London",
+        "Manchester",
+        "Jerusalem",
+        "New York"
+      ],
+      "3": [
+        "A teacher",
+        "A baker",
+        "A nurse",
+        "A shopkeeper"
+      ],
       "4": [
         "Entered a radio competition",
         "Built a tree house",
@@ -150,15 +257,30 @@
         "A home computer",
         "A smartphone"
       ],
-      "6": ["Teacher", "Receptionist", "Sales assistant", "Bookkeeper"],
+      "6": [
+        "Teacher",
+        "Receptionist",
+        "Sales assistant",
+        "Bookkeeper"
+      ],
       "7": [
         "Family photo A",
         "Family photo B",
         "Family photo C",
         "Family photo D"
       ],
-      "8": ["2", "4", "6", "8"],
-      "9": ["London", "Paris", "Rome", "New York"],
+      "8": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "9": [
+        "London",
+        "Paris",
+        "Rome",
+        "New York"
+      ],
       "10": [
         "The Moon landing",
         "The first email",
@@ -177,7 +299,12 @@
         "A family walk",
         "Baking with the grandchildren"
       ],
-      "13": ["A notebook", "Glasses", "A packet of tissues", "A spare key"],
+      "13": [
+        "A notebook",
+        "Glasses",
+        "A packet of tissues",
+        "A spare key"
+      ],
       "14": [
         "Immediately put the kettle on",
         "Somehow produce a three-course meal",
@@ -208,7 +335,12 @@
         "Making a special meal",
         "Watching the youngest children"
       ],
-      "19": ["Generous", "Energetic", "Wise", "Unforgettable"],
+      "19": [
+        "Generous",
+        "Energetic",
+        "Wise",
+        "Unforgettable"
+      ],
       "20": [
         "Make time for people",
         "Enjoy the small things",
@@ -257,7 +389,10 @@
     "tribute": "Mazel Tov, [Names]!",
     "wish": "[Milestone] years. Countless memories. Generations of nachas.",
     "rounds": [
-      ["Where It All Began", "Every family has a first chapter."],
+      [
+        "Where It All Began",
+        "Every family has a first chapter."
+      ],
       [
         "How Times Have Changed",
         "Remember when things were a little different?"
@@ -266,20 +401,48 @@
         "Look How We’ve Grown",
         "From one household to generations of memories."
       ],
-      ["A Legacy of Memories", "Some things never change."]
+      [
+        "A Legacy of Memories",
+        "Some things never change."
+      ]
     ],
-    "polls": [10, 15, 18],
-    "photos": [2, 4, 6, 8, 9, 14],
-    "privateKeys": [17, 19, 20],
+    "polls": [
+      10,
+      15,
+      18
+    ],
+    "photos": [
+      2,
+      4,
+      6,
+      8,
+      9,
+      14
+    ],
+    "privateKeys": [
+      17,
+      19,
+      20
+    ],
     "choices": {
-      "1": ["1972", "1974", "1976", "1978"],
+      "1": [
+        "1972",
+        "1974",
+        "1976",
+        "1978"
+      ],
       "2": [
         "Family home photo A",
         "Family home photo B",
         "Family home photo C",
         "Family home photo D"
       ],
-      "3": ["London", "Manchester", "Jerusalem", "New York"],
+      "3": [
+        "London",
+        "Manchester",
+        "Jerusalem",
+        "New York"
+      ],
       "4": [
         "Old sewing machine",
         "Rotary telephone",
@@ -292,8 +455,18 @@
         "A meal for unexpected guests",
         "A forgotten suitcase"
       ],
-      "6": ["Radio", "Rotary telephone", "Cassette player", "Smartphone"],
-      "7": ["[Price A]", "[Price B]", "[Price C]", "[Price D]"],
+      "6": [
+        "Radio",
+        "Rotary telephone",
+        "Cassette player",
+        "Smartphone"
+      ],
+      "7": [
+        "[Price A]",
+        "[Price B]",
+        "[Price C]",
+        "[Price D]"
+      ],
       "8": [
         "Pressing clothes",
         "Heating a room",
@@ -312,9 +485,24 @@
         "Old-fashioned prices",
         "Having more time to visit people"
       ],
-      "11": ["32", "46", "58", "72"],
-      "12": ["[Name A]", "[Name B]", "[Name C]", "[Name D]"],
-      "13": ["4", "6", "8", "10"],
+      "11": [
+        "32",
+        "46",
+        "58",
+        "72"
+      ],
+      "12": [
+        "[Name A]",
+        "[Name B]",
+        "[Name C]",
+        "[Name D]"
+      ],
+      "13": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
       "14": [
         "Family gathering A",
         "Family gathering B",
@@ -387,5 +575,211 @@
       "What would Bubby and Zeidy choose as their favourite type of family occasion?",
       "What did Bubby and Zeidy choose as the most important message to pass on to the next generation?"
     ]
+  },
+  {
+    "id": "the-big-12",
+    "title": "The Big 12!",
+    "occasion": "Bas Mitzvah",
+    "subtitle": "It's her day.",
+    "description": "A ready-to-personalise Bas Mitzvah celebration in four fun rounds. All personal answers and photos are examples until confirmed by the family.",
+    "headline": "Celebrating Chani's Bas Mitzvah",
+    "scoreboard": "The Star List",
+    "tribute": "Mazel Tov, Chani!",
+    "wish": "The next chapter is yours. May you continue to grow, shine and bring simcha and nachas to everyone around you.",
+    "rounds": [
+      [
+        "Mini Me!",
+        "Before twelve came two…"
+      ],
+      [
+        "That's SO Chani!",
+        "If you know, you know!"
+      ],
+      [
+        "Small Acts, Big Impact",
+        "Being twelve is about more than just growing taller."
+      ],
+      [
+        "The Best Is Yet to Come!",
+        "Big ideas. Big dreams. Big adventures."
+      ]
+    ],
+    "polls": [
+      10,
+      15,
+      17,
+      19
+    ],
+    "photos": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      12,
+      18
+    ],
+    "privateKeys": [
+      14,
+      16,
+      18,
+      20
+    ],
+    "choices": {
+      "1": [
+        "Childhood photo A",
+        "Childhood photo B",
+        "Childhood photo C",
+        "Childhood photo D"
+      ],
+      "2": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "3": [
+        "Costume photo A",
+        "Costume photo B",
+        "Costume photo C",
+        "Costume photo D"
+      ],
+      "4": [
+        "Example saying A",
+        "Example saying B",
+        "Example saying C",
+        "Example saying D"
+      ],
+      "5": [
+        "Favourite teddy",
+        "Little handbag",
+        "Blanket",
+        "Particular book"
+      ],
+      "6": [
+        "Bake something delicious",
+        "Get lost in a good book",
+        "Go out with a friend",
+        "Start a creative project"
+      ],
+      "7": [
+        "Chocolate",
+        "Ice cream",
+        "Fresh cookies",
+        "Popcorn"
+      ],
+      "8": [
+        "Handwriting A",
+        "Handwriting B",
+        "Handwriting C",
+        "Handwriting D"
+      ],
+      "9": [
+        "Example expression A",
+        "Example expression B",
+        "Example expression C",
+        "Example expression D"
+      ],
+      "10": [
+        "Looking for something she was holding two minutes ago",
+        "Doing one last thing",
+        "Already waiting impatiently by the door",
+        "Asking if she can take something along"
+      ],
+      "11": [
+        "Example date A",
+        "Example date B",
+        "Example date C",
+        "Example date D"
+      ],
+      "12": [
+        "Tambourine / hand drum",
+        "Violin",
+        "Trumpet",
+        "Harp"
+      ],
+      "13": [
+        "Esther",
+        "Rus",
+        "Miriam",
+        "Devorah"
+      ],
+      "14": [
+        "Baking for someone",
+        "Helping a younger child",
+        "Visiting someone who needs company",
+        "Making a thoughtful gift"
+      ],
+      "15": [
+        "Creativity",
+        "Kindness",
+        "Determination",
+        "Making people smile"
+      ],
+      "16": [
+        "Baking & treats",
+        "Arts & crafts",
+        "Reading",
+        "Chessed"
+      ],
+      "17": [
+        "Designing the invitations",
+        "Preparing the treats",
+        "Choosing activities",
+        "Decorating the room"
+      ],
+      "18": [
+        "A nature adventure",
+        "A creative workshop",
+        "An outing with friends",
+        "A family picnic"
+      ],
+      "19": [
+        "Queen of Creativity",
+        "The Friendship Award",
+        "The Never-Give-Up Award",
+        "The Sunshine Award"
+      ],
+      "20": [
+        "Example goal A",
+        "Example goal B",
+        "Example goal C",
+        "Example goal D"
+      ]
+    },
+    "theme": {
+      "background": "#482a54",
+      "mid": "#d84276",
+      "accent": "#f8da79",
+      "secondary": "#fff5e8",
+      "musicFamily": "magic-storybook"
+    },
+    "questions": [
+      "Which of these adorable little girls is our Bas Mitzvah girl?",
+      "How old was Chani when this photograph was taken?",
+      "Which of these Purim costumes did Chani actually wear when she was little?",
+      "Which of these funny things did Chani really say as a little girl?",
+      "What was the one thing Chani insisted on taking everywhere as a child?",
+      "If Chani had an entire afternoon with absolutely no homework or chores, what would she do?",
+      "Which of these treats would Chani find hardest to resist?",
+      "Which of these handwritten notes was actually written by Chani?",
+      "Which of these expressions does Chani say approximately a hundred times a day?",
+      "What is Chani most likely to be doing when everyone else is ready to leave the house?",
+      "What is Chani's Hebrew birthday?",
+      "Which of these instruments did Miriam take in her hand after Krias Yam Suf?",
+      "Which of these Jewish women said, 'Your people are my people'?",
+      "If Chani had a free hour to do something special for someone else, what would she choose?",
+      "Which of these do you think is one of Chani's greatest strengths?",
+      "If Chani could invent her own after-school club, what would it be?",
+      "If Chani were put in charge of organising a family party, which job would she choose first?",
+      "If Chani could go on her dream day out, where would she choose to go?",
+      "If Chani had her own award, what would it be for?",
+      "What is something Chani would really love to achieve before her next birthday?"
+    ],
+    "verifiedAnswers": {
+      "12": 1,
+      "13": 2
+    }
   }
 ]

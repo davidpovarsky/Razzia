@@ -172,5 +172,11 @@
     "url": "/tadazz-show/gallery/through-the-years-backdrop.png",
     "sha256": "1edba8615564174ab075c956847d2dd0754a851fc429b0b2c802dab6c737503c",
     "bytes": 1951530
+  },
+  {
+    "name": "the-big-12-backdrop",
+    "url": "/tadazz-show/gallery/the-big-12-backdrop.png",
+    "sha256": "cfa592ffabb32de05cbedb28c3c341923b83099da50d756cf696d3c90b474c72",
+    "bytes": 385907
   }
 ]
