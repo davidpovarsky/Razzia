@@ -157,7 +157,7 @@ describe("Creem server-owned purchases", () => {
       f.s.close()
     }
   })
-  it("does not repeat an uncertain POST", async () => {
+  it("does not repeat a legacy uncertain POST without its original request", async () => {
     const f = fixture(),
       request = input()
     f.request
@@ -168,6 +168,8 @@ describe("Creem server-owned purchases", () => {
       await expect(f.s.createCheckout("tenant-a", request)).rejects.toThrow(
         "providerUnavailable",
       )
+      // Simulate a pre-recovery deployment: the original provider request is unknown.
+      f.s.database.sql.exec("DELETE FROM billing_checkout_requests")
       await expect(f.s.createCheckout("tenant-a", request)).rejects.toThrow(
         "checkoutPending",
       )
