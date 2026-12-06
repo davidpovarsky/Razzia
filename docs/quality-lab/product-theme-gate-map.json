@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T23:05:25.195760+00:00",
+  "reviewedRevision": "49c073b559788b2053166f554d90d712d0e56f1c",
+  "sourceHashes": [
+    {
+      "path": "extensions/qa/phase3-full-show/browser-verify.mjs",
+      "sha256": "61ae629e89fabe884195935396fd2a91cb69e51a9da7c6b6c55abbf9d22d8b7b"
+    },
+    {
+      "path": "extensions/qa/phase3-full-show/version-admission.mjs",
+      "sha256": "2a5f2d96d25efe697467abc00b7079e303821bd4caae6b0183c3d488479d702b"
+    },
+    {
+      "path": "extensions/qa/unified-lobby-20261206/browser-check.mjs",
+      "sha256": "8d94f3a84e709c6bc85345f67dd3bb0bc54d4d1857f9d60a93e064654539e4db"
+    },
+    {
+      "path": "extensions/qa/unified-lobby-20261206/fixture.tsx",
+      "sha256": "dcb22accc301f153983f9b4ac03020bcde6473e8c87e6458a2feb24570ae511a"
+    },
+    {
+      "path": "extensions/qa/approved-themes/themes-acceptance.mjs",
+      "sha256": "a163c4e0a79a0c5467fd94fd82b8d1f509b12627770e34d09b690d2dbc79be51"
+    }
+  ],
+  "status": "NOT_RUN",
+  "registrySnapshotSha256": "97b07622303a46139b1d9cb1014d46a47ce3a1f91c5a3551b36abbfc12a70d18",
+  "refs": [
+    {
+      "id": "around-the-world",
+      "version": "1.0.0"
+    },
+    {
+      "id": "birthday-spotlight",
+      "version": "1.0.0"
+    },
+    {
+      "id": "carnival-pop",
+      "version": "1.0.0"
+    },
+    {
+      "id": "crystal-future",
+      "version": "1.0.0"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.0.0"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.1.0"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.0.0"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.1.0"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.1.0"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.0.0"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.1.0"
+    },
+    {
+      "id": "number-quest",
+      "version": "1.0.0"
+    },
+    {
+      "id": "perfect-pair",
+      "version": "1.0.0"
+    },
+    {
+      "id": "razzia-original",
+      "version": "1.0.0"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.0.0"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.1.0"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.0.0"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.1.0"
+    },
+    {
+      "id": "school-files",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.1.0"
+    },
+    {
+      "id": "story-builder",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-classic",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-colour-pop",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-curiosity-lab",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-discovery-lab",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-electric-social",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-family-fiesta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-golden-hour",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-midnight-club",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-storybook-grove",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tadazz-team-together",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-big-12",
+      "version": "1.0.0"
+    },
+    {
+      "id": "through-the-years",
+      "version": "1.0.0"
+    },
+    {
+      "id": "time-travellers",
+      "version": "1.0.0"
+    }
+  ],
+  "plannedEngines": ["chromium", "webkit"],
+  "plannedLocales": ["he", "en"],
+  "questionOrdinal": 3,
+  "phaseCountPerLocale": 5,
+  "sdkSkipPermitted": false,
+  "expectedAssertions": "Exact native theme/version/digests, visible five question phases, locale/direction, decoded advancing native audio and disposal; original synthetic draft unchanged",
+  "remainingScopes": [
+    "All 15 theme slots",
+    "All authored questions",
+    "Physical Safari/iOS",
+    "Human listening",
+    "Authenticated native host/display equivalence",
+    "Unavailable School Files and Creating Worlds approved originals"
+  ],
+  "historicalLobby": {
+    "source": "extensions/deployment/branch-reconciliation-20261206-lobby.json",
+    "claimedPassed": 196,
+    "claimedTotal": 196,
+    "themes": 29,
+    "synthetic": true,
+    "currentRunStatus": "NOT_RUN"
+  },
+  "approvedAssetComparison": "product-approved-asset-integrity.json",
+  "readinessHarness": "extensions/qa/product-readiness-diagnostic.mjs"
+}
