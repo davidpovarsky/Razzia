@@ -8,6 +8,7 @@ import {
 import { runLayoutDiagnostic } from "./layout-diagnostic.mjs"
 import { verifyVersionAdmission } from "./version-admission.mjs"
 import { verifyRevealTiming } from "./reveal-timing.mjs"
+import { verifyMcpRevealAudio } from "./reveal-audio.mjs"
 import { getNativeShowLibrary } from "../../src/core/show-library/native-library.ts"
 import { verifyPreferenceRace } from "./preference-race.mjs"
 import { verifyTransportRace } from "./transport-race.mjs"
@@ -172,9 +173,12 @@ const requestedBrowsers = (
 const registeredVersionAdmission = []
 const skipVersionSdk = process.env.TADAZZ_FULL_SHOW_SKIP_VERSION_SDK === "1"
 const revealTimingMode = process.env.TADAZZ_FULL_SHOW_REVEAL_TIMING === "1"
-const versionCheckLabel = revealTimingMode
-  ? "native Try-a-Round reveal timing"
-  : "version admission, localized phases and native audio"
+const revealAudioMode = process.env.TADAZZ_FULL_SHOW_REVEAL_AUDIO === "1"
+const versionCheckLabel = revealAudioMode
+  ? "native result cue ownership and timing"
+  : revealTimingMode
+    ? "native Try-a-Round reveal timing"
+    : "version admission, localized phases and native audio"
 const dist = path.join(root, "extensions/src/mcp-app/widget/dist")
 const manifestBytes = fs.readFileSync(
   path.join(dist, "full-show-artifact.json"),
@@ -1036,7 +1040,11 @@ try {
           async () => {
             observations.push(
               await (
-                revealTimingMode ? verifyRevealTiming : verifyVersionAdmission
+                revealAudioMode
+                  ? verifyMcpRevealAudio
+                  : revealTimingMode
+                    ? verifyRevealTiming
+                    : verifyVersionAdmission
               )({
                 page,
                 scenario,
@@ -3220,7 +3228,11 @@ try {
         registeredVersionAdmissionSkipped:
           versionAdmissionMode && skipVersionSdk,
         requestedRefs: versionAdmissionMode ? requestedThemes : undefined,
-        requestedLocales: versionAdmissionMode ? ["he", "en"] : undefined,
+        requestedLocales: versionAdmissionMode
+          ? revealTimingMode || revealAudioMode
+            ? ["en"]
+            : ["he", "en"]
+          : undefined,
         requiredChecks: versionAdmissionMode
           ? [
               ...(skipVersionSdk

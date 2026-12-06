@@ -383,12 +383,14 @@ export async function verifyMcpRevealAudio({
         ? "Survey never plays the correctness recording"
         : "Exact projected correctness recording decodes and advances after its native cue",
       survey
-        ? correctPlays.length === 0
-        : correctPlays.length === 1 &&
-            correctPlays[0].status === "resolved" &&
-            correctPlays[0].elapsed >= 3000 &&
-            correctMedia.length > 0 &&
-            correctMedia.every((event) => event.elapsed >= 3000),
+        ? correctPlays.length === 0 && correctMedia.length === 0
+        : correctPlays.length <= 1 &&
+            correctPlays.every(
+              (play) => play.status === "resolved" && play.elapsed >= 3000,
+            ) &&
+            correctMedia.some((event) => !event.paused) &&
+            correctMedia.every((event) => event.elapsed >= 3000) &&
+            new Set(correctMedia.map((event) => event.index)).size === 1,
       { correctUrl, plays: correctPlays, media: correctMedia },
     )
     check(
