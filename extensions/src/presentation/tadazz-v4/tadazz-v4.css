@@ -1407,12 +1407,14 @@
   --quiz-result-track: #f4bcc0;
 }
 .tzv4-stage[data-v4-scene="survey-results"]
-  .choice-slot[data-v4-choice]:is(.is-correct, .is-incorrect) .result-track {
+  .choice-slot[data-v4-choice]:is(.is-correct, .is-incorrect)
+  .result-track {
   background: var(--quiz-result-track);
 }
 .tzv4-stage[data-v4-scene="survey-results"]
   .choice-slot[data-v4-choice]:is(.is-correct, .is-incorrect)
-  .result-track > .result-track-fill {
+  .result-track
+  > .result-track-fill {
   background: var(--quiz-result-fill);
   box-shadow: none;
 }
@@ -2705,7 +2707,12 @@
     inset 0 1px 0 #ffffffcc,
     0 0 0 1px var(--result-badge-color, #24103d),
     0 3px 7px #0005,
-    0 0 18px color-mix(in srgb, var(--result-badge-glow, var(--result-badge-bg, #edff5d)) 65%, transparent);
+    0 0 18px
+      color-mix(
+        in srgb,
+        var(--result-badge-glow, var(--result-badge-bg, #edff5d)) 65%,
+        transparent
+      );
   pointer-events: none;
 }
 .tzv4-stage .answer-result-badge > svg {
@@ -2727,7 +2734,8 @@
   text-align: center;
 }
 .tzv4-stage[data-original-family]:not([data-original-family="family-mixup"])
-  [data-v4-choice] .answer-card {
+  [data-v4-choice]
+  .answer-card {
   /* Reserve the same strip before and after the result is revealed. */
   padding-block-start: 28px !important;
 }
@@ -2764,9 +2772,15 @@
 
 /* Explicit independent mode suppresses inherited, purely decorative parts.
  * Semantic controls and room-owned data remain in the existing renderer. */
-.tzv4-stage[data-theme-inheritance="independent"] :is(
-  .ap-event-emblem, .ap-plaque-crest, .ap-noir-seal,
-  .og-atmosphere, .ap-atmosphere, .fm-emblem, .fm-brand
-) {
+.tzv4-stage[data-theme-inheritance="independent"]
+  :is(
+    .ap-event-emblem,
+    .ap-plaque-crest,
+    .ap-noir-seal,
+    .og-atmosphere,
+    .ap-atmosphere,
+    .fm-emblem,
+    .fm-brand
+  ) {
   display: none;
 }

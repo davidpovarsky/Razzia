@@ -75,7 +75,9 @@ export function formatLobbyDialNumber(
     const area = national.slice(0, areaLength)
     const exchange = national.slice(areaLength, -4)
     const last = national.slice(-4)
-    return international ? `+972 ${area} ${exchange} ${last}` : `0${area}-${exchange}-${last}`
+    return international
+      ? `+972 ${area} ${exchange} ${last}`
+      : `0${area}-${exchange}-${last}`
   }
   const grouped = national
     .replace(/^(3\d{2})(\d{3})(\d{4})$/u, "$1 $2 $3")
@@ -91,17 +93,19 @@ export function displayLobbyDialNumbers(directory?: {
   dialNumbers?: unknown
 }): string | undefined {
   const regional = directory?.dialNumbers
-  const numbers = regional && typeof regional === "object" && !Array.isArray(regional)
-    ? (["il", "uk"] as const).flatMap((country) => {
-        const value = (regional as Record<string, unknown>)[country]
-        return typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)
-          ? [formatLobbyDialNumber(value.trim(), true, country)]
-          : []
-      })
-    : []
+  const numbers =
+    regional && typeof regional === "object" && !Array.isArray(regional)
+      ? (["il", "uk"] as const).flatMap((country) => {
+          const value = (regional as Record<string, unknown>)[country]
+          return typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)
+            ? [formatLobbyDialNumber(value.trim(), true, country)]
+            : []
+        })
+      : []
   // A regional map means both regions were selected, even if one line is unavailable.
   if (numbers.length) return [...new Set(numbers)].join(" / ")
-  const raw = typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
+  const raw =
+    typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
   return raw && raw.length <= 100 ? formatLobbyDialNumber(raw) : undefined
 }
 
@@ -156,14 +160,18 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
           showQr?: unknown
         })
       : undefined
-  const dialNumber = directory?.joinMode !== "web-only"
-    ? displayLobbyDialNumbers(directory)
-    : undefined
+  const dialNumber =
+    directory?.joinMode !== "web-only"
+      ? displayLobbyDialNumbers(directory)
+      : undefined
   const mode = directory?.joinMode
   const showWeb = mode === "web-only" || mode === "both" || mode === "standard"
   const showPhone = !showWeb || mode === "both" || Boolean(dialNumber)
   const pinRequired = showPhone && directory?.pinRequired === true
-  const showPin = shouldShowLobbyPin({ showPin: directory?.showPin, pinRequired })
+  const showPin = shouldShowLobbyPin({
+    showPin: directory?.showPin,
+    pinRequired,
+  })
   const showQr = showWeb && directory?.showQr !== false
   const primary =
     showPhone && (!showWeb || directory?.joinPrimary !== "web")

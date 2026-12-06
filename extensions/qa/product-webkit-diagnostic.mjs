@@ -39,14 +39,12 @@ try {
   log("status", await page.locator(".game-preview-message").allTextContents())
   log(
     "stage",
-    await page
-      .locator(".game-preview-stage")
-      .evaluateAll((es) =>
-        es.map((e) => ({
-          html: e.innerHTML,
-          shadow: e.shadowRoot?.innerHTML?.slice(0, 2000),
-        })),
-      ),
+    await page.locator(".game-preview-stage").evaluateAll((es) =>
+      es.map((e) => ({
+        html: e.innerHTML,
+        shadow: e.shadowRoot?.innerHTML?.slice(0, 2000),
+      })),
+    ),
   )
   await page.screenshot({
     path: "../docs/quality-lab/product-evidence-20261207/webkit-diagnostic.png",

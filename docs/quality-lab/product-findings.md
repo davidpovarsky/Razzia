@@ -6,15 +6,15 @@ The product lane supplies source repairs, reusable real-browser tests and origin
 
 The scenario registry contains **49 rows: 43 PASS, 2 FAIL, 2 BLOCKED and 2 NOT_RUN**. These counts describe the listed scenarios only. They do not represent complete platform coverage. The root registry separately records the untested theme-by-scene combinations and other platform areas.
 
-| Area | Independently observed | Remaining limit |
-| --- | --- | --- |
-| Accounts | Real signup, verification through an isolated email trap and login to Studio | Password reset, OAuth, revocation, tenant isolation, deletion and invitations were not exercised |
-| Editor | The selected second question appears in the edit panel and native canvas; editing question and answer saves with HTTP 200; reload preserves the edit and leaves the first question unchanged | Other question types, import/export, undo/redo, stale saves and network recovery were not covered |
-| Public library | All 11 published sources open the original native renderer and reach their first authored question in Chromium; visible images decode; Close works | Complete rounds, template installation, account copy and full playback were not accepted |
-| Filters and locales | 26 of 27 locale/viewport combinations passed the documented layout and keyboard assertions | Spanish at 1440 pixels failed the 5-second gallery readiness wait twice; final mobile navigation patch still needs integrated browser retest |
-| Browser compatibility | WebKit eventually displayed the real Big 12 native preview at 20.423 seconds | Earlier 15-second waits failed; this is Linux WebKit, not physical Safari or iOS |
-| Known-fault sensitivity | Blocking both native-CSS delivery paths causes the normal native-ready assertion to fail and exposes the error/retry UI | Removing the fault and pressing Try again did not meet the 15-second native-ready assertion |
-| Original approved art | Existing source and original product requirements were inspected | Exact School Files artwork and four requested Creating Worlds images were not recovered or approved |
+| Area                    | Independently observed                                                                                                                                                                       | Remaining limit                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accounts                | Real signup, verification through an isolated email trap and login to Studio                                                                                                                 | Password reset, OAuth, revocation, tenant isolation, deletion and invitations were not exercised                                             |
+| Editor                  | The selected second question appears in the edit panel and native canvas; editing question and answer saves with HTTP 200; reload preserves the edit and leaves the first question unchanged | Other question types, import/export, undo/redo, stale saves and network recovery were not covered                                            |
+| Public library          | All 11 published sources open the original native renderer and reach their first authored question in Chromium; visible images decode; Close works                                           | Complete rounds, template installation, account copy and full playback were not accepted                                                     |
+| Filters and locales     | 26 of 27 locale/viewport combinations passed the documented layout and keyboard assertions                                                                                                   | Spanish at 1440 pixels failed the 5-second gallery readiness wait twice; final mobile navigation patch still needs integrated browser retest |
+| Browser compatibility   | WebKit eventually displayed the real Big 12 native preview at 20.423 seconds                                                                                                                 | Earlier 15-second waits failed; this is Linux WebKit, not physical Safari or iOS                                                             |
+| Known-fault sensitivity | Blocking both native-CSS delivery paths causes the normal native-ready assertion to fail and exposes the error/retry UI                                                                      | Removing the fault and pressing Try again did not meet the 15-second native-ready assertion                                                  |
+| Original approved art   | Existing source and original product requirements were inspected                                                                                                                             | Exact School Files artwork and four requested Creating Worlds images were not recovered or approved                                          |
 
 ## Source repairs and ownership
 
@@ -54,10 +54,10 @@ The browser candidate uses base `d062464226c000fcd6b114ed22d8ea0014643f0d` plus 
 
 Tested renderer:
 
-| Asset | Bytes | SHA-256 |
-| --- | ---: | --- |
+| Asset        |     Bytes | SHA-256                                                            |
+| ------------ | --------: | ------------------------------------------------------------------ |
 | renderer.mjs | 3,365,114 | `21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e` |
-| renderer.css | 501,728 | `fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6` |
+| renderer.css |   501,728 | `fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6` |
 
 The tests use the real repository application, API and native renderer, served on isolated loopback ports 39521 and 39522. Account data resides only in this worktree's `extensions/.site-test-config`. The existing QA server traps outbound verification email locally and blocks other outbound fetches. No real customer record, payment or telephone call was created.
 
@@ -81,15 +81,15 @@ The optional `/branding/theme.json` 404 and isolated `/api/review-environment` 4
 
 ## Verification results
 
-| Check | Outcome | Receipt |
-| --- | --- | --- |
-| Owner-copy regression before repair | 11 FAIL, expected negative baseline | `copy-before.log` |
-| Focused source suite after repair | 62 PASS | `focused-tests-fixed.log` |
-| Native locale and catalogue suite | 31 PASS | `native-locales-and-catalog-fixed.log` |
-| Extensions TypeScript | exit 0, 33.176 seconds | `typecheck-final.json`, `typecheck-final.log` |
-| Scoped UI design, token and catalogue guards | all three PASS | `ui-checks.json` and corresponding logs |
-| Final source/harness formatting | exit 0 | `format.log`, `format-harness.log` |
-| Known missing-CSS mutation | detection PASS; recovery FAIL | `preview-mutation-results.json` |
+| Check                                        | Outcome                             | Receipt                                       |
+| -------------------------------------------- | ----------------------------------- | --------------------------------------------- |
+| Owner-copy regression before repair          | 11 FAIL, expected negative baseline | `copy-before.log`                             |
+| Focused source suite after repair            | 62 PASS                             | `focused-tests-fixed.log`                     |
+| Native locale and catalogue suite            | 31 PASS                             | `native-locales-and-catalog-fixed.log`        |
+| Extensions TypeScript                        | exit 0, 33.176 seconds              | `typecheck-final.json`, `typecheck-final.log` |
+| Scoped UI design, token and catalogue guards | all three PASS                      | `ui-checks.json` and corresponding logs       |
+| Final source/harness formatting              | exit 0                              | `format.log`, `format-harness.log`            |
+| Known missing-CSS mutation                   | detection PASS; recovery FAIL       | `preview-mutation-results.json`               |
 
 The earlier duplicate Hebrew-key failure and native missing-key failures remain available in `focused-tests.log` and `native-locales-before.log`. Test counts are not substituted for product acceptance.
 

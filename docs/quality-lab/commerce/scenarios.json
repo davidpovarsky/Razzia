@@ -1,11 +1,7 @@
 {
   "schema_version": 1,
   "owner": "/root/commerce_telephony",
-  "areas": [
-    "TQL-02",
-    "TQL-03",
-    "TQL-04"
-  ],
+  "areas": ["TQL-02", "TQL-03", "TQL-04"],
   "base_sha": "d062464226c000fcd6b114ed22d8ea0014643f0d",
   "candidate_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
   "authority_task": "1221203110143886",
@@ -18,9 +14,7 @@
       "expected": "The published live catalog exposes20/50/100/250 participants, GBP5000/7000/10000/20000 and USD6013/8351/10689/16702 minor units, unlimited phone and30 days.",
       "status": "PASS",
       "evidence_type": "production-read-only",
-      "evidence": [
-        "../evidence/production/public-billing-catalog.json"
-      ],
+      "evidence": ["../evidence/production/public-billing-catalog.json"],
       "details": "Parent observedHTTP200 at 2026-12-06T22:21:15.067632Z; exact receipt SHA256cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7. This asserts published claims only.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -31,9 +25,7 @@
       "expected": "For all four GBP tiers, canonical paid amounts and saved intent policy must match before exactly one entitlement is granted.",
       "status": "PASS",
       "evidence_type": "synthetic-provider-contract",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "Existing Stripe tests independently reread against business requirements; actual provider fetches are mocked. Includes all four tier settlements, no-tax historical policy and selected saved quiz frozen in intent.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -44,9 +36,7 @@
       "expected": "Creem accepts the exact configured USD product, rejects price/currency/mode/status drift and prevents duplicate fulfillment.",
       "status": "PASS",
       "evidence_type": "synthetic-provider-contract",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "The existing unit fixture is one USD product. Does not prove all four products are configured identically at the external provider.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -57,9 +47,7 @@
       "expected": "Historical Paddle notifications, periods, upgrades and signed canonical recovery retain valid paid rights without duplicating financial facts.",
       "status": "PASS",
       "evidence_type": "synthetic-provider-contract",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "Compatibility path verified in unit suite; current live checkout routing is a separate configuration and provider acceptance gate.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -70,9 +58,7 @@
       "expected": "Duplicate and out-of-order payment/refund/dispute events must not double count or resurrect fully refunded rights; partial refunds retain access according to existing policy.",
       "status": "PASS",
       "evidence_type": "synthetic-provider-contract",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "All three implemented providers have relevant existing synthetic regressions. No actual refund, charge or card used.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -83,9 +69,7 @@
       "expected": "Forged signatures, foreign accounts, changed amount/currency/product, invalid redirects and provider errors cannot grant rights or expose another account's checkout.",
       "status": "PASS",
       "evidence_type": "synthetic-provider-contract",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "Contract assertions, provider outage and ownership checks executed in the137-case billing suite.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -96,9 +80,7 @@
       "expected": "A checkout started for a saved quiz freezes that quiz and paid amount/tax/provider policy through catalog changes and delayed settlement.",
       "status": "PASS",
       "evidence_type": "synthetic-provider-contract",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "Stripe selected-quiz test and historical pending-product-binding tests pass; broad real-provider journey remains blocked.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -167,9 +149,7 @@
       "expected": "Exactly 20 stable participants share one room cap across two real Socket.IO browser-protocol clients and18 native simulated phone admissions; the next caller is rejected.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-20; native phone calls are direct original-engine operations, not PSTN and not a concurrent load test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -180,9 +160,7 @@
       "expected": "The 20-participant paid saved quiz starts successfully through original host Socket.IO stages in two different room UUIDs while purchase count remains1.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-20; original app HTTP listener and original engine, synthetic paid ledger fixture.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -193,9 +171,7 @@
       "expected": "Once the20-seat licence expires, a new room is denied while its already-started room preserves existing continuity.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-20; isolated DB expiry deliberately controlled. Exact boundary also covered by existing event-licence unit test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -206,9 +182,7 @@
       "expected": "A historical20-seat zero-minute grant with a failed start at 20:46:09Z before the21:00Z incident baseline receives a full 30-day frozen remediation window, explicit one-time quiz assignment and repeated fresh starts, preserving all historical purchases, financial facts and the prior room.",
       "status": "PASS",
       "evidence_type": "isolated-durable-sqlite",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent regression recreates pre-additive schema, reopens, assigns, starts five new rooms, reopens next day after duration config changes, verifies immutable expiry/history and exact-boundary denial.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -219,9 +193,7 @@
       "expected": "Exactly 50 stable participants share one room cap across two real Socket.IO browser-protocol clients and48 native simulated phone admissions; the next caller is rejected.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-50; native phone calls are direct original-engine operations, not PSTN and not a concurrent load test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -232,9 +204,7 @@
       "expected": "The 50-participant paid saved quiz starts successfully through original host Socket.IO stages in two different room UUIDs while purchase count remains1.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-50; original app HTTP listener and original engine, synthetic paid ledger fixture.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -245,9 +215,7 @@
       "expected": "Once the50-seat licence expires, a new room is denied while its already-started room preserves existing continuity.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-50; isolated DB expiry deliberately controlled. Exact boundary also covered by existing event-licence unit test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -258,9 +226,7 @@
       "expected": "A historical50-seat zero-minute grant with a failed start at 20:46:09Z before the21:00Z incident baseline receives a full 30-day frozen remediation window, explicit one-time quiz assignment and repeated fresh starts, preserving all historical purchases, financial facts and the prior room.",
       "status": "PASS",
       "evidence_type": "isolated-durable-sqlite",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent regression recreates pre-additive schema, reopens, assigns, starts five new rooms, reopens next day after duration config changes, verifies immutable expiry/history and exact-boundary denial.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -271,9 +237,7 @@
       "expected": "Exactly 100 stable participants share one room cap across two real Socket.IO browser-protocol clients and98 native simulated phone admissions; the next caller is rejected.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-100; native phone calls are direct original-engine operations, not PSTN and not a concurrent load test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -284,9 +248,7 @@
       "expected": "The 100-participant paid saved quiz starts successfully through original host Socket.IO stages in two different room UUIDs while purchase count remains1.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-100; original app HTTP listener and original engine, synthetic paid ledger fixture.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -297,9 +259,7 @@
       "expected": "Once the100-seat licence expires, a new room is denied while its already-started room preserves existing continuity.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-100; isolated DB expiry deliberately controlled. Exact boundary also covered by existing event-licence unit test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -310,9 +270,7 @@
       "expected": "A historical100-seat zero-minute grant with a failed start at 20:46:09Z before the21:00Z incident baseline receives a full 30-day frozen remediation window, explicit one-time quiz assignment and repeated fresh starts, preserving all historical purchases, financial facts and the prior room.",
       "status": "PASS",
       "evidence_type": "isolated-durable-sqlite",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent regression recreates pre-additive schema, reopens, assigns, starts five new rooms, reopens next day after duration config changes, verifies immutable expiry/history and exact-boundary denial.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -323,9 +281,7 @@
       "expected": "Exactly 250 stable participants share one room cap across two real Socket.IO browser-protocol clients and248 native simulated phone admissions; the next caller is rejected.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-250; native phone calls are direct original-engine operations, not PSTN and not a concurrent load test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -336,9 +292,7 @@
       "expected": "The 250-participant paid saved quiz starts successfully through original host Socket.IO stages in two different room UUIDs while purchase count remains1.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-250; original app HTTP listener and original engine, synthetic paid ledger fixture.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -349,9 +303,7 @@
       "expected": "Once the250-seat licence expires, a new room is denied while its already-started room preserves existing continuity.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native-simulated-pstn",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-NATIVE-250; isolated DB expiry deliberately controlled. Exact boundary also covered by existing event-licence unit test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -362,9 +314,7 @@
       "expected": "A historical250-seat zero-minute grant with a failed start at 20:46:09Z before the21:00Z incident baseline receives a full 30-day frozen remediation window, explicit one-time quiz assignment and repeated fresh starts, preserving all historical purchases, financial facts and the prior room.",
       "status": "PASS",
       "evidence_type": "isolated-durable-sqlite",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent regression recreates pre-additive schema, reopens, assigns, starts five new rooms, reopens next day after duration config changes, verifies immutable expiry/history and exact-boundary denial.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -375,9 +325,7 @@
       "expected": "A copied or foreign quiz cannot inherit another saved quiz's licence; foreign ownership is concealed with404 and an unlicensed owned copy cannot create a room.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Independent TQL-03-ISOLATION: own copy400, foreign quiz404, no direct customer access.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -388,9 +336,7 @@
       "expected": "Concurrent requests to assign one unassigned credit to two owned saved quizzes yield exactly one success; repeating the winning assignment succeeds, transfer and the losing quiz launch fail.",
       "status": "PASS",
       "evidence_type": "real-http-socket-native",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Actual loopback HTTP Promise.all requests; preserved tenant ownership and source quiz verified on original native room.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -401,9 +347,7 @@
       "expected": "A managed-client launch reserves billing for the content owner, fresh room UUID and exact saved quiz; the native room preserves sourceQuizId.",
       "status": "PASS",
       "evidence_type": "in-process-api-native",
-      "evidence": [
-        "evidence/native-managed-final.json"
-      ],
+      "evidence": ["evidence/native-managed-final.json"],
       "details": "Strengthened pre-existing managed-client regression; manager/UI socket fixture remains simulated.35 final targeted tests include23 managed,6 existing billing,6 new native cases.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -414,9 +358,7 @@
       "expected": "Paid confirmation fixes30 server-controlled days by default; invalid duration config is rejected and a later config change never extends an existing licence.",
       "status": "PASS",
       "evidence_type": "isolated-unit-durable-sqlite",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "Existing duration/boundary tests plus four-tier durable legacy regression. No editable client validity field was introduced.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -485,9 +427,7 @@
       "expected": "A fresh rejected reservation can be cancelled and retried, with later accepted duration recorded.",
       "status": "PASS",
       "evidence_type": "isolated-billing-unit",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent reservation-boundary test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -498,9 +438,7 @@
       "expected": "A genuinely ended call cannot be cancelled or replayed, and recorded usage is retained.",
       "status": "PASS",
       "evidence_type": "isolated-billing-unit",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent reservation-boundary test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -511,9 +449,7 @@
       "expected": "A call that has progressed its heartbeat cannot be discarded as a fresh reservation.",
       "status": "PASS",
       "evidence_type": "isolated-billing-unit",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent reservation-boundary test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -524,9 +460,7 @@
       "expected": "Provider duration, unrelated ended calls, wrong-room boundaries and purchase history remain intact.",
       "status": "PASS",
       "evidence_type": "isolated-billing-unit",
-      "evidence": [
-        "evidence/billing-expanded-final.json"
-      ],
+      "evidence": ["evidence/billing-expanded-final.json"],
       "details": "New independent reservation-boundary test.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -537,9 +471,7 @@
       "expected": "Shared UK/IL calls route by entered PIN; no active-room override or legacy dial-target fallback captures arbitrary QA rooms.",
       "status": "PASS",
       "evidence_type": "source-and-production-config-read-only",
-      "evidence": [
-        "runtime-observations.json"
-      ],
+      "evidence": ["runtime-observations.json"],
       "details": "Root verifiedGLOBAL_JOIN=1 and active-game/invite fields absent in backend/gateway/adapter/proxy at 22:30:14Z. This verifies configuration and reviewed routing, not an actual call.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -550,9 +482,7 @@
       "expected": "An authorized real call to+443306131984 reaches the selected paid QA room, hears enabled EN prompts/music, submits real DTMF and receives correct score.",
       "status": "BLOCKED",
       "evidence_type": "real-pstn",
-      "evidence": [
-        "pstn-acceptance-runbook.md"
-      ],
+      "evidence": ["pstn-acceptance-runbook.md"],
       "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -563,9 +493,7 @@
       "expected": "An authorized real call to+443331124923 traverses the actual A&A/SIP adapter and completes the same paid-room audible/DTMF/score journey.",
       "status": "BLOCKED",
       "evidence_type": "real-pstn",
-      "evidence": [
-        "pstn-acceptance-runbook.md"
-      ],
+      "evidence": ["pstn-acceptance-runbook.md"],
       "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -576,9 +504,7 @@
       "expected": "An authorized real call to+972772263533 hears enabled Hebrew prompts/music and completes the same paid-room audible/DTMF/score journey.",
       "status": "BLOCKED",
       "evidence_type": "real-pstn",
-      "evidence": [
-        "pstn-acceptance-runbook.md"
-      ],
+      "evidence": ["pstn-acceptance-runbook.md"],
       "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -589,9 +515,7 @@
       "expected": "The real caller hangs up, redials and joins a fresh room of the same saved quiz with the same active licence, retaining correct identity/counting.",
       "status": "BLOCKED",
       "evidence_type": "real-pstn",
-      "evidence": [
-        "pstn-acceptance-runbook.md"
-      ],
+      "evidence": ["pstn-acceptance-runbook.md"],
       "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
@@ -602,9 +526,7 @@
       "expected": "Real wrong/expired PIN, invalid/rapid/late digits, timeout and disconnect recover without customer-room misrouting, phantom seats or incorrect scores.",
       "status": "BLOCKED",
       "evidence_type": "real-pstn",
-      "evidence": [
-        "pstn-acceptance-runbook.md"
-      ],
+      "evidence": ["pstn-acceptance-runbook.md"],
       "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },

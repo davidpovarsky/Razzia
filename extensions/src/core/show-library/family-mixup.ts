@@ -732,13 +732,21 @@ export function makeFamilyMixupCards(
         kind: "leaderboard",
         title:
           completedQuestions === 48 ? "The family champion!" : "Who's on top?",
-        ...(completedQuestions === 48 ? {
-          themeOverrides: {
-            themeId: "family-mixup",
-            themeVersion: "1.1.0",
-            overrides: { slots: { leaderboard: { variantId: "family-mixup.leaderboard.celebration" } } },
-          },
-        } : {}),
+        ...(completedQuestions === 48
+          ? {
+              themeOverrides: {
+                themeId: "family-mixup",
+                themeVersion: "1.1.0",
+                overrides: {
+                  slots: {
+                    leaderboard: {
+                      variantId: "family-mixup.leaderboard.celebration",
+                    },
+                  },
+                },
+              },
+            }
+          : {}),
         durationMs: 6000,
         advance: "manual",
       })

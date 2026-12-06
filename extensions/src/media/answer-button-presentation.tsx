@@ -151,9 +151,7 @@ export function AnswerPercentageLabel({
             {percentage}%
           </span>
           {count !== undefined && (
-            <span className="text-xs font-medium text-current">
-              {count}
-            </span>
+            <span className="text-xs font-medium text-current">{count}</span>
           )}
         </div>
       )}

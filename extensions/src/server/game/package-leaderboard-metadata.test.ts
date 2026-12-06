@@ -204,5 +204,4 @@ describe("public authored leaderboard metadata", () => {
       coordinator.dispose()
     }
   })
-
 })

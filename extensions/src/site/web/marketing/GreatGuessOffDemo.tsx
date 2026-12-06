@@ -261,9 +261,7 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
     void action()
       .catch(() => {
         if (mounted.current) {
-          setMessage(
-            "The game could not continue. Please restart the sample.",
-          )
+          setMessage("The game could not continue. Please restart the sample.")
         }
       })
       .finally(() => {

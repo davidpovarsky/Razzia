@@ -105,15 +105,13 @@ try {
           { timeout: 15000 },
         )
         .toBe(true)
-      item.images = await stage
-        .locator("img")
-        .evaluateAll((images) =>
-          images.map((img) => ({
-            src: img.getAttribute("src"),
-            complete: img.complete,
-            width: img.naturalWidth,
-          })),
-        )
+      item.images = await stage.locator("img").evaluateAll((images) =>
+        images.map((img) => ({
+          src: img.getAttribute("src"),
+          complete: img.complete,
+          width: img.naturalWidth,
+        })),
+      )
       await page.screenshot({ path: `${out}/preview-${id}.png` })
       if (errors.length) throw Error("page error")
       if (failures.some((f) => !f.url.endsWith("/branding/theme.json")))

@@ -358,15 +358,13 @@ export async function verifyRevealTiming({
         surface + ": quiz has no Audience Favourite badge",
         first.leaders.length === 0 && pausedEnd.leaders.length === 0,
       )
-      await iframe
-        .locator(".widget-native-stage")
-        .screenshot({
-          path: path.join(
-            evidence,
-            engine + "-" + theme + "-" + surface + "-embargo-paused.png",
-          ),
-          animations: "allow",
-        })
+      await iframe.locator(".widget-native-stage").screenshot({
+        path: path.join(
+          evidence,
+          engine + "-" + theme + "-" + surface + "-embargo-paused.png",
+        ),
+        animations: "allow",
+      })
       await clickPlayback("resume-after-hold")
       await waitElapsed(3100)
       await clickPlayback("freeze-after-reveal")
@@ -423,15 +421,13 @@ export async function verifyRevealTiming({
             },
           )
       }
-      await iframe
-        .locator(".widget-native-stage")
-        .screenshot({
-          path: path.join(
-            evidence,
-            engine + "-" + theme + "-" + surface + "-revealed.png",
-          ),
-          animations: "allow",
-        })
+      await iframe.locator(".widget-native-stage").screenshot({
+        path: path.join(
+          evidence,
+          engine + "-" + theme + "-" + surface + "-revealed.png",
+        ),
+        animations: "allow",
+      })
       await iframe.getByTestId("full-show-replay").click()
       await iframe
         .locator(

@@ -198,7 +198,9 @@ export function useStudioCatalogueSource() {
       role: "manager",
       registry,
     }).definition
-    const catalogueImage = theme.assets.find((asset) => asset.id === theme.posterAssetId)?.url
+    const catalogueImage = theme.assets.find(
+      (asset) => asset.id === theme.posterAssetId,
+    )?.url
     const words = he
       ? ["ירושלים", "חיפה", "תל אביב", "באר שבע"]
       : ["Jerusalem", "Haifa", "Tel Aviv", "Beersheba"]

@@ -64,17 +64,37 @@ export function RoomQrCode(props: ComponentProps<typeof QRCodeSVG>) {
 }
 
 /** Keep each public number intact, without wrapping digits across lines. */
-export function RoomDialNumberText({ number, fallback }: {
+export function RoomDialNumberText({
+  number,
+  fallback,
+}: {
   number?: string
   fallback?: ReactNode
 }) {
   if (!number) return <>{fallback}</>
   const lines = number.split(" / ")
   return lines.length > 1 ? (
-    <span data-room-dual-phone style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "0.06em", maxWidth: "100%", direction: "ltr", fontVariantNumeric: "tabular-nums" }}>
-      {lines.map((line) => <bdi key={line} dir="ltr" style={{ whiteSpace: "nowrap" }}>{line}</bdi>)}
+    <span
+      data-room-dual-phone
+      style={{
+        display: "inline-flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "0.06em",
+        maxWidth: "100%",
+        direction: "ltr",
+        fontVariantNumeric: "tabular-nums",
+      }}
+    >
+      {lines.map((line) => (
+        <bdi key={line} dir="ltr" style={{ whiteSpace: "nowrap" }}>
+          {line}
+        </bdi>
+      ))}
     </span>
-  ) : <bdi dir="ltr">{number}</bdi>
+  ) : (
+    <bdi dir="ltr">{number}</bdi>
+  )
 }
 
 /** Only display a website when joining through the web is enabled. */
@@ -83,7 +103,12 @@ export function roomWebsiteLabel(join: RoomJoin): string {
 }
 
 /** One centered order on every lobby: phones, PIN, website. QR lives beside this stack. */
-export function RoomJoinStack({ join, native = false, phoneLabel, phoneFallback }: {
+export function RoomJoinStack({
+  join,
+  native = false,
+  phoneLabel,
+  phoneFallback,
+}: {
   join: RoomJoin
   native?: boolean
   phoneLabel?: string
@@ -95,20 +120,47 @@ export function RoomJoinStack({ join, native = false, phoneLabel, phoneFallback 
     <div className="tdz-join-stack" data-room-join-stack>
       {join.showPhone && (
         <div className="tdz-join-phone-group">
-          <div className="tdz-join-label">{phoneLabel ?? t("extensions:roster.phoneLabel", "CALL TO JOIN")}</div>
-          <div className="tdz-join-phone" data-testid={native ? "room-dial-number" : "tadazz-lobby-phone"} dir="ltr">
-            <RoomDialNumberText number={join.dialNumber} fallback={phoneFallback ?? t("extensions:tadazzShow.seating.noPhone", "NUMBER NOT CONFIGURED")} />
+          <div className="tdz-join-label">
+            {phoneLabel ?? t("extensions:roster.phoneLabel", "CALL TO JOIN")}
+          </div>
+          <div
+            className="tdz-join-phone"
+            data-testid={native ? "room-dial-number" : "tadazz-lobby-phone"}
+            dir="ltr"
+          >
+            <RoomDialNumberText
+              number={join.dialNumber}
+              fallback={
+                phoneFallback ??
+                t(
+                  "extensions:tadazzShow.seating.noPhone",
+                  "NUMBER NOT CONFIGURED",
+                )
+              }
+            />
           </div>
         </div>
       )}
       {join.showPin && (
         <div className="tdz-join-pin-group">
           <div className="tdz-join-label">{t("game:gamePinLabel")}</div>
-          <div className="tdz-join-pin" data-testid={native ? "room-pin" : "tadazz-lobby-pin"} dir="ltr">{join.displayPin}</div>
+          <div
+            className="tdz-join-pin"
+            data-testid={native ? "room-pin" : "tadazz-lobby-pin"}
+            dir="ltr"
+          >
+            {join.displayPin}
+          </div>
         </div>
       )}
       {website && (
-        <div className="tdz-join-website" data-testid="tadazz-lobby-url" dir="ltr">{website}</div>
+        <div
+          className="tdz-join-website"
+          data-testid="tadazz-lobby-url"
+          dir="ltr"
+        >
+          {website}
+        </div>
       )}
     </div>
   )

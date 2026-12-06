@@ -89,7 +89,10 @@ export function SeatingPlan({
                   data-testid="tadazz-lobby-phone"
                   dir="ltr"
                 >
-                  <RoomDialNumberText number={dialNumber?.trim()} fallback={labels.noPhone} />
+                  <RoomDialNumberText
+                    number={dialNumber?.trim()}
+                    fallback={labels.noPhone}
+                  />
                 </div>
                 {(webAddress || pin || qr) && <div className="phone-rule" />}
               </div>
@@ -98,11 +101,29 @@ export function SeatingPlan({
               {pin && (
                 <div className="pin-area">
                   <div className="pin-caption">{labels.pin}</div>
-                  <div className="pin-number" data-testid="tadazz-lobby-pin" dir="ltr">{pin}</div>
+                  <div
+                    className="pin-number"
+                    data-testid="tadazz-lobby-pin"
+                    dir="ltr"
+                  >
+                    {pin}
+                  </div>
                 </div>
               )}
-              {webAddress && <div className="dial-caption" data-testid="tadazz-lobby-url" dir="ltr">{webAddress}</div>}
-              {qr && <div className="qr" data-testid="tadazz-lobby-qr">{qr}</div>}
+              {webAddress && (
+                <div
+                  className="dial-caption"
+                  data-testid="tadazz-lobby-url"
+                  dir="ltr"
+                >
+                  {webAddress}
+                </div>
+              )}
+              {qr && (
+                <div className="qr" data-testid="tadazz-lobby-qr">
+                  {qr}
+                </div>
+              )}
             </div>
           </section>
           <HostQuickGuide />

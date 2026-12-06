@@ -21,7 +21,11 @@ function Decoration({ id }: { id: string }) {
         top: `${placement.y}%`,
         width: `${placement.width}%`,
         height: `${placement.height}%`,
-        pointerEvents: (attributes as Record<string, unknown>)["data-studio-element"] ? "auto" : "none",
+        pointerEvents: (attributes as Record<string, unknown>)[
+          "data-studio-element"
+        ]
+          ? "auto"
+          : "none",
       }}
     >
       <img

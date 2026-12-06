@@ -32,14 +32,15 @@ export async function readRuntimeArtifact(
   }
 
   signal.throwIfAborted()
-  const api = publicExample === "managed-client"
-    ? "/api/client-access/preview/runtime/" + file.sha256 + "/" + file.name
-    : "/api/extensions/preview/" +
-    (publicExample ? "public-runtime" : "runtime") +
-    "/" +
-    file.sha256 +
-    "/" +
-    file.name
+  const api =
+    publicExample === "managed-client"
+      ? "/api/client-access/preview/runtime/" + file.sha256 + "/" + file.name
+      : "/api/extensions/preview/" +
+        (publicExample ? "public-runtime" : "runtime") +
+        "/" +
+        file.sha256 +
+        "/" +
+        file.name
   let response: Response | undefined
 
   try {
@@ -47,7 +48,9 @@ export async function readRuntimeArtifact(
       headers:
         publicExample === "managed-client"
           ? managedHeaders
-          : token && !publicExample ? { Authorization: "Bearer " + token } : {},
+          : token && !publicExample
+            ? { Authorization: "Bearer " + token }
+            : {},
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       credentials: "same-origin",
       cache: "no-store",
@@ -67,7 +70,10 @@ export async function readRuntimeArtifact(
   if (publicExample === "managed-client" && !response) {
     throw new Error("Preview unavailable")
   }
-  if (publicExample !== "managed-client" && (!response || canRecover(response.status))) {
+  if (
+    publicExample !== "managed-client" &&
+    (!response || canRecover(response.status))
+  ) {
     signal.throwIfAborted()
     // No account token or cookies are sent to the public static asset route.
     response = await request("/tadazz-application-runtime/" + file.name, {
@@ -79,7 +85,8 @@ export async function readRuntimeArtifact(
   }
 
   if (
-    !response || !response.ok ||
+    !response ||
+    !response.ok ||
     Number(response.headers.get("Content-Length")) > file.bytes
   ) {
     throw new Error("Preview unavailable")

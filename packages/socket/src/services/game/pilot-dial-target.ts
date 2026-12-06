@@ -20,7 +20,9 @@ export function resolveSharedDialNumber(
   if (!configuration) return undefined
 
   try {
-    const lines = JSON.parse(configuration) as Partial<Record<"il" | "uk", unknown>>
+    const lines = JSON.parse(configuration) as Partial<
+      Record<"il" | "uk", unknown>
+    >
     const get = (country: "il" | "uk") => {
       const line = lines[country]
       return typeof line === "string" &&

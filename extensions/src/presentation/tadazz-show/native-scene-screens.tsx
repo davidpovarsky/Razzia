@@ -1,6 +1,9 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
 import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
-import { useOptionalShowTheme, useThemeVisualSlot } from "../show-themes/context"
+import {
+  useOptionalShowTheme,
+  useThemeVisualSlot,
+} from "../show-themes/context"
 import { FamilyFrame, FamilyMixupEvent } from "../family-mixup/FamilyMixupScene"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useTranslation } from "react-i18next"
@@ -11,10 +14,20 @@ import { StageFitText } from "../stage-fit-text"
 
 /** Shared native data screens retain their content while the selected theme
  * owns the surrounding frame. Family is the first compiled implementation. */
-function NativeSceneFrame({ slot, children }: { slot: ShowThemeSlotId; children: ReactNode }) {
+function NativeSceneFrame({
+  slot,
+  children,
+}: {
+  slot: ShowThemeSlotId
+  children: ReactNode
+}) {
   const theme = useOptionalShowTheme()
   const activeSlot = useThemeVisualSlot() ?? slot
-  if (!theme || theme.definition.id === "tadazz-classic" || theme.definition.id === "razzia-original") {
+  if (
+    !theme ||
+    theme.definition.id === "tadazz-classic" ||
+    theme.definition.id === "razzia-original"
+  ) {
     return children
   }
   const tone = theme.slots[activeSlot].surfaceTone
@@ -25,21 +38,30 @@ function NativeSceneFrame({ slot, children }: { slot: ShowThemeSlotId; children:
     <div
       className="tdz-native-theme-screen"
       data-native-theme={theme.definition.id}
-      style={{
-        "--native-screen-ink": ink,
-        "--native-screen-accent": isDark ? "#ffdb81" : tokens.accent,
-        "--native-screen-panel": isDark ? "#142a60" : tokens.background,
-        "--native-recap-secondary": ink,
-        color: ink,
-        fontFamily: tokens.fontId === "rubik" ? '"Rubik Variable", Rubik, sans-serif' : "inherit",
-      } as CSSProperties}
+      style={
+        {
+          "--native-screen-ink": ink,
+          "--native-screen-accent": isDark ? "#ffdb81" : tokens.accent,
+          "--native-screen-panel": isDark ? "#142a60" : tokens.background,
+          "--native-recap-secondary": ink,
+          color: ink,
+          fontFamily:
+            tokens.fontId === "rubik"
+              ? '"Rubik Variable", Rubik, sans-serif'
+              : "inherit",
+        } as CSSProperties
+      }
     >
       {children}
     </div>
   )
-  return theme.definition.id === "family-mixup"
-    ? <FamilyFrame slot={slot} className="fm-native-event">{content}</FamilyFrame>
-    : content
+  return theme.definition.id === "family-mixup" ? (
+    <FamilyFrame slot={slot} className="fm-native-event">
+      {content}
+    </FamilyFrame>
+  ) : (
+    content
+  )
 }
 
 // Native Classic custom-screen primitives, shared by the live show and editor.
@@ -93,24 +115,30 @@ export function TadazzMessageScreen({
   element?: "results" | "leaderboard"
 }) {
   return (
-    <NativeSceneFrame slot={element === "leaderboard" ? "leaderboard" : "resultsReveal"}>
-    <div className="tz-x-center" data-testid="tadazz-screen-message" data-studio-element={element}>
-      {eyebrow && <div className="tz-x-sub">{eyebrow}</div>}
-      {headline && (
-        <div className="tz-x-headline" data-studio-element="title">
-          {headline}
-        </div>
-      )}
-      {sub && (
-        <div
-          className="tz-x-sub"
-          data-studio-element="subtitle"
-          style={{ letterSpacing: ".14em", fontSize: 28 }}
-        >
-          {sub}
-        </div>
-      )}
-    </div>
+    <NativeSceneFrame
+      slot={element === "leaderboard" ? "leaderboard" : "resultsReveal"}
+    >
+      <div
+        className="tz-x-center"
+        data-testid="tadazz-screen-message"
+        data-studio-element={element}
+      >
+        {eyebrow && <div className="tz-x-sub">{eyebrow}</div>}
+        {headline && (
+          <div className="tz-x-headline" data-studio-element="title">
+            {headline}
+          </div>
+        )}
+        {sub && (
+          <div
+            className="tz-x-sub"
+            data-studio-element="subtitle"
+            style={{ letterSpacing: ".14em", fontSize: 28 }}
+          >
+            {sub}
+          </div>
+        )}
+      </div>
     </NativeSceneFrame>
   )
 }
@@ -149,16 +177,16 @@ export function TadazzCountdownScreen({
 
   return (
     <NativeSceneFrame slot="interlude">
-    <div className="tz-x-center" data-testid="tadazz-screen-countdown">
-      {title && (
-        <div className="tz-x-sub" data-studio-element="title">
-          {title}
+      <div className="tz-x-center" data-testid="tadazz-screen-countdown">
+        {title && (
+          <div className="tz-x-sub" data-studio-element="title">
+            {title}
+          </div>
+        )}
+        <div className="tz-x-big" data-studio-element="timer">
+          {displayed}
         </div>
-      )}
-      <div className="tz-x-big" data-studio-element="timer">
-        {displayed}
       </div>
-    </div>
     </NativeSceneFrame>
   )
 }
@@ -180,58 +208,62 @@ export function TadazzRecapScreen({
 
   return (
     <NativeSceneFrame slot="resultsReveal">
-    <div className="tz-x-fill" data-testid="tadazz-screen-recap">
-      <div className="tz-x-eyebrow">
-        {tx("recapEyebrow", "THE AUDIENCE HAS SPOKEN")}
-      </div>
-      <div
-        className="tz-x-title"
-        data-studio-element="title"
-        style={{ fontSize: 72 }}
-      >
-        {title || tx("recapTitle", "ANSWER RECAP")}
-      </div>
-      <div className="tz-x-underline" />
-      <div className="tz-recap-rows" data-studio-element="results">
-        {items.length === 0 && (
-          <div className="tz-x-sub" style={{ textAlign: "center" }}>
-            {tx("noResponses", "No responses recorded yet.")}
-          </div>
-        )}
-        {items.map((item) => {
-          const option =
-            (recap.mode === "correctAnswer"
-              ? item.correctOptions?.[0]
-              : undefined) ?? item.winningOptions[0]
-
-          return (
-            <div key={item.questionId} className="tz-leader-row tz-recap-row">
-              <div className="tz-rank">{item.questionNumber}</div>
-              <div className="tz-team-name">
-                <div
-                  style={{ fontSize: 22, color: "var(--native-recap-secondary, #d1b1ff)", fontWeight: 800 }}
-                >
-                  {item.questionText}
-                </div>
-                <div>
-                  {option
-                    ? option.label
-                    : tx("noResponses", "No responses recorded yet.")}
-                </div>
-              </div>
-              {option?.imageUrl && (
-                <img src={option.imageUrl} alt={option.alt || option.label} />
-              )}
-              {option && recap.showPercentages && (
-                <div className="tz-team-score">
-                  {Math.round(option.percentage)}%
-                </div>
-              )}
+      <div className="tz-x-fill" data-testid="tadazz-screen-recap">
+        <div className="tz-x-eyebrow">
+          {tx("recapEyebrow", "THE AUDIENCE HAS SPOKEN")}
+        </div>
+        <div
+          className="tz-x-title"
+          data-studio-element="title"
+          style={{ fontSize: 72 }}
+        >
+          {title || tx("recapTitle", "ANSWER RECAP")}
+        </div>
+        <div className="tz-x-underline" />
+        <div className="tz-recap-rows" data-studio-element="results">
+          {items.length === 0 && (
+            <div className="tz-x-sub" style={{ textAlign: "center" }}>
+              {tx("noResponses", "No responses recorded yet.")}
             </div>
-          )
-        })}
+          )}
+          {items.map((item) => {
+            const option =
+              (recap.mode === "correctAnswer"
+                ? item.correctOptions?.[0]
+                : undefined) ?? item.winningOptions[0]
+
+            return (
+              <div key={item.questionId} className="tz-leader-row tz-recap-row">
+                <div className="tz-rank">{item.questionNumber}</div>
+                <div className="tz-team-name">
+                  <div
+                    style={{
+                      fontSize: 22,
+                      color: "var(--native-recap-secondary, #d1b1ff)",
+                      fontWeight: 800,
+                    }}
+                  >
+                    {item.questionText}
+                  </div>
+                  <div>
+                    {option
+                      ? option.label
+                      : tx("noResponses", "No responses recorded yet.")}
+                  </div>
+                </div>
+                {option?.imageUrl && (
+                  <img src={option.imageUrl} alt={option.alt || option.label} />
+                )}
+                {option && recap.showPercentages && (
+                  <div className="tz-team-score">
+                    {Math.round(option.percentage)}%
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
       </div>
-    </div>
     </NativeSceneFrame>
   )
 }

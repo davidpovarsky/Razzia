@@ -29,7 +29,9 @@ export default function LobbyPresentationSettings({
   const showPhone = value.joinMode !== "web-only"
   const requiredPin =
     showPhone &&
-    (pinRequired || (verifiedLinesOnly && (value.showBothPhoneRegions || !getAuthoredLobbyDialNumber(value))))
+    (pinRequired ||
+      (verifiedLinesOnly &&
+        (value.showBothPhoneRegions || !getAuthoredLobbyDialNumber(value))))
   const change = (fields: Partial<LobbyPresentation>) =>
     onChange({ ...value, ...fields })
   const regions = {
@@ -85,21 +87,37 @@ export default function LobbyPresentationSettings({
             {t("extensions:lobbyJoin.phoneLine")}
             <select
               className={inputClass}
-              value={value.showBothPhoneRegions ? "both" : (value.phoneRegion ?? "auto")}
+              value={
+                value.showBothPhoneRegions
+                  ? "both"
+                  : (value.phoneRegion ?? "auto")
+              }
               onChange={(event) => {
                 const selection = event.currentTarget.value
-                change(selection === "both"
-                  ? { showBothPhoneRegions: true }
-                  : { showBothPhoneRegions: false, phoneRegion: lobbyPhoneRegionSchema.parse(selection) })
+                change(
+                  selection === "both"
+                    ? { showBothPhoneRegions: true }
+                    : {
+                        showBothPhoneRegions: false,
+                        phoneRegion: lobbyPhoneRegionSchema.parse(selection),
+                      },
+                )
               }}
             >
               <option value="auto">{t("extensions:lobbyJoin.auto")}</option>
               <option value="il">{regions.il}</option>
               <option value="uk">{regions.uk}</option>
-              <option value="both">{t("extensions:lobbyJoin.bothPhoneRegions", "Israel and United Kingdom")}</option>
+              <option value="both">
+                {t(
+                  "extensions:lobbyJoin.bothPhoneRegions",
+                  "Israel and United Kingdom",
+                )}
+              </option>
             </select>
           </label>
-          <div className={verifiedLinesOnly ? "hidden" : "grid grid-cols-2 gap-2"}>
+          <div
+            className={verifiedLinesOnly ? "hidden" : "grid grid-cols-2 gap-2"}
+          >
             {(["il", "uk"] as const).map((region) => (
               <label className="grid min-w-0 gap-1" key={region}>
                 {regions[region]}
@@ -127,9 +145,14 @@ export default function LobbyPresentationSettings({
       <label className="flex items-center gap-2">
         <input
           type="checkbox"
-          checked={shouldShowLobbyPin({ showPin: value.showPin, pinRequired: requiredPin })}
+          checked={shouldShowLobbyPin({
+            showPin: value.showPin,
+            pinRequired: requiredPin,
+          })}
           disabled={requiredPin}
-          onChange={(event) => change({ showPin: requiredPin || event.currentTarget.checked })}
+          onChange={(event) =>
+            change({ showPin: requiredPin || event.currentTarget.checked })
+          }
         />
         {t("extensions:lobbyJoin.showPin")}
       </label>
@@ -162,23 +185,39 @@ export default function LobbyPresentationSettings({
             })
           }
         >
-          <option value="hidden">{t("extensions:lobbyJoin.hidePlayers", "Hide names")}</option>
-          <option value="connected">{t("extensions:lobbyJoin.connectedPlayers", "Connected players only")}</option>
-          <option value="registered">{t("extensions:lobbyJoin.registeredPlayers", "All pre-registered players")}</option>
+          <option value="hidden">
+            {t("extensions:lobbyJoin.hidePlayers", "Hide names")}
+          </option>
+          <option value="connected">
+            {t(
+              "extensions:lobbyJoin.connectedPlayers",
+              "Connected players only",
+            )}
+          </option>
+          <option value="registered">
+            {t(
+              "extensions:lobbyJoin.registeredPlayers",
+              "All pre-registered players",
+            )}
+          </option>
         </select>
       </label>
-      {value.playerDisplay !== undefined && value.playerDisplay !== "hidden" && (
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={value.animateConnections ?? true}
-            onChange={(event) =>
-              change({ animateConnections: event.currentTarget.checked })
-            }
-          />
-          {t("extensions:lobbyJoin.animateConnections", "Animate new connections")}
-        </label>
-      )}
+      {value.playerDisplay !== undefined &&
+        value.playerDisplay !== "hidden" && (
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={value.animateConnections ?? true}
+              onChange={(event) =>
+                change({ animateConnections: event.currentTarget.checked })
+              }
+            />
+            {t(
+              "extensions:lobbyJoin.animateConnections",
+              "Animate new connections",
+            )}
+          </label>
+        )}
     </fieldset>
   )
 }

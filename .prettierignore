@@ -75,3 +75,17 @@ docs/design-reference/upstream/**
 /docs/quality-lab/commerce/provenance/**
 /docs/quality-lab/product-evidence-20261207/**
 /docs/quality-lab/*-evidence-20261207/**
+
+
+# Archived original QA inputs and receipts keep their recorded byte hashes.
+# Current product sources and undated QA drivers remain covered by formatting.
+/extensions/qa/**/*-2026*/**
+/extensions/qa/**/evidence/**
+/docs/activity-intelligence/evidence/**
+/docs/activity-intelligence/archive-receipt-corrective.json
+/extensions/src/mcp-app/submission/evidence/**
+/extensions/src/mcp-app/submission/fixtures/review-quiz.json
+/extensions/deployment/branch-reconciliation-20261206-lobby.json
+/extensions/deployment/catalog-mime-20261204.json
+/extensions/deployment/security-continuation-20261203.evidence.json
+/deploy/activity/phone-proxy-manifest.json

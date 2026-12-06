@@ -16,20 +16,20 @@ For read-only Python inspection, a PowerShell single-quoted here-string was pipe
 
 ## Live identity and provenance
 
-| Field | Observation |
-| --- | --- |
-| Production container | `3434d5eccfeb81c3c3998feda3da07664e6cc41f82179559b7340b5c30e16ff7` (`tadazz`) |
-| Image | `sha256:9ad415770e95df4252752e04389f6bad1e767e12e356732bbaea44748e723697` |
-| Revision label | `b67d7835a6760f6003e91c7d23188cdf9152c8c9` |
-| Release directory | `/home/ubuntu/tadazz-result-jump-wave6-20261204` |
-| Deployment completed | `2026-12-04T02:23:41.486Z` |
-| Current-container startup | `2026-12-04T02:23:36.443145093Z` |
-| Previous revision | `6aea3009f019180069131b42bc3530f964d6dec8` |
-| Previous release directory | `/home/ubuntu/tadazz-wave6-6aea3009-singlelayer-20261204-44c78323` |
-| Retained rollback container | `tadazz-pre-result-jump-wave6-20261204` |
-| Production bind mount | `/var/lib/tadazz-release-5312660/config` → `/app/config`, read/write |
-| Published application port | `127.0.0.1:3000` |
-| Production disk | 48 GB total, 32 GB used, 16 GB available during inspection |
+| Field                       | Observation                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| Production container        | `3434d5eccfeb81c3c3998feda3da07664e6cc41f82179559b7340b5c30e16ff7` (`tadazz`) |
+| Image                       | `sha256:9ad415770e95df4252752e04389f6bad1e767e12e356732bbaea44748e723697`     |
+| Revision label              | `b67d7835a6760f6003e91c7d23188cdf9152c8c9`                                    |
+| Release directory           | `/home/ubuntu/tadazz-result-jump-wave6-20261204`                              |
+| Deployment completed        | `2026-12-04T02:23:41.486Z`                                                    |
+| Current-container startup   | `2026-12-04T02:23:36.443145093Z`                                              |
+| Previous revision           | `6aea3009f019180069131b42bc3530f964d6dec8`                                    |
+| Previous release directory  | `/home/ubuntu/tadazz-wave6-6aea3009-singlelayer-20261204-44c78323`            |
+| Retained rollback container | `tadazz-pre-result-jump-wave6-20261204`                                       |
+| Production bind mount       | `/var/lib/tadazz-release-5312660/config` → `/app/config`, read/write          |
+| Published application port  | `127.0.0.1:3000`                                                              |
+| Production disk             | 48 GB total, 32 GB used, 16 GB available during inspection                    |
 
 `release.json`, `qualification.json`, and `deployment-result.json` in the current release directory agree with the observed live image and container. Qualification reports 130 checked routes. This is prior-release evidence only: it does not qualify Activity Intelligence.
 
@@ -104,7 +104,6 @@ required. Runtime JSON matched `/etc/caddy/Caddyfile`; service start/reload use
 that file. Exactly three app proxy handlers target `127.0.0.1:3000`, and one
 existing phone proxy targets `127.0.0.1:38991`. All unrelated virtual hosts and
 upstreams must survive the final logging/proxy delta unchanged.
-
 
 ## Final concurrent production reconciliation
 

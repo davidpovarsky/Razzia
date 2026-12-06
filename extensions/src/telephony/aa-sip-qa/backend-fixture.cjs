@@ -6,14 +6,31 @@ const assert = require("node:assert/strict")
 const { randomUUID } = require("node:crypto")
 
 const rooms = new Map([
-  [process.env.TADAZZ_QA_FIXTURE_CODE || "123456", {
-    id: "fixture-alpha", answer: 4, players: new Map(),
-  }],
+  [
+    process.env.TADAZZ_QA_FIXTURE_CODE || "123456",
+    {
+      id: "fixture-alpha",
+      answer: 4,
+      players: new Map(),
+    },
+  ],
   ["654321", { id: "fixture-beta", answer: 2, players: new Map() }],
 ])
-const roomById = new Map([...rooms].map(([code, room]) => [room.id, { code, room }]))
-const counters = { joins: 0, reconnects: 0, polls: 0, accepted: 0, correct: 0,
-  wrong: 0, duplicateAnswers: 0, hangups: 0, bindingErrors: 0, failures: 0 }
+const roomById = new Map(
+  [...rooms].map(([code, room]) => [room.id, { code, room }]),
+)
+const counters = {
+  joins: 0,
+  reconnects: 0,
+  polls: 0,
+  accepted: 0,
+  correct: 0,
+  wrong: 0,
+  duplicateAnswers: 0,
+  hangups: 0,
+  bindingErrors: 0,
+  failures: 0,
+}
 const pollHistogram = [0, 0, 0, 0, 0, 0, 0]
 const timeBounds = [1, 2, 5, 10, 25, 100]
 let active = 0
@@ -95,7 +112,11 @@ async function route(req, res) {
     player.callId = frame.callId
     return reply(res, 200, state(room, code, player))
   }
-  if (!player || frame.rosterPlayerId !== player.id || frame.callId !== player.callId) {
+  if (
+    !player ||
+    frame.rosterPlayerId !== player.id ||
+    frame.callId !== player.callId
+  ) {
     counters.bindingErrors++
     return reply(res, 403, {})
   }
@@ -114,7 +135,11 @@ async function route(req, res) {
   }
   if (frame.action === "answer") {
     assert.equal(frame.epoch, 1)
-    assert.ok(Number.isInteger(frame.answerIndex) && frame.answerIndex >= 0 && frame.answerIndex < 5)
+    assert.ok(
+      Number.isInteger(frame.answerIndex) &&
+        frame.answerIndex >= 0 &&
+        frame.answerIndex < 5,
+    )
     const accepted = !player.answered
     const correct = frame.answerIndex === room.answer
     if (accepted) {

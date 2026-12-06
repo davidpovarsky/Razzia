@@ -44,7 +44,9 @@ describe("calm Family interim artwork", () => {
     (title) => {
       expect(familyInterimArt(title)).toBe("freunds")
       const html = renderToString(
-        createElement(FamilyMixupEvent, { scene: { kind: "transition", title } }),
+        createElement(FamilyMixupEvent, {
+          scene: { kind: "transition", title },
+        }),
       )
       expect(html).toContain("/interims/refined/freunds-up-close.webp")
       expect(html).toContain(title)

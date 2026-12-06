@@ -26,15 +26,15 @@ authorities. The administration entry point is **`/studio/activity`** within the
 original Tadazz Studio interface. It appears only for an explicitly authorized
 Activity administrator.
 
-| Domain | Delivered behavior and supporting specification |
-| --- | --- |
-| Event contract and scope | Versioned events, server-resolved tenant and actor scope, durable sequence cursors, explicit source/evidence categories, strict metadata allowlists and currency-preserving monetary fields. See [contract.md](contract.md). |
-| Collection and historical queries | Persistent collection, deduplication, bounded retries, scoped query/export/stream APIs and reconciliation from real existing records. See [ingestion-acceptance.md](ingestion-acceptance.md). |
-| Native customer and game activity | Accepted account/client actions, client assignments and redemption, editor operations, previews, room lifecycle and participant transitions feed the history. Current room state comes from the native registry. See [instrumentation.md](instrumentation.md). |
-| Payments and telephony | Financial events follow verified provider/ledger state, with currency and refund meaning retained. A bounded loopback telemetry proxy forwards telephone callbacks to the existing stateful gateway; the gateway and SIP service remain running. See [payments-and-phone.md](payments-and-phone.md) and [gateway-live-alignment.md](gateway-live-alignment.md). |
-| Administration interface | Overview, live activity, customer timelines, conversion funnel and fault views; scoped filters, event details, cursor-based streaming, pause/reconnect and export; English/Hebrew and mobile/tablet layouts in Tadazz's existing design. See [ui-acceptance.md](ui-acceptance.md). |
-| Privacy and operations | Optional browser measurement with consent and withdrawal, minimized pseudonymous identifiers, approximate country with provenance, retention and erasure controls, redacted access logs and runtime/storage/backlog health. The public bilingual disclosure and preference link are published. See [privacy-and-operations.md](privacy-and-operations.md). |
-| Integration and safe release | Exact source/artifact binding, isolated image qualification, scoped production QA, owned admission and maintenance gates, preserved source data, container-only rollback after a coherent baseline, and verified encrypted application archives. See [release-runbook.md](release-runbook.md) and [startup-wal-recovery.md](startup-wal-recovery.md). |
+| Domain                            | Delivered behavior and supporting specification                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Event contract and scope          | Versioned events, server-resolved tenant and actor scope, durable sequence cursors, explicit source/evidence categories, strict metadata allowlists and currency-preserving monetary fields. See [contract.md](contract.md).                                                                                                                                    |
+| Collection and historical queries | Persistent collection, deduplication, bounded retries, scoped query/export/stream APIs and reconciliation from real existing records. See [ingestion-acceptance.md](ingestion-acceptance.md).                                                                                                                                                                   |
+| Native customer and game activity | Accepted account/client actions, client assignments and redemption, editor operations, previews, room lifecycle and participant transitions feed the history. Current room state comes from the native registry. See [instrumentation.md](instrumentation.md).                                                                                                  |
+| Payments and telephony            | Financial events follow verified provider/ledger state, with currency and refund meaning retained. A bounded loopback telemetry proxy forwards telephone callbacks to the existing stateful gateway; the gateway and SIP service remain running. See [payments-and-phone.md](payments-and-phone.md) and [gateway-live-alignment.md](gateway-live-alignment.md). |
+| Administration interface          | Overview, live activity, customer timelines, conversion funnel and fault views; scoped filters, event details, cursor-based streaming, pause/reconnect and export; English/Hebrew and mobile/tablet layouts in Tadazz's existing design. See [ui-acceptance.md](ui-acceptance.md).                                                                              |
+| Privacy and operations            | Optional browser measurement with consent and withdrawal, minimized pseudonymous identifiers, approximate country with provenance, retention and erasure controls, redacted access logs and runtime/storage/backlog health. The public bilingual disclosure and preference link are published. See [privacy-and-operations.md](privacy-and-operations.md).      |
+| Integration and safe release      | Exact source/artifact binding, isolated image qualification, scoped production QA, owned admission and maintenance gates, preserved source data, container-only rollback after a coherent baseline, and verified encrypted application archives. See [release-runbook.md](release-runbook.md) and [startup-wal-recovery.md](startup-wal-recovery.md).           |
 
 Business success is recorded at the accepted native operation or verified
 provider/ledger boundary. Consented browser observations and inferred inactivity
@@ -46,19 +46,19 @@ remain separately inspectable under authorized scope.
 
 ## Exact deployed identity and source lineage
 
-| Artifact | Verified value |
-| --- | --- |
-| Application revision | `95c5b524575d3925d4a0f0df83637e3729a64c58` |
-| Published operator/recovery chain | `796758bbdb35ca2122e8eb125be7e1ef64bbaab1` |
-| Task integration branch | `chatgpt/tadazz-activity-intelligence-20261204-8202013c` |
-| Production image | `sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712` |
-| Production container | `3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920` |
-| Compiled application archive | `integrated-release.tgz`, **11,120,737 bytes** |
-| Archive SHA-256 | `5ac7e559a9e2a3eb71050f07598ae85f9519553db0616cab2b72ee3666a11d52` |
-| Qualified application inventory | **129 files and 138 routes** |
-| Public preservation inventory | **69 HTTPS assets, 49,448,854 bytes**, all expected hashes verified |
-| Upgrade operator SHA-256 | `67e3529a2b315b7ddada1327750ce125cff8f1145defeb43e930583fc1f2bbd2` |
-| Recovery helper SHA-256 | `db11c331b72e06b07f3358fd684868f9b273a73f46b464249c1cc8ca1abfb210` |
+| Artifact                          | Verified value                                                            |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| Application revision              | `95c5b524575d3925d4a0f0df83637e3729a64c58`                                |
+| Published operator/recovery chain | `796758bbdb35ca2122e8eb125be7e1ef64bbaab1`                                |
+| Task integration branch           | `chatgpt/tadazz-activity-intelligence-20261204-8202013c`                  |
+| Production image                  | `sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712` |
+| Production container              | `3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920`        |
+| Compiled application archive      | `integrated-release.tgz`, **11,120,737 bytes**                            |
+| Archive SHA-256                   | `5ac7e559a9e2a3eb71050f07598ae85f9519553db0616cab2b72ee3666a11d52`        |
+| Qualified application inventory   | **129 files and 138 routes**                                              |
+| Public preservation inventory     | **69 HTTPS assets, 49,448,854 bytes**, all expected hashes verified       |
+| Upgrade operator SHA-256          | `67e3529a2b315b7ddada1327750ce125cff8f1145defeb43e930583fc1f2bbd2`        |
+| Recovery helper SHA-256           | `db11c331b72e06b07f3358fd684868f9b273a73f46b464249c1cc8ca1abfb210`        |
 
 The integration includes the intervening production release
 `9d92aa5891af7fe9bcfc14009ee5b831d025aa22`; its host controls, compiled previews
@@ -81,19 +81,19 @@ The following are separate results. Overlapping suites are not added together
 to produce an inflated total, and earlier failed browser captures are not
 relabeled as passes.
 
-| Verification | Result and precise boundary |
-| --- | --- |
-| Corrective native source checks | On the `6af32610` build: **198 common/socket**, **226 extensions**, and **44 phone** tests passed; all four TypeScript checks, three design/token/catalog gates and preview/site/widget/native builds passed. |
-| Original v7 journey attempt | The build receipt remains `success:false`: Chromium 158 timed out capturing the first owned-preview screenshot after three completed business groups. This is preserved as a failed capture attempt. |
-| Fresh native business journey | **8/8 passed at 06:50:59**, using the exact built v7 native application and matching Chromium 156. Real create/save/assignment/redemption/preview/game/participant/timeline operations produced the events; no direct event seeding or mocked HTTP. Zero page errors and all owned processes closed. See [native-journey-v7](evidence/native-journey-v7/README.md). |
-| Final disclosure build | The narrow `95c5b524` build passed all **nine affected build/type/design steps**. Renderer JavaScript and CSS remained byte-identical to the already exercised v7 build. This does not claim another full game journey was run on the final revision. |
-| Public disclosure and consent UI | **4/4 passed at 07:19:59** on the final disclosure bytes: English desktop and Hebrew 390-pixel layout, keyboard controls, the published policy anchor, essential-only decline, and no optional POST/cookie from reading or declining. See [privacy-disclosure-v8](evidence/privacy-disclosure-v8/README.md). |
-| Release safety suites | The earlier complete root-run suite passed **138/138**. Subsequent focused final suites passed **15/15 upgrade** and **28/28 recovery** checks. The unchanged 17-case WAL validator and 8-case renewal suite are already covered by earlier qualification; no combined aggregate is asserted. |
-| Exact-image qualification | The final image passed isolated qualification without production data mounts, including 138 routes/129 files and actual post-start external session revocation. The immutable nginx configuration proof and final helper hashes were bound into the release. |
-| Actual final production UI | **6/6 passed at 08:10:54** on `95c5b524`; seven original screenshots, zero page errors, worker exit 0 and all owned browsers closed. See [production-ui-95c5b524.md](production-ui-95c5b524.md) and its [manifest](evidence/production-ui-95c5b524/manifest.json). |
-| Actual final production API/privacy | **5/5 passed at 08:12:28**; production export also passed. These use the explicitly marked, scoped QA identities. See the [final production receipt](evidence/final-production-acceptance.json). |
-| Still-unexpired authorization revocation | At **08:14:50**, the same renewed tokens had **1,307 seconds remaining** and received 401 on both loopback routes and all four public HTTPS account/route checks. Both QA accounts were disabled and their owned sessions absent. |
-| Final operational preservation | At **08:17:09**, public health returned 200, admission was open, database quick checks passed, all 69 HTTPS asset hashes matched, and 100 sampled Caddy log records passed the redaction checks. |
+| Verification                             | Result and precise boundary                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Corrective native source checks          | On the `6af32610` build: **198 common/socket**, **226 extensions**, and **44 phone** tests passed; all four TypeScript checks, three design/token/catalog gates and preview/site/widget/native builds passed.                                                                                                                                                       |
+| Original v7 journey attempt              | The build receipt remains `success:false`: Chromium 158 timed out capturing the first owned-preview screenshot after three completed business groups. This is preserved as a failed capture attempt.                                                                                                                                                                |
+| Fresh native business journey            | **8/8 passed at 06:50:59**, using the exact built v7 native application and matching Chromium 156. Real create/save/assignment/redemption/preview/game/participant/timeline operations produced the events; no direct event seeding or mocked HTTP. Zero page errors and all owned processes closed. See [native-journey-v7](evidence/native-journey-v7/README.md). |
+| Final disclosure build                   | The narrow `95c5b524` build passed all **nine affected build/type/design steps**. Renderer JavaScript and CSS remained byte-identical to the already exercised v7 build. This does not claim another full game journey was run on the final revision.                                                                                                               |
+| Public disclosure and consent UI         | **4/4 passed at 07:19:59** on the final disclosure bytes: English desktop and Hebrew 390-pixel layout, keyboard controls, the published policy anchor, essential-only decline, and no optional POST/cookie from reading or declining. See [privacy-disclosure-v8](evidence/privacy-disclosure-v8/README.md).                                                        |
+| Release safety suites                    | The earlier complete root-run suite passed **138/138**. Subsequent focused final suites passed **15/15 upgrade** and **28/28 recovery** checks. The unchanged 17-case WAL validator and 8-case renewal suite are already covered by earlier qualification; no combined aggregate is asserted.                                                                       |
+| Exact-image qualification                | The final image passed isolated qualification without production data mounts, including 138 routes/129 files and actual post-start external session revocation. The immutable nginx configuration proof and final helper hashes were bound into the release.                                                                                                        |
+| Actual final production UI               | **6/6 passed at 08:10:54** on `95c5b524`; seven original screenshots, zero page errors, worker exit 0 and all owned browsers closed. See [production-ui-95c5b524.md](production-ui-95c5b524.md) and its [manifest](evidence/production-ui-95c5b524/manifest.json).                                                                                                  |
+| Actual final production API/privacy      | **5/5 passed at 08:12:28**; production export also passed. These use the explicitly marked, scoped QA identities. See the [final production receipt](evidence/final-production-acceptance.json).                                                                                                                                                                    |
+| Still-unexpired authorization revocation | At **08:14:50**, the same renewed tokens had **1,307 seconds remaining** and received 401 on both loopback routes and all four public HTTPS account/route checks. Both QA accounts were disabled and their owned sessions absent.                                                                                                                                   |
+| Final operational preservation           | At **08:17:09**, public health returned 200, admission was open, database quick checks passed, all 69 HTTPS asset hashes matched, and 100 sampled Caddy log records passed the redaction checks.                                                                                                                                                                    |
 
 The original v7 build receipt has SHA-256
 `f45629394cfc48b3aeb4fe75933a018b97c17964c6445f4ffb93c834cbbd9e35`;
@@ -221,4 +221,3 @@ the separately reviewed repository evidence directories.
 - [R8 refusal and verified restoration](evidence/upgrade-r8-abort-restoration.json)
 - [Initial production UI history](evidence/production-ui-r3/README.md)
 - [Corrective archive readback verification](archive-receipt-corrective.json)
-

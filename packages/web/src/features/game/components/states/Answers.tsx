@@ -92,7 +92,8 @@ const Answers = ({
       `${questionStates?.current ?? ""}:${question}`,
     active:
       roleCanSubmit &&
-      (!effectiveExtensionState || effectiveExtensionState.phase === "question"),
+      (!effectiveExtensionState ||
+        effectiveExtensionState.phase === "question"),
     enabled: votingAllowed,
   })
   const canSubmit = votingAllowed && connected && ready && !pending

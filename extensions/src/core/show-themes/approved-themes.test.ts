@@ -45,7 +45,9 @@ describe("approved image-based theme revisions", () => {
       Object.entries(actual).filter(([key]) => key in deployed.hashes),
     )
     expect(existing).toEqual(deployed.hashes)
-    const additions = Object.keys(actual).filter((key) => !(key in deployed.hashes))
+    const additions = Object.keys(actual).filter(
+      (key) => !(key in deployed.hashes),
+    )
     expect(additions.sort()).toEqual(
       celebrationGames.map((game) => game.id + "@1.0.0").sort(),
     )

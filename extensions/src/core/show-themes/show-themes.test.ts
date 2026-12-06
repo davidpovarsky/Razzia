@@ -198,10 +198,7 @@ describe("safe deterministic theme resolution", () => {
     expect(result.slots.question.id).toBe("tadazz-classic.question.default")
     expect(result.slots.question.mediaUrl).toBeUndefined()
     expect(result.diagnostics.map((d) => d.code)).toEqual(
-      expect.arrayContaining([
-        "invalid-variant",
-        "disallowed-media",
-      ]),
+      expect.arrayContaining(["invalid-variant", "disallowed-media"]),
     )
   })
 

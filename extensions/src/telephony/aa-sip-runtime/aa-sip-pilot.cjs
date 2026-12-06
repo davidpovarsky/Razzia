@@ -77,11 +77,16 @@ function readConfig(env = process.env) {
   if (token === pilotSecret)
     throw new Error("The SIP token and pilot secret must be distinct")
   return {
-    did, token, pilotSecret, url: url.href,
+    did,
+    token,
+    pilotSecret,
+    url: url.href,
     activityEnabled: env.TADAZZ_ACTIVITY_ENABLED === "true",
-    activityLineId: env.TADAZZ_ACTIVITY_SIP_LINE_ID === "sip-uk" ? "sip-uk" : undefined,
+    activityLineId:
+      env.TADAZZ_ACTIVITY_SIP_LINE_ID === "sip-uk" ? "sip-uk" : undefined,
     activityLanguage: ["en", "he"].includes(env.TADAZZ_ACTIVITY_SIP_LANGUAGE)
-      ? env.TADAZZ_ACTIVITY_SIP_LANGUAGE : "unknown",
+      ? env.TADAZZ_ACTIVITY_SIP_LANGUAGE
+      : "unknown",
   }
 }
 
@@ -153,11 +158,13 @@ function createServer(config, backend = createBackend(config), options = {}) {
   const expected = hashAuthorization("Bearer " + config.token)
   const expectedStatus = hashAuthorization(config.pilotSecret)
   const adapter = createCallAdapter({ backend })
-  const reporter = options.report || createActivityReporter({
-    endpoint: config.url.replace(/\/?$/, "/activity"),
-    secret: config.pilotSecret,
-    enabled: config.activityEnabled,
-  })
+  const reporter =
+    options.report ||
+    createActivityReporter({
+      endpoint: config.url.replace(/\/?$/, "/activity"),
+      secret: config.pilotSecret,
+      enabled: config.activityEnabled,
+    })
   const report = (frame, event) => {
     if (!config.activityEnabled) return
     try {
@@ -169,7 +176,9 @@ function createServer(config, backend = createBackend(config), options = {}) {
         ...adapter.activityContext(frame.callId),
         ...event,
       })
-    } catch { /* Analytics cannot affect a phone directive. */ }
+    } catch {
+      /* Analytics cannot affect a phone directive. */
+    }
   }
   const server = http.createServer(
     {
@@ -184,10 +193,14 @@ function createServer(config, backend = createBackend(config), options = {}) {
         return reply(res, 200, { status: "ready" })
       }
       if (req.url === "/activity/status" && req.method === "GET") {
-        const credential = hashAuthorization(String(req.headers["x-tada-pilot-secret"] || ""))
-        if (!timingSafeEqual(credential, expectedStatus)) return reply(res, 404, HANGUP)
+        const credential = hashAuthorization(
+          String(req.headers["x-tada-pilot-secret"] || ""),
+        )
+        if (!timingSafeEqual(credential, expectedStatus))
+          return reply(res, 404, HANGUP)
         return reply(res, 200, {
-          service: "tadazz-aa-sip-adapter", schemaVersion: 1,
+          service: "tadazz-aa-sip-adapter",
+          schemaVersion: 1,
           telemetryEnabled: Boolean(config.activityEnabled),
           ...adapter.snapshot(),
         })
@@ -213,14 +226,20 @@ function createServer(config, backend = createBackend(config), options = {}) {
         reply(res, directive ? 200 : 503, directive ?? HANGUP)
         // These are instructions handed to FastAGI. The transport has no
         // provider playback receipt, so caller hearing is never asserted.
-        if (directive?.cues?.includes("000")) report(frame, {
-          name: "phone.playback", asset: "greeting",
-          verification: "requested", occurrence: "greeting",
-        })
-        if (directive?.cues?.includes("001")) report(frame, {
-          name: "phone.playback", asset: "join_music",
-          verification: "requested", occurrence: "join_music",
-        })
+        if (directive?.cues?.includes("000"))
+          report(frame, {
+            name: "phone.playback",
+            asset: "greeting",
+            verification: "requested",
+            occurrence: "greeting",
+          })
+        if (directive?.cues?.includes("001"))
+          report(frame, {
+            name: "phone.playback",
+            asset: "join_music",
+            verification: "requested",
+            occurrence: "join_music",
+          })
         return
       } catch {
         if (!res.destroyed) reply(res, 503, HANGUP)

@@ -6,11 +6,11 @@ Status: **BLOCKED — authorization and owned fixtures not yet provided**. This 
 
 Read-only live metadata is preserved in runtime-observations.json.
 
-| Line | DID | Route/configuration evidence | Default language |
-| --- | --- | --- | --- |
-| UK shared | +443306131984 | tadazz-phone-gateway, global PIN mode | English in gateway source |
-| Israel shared | +972772263533 | tadazz-phone-gateway, global PIN mode | Hebrew in gateway source |
-| UK A&A | +443331124923 | tadazz-aa-sip-adapter, exact DID readback | Verify enabled audible language |
+| Line          | DID           | Route/configuration evidence              | Default language                |
+| ------------- | ------------- | ----------------------------------------- | ------------------------------- |
+| UK shared     | +443306131984 | tadazz-phone-gateway, global PIN mode     | English in gateway source       |
+| Israel shared | +972772263533 | tadazz-phone-gateway, global PIN mode     | Hebrew in gateway source        |
+| UK A&A        | +443331124923 | tadazz-aa-sip-adapter, exact DID readback | Verify enabled audible language |
 
 The gateway and activity proxy image digest observed on 2026-12-06 is sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e. The A&A adapter digest is sha256:376d5d9830b90bf1b3e214d635d4e8974551e7b6c8738fc90df02fba91d92a9b.
 
@@ -28,14 +28,14 @@ Agree whether the owned test caller consents to recording. If recording is not a
 
 ## Minimal six-call pilot
 
-| Call | Line | Licence | Intended evidence |
-| --- | --- | --- | --- |
-| 1 | UK shared | 20 seats, QA quiz A | English prompt, wrong then correct PIN, audible music/question, DTMF, score and hangup |
-| 2 | UK shared | Same 20-seat quiz A, fresh room UUID | Repeat activation without new purchase, new call, preserved participant identity/counting |
-| 3 | UK A&A | 50 seats, QA quiz B | Actual SIP/provider route, enabled audible language, DTMF and native score |
-| 4 | UK A&A | 250 seats, QA quiz C | Paid larger-tier actual call, correct metering and no minute quota |
-| 5 | Israel shared | 100 seats, QA quiz D | Hebrew prompt, wrong/correct PIN, audible sequence, DTMF and score |
-| 6 | Israel shared | Same 100-seat quiz D, fresh room UUID | Repeat paid saved-quiz activation and redial/rejoin correctness |
+| Call | Line          | Licence                               | Intended evidence                                                                         |
+| ---- | ------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 1    | UK shared     | 20 seats, QA quiz A                   | English prompt, wrong then correct PIN, audible music/question, DTMF, score and hangup    |
+| 2    | UK shared     | Same 20-seat quiz A, fresh room UUID  | Repeat activation without new purchase, new call, preserved participant identity/counting |
+| 3    | UK A&A        | 50 seats, QA quiz B                   | Actual SIP/provider route, enabled audible language, DTMF and native score                |
+| 4    | UK A&A        | 250 seats, QA quiz C                  | Paid larger-tier actual call, correct metering and no minute quota                        |
+| 5    | Israel shared | 100 seats, QA quiz D                  | Hebrew prompt, wrong/correct PIN, audible sequence, DTMF and score                        |
+| 6    | Israel shared | Same 100-seat quiz D, fresh room UUID | Repeat paid saved-quiz activation and redial/rejoin correctness                           |
 
 Each call has a two-minute upper bound. Stop the call if the bound is reached. This pilot covers three routes, four tiers and two saved-quiz repetitions; it is not proof of 250 simultaneous physical calls or every failure/load/language permutation. Record remaining acceptance rows separately.
 

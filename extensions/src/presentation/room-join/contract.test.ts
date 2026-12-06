@@ -129,17 +129,27 @@ describe("room join public contract", () => {
   })
 })
 
-
 describe("shared-phone PIN and lock invariants", () => {
   it.each(["manager", "spectator", "player"] as const)(
     "shows the actual PIN for %s despite a legacy false preference",
     (role) => {
       for (const joinMode of ["phone-only", "both"] as const) {
         const join = resolveRoomJoin({
-          ...room, role,
-          directory: { joinMode, dialNumber: "+442079460000", showPin: false, pinRequired: true },
+          ...room,
+          role,
+          directory: {
+            joinMode,
+            dialNumber: "+442079460000",
+            showPin: false,
+            pinRequired: true,
+          },
         })
-        expect(join).toMatchObject({ showPin: true, pinRequired: true, displayPin: "246810", pin: "246810" })
+        expect(join).toMatchObject({
+          showPin: true,
+          pinRequired: true,
+          displayPin: "246810",
+          pin: "246810",
+        })
         if (joinMode === "phone-only") {
           expect(join.joinUrl).toBeUndefined()
           expect(join.qrUrl).toBeUndefined()
@@ -151,8 +161,13 @@ describe("shared-phone PIN and lock invariants", () => {
   it("does not expose the PIN while a shared room is locked or awaiting authority", () => {
     for (const locked of [true, undefined]) {
       const join = resolveRoomJoin({
-        ...room, locked,
-        directory: { joinMode: "phone-only", showPin: false, pinRequired: true },
+        ...room,
+        locked,
+        directory: {
+          joinMode: "phone-only",
+          showPin: false,
+          pinRequired: true,
+        },
       })
       expect(join.showPin).toBe(true)
       expect(join.displayPin).toBe(locked === true ? "######" : "—")
@@ -163,22 +178,44 @@ describe("shared-phone PIN and lock invariants", () => {
 
   it("does not invent a required PIN before the server supplies a valid invite code", () => {
     const join = resolveRoomJoin({
-      ...room, inviteCode: "invalid",
+      ...room,
+      inviteCode: "invalid",
       directory: { joinMode: "phone-only", showPin: false, pinRequired: true },
     })
-    expect(join).toMatchObject({ showPin: true, pending: true, displayPin: "—", pin: undefined })
+    expect(join).toMatchObject({
+      showPin: true,
+      pending: true,
+      displayPin: "—",
+      pin: undefined,
+    })
   })
 })
 
 it("displays both selected regional lines with the current room QR, respecting lock and channel choices", () => {
-  const directory = { joinMode: "both", dialNumber: "+442079460000", dialNumbers: { il: "+972795550000", uk: "+442079460000" }, showQr: true, pinRequired: true }
+  const directory = {
+    joinMode: "both",
+    dialNumber: "+442079460000",
+    dialNumbers: { il: "+972795550000", uk: "+442079460000" },
+    showQr: true,
+    pinRequired: true,
+  }
   const join = resolveRoomJoin({ ...room, directory })
   expect(join.dialNumber).toBe("+972 79 555 0000 / +44 20 7946 0000")
   expect(join.qrUrl).toBe("https://show.example.invalid/game?pin=246810")
   expect(join.displayPin).toBe("246810")
-  expect(resolveRoomJoin({ ...room, directory: { ...directory, showQr: false } }).qrUrl).toBeUndefined()
-  expect(resolveRoomJoin({ ...room, directory, locked: true }).qrUrl).toBeUndefined()
-  expect(resolveRoomJoin({ ...room, directory: { ...directory, joinMode: "web-only" } }).dialNumber).toBeUndefined()
+  expect(
+    resolveRoomJoin({ ...room, directory: { ...directory, showQr: false } })
+      .qrUrl,
+  ).toBeUndefined()
+  expect(
+    resolveRoomJoin({ ...room, directory, locked: true }).qrUrl,
+  ).toBeUndefined()
+  expect(
+    resolveRoomJoin({
+      ...room,
+      directory: { ...directory, joinMode: "web-only" },
+    }).dialNumber,
+  ).toBeUndefined()
 })
 
 describe("single-country public dial-in display", () => {
@@ -193,18 +230,25 @@ describe("single-country public dial-in display", () => {
     ["020 7946 0000", "020 7946 0000"],
     ["+12025550100", "+12025550100"],
     ["+44123", "+44123"],
-  ])("displays %s as %s without modifying the source", (dialNumber, expected) => {
-    const directory = { dialNumber, joinMode: "both", pinRequired: true }
-    const result = resolveRoomJoin({ ...room, directory })
-    expect(result.dialNumber).toBe(expected)
-    expect(result.showPin).toBe(true)
-    expect(directory.dialNumber).toBe(dialNumber)
-  })
+  ])(
+    "displays %s as %s without modifying the source",
+    (dialNumber, expected) => {
+      const directory = { dialNumber, joinMode: "both", pinRequired: true }
+      const result = resolveRoomJoin({ ...room, directory })
+      expect(result.dialNumber).toBe(expected)
+      expect(result.showPin).toBe(true)
+      expect(directory.dialNumber).toBe(dialNumber)
+    },
+  )
 
   it("keeps international prefixes for the explicit dual-region selection", () => {
-    expect(displayLobbyDialNumbers({ dialNumbers: { il: "079-555-0000", uk: "020 7946 0000" } }))
-      .toBe("+972 79 555 0000 / +44 20 7946 0000")
-    expect(displayLobbyDialNumbers({ dialNumbers: { uk: "+442079460000" } }))
-      .toBe("+44 20 7946 0000")
+    expect(
+      displayLobbyDialNumbers({
+        dialNumbers: { il: "079-555-0000", uk: "020 7946 0000" },
+      }),
+    ).toBe("+972 79 555 0000 / +44 20 7946 0000")
+    expect(
+      displayLobbyDialNumbers({ dialNumbers: { uk: "+442079460000" } }),
+    ).toBe("+44 20 7946 0000")
   })
 })

@@ -110,17 +110,17 @@ session may be marked `testSessionVerified`; a user-supplied header cannot do th
 
 ### Integrated runtime configuration
 
-| Variable | Meaning |
-| --- | --- |
-| `TADAZZ_ACTIVITY_ENABLED=true` | Enables the event runtime; otherwise collection is disabled |
-| `TADAZZ_ACTIVITY_BROWSER_ENABLED=true` | Enables optional browser telemetry and its consent controls; does not grant consent |
-| `TADAZZ_ACTIVITY_ENVIRONMENT` | Trusted environment label; use `staging` for acceptance fixtures outside production |
-| `TADAZZ_ACTIVITY_MAX_PENDING` | Bounded pending capacity, default 50,000, maximum 100,000 |
-| `TADAZZ_ACTIVITY_RETENTION_DAYS` | Minimized event retention, default 90, maximum 365; document any extension |
-| `TADAZZ_ACTIVITY_AGGREGATE_RETENTION_DAYS` | Anonymous aggregate retention, default/maximum 365 |
-| `TADAZZ_ACTIVITY_ADMINS` | Explicit comma-separated admin account IDs; absent means deny |
-| `TADAZZ_ACTIVITY_GLOBAL_ADMINS` | Explicit admin subset permitted to query across tenants |
-| `TADAZZ_ACTIVITY_ADMIN_TENANTS` | Server-owned JSON mapping admin account ID to allowed tenant IDs; otherwise own tenant only |
+| Variable                                   | Meaning                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `TADAZZ_ACTIVITY_ENABLED=true`             | Enables the event runtime; otherwise collection is disabled                                 |
+| `TADAZZ_ACTIVITY_BROWSER_ENABLED=true`     | Enables optional browser telemetry and its consent controls; does not grant consent         |
+| `TADAZZ_ACTIVITY_ENVIRONMENT`              | Trusted environment label; use `staging` for acceptance fixtures outside production         |
+| `TADAZZ_ACTIVITY_MAX_PENDING`              | Bounded pending capacity, default 50,000, maximum 100,000                                   |
+| `TADAZZ_ACTIVITY_RETENTION_DAYS`           | Minimized event retention, default 90, maximum 365; document any extension                  |
+| `TADAZZ_ACTIVITY_AGGREGATE_RETENTION_DAYS` | Anonymous aggregate retention, default/maximum 365                                          |
+| `TADAZZ_ACTIVITY_ADMINS`                   | Explicit comma-separated admin account IDs; absent means deny                               |
+| `TADAZZ_ACTIVITY_GLOBAL_ADMINS`            | Explicit admin subset permitted to query across tenants                                     |
+| `TADAZZ_ACTIVITY_ADMIN_TENANTS`            | Server-owned JSON mapping admin account ID to allowed tenant IDs; otherwise own tenant only |
 
 The activity database is `tadazz-activity.sqlite` beneath the existing resolved
 configuration root. Include it, its durable pending records and applicable WAL

@@ -425,7 +425,9 @@ function createCallAdapter({ backend, now = Date.now }) {
       pendingCallbacks: callerQueues.size,
       cleanupTargets: cleanupTargets.size,
       runtimeStateEmpty:
-        calls.size === 0 && callerQueues.size === 0 && cleanupTargets.size === 0,
+        calls.size === 0 &&
+        callerQueues.size === 0 &&
+        cleanupTargets.size === 0,
       providerActiveCalls: null,
     }
   }

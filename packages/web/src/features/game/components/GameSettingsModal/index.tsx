@@ -42,7 +42,9 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
   const lobbyPolicy = lobbyPresentationSchema.safeParse(
     extensionState?.extras.hostLobbyPresentation,
   ).data
-  const lobbyDirectory = readPublicLobbyDirectory(extensionState?.extras.lobbyFullShow)
+  const lobbyDirectory = readPublicLobbyDirectory(
+    extensionState?.extras.lobbyFullShow,
+  )
   const { t } = useTranslation()
 
   const form = useForm<GameSettings>({

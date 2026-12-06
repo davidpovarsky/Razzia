@@ -12,17 +12,17 @@ Authority: [master task](https://app.asana.com/0/1219846276680200/12212035797105
 
 ## What was verified
 
-| Evidence layer | Result | What it establishes |
-| --- | --- | --- |
-| Complete billing directory | 137/137 passed | 129 existing cases plus 8 independently authored reservation and four-tier historical-migration cases; synthetic provider responses and isolated SQLite |
-| Existing billing API, new native suite and managed-client API | 35/35 passed | 6 existing billing cases, 6 new native cases and 23 managed-client cases |
-| Socket TypeScript | Exit 0 | Candidate socket types compile |
-| Scoped typed lint | 0 errors, 0 warnings on six changed/new files | New implementation and fixtures meet the configured rules |
-| Deliberately inserted faults | 4/4 detected | Zero-minute gating, cross-quiz licensing, cap off-by-one and rejected-call replay failures actually cause red tests |
-| Restored committed native suite | 6/6 passed | After fault insertion, exact source files were restored and normal native behavior passed |
-| Standalone gateway/adapter protocol | 11/11 passed | Original gateway and A&A adapter over loopback HTTP with simulated backend/provider callbacks; no physical media |
-| Live public catalog | HTTP 200, verified by the parent | The advertised four-tier policy and amounts; this is not a settlement or call test |
-| Live phone configuration | Three public DIDs, global PIN routing configured | Configuration/source coherence; this is not PSTN audibility or DTMF proof |
+| Evidence layer                                                | Result                                           | What it establishes                                                                                                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Complete billing directory                                    | 137/137 passed                                   | 129 existing cases plus 8 independently authored reservation and four-tier historical-migration cases; synthetic provider responses and isolated SQLite |
+| Existing billing API, new native suite and managed-client API | 35/35 passed                                     | 6 existing billing cases, 6 new native cases and 23 managed-client cases                                                                                |
+| Socket TypeScript                                             | Exit 0                                           | Candidate socket types compile                                                                                                                          |
+| Scoped typed lint                                             | 0 errors, 0 warnings on six changed/new files    | New implementation and fixtures meet the configured rules                                                                                               |
+| Deliberately inserted faults                                  | 4/4 detected                                     | Zero-minute gating, cross-quiz licensing, cap off-by-one and rejected-call replay failures actually cause red tests                                     |
+| Restored committed native suite                               | 6/6 passed                                       | After fault insertion, exact source files were restored and normal native behavior passed                                                               |
+| Standalone gateway/adapter protocol                           | 11/11 passed                                     | Original gateway and A&A adapter over loopback HTTP with simulated backend/provider callbacks; no physical media                                        |
+| Live public catalog                                           | HTTP 200, verified by the parent                 | The advertised four-tier policy and amounts; this is not a settlement or call test                                                                      |
+| Live phone configuration                                      | Three public DIDs, global PIN routing configured | Configuration/source coherence; this is not PSTN audibility or DTMF proof                                                                               |
 
 The new native fixture starts the original Hono app on a real loopback HTTP port, creates the original Socket.IO server, uses actual socket clients, and drives the original game and host start stages. It uses synthetic paid-ledger fixtures and direct original-engine phone admissions. It contains neither a substitute game engine nor a physical telephone connection. The two web participants are protocol clients, not a browser UI run.
 
@@ -93,11 +93,11 @@ The complete PR is not patch-identical because it contains a unique historical o
 
 Read-only live inspection verified:
 
-| Line | Public DID | Source |
-| --- | --- | --- |
-| UK shared | +44 330 613 1984 | Shared-line configuration and Yemot gateway |
+| Line          | Public DID       | Source                                      |
+| ------------- | ---------------- | ------------------------------------------- |
+| UK shared     | +44 330 613 1984 | Shared-line configuration and Yemot gateway |
 | Israel shared | +972 77 226 3533 | Shared-line configuration and Yemot gateway |
-| UK A&A | +44 333 112 4923 | Live A&A SIP adapter DID |
+| UK A&A        | +44 333 112 4923 | Live A&A SIP adapter DID                    |
 
 The source shared-line language mapping is English for the UK shared number and Hebrew for the Israel number. The A&A audible language still needs observation/configuration-specific confirmation.
 

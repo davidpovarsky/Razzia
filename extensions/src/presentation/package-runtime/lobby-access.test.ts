@@ -44,10 +44,22 @@ describe("package lobby bootstrap access", () => {
   })
 })
 
-
 it("keeps explicit nonshared PIN hiding but overrides it for required shared joining", () => {
-  const input = { inviteCode: "246810", joinMode: "phone-only", showPin: false, origin: "https://tadazz.com" }
+  const input = {
+    inviteCode: "246810",
+    joinMode: "phone-only",
+    showPin: false,
+    origin: "https://tadazz.com",
+  }
   expect(projectPackageLobbyAccess(input)).toEqual({ joinCode: "" })
-  expect(projectPackageLobbyAccess({ ...input, pinRequired: true })).toEqual({ joinCode: "246810" })
-  expect(projectPackageLobbyAccess({ ...input, inviteCode: undefined, pinRequired: true })).toEqual({ joinCode: "" })
+  expect(projectPackageLobbyAccess({ ...input, pinRequired: true })).toEqual({
+    joinCode: "246810",
+  })
+  expect(
+    projectPackageLobbyAccess({
+      ...input,
+      inviteCode: undefined,
+      pinRequired: true,
+    }),
+  ).toEqual({ joinCode: "" })
 })

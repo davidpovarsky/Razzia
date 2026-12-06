@@ -15,10 +15,7 @@
     "configured": true,
     "pricingPublished": true,
     "environment": "live",
-    "currencies": [
-      "GBP",
-      "USD"
-    ],
+    "currencies": ["GBP", "USD"],
     "plans": [
       {
         "id": "single-20",

@@ -753,9 +753,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -834,9 +832,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -915,9 +911,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -996,9 +990,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1077,9 +1069,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1158,9 +1148,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1239,9 +1227,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1320,9 +1306,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1401,9 +1385,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1482,9 +1464,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1563,9 +1543,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1680,9 +1658,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1761,9 +1737,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1842,9 +1816,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -1923,9 +1895,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2004,9 +1974,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2085,9 +2053,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2166,9 +2132,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2247,9 +2211,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2328,9 +2290,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2409,9 +2369,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2490,9 +2448,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2571,9 +2527,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2652,9 +2606,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2733,9 +2685,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2814,9 +2764,7 @@
         ],
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
-      "evidence": [
-        "library-layout/results.json"
-      ],
+      "evidence": ["library-layout/results.json"],
       "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
     },
     {
@@ -2846,10 +2794,7 @@
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
       "environment": "isolated-synthetic-account-real-ui-and-api",
-      "evidence": [
-        "editor-results.json",
-        "editor-second-slide-reloaded.png"
-      ],
+      "evidence": ["editor-results.json", "editor-second-slide-reloaded.png"],
       "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
     },
     {
@@ -2879,10 +2824,7 @@
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
       "environment": "isolated-synthetic-account-real-ui-and-api",
-      "evidence": [
-        "editor-results.json",
-        "editor-second-slide-reloaded.png"
-      ],
+      "evidence": ["editor-results.json", "editor-second-slide-reloaded.png"],
       "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
     },
     {
@@ -2912,10 +2854,7 @@
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
       "environment": "isolated-synthetic-account-real-ui-and-api",
-      "evidence": [
-        "editor-results.json",
-        "editor-second-slide-reloaded.png"
-      ],
+      "evidence": ["editor-results.json", "editor-second-slide-reloaded.png"],
       "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
     },
     {
@@ -2945,10 +2884,7 @@
         "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
       },
       "environment": "isolated-synthetic-account-real-ui-and-api",
-      "evidence": [
-        "editor-results.json",
-        "editor-second-slide-reloaded.png"
-      ],
+      "evidence": ["editor-results.json", "editor-second-slide-reloaded.png"],
       "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
     },
     {
@@ -2957,9 +2893,7 @@
       "status": "BLOCKED",
       "expected": "School Files uses the exact owner-approved original artwork.",
       "actual": "Current public school design differs from the requested original. No attachments were returned for the three queried requirement/source tasks. Exact approved original art identity has not been established. No substitute generated.",
-      "evidence": [
-        "../product-findings.md"
-      ]
+      "evidence": ["../product-findings.md"]
     },
     {
       "id": "TQL06-ORIGINAL-STORY-ART",
@@ -2967,9 +2901,7 @@
       "status": "BLOCKED",
       "expected": "Story Builder uses the four original Creating Worlds images requested in1221203291260953.",
       "actual": "Generic story theme and text-only answers currently used. reference-story source lists background/logo+audio and explicitly excludes sample choice images; cannot establish requested four original images.",
-      "evidence": [
-        "../product-findings.md"
-      ]
+      "evidence": ["../product-findings.md"]
     },
     {
       "id": "TQL09-ALL-THEME-SCENES",
@@ -2977,9 +2909,7 @@
       "status": "NOT_RUN",
       "expected": "All36registered theme versions by15slots, motion/audio independently measured.",
       "actual": "Bounded opening/first-question smoke only. Root registry tracks540theme-slot cells separately.",
-      "evidence": [
-        "theme-inventory.json"
-      ]
+      "evidence": ["theme-inventory.json"]
     },
     {
       "id": "TQL10-PHYSICAL-SAFARI-IOS",
@@ -2995,10 +2925,7 @@
       "status": "PASS",
       "expected": "Original native Big12 renderer eventually mounts with successful actual resource responses.",
       "actual": "READY20423ms in independent45s diagnostic under shared host load. Earlier15s timeout kept; no approved SLA asserted.",
-      "evidence": [
-        "webkit-diagnostic.json",
-        "webkit-diagnostic.png"
-      ],
+      "evidence": ["webkit-diagnostic.json", "webkit-diagnostic.png"],
       "limits": "Compatibility opening only, no full-browser parity or acceptable performance claim."
     },
     {
