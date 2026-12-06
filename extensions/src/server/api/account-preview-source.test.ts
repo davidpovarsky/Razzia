@@ -33,11 +33,20 @@ afterEach(() => {
 })
 it("public sources bind only approved catalogue IDs and can be explicitly withdrawn", () => {
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "false")
-  expect(readPublicPreviewSource("quiz")).toBeNull()
+  expect(readPublicPreviewSource("great-guessoff")).toBeNull()
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
   expect(readPublicPreviewSource("unknown-customer-game")).toBeNull()
+  for (const id of [
+    "family-files",
+    "family-generations",
+    "work-quiz",
+    "torah-quiz",
+    "retro-tv",
+    "quiz",
+  ])
+    expect(readPublicPreviewSource(id)).toBeNull()
   expect(readPublicPreviewSource("../quiz")).toBeNull()
-  const source = readPublicPreviewSource("quiz")
+  const source = readPublicPreviewSource("great-guessoff")
   expect(source?.source.kind).toBe("published-demo")
   expect(source?.show.cards.length).toBeGreaterThanOrEqual(6)
   expect(source?.assets).toEqual([])
@@ -56,21 +65,21 @@ it("public sources bind only approved catalogue IDs and can be explicitly withdr
     expect(demo?.show.defaults?.showTheme?.id).toBe(example.themeId)
   }
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "false")
-  expect(readPublicPreviewSource("quiz")).toBeNull()
+  expect(readPublicPreviewSource("great-guessoff")).toBeNull()
 })
 it("enables the curated gallery with the site's inline preview while retaining an explicit public opt-out", () => {
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", undefined)
   vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "true")
-  expect(readPublicPreviewSource("family")?.source).toMatchObject({
+  expect(readPublicPreviewSource("family-mixup")?.source).toMatchObject({
     kind: "published-demo",
-    catalogueId: "family",
+    catalogueId: "family-mixup",
   })
   expect(readPublicPreviewSource("private-account-game")).toBeNull()
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "false")
-  expect(readPublicPreviewSource("family")).toBeNull()
+  expect(readPublicPreviewSource("family-mixup")).toBeNull()
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", undefined)
   vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "false")
-  expect(readPublicPreviewSource("family")).toBeNull()
+  expect(readPublicPreviewSource("family-mixup")).toBeNull()
 })
 function fixture(sidecar: boolean) {
   const root = mkdtempSync(path.join(tmpdir(), "phase2-preview-"))

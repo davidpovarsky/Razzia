@@ -43,6 +43,17 @@ import { ReferenceCanvas } from "../shared/ReferenceCanvas"
 import { BorderBeam } from "../../components/MagicBorderBeam"
 import { ArrowRight, Check, Play, Menu, UserRound } from "lucide-react"
 
+function isRetiredCatalogueLink(search: string) {
+  const params = new URLSearchParams(search)
+  const id = params.get("game")
+  return (
+    ["product", "preview", "demo"].includes(params.get("view") ?? "") &&
+    Boolean(
+      id && id !== "guessoff" && !catalogue.some((game) => game.id === id),
+    )
+  )
+}
+
 function selectedCatalogueGame(search: string): Game {
   const params = new URLSearchParams(search)
 
@@ -66,6 +77,8 @@ export function MarketingSite() {
   })
   const [view, setView] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get("view")
+
+    if (isRetiredCatalogueLink(window.location.search)) return "store"
 
     return requested &&
       ([
@@ -96,6 +109,10 @@ export function MarketingSite() {
   useEffect(() => {
     const onBack = () => {
       const requested = new URLSearchParams(searchString).get("view")
+      if (isRetiredCatalogueLink(searchString)) {
+        setView("store")
+        return
+      }
       setView(
         requested &&
           ([

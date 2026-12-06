@@ -17,8 +17,26 @@ describe("occasion-first website", () => {
     const images = featuredOccasions.map(
       (x) => occasionCoverGame(x, publicDemoCatalogue)?.id,
     )
-    expect(images).toEqual(["family-mixup", "work-quiz", "classroom"])
+    expect(images).toEqual(["family-mixup", "great-guessoff", "classroom"])
     expect(new Set(images).size).toBe(3)
+  })
+  it("exposes no retired games or empty occasion categories", () => {
+    const published = new Set(publicDemoCatalogue.map((game) => game.id))
+    for (const occasion of gameOccasions) {
+      expect(occasion.games.length).toBeGreaterThan(0)
+      expect(occasion.games.every((id) => published.has(id))).toBe(true)
+    }
+    for (const id of [
+      "family-files",
+      "family-generations",
+      "couple-quiz",
+      "birthday-quiz",
+      "work-quiz",
+      "team-challenge",
+      "torah-quiz",
+      "retro-tv",
+    ])
+      expect(published.has(id)).toBe(false)
   })
   it("keeps approved celebration titles and prioritises their actual templates", () => {
     const expected = [

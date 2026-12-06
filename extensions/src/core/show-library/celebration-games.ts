@@ -4,11 +4,6 @@ import { poll, quiz } from "./public-demo-authoring"
 
 export const celebrationGames = content
 
-const examplePhotoQuestion: Record<string, number> = {
-  "perfect-pair": 1,
-  "through-the-years": 2,
-}
-
 export function celebrationGame(id: string) {
   return celebrationGames.find((game) => game.id === id)
 }
@@ -69,20 +64,9 @@ export function celebrationShow(
       const card = isPoll
         ? poll(key, question, { answers })
         : quiz(key, question, { answers, correct: knownAnswer ?? 1 })
-      const examplePictures = examplePhotoQuestion[game.id] === number
       cards.push({
         ...card,
         category: title,
-        ...(examplePictures
-          ? {
-              answers: card.answers.map((answer, index) => ({
-                ...answer,
-                display: "image" as const,
-                alt: `Example photo ${index + 1} · replace with an approved family image`,
-                imageUrl: `/tadazz-show/gallery/${game.id}-example-${index + 1}.webp`,
-              })),
-            }
-          : {}),
         ...(editable && !isPoll && knownAnswer === undefined
           ? {
               note: [

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { tadaShowV1Schema } from "../show-authoring-schema"
-import { getPublicDemo } from "./public-demo-catalogue"
+import { getAuthoredDemo } from "./public-demo-catalogue"
 
 const games = [
   ["royal-quiz", "Venice"],
@@ -13,11 +13,11 @@ const games = [
   ["mystery-noir", "Golden key"],
 ] as const
 
-describe("six complete approved public games", () => {
+describe("six retained design samples", () => {
   it.each(games)(
     "%s starts with the approved scene's real answer and contains three playable acts",
     (id, firstAnswer) => {
-      const demo = getPublicDemo(id)!
+      const demo = getAuthoredDemo(id)!
       const show = tadaShowV1Schema.parse(demo.show)
       const rounds = show.cards.filter(
         (card) => card.kind === "quiz" || card.kind === "survey",
@@ -28,9 +28,9 @@ describe("six complete approved public games", () => {
       expect(scored).toHaveLength(id === "magic-storybook" ? 6 : 15)
       expect(votes).toHaveLength(id === "magic-storybook" ? 12 : 3)
       expect(rounds[0].kind).toBe("quiz")
-      expect(rounds[0].answers[(rounds[0].correctAnswers?.[0] ?? 0) - 1].text).toBe(
-        firstAnswer,
-      )
+      expect(
+        rounds[0].answers[(rounds[0].correctAnswers?.[0] ?? 0) - 1].text,
+      ).toBe(firstAnswer)
       expect(show.cards[0].kind).toBe("opening")
       expect(show.cards.at(-1)?.kind).toBe("closing")
       expect(
@@ -85,7 +85,7 @@ describe("six complete approved public games", () => {
   )
 
   it("provides the evidence needed to answer the opening mystery, without relying on artwork", () => {
-    const first = getPublicDemo("mystery-noir")!.show.cards.find(
+    const first = getAuthoredDemo("mystery-noir")!.show.cards.find(
       (card) => card.kind === "quiz",
     )!
     expect(first.kind).toBe("quiz")

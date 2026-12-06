@@ -44,36 +44,38 @@ describe("site security boundaries", () => {
     }
   })
   it("retains only an editable-copy intent and a single safe prepare selection", () => {
-    expect(safeReturnTo("/?view=product&game=quiz&intent=edit")).toBe(
-      "/?view=product&game=quiz&intent=edit",
+    expect(safeReturnTo("/?view=product&game=great-guessoff&intent=edit")).toBe(
+      "/?view=product&game=great-guessoff&intent=edit",
     )
     expect(safeReturnTo("/studio/prepare?quiz=quiz-123")).toBe(
       "/studio/prepare?quiz=quiz-123",
     )
     for (const value of [
-      "/?view=product&game=quiz&intent=pay",
+      "/?view=product&game=great-guessoff&intent=pay",
       "/studio/prepare?quiz=a&quiz=b",
       "/studio/prepare?quiz=a&token=secret",
       "/studio/prepare?quiz=//evil.test",
-      "/?view=product&game=quiz&intent=edit&intent=edit",
+      "/?view=product&game=great-guessoff&intent=edit&intent=edit",
     ])
       expect(safeReturnTo(value)).toBe("/studio")
   })
   it("preserves only exact public catalogue product selections after sign-in", () => {
-    expect(safeReturnTo("/?view=product&game=quiz")).toBe(
-      "/?view=product&game=quiz",
+    expect(safeReturnTo("/?view=product&game=great-guessoff")).toBe(
+      "/?view=product&game=great-guessoff",
     )
-    expect(safeReturnTo("/?game=family&view=product")).toBe(
-      "/?view=product&game=family",
+    expect(safeReturnTo("/?game=family-mixup&view=product")).toBe(
+      "/?view=product&game=family-mixup",
     )
     for (const path of [
       "/?view=product&game=unknown",
-      "/?view=demo&game=quiz",
-      "/?view=product&game=quiz&token=secret",
-      "/?view=product&game=quiz#token",
-      "/?view=product&view=product&game=quiz",
-      "/?view=product&game=quiz&game=family",
-      "//evil.test/?view=product&game=quiz",
+      "/?view=product&game=family-files",
+      "/?view=product&game=quiz",
+      "/?view=demo&game=great-guessoff",
+      "/?view=product&game=great-guessoff&token=secret",
+      "/?view=product&game=great-guessoff#token",
+      "/?view=product&view=product&game=great-guessoff",
+      "/?view=product&game=great-guessoff&game=family-mixup",
+      "//evil.test/?view=product&game=great-guessoff",
     ]) {
       expect(safeReturnTo(path)).toBe("/studio")
     }
@@ -87,8 +89,8 @@ describe("site security boundaries", () => {
       "/?view=product&game=family-mixup",
       "/studio/create",
       "/?view=product&game=unknown&intent=edit",
-      "//evil.test/?view=product&game=quiz&intent=edit",
-      "/?view=product&game=quiz&intent=edit&token=x",
+      "//evil.test/?view=product&game=great-guessoff&intent=edit",
+      "/?view=product&game=great-guessoff&intent=edit&token=x",
     ]) {
       expect(catalogueEditSelection(target)).toBeUndefined()
     }

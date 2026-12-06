@@ -433,7 +433,7 @@ test("public routes, catalogue, demo, history, responsive navigation and screens
     .click()
   await page.getByRole("searchbox", { name: "Search games" }).fill("not-a-game")
   await expect(page.getByText("No games found", { exact: true })).toBeVisible()
-  await page.goto("/?view=demo&game=quiz")
+  await page.goto("/?view=demo&game=family-mixup")
   await expect(page.getByTestId("marketing-native-demo")).toBeVisible()
   await expect(
     page.getByText("Demonstration only. No audience or votes.", {
@@ -444,12 +444,15 @@ test("public routes, catalogue, demo, history, responsive navigation and screens
   await page.getByRole("button", { name: "Back to home" }).click()
   await page.goBack()
   await expect(
-    page.getByRole("heading", { name: "The Big Quiz", exact: true }),
+    page.getByRole("heading", {
+      name: "The Great Family Mix-Up!",
+      exact: true,
+    }),
   ).toBeVisible()
   await page.goto("/?view=product&game=story")
   await page.reload()
   await expect(
-    page.getByRole("heading", { name: "Story Sparks", exact: true }),
+    page.getByRole("heading", { name: "Story Builder", exact: true }),
   ).toBeVisible()
   expect(errors).toEqual([])
 })

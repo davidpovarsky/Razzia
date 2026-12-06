@@ -571,7 +571,7 @@ const definitions: Definition[] = [
     category: "Trivia",
     time: "5–8 min",
     desc: "Five playful survey and trivia rounds, picture choices, a leaderboard and a grand winner reveal. Free interactive sample.",
-    audience: ["Families", "Adults"],
+    audience: ["Families", "Adults", "Organisations"],
     themeId: "tadazz-classic",
     themeName: "Tadazz Classic",
     accent: "#e5ff37",
@@ -738,31 +738,56 @@ const definitions: Definition[] = [
   ...originalThemeDemoDefinitions,
 ]
 
+// Historical authored samples are retained for theme previews and regression fixtures.
+export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
+  Object.freeze(
+    definitions.map((item) => {
+      const illustration = occasionExamples.find(([id]) => id === item.id)?.[5]
+      let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
+
+      if (item.id === "story") {
+        coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
+      } else if (item.themeId === "family-mixup") {
+        coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
+      } else if (isApprovedThemeId(item.themeId)) {
+        coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
+      } else if (isOriginalThemeId(item.themeId)) {
+        coverUrl = `/tadazz-show/originals/${item.themeId}/poster.png`
+      } else if (item.id === "great-guessoff") {
+        coverUrl = "/tadazz-show/v4/show-stage.webp"
+      }
+
+      return Object.freeze({
+        ...item,
+        audience: Object.freeze([...item.audience]),
+        questionCount:
+          celebrationGame(item.id)?.questions.length ?? rounds[item.id].length,
+        coverUrl,
+      })
+    }),
+  )
+
+// Owner-curated publication list. A theme existing in the renderer is not
+// permission to publish its old sample quiz. Pending event designs stay out
+// until their actual authored game is complete and approved.
+export const publishedGameIds = [
+  "great-guessoff",
+  "story",
+  "family-mixup",
+  "perfect-pair",
+  "birthday-spotlight",
+  "through-the-years",
+  "the-big-12",
+  "classroom",
+  "number-quest",
+  "time-travellers",
+  "around-the-world",
+] as const
+
 export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
-  definitions.map((item) => {
-    const illustration = occasionExamples.find(([id]) => id === item.id)?.[5]
-    let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
-
-    if (item.id === "story") {
-      coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
-    } else if (item.themeId === "family-mixup") {
-      coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
-    } else if (isApprovedThemeId(item.themeId)) {
-      coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
-    } else if (isOriginalThemeId(item.themeId)) {
-      coverUrl = `/tadazz-show/originals/${item.themeId}/poster.png`
-    } else if (item.id === "great-guessoff") {
-      coverUrl = "/tadazz-show/v4/show-stage.webp"
-    }
-
-    return Object.freeze({
-      ...item,
-      audience: Object.freeze([...item.audience]),
-      questionCount:
-        celebrationGame(item.id)?.questions.length ?? rounds[item.id].length,
-      coverUrl,
-    })
-  }),
+  publishedGameIds.flatMap((id) =>
+    authoredDemoCatalogue.filter((game) => game.id === id),
+  ),
 )
 
 function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
@@ -926,7 +951,13 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   }
 }
 
-/** Every caller receives a fresh game so editing never mutates the public master. */
+/** Internal historical samples only, never a public preview or install admission. */
+export function getAuthoredDemo(id: string): PublicDemo | undefined {
+  const metadata = authoredDemoCatalogue.find((item) => item.id === id)
+  return metadata ? { metadata, show: makeShow(metadata) } : undefined
+}
+
+/** Every public caller receives a fresh, explicitly admitted game. */
 export function getPublicDemo(id: string): PublicDemo | undefined {
   const metadata = publicDemoCatalogue.find((item) => item.id === id)
 

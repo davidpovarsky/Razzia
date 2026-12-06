@@ -62,7 +62,7 @@ describe("site metadata policy", () => {
       "https://example.test/?view=preview&game=quiz",
     )
     expect(resolve("/site", "?view=preview&game=unknown").canonical).toBe(
-      "https://example.test/site?view=preview&game=crowd",
+      "https://example.test/site?view=store",
     )
     expect(
       resolve("/", "?view=product&game=quiz").previewGameTitle,
@@ -78,9 +78,7 @@ describe("site metadata policy", () => {
 
   it("normalizes invalid views and product identifiers consistently with marketing", () => {
     expect(resolve("/", "?view=unknown").isHome).toBe(true)
-    expect(resolve("/", "?view=product&game=unknown").titleKey).toBe(
-      "The Crowd Decides",
-    )
+    expect(resolve("/", "?view=product&game=unknown").titleKey).toBe("Games")
     expect(resolve("/site", "?view=product&game=quiz").titleKey).toBe(
       "The Big Quiz",
     )
@@ -98,6 +96,6 @@ describe("site metadata policy", () => {
     )
     expect(
       resolve("/", "?view=product&game=unknown&token=secret").canonical,
-    ).toBe("https://example.test/?view=product&game=crowd")
+    ).toBe("https://example.test/?view=store")
   })
 })

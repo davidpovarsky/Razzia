@@ -29,7 +29,7 @@ export function resolveSiteMetadata({
   const params = new URLSearchParams(search)
   const requestedView = params.get("view")
   const legalView = resolveLegalPolicy(requestedView, legalPolicies)
-  const view =
+  let view =
     legalView ??
     (requestedView &&
     [
@@ -72,8 +72,17 @@ export function resolveSiteMetadata({
     clients: "Clients",
     client: "Client access",
   }
+  const gameId = params.get("game")
+  const productId = gameId === "guessoff" ? "great-guessoff" : gameId
   const product =
-    products.find((game) => game.id === params.get("game")) ?? products.at(0)
+    products.find((game) => game.id === productId) ?? products.at(0)
+  if (
+    ["product", "preview", "demo"].includes(view) &&
+    gameId &&
+    !products.some((game) => game.id === productId)
+  ) {
+    view = "store"
+  }
   const segment = path.split("/").filter(Boolean).at(-1) ?? "home"
   let label = path === "/" || path === "/site" ? view : segment
 

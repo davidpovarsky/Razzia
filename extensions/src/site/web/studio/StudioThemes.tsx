@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import { Plus } from "lucide-react"
 import { showThemeRegistry, showThemeText } from "@razzia/extensions/core"
 import { standardDesigns } from "@razzia/web/features/quizz/components/studio/installed-theme-catalog"
-import { publicDemoCatalogue } from "../../../core/show-library/public-demo-catalogue"
+import { authoredDemoCatalogue } from "../../../core/show-library/public-demo-catalogue"
 import { GamePoster } from "./GamePoster"
 import { useSiteText } from "../../locales"
 import { gamePreviewCover } from "../marketing/game-preview-covers"
@@ -134,8 +134,8 @@ export function StudioThemes({
               .find((theme) => theme.id === id)
             if (!definition) return []
             const demo =
-              publicDemoCatalogue.find((game) => game.id === id) ??
-              publicDemoCatalogue.find((game) => game.themeId === id)
+              authoredDemoCatalogue.find((game) => game.id === id) ??
+              authoredDemoCatalogue.find((game) => game.themeId === id)
             const poster = definition.assets.find(
               (asset) => asset.id === definition.posterAssetId,
             )?.url

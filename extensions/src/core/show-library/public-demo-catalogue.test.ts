@@ -18,13 +18,19 @@ import {
   celebrationShow,
 } from "./celebration-games"
 import { occasionExamples } from "./occasion-games"
-import { getPublicDemo, publicDemoCatalogue } from "./public-demo-catalogue"
+import {
+  authoredDemoCatalogue,
+  getAuthoredDemo,
+  getPublicDemo,
+  publicDemoCatalogue,
+  publishedGameIds,
+} from "./public-demo-catalogue"
 
 const originalDemoIds = ORIGINAL_THEME_IDS.filter((id) => id !== "family-mixup")
 
 describe("published gallery games", () => {
   it("binds every gallery slot and every required audience to a real authored game", () => {
-    expect(publicDemoCatalogue.map((game) => game.id)).toEqual([
+    expect(authoredDemoCatalogue.map((game) => game.id)).toEqual([
       "great-guessoff",
       "crowd",
       "quiz",
@@ -40,17 +46,25 @@ describe("published gallery games", () => {
       "family-mixup",
       ...originalDemoIds,
     ])
-    const audiences = new Set(
-      publicDemoCatalogue.flatMap((game) => game.audience),
-    )
-    for (const audience of [
-      "Adults",
-      "Children",
-      "Families",
-      "Organisations",
-      "Schools",
-    ]) {
-      expect(audiences.has(audience), audience).toBe(true)
+    expect(publicDemoCatalogue.map((game) => game.id)).toEqual([
+      ...publishedGameIds,
+    ])
+    expect(publicDemoCatalogue.map((game) => game.id)).toEqual([
+      "great-guessoff",
+      "story",
+      "family-mixup",
+      "perfect-pair",
+      "birthday-spotlight",
+      "through-the-years",
+      "the-big-12",
+      "classroom",
+      "number-quest",
+      "time-travellers",
+      "around-the-world",
+    ])
+    for (const game of authoredDemoCatalogue) {
+      if (!(publishedGameIds as readonly string[]).includes(game.id))
+        expect(getPublicDemo(game.id)).toBeUndefined()
     }
     expect(getPublicDemo("private-customer-game")).toBeUndefined()
   })
@@ -125,22 +139,14 @@ describe("published gallery games", () => {
       expect(questionCards.map(({ question }) => question)).toEqual(
         game.questions,
       )
-      const examplePhotoIndex =
-        game.id === "perfect-pair"
-          ? 0
-          : game.id === "through-the-years"
-            ? 1
-            : undefined
-      if (examplePhotoIndex !== undefined) {
-        const answers = questionCards[examplePhotoIndex].answers
-        expect(answers.map(({ display }) => display)).toEqual([
-          "image",
-          "image",
-          "image",
-          "image",
-        ])
-        expect(new Set(answers.map(({ imageUrl }) => imageUrl)).size).toBe(4)
-      }
+      expect(
+        questionCards
+          .flatMap((card) => card.answers)
+          .every((answer) => !answer.imageUrl),
+      ).toBe(true)
+      expect(JSON.stringify(show)).not.toMatch(
+        /Freund|Castlewood|Spielman|\bChani\b|\bChanie\b|\/media\//iu,
+      )
       expect(
         questionCards
           .filter((card) => card.kind === "survey")
@@ -192,12 +198,12 @@ describe("published gallery games", () => {
 
   it("preserves the legacy catalogue and extends exactly six original shows to eighteen rounds", () => {
     expect(
-      publicDemoCatalogue
+      authoredDemoCatalogue
         .slice(0, 10)
         .reduce((total, item) => total + item.questionCount, 0),
     ).toBe(79)
     expect(
-      publicDemoCatalogue.find((item) => item.id === "family-mixup"),
+      authoredDemoCatalogue.find((item) => item.id === "family-mixup"),
     ).toMatchObject({
       id: "family-mixup",
       themeId: "family-mixup",
@@ -205,13 +211,15 @@ describe("published gallery games", () => {
       coverUrl: "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
     })
     expect(
-      publicDemoCatalogue.slice(-originalDemoIds.length).map((item) => item.id),
+      authoredDemoCatalogue
+        .slice(-originalDemoIds.length)
+        .map((item) => item.id),
     ).toEqual(originalDemoIds)
-    expect(new Set(publicDemoCatalogue.map((item) => item.id)).size).toBe(
-      publicDemoCatalogue.length,
+    expect(new Set(authoredDemoCatalogue.map((item) => item.id)).size).toBe(
+      authoredDemoCatalogue.length,
     )
     expect(
-      publicDemoCatalogue
+      authoredDemoCatalogue
         .slice(-originalDemoIds.length)
         .map(({ id, questionCount }) => [id, questionCount]),
     ).toEqual([
@@ -229,7 +237,7 @@ describe("published gallery games", () => {
   it.each(originalDemoIds)(
     "%s has real checkpoints after each third and preserves the public master",
     (id) => {
-      const demo = getPublicDemo(id)!
+      const demo = getAuthoredDemo(id)!
       const show = tadaShowV1Schema.parse(demo.show)
       let answered = 0
       const checkpoints: number[] = []
@@ -270,15 +278,15 @@ describe("published gallery games", () => {
       )
       demo.show.cards.splice(1, 3)
       demo.show.title = "Private edits"
-      expect(getPublicDemo(id)?.show.cards).toHaveLength(
+      expect(getAuthoredDemo(id)?.show.cards).toHaveLength(
         id === "magic-storybook" ? 29 : approved ? 26 : 13,
       )
-      expect(getPublicDemo(id)?.show.title).not.toBe("Private edits")
+      expect(getAuthoredDemo(id)?.show.title).not.toBe("Private edits")
     },
   )
 
   it("gives each editor/import caller an independent copy of the public master", () => {
-    const first = getPublicDemo("family")
+    const first = getPublicDemo("family-mixup")
 
     if (!first) {
       throw new Error("Missing family sample")
@@ -286,14 +294,18 @@ describe("published gallery games", () => {
 
     first.show.title = "Private customisation"
     first.show.cards.splice(0, 3)
-    const second = getPublicDemo("family")
-    expect(second?.show.title).toBe("Family Fiesta")
-    expect(second?.show.cards).toHaveLength(12)
+    const second = getPublicDemo("family-mixup")
+    expect(second?.show.title).toBe("The Great Family Mix-Up!")
+    expect(
+      second?.show.cards.filter(
+        (card) => card.kind === "quiz" || card.kind === "survey",
+      ),
+    ).toHaveLength(48)
   })
 
   it("uses labelled, real picture assets and preserves the existing Guess-off illustrations", () => {
     for (const id of ["picture", "great-guessoff"]) {
-      const demo = getPublicDemo(id)
+      const demo = getAuthoredDemo(id)
 
       if (!demo) {
         throw new Error("Missing illustrated sample")

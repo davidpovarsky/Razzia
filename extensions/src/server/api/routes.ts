@@ -167,7 +167,7 @@ export const createExtensionRoutes = (
   })
 
   app.get("/catalogue", (c) => {
-    c.header("Cache-Control", "public, max-age=300")
+    c.header("Cache-Control", "no-store")
 
     return publicGameCatalogueEnabled()
       ? c.json({ games: publicDemoCatalogue })

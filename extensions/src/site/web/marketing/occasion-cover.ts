@@ -11,7 +11,7 @@ export const featuredOccasions = featuredOccasionIds.map((id) =>
 const preferred: Record<string, string> = {
   family: "family-mixup",
   school: "classroom",
-  staff: "work-quiz",
+  staff: "great-guessoff",
   "sheva-brachos": "perfect-pair",
   birthday: "birthday-spotlight",
   anniversary: "through-the-years",
@@ -27,7 +27,7 @@ export function occasionCoverGame(
   return ids.map((id) => games.find((game) => game.id === id)).find(Boolean)
 }
 
-/** Prioritise the event-specific, approved games without renaming or removing any older game. */
+/** Prioritise the event-specific, approved games without renaming published games. */
 const approvedOrder = [
   "perfect-pair",
   "birthday-spotlight",
