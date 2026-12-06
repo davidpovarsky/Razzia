@@ -1,0 +1,32 @@
+{
+  "base": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+  "excludedGeneratedManifest": true,
+  "dirtySourceTreePreserved": "/mnt/development/projects/tadazz-design-audit-20261206",
+  "reusedDirtyFiles": [
+    {
+      "path": "extensions/src/site/web/marketing/ReadyMadeGames.tsx",
+      "sourceSha256": "2d762890f2e6593ee68469d4cde15e9025801fa626e6afde314cf95f4fee9bff",
+      "baseSha256": "4f2c584a8ee367b294e68bc1ec2003ffad4a645ef3080a8e3127bb0d29190b0b"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/catalogue.css",
+      "sourceSha256": "7a0efce31821c842f527c84ff777b96a2769f8efe5158970b955e47e3e9b4be3",
+      "baseSha256": "e52b2b99b1f2ed774cd89d49e2827a43c533f077c56b609c8200bfee312d942f"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "sourceSha256": "554dcfcbbc994abbb30a9883973beda9644833aa57917c656e7f1f4157087bc0",
+      "baseSha256": "5d50700d46eae569c6c470739e5bd79d24ea0889b2d7595be669517227e974b3"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "sourceSha256": "6285106513c3b62e887b5e6c78be6be3a19a59f7dcaf337266c0c165e43958f1",
+      "targetPreimageSha256": "ce6c6918d1b809b34f9250d6b7c9eff85e476842cbb5167211f72fbaec07bfb1",
+      "targetPostimageSha256": "21a48086db640696a566cd46b8ef5dc4b6c8d324c30870991aea4ec3290a95ef",
+      "mode": "exact-two-line-dirty-patch; target wholefile differs from source HEAD so full copy refused"
+    }
+  ],
+  "rawDirtyPatchCapturedAt": "2026-12-06T22:28:23.465306+00:00",
+  "rawDirtyPatchSha256": "580a02aa24af67445624d4c8938579e78fc6d28046da991f2eaf7961a1ab1941"
+}

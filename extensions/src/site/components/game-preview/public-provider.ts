@@ -4,6 +4,47 @@ import type { GamePreviewProvider } from "./contracts"
 import { createApplicationPreviewSession } from "./application-session"
 import { loadApplicationPreviewRuntime } from "./application-runtime"
 
+/** Retry only transient network/HTTP failures. Retired and denied IDs stay denied. */
+export async function readPublicPreviewResponse(
+  id: string,
+  signal: AbortSignal,
+  request: typeof fetch = fetch,
+): Promise<Response> {
+  const url = `/api/extensions/preview/public/${encodeURIComponent(id)}`
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    signal.throwIfAborted()
+    try {
+      const response = await request(url, {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+        credentials: "omit",
+        cache: "no-store",
+        redirect: "error",
+      })
+      if (
+        attempt === 0 &&
+        (response.status === 408 ||
+          response.status === 429 ||
+          response.status >= 500)
+      ) {
+        await response.body?.cancel()
+        continue
+      }
+      return response
+    } catch (error) {
+      signal.throwIfAborted()
+      if (
+        attempt ||
+        !(
+          error instanceof TypeError ||
+          (error instanceof DOMException && error.name === "TimeoutError")
+        )
+      )
+        throw error
+    }
+  }
+  throw new Error("Public example unavailable")
+}
+
 /** Fixed public projection only. Never falls back to an account or accepts a tenant ID. */
 export function createPublicPreviewProvider(): GamePreviewProvider {
   return {
@@ -17,14 +58,9 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
       }
 
       const read = async (nextSignal: AbortSignal) => {
-        const response = await fetch(
-          `/api/extensions/preview/public/${encodeURIComponent(selection.catalogueId)}`,
-          {
-            signal: nextSignal,
-            credentials: "omit",
-            cache: "no-store",
-            redirect: "error",
-          },
+        const response = await readPublicPreviewResponse(
+          selection.catalogueId,
+          nextSignal,
         )
 
         if (

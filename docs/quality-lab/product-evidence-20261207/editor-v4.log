@@ -1,0 +1,12 @@
+signup-email-code-login PASS
+Error: expect(locator).toContainText(expected) failed
+
+Locator: getByTestId('question-preview-title')
+Expected substring: "Second fixture?"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toContainText" getByTestId('question-preview-title') with timeout 5000ms
+  - waiting for getByTestId('question-preview-title')
+

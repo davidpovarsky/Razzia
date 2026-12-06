@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-06T22:19:24.887Z",
+  "browser": "156.0.8078.4",
+  "evidenceType": "original UI and API, isolated synthetic account",
+  "checks": [],
+  "errors": [],
+  "httpErrors": [
+    {
+      "status": 403,
+      "path": "/api/activity/capabilities"
+    }
+  ],
+  "status": "FAIL",
+  "error": "TimeoutError: page.waitForURL: Timeout 25000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/studio/games\" until \"load\"\n  navigated to \"http://127.0.0.1:39521/studio\"\n  navigated to \"http://127.0.0.1:39521/studio\"\n============================================================",
+  "body": "\n    \n  \n\n"
+}

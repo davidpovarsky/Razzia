@@ -703,11 +703,21 @@ export function GamePreviewSurface({
             </p>
           )}
           {text && state.status === "unavailable" && (
-            <p className="game-preview-message" role="status">
-              {text("unavailable")}
-              <br />
-              {text(state.reason)}
-            </p>
+            <div className="game-preview-message" role="status">
+              <div>
+                {text("unavailable")}
+                <br />
+                {text(state.reason)}
+              </div>
+              {state.reason !== "access-denied" && (
+                <SiteButton
+                  className="btn btn-outline game-preview-retry"
+                  onClick={() => controller.retry()}
+                >
+                  {text("retry")}
+                </SiteButton>
+              )}
+            </div>
           )}
         </GameViewer>
       </div>

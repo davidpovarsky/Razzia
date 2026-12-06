@@ -8,6 +8,7 @@ const posterPath =
   /^(?:\/media\/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp|gif)|\/tadazz-show\/(?:family-mixup\/poster\.webp|gallery\/[a-z0-9-]+-backdrop\.png|originals\/[a-z0-9-]+\/poster\.png|v4\/show-stage\.webp))$/u
 
 const approvedPosterPaths = new Set([
+  "/tadazz-show/gallery/the-big-12-poster.webp",
   "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
   ...APPROVED_THEME_IDS.map(
     (id) =>

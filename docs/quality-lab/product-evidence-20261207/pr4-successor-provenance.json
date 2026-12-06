@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T22:38:21.616300+00:00",
+  "base": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "pr": 4,
+  "head": "2fe1bc99eedd740652b1d40083229df90103b2f5",
+  "ancestorChecks": {
+    "f498612fa41015bff34c3831d340313858ffadf1": true,
+    "0c0846f06b1249d9ac2b51df4a21f9c614b211ce": true,
+    "3d81fb60aee2b65fbcaa3d7fe702387047603d4a": true,
+    "ad807363e03b0448cc088ddc6e97cfbd00de5b1e": true,
+    "2fe1bc99eedd740652b1d40083229df90103b2f5": false
+  },
+  "classification": "successor-native-v4-implementation-preserved; do-not-blind-merge-stale-branch",
+  "freshFullCtaAcceptance": false,
+  "files": [
+    {
+      "path": "extensions/qa/phase2/great-guessoff-cta-balanced-results.smoke.mjs",
+      "headSha256": "5d025148b26bac3c0878238b2410ce20084a33bed657daa024c8b70ff8b32fec",
+      "baseSha256": "06f76fa70b5ec85e058103765ae192ab0850aef6bc26dc791b9c8910208bbe0c",
+      "numstat": "12\t10\textensions/qa/phase2/great-guessoff-cta-balanced-results.smoke.mjs"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/great-guessoff.css",
+      "headSha256": "ba8186d0248d48d883bc0cc868479455b46885c1fc7e56f072e7e459ab5253d0",
+      "baseSha256": "0fd21b32e65d26b638df575ad11584a9c98a19f885378077cec31d5ca19d0262",
+      "numstat": "23\t429\textensions/src/site/web/marketing/great-guessoff.css"
+    }
+  ]
+}

@@ -1,0 +1,3051 @@
+{
+  "at": "2026-12-06T22:32:14.107124+00:00",
+  "version": {
+    "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+    "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+    "testedRenderer": [
+      {
+        "name": "renderer.mjs",
+        "bytes": 3365114,
+        "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+      },
+      {
+        "name": "renderer.css",
+        "bytes": 501728,
+        "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+      }
+    ],
+    "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+  },
+  "scenarios": [
+    {
+      "id": "TQL06-PUBLIC-great-guessoff",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "bb0854cc77ec4e92a2d9826d94cc5c1ea2dc3508f5dd6ee3491730a6facc3a39",
+        "questionCount": 5,
+        "firstQuestion": "What causes the biggest delay when the whole family is going out?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 8914
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-great-guessoff.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-story",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "84f3de17bf6338331c07a0d74617505eaf23f9fb204ab174c100377a51b7c4af",
+        "questionCount": 10,
+        "firstQuestion": "Our story needs a hero. Who will it be?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 7645
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-story.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-family-mixup",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "1d8242eac8d10f6deec6be5c2abe3f9846eecab1f5c6fb1e83a5b1995b3bcbd6",
+        "questionCount": 48,
+        "firstQuestion": "The whole family is finally ready to leave the house. What happens next?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/family-mixup/family-emblem-jewish-20261203.webp",
+            "complete": true,
+            "width": 1302
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 5674
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-family-mixup.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-perfect-pair",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "1a29db4c76d792dd3e99891cd34fa62ffbe4a828194e1e8657abbc1b1d0a478c",
+        "questionCount": 20,
+        "firstQuestion": "Which of these adorable children is our chosson?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/gallery/perfect-pair-example-1.webp",
+            "complete": true,
+            "width": 544
+          },
+          {
+            "src": "/tadazz-show/gallery/perfect-pair-example-2.webp",
+            "complete": true,
+            "width": 544
+          },
+          {
+            "src": "/tadazz-show/gallery/perfect-pair-example-3.webp",
+            "complete": true,
+            "width": 544
+          },
+          {
+            "src": "/tadazz-show/gallery/perfect-pair-example-4.webp",
+            "complete": true,
+            "width": 544
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 13583
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-perfect-pair.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-birthday-spotlight",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "eacf20f6282bc52cce974fa81ad077841e8f10fd1d216b7e684d4d98936a7929",
+        "questionCount": 20,
+        "firstQuestion": "Which of these children grew up to become our birthday star?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-1.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-2.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-3.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-4.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 15217
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-birthday-spotlight.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-through-the-years",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "b5e19e20359fb3aab3c45aa541b857c4eeb8bee9931556d0dab953fa2ea9ef29",
+        "questionCount": 20,
+        "firstQuestion": "In which year did our family's story begin?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 16375
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-through-the-years.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-the-big-12",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "9e1d16cfb02f427e16db3c1e7bda4871a112c43bf7907a222cdaef1d00d838a0",
+        "questionCount": 20,
+        "firstQuestion": "Which of these adorable little girls is our Bas Mitzvah girl?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-1.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-2.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-3.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/gallery/the-big-12-example-child-4.webp",
+            "complete": true,
+            "width": 480
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 30398
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-the-big-12.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-classroom",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "c286870bbd6fceeda4991808244661e9a859b23703ffd693a9b0a92bedf3112d",
+        "questionCount": 8,
+        "firstQuestion": "What is 8 × 6?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 8900
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-classroom.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-number-quest",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "ac05b73b3fd1cb147e0605fa94199bc6cb7c08faa08cedd65fed91bed09c404f",
+        "questionCount": 8,
+        "firstQuestion": "What is 7 × 8?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 12612
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-number-quest.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-time-travellers",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "857ee262fd96e46c26191e6a79e3f0bf4872fe02bb37658e53948a461676298c",
+        "questionCount": 8,
+        "firstQuestion": "Which ancient civilization built the pyramids at Giza?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 10864
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-time-travellers.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL06-PUBLIC-around-the-world",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Published source resolves to original native renderer; Next shows the first authored question, required visible images decode, Close dismisses viewer.",
+      "actual": {
+        "revision": "a455af88d605243dfe150e77fd9c8854e3d0f460807aeef310f3fe1b33ca7e38",
+        "questionCount": 8,
+        "firstQuestion": "On which continent is Kenya?",
+        "phase": "voting",
+        "images": [
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          },
+          {
+            "src": "/tadazz-show/v4/tadazz-brand-logo.png",
+            "complete": true,
+            "width": 1983
+          }
+        ],
+        "elapsedMs": 9315
+      },
+      "environment": "loopback-real-api-original-app",
+      "browser": "Chromium 156.0.8078.4",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "public-preview-v2/public-preview-results.json",
+        "public-preview-v2/preview-around-the-world.png"
+      ],
+      "limits": "Not complete game, all rounds, audio, licensing or original-design acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-en-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "en",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "en",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 383.9872741699219,
+            "bottom": 427.9872741699219,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 435.9872741699219,
+            "bottom": 479.9872741699219,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 435.9872741699219,
+            "bottom": 479.9872741699219,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 527.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-en-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "en",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "en",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.5325622558594,
+            "bottom": 314.5325622558594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.5325622558594,
+            "bottom": 370.5325622558594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.5325622558594,
+            "bottom": 370.5325622558594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 489.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-en-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "en",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "en",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 322.8485107421875,
+            "bottom": 366.8485107421875,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 322.8485107421875,
+            "bottom": 366.8485107421875,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 322.8485107421875,
+            "bottom": 366.8485107421875,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-fr-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "fr",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "fr",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 384.2992248535156,
+            "bottom": 428.2992248535156,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 436.2992248535156,
+            "bottom": 480.2992248535156,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 436.2992248535156,
+            "bottom": 480.2992248535156,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 560.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-fr-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "fr",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "fr",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.504638671875,
+            "bottom": 314.504638671875,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.504638671875,
+            "bottom": 370.504638671875,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.504638671875,
+            "bottom": 370.504638671875,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 489.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-fr-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "fr",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "fr",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 322.4377746582031,
+            "bottom": 366.4377746582031,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 322.4377746582031,
+            "bottom": 366.4377746582031,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 322.4377746582031,
+            "bottom": 366.4377746582031,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-de-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "de",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "de",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 384.6705322265625,
+            "bottom": 428.6705322265625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 436.6705322265625,
+            "bottom": 480.6705322265625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 436.6705322265625,
+            "bottom": 480.6705322265625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 527.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-de-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "de",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "de",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.4375,
+            "bottom": 314.4375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.4375,
+            "bottom": 370.4375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.4375,
+            "bottom": 370.4375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 540.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-de-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "de",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "de",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 322.4566650390625,
+            "bottom": 366.4566650390625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 322.4566650390625,
+            "bottom": 366.4566650390625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 322.4566650390625,
+            "bottom": 366.4566650390625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-es-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "es",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "es",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 384.11578369140625,
+            "bottom": 428.11578369140625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 436.11578369140625,
+            "bottom": 480.11578369140625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 436.11578369140625,
+            "bottom": 480.11578369140625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 560.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-es-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "es",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "es",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.4375,
+            "bottom": 314.4375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.4375,
+            "bottom": 370.4375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.4375,
+            "bottom": 370.4375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 540.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-es-1440",
+      "task": "1221203621258527",
+      "status": "FAIL",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "es",
+        "width": 1440,
+        "status": "FAIL",
+        "errors": [],
+        "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.ready-made-gallery')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.ready-made-gallery') with timeout 5000ms\n  - waiting for locator('.ready-made-gallery')\n"
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json",
+        "library-layout-es1440-repeat/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-it-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "it",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "it",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 383.9905090332031,
+            "bottom": 427.9905090332031,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 435.9905090332031,
+            "bottom": 479.9905090332031,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 435.9905090332031,
+            "bottom": 479.9905090332031,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 560.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-it-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "it",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "it",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.6158752441406,
+            "bottom": 314.6158752441406,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.6158752441406,
+            "bottom": 370.6158752441406,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.6158752441406,
+            "bottom": 370.6158752441406,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 540.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-it-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "it",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "it",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 324.7743225097656,
+            "bottom": 368.7743225097656,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 324.7743225097656,
+            "bottom": 368.7743225097656,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 324.7743225097656,
+            "bottom": 368.7743225097656,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-ja-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "ja",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "ja",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 385.8135986328125,
+            "bottom": 429.8135986328125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 437.8135986328125,
+            "bottom": 481.8135986328125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 437.8135986328125,
+            "bottom": 481.8135986328125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 527.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-ja-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "ja",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "ja",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.8489685058594,
+            "bottom": 314.8489685058594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.8489685058594,
+            "bottom": 370.8489685058594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.8489685058594,
+            "bottom": 370.8489685058594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 489.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-ja-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "ja",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "ja",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 323.872314453125,
+            "bottom": 367.872314453125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 323.872314453125,
+            "bottom": 367.872314453125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 323.872314453125,
+            "bottom": 367.872314453125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-tr-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "tr",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "tr",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 384.0147705078125,
+            "bottom": 428.0147705078125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 436.0147705078125,
+            "bottom": 480.0147705078125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 436.0147705078125,
+            "bottom": 480.0147705078125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 527.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-tr-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "tr",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "tr",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.6158447265625,
+            "bottom": 314.6158447265625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.6158447265625,
+            "bottom": 370.6158447265625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.6158447265625,
+            "bottom": 370.6158447265625,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 489.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-tr-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "tr",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "tr",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 322.4835205078125,
+            "bottom": 366.4835205078125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 322.4835205078125,
+            "bottom": 366.4835205078125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 322.4835205078125,
+            "bottom": 366.4835205078125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-vi-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "vi",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "vi",
+          "dir": "ltr",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 384.8636474609375,
+            "bottom": 428.8636474609375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 192,
+            "top": 436.8636474609375,
+            "bottom": 480.8636474609375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 200,
+            "right": 303,
+            "top": 436.8636474609375,
+            "bottom": 480.8636474609375,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 487.984375,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 853.984375,
+          "width": 284,
+          "height": 527.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-vi-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "vi",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "vi",
+          "dir": "ltr",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.84942626953125,
+            "bottom": 314.84942626953125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 623,
+            "top": 326.84942626953125,
+            "bottom": 370.84942626953125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 635,
+            "right": 738,
+            "top": 326.84942626953125,
+            "bottom": 370.84942626953125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 31,
+          "y": 599.4375,
+          "width": 343,
+          "height": 540.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-vi-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "vi",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "vi",
+          "dir": "ltr",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 110,
+            "right": 947,
+            "top": 322.5045471191406,
+            "bottom": 366.5045471191406,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 959,
+            "right": 1215,
+            "top": 322.5045471191406,
+            "bottom": 366.5045471191406,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 1227,
+            "right": 1330,
+            "top": 322.5045471191406,
+            "bottom": 366.5045471191406,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 111,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-he-320",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "he",
+        "width": 320,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "he",
+          "dir": "rtl",
+          "width": 320,
+          "innerWidth": 320
+        },
+        "controls": [
+          {
+            "left": 17,
+            "right": 303,
+            "top": 338.3118591308594,
+            "bottom": 382.3118591308594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 110,
+            "right": 303,
+            "top": 390.3118591308594,
+            "bottom": 434.3118591308594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "16px"
+          },
+          {
+            "left": 17,
+            "right": 102,
+            "top": 390.3118591308594,
+            "bottom": 434.3118591308594,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 17,
+          "y": 441.1875,
+          "width": 286,
+          "height": 345
+        },
+        "firstCard": {
+          "x": 18,
+          "y": 807.1875,
+          "width": 284,
+          "height": 527.1875
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-he-768",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "he",
+        "width": 768,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "he",
+          "dir": "rtl",
+          "width": 768,
+          "innerWidth": 768
+        },
+        "controls": [
+          {
+            "left": 30,
+            "right": 738,
+            "top": 270.8487854003906,
+            "bottom": 314.8487854003906,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 127,
+            "right": 738,
+            "top": 326.8487854003906,
+            "bottom": 370.8487854003906,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 30,
+            "right": 115,
+            "top": 326.8487854003906,
+            "bottom": 370.8487854003906,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 30,
+          "y": 382.4375,
+          "width": 708,
+          "height": 196
+        },
+        "firstCard": {
+          "x": 394,
+          "y": 599.4375,
+          "width": 343,
+          "height": 540.765625
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL10-FILTER-he-1440",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "No horizontal overflow; search/select/filter height44+, pill shape; expanded fields do not cover cards; Escape closes and restores focus.",
+      "actual": {
+        "locale": "he",
+        "width": 1440,
+        "status": "PASS",
+        "errors": [],
+        "document": {
+          "lang": "he",
+          "dir": "rtl",
+          "width": 1440,
+          "innerWidth": 1440
+        },
+        "controls": [
+          {
+            "left": 475,
+            "right": 1330,
+            "top": 322.6759033203125,
+            "bottom": 366.6759033203125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 207,
+            "right": 463,
+            "top": 322.6759033203125,
+            "bottom": 366.6759033203125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          },
+          {
+            "left": 110,
+            "right": 195,
+            "top": 322.6759033203125,
+            "bottom": 366.6759033203125,
+            "height": 44,
+            "radius": "999px",
+            "fontSize": "14px"
+          }
+        ],
+        "panel": {
+          "x": 110,
+          "y": 378.4375,
+          "width": 1220,
+          "height": 107
+        },
+        "firstCard": {
+          "x": 936.34375,
+          "y": 506.4375,
+          "width": 392.65625,
+          "height": 517.703125
+        }
+      },
+      "environment": "loopback-original-app-responsive-viewport",
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "evidence": [
+        "library-layout/results.json"
+      ],
+      "limits": "Viewport emulation; not physical-device or all-screen accessibility acceptance."
+    },
+    {
+      "id": "TQL05-EDITOR-1",
+      "task": "1221203427928719",
+      "status": "PASS",
+      "expected": "Create account in original UI, receive isolated verification code, verify and log in.",
+      "actual": {
+        "name": "signup-email-code-login",
+        "status": "PASS"
+      },
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "environment": "isolated-synthetic-account-real-ui-and-api",
+      "evidence": [
+        "editor-results.json",
+        "editor-second-slide-reloaded.png"
+      ],
+      "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
+    },
+    {
+      "id": "TQL05-EDITOR-2",
+      "task": "1221203671100607",
+      "status": "PASS",
+      "expected": "Selected second question matches sidebar and original native canvas.",
+      "actual": {
+        "name": "selected-second-slide-matches-edit-panel-and-native-canvas",
+        "status": "PASS"
+      },
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "environment": "isolated-synthetic-account-real-ui-and-api",
+      "evidence": [
+        "editor-results.json",
+        "editor-second-slide-reloaded.png"
+      ],
+      "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
+    },
+    {
+      "id": "TQL05-EDITOR-3",
+      "task": "1221203671100607",
+      "status": "PASS",
+      "expected": "Original composite PUT200 persists edited second question and answer, preserving first.",
+      "actual": {
+        "name": "save-second-slide-200-persisted-with-first-unchanged",
+        "status": "PASS"
+      },
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "environment": "isolated-synthetic-account-real-ui-and-api",
+      "evidence": [
+        "editor-results.json",
+        "editor-second-slide-reloaded.png"
+      ],
+      "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
+    },
+    {
+      "id": "TQL05-EDITOR-4",
+      "task": "1221203671100607",
+      "status": "PASS",
+      "expected": "Reload from actual server retains edited question and answer.",
+      "actual": {
+        "name": "reload-retains-edited-question-answer-and-selection",
+        "status": "PASS"
+      },
+      "version": {
+        "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+        "reusedCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+        "testedRenderer": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3365114,
+            "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501728,
+            "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+          }
+        ],
+        "testedBuildDescription": "Base plus reused afb excluding old generated pins, plus three existing uncommitted design filter/CSS files. Later source-only copy/locale/MarketingSite changes require final integrator build and browser retest."
+      },
+      "environment": "isolated-synthetic-account-real-ui-and-api",
+      "evidence": [
+        "editor-results.json",
+        "editor-second-slide-reloaded.png"
+      ],
+      "limits": "Mail intercepted in disposable fixture; no real mail deliverability or production-account claim."
+    },
+    {
+      "id": "TQL06-ORIGINAL-SCHOOL-ART",
+      "task": "1221203427929009",
+      "status": "BLOCKED",
+      "expected": "School Files uses the exact owner-approved original artwork.",
+      "actual": "Current public school design differs from the requested original. No attachments were returned for the three queried requirement/source tasks. Exact approved original art identity has not been established. No substitute generated.",
+      "evidence": [
+        "../product-findings.md"
+      ]
+    },
+    {
+      "id": "TQL06-ORIGINAL-STORY-ART",
+      "task": "1221203427929009",
+      "status": "BLOCKED",
+      "expected": "Story Builder uses the four original Creating Worlds images requested in1221203291260953.",
+      "actual": "Generic story theme and text-only answers currently used. reference-story source lists background/logo+audio and explicitly excludes sample choice images; cannot establish requested four original images.",
+      "evidence": [
+        "../product-findings.md"
+      ]
+    },
+    {
+      "id": "TQL09-ALL-THEME-SCENES",
+      "task": "1221203671118185",
+      "status": "NOT_RUN",
+      "expected": "All36registered theme versions by15slots, motion/audio independently measured.",
+      "actual": "Bounded opening/first-question smoke only. Root registry tracks540theme-slot cells separately.",
+      "evidence": [
+        "theme-inventory.json"
+      ]
+    },
+    {
+      "id": "TQL10-PHYSICAL-SAFARI-IOS",
+      "task": "1221203621258527",
+      "status": "NOT_RUN",
+      "expected": "Actual physicalSafari/iOS acceptance.",
+      "actual": "LinuxWebKit only; no physical-device claim.",
+      "evidence": []
+    },
+    {
+      "id": "TQL10-WEBKIT-COLD-LOAD",
+      "task": "1221203621258527",
+      "status": "PASS",
+      "expected": "Original native Big12 renderer eventually mounts with successful actual resource responses.",
+      "actual": "READY20423ms in independent45s diagnostic under shared host load. Earlier15s timeout kept; no approved SLA asserted.",
+      "evidence": [
+        "webkit-diagnostic.json",
+        "webkit-diagnostic.png"
+      ],
+      "limits": "Compatibility opening only, no full-browser parity or acceptable performance claim."
+    },
+    {
+      "id": "TQL06-NATIVE-CSS-FAULT-DETECTION",
+      "task": "1221203427929009",
+      "status": "PASS",
+      "expected": "Normal native-ready acceptance must fail when both required CSS serving routes intentionally return404 in isolated browser.",
+      "actual": [
+        {
+          "name": "normal native-ready acceptance fails for missing required CSS",
+          "status": "PASS"
+        }
+      ],
+      "evidence": [
+        "preview-mutation-results.json",
+        "preview-mutation-detected.png"
+      ],
+      "environment": "explicit negative fault injection; no simulated positive production claim"
+    },
+    {
+      "id": "TQL06-NATIVE-CSS-RETRY",
+      "task": "1221203427929009",
+      "status": "FAIL",
+      "expected": "Try again after removing isolated CSS fault restores original native renderer.",
+      "actual": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('[data-native-application-preview][data-preview-ready=\"true\"]')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('[data-native-application-preview][data-preview-ready=\"true\"]') with timeout 15000ms\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]')\n",
+      "evidence": [
+        "preview-mutation-results.json",
+        "preview-mutation-failure.png"
+      ],
+      "limits": "15s timeout during shared host instability; recovery not accepted."
+    }
+  ],
+  "coverageLimits": [
+    "TQL01: reset/OAuth/revocation/client invitations/delete/two-tenant journeys not run by this lane.",
+    "TQL05: full question formats, imports/export, undo/redo, stale save/conflict/network and all scene selections not run.",
+    "TQL06: all11template installation/use/playfullroundtrip not run; exact original artwork blocked.",
+    "TQL09: all theme×scene×audio cells not run; no human listening.",
+    "TQL10: allroutes/modals/zoom/screenreader/physical devices not run."
+  ],
+  "evidenceRoot": "docs/quality-lab/product-evidence-20261207",
+  "report": "docs/quality-lab/product-findings.md",
+  "evidenceManifest": "docs/quality-lab/product-evidence-sha256.json",
+  "counts": {
+    "PASS": 43,
+    "FAIL": 2,
+    "BLOCKED": 2,
+    "NOT_RUN": 2
+  },
+  "sourceAcceptance": "Source unit/type/style results apply to final scoped changes. Browser results apply only to the build described in version.testedBuildDescription; final integrated build requires retest."
+}

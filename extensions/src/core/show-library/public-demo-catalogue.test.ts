@@ -139,11 +139,33 @@ describe("published gallery games", () => {
       expect(questionCards.map(({ question }) => question)).toEqual(
         game.questions,
       )
-      expect(
-        questionCards
-          .flatMap((card) => card.answers)
-          .every((answer) => !answer.imageUrl),
-      ).toBe(true)
+      const registry = createShowThemeRegistry()
+      const permitted = new Set(
+        registry
+          .list()
+          .flatMap((theme) => theme.assets.map((asset) => asset.url)),
+      )
+      for (const number of game.photos) {
+        const card = questionCards[number - 1]
+        expect(
+          Boolean(
+            card.media?.type === "image" ||
+            card.answers.every(
+              (answer) => answer.imageUrl && answer.display !== "text",
+            ),
+          ),
+          game.id + ":" + number,
+        ).toBe(true)
+      }
+      for (const card of questionCards) {
+        for (const url of [
+          card.media?.url,
+          ...card.answers.map((a) => a.imageUrl),
+        ].filter(Boolean)) {
+          expect(permitted.has(url!), url).toBe(true)
+          expect(url).toMatch(/^\/tadazz-show\/gallery\//)
+        }
+      }
       expect(JSON.stringify(show)).not.toMatch(
         /Freund|Castlewood|Spielman|\bChani\b|\bChanie\b|\/media\//iu,
       )

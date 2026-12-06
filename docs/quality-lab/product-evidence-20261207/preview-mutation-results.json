@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-06T22:29:27.346Z",
+  "browser": "156.0.8078.4",
+  "evidenceType": "isolated browser failure injection then real resource recovery",
+  "fault": {
+    "kind": "known missing native CSS",
+    "path": "required native CSS on API and public fallback",
+    "hits": [
+      "http://127.0.0.1:39521/api/extensions/preview/public-runtime/fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6/renderer.css",
+      "http://127.0.0.1:39521/tadazz-application-runtime/renderer.css"
+    ],
+    "status": 404
+  },
+  "checks": [
+    {
+      "name": "normal native-ready acceptance fails for missing required CSS",
+      "status": "PASS"
+    }
+  ],
+  "originalAcceptanceFailure": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('[data-native-application-preview][data-preview-ready=\"true\"]')\nExpected: visible\nTimeout: 1200ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('[data-native-application-preview][data-preview-ready=\"true\"]') with timeout 1200ms\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]')\n",
+  "status": "FAIL",
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('[data-native-application-preview][data-preview-ready=\"true\"]')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('[data-native-application-preview][data-preview-ready=\"true\"]') with timeout 15000ms\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]')\n",
+  "buttons": [
+    "Ready-made games",
+    "Create a game",
+    "How it works",
+    "Pricing",
+    "Custom shows",
+    "Collapse",
+    "Close",
+    "View game",
+    "Play demo",
+    "Ready-made games",
+    "Create a game",
+    "How it works",
+    "Pricing",
+    "Custom shows",
+    "Contact",
+    "Help"
+  ]
+}

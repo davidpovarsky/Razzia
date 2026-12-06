@@ -671,10 +671,10 @@ const definitions: Definition[] = [
   },
   {
     id: "classroom",
-    title: "The Class Files",
+    title: "School Files",
     category: "Trivia",
     time: "10–20 min",
-    desc: "A ready-to-play classroom adventure mixing maths, language, science and a final reflection. Designed for ages 8–12.",
+    desc: "An interactive classroom quiz covering maths, English and science.",
     audience: ["Schools", "Children"],
     themeId: "school-files",
     themeName: "School Files",
@@ -753,6 +753,8 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
         coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
       } else if (isOriginalThemeId(item.themeId)) {
         coverUrl = `/tadazz-show/originals/${item.themeId}/poster.png`
+      } else if (item.id === "the-big-12") {
+        coverUrl = "/tadazz-show/gallery/the-big-12-poster.webp"
       } else if (item.id === "great-guessoff") {
         coverUrl = "/tadazz-show/v4/show-stage.webp"
       }

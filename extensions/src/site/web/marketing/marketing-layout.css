@@ -188,3 +188,62 @@
   color: var(--tds-action);
   flex: none;
 }
+
+/* Responsive navigation: keep the primary CTA separate from navigation links,
+   avoid a duplicate login action on tablet, and never widen the viewport. */
+.tds-scope[data-platform-scope="platform.marketing"] .header-inner {
+  min-width: 0;
+}
+.tds-scope[data-platform-scope="platform.marketing"] .header-actions {
+  min-width: 0;
+  flex-shrink: 0;
+}
+.tds-scope[data-platform-scope="platform.marketing"] .mobile-nav {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tds-space-2);
+}
+.tds-scope[data-platform-scope="platform.marketing"] .mobile-nav > .text-btn {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  min-height: var(--tds-button-min-height);
+}
+.tds-scope[data-platform-scope="platform.marketing"]
+  .mobile-nav
+  > .mobile-login {
+  grid-column: 1 / -1;
+  justify-content: center;
+  min-height: var(--tds-button-min-height);
+}
+@media (min-width: 601px) {
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .mobile-nav
+    > .mobile-login {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .tds-scope[data-platform-scope="platform.marketing"] .header-inner {
+    gap: 8px;
+  }
+  .tds-scope[data-platform-scope="platform.marketing"] .header-inner > .brand {
+    width: clamp(90px, 30vw, 120px);
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions
+    > .header-join {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions
+    > .mobile-menu {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 8px;
+    justify-content: center;
+  }
+}

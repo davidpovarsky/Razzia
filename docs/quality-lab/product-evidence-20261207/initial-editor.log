@@ -1,0 +1,4 @@
+TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Create account', exact: true })
+

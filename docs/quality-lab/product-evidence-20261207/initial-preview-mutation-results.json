@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T22:23:02.524Z",
+  "browser": "156.0.8078.4",
+  "evidenceType": "isolated browser failure injection then real resource recovery",
+  "fault": {
+    "kind": "known missing native CSS",
+    "path": "/tadazz-application-runtime/renderer.css",
+    "status": 404
+  },
+  "checks": [],
+  "status": "FAIL",
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Preview unavailable', { exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Preview unavailable', { exact: true }) with timeout 15000ms\n  - waiting for getByText('Preview unavailable', { exact: true })\n",
+  "buttons": [
+    "Ready-made games",
+    "Create a game",
+    "How it works",
+    "Pricing",
+    "Custom shows",
+    "Collapse",
+    "Close",
+    "View game",
+    "Play demo",
+    "Ready-made games",
+    "Create a game",
+    "How it works",
+    "Pricing",
+    "Custom shows",
+    "Contact",
+    "Help"
+  ]
+}

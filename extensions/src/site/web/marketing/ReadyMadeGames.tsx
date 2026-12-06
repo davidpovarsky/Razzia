@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { SlidersHorizontal } from "lucide-react"
 import {
   audienceChoices,
@@ -53,6 +53,9 @@ export function ReadyMadeGames({
     siteLanguages.find(
       (l) => l === (i18n.resolvedLanguage ?? i18n.language).split("-")[0],
     ) ?? "en"
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const filterPanelId = useId()
+  const filterTrigger = useRef<HTMLButtonElement>(null)
   const [filters, setFilters] = useState(() => ({
     ...readFilters(),
     ...(occasion !== undefined
@@ -110,7 +113,17 @@ export function ReadyMadeGames({
   ].filter(Boolean).length
   return (
     <section className="ready-made-gallery" aria-label={t("Ready-made games")}>
-      <div className="store-tools">
+      <div
+        className="store-tools"
+        onKeyDown={(event) => {
+          if (filtersOpen && event.key === "Escape") {
+            event.stopPropagation()
+            event.preventDefault()
+            setFiltersOpen(false)
+            filterTrigger.current?.focus()
+          }
+        }}
+      >
         <label className="searchbox">
           <input
             type="search"
@@ -149,15 +162,27 @@ export function ReadyMadeGames({
           </select>
         </label>
 
-        <details className="catalogue-extra-filters">
-          <summary>
-            <SlidersHorizontal size={16} aria-hidden="true" />
-            {t("Filters")}
-            {activeExtraCount > 0 && (
-              <span className="filter-count">{activeExtraCount}</span>
-            )}
-          </summary>
-          <div className="catalogue-filter-fields">
+        <SiteButton
+          ref={filterTrigger}
+          className="catalogue-filter-trigger"
+          variant="secondary"
+          aria-expanded={filtersOpen}
+          aria-controls={filtersOpen ? filterPanelId : undefined}
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          {t("Filters")}
+          {activeExtraCount > 0 && (
+            <span className="filter-count">{activeExtraCount}</span>
+          )}
+        </SiteButton>
+        {filtersOpen && (
+          <div
+            className="catalogue-filter-fields"
+            id={filterPanelId}
+            role="group"
+            aria-label={t("Filters")}
+          >
             <label>
               {t("Duration")}
               <select
@@ -212,7 +237,8 @@ export function ReadyMadeGames({
               </select>
             </label>
             <SiteButton
-              className="text-btn"
+              className="catalogue-clear-filters"
+              variant="secondary"
               onClick={() =>
                 setFilters((f) => ({ ...f, ...defaultExtraFilters }))
               }
@@ -220,7 +246,7 @@ export function ReadyMadeGames({
               {t("Clear filters")}
             </SiteButton>
           </div>
-        </details>
+        )}
       </div>
       <div className="store-grid">
         {games.map((game) => (

@@ -1,0 +1,17 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [32m✓[39m src/site/tests/locales.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 677[2mms[22m[39m
+ [32m✓[39m src/site/tests/product-release-copy.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m src/site/tests/public-preview-retry.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+ [32m✓[39m src/core/show-library/public-demo-catalogue.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 2210[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m62 passed[39m[22m[90m (62)[39m
+[2m   Start at [22m 22:15:50
+[2m   Duration [22m 7.44s[2m (transform 49%, import 28%, tests 22%, worker 1%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 6.81s[39m[2m · 49% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

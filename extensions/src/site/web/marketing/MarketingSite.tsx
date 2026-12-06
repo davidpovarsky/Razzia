@@ -337,10 +337,16 @@ export function MarketingSite() {
                 </>
               ) : (
                 <>
-                  <SiteLink href="/login" primary>
+                  <SiteLink
+                    className="btn btn-outline mobile-login"
+                    href="/login"
+                  >
                     {t("Log in")}
                   </SiteLink>
-                  <SiteLink className="btn btn-primary" href="/signup">
+                  <SiteLink
+                    className="btn btn-primary mobile-signup"
+                    href="/signup"
+                  >
                     {t("Sign up free")}
                   </SiteLink>
                 </>

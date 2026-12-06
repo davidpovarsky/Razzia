@@ -1,6 +1,7 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
 import content from "./celebration-game-content.json" with { type: "json" }
 import { poll, quiz } from "./public-demo-authoring"
+import { celebrationMedia } from "./celebration-media"
 
 export const celebrationGames = content
 
@@ -64,15 +65,33 @@ export function celebrationShow(
       const card = isPoll
         ? poll(key, question, { answers })
         : quiz(key, question, { answers, correct: knownAnswer ?? 1 })
+      const visual = celebrationMedia(game.id, number)
       cards.push({
         ...card,
+        ...(visual?.question
+          ? { media: { type: "image" as const, url: visual.question } }
+          : {}),
+        ...(visual?.choices
+          ? {
+              answers: card.answers.map((answer, index) => ({
+                ...answer,
+                display: visual.imageOnly
+                  ? ("image" as const)
+                  : ("both" as const),
+                imageUrl: visual.choices![index],
+                alt: visual.imageOnly
+                  ? `Example image ${index + 1}: ${answer.text}`
+                  : answer.text,
+              })),
+            }
+          : {}),
         category: title,
         ...(editable && !isPoll && knownAnswer === undefined
           ? {
               note: [
                 "Replace example choices and confirm the correct answer before hosting.",
                 game.photos.includes(number)
-                  ? "Add approved images or rewrite this as a text question."
+                  ? "Replace the supplied example images with approved event photos before hosting."
                   : "",
                 game.privateKeys.includes(number)
                   ? "Ask the celebrant privately for the answer before the event."
@@ -127,7 +146,10 @@ export function celebrationShow(
     format: "tada-show",
     version: 1,
     title: game.title,
-    posterUrl: `/tadazz-show/gallery/${game.id}-backdrop.png`,
+    posterUrl:
+      game.id === "the-big-12"
+        ? "/tadazz-show/gallery/the-big-12-poster.webp"
+        : `/tadazz-show/gallery/${game.id}-backdrop.png`,
     baseGameMode: "quiz",
     defaults: { showTheme: { id: game.id, version: "1.0.0", overrides: {} } },
     settings: [],

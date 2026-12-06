@@ -509,11 +509,14 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       (style.useClassicArtwork
         ? asset.name === "story-builder-poster"
         : asset.name === `${backdrop}-backdrop`) ||
+      (style.id === "the-big-12" && asset.name === "the-big-12-poster") ||
       (style.catalogueId === "picture" &&
         asset.name.startsWith("picture-") &&
         asset.name !== "picture-backdrop") ||
       (style.id in celebrationNames &&
-        asset.name.startsWith(`${style.id}-example-`)),
+        (asset.name.startsWith(`${style.id}-example-`) ||
+          (style.id === "birthday-spotlight" &&
+            asset.name.startsWith("the-big-12-example-child-")))),
   )
   theme.assets.push(
     ...extras.map((asset) => ({
@@ -534,7 +537,8 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   if (style.useClassicArtwork) {
     theme.posterAssetId = "gallery-story-builder-poster"
   } else {
-    theme.posterAssetId = backdropId
+    theme.posterAssetId =
+      style.id === "the-big-12" ? "gallery-the-big-12-poster" : backdropId
     theme.adapterAssets.questionBackdrop = backdropId
     theme.adapterAssets.showBackdrop = backdropId
   }

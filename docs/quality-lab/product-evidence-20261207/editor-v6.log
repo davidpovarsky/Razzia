@@ -1,0 +1,5 @@
+signup-email-code-login PASS
+selected-second-slide-matches-edit-panel-and-native-canvas PASS
+save-second-slide-200-persisted-with-first-unchanged PASS
+reload-retains-edited-question-answer-and-selection PASS
+store http://127.0.0.1:39521/studio/store []

@@ -1,0 +1,14 @@
+{"id":"great-guessoff","status":"FAIL","errors":[],"failures":[{"url":"http://127.0.0.1:39521/branding/theme.json","status":404}],"publicPayload":{"status":200,"sha256":"7654a5e1e57ef213b7070900fb509413642a75b2ae7b45d4a5fd82ae723bf7b9"},"revision":"bb0854cc77ec4e92a2d9826d94cc5c1ea2dc3508f5dd6ee3491730a6facc3a39","questionCount":5,"error":"TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]') to be visible\n","elapsedMs":31840}
+{"id":"story","status":"FAIL","errors":[],"failures":[{"url":"http://127.0.0.1:39521/branding/theme.json","status":404}],"publicPayload":{"status":200,"sha256":"b80591257164e09683642d19b876b8041786dc97785770bbf13cbbbca3bc430d"},"revision":"84f3de17bf6338331c07a0d74617505eaf23f9fb204ab174c100377a51b7c4af","questionCount":10,"error":"TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]') to be visible\n","elapsedMs":32120}
+{"id":"family-mixup","status":"PASS","errors":[],"failures":[{"url":"http://127.0.0.1:39521/branding/theme.json","status":404}],"publicPayload":{"status":200,"sha256":"7b22a68c7bb20e24211a38241027ebaab052e06e6167094d1ad075fa19e24997"},"revision":"1d8242eac8d10f6deec6be5c2abe3f9846eecab1f5c6fb1e83a5b1995b3bcbd6","questionCount":48,"openedNative":true,"initialPhase":"opening","firstQuestion":"The whole family is finally ready to leave the house. What happens next?","phase":"question","images":[{"src":"/tadazz-show/v4/tadazz-brand-logo.png","complete":true,"width":1983},{"src":"/tadazz-show/family-mixup/family-emblem-jewish-20261203.webp","complete":true,"width":1302},{"src":"/tadazz-show/v4/tadazz-brand-logo.png","complete":true,"width":1983},{"src":"/tadazz-show/v4/tadazz-brand-logo.png","complete":true,"width":1983}],"closed":true,"elapsedMs":34063}
+{"id":"perfect-pair","status":"FAIL","errors":[],"failures":[{"url":"http://127.0.0.1:39521/branding/theme.json","status":404}],"publicPayload":{"status":200,"sha256":"e1d9413f1825870b259251b89c68d22b0c7f7a2c822a853cd035ac9caaf80cd9"},"revision":"1a29db4c76d792dd3e99891cd34fa62ffbe4a828194e1e8657abbc1b1d0a478c","questionCount":20,"error":"TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]') to be visible\n","elapsedMs":19028}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browser.newPage: Target page, context or browser has been closed
+    at /mnt/development/projects/tadazz-tql-product-20261207/extensions/qa/product-public-preview.mjs:10:27 {
+  log: []
+}
+
+Node.js v24.22.0

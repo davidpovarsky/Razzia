@@ -1,0 +1,508 @@
+{
+  "generatedAt": "2026-12-06T22:38:21.616300+00:00",
+  "algorithm": "sha256",
+  "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "purpose": "Immutable evidence paths and bytes; no auth tokens, cookies, real customer records or call recordings included. Synthetic browser fixtures only.",
+  "files": [
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/api-server.log",
+      "bytes": 56,
+      "sha256": "9b6acd25a5d45ac44d1c42dcc738055972f9cb0b7f487d91979c4cc7af9c376a"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/big12-after.png",
+      "bytes": 463769,
+      "sha256": "a237f80a2a57e53a2772c533866d6ea6979c5aba09058fb2917b74de529641b9"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/build-preview.log",
+      "bytes": 2632,
+      "sha256": "6a84a71863c0c7fc6501833538d5cac459b145e1583359ae7755cd701d138650"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/build-site.log",
+      "bytes": 12794,
+      "sha256": "aed5b68cf7240019afda33452721052d9745b2b3e98805edd70016165804d92b"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/candidate-preview-manifest-tested.json",
+      "bytes": 1754,
+      "sha256": "31242fff8f4eb545f2b82a05cb9ebd37f3bdc2073575d1a1ce9e8281895b40f1"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/copy-before.log",
+      "bytes": 14010,
+      "sha256": "45c17ab80a042ebff14a421d72b6f28a67a0c599af66f0a3bce04174207b3f4f"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-results.json",
+      "bytes": 797,
+      "sha256": "394537ee96a0c58626a50f167dcb4df1d4d500d13ad93f8b95367dc6c2c7b367"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-second-slide-reloaded.png",
+      "bytes": 603000,
+      "sha256": "e7174954ca4c40f12902e38c51a1b13396699fe62392ceebf45b4be69ec5a614"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-v2.log",
+      "bytes": 330,
+      "sha256": "092388e3956054f6e2edfb2044c870111bb9c4e6a5ea16e6c17f661bf5336cdf"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-v3.log",
+      "bytes": 443,
+      "sha256": "8848d6d497d0f08528c88055ab57fedc410bbbf6aaee4af835079f9e16a78111"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-v4.log",
+      "bytes": 364,
+      "sha256": "ebe6e56bce37b1319d65714d7b2a3b61a065b99f96efbaf31e8dfef487076e98"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-v5.log",
+      "bytes": 329,
+      "sha256": "deba5ff989b141fe0d0b5277e933cb221abf1688e1c155c38b59e6e8b1a1370a"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/editor-v6.log",
+      "bytes": 253,
+      "sha256": "78e427faf46ffba4aeb0de4840c763c41f2a7788bbde561919701566cb602322"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/fifth-editor-failure.png",
+      "bytes": 605366,
+      "sha256": "cbf7796d0902f01b5e5a8d8f8ab1be037d8e876e4ff3158bcebc06343e364d08"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/fifth-editor-results.json",
+      "bytes": 3217,
+      "sha256": "c906d19f8754b554d6d1ad4c1a4054a032b8e324cb9122fc27a2992bfc5f09c5"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/focused-tests-fixed.log",
+      "bytes": 1190,
+      "sha256": "fe20a6285f09e326fef5f7e40f97b07c2e516ebd3d9c3d901f430d94f6230029"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/focused-tests.log",
+      "bytes": 4822,
+      "sha256": "e6a236c08d2516afd06b281ad211b90e50f8799f71a48cf0139eb84d93fc4d57"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/format-harness.log",
+      "bytes": 268,
+      "sha256": "27f17eb848c1a8279cfbe56d050496bfa69d847372d99f6fbc20db3e48463600"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/format.log",
+      "bytes": 418,
+      "sha256": "d1d6663c7f620a7b0f863798d17bb47453010f8fd99ebd9cb6c58e976c94070b"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/fourth-editor-failure.png",
+      "bytes": 579722,
+      "sha256": "4149b660e017f214605e9b788ea21d56025341fd3d842d0f46b5020261e5f0a1"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/fourth-editor-results.json",
+      "bytes": 3047,
+      "sha256": "5bfb60f17044ec83963f42ff1536737c363a0e83779c94c212ae7b24963a6a7f"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-editor-failure.png",
+      "bytes": 140380,
+      "sha256": "b7df8af10e93b060216694316b81337a73e618b3a8229e71dd44adc6ec6d4523"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-editor-results.json",
+      "bytes": 396,
+      "sha256": "8df27bb5d5c480b60709732c41e538bc5ac8f73d121c0310e934049362f4b5b2"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-editor.log",
+      "bytes": 143,
+      "sha256": "7cb83dc1538f488660ad8a742ba0128daf7d5e847c2b3fc8a64b87b19fa2a392"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-preview-mutation-failure.png",
+      "bytes": 49651,
+      "sha256": "c4232afe4f39ad22e6f74739f58e6877bab98229537a65c5289e59d1256c9986"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-preview-mutation-results.json",
+      "bytes": 995,
+      "sha256": "31961806389f300a7dbbb405f55995347eb75bc2242d09e0b49ad060767d8586"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-public-preview-results.json",
+      "bytes": 2104,
+      "sha256": "cbea4c9184e9e351c375261aea390060a18fdc3336702e8c71946ae007649f57"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/initial-public-preview.log",
+      "bytes": 2666,
+      "sha256": "0c0305a7f9bc130f26df8feb9e87396a1ad06fcc795f6dbd6a4bb4646bffa4bd"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/inspect-browser-provisioned.log",
+      "bytes": 472,
+      "sha256": "8430976f55be7626c4b4229545062c07cdac8f3e3ba5fe2c17b15ff89ce7c7ac"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/inspect-diagnostic.log",
+      "bytes": 388,
+      "sha256": "20861b00a66a023d9cf1fa2411386558fb5beeb8e31d274b65512d17612e012a"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/inspect.log",
+      "bytes": 1226,
+      "sha256": "8cb0324f0f29a6a84e8fd4c7b90a6764bb1f34c9ecafd52271456adce066c893"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/en-1440.png",
+      "bytes": 484673,
+      "sha256": "86c54a72f63c0d0299de65d68fd369cd6db3707d98185f87299802bb871279ce"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/en-320.png",
+      "bytes": 109712,
+      "sha256": "0e05c253278e28406f2fba3a283bc92e7a45af282e504126c1ec7ed86f9c16b5"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/en-768.png",
+      "bytes": 317246,
+      "sha256": "49f795c3a2ae0c6e51085af82db5f6a2897107d77e25d100124c819429a1827f"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/es-1440-failure.png",
+      "bytes": 488430,
+      "sha256": "4e3ac89f6edd60547f87665a31760aa44dad5990acef85160347323e7c9b50e4"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/he-1440.png",
+      "bytes": 476494,
+      "sha256": "f06bb9493d9e675c0ba6c1de89590a3495b73325ac6a8da375969a9437434f9b"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/he-320.png",
+      "bytes": 106060,
+      "sha256": "cf95f160146748d5cd15e29b60c764bdb920017aa42a39319c061647cff49d7e"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/he-768.png",
+      "bytes": 262029,
+      "sha256": "65ed2eb3d79c9781137e49e024b4bb9c8994090695fcb2bf9a4bd8c3f6916a5c"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/ja-1440.png",
+      "bytes": 491012,
+      "sha256": "7de1e477485f6977c8435f16a2cc2ff022589dbe3b5063a33ff149ecb37b1e30"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/ja-320.png",
+      "bytes": 111032,
+      "sha256": "cdcf62032fbcd4b3684970aee175024b178e3a1a52189d8fe27d32e7ffbc32d1"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/ja-768.png",
+      "bytes": 318754,
+      "sha256": "4ec2a1033d5bad3f4ec6f1b2c65672978cbcc7c9a84a02c269f3173922d30b17"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout/results.json",
+      "bytes": 30552,
+      "sha256": "713b5a746a5dfe1d3a79c0a8a2ff6a2525e684188e9c07f20743ddf40c57cf8f"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout-es1440-repeat/es-1440-failure.png",
+      "bytes": 488430,
+      "sha256": "4e3ac89f6edd60547f87665a31760aa44dad5990acef85160347323e7c9b50e4"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout-es1440-repeat/results.json",
+      "bytes": 579,
+      "sha256": "c3aa547297c0eb3c69b68e760ef77c88f309b19e226add3c0ef821080c607de6"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout-es1440-repeat.log",
+      "bytes": 361,
+      "sha256": "96a51390fdabd6681e2b623224744060274b4f0d2718d3fe9340f07bb5c9997c"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/library-layout.log",
+      "bytes": 16606,
+      "sha256": "56bbd87d3360fa8722000d59b03d8d50411c2ff73778c41309feea859c941dee"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/mutation-initial-script.mjs",
+      "bytes": 2100,
+      "sha256": "6f0c37d0fd9f6e4e9c540e3498c3b1356c743c8121039cf353e614d8fcd3d028"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/native-locales-and-catalog-fixed.log",
+      "bytes": 6119,
+      "sha256": "68a1d445a0191ba734520921cc7c238f794c6cf0e9c4e3e80779fcfb8d583fdf"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/native-locales-before.log",
+      "bytes": 7165,
+      "sha256": "583a0e3fd754429f0673385a1866a54e43d2b4a0461b713d1fb430e590202273"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/pr4-smoke-successor.diff",
+      "bytes": 2653,
+      "sha256": "5ba7a98c751622774851baf1c955f8f779098ef530c40beba73acec365447c7d"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/pr4-successor-provenance.json",
+      "bytes": 1323,
+      "sha256": "49934c322400906de9682d896cfcb30e334d5b916030da48b8b1765c0c2413b8"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-family-mixup-failure.png",
+      "bytes": 52090,
+      "sha256": "35debe470434c9ca8a0d2ec1e7a9c5f8c346d95c25298d3c1a7580eb0036a97f"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-great-guessoff-failure.png",
+      "bytes": 51074,
+      "sha256": "2e3373d54e009ce4028e2c38f26311677e9bb508e9631a5f348da9d5fe325ef3"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-mutation-detected.png",
+      "bytes": 55404,
+      "sha256": "25c6c35b6fe83df2a3ad9443f0de4a6fd311815c69f6fd3deca80921154428bc"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-mutation-failure.png",
+      "bytes": 461942,
+      "sha256": "72336f856c48c0be7fc84914797913c97649ee63e5d2f2b7f7719ef70d8d2a45"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-mutation-fixed.log",
+      "bytes": 1693,
+      "sha256": "22c3cb5b97b887a5a71e5ae733b6368c811f10a7367bed95c0fb0faac2657f81"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-mutation-results.json",
+      "bytes": 1887,
+      "sha256": "d1bb4275c24dbd546f493ae51cac2f007e46836f54b7291965a35c829443bef2"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-mutation.log",
+      "bytes": 859,
+      "sha256": "1aa3322acf1f1be64b5c85a925e2c3a2a2f5d03d43ec8feb08230fc76d0afdf8"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/preview-story-failure.png",
+      "bytes": 51456,
+      "sha256": "fbd55b5282612129c4485cde103f7568085ed96c99c07a65cd91638b774e5a18"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-results.json",
+      "bytes": 3279,
+      "sha256": "d6e7f3379e4cb8d4804c5bb5c2ba5df21571133c7f7d747d19f873a06a2268a8"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-around-the-world.png",
+      "bytes": 498814,
+      "sha256": "3f1be3c41ad4d3d713c44ed1f59b1bd3c8795f63f9fe67e810d95c11a4d6b29d"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-birthday-spotlight.png",
+      "bytes": 781454,
+      "sha256": "630765cc73516939005c8c501d75e01ae68b6d0199295e17e6330899344fee06"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-classroom.png",
+      "bytes": 510378,
+      "sha256": "ed34fda4118437e1ab1406bc7ca145627d5d65ba367728f77cbe69680f4e6c5b"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-family-mixup.png",
+      "bytes": 538515,
+      "sha256": "401d3faf8eb4fb79a2c125b415454d5c22b59ff3da5d3a1c37478ef622ea5925"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-great-guessoff.png",
+      "bytes": 859983,
+      "sha256": "c0db5ccf7317449ae4fb2f4fa6c18ab9211781f5e29a0d50b4f363f692b9852a"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-number-quest.png",
+      "bytes": 457204,
+      "sha256": "35dcfbda905a39b8de16c72af8ab32ff375959634ccb85df5240498d1ab38957"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-perfect-pair.png",
+      "bytes": 825108,
+      "sha256": "7f586f643d75f725b98fe1adf9a65d22fa114c6ba4eed8b6e54ad1a7373e79d6"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-story.png",
+      "bytes": 821835,
+      "sha256": "4f279e8000131d5309b0c627e93204284f00795d61b63368fc3de26d0c4694bd"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-the-big-12.png",
+      "bytes": 913683,
+      "sha256": "0b73f119f57bcfc916e3e401552b6cad2e9e7766e24b6588376d37248330d86e"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-through-the-years.png",
+      "bytes": 473608,
+      "sha256": "bdcd7c215598bb32eb8958eb96155eae60bf5fb164f091c720623247a5c79e40"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/preview-time-travellers.png",
+      "bytes": 509280,
+      "sha256": "9c168063ad9a3e42322a326d7442e9bf1b858a4c49ec8bb0d60dff98243d3042"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2/public-preview-results.json",
+      "bytes": 14177,
+      "sha256": "b56d521d131bfa25b78ba795da0fb837239d928684f43b8c0819ae70bb50d5c7"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-v2.log",
+      "bytes": 9244,
+      "sha256": "383457fa35e3843bed54825e6b16aeac94d6d71a70377bcd0f8bf4dd6f5d0154"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-webkit/preview-family-mixup.png",
+      "bytes": 491432,
+      "sha256": "11ca4e7169ac8081a7fe5b60212f12d58b3b142e9accc1251867279a8d975661"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-webkit/preview-great-guessoff-failure.png",
+      "bytes": 52490,
+      "sha256": "376ddfbaaa6c808bee16cb5b12316cd417eaeacc78af49bdfba2028568d539b8"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-webkit/preview-story-failure.png",
+      "bytes": 752777,
+      "sha256": "71c012618816f528371288ea9b3aeb5f59e05fee272d5fe0b7eb7865dc137579"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-webkit/public-preview-results.json",
+      "bytes": 3545,
+      "sha256": "17231f85d23e756eac88c1e3832a0f4c243446b514112ddcad8751ffa81b0348"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/public-preview-webkit.log",
+      "bytes": 2741,
+      "sha256": "be8fe6221d1ff4d5df0a6b14d3cd8c1a47f0e31da344723bf00f6875271b69ba"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/reused-owner-dirty.patch",
+      "bytes": 12771,
+      "sha256": "580a02aa24af67445624d4c8938579e78fc6d28046da991f2eaf7961a1ab1941"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/second-editor-failure.png",
+      "bytes": 240382,
+      "sha256": "4bcb2df5735f8a045a53ae441619d2914cfde5abea438113790505eb1cb5fe3f"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/second-editor-results.json",
+      "bytes": 672,
+      "sha256": "203588643a817432745847582805412c5ce34c2c766f35bdd2b5b8ba44fef5eb"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/site-server.log",
+      "bytes": 510,
+      "sha256": "8b03145168923d79d470ebcfe69dedf4c1e602bb0242eccc8ac20e1b4333a9cf"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/studio-store.png",
+      "bytes": 26741,
+      "sha256": "a12cac38aea84bc72c65b8cb2337225042d92fab756305ab321bd6561eece17c"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/theme-inventory.json",
+      "bytes": 370294,
+      "sha256": "70bc2cba1e21f7aaf1fd46092cc80d8ce02535011bba7e234ab598f7090156d6"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/third-editor-failure.png",
+      "bytes": 579941,
+      "sha256": "0530111b0c95334b5e12a0b3f9b03fc43d5dcc7f0a9868e4346506b10965cdc9"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/third-editor-results.json",
+      "bytes": 3132,
+      "sha256": "7dc8f64dfb410bfb4f12d892fa23f04642190e77340f1ec4c731c7a3f3909625"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/typecheck-final.json",
+      "bytes": 208,
+      "sha256": "ce87887e7a08b6d242d4ffd1716c68c30a1c4c9071410cd153094e8d2ff70d52"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/typecheck-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/ui-catalog.log",
+      "bytes": 1059,
+      "sha256": "e15772baaa7c4a8552dcce0f8c9433918db2f1c82a2b217bbc6865e9773b2810"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/ui-checks.json",
+      "bytes": 3246,
+      "sha256": "1fe9698f3bf53837389f7ea93ad3651faf5e722fa605d47593a4f38900ff5ba8"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/ui-design.log",
+      "bytes": 1692,
+      "sha256": "6bb53e9026911d12054f03c9b8bfac3393557ca6b9035a18a650b39ddb83946c"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/ui-tokens.log",
+      "bytes": 27,
+      "sha256": "fea2b31a7e67f901620a92c3865ff4eacddf4f1f94a9c34172c75985c694e2ac"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/webkit-diagnostic.json",
+      "bytes": 6560,
+      "sha256": "c1a83e03fce16e79582f3f7d8a8427c1823b4661366dd783668bab013e8aef49"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/webkit-diagnostic.log",
+      "bytes": 4884,
+      "sha256": "2bd9c805a29a071b74b0c8659fc0c2d7446561b09b9961e0d21a91b29d7a4e0b"
+    },
+    {
+      "path": "docs/quality-lab/product-evidence-20261207/webkit-diagnostic.png",
+      "bytes": 510600,
+      "sha256": "5f9000d2961c88f702308c73081c5c65cf05ee1d094a2fd6889594ba555cf00f"
+    },
+    {
+      "path": "docs/quality-lab/product-findings.md",
+      "bytes": 13678,
+      "sha256": "2126ce395e5d8fb26906bb170dce762ea2e633b5cc0963c8b4338ce6500314fa"
+    },
+    {
+      "path": "docs/quality-lab/product-provenance.json",
+      "bytes": 1683,
+      "sha256": "7b9a258c0daa040d3a7d62e4d4293c429f625e20e64533365f28405192855025"
+    },
+    {
+      "path": "docs/quality-lab/product-scenarios.json",
+      "bytes": 105405,
+      "sha256": "d4d8474f066fbae47c64ef8a69df306ced6c6df20cc2ea530dc0501550bfd986"
+    },
+    {
+      "path": "docs/quality-lab/product-source-sha256.json",
+      "bytes": 23468,
+      "sha256": "7eb1af99805d55b7d39367ce807954e1540fe0876c263b1e6ba6b532ad7cd14e"
+    }
+  ]
+}

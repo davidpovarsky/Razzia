@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-06T22:18:23.923Z",
+  "browser": "156.0.8078.4",
+  "evidenceType": "original UI and API, isolated synthetic account",
+  "checks": [],
+  "errors": [],
+  "httpErrors": [],
+  "status": "FAIL",
+  "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Create account', exact: true })\n",
+  "body": "\n    \n  \n\n"
+}
