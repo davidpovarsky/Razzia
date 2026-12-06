@@ -46,13 +46,43 @@ const count = (value: unknown) =>
     ? value
     : undefined
 
-export function formatLobbyDialNumber(number: string) {
-  return number
-    .replace(/^(\+972)([57]\d|[23489])(\d{3})(\d{4})$/u, "$1 $2 $3 $4")
-    .replace(/^(\+44)(3\d{2})(\d{3})(\d{4})$/u, "$1 $2 $3 $4")
-    .replace(/^(\+44)(2\d)(\d{4})(\d{4})$/u, "$1 $2 $3 $4")
-    .replace(/^(\+44)(7\d{3})(\d{6})$/u, "$1 $2 $3")
-    .replace(/^(\+44)(1\d{3})(\d{6})$/u, "$1 $2 $3")
+/** Normalize recognized regional numbers only; leave unrelated or legacy values intact. */
+function regionalDialParts(number: string, country?: "il" | "uk") {
+  if (!/^[+0-9 ()-]+$/u.test(number)) return undefined
+  const compact = number.replace(/[ ()-]/gu, "").replace(/^00/u, "+")
+  const il = compact.match(/^\+972((?:[23489]\d{7}|[57]\d{8}))$/u)
+  if (il) return { country: "il" as const, national: il[1] }
+  const uk = compact.match(/^\+44([1-9]\d{9})$/u)
+  if (uk) return { country: "uk" as const, national: uk[1] }
+  // The regional map, not a guess from the local digits, identifies the country.
+  if (country === "il" && /^0(?:[23489]\d{7}|[57]\d{8})$/u.test(compact))
+    return { country, national: compact.slice(1) }
+  if (country === "uk" && /^0[1-9]\d{9}$/u.test(compact))
+    return { country, national: compact.slice(1) }
+  return undefined
+}
+
+export function formatLobbyDialNumber(
+  number: string,
+  international = false,
+  country?: "il" | "uk",
+) {
+  const parts = regionalDialParts(number, country)
+  if (!parts) return number
+  const { national } = parts
+  if (parts.country === "il") {
+    const areaLength = national.length === 9 ? 2 : 1
+    const area = national.slice(0, areaLength)
+    const exchange = national.slice(areaLength, -4)
+    const last = national.slice(-4)
+    return international ? `+972 ${area} ${exchange} ${last}` : `0${area}-${exchange}-${last}`
+  }
+  const grouped = national
+    .replace(/^(3\d{2})(\d{3})(\d{4})$/u, "$1 $2 $3")
+    .replace(/^(2\d)(\d{4})(\d{4})$/u, "$1 $2 $3")
+    .replace(/^(1(?:1\d|21|31|41|51|61|91))(\d{3})(\d{4})$/u, "$1 $2 $3")
+    .replace(/^([17]\d{3})(\d{6})$/u, "$1 $2")
+  return international ? `+44 ${grouped}` : `0${grouped}`
 }
 
 /** Format only explicit public dial-in numbers, never private roster contacts. */
@@ -62,13 +92,14 @@ export function displayLobbyDialNumbers(directory?: {
 }): string | undefined {
   const regional = directory?.dialNumbers
   const numbers = regional && typeof regional === "object" && !Array.isArray(regional)
-    ? ["il", "uk"].flatMap((country) => {
+    ? (["il", "uk"] as const).flatMap((country) => {
         const value = (regional as Record<string, unknown>)[country]
         return typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)
-          ? [formatLobbyDialNumber(value.trim())]
+          ? [formatLobbyDialNumber(value.trim(), true, country)]
           : []
       })
     : []
+  // A regional map means both regions were selected, even if one line is unavailable.
   if (numbers.length) return [...new Set(numbers)].join(" / ")
   const raw = typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
   return raw && raw.length <= 100 ? formatLobbyDialNumber(raw) : undefined

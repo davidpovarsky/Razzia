@@ -34,13 +34,13 @@ Object.assign(window, {
   pinThemes: themes,
   renderPinFixture: async (config: {
     id: string; version: string; role: "manager" | "spectator"; mode: "phone-only" | "both" | "web-only";
-    locked?: boolean; language?: "en" | "he"; settings?: boolean; region?: "il" | "uk"; roster?: boolean; showQr?: boolean;
+    locked?: boolean; language?: "en" | "he"; settings?: boolean; region?: "il" | "uk"; roster?: boolean; showQr?: boolean; singleRegion?: boolean;
   }) => {
     await i18n.changeLanguage(config.language ?? "en")
     document.documentElement.dir = config.language === "he" ? "rtl" : "ltr"
     const theme = resolveShowTheme({ selection: { id: config.id, version: config.version }, role: config.role })
     const backdrop = resolveThemeBackdrop(theme, "lobby")
-    const policy = { joinMode: config.mode, phoneRegion: config.region ?? "uk", showPin: config.mode === "web-only", showBothPhoneRegions: true, showQr: config.showQr ?? true } as const
+    const policy = { joinMode: config.mode, phoneRegion: config.region ?? "uk", showPin: config.mode === "web-only", showBothPhoneRegions: !config.singleRegion, showQr: config.showQr ?? true } as const
     const directory = projectLobbyJoin(policy, undefined, () => undefined,
       (region) => region === "uk" ? "+442079460000" : "+972795550000")
     const join = resolveRoomJoin({ origin: "https://tadazz.com", inviteCode: "246810", role: config.role, locked: config.locked ?? false, directory })

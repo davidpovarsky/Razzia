@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
 const repo = fileURLToPath(new URL("../../../", import.meta.url))
-const evidence = path.join(repo, ".unified-lobby-v3-evidence")
+const evidence = path.join(repo, ".unified-lobby-v4-evidence")
 fs.mkdirSync(evidence, { recursive: true })
 const webRequire = createRequire(path.join(repo, "packages/web/package.json"))
 const extRequire = createRequire(path.join(repo, "extensions/package.json"))
@@ -64,17 +64,25 @@ try {
     const separateRoster = !config.roster || Boolean(actual.cardBounds && actual.detailsBounds && actual.detailsBounds.y >= actual.cardBounds.bottom)
     const center = b => b.x + b.width / 2
     const noPhone = config.mode === "web-only"
-    const aligned = noPhone || (actual.lines.length === 2 && actual.lines[0].bounds && actual.lines[1].bounds && actual.phoneBounds && actual.pinBounds && Math.abs(center(actual.lines[0].bounds)-center(actual.lines[1].bounds)) < 2 && Math.abs(center(actual.phoneBounds)-center(actual.pinBounds)) < 2)
+    const dualAligned = (actual.lines.length === 2 && actual.lines[0].bounds && actual.lines[1].bounds && actual.phoneBounds && actual.pinBounds && Math.abs(center(actual.lines[0].bounds)-center(actual.lines[1].bounds)) < 2 && Math.abs(center(actual.phoneBounds)-center(actual.pinBounds)) < 2)
+    const singleAligned = actual.phoneBounds && actual.pinBounds && Math.abs(center(actual.phoneBounds)-center(actual.pinBounds)) < 2
+    const aligned = noPhone || (config.singleRegion ? singleAligned : dualAligned)
+    const formatOK = noPhone || (config.singleRegion ? actual.phone === (config.region === "il" ? "079-555-0000" : "020 7946 0000") : actual.lines.length === 2 && actual.lines[0].text.startsWith("+972") && actual.lines[1].text.startsWith("+44"))
     const qrExpected = config.mode !== "phone-only" && config.showQr !== false && !config.locked
     const qrOK = qrExpected ? actual.qr === "https://tadazz.com/game?pin=246810" : !actual.qr
     const websiteOK = config.mode === "phone-only" ? !actual.websiteBounds : actual.website === "tadazz.com/game" && actual.websiteBounds && actual.pinBounds && Math.abs(center(actual.pinBounds)-center(actual.websiteBounds)) < 2 && actual.websiteBounds.y >= actual.pinBounds.bottom-1
     const colorOK = noPhone || (actual.phoneColor && actual.pinColor && actual.phoneColor !== actual.pinColor)
-    const passed = Boolean(aligned && qrOK && websiteOK && colorOK && readable && separateRoster && actual.pin === expectedPin && actual.pinCount === 1 && (noPhone ? !actual.phoneBounds : projected.directory.pinRequired === true && geometry) && projected.directory.showPin === true)
+    const passed = Boolean(formatOK && aligned && qrOK && websiteOK && colorOK && readable && separateRoster && actual.pin === expectedPin && actual.pinCount === 1 && (noPhone ? !actual.phoneBounds : projected.directory.pinRequired === true && geometry) && projected.directory.showPin === true)
     const result = { ...config, passed, actual, directory: projected.directory }
     results.push(result)
     return result
   }
   for (const theme of themes) {
+    for (const region of ["il", "uk"]) {
+      const single = await inspect({ ...theme, role: "spectator", mode: "phone-only", region, singleRegion: true })
+      single.screenshot = theme.id + "--single-" + region + ".jpg"
+      await page.screenshot({path:path.join(evidence,single.screenshot),type:"jpeg",quality:88})
+    }
     for (const mode of ["phone-only", "both", "web-only"]) {
       const result = await inspect({ ...theme, role: "spectator", mode });
       const file = theme.id + "--" + mode + ".jpg";
@@ -110,7 +118,7 @@ try {
   const checkbox = page.getByRole("checkbox", { name: "Show room PIN", exact: true })
   const disabled = await checkbox.isDisabled(), checked = await checkbox.isChecked()
   results.push({ kind: "settings-legacy-false", passed: disabled && checked, disabled, checked })
-  const receipt = { sourceBase: "893c1fd9", scope: "Synthetic real presentation components; no actual PSTN or authenticated room", browser: await browser.version(), themes, tests: results.length, passed: results.filter((r) => r.passed).length, failed: results.filter((r) => !r.passed), pageErrors: errors, results }
+  const receipt = { sourceBase: "feca4c2d", scope: "Synthetic real presentation components; no actual PSTN or authenticated room", browser: await browser.version(), themes, tests: results.length, passed: results.filter((r) => r.passed).length, failed: results.filter((r) => !r.passed), pageErrors: errors, results }
   fs.writeFileSync(path.join(evidence, "browser-results.json"), JSON.stringify(receipt, null, 2) + "\n")
   console.log(JSON.stringify({ tests: receipt.tests, passed: receipt.passed, themes: themes.length, failures: receipt.failed, pageErrors: errors }))
   if (receipt.failed.length || errors.length) process.exitCode = 1
