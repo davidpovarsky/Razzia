@@ -1032,7 +1032,7 @@
       "independentHelp": "This screen does not inherit the theme backdrop. Game logic remains shared."
     },
     "title": "Show theme",
-    "classicDescription": "The current Goldy show with its original motion and assets.",
+    "classicDescription": "The signature Tadazz design, with bold colours, dynamic reveals and a celebratory finale.",
     "default": "Theme default",
     "inherited": "Inherited from show",
     "reset": "Use theme defaults",

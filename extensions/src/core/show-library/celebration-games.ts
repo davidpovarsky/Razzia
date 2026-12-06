@@ -104,6 +104,12 @@ export function celebrationShow(
     },
     {
       ...pause,
+      key: "final-podium",
+      kind: "leaderboard",
+      title: "Final podium",
+    },
+    {
+      ...pause,
       key: "celebration-finale",
       kind: "animation",
       preset: "grand-finale",

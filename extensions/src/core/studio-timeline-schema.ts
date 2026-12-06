@@ -660,6 +660,7 @@ export interface ActiveSceneData {
     entries: PublicRankEntry[]
     /** Server-derived authored timeline fact; never inferred from a title. */
     isFinal?: boolean
+    revealFromRank?: 3 | 5
   }
   interimResults?: PublicInterimResults | null
   answerRecap?: PublicAnswerRecap | null

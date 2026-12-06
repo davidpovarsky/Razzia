@@ -153,10 +153,12 @@ export interface TadazzStageHandle {
   showLeaderboard(
     entries: StageLeaderEntry[],
     title?: string,
+    revealFromRank?: 3 | 5,
   ): Promise<StageLeaderEntry[]>
   updateLeaderboard(
     entries: StageLeaderEntry[],
     title?: string,
+    revealFromRank?: 3 | 5,
   ): Promise<StageLeaderEntry[]>
   nextQuestion(data: StageQuestion): Promise<void>
   playZZWipe(onCovered?: () => void | Promise<void>): Promise<void>

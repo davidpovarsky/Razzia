@@ -79,11 +79,13 @@ export type StageStep =
       op: "showLeaderboard"
       entries: StageLeaderEntry[]
       title?: string
+      revealFromRank?: 3 | 5
     }
   | {
       op: "updateLeaderboard"
       entries: StageLeaderEntry[]
       title?: string
+      revealFromRank?: 3 | 5
     }
   | {
       op: "playZZWipe"
@@ -455,18 +457,18 @@ function planScene(
         }),
       )
 
+      const revealFromRank = activeSceneData?.leaderboard?.revealFromRank
+
       return [
-        stage.mode === "leaderboard"
-          ? {
-              op: "updateLeaderboard",
-              entries,
-              title: scene.title,
-            }
-          : {
-              op: "showLeaderboard",
-              entries,
-              title: scene.title,
-            },
+        {
+          op:
+            stage.mode === "leaderboard"
+              ? "updateLeaderboard"
+              : "showLeaderboard",
+          entries,
+          title: scene.title,
+          ...(revealFromRank ? { revealFromRank } : {}),
+        },
       ]
     }
 
@@ -645,6 +647,15 @@ function planScene(
       // Creating Worlds' full-show choreography on its original native path.
       if (usesSharedScenePresenter(scene)) {
         return [{ op: "custom" }]
+      }
+
+      if (preset === "grand-finale" && activeSceneData?.leaderboard?.isFinal) {
+        return [
+          {
+            op: "showFinale",
+            winner: topWinner(activeSceneData.leaderboard.entries),
+          },
+        ]
       }
 
       if (preset && isFullShowScene(preset)) {
@@ -1089,12 +1100,20 @@ export async function runSteps(
         break
 
       case "showLeaderboard":
-        await handle.showLeaderboard(step.entries, step.title)
+        await handle.showLeaderboard(
+          step.entries,
+          step.title,
+          step.revealFromRank,
+        )
 
         break
 
       case "updateLeaderboard":
-        await handle.updateLeaderboard(step.entries, step.title)
+        await handle.updateLeaderboard(
+          step.entries,
+          step.title,
+          step.revealFromRank,
+        )
 
         break
 

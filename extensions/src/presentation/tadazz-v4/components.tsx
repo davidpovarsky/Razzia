@@ -749,8 +749,10 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const allTeams = data.teams ?? []
   const page = Math.max(0, data.page ?? 0)
   const visibleTeams =
-    allTeams.length > 4 ? allTeams.slice(page * 4, (page + 1) * 4) : allTeams
-  const rankOffset = allTeams.length > 4 ? page * 4 : 0
+    !data.revealFromRank && allTeams.length > 4
+      ? allTeams.slice(page * 4, (page + 1) * 4)
+      : allTeams
+  const rankOffset = !data.revealFromRank && allTeams.length > 4 ? page * 4 : 0
 
   return (
     <div
@@ -759,6 +761,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       className="is-visible"
       style={{ position: "absolute", inset: 0 }}
       data-total-entries={allTeams.length}
+      data-reveal-from-rank={data.revealFromRank}
     >
       <header className="leader-head">
         <h2 data-studio-element="title">
