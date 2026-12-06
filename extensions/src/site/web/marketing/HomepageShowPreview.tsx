@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { HomepageGoldTrophy } from "./HomepageGoldTrophy"
@@ -129,7 +130,9 @@ export function HomepageShowPreview() {
       aria-label={t("Animated Tadazz gameshow preview")}
     >
       <style>{styles}</style>
-      <button
+      <TadazzButton
+        variant="unstyled"
+        classNameContent="contents"
         type="button"
         className="homepage-show-pause"
         onClick={() => setPaused((value) => !value)}
@@ -139,7 +142,7 @@ export function HomepageShowPreview() {
         aria-pressed={paused}
       >
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-      </button>
+      </TadazzButton>
       <div className="homepage-show-beams" aria-hidden="true" />
       {!leaderboard && !winner && (
         <div

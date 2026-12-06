@@ -17,7 +17,8 @@
     "uk": "Vereinigtes Königreich",
     "showPin": "Raum-PIN anzeigen",
     "invalidPhone": "Gib eine gültige Telefonnummer ein.",
-    "pinRequired": "Die Raum-PIN wird für die Teilnahme über diese gemeinsame Telefonnummer benötigt."
+    "pinRequired": "Die Raum-PIN wird für die Teilnahme über diese gemeinsame Telefonnummer benötigt.",
+    "bothPhoneRegions": "Israel und das Vereinigte Königreich"
   },
   "tabs": {
     "leaderboard": "Bestenlisten-Richtlinie",
@@ -271,7 +272,12 @@
     "restartShortcut": "Aktuelle Frage neu starten; ihre Antworten und Punkte werden gelöscht.",
     "commandDisconnected": "Verbindung getrennt. Vor der Spielsteuerung erneut verbinden.",
     "commandTimeout": "Keine Bestätigung erhalten. Vor einem neuen Versuch den Spielstand prüfen.",
-    "commandRejected": "Das Spiel hat diese Aktion nicht angenommen. Aktuellen Zustand prüfen."
+    "commandRejected": "Das Spiel hat diese Aktion nicht angenommen. Aktuellen Zustand prüfen.",
+    "jumpToSlide": "Zu einer Folie springen",
+    "chooseSlide": "Eine Folie auswählen",
+    "slideNum": "Folie {{num}}",
+    "jumpToSlideConfirm": "Beim Springen wird eine noch offene Abstimmung beendet. Bereits erzielte Punkte bleiben erhalten.",
+    "jumpToEarlierQuestionConfirm": "Beim Springen wird eine noch offene Abstimmung beendet. Diese Frage wird erneut geöffnet; ihre bisherigen Antworten und Punkte werden gelöscht. Die Punkte anderer Fragen bleiben erhalten."
   },
   "reveal": {
     "votes": "{{count}} Stimmen",

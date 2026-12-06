@@ -17,7 +17,8 @@
     "uk": "英国",
     "showPin": "ルームPINを表示",
     "invalidPhone": "有効な電話番号を入力してください。",
-    "pinRequired": "この共通電話番号から参加するには、ルームPINが必要です。"
+    "pinRequired": "この共通電話番号から参加するには、ルームPINが必要です。",
+    "bothPhoneRegions": "イスラエルとイギリス"
   },
   "tabs": {
     "leaderboard": "リーダーボード設定",
@@ -271,7 +272,12 @@
     "restartShortcut": "現在の質問をやり直し、その回答と得点を消去します。",
     "commandDisconnected": "接続が切れました。ゲームを操作する前に再接続してください。",
     "commandTimeout": "確認応答がありません。再試行する前にゲームの状態を確認してください。",
-    "commandRejected": "この操作は受け付けられませんでした。ゲームの現在の状態を確認してください。"
+    "commandRejected": "この操作は受け付けられませんでした。ゲームの現在の状態を確認してください。",
+    "jumpToSlide": "スライドに移動",
+    "chooseSlide": "スライドを選択",
+    "slideNum": "スライド {{num}}",
+    "jumpToSlideConfirm": "移動すると、まだ受付中の投票は終了します。獲得済みの得点は保持されます。",
+    "jumpToEarlierQuestionConfirm": "移動すると、まだ受付中の投票は終了します。この問題は再開され、前回の回答と得点は消去されます。他の問題の得点は保持されます。"
   },
   "reveal": {
     "votes": "{{count}} 票",

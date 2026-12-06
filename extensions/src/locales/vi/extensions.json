@@ -17,7 +17,8 @@
     "uk": "Vương quốc Anh",
     "showPin": "Hiển thị mã PIN của phòng",
     "invalidPhone": "Nhập số điện thoại hợp lệ.",
-    "pinRequired": "Cần mã PIN phòng để tham gia qua số điện thoại dùng chung này."
+    "pinRequired": "Cần mã PIN phòng để tham gia qua số điện thoại dùng chung này.",
+    "bothPhoneRegions": "Israel và Vương quốc Anh"
   },
   "tabs": {
     "leaderboard": "Chính sách bảng xếp hạng",
@@ -271,7 +272,12 @@
     "restartShortcut": "Bắt đầu lại câu hỏi hiện tại; xóa câu trả lời và điểm của câu này.",
     "commandDisconnected": "Đã mất kết nối. Hãy kết nối lại trước khi điều khiển trò chơi.",
     "commandTimeout": "Chưa nhận được xác nhận. Kiểm tra trò chơi trước khi thử lại.",
-    "commandRejected": "Trò chơi không chấp nhận thao tác này. Hãy kiểm tra trạng thái hiện tại."
+    "commandRejected": "Trò chơi không chấp nhận thao tác này. Hãy kiểm tra trạng thái hiện tại.",
+    "jumpToSlide": "Chuyển đến trang chiếu",
+    "chooseSlide": "Chọn một trang chiếu",
+    "slideNum": "Trang chiếu {{num}}",
+    "jumpToSlideConfirm": "Việc chuyển trang sẽ kết thúc mọi lượt bình chọn còn mở. Điểm đã đạt được sẽ được giữ nguyên.",
+    "jumpToEarlierQuestionConfirm": "Việc chuyển trang sẽ kết thúc mọi lượt bình chọn còn mở. Câu hỏi này được mở lại và các câu trả lời cùng điểm trước đó của câu hỏi sẽ bị xóa. Điểm của các câu hỏi khác được giữ nguyên."
   },
   "reveal": {
     "votes": "{{count}} lượt bình chọn",

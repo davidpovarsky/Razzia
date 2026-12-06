@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { Input } from "@razzia/extensions/platform-ui"
 import { SiteLink } from "../shared/SiteLink"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
@@ -461,7 +462,9 @@ export function AccountGateway() {
               providers.length > 0 && (
                 <div className="account-social">
                   {providers.map((provider) => (
-                    <button
+                    <TadazzButton
+                      variant="unstyled"
+                      classNameContent="contents"
                       type="button"
                       key={provider}
                       className={`account-social-button account-social-${provider}`}
@@ -480,7 +483,7 @@ export function AccountGateway() {
                             : "Continue with Apple",
                         )}
                       </span>
-                    </button>
+                    </TadazzButton>
                   ))}
                   <p className="account-social-divider">
                     {t("Or use your email")}

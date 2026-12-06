@@ -17,7 +17,8 @@
     "uk": "Regno Unito",
     "showPin": "Mostra il PIN della sala",
     "invalidPhone": "Inserisci un numero di telefono valido.",
-    "pinRequired": "Il PIN della stanza è necessario per partecipare tramite questo numero di telefono condiviso."
+    "pinRequired": "Il PIN della stanza è necessario per partecipare tramite questo numero di telefono condiviso.",
+    "bothPhoneRegions": "Israele e Regno Unito"
   },
   "tabs": {
     "leaderboard": "Regole classifica",
@@ -271,7 +272,12 @@
     "restartShortcut": "Ricomincia la domanda attuale; cancella le sue risposte e il punteggio.",
     "commandDisconnected": "Connessione interrotta. Riconnettiti prima di controllare il gioco.",
     "commandTimeout": "Nessuna conferma ricevuta. Controlla il gioco prima di riprovare.",
-    "commandRejected": "Il gioco non ha accettato questa azione. Controlla lo stato attuale."
+    "commandRejected": "Il gioco non ha accettato questa azione. Controlla lo stato attuale.",
+    "jumpToSlide": "Vai a una diapositiva",
+    "chooseSlide": "Scegli una diapositiva",
+    "slideNum": "Diapositiva {{num}}",
+    "jumpToSlideConfirm": "Il passaggio termina qualsiasi votazione ancora aperta. I punti già ottenuti vengono mantenuti.",
+    "jumpToEarlierQuestionConfirm": "Il passaggio termina qualsiasi votazione ancora aperta. Questa domanda viene riaperta e le risposte e i punti precedenti vengono cancellati. I punti delle altre domande vengono mantenuti."
   },
   "reveal": {
     "votes": "{{count}} voti",

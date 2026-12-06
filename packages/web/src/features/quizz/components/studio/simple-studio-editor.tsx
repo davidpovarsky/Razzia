@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
   DndContext,
   KeyboardSensor,
@@ -347,14 +348,16 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
                 }}
               />
             </label>
-            <button
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               type="button"
               className="studio-simple-action"
               onClick={() => setMediaOpen(true)}
             >
               <Library size={17} aria-hidden="true" />
               {t("quizz:media.library")}
-            </button>
+            </TadazzButton>
           </div>
           <label className="studio-simple-field">
             <span>{label("Media URL", "קישור למדיה")}</span>
@@ -372,14 +375,16 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
             />
           </label>
           {mediaUrl && (
-            <button
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               type="button"
               className="studio-simple-action studio-simple-remove-media"
               onClick={() => updateSceneConfig(scene.id, { mediaUrl: "" })}
             >
               <Trash2 size={16} aria-hidden="true" />
               {label("Remove media", "הסרת מדיה")}
-            </button>
+            </TadazzButton>
           )}
           <MediaLibrary
             open={mediaOpen}
@@ -508,7 +513,9 @@ function SimpleCard({
       style={{ transform: CSS.Transform.toString(transform), transition }}
     >
       <div className="studio-simple-card-header">
-        <button
+        <TadazzButton
+          variant="unstyled"
+          classNameContent="contents"
           type="button"
           ref={setActivatorNodeRef}
           {...attributes}
@@ -518,8 +525,10 @@ function SimpleCard({
           data-testid="simple-card-drag"
         >
           <GripVertical size={18} aria-hidden="true" />
-        </button>
-        <button
+        </TadazzButton>
+        <TadazzButton
+          variant="unstyled"
+          classNameContent="contents"
           type="button"
           className="studio-simple-card-open"
           data-testid="simple-card-open"
@@ -551,9 +560,11 @@ function SimpleCard({
             size={19}
             aria-hidden="true"
           />
-        </button>
+        </TadazzButton>
         <div className="studio-simple-card-actions">
-          <button
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             className="studio-simple-icon"
             data-testid="simple-card-move-up"
@@ -563,8 +574,10 @@ function SimpleCard({
             onClick={() => onMove(card.index - 1)}
           >
             <ArrowUp size={17} aria-hidden="true" />
-          </button>
-          <button
+          </TadazzButton>
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             className="studio-simple-icon"
             data-testid="simple-card-move-down"
@@ -574,8 +587,10 @@ function SimpleCard({
             onClick={() => onMove(card.index + 1)}
           >
             <ArrowDown size={17} aria-hidden="true" />
-          </button>
-          <button
+          </TadazzButton>
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             className="studio-simple-icon"
             data-testid="simple-card-duplicate"
@@ -584,8 +599,10 @@ function SimpleCard({
             onClick={onDuplicate}
           >
             <Copy size={17} aria-hidden="true" />
-          </button>
-          <button
+          </TadazzButton>
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             className="studio-simple-icon"
             data-testid="simple-card-delete"
@@ -595,7 +612,7 @@ function SimpleCard({
             onClick={onDelete}
           >
             <Trash2 size={17} aria-hidden="true" />
-          </button>
+          </TadazzButton>
         </div>
       </div>
       {expanded && (
@@ -768,7 +785,9 @@ export function SimpleStudioEditor() {
               ))}
             </select>
           </label>
-          <button
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             className="studio-simple-add-button"
             data-testid="studio-add-card-btn"
@@ -776,8 +795,10 @@ export function SimpleStudioEditor() {
             onClick={() => addTimelineCard(addKind)}
           >
             <Plus size={20} aria-hidden="true" />
-          </button>
-          <button
+          </TadazzButton>
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             className="studio-simple-action studio-simple-catalogue"
             data-testid="simple-open-catalogue"
@@ -786,7 +807,7 @@ export function SimpleStudioEditor() {
           >
             <Images size={18} aria-hidden="true" />
             <span>{label("Library", "מאגר")}</span>
-          </button>
+          </TadazzButton>
           <span className="studio-simple-count">
             {cards.length} {label("screens", "מסכים")}
           </span>

@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { useState } from "react"
 import { Play } from "lucide-react"
 
@@ -40,7 +41,9 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
           {t("Your browser does not support this video.")}
         </video>
       ) : (
-        <button
+        <TadazzButton
+          variant="unstyled"
+          classNameContent="contents"
           type="button"
           className="tadazz-walkthrough-poster"
           onClick={() => setOpened(true)}
@@ -51,7 +54,7 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
             <Play size={28} fill="currentColor" />
           </span>
           <span className="tadazz-walkthrough-duration">1:34</span>
-        </button>
+        </TadazzButton>
       )}
     </section>
   )

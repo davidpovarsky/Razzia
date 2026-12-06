@@ -10,7 +10,10 @@ import { BillingError } from "./errors"
 const replayWindowMs = 23 * 60 * 60 * 1000
 
 export class CheckoutRecovery {
-  constructor(private readonly db: BillingDatabase) {
+  private readonly db: BillingDatabase
+
+  constructor(db: BillingDatabase) {
+    this.db = db
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_checkout_requests (
       intent_id TEXT PRIMARY KEY REFERENCES billing_intents(id),
       provider_scope TEXT NOT NULL, request_json TEXT NOT NULL,

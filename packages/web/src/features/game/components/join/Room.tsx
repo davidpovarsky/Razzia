@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import PinInput from "@razzia/web/components/PinInput"
 import { checkInviteCode } from "@razzia/web/features/game/queries"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
@@ -63,7 +64,9 @@ const Room = () => {
           className="gap-2 sm:gap-2.5"
           inputClassName="h-14 w-auto min-w-0 rounded-xl border-2 border-[#b57ff2]/35 bg-[#120a24]/90 p-0 text-center text-2xl font-extrabold text-white transition focus:border-[#e7ff37] focus:ring-2 focus:ring-[#e7ff37]/30 sm:h-16"
         />
-        <button
+        <TadazzButton
+          variant="unstyled"
+          classNameContent="contents"
           type="submit"
           disabled={isPending}
           className="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e7ff37] px-6 text-base font-extrabold text-[#10091e] shadow-[0_10px_28px_rgba(231,255,55,0.2)] transition hover:bg-[#f1ff6e] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e7ff37] disabled:cursor-wait disabled:opacity-60"
@@ -72,7 +75,7 @@ const Room = () => {
             {t("Join game", { ns: "tadazzSite", defaultValue: "Join game" })}
           </span>
           <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
-        </button>
+        </TadazzButton>
       </form>
     </section>
   )
