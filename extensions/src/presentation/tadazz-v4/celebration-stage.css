@@ -151,7 +151,7 @@
   --celebration-plaque-ink: #39212a;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -175,7 +175,7 @@
   pointer-events: none;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -194,7 +194,7 @@
   padding: 0 8px 12px;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -203,13 +203,13 @@
   height: 248px;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
   )
   .q-frame::before,
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -218,7 +218,7 @@
   display: none;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -244,14 +244,14 @@
   letter-spacing: 0.16em;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
   )
   .q-frame
   .eyebrow::before,
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -265,7 +265,7 @@
   border-block-start: 2px solid #ab8647;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -275,7 +275,7 @@
   inset-inline-end: calc(100% + 24px);
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -285,7 +285,7 @@
   inset-inline-start: calc(100% + 24px);
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -298,7 +298,7 @@
   text-shadow: none;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -314,7 +314,7 @@
     0 8px 16px #89663766;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -326,7 +326,7 @@
   gap: 32px;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -341,7 +341,7 @@
   overflow: visible;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -354,7 +354,7 @@
   border-radius: 8px;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -364,7 +364,7 @@
   object-fit: cover;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -384,7 +384,7 @@
   background-size: 45px 45px;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -408,7 +408,7 @@
   font-size: 48px;
 }
 
-.tzv4-stage:is(
+.tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
@@ -420,6 +420,75 @@
   background: #15392b;
   color: #fff4dd;
   text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  ):has(.q-frame)
+  .stage-identity {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  ):has(.q-frame)
+  .stage-round-pill {
+  top: 75px;
+  left: 50%;
+  right: auto;
+  z-index: 5;
+  min-width: 420px;
+  padding: 12px 32px;
+  transform: translateX(-50%);
+  border: 3px solid #c7a46b;
+  border-radius: 21px 6px 21px 6px;
+  background: var(
+    --celebration-plaque,
+    linear-gradient(180deg, #254f3e, #143329)
+  );
+  color: var(--celebration-plaque-ink, #fff4dd);
+  font:
+    700 31px Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: 0.08em;
+  text-align: center;
+  box-shadow: 0 8px 15px #553b2d45;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame {
+  top: 158px;
+  height: 160px;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .eyebrow {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  :is(.answer-figure, .tz-photo-frame) {
+  height: 100%;
+  max-height: none;
 }
 
 .tzv4-stage .celebration-stage-title {

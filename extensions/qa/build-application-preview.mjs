@@ -79,7 +79,10 @@ const result = await build({
           ),
         ])
         bundler.onResolve(
-          { filter: /(?:original-themes|approved-theme|family-mixup)\.css\?inline$/ },
+          {
+            filter:
+              /(?:original-themes|approved-theme|family-mixup|celebration-stage)\.css\?inline$/,
+          },
           (resolveArgs) => ({
             path: path.resolve(
               resolveArgs.resolveDir,

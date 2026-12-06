@@ -38,7 +38,7 @@ import {
 import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
 import "./tadazz-v4.css"
-import "./celebration-stage.css"
+import celebrationStageCss from "./celebration-stage.css?inline"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
 import familyMixupCss from "../family-mixup/family-mixup.css?inline"
 import {
@@ -613,6 +613,14 @@ export const TadazzV4Stage = forwardRef<
           style={stageStyle}
           data-testid="tadazz-stage"
         >
+          {[
+            "perfect-pair",
+            "birthday-spotlight",
+            "through-the-years",
+            "the-big-12",
+          ].includes(paletteTheme?.definition.id ?? "") && (
+            <style data-celebration-stage-styles>{celebrationStageCss}</style>
+          )}
           {originalFamily ? (
             <style data-original-theme-styles>
               {originalThemeCss}
