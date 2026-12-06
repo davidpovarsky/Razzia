@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-06T23:13:31.339613+00:00",
+  "original153LedgerChanged": false,
+  "original153Discovery": "PASS",
+  "dedicated2Case4ExecutionDiscovery": "PASS",
+  "actualManagedBrowserRuntime": "NOT_RUN",
+  "runtimeBlocker": "Docker executable and daemon socket unavailable on isolated GCP development host",
+  "focusedValidatorTests": 22,
+  "requiredJobMutation": {
+    "killed": true,
+    "originalBytesRestored": true,
+    "sourceSha256": "6caf9eb2d5acf5230bcbaf2e5704106c5e1c00cdec2b4aa17821ebbf553fbfac"
+  },
+  "sourceFiles": [
+    {
+      "path": "scripts/qa/quality_managed_preview_ci.py",
+      "sha256": "1fe303d5b48a7055a08ac8558af9eb248e8c8d6461359eff3b2471c75baf5e4c"
+    },
+    {
+      "path": "scripts/qa/managed-preview-ci.Dockerfile",
+      "sha256": "9d3d21b10634511737769a195801c5b919dcecacd404a2d7ee92d39d628b676b"
+    },
+    {
+      "path": "scripts/qa/managed-preview-ci.Dockerfile.dockerignore",
+      "sha256": "697715d02d51af12a2597dd673f8669b8a5c282350c3fd235797168022d6bdec"
+    },
+    {
+      "path": "scripts/qa/ci_managed_previews.py",
+      "sha256": "3725ab9667df50fd9a12e1afcc1e118de3a0b87dc92b30de5809e8afafdb8acc"
+    },
+    {
+      "path": "scripts/qa/test_quality_managed_preview_ci.py",
+      "sha256": "faa43095d35eb7cc02dd353d04760d2b10a6aac7d55dbeda20f9651b6038a019"
+    },
+    {
+      "path": "scripts/qa/quality_release_admission.py",
+      "sha256": "6caf9eb2d5acf5230bcbaf2e5704106c5e1c00cdec2b4aa17821ebbf553fbfac"
+    },
+    {
+      "path": "scripts/qa/test_quality_release_admission.py",
+      "sha256": "3f2c29af202914bd951e47b68e0d7aba48f2a61825b575da6caa8a97849b0d8d"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "8f073854e7f89c2d9e12a502fe7bcf69efbcfb5ae0f01bf8eb1b43f83d530e7d"
+    },
+    {
+      "path": "packages/e2e/playwright.config.ts",
+      "sha256": "67a0179349464394abcbbe9e2da164347b9fbf5d0d8f6b372af98e60c7978610"
+    },
+    {
+      "path": "docs/quality-lab/managed-preview-ci.md",
+      "sha256": "b9823cfbeea8ff59f314dca730d42a8b8a7423d99e3da8b740f9dc95d4b68c13"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/dedicated-discovery-permission-failure.log",
+      "bytes": 1714,
+      "sha256": "56973f48734dd1c8e2d3be19b26f3ebddf13d2ade415dbff9525ac7ce0645766"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/dedicated-list.txt",
+      "bytes": 713,
+      "sha256": "cd6729faf75a5e40b381efd06a01d57c65ef2419cf38df12c122db134e29c725"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/dedicated-verification.json",
+      "bytes": 192,
+      "sha256": "5de5608527e48fb473e26c19d20aed18b3cbcba579f441810ad39e318e003064"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/environment-receipt.json",
+      "bytes": 788,
+      "sha256": "c1eafc01a1e09fbac079b85885d11cd4e3dac460da9bfc3bf9155c512847cdb4"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/gate-tests.log",
+      "bytes": 3450,
+      "sha256": "7b31afcb3c21a7b0730d245664ec162a3dbec619ed884eb218d12c889be023ee"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/generic-list.txt",
+      "bytes": 23658,
+      "sha256": "08865c75ae8d5c5e7d2adad2b785496bbef20a79dbb3568544b8282ccd1eca50"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/generic-verification.json",
+      "bytes": 176,
+      "sha256": "15e1873c9de154fc0ed59b21a7889542982198d2befc7375ac35492809da04b3"
+    },
+    {
+      "path": "docs/quality-lab/evidence/managed-preview-routing/required-job-mutation.log",
+      "bytes": 912,
+      "sha256": "a92c3421150785081f115a78a16efa3fc1474ea518ed3a6ca8b04c55efe0f7e6"
+    }
+  ],
+  "productionAcceptance": false
+}

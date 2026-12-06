@@ -1,0 +1,17 @@
+Error: EACCES: permission denied, mkdir '/evidence/package-staging-tql-discovery-5c375acfa8134018a8d23f0c1d8d3df2/quizz'
+    at Object.mkdirSync (node:fs:1410:26)
+    at file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/packages/e2e/playwright.package-runtime.config.ts:21:6
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at node:internal/modules/esm/loader:647:26
+    at requireOrImport (/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/common/index.js:1096:12)
+    at loadUserConfig (/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/common/index.js:1283:46)
+    at loadConfig (/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/common/index.js:1290:22)
+    at Object.loadConfigFromFile (/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/common/index.js:1508:10)
+    at runTests (/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/cli/testActions.js:44:18)
+    at _Command.<anonymous> (/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/lib/program.js:55:7) {
+  errno: -13,
+  code: 'EACCES',
+  syscall: 'mkdir',
+  path: '/evidence/package-staging-tql-discovery-5c375acfa8134018a8d23f0c1d8d3df2/quizz'
+}

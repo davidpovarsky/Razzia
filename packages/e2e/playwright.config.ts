@@ -22,7 +22,12 @@ if (!process.env.TEST_WORKER_INDEX) {
 export default defineConfig({
   testDir: "tests",
   // These journeys require their dedicated server/account fixtures and configs.
-  testIgnore: ["**/theme-lab.spec.ts", "**/quality-lab-golden.spec.ts"],
+  testIgnore: [
+    "**/theme-lab.spec.ts",
+    "**/quality-lab-golden.spec.ts",
+    "**/managed-client-native-preview.spec.ts",
+    "**/managed-client-preview.spec.ts",
+  ],
   outputDir: "test-results",
   timeout: 90_000,
   expect: { timeout: 20_000 },

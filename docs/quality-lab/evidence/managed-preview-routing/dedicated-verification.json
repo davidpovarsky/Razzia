@@ -1,0 +1,11 @@
+{
+  "lane": "managed-client-previews",
+  "discoveryMatched": true,
+  "sourceCases": 2,
+  "projectExecutions": 4,
+  "projects": [
+    "chromium",
+    "webkit"
+  ],
+  "runtimeExecuted": false
+}

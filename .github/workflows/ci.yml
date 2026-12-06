@@ -156,6 +156,47 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  managed_client_previews:
+    name: Managed client previews
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      TQL_PACKAGE_CI_ISOLATED: "1"
+    steps:
+      - name: Checkout candidate head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Build immutable isolated candidate toolchain
+        shell: bash
+        run: |
+          mkdir -p work/quality-lab
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          docker pull node:26-bookworm
+          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
+          printf '%s\n' "$tql_node_image" > work/quality-lab/managed-preview-base.txt
+          docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/managed-preview-image.id .
+
+      - name: Run original previews with real networkless package builds
+        run: python3 -B scripts/qa/ci_managed_previews.py --image "$(cat work/quality-lab/managed-preview-image.id)"
+
+      - name: Upload original managed preview evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: managed-client-previews-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            work/quality-lab/managed-preview-base.txt
+            work/quality-lab/managed-preview-image.id
+            work/quality-lab/managed-preview/*.json
+            work/quality-lab/managed-preview/*.txt
+            work/quality-lab/managed-preview/*.log
+            work/quality-lab/managed-preview/artifacts
+          if-no-files-found: error
+          retention-days: 14
+
   e2e_inventory:
     name: E2E identity ledger (153 original cases)
     runs-on: ubuntu-latest

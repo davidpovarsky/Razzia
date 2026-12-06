@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-12-06T23:12:06.160597+00:00",
+  "dockerExecutable": null,
+  "dockerSocketExists": false,
+  "fullContainerBrowserRuntime": "NOT_RUN",
+  "runtimeReason": "GCP development host has no Docker executable or daemon socket; no host installation or substitute unsandboxed build attempted",
+  "actualDedicatedDiscovery": "PASS: 2 source cases / 4 Chromium and WebKit executions discovered; no browser or servers started",
+  "discoveryConfigurationSha256": "322e7fbe4891c7ae031cbe4e294eba0b6f919a497428c4f02ad8e8cc4f196847",
+  "discoveryPrivilege": "Enumeration only used root-owned disposable config because existing /evidence parent is not traversable by ordinary agent; failed ordinary attempt retained; parent permissions unchanged",
+  "temporaryFixtureRemoved": true
+}
