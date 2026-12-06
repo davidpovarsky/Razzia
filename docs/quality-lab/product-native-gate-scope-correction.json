@@ -1,0 +1,199 @@
+{
+  "at": "2026-12-06T23:15:40.535855+00:00",
+  "previousPreparedCommit": "d4bd379a8e0dd9c1eceeacaeced588695a5d51f2",
+  "candidateUnderTest": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "claim": "All-mode means all native composition refs (18), not all global registry refs (36)",
+  "globalRefCount": 36,
+  "nativeGateRefCount": 18,
+  "remainingRefCount": 18,
+  "nativeGateRefs": [
+    {
+      "id": "tadazz-classic",
+      "version": "1.0.0"
+    },
+    {
+      "id": "razzia-original",
+      "version": "1.0.0"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.0.0"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.0.0"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.0.0"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.0.0"
+    },
+    {
+      "id": "crystal-future",
+      "version": "1.0.0"
+    },
+    {
+      "id": "carnival-pop",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.0.0"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.1.0"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.1.0"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.1.0"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.1.0"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.1.0"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.1.0"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.0.0"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.1.0"
+    }
+  ],
+  "remainingRefs": [
+    {
+      "id": "around-the-world",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "birthday-spotlight",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "number-quest",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "perfect-pair",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "school-files",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "story-builder",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-colour-pop",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-curiosity-lab",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-discovery-lab",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-electric-social",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-family-fiesta",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-golden-hour",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-midnight-club",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-storybook-grove",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-team-together",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "the-big-12",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "through-the-years",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "time-travellers",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    }
+  ],
+  "sourceFiles": [
+    "extensions/src/core/show-library/native-library.ts",
+    "extensions/src/core/show-themes/registry.ts",
+    "extensions/qa/phase3-full-show/browser-verify.mjs"
+  ],
+  "previousMapManifestSha256": "56a58db729b73062873535460c8f1e0fd269850806d32b73200e4f7860b9a8fa"
+}

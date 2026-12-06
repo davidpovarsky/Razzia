@@ -26,7 +26,31 @@
   ],
   "status": "NOT_RUN",
   "registrySnapshotSha256": "97b07622303a46139b1d9cb1014d46a47ce3a1f91c5a3551b36abbfc12a70d18",
-  "refs": [
+  "plannedEngines": ["chromium", "webkit"],
+  "plannedLocales": ["he", "en"],
+  "questionOrdinal": 3,
+  "phaseCountPerLocale": 5,
+  "sdkSkipPermitted": false,
+  "expectedAssertions": "For the 18 native composition versions: exact native theme/version/digests, visible five question phases, locale/direction, decoded advancing native audio and disposal; original synthetic draft unchanged",
+  "remainingScopes": [
+    "All 15 theme slots",
+    "All authored questions",
+    "Physical Safari/iOS",
+    "Human listening",
+    "Authenticated native host/display equivalence",
+    "Unavailable School Files and Creating Worlds approved originals"
+  ],
+  "historicalLobby": {
+    "source": "extensions/deployment/branch-reconciliation-20261206-lobby.json",
+    "claimedPassed": 196,
+    "claimedTotal": 196,
+    "themes": 29,
+    "synthetic": true,
+    "currentRunStatus": "NOT_RUN"
+  },
+  "approvedAssetComparison": "product-approved-asset-integrity.json",
+  "readinessHarness": "extensions/qa/product-readiness-diagnostic.mjs",
+  "globalRegisteredRefs": [
     {
       "id": "around-the-world",
       "version": "1.0.0"
@@ -172,28 +196,190 @@
       "version": "1.0.0"
     }
   ],
-  "plannedEngines": ["chromium", "webkit"],
-  "plannedLocales": ["he", "en"],
-  "questionOrdinal": 3,
-  "phaseCountPerLocale": 5,
-  "sdkSkipPermitted": false,
-  "expectedAssertions": "Exact native theme/version/digests, visible five question phases, locale/direction, decoded advancing native audio and disposal; original synthetic draft unchanged",
-  "remainingScopes": [
-    "All 15 theme slots",
-    "All authored questions",
-    "Physical Safari/iOS",
-    "Human listening",
-    "Authenticated native host/display equivalence",
-    "Unavailable School Files and Creating Worlds approved originals"
+  "nativeGateRefs": [
+    {
+      "id": "tadazz-classic",
+      "version": "1.0.0"
+    },
+    {
+      "id": "razzia-original",
+      "version": "1.0.0"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.0.0"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.0.0"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.0.0"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.0.0"
+    },
+    {
+      "id": "crystal-future",
+      "version": "1.0.0"
+    },
+    {
+      "id": "carnival-pop",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.0.0"
+    },
+    {
+      "id": "royal-quiz",
+      "version": "1.1.0"
+    },
+    {
+      "id": "neon-arcade",
+      "version": "1.1.0"
+    },
+    {
+      "id": "retro-tv",
+      "version": "1.1.0"
+    },
+    {
+      "id": "magic-storybook",
+      "version": "1.1.0"
+    },
+    {
+      "id": "sports-arena",
+      "version": "1.1.0"
+    },
+    {
+      "id": "mystery-noir",
+      "version": "1.1.0"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.0.0"
+    },
+    {
+      "id": "family-mixup",
+      "version": "1.1.0"
+    }
   ],
-  "historicalLobby": {
-    "source": "extensions/deployment/branch-reconciliation-20261206-lobby.json",
-    "claimedPassed": 196,
-    "claimedTotal": 196,
-    "themes": 29,
-    "synthetic": true,
-    "currentRunStatus": "NOT_RUN"
-  },
-  "approvedAssetComparison": "product-approved-asset-integrity.json",
-  "readinessHarness": "extensions/qa/product-readiness-diagnostic.mjs"
+  "unroutedRefs": [
+    {
+      "id": "around-the-world",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "birthday-spotlight",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "number-quest",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "perfect-pair",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "school-files",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "story-builder",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-colour-pop",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-curiosity-lab",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-discovery-lab",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-electric-social",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-family-fiesta",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-golden-hour",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-midnight-club",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-storybook-grove",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-team-together",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "the-big-12",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "through-the-years",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "time-travellers",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    }
+  ],
+  "nativeGateSource": "extensions/src/core/show-library/native-library.ts",
+  "scopeCorrection": "Original prepared map confused the 36-entry global registry with this 18-entry native composition gate; corrected before any acceptance claim."
 }

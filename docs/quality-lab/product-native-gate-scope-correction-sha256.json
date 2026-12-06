@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-06T23:15:41.803516+00:00",
+  "scope": "Corrected prepared native gate map; raw browser evidence unchanged",
+  "supersedesPreparedCommit": "d4bd379a8e0dd9c1eceeacaeced588695a5d51f2",
+  "files": [
+    {
+      "path": "docs/quality-lab/product-theme-gate-map.md",
+      "bytes": 10173,
+      "sha256": "57278fd003aecaad1c7bd30502b272c73a2b5f9459a7774de0a9c7dc202063b4"
+    },
+    {
+      "path": "docs/quality-lab/product-theme-gate-map.json",
+      "bytes": 8583,
+      "sha256": "689b7388ff2758a25a072bf42a25834b450e4ec63c42eecbefd3dedbf87d5886"
+    },
+    {
+      "path": "docs/quality-lab/product-native-gate-scope-correction.json",
+      "bytes": 4371,
+      "sha256": "6f8bee1b7e92413b18419bdbead4e8734ca3f8c6a0acee751570f30952d207b5"
+    }
+  ]
+}

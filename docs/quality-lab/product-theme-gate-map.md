@@ -10,7 +10,7 @@ The partition is 29 latest theme definitions × 6 configurations = 174; three se
 
 ## Current native renderer gate
 
-The reusable all-version gate is `extensions/qa/phase3-full-show/browser-verify.mjs` with `version-admission.mjs`. It reads the actual current library through `getNativeShowLibrary()`, admits each exact registered version through the real isolated issuer and official MCP client, then renders the original production stage through AppBridge and a sandboxed native iframe. Authored draft data is synthetic; the renderer, media, protocol and browser are real. Exact hashes of physical sources and public assets are verified before and after the run.
+The reusable all-version gate is `extensions/qa/phase3-full-show/browser-verify.mjs` with `version-admission.mjs`. It reads the 18-entry native composition library through `getNativeShowLibrary()`, admits each exact version in that subset through the real isolated issuer and official MCP client, then renders the original production stage through AppBridge and a sandboxed native iframe. Authored draft data is synthetic; the renderer, media, protocol and browser are real. Exact hashes of physical sources and public assets are verified before and after the run.
 
 Build from the final repository root, after the native preview and site builds finish:
 
@@ -32,7 +32,7 @@ TADAZZ_FULL_SHOW_EVIDENCE=<new-absolute-evidence-directory> \
 node --import tsx qa/phase3-full-show/browser-verify.mjs
 ```
 
-Run WebKit separately with `TADAZZ_FULL_SHOW_BROWSERS=webkit` and a separate evidence directory. Leave `TADAZZ_FULL_SHOW_SKIP_VERSION_SDK` unset: the SDK admits all registered versions and all five question phases. The attached machine-readable map lists the 36 version references in the current scenario registry. Runtime discovery remains authoritative and any difference must be reviewed.
+Run WebKit separately with `TADAZZ_FULL_SHOW_BROWSERS=webkit` and a separate evidence directory. Leave `TADAZZ_FULL_SHOW_SKIP_VERSION_SDK` unset: the SDK admits all 18 versions in the native composition library and all five question phases. The global theme registry contains 36 versions; the other 18 are not routed through this gate. The machine-readable map lists the global, native-gate and unrouted references separately. Runtime discovery remains authoritative and any difference must be reviewed.
 
 For each browser/version the gate checks the third question's five chapter kinds in Hebrew and English, exact theme/version/definition/renderer/frame digests, visible native content and direction, no leaked private notes, real native media decoding and advancing time, gesture gating, mute/unmute, disposal and unchanged draft content. It records screenshots for voting and results. This is not acceptance of all 15 theme slots, all authored questions, human listening, physical Safari/iOS, authenticated host/display equivalence or original customer artwork.
 
@@ -63,3 +63,7 @@ The two managed-client preview specifications belong to `packages/e2e/playwright
 The fixture requires Linux, `TADAZZ_REMOTE_QA=1`, writable `/evidence/package-staging-[a-z0-9-]+`, OpenSSL, prebuilt native/site artifacts and free ports 3190, 3191, 3192 and 3194. It directly seeds and verifies three synthetic `example.invalid` accounts, so no email delivery is needed. The generated self-signed localhost TLS certificate uses unprivileged ports. Provider credentials and egress are not required.
 
 The installed-package case additionally requires the real isolated package builder. The dedicated Playwright configuration does not start it. The tracked `scripts/qa/package-build-worker.py` is an operator-side broker requiring a pinned toolchain image and host Docker access; it runs each build without network, with a read-only root/source, an output-only mount, UID 65534, dropped capabilities and resource limits. The game server must never receive the Docker socket. The legacy `run-package-browser.py` references a historical container and external worker copy and must not be invoked blindly. Routing ownership was transferred to the infrastructure agent; no workflow was edited by the product agent.
+
+## Scope correction recorded during source review
+
+The first prepared map in d4bd379a conflated the 36-entry global theme registry with the 18-entry native composition library used by the MCP gate. This was caught before any browser acceptance claim. The original map and checksum remain recoverable in that commit; product-native-gate-scope-correction.json records the exact boundary and remaining 18 references. The active run on 4eaad2d5 is limited to the 18 native references. No result for the other 18 may be inferred from it.
