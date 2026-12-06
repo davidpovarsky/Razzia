@@ -1,0 +1,13 @@
+{
+  "sourceBase": "6f66ffd52b215360e89406275257b4cb57f4622b",
+  "startedAt": "2026-12-06T23:42:00.461393+00:00",
+  "finishedAt": "2026-12-06T23:42:17.809925+00:00",
+  "returncode": 1,
+  "tests": 6,
+  "passed": 0,
+  "failed": 1,
+  "logSha256": "99901bb6dab1b80de9dd8d1210ef7aedea876866ffbf1f9480e0bb6b237dd3c0",
+  "failureMessages": [
+    "AssertionError: expected [ +0, 1, 2, 3, 3, 3 ] to have a length of 4 but got 6\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/index.C4tKZ0yW.js:2147:20)\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/v"
+  ]
+}

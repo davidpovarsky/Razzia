@@ -1,0 +1,884 @@
+﻿2026-12-06T22:52:05.5257618Z Current runner version: '2.338.2'
+2026-12-06T22:52:05.5283531Z ##[group]Runner Image Provisioner
+2026-12-06T22:52:05.5284490Z Hosted Compute Agent
+2026-12-06T22:52:05.5285148Z Version: 20261111.635
+2026-12-06T22:52:05.5285855Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T22:52:05.5286621Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T22:52:05.5287416Z Worker ID: {40dc0ebe-c8cd-471c-98fb-eaaff53cba76}
+2026-12-06T22:52:05.5288243Z Region: eastus2
+2026-12-06T22:52:05.5288822Z Cloud: Azure
+2026-12-06T22:52:05.5289342Z ##[endgroup]
+2026-12-06T22:52:05.5291087Z ##[group]Operating System
+2026-12-06T22:52:05.5291829Z Ubuntu
+2026-12-06T22:52:05.5292444Z 26.04.1
+2026-12-06T22:52:05.5292965Z LTS
+2026-12-06T22:52:05.5293488Z ##[endgroup]
+2026-12-06T22:52:05.5294099Z ##[group]Runner Image
+2026-12-06T22:52:05.5294705Z Image: ubuntu-26.04
+2026-12-06T22:52:05.5295273Z Version: 20261129.15.1
+2026-12-06T22:52:05.5296569Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T22:52:05.5298201Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T22:52:05.5299200Z ##[endgroup]
+2026-12-06T22:52:05.5300413Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T22:52:05.5303292Z Contents: read
+2026-12-06T22:52:05.5303929Z Metadata: read
+2026-12-06T22:52:05.5304484Z ##[endgroup]
+2026-12-06T22:52:05.5306606Z Secret source: Actions
+2026-12-06T22:52:05.5307605Z Cache mode: write
+2026-12-06T22:52:05.5308355Z Prepare workflow directory
+2026-12-06T22:52:05.5648661Z Prepare all required actions
+2026-12-06T22:52:05.5721088Z Getting action download info
+2026-12-06T22:52:05.7611544Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-06T22:52:05.9502428Z Complete job name: Lint & Format
+2026-12-06T22:52:06.0388956Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-06T22:52:06.0390104Z with:
+2026-12-06T22:52:06.0391028Z   ref: 895902e654256ad8a723c7cbc0dc6af253113a12
+2026-12-06T22:52:06.0391804Z   repository: davidpovarsky/Razzia
+2026-12-06T22:52:06.0395988Z   token: ***
+2026-12-06T22:52:06.0396615Z   ssh-strict: true
+2026-12-06T22:52:06.0397196Z   ssh-user: git
+2026-12-06T22:52:06.0397802Z   persist-credentials: true
+2026-12-06T22:52:06.0398385Z   clean: true
+2026-12-06T22:52:06.0399009Z   sparse-checkout-cone-mode: true
+2026-12-06T22:52:06.0399611Z   fetch-depth: 1
+2026-12-06T22:52:06.0400169Z   fetch-tags: false
+2026-12-06T22:52:06.0400840Z   show-progress: true
+2026-12-06T22:52:06.0401431Z   lfs: false
+2026-12-06T22:52:06.0401930Z   submodules: false
+2026-12-06T22:52:06.0402495Z   set-safe-directory: true
+2026-12-06T22:52:06.0403086Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:52:06.0403922Z ##[endgroup]
+2026-12-06T22:52:06.3238408Z Syncing repository: davidpovarsky/Razzia
+2026-12-06T22:52:06.3241009Z ##[group]Getting Git version info
+2026-12-06T22:52:06.3241911Z Working directory is '/home/runner/work/Razzia/Razzia'
+2026-12-06T22:52:06.3243795Z [command]/usr/bin/git version
+2026-12-06T22:52:06.3406003Z git version 2.56.1
+2026-12-06T22:52:06.3426999Z ##[endgroup]
+2026-12-06T22:52:06.3436267Z Temporarily overriding HOME='/home/runner/work/_temp/04fea0ed-dcee-42b7-b6c6-9885a786f5de' before making global git config changes
+2026-12-06T22:52:06.3438660Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:52:06.3440474Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-06T22:52:06.3507556Z Deleting the contents of '/home/runner/work/Razzia/Razzia'
+2026-12-06T22:52:06.3521578Z ##[group]Determining repository object format
+2026-12-06T22:52:06.3523651Z ##[endgroup]
+2026-12-06T22:52:06.3525154Z ##[group]Initializing the repository
+2026-12-06T22:52:06.3614701Z [command]/usr/bin/git init /home/runner/work/Razzia/Razzia
+2026-12-06T22:52:06.3616003Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:52:06.3617887Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:52:06.3619448Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:52:06.3620992Z hint: call:
+2026-12-06T22:52:06.3621793Z hint:
+2026-12-06T22:52:06.3622785Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:52:06.3624107Z hint:
+2026-12-06T22:52:06.3625127Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:52:06.3626596Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:52:06.3627955Z hint:
+2026-12-06T22:52:06.3628733Z hint: 	git branch -m <name>
+2026-12-06T22:52:06.3629504Z hint:
+2026-12-06T22:52:06.3630413Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:52:06.3632138Z Initialized empty Git repository in /home/runner/work/Razzia/Razzia/.git/
+2026-12-06T22:52:06.3637215Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/Razzia
+2026-12-06T22:52:06.3697027Z ##[endgroup]
+2026-12-06T22:52:06.3698689Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:52:06.3699954Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:52:06.3736172Z ##[endgroup]
+2026-12-06T22:52:06.3738200Z ##[group]Setting up auth
+2026-12-06T22:52:06.3739394Z Removing SSH command configuration
+2026-12-06T22:52:06.3744189Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:52:06.3788218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:52:06.4215973Z Removing HTTP extra header
+2026-12-06T22:52:06.4223507Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:52:06.4272787Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:52:06.4537245Z Removing includeIf entries pointing to credentials config files
+2026-12-06T22:52:06.4542203Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:52:06.4572106Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:52:06.4799001Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:52:06.4834746Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git.path /home/runner/work/_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:52:06.4865064Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:52:06.4899260Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:52:06.4941025Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:52:06.4969648Z ##[endgroup]
+2026-12-06T22:52:06.4972264Z ##[group]Fetching the repository
+2026-12-06T22:52:06.4976055Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 895902e654256ad8a723c7cbc0dc6af253113a12
+2026-12-06T22:52:26.0445345Z From https://github.com/davidpovarsky/Razzia
+2026-12-06T22:52:26.0446513Z  * branch            895902e654256ad8a723c7cbc0dc6af253113a12 -> FETCH_HEAD
+2026-12-06T22:52:26.0454965Z [command]/usr/bin/git rev-parse --verify --quiet 895902e654256ad8a723c7cbc0dc6af253113a12^{object}
+2026-12-06T22:52:26.0480474Z 895902e654256ad8a723c7cbc0dc6af253113a12
+2026-12-06T22:52:26.0491519Z ##[endgroup]
+2026-12-06T22:52:26.0492754Z ##[group]Determining the checkout info
+2026-12-06T22:52:26.0493802Z ##[endgroup]
+2026-12-06T22:52:26.0494722Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T22:52:26.0549454Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T22:52:26.0580934Z ##[group]Checking out the ref
+2026-12-06T22:52:26.0585242Z [command]/usr/bin/git checkout --progress --force 895902e654256ad8a723c7cbc0dc6af253113a12
+2026-12-06T22:52:27.1057647Z Updating files:  12% (1946/15443)
+2026-12-06T22:52:27.2369355Z Updating files:  13% (2008/15443)
+2026-12-06T22:52:27.3184293Z Updating files:  14% (2163/15443)
+2026-12-06T22:52:27.4008865Z Updating files:  15% (2317/15443)
+2026-12-06T22:52:27.5241795Z Updating files:  16% (2471/15443)
+2026-12-06T22:52:27.6940528Z Updating files:  17% (2626/15443)
+2026-12-06T22:52:27.7015004Z Updating files:  18% (2780/15443)
+2026-12-06T22:52:27.7503523Z Updating files:  19% (2935/15443)
+2026-12-06T22:52:27.7950553Z Updating files:  20% (3089/15443)
+2026-12-06T22:52:27.8380016Z Updating files:  21% (3244/15443)
+2026-12-06T22:52:27.8623327Z Updating files:  22% (3398/15443)
+2026-12-06T22:52:27.9283610Z Updating files:  23% (3552/15443)
+2026-12-06T22:52:28.0243230Z Updating files:  24% (3707/15443)
+2026-12-06T22:52:28.0759568Z Updating files:  25% (3861/15443)
+2026-12-06T22:52:28.1324172Z Updating files:  25% (3917/15443)
+2026-12-06T22:52:28.2082197Z Updating files:  26% (4016/15443)
+2026-12-06T22:52:28.2964026Z Updating files:  27% (4170/15443)
+2026-12-06T22:52:28.3536557Z Updating files:  28% (4325/15443)
+2026-12-06T22:52:28.4570277Z Updating files:  29% (4479/15443)
+2026-12-06T22:52:28.4967489Z Updating files:  30% (4633/15443)
+2026-12-06T22:52:28.5038162Z Updating files:  31% (4788/15443)
+2026-12-06T22:52:28.5117739Z Updating files:  32% (4942/15443)
+2026-12-06T22:52:28.5220602Z Updating files:  33% (5097/15443)
+2026-12-06T22:52:28.5459645Z Updating files:  34% (5251/15443)
+2026-12-06T22:52:28.5524943Z Updating files:  35% (5406/15443)
+2026-12-06T22:52:28.5571771Z Updating files:  36% (5560/15443)
+2026-12-06T22:52:28.5606775Z Updating files:  37% (5714/15443)
+2026-12-06T22:52:28.5681464Z Updating files:  38% (5869/15443)
+2026-12-06T22:52:28.5718939Z Updating files:  39% (6023/15443)
+2026-12-06T22:52:28.5762222Z Updating files:  40% (6178/15443)
+2026-12-06T22:52:28.5887487Z Updating files:  41% (6332/15443)
+2026-12-06T22:52:28.5991551Z Updating files:  42% (6487/15443)
+2026-12-06T22:52:28.6151690Z Updating files:  43% (6641/15443)
+2026-12-06T22:52:28.6226974Z Updating files:  44% (6795/15443)
+2026-12-06T22:52:28.6275182Z Updating files:  45% (6950/15443)
+2026-12-06T22:52:28.6351673Z Updating files:  46% (7104/15443)
+2026-12-06T22:52:28.6461701Z Updating files:  47% (7259/15443)
+2026-12-06T22:52:28.6559169Z Updating files:  48% (7413/15443)
+2026-12-06T22:52:28.6724878Z Updating files:  49% (7568/15443)
+2026-12-06T22:52:28.6848675Z Updating files:  50% (7722/15443)
+2026-12-06T22:52:28.6963441Z Updating files:  51% (7876/15443)
+2026-12-06T22:52:28.7067824Z Updating files:  52% (8031/15443)
+2026-12-06T22:52:28.7238989Z Updating files:  53% (8185/15443)
+2026-12-06T22:52:28.7317788Z Updating files:  54% (8340/15443)
+2026-12-06T22:52:28.7364309Z Updating files:  55% (8494/15443)
+2026-12-06T22:52:28.7436230Z Updating files:  56% (8649/15443)
+2026-12-06T22:52:28.7503947Z Updating files:  57% (8803/15443)
+2026-12-06T22:52:28.7618939Z Updating files:  58% (8957/15443)
+2026-12-06T22:52:28.7735422Z Updating files:  59% (9112/15443)
+2026-12-06T22:52:28.7803947Z Updating files:  60% (9266/15443)
+2026-12-06T22:52:28.7854607Z Updating files:  61% (9421/15443)
+2026-12-06T22:52:28.7900330Z Updating files:  62% (9575/15443)
+2026-12-06T22:52:28.7977948Z Updating files:  63% (9730/15443)
+2026-12-06T22:52:28.8903431Z Updating files:  64% (9884/15443)
+2026-12-06T22:52:29.0113478Z Updating files:  65% (10038/15443)
+2026-12-06T22:52:29.0153275Z Updating files:  66% (10193/15443)
+2026-12-06T22:52:29.0188353Z Updating files:  67% (10347/15443)
+2026-12-06T22:52:29.0238303Z Updating files:  68% (10502/15443)
+2026-12-06T22:52:29.0771805Z Updating files:  69% (10656/15443)
+2026-12-06T22:52:29.0984381Z Updating files:  69% (10754/15443)
+2026-12-06T22:52:29.2880204Z Updating files:  70% (10811/15443)
+2026-12-06T22:52:29.3050319Z Updating files:  71% (10965/15443)
+2026-12-06T22:52:29.4821211Z Updating files:  72% (11119/15443)
+2026-12-06T22:52:29.5195437Z Updating files:  73% (11274/15443)
+2026-12-06T22:52:29.5510578Z Updating files:  74% (11428/15443)
+2026-12-06T22:52:29.5893644Z Updating files:  75% (11583/15443)
+2026-12-06T22:52:29.6251106Z Updating files:  76% (11737/15443)
+2026-12-06T22:52:29.6589265Z Updating files:  77% (11892/15443)
+2026-12-06T22:52:29.6644341Z Updating files:  78% (12046/15443)
+2026-12-06T22:52:29.6701548Z Updating files:  79% (12200/15443)
+2026-12-06T22:52:29.7333288Z Updating files:  80% (12355/15443)
+2026-12-06T22:52:29.7465622Z Updating files:  81% (12509/15443)
+2026-12-06T22:52:29.7521218Z Updating files:  82% (12664/15443)
+2026-12-06T22:52:29.7737565Z Updating files:  83% (12818/15443)
+2026-12-06T22:52:29.7822431Z Updating files:  84% (12973/15443)
+2026-12-06T22:52:29.8031226Z Updating files:  85% (13127/15443)
+2026-12-06T22:52:29.8117602Z Updating files:  86% (13281/15443)
+2026-12-06T22:52:29.8188474Z Updating files:  87% (13436/15443)
+2026-12-06T22:52:29.8274109Z Updating files:  88% (13590/15443)
+2026-12-06T22:52:29.8369284Z Updating files:  89% (13745/15443)
+2026-12-06T22:52:29.8444003Z Updating files:  90% (13899/15443)
+2026-12-06T22:52:29.8513070Z Updating files:  91% (14054/15443)
+2026-12-06T22:52:29.8602462Z Updating files:  92% (14208/15443)
+2026-12-06T22:52:29.9588040Z Updating files:  93% (14362/15443)
+2026-12-06T22:52:30.0785382Z Updating files:  94% (14517/15443)
+2026-12-06T22:52:30.2478531Z Updating files:  94% (14557/15443)
+2026-12-06T22:52:30.6684954Z Updating files:  95% (14671/15443)
+2026-12-06T22:52:31.0763271Z Updating files:  96% (14826/15443)
+2026-12-06T22:52:31.8109312Z Updating files:  96% (14960/15443)
+2026-12-06T22:52:31.8168330Z Updating files:  97% (14980/15443)
+2026-12-06T22:52:31.8252247Z Updating files:  98% (15135/15443)
+2026-12-06T22:52:31.8336146Z Updating files:  99% (15289/15443)
+2026-12-06T22:52:31.8336805Z Updating files: 100% (15443/15443)
+2026-12-06T22:52:31.8337522Z Updating files: 100% (15443/15443), done.
+2026-12-06T22:52:31.8773290Z Note: switching to '895902e654256ad8a723c7cbc0dc6af253113a12'.
+2026-12-06T22:52:31.8773758Z 
+2026-12-06T22:52:31.8774268Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T22:52:31.8775043Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T22:52:31.8775797Z state without impacting any branches by switching back to a branch.
+2026-12-06T22:52:31.8776279Z 
+2026-12-06T22:52:31.8776580Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T22:52:31.8777393Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T22:52:31.8778027Z 
+2026-12-06T22:52:31.8778282Z   git switch -c <new-branch-name>
+2026-12-06T22:52:31.8778585Z 
+2026-12-06T22:52:31.8778815Z Or undo this operation with:
+2026-12-06T22:52:31.8779086Z 
+2026-12-06T22:52:31.8779282Z   git switch -
+2026-12-06T22:52:31.8779521Z 
+2026-12-06T22:52:31.8779862Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T22:52:31.8780372Z 
+2026-12-06T22:52:31.8781079Z HEAD is now at 895902e feat(qa): add independent scenario inventory and native scoring acceptance with raw evidence
+2026-12-06T22:52:31.8927892Z ##[endgroup]
+2026-12-06T22:52:31.8968459Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:52:31.8996933Z 895902e654256ad8a723c7cbc0dc6af253113a12
+2026-12-06T22:52:31.9697569Z Prepare all required actions
+2026-12-06T22:52:31.9698405Z Getting action download info
+2026-12-06T22:52:32.0488720Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-06T22:52:32.2595561Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-12-06T22:52:32.4468643Z ##[group]Run ./.github/actions/setup
+2026-12-06T22:52:32.4469346Z ##[endgroup]
+2026-12-06T22:52:32.4531781Z ##[start-action display=Setup pnpm;id=__self.__pnpm_action-setup]
+2026-12-06T22:52:32.4594415Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-06T22:52:32.4594917Z with:
+2026-12-06T22:52:32.4595222Z   version: 11
+2026-12-06T22:52:32.4595569Z   dest: ~/setup-pnpm
+2026-12-06T22:52:32.4595891Z   run_install: null
+2026-12-06T22:52:32.4596227Z   cache: false
+2026-12-06T22:52:32.4596673Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-06T22:52:32.4597123Z   package_json_file: package.json
+2026-12-06T22:52:32.4597538Z   standalone: false
+2026-12-06T22:52:32.4597839Z ##[endgroup]
+2026-12-06T22:52:32.6112570Z ##[group]Running self-installer...
+2026-12-06T22:52:37.5736678Z 
+2026-12-06T22:52:37.5737675Z added 1 package, and audited 2 packages in 2s
+2026-12-06T22:52:37.5738108Z 
+2026-12-06T22:52:37.5738301Z 1 package is looking for funding
+2026-12-06T22:52:37.5738863Z   run `npm fund` for details
+2026-12-06T22:52:37.5745941Z 
+2026-12-06T22:52:37.5746098Z found 0 vulnerabilities
+2026-12-06T22:52:38.5473984Z Checking for updates...
+2026-12-06T22:52:38.7278973Z Switching pnpm from v11.25.0 to v11.29.0...
+2026-12-06T22:52:39.7526579Z .../v11/988-1a24d8f3128-41cfed0e0d54fc79 | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-06T22:52:39.7546177Z .../v11/988-1a24d8f3128-41cfed0e0d54fc79 |   +1 +
+2026-12-06T22:52:39.9927887Z .../v11/988-1a24d8f3128-41cfed0e0d54fc79 | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-06T22:52:40.9892020Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-06T22:52:40.9928023Z Successfully updated pnpm to v11.29.0
+2026-12-06T22:52:41.0691354Z ##[endgroup]
+2026-12-06T22:52:41.0691749Z Installation Completed!
+2026-12-06T22:52:41.0782656Z ##[end-action id=__self.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=8624]
+2026-12-06T22:52:41.0786560Z ##[start-action display=Setup Node.js;id=__self.__actions_setup-node]
+2026-12-06T22:52:41.0926949Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-06T22:52:41.0927410Z with:
+2026-12-06T22:52:41.0927750Z   node-version: 26
+2026-12-06T22:52:41.0928058Z   cache: pnpm
+2026-12-06T22:52:41.0928378Z   check-latest: false
+2026-12-06T22:52:41.0931390Z   token: ***
+2026-12-06T22:52:41.0931872Z   package-manager-cache: true
+2026-12-06T22:52:41.0932338Z env:
+2026-12-06T22:52:41.0932813Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-06T22:52:41.0933743Z ##[endgroup]
+2026-12-06T22:52:41.2916394Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-06T22:52:41.2920665Z ##[group]Environment details
+2026-12-06T22:52:46.0304617Z node: v26.13.1
+2026-12-06T22:52:46.0305206Z npm: 11.20.0
+2026-12-06T22:52:46.0305630Z yarn: 1.22.22
+2026-12-06T22:52:46.0307359Z ##[endgroup]
+2026-12-06T22:52:46.0324029Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-06T22:52:47.0654704Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-06T22:52:47.1771574Z pnpm cache is not found
+2026-12-06T22:52:47.1858689Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=6107]
+2026-12-06T22:52:47.1861912Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-12-06T22:52:47.1904483Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-06T22:52:47.1905136Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-12-06T22:52:47.1936015Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T22:52:47.1936648Z env:
+2026-12-06T22:52:47.1937218Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-06T22:52:47.1937622Z ##[endgroup]
+2026-12-06T22:52:47.6867496Z Scope: all 7 workspace projects
+2026-12-06T22:52:47.9195553Z ? Verifying lockfile against supply-chain policies (510 entries)...
+2026-12-06T22:52:47.9579403Z Lockfile is up to date, resolution step is skipped
+2026-12-06T22:52:48.1011739Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-06T22:52:48.1242390Z Packages: +370
+2026-12-06T22:52:48.1272589Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-06T22:52:49.1098814Z Progress: resolved 370, reused 0, downloaded 3, added 0
+2026-12-06T22:52:49.8913225Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-06T22:52:49.8932706Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-06T22:52:49.8949354Z   Virtual store is at:             node_modules/.pnpm
+2026-12-06T22:52:50.1161064Z Progress: resolved 370, reused 0, downloaded 92, added 4
+2026-12-06T22:52:51.1232432Z Progress: resolved 370, reused 0, downloaded 271, added 16
+2026-12-06T22:52:52.1455052Z Progress: resolved 370, reused 0, downloaded 370, added 314
+2026-12-06T22:52:52.3742139Z Progress: resolved 370, reused 0, downloaded 370, added 370, done
+2026-12-06T22:52:52.7034644Z 
+2026-12-06T22:52:52.7035985Z devDependencies:
+2026-12-06T22:52:52.7036741Z + @stylistic/eslint-plugin 5.10.0
+2026-12-06T22:52:52.7037633Z + @vitest/coverage-v8 5.0.3
+2026-12-06T22:52:52.7038135Z + dotenv-cli 11.0.0
+2026-12-06T22:52:52.7038565Z + oxlint 1.90.0
+2026-12-06T22:52:52.7039132Z + oxlint-tsgolint 7.0.2004
+2026-12-06T22:52:52.7039775Z + prettier 3.9.10
+2026-12-06T22:52:52.7040296Z + prettier-plugin-tailwindcss 0.8.1
+2026-12-06T22:52:52.7040901Z + typescript 7.0.2
+2026-12-06T22:52:52.7041447Z + vitest 5.0.3
+2026-12-06T22:52:52.7041607Z 
+2026-12-06T22:52:52.7061598Z ✓ Lockfile passes supply-chain policies (510 entries in 4.7s)
+2026-12-06T22:52:52.7471516Z Done in 5.5s using pnpm v11.29.0
+2026-12-06T22:52:52.8789214Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=5692]
+2026-12-06T22:52:52.8862157Z ##[group]Run pnpm format
+2026-12-06T22:52:52.8862549Z [36;1mpnpm format[0m
+2026-12-06T22:52:52.8886779Z shell: /usr/bin/bash -e {0}
+2026-12-06T22:52:52.8887119Z env:
+2026-12-06T22:52:52.8887543Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-06T22:52:52.8887948Z ##[endgroup]
+2026-12-06T22:52:53.3788073Z $ prettier --check . --log-level warn
+2026-12-06T22:52:54.1895344Z [[33mwarn[39m] deploy/activity/phone-proxy-manifest.json
+2026-12-06T22:52:54.2049870Z [[33mwarn[39m] docs/activity-intelligence/archive-receipt-corrective.json
+2026-12-06T22:52:54.2584348Z [[33mwarn[39m] docs/activity-intelligence/evidence/account-wal-lock-reproduction.json
+2026-12-06T22:52:54.2637621Z [[33mwarn[39m] docs/activity-intelligence/evidence/cloud-build.json
+2026-12-06T22:52:54.2667812Z [[33mwarn[39m] docs/activity-intelligence/evidence/cloud-final-typecheck-and-host.json
+2026-12-06T22:52:54.2791891Z [[33mwarn[39m] docs/activity-intelligence/evidence/cloud-v5-journey-failure.json
+2026-12-06T22:52:54.2975400Z [[33mwarn[39m] docs/activity-intelligence/evidence/cloud-v5-timeline-result.json
+2026-12-06T22:52:54.3136974Z [[33mwarn[39m] docs/activity-intelligence/evidence/final-production-acceptance.json
+2026-12-06T22:52:54.3191257Z [[33mwarn[39m] docs/activity-intelligence/evidence/initial-production-acceptance.json
+2026-12-06T22:52:54.3264036Z [[33mwarn[39m] docs/activity-intelligence/evidence/journey-verified-result.json
+2026-12-06T22:52:54.3514769Z [[33mwarn[39m] docs/activity-intelligence/evidence/merge-wave7-preservation.json
+2026-12-06T22:52:54.3584887Z [[33mwarn[39m] docs/activity-intelligence/evidence/native-journey-v7/original-chromium158-failure.json
+2026-12-06T22:52:54.3739332Z [[33mwarn[39m] docs/activity-intelligence/evidence/native-journey-v7/result.json
+2026-12-06T22:52:54.3987467Z [[33mwarn[39m] docs/activity-intelligence/evidence/native-journey-v7/worker-receipt.json
+2026-12-06T22:52:54.4035713Z [[33mwarn[39m] docs/activity-intelligence/evidence/nginx-upgrade-qualification.json
+2026-12-06T22:52:54.4390634Z [[33mwarn[39m] docs/activity-intelligence/evidence/privacy-disclosure-v8/worker-receipt.json
+2026-12-06T22:52:54.4559645Z [[33mwarn[39m] docs/activity-intelligence/evidence/production-ui-95c5b524/result.json
+2026-12-06T22:52:54.4979750Z [[33mwarn[39m] docs/activity-intelligence/evidence/production-ui-95c5b524/worker-receipt.json
+2026-12-06T22:52:54.5007936Z [[33mwarn[39m] docs/activity-intelligence/evidence/production-ui-attempts/attempt-1-failure.json
+2026-12-06T22:52:54.5028625Z [[33mwarn[39m] docs/activity-intelligence/evidence/production-ui-attempts/attempt-2-failure.json
+2026-12-06T22:52:54.5140218Z [[33mwarn[39m] docs/activity-intelligence/evidence/production-ui-r3/result.json
+2026-12-06T22:52:54.5607956Z [[33mwarn[39m] docs/activity-intelligence/evidence/ui-final-result.json
+2026-12-06T22:52:54.6341509Z [[33mwarn[39m] docs/activity-intelligence/gateway-live-alignment.md
+2026-12-06T22:52:54.6595310Z [[33mwarn[39m] docs/activity-intelligence/ingestion-acceptance.md
+2026-12-06T22:52:54.7470492Z [[33mwarn[39m] docs/activity-intelligence/privacy-and-operations.md
+2026-12-06T22:52:54.7592198Z [[33mwarn[39m] docs/activity-intelligence/production-ui-95c5b524.md
+2026-12-06T22:52:54.8174217Z [[33mwarn[39m] docs/activity-intelligence/release-closeout.md
+2026-12-06T22:52:54.8406821Z [[33mwarn[39m] docs/activity-intelligence/release-reconnaissance.md
+2026-12-06T22:52:54.8798947Z [[33mwarn[39m] docs/activity-intelligence/release-runbook.md
+2026-12-06T22:52:54.9161083Z [[33mwarn[39m] docs/activity-intelligence/startup-wal-recovery.md
+2026-12-06T22:52:55.5246175Z [[33mwarn[39m] docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts
+2026-12-06T22:52:55.5559382Z [[33mwarn[39m] docs/extensions/plans/approved-themes-20261129/ops/README.md
+2026-12-06T22:52:55.6183707Z [[33mwarn[39m] docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts
+2026-12-06T22:52:55.6239497Z [[33mwarn[39m] docs/extensions/plans/creem-live-20261129/STATUS.md
+2026-12-06T22:53:06.9485484Z [[33mwarn[39m] docs/extensions/reports/goldy-readability-20261130/REPORT.md
+2026-12-06T22:53:07.0658569Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/candidate-browser.cjs
+2026-12-06T22:53:07.0967094Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/mcp-linux-validation.md
+2026-12-06T22:53:07.1222054Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/oauth-fix/consent-browser.cjs
+2026-12-06T22:53:07.1657121Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/README.md
+2026-12-06T22:53:07.3859431Z [[33mwarn[39m] docs/extensions/reports/ux-release-20261130/combined-browser.mjs
+2026-12-06T22:53:07.4002976Z [[33mwarn[39m] docs/extensions/reports/ux-release-20261130/live-browser.mjs
+2026-12-06T22:53:07.4399271Z [[33mwarn[39m] docs/extensions/reports/ux-release-20261130/README.md
+2026-12-06T22:53:07.8409742Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/baseline-api-billing.json
+2026-12-06T22:53:07.8645758Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/billing-expanded-final.json
+2026-12-06T22:53:07.8836739Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/billing-unit-after.json
+2026-12-06T22:53:07.8874619Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/final-verification-commands.json
+2026-12-06T22:53:07.8949262Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/independent-native-before.json
+2026-12-06T22:53:07.8994067Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/independent-native-corrected-before.json
+2026-12-06T22:53:07.9065155Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/mutation-cross-quiz-entitlement.json
+2026-12-06T22:53:07.9112573Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/mutation-participant-cap-plus-one.json
+2026-12-06T22:53:07.9183764Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/mutation-rejected-call-marked-ended.json
+2026-12-06T22:53:07.9221235Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/mutation-restored-normal.json
+2026-12-06T22:53:07.9267241Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/mutation-zero-minute-gating.json
+2026-12-06T22:53:07.9312507Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/native-after.json
+2026-12-06T22:53:07.9362269Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/native-expanded-after.json
+2026-12-06T22:53:07.9434547Z [[33mwarn[39m] docs/quality-lab/commerce/evidence/native-managed-final.json
+2026-12-06T22:53:07.9711449Z [[33mwarn[39m] docs/quality-lab/commerce/pstn-acceptance-runbook.md
+2026-12-06T22:53:07.9906818Z [[33mwarn[39m] docs/quality-lab/commerce/README.md
+2026-12-06T22:53:07.9960928Z [[33mwarn[39m] docs/quality-lab/commerce/runtime-observations.json
+2026-12-06T22:53:08.0078256Z [[33mwarn[39m] docs/quality-lab/commerce/scenarios.json
+2026-12-06T22:53:08.0328574Z [[33mwarn[39m] docs/quality-lab/evidence/activity-store-after/writer-receipt.json
+2026-12-06T22:53:08.0412334Z [[33mwarn[39m] docs/quality-lab/evidence/activity-store-batch-tests.json
+2026-12-06T22:53:08.0805786Z [[33mwarn[39m] docs/quality-lab/evidence/activity-store-before/writer-receipt.json
+2026-12-06T22:53:08.0874693Z [[33mwarn[39m] docs/quality-lab/evidence/baseline/failure-index.json
+2026-12-06T22:53:08.0911200Z [[33mwarn[39m] docs/quality-lab/evidence/baseline/upstream-command.json
+2026-12-06T22:53:08.0938352Z [[33mwarn[39m] docs/quality-lab/evidence/baseline/upstream-receipt.json
+2026-12-06T22:53:08.2802143Z [[33mwarn[39m] docs/quality-lab/evidence/baseline/upstream-tests.json
+2026-12-06T22:53:08.2845483Z [[33mwarn[39m] docs/quality-lab/evidence/environment/browser-install.json
+2026-12-06T22:53:08.2894815Z [[33mwarn[39m] docs/quality-lab/evidence/environment/native-build-interrupted.json
+2026-12-06T22:53:08.2920853Z [[33mwarn[39m] docs/quality-lab/evidence/environment/native-build-receipt.json
+2026-12-06T22:53:08.3012222Z [[33mwarn[39m] docs/quality-lab/evidence/golden/artifacts/.last-run.json
+2026-12-06T22:53:08.3038299Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-1-receipt.json
+2026-12-06T22:53:08.3083961Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-1-results.json
+2026-12-06T22:53:08.3152492Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-2-artifacts/.last-run.json
+2026-12-06T22:53:08.3421525Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/error-context.md
+2026-12-06T22:53:08.3506688Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-2-receipt.json
+2026-12-06T22:53:08.3539345Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-2-results.json
+2026-12-06T22:53:08.3575176Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-3-artifacts/.last-run.json
+2026-12-06T22:53:08.3710569Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/error-context.md
+2026-12-06T22:53:08.4389962Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-3-receipt.json
+2026-12-06T22:53:08.4446378Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-3-results.json
+2026-12-06T22:53:08.4485756Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-4-artifacts/.last-run.json
+2026-12-06T22:53:08.4845341Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-4-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/attachments/native-wire-and-oracle-eed170bbbba275c0a6d04f105d9f79f093d422ec.json
+2026-12-06T22:53:08.5162810Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-4-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/native-wire-and-oracle.json
+2026-12-06T22:53:09.5214491Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-4-receipt.json
+2026-12-06T22:53:09.5260882Z [[33mwarn[39m] docs/quality-lab/evidence/golden/attempt-4-results.json
+2026-12-06T22:53:09.5308963Z [[33mwarn[39m] docs/quality-lab/evidence/golden/results.json
+2026-12-06T22:53:09.5407488Z [[33mwarn[39m] docs/quality-lab/evidence/infrastructure/health-mutation/vitest-mutation.json
+2026-12-06T22:53:09.5489436Z [[33mwarn[39m] docs/quality-lab/evidence/infrastructure/root-permission-fixtures.json
+2026-12-06T22:53:09.5534816Z [[33mwarn[39m] docs/quality-lab/evidence/production/public-billing-catalog.json
+2026-12-06T22:53:09.5584108Z [[33mwarn[39m] docs/quality-lab/evidence/reporting/email-1-receipt.json
+2026-12-06T22:53:09.5622520Z [[33mwarn[39m] docs/quality-lab/evidence/source/open-pr-inventory.json
+2026-12-06T22:53:09.6458081Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/editor-results.json
+2026-12-06T22:53:09.6797300Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/fifth-editor-results.json
+2026-12-06T22:53:09.6976434Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/fourth-editor-results.json
+2026-12-06T22:53:09.7030388Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/initial-editor-results.json
+2026-12-06T22:53:09.7081594Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/initial-preview-mutation-results.json
+2026-12-06T22:53:09.7104706Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/initial-public-preview-results.json
+2026-12-06T22:53:09.7287184Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/library-layout-es1440-repeat/results.json
+2026-12-06T22:53:09.8117136Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/library-layout/results.json
+2026-12-06T22:53:09.8223219Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/mutation-initial-script.mjs
+2026-12-06T22:53:09.8465374Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/preview-mutation-results.json
+2026-12-06T22:53:09.8525872Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/public-preview-results.json
+2026-12-06T22:53:09.9958969Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/public-preview-v2/public-preview-results.json
+2026-12-06T22:53:10.0273813Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/public-preview-webkit/public-preview-results.json
+2026-12-06T22:53:10.0358550Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/second-editor-results.json
+2026-12-06T22:53:10.1767146Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/third-editor-results.json
+2026-12-06T22:53:10.1784104Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/typecheck-final.json
+2026-12-06T22:53:10.1837579Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/ui-checks.json
+2026-12-06T22:53:10.1910842Z [[33mwarn[39m] docs/quality-lab/product-evidence-20261207/webkit-diagnostic.json
+2026-12-06T22:53:10.2320536Z [[33mwarn[39m] docs/quality-lab/product-findings.md
+2026-12-06T22:53:10.5287274Z [[33mwarn[39m] docs/quality-lab/product-inventory.json
+2026-12-06T22:53:10.5555880Z [[33mwarn[39m] docs/quality-lab/product-scenarios.json
+2026-12-06T22:53:10.8445488Z [[33mwarn[39m] extensions/deployment/aa-sip/README.md
+2026-12-06T22:53:10.8798613Z [[33mwarn[39m] extensions/deployment/aa-sip/security-update/OPERATIONS.md
+2026-12-06T22:53:10.9011800Z [[33mwarn[39m] extensions/deployment/branch-reconciliation-20261206-lobby.json
+2026-12-06T22:53:10.9467978Z [[33mwarn[39m] extensions/deployment/catalog-mime-20261204.json
+2026-12-06T22:53:10.9633244Z [[33mwarn[39m] extensions/deployment/event-licence-handoff.md
+2026-12-06T22:53:11.0130884Z [[33mwarn[39m] extensions/deployment/security-continuation-20261203.evidence.json
+2026-12-06T22:53:11.1442471Z [[33mwarn[39m] extensions/deployment/studio-review-guest-server.ts
+2026-12-06T22:53:11.2834108Z [[33mwarn[39m] extensions/qa/answer-digits-20261204/browser-check.mjs
+2026-12-06T22:53:11.2858207Z [[33mwarn[39m] extensions/qa/answer-digits-20261204/browser-results.json
+2026-12-06T22:53:11.2968229Z [[33mwarn[39m] extensions/qa/answer-digits-20261204/fixture.tsx
+2026-12-06T22:53:11.3272564Z [[33mwarn[39m] extensions/qa/approved-themes/gallery-acceptance.mjs
+2026-12-06T22:53:11.3723186Z [[33mwarn[39m] extensions/qa/approved-themes/renderer-fixture.html
+2026-12-06T22:53:11.4142975Z [[33mwarn[39m] extensions/qa/approved-themes/renderer-fixture.tsx
+2026-12-06T22:53:11.4533764Z [[33mwarn[39m] extensions/qa/approved-themes/themes-acceptance.mjs
+2026-12-06T22:53:11.5122333Z [[33mwarn[39m] extensions/qa/background-fill-20261204/fixture.tsx
+2026-12-06T22:53:11.5505184Z [[33mwarn[39m] extensions/qa/background-treatment-20261204/acceptance.json
+2026-12-06T22:53:11.5573339Z [[33mwarn[39m] extensions/qa/background-treatment-20261204/background-baseline-lint-comparison.json
+2026-12-06T22:53:11.5888351Z [[33mwarn[39m] extensions/qa/background-treatment-20261204/browser-results.json
+2026-12-06T22:53:11.7369162Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/browser-check.mjs
+2026-12-06T22:53:11.7405813Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/browser-results.json
+2026-12-06T22:53:11.7623858Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/fixture.tsx
+2026-12-06T22:53:11.7866664Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/initial-fixture.tsx
+2026-12-06T22:53:11.7904284Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/initial-mock-queries.ts
+2026-12-06T22:53:11.7985026Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/mock-editor-context.tsx
+2026-12-06T22:53:11.8014268Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/mock-queries.ts
+2026-12-06T22:53:11.8042891Z [[33mwarn[39m] extensions/qa/catalog-admission-20261204/mock-upload.ts
+2026-12-06T22:53:11.8819421Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/build-inventory.mjs
+2026-12-06T22:53:11.9119986Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/catalog-browser-check.mjs
+2026-12-06T22:53:11.9574604Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/catalog-manifest.json
+2026-12-06T22:53:11.9713479Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/decode-catalog.mjs
+2026-12-06T22:53:12.0839353Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/inventory-declarations.json
+2026-12-06T22:53:12.0940030Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/inventory-entry.ts
+2026-12-06T22:53:12.2221814Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/inventory-files.json
+2026-12-06T22:53:12.2566711Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/picker-fixture/browser-check.mjs
+2026-12-06T22:53:12.2714714Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/picker-fixture/fixture.tsx
+2026-12-06T22:53:12.2765776Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/picker-fixture/mock-editor-context.tsx
+2026-12-06T22:53:12.2804305Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/picker-fixture/mock-queries.ts
+2026-12-06T22:53:12.2836497Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/picker-fixture/mock-upload.ts
+2026-12-06T22:53:12.2906117Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/prepared-backgrounds.json
+2026-12-06T22:53:12.3179450Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/processed-assets.json
+2026-12-06T22:53:12.3336251Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/review-backgrounds.mjs
+2026-12-06T22:53:12.3411749Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/sfx-selection.json
+2026-12-06T22:53:12.3548088Z [[33mwarn[39m] extensions/qa/catalog-inventory-20261204/vitest.config.mts
+2026-12-06T22:53:12.5928730Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/baseline-theme-switch.json
+2026-12-06T22:53:12.5969701Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/baseline-update-warning.json
+2026-12-06T22:53:12.6220462Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/chromium.json
+2026-12-06T22:53:12.6554042Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/history.json
+2026-12-06T22:53:12.6573553Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/loading-baseline-en.json
+2026-12-06T22:53:12.6592944Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/loading-en.json
+2026-12-06T22:53:12.6611821Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/loading-he.json
+2026-12-06T22:53:12.6736213Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/source-manifest.json
+2026-12-06T22:53:12.6962661Z [[33mwarn[39m] extensions/qa/editor-inheritance-20261204/evidence/webkit.json
+2026-12-06T22:53:12.8249050Z [[33mwarn[39m] extensions/qa/family-mixup/answer-grid-geometry.mjs
+2026-12-06T22:53:12.8713127Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/baseline/family-badge-baseline.json
+2026-12-06T22:53:12.8815141Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/baseline/family-badge-baseline.mjs
+2026-12-06T22:53:12.9150163Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/family-gap-check.mjs
+2026-12-06T22:53:13.0593399Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/family-gap-chromium.json
+2026-12-06T22:53:13.2041640Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/family-gap-webkit.json
+2026-12-06T22:53:13.2153736Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/native-base-server-snapshot.json
+2026-12-06T22:53:13.2256734Z [[33mwarn[39m] extensions/qa/family-result-clearance-20261204/scoped-rule.css
+2026-12-06T22:53:13.2972642Z [[33mwarn[39m] extensions/qa/goldy-finale-badges-20261204/acceptance.json
+2026-12-06T22:53:13.3545470Z [[33mwarn[39m] extensions/qa/goldy-finale-badges-20261204/browser-check.mjs
+2026-12-06T22:53:13.3660095Z [[33mwarn[39m] extensions/qa/goldy-finale-badges-20261204/fixture.tsx
+2026-12-06T22:53:13.4164961Z [[33mwarn[39m] extensions/qa/host-command-ack-20261204/browser-check.mjs
+2026-12-06T22:53:13.4269882Z [[33mwarn[39m] extensions/qa/host-command-ack-20261204/fixture.tsx
+2026-12-06T22:53:13.4735975Z [[33mwarn[39m] extensions/qa/host-command-ack-20261204/live-flow.ts
+2026-12-06T22:53:13.4794834Z [[33mwarn[39m] extensions/qa/host-command-ack-20261204/loopback-server.ts
+2026-12-06T22:53:13.4912010Z [[33mwarn[39m] extensions/qa/host-command-ack-20261204/native-two-round-results.json
+2026-12-06T22:53:13.5099768Z [[33mwarn[39m] extensions/qa/host-command-ack-20261204/socket-fixture.tsx
+2026-12-06T22:53:13.5364824Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/browser-check.mjs
+2026-12-06T22:53:13.5503135Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/fixture.tsx
+2026-12-06T22:53:13.5949174Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/live-flow.ts
+2026-12-06T22:53:13.6000360Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/loopback-server.ts
+2026-12-06T22:53:13.6089968Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/native-two-round-results.json
+2026-12-06T22:53:13.6118641Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/passive-chrome.tsx
+2026-12-06T22:53:13.6301995Z [[33mwarn[39m] extensions/qa/host-opening-ack-20261204/socket-fixture.tsx
+2026-12-06T22:53:13.6367279Z [[33mwarn[39m] extensions/qa/inheritance-i18n-20261204/acceptance.json
+2026-12-06T22:53:13.6498322Z [[33mwarn[39m] extensions/qa/inheritance-i18n-20261204/browser-check.mjs
+2026-12-06T22:53:13.6557571Z [[33mwarn[39m] extensions/qa/inheritance-i18n-20261204/browser-result.json
+2026-12-06T22:53:13.7498018Z [[33mwarn[39m] extensions/qa/interlude-song-ended-20261204/README.md
+2026-12-06T22:53:13.9647213Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/browser-check.mjs
+2026-12-06T22:53:13.9721791Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/fixture-media.tsx
+2026-12-06T22:53:13.9890131Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/fixture.tsx
+2026-12-06T22:53:13.9934930Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/index.html
+2026-12-06T22:53:14.0043282Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/receipts/browser-result.json
+2026-12-06T22:53:14.0070963Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/receipts/browser-studio-frame-process.json
+2026-12-06T22:53:14.0106644Z [[33mwarn[39m] extensions/qa/mood-presets-20261204/receipts/initial-fixture-functional-result.json
+2026-12-06T22:53:14.2303407Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/after-chromium/receipt.json
+2026-12-06T22:53:14.3128626Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/after-webkit/receipt.json
+2026-12-06T22:53:14.3353257Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/before-chromium/receipt.json
+2026-12-06T22:53:14.3408356Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/before-family-wrapper-selector-fix/receipt.json
+2026-12-06T22:53:14.3559433Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/browser-check.mjs
+2026-12-06T22:53:14.3675403Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/fixture.tsx
+2026-12-06T22:53:14.3739193Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/harness-css-blockification/receipt.json
+2026-12-06T22:53:14.3790205Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/harness-title-frame-font/receipt.json
+2026-12-06T22:53:14.3889905Z [[33mwarn[39m] extensions/qa/native-verdict-layout-20261204/README.md
+2026-12-06T22:53:14.5579315Z [[33mwarn[39m] extensions/qa/package-fill-20261204/browser-check.mjs
+2026-12-06T22:53:14.5683828Z [[33mwarn[39m] extensions/qa/package-fill-20261204/fixture.tsx
+2026-12-06T22:53:14.5788602Z [[33mwarn[39m] extensions/qa/package-fill-20261204/index.html
+2026-12-06T22:53:15.4600226Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-inputs.json
+2026-12-06T22:53:15.5196344Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json
+2026-12-06T22:53:15.7424242Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/initial-e7074437-deps/receipt.json
+2026-12-06T22:53:15.8267350Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/receipt.json
+2026-12-06T22:53:15.9623160Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-inputs.json
+2026-12-06T22:53:16.0208334Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json
+2026-12-06T22:53:16.0874685Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/chromium-razzia-original@1.0.0-reveal-timing.json
+2026-12-06T22:53:16.1539930Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json
+2026-12-06T22:53:16.2685993Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-entry-inputs.json
+2026-12-06T22:53:16.3665432Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/receipt.json
+2026-12-06T22:53:16.4251497Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/webkit-razzia-original@1.0.0-reveal-timing.json
+2026-12-06T22:53:16.4844502Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-before-74be508e/chromium-razzia-original@1.0.0-reveal-timing.json
+2026-12-06T22:53:16.4978251Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-before-74be508e/README.md
+2026-12-06T22:53:16.5100143Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-before-74be508e/receipt.json
+2026-12-06T22:53:16.5166210Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-before-74be508e/summary.json
+2026-12-06T22:53:16.5329600Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-webkit-pause-dispatch-2508172a/README.md
+2026-12-06T22:53:16.5993961Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-webkit-pause-dispatch-2508172a/receipt.json
+2026-12-06T22:53:16.6504037Z [[33mwarn[39m] extensions/qa/phase3-full-show/presentation-20261204/razzia-webkit-pause-dispatch-2508172a/webkit-razzia-original@1.0.0-reveal-timing.json
+2026-12-06T22:53:16.7261321Z [[33mwarn[39m] extensions/qa/phase3-full-show/reveal-timing.mjs
+2026-12-06T22:53:17.9110611Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/after-razzia-original.json
+2026-12-06T22:53:17.9210955Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/after-tadazz-classic.json
+2026-12-06T22:53:17.9254541Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/before-razzia-original.json
+2026-12-06T22:53:17.9302673Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/before-tadazz-classic.json
+2026-12-06T22:53:17.9323801Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/checks.json
+2026-12-06T22:53:17.9706899Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/live-flow.ts
+2026-12-06T22:53:17.9754145Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/loopback-server.ts
+2026-12-06T22:53:17.9963620Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/socket-io-inspection.json
+2026-12-06T22:53:17.9980863Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/source-end.json
+2026-12-06T22:53:17.9998403Z [[33mwarn[39m] extensions/qa/player-vote-scope-20261204/source-start.json
+2026-12-06T22:53:18.0185797Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/after-scope-fix-chromium.json
+2026-12-06T22:53:18.0322339Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/autoplay-scope-context-chromium.json
+2026-12-06T22:53:18.0429070Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/autoplay-scope-epoch-chromium.json
+2026-12-06T22:53:18.0522306Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/autoplay-scope-natural-context-chromium.json
+2026-12-06T22:53:18.0607175Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/autoplay-scope-natural-epoch-chromium.json
+2026-12-06T22:53:18.0715287Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/autoplay-scope-natural-screen-chromium.json
+2026-12-06T22:53:18.0794300Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/autoplay-scope-screen-chromium.json
+2026-12-06T22:53:18.0842937Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/baseline-chromium.json
+2026-12-06T22:53:18.0896926Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/baseline-ready-chromium.json
+2026-12-06T22:53:18.1712106Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-cue-boundary-baseline-chromium-royal-quiz.json
+2026-12-06T22:53:18.1779619Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-cue-boundary-fixed-chromium-royal-quiz.json
+2026-12-06T22:53:18.1820617Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-cue-boundary-fixed-webkit-royal-quiz.json
+2026-12-06T22:53:18.1869325Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-cue-boundary-retry-webkit-royal-quiz.json
+2026-12-06T22:53:18.1959789Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-mute-clock-fixed-chromium-royal-quiz.json
+2026-12-06T22:53:18.2008798Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-mute-clock-fixed-webkit-royal-quiz.json
+2026-12-06T22:53:18.2120435Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-replay-supplement-chromium-family-mixup.json
+2026-12-06T22:53:18.2162537Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-replay-supplement-webkit-family-mixup.json
+2026-12-06T22:53:18.2226868Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-shared-cue-boundary-chromium-royal-quiz.json
+2026-12-06T22:53:18.2287193Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-shared-cue-boundary-webkit-royal-quiz.json
+2026-12-06T22:53:18.2387111Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-shared-mute-clock-chromium-royal-quiz.json
+2026-12-06T22:53:18.2469629Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-shared-mute-clock-webkit-royal-quiz.json
+2026-12-06T22:53:18.2547199Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-shared-replay-chromium-family-mixup.json
+2026-12-06T22:53:18.2628354Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-shared-replay-webkit-family-mixup.json
+2026-12-06T22:53:18.2658857Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-start-baseline-chromium-family-mixup.json
+2026-12-06T22:53:18.2716940Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-start-fixed-chromium-family-mixup.json
+2026-12-06T22:53:18.2762547Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-start-fixed-webkit-family-mixup.json
+2026-12-06T22:53:18.2809858Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-start-supplement-chromium-royal-quiz.json
+2026-12-06T22:53:18.2877438Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-start-supplement-webkit-royal-quiz.json
+2026-12-06T22:53:18.2928182Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-duration-baseline-chromium.json
+2026-12-06T22:53:18.2973265Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-duration-fixed-chromium.json
+2026-12-06T22:53:18.3018925Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-duration-fixed-webkit.json
+2026-12-06T22:53:18.3089040Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-duration-shared-acceptance-chromium.json
+2026-12-06T22:53:18.3159403Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-duration-shared-acceptance-webkit.json
+2026-12-06T22:53:18.3205568Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-scene-baseline-chromium.json
+2026-12-06T22:53:18.3264800Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-scene-shared-acceptance-chromium.json
+2026-12-06T22:53:18.3332867Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-scene-shared-acceptance-webkit.json
+2026-12-06T22:53:18.3419754Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-scene-shared-chromium.json
+2026-12-06T22:53:18.3468038Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-stage-baseline-chromium.json
+2026-12-06T22:53:18.3528089Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-stage-shared-acceptance-chromium.json
+2026-12-06T22:53:18.3584503Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-stage-shared-acceptance-webkit.json
+2026-12-06T22:53:18.3638885Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-fade-stage-shared-chromium.json
+2026-12-06T22:53:18.3688361Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-baseline-chromium.json
+2026-12-06T22:53:18.3736933Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-expiry-baseline-chromium.json
+2026-12-06T22:53:18.3779693Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-expiry-fixed-chromium.json
+2026-12-06T22:53:18.3822731Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-expiry-fixed-webkit.json
+2026-12-06T22:53:18.3886597Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-expiry-shared-acceptance-chromium.json
+2026-12-06T22:53:18.3992790Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-expiry-shared-acceptance-webkit.json
+2026-12-06T22:53:18.4041705Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-fixed-chromium.json
+2026-12-06T22:53:18.4087309Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-fixed-webkit.json
+2026-12-06T22:53:18.4151992Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-shared-acceptance-chromium.json
+2026-12-06T22:53:18.4227980Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-mute-shared-acceptance-webkit.json
+2026-12-06T22:53:18.4275276Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-offset-baseline-chromium.json
+2026-12-06T22:53:18.4320096Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-offset-fixed-chromium.json
+2026-12-06T22:53:18.4364146Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-offset-fixed-webkit.json
+2026-12-06T22:53:18.4421519Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-offset-shared-acceptance-chromium.json
+2026-12-06T22:53:18.4498591Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-offset-shared-acceptance-webkit.json
+2026-12-06T22:53:18.4539067Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-fixed-chromium.json
+2026-12-06T22:53:18.4579022Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-fixed-webkit.json
+2026-12-06T22:53:18.4618086Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-ready-chromium.json
+2026-12-06T22:53:18.4669002Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-valid-chromium.json
+2026-12-06T22:53:18.4738355Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-valid-shared-acceptance-chromium.json
+2026-12-06T22:53:18.4797107Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-valid-shared-acceptance-webkit.json
+2026-12-06T22:53:18.4839648Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/catalogue-transport-pending-valid-webkit.json
+2026-12-06T22:53:18.5251883Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/matrix-chromium.json
+2026-12-06T22:53:18.5494712Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/matrix-controls-webkit.json
+2026-12-06T22:53:18.5844422Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/matrix-observed-deps-webkit.json
+2026-12-06T22:53:18.5977458Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/matrix-ready-webkit.json
+2026-12-06T22:53:18.6092126Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/matrix-supplement-chromium.json
+2026-12-06T22:53:18.6130616Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/matrix-webkit.json
+2026-12-06T22:53:18.6182769Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-baseline-chromium.json
+2026-12-06T22:53:18.6224458Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-layout-chromium.json
+2026-12-06T22:53:18.6266713Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-layout-webkit.json
+2026-12-06T22:53:18.6348671Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-shared-chromium.json
+2026-12-06T22:53:18.6451476Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-shared-late-chromium.json
+2026-12-06T22:53:18.6535790Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-shared-late-webkit.json
+2026-12-06T22:53:18.6615175Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-catalogue-shared-webkit.json
+2026-12-06T22:53:18.6672802Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-layout-chromium.json
+2026-12-06T22:53:18.6731215Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-layout-webkit.json
+2026-12-06T22:53:18.6808000Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/native-transition-passive-chromium.json
+2026-12-06T22:53:18.7217034Z [[33mwarn[39m] extensions/qa/presentation-audio-20261204/webkit-diagnostic-webkit.json
+2026-12-06T22:53:18.7429163Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/browser-final/fixture.ts
+2026-12-06T22:53:18.7619563Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/browser-final/natural-full-show.mjs
+2026-12-06T22:53:18.7667125Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/browser-final/public-export.ts
+2026-12-06T22:53:18.7879230Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/browser-final/server.mjs
+2026-12-06T22:53:18.8100993Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/browser-final/sweep.mjs
+2026-12-06T22:53:18.8162706Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/mcp/connected-baseline.json
+2026-12-06T22:53:18.8181028Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/mcp/mcp-focused-regression.json
+2026-12-06T22:53:18.8228084Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/mcp/theme-version-fixed-v2.json
+2026-12-06T22:53:18.8263738Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/release-chain/production-readonly-provenance.json
+2026-12-06T22:53:18.8319660Z [[33mwarn[39m] extensions/qa/presentation-engine-20261204/release-chain/unit.json
+2026-12-06T22:53:18.8533658Z [[33mwarn[39m] extensions/qa/presentation-reveal-20261204/evidence/baseline.json
+2026-12-06T22:53:18.8576385Z [[33mwarn[39m] extensions/qa/presentation-reveal-20261204/evidence/catalog.json
+2026-12-06T22:53:18.9245257Z [[33mwarn[39m] extensions/qa/presentation-reveal-20261204/evidence/chromium.json
+2026-12-06T22:53:19.0041973Z [[33mwarn[39m] extensions/qa/presentation-reveal-20261204/evidence/webkit.json
+2026-12-06T22:53:19.0451764Z [[33mwarn[39m] extensions/qa/preview-estimation-parity-20261203/browser-check.mjs
+2026-12-06T22:53:19.0579887Z [[33mwarn[39m] extensions/qa/preview-estimation-parity-20261203/fixture.ts
+2026-12-06T22:53:19.0775702Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/badge-above-number-probe.json
+2026-12-06T22:53:19.0836073Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/badge-above-number-probe.mjs
+2026-12-06T22:53:19.1046493Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/badge-probe.json
+2026-12-06T22:53:19.1098787Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/badge-probe.mjs
+2026-12-06T22:53:19.1230344Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/baseline-badge-probe.json
+2026-12-06T22:53:19.1282129Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/baseline-badge-probe.mjs
+2026-12-06T22:53:19.1338139Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/baseline/candidate-server.json
+2026-12-06T22:53:19.1510179Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/baseline/fixture.ts
+2026-12-06T22:53:19.1541254Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/baseline/public-export.ts
+2026-12-06T22:53:19.1666417Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/baseline/server.mjs
+2026-12-06T22:53:19.1770217Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-cascade-probe.json
+2026-12-06T22:53:19.1829171Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-cascade-probe.mjs
+2026-12-06T22:53:19.1991451Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-check-initial.mjs
+2026-12-06T22:53:19.2184827Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-check.mjs
+2026-12-06T22:53:19.2380499Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-chromium-badge-final.json
+2026-12-06T22:53:19.4622527Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-chromium-initial.json
+2026-12-06T22:53:19.4745796Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-probe.json
+2026-12-06T22:53:19.4809537Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-probe.mjs
+2026-12-06T22:53:19.4868059Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-scoped-probe.json
+2026-12-06T22:53:19.4925530Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-scoped-probe.mjs
+2026-12-06T22:53:19.5137943Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-webkit-badge-final.json
+2026-12-06T22:53:19.7348304Z [[33mwarn[39m] extensions/qa/preview-label-geometry-20261204/geometry-webkit-initial.json
+2026-12-06T22:53:20.1628756Z [[33mwarn[39m] extensions/qa/product-public-preview.mjs
+2026-12-06T22:53:20.1679373Z [[33mwarn[39m] extensions/qa/product-webkit-diagnostic.mjs
+2026-12-06T22:53:20.4610971Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/after-chromium/receipt.json
+2026-12-06T22:53:20.4736021Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/after-webkit/receipt.json
+2026-12-06T22:53:20.4853028Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/before-chromium/receipt.json
+2026-12-06T22:53:20.4974205Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/before-color-chromium/receipt.json
+2026-12-06T22:53:20.5034006Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/harness-absent-stage/receipt.json
+2026-12-06T22:53:20.5083240Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/harness-float-precision/receipt.json
+2026-12-06T22:53:20.5127093Z [[33mwarn[39m] extensions/qa/result-clock-reconciliation-20261204/evidence/harness-transition-longhand/receipt.json
+2026-12-06T22:53:20.5494401Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/acceptance.json
+2026-12-06T22:53:20.5801307Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/browser-check.mjs
+2026-12-06T22:53:20.5954788Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/fixture.tsx
+2026-12-06T22:53:20.6024635Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/mock-editor-context.tsx
+2026-12-06T22:53:20.6055524Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/mock-queries.ts
+2026-12-06T22:53:20.6079157Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/mock-upload.ts
+2026-12-06T22:53:20.6257261Z [[33mwarn[39m] extensions/qa/rich-media-picker-20261203/vitest.config.mts
+2026-12-06T22:53:20.6296253Z [[33mwarn[39m] extensions/qa/roster-import-envelope-20261204/acceptance.json
+2026-12-06T22:53:20.6538715Z [[33mwarn[39m] extensions/qa/shared-phone-pin-20261204/acceptance.json
+2026-12-06T22:53:20.6637428Z [[33mwarn[39m] extensions/qa/shared-phone-pin-20261204/browser-check.mjs
+2026-12-06T22:53:20.6668002Z [[33mwarn[39m] extensions/qa/shared-phone-pin-20261204/fixture.html
+2026-12-06T22:53:20.6756008Z [[33mwarn[39m] extensions/qa/shared-phone-pin-20261204/fixture.tsx
+2026-12-06T22:53:21.1753499Z [[33mwarn[39m] extensions/qa/survey-controlled-reveal-20261204/evidence/before-badge-layer/chromium-receipt.json
+2026-12-06T22:53:21.1804459Z [[33mwarn[39m] extensions/qa/survey-controlled-reveal-20261204/evidence/before-badge-layer/webkit-receipt.json
+2026-12-06T22:53:21.1914144Z [[33mwarn[39m] extensions/qa/survey-controlled-reveal-20261204/evidence/chromium/receipt.json
+2026-12-06T22:53:21.2053680Z [[33mwarn[39m] extensions/qa/survey-controlled-reveal-20261204/evidence/webkit/receipt.json
+2026-12-06T22:53:21.8514045Z [[33mwarn[39m] extensions/qa/theme-selection-recovery-20261204/evidence/after.json
+2026-12-06T22:53:21.8540347Z [[33mwarn[39m] extensions/qa/theme-selection-recovery-20261204/evidence/before.json
+2026-12-06T22:53:21.8852226Z [[33mwarn[39m] extensions/qa/unified-lobby-20261206/browser-check.mjs
+2026-12-06T22:53:21.8883036Z [[33mwarn[39m] extensions/qa/unified-lobby-20261206/fixture.html
+2026-12-06T22:53:21.8979278Z [[33mwarn[39m] extensions/qa/unified-lobby-20261206/fixture.tsx
+2026-12-06T22:53:21.9095313Z [[33mwarn[39m] extensions/qa/unified-preview-audio-20261203/browser-check.mjs
+2026-12-06T22:53:21.9133646Z [[33mwarn[39m] extensions/qa/unified-preview-audio-20261203/browser-results.json
+2026-12-06T22:53:21.9231220Z [[33mwarn[39m] extensions/qa/unified-preview-audio-20261203/fixture.tsx
+2026-12-06T22:53:21.9793425Z [[33mwarn[39m] extensions/qa/wave6-integrated-20261204/build-acceptance.json
+2026-12-06T22:53:22.0039608Z [[33mwarn[39m] extensions/qa/wave7-host-command-20261204/browser-check.mjs
+2026-12-06T22:53:22.0144317Z [[33mwarn[39m] extensions/qa/wave7-host-command-20261204/fixture.tsx
+2026-12-06T22:53:22.0190185Z [[33mwarn[39m] extensions/qa/wave7-host-command-20261204/socket-fixture.tsx
+2026-12-06T22:53:22.0369032Z [[33mwarn[39m] extensions/qa/wave7-host-opening-20261204/browser-check.mjs
+2026-12-06T22:53:22.0459528Z [[33mwarn[39m] extensions/qa/wave7-host-opening-20261204/fixture.tsx
+2026-12-06T22:53:22.0861917Z [[33mwarn[39m] extensions/qa/wave7-host-opening-20261204/live-flow.ts
+2026-12-06T22:53:22.0906878Z [[33mwarn[39m] extensions/qa/wave7-host-opening-20261204/loopback-server.ts
+2026-12-06T22:53:22.0988492Z [[33mwarn[39m] extensions/qa/wave7-host-opening-20261204/passive-chrome.tsx
+2026-12-06T22:53:22.1043511Z [[33mwarn[39m] extensions/qa/wave7-host-opening-20261204/socket-fixture.tsx
+2026-12-06T22:53:22.1122500Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/control-types-title-gates.json
+2026-12-06T22:53:22.1191639Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/native-integrated-controls.json
+2026-12-06T22:53:22.1208001Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/native-process-cleanup.json
+2026-12-06T22:53:22.1354633Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/preview-geometry/candidate-server-snapshot.json
+2026-12-06T22:53:22.2053382Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical-f38df07d-chromium.json
+2026-12-06T22:53:22.2717455Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical-f38df07d-webkit.json
+2026-12-06T22:53:22.2992363Z [[33mwarn[39m] extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical.mjs
+2026-12-06T22:53:22.3550224Z [[33mwarn[39m] extensions/qa/wave8-integration-20261204/source-gates-summary.json
+2026-12-06T22:53:23.2182277Z [[33mwarn[39m] extensions/src/core/lobby-pin-policy.test.ts
+2026-12-06T22:53:24.3705679Z [[33mwarn[39m] extensions/src/core/show-library/family-mixup.ts
+2026-12-06T22:53:24.4884472Z [[33mwarn[39m] extensions/src/core/show-library/native-library.ts
+2026-12-06T22:53:24.8962596Z [[33mwarn[39m] extensions/src/core/show-themes/approved-themes.test.ts
+2026-12-06T22:53:25.0304297Z [[33mwarn[39m] extensions/src/core/show-themes/family-mixup-theme.ts
+2026-12-06T22:53:25.2006468Z [[33mwarn[39m] extensions/src/core/show-themes/roundtrip.test.ts
+2026-12-06T22:53:25.2425335Z [[33mwarn[39m] extensions/src/core/show-themes/show-themes.test.ts
+2026-12-06T22:53:25.2562599Z [[33mwarn[39m] extensions/src/core/show-themes/theme-inheritance.test.ts
+2026-12-06T22:53:25.5905974Z [[33mwarn[39m] extensions/src/core/studio-timeline-schema.ts
+2026-12-06T22:53:27.3193954Z [[33mwarn[39m] extensions/src/mcp-app/submission/DEPLOYMENT-CONTRACT.md
+2026-12-06T22:53:27.3274920Z [[33mwarn[39m] extensions/src/mcp-app/submission/evidence/20261129/acceptance-projection.json
+2026-12-06T22:53:27.3814727Z [[33mwarn[39m] extensions/src/mcp-app/submission/evidence/20261129/SCREENSHOT-CAPTIONS.md
+2026-12-06T22:53:27.3871241Z [[33mwarn[39m] extensions/src/mcp-app/submission/evidence/20261129/tool-coverage.json
+2026-12-06T22:53:27.3902574Z [[33mwarn[39m] extensions/src/mcp-app/submission/fixtures/review-quiz.json
+2026-12-06T22:53:27.3958815Z [[33mwarn[39m] extensions/src/mcp-app/submission/LINUX-VALIDATION-20261129.md
+2026-12-06T22:53:27.4186408Z [[33mwarn[39m] extensions/src/mcp-app/submission/PACKAGE-RECEIPT-20261129.md
+2026-12-06T22:53:27.4332493Z [[33mwarn[39m] extensions/src/mcp-app/submission/qa/generate-package-fixtures.mts
+2026-12-06T22:53:27.4623246Z [[33mwarn[39m] extensions/src/mcp-app/submission/qa/production-acceptance.mjs
+2026-12-06T22:53:27.4922759Z [[33mwarn[39m] extensions/src/mcp-app/submission/qa/production-coverage.mjs
+2026-12-06T22:53:27.5145751Z [[33mwarn[39m] extensions/src/mcp-app/submission/qa/production-package-delete.mjs
+2026-12-06T22:53:27.5430443Z [[33mwarn[39m] extensions/src/mcp-app/submission/qa/production-readback.mjs
+2026-12-06T22:53:27.5634317Z [[33mwarn[39m] extensions/src/mcp-app/submission/REVIEW-PLAN.md
+2026-12-06T22:53:28.1125766Z [[33mwarn[39m] extensions/src/mcp-app/tests/server/protocol.nodecheck.ts
+2026-12-06T22:53:28.5352950Z [[33mwarn[39m] extensions/src/media/answer-button-presentation.tsx
+2026-12-06T22:53:28.9998369Z [[33mwarn[39m] extensions/src/presentation/family-mixup/calm-interims.test.ts
+2026-12-06T22:53:29.1347699Z [[33mwarn[39m] extensions/src/presentation/family-mixup/family-mixup.css
+2026-12-06T22:53:29.1429488Z [[33mwarn[39m] extensions/src/presentation/family-mixup/FamilyMixupLobby.tsx
+2026-12-06T22:53:29.5214266Z [[33mwarn[39m] extensions/src/presentation/original-themes/approved-theme.css
+2026-12-06T22:53:29.5399178Z [[33mwarn[39m] extensions/src/presentation/original-themes/approved-theme.test.ts
+2026-12-06T22:53:29.5545586Z [[33mwarn[39m] extensions/src/presentation/original-themes/ApprovedThemeScene.tsx
+2026-12-06T22:53:29.7369380Z [[33mwarn[39m] extensions/src/presentation/original-themes/theme-motion.ts
+2026-12-06T22:53:29.7771609Z [[33mwarn[39m] extensions/src/presentation/package-runtime/lobby-access.test.ts
+2026-12-06T22:53:29.7805054Z [[33mwarn[39m] extensions/src/presentation/package-runtime/lobby-access.ts
+2026-12-06T22:53:30.0252608Z [[33mwarn[39m] extensions/src/presentation/room-join/contract.test.ts
+2026-12-06T22:53:30.0361762Z [[33mwarn[39m] extensions/src/presentation/room-join/contract.ts
+2026-12-06T22:53:30.0479000Z [[33mwarn[39m] extensions/src/presentation/room-join/join-stack.css
+2026-12-06T22:53:30.0636675Z [[33mwarn[39m] extensions/src/presentation/room-join/live-players.css
+2026-12-06T22:53:30.0745768Z [[33mwarn[39m] extensions/src/presentation/room-join/live-players.tsx
+2026-12-06T22:53:30.0977582Z [[33mwarn[39m] extensions/src/presentation/room-join/view.tsx
+2026-12-06T22:53:30.3632304Z [[33mwarn[39m] extensions/src/presentation/show-library-preview/native-room-panel.tsx
+2026-12-06T22:53:30.4870050Z [[33mwarn[39m] extensions/src/presentation/show-library-preview/preview-sample-scene-data.test.ts
+2026-12-06T22:53:30.4909433Z [[33mwarn[39m] extensions/src/presentation/show-library-preview/preview-sample-scene-data.ts
+2026-12-06T22:53:30.6212038Z [[33mwarn[39m] extensions/src/presentation/show-themes/EditableThemeDecorations.tsx
+2026-12-06T22:53:30.6466407Z [[33mwarn[39m] extensions/src/presentation/show-themes/scene.ts
+2026-12-06T22:53:30.6515690Z [[33mwarn[39m] extensions/src/presentation/show-themes/theme-inheritance-render.test.ts
+2026-12-06T22:53:30.8502829Z [[33mwarn[39m] extensions/src/presentation/tadazz-show/authored-scene-text.test.ts
+2026-12-06T22:53:30.9645591Z [[33mwarn[39m] extensions/src/presentation/tadazz-show/native-scene-screens.tsx
+2026-12-06T22:53:31.2223645Z [[33mwarn[39m] extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css
+2026-12-06T22:53:31.5907952Z [[33mwarn[39m] extensions/src/presentation/tadazz-v4/full-show.test.ts
+2026-12-06T22:53:31.9141639Z [[33mwarn[39m] extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css
+2026-12-06T22:53:31.9577739Z [[33mwarn[39m] extensions/src/presentation/tadazz-v4/reference-story/SeatingPlan.tsx
+2026-12-06T22:53:32.1657514Z [[33mwarn[39m] extensions/src/presentation/tadazz-v4/tadazz-v4.css
+2026-12-06T22:53:32.5667429Z [[33mwarn[39m] extensions/src/server/billing/maintenance.test.ts
+2026-12-06T22:53:32.9049969Z [[33mwarn[39m] extensions/src/server/game/package-leaderboard-metadata.test.ts
+2026-12-06T22:53:32.9993336Z [[33mwarn[39m] extensions/src/server/game/public-directory.test.ts
+2026-12-06T22:53:33.0104179Z [[33mwarn[39m] extensions/src/server/game/public-directory.ts
+2026-12-06T22:53:34.9733153Z [[33mwarn[39m] extensions/src/site/components/game-preview/runtime-artifact.ts
+2026-12-06T22:53:35.4421437Z [[33mwarn[39m] extensions/src/site/tests/preview-runtime-artifact.test.ts
+2026-12-06T22:53:35.4709442Z [[33mwarn[39m] extensions/src/site/tests/support-chat.test.ts
+2026-12-06T22:53:35.6884958Z [[33mwarn[39m] extensions/src/site/web/activity/ActivityIntelligence.tsx
+2026-12-06T22:53:36.0912650Z [[33mwarn[39m] extensions/src/site/web/marketing/GreatGuessOffDemo.tsx
+2026-12-06T22:53:36.3797545Z [[33mwarn[39m] extensions/src/site/web/shared/support-chat-policy.ts
+2026-12-06T22:53:36.3858694Z [[33mwarn[39m] extensions/src/site/web/shared/support-chat.css
+2026-12-06T22:53:36.3934231Z [[33mwarn[39m] extensions/src/site/web/shared/SupportChat.tsx
+2026-12-06T22:53:36.6167754Z [[33mwarn[39m] extensions/src/telephony/aa-sip-prompts/README.md
+2026-12-06T22:53:36.6323061Z [[33mwarn[39m] extensions/src/telephony/aa-sip-qa/backend-actual.ts
+2026-12-06T22:53:36.6407578Z [[33mwarn[39m] extensions/src/telephony/aa-sip-qa/backend-fixture.cjs
+2026-12-06T22:53:36.6496995Z [[33mwarn[39m] extensions/src/telephony/aa-sip-qa/observe_node.cjs
+2026-12-06T22:53:36.6632626Z [[33mwarn[39m] extensions/src/telephony/aa-sip-qa/README.md
+2026-12-06T22:53:36.6755573Z [[33mwarn[39m] extensions/src/telephony/aa-sip-runtime/aa-sip-activity.test.cjs
+2026-12-06T22:53:36.6894893Z [[33mwarn[39m] extensions/src/telephony/aa-sip-runtime/aa-sip-adapter.cjs
+2026-12-06T22:53:36.7011678Z [[33mwarn[39m] extensions/src/telephony/aa-sip-runtime/aa-sip-pilot.cjs
+2026-12-06T22:53:36.9963049Z [[33mwarn[39m] extensions/src/telephony/pilot-runtime/README.md
+2026-12-06T22:53:37.0985537Z [[33mwarn[39m] extensions/src/telephony/pilot-runtime/tada-pilot-gateway.cjs
+2026-12-06T22:53:37.1331355Z [[33mwarn[39m] extensions/src/telephony/pilot-runtime/tada-pilot-gateway.test.cjs
+2026-12-06T22:53:37.1430533Z [[33mwarn[39m] extensions/src/telephony/pilot-runtime/tada-pilot-global-join.test.cjs
+2026-12-06T22:53:37.5400882Z [[33mwarn[39m] packages/common/src/validators/socket-extension-contract.test.ts
+2026-12-06T22:53:39.3956862Z [[33mwarn[39m] packages/socket/src/api/activity-release.test.ts
+2026-12-06T22:53:39.4136178Z [[33mwarn[39m] packages/socket/src/api/activity/activity-stream-security.test.ts
+2026-12-06T22:53:40.2434793Z [[33mwarn[39m] packages/socket/src/services/activity-directory.test.ts
+2026-12-06T22:53:40.2495333Z [[33mwarn[39m] packages/socket/src/services/activity-directory.ts
+2026-12-06T22:53:40.2535019Z [[33mwarn[39m] packages/socket/src/services/activity-geoip.test.ts
+2026-12-06T22:53:40.2610597Z [[33mwarn[39m] packages/socket/src/services/activity-geoip.ts
+2026-12-06T22:53:40.3591969Z [[33mwarn[39m] packages/socket/src/services/activity-reconcile.test.ts
+2026-12-06T22:53:40.3702775Z [[33mwarn[39m] packages/socket/src/services/activity-reconcile.ts
+2026-12-06T22:53:40.3879681Z [[33mwarn[39m] packages/socket/src/services/activity-runtime.test.ts
+2026-12-06T22:53:40.4714316Z [[33mwarn[39m] packages/socket/src/services/activity-store.ts
+2026-12-06T22:53:40.7017444Z [[33mwarn[39m] packages/socket/src/services/game/pilot-dial-target.test.ts
+2026-12-06T22:53:40.7110208Z [[33mwarn[39m] packages/socket/src/services/game/pilot-dial-target.ts
+2026-12-06T22:53:41.4886291Z [[33mwarn[39m] packages/web/src/features/game/components/GameSettingsModal/index.tsx
+2026-12-06T22:53:41.4967434Z [[33mwarn[39m] packages/web/src/features/game/components/GameSettingsModal/lobby-pin-settings.test.ts
+2026-12-06T22:53:41.5063135Z [[33mwarn[39m] packages/web/src/features/game/components/GameSettingsModal/LobbyPresentationSettings.tsx
+2026-12-06T22:53:41.6835631Z [[33mwarn[39m] packages/web/src/features/game/components/join/Reconnect.tsx
+2026-12-06T22:53:41.6959581Z [[33mwarn[39m] packages/web/src/features/game/components/join/Username.tsx
+2026-12-06T22:53:41.8879753Z [[33mwarn[39m] packages/web/src/features/game/components/states/Answers.tsx
+2026-12-06T22:53:42.0208904Z [[33mwarn[39m] packages/web/src/features/game/components/tadazz-show/lobby-directory.test.ts
+2026-12-06T22:53:42.6488054Z [[33mwarn[39m] packages/web/src/features/manager/components/ResultModal/ResultModalAnswers.tsx
+2026-12-06T22:53:42.6650130Z [[33mwarn[39m] packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx
+2026-12-06T22:53:42.9298216Z [[33mwarn[39m] packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaPreviewPanel.tsx
+2026-12-06T22:53:43.0006265Z [[33mwarn[39m] packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx
+2026-12-06T22:53:43.5154232Z [[33mwarn[39m] packages/web/src/features/quizz/components/studio/sound-pack-settings.tsx
+2026-12-06T22:53:44.0049142Z [[33mwarn[39m] packages/web/src/features/quizz/components/studio/studio-preview-source.ts
+2026-12-06T22:53:44.2438027Z [[33mwarn[39m] packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx
+2026-12-06T22:53:44.7893934Z [[33mwarn[39m] scripts/activity/nginx-graceful-reload-acceptance.cjs
+2026-12-06T22:53:44.7995263Z [[33mwarn[39m] scripts/activity/privacy-disclosure-acceptance.mjs
+2026-12-06T22:53:45.0556421Z [[33mwarn[39m] Code style issues found in 515 files. Run Prettier with --write to fix.
+2026-12-06T22:53:45.1244817Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-06T22:53:45.1544788Z ##[error]Process completed with exit code 1.
+2026-12-06T22:53:45.1654616Z Post job cleanup.
+2026-12-06T22:53:45.1660938Z ##[start-action display=Setup Node.js;id=__45dee61c-cecd-4675-ac31-27e08ff5910a.__actions_setup-node]
+2026-12-06T22:53:45.1665549Z ##[end-action id=__45dee61c-cecd-4675-ac31-27e08ff5910a.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-06T22:53:45.1668111Z ##[start-action display=Setup pnpm;id=__45dee61c-cecd-4675-ac31-27e08ff5910a.__pnpm_action-setup]
+2026-12-06T22:53:45.1716265Z Post job cleanup.
+2026-12-06T22:53:45.3264754Z Pruning is unnecessary.
+2026-12-06T22:53:45.3341770Z ##[end-action id=__45dee61c-cecd-4675-ac31-27e08ff5910a.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=167]
+2026-12-06T22:53:45.3436749Z Post job cleanup.
+2026-12-06T22:53:45.4422884Z [command]/usr/bin/git version
+2026-12-06T22:53:45.4457656Z git version 2.56.1
+2026-12-06T22:53:45.4493284Z Temporarily overriding HOME='/home/runner/work/_temp/d035ae66-d501-471a-9baf-2410712f96d8' before making global git config changes
+2026-12-06T22:53:45.4495210Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:53:45.4498522Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-06T22:53:45.4562058Z Removing SSH command configuration
+2026-12-06T22:53:45.4563754Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:53:45.4609549Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:53:45.4999603Z Removing HTTP extra header
+2026-12-06T22:53:45.5007128Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:53:45.5067661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:53:45.5378942Z Removing includeIf entries pointing to credentials config files
+2026-12-06T22:53:45.5385636Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:53:45.5410339Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-06T22:53:45.5411632Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-06T22:53:45.5412542Z includeif.gitdir:/github/workspace/.git.path
+2026-12-06T22:53:45.5413489Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-06T22:53:45.5419722Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-06T22:53:45.5441017Z /home/runner/work/_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:53:45.5450185Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c3fa2c7a\-821b\-40d5\-af2a\-ba61d7b12cfb\.config
+2026-12-06T22:53:45.5496685Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-06T22:53:45.5522034Z /home/runner/work/_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:53:45.5537502Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c3fa2c7a\-821b\-40d5\-af2a\-ba61d7b12cfb\.config
+2026-12-06T22:53:45.5581044Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-06T22:53:45.5594886Z /github/runner_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:53:45.5602388Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c3fa2c7a\-821b\-40d5\-af2a\-ba61d7b12cfb\.config
+2026-12-06T22:53:45.5636668Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-06T22:53:45.5656424Z /github/runner_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config
+2026-12-06T22:53:45.5664249Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c3fa2c7a\-821b\-40d5\-af2a\-ba61d7b12cfb\.config
+2026-12-06T22:53:45.5696690Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:53:45.5947039Z Removing credentials config '/home/runner/work/_temp/git-credentials-c3fa2c7a-821b-40d5-af2a-ba61d7b12cfb.config'
+2026-12-06T22:53:45.6090398Z Cleaning up orphan processes

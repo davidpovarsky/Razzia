@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-06T23:36:33.394126+00:00",
+  "recipient": "self",
+  "providerReceipt": {
+    "id": "1a24db7564f1e77c",
+    "thread_id": "1a24db7564f1e77c",
+    "label_ids": [
+      "UNREAD",
+      "SENT",
+      "INBOX"
+    ],
+    "snippet": null,
+    "history_id": null,
+    "internal_date": null,
+    "payload": null,
+    "size_estimate": null,
+    "classification_label_values": null
+  }
+}

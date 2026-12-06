@@ -1,0 +1,96 @@
+{
+  "startedAt": "2026-12-06T23:09:53.944990+00:00",
+  "sourceBeforeBuild": "7d9156c22319917f11758acce56f01ef8661a1bd",
+  "steps": [
+    {
+      "name": "native-preview-build",
+      "command": [
+        "node",
+        "extensions/qa/build-application-preview.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207",
+      "sourceAtStart": "7d9156c22319917f11758acce56f01ef8661a1bd",
+      "startedAt": "2026-12-06T23:09:53.954900+00:00",
+      "returncode": 0,
+      "finishedAt": "2026-12-06T23:09:59.069041+00:00",
+      "sourceAtEnd": "7d9156c22319917f11758acce56f01ef8661a1bd",
+      "log": "docs/quality-lab/evidence/integrated-20261207/native-preview-build.log",
+      "logSha256": "ef3a4cc50403fe3acbb7e314b6716572c0bdae37a82838bd42870a895d291a9d"
+    },
+    {
+      "name": "production-site-build",
+      "command": [
+        "node",
+        "extensions/deployment/build-production-site.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207",
+      "sourceAtStart": "7d9156c22319917f11758acce56f01ef8661a1bd",
+      "startedAt": "2026-12-06T23:09:59.082019+00:00",
+      "returncode": 0,
+      "finishedAt": "2026-12-06T23:10:10.951704+00:00",
+      "sourceAtEnd": "7d9156c22319917f11758acce56f01ef8661a1bd",
+      "log": "docs/quality-lab/evidence/integrated-20261207/production-site-build.log",
+      "logSha256": "0efa1206bcff20494a41bab6c73d33faeb3c658a4c8ef89da56e261d0e96fd4f"
+    },
+    {
+      "name": "full-show-build",
+      "command": [
+        "node",
+        "extensions/src/mcp-app/widget/build-full-show.mjs"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207",
+      "sourceAtStart": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "startedAt": "2026-12-06T23:10:11.108114+00:00",
+      "returncode": 0,
+      "finishedAt": "2026-12-06T23:10:24.008984+00:00",
+      "sourceAtEnd": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "log": "docs/quality-lab/evidence/integrated-20261207/full-show-build.log",
+      "logSha256": "04c80666705fbb7df3f4bca28c1502873d78bac4ca73461fc77d7e9eb04f651e"
+    },
+    {
+      "name": "root-vitest",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=2",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/integrated-20261207/root-vitest.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207",
+      "sourceAtStart": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "startedAt": "2026-12-06T23:10:24.025767+00:00",
+      "returncode": 0,
+      "finishedAt": "2026-12-06T23:15:10.415961+00:00",
+      "sourceAtEnd": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "log": "docs/quality-lab/evidence/integrated-20261207/root-vitest.log",
+      "logSha256": "03384c74bcdbf74d0151ebc27374860bd6df69754bab9ac98d47664bb8512e07"
+    },
+    {
+      "name": "extensions-vitest",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=2",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/integrated-20261207/extensions-vitest.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207/extensions",
+      "sourceAtStart": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "startedAt": "2026-12-06T23:15:10.437817+00:00",
+      "returncode": 1,
+      "finishedAt": "2026-12-06T23:30:01.341068+00:00",
+      "sourceAtEnd": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "log": "docs/quality-lab/evidence/integrated-20261207/extensions-vitest.log",
+      "logSha256": "8e013afd72714c50ad1e983bb80e50e741975da683510fe54a2ac7a913bbbc6c"
+    }
+  ],
+  "candidateCommit": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "buildReadyAt": "2026-12-06T23:10:24.019749+00:00",
+  "finishedAt": "2026-12-06T23:30:01.361715+00:00",
+  "sourceStable": true,
+  "status": "FAIL"
+}

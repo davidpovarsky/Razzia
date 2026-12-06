@@ -1,0 +1,15 @@
+{
+  "commit": "14e132d76122835894607e36b8405afa1dc3ae71",
+  "createdAt": "2026-12-06T23:51:06.433424+00:00",
+  "scope": "Causal source mapping after 74 tests run against the same source bytes; original before/after receipts retained. Not a new full-suite or production acceptance.",
+  "files": [
+    {
+      "path": "packages/socket/src/services/game/round-manager.ts",
+      "sha256": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b"
+    },
+    {
+      "path": "packages/socket/src/services/game/audience-delivery.test.ts",
+      "sha256": "a403871803f062532eadbb1c44a5f7e12e024bc313acc65fb3b4f357f19e7218"
+    }
+  ]
+}

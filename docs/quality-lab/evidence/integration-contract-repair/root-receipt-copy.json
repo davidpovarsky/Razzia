@@ -1,0 +1,106 @@
+{
+  "copiedAt": "2026-12-06T23:35:57.852751+00:00",
+  "sourceBranchHead": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281793533.log",
+      "sha256": "5ae8e79b68cb2e3b98e1b32bb4d66c23bbb945f92522e1294259255874c74924",
+      "bytes": 64823
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281794308.log",
+      "sha256": "7c8abe51fb70251f1a2da4ad5c920bc6395b81a9942912df371ec5baa3987f4d",
+      "bytes": 40817
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281794570.log",
+      "sha256": "242039adb537689f1991262bf13da00ceb7d1b46be36a5174bf8a9b018d7acf7",
+      "bytes": 88101
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281794605.log",
+      "sha256": "c6edcf8bfd193707e898c7b7e227a9b414156e3f5a10ffc0194db0df7c9264d7",
+      "bytes": 277971
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/manifest.json",
+      "sha256": "6c680529aed54dd8654c7c76fb1503ac5589df26ae64a7090b6624fe523088f4",
+      "bytes": 1810
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/ci-count-reconciliation.json",
+      "sha256": "64ee9c5365c3bd074f17550d1221d1e65f2883c4c007006e13dde29799e5b07f",
+      "bytes": 402
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/extensions-vitest.json",
+      "sha256": "588ac3a01d039db3502cbf279ea1c571184e450c3fb12c32dc8e6be9817df245",
+      "bytes": 1177486
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/extensions-vitest.log",
+      "sha256": "8e013afd72714c50ad1e983bb80e50e741975da683510fe54a2ac7a913bbbc6c",
+      "bytes": 206978
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/full-show-build.log",
+      "sha256": "04c80666705fbb7df3f4bca28c1502873d78bac4ca73461fc77d7e9eb04f651e",
+      "bytes": 227647
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/native-preview-build.log",
+      "sha256": "ef3a4cc50403fe3acbb7e314b6716572c0bdae37a82838bd42870a895d291a9d",
+      "bytes": 2632
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/production-site-build.log",
+      "sha256": "0efa1206bcff20494a41bab6c73d33faeb3c658a4c8ef89da56e261d0e96fd4f",
+      "bytes": 12790
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference-receipt.json",
+      "sha256": "614eb14bcb05fefd9a17291eecff241c0c1b97b62243dae8d6d214bdcb19d1c1",
+      "bytes": 907
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference.json",
+      "sha256": "a1a5cf64b52e829e6f137960804b85b27f6a36885366839e73370893980c3422",
+      "bytes": 17117
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference.log",
+      "sha256": "13eeec6a89c7c63b531c1625d2c6eb3315eac7aad0f200f87af68d71a2fc6a17",
+      "bytes": 151
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/root-vitest.json",
+      "sha256": "593b9205a5e876b0146b87b8c50e07d376a8fbf9e28e7fdc4ceaf4210dd46ac2",
+      "bytes": 405360
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/root-vitest.log",
+      "sha256": "03384c74bcdbf74d0151ebc27374860bd6df69754bab9ac98d47664bb8512e07",
+      "bytes": 54446
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/verification-receipt.json",
+      "sha256": "f37c8a3f069be9980e045661933794245ddf75735e1e31694bcba493c0888360",
+      "bytes": 4079
+    },
+    {
+      "path": "docs/quality-lab/evidence/production/readonly-release-20261206T231024Z.json",
+      "sha256": "de516c01b3a5296ac8a503e850a7302a9ea0650ee4f300d74bde8a9b550015eb",
+      "bytes": 903
+    },
+    {
+      "path": "docs/quality-lab/evidence/reporting/email-2-receipt.json",
+      "sha256": "e4f5f6618f0ea5c9d683aa75eafe0ebf4296df80f0c49f0f9c77876e51734e77",
+      "bytes": 464
+    },
+    {
+      "path": "docs/quality-lab/evidence/source/first-remote-publication.json",
+      "sha256": "d1621e0f8c6c5655675ac57f36658475cfa9238f73be0173b7ceb3b50d11e784",
+      "bytes": 1051
+    }
+  ]
+}

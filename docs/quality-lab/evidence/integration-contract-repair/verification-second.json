@@ -1,0 +1,105 @@
+[
+  {
+    "name": "format-authored-sources",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      ".",
+      "--log-level",
+      "warn"
+    ],
+    "startedAt": "2026-12-06T23:25:41.272835+00:00",
+    "finishedAt": "2026-12-06T23:28:41.550559+00:00",
+    "returncode": 124,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/format-authored-sources.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "format-check",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      ".",
+      "--log-level",
+      "warn"
+    ],
+    "startedAt": "2026-12-06T23:28:41.551964+00:00",
+    "finishedAt": "2026-12-06T23:31:04.762719+00:00",
+    "returncode": 1,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/format-check.log",
+    "sha256": "ecd420b15420b302f1f989871e27b6e8a8818218c87ba707a5c768b383a6b40c"
+  },
+  {
+    "name": "extensions-types-corrected",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "extensions/tsconfig.json",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-06T23:31:04.764346+00:00",
+    "finishedAt": "2026-12-06T23:31:41.493670+00:00",
+    "returncode": 0,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/extensions-types-corrected.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "socket-types-corrected",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/socket/tsconfig.json",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-06T23:31:41.495021+00:00",
+    "finishedAt": "2026-12-06T23:31:53.846082+00:00",
+    "returncode": 0,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/socket-types-corrected.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "web-types-corrected",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/web/tsconfig.app.json",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-06T23:31:53.847518+00:00",
+    "finishedAt": "2026-12-06T23:32:30.758662+00:00",
+    "returncode": 0,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/web-types-corrected.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "standard-web-build",
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "./node_modules/vite/bin/vite.js",
+      "build"
+    ],
+    "startedAt": "2026-12-06T23:32:30.759762+00:00",
+    "finishedAt": "2026-12-06T23:32:46.252505+00:00",
+    "returncode": 0,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/standard-web-build.log",
+    "sha256": "2c5ffab277845feb12d1089204464edd9e3bc555a14b3783ee871b8e25facf7e"
+  },
+  {
+    "name": "root-lint",
+    "command": [
+      "node",
+      "node_modules/oxlint/bin/oxlint"
+    ],
+    "startedAt": "2026-12-06T23:32:46.253622+00:00",
+    "finishedAt": "2026-12-06T23:32:47.735321+00:00",
+    "returncode": 1,
+    "path": "docs/quality-lab/evidence/integration-contract-repair/root-lint.log",
+    "sha256": "2d650e9fa5854f8dadd208c45fb9d796938845652dd47e9a533c1ad486ac538f"
+  }
+]

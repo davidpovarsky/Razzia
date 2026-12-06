@@ -89,3 +89,12 @@ docs/design-reference/upstream/**
 /extensions/deployment/catalog-mime-20261204.json
 /extensions/deployment/security-continuation-20261203.evidence.json
 /deploy/activity/phone-proxy-manifest.json
+
+# Nested lane evidence is also immutable original output.
+/docs/quality-lab/**/evidence/**
+
+# Generated quality snapshots are rendered deterministically by the evidence validator.
+/docs/quality-lab/quality-dashboard.html
+/docs/quality-lab/quality-report.json
+/docs/quality-lab/quality-run.json
+/docs/quality-lab/acceptance-registry.json

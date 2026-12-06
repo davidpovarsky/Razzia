@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_1d5bd88c69a9",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796599069.5531557,
+    "started_at": "2026-12-06T23:17:49.581113+00:00",
+    "finished_at": "2026-12-06T23:20:11.571161+00:00",
+    "duration_s": 141.99,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 900,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"name\": \"after-contracts\", \"command\": [\"node\", \"node_modules/vitest/vitest.mjs\", \"run\", \"src/package-exports.test.ts\", \"src/presentation/platform-controls.test.ts\", \"src/locales/locales.test.ts\", \"src/platform-ui\", \"--maxWorkers=1\", \"--reporter=json\", \"--outputFile.json=/mnt/development/projects/tadazz-tql-integration-repair-20261207/docs/quality-lab/evidence/integration-contract-repair/after-contracts.json\"], \"startedAt\": \"2026-12-06T23:17:49.768664+00:00\", \"returncode\": 0, \"finishedAt\": \"2026-12-06T23:18:18.235346+00:00\", \"path\": \"docs/quality-lab/evidence/integration-contract-repair/after-contracts.log\", \"sha256\": \"e5256bc217b84161a83902b88a4e15045f00748a65cbdf92122ca87866d3274a\"}\n{\"name\": \"extensions-types\", \"command\": [\"node\", \"node_modules/typescript/bin/tsc\", \"-p\", \"extensions/tsconfig.json\", \"--noEmit\"], \"startedAt\": \"2026-12-06T23:18:18.236340+00:00\", \"returncode\": 1, \"finishedAt\": \"2026-12-06T23:19:21.607385+00:00\", \"path\": \"docs/quality-lab/evidence/integration-contract-repair/extensions-types.log\", \"sha256\": \"7c334e121568a2edf827c7a0f2c6faa1c8c61ab5a19600dcb9e29cc9932b2025\"}\n{\"name\": \"socket-types\", \"command\": [\"node\", \"node_modules/typescript/bin/tsc\", \"-p\", \"packages/socket/tsconfig.json\", \"--noEmit\"], \"startedAt\": \"2026-12-06T23:19:21.613426+00:00\", \"returncode\": 1, \"finishedAt\": \"2026-12-06T23:19:40.025937+00:00\", \"path\": \"docs/quality-lab/evidence/integration-contract-repair/socket-types.log\", \"sha256\": \"8cdefc0984ad46fbeeebd9167e397e8acb010cc8c7f85b37c9735076a9568e2a\"}\n{\"name\": \"web-types\", \"command\": [\"node\", \"node_modules/typescript/bin/tsc\", \"-p\", \"packages/web/tsconfig.app.json\", \"--noEmit\"], \"startedAt\": \"2026-12-06T23:19:40.027209+00:00\", \"returncode\": 1, \"finishedAt\": \"2026-12-06T23:20:10.935100+00:00\", \"path\": \"docs/quality-lab/evidence/integration-contract-repair/web-types.log\", \"sha256\": \"4bca88d3e854d63ee38a38b02d3b6b0fc46ecfbfbdddb0403ce842be69dcc8a0\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b962829b09dd4bfea3a07d6110d9b80c/script.py\", line 16, in <module>\n    try:row['returncode']=subprocess.run(cmd,cwd=cwd,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=240).returncode\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/tooling/npm-global/bin/pnpm'"
+  }
+}

@@ -1,0 +1,2 @@
+extensions/src/mcp-app/server/dependencies.ts(4,39): error TS2307: Cannot find module '@modelcontextprotocol/server' or its corresponding type declarations.
+extensions/src/server/billing/checkout-recovery.ts(13,15): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.

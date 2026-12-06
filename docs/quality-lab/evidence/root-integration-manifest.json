@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T23:59:32.146826+00:00",
+  "evidencePurpose": "Original root integration failures, fixes, exact-source load and reporting receipts. Immutable files listed here were not formatted.",
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/after-receipt.json",
+      "bytes": 1740,
+      "sha256": "d9276cae1a8a6d47a2682e62e63ab16780778f8020fde90772d3a69fd9b98684"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/after.json",
+      "bytes": 23814,
+      "sha256": "f0af5b24136ca5e2d68209754d64c1e6bb97948516c8aa752b4b9b7738fe246a"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/after.log",
+      "bytes": 144,
+      "sha256": "7e6412f7ff6366108ad93691177d9c6ac2b07f0dce5375512b931ec7e104af79"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/before-receipt.json",
+      "bytes": 849,
+      "sha256": "8348b1d9714de8dd7835bad6681d51b28b07302f620401b2e768cdf617572973"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/before.json",
+      "bytes": 4531,
+      "sha256": "6ed65c8343f3d312672425755efc199aae2d5342f11f1b585704afbea0ea8478"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/before.log",
+      "bytes": 145,
+      "sha256": "99901bb6dab1b80de9dd8d1210ef7aedea876866ffbf1f9480e0bb6b237dd3c0"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/format-source.log",
+      "bytes": 135,
+      "sha256": "01d0093303d2069a40649a06d8511821bc08b2040374a2afd435a10192322e35"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-20/driver.log",
+      "bytes": 1018,
+      "sha256": "4dfea32956474491b9ac7534f1b885f2e3c70ab70316f96a6dc6b566781933df"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-20/phase.txt",
+      "bytes": 18,
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-20/server-metrics.ndjson",
+      "bytes": 6848,
+      "sha256": "b7117735ee9540210664b2507b62b6f04a71d4fffd73650f4a37e8923736d28b"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-20/server.log",
+      "bytes": 4448,
+      "sha256": "005a3ce75963cebe137a2bbd716ac44108046e312cc14421d07792ef0e320544"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-20/socket-load.json",
+      "bytes": 45829,
+      "sha256": "9b9b17143bddedaf3f2cbe14f5feb17d15b0e2a06919d0936aa3d864c5767e34"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-250/driver.log",
+      "bytes": 1026,
+      "sha256": "319073452cc7491dd242ce37ef6caadefc4bcd93779e385a284e88cda1a2ed2f"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-250/phase.txt",
+      "bytes": 18,
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-250/server-metrics.ndjson",
+      "bytes": 12593,
+      "sha256": "7b7fdc3fc5393e7b58d93e7e1a8e7cfe1ffc179df8b87495b3b2ae7acef3232d"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-250/server.log",
+      "bytes": 40880,
+      "sha256": "ce3148955d18d2de6705cfb71bb7c06a12f45499270c6c3c214998bf071bf897"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-250/socket-load.json",
+      "bytes": 380843,
+      "sha256": "9523d11f3ad0bfb6d945206888e4ce5e1ecd422d90a6bb1d6e71dc24258e064e"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/load-receipt.json",
+      "bytes": 644,
+      "sha256": "167346cdce1e871679c5fd19fa9062845daeb3363ce5289ce5cf925d15395c74"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/source-commit-receipt.json",
+      "bytes": 638,
+      "sha256": "ff6da88ed72173a41061853904174a5226d600f8177906a961d3e78c45e6a28c"
+    },
+    {
+      "path": "docs/quality-lab/evidence/answer-cardinality/typed-lint.log",
+      "bytes": 5313201,
+      "sha256": "f1f1f07fbabe7cf2286a1a9250666309e3e69ec11bb6fbcfd491a315e2cb4130"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281793533.log",
+      "bytes": 64823,
+      "sha256": "5ae8e79b68cb2e3b98e1b32bb4d66c23bbb945f92522e1294259255874c74924"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281794308.log",
+      "bytes": 40817,
+      "sha256": "7c8abe51fb70251f1a2da4ad5c920bc6395b81a9942912df371ec5baa3987f4d"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281794570.log",
+      "bytes": 88101,
+      "sha256": "242039adb537689f1991262bf13da00ceb7d1b46be36a5174bf8a9b018d7acf7"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/146281794605.log",
+      "bytes": 277971,
+      "sha256": "c6edcf8bfd193707e898c7b7e227a9b414156e3f5a10ffc0194db0df7c9264d7"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-initial/manifest.json",
+      "bytes": 1810,
+      "sha256": "6c680529aed54dd8654c7c76fb1503ac5589df26ae64a7090b6624fe523088f4"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/ci-count-reconciliation.json",
+      "bytes": 402,
+      "sha256": "64ee9c5365c3bd074f17550d1221d1e65f2883c4c007006e13dde29799e5b07f"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/extensions-vitest.json",
+      "bytes": 1177486,
+      "sha256": "588ac3a01d039db3502cbf279ea1c571184e450c3fb12c32dc8e6be9817df245"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/extensions-vitest.log",
+      "bytes": 206978,
+      "sha256": "8e013afd72714c50ad1e983bb80e50e741975da683510fe54a2ac7a913bbbc6c"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/full-show-build.log",
+      "bytes": 227647,
+      "sha256": "04c80666705fbb7df3f4bca28c1502873d78bac4ca73461fc77d7e9eb04f651e"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/native-preview-build.log",
+      "bytes": 2632,
+      "sha256": "ef3a4cc50403fe3acbb7e314b6716572c0bdae37a82838bd42870a895d291a9d"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/production-site-build.log",
+      "bytes": 12790,
+      "sha256": "0efa1206bcff20494a41bab6c73d33faeb3c658a4c8ef89da56e261d0e96fd4f"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference-receipt.json",
+      "bytes": 907,
+      "sha256": "614eb14bcb05fefd9a17291eecff241c0c1b97b62243dae8d6d214bdcb19d1c1"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference.json",
+      "bytes": 17117,
+      "sha256": "a1a5cf64b52e829e6f137960804b85b27f6a36885366839e73370893980c3422"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference.log",
+      "bytes": 151,
+      "sha256": "13eeec6a89c7c63b531c1625d2c6eb3315eac7aad0f200f87af68d71a2fc6a17"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/root-vitest.json",
+      "bytes": 405360,
+      "sha256": "593b9205a5e876b0146b87b8c50e07d376a8fbf9e28e7fdc4ceaf4210dd46ac2"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/root-vitest.log",
+      "bytes": 54446,
+      "sha256": "03384c74bcdbf74d0151ebc27374860bd6df69754bab9ac98d47664bb8512e07"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integrated-20261207/verification-receipt.json",
+      "bytes": 4079,
+      "sha256": "f37c8a3f069be9980e045661933794245ddf75735e1e31694bcba493c0888360"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/after-contracts.json",
+      "bytes": 11456,
+      "sha256": "66d4e7e494ac70c37f9aa133503a7da276e0367695e64d2b7aa0ce9cec0664b3"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/after-contracts.log",
+      "bytes": 163,
+      "sha256": "e5256bc217b84161a83902b88a4e15045f00748a65cbdf92122ca87866d3274a"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/authored-source-change-stat.txt",
+      "bytes": 9206,
+      "sha256": "5be0125c5349a8b930384ee36cac3f7075c8a027e92d17d96e86e7143e244918"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/before-contracts.json",
+      "bytes": 25431,
+      "sha256": "fd7968e97be10994cf9487af4f93b157c4feff4a06f8f83192c94595b5004847"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/before-contracts.log",
+      "bytes": 164,
+      "sha256": "17dc2664cdb2c1897aff280c3c47f85f7d35d886621362e607ca1919ed59e0a8"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/changed-source-files.json",
+      "bytes": 1286,
+      "sha256": "2d80e5263a3409bdd6eb051faa8013244a8b6e966a6dc366a561ceb823622b2f"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/control-refactor.json",
+      "bytes": 3355,
+      "sha256": "91fdbdb59e431b8ff70d53cea8a53977e20cb267b29fbbcb62198f3eb72f50a6"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/dependency-link-repair.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/extensions-types-corrected.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/extensions-types.log",
+      "bytes": 9975,
+      "sha256": "7c334e121568a2edf827c7a0f2c6faa1c8c61ab5a19600dcb9e29cc9932b2025"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/format-authored-sources.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/format-check.log",
+      "bytes": 250,
+      "sha256": "ecd420b15420b302f1f989871e27b6e8a8818218c87ba707a5c768b383a6b40c"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/initial-job-notification.json",
+      "bytes": 3647,
+      "sha256": "2fc16621a51d37b337a32ff52628142797f805c2624586a9ede4fc17ac6837bb"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/missing-dependencies.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/remaining-format-repair.json",
+      "bytes": 325,
+      "sha256": "9997ef0626353ef457d4c983eca06fb20ab353967a8e7ae2f2b11ef6612e543b"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/root-lint.log",
+      "bytes": 103,
+      "sha256": "2d650e9fa5854f8dadd208c45fb9d796938845652dd47e9a533c1ad486ac538f"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/root-receipt-copy.json",
+      "bytes": 4151,
+      "sha256": "61c2dfe1862b182b7db60cf0d21414f45ec7a9b69a6855e4bef5daf159ea2173"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/socket-types-corrected.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/socket-types.log",
+      "bytes": 157,
+      "sha256": "8cdefc0984ad46fbeeebd9167e397e8acb010cc8c7f85b37c9735076a9568e2a"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/standard-web-build.log",
+      "bytes": 3061,
+      "sha256": "2c5ffab277845feb12d1089204464edd9e3bc555a14b3783ee871b8e25facf7e"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/standard-workspace-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/verification-second.json",
+      "bytes": 3358,
+      "sha256": "b7ab75845f81aeca005a1be3a33bccd65ae60b539a2e0e0a6a5dc7fda6575bff"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/verification.json",
+      "bytes": 2233,
+      "sha256": "97d3a87d67ce9db8d223eabd80701927621144a1364ecedd09618186073900a9"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/web-types-corrected.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/evidence/integration-contract-repair/web-types.log",
+      "bytes": 295,
+      "sha256": "4bca88d3e854d63ee38a38b02d3b6b0fc46ecfbfbdddb0403ce842be69dcc8a0"
+    }
+  ]
+}

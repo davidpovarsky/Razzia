@@ -1124,7 +1124,7 @@
       "severity": "P1",
       "mandatory": true,
       "requiredEvidenceType": "REAL_BROWSER",
-      "expected": "Previous/history navigation preserves original answered state, result and scoring; viewing history cannot rescore a question.",
+      "expected": "Read-only history review preserves the answered state, result and scoring. A separately confirmed jump that deliberately reopens a question must follow its own declared reset contract and is not treated as read-only review.",
       "preconditions": [
         "Isolated owned QA accounts and data",
         "Exact tested source, artifact and configuration recorded",
