@@ -9,6 +9,7 @@ import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
 import { GameCard } from "./GameCard"
+import { useLicenceSnapshot, quizLicence } from "./EventLicences"
 import { PackageTools } from "./PackageTools"
 import { recentStudioGames } from "./recent-games"
 
@@ -21,12 +22,14 @@ export interface QuizMeta {
 }
 
 export function MyGames({
+  accountId,
   games,
   search,
   limit,
   refresh,
   importOnly = false,
 }: {
+  accountId?: string
   games: QuizMeta[]
   search: string
   limit?: number
@@ -34,6 +37,7 @@ export function MyGames({
   importOnly?: boolean
 }) {
   const t = useSiteText()
+  const billing = useLicenceSnapshot(accountId ?? "")
   const [sort, setSort] = useState("edited"),
     [layout, setLayout] = useState("grid")
   const [busy, setBusy] = useState(false),
@@ -97,6 +101,20 @@ export function MyGames({
 
   return (
     <>
+      {!importOnly && billing.data?.eventLicences && (
+        <div className="site-licence-summary">
+          <span>
+            {t("Your licences")} ·{" "}
+            {
+              billing.data.eventLicences.filter((l) => l.status === "active")
+                .length
+            }
+          </span>
+          <SiteLink className="btn ghost" href="/studio/account">
+            {t("Account & licences")}
+          </SiteLink>
+        </div>
+      )}
       {importOnly && (
         <ShowImportPanel
           onChooseFile={() => files.fileInputRef.current?.click()}
@@ -175,6 +193,10 @@ export function MyGames({
               <GameCard
                 key={game.id}
                 game={game}
+                licence={quizLicence(billing.data?.eventLicences, game.id)}
+                licenceKnown={Boolean(
+                  billing.data?.eventLicences && !billing.data.legacyAccess,
+                )}
                 busy={busy}
                 showActions={!limit}
                 onDuplicate={() => void duplicate(game)}

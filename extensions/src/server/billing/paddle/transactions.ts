@@ -14,6 +14,7 @@ export interface IntentRow {
   price_id: string
   currency: string
   game_id: string | null
+  source_quiz_id: string | null
   transaction_id: string | null
   completed: number
 }
@@ -162,6 +163,7 @@ export function applyTransaction(
     subscriptionId: data.subscription_id,
     transactionId: data.id,
     targetGame: intent?.game_id,
+    sourceQuizId: intent?.source_quiz_id,
   })
 
   if (data.details?.totals.currency_code === price.currency) {

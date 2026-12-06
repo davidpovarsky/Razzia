@@ -24,7 +24,7 @@ export function BillingPlanList(props: BillingPanelProps) {
               {t(`kind.${plan.kind}`)}
             </h3>
             <p className="text-sm">
-              {t("planDetails", {
+              {t(plan.phoneUnlimited ? "eventPlanDetails" : "planDetails", {
                 participants: plan.participants,
                 games: plan.games,
               })}

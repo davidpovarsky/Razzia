@@ -1,0 +1,53 @@
+/* Licence summaries use existing platform cards, tokens and responsive flow. */
+.site-event-licences {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+.site-event-licence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.site-event-licence {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem;
+}
+.site-event-licence-heading,
+.site-event-licence-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.site-event-licence-heading h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.site-event-licence-capacity {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: var(--tds-action, #e9fa39);
+  color: var(--tds-action-text, #171717);
+}
+.site-event-licence p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.site-event-licence-date {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--tds-border, currentColor);
+}
+.site-licence-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-block: 0 1rem;
+}

@@ -522,5 +522,18 @@
   "Open chat separately": "Open chat separately",
   "Email us": "Email us",
   "Support": "Support",
-  "Valid for {{days}} days · unlimited phone participation": "Valid for {{days}} days · unlimited phone participation"
+  "Valid for {{days}} days · unlimited phone participation": "Valid for {{days}} days · unlimited phone participation",
+  "Active licence": "Active licence",
+  "Licence expired": "Licence expired",
+  "Licence revoked": "Licence revoked",
+  "Unassigned licence": "Unassigned licence",
+  "No active licence": "No active licence",
+  "Saved game": "Saved game",
+  "Valid until": "Valid until",
+  "Unlimited game sessions": "Unlimited game sessions",
+  "Unlimited phone participation": "Unlimited phone participation",
+  "Assignment is permanent.": "Assignment is permanent.",
+  "Assign licence": "Assign licence",
+  "Your licences": "Your licences",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "Valid for {{days}} days per saved game · unlimited sessions and phone participation"
 }

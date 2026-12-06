@@ -522,5 +522,18 @@
   "Email us": "Gửi email cho chúng tôi",
   "Support": "Hỗ trợ",
   "See pricing": "Xem giá",
-  "Valid for {{days}} days · unlimited phone participation": "Hiệu lực {{days}} ngày · tham gia qua điện thoại không giới hạn"
+  "Valid for {{days}} days · unlimited phone participation": "Hiệu lực {{days}} ngày · tham gia qua điện thoại không giới hạn",
+  "Active licence": "Giấy phép đang hoạt động",
+  "Licence expired": "Giấy phép hết hạn",
+  "Licence revoked": "Giấy phép bị thu hồi",
+  "Unassigned licence": "Giấy phép chưa gán",
+  "No active licence": "Không có giấy phép đang hoạt động",
+  "Saved game": "Trò chơi đã lưu",
+  "Valid until": "Có hiệu lực đến",
+  "Unlimited game sessions": "Không giới hạn phiên chơi",
+  "Unlimited phone participation": "Tham gia qua điện thoại không giới hạn",
+  "Assignment is permanent.": "Việc gán là vĩnh viễn.",
+  "Assign licence": "Gán giấy phép",
+  "Your licences": "Giấy phép của bạn",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "Hiệu lực {{days}} ngày cho mỗi trò chơi đã lưu · không giới hạn phiên chơi và tham gia qua điện thoại"
 }

@@ -48,7 +48,10 @@ export function getBilling(): BillingService | null {
       config,
       resolve(process.env.CONFIG_PATH ?? "config", "tadazz-billing.sqlite"),
     )
-    stopMaintenance = startBillingMaintenance(service, () => !roomAdmissionDraining())
+    stopMaintenance = startBillingMaintenance(
+      service,
+      () => !roomAdmissionDraining(),
+    )
 
     try {
       stopActivity = startBillingActivity(service)
@@ -79,9 +82,18 @@ export function requireBilling(): BillingService {
   return billing
 }
 
-export function reserveBilledGame(tenantId: string, gameId: string) {
+export function reserveBilledGame(
+  tenantId: string,
+  gameId: string,
+  sourceQuizId?: string,
+) {
   try {
-    gameBilling(tenantId)?.entitlements.reserve(tenantId, gameId)
+    gameBilling(tenantId)?.entitlements.reserve(
+      tenantId,
+      gameId,
+      Date.now(),
+      sourceQuizId,
+    )
   } catch (error) {
     if (error instanceof BillingError) {
       throw invalidInput(error.message)

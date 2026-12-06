@@ -1,4 +1,4 @@
-import type { BillingCurrency } from "../../core/billing"
+import { isEventLicence, type BillingCurrency } from "../../core/billing"
 import type { BillingPanelProps } from "./types"
 import { BillingPlanList } from "./plan-list"
 
@@ -52,21 +52,30 @@ export function BillingPanel(props: BillingPanelProps) {
             )}
           </div>
           <h3 className="font-semibold">{t("allowance")}</h3>
-          {data.grants.length === 0 ? (
+          {data.grants.filter((grant) => !isEventLicence(grant.planId))
+            .length === 0 && !data.eventLicences?.length ? (
             <p className="text-muted-foreground text-sm">{t("noAllowance")}</p>
           ) : (
-            data.grants.map((grant) => (
-              <p className="text-sm" key={grant.id}>
-                {t("remaining", {
-                  games: grant.remainingGames,
-                  participants: grant.participants,
-                })}
-                {grant.expiresAt && (
-                  <> · {new Date(grant.expiresAt).toLocaleDateString()}</>
-                )}
-              </p>
-            ))
+            data.grants
+              .filter((grant) => !isEventLicence(grant.planId))
+              .map((grant) => (
+                <p className="text-sm" key={grant.id}>
+                  {t("remaining", {
+                    games: grant.remainingGames,
+                    participants: grant.participants,
+                  })}
+                  {grant.expiresAt && (
+                    <> · {new Date(grant.expiresAt).toLocaleDateString()}</>
+                  )}
+                </p>
+              ))
           )}
+          {data.eventLicences?.map((licence) => (
+            <p key={licence.id} className="text-sm">
+              {t("eventPlanDetails", { participants: licence.participants })} ·{" "}
+              {new Date(licence.expiresAt).toLocaleDateString()}
+            </p>
+          ))}
           {data.subscriptions.map((sub) => (
             <p key={sub.id} className="text-sm">
               {t("subscription")} · {t(`status.${sub.status}`)}

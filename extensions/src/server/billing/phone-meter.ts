@@ -34,7 +34,7 @@ export function beginPhoneCall(
   return db.transaction(() => {
     const game = db.sql
       .prepare(
-        `SELECT b.tenant_id,b.phone_minutes,b.started_at,b.grant_id,g.plan_id
+        `SELECT b.tenant_id,b.phone_minutes,b.started_at,b.grant_id,g.plan_id,b.source_quiz_id
           FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id
           WHERE b.game_id=? AND g.tenant_id=b.tenant_id`,
       )
@@ -45,6 +45,7 @@ export function beginPhoneCall(
           started_at: number | null
           grant_id: string
           plan_id: string
+          source_quiz_id: string | null
         }
       | undefined
 
@@ -59,7 +60,10 @@ export function beginPhoneCall(
       unlimited &&
       game.started_at === null &&
       !activeGrants(db, tenantId, now).some(
-        (grant) => grant.id === game.grant_id,
+        (grant) =>
+          grant.id === game.grant_id &&
+          Boolean(game.source_quiz_id) &&
+          grant.sourceQuizId === game.source_quiz_id,
       )
     ) {
       throw new BillingError("noGames")

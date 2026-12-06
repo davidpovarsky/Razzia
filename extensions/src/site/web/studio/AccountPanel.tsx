@@ -1,6 +1,8 @@
 import { SiteLink } from "../shared/SiteLink"
 import { useQuery } from "@tanstack/react-query"
-import type { BillingSnapshot } from "@razzia/extensions/core"
+import { isEventLicence } from "@razzia/extensions/core"
+import { EventLicenceCards, useLicenceSnapshot } from "./EventLicences"
+import type { QuizMeta } from "./MyGames"
 import i18n from "i18next"
 import { useTranslation } from "react-i18next"
 import { siteKey, siteRequest, type Account } from "../../adapters/client"
@@ -14,7 +16,13 @@ import {
 import { siteBillingUi } from "./billing-ui"
 import type { CSSProperties } from "react"
 
-export function AccountPanel({ account }: { account: Account }) {
+export function AccountPanel({
+  account,
+  games,
+}: {
+  account: Account
+  games: QuizMeta[]
+}) {
   const t = useSiteText()
   const { t: upstream } = useTranslation()
   const config = useQuery({
@@ -22,12 +30,7 @@ export function AccountPanel({ account }: { account: Account }) {
     queryFn: ({ signal }) =>
       siteRequest<{ enabled: boolean }>("/api/billing/config", { signal }),
   })
-  const capacity = useQuery({
-    queryKey: siteKey(account.id, "capacity"),
-    queryFn: ({ signal }) =>
-      siteRequest<BillingSnapshot>("/api/billing", { signal }),
-    enabled: config.data?.enabled === true,
-  })
+  const capacity = useLicenceSnapshot(account.id)
   const returnQuiz = readHostCheckout(hostSessionStorage(), account.id)?.quizId
   const billingEnabled = config.data?.enabled === true
   const availableCapacity =
@@ -48,6 +51,13 @@ export function AccountPanel({ account }: { account: Account }) {
       <div className="pagehead">
         <h1>{t("Account & licences")}</h1>
       </div>
+      {capacity.data?.eventLicences && (
+        <EventLicenceCards
+          accountId={account.id}
+          games={games}
+          licences={capacity.data.eventLicences}
+        />
+      )}
       {availableCapacity && (
         <Card
           className="site-account-card site-account-billing"
@@ -90,23 +100,25 @@ export function AccountPanel({ account }: { account: Account }) {
           <h2>{t("Licences & capacity")}</h2>
           <p role={failed ? "alert" : "status"}>{t(notice)}</p>
           {availableCapacity &&
-            availableCapacity.grants.map((grant) => (
-              <article className="site-grant" key={grant.id}>
-                <p>
-                  {upstream("extensions:billing.remaining", {
-                    games: grant.remainingGames,
-                    participants: grant.participants,
-                  })}
-                </p>
-                {grant.expiresAt && (
+            availableCapacity.grants
+              .filter((grant) => !isEventLicence(grant.planId))
+              .map((grant) => (
+                <article className="site-grant" key={grant.id}>
                   <p>
-                    {new Date(grant.expiresAt).toLocaleDateString(
-                      i18n.resolvedLanguage,
-                    )}
+                    {upstream("extensions:billing.remaining", {
+                      games: grant.remainingGames,
+                      participants: grant.participants,
+                    })}
                   </p>
-                )}
-              </article>
-            ))}
+                  {grant.expiresAt && (
+                    <p>
+                      {new Date(grant.expiresAt).toLocaleDateString(
+                        i18n.resolvedLanguage,
+                      )}
+                    </p>
+                  )}
+                </article>
+              ))}
           {availableCapacity && (
             <SiteLink className="btn ghost" href="/studio/legacy">
               {t("Existing account management")}

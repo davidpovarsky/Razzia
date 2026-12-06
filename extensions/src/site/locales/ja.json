@@ -522,5 +522,18 @@
   "Email us": "メールで連絡",
   "Support": "サポート",
   "See pricing": "料金を見る",
-  "Valid for {{days}} days · unlimited phone participation": "有効期間 {{days}} 日 · 電話参加無制限"
+  "Valid for {{days}} days · unlimited phone participation": "有効期間 {{days}} 日 · 電話参加無制限",
+  "Active licence": "有効なライセンス",
+  "Licence expired": "期限切れ",
+  "Licence revoked": "ライセンス取消済み",
+  "Unassigned licence": "未割り当てのライセンス",
+  "No active licence": "有効なライセンスなし",
+  "Saved game": "保存済みゲーム",
+  "Valid until": "有効期限",
+  "Unlimited game sessions": "ゲーム実施回数無制限",
+  "Unlimited phone participation": "電話参加無制限",
+  "Assignment is permanent.": "割り当ては変更できません。",
+  "Assign licence": "ライセンスを割り当てる",
+  "Your licences": "ライセンス一覧",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "保存済みゲームごとに {{days}} 日間有効 · 実施回数・電話参加無制限"
 }

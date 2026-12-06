@@ -730,6 +730,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                       return (
                         <MyGames
                           key={section}
+                          accountId={account.id}
                           games={dashboardGames}
                           search={search}
                           limit={section === "dashboard" ? 3 : undefined}
@@ -803,7 +804,9 @@ function StudioWorkspace({ account }: { account: Account }) {
                 {section === "explore" && (
                   <StudioPublicGallery search={search} />
                 )}
-                {section === "account" && <AccountPanel account={account} />}
+                {section === "account" && (
+                  <AccountPanel account={account} games={games} />
+                )}
                 {section === "clients" && (
                   <ManagedClients accountId={account.id} />
                 )}

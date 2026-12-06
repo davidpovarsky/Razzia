@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite"
 import { chmodSync, mkdirSync } from "node:fs"
 import { dirname } from "node:path"
+import { eventLicenceDays } from "./event-licence"
 
 export class BillingDatabase {
   readonly sql: DatabaseSync
@@ -69,6 +70,43 @@ export class BillingDatabase {
           started_at INTEGER NOT NULL, ended_at INTEGER, last_seen_at INTEGER NOT NULL, PRIMARY KEY(game_id,call_id));
         CREATE INDEX IF NOT EXISTS billing_games_tenant ON billing_games(tenant_id);
       `)
+
+      // Additive, atomic and idempotent. Preserve every historical payment
+      // column; the remediation deadline is fixed once on first activation.
+      this.transaction(() => {
+        for (const table of [
+          "billing_grants",
+          "billing_games",
+          "billing_intents",
+        ]) {
+          const columns = this.sql
+            .prepare(`PRAGMA table_info(${table})`)
+            .all() as unknown as Array<{ name: string }>
+          if (!columns.some((column) => column.name === "source_quiz_id")) {
+            this.sql.exec(`ALTER TABLE ${table} ADD COLUMN source_quiz_id TEXT`)
+          }
+        }
+        const columns = this.sql
+          .prepare("PRAGMA table_info(billing_grants)")
+          .all() as unknown as Array<{ name: string }>
+        if (
+          !columns.some((column) => column.name === "legacy_event_expires_at")
+        ) {
+          this.sql.exec(
+            "ALTER TABLE billing_grants ADD COLUMN legacy_event_expires_at INTEGER",
+          )
+        }
+        this.sql
+          .prepare(
+            `UPDATE billing_grants SET legacy_event_expires_at=MAX(starts_at,?)+?
+          WHERE expires_at IS NULL AND legacy_event_expires_at IS NULL
+          AND plan_id IN ('single-20','single-50','single-100','single-250')`,
+          )
+          .run(Date.now(), eventLicenceDays() * 86_400_000)
+        this.sql.exec(
+          "CREATE INDEX IF NOT EXISTS billing_grants_quiz ON billing_grants(tenant_id,source_quiz_id)",
+        )
+      })
 
       const financialColumns = this.sql
         .prepare("PRAGMA table_info(billing_financial_facts)")
