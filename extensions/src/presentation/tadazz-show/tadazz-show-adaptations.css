@@ -891,22 +891,88 @@ button.tz-x-pill:hover {
   box-shadow: none;
 }
 
-/* Dual regional dial-in: two intact lines, plus dedicated space for the web/QR columns. */
-.tz-phone-lobby[data-dual-phone] .tz-phone-lobby-number { font-size: 56px; line-height: 1.05; }
-.tz-lobby-join[data-join-channels="both"] {
+/* A single themed lobby panel for all channels. Only QR visibility changes. */
+.tz-unified-lobby {
+  --join-top: 318px;
+  --join-height: 414px;
+}
+.tz-unified-lobby[data-has-details="true"] { --join-height: 382px; }
+.tz-unified-lobby .tz-lobby-join {
+  top: var(--join-top);
+  height: var(--join-height);
+  left: 230px;
+  right: 230px;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 212px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: 24px 52px;
+  gap: 44px;
+  --join-phone-size: 76px;
+  --join-pin-size: 72px;
+  --join-label-size: 24px;
+  --join-website-size: 32px;
+  --join-phone-color: #efff42;
+  --join-pin-color: #f5c8ff;
+  --join-label-color: #d1b1ff;
+  --join-website-color: #fff8ec;
 }
-.tz-lobby-join[data-join-channels="both"][data-has-qr="false"] {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+.tz-unified-lobby .tz-lobby-join[data-has-qr="true"] {
+  grid-template-columns: minmax(0, 1fr) 260px;
 }
-.tz-lobby-join[data-join-channels="both"] .tz-lobby-qr {
-  flex-shrink: 0; justify-self: center;
+.tz-unified-lobby .tz-lobby-join .tz-lobby-qr {
+  width: 260px;
+  height: 260px;
+  flex-shrink: 0;
+  margin: 0;
 }
-.tz-lobby-join[data-join-channels="both"] .tz-lobby-url {
-  white-space: normal; overflow-wrap: anywhere;
+.tz-unified-lobby[data-has-details="true"] .tz-lobby-join {
+  --join-phone-size: 70px;
+  --join-pin-size: 62px;
+  --join-stack-gap: 8px;
 }
-.tz-lobby-telephone-number:has([data-room-dual-phone]) { font-size: 48px; line-height: 1.05; }
-.tz-lobby-join[data-join-primary="web"] .tz-lobby-telephone-number:has([data-room-dual-phone]) { font-size: 42px; }
-.tz-lobby-show-phone:has([data-room-dual-phone]) { font-size: 30px; }
-.tds-native-room [data-room-dual-phone] { font-size: 0.78em; }
+.tz-unified-lobby .tz-lobby-count {
+  top: calc(var(--join-top) + var(--join-height) + 18px);
+}
+.tz-unified-lobby .tz-lobby-players {
+  top: calc(var(--join-top) + var(--join-height) + 58px);
+  bottom: 30px;
+}
+.tz-unified-lobby-details {
+  position: absolute;
+  top: calc(var(--join-top) + var(--join-height) + 16px);
+  bottom: 32px;
+  left: 230px;
+  right: 230px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 20px;
+  min-height: 0;
+}
+.tz-unified-lobby-details > .tdz-live-lobby {
+  position: static;
+  width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+.tz-unified-lobby-instructions {
+  min-width: 0;
+  flex: 1;
+  padding: 18px 26px;
+  overflow: auto;
+  font-size: 24px;
+}
+.tz-unified-lobby-instructions h2 { margin: 0 0 8px; font-size: 28px; }
+.tz-unified-lobby-instructions ol { margin: 0; padding-inline-start: 30px; }
+.tz-lobby-show-join {
+  --join-phone-size: 43px;
+  --join-pin-size: 64px;
+  --join-label-size: 20px;
+  --join-website-size: 28px;
+  --join-phone-color: #efff42;
+  --join-pin-color: #f5c8ff;
+  --join-label-color: #d1b1ff;
+  --join-website-color: #fff8ec;
+}
+.tz-lobby-show-join .tz-lobby-show-qr { margin: 0; width: 200px; height: 200px; flex-shrink: 0; }

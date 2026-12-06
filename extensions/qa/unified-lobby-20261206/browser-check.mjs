@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
 import { execFileSync } from "node:child_process"
 const repo = fileURLToPath(new URL("../../../", import.meta.url))
-const evidence = path.join(repo, ".unified-lobby-evidence")
+const evidence = path.join(repo, ".unified-lobby-v4-evidence")
 fs.mkdirSync(evidence, { recursive: true })
 const webRequire = createRequire(path.join(repo, "packages/web/package.json"))
 const extRequire = createRequire(path.join(repo, "extensions/package.json"))
@@ -53,35 +53,42 @@ try {
     const actual = await page.evaluate(() => {
       const phone = document.querySelector('[data-testid="tadazz-lobby-phone"], [data-testid="room-dial-number"]')
       const pin = document.querySelector('[data-testid="tadazz-lobby-pin"], [data-testid="room-pin"]')
-      const card = document.querySelector(".tz-phone-lobby-card")
-      const details = document.querySelector('[data-testid="tadazz-phone-lobby-details"]')
+      const website = document.querySelector('[data-testid="tadazz-lobby-url"]')
+      const qr = document.querySelector('[data-qr-url]')
+      const lines = Array.from(phone?.querySelectorAll('[data-room-dual-phone] bdi') ?? [])
+      const card = document.querySelector(".tz-unified-lobby .tz-lobby-join, .fm-join-panel, .tdz-native-join-panel")
+      const details = document.querySelector('[data-testid="tadazz-phone-lobby-details"], .fm-lobby > .tdz-live-lobby')
       const bounds = (node) => node ? { x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y, right: node.getBoundingClientRect().right, bottom: node.getBoundingClientRect().bottom, width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height } : null
-      return { phone: phone?.textContent?.trim(), pin: pin?.textContent?.trim(), phoneBounds: bounds(phone), pinBounds: bounds(pin), cardBounds: bounds(card), detailsBounds: bounds(details), width: innerWidth, height: innerHeight, pinCount: document.querySelectorAll('[data-testid="tadazz-lobby-pin"], [data-testid="room-pin"]').length, qrUrls: Array.from(document.querySelectorAll("[data-qr-url]"), node => node.getAttribute("data-qr-url")) }
+      return { phoneColor: phone && getComputedStyle(phone).color, pinColor: pin && getComputedStyle(pin).color, website: website?.textContent?.trim(), websiteBounds: bounds(website), qr: qr?.getAttribute("data-qr-url"), qrUrls: Array.from(document.querySelectorAll("[data-qr-url]"), node => node.getAttribute("data-qr-url")), qrBounds: bounds(qr), lines: lines.map(n=>({text:n.textContent,bounds:bounds(n)})), background: card && getComputedStyle(card).background, phone: phone?.textContent?.trim(), pin: pin?.textContent?.trim(), phoneBounds: bounds(phone), pinBounds: bounds(pin), cardBounds: bounds(card), detailsBounds: bounds(details), width: innerWidth, height: innerHeight, pinCount: document.querySelectorAll('[data-testid="tadazz-lobby-pin"], [data-testid="room-pin"]').length }
     })
     const expectedPin = config.locked ? "######" : "246810"
-    const webOnly = config.mode === "web-only"
-    const phoneOnly = config.mode === "phone-only"
-    const pinInBounds = actual.pinBounds && actual.pinBounds.width > 0 && actual.pinBounds.height > 0 &&
-      actual.pinBounds.x >= -1 && actual.pinBounds.right <= actual.width + 1 &&
-      actual.pinBounds.y >= 0 && actual.pinBounds.bottom <= actual.height + 1
-    const geometry = pinInBounds && (webOnly || (actual.phoneBounds &&
-      actual.pinBounds.y >= actual.phoneBounds.bottom - 1 &&
-      actual.phoneBounds.x >= -1 && actual.phoneBounds.right <= actual.width + 1))
+    const pinInBounds = actual.pinBounds &&
+      actual.pinBounds.width > 0 && actual.pinBounds.height > 0 && actual.pinBounds.x >= -1 &&
+      actual.pinBounds.right <= actual.width + 1 && actual.pinBounds.y >= 0 && actual.pinBounds.bottom <= actual.height + 1
+    const geometry = pinInBounds && (config.mode === "web-only" || (actual.phoneBounds && actual.pinBounds.y >= actual.phoneBounds.bottom - 1 && actual.phoneBounds.x >= -1 && actual.phoneBounds.right <= actual.width + 1))
     const readable = actual.width > 390 || actual.pinBounds?.height >= 14
     const separateRoster = !config.roster || Boolean(actual.cardBounds && actual.detailsBounds && actual.detailsBounds.y >= actual.cardBounds.bottom)
-    const twoNumbers = webOnly ? !actual.phone : Boolean(actual.phone?.includes("+972 79 555 0000") && actual.phone?.includes("+44 20 7946 0000"))
-    const expectedQr = !phoneOnly && !config.locked
-    const validQr = expectedQr
-      ? actual.qrUrls.length >= 1 && actual.qrUrls.every(url => url === "https://example.invalid/game?pin=246810")
-      : actual.qrUrls.length === 0
-    const passed = readable && separateRoster && actual.pin === expectedPin && actual.pinCount === 1 &&
-      (webOnly ? projected.directory.pinRequired !== true : projected.directory.pinRequired === true) &&
-      projected.directory.showPin === true && Boolean(geometry) && twoNumbers && validQr
+    const center = b => b.x + b.width / 2
+    const noPhone = config.mode === "web-only"
+    const dualAligned = (actual.lines.length === 2 && actual.lines[0].bounds && actual.lines[1].bounds && actual.phoneBounds && actual.pinBounds && Math.abs(center(actual.lines[0].bounds)-center(actual.lines[1].bounds)) < 2 && Math.abs(center(actual.phoneBounds)-center(actual.pinBounds)) < 2)
+    const singleAligned = actual.phoneBounds && actual.pinBounds && Math.abs(center(actual.phoneBounds)-center(actual.pinBounds)) < 2
+    const aligned = noPhone || (config.singleRegion ? singleAligned : dualAligned)
+    const formatOK = noPhone || (config.singleRegion ? actual.phone === (config.region === "il" ? "079-555-0000" : "020 7946 0000") : actual.lines.length === 2 && actual.lines[0].text.startsWith("+972") && actual.lines[1].text.startsWith("+44"))
+    const qrExpected = config.mode !== "phone-only" && config.showQr !== false && !config.locked
+    const qrOK = qrExpected ? actual.qrUrls.length >= 1 && actual.qrUrls.every(url => url === "https://tadazz.com/game?pin=246810") : actual.qrUrls.length === 0
+    const websiteOK = config.mode === "phone-only" ? !actual.websiteBounds : actual.website === "tadazz.com/game" && actual.websiteBounds && actual.pinBounds && Math.abs(center(actual.pinBounds)-center(actual.websiteBounds)) < 2 && actual.websiteBounds.y >= actual.pinBounds.bottom-1
+    const colorOK = noPhone || (actual.phoneColor && actual.pinColor && actual.phoneColor !== actual.pinColor)
+    const passed = Boolean(formatOK && aligned && qrOK && websiteOK && colorOK && readable && separateRoster && actual.pin === expectedPin && actual.pinCount === 1 && geometry && (noPhone ? !actual.phoneBounds && projected.directory.pinRequired !== true : projected.directory.pinRequired === true) && projected.directory.showPin === true)
     const result = { ...config, passed, actual, directory: projected.directory }
     results.push(result)
     return result
   }
   for (const theme of themes) {
+    for (const region of ["il", "uk"]) {
+      const single = await inspect({ ...theme, role: "spectator", mode: "phone-only", region, singleRegion: true })
+      single.screenshot = theme.id + "--single-" + region + ".jpg"
+      await page.screenshot({path:path.join(evidence,single.screenshot),type:"jpeg",quality:88})
+    }
     for (const mode of ["phone-only", "both", "web-only"]) {
       const result = await inspect({ ...theme, role: "spectator", mode });
       const file = theme.id + "--" + mode + ".jpg";
@@ -89,10 +96,14 @@ try {
       result.screenshot = file;
       console.log(theme.id, mode, result.passed);
     }
+    const noqr = await inspect({ ...theme, role: "spectator", mode: "both", showQr: false });
+    const withqr = results.find(r=>r.id===theme.id && r.mode==="both" && r.showQr===undefined);
+    noqr.passed = noqr.passed && noqr.actual.background === withqr.actual.background;
+    await page.screenshot({path:path.join(evidence,theme.id+"--no-qr.jpg"),type:"jpeg",quality:88});
   }
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport)
-    for (const id of ["family-mixup", "razzia-native", "classic"]) {
+    for (const id of ["family-mixup", "razzia-native", "tadazz-classic"]) {
       const theme = themes.find((item) => item.id === id || (id === "razzia-native" && item.rendererId === "razzia-native-stage"))
       if (!theme) continue
       for (const mode of ["phone-only", "both", "web-only"]) {

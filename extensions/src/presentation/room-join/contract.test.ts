@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { resolveRoomJoin } from "./contract"
+import { displayLobbyDialNumbers, resolveRoomJoin } from "./contract"
 
 const room = {
   origin: "https://show.example.invalid/old/path?pin=999999",
@@ -10,9 +10,9 @@ const room = {
 }
 describe("room join public contract", () => {
   it.each([
-    ["+972772263533", "+972 77 226 3533"],
-    ["+443306131984", "+44 330 613 1984"],
-    ["+44 20 7946 0000", "+44 20 7946 0000"],
+    ["+972772263533", "077-226-3533"],
+    ["+443306131984", "0330 613 1984"],
+    ["+44 20 7946 0000", "020 7946 0000"],
   ])("groups the public dial-in number %s", (dialNumber, displayed) => {
     const join = resolveRoomJoin({ ...room, directory: { dialNumber } })
     expect(join.dialNumber).toBe(displayed)
@@ -179,4 +179,32 @@ it("displays both selected regional lines with the current room QR, respecting l
   expect(resolveRoomJoin({ ...room, directory: { ...directory, showQr: false } }).qrUrl).toBeUndefined()
   expect(resolveRoomJoin({ ...room, directory, locked: true }).qrUrl).toBeUndefined()
   expect(resolveRoomJoin({ ...room, directory: { ...directory, joinMode: "web-only" } }).dialNumber).toBeUndefined()
+})
+
+describe("single-country public dial-in display", () => {
+  it.each([
+    ["+972795550000", "079-555-0000"],
+    ["00972 3 555 0000", "03-555-0000"],
+    ["+972 50 123 4567", "050-123-4567"],
+    ["00442079460000", "020 7946 0000"],
+    ["+44 7700 900123", "07700 900123"],
+    ["+44 161 496 0000", "0161 496 0000"],
+    ["079-555-0000", "079-555-0000"],
+    ["020 7946 0000", "020 7946 0000"],
+    ["+12025550100", "+12025550100"],
+    ["+44123", "+44123"],
+  ])("displays %s as %s without modifying the source", (dialNumber, expected) => {
+    const directory = { dialNumber, joinMode: "both", pinRequired: true }
+    const result = resolveRoomJoin({ ...room, directory })
+    expect(result.dialNumber).toBe(expected)
+    expect(result.showPin).toBe(true)
+    expect(directory.dialNumber).toBe(dialNumber)
+  })
+
+  it("keeps international prefixes for the explicit dual-region selection", () => {
+    expect(displayLobbyDialNumbers({ dialNumbers: { il: "079-555-0000", uk: "020 7946 0000" } }))
+      .toBe("+972 79 555 0000 / +44 20 7946 0000")
+    expect(displayLobbyDialNumbers({ dialNumbers: { uk: "+442079460000" } }))
+      .toBe("+44 20 7946 0000")
+  })
 })

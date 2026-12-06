@@ -3276,3 +3276,16 @@
     sans-serif;
   letter-spacing: 0.5px;
 }
+
+.tadazz-reference-seating .dial-info { text-align: center; align-items: center; gap: 8px; }
+.tadazz-reference-seating .dial-info[data-join-primary="web"] .dial-web { order: 0; }
+.tadazz-reference-seating .dial-number { margin-top: 10px; }
+.tadazz-reference-seating .phone-rule { margin: 10px auto 0; width: 100%; }
+.tadazz-reference-seating .dial-web { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.tadazz-reference-seating .pin-area { border: none; padding: 0; min-height: 0; align-items: center; gap: 3px; }
+.tadazz-reference-seating .pin-number { font-size: 48px; }
+.tadazz-reference-seating .dial-web .dial-caption { letter-spacing: 0; font-size: 22px; font-weight: 750; }
+.tadazz-reference-seating .dial-web .qr { width: 116px; height: 116px; margin-top: 4px; }
+.tadazz-reference-seating.has-host-guide:has(.dial-web .qr) .host-quick-guide { top: 730px; font-size: 14px; }
+.tadazz-reference-seating.has-host-guide:has(.dial-web .qr) .host-quick-guide dl { gap: 2px; }
+.tadazz-reference-seating.has-host-guide:has(.dial-web .qr) .host-quick-guide .guide-note { font-size: 13px; }

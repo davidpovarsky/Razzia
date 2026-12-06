@@ -2159,3 +2159,23 @@
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+.tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby {
+  --join-top: 340px;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="sports-arena"] .tz-unified-lobby {
+  --join-top: 420px;
+}
+.tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-join {
+  top: var(--join-top);
+  --join-phone-color: var(--ap-highlight);
+  --join-pin-color: var(--ap-metal);
+  --join-label-color: var(--ap-ink, #fff8ec);
+  --join-website-color: var(--ap-ink, #fff8ec);
+}
+.tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-count {
+  top: calc(var(--join-top) + var(--join-height) + 18px);
+}
+.tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-players {
+  top: calc(var(--join-top) + var(--join-height) + 58px);
+}

@@ -7,7 +7,7 @@ import { I18nextProvider } from "react-i18next"
 import "@fontsource-variable/rubik/wght.css"
 import "../../../packages/web/src/index.css"
 import { projectLobbyJoin } from "../../src/core/studio-timeline-schema"
-import { resolveShowTheme } from "../../src/core/show-themes/resolve"
+import { resolveShowTheme, resolveThemeBackdrop } from "../../src/core/show-themes/resolve"
 import { showThemeRegistry } from "../../src/core/show-themes/registry"
 import { ShowThemeScope } from "../../src/presentation/show-themes/context"
 import { NativeClassicLobbyPanel, NativeRazziaRoomPanel } from "../../src/presentation/show-library-preview/native-room-panel"
@@ -22,8 +22,8 @@ const i18n = createInstance()
 await i18n.init({
   lng: "en", fallbackLng: "en", interpolation: { escapeValue: false },
   resources: {
-    en: { extensions: en, game: { gamePinLabel: "GAME PIN", joinInstruction: "JOIN AT", showQrCode: "Show QR code" }, common: { connecting: "Connecting" }, errors: { game: { locked: "Room locked" } } },
-    he: { extensions: he, game: { gamePinLabel: "קוד החדר", joinInstruction: "להצטרפות", showQrCode: "הצגת קוד QR" }, common: { connecting: "מתחבר" }, errors: { game: { locked: "החדר נעול" } } },
+    en: { extensions: en, game: { waitingForPlayers: "Waiting for players", gamePinLabel: "GAME PIN", joinInstruction: "JOIN AT", showQrCode: "Show QR code" }, common: { connecting: "Connecting" }, errors: { game: { locked: "Room locked" } } },
+    he: { extensions: he, game: { waitingForPlayers: "ממתינים לשחקנים", gamePinLabel: "קוד החדר", joinInstruction: "להצטרפות", showQrCode: "הצגת קוד QR" }, common: { connecting: "מתחבר" }, errors: { game: { locked: "החדר נעול" } } },
   },
 })
 const root = createRoot(document.getElementById("root")!)
@@ -34,15 +34,16 @@ Object.assign(window, {
   pinThemes: themes,
   renderPinFixture: async (config: {
     id: string; version: string; role: "manager" | "spectator"; mode: "phone-only" | "both" | "web-only";
-    locked?: boolean; language?: "en" | "he"; settings?: boolean; region?: "il" | "uk"; roster?: boolean;
+    locked?: boolean; language?: "en" | "he"; settings?: boolean; region?: "il" | "uk"; roster?: boolean; showQr?: boolean; singleRegion?: boolean;
   }) => {
     await i18n.changeLanguage(config.language ?? "en")
     document.documentElement.dir = config.language === "he" ? "rtl" : "ltr"
     const theme = resolveShowTheme({ selection: { id: config.id, version: config.version }, role: config.role })
-    const policy = { joinMode: config.mode, phoneRegion: config.region ?? "uk", showPin: config.mode === "web-only", showBothPhoneRegions: true, showQr: true } as const
+    const backdrop = resolveThemeBackdrop(theme, "lobby")
+    const policy = { joinMode: config.mode, phoneRegion: config.region ?? "uk", showPin: config.mode === "web-only", showBothPhoneRegions: !config.singleRegion, showQr: config.showQr ?? true } as const
     const directory = projectLobbyJoin(policy, undefined, () => undefined,
       (region) => region === "uk" ? "+442079460000" : "+972795550000")
-    const join = resolveRoomJoin({ origin: "https://example.invalid", inviteCode: "246810", role: config.role, locked: config.locked ?? false, directory })
+    const join = resolveRoomJoin({ origin: "https://tadazz.com", inviteCode: "246810", role: config.role, locked: config.locked ?? false, directory })
     const stage = createRef<TadazzStageHandle>()
     const native = theme.definition.rendererId === "razzia-native-stage"
     const publicRoster = config.roster ? { playerDisplay: "registered" as const, roster: Array.from({ length: 40 }, (_, index) => ({ id: "synthetic-" + index, label: "Synthetic Player " + (index + 1), connected: index < 5 })) } : undefined
@@ -57,7 +58,7 @@ Object.assign(window, {
             : <div data-fixture-stage style={{ position: "relative", width: "100vw", height: "100dvh", overflow: "hidden", background: "#142650", color: "#142650", fontFamily: "Rubik Variable, sans-serif" }}>
                 {native
                   ? <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center" }}><NativeRazziaRoomPanel join={join} text="Waiting for players" /></div>
-                  : <TadazzV4StageAdapter key={++generation} ref={stage} customScreen={custom} reducedMotion />}
+                  : <TadazzV4StageAdapter key={++generation} ref={stage} customScreen={custom} themeSlot="lobby" backdropUrl={backdrop?.url} backdropFit={backdrop?.fit} backdropPosition={backdrop?.position} backdropOverlayOpacity={backdrop?.overlayOpacity} backdropTreatment={backdrop?.treatment} backdropFill={backdrop?.fill} reducedMotion />}
               </div>}
         </ShowThemeScope>
       </I18nextProvider>,
