@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  # Includes PRs into integration branches; do not restrict this to main.
   pull_request:
   workflow_dispatch:
   push:
@@ -102,6 +103,57 @@ jobs:
         with:
           name: quality-lab-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/quality-lab
+          retention-days: 14
+
+  quality_golden:
+    name: Quality Lab golden journey
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ github.workspace }}/work/quality-lab/golden/playwright-report.json
+    steps:
+      - name: Checkout candidate head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Record candidate and require dedicated journey identity
+        shell: bash
+        run: |
+          mkdir -p work/quality-lab/golden
+          git rev-parse HEAD > work/quality-lab/golden/revision.txt
+          pnpm test:e2e --config=playwright.tql.config.ts --project=chromium --list | tee work/quality-lab/golden/discovery.txt
+          python3 scripts/qa/quality_golden_ci.py verify-list work/quality-lab/golden/discovery.txt > work/quality-lab/golden/discovery-verification.json
+
+      - name: Build original native preview
+        run: pnpm --dir extensions preview:build
+
+      - name: Build original account and game site
+        env:
+          TADAZZ_SITE_ENABLED: "true"
+        run: pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
+
+      - name: Install Chromium
+        run: pnpm --filter @razzia/e2e exec playwright install --with-deps chromium
+
+      - name: Run native account and scoring journey
+        id: run
+        run: pnpm test:e2e --config=playwright.tql.config.ts --project=chromium --output="$GITHUB_WORKSPACE/work/quality-lab/golden/artifacts" --reporter=list,json,github
+
+      - name: Require actual case and original trace and oracle
+        if: always() && steps.run.outcome != 'skipped'
+        run: python3 scripts/qa/quality_golden_ci.py verify-result "$PLAYWRIGHT_JSON_OUTPUT_FILE" --evidence-root "$GITHUB_WORKSPACE/work/quality-lab/golden" > work/quality-lab/golden/result-verification.json
+
+      - name: Upload original golden journey evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-lab-golden-${{ github.event.pull_request.head.sha || github.sha }}
+          path: work/quality-lab/golden
+          if-no-files-found: error
           retention-days: 14
 
   e2e_inventory:

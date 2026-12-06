@@ -53,6 +53,12 @@ class ReleaseAdmission(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "failed, was skipped"):
             self.run_gate()
 
+    def test_native_golden_browser_job_is_mandatory(self):
+        self.jobs[0]["jobs"] = [row for row in self.jobs[0]["jobs"]
+                                if row["name"] != "Quality Lab golden journey"]
+        with self.assertRaisesRegex(EvidenceError, "Missing required CI jobs: Quality Lab golden journey"):
+            self.run_gate()
+
     def test_foreign_job_cannot_qualify_this_candidate(self):
         self.jobs[0]["jobs"][0]["run_id"] = 99
         with self.assertRaisesRegex(EvidenceError, "another CI run"):

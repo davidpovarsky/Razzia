@@ -22,6 +22,7 @@ CI_PATH = ".github/workflows/ci.yml"
 REQUIRED_JOBS = {
     "Lint & Format", "Tests", "E2E identity ledger (153 original cases)",
     "Operator E2E / 8 required original cases", "Quality Lab infrastructure",
+    "Quality Lab golden journey",
     *{"E2E / " + name for name in (
         "ordinary", "billing", "p0-media-tzila", "cleanup", "tadazz-show",
         "ui-fidelity", "branch-sync", "next-native", "answers-only-normal",
