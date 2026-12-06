@@ -3,7 +3,7 @@
   "owner": "/root/commerce_telephony",
   "areas": ["TQL-02", "TQL-03", "TQL-04"],
   "base_sha": "d062464226c000fcd6b114ed22d8ea0014643f0d",
-  "candidate_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+  "candidate_sha": "2c10704c129de5d826044da740d8de08135eaff4",
   "authority_task": "1221203110143886",
   "status_semantics": "PASS applies only to the explicitly named evidence type and scenario. BLOCKED/NOT_RUN critical rows keep release acceptance open. Scenario rows are not counts of individual automated test cases.",
   "scenarios": [
@@ -89,14 +89,15 @@
       "area": "commerce",
       "critical": true,
       "expected": "After a checkout creation response is lost before the browser receives its URL, the user must have a safe recoverable path without a duplicate charge.",
-      "status": "NOT_RUN",
-      "evidence_type": "source-review",
+      "status": "PASS",
+      "evidence_type": "original-http-synthetic-provider",
       "evidence": [
-        "../../../extensions/src/server/billing/stripe/service.ts",
-        "../../../extensions/src/server/billing/creem/service.ts"
+        "checkout-recovery/evidence/checkout-recovery-before.json",
+        "checkout-recovery/evidence/checkout-restored-final.json",
+        "checkout-recovery/README.md"
       ],
-      "details": "Observed retry safety leaves an intent with no transaction pending; current Stripe fixture recovers using a later paid webhook. That does not prove an unpaid browser can recover. No confirmed defect classification or speculative provider-contract change.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "details": "Reproduced 4/8 original cases failing; bounded safe recovery now passes for new documented requests under 23 hours, with same purchase identity. Provider responses/failures are synthetic; historical unknown/aged requests and authentic PSP replay contracts remain separate blocked gates.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
     },
     {
       "id": "TQL-02-REAL-SANDBOX",
@@ -106,7 +107,7 @@
       "status": "BLOCKED",
       "evidence_type": "external-provider-sandbox",
       "evidence": [],
-      "details": "No authorized connected sandbox customer/card/operator fixture was verified in this lane. Mocked contract results do not satisfy this gate.",
+      "details": "No authorized connected sandbox customer/card/operator fixture was verified in this lane. Mocked contract results do not satisfy this gate. Authentic repeated-key responses, concurrent retries and Creem retention must be verified before enabling this candidate in a release.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
     },
     {
@@ -587,6 +588,94 @@
       ],
       "details": "Standalone CJS tests run against original gateway/adapter with local simulated backend; no actual SIP media or PSTN call.",
       "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+    },
+    {
+      "id": "TQL-02-RECOVERY-FROZEN",
+      "area": "commerce",
+      "critical": true,
+      "expected": "The exact provider request survives process restart, catalog and tax changes, retaining original amount and selected quiz.",
+      "status": "PASS",
+      "evidence_type": "original-http-synthetic-provider",
+      "evidence": [
+        "checkout-recovery/evidence/checkout-restored-final.json",
+        "checkout-recovery/evidence/checkout-mutation-receipt.json",
+        "checkout-recovery/README.md"
+      ],
+      "details": "27-case HTTP suite restart/drift cases pass.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
+    },
+    {
+      "id": "TQL-02-RECOVERY-CONCURRENT",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Concurrent retries and delayed provider settlement create one purchase and one correct selected-quiz licence.",
+      "status": "PASS",
+      "evidence_type": "original-http-synthetic-provider",
+      "evidence": [
+        "checkout-recovery/evidence/checkout-restored-final.json",
+        "checkout-recovery/evidence/checkout-mutation-receipt.json",
+        "checkout-recovery/README.md"
+      ],
+      "details": "Three concurrent retries per provider plus duplicate signed webhook delivery pass.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
+    },
+    {
+      "id": "TQL-02-RECOVERY-BINDING",
+      "area": "commerce",
+      "critical": true,
+      "expected": "A pending request rejects plan/quiz changes and a different valid checkout even when owned by the same tenant.",
+      "status": "PASS",
+      "evidence_type": "original-http-synthetic-provider",
+      "evidence": [
+        "checkout-recovery/evidence/checkout-restored-final.json",
+        "checkout-recovery/evidence/checkout-mutation-receipt.json",
+        "checkout-recovery/README.md"
+      ],
+      "details": "Stripe response-binding weakness reproduced and corrected; Creem independent control passed.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
+    },
+    {
+      "id": "TQL-02-RECOVERY-PRICE",
+      "area": "commerce",
+      "critical": true,
+      "expected": "A provider product repriced after a pre-create timeout cannot be purchased using the frozen earlier quote.",
+      "status": "PASS",
+      "evidence_type": "original-http-synthetic-provider",
+      "evidence": [
+        "checkout-recovery/evidence/checkout-restored-final.json",
+        "checkout-recovery/evidence/checkout-mutation-receipt.json",
+        "checkout-recovery/README.md"
+      ],
+      "details": "Creem candidate replay regression was deliberately reproduced and prevented before a new POST.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
+    },
+    {
+      "id": "TQL-02-RECOVERY-GUARDS",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Unknown, aged or credential-changed intents never create an unproven new purchase; valid independent checkouts still reconcile.",
+      "status": "PASS",
+      "evidence_type": "original-http-synthetic-provider",
+      "evidence": [
+        "checkout-recovery/evidence/checkout-restored-final.json",
+        "checkout-recovery/evidence/checkout-mutation-receipt.json",
+        "checkout-recovery/README.md"
+      ],
+      "details": "23-hour, legacy and credential guards; signed late recovery; partial-sync continuation; 3/3 deliberate faults detected.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
+    },
+    {
+      "id": "TQL-02-LEGACY-PENDING-REMEDIATION",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Determine whether production has unbound historical intents and resolve affected customers using canonical provider evidence without blind reposts.",
+      "status": "BLOCKED",
+      "evidence_type": "production-provider-reconciliation",
+      "evidence": [
+        "checkout-recovery/README.md"
+      ],
+      "details": "No production orphan inventory or provider-assisted historical remediation performed by this lane; root requested read-only aggregate. Existing signed-webhook recovery remains available.",
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
     }
   ],
   "scenario_count": 52,
@@ -595,5 +684,7 @@
     "BLOCKED": 10,
     "NOT_RUN": 8,
     "FAIL": 0
-  }
+  },
+  "followup_base_sha": "54869db2a45991d4c5ed76245006d6366bb0732c",
+  "integration_comparison_sha": "518925cbb9165198918e9298c6b98d235093aca5"
 }

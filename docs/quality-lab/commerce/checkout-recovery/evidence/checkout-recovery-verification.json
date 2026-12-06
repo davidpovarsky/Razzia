@@ -1,0 +1,124 @@
+{
+  "base_sha": "54869db2a45991d4c5ed76245006d6366bb0732c",
+  "verified_integration_comparison": "518925cbb9165198918e9298c6b98d235093aca5",
+  "source_files": [
+    {
+      "path": "extensions/src/server/billing/checkout-recovery.ts",
+      "sha256": "7390ee5a214dca410453eb698534704c1800cac85136068dcb57b522ecbaadfc"
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/service.ts",
+      "sha256": "c2e6324920ab367c4bea751560a0b170689319c044815ec5cfe6c79d12e647c6"
+    },
+    {
+      "path": "extensions/src/server/billing/creem/service.ts",
+      "sha256": "bda01a250916eca8b84e8d06770cb42244662958e3e173cf6e064e562887411e"
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/stripe.test.ts",
+      "sha256": "7c8abd6bea5a2e87a3c08ffa9fc356fa53450a3f5d0ec69585983194e87674a5"
+    },
+    {
+      "path": "extensions/src/server/billing/creem/creem.test.ts",
+      "sha256": "22217ceb4d1527b5b4b1e4acd1e503720aa5a2cb154c0bffc3cde84f66113587"
+    },
+    {
+      "path": "packages/socket/src/api/tql-checkout-recovery.test.ts",
+      "sha256": "de5bddfc9c1affca265eea80cd73e9f3726fe58b43a12e50214b19f54f6c5ed4"
+    },
+    {
+      "path": "packages/socket/src/test/tql-checkout-provider.ts",
+      "sha256": "9fcc439961ecb2344b15e86205c240f3eee725144b036e45eeffa719a7869eb1"
+    }
+  ],
+  "commands": [
+    {
+      "label": "checkout-recovery-format-final",
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "extensions/src/server/billing/checkout-recovery.ts",
+        "extensions/src/server/billing/stripe/service.ts",
+        "extensions/src/server/billing/creem/service.ts",
+        "extensions/src/server/billing/stripe/stripe.test.ts",
+        "extensions/src/server/billing/creem/creem.test.ts",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "packages/socket/src/test/tql-checkout-provider.ts"
+      ],
+      "started_at": "2026-12-06T23:03:47.940310+00:00",
+      "seconds": 1.5633714199066162,
+      "exit_code": 0
+    },
+    {
+      "label": "checkout-recovery-final",
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-recovery-final.json"
+      ],
+      "started_at": "2026-12-06T23:03:49.503879+00:00",
+      "seconds": 8.585580348968506,
+      "exit_code": 0
+    },
+    {
+      "label": "checkout-providers-final",
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/stripe/stripe.test.ts",
+        "src/server/billing/creem/creem.test.ts",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-providers-final.json"
+      ],
+      "started_at": "2026-12-06T23:03:58.090147+00:00",
+      "seconds": 2.917581558227539,
+      "exit_code": 0
+    },
+    {
+      "label": "checkout-recovery-lint-final",
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "extensions/src/server/billing/checkout-recovery.ts",
+        "extensions/src/server/billing/stripe/service.ts",
+        "extensions/src/server/billing/creem/service.ts",
+        "extensions/src/server/billing/stripe/stripe.test.ts",
+        "extensions/src/server/billing/creem/creem.test.ts",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "packages/socket/src/test/tql-checkout-provider.ts"
+      ],
+      "started_at": "2026-12-06T23:04:01.008592+00:00",
+      "seconds": 3.265935182571411,
+      "exit_code": 0
+    },
+    {
+      "label": "checkout-recovery-types-final",
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/socket/tsconfig.json",
+        "--noEmit"
+      ],
+      "started_at": "2026-12-06T23:04:04.274625+00:00",
+      "seconds": 6.66630220413208,
+      "exit_code": 0
+    }
+  ]
+}

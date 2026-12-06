@@ -1,5 +1,7 @@
 # Tadazz Quality Lab — commerce, saved-quiz licences and phone
 
+**Latest follow-up:** [unpaid checkout recovery](checkout-recovery/README.md), source `2c10704c129de5d826044da740d8de08135eaff4`: 27/27 new HTTP cases, 77/77 provider cases and 3/3 deliberate fault controls pass. The current scenario matrix has 58 rows: 40 PASS at stated evidence layers, 11 BLOCKED and 7 NOT_RUN. The original delivery and verification below describe the earlier `a00fbcae` snapshot; authentic provider/PSTN acceptance remains open.
+
 ## Outcome and acceptance boundary
 
 The independent audit reproduced and corrected **TQL-04-RETRY**, a real native-engine recovery defect: a phone admission rejected before a participant joined was being marked as a completed phone call. A corrected retry on the same connected provider call was then rejected as replay. The fix releases only a fresh, unaccepted reservation. Real hangups, progressed calls, provider usage and financial history remain protected.

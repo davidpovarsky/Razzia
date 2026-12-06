@@ -1,0 +1,4 @@
+stripe-wrong-intent DETECTED
+creem-repriced-retry DETECTED
+expired-idempotency-window DETECTED
+restored {'command': ['node', 'node_modules/vitest/vitest.mjs', 'run', 'packages/socket/src/api/tql-checkout-recovery.test.ts', '--maxWorkers', '1', '--reporter=json', '--outputFile', '/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-restored-final.json'], 'exit_code': 0, 'passed': 27, 'failed': 0, 'receipt': 'checkout-restored-final.json'}

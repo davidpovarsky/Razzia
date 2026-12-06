@@ -45,8 +45,188 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 13255,
-      "sha256": "aab7f7e4e873e5c39ad6c96c54de8440803596b3b54d3d7f376e4fded37718d8"
+      "bytes": 13707,
+      "sha256": "2573adaa54b98a5efe2841252ca22c7d49f1cec841566e7b045c5856e56108ba"
+    },
+    {
+      "path": "checkout-recovery/README.md",
+      "bytes": 12252,
+      "sha256": "d16142a7275a30eb923b91b5b2623ae9cae3391c20e70911075ef6d4d7319b09"
+    },
+    {
+      "path": "checkout-recovery/evidence/baseline-tql-checkout-provider.ts.gz",
+      "bytes": 2683,
+      "sha256": "f8261d0450b6218ff1c97589b06ab84c574ccd274458187c255be0c590c4811d"
+    },
+    {
+      "path": "checkout-recovery/evidence/baseline-tql-checkout-recovery.test.ts.gz",
+      "bytes": 2260,
+      "sha256": "a7266c1e139eb0fa0dca653fb142197a45b2fd2a43e524f0ac9e5db979d4884c"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-adjacent-before-source.patch.gz",
+      "bytes": 3147,
+      "sha256": "cbf5ed316c8f4370680b6642abb259406ad40a22145e7cecd4dff49a76dd4e37"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-adjacent-before.json",
+      "bytes": 13633,
+      "sha256": "6291c351884d8b56c76facdb6f8b00abb71cc9002a97d0188a4bfcfff8bccf86"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-adjacent-before.log",
+      "bytes": 122,
+      "sha256": "3daee520f057009db1a568a9b9faeec2e81ace1ff0226944f0f868bec64f87a3"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-creem-repriced-retry.json",
+      "bytes": 13973,
+      "sha256": "826bd3d3c2041c3d6d60658fb355a04c03f69476381bfcf808a1832794cc23e6"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-creem-repriced-retry.log",
+      "bytes": 136,
+      "sha256": "43f2a238733c3fdd890e8d01632fb133ae2572f7c976cc63eb213204b01446de"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-driver.log",
+      "bytes": 467,
+      "sha256": "5393621f1fd178d732292d84e2f03d82eaa5ff0cf64c75e9334a12deee60bb42"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-expired-idempotency-window.json",
+      "bytes": 13974,
+      "sha256": "ec7b6a1266224c2ed87f2b7456c477aa81c0f86e18940258680f954b45be93a5"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-expired-idempotency-window.log",
+      "bytes": 142,
+      "sha256": "b6b220df0880995dad0c7c3ba591c3825d5afe41f8adc2cb44f670103646edde"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-receipt.json",
+      "bytes": 4836,
+      "sha256": "428c8e477680e4d245cf7d4996aa9120c81e3387860bce6abf355c74b07071c1"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-stripe-wrong-intent.json",
+      "bytes": 13974,
+      "sha256": "8ba2c07c04a7d4e664ed2ae5717326b45859be67531c7c1fcc5ab248279fdf1f"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-mutation-stripe-wrong-intent.log",
+      "bytes": 135,
+      "sha256": "42be0fd957119994f8d3695063543aa06b14763a673da2178a440bf43a491dc6"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-providers-after.json",
+      "bytes": 28960,
+      "sha256": "be9340b5d09489ff199bf40b6be7931a4df6c04d3075aadc260ff4f761493d2a"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-providers-after.log",
+      "bytes": 122,
+      "sha256": "3978f7b11d5db03acecb53d3762b5123e984b154a37f1cb90d0a294702056d70"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-providers-final.json",
+      "bytes": 28957,
+      "sha256": "a635d6d157da997ef9e28e82d04a0c8a740725b0b8b0ecf7a3b4fbe5eb99438d"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-providers-final.log",
+      "bytes": 122,
+      "sha256": "c122f8d768730ce6a7a93914923f43416107448867be5ec60a8e1ed24df35a36"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-after.json",
+      "bytes": 11616,
+      "sha256": "17f3c5d7e0a0566409b1db0d4448175ba703dd10f8a977c596189b135236679f"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-after.log",
+      "bytes": 121,
+      "sha256": "40a450f235b89c60cee3474e701ed1565073d50e1e4e5a94011c43141a6ff1db"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-before.json",
+      "bytes": 6863,
+      "sha256": "f4f3652b5e06a7a01defcb5548b7951feea78f641ae512523dcc5df99eb5142f"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-before.log",
+      "bytes": 122,
+      "sha256": "cad20b7f733010cbd86526731fea55c4d465e8a603596a904defb22ecd1ce0f6"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-final.json",
+      "bytes": 14144,
+      "sha256": "b729ccf588da9081fe68e98821fb8495fbd9fe63b724b299f4ed363e74e536cb"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-final.log",
+      "bytes": 121,
+      "sha256": "2e3439fdae091a840e4743b7390e73f75066f2ee015850fae765fca34baa7dce"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-format-final.log",
+      "bytes": 463,
+      "sha256": "157575650fc659230b94e2e051ace746af5b617c4465a11efe7449dc265e9a9b"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-lint-final.log",
+      "bytes": 91,
+      "sha256": "57257190f23fbb90da3b2c6ad51496835caae071c1484d114b901d8e4822b9a9"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-lint-fix.log.gz",
+      "bytes": 2405,
+      "sha256": "e140586a14e6b00802fbcbe9e689c80e292a895daa20983d23f9bf7b1823edf4"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-lint-fix2.log",
+      "bytes": 91,
+      "sha256": "6d9396974b94dc52918a71b4ca3d27fa2a07dd1e6f8aa1c61882687ac6790f0b"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-lint-initial.log.gz",
+      "bytes": 5857,
+      "sha256": "811a4ccf5883520367832ed498a3e83385ae68f1dd3f27216d58c473306e1d0d"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-types-initial.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-recovery-verification.json",
+      "bytes": 4535,
+      "sha256": "d909270885d22d4bd538344c959641871c9d0f52fa434ad69e51bd39f7d905af"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-restored-final.json",
+      "bytes": 14150,
+      "sha256": "258a59762fb1c5e08d8dc01854ed320a1effb970c8ef94b78d03d6db8a6387c9"
+    },
+    {
+      "path": "checkout-recovery/evidence/checkout-restored-final.log",
+      "bytes": 121,
+      "sha256": "55e68c53e2312ebbb9cac3b851c38b7fd008af2e3436969d011b5d01f104c998"
+    },
+    {
+      "path": "checkout-recovery/manifest.json",
+      "bytes": 9623,
+      "sha256": "9b1943ab81ba8b8d1f6745078db818f1dde7d42453a5a3bb481ff44c4d1b311a"
+    },
+    {
+      "path": "checkout-recovery/run-negative-controls.py",
+      "bytes": 5665,
+      "sha256": "8f04cee9a6f9f5607dd99b36436da9f7e124ebebdd7d7a622962dd13c9d50db4"
     },
     {
       "path": "evidence/baseline-api-billing.json",
@@ -255,8 +435,8 @@
     },
     {
       "path": "scenarios.json",
-      "bytes": 33555,
-      "sha256": "995e37b30ead90525fbac73768197dfad66688b30bebf012734e75ef86ec3629"
+      "bytes": 38100,
+      "sha256": "9c523127d047dcfb00c4ec9110cfae95a88321bad9ee22058a012df0ceacae7b"
     }
   ],
   "compressed_originals": [
@@ -264,6 +444,13 @@
       "path": "provenance/live-c926-remediation.patch.gz",
       "decoded_sha256": "ab50bfaff497a3899840bfca6f48bcafeffebef34422a8587d4d46c98ef9d243",
       "format": "gzip of exact git show --format=fuller original c926 patch; context-line whitespace retained"
+    }
+  ],
+  "followups": [
+    {
+      "source_sha": "2c10704c129de5d826044da740d8de08135eaff4",
+      "manifest": "checkout-recovery/manifest.json",
+      "note": "Historical source fields above remain the a00fbcae receipt; current artifact hashes include the separately documented follow-up."
     }
   ]
 }
