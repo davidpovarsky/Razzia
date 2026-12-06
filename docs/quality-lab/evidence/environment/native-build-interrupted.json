@@ -1,0 +1,11 @@
+{
+  "job": "job_a07fb7d3e254",
+  "status": "HARNESS_TIMEOUT",
+  "configuredToolTimeoutSeconds": 15,
+  "finishedAt": "2026-12-06T22:21:25.878006Z",
+  "productFailureEstablished": false,
+  "originalLogs": [
+    "native-preview-build.log",
+    "native-site-build.log"
+  ]
+}

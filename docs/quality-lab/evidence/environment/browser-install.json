@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "extensions/node_modules/@playwright/test/cli.js",
+    "install",
+    "chromium",
+    "webkit"
+  ],
+  "exitCode": 0,
+  "browserPath": "/mnt/development/tooling/tadazz/ms-playwright",
+  "finishedAt": "2026-12-06T22:14:49.675898+00:00"
+}

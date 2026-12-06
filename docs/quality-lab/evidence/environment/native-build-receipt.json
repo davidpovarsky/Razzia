@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-06T22:26:48.320546+00:00",
+  "finishedAt": "2026-12-06T22:27:07.831844+00:00",
+  "commit": "dc5610fae63f320ed521644ab2c251df5b8e8f74",
+  "command": [
+    "node",
+    "extensions/deployment/build-production-site.mjs"
+  ],
+  "exitCode": 0,
+  "log": "docs/quality-lab/evidence/environment/native-site-build-retry.log",
+  "sha256": "9e9a5116af8949da51b39e8736a7376423a27d6eece733870db748f3e1565833"
+}

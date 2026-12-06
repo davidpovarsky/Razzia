@@ -1,0 +1,17 @@
+{
+  "commit": "dc5610fae63f320ed521644ab2c251df5b8e8f74",
+  "start": "2026-12-06T22:29:09.960024+00:00",
+  "finish": "2026-12-06T22:30:20.881863+00:00",
+  "exitCode": 1,
+  "command": [
+    "node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.tql.config.ts",
+    "--project=chromium"
+  ],
+  "evidenceType": "REAL_BROWSER",
+  "browserPath": "/mnt/development/tooling/tadazz/ms-playwright",
+  "logSha256": "35d30e9daf925d60d74e02e62fa4c63d41f8d606da13bd9f995142f647f68858"
+}
