@@ -68,3 +68,10 @@ docs/design-reference/upstream/**
 /docs/extensions/plans/original-themes-20261122/preview-pause-seek-iteration10-observe/observation-inputs/phase-continuity.mjs
 /docs/extensions/plans/original-themes-20261122/worker-base-inventory-fe25457aa5c7-381ec4f3/final-package-worker-driver.mts
 /docs/extensions/plans/original-themes-20261122/worker-base-inventory-fe25457aa5c7-381ec4f3/final-package-worker-README.md
+
+# Byte-preserved original Quality Lab receipts, screenshots and failure traces.
+/docs/quality-lab/evidence/**
+/docs/quality-lab/commerce/evidence/**
+/docs/quality-lab/commerce/provenance/**
+/docs/quality-lab/product-evidence-20261207/**
+/docs/quality-lab/*-evidence-20261207/**
