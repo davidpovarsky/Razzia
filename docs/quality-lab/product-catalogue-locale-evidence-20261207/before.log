@@ -1,0 +1,157 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [32m✓[39m src/site/tests/locales.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 714[2mms[22m[39m
+ [31m❯[39m src/site/tests/product-catalogue-locale-resolution.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[32m 58[2mms[22m[39m
+   [31m❯[39m public catalogue rendered locale resolution [2m(10)[22m
+     [32m✓[39m covers the heading and literal filter keys used by the original components[32m 7[2mms[22m[39m
+[31m     [31m×[31m en resolves the actual catalogue controls without another language's fallback[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m fr resolves the actual catalogue controls without another language's fallback[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m de resolves the actual catalogue controls without another language's fallback[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m es resolves the actual catalogue controls without another language's fallback[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m it resolves the actual catalogue controls without another language's fallback[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m ja resolves the actual catalogue controls without another language's fallback[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m tr resolves the actual catalogue controls without another language's fallback[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m vi resolves the actual catalogue controls without another language's fallback[39m[32m 3[2mms[22m[39m
+     [32m✓[39m he resolves the actual catalogue controls without another language's fallback[32m 17[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22men resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: en: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mfr resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: fr: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mde resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: de: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mes resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: es: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mit resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: it: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mja resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: ja: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mtr resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: tr: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-catalogue-locale-resolution.test.ts[2m > [22mpublic catalogue rendered locale resolution[2m > [22mvi resolves the actual catalogue controls without another language's fallback
+[31m[1mAssertionError[22m: vi: Find the perfect game for your occasion: expected 'undefined' to be 'string' // Object.is equality[39m
+
+Expected: [32m"string"[39m
+Received: [31m"undefined"[39m
+
+[36m [2m❯[22m src/site/tests/product-catalogue-locale-resolution.test.ts:[2m71:56[22m[39m
+    [90m 69|[39m       for (const key of renderedKeys) {
+    [90m 70|[39m         const resource: unknown = i18n.getResource(language, "tadazzSi…
+    [90m 71|[39m         expect(typeof resource, `${language}: ${key}`).toBe("string")
+    [90m   |[39m                                                        [31m^[39m
+    [90m 72|[39m         expect(resource, `${language}: ${key}`).not.toBe("")
+    [90m 73|[39m         expect(siteText(key), `${language}: ${key}`).toBe(resource)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m20 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 22:50:07
+[2m   Duration [22m 3.37s[2m (transform 57%, import 21%, tests 20%, worker 1%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 2.17s[39m[2m · 57% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-06T22:51:45.663017+00:00",
+  "base": "21e779326bbc94b0e3d222fabb7b0e7b533549e9",
+  "before": {
+    "passed": 20,
+    "failed": 8
+  },
+  "after": {
+    "passed": 42,
+    "failed": 0
+  },
+  "files": [
+    {
+      "path": "docs/quality-lab/product-catalogue-locale-evidence-20261207/after.log",
+      "bytes": 1076,
+      "sha256": "e2d5366f8393381039885a3dd69e8b8a8ebd225cae23cc6dd331c358bef460f0"
+    },
+    {
+      "path": "docs/quality-lab/product-catalogue-locale-evidence-20261207/before.log",
+      "bytes": 11499,
+      "sha256": "d859a9b4ef2de6e833ee3bc52ebd3816b47eb81b6b07d5daed9e6bb6c3740cfe"
+    },
+    {
+      "path": "docs/quality-lab/product-catalogue-locale-evidence-20261207/format.log",
+      "bytes": 641,
+      "sha256": "54eacbc4db9aac3d54c7f8bec8cf4f349d9d2b12864eca2c800cf440e5627db3"
+    },
+    {
+      "path": "docs/quality-lab/product-catalogue-locale-findings.md",
+      "bytes": 1896,
+      "sha256": "e791c38b5b706fb25f818133080acb8cd32aa74059202711ce5ab99d77e0b11d"
+    },
+    {
+      "path": "extensions/src/site/locales/de.json",
+      "bytes": 43843,
+      "sha256": "ae3fac594487a31a3bd8e257ac540776585d0aa72bbd9cf1714b166b49694d74"
+    },
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "bytes": 40836,
+      "sha256": "2bbebad05e6132ba9d261dedca2a607374c355f32e21696b1002f72cdf385523"
+    },
+    {
+      "path": "extensions/src/site/locales/es.json",
+      "bytes": 43042,
+      "sha256": "c52e69286a7bdf714de76a0beb1275416bc9d5acce638694c3eda8507a6a2eb8"
+    },
+    {
+      "path": "extensions/src/site/locales/fr.json",
+      "bytes": 44127,
+      "sha256": "d549032a7e02983b44548193b9b853adac1079ce09e04219e59173645c9739b9"
+    },
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "bytes": 49991,
+      "sha256": "2700b59951df620877d8c1022d649c26ac374a150cc68bf1fe559b34e7e30ae7"
+    },
+    {
+      "path": "extensions/src/site/locales/it.json",
+      "bytes": 42405,
+      "sha256": "d2f94e2cff84aed9eab7c5146cebd9739b9935901c82c1ce50a98154cbc305e5"
+    },
+    {
+      "path": "extensions/src/site/locales/ja.json",
+      "bytes": 48003,
+      "sha256": "e7f5be7d1427ebfbcac65f504ad30e9920145e69d73e8065280fbb6b9c35aeec"
+    },
+    {
+      "path": "extensions/src/site/locales/refinements.he.json",
+      "bytes": 16180,
+      "sha256": "8fc7ff330602936cc5615847c58cb40a35f750fab438172a38c9202d8de6c7b4"
+    },
+    {
+      "path": "extensions/src/site/locales/tr.json",
+      "bytes": 42956,
+      "sha256": "24553708f1e3edde19ef3e4ec1ef4a48929723c2ef72f9b2dfe49a98153d55a6"
+    },
+    {
+      "path": "extensions/src/site/locales/vi.json",
+      "bytes": 47188,
+      "sha256": "ea01a0c06afce47f5bad5e2154c2d0bd50d4cef6a9fb6a952490d9ec2dd7fbc5"
+    },
+    {
+      "path": "extensions/src/site/tests/product-catalogue-locale-resolution.test.ts",
+      "bytes": 2791,
+      "sha256": "ec9b7bd74292466c745ee2cec246437842c995201ccf362c331395539b027ee3"
+    }
+  ]
+}
