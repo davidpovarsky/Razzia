@@ -154,5 +154,23 @@
     "url": "/tadazz-show/gallery/story-builder-backdrop.png",
     "sha256": "2a9b5838016d41442079a2c3c533df6c1565a5e3f4ed40c1c8a4175640b7bbfd",
     "bytes": 2410686
+  },
+  {
+    "name": "perfect-pair-backdrop",
+    "url": "/tadazz-show/gallery/perfect-pair-backdrop.png",
+    "sha256": "41d38f574e1574c17e9fb579b35bf2321c81cf5cae2024fb3eb64672c7e20a02",
+    "bytes": 2015887
+  },
+  {
+    "name": "birthday-spotlight-backdrop",
+    "url": "/tadazz-show/gallery/birthday-spotlight-backdrop.png",
+    "sha256": "11f9c99a236bf10e3eb123cae5a3c01609da865833b51a4dac19e2454bb10167",
+    "bytes": 1829401
+  },
+  {
+    "name": "through-the-years-backdrop",
+    "url": "/tadazz-show/gallery/through-the-years-backdrop.png",
+    "sha256": "1edba8615564174ab075c956847d2dd0754a851fc429b0b2c802dab6c737503c",
+    "bytes": 1951530
   }
 ]

@@ -4,6 +4,8 @@ import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { canonicalJson, sha256 } from "../show-library/digest"
 import legacy from "./legacy-theme-definition-hashes.json" with { type: "json" }
+import deployed from "./deployed-theme-definition-hashes-20261206.json" with { type: "json" }
+import { celebrationGames } from "../show-library/celebration-games"
 import { SHOW_THEME_LOCALES, showThemeDefinitionSchema } from "./definition"
 import { ShowThemeRegistry, showThemeRegistry } from "./registry"
 import { resolveShowTheme } from "./resolve"
@@ -36,19 +38,21 @@ describe("approved image-based theme revisions", () => {
           sha256(canonicalJson(theme)),
         ]),
     )
-    // The deployed 217437ac Family revision already differs from the older
-    // 711c64cb inventory after approved artwork replacements. Verified against
-    // that unmodified worktree before changing the inheritance schema.
-    // Preserve the historical file and pin every other legacy revision to it.
-    expect(actual).toEqual({
-      ...legacy.hashes,
-      "family-mixup@1.0.0":
-        "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
-    })
-    expect(showThemeRegistry.list()).toHaveLength(27)
+    // Pin every definition already running in the 6 December production release.
+    // New themes may add identities but may not change existing hashes.
+    expect(Object.keys(deployed.hashes)).toHaveLength(25)
+    const existing = Object.fromEntries(
+      Object.entries(actual).filter(([key]) => key in deployed.hashes),
+    )
+    expect(existing).toEqual(deployed.hashes)
+    const additions = Object.keys(actual).filter((key) => !(key in deployed.hashes))
+    expect(additions.sort()).toEqual(
+      celebrationGames.map((game) => game.id + "@1.0.0").sort(),
+    )
+    expect(showThemeRegistry.list()).toHaveLength(32 + celebrationGames.length)
     const latest = showThemeRegistry.listLatest()
-    expect(latest).toHaveLength(20)
-    expect(new Set(latest.map((theme) => theme.id)).size).toBe(20)
+    expect(latest).toHaveLength(25 + celebrationGames.length)
+    expect(new Set(latest.map((theme) => theme.id)).size).toBe(latest.length)
     expect(
       latest
         .filter((theme) => theme.version === "1.1.0")

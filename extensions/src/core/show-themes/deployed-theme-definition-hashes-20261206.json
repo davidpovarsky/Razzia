@@ -1,0 +1,31 @@
+{
+  "revision": "af5524f8b3c6fa9e10a2dc05b1df2a4ad8d87ba9",
+  "baselineEvidence": "Exact baseline registry output, independently reproduced before integrating new themes. Historical 711c64cb fixture retained separately.",
+  "hashes": {
+    "tadazz-classic@1.0.0": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+    "razzia-original@1.0.0": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+    "family-mixup@1.0.0": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+    "tadazz-electric-social@1.0.0": "708b5fd7f9f0560f98259ed6d66d3c22483d6c71e8c3bc2f79d4c62182f0bddd",
+    "tadazz-midnight-club@1.0.0": "44d5cb5027e405490c95a986684dd42b679ee188d04a1f3a5ac567f1d9276540",
+    "tadazz-storybook-grove@1.0.0": "f09ddacc5d0366f00a0060c3bad20281fa57494d367dbe61d01ed6caabae5ded",
+    "tadazz-colour-pop@1.0.0": "0480e3ed2148a579d69a82cc3728ca8d2858a043273f3b6579b285280305bd28",
+    "tadazz-curiosity-lab@1.0.0": "f50e08d065e8810c984325a7a4f1dbffbc1ea32c0c3473943b27b8ea3f42058f",
+    "tadazz-golden-hour@1.0.0": "87c8644ed00443821d5c42eda062cef39e519da8c16aee9a951cb3c612777a1c",
+    "tadazz-family-fiesta@1.0.0": "606d03071438ce162dd297994dc2cc264590b15d9d78292c1dac8609b454b295",
+    "tadazz-discovery-lab@1.0.0": "aa7c427a48e892d7f7df88bc555dc4f019f5ef5bfe52c16162dade196975a203",
+    "tadazz-team-together@1.0.0": "8f7d1d7cdc45af7ffbcd7f40e85af0b3080b4e853afd721d8bc896bac8f6e91f",
+    "royal-quiz@1.0.0": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+    "neon-arcade@1.0.0": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+    "retro-tv@1.0.0": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+    "magic-storybook@1.0.0": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+    "crystal-future@1.0.0": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+    "carnival-pop@1.0.0": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+    "sports-arena@1.0.0": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+    "mystery-noir@1.0.0": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+    "around-the-world@1.0.0": "67c43948e2bf6bb365401520670eed5dac24b665da32fe80e5b7da498213e71d",
+    "number-quest@1.0.0": "eeeeaa34bc0d0e25bb4acf184b25a4be36b4ebaeafd1d6a36ddba6b8fe2b8b02",
+    "school-files@1.0.0": "73cff4189036d93b7c630bda009b7a3401955968551261acd77eb6cef9d959b4",
+    "story-builder@1.0.0": "8a76091ce0c2cfe9d3541d4b0292f6d87699cf1575756661801006bacf1a5c4e",
+    "time-travellers@1.0.0": "b737d53f0a31028917377fcd2686e1113f1ffca3ff63fb85d56c1cd97a71bbd8"
+  }
+}
