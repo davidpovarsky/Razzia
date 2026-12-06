@@ -1,6 +1,6 @@
-import type { BillingGrant, BillingPlan } from "../../core/billing"
+import { isEventLicence, type BillingGrant, type BillingPlan } from "../../core/billing"
 import type { BillingDatabase } from "./database"
-import { eventLicenceExpiry } from "./event-licence"
+import { eventLicenceExpiry, eventLicenceIncidentBaseline } from "./event-licence"
 
 export const grantColumns = `id, tenant_id AS tenantId, plan_id AS planId,
   participants, games, phone_minutes AS phoneMinutes, starts_at AS startsAt,
@@ -78,11 +78,18 @@ export function remainingGames(
   db: BillingDatabase,
   grant: BillingGrant,
 ): number {
-  const row = db.sql
-    .prepare(
-      "SELECT COUNT(*) AS n FROM billing_games WHERE grant_id=? AND started_at IS NOT NULL",
-    )
-    .get(grant.id) as { n: number }
+  const row =
+    isEventLicence(grant.planId) && grant.phoneMinutes === 0
+      ? (db.sql
+          .prepare(
+            "SELECT COUNT(*) AS n FROM billing_games WHERE grant_id=? AND started_at IS NOT NULL AND started_at>=?",
+          )
+          .get(grant.id, eventLicenceIncidentBaseline) as { n: number })
+      : (db.sql
+          .prepare(
+            "SELECT COUNT(*) AS n FROM billing_games WHERE grant_id=? AND started_at IS NOT NULL",
+          )
+          .get(grant.id) as { n: number })
 
   return Math.max(0, grant.games - row.n)
 }

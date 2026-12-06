@@ -165,4 +165,32 @@ describe("commercial event licence policy", () => {
     vi.stubEnv("TADAZZ_EVENT_LICENCE_DAYS", "0")
     expect(() => eventLicenceDays()).toThrow("configuration")
   })
+
+  it("preserves remaining games when a legacy paid licence had a failed start before the incident baseline", () => {
+    vi.useFakeTimers()
+    const baseline = Date.parse("2026-12-06T21:00:00Z")
+    const preBaselineStart = Date.parse("2026-12-06T20:46:09Z")
+    vi.setSystemTime(now)
+    const { service: s } = open()
+    s.database.sql
+      .prepare(
+        "UPDATE billing_grants SET starts_at=?,expires_at=NULL,paid_ends_at=NULL WHERE id='paid'",
+      )
+      .run(preBaselineStart - 60_000)
+    s.database.sql
+      .prepare(
+        "INSERT INTO billing_games (game_id,tenant_id,grant_id,participants,started_at,phone_minutes) VALUES ('failed-before-fix','customer','paid',20,?,0)",
+      )
+      .run(preBaselineStart)
+    expect(s.snapshot("customer").grants[0]).toMatchObject({
+      id: "paid",
+      remainingGames: 1,
+      expiresAt: baseline + 30 * day,
+    })
+    s.entitlements.reserve("customer", "retry-after-fix", now)
+    expect(beginPhoneCall(s.database, "customer", "retry-after-fix", "call-1", now)).toBe(true)
+    s.entitlements.start("customer", "retry-after-fix", now)
+    expect(s.snapshot("customer").grants[0].remainingGames).toBe(0)
+    expect(() => s.entitlements.reserve("customer", "third", now)).toThrow("noGames")
+  })
 })
