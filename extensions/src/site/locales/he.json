@@ -521,5 +521,19 @@
   "Open chat separately": "פתיחה בחלון נפרד",
   "Email us": "שלחו לנו אימייל",
   "Support": "תמיכה",
-  "See pricing": "לצפייה במחירים"
+  "See pricing": "לצפייה במחירים",
+  "Valid for {{days}} days · unlimited phone participation": "בתוקף למשך {{days}} ימים · השתתפות טלפונית ללא הגבלה",
+  "Active licence": "רישיון פעיל",
+  "Licence expired": "הרישיון פג",
+  "Licence revoked": "הרישיון בוטל",
+  "Unassigned licence": "רישיון לא משויך",
+  "No active licence": "אין רישיון פעיל",
+  "Saved game": "משחק שמור",
+  "Valid until": "בתוקף עד",
+  "Unlimited game sessions": "הפעלות ללא הגבלה",
+  "Unlimited phone participation": "השתתפות טלפונית ללא הגבלה",
+  "Assignment is permanent.": "השיוך הוא קבוע.",
+  "Assign licence": "שייך רישיון",
+  "Your licences": "הרישיונות שלך",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "בתוקף ל־{{days}} ימים למשחק שמור · הפעלות וטלפוניה ללא הגבלה"
 }

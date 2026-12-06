@@ -1,4 +1,9 @@
-import { billingCurrencies, type BillingSnapshot } from "../../core/billing"
+import {
+  billingCurrencies,
+  isEventLicence,
+  type BillingSnapshot,
+} from "../../core/billing"
+import { eventLicenceDays } from "./event-licence"
 import {
   billingOfferPlans,
   compatibleStripeConfig,
@@ -7,7 +12,12 @@ import {
 } from "./config"
 import { BillingDatabase } from "./database"
 import { Entitlements } from "./entitlements"
-import { activeGrants, remainingGames } from "./grants"
+import {
+  activeGrants,
+  remainingGames,
+  eventLicences,
+  assignEventLicence,
+} from "./grants"
 import { BillingCheckout, type CheckoutRequest } from "./checkout"
 import { PaddleClient } from "./paddle/client"
 import { PaddleInbox } from "./paddle/inbox"
@@ -68,7 +78,15 @@ export class BillingService {
               ),
             ]
           : billingCurrencies,
-      plans: catalog,
+      plans: catalog.map((plan) =>
+        isEventLicence(plan.id)
+          ? {
+              ...plan,
+              phoneUnlimited: true as const,
+              validityDays: eventLicenceDays(),
+            }
+          : plan,
+      ),
       hasCustomer:
         !this.creem &&
         Boolean(
@@ -82,6 +100,7 @@ export class BillingService {
           ...g,
           remainingGames: remainingGames(this.database, g),
         })),
+      eventLicences: eventLicences(this.database, tenantId, Date.now()),
       games: this.entitlements.usage(tenantId),
       subscriptions: this.database.sql
         .prepare(
@@ -90,6 +109,9 @@ export class BillingService {
         )
         .all(tenantId) as unknown as BillingSnapshot["subscriptions"],
     }
+  }
+  assignLicence(tenantId: string, grantId: string, quizId: string) {
+    assignEventLicence(this.database, tenantId, grantId, quizId)
   }
   async reconcile(tenantId: string) {
     if (!this.stripe) {

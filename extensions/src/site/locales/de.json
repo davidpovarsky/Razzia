@@ -521,5 +521,19 @@
   "Open chat separately": "Chat separat öffnen",
   "Email us": "E-Mail an uns",
   "Support": "Support",
-  "See pricing": "Preise ansehen"
+  "See pricing": "Preise ansehen",
+  "Valid for {{days}} days · unlimited phone participation": "{{days}} Tage gültig · unbegrenzte Telefonteilnahme",
+  "Active licence": "Aktive Lizenz",
+  "Licence expired": "Lizenz abgelaufen",
+  "Licence revoked": "Lizenz widerrufen",
+  "Unassigned licence": "Nicht zugewiesene Lizenz",
+  "No active licence": "Keine aktive Lizenz",
+  "Saved game": "Gespeichertes Spiel",
+  "Valid until": "Gültig bis",
+  "Unlimited game sessions": "Unbegrenzte Spielrunden",
+  "Unlimited phone participation": "Unbegrenzte Telefonteilnahme",
+  "Assignment is permanent.": "Die Zuweisung ist dauerhaft.",
+  "Assign licence": "Lizenz zuweisen",
+  "Your licences": "Ihre Lizenzen",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "{{days}} Tage pro gespeichertem Spiel · unbegrenzte Runden und Telefonteilnahme"
 }

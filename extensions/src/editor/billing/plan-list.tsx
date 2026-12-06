@@ -24,12 +24,17 @@ export function BillingPlanList(props: BillingPanelProps) {
               {t(`kind.${plan.kind}`)}
             </h3>
             <p className="text-sm">
-              {t("planDetails", {
+              {t(plan.phoneUnlimited ? "eventPlanDetails" : "planDetails", {
                 participants: plan.participants,
                 games: plan.games,
               })}
             </p>
-            {plan.phoneMinutes > 0 && (
+            {plan.phoneUnlimited && plan.validityDays && (
+              <p className="text-muted-foreground text-sm">
+                {t("licencePolicy", { days: plan.validityDays })}
+              </p>
+            )}
+            {!plan.phoneUnlimited && plan.phoneMinutes > 0 && (
               <p className="text-muted-foreground text-sm">
                 {t("includedMinutes", { count: plan.phoneMinutes })}
               </p>

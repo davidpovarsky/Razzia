@@ -44,6 +44,8 @@ export const billingPublicPlanSchema = z.strictObject({
   participants: z.number().int().min(1).max(10_000),
   games: z.number().int().min(1).max(10_000),
   phoneMinutes: z.number().int().min(0).max(1_000_000),
+  phoneUnlimited: z.literal(true).optional(),
+  validityDays: z.number().int().positive().optional(),
   prices: z
     .array(billingPriceSchema.omit({ priceId: true }))
     .min(1)
@@ -105,6 +107,7 @@ export interface BillingGrant {
   expiresAt: number | null
   revoked: number
   targetGame: string | null
+  sourceQuizId?: string | null
 }
 
 export interface BillingUsage {
@@ -114,16 +117,25 @@ export interface BillingUsage {
   started: boolean
   phoneSeconds: number
   phoneMinutes: number
+  phoneUnlimited?: boolean
 }
 
+export interface EventLicence {
+  id: string
+  sourceQuizId: string | null
+  participants: number
+  expiresAt: number
+  status: "active" | "unassigned" | "expired" | "revoked"
+}
 export interface BillingSnapshot {
   legacyAccess?: boolean
   enabled: boolean
   configured: boolean
   environment: "sandbox" | "live"
   currencies: readonly BillingCurrency[]
-  plans: BillingPlan[]
+  plans: Array<BillingPlan & { phoneUnlimited?: true; validityDays?: number }>
   grants: Array<BillingGrant & { remainingGames: number }>
+  eventLicences?: EventLicence[]
   games: BillingUsage[]
   hasCustomer: boolean
   subscriptions: Array<{

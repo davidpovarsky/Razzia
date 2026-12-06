@@ -4,8 +4,9 @@ export function checkoutRequestId(
   planId: string,
   currency: string,
   gameId?: string,
+  quizId?: string,
 ) {
-  const key = `tadazz-checkout:${account}:${planId}:${currency}:${gameId ?? ""}`
+  const key = `tadazz-checkout:${account}:${planId}:${currency}:${gameId ?? ""}${quizId ? ":quiz:" + quizId : ""}`
   let id: string | null = null
 
   try {

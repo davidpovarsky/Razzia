@@ -521,5 +521,19 @@
   "Open chat separately": "Sohbeti ayrı aç",
   "Email us": "Bize e-posta gönder",
   "Support": "Destek",
-  "See pricing": "Fiyatları gör"
+  "See pricing": "Fiyatları gör",
+  "Valid for {{days}} days · unlimited phone participation": "{{days}} gün geçerli · sınırsız telefon katılımı",
+  "Active licence": "Etkin lisans",
+  "Licence expired": "Lisans süresi doldu",
+  "Licence revoked": "Lisans iptal edildi",
+  "Unassigned licence": "Atanmamış lisans",
+  "No active licence": "Etkin lisans yok",
+  "Saved game": "Kaydedilen oyun",
+  "Valid until": "Geçerlilik tarihi",
+  "Unlimited game sessions": "Sınırsız oyun oturumu",
+  "Unlimited phone participation": "Sınırsız telefon katılımı",
+  "Assignment is permanent.": "Atama kalıcıdır.",
+  "Assign licence": "Lisans ata",
+  "Your licences": "Lisanslarınız",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "Kaydedilen oyun başına {{days}} gün geçerli · sınırsız oturum ve telefon katılımı"
 }
