@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T22:26:29.953Z",
+  "candidate": {
+    "commit": "ba5d7c490729c7373a11e595c36ff3051bf3a032",
+    "imageDigest": null,
+    "configDigest": "259ca37c0339fee73a0c74e1abe9b8f3dec279a3514283cc5727f2624e04347c"
+  },
+  "environment": "isolated GCP local disk / actual ActivityStore / disposable synthetic test records",
+  "productionAcceptance": false,
+  "count": 2000,
+  "nodeVersion": "v24.22.0",
+  "availableParallelism": 4,
+  "sourceSha256": "47f9306d5e4f0b3fa9cf2825735193b585ce4616d76e326caad55b5f94ec3c03",
+  "expected": {
+    "committedAcceptedEventsPreservedAfterSIGKILL": 2000,
+    "pendingBeforeCrash": 500,
+    "uncommittedDeleteRolledBack": true,
+    "tenantAEvents": 1000,
+    "tenantBEvents": 1000,
+    "emptyTenantScopeEvents": 0,
+    "duplicateReplaysCreateNoNewEvents": true,
+    "backupCopyHashMatches": true,
+    "restoredIntegrity": "ok",
+    "restoredLogicalDigestMatches": true
+  },
+  "status": "PASS",
+  "completedAt": "2026-12-06T22:26:43.303Z",
+  "childExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "writer": {
+    "accepted": 2000,
+    "persistedBeforeCrash": 1500,
+    "pendingBeforeCrash": 500,
+    "enqueueMs": {
+      "count": 2000,
+      "p50": 3.974036000000069,
+      "p95": 8.985751000000164,
+      "p99": 13.035154000000148,
+      "max": 56.36700999999994,
+      "total": 9451.536159000003
+    },
+    "drainBatch100Ms": {
+      "count": 15,
+      "p50": 75.04125799999929,
+      "p95": 141.36822199999915,
+      "p99": 141.36822199999915,
+      "max": 141.36822199999915,
+      "total": 1227.172580999997
+    },
+    "elapsedMs": 10713.410354,
+    "resourceUsageDelta": {
+      "userCPUTimeMicroseconds": 2111752,
+      "systemCPUTimeMicroseconds": 779169,
+      "maxRssKiB": 135264
+    },
+    "files": [
+      {
+        "suffix": "database",
+        "bytes": 2142208
+      },
+      {
+        "suffix": "-wal",
+        "bytes": 4354872
+      },
+      {
+        "suffix": "-shm",
+        "bytes": 32768
+      }
+    ]
+  },
+  "crashRecoveryMs": 356.1103669999993,
+  "acceptedEventsLost": 0,
+  "unexpectedDuplicateRows": 0,
+  "tenantIsolation": {
+    "a": 1000,
+    "b": 1000,
+    "emptyScope": 0
+  },
+  "backup": {
+    "method": "SQLite VACUUM INTO; file copy into separate directory",
+    "backupMs": 40.99327600000106,
+    "sha256": "e3b04b8569263d2b71bafb2340b67bafe83dd4d3e7d7f140090822bebc318e69",
+    "bytes": 2224128
+  },
+  "restore": {
+    "integrity": "ok",
+    "logicalDigest": "27b2d18b67e126a34fd2e489e7b45448779edf0169644318bbe8e07f2dc716e1",
+    "durationMs": 87.02934199999982,
+    "acceptedEventsLost": 0,
+    "copiedFileHashMatched": true
+  },
+  "lockRecovery": {
+    "rejection": {
+      "accepted": false,
+      "duplicate": false,
+      "retryable": true,
+      "eventId": "00000000-0000-4000-8000-000000002000",
+      "reason": "storage_unavailable"
+    },
+    "lockRejectionMs": 53.462116000000606,
+    "retryPersistedOnce": true
+  },
+  "limitations": [
+    "Bounded local monitoring-store probe; not a game/HTTP/Socket.IO/provider capacity measurement",
+    "Separate-directory SQLite snapshot; not an encrypted production backup or separate-host restore",
+    "Recovery durations exclude service deployment, traffic reconnection and other production dependencies",
+    "No production data, network calls, customer notifications or provider charges"
+  ]
+}

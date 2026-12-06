@@ -1,0 +1,29 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store-batch-recovery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 4034[2mms[22m[39m
+   [32m✓[39m TQL-11/12 durable bounded activity drain [2m(3)[22m
+     [33m[2m✓[22m[39m isolates a rejected row and retries it without duplicating the other accepted events[33m 1763[2mms[22m[39m
+     [33m[2m✓[22m[39m never reports rolled-back promotions as persisted when the batch commit fails[33m 971[2mms[22m[39m
+     [33m[2m✓[22m[39m recovers all accepted rows after a database-level transaction rollback[33m 1282[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime-health.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 5381[2mms[22m[39m
+   [32m✓[39m TQL-15 independent failure and recovery signals [2m(3)[22m
+     [33m[2m✓[22m[39m reports retention failure even when no producer event was lost, and clears only after successful retention[33m 3755[2mms[22m[39m
+     [33m[2m✓[22m[39m reports a background drain exception without counting durable queued events as lost[33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an initial retention failure visible even if storage opens successfully[33m 1247[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 4631[2mms[22m[39m
+   [32m✓[39m authorized activity queries [2m(11)[22m
+     [33m[2m✓[22m[39m promotes a bounded synthetic load with monotonic cursors and no missing accepted events[33m 3350[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2170[2mms[22m[39m
+   [32m✓[39m activity producer runtime [2m(7)[22m
+     [33m[2m✓[22m[39m keeps an explicitly designated admin fixture classified as a test when exporting[33m 1482[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 22:25:53
+[2m   Duration [22m 25.61s[2m (tests 76%, import 13%, transform 9%, setup 2%, worker 1%)[22m
+
+[2m    Isolate [22m [33m4 workers spawned[39m[2m · ~939ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.82s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/activity-store-batch-tests.json
