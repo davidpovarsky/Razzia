@@ -17,9 +17,11 @@ export const createFakeIo = () => {
   const emitted: Emitted[] = []
   const disconnected: string[] = []
 
-  const emitter = (room: string) => ({
+  const emitter = (room: string | string[]) => ({
     emit: (event: string, data?: unknown) => {
-      emitted.push({ room, event, data })
+      for (const target of new Set(Array.isArray(room) ? room : [room])) {
+        emitted.push({ room: target, event, data })
+      }
 
       return true
     },

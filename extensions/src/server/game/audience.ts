@@ -183,12 +183,16 @@ export function broadcastSessionSnapshot({
 
   const playerSnapshot = session.getStateSnapshot("player", playerScores)
 
-  for (const player of players) {
-    io.to(player.id).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
-  }
-
-  for (const specId of spectatorIds) {
-    io.to(specId).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
+  // Socket.IO serializes a union broadcast once. Sending this identical
+  // public envelope separately to every socket re-encodes it per recipient
+  // during every answer/presence update and blocks the live event loop.
+  const recipients = [
+    ...new Set([...players.map((player) => player.id), ...spectatorIds]),
+  ]
+  // An empty Socket.IO room union broadcasts to the entire server. Preserve
+  // the exact explicit audience, including the legitimate empty-room case.
+  if (recipients.length > 0) {
+    io.to(recipients).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
   }
 }
 
