@@ -64,3 +64,19 @@ describe("authoritative shared-phone PIN presentation", () => {
     expect(projected).not.toHaveProperty("pinRequired")
   })
 })
+
+describe("dual regional joining", () => {
+  it("publishes both independently routed regions and enforces shared PIN", () => {
+    expect(projectLobbyJoin({ joinMode: "both", phoneRegion: "uk", showBothPhoneRegions: true, showPin: false }, undefined, undefined, shared)).toMatchObject({
+      dialNumber: lines.uk, dialNumbers: lines, pinRequired: true, showPin: true,
+    })
+  })
+  it("never publishes alternate lines unless explicitly enabled or when web-only", () => {
+    expect(projectLobbyJoin({ joinMode: "both", phoneRegion: "uk" }, undefined, undefined, shared)).not.toHaveProperty("dialNumbers")
+    expect(projectLobbyJoin({ joinMode: "web-only", showBothPhoneRegions: true }, undefined, undefined, shared)).not.toHaveProperty("dialNumbers")
+  })
+  it("does not invent missing regional lines and uses authored regional overrides", () => {
+    const result = projectLobbyJoin({ joinMode: "phone-only", showBothPhoneRegions: true, dialNumbers: { il: lines.il } })
+    expect(result.dialNumbers).toEqual({ il: lines.il, uk: undefined })
+  })
+})

@@ -29,7 +29,7 @@ export default function LobbyPresentationSettings({
   const showPhone = value.joinMode !== "web-only"
   const requiredPin =
     showPhone &&
-    (pinRequired || (verifiedLinesOnly && !getAuthoredLobbyDialNumber(value)))
+    (pinRequired || (verifiedLinesOnly && (value.showBothPhoneRegions || !getAuthoredLobbyDialNumber(value))))
   const change = (fields: Partial<LobbyPresentation>) =>
     onChange({ ...value, ...fields })
   const regions = {
@@ -85,18 +85,18 @@ export default function LobbyPresentationSettings({
             {t("extensions:lobbyJoin.phoneLine")}
             <select
               className={inputClass}
-              value={value.phoneRegion ?? "auto"}
-              onChange={(event) =>
-                change({
-                  phoneRegion: lobbyPhoneRegionSchema.parse(
-                    event.currentTarget.value,
-                  ),
-                })
-              }
+              value={value.showBothPhoneRegions ? "both" : (value.phoneRegion ?? "auto")}
+              onChange={(event) => {
+                const selection = event.currentTarget.value
+                change(selection === "both"
+                  ? { showBothPhoneRegions: true }
+                  : { showBothPhoneRegions: false, phoneRegion: lobbyPhoneRegionSchema.parse(selection) })
+              }}
             >
               <option value="auto">{t("extensions:lobbyJoin.auto")}</option>
               <option value="il">{regions.il}</option>
               <option value="uk">{regions.uk}</option>
+              <option value="both">{t("extensions:lobbyJoin.bothPhoneRegions", "Israel and United Kingdom")}</option>
             </select>
           </label>
           <div className={verifiedLinesOnly ? "hidden" : "grid grid-cols-2 gap-2"}>

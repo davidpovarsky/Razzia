@@ -10,6 +10,7 @@
     "auto": "Automatic",
     "israel": "Israel",
     "uk": "United Kingdom",
+    "bothPhoneRegions": "Israel and United Kingdom",
     "showPin": "Show room PIN",
     "invalidPhone": "Enter a valid phone number.",
     "playerDisplay": "Player names on screen",

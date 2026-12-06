@@ -7,6 +7,7 @@ import {
 
 export interface PublicLobbyDirectory {
   dialNumber?: string
+  dialNumbers?: PublicFullShowData["dialNumbers"]
   representatives?: Array<{ table: number; name: string }>
   connectedTables?: number[]
   seatingPlan?: boolean
@@ -53,7 +54,21 @@ export function readPublicLobbyDirectory(
       })
     : undefined
 
+  const regional = source.dialNumbers
+  const dialNumbers: Partial<Record<"il" | "uk", string>> = {}
+  if (regional && typeof regional === "object" && !Array.isArray(regional)) {
+    for (const country of ["il", "uk"] as const) {
+      const value = (regional as Record<string, unknown>)[country]
+      if (typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)) {
+        dialNumbers[country] = value
+      }
+    }
+  }
+
   return {
+    ...(joinMode.data !== "web-only" && (dialNumbers.il || dialNumbers.uk)
+      ? { dialNumbers }
+      : {}),
     ...(source.seatingPlan === true ? { seatingPlan: true } : {}),
     ...(joinMode.success ? { joinMode: joinMode.data } : {}),
     ...(joinPrimary.success ? { joinPrimary: joinPrimary.data } : {}),

@@ -890,3 +890,23 @@ button.tz-x-pill:hover {
   border-color: var(--native-screen-accent);
   box-shadow: none;
 }
+
+/* Dual regional dial-in: two intact lines, plus dedicated space for the web/QR columns. */
+.tz-phone-lobby[data-dual-phone] .tz-phone-lobby-number { font-size: 56px; line-height: 1.05; }
+.tz-lobby-join[data-join-channels="both"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 212px;
+}
+.tz-lobby-join[data-join-channels="both"][data-has-qr="false"] {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.tz-lobby-join[data-join-channels="both"] .tz-lobby-qr {
+  flex-shrink: 0; justify-self: center;
+}
+.tz-lobby-join[data-join-channels="both"] .tz-lobby-url {
+  white-space: normal; overflow-wrap: anywhere;
+}
+.tz-lobby-telephone-number:has([data-room-dual-phone]) { font-size: 48px; line-height: 1.05; }
+.tz-lobby-join[data-join-primary="web"] .tz-lobby-telephone-number:has([data-room-dual-phone]) { font-size: 42px; }
+.tz-lobby-show-phone:has([data-room-dual-phone]) { font-size: 30px; }
+.tds-native-room [data-room-dual-phone] { font-size: 0.78em; }

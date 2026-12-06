@@ -2366,3 +2366,13 @@
   .fm-world.fm-with-picture .fm-answers[data-images="false"] .fm-choice .answer-result-badge {
   inset-block-end: calc(100% - 13px);
 }
+
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-join-panel[data-dual-phone] {
+  padding-block: 28px;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-join-panel[data-dual-phone] .fm-join-phone {
+  font-size: 32px; line-height: 1.05; margin: 12px 0;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-join-panel[data-dual-phone] .fm-join-pin {
+  font-size: 76px; line-height: 1.05;
+}

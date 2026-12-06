@@ -469,6 +469,8 @@ export const lobbyPresentationSchema = z.strictObject({
   joinMode: lobbyJoinModeSchema.default("phone-only"),
   joinPrimary: lobbyJoinPrimarySchema.optional(),
   phoneRegion: lobbyPhoneRegionSchema.optional(),
+  /** Explicitly publish both regional dial-in lines when available. */
+  showBothPhoneRegions: z.boolean().optional(),
   dialNumber: lobbyDialNumberSchema.optional(),
   dialNumbers: z
     .strictObject({
@@ -570,7 +572,7 @@ function isSameLobbyPhoneLine(number: string, shared: string): boolean {
   return Boolean(prefix && actual.startsWith("0") && prefix + actual.slice(1) === configured)
 }
 
-/** Project only the chosen public line. Alternate numbers stay with the host. */
+/** Publish only the chosen public line(s); alternate numbers stay private unless enabled. */
 // oxlint-disable-next-line eslint/max-params -- Preserve the existing authored, legacy, assigned and shared dial-in resolver contract.
 export function projectLobbyJoin(
   policy?: LobbyPresentation,
@@ -579,20 +581,31 @@ export function projectLobbyJoin(
   shared?: (region: LobbyPhoneRegion) => string | undefined,
 ): Pick<
   PublicFullShowData,
-  "joinMode" | "joinPrimary" | "dialNumber" | "showPin" | "pinRequired" | "showQr"
+  "joinMode" | "joinPrimary" | "dialNumber" | "dialNumbers" | "showPin" | "pinRequired" | "showQr"
 > {
   const joinMode = policy?.joinMode ?? "phone-only"
   const region = policy?.phoneRegion ?? "auto"
   const authoredLine = getAuthoredLobbyDialNumber(policy, legacy)
   const sharedLine = joinMode === "web-only" ? undefined : shared?.(region)
   const dialNumber = authoredLine ?? sharedLine ?? assigned?.(region)
+  const regionalLine = (country: "il" | "uk") =>
+    getAuthoredLobbyDialNumber(
+      { ...policy, joinMode, phoneRegion: country },
+      legacy,
+    ) ?? shared?.(country) ?? assigned?.(country)
+  const dialNumbers =
+    joinMode !== "web-only" && policy?.showBothPhoneRegions
+      ? { il: regionalLine("il"), uk: regionalLine("uk") }
+      : undefined
+  const publicLines = dialNumbers
+    ? [dialNumbers.il, dialNumbers.uk]
+    : [dialNumber]
   const pinRequired =
     joinMode !== "web-only" &&
-    Boolean(
-      dialNumber &&
-        [sharedLine, shared?.("il"), shared?.("uk")].some(
-          (line) => line && isSameLobbyPhoneLine(dialNumber, line),
-        ),
+    publicLines.some((number) =>
+      number && [sharedLine, shared?.("il"), shared?.("uk")].some(
+        (line) => line && isSameLobbyPhoneLine(number, line),
+      ),
     )
   const showPin = shouldShowLobbyPin({ showPin: policy?.showPin, pinRequired })
 
@@ -603,6 +616,9 @@ export function projectLobbyJoin(
     ...(pinRequired ? { pinRequired: true } : {}),
     ...(policy?.showQr !== undefined ? { showQr: policy.showQr } : {}),
     ...(dialNumber && joinMode !== "web-only" ? { dialNumber } : {}),
+    ...(dialNumbers && (dialNumbers.il || dialNumbers.uk)
+      ? { dialNumbers }
+      : {}),
   }
 }
 
@@ -617,6 +633,7 @@ export interface PublicFullShowData {
   storyRoles?: string[]
   connectedTables?: number[]
   dialNumber?: string
+  dialNumbers?: Partial<Record<"il" | "uk", string>>
   seatingPlan?: boolean
   representatives?: Array<{ table: number; name: string }>
   /** Explicitly published attendance rows. Contacts and call identifiers never leave the host. */

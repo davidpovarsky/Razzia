@@ -169,3 +169,14 @@ describe("shared-phone PIN and lock invariants", () => {
     expect(join).toMatchObject({ showPin: true, pending: true, displayPin: "—", pin: undefined })
   })
 })
+
+it("displays both selected regional lines with the current room QR, respecting lock and channel choices", () => {
+  const directory = { joinMode: "both", dialNumber: "+442079460000", dialNumbers: { il: "+972795550000", uk: "+442079460000" }, showQr: true, pinRequired: true }
+  const join = resolveRoomJoin({ ...room, directory })
+  expect(join.dialNumber).toBe("+972 79 555 0000 / +44 20 7946 0000")
+  expect(join.qrUrl).toBe("https://show.example.invalid/game?pin=246810")
+  expect(join.displayPin).toBe("246810")
+  expect(resolveRoomJoin({ ...room, directory: { ...directory, showQr: false } }).qrUrl).toBeUndefined()
+  expect(resolveRoomJoin({ ...room, directory, locked: true }).qrUrl).toBeUndefined()
+  expect(resolveRoomJoin({ ...room, directory: { ...directory, joinMode: "web-only" } }).dialNumber).toBeUndefined()
+})

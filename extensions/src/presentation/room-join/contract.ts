@@ -46,13 +46,32 @@ const count = (value: unknown) =>
     ? value
     : undefined
 
-function formatLobbyDialNumber(number: string) {
+export function formatLobbyDialNumber(number: string) {
   return number
     .replace(/^(\+972)([57]\d|[23489])(\d{3})(\d{4})$/u, "$1 $2 $3 $4")
     .replace(/^(\+44)(3\d{2})(\d{3})(\d{4})$/u, "$1 $2 $3 $4")
     .replace(/^(\+44)(2\d)(\d{4})(\d{4})$/u, "$1 $2 $3 $4")
     .replace(/^(\+44)(7\d{3})(\d{6})$/u, "$1 $2 $3")
     .replace(/^(\+44)(1\d{3})(\d{6})$/u, "$1 $2 $3")
+}
+
+/** Format only explicit public dial-in numbers, never private roster contacts. */
+export function displayLobbyDialNumbers(directory?: {
+  dialNumber?: unknown
+  dialNumbers?: unknown
+}): string | undefined {
+  const regional = directory?.dialNumbers
+  const numbers = regional && typeof regional === "object" && !Array.isArray(regional)
+    ? ["il", "uk"].flatMap((country) => {
+        const value = (regional as Record<string, unknown>)[country]
+        return typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)
+          ? [formatLobbyDialNumber(value.trim())]
+          : []
+      })
+    : []
+  if (numbers.length) return [...new Set(numbers)].join(" / ")
+  const raw = typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
+  return raw && raw.length <= 100 ? formatLobbyDialNumber(raw) : undefined
 }
 
 /** Whitelist presentation fields. Participant contact fields are never inspected. */
@@ -98,6 +117,7 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
     input.directory && typeof input.directory === "object"
       ? (input.directory as {
           dialNumber?: unknown
+          dialNumbers?: unknown
           joinMode?: unknown
           joinPrimary?: unknown
           showPin?: unknown
@@ -105,12 +125,9 @@ export function resolveRoomJoin(input: RoomJoinInput): RoomJoin {
           showQr?: unknown
         })
       : undefined
-  const rawDial =
-    typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
-  const dialNumber =
-    rawDial && rawDial.length <= 100 && directory?.joinMode !== "web-only"
-      ? formatLobbyDialNumber(rawDial)
-      : undefined
+  const dialNumber = directory?.joinMode !== "web-only"
+    ? displayLobbyDialNumbers(directory)
+    : undefined
   const mode = directory?.joinMode
   const showWeb = mode === "web-only" || mode === "both" || mode === "standard"
   const showPhone = !showWeb || mode === "both" || Boolean(dialNumber)

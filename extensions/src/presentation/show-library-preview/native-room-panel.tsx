@@ -10,6 +10,7 @@ import { AlertDialog } from "radix-ui"
 import { Lock, Maximize2, X } from "lucide-react"
 import type { RoomJoin } from "../room-join/contract"
 import {
+  RoomDialNumberText,
   RoomJoinMetadata,
   RoomQrPortal,
   RoomQrLabels,
@@ -64,8 +65,7 @@ export function NativeRazziaRoomPanel({
         dir="ltr"
         data-testid="room-dial-number"
       >
-        {join.dialNumber ||
-          t("extensions:tadazzShow.seating.noPhone", "NUMBER NOT CONFIGURED")}
+        <RoomDialNumberText number={join.dialNumber} fallback={t("extensions:tadazzShow.seating.noPhone", "NUMBER NOT CONFIGURED")} />
       </p>
       {pin}
     </div>
@@ -275,6 +275,7 @@ export function NativeClassicLobbyPanel({
         data-testid="tadazz-screen-lobby"
         data-join-mode="phone-only"
         data-has-details={hasDetails}
+        data-dual-phone={join.dialNumber?.includes(" / ") || undefined}
         data-family-roster={familyRoster || undefined}
       >
         <section className="tz-phone-lobby-card" aria-labelledby={phoneHeadingId}>
@@ -292,7 +293,7 @@ export function NativeClassicLobbyPanel({
             data-available={Boolean(join.dialNumber)}
           >
             {join.dialNumber ? (
-              <bdi dir="ltr">{join.dialNumber}</bdi>
+              <RoomDialNumberText number={join.dialNumber} />
             ) : join.pending ? (
               t("common:connecting")
             ) : (
@@ -511,8 +512,7 @@ export function NativeClassicLobbyPanel({
                   data-testid="tadazz-lobby-phone"
                   dir="ltr"
                 >
-                  {join.dialNumber ||
-                    tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
+                  <RoomDialNumberText number={join.dialNumber} fallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")} />
                 </div>
               </div>
             )}
@@ -611,6 +611,7 @@ export function NativeClassicLobbyPanel({
       <div
         className="tz-lobby-join tz-x-panel"
         data-join-channels={join.showPhone ? "both" : "web"}
+        data-has-qr={join.showQr}
         data-join-primary={join.primary}
       >
         {join.showPhone && (
@@ -623,8 +624,7 @@ export function NativeClassicLobbyPanel({
               data-testid="tadazz-lobby-phone"
               dir="ltr"
             >
-              {join.dialNumber ||
-                tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
+              <RoomDialNumberText number={join.dialNumber} fallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")} />
             </div>
             {join.showPin && (
               <div>

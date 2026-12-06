@@ -1,3 +1,4 @@
+import { displayLobbyDialNumbers } from "../room-join/contract"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
 import type { AnswerImageTreatment } from "../../core/media"
@@ -716,7 +717,9 @@ function planScene(
                 authored.completed ??
                 recap?.items?.length ??
                 fullShowAuth?.completed,
-              dialNumber: fullShowAuth?.dialNumber ?? authored.dialNumber,
+              dialNumber: fullShowAuth
+                ? (displayLobbyDialNumbers(fullShowAuth) ?? authored.dialNumber)
+                : authored.dialNumber,
               connectedTables:
                 fullShowAuth?.connectedTables ?? authored.connectedTables,
               representatives:

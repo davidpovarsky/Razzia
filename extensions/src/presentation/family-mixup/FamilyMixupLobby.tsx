@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
 import { PlatformButton } from "../platform-controls"
 import type { RoomJoin } from "../room-join/contract"
-import { RoomQrCode, RoomJoinMetadata, RoomQrPortal } from "../room-join/view"
+import { RoomDialNumberText, RoomQrCode, RoomJoinMetadata, RoomQrPortal } from "../room-join/view"
 import { FamilyFrame, FamilyEmblem } from "./FamilyMixupScene"
 import type { ReactNode } from "react"
 
@@ -29,6 +29,7 @@ export function FamilyMixupLobby({
       <h1 className="fm-lobby-heading">Get the family together.</h1>
       <section
         className="fm-join-panel"
+        data-dual-phone={join.dialNumber?.includes(" / ") || undefined}
         data-testid="tadazz-screen-lobby"
         data-room-lock-state={join.lockState}
       >
@@ -41,11 +42,7 @@ export function FamilyMixupLobby({
           )}
           {join.showPhone && (
             <div className="fm-join-phone" data-testid="tadazz-lobby-phone" dir="ltr">
-              {join.dialNumber ||
-                t(
-                  "extensions:tadazzShow.seating.noPhone",
-                  "NUMBER NOT CONFIGURED",
-                )}
+              <RoomDialNumberText number={join.dialNumber} fallback={t("extensions:tadazzShow.seating.noPhone", "NUMBER NOT CONFIGURED")} />
             </div>
           )}
           {join.showPin && (

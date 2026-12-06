@@ -1,3 +1,4 @@
+import { RoomDialNumberText } from "../../room-join/view"
 import {
   useLayoutEffect,
   useRef,
@@ -88,7 +89,7 @@ export function SeatingPlan({
                   data-testid="tadazz-lobby-phone"
                   dir="ltr"
                 >
-                  {dialNumber?.trim() || labels.noPhone}
+                  <RoomDialNumberText number={dialNumber?.trim()} fallback={labels.noPhone} />
                 </div>
                 {(webAddress || pin || qr) && <div className="phone-rule" />}
               </div>
