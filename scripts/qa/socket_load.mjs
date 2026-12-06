@@ -295,7 +295,6 @@ try {
       join(root, "extensions/node_modules/tsx/dist/loader.mjs"),
       "--import",
       join(root, "scripts/qa/socket_load_monitor.mjs"),
-      "extensions/src/server/game/audience.ts",
       "extensions/qa/site-fixture-server.ts",
     ],
     {
