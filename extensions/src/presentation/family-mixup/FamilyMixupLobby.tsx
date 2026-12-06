@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
 import { PlatformButton } from "../platform-controls"
 import type { RoomJoin } from "../room-join/contract"
-import { RoomQrCode, RoomJoinMetadata, RoomQrPortal } from "../room-join/view"
+import { RoomJoinStack, RoomQrCode, RoomJoinMetadata, RoomQrPortal } from "../room-join/view"
 import { FamilyFrame, FamilyEmblem } from "./FamilyMixupScene"
 import type { ReactNode } from "react"
 
@@ -14,6 +14,8 @@ export function FamilyMixupLobby({
   onKick,
   text,
   playerBoard,
+  instructions = [],
+  hasRoster = false,
 }: {
   join: RoomJoin
   players: ReadonlyArray<{ id: string; username: string; connected: boolean }>
@@ -21,56 +23,32 @@ export function FamilyMixupLobby({
   onKick?: (id: string) => void
   text?: string
   playerBoard?: ReactNode
+  instructions?: string[]
+  hasRoster?: boolean
 }) {
   const { t } = useTranslation()
 
   return (
-    <FamilyFrame slot="lobby" className="fm-lobby">
+    <FamilyFrame slot="lobby" className={`fm-lobby fm-unified-lobby ${hasRoster || instructions.length || players.length ? "fm-lobby-has-details" : ""}`}>
       <h1 className="fm-lobby-heading">Get the family together.</h1>
       <section
         className="fm-join-panel"
+        data-has-qr={join.showQr}
         data-testid="tadazz-screen-lobby"
         data-room-lock-state={join.lockState}
       >
-        <div className="fm-join-details">
-          <span className="fm-join-label">{t("game:joinInstruction")}</span>
-          {join.showWeb && (
-            <strong className="fm-join-host" dir="ltr">
-              {join.host}
-            </strong>
-          )}
-          {join.showPhone && (
-            <div className="fm-join-phone" data-testid="tadazz-lobby-phone" dir="ltr">
-              {join.dialNumber ||
-                t(
-                  "extensions:tadazzShow.seating.noPhone",
-                  "NUMBER NOT CONFIGURED",
-                )}
-            </div>
-          )}
-          {join.showPin && (
-            <>
-              <span className="fm-join-label">{t("game:gamePinLabel")}</span>
-              <div
-                className="fm-join-pin"
-                data-testid="tadazz-lobby-pin"
-                dir="ltr"
-              >
-                {join.displayPin}
-              </div>
-            </>
-          )}
-          <RoomJoinMetadata join={join} includePhone={false} />
-        </div>
+        <RoomJoinStack join={join} phoneLabel={t("extensions:roster.phoneLabel", "CALL TO JOIN")} />
         {join.showQr && join.qrUrl && (
           <div className="fm-qr">
             <RoomQrCode value={join.qrUrl} size={240} level="M" />
           </div>
         )}
       </section>
+      <RoomJoinMetadata join={join} includePhone={false} />
       <p className="fm-lobby-note">
         {text || "Choose a name. Find your team. Get ready to play."}
       </p>
+      {instructions.length > 0 && <ol className="fm-lobby-instructions" data-testid="tadazz-lobby-instructions">{instructions.map((line, index) => <li key={index}>{line}</li>)}</ol>}
       {playerBoard ?? <div className="fm-roster" data-testid="tadazz-lobby-players">
         <span className="fm-roster-label">
           {players.filter((player) => player.connected).length} connected

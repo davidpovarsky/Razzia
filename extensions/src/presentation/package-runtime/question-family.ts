@@ -22,7 +22,9 @@ export function packageUsesSandboxForPhase(
   slots: PackageSlots | undefined,
   phase: RuntimeSnapshot["phase"],
 ): boolean {
-  if (slots?.[phase] !== "implemented") {
+  // Lobby joining is always platform-owned, including installed packages.
+  // This keeps phone, QR, PIN and lock authority identical to native themes.
+  if (phase === "lobby" || slots?.[phase] !== "implemented") {
     return false
   }
 

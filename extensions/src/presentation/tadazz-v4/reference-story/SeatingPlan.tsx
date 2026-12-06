@@ -1,3 +1,4 @@
+import { RoomDialNumberText } from "../../room-join/view"
 import {
   useLayoutEffect,
   useRef,
@@ -52,7 +53,7 @@ export function SeatingPlan({
       return
     }
 
-    let size = 67
+    let size = dialNumber?.includes(" / ") ? 49 : 67
     el.style.fontSize = `${size}px`
 
     while (el.scrollWidth > 420 && size > 33) {
@@ -88,37 +89,20 @@ export function SeatingPlan({
                   data-testid="tadazz-lobby-phone"
                   dir="ltr"
                 >
-                  {dialNumber?.trim() || labels.noPhone}
+                  <RoomDialNumberText number={dialNumber?.trim()} fallback={labels.noPhone} />
                 </div>
                 {(webAddress || pin || qr) && <div className="phone-rule" />}
               </div>
             )}
             <div className="dial-web">
-              {webAddress && (
-                <div className="dial-caption" data-testid="tadazz-lobby-url">
-                  {webAddress}
+              {pin && (
+                <div className="pin-area">
+                  <div className="pin-caption">{labels.pin}</div>
+                  <div className="pin-number" data-testid="tadazz-lobby-pin" dir="ltr">{pin}</div>
                 </div>
               )}
-              {(qr || pin) && (
-                <div className="qr-and-pin">
-                  {qr && (
-                    <div className="qr" data-testid="tadazz-lobby-qr">
-                      {qr}
-                    </div>
-                  )}
-                  {pin && (
-                    <div className="pin-area">
-                      <div className="pin-caption">{labels.pin}</div>
-                      <div
-                        className="pin-number"
-                        data-testid="tadazz-lobby-pin"
-                      >
-                        {pin}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+              {webAddress && <div className="dial-caption" data-testid="tadazz-lobby-url" dir="ltr">{webAddress}</div>}
+              {qr && <div className="qr" data-testid="tadazz-lobby-qr">{qr}</div>}
             </div>
           </section>
           <HostQuickGuide />

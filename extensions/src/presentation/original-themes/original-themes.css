@@ -2242,3 +2242,12 @@
   .og-question-text {
   height: auto;
 }
+
+/* All native theme variants keep their own surface and palette in every join mode. */
+.tzv4-stage[data-original-family] .tz-unified-lobby .tz-lobby-join,
+.tzv4-stage[data-original-family] .tz-lobby-show-join {
+  --join-phone-color: var(--og-accent);
+  --join-pin-color: var(--og-accent);
+  --join-label-color: var(--og-muted);
+  --join-website-color: var(--og-ink);
+}

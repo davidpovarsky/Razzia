@@ -88,7 +88,7 @@ describe("package question renderer admission", () => {
       expect(
         questionPhases.map((phase) => packageUsesSandboxForPhase(slots, phase)),
       ).toEqual(questionPhases.map(() => false))
-      expect(packageUsesSandboxForPhase(slots, "lobby")).toBe(true)
+      expect(packageUsesSandboxForPhase(slots, "lobby")).toBe(false)
       expect(packageUsesSandboxForPhase(slots, "leaderboard")).toBe(true)
       expect(slots[nativePhase]).toBe("classic")
     },

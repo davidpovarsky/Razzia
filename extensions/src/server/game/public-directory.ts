@@ -192,6 +192,7 @@ export function buildLobbyDirectory(
         joinMode: live.joinMode,
         ...(live.joinPrimary ? { joinPrimary: live.joinPrimary } : {}),
         ...(live.dialNumber ? { dialNumber: live.dialNumber } : {}),
+        ...(live.dialNumbers ? { dialNumbers: live.dialNumbers } : {}),
         showPin: shouldShowLobbyPin(live),
         ...(live.pinRequired === true ? { pinRequired: true } : {}),
         ...(live.showQr !== undefined ? { showQr: live.showQr } : {}),
