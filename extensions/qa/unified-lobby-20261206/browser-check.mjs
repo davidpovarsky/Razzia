@@ -14,6 +14,7 @@ const tailwind = (await import(webRequire.resolve("@tailwindcss/vite"))).default
 const playwright = await import(extRequire.resolve("@playwright/test"))
 const { chromium } = playwright.default ?? playwright
 const dependencies = repo
+const fontRoot = path.dirname(extRequire.resolve("@fontsource-variable/rubik/wght.css"))
 const server = await createServer({
   configFile: false, root: repo, logLevel: "error",
   publicDir: path.join(dependencies, "packages/web/public"),
@@ -25,7 +26,7 @@ const server = await createServer({
     "@razzia/web": path.join(repo, "packages/web/src"),
     "@razzia/socket": path.join(repo, "packages/socket/src"),
   } },
-  server: { host: "127.0.0.1", port: 0, fs: { allow: [repo, dependencies] } },
+  server: { host: "127.0.0.1", port: 0, fs: { allow: [repo, fontRoot] } },
 })
 const results = [], errors = []
 let browser
@@ -35,6 +36,9 @@ try {
   browser = await chromium.launch({ executablePath: "/opt/credit-monitor/browser/chrome", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] })
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   page.on("pageerror", (error) => errors.push(String(error)))
+  page.on("response", (response) => {
+    if (response.url().includes(".woff2") && response.status() >= 400) errors.push("Font HTTP " + response.status())
+  })
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url())
     if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") return route.abort()
