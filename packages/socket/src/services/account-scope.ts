@@ -12,6 +12,10 @@ const withAccount = async <T>(
 ): Promise<T> => ownerScope.run(accountId, task)
 
 /* oxlint-enable require-await, typescript/require-await */
+/** Synchronous, tenant-scoped durable checkpoints before a room can be disposed. */
+export const withAccountSync = <T>(accountId: string, task: () => T): T =>
+  ownerScope.run(accountId, task)
+
 export const activeAccount = (): string | undefined => ownerScope.getStore()
 
 /** Keep every authenticated tenant's stored resources physically disjoint. */

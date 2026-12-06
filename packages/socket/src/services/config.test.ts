@@ -17,6 +17,7 @@ import {
   saveResult,
   updateQuizz,
 } from "@razzia/socket/services/config"
+import { withAccountSync } from "@razzia/socket/services/account-scope"
 import { DomainError } from "@razzia/socket/services/errors"
 import { createQuestion, createQuizz } from "@razzia/socket/test/fixtures"
 import fs from "fs"
@@ -274,6 +275,68 @@ describe("results storage", () => {
     saveResult(createResult({ id: "new", date: "2026-02-01T00:00:00.000Z" }))
 
     expect(getResultsMeta().map((r) => r.id)).toEqual(["new", "old"])
+  })
+
+  it("updates the same run atomically, including a pre-existing legacy filename", () => {
+    fs.mkdirSync(resultsDir(), { recursive: true })
+    writeJson(
+      join(resultsDir(), "legacy-run.json"),
+      createResult({ id: "same" }),
+    )
+    expect(
+      saveResult(
+        createResult({
+          id: "same",
+          players: [{ username: "Winner", points: 2000, rank: 1 }],
+        }),
+      ),
+    ).toBe(true)
+    expect(
+      saveResult(
+        createResult({
+          id: "same",
+          players: [{ username: "Winner", points: 3000, rank: 1 }],
+        }),
+      ),
+    ).toBe(true)
+    expect(getResultsMeta()).toHaveLength(1)
+    expect(getResultById("same").players[0].points).toBe(3000)
+    expect(fs.readdirSync(resultsDir())).toEqual(["legacy-run.json"])
+  })
+
+  it("scopes upserts of the same run ID independently to their authenticated owners", () => {
+    vi.stubEnv("TADAZZ_ACCOUNTS_ENABLED", "true")
+    const a = "11111111-1111-4111-8111-111111111111"
+    const b = "22222222-2222-4222-8222-222222222222"
+    withAccountSync(a, () =>
+      expect(saveResult(createResult({ id: "run", subject: "A" }))).toBe(true),
+    )
+    withAccountSync(b, () =>
+      expect(saveResult(createResult({ id: "run", subject: "B" }))).toBe(true),
+    )
+    withAccountSync(a, () => expect(getResultById("run").subject).toBe("A"))
+    withAccountSync(b, () => expect(getResultById("run").subject).toBe("B"))
+    expect(getResultsMeta()).toHaveLength(0)
+  })
+
+  it("returns failure without replacing the previous result if an atomic rename fails", () => {
+    expect(saveResult(createResult({ id: "same", subject: "Previous" }))).toBe(
+      true,
+    )
+    const spy = vi.spyOn(fs, "renameSync").mockImplementationOnce(() => {
+      throw new Error("synthetic failure")
+    })
+    try {
+      expect(saveResult(createResult({ id: "same", subject: "Updated" }))).toBe(
+        false,
+      )
+      expect(getResultById("same").subject).toBe("Previous")
+      expect(
+        fs.readdirSync(resultsDir()).some((name) => name.endsWith(".tmp")),
+      ).toBe(false)
+    } finally {
+      spy.mockRestore()
+    }
   })
 
   it("reads results saved before survey mode as quiz results", () => {

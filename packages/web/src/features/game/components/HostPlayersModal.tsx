@@ -23,6 +23,8 @@ import {
 } from "@razzia/extensions/platform-ui"
 import { ApiError } from "@razzia/web/lib/api"
 import { localizeRosterError } from "./roster-error-text"
+import { findRosterPhoneOwner } from "./roster-phone-owner"
+
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import {
   commitGameRosterParticipants,
@@ -51,6 +53,8 @@ import { Dialog } from "radix-ui"
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
+
+const DUPLICATE_PHONE = "extensions:roster.errors.duplicatePhoneInRoster"
 
 type FilterTab =
   "all" | "connected" | "disconnected" | "not_joined" | "phone" | "web"
@@ -188,6 +192,12 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
     }
   }, [hostPresence, players, gameId, settings.phoneInviteOnly])
 
+  const duplicatePhoneOwner = findRosterPhoneOwner(
+    snapshot.players,
+    phoneInput,
+    editingId,
+  )
+
   const filteredPlayers = useMemo(
     () =>
       snapshot.players.filter((p) => {
@@ -275,6 +285,11 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
       }
     }
 
+    if (duplicatePhoneOwner) {
+      setFormError(DUPLICATE_PHONE)
+      return
+    }
+
     setIsBusy(true)
 
     try {
@@ -291,9 +306,32 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
       setEditorOpen(false)
       addButtonRef.current?.focus()
     } catch (err) {
-      setFormError(
-        err instanceof ApiError ? err.key : "errors:route.description",
-      )
+      if (
+        err instanceof ApiError &&
+        (err.key === "errors:extensions.duplicatePhoneInRoster" ||
+          err.key === "errors:game.playerAlreadyConnected")
+      ) {
+        setFormError(DUPLICATE_PHONE)
+        // Another host may have registered this number since our snapshot.
+        try {
+          const { presence } = await fetchGameRoster(gameId)
+          const current = useManagerStore.getState()
+          if (
+            current.gameId === gameId &&
+            (!current.hostPresence ||
+              current.hostPresence.gameId !== gameId ||
+              current.hostPresence.seq <= presence.seq)
+          ) {
+            updateManager({ hostPresence: presence })
+          }
+        } catch {
+          // Keep the original form error and allow retry; never overwrite a row.
+        }
+      } else {
+        setFormError(
+          err instanceof ApiError ? err.key : "errors:route.description",
+        )
+      }
     } finally {
       setIsBusy(false)
     }
@@ -640,7 +678,10 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
                   dir="ltr"
                   label={t("extensions:roster.phoneLabel")}
                   value={phoneInput}
-                  onChange={(event) => setPhoneInput(event.target.value)}
+                  onChange={(event) => {
+                    setPhoneInput(event.target.value)
+                    setFormError(null)
+                  }}
                   placeholder={t(
                     "extensions:roster.phonePlaceholder",
                     "+972501234567 or 050-123-4567",
@@ -672,13 +713,26 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
                   </NativeButton>
                 </div>
                 {formError && (
-                  <p
-                    role="alert"
-                    className="tds-field-error host-roster-form-error"
-                    data-testid="host-modal-form-error"
-                  >
-                    {localizeRosterError(t, formError)}
-                  </p>
+                  <div className="host-roster-form-error flex flex-wrap items-center gap-2">
+                    <p
+                      role="alert"
+                      className="tds-field-error"
+                      data-testid="host-modal-form-error"
+                    >
+                      {localizeRosterError(t, formError)}
+                    </p>
+                    {formError === DUPLICATE_PHONE && duplicatePhoneOwner && (
+                      <NativeButton
+                        size="sm"
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleEdit(duplicatePhoneOwner)}
+                        data-testid="host-modal-edit-existing-participant-btn"
+                      >
+                        {t("extensions:roster.editParticipant")}
+                      </NativeButton>
+                    )}
+                  </div>
                 )}
               </form>
             )}

@@ -5,7 +5,7 @@ import {
   QUIZZ_MODES,
 } from "@razzia/common/constants"
 import { STATUS } from "@razzia/common/types/game/status"
-import type { Question } from "@razzia/common/types/game"
+import type { GameResult, Question } from "@razzia/common/types/game"
 import { RoundManager } from "./round-manager"
 import { CooldownTimer } from "./cooldown-timer"
 import { PlayerManager } from "./player-manager"
@@ -200,5 +200,62 @@ describe("system question-to-voting authority", () => {
     expect(round.isCurrentlyAcceptingAnswers).toBe(true)
     expect(events.at(-1)?.data.time).toBe(-1)
     expect(events.at(-1)?.data).not.toHaveProperty("votingEndsAt")
+  })
+})
+
+describe("authored finale persistence", () => {
+  it("saves before the manual closing scene and retries a failed checkpoint on disposal", async () => {
+    const fake = createFakeIo()
+    const players = new PlayerManager({
+      io: fake.io,
+      gameId: "closing",
+      gameMode: QUIZZ_MODES.QUIZ,
+      getManagerId: () => "manager",
+      isStarted: () => false,
+    })
+    const player = fake.createSocket("winner")
+    players.join(player, "Winner")
+    const results: GameResult[] = []
+    const closing = vi.fn()
+    const finished = vi.fn()
+    const round = new RoundManager({
+      io: fake.io,
+      gameId: "closing",
+      players,
+      quizz: createQuizz([createQuestion({ time: 20 })]),
+      cooldown: new CooldownTimer(fake.io, "closing"),
+      getManagerId: () => "manager",
+      getSettings: createDefaultGameSettings,
+      broadcast: () => undefined,
+      send: () => undefined,
+      onNewQuestion: () => undefined,
+      onGameFinished: finished,
+      hasAuthoredResultsScene: () => true,
+      onResultsReady: (result) => {
+        results.push(result)
+        return results.length > 1
+      },
+      onQuestionCompleted: () => {
+        expect(results).toHaveLength(1)
+        expect(results[0].players[0]).toMatchObject({
+          username: "Winner",
+          rank: 1,
+        })
+        closing()
+        // The authored closing scene is manual: deliberately never call finish.
+      },
+    })
+    active.push(round)
+    round.startQuestionAtIndex(0)
+    await vi.advanceTimersByTimeAsync(2000 + QUESTION_LEAD_IN_MS)
+    expect(round.selectAnswer(player, [0]).accepted).toBe(true)
+    round.advance()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(closing).toHaveBeenCalledOnce()
+    expect(finished).not.toHaveBeenCalled()
+    round.dispose()
+    expect(results).toHaveLength(2)
+    expect(results[1].id).toBe(results[0].id)
+    expect(results[1]).toEqual(results[0])
   })
 })

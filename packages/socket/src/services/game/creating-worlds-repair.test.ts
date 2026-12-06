@@ -138,14 +138,30 @@ it("keeps the full timer by default even when every connected player answers", a
   round.dispose()
 })
 
-it("allows changing only the early-end setting after the game starts", () => {
+it("allows live settings without resetting an active game", () => {
   const fake = createFakeIo()
   const game = new Game(fake.io, "manager", createQuizz([createQuestion()]))
   game.join(fake.createSocket("player"), "Player")
   void game.start(fake.createSocket("manager"))
   expect(game.updateSettings({ endOnAllAnswered: true })).toBe(true)
   expect(game.settings.endOnAllAnswered).toBe(true)
-  expect(game.updateSettings({ answersOnly: true })).toBe(false)
+  expect(
+    game.updateSettings({
+      answersOnly: true,
+      generatedUsernames: true,
+      allowUnregisteredPlayers: true,
+      phoneInviteOnly: true,
+      autoAdvance: { enable: true, responsesDelay: 5, leaderboardDelay: 5 },
+    }),
+  ).toBe(true)
+  expect(game.settings).toMatchObject({
+    answersOnly: true,
+    generatedUsernames: true,
+    allowUnregisteredPlayers: true,
+    phoneInviteOnly: false,
+    autoAdvance: { enable: true, responsesDelay: 5, leaderboardDelay: 5 },
+  })
+  expect(game.started).toBe(true)
   expect(game.updateSettings({ endOnAllAnswered: false })).toBe(true)
   expect(game.settings.endOnAllAnswered).toBe(false)
   game.dispose()
@@ -270,4 +286,28 @@ it("replaces 40 dummy registrations with 37 real-shaped records, preserves share
       .filter((person) => person.status === "connected")
       .map((person) => person.tableNumber),
   ).toEqual([1, 1])
+})
+
+it("rejects duplicate normalized roster phones and permits editing the existing participant", () => {
+  const fake = createFakeIo()
+  const game = new Game(fake.io, "manager", createQuizz([createQuestion()]))
+  const participant = game.upsertRosterParticipant({
+    displayName: "First",
+    phone: "07700 900001",
+  })
+  expect(() =>
+    game.upsertRosterParticipant({
+      displayName: "Second",
+      phone: "+447700900001",
+    }),
+  ).toThrow("errors:extensions.duplicatePhoneInRoster")
+  const edited = game.upsertRosterParticipant({
+    rosterPlayerId: participant.rosterPlayerId,
+    displayName: "Updated",
+    phone: "+447700900001",
+  })
+  expect(edited.rosterPlayerId).toBe(participant.rosterPlayerId)
+  expect(game.getHostPresenceSnapshot().players).toHaveLength(1)
+  expect(game.getHostPresenceSnapshot().players[0].displayName).toBe("Updated")
+  game.dispose()
 })

@@ -53,7 +53,7 @@ import {
 import {
   accountsEnabled,
   activeAccount,
-  withAccount,
+  withAccountSync,
 } from "@razzia/socket/services/account-scope"
 import { getPath, saveResult } from "@razzia/socket/services/config"
 import {
@@ -322,16 +322,15 @@ class Game {
         this.managerStatus = null
         this.broadcastHostPresence()
       },
-      onGameFinished: (result) => {
+      onResultsReady: (result) => {
+        const savedResult = quizzId ? { ...result, quizId: quizzId } : result
+        return accountsEnabled()
+          ? withAccountSync(this.contentOwnerId, () => saveResult(savedResult))
+          : saveResult(savedResult)
+      },
+      onGameFinished: () => {
         this.presentationLaunch?.close()
         this.recordActivityEnded("none")
-        const savedResult = quizzId ? { ...result, quizId: quizzId } : result
-
-        if (accountsEnabled()) {
-          void withAccount(this.contentOwnerId, () => saveResult(savedResult))
-        } else {
-          saveResult(savedResult)
-        }
       },
       getSettings: () => this._settings,
       ...createShowRoundHooks({
@@ -623,12 +622,7 @@ class Game {
     settings: Partial<GameSettings>,
     lobbyPresentation?: LobbyPresentation,
   ): boolean {
-    if (
-      this.started &&
-      Object.keys(settings).some((key) => key !== "endOnAllAnswered")
-    ) {
-      return false
-    }
+    const previousAutoAdvance = this._settings.autoAdvance
 
     this._settings = {
       ...this._settings,
@@ -640,6 +634,14 @@ class Game {
 
     if (settings.endOnAllAnswered) {
       this.round.endIfEveryoneAnswered()
+    }
+
+    if (
+      this.started &&
+      settings.autoAdvance &&
+      previousAutoAdvance.enable !== settings.autoAdvance.enable
+    ) {
+      this.round.onAutoAdvanceToggle(settings.autoAdvance.enable)
     }
 
     if (lobbyPresentation && this.extensionSession) {

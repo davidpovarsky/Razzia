@@ -401,7 +401,7 @@
       "scientificNotationPhone": "מספר הטלפון נשמר בכתיב מדעי. שנו את פורמט העמודה לטקסט.",
       "invalidPhoneNumber": "הזינו מספר טלפון מלא ותקין, למשל ‎+972501234567 או 050-123-4567.",
       "duplicatePhoneInImport": "מספר הטלפון מופיע יותר מפעם אחת בקובץ.",
-      "duplicatePhoneInRoster": "מספר הטלפון כבר קיים ברשימת המשתתפים.",
+      "duplicatePhoneInRoster": "המספר כבר רשום.",
       "unsupportedFileFormat": "אפשר לייבא קובצי Excel ‏(.xlsx) ו־CSV ‏(.csv) בלבד.",
       "corruptImportFile": "לא ניתן לקרוא את הקובץ. בדקו את הפורמט ונסו שוב.",
       "duplicateParticipantPhone": "מספר הטלפון {{phone}} כבר משויך למשתתף {{name}}.",

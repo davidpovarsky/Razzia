@@ -73,6 +73,8 @@ export interface RoundManagerOptions extends ShowRoundHooks {
   broadcast: BroadcastFn
   send: SendFn
   onNewQuestion: () => void
+  /** Durable results are independent of presentation completion. */
+  onResultsReady?: (_result: GameResult) => boolean
   onGameFinished: (_result: GameResult) => void
   getSettings: () => GameSettings
 }
@@ -116,6 +118,10 @@ export class RoundManager {
   private leaderboard: Player[] = []
   private tempOldLeaderboard: Player[] | null = null
   private questionsHistory: QuestionResult[] = []
+  private resultId: string | null = null
+  private resultDate: string | null = null
+  private completedResult: GameResult | null = null
+  private resultsPersisted = false
   private paused = false
   private pausedAt: number | null = null
   private generation = 0
@@ -310,6 +316,24 @@ export class RoundManager {
   clearAutoAdvance() {
     this.scheduling.clearAutoAdvance()
   }
+  /** Apply the optional auto-advance switch without interrupting voting,
+   * authored scene transitions or the active mandatory reveal hold. */
+  onAutoAdvanceToggle(enabled: boolean): void {
+    if (!this.started || this.currentStep < 0) return
+    const step = this.steps[this.currentStep]
+    if (!step || (step.name !== "reveal" && step.name !== "leaderboard")) return
+    const forced =
+      step.name === "reveal" &&
+      typeof this.opts.quickResultsHoldSeconds?.() === "number"
+    if (forced) return
+    if (!enabled) {
+      this.clearAutoAdvance()
+      return
+    }
+    const delay = step.delay(this.opts.getSettings())
+    if (delay > 0) this.scheduleAutoAdvance(delay)
+  }
+
   private clearInterludeTimer() {
     this.scheduling.clearInterludeTimer()
   }
@@ -711,6 +735,7 @@ export class RoundManager {
         : {}),
     }
     this.playersAnswers = []
+    this.checkpointCompletedResult()
 
     if (this.opts.onQuestionSkipped) {
       this.opts.onQuestionSkipped(this.currentQuestion)
@@ -1014,6 +1039,7 @@ export class RoundManager {
       })
       this.recordHistory(currentPlayers)
       this.playersAnswers = []
+      this.checkpointCompletedResult()
 
       if (!hasAuthoredScene) {
         this.opts.send(this.opts.getManagerId(), STATUS.SHOW_RESPONSES, {
@@ -1078,6 +1104,12 @@ export class RoundManager {
       })
     })
     this.recordHistory(currentPlayers, sortedPlayers)
+    // The coordinator can synchronously enter closing or finish. Publish the
+    // authoritative leaderboard and durable checkpoint before that transition.
+    this.leaderboard = sortedPlayers
+    this.tempOldLeaderboard ??= oldLeaderboard
+    this.playersAnswers = []
+    this.checkpointCompletedResult()
 
     if (!hasAuthoredScene) {
       this.opts.send(this.opts.getManagerId(), STATUS.SHOW_RESPONSES, {
@@ -1090,9 +1122,6 @@ export class RoundManager {
       this.nextQuestion()
     }
 
-    this.leaderboard = sortedPlayers
-    this.tempOldLeaderboard ??= oldLeaderboard
-    this.playersAnswers = []
     this.opts.onPresenceChange?.()
   }
   private showLeaderboard(): void {
@@ -1127,32 +1156,69 @@ export class RoundManager {
       this.opts.send(player.id, STATUS.SUMMARY, summary)
     })
   }
+  private buildResult(): GameResult {
+    const hasScoredQuestions = this.opts.quizz.questions.some(
+      (q) => resolveQuestionPlayMode(q, this.opts.quizz.gameMode) === "quiz",
+    )
+    this.resultId ??= `${Date.now()}-${nanoid(8)}`
+    this.resultDate ??= new Date().toISOString()
+    const finalPlayers =
+      hasScoredQuestions && this.leaderboard.length
+        ? this.leaderboard
+        : this.opts.players.getAll()
+    return {
+      id: this.resultId,
+      gameMode: hasScoredQuestions ? QUIZZ_MODES.QUIZ : QUIZZ_MODES.SURVEY,
+      subject: this.opts.quizz.subject,
+      date: this.resultDate,
+      players: finalPlayers.map((player, index) => ({
+        username: player.username,
+        points: player.points,
+        rank: index + 1,
+      })),
+      questions: structuredClone(this.questionsHistory),
+    }
+  }
+
+  private persistResult(result: GameResult): void {
+    try {
+      this.resultsPersisted = this.opts.onResultsReady?.(result) ?? true
+    } catch (error) {
+      this.resultsPersisted = false
+      console.error("Result checkpoint failed:", error)
+    }
+  }
+
+  private checkpointCompletedResult(): void {
+    if (
+      !this.opts.quizz.questions.every((_, index) =>
+        Boolean(this.questionsHistory[index]),
+      )
+    ) {
+      return
+    }
+    // Keep the last fully completed result if the host reopens an earlier
+    // question; replace that same run ID once every question is complete again.
+    this.completedResult = this.buildResult()
+    this.persistResult(this.completedResult)
+  }
+
   finish(): void {
     this.started = false
     this.paused = false
     this.pausedAt = null
     this.clearAutoAdvance()
     this.clearInterludeTimer()
-    const hasScoredQuestions = this.opts.quizz.questions.some(
-      (q) => resolveQuestionPlayMode(q, this.opts.quizz.gameMode) === "quiz",
-    )
-    const finalPlayers = hasScoredQuestions
-      ? this.leaderboard
-      : this.opts.players.getAll()
-    this.opts.onGameFinished({
-      id: `${Date.now()}-${nanoid(8)}`,
-      gameMode: hasScoredQuestions ? QUIZZ_MODES.QUIZ : QUIZZ_MODES.SURVEY,
-      subject: this.opts.quizz.subject,
-      date: new Date().toISOString(),
-      players: finalPlayers.map((player, index) => ({
-        username: player.username,
-        points: player.points,
-        rank: index + 1,
-      })),
-      questions: this.questionsHistory,
-    })
+    const result = this.completedResult ?? this.buildResult()
+    if (!this.completedResult) {
+      this.completedResult = result
+      this.persistResult(result)
+    } else if (!this.resultsPersisted) {
+      this.persistResult(result)
+    }
+    this.opts.onGameFinished(result)
 
-    if (!hasScoredQuestions) {
+    if (result.gameMode === QUIZZ_MODES.SURVEY) {
       this.finishSurvey()
 
       return
@@ -1338,6 +1404,9 @@ export class RoundManager {
     }
   }
   dispose(): void {
+    if (this.completedResult && !this.resultsPersisted) {
+      this.persistResult(this.completedResult)
+    }
     this.started = false
     this.paused = false
     this.pausedAt = null

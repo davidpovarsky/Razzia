@@ -35,7 +35,7 @@ export function upsertRosterParticipant(
     const existingOwner = state.phoneIndex.get(phoneE164)
 
     if (existingOwner && existingOwner !== input.rosterPlayerId) {
-      throw new Error("errors:game.playerAlreadyConnected")
+      throw new Error("errors:extensions.duplicatePhoneInRoster")
     }
   }
 

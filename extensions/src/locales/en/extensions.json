@@ -401,7 +401,7 @@
       "scientificNotationPhone": "The phone number uses scientific notation. Format the column as text.",
       "invalidPhoneNumber": "Enter a valid full phone number, such as +972501234567 or 050-123-4567.",
       "duplicatePhoneInImport": "This phone number appears more than once in the file.",
-      "duplicatePhoneInRoster": "This phone number is already in the roster.",
+      "duplicatePhoneInRoster": "Number already registered.",
       "unsupportedFileFormat": "Only Excel (.xlsx) and CSV (.csv) files are supported.",
       "corruptImportFile": "The file could not be read. Check its format and try again.",
       "duplicateParticipantPhone": "Phone number {{phone}} is already assigned to {{name}}.",

@@ -166,7 +166,8 @@ describe("quiz flow", () => {
     game.updateSettings({ endOnAllAnswered: true })
     await start()
 
-    expect(game.updateSettings({ answersOnly: true })).toBe(false)
+    expect(game.updateSettings({ answersOnly: true })).toBe(true)
+    expect(game.settings.answersOnly).toBe(true)
 
     game.selectAnswer(alice, [0])
     await vi.advanceTimersByTimeAsync(5000)
@@ -404,9 +405,138 @@ describe("quiz flow", () => {
 
     expect(status(MANAGER)?.name).toBe(STATUS.SHOW_LEADERBOARD)
   })
+  it("can disable and re-enable automatic advance during a live reveal", async () => {
+    const { game, status, start, events } = setup(
+      createQuizz([createQuestion(), createQuestion()]),
+    )
+    const autoAdvance = { enable: true, responsesDelay: 3, leaderboardDelay: 3 }
+    game.updateSettings({ autoAdvance })
+    await start()
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(status(MANAGER)?.name).toBe(STATUS.SHOW_RESPONSES)
+    expect(
+      game.updateSettings({ autoAdvance: { ...autoAdvance, enable: false } }),
+    ).toBe(true)
+    expect(events(MANAGER, EVENTS.MANAGER.AUTO_ADVANCE).at(-1)?.data).toBeNull()
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(status(MANAGER)?.name).toBe(STATUS.SHOW_RESPONSES)
+    expect(game.updateSettings({ autoAdvance })).toBe(true)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(status(MANAGER)?.name).toBe(STATUS.SHOW_LEADERBOARD)
+    game.dispose()
+  })
+
+  it("keeps an active voting timer and answer intact when settings change", async () => {
+    const first = createQuestion({ time: 20, solutions: [0] })
+    const second = createQuestion({ time: 20 })
+    const { game, sockets, status, start, reachAnswers } = setup(
+      createQuizz([first, second]),
+    )
+    await start()
+    game.selectAnswer(sockets[0], [0])
+    const remaining = game.roundManager.getRemainingSeconds()
+    expect(
+      game.updateSettings({ answersOnly: true, generatedUsernames: true }),
+    ).toBe(true)
+    expect(game.roundManager.getRemainingSeconds()).toBe(remaining)
+    expect(game.roundManager.isCurrentlyAcceptingAnswers).toBe(true)
+    game.selectAnswer(sockets[1], [0])
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(status(MANAGER)?.data).toMatchObject({ responses: { 0: 2 } })
+    game.advance()
+    game.advance()
+    await reachAnswers(second, false)
+    expect(status(game.gameId)?.data).toMatchObject({ answersOnly: true })
+    game.dispose()
+  })
 })
 
 describe("game result", () => {
+  it("saves a completed result before the host advances from the final reveal", async () => {
+    const { game, sockets, status, start } = setup(
+      createQuizz([createQuestion()]),
+    )
+    await start()
+    game.selectAnswer(sockets[0], [0])
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(status(MANAGER)?.name).toBe(STATUS.SHOW_RESPONSES)
+    expect(game.started).toBe(true)
+    const [meta] = getResultsMeta()
+    expect(getResultById(meta.id).players[0]).toMatchObject({
+      username: "Alice",
+      points: 1000,
+      rank: 1,
+    })
+    game.advance()
+    game.dispose()
+    expect(getResultsMeta().map((row) => row.id)).toEqual([meta.id])
+  })
+
+  it("retains the prior completed checkpoint across room cleanup without Finish", async () => {
+    const q1 = createQuestion()
+    const q2 = createQuestion({ solutions: [], playMode: "survey" })
+    const { game, sockets, start, reachAnswers } = setup(createQuizz([q1, q2]))
+    await start()
+    game.selectAnswer(sockets[0], [0])
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(getResultsMeta()).toHaveLength(0)
+    game.advance()
+    game.advance()
+    await reachAnswers(q2, false)
+    game.selectAnswer(sockets[1], [2])
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    const [meta] = getResultsMeta()
+    const result = getResultById(meta.id)
+    expect(result.questions).toHaveLength(2)
+    expect(result.questions[1].solutions).toBeUndefined()
+    expect(result.players[0]).toMatchObject({
+      username: "Alice",
+      points: 1000,
+      rank: 1,
+    })
+    game.dispose()
+    expect(getResultById(meta.id)).toEqual(result)
+  })
+
+  it("updates the same completed run after a fresh vote changes the winner", async () => {
+    const question = createQuestion()
+    const { game, sockets, start, reachAnswers } = setup(
+      createQuizz([question]),
+    )
+    await start()
+    game.selectAnswer(sockets[0], [0])
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    const [first] = getResultsMeta()
+    expect(getResultById(first.id).players[0].username).toBe("Alice")
+    expect(game.roundManager.reopenQuestion(0)).toBe(true)
+    // A half-completed replay must not erase the last fully completed result.
+    expect(getResultById(first.id).players[0].username).toBe("Alice")
+    await reachAnswers(question, false)
+    game.selectAnswer(sockets[1], [0])
+    game.advance()
+    await vi.advanceTimersByTimeAsync(TICK_MS)
+    expect(getResultsMeta().map((row) => row.id)).toEqual([first.id])
+    expect(getResultById(first.id).players[0]).toMatchObject({
+      username: "Bob",
+      points: 1000,
+      rank: 1,
+    })
+    game.dispose()
+  })
+
+  it("does not publish an unfinished run when the room is disposed", async () => {
+    const { game, start } = setup(createQuizz([createQuestion()]))
+    await start()
+    game.dispose()
+    expect(getResultsMeta()).toHaveLength(0)
+  })
+
   it("records the real correctness and points of every answer", async () => {
     const question = createQuestion({
       type: QUESTION_TYPES.MULTI,

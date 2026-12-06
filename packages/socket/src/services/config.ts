@@ -291,22 +291,38 @@ export const deleteQuizz = (id: string): void => {
   fs.unlinkSync(join(getPath("quizz"), file))
 }
 
-export const saveResult = (data: GameResult): void => {
+/** Upsert a run by its internal ID; never expose a half-written JSON file. */
+export const saveResult = (data: GameResult): boolean => {
+  let temporary: string | undefined
   try {
     const resultsPath = getPath("results")
-
-    if (!fs.existsSync(resultsPath)) {
-      fs.mkdirSync(resultsPath)
-    }
-
-    fs.writeFileSync(
-      join(resultsPath, `${nanoid()}.json`),
-      JSON.stringify(data, null, 2),
-    )
-
-    console.log(`Saved result for "${data.subject}"`)
+    fs.mkdirSync(resultsPath, { recursive: true })
+    const stableFile = `run-${createHash("sha256").update(data.id).digest("hex")}.json`
+    const stablePath = join(resultsPath, stableFile)
+    const existing = fs.existsSync(stablePath)
+      ? stableFile
+      : findFileById("results", data.id)
+    const destination = join(resultsPath, existing ?? stableFile)
+    temporary = join(resultsPath, `.result-${nanoid()}.tmp`)
+    fs.writeFileSync(temporary, JSON.stringify(data, null, 2), {
+      flag: "wx",
+      mode: 0o600,
+      flush: true,
+    })
+    fs.renameSync(temporary, destination)
+    temporary = undefined
+    return true
   } catch (error) {
     console.error("Failed to save result:", error)
+    return false
+  } finally {
+    if (temporary) {
+      try {
+        fs.unlinkSync(temporary)
+      } catch {
+        /* preserve the original error */
+      }
+    }
   }
 }
 
