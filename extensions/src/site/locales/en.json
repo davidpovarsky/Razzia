@@ -521,5 +521,6 @@
   "Open live support chat": "Open live support chat",
   "Open chat separately": "Open chat separately",
   "Email us": "Email us",
-  "Support": "Support"
+  "Support": "Support",
+  "Valid for {{days}} days · unlimited phone participation": "Valid for {{days}} days · unlimited phone participation"
 }

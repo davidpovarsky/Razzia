@@ -1,4 +1,5 @@
-import { billingCurrencies, type BillingSnapshot } from "../../core/billing"
+import { billingCurrencies, isEventLicence, type BillingSnapshot } from "../../core/billing"
+import { eventLicenceDays } from "./event-licence"
 import {
   billingOfferPlans,
   compatibleStripeConfig,
@@ -68,7 +69,9 @@ export class BillingService {
               ),
             ]
           : billingCurrencies,
-      plans: catalog,
+      plans: catalog.map((plan) => isEventLicence(plan.id)
+        ? { ...plan, phoneUnlimited: true as const, validityDays: eventLicenceDays() }
+        : plan),
       hasCustomer:
         !this.creem &&
         Boolean(

@@ -1,5 +1,6 @@
 import {
   billingCurrencies,
+  isEventLicence,
   type BillingPublicCatalog,
 } from "../../core/billing"
 import {
@@ -7,6 +8,8 @@ import {
   isBillingCheckoutConfigured,
   type BillingConfig,
 } from "./config"
+
+import { eventLicenceDays } from "./event-licence"
 
 /** Only explicitly configured live catalog offers are published publicly. */
 export function publicBillingCatalog(
@@ -28,6 +31,12 @@ export function publicBillingCatalog(
             games: plan.games,
             participants: plan.participants,
             phoneMinutes: plan.phoneMinutes,
+            ...(isEventLicence(plan.id)
+              ? {
+                  phoneUnlimited: true as const,
+                  validityDays: eventLicenceDays(),
+                }
+              : {}),
             prices: plan.prices.map(({ currency, amountMinor }) => ({
               currency,
               amountMinor,

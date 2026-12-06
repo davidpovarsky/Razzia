@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { BillingUsage } from "../../core/billing"
+import { isEventLicence, type BillingUsage } from "../../core/billing"
 import type { BillingDatabase } from "./database"
 import { BillingError } from "./errors"
 import { activeGrants, remainingGames } from "./grants"
@@ -13,6 +13,7 @@ interface GameRow {
   participants: number
   started_at: number | null
   phone_minutes: number
+  plan_id: string
 }
 
 export class Entitlements {
@@ -22,7 +23,9 @@ export class Entitlements {
   }
   private game(tenantId: string, gameId: string): GameRow | undefined {
     const row = this.db.sql
-      .prepare("SELECT * FROM billing_games WHERE game_id=?")
+      .prepare(
+        "SELECT b.*,g.plan_id FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id WHERE b.game_id=? AND g.tenant_id=b.tenant_id",
+      )
       .get(gameId) as GameRow | undefined
 
     if (row && row.tenant_id !== tenantId) {
@@ -135,8 +138,18 @@ export class Entitlements {
 
     try {
       this.db.transaction(() => {
-        const game =
-          this.game(tenantId, gameId) ?? this.bind(tenantId, gameId, Date.now())
+        const existing = this.game(tenantId, gameId)
+        const now = Date.now()
+        const game = existing ?? this.bind(tenantId, gameId, now)
+        if (
+          isEventLicence(game.plan_id) &&
+          game.started_at === null &&
+          !activeGrants(this.db, tenantId, now).some(
+            (grant) => grant.id === game.grant_id,
+          )
+        ) {
+          throw new BillingError("noGames")
+        }
         const known = this.db.sql
           .prepare(
             "SELECT 1 FROM billing_participants WHERE game_id=? AND identity=?",
@@ -232,7 +245,7 @@ export class Entitlements {
     return (
       this.db.sql
         .prepare(
-          "SELECT * FROM billing_games WHERE tenant_id=? ORDER BY rowid DESC LIMIT 100",
+          "SELECT b.*,g.plan_id FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id WHERE b.tenant_id=? AND g.tenant_id=b.tenant_id ORDER BY b.rowid DESC LIMIT 100",
         )
         .all(tenantId) as unknown as GameRow[]
     ).map((game) => ({
@@ -241,6 +254,7 @@ export class Entitlements {
       participants: this.count(game.game_id),
       started: game.started_at !== null,
       phoneMinutes: game.phone_minutes,
+      ...(isEventLicence(game.plan_id) ? { phoneUnlimited: true } : {}),
       phoneSeconds: phoneSeconds(this.db, game.game_id),
     }))
   }

@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto"
 import type { BillingDatabase } from "./database"
 import { BillingError } from "./errors"
+import { isEventLicence } from "../../core/billing"
+import { activeGrants } from "./grants"
 
 const callKey = (callId: string) =>
   createHash("sha256").update(callId).digest("hex")
@@ -32,12 +34,35 @@ export function beginPhoneCall(
   return db.transaction(() => {
     const game = db.sql
       .prepare(
-        "SELECT tenant_id,phone_minutes FROM billing_games WHERE game_id=?",
+        `SELECT b.tenant_id,b.phone_minutes,b.started_at,b.grant_id,g.plan_id
+          FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id
+          WHERE b.game_id=? AND g.tenant_id=b.tenant_id`,
       )
-      .get(gameId) as { tenant_id: string; phone_minutes: number } | undefined
+      .get(gameId) as
+      | {
+          tenant_id: string
+          phone_minutes: number
+          started_at: number | null
+          grant_id: string
+          plan_id: string
+        }
+      | undefined
 
     if (!game || game.tenant_id !== tenantId) {
       throw new BillingError("notFound", 404)
+    }
+
+    const unlimited = isEventLicence(game.plan_id)
+    // Started rooms retain their existing continuity guarantee. An unstarted
+    // event must still have a valid paid grant; analytics never gates calls.
+    if (
+      unlimited &&
+      game.started_at === null &&
+      !activeGrants(db, tenantId, now).some(
+        (grant) => grant.id === game.grant_id,
+      )
+    ) {
+      throw new BillingError("noGames")
     }
 
     const known = db.sql
@@ -60,7 +85,7 @@ export function beginPhoneCall(
       return false
     }
 
-    if (phoneSeconds(db, gameId) >= game.phone_minutes * 60) {
+    if (!unlimited && phoneSeconds(db, gameId) >= game.phone_minutes * 60) {
       throw new BillingError("phoneLimit")
     }
 

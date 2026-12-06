@@ -521,5 +521,6 @@
   "Open chat separately": "別のウィンドウで開く",
   "Email us": "メールで連絡",
   "Support": "サポート",
-  "See pricing": "料金を見る"
+  "See pricing": "料金を見る",
+  "Valid for {{days}} days · unlimited phone participation": "有効期間 {{days}} 日 · 電話参加無制限"
 }

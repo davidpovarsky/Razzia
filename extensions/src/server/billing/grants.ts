@@ -1,5 +1,6 @@
 import type { BillingGrant, BillingPlan } from "../../core/billing"
 import type { BillingDatabase } from "./database"
+import { eventLicenceExpiry } from "./event-licence"
 
 export const grantColumns = `id, tenant_id AS tenantId, plan_id AS planId,
   participants, games, phone_minutes AS phoneMinutes, starts_at AS startsAt,
@@ -10,7 +11,7 @@ export function activeGrants(
   tenantId: string,
   now: number,
 ): BillingGrant[] {
-  return db.sql
+  const grants = db.sql
     .prepare(
       `SELECT ${grantColumns} FROM billing_grants
     WHERE tenant_id=? AND revoked=0 AND starts_at<=? AND (expires_at IS NULL OR expires_at>?)
@@ -19,6 +20,18 @@ export function activeGrants(
     ORDER BY expires_at IS NULL, expires_at, id`,
     )
     .all(tenantId, now, now) as unknown as BillingGrant[]
+  return grants
+    .map((grant) => ({
+      ...grant,
+      expiresAt: eventLicenceExpiry(
+        grant.planId,
+        grant.startsAt,
+        grant.expiresAt,
+        true,
+      ),
+    }))
+    .filter((grant) => grant.expiresAt === null || grant.expiresAt > now)
+    .sort((a, b) => (a.expiresAt ?? Infinity) - (b.expiresAt ?? Infinity))
 }
 
 export function insertGrant(
@@ -34,6 +47,11 @@ export function insertGrant(
     targetGame?: string | null
   },
 ) {
+  const expiresAt = eventLicenceExpiry(
+    args.plan.id,
+    args.startsAt,
+    args.expiresAt,
+  )
   db.sql
     .prepare(
       `INSERT OR IGNORE INTO billing_grants
@@ -48,11 +66,11 @@ export function insertGrant(
       args.plan.games,
       args.plan.phoneMinutes,
       args.startsAt,
-      args.expiresAt,
+      expiresAt,
       args.subscriptionId ?? null,
       args.transactionId,
       args.targetGame ?? null,
-      args.expiresAt,
+      expiresAt,
     )
 }
 

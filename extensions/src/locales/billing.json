@@ -24,6 +24,8 @@
     "usage": "Game usage",
     "unique": "{{count}} / {{limit}} unique participants",
     "phoneUsage": "{{used}} / {{limit}} telephone minutes",
+    "phoneUsageUnlimited": "{{used}} telephone minutes used · unlimited",
+    "licencePolicy": "Valid for {{days}} days · unlimited phone participation",
     "waiting": "Waiting for payment confirmation. Your allowance updates after the payment provider confirms it.",
     "currencies": {
       "ILS": "Israeli shekel (ILS)",
@@ -87,6 +89,8 @@
     "usage": "Utilisation",
     "unique": "{{count}} / {{limit}} participants uniques",
     "phoneUsage": "{{used}} / {{limit}} minutes téléphoniques",
+    "phoneUsageUnlimited": "{{used}} minutes téléphoniques utilisées · illimitées",
+    "licencePolicy": "Valable {{days}} jours · participation téléphonique illimitée",
     "waiting": "En attente de la confirmation du paiement. Vos droits seront mis à jour après confirmation du prestataire.",
     "currencies": {
       "ILS": "Shekel israélien (ILS)",
@@ -150,6 +154,8 @@
     "usage": "Spielnutzung",
     "unique": "{{count}} / {{limit}} eindeutige Teilnehmende",
     "phoneUsage": "{{used}} / {{limit}} Telefonminuten",
+    "phoneUsageUnlimited": "{{used}} Telefonminuten genutzt · unbegrenzt",
+    "licencePolicy": "{{days}} Tage gültig · unbegrenzte Telefonteilnahme",
     "waiting": "Zahlungsbestätigung steht aus. Ihr Kontingent wird nach Bestätigung durch den Zahlungsanbieter aktualisiert.",
     "currencies": {
       "ILS": "Israelischer Schekel (ILS)",
@@ -213,6 +219,8 @@
     "usage": "Uso de partidas",
     "unique": "{{count}} / {{limit}} participantes únicos",
     "phoneUsage": "{{used}} / {{limit}} minutos telefónicos",
+    "phoneUsageUnlimited": "{{used}} minutos telefónicos usados · ilimitados",
+    "licencePolicy": "Válida durante {{days}} días · participación telefónica ilimitada",
     "waiting": "Esperando la confirmación del pago. Tu saldo se actualizará cuando lo confirme el proveedor.",
     "currencies": {
       "ILS": "Séquel israelí (ILS)",
@@ -276,6 +284,8 @@
     "usage": "Utilizzo delle partite",
     "unique": "{{count}} / {{limit}} partecipanti unici",
     "phoneUsage": "{{used}} / {{limit}} minuti telefonici",
+    "phoneUsageUnlimited": "{{used}} minuti telefonici utilizzati · illimitati",
+    "licencePolicy": "Valida per {{days}} giorni · partecipazione telefonica illimitata",
     "waiting": "In attesa della conferma del pagamento. La disponibilità sarà aggiornata dopo la conferma del fornitore.",
     "currencies": {
       "ILS": "Shekel israeliano (ILS)",
@@ -339,6 +349,8 @@
     "usage": "ゲームの利用状況",
     "unique": "参加者数 {{count}} / {{limit}}人",
     "phoneUsage": "電話利用 {{used}} / {{limit}}分",
+    "phoneUsageUnlimited": "通話 {{used}} 分使用 · 無制限",
+    "licencePolicy": "有効期間 {{days}} 日 · 電話参加無制限",
     "waiting": "支払いの確認を待っています。決済事業者の確認後に利用枠が更新されます。",
     "currencies": {
       "ILS": "イスラエル・シェケル (ILS)",
@@ -402,6 +414,8 @@
     "usage": "Oyun kullanımı",
     "unique": "{{count}} / {{limit}} benzersiz katılımcı",
     "phoneUsage": "{{used}} / {{limit}} telefon dakikası",
+    "phoneUsageUnlimited": "{{used}} dakika telefon kullanımı · sınırsız",
+    "licencePolicy": "{{days}} gün geçerli · sınırsız telefon katılımı",
     "waiting": "Ödeme onayı bekleniyor. Ödeme sağlayıcısı onayladığında kullanım hakkınız güncellenir.",
     "currencies": {
       "ILS": "İsrail şekeli (ILS)",
@@ -465,6 +479,8 @@
     "usage": "Mức sử dụng trò chơi",
     "unique": "{{count}} / {{limit}} người tham gia duy nhất",
     "phoneUsage": "{{used}} / {{limit}} phút điện thoại",
+    "phoneUsageUnlimited": "Đã dùng {{used}} phút gọi · không giới hạn",
+    "licencePolicy": "Hiệu lực {{days}} ngày · tham gia qua điện thoại không giới hạn",
     "waiting": "Đang chờ xác nhận thanh toán. Hạn mức sẽ được cập nhật sau khi nhà cung cấp xác nhận.",
     "currencies": {
       "ILS": "Shekel Israel (ILS)",
@@ -528,6 +544,8 @@
     "usage": "שימוש במשחק",
     "unique": "{{count}} מתוך {{limit}} משתתפים ייחודיים",
     "phoneUsage": "{{used}} מתוך {{limit}} דקות טלפון",
+    "phoneUsageUnlimited": "{{used}} דקות שיחה נוצלו · ללא הגבלה",
+    "licencePolicy": "בתוקף למשך {{days}} ימים · השתתפות טלפונית ללא הגבלה",
     "waiting": "ממתינים לאישור התשלום. המכסה תתעדכן לאחר אישור מספק התשלום.",
     "currencies": {
       "ILS": "שקל חדש (ILS)",

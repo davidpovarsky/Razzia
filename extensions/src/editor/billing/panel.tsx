@@ -90,10 +90,14 @@ export function BillingPanel(props: BillingPanelProps) {
                       })}
                     </p>
                     <p className="text-muted-foreground">
-                      {t("phoneUsage", {
-                        used: Math.ceil(game.phoneSeconds / 60),
-                        limit: game.phoneMinutes,
-                      })}
+                      {game.phoneUnlimited
+                        ? t("phoneUsageUnlimited", {
+                            used: Math.ceil(game.phoneSeconds / 60),
+                          })
+                        : t("phoneUsage", {
+                            used: Math.ceil(game.phoneSeconds / 60),
+                            limit: game.phoneMinutes,
+                          })}
                     </p>
                   </li>
                 ))}
