@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Tadazz A&A SIP health every five minutes
+After=tadazz-aa-sip-asterisk.service
+PartOf=tadazz-aa-sip-asterisk.service
+
+[Timer]
+OnActiveSec=1min
+OnUnitActiveSec=5min
+AccuracySec=10s

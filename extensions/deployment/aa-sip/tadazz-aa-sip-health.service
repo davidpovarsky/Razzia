@@ -1,0 +1,17 @@
+[Unit]
+Description=Check Tadazz A&A SIP health
+After=tadazz-aa-sip-asterisk.service
+PartOf=tadazz-aa-sip-asterisk.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/tadazz-aa-sip/health
+TimeoutStartSec=15
+StandardOutput=null
+StandardError=journal
+SyslogLevel=warning
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_SETUID CAP_SETGID
+ProtectHome=yes
+ProtectSystem=full
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_UNIX

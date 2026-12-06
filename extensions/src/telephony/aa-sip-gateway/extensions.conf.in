@@ -1,0 +1,7 @@
+; Dedicated context reached only through the IP-identified A&A endpoint.
+[tadazz-aa-inbound]
+exten => {{DID}},1,Set(AGISIGHUP=yes)
+ same => n,Set(AGIEXITONHANGUP=no)
+ same => n,Set(TIMEOUT(absolute)=5400)
+ same => n,AGI({{AGI_TARGET}})
+ same => n,Hangup()

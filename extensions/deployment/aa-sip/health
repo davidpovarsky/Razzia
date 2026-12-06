@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+root=/opt/tadazz-aa-sip
+conf=/etc/tadazz-aa-sip
+
+fail() {
+    printf 'Tadazz A&A SIP health check failed for %s\n' "$1" >&2
+    exit 1
+}
+
+query_asterisk() {
+    /usr/bin/setpriv --reuid=asterisk --regid=asterisk --clear-groups -- \
+        /usr/sbin/asterisk -C "$conf/asterisk/asterisk.conf" -rx "$1"
+}
+
+for component in firewall adapter asterisk; do
+    systemctl is-active --quiet "tadazz-aa-sip-$component.service" || fail "$component service inactive"
+done
+
+[[ "$(curl -4 --fail --silent --max-time 2 http://127.0.0.1:3187/health)" == '{"status":"ready"}' ]] \
+    || fail 'adapter readiness'
+query_asterisk 'pjsip show transport tadazz-aa-udp' 2>/dev/null \
+    | grep -E '^[[:space:]]*Transport:[[:space:]]+tadazz-aa-udp([[:space:]]|$)' >/dev/null || fail 'SIP transport'
+query_asterisk 'pjsip show endpoint tadazz-aa-inbound' 2>/dev/null \
+    | grep -E '^[[:space:]]*Endpoint:[[:space:]]+tadazz-aa-inbound([[:space:]]|$)' >/dev/null || fail 'SIP endpoint'
+query_asterisk 'pjsip show identify tadazz-aa-carrier-ip' 2>/dev/null \
+    | grep -E '^[[:space:]]*Identify:[[:space:]]+tadazz-aa-carrier-ip([/[:space:]]|$)' >/dev/null || fail 'SIP carrier identification'
+bind_ip=$(sed -n 's/^TADA_AA_BIND_IP=//p' "$conf/host.env" 2>/dev/null) || fail 'host configuration'
+[[ "$(ss -H -lun 'sport = :5060' | awk '{print $4}')" == "$bind_ip:5060" ]] || fail 'SIP listener'
+[[ "$(ss -H -ltn 'sport = :3187' | awk '{print $4}')" == '127.0.0.1:3187' ]] || fail 'adapter loopback listener'
+if grep -Fxq fastagi "$root/managed"; then
+    systemctl is-active --quiet tadazz-aa-sip-fastagi.service || fail 'FastAGI service inactive'
+    [[ "$(ss -H -ltn 'sport = :3188' | awk '{print $4}')" == '127.0.0.1:3188' ]] || fail 'FastAGI loopback listener'
+fi
+ss -H -ltn 'sport = :3000' | awk '$4 == "127.0.0.1:3000" {found=1} END {exit !found}' \
+    || fail 'game API loopback listener'
+(
+    set -a
+    . "$conf/host.env"
+    "$root/firewall" verify
+) >/dev/null 2>&1 || fail 'host packet filter'
+
+printf 'Tadazz A&A SIP local health checks passed.\n'

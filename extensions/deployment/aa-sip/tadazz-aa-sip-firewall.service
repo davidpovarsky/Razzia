@@ -1,0 +1,18 @@
+[Unit]
+Description=Tadazz A&A SIP packet filter
+After=network-online.target netfilter-persistent.service
+Wants=network-online.target
+PartOf=netfilter-persistent.service
+Before=tadazz-aa-sip-asterisk.service tadazz-aa-sip-adapter.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/etc/tadazz-aa-sip/host.env
+ExecStart=/opt/tadazz-aa-sip/firewall apply
+ExecStop=/opt/tadazz-aa-sip/firewall remove
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+ProtectHome=yes
+ProtectSystem=full
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_UNIX

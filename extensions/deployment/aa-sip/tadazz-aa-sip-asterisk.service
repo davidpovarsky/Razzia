@@ -1,0 +1,35 @@
+[Unit]
+Description=Tadazz A&A inbound Asterisk
+After=tadazz-aa-sip-firewall.service tadazz-aa-sip-adapter.service
+BindsTo=tadazz-aa-sip-firewall.service
+PartOf=tadazz-aa-sip-firewall.service
+Requires=tadazz-aa-sip-adapter.service
+Wants=tadazz-aa-sip-health.timer
+
+[Service]
+Type=simple
+User=asterisk
+Group=asterisk
+EnvironmentFile=/etc/tadazz-aa-sip/host.env
+Environment=TADA_AA_SIP_TOKEN_FILE=/etc/tadazz-aa-sip/keys/agi
+ExecStart=/usr/sbin/asterisk -f -C /etc/tadazz-aa-sip/asterisk/asterisk.conf
+Restart=on-failure
+RestartSec=2
+UMask=0027
+RuntimeDirectory=tadazz-aa-sip-asterisk
+StateDirectory=tadazz-aa-sip-asterisk
+LogsDirectory=tadazz-aa-sip-asterisk
+RuntimeDirectoryMode=0750
+StateDirectoryMode=0750
+LogsDirectoryMode=0750
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_NETLINK AF_UNIX
+CapabilityBoundingSet=
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

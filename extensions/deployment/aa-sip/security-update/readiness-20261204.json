@@ -1,0 +1,35 @@
+{
+  "baselinePackagingCommit": "d1f9b63b2a6ed23bcc49a91292b74164325aa5e7",
+  "unchangedRuntimeCommit": "84a08c37a66f39f34ba2131d567a1cb465725819",
+  "cause": "The existing FastAGI owner firewall drops root connections to loopback port3188. Readiness must inspect the active service PID and its owned listener without TCP.",
+  "readinessChecks": [
+    "active/running unit",
+    "stable MainPID and process starttime",
+    "staged non-root UID",
+    "same network namespace",
+    "exact single127.0.0.1:3188 listener owned exclusively by MainPID"
+  ],
+  "tests": {
+    "preparation": 11,
+    "drain": 6,
+    "readiness": 11
+  },
+  "logs": {
+    "preparation-tests.log": {
+      "bytes": 1539,
+      "sha256": "2c8f848549c2e5ea52dcd7e2dacf0b62678d1e9bfb8cffd42bacb1c7bf2959f1"
+    },
+    "drain-helper-tests.log": {
+      "bytes": 862,
+      "sha256": "ed1d0c26f26b2651f04480bcb5379fa8905d13e632ec42cbfdd63a2e23c8d329"
+    },
+    "readiness-helper-tests.log": {
+      "bytes": 1788,
+      "sha256": "62dded8166a172c243cae0b6bbacaa97c7b97645939192557507ad858712b569"
+    }
+  },
+  "additionalCorrection": "A failed drain cancellation no longer reports admission restored solely because the service is active.",
+  "productionChanged": false,
+  "actualHostReadiness": "NOT_RUN by preparer; release owner must run before any drain",
+  "realCalls": "NOT_RUN"
+}
