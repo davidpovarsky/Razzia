@@ -7,6 +7,10 @@ import { siteKey, siteRequest, type Account } from "../../adapters/client"
 import { siteLanguages, useSiteText } from "../../locales"
 import { Badge, Card, Select } from "@razzia/extensions/platform-ui"
 import { AccountBilling } from "@razzia/web/features/manager/billing"
+import {
+  hostSessionStorage,
+  readHostCheckout,
+} from "@razzia/web/features/manager/billing/host-checkout-continuation"
 import { siteBillingUi } from "./billing-ui"
 import type { CSSProperties } from "react"
 
@@ -24,6 +28,7 @@ export function AccountPanel({ account }: { account: Account }) {
       siteRequest<BillingSnapshot>("/api/billing", { signal }),
     enabled: config.data?.enabled === true,
   })
+  const returnQuiz = readHostCheckout(hostSessionStorage(), account.id)?.quizId
   const billingEnabled = config.data?.enabled === true
   const availableCapacity =
     billingEnabled && capacity.data?.configured ? capacity.data : undefined
@@ -54,17 +59,18 @@ export function AccountPanel({ account }: { account: Account }) {
             } as CSSProperties
           }
         >
-          <AccountBilling ui={siteBillingUi} />
+          <AccountBilling ui={siteBillingUi} hostQuizId={returnQuiz} />
         </Card>
       )}
       <div className="site-account-grid">
         <Card className="site-account-card">
           <h2>{t("My account")}</h2>
           <>
-              <p>{account.email}</p>
-              <Badge tone={account.verified ? "success" : "warning"}>
-                {t(account.verified ? "Email verified" : "Email unverified")}
-              </Badge></>
+            <p>{account.email}</p>
+            <Badge tone={account.verified ? "success" : "warning"}>
+              {t(account.verified ? "Email verified" : "Email unverified")}
+            </Badge>
+          </>
           <Select
             label={t("Language")}
             value={i18n.resolvedLanguage?.split("-")[0] ?? "en"}
@@ -77,8 +83,8 @@ export function AccountPanel({ account }: { account: Account }) {
             ))}
           </Select>
           <SiteLink className="btn ghost" href="/forgot">
-              {t("Reset password")}
-            </SiteLink>
+            {t("Reset password")}
+          </SiteLink>
         </Card>
         <Card className="site-account-card">
           <h2>{t("Licences & capacity")}</h2>

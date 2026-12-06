@@ -10,7 +10,13 @@ import { STATUS } from "@razzia/common/types/game/status"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { createStatus } from "@razzia/web/features/game/utils/createStatus"
 import ResultModal from "@razzia/web/features/manager/components/ResultModal"
-import { siteKey, siteRequest } from "../../adapters/client"
+import { siteKey, siteRequest, SiteApiError } from "../../adapters/client"
+import { AccountBilling } from "@razzia/web/features/manager/billing"
+import {
+  clearHostCheckout,
+  hostSessionStorage,
+} from "@razzia/web/features/manager/billing/host-checkout-continuation"
+import { siteBillingUi } from "./billing-ui"
 import { SiteDialog, ResultDialog } from "../shared/Dialog"
 import { useSiteText } from "../../locales"
 import type { QuizMeta } from "./MyGames"
@@ -178,6 +184,7 @@ export function Prepare({
     retry: false,
     staleTime: 0,
   })
+  const [needsLicence, setNeedsLicence] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const pending = useRef<AbortController | null>(null)
@@ -236,6 +243,7 @@ export function Prepare({
     pending.current = controller
     setBusy(true)
     setError(false)
+    setNeedsLicence(false)
     const deadline = window.setTimeout(() => controller.abort(), 20_000)
 
     try {
@@ -268,6 +276,7 @@ export function Prepare({
         throw new Error("Missing room response")
       }
 
+      clearHostCheckout(hostSessionStorage(), accountId, selected)
       opened.current = { quizId: selected, gameId }
       setOpenedQuizId(selected)
       updateManager({
@@ -281,9 +290,17 @@ export function Prepare({
       // The intermediate launch page should never become a Back-button stop
       // that silently creates another room for the same selection.
       window.location.replace(`/party/manager/${encodeURIComponent(gameId)}`)
-    } catch {
+    } catch (failure) {
       if (pending.current === controller) {
-        setError(true)
+        if (
+          failure instanceof SiteApiError &&
+          failure.status === 400 &&
+          failure.code === "extensions:billing.errors.noGames"
+        ) {
+          setNeedsLicence(true)
+        } else {
+          setError(true)
+        }
       }
     } finally {
       window.clearTimeout(deadline)
@@ -293,7 +310,7 @@ export function Prepare({
         setBusy(false)
       }
     }
-  }, [selected, updateManager])
+  }, [accountId, selected, updateManager])
 
   let openLabel = t("Open waiting room")
 
@@ -317,6 +334,7 @@ export function Prepare({
               onChange={(event) => {
                 setSelection(event.target.value)
                 setError(false)
+                setNeedsLicence(false)
               }}
               disabled={busy}
             >
@@ -408,6 +426,22 @@ export function Prepare({
             >
               {t("Back to editing")}
             </SiteLink>
+          )}
+          {needsLicence && selected && (
+            <section
+              className="editor-panel"
+              aria-label={t("Choose your licence")}
+            >
+              <h2>{t("Choose your licence")}</h2>
+              <p>
+                {t("Choose a package for your event to open the waiting room.")}
+              </p>
+              <AccountBilling
+                key={selected}
+                ui={siteBillingUi}
+                hostQuizId={selected}
+              />
+            </section>
           )}
           {error && (
             <p role="alert">

@@ -132,5 +132,11 @@
   "Who is playing?": "מי משתתף?",
   "Everyone": "כולם",
   "Game format": "סוג המשחק",
-  "All formats": "כל הסוגים"
+  "All formats": "כל הסוגים",
+  "Choose your licence": "בחרו רישיון",
+  "Choose a package for your event to open the waiting room.": "בחרו חבילה מתאימה לאירוע כדי לפתוח את חדר ההמתנה.",
+  "Payment confirmed. Your game is ready to continue.": "התשלום אושר. אפשר להמשיך למשחק.",
+  "Your selected game is saved. Complete your licence purchase, then return to hosting.": "המשחק שנבחר נשמר. השלימו את רכישת הרישיון וחזרו להנחיית המשחק.",
+  "Continue to game": "המשיכו למשחק",
+  "Return to your game": "חזרו למשחק"
 }

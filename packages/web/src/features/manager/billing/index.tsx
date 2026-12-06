@@ -8,6 +8,13 @@ import { billingRequest } from "./api"
 import { billingUi } from "./ui"
 import { openBillingCheckout, type CheckoutResponse } from "./open-checkout"
 import { checkoutRequestId } from "./checkout-intent"
+import {
+  hostCheckoutHref,
+  hostSessionStorage,
+  readHostCheckout,
+  rememberHostCheckout,
+  validCheckoutTransaction,
+} from "./host-checkout-continuation"
 
 export function useBillingEnabled() {
   return (
@@ -29,9 +36,17 @@ export function useBillingEnabled() {
   )
 }
 
-export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
+export function AccountBilling({
+  ui = billingUi,
+  hostQuizId,
+}: { ui?: BillingUi; hostQuizId?: string } = {}) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const owner = getClientId()
+  const [hostIntent, setHostIntent] = useState(() => {
+    const saved = readHostCheckout(hostSessionStorage(), owner)
+    return saved?.quizId === hostQuizId ? saved : null
+  })
   const [preferredCurrency, setCurrency] = useState<BillingCurrency>("GBP")
   const [notice, setNotice] = useState<string | null>(null)
   const [pollUntil, setPollUntil] = useState(() => Date.now() + 120000)
@@ -39,11 +54,8 @@ export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
     const id =
       new URLSearchParams(window.location.search).get("checkout_id") ?? ""
 
-    return /^(?:ch_[A-Za-z0-9]{10,64}|cs_(?:test|live)_[A-Za-z0-9]{8,200})$/u.test(
-      id,
-    )
-      ? id
-      : ""
+    if (validCheckoutTransaction(id)) return id
+    return hostIntent?.transactionId ?? ""
   })
   const confirmation = useQuery({
     queryKey: ["billing-checkout", getClientId(), pendingTransactionId],
@@ -102,6 +114,28 @@ export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
           requestId: intent.id,
         })
 
+        // Preserve the selected owned quiz across the existing provider redirect.
+        // The server remains the authority for both checkout status and room admission.
+        if (
+          hostQuizId &&
+          validCheckoutTransaction(checkout.transactionId) &&
+          getClientId() === owner
+        ) {
+          rememberHostCheckout(
+            hostSessionStorage(),
+            owner,
+            hostQuizId,
+            checkout.transactionId,
+          )
+          setHostIntent({
+            quizId: hostQuizId,
+            transactionId: checkout.transactionId,
+            createdAt: Date.now(),
+          })
+          setPollUntil(Date.now() + 120000)
+          setPendingTransactionId(checkout.transactionId)
+        }
+
         if (checkout.completed) {
           intent.clear()
           setNotice(null)
@@ -133,23 +167,65 @@ export function AccountBilling({ ui = billingUi }: { ui?: BillingUi } = {}) {
   })
   const error = mutation.error ?? query.error
 
+  const returnHref = hostQuizId ? hostCheckoutHref(hostQuizId) : null
+  const hostConfirmed = Boolean(
+    hostIntent &&
+    hostIntent.transactionId === pendingTransactionId &&
+    checkoutConfirmed &&
+    hostIntent.quizId === hostQuizId &&
+    getClientId() === owner,
+  )
+
   return (
-    <BillingPanel
-      ui={ui}
-      t={(label, values) => t(`extensions:billing.${label}`, values ?? {})}
-      data={query.data}
-      loading={query.isPending}
-      busy={mutation.isPending}
-      error={error?.message ?? null}
-      notice={notice === "waiting" && checkoutConfirmed ? null : notice}
-      currency={currency}
-      onCurrency={setCurrency}
-      onRefresh={() => mutation.mutate({ type: "refresh" })}
-      onPortal={() => mutation.mutate({ type: "portal" })}
-      onCheckout={(planId, gameId) => {
-        setNotice(null)
-        mutation.mutate({ type: "checkout", planId, gameId })
-      }}
-    />
+    <>
+      {returnHref && (
+        <ui.Card className="gap-2">
+          <p role="status">
+            {hostConfirmed
+              ? t("Payment confirmed. Your game is ready to continue.", {
+                  ns: "tadazzSite",
+                })
+              : t(
+                  "Your selected game is saved. Complete your licence purchase, then return to hosting.",
+                  { ns: "tadazzSite" },
+                )}
+          </p>
+          <ui.Button
+            type="button"
+            onClick={() => window.location.assign(returnHref)}
+          >
+            {t(hostConfirmed ? "Continue to game" : "Return to your game", {
+              ns: "tadazzSite",
+            })}
+          </ui.Button>
+        </ui.Card>
+      )}
+      <BillingPanel
+        ui={ui}
+        t={(label, values) => t(`extensions:billing.${label}`, values ?? {})}
+        data={
+          hostQuizId && query.data
+            ? {
+                ...query.data,
+                plans: query.data.plans.filter(
+                  (plan) => plan.kind !== "upgrade",
+                ),
+              }
+            : query.data
+        }
+        loading={query.isPending}
+        busy={mutation.isPending}
+        error={error?.message ?? null}
+        notice={notice === "waiting" && checkoutConfirmed ? null : notice}
+        currency={currency}
+        onCurrency={setCurrency}
+        onRefresh={() => mutation.mutate({ type: "refresh" })}
+        onPortal={() => mutation.mutate({ type: "portal" })}
+        onCheckout={(planId, gameId) => {
+          setNotice(null)
+          mutation.mutate({ type: "checkout", planId, gameId })
+        }}
+      />
+    </>
   )
 }

@@ -22,10 +22,17 @@ describe("provider-specific hosted checkout", () => {
     "opens the canonical Stripe /%s/pay path",
     async (prefix) => {
       const assign = vi.fn()
-      vi.stubGlobal("window", { location: { assign } })
+      const dispatchEvent = vi.fn()
+      vi.stubGlobal("window", { location: { assign }, dispatchEvent })
       const checkoutUrl = `https://checkout.stripe.com/${prefix}/pay/${checkout.transactionId}#provider-fragment`
       await openBillingCheckout({ ...checkout, checkoutUrl }, vi.fn())
       expect(assign).toHaveBeenCalledWith(checkoutUrl)
+      expect(dispatchEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: "tadazz:checkout-opened",
+          detail: { provider: "stripe" },
+        }),
+      )
       expect(openPaddleCheckout).not.toHaveBeenCalled()
     },
   )
@@ -39,31 +46,48 @@ describe("provider-specific hosted checkout", () => {
     "https://checkout.stripe.com/g/pay/cs_test_OtherSession0001",
   ])("rejects a foreign or unbound destination: %s", async (checkoutUrl) => {
     const assign = vi.fn()
-    vi.stubGlobal("window", { location: { assign } })
+    const dispatchEvent = vi.fn()
+    vi.stubGlobal("window", { location: { assign }, dispatchEvent })
     await expect(
       openBillingCheckout({ ...checkout, checkoutUrl }, vi.fn()),
     ).rejects.toThrow()
     expect(assign).not.toHaveBeenCalled()
+    expect(dispatchEvent).not.toHaveBeenCalled()
   })
 
   it("preserves Creem redirects", async () => {
     const assign = vi.fn()
-    vi.stubGlobal("window", { location: { assign } })
+    const dispatchEvent = vi.fn()
+    vi.stubGlobal("window", { location: { assign }, dispatchEvent })
     const checkoutUrl = "https://www.creem.io/test/payment/example"
     await openBillingCheckout(
       { ...checkout, provider: "creem", checkoutUrl },
       vi.fn(),
     )
     expect(assign).toHaveBeenCalledWith(checkoutUrl)
+    expect(dispatchEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: "tadazz:checkout-opened",
+        detail: { provider: "creem" },
+      }),
+    )
     expect(openPaddleCheckout).not.toHaveBeenCalled()
   })
 
   it("preserves the Paddle SDK flow", async () => {
     const refresh = vi.fn()
+    const dispatchEvent = vi.fn()
+    vi.stubGlobal("window", { dispatchEvent })
     await openBillingCheckout({ ...checkout, provider: "paddle" }, refresh)
     expect(openPaddleCheckout).toHaveBeenCalledWith(
       { ...checkout, provider: "paddle" },
       refresh,
+    )
+    expect(dispatchEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: "tadazz:checkout-opened",
+        detail: { provider: "paddle" },
+      }),
     )
   })
 })
