@@ -1,0 +1,599 @@
+{
+  "state": "FAIL",
+  "before": {
+    "files": {
+      "quizz/native-r1-Jg9IYug_.json": {
+        "sha256": "3e5075232d72261ddb3640ab4247506b0a73a202358ca73d1ffad75e83a93e3f",
+        "length": 408,
+        "json": {
+          "id": "_FRNKFl6BDi74HFEB2CDL",
+          "gameMode": "quiz",
+          "subject": "Native R1",
+          "questions": [
+            {
+              "type": "single",
+              "question": "Synthetic native question",
+              "media": {
+                "type": "image",
+                "url": "/media/r1-native.png"
+              },
+              "answers": [
+                "A",
+                "B"
+              ],
+              "solutions": [
+                0
+              ],
+              "cooldown": 3,
+              "time": 20
+            }
+          ]
+        }
+      },
+      "quizz/unrelated-quhJjdi-.json": {
+        "sha256": "e6001111f85dae2a1e16b33b6b91abf5d83dcfd5dd5c750d1c430d6223e59d96",
+        "length": 322,
+        "json": {
+          "id": "Fjf8Q2kc6IcXztZlWqaMY",
+          "gameMode": "quiz",
+          "subject": "Unrelated R1",
+          "questions": [
+            {
+              "type": "single",
+              "question": "Synthetic native question",
+              "answers": [
+                "A",
+                "B"
+              ],
+              "solutions": [
+                0
+              ],
+              "cooldown": 3,
+              "time": 20
+            }
+          ]
+        }
+      },
+      "extensions/quizzes/_FRNKFl6BDi74HFEB2CDL.json": {
+        "sha256": "bfc54c3fc66da12623a8811e228488f96c07ea2bbbab390bbdeaf5ce3989673a",
+        "length": 5065,
+        "json": {
+          "schemaVersion": 2,
+          "revision": 1,
+          "quizId": "_FRNKFl6BDi74HFEB2CDL",
+          "baseDigest": "7edfc11f6264bdd9c650521b05dcbb786f99d12d7794dff758c55a4c162b4937",
+          "questionIds": [
+            "00000000-0000-4000-8000-000000000081"
+          ],
+          "timeline": [
+            {
+              "id": "da94f3f8-d2b1-4da3-8825-71bc1a14113e",
+              "kind": "opening",
+              "sceneId": "00000000-0000-4000-8000-000000000082"
+            },
+            {
+              "id": "053bea60-c5b0-4c4a-b981-03099c01f533",
+              "kind": "question",
+              "questionId": "00000000-0000-4000-8000-000000000081"
+            }
+          ],
+          "scenes": {
+            "00000000-0000-4000-8000-000000000082": {
+              "id": "00000000-0000-4000-8000-000000000082",
+              "kind": "opening",
+              "title": "Native scene",
+              "durationMs": 2000,
+              "advance": "manual",
+              "stageLayout": "cinema",
+              "mediaFit": "cover",
+              "logoPosition": "center",
+              "textOverlay": true,
+              "endBehavior": "holdFrame",
+              "volume": 0.8,
+              "loop": false,
+              "muted": false,
+              "showControls": false,
+              "lottieFit": "contain",
+              "lottieLoop": true,
+              "lottieSpeed": 1,
+              "background": {
+                "fit": "cover",
+                "position": "center",
+                "overlayOpacity": 0.2,
+                "url": "/media/other-background.png"
+              },
+              "audio": {
+                "mode": "custom",
+                "url": "/media/other-audio.mp3",
+                "volume": 0.4,
+                "loop": false
+              }
+            }
+          },
+          "defaults": {
+            "showTheme": {
+              "id": "tadazz-classic",
+              "version": "1.0.0",
+              "overrides": {}
+            },
+            "newQuestionMode": "quiz",
+            "leaderboardPolicy": "cardOnly",
+            "advanceMode": "auto"
+          },
+          "teams": {
+            "enabled": false,
+            "teams": [],
+            "autoAssign": "roundRobin"
+          },
+          "audio": {
+            "cues": {
+              "start": {
+                "source": "media",
+                "url": "/media/other-audio.mp3",
+                "volume": 0.6,
+                "enabled": true,
+                "loop": false
+              },
+              "showQuestion": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "answersMusic": {
+                "source": "default",
+                "volume": 0.38,
+                "enabled": true,
+                "loop": true
+              },
+              "answerPressed": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "revealResults": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "leaderboard": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "podium1": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "podium2": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "podium3": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              }
+            },
+            "soundtrack": {
+              "openingIntro": {
+                "mode": "inherit",
+                "volume": 0.65,
+                "loop": false,
+                "fadeMs": 0,
+                "startOffsetSeconds": 0,
+                "maxDurationMs": 12000
+              },
+              "lobby": {
+                "mode": "inherit",
+                "volume": 0.2,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "roundStart": {
+                "mode": "inherit",
+                "volume": 0.46,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "question": {
+                "mode": "inherit",
+                "volume": 0.26,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "results": {
+                "mode": "inherit",
+                "volume": 0.3,
+                "loop": true,
+                "fadeMs": 400,
+                "startOffsetSeconds": 0
+              },
+              "leaderboard": {
+                "mode": "inherit",
+                "volume": 0.35,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "recap": {
+                "mode": "inherit",
+                "volume": 0.3,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "finale": {
+                "mode": "inherit",
+                "volume": 0.5,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              }
+            }
+          },
+          "perQuestion": {
+            "00000000-0000-4000-8000-000000000081": {
+              "answerVisuals": [
+                {
+                  "answerIndex": 0,
+                  "display": "both",
+                  "url": "/media/other-answer.png",
+                  "alt": "R1 answer"
+                }
+              ],
+              "questionEntrance": {
+                "preset": "fade",
+                "durationMs": 800
+              },
+              "background": {
+                "fit": "contain",
+                "position": "center",
+                "overlayOpacity": 0.3,
+                "url": "/media/other-background.png"
+              }
+            }
+          },
+          "roster": {
+            "phoneInviteOnly": false,
+            "participants": []
+          },
+          "authoring": {
+            "showNote": "R1 native full V2\nretained note"
+          },
+          "mediaCatalog": [
+            {
+              "name": "other-audio.mp3",
+              "url": "/media/other-audio.mp3",
+              "type": "audio",
+              "addedAt": 1
+            }
+          ]
+        }
+      },
+      "media/r1-native.png": {
+        "sha256": "f1c4b64457bf0ce11c96067cda6889e49733234c741877854ce5bf2eb49786e0",
+        "length": 65539
+      }
+    },
+    "journals": []
+  },
+  "result": {
+    "allowed": false,
+    "references": [
+      {
+        "quizId": "_FRNKFl6BDi74HFEB2CDL",
+        "quizTitle": "Native R1",
+        "cardId": "00000000-0000-4000-8000-000000000081",
+        "cardKind": "question",
+        "cardLabel": "Synthetic native question",
+        "field": "question.media",
+        "url": "/media/r1-native.png",
+        "mediaName": "r1-native.png"
+      }
+    ],
+    "detachedFromShows": [],
+    "error": "Detach failed and was safely rolled back: Actual delete callback failed after unlink"
+  },
+  "failedRollback": {
+    "files": {
+      "quizz/native-r1-Jg9IYug_.json": {
+        "sha256": "3e5075232d72261ddb3640ab4247506b0a73a202358ca73d1ffad75e83a93e3f",
+        "length": 408,
+        "json": {
+          "id": "_FRNKFl6BDi74HFEB2CDL",
+          "gameMode": "quiz",
+          "subject": "Native R1",
+          "questions": [
+            {
+              "type": "single",
+              "question": "Synthetic native question",
+              "media": {
+                "type": "image",
+                "url": "/media/r1-native.png"
+              },
+              "answers": [
+                "A",
+                "B"
+              ],
+              "solutions": [
+                0
+              ],
+              "cooldown": 3,
+              "time": 20
+            }
+          ]
+        }
+      },
+      "quizz/unrelated-quhJjdi-.json": {
+        "sha256": "e6001111f85dae2a1e16b33b6b91abf5d83dcfd5dd5c750d1c430d6223e59d96",
+        "length": 322,
+        "json": {
+          "id": "Fjf8Q2kc6IcXztZlWqaMY",
+          "gameMode": "quiz",
+          "subject": "Unrelated R1",
+          "questions": [
+            {
+              "type": "single",
+              "question": "Synthetic native question",
+              "answers": [
+                "A",
+                "B"
+              ],
+              "solutions": [
+                0
+              ],
+              "cooldown": 3,
+              "time": 20
+            }
+          ]
+        }
+      },
+      "extensions/quizzes/_FRNKFl6BDi74HFEB2CDL.json": {
+        "sha256": "bfc54c3fc66da12623a8811e228488f96c07ea2bbbab390bbdeaf5ce3989673a",
+        "length": 5065,
+        "json": {
+          "schemaVersion": 2,
+          "revision": 1,
+          "quizId": "_FRNKFl6BDi74HFEB2CDL",
+          "baseDigest": "7edfc11f6264bdd9c650521b05dcbb786f99d12d7794dff758c55a4c162b4937",
+          "questionIds": [
+            "00000000-0000-4000-8000-000000000081"
+          ],
+          "timeline": [
+            {
+              "id": "da94f3f8-d2b1-4da3-8825-71bc1a14113e",
+              "kind": "opening",
+              "sceneId": "00000000-0000-4000-8000-000000000082"
+            },
+            {
+              "id": "053bea60-c5b0-4c4a-b981-03099c01f533",
+              "kind": "question",
+              "questionId": "00000000-0000-4000-8000-000000000081"
+            }
+          ],
+          "scenes": {
+            "00000000-0000-4000-8000-000000000082": {
+              "id": "00000000-0000-4000-8000-000000000082",
+              "kind": "opening",
+              "title": "Native scene",
+              "durationMs": 2000,
+              "advance": "manual",
+              "stageLayout": "cinema",
+              "mediaFit": "cover",
+              "logoPosition": "center",
+              "textOverlay": true,
+              "endBehavior": "holdFrame",
+              "volume": 0.8,
+              "loop": false,
+              "muted": false,
+              "showControls": false,
+              "lottieFit": "contain",
+              "lottieLoop": true,
+              "lottieSpeed": 1,
+              "background": {
+                "fit": "cover",
+                "position": "center",
+                "overlayOpacity": 0.2,
+                "url": "/media/other-background.png"
+              },
+              "audio": {
+                "mode": "custom",
+                "url": "/media/other-audio.mp3",
+                "volume": 0.4,
+                "loop": false
+              }
+            }
+          },
+          "defaults": {
+            "showTheme": {
+              "id": "tadazz-classic",
+              "version": "1.0.0",
+              "overrides": {}
+            },
+            "newQuestionMode": "quiz",
+            "leaderboardPolicy": "cardOnly",
+            "advanceMode": "auto"
+          },
+          "teams": {
+            "enabled": false,
+            "teams": [],
+            "autoAssign": "roundRobin"
+          },
+          "audio": {
+            "cues": {
+              "start": {
+                "source": "media",
+                "url": "/media/other-audio.mp3",
+                "volume": 0.6,
+                "enabled": true,
+                "loop": false
+              },
+              "showQuestion": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "answersMusic": {
+                "source": "default",
+                "volume": 0.38,
+                "enabled": true,
+                "loop": true
+              },
+              "answerPressed": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "revealResults": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "leaderboard": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "podium1": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "podium2": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              },
+              "podium3": {
+                "source": "default",
+                "volume": 0.8,
+                "enabled": true,
+                "loop": false
+              }
+            },
+            "soundtrack": {
+              "openingIntro": {
+                "mode": "inherit",
+                "volume": 0.65,
+                "loop": false,
+                "fadeMs": 0,
+                "startOffsetSeconds": 0,
+                "maxDurationMs": 12000
+              },
+              "lobby": {
+                "mode": "inherit",
+                "volume": 0.2,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "roundStart": {
+                "mode": "inherit",
+                "volume": 0.46,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "question": {
+                "mode": "inherit",
+                "volume": 0.26,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "results": {
+                "mode": "inherit",
+                "volume": 0.3,
+                "loop": true,
+                "fadeMs": 400,
+                "startOffsetSeconds": 0
+              },
+              "leaderboard": {
+                "mode": "inherit",
+                "volume": 0.35,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "recap": {
+                "mode": "inherit",
+                "volume": 0.3,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              },
+              "finale": {
+                "mode": "inherit",
+                "volume": 0.5,
+                "loop": true,
+                "fadeMs": 650,
+                "startOffsetSeconds": 0
+              }
+            }
+          },
+          "perQuestion": {
+            "00000000-0000-4000-8000-000000000081": {
+              "answerVisuals": [
+                {
+                  "answerIndex": 0,
+                  "display": "both",
+                  "url": "/media/other-answer.png",
+                  "alt": "R1 answer"
+                }
+              ],
+              "questionEntrance": {
+                "preset": "fade",
+                "durationMs": 800
+              },
+              "background": {
+                "fit": "contain",
+                "position": "center",
+                "overlayOpacity": 0.3,
+                "url": "/media/other-background.png"
+              }
+            }
+          },
+          "roster": {
+            "phoneInviteOnly": false,
+            "participants": []
+          },
+          "authoring": {
+            "showNote": "R1 native full V2\nretained note"
+          },
+          "mediaCatalog": [
+            {
+              "name": "other-audio.mp3",
+              "url": "/media/other-audio.mp3",
+              "type": "audio",
+              "addedAt": 1
+            }
+          ]
+        }
+      },
+      "media/r1-native.png": {
+        "sha256": "f1c4b64457bf0ce11c96067cda6889e49733234c741877854ce5bf2eb49786e0",
+        "length": 65539
+      }
+    },
+    "journals": []
+  },
+  "error": "AssertionError: expected { …(2) } to be undefined\n    at /mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/src/server/storage/native-binding-r2.test.ts:502:51\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3882:64"
+}

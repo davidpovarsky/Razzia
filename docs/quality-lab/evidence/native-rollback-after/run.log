@@ -1,0 +1,30 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions[39m
+
+ [32m✓[39m src/server/storage/native-binding-r2.test.ts [2m([22m[2m26 tests[22m[2m | [22m[33m25 skipped[39m[2m)[22m[33m 14420[2mms[22m[39m
+   [32m✓[39m R2 recorded physical ownership and logical digest controls [2m(26)[22m
+     [33m[2m✓[22m[39m does not reattach references when actual rollback binary restoration fails[33m 14414[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m25 skipped[39m[90m (26)[39m
+[2m   Start at [22m 23:16:29
+[2m   Duration [22m 28.74s[2m (tests 51%, transform 33%, import 15%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 9.42s[39m[2m · 33% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/native-rollback-after/vitest.json
+[90mstderr[2m | src/server/storage/native-binding-r2.test.ts[2m > [22m[2mR2 recorded physical ownership and logical digest controls[2m > [22m[2mdoes not reattach references when actual rollback binary restoration fails
+[22m[39m[MediaRollback] Failed to restore media from quarantine: Error: EIO actual binary rollback copy failure
+    at Object.<anonymous> [90m(/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/[39msrc/server/storage/native-binding-r2.test.ts:487:19[90m)[39m
+    at Object.copyFileSync (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/spy.DgMTfhrK.js:323:40)
+    at restoreDurableMediaBinary [90m(/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/[39msrc/server/media-library.ts:161:6[90m)[39m
+    at rollback [90m(/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/[39msrc/server/media-library.ts:767:13[90m)[39m
+    at executeMediaDeleteTransaction [90m(/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/[39msrc/server/media-library.ts:1120:29[90m)[39m
+    at [90m/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions/[39msrc/server/storage/native-binding-r2.test.ts:493:22
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+

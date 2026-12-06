@@ -1,0 +1,67 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207/extensions[39m
+
+ [31m❯[39m src/server/storage/native-binding-r2.test.ts [2m([22m[2m26 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m25 skipped[39m[2m)[22m[33m 627[2mms[22m[39m
+   [31m❯[39m R2 recorded physical ownership and logical digest controls [2m(26)[22m
+     [2m[90m↓[39m[22m recovers actual native create after ID return and journal stage
+     [2m[90m↓[39m[22m recovers actual native import after ID return and journal stage
+     [2m[90m↓[39m[22m recovers a legacy-tagged Media record only with unchanged complete pre-mutation physical proof
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on base-inode
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on base-content
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on base-whitespace
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on sidecar-inode
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on sidecar-content
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on base-symlink
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on newer-sidecar
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on old-quiz-record
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on old-media-record
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on legacy-sidecar-as-base
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on quiz-base-content
+     [2m[90m↓[39m[22m preserves BOTH siblings and journal on quiz-sidecar-content
+[31m     [31m×[31m does not reattach references when actual rollback binary restoration fails[39m[33m 609[2mms[22m[39m
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: payload
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: id-bearing
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: changed-content
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: mismatched-id
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: sidecar-id-mismatch
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: extra-field
+     [2m[90m↓[39m[22m GET digest compatibility preserves every field: question-id-type
+     [2m[90m↓[39m[22m imports an actual native exported bundle with a fresh ID and consistent logical digest
+     [2m[90m↓[39m[22m rejects an imported root ID that does not match its source sidecar before allocation
+     [2m[90m↓[39m[22m rejects a returned storage ID that does not match the requested identity
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m25 skipped[39m[90m (26)[39m
+[2m   Start at [22m 23:14:16
+[2m   Duration [22m 22.11s[2m (transform 65%, import 32%, tests 3%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 13.72s[39m[2m · 65% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/native-rollback-repro/vitest.json
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/server/storage/native-binding-r2.test.ts[2m > [22mR2 recorded physical ownership and logical digest controls[2m > [22mdoes not reattach references when actual rollback binary restoration fails
+[31m[1mAssertionError[22m: expected { …(2) } to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+{
+  "length": 65539,
+  "sha256": "f1c4b64457bf0ce11c96067cda6889e49733234c741877854ce5bf2eb49786e0",
+}
+
+[36m [2m❯[22m src/server/storage/native-binding-r2.test.ts:[2m502:51[22m[39m
+    [90m500|[39m       receipt.failedRollback = failed
+    [90m501|[39m       expect(result.allowed).toBe(false)
+    [90m502|[39m       expect(failed.files["media/r1-native.png"]).toBeUndefined()
+    [90m   |[39m                                                   [31m^[39m
+    [90m503|[39m       expect(
+    [90m504|[39m         requireNativeRecord(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

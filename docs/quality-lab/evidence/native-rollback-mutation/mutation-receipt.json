@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-06T23:17:51.641564+00:00",
+  "mutation": "reattach original media references even after actual quarantine restoration copy failure",
+  "killed": true,
+  "failedAssertions": 1,
+  "originalBytesRestored": true,
+  "sourceSha256": "6e311694c95dea758c5182e11cc427a532c6ff9b135934b71f4e2ee747ab9169",
+  "environment": "isolated temporary native fixtures only",
+  "productionAcceptance": false
+}

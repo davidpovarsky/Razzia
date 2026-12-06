@@ -470,12 +470,20 @@ describe("R2 recorded physical ownership and logical digest controls", () => {
     try {
       const before = nativeFixtureState(root)
       const copy = fs.copyFileSync.bind(fs)
+      const quarantineDirectory = native.getPath(
+        "extensions/quizzes/.journal/media-delete/quarantine",
+      )
+      const injectedCopies: Array<{ source: string; destination: string }> = []
       vi.spyOn(fs, "copyFileSync").mockImplementation(
         (source, destination, flags) => {
-          if (
-            String(source).includes("quarantine") &&
-            String(destination) === native.getPath("media/r1-native.png")
-          ) {
+          // Linux restores to a private fenced inode before publishing it.
+          // Bind the fault to reading quarantine, not to a public destination
+          // that only the legacy direct-copy implementation uses.
+          if (path.dirname(String(source)) === quarantineDirectory) {
+            injectedCopies.push({
+              source: String(source),
+              destination: String(destination),
+            })
             throw new Error("EIO actual binary rollback copy failure")
           }
 
@@ -498,6 +506,8 @@ describe("R2 recorded physical ownership and logical digest controls", () => {
       receipt.before = before
       receipt.result = result
       receipt.failedRollback = failed
+      receipt.injectedCopies = injectedCopies
+      expect(injectedCopies).toHaveLength(1)
       expect(result.allowed).toBe(false)
       expect(failed.files["media/r1-native.png"]).toBeUndefined()
       expect(

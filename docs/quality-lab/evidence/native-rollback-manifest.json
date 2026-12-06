@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-06T23:18:49.423902+00:00",
+  "classification": "obsolete fault injector; no product rollback corruption observed",
+  "originalCiLog": {
+    "path": "docs/quality-lab/evidence/ci-initial/146281794605.log",
+    "sha256": "c6edcf8bfd193707e898c7b7e227a9b414156e3f5a10ffc0194db0df7c9264d7"
+  },
+  "reproduction": "FAIL: injection missed durable private-copy target",
+  "correctedTest": {
+    "passed": 1,
+    "notSelected": 25,
+    "originalOutcomeAssertionsPreserved": true,
+    "injectedCopies": 1,
+    "actualRecoveryChildProcesses": 2
+  },
+  "knownBadReferenceRestorationMutation": "KILLED at original reference-safety assertion",
+  "productSourceUnchanged": true,
+  "productSourceSha256": "6e311694c95dea758c5182e11cc427a532c6ff9b135934b71f4e2ee747ab9169",
+  "testSourceSha256": "0efe093878916be94888a1f96f4ed8ee21646b0307bb6fbd3002487f103f4b63",
+  "productionAcceptance": false,
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-repro/r2-binary-rollback-copy-failure.json",
+      "sha256": "46dcf19be1b18e0dbffbd4e04dbdd54299f2a2e04b179558f49a41bcc63f6661",
+      "bytes": 20160
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-repro/run.log",
+      "sha256": "a6e5628dcb77439975685c2b113a3cadba4452220812dd9966487a9c83667e46",
+      "bytes": 4654
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-repro/vitest.json",
+      "sha256": "3fb32ef8be7507c3f4a1e488c999b9f6c3a0dd0fa722bd4dc61584d1a0d54466",
+      "bytes": 12499
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-after/r2-binary-rollback-copy-failure.json",
+      "sha256": "4568718c054b32abdc7485a7383f5e2b367c71deb9df77ad08738e670be2ea1f",
+      "bytes": 75637
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-after/run.log",
+      "sha256": "f707f79f2a32fb4cc55f7f22f14e57a37ef1627072253eec803b5afc0d1c2804",
+      "bytes": 3623
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-after/vitest.json",
+      "sha256": "f0ecd81ae2e0adf439f66fa8b2974dbd494947a0ac8eff56c89c41d7c6a2fb7f",
+      "bytes": 10261
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-mutation/mutation-receipt.json",
+      "sha256": "9c7a4441f51482fccf344e75f7c6af008af10cae040072a3de03e5c76deafa01",
+      "bytes": 438
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-mutation/r2-binary-rollback-copy-failure.json",
+      "sha256": "209c0f5aba97d35dad283782165d048e806de7b08a4d3e85b8e7b4fe0690c4e9",
+      "bytes": 56879
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-mutation/run.log",
+      "sha256": "677efee9ff8f3bcefbb21cbe9c506ef900754aa7d738dfac60c4e1ba979beb1a",
+      "bytes": 6931
+    },
+    {
+      "path": "docs/quality-lab/evidence/native-rollback-mutation/vitest.json",
+      "sha256": "4748e554907d5eac060ddd1d582dac634e4d92a8ae723d14a4907507391ffb82",
+      "bytes": 12514
+    }
+  ]
+}
