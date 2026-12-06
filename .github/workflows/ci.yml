@@ -245,7 +245,8 @@ jobs:
         shell: bash
         run: |
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_SHA/status?per_page=100" > work/ci-e2e/operator/github-status.json
-          python3 scripts/qa/ci-e2e-routing.py verify-operator-status "$CANDIDATE_SHA" work/ci-e2e/operator/github-status.json > work/ci-e2e/operator/admission.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_SHA/statuses?per_page=100" > work/ci-e2e/operator/github-status-details.json
+          python3 scripts/qa/ci-e2e-routing.py verify-operator-status "$CANDIDATE_SHA" work/ci-e2e/operator/github-status.json --status-details work/ci-e2e/operator/github-status-details.json > work/ci-e2e/operator/admission.json
 
       - name: Upload pending contract and observed status
         if: always()

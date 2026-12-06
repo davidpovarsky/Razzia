@@ -130,7 +130,7 @@ def verify_result(lane, report):
     return {"lane": lane["name"], "runtimePassed": True, "actualExpected": stats["expected"], "existingGuardedSkips": len(guarded), "unexpected": 0, "flaky": 0, "allActualCaseIdentitiesMatched": True, "operatorAcceptanceAdmitted": False}
 
 
-def verify_operator_status(revision, pages):
+def verify_operator_status(revision, pages, status_details=None):
     assert re.fullmatch(r"[a-f0-9]{40}", revision)
     assert isinstance(pages, list) and pages, "No GitHub status response"
     assert all(page["sha"] == revision for page in pages), "Status belongs to a different revision"
@@ -139,12 +139,22 @@ def verify_operator_status(revision, pages):
     assert len(statuses) == 1, "OPERATOR_REQUIRED: no unique current operator status"
     status = statuses[0]
     assert status["state"] == "success", "OPERATOR_REQUIRED: eight cases are not qualified"
-    assert all(status["creator"][key] == value for key, value in OPERATOR_CREATOR.items()), "Untrusted operator status creator"
+    assert type(status["id"]) is int and status["id"] > 0
+    creator = status.get("creator")
+    if status_details is not None:
+        # Only the status-list endpoint exposes the author of the current status.
+        assert isinstance(status_details, list) and all(isinstance(page, list) for page in status_details)
+        matches = [row for page in status_details for row in page if row.get("id") == status["id"]]
+        assert len(matches) == 1, "Missing or ambiguous operator status details"
+        detail = matches[0]
+        fields = ("url", "context", "state", "description", "target_url", "created_at", "updated_at")
+        assert all(detail[key] == status[key] for key in fields), "Operator status details do not match the current status"
+        creator = detail.get("creator")
+    assert isinstance(creator, dict) and all(creator.get(key) == value for key, value in OPERATOR_CREATOR.items()), "Untrusted operator status creator"
     digest = re.fullmatch(r"8/8 same-head PASS; sha256:([a-f0-9]{64})", status["description"] or "")
     assert digest, "Missing full operator receipt digest"
     target = urlparse(status["target_url"] or "")
     assert target.scheme == "https" and target.netloc and not target.username and not target.password, "HTTPS operator evidence URL required"
-    assert type(status["id"]) is int and status["id"] > 0
     return {"revision": revision, "context": OPERATOR_CONTEXT, "operatorStatusAccepted": True, "runtimeExecutedByGate": False, "sourceCases": 8, "statusId": status["id"], "creator": OPERATOR_CREATOR, "receiptSha256": digest[1], "evidenceUrl": status["target_url"]}
 
 
@@ -163,6 +173,7 @@ def main():
     operator = commands.add_parser("verify-operator-status")
     operator.add_argument("revision")
     operator.add_argument("statuses_file", type=Path)
+    operator.add_argument("--status-details", type=Path)
     args = parser.parse_args()
     ledger = read_ledger()
     if args.command == "operator-contract":
@@ -171,7 +182,9 @@ def main():
         print(json.dumps({"revision": revision, "status": "OPERATOR_REQUIRED", "sourceCases": 8, "runtimeExecuted": False, "passed": False, "requiredStatusContext": OPERATOR_CONTEXT, "trustedStatusCreator": OPERATOR_CREATOR, "lanes": ledger["operatorLanes"]}, indent=2))
         return
     if args.command == "verify-operator-status":
-        result = verify_operator_status(args.revision, json.loads(args.statuses_file.read_text(encoding="utf-8")))
+        pages = json.loads(args.statuses_file.read_text(encoding="utf-8"))
+        details = json.loads(args.status_details.read_text(encoding="utf-8")) if args.status_details else None
+        result = verify_operator_status(args.revision, pages, details)
         print(json.dumps(result, indent=2))
         return
     lane = selected_lane(ledger, args.lane)
