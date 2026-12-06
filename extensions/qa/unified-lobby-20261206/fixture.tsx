@@ -39,7 +39,7 @@ Object.assign(window, {
     await i18n.changeLanguage(config.language ?? "en")
     document.documentElement.dir = config.language === "he" ? "rtl" : "ltr"
     const theme = resolveShowTheme({ selection: { id: config.id, version: config.version }, role: config.role })
-    const policy = { joinMode: config.mode, phoneRegion: config.region ?? "uk", showPin: false, showBothPhoneRegions: true, showQr: true } as const
+    const policy = { joinMode: config.mode, phoneRegion: config.region ?? "uk", showPin: config.mode === "web-only", showBothPhoneRegions: true, showQr: true } as const
     const directory = projectLobbyJoin(policy, undefined, () => undefined,
       (region) => region === "uk" ? "+442079460000" : "+972795550000")
     const join = resolveRoomJoin({ origin: "https://example.invalid", inviteCode: "246810", role: config.role, locked: config.locked ?? false, directory })

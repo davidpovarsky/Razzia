@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
+import { execFileSync } from "node:child_process"
 const repo = fileURLToPath(new URL("../../../", import.meta.url))
 const evidence = path.join(repo, ".unified-lobby-evidence")
 fs.mkdirSync(evidence, { recursive: true })
@@ -12,7 +13,7 @@ const react = (await import(webRequire.resolve("@vitejs/plugin-react"))).default
 const tailwind = (await import(webRequire.resolve("@tailwindcss/vite"))).default
 const playwright = await import(extRequire.resolve("@playwright/test"))
 const { chromium } = playwright.default ?? playwright
-const dependencies = "/mnt/development/projects/tadazz-live-settings-roster-snapshot-20261206"
+const dependencies = repo
 const server = await createServer({
   configFile: false, root: repo, logLevel: "error",
   publicDir: path.join(dependencies, "packages/web/public"),
@@ -51,22 +52,33 @@ try {
       const card = document.querySelector(".tz-phone-lobby-card")
       const details = document.querySelector('[data-testid="tadazz-phone-lobby-details"]')
       const bounds = (node) => node ? { x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y, right: node.getBoundingClientRect().right, bottom: node.getBoundingClientRect().bottom, width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height } : null
-      return { phone: phone?.textContent?.trim(), pin: pin?.textContent?.trim(), phoneBounds: bounds(phone), pinBounds: bounds(pin), cardBounds: bounds(card), detailsBounds: bounds(details), width: innerWidth, height: innerHeight, pinCount: document.querySelectorAll('[data-testid="tadazz-lobby-pin"], [data-testid="room-pin"]').length }
+      return { phone: phone?.textContent?.trim(), pin: pin?.textContent?.trim(), phoneBounds: bounds(phone), pinBounds: bounds(pin), cardBounds: bounds(card), detailsBounds: bounds(details), width: innerWidth, height: innerHeight, pinCount: document.querySelectorAll('[data-testid="tadazz-lobby-pin"], [data-testid="room-pin"]').length, qrUrls: Array.from(document.querySelectorAll("[data-qr-url]"), node => node.getAttribute("data-qr-url")) }
     })
     const expectedPin = config.locked ? "######" : "246810"
-    const geometry = actual.phoneBounds && actual.pinBounds && actual.pinBounds.y >= actual.phoneBounds.bottom - 1 &&
-      actual.pinBounds.width > 0 && actual.pinBounds.height > 0 && actual.pinBounds.x >= -1 &&
-      actual.pinBounds.right <= actual.width + 1 && actual.pinBounds.y >= 0 && actual.pinBounds.bottom <= actual.height + 1
+    const webOnly = config.mode === "web-only"
+    const phoneOnly = config.mode === "phone-only"
+    const pinInBounds = actual.pinBounds && actual.pinBounds.width > 0 && actual.pinBounds.height > 0 &&
+      actual.pinBounds.x >= -1 && actual.pinBounds.right <= actual.width + 1 &&
+      actual.pinBounds.y >= 0 && actual.pinBounds.bottom <= actual.height + 1
+    const geometry = pinInBounds && (webOnly || (actual.phoneBounds &&
+      actual.pinBounds.y >= actual.phoneBounds.bottom - 1 &&
+      actual.phoneBounds.x >= -1 && actual.phoneBounds.right <= actual.width + 1))
     const readable = actual.width > 390 || actual.pinBounds?.height >= 14
     const separateRoster = !config.roster || Boolean(actual.cardBounds && actual.detailsBounds && actual.detailsBounds.y >= actual.cardBounds.bottom)
-    const passed = readable && separateRoster && actual.pin === expectedPin && actual.pinCount === 1 && projected.directory.pinRequired === true &&
-      projected.directory.showPin === true && Boolean(geometry)
+    const twoNumbers = webOnly ? !actual.phone : Boolean(actual.phone?.includes("+972 79 555 0000") && actual.phone?.includes("+44 20 7946 0000"))
+    const expectedQr = !phoneOnly && !config.locked
+    const validQr = expectedQr
+      ? actual.qrUrls.length >= 1 && actual.qrUrls.every(url => url === "https://example.invalid/game?pin=246810")
+      : actual.qrUrls.length === 0
+    const passed = readable && separateRoster && actual.pin === expectedPin && actual.pinCount === 1 &&
+      (webOnly ? projected.directory.pinRequired !== true : projected.directory.pinRequired === true) &&
+      projected.directory.showPin === true && Boolean(geometry) && twoNumbers && validQr
     const result = { ...config, passed, actual, directory: projected.directory }
     results.push(result)
     return result
   }
   for (const theme of themes) {
-    for (const mode of ["phone-only", "both"]) {
+    for (const mode of ["phone-only", "both", "web-only"]) {
       const result = await inspect({ ...theme, role: "spectator", mode });
       const file = theme.id + "--" + mode + ".jpg";
       await page.screenshot({ path: path.join(evidence, file), type: "jpeg", quality: 88 });
@@ -79,7 +91,7 @@ try {
     for (const id of ["family-mixup", "razzia-native", "classic"]) {
       const theme = themes.find((item) => item.id === id || (id === "razzia-native" && item.rendererId === "razzia-native-stage"))
       if (!theme) continue
-      for (const mode of ["phone-only", "both"]) {
+      for (const mode of ["phone-only", "both", "web-only"]) {
         const result = await inspect({ ...theme, role: "spectator", mode, language: "he", region: "il" })
         if (mode === "phone-only") {
           const file = "pin-" + theme.id + "-" + viewport.width + ".jpg"
@@ -97,7 +109,7 @@ try {
   const checkbox = page.getByRole("checkbox", { name: "Show room PIN", exact: true })
   const disabled = await checkbox.isDisabled(), checked = await checkbox.isChecked()
   results.push({ kind: "settings-legacy-false", passed: disabled && checked, disabled, checked })
-  const receipt = { sourceBase: "0bbde3f0ed0cddb74112b71ac9d187f3c7ad315e", scope: "Synthetic real presentation components; no actual PSTN or authenticated room", browser: await browser.version(), themes, tests: results.length, passed: results.filter((r) => r.passed).length, failed: results.filter((r) => !r.passed), pageErrors: errors, results }
+  const receipt = { sourceBase: execFileSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(), scope: "Synthetic real presentation components; no actual PSTN or authenticated room", browser: await browser.version(), themes, tests: results.length, passed: results.filter((r) => r.passed).length, failed: results.filter((r) => !r.passed), pageErrors: errors, results }
   fs.writeFileSync(path.join(evidence, "browser-results.json"), JSON.stringify(receipt, null, 2) + "\n")
   console.log(JSON.stringify({ tests: receipt.tests, passed: receipt.passed, themes: themes.length, failures: receipt.failed, pageErrors: errors }))
   if (receipt.failed.length || errors.length) process.exitCode = 1
