@@ -176,9 +176,10 @@ describe("published gallery games", () => {
       ).toEqual(game.polls.map((number) => `question-${number}`))
       expect(
         show.cards.filter((card) => card.kind === "leaderboard"),
-      ).toHaveLength(3)
-      expect(show.cards.slice(-4).map((card) => card.key)).toEqual([
+      ).toHaveLength(4)
+      expect(show.cards.slice(-5).map((card) => card.key)).toEqual([
         "results-are-in",
+        "final-podium",
         "celebration-finale",
         "tribute",
         "closing",

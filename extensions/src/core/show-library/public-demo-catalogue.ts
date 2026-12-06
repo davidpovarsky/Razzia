@@ -609,7 +609,7 @@ const definitions: Definition[] = [
     title: "Story Builder",
     category: "Story",
     time: "10–20 min",
-    desc: "Let your audience create the story! Players vote for characters, locations and events, while the host brings their choices to life through a unique, improvised story.",
+    desc: "Choose characters and adventures to create a story together.",
     audience: ["Children", "Families", "Schools"],
     themeId: "story-builder",
     themeName: "Story Builder",
@@ -875,10 +875,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
                 {
                   key: "welcome",
                   kind: "opening",
-                  title:
-                    metadata.id === "classroom"
-                      ? "Class Files"
-                      : metadata.title,
+                  title: metadata.title,
                   ...(metadata.id === "great-guessoff"
                     ? {}
                     : {

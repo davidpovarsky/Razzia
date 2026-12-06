@@ -41,6 +41,7 @@ import {
   publicApplicationCompositionMediaNames,
   type ApplicationCompositionAppearance,
 } from "../../core/show-library/application-composition-pin"
+import { celebrationGame } from "../../core/show-library/celebration-games"
 
 export interface ExtensionSessionDelegate {
   getVoteCompletionReason?: () => "elapsed" | "manual" | "allAnswered" | null
@@ -641,11 +642,27 @@ export class ExtensionGameSession {
             stepKind === "closing" &&
             this.extras.defaults.showTheme?.id === "family-mixup"
 
-          if (stepKind === "leaderboard" || familyWinner) {
+          const celebration = celebrationGame(
+            this.extras.defaults.showTheme?.id ?? "",
+          )
+          const remaining = currentStep
+            ? this.extras.timeline.slice(currentStep.index + 1)
+            : []
+          const afterLastQuestion = !remaining.some(
+            (item) => item.kind === "question",
+          )
+          const celebrationWinner =
+            Boolean(celebration) &&
+            afterLastQuestion &&
+            activeScene?.kind === "animation" &&
+            activeScene.preset === "grand-finale"
+
+          if (stepKind === "leaderboard" || familyWinner || celebrationWinner) {
             const rawEntries = this.delegate?.getLeaderboard?.() ?? []
             const sorted = [...rawEntries].sort((a, b) => b.points - a.points)
             const visibleRanks =
-              this.extras.defaults.showTheme?.id === "family-mixup"
+              this.extras.defaults.showTheme?.id === "family-mixup" ||
+              celebrationWinner
                 ? sorted
                 : sorted.slice(0, 10)
             const entries: PublicRankEntry[] = visibleRanks.map((e, idx) => ({
@@ -653,15 +670,19 @@ export class ExtensionGameSession {
               displayName: e.displayName,
               points: e.points,
             }))
+            const isFinal =
+              familyWinner ||
+              celebrationWinner ||
+              (currentStep !== null &&
+                (!celebration || afterLastQuestion) &&
+                !remaining.some((item) => item.kind === "leaderboard"))
             const activeSceneData: ActiveSceneData = {
               leaderboard: {
                 entries,
-                isFinal:
-                  familyWinner ||
-                  (currentStep !== null &&
-                    !this.extras.timeline
-                      .slice(currentStep.index + 1)
-                      .some((item) => item.kind === "leaderboard")),
+                isFinal,
+                ...(celebration && stepKind === "leaderboard"
+                  ? { revealFromRank: isFinal ? 3 : 5 }
+                  : {}),
               },
             }
 

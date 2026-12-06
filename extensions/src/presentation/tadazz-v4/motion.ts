@@ -1354,14 +1354,19 @@ export class TadazzV4Motion {
       this.familyLeaderboard(pages)
       return
     }
-    all(root, ".team-row").forEach((row, i) => {
+    const rows = all(root, ".team-row")
+    const bottomUp = Boolean(query(root, "[data-reveal-from-rank]"))
+    rows.forEach((row, i) => {
       this.animate(
         row,
         [
           { opacity: 0, transform: "translate3d(-190px,45px,0) scale(.96)" },
           { opacity: 1, transform: "none" },
         ],
-        { duration: 1100, delay: 270 + i * 180 },
+        {
+          duration: 1100,
+          delay: 270 + (bottomUp ? rows.length - 1 - i : i) * 180,
+        },
       )
     })
   }

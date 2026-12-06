@@ -59,6 +59,27 @@ describe("authored native scene text", () => {
     },
   )
 
+  it("shows tied real winners on the authored celebration finale", () => {
+    const finale: ShowScene = {
+      kind: "scene",
+      key: "celebration-finale",
+      scene: { kind: "animation", preset: "grand-finale" },
+      activeSceneData: {
+        leaderboard: {
+          isFinal: true,
+          entries: [
+            { rank: 1, displayName: "Ada", points: 90 },
+            { rank: 2, displayName: "Grace", points: 90 },
+            { rank: 3, displayName: "Edsger", points: 60 },
+          ],
+        },
+      },
+    }
+    expect(planTransition(null, finale, idle)).toEqual([
+      { op: "showFinale", winner: { name: "Ada & Grace", score: 90 } },
+    ])
+  })
+
   it.each(["intro", "finale"] as const)(
     "%s preserves the native default caption and omits an unauthored subtitle",
     (variant) => {

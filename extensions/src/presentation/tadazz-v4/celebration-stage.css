@@ -587,3 +587,20 @@
   right: 45px;
   border-color: #be3970;
 }
+
+.tzv4-stage [data-reveal-from-rank] .leader-board {
+  top: 285px;
+}
+
+.tzv4-stage [data-reveal-from-rank="5"] .leader-board {
+  gap: 14px;
+}
+
+.tzv4-stage [data-reveal-from-rank="5"] .team-row {
+  height: 110px;
+  padding-block: 14px;
+}
+
+.tzv4-stage [data-reveal-from-rank="3"] .team-row {
+  height: 165px;
+}

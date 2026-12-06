@@ -593,7 +593,11 @@ export const TadazzV4StageAdapter = forwardRef<
           total,
         }
       },
-      async showLeaderboard(entries: StageLeaderEntry[], title?: string) {
+      async showLeaderboard(
+        entries: StageLeaderEntry[],
+        title?: string,
+        revealFromRank?: 3 | 5,
+      ) {
         setScreenMode("none")
         setMode("leaderboard")
         cardsOnStageKeyRef.current = null
@@ -601,7 +605,8 @@ export const TadazzV4StageAdapter = forwardRef<
         const p = interactivePropsRef.current
         await v4Ref.current?.play("leaderboard", {
           title,
-          teams: sorted.map((e) => ({
+          revealFromRank,
+          teams: sorted.slice(0, revealFromRank ?? sorted.length).map((e) => ({
             id: e.id,
             name: e.name,
             score: e.score,
@@ -625,8 +630,9 @@ export const TadazzV4StageAdapter = forwardRef<
       /* oxlint-disable require-await, typescript/require-await -- Retain promise-returning API and rejection semantics for synchronous implementations. */ async updateLeaderboard(
         entries: StageLeaderEntry[],
         title?: string,
+        revealFromRank?: 3 | 5,
       ) {
-        return this.showLeaderboard(entries, title)
+        return this.showLeaderboard(entries, title, revealFromRank)
       } /* oxlint-enable require-await, typescript/require-await */,
       async nextQuestion(data: StageQuestion) {
         const box: {

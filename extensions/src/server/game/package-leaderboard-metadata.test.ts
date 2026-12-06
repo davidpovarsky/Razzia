@@ -131,4 +131,78 @@ describe("public authored leaderboard metadata", () => {
       }
     },
   )
+  it("opens the final podium and sends the winner before the tribute in celebrations", () => {
+    const questionId = randomUUID()
+    const podiumId = randomUUID()
+    const finaleId = randomUUID()
+    const tributeId = randomUUID()
+    const base = createDefaultQuizExtras(
+      randomUUID(),
+      [questionId],
+      computeCanonicalBaseDigest({ subject: "Celebration" }),
+    )
+    const extras = quizExtrasV2Schema.parse({
+      ...base,
+      schemaVersion: 2,
+      defaults: {
+        showTheme: { id: "perfect-pair", version: "1.0.0", overrides: {} },
+      },
+      timeline: [
+        { id: randomUUID(), kind: "question", questionId },
+        { id: randomUUID(), kind: "leaderboard", sceneId: podiumId },
+        { id: randomUUID(), kind: "animation", sceneId: finaleId },
+        { id: randomUUID(), kind: "transition", sceneId: tributeId },
+      ],
+      scenes: {
+        [podiumId]: { id: podiumId, kind: "leaderboard", advance: "manual" },
+        [finaleId]: {
+          id: finaleId,
+          kind: "animation",
+          preset: "grand-finale",
+          advance: "manual",
+        },
+        [tributeId]: { id: tributeId, kind: "transition", advance: "manual" },
+      },
+    })
+    const session = new ExtensionGameSession("celebration", extras)
+    session.setDelegate({
+      getLeaderboard: () => [
+        { displayName: "Grace", points: 60 },
+        { displayName: "Ada", points: 90 },
+      ],
+    })
+    const coordinator = new StudioShowCoordinator({
+      timeline: extras.timeline,
+      scenes: extras.scenes,
+      questionIds: [questionId],
+      defaults: extras.defaults,
+      callbacks: {
+        onStartQuestion: (index) => session.onQuestionStart(index),
+        onFinish: () => undefined,
+        onBroadcastState: () => undefined,
+      },
+    })
+    session.setShowCoordinator(coordinator)
+    const read = () =>
+      session.getStateSnapshot("manager", []).extras.activeSceneData
+    const entries = [
+      { rank: 1, displayName: "Ada", points: 90 },
+      { rank: 2, displayName: "Grace", points: 60 },
+    ]
+    try {
+      coordinator.start()
+      coordinator.onQuestionCompleted(0)
+      expect(read()).toEqual({
+        leaderboard: { entries, isFinal: true, revealFromRank: 3 },
+      })
+      coordinator.advanceScene()
+      expect(read()).toEqual({ leaderboard: { entries, isFinal: true } })
+      coordinator.advanceScene()
+      expect(coordinator.currentStep?.item.kind).toBe("transition")
+      expect(read()).toBeUndefined()
+    } finally {
+      coordinator.dispose()
+    }
+  })
+
 })

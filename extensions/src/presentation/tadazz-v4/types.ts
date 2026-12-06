@@ -114,6 +114,7 @@ export interface TadazzV4Data {
   questionImageText?: string
   questionOptions?: Array<string | { title: string }>
   teams?: TadazzV4Team[]
+  revealFromRank?: 3 | 5
   /** Team-mode leaderboard (TEAM LEADERBOARD title) vs. individual players (LEADERBOARD title). */
   teamMode?: boolean
   /** When the countdown floater is already parked in its corner (server drift resync), skip its entrance. */

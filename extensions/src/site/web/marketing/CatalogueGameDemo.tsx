@@ -558,6 +558,7 @@ function CataloguePlayer({
       await stage.current?.showLeaderboard(
         [{ id: "solo-player", name: t("You"), score }],
         t(card.title ?? "Your score"),
+        celebration ? (card.key === "final-podium" ? 3 : 5) : undefined,
       )
       return
     }
