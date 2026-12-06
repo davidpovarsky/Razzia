@@ -56,6 +56,16 @@ sudo unshare --net sh -c '
   dialplan, starts the service in the namespace and gives it a distinct token.
 - Use `--leading-zero --calls 1` to exercise a synthetic six-digit access code
   with a leading zero over RFC 4733 on the selected gateway.
+- Add `--diagnostics` to a synthetic FastAGI run to record stage-specific SIP
+  counts, FastAGI command and adapter outcomes, Node HTTP timing and host
+  pressure. The signaling, media and scoring checks use the same pass criteria.
+  The probes record aggregate counts and timing buckets. The raw SIPp error
+  trace may contain the synthetic identities used in the scenario.
+- Add `--transport-stall start` or `--transport-stall poll` to a one-call
+  diagnostics run to pause its private adapter for about 5.7 seconds at that
+  exchange. The poll profile triggers after the first accepted answer. The
+  receipt checks retry timing and whether the original event ID was preserved
+  without recording the ID itself.
 
 Only loopback is available in the namespace. The runner creates a private
 Asterisk configuration, uses a synthetic DID and caller identities, and

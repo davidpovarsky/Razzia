@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import secrets
 import selectors
+import signal
 import socket
 import struct
 import subprocess
@@ -126,9 +127,11 @@ def stop(process):
             process.wait()
 
 
-def start(stack, args, command, name, env):
+def start(stack, args, command, name, env, pass_fds=()):
     log = stack.enter_context((args.output / f"{name}.log").open("w"))
-    process = subprocess.Popen(command, cwd=args.output, env=env, stdout=log, stderr=log)
+    process = subprocess.Popen(
+        command, cwd=args.output, env=env, stdout=log, stderr=log, pass_fds=pass_fds,
+    )
     stack.callback(stop, process)
     return process
 
@@ -184,7 +187,40 @@ def cpu_time():
     return sum(times), sum(times[3:5])
 
 
-def load_samples(stop_event, asterisk, adapter, fastagi, peaks):
+def sample_resources(path, ast_command, env, values):
+    frame = {"unixSeconds": time.time(), **values}
+    for name in ("cpu", "memory", "io"):
+        with open(f"/proc/pressure/{name}", encoding="ascii") as stream:
+            frame[name + "Pressure"] = stream.read().splitlines()
+    try:
+        backend = backend_receipt()
+        frame["joinedNow"] = sum(room["active"] for room in backend["rooms"])
+        frame["fixturePolls"] = backend["polls"]
+    except (OSError, ValueError):
+        frame["fixtureUnavailable"] = True
+    try:
+        result = subprocess.run(ast_command, env=env, capture_output=True, text=True, timeout=2)
+        depths = []
+        for line in result.stdout.splitlines():
+            fields = line.split()
+            if len(fields) >= 6 and all(field.isdecimal() for field in fields[-5:]):
+                _, queued, peak, _, _ = map(int, fields[-5:])
+                depths.append((queued, peak))
+        if result.returncode == 0 and depths:
+            frame["taskprocessors"] = {
+                "maxQueued": max(now for now, _ in depths),
+                "maxRecordedDepth": max(peak for _, peak in depths),
+                "queuedProcessors": sum(now > 0 for now, _ in depths),
+            }
+        else:
+            frame["taskprocessorsUnavailable"] = True
+    except (OSError, subprocess.TimeoutExpired):
+        frame["taskprocessorsUnavailable"] = True
+    with path.open("a", encoding="ascii") as output:
+        output.write(json.dumps(frame, separators=(",", ":")) + "\n")
+
+
+def load_samples(stop_event, asterisk, adapter, fastagi, peaks, diagnostic=None):
     last_total, last_idle = cpu_time()
     while not stop_event.is_set():
         children = agi_children(asterisk.pid)
@@ -208,7 +244,9 @@ def load_samples(stop_event, asterisk, adapter, fastagi, peaks):
         last_total, last_idle = total, idle
         for name, number in values.items():
             peaks[name] = max(peaks.get(name, 0), number)
-        stop_event.wait(2)
+        if diagnostic:
+            sample_resources(*diagnostic, values)
+        stop_event.wait(5 if diagnostic else 2)
 
 
 def stop_samples(stop_event, sampler):
@@ -243,6 +281,37 @@ def sipp_stat(rows):
         "peakConcurrentSampled": max(int(row["CurrentCall"]) for row in rows),
         "inviteTo200HistogramMs": histogram,
     }
+
+
+def signaling_stages(directory, scenario, suffix, rows):
+    counts = {}
+    prefixes = {
+        "0": "inviteSent", "4": "invite200", "6": "holdStarted",
+        "7": "plannedByeSent", "8": "plannedBye200",
+    }
+    for line in (directory / f"sipp{suffix}.log").read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([04678]) : .*?(?:-+>|<-+|\])\s+(?:[BE]-RTD\d+\s+)?(\d+)", line)
+        if match:
+            counts[prefixes[match[1]]] = int(match[2])
+            if match[1] == "6":
+                counts["unexpectedDuringHold"] = int(line.split()[-1])
+    codes = {}
+    for trace in directory.glob(scenario.stem + "_*_error_codes.csv"):
+        for line in trace.read_text(encoding="ascii").splitlines():
+            parts = line.split(";")
+            if len(parts) >= 3:
+                for code in parts[2].split(","):
+                    if re.fullmatch(r"[3-6]\d\d", code):
+                        codes[code] = codes.get(code, 0) + 1
+    counts["unexpectedSipResponseCodes"] = codes
+    errors = directory / f"sipp-errors{suffix}.log"
+    if errors.is_file():
+        trace = errors.read_text(encoding="utf-8", errors="replace")
+        counts["unexpectedPeerBye"] = len(re.findall(r"Aborting call on an unexpected BYE", trace))
+    if rows:
+        for counter in ("FailedUnexpectedMessage", "FailedTimeoutOnRecv", "FailedMaxUDPRetrans"):
+            counts[counter] = int(rows[-1].get(f"{counter}(C)", 0))
+    return counts
 
 
 class Call:
@@ -519,6 +588,7 @@ def run_calls(stack, args, env, reconnect=False):
         "-m", str(args.calls), "-l", str(args.calls), "-r", str(args.rate),
         "-trace_stat", "-stf", f"sipp-stats{suffix}.csv", "-fd", "1",
         "-trace_error_codes",
+        *(["-trace_err", "-error_file", f"sipp-errors{suffix}.log"] if args.diagnostics else []),
         "-nostdin", "-timeout", f"{hold + args.calls // args.rate + 25}s",
         "-timeout_error",
     ], f"sipp{suffix}", env)
@@ -528,11 +598,14 @@ def run_calls(stack, args, env, reconnect=False):
     if stats_file.is_file():
         with stats_file.open(encoding="ascii") as stats:
             rows = list(csv.DictReader(stats, delimiter=";"))
-    return {
+    summary = {
         "exit": sipp.returncode,
         **sipp_stat(rows),
         **media.summary(),
     }
+    if args.diagnostics:
+        summary["signalingStages"] = signaling_stages(args.output, scenario, suffix, rows)
+    return summary
 
 
 def main():
@@ -541,6 +614,8 @@ def main():
         parser.add_argument("--" + option, required=True, type=Path)
     parser.add_argument("--modules", type=Path)
     parser.add_argument("--fastagi", type=Path)
+    parser.add_argument("--diagnostics", action="store_true")
+    parser.add_argument("--transport-stall", choices=("start", "poll"))
     parser.add_argument("--calls", default=1, type=int, choices=range(1, 1001), metavar="1–1000")
     parser.add_argument("--hold", default=12, type=int)
     parser.add_argument("--rate", default=100, type=int)
@@ -557,6 +632,10 @@ def main():
         parser.error("--reconnect and --same-call-duplicate require the actual backend")
     if args.leading_zero and args.actual:
         parser.error("--leading-zero selects a synthetic fixture invite code")
+    if args.diagnostics and (not args.fastagi or args.actual):
+        parser.error("--diagnostics requires a synthetic FastAGI run")
+    if args.transport_stall and (not args.diagnostics or args.calls != 1):
+        parser.error("--transport-stall requires one synthetic diagnostic call")
     if args.duplicate_after_ack and not args.same_call_duplicate:
         parser.error("--duplicate-after-ack requires --same-call-duplicate")
     if args.exercise_every and args.exercise_every < 10:
@@ -610,13 +689,41 @@ def main():
                 ]
             else:
                 backend_command = ["node", HERE / "backend-fixture.cjs"]
-            backend = start(stack, args, backend_command, "backend", env)
+            adapter_command = ["node", args.adapter]
+            adapter_env = fixture_env = env
+            if args.diagnostics:
+                preload = ["node", "--require", HERE / "observe_node.cjs"]
+                backend_command = [*preload, HERE / "backend-fixture.cjs"]
+                adapter_command = [*preload, args.adapter]
+                fixture_env = {**env, "TADAZZ_QA_PROBE_ROLE": "fixture"}
+                adapter_env = {**env, "TADAZZ_QA_PROBE_ROLE": "adapter"}
+            backend = start(stack, args, backend_command, "backend", fixture_env)
             wait_ready(backend, lambda: len(get_json(3019, "/qa/receipt")["rooms"]) == 2)
-            adapter = start(stack, args, ["node", args.adapter], "adapter", env)
+            adapter = start(stack, args, adapter_command, "adapter", adapter_env)
             wait_ready(adapter, lambda: get_json(3187, "/health"))
+            stall = None
+            fastagi_env = env
+            pass_fds = ()
+            if args.transport_stall:
+                from transport_stall import ATTEMPT_REPORT, OwnedAdapterStall
+                stall = OwnedAdapterStall(adapter)
+                stack.callback(stall.close)
+                fd = stall.observer.fileno()
+                fastagi_env = {
+                    **env,
+                    "TADAZZ_QA_STALL_PHASE": args.transport_stall,
+                    "TADAZZ_QA_STALL_CONTROL_FD": str(fd),
+                }
+                pass_fds = (fd,)
             fastagi = None
             if args.fastagi:
-                fastagi = start(stack, args, ["python3", args.fastagi], "fastagi", env)
+                wrapper = [HERE / "observe_fastagi.py"] if args.diagnostics else []
+                fastagi = start(
+                    stack, args, ["python3", *wrapper, args.fastagi],
+                    "fastagi", fastagi_env, pass_fds=pass_fds,
+                )
+                if stall:
+                    stall.observer.close()
                 def fastagi_ready():
                     with socket.create_connection(("127.0.0.1", 3188), timeout=1):
                         return True
@@ -629,16 +736,29 @@ def main():
                 )
                 return b"tadazz-aa-inbound" in result.stdout and b"Unable to find object" not in result.stdout
             wait_ready(asterisk, asterisk_ready)
+            diagnostic = None
+            if args.diagnostics:
+                diagnostic = (
+                    args.output / "resource-probe.jsonl",
+                    [asterisk_bin, "-C", config, "-rx", "core show taskprocessors"],
+                    env,
+                )
             stop_event = Event()
             sampler = Thread(
                 target=load_samples,
-                args=(stop_event, asterisk, adapter, fastagi, receipt["peakResourcesSampled"]),
+                args=(stop_event, asterisk, adapter, fastagi, receipt["peakResourcesSampled"], diagnostic),
                 daemon=True,
             )
             sampler.start()
             stack.callback(stop_samples, stop_event, sampler)
             with ExitStack() as calls:
                 receipt.update(run_calls(calls, args, env))
+            if stall:
+                stall.finished.wait(7)
+                details = args.output / ATTEMPT_REPORT
+                receipt["transportStall"] = {**stall.receipt, "phase": args.transport_stall}
+                if details.is_file():
+                    receipt["transportStall"].update(json.loads(details.read_text(encoding="ascii")))
             time.sleep(0.35)
             receipt["backendAfterFirstBatch"] = backend_receipt()
             if args.reconnect:
@@ -646,6 +766,10 @@ def main():
                     receipt["reconnect"] = run_calls(calls, args, env, reconnect=True)
                 time.sleep(0.35)
             receipt["backend"] = backend_receipt()
+            if args.diagnostics:
+                adapter.send_signal(signal.SIGUSR2)
+                backend.send_signal(signal.SIGUSR2)
+                time.sleep(0.35)
     except Exception as error:
         receipt["harnessError"] = str(error)
         write_text(args.output / "receipt.json", json.dumps(receipt, indent=2) + "\n")
@@ -705,7 +829,25 @@ def main():
             and receipt["callsWithExerciseReply"] == args.calls
             and receipt["postJoinExerciseDigits"] == receipt["postJoinExerciseReplies"]
         )
+    if args.transport_stall:
+        stall = receipt["transportStall"]
+        attempts = stall.get("attempts", [])
+        passed = (
+            passed
+            and stall["triggered"]
+            and 5000 < stall.get("adapterPausedMs", 0) < 6300
+            and stall.get("recovered", False)
+            and len(attempts) == 2
+            and all(attempt["sameEventId"] for attempt in attempts)
+            and attempts[0]["outcome"] == "cancelled"
+            and attempts[1]["outcome"] == "continued"
+            and attempts[1]["endedMs"] <= 12000
+        )
     receipt["passed"] = passed
+    if args.diagnostics:
+        receipt["diagnosticFiles"] = [
+            "adapter-probe.jsonl", "fastagi-probe.jsonl", "fixture-probe.jsonl", "resource-probe.jsonl",
+        ]
     write_text(args.output / "receipt.json", json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt), flush=True)
     return 0 if passed else 1
