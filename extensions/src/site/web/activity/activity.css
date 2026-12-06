@@ -293,7 +293,26 @@
   display: flex;
   align-items: center;
   gap: var(--tds-space-2);
+  list-style: none;
+  cursor: pointer;
   color: var(--tds-text);
+}
+.activity-coverage summary::-webkit-details-marker {
+  display: none;
+}
+.activity-coverage summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.activity-coverage[open] summary::after {
+  transform: rotate(225deg);
 }
 .activity-coverage p {
   margin-block: var(--tds-space-3);

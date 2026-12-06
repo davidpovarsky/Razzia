@@ -85,6 +85,35 @@
   border: 1px solid var(--tds-border);
   border-radius: var(--tds-radius-card);
 }
+.tds-scope .ux-faq summary {
+  display: flex;
+  align-items: center;
+  gap: var(--tds-space-3);
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tds-scope .ux-faq summary::-webkit-details-marker {
+  display: none;
+}
+.tds-scope .ux-faq summary > svg {
+  flex-shrink: 0;
+  color: var(--tds-action);
+}
+.tds-scope .ux-faq summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.tds-scope .ux-faq details[open] > summary::after {
+  transform: rotate(225deg);
+}
 .tds-scope .ux-faq p {
   margin-block-start: var(--tds-space-3);
   line-height: 1.6;

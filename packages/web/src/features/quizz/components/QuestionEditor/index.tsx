@@ -1,3 +1,4 @@
+import { useStudioPreviewSource } from "../studio/studio-preview-source"
 import { StudioElementInspector } from "../studio/studio-element-inspector"
 import { EditorStageFitNotice } from "./extension-adornments"
 import { lazy, Suspense } from "react"
@@ -5,6 +6,7 @@ import { NO_TIME_LIMIT } from "@razzia/common/constants"
 import ConfigNumberInput from "./QuestionEditorConfig/ConfigNumberInput"
 import CardAudioConfig from "./QuestionEditorConfig/CardAudioConfig"
 import { StudioWorkspaceContent } from "../studio/studio-persistent-workspace"
+import { ImagePlus, SlidersHorizontal } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { StudioCardKindBar } from "../studio/header-controls"
 import QuestionEditorAnswers from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorAnswers"
@@ -29,6 +31,7 @@ const QuestionEditor = () => {
     updateQuestion,
   } = useQuizzEditor()
   const { t } = useTranslation()
+  const preview = useStudioPreviewSource()
 
   if (isRemoving || !hasCurrentQuestion) {
     return null
@@ -41,7 +44,15 @@ const QuestionEditor = () => {
   return (
     <StudioWorkspaceContent
       inspector={
-        <StudioElementInspector>
+        <StudioElementInspector
+          editableElements={
+            preview.appearance?.document.editableElements ??
+            (preview.source?.defaults?.showComposition &&
+            preview.admission.status !== "ready"
+              ? []
+              : undefined)
+          }
+        >
           <div className="native-editor-fields" data-studio-help="question">
             <StudioCardKindBar embedded />
             <EditorStageFitNotice question={currentQuestion} />
@@ -79,7 +90,10 @@ const QuestionEditor = () => {
               data-studio-edit-target="media"
               className="ux-advanced-options"
             >
-              <summary>{t("Add media", { ns: "tadazzSite" })}</summary>
+              <summary>
+                <ImagePlus size={16} aria-hidden="true" />
+                {t("Add media", { ns: "tadazzSite" })}
+              </summary>
               <QuestionEditorMedia />
             </details>
             <CardAudioConfig kind="question" />
@@ -87,7 +101,10 @@ const QuestionEditor = () => {
               key={`${currentQuestionId}-advanced`}
               className="ux-advanced-options"
             >
-              <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
+              <summary>
+                <SlidersHorizontal size={16} aria-hidden="true" />
+                {t("Advanced options", { ns: "tadazzSite" })}
+              </summary>
               <div className="ux-advanced-content">
                 <QuestionEditorNote />
                 <QuestionEditorConfig />

@@ -1,6 +1,9 @@
 import { requireLibraryValue } from "../../core/show-library/required"
 // oxlint-disable typescript/no-unnecessary-condition -- Untrusted chapter indexes can address an empty or sparse array.
 import { useMemo, type ReactNode } from "react"
+import { useOptionalShowTheme } from "../show-themes/context"
+import { EditableThemeDecorations } from "../show-themes/EditableThemeDecorations"
+import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import QuestionEntrance from "../../../../packages/web/src/features/game/components/QuestionEntrance"
 import { BrandLogo } from "../tadazz-v4/FullShowScenes"
 import { FamilyShowTitleProvider } from "../family-mixup/FamilyMixupScene"
@@ -112,7 +115,22 @@ export function NativeComposition({
   reducedMotion: boolean
   children: ReactNode
 }) {
+  const theme = useOptionalShowTheme()
   const root = template?.nodes.find((n) => n.nodeId === template.rootNodeId)
+  const nativeStage =
+    theme &&
+    theme.definition.rendererId !== "tadazz-original-stage" &&
+    root?.component.id !== "native.cinematic-stage" &&
+    (root?.component.id === "native.original-stage" ||
+      theme.definition.rendererId === "razzia-native-stage")
+  const slot = ((
+    { results: "resultsReveal", voteLocked: "voteLock" } as Record<
+      string,
+      ShowThemeSlotId
+    >
+  )[template?.phase ?? ""] ??
+    template?.phase ??
+    "question") as ShowThemeSlotId
 
   if (!root) {
     return children
@@ -159,6 +177,20 @@ export function NativeComposition({
         }}
       >
         {children}
+        {nativeStage && (
+          <div
+            data-scene-paused={String(paused)}
+            data-reduced-motion={String(reducedMotion)}
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 2,
+              pointerEvents: "none",
+            }}
+          >
+            <EditableThemeDecorations slot={slot} />
+          </div>
+        )}
       </div>
       {nodes.length > 0 && (
         <div

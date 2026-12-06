@@ -3,9 +3,13 @@ import type { BackgroundTreatment } from "../background-treatment"
 import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../product-branding"
 import { platformThemeAudio } from "./platform-audio"
-import type { ShowThemeDefinition } from "./definition"
+import {
+  resolveEditableElementPolicy,
+  type ShowThemeDefinition,
+} from "./definition"
 import { ShowThemeRegistry, showThemeRegistry } from "./registry"
 import {
+  allowedThemeElementStyle,
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_SLOTS,
   createDefaultShowTheme,
@@ -14,6 +18,7 @@ import {
   type ShowThemeRole,
   type ShowThemeSelection,
   type ThemeOverrides,
+  type ThemeEditableElement,
   type ThemeInheritance,
   type ShowThemeSlotId,
 } from "./selection"
@@ -25,6 +30,7 @@ export interface ThemeDiagnostic {
     | "incompatible-scope"
     | "invalid-variant"
     | "disallowed-media"
+    | "invalid-element-policy"
   slot?: string
 }
 
@@ -32,6 +38,7 @@ export interface ResolvedShowTheme {
   role: ShowThemeRole
   scopeOverrides: ThemeOverrides
   elements?: NonNullable<ThemeOverrides["elements"]>
+  editableElements?: readonly ThemeEditableElement[]
   audioSelections: NonNullable<ThemeOverrides["audio"]>
   definition: ShowThemeDefinition
   requested: ShowThemeSelection
@@ -89,6 +96,7 @@ export function resolveShowTheme(input: {
   scope?: unknown
   role: ShowThemeRole
   registry?: ShowThemeRegistry
+  editableElements?: unknown
 }): ResolvedShowTheme {
   const registry = input.registry ?? showThemeRegistry
   const parsed = showThemeSelectionSchema.safeParse(
@@ -100,6 +108,17 @@ export function resolveShowTheme(input: {
     : [{ code: "invalid-selection" }]
   const installed = registry.get(requested.id, requested.version)
   const definition = installed ?? registry.classic()
+  let editableElements: readonly ThemeEditableElement[] = []
+  if (installed) {
+    try {
+      editableElements = resolveEditableElementPolicy(
+        definition,
+        input.editableElements,
+      )
+    } catch {
+      diagnostics.push({ code: "invalid-element-policy" })
+    }
+  }
 
   if (!installed) {
     diagnostics.push({ code: "unknown-theme" })
@@ -279,6 +298,15 @@ export function resolveShowTheme(input: {
   ) as ResolvedShowTheme["audio"]
 
   const elements: NonNullable<ThemeOverrides["elements"]> = {}
+  for (const element of editableElements) {
+    if (element.defaultEffect)
+      elements[element.id] = {
+        effect: element.defaultEffect,
+        ...(element.defaultEffectDurationMs
+          ? { effectDurationMs: element.defaultEffectDurationMs }
+          : {}),
+      }
+  }
   for (const group of [
     show.elements,
     show.roles?.[input.role]?.elements,
@@ -286,12 +314,19 @@ export function resolveShowTheme(input: {
     scope.roles?.[input.role]?.elements,
   ]) {
     for (const [id, style] of Object.entries(group ?? {})) {
-      elements[id] = { ...elements[id], ...style }
+      const allowed = allowedThemeElementStyle(
+        id,
+        style,
+        editableElements.find((item) => item.id === id),
+      )
+      if (Object.keys(allowed).length)
+        elements[id] = { ...elements[id], ...allowed }
     }
   }
 
   return {
     elements,
+    editableElements,
     definition,
     requested,
     diagnostics,

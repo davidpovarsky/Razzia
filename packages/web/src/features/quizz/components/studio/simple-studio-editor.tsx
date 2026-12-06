@@ -36,7 +36,9 @@ import {
   ArrowUp,
   ChevronDown,
   Copy,
+  Eye,
   GripVertical,
+  ImagePlus,
   Images,
   Library,
   Plus,
@@ -185,6 +187,7 @@ function SimpleQuestionFields() {
         key={`media-${currentQuestionId}`}
       >
         <summary>
+          <ImagePlus size={16} aria-hidden="true" />
           {label("Question image or video", "תמונה או וידאו לשאלה")}
         </summary>
         <QuestionEditorMedia />
@@ -434,7 +437,10 @@ function SelectedCardPreview({ card }: { card: SimpleStudioCard }) {
       data-testid="simple-card-preview"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary>{label("Preview", "תצוגה מקדימה")}</summary>
+      <summary>
+        <Eye size={16} aria-hidden="true" />
+        {label("Preview", "תצוגה מקדימה")}
+      </summary>
       {open && preview.keys[card.index] && (
         <div className="studio-simple-preview-stage">
           <StudioThemeThumbnail

@@ -161,10 +161,35 @@ export const gameViewerCss = `
 }
 .game-viewer-details > summary {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   min-block-size: 44px;
   padding-block: 11px;
   color: var(--tds-text, #fff);
   cursor: pointer;
+}
+.game-viewer-details > summary::-webkit-details-marker {
+  display: none;
+}
+.game-viewer-details > summary > svg {
+  flex-shrink: 0;
+  color: var(--tds-muted-text, #c6b7d8);
+}
+.game-viewer-details > summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.game-viewer-details[open] > summary::after {
+  transform: rotate(225deg);
 }
 .game-viewer-details > summary:focus-visible {
   outline: 2px solid var(--tds-focus, #e7ff37);

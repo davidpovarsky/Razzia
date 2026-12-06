@@ -1,4 +1,4 @@
-import { Laptop, Monitor, Phone } from "lucide-react"
+import { CircleHelp, Laptop, Monitor, Phone } from "lucide-react"
 import { hasManagerSession } from "../../adapters/client"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
@@ -69,7 +69,10 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
       <div className="ux-faq">
         {faqs.map(({ title, copy, link, href }) => (
           <details key={title}>
-            <summary>{t(title)}</summary>
+            <summary>
+              <CircleHelp size={18} aria-hidden="true" />
+              <span>{t(title)}</span>
+            </summary>
             <p>{t(copy)}</p>
             {link && href && (
               <p>

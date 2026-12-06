@@ -37,6 +37,7 @@ import {
 import { builderText, type BuilderTextKey } from "./strings"
 import { BuilderTree } from "./BuilderTree"
 import { BuilderProperties } from "./BuilderProperties"
+import { EditableElementsPanel } from "./EditableElementsPanel"
 import { BuilderLibrary } from "./BuilderLibrary"
 import { NativeLibraryPanel } from "./NativeLibraryPanel"
 import { themeBuilderCss } from "./styles"
@@ -391,6 +392,7 @@ export function ThemeBuilderShell({
                 next.content.composition.roles = {}
                 next.content.composition.scopes = []
                 next.content.selection.overrides = {}
+                delete next.content.editableElements
                 next.content.scopes = []
                 requestReplace(next)
               }
@@ -627,6 +629,12 @@ export function ThemeBuilderShell({
                     referenceLabel={referenceLabel}
                   />
                 )}
+                <EditableElementsPanel
+                  document={document}
+                  locale={locale}
+                  readOnly={!canAuthor || versionBusy}
+                  edit={edit}
+                />
               </Card>
             </div>
             <Card>
@@ -702,9 +710,9 @@ export function createNativeBuilderDocument(
   familyId: string,
   name: string,
 ): BuilderDocument {
-  const family = getNativeShowLibrary().families.find(
-    (value) => value.ref.id === familyId,
-  )
+  const family = getNativeShowLibrary()
+    .families.filter((value) => value.ref.id === familyId)
+    .at(-1)
 
   if (!family) {
     throw new Error("theme-builder:unknown-family")

@@ -5,6 +5,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react"
+import { Info } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import {
   PresentationControls,
@@ -232,10 +233,13 @@ export function GameViewer({
           {details && (
             <details className="game-viewer-details">
               <summary>
-                {presentationControlText(
-                  i18n.resolvedLanguage ?? i18n.language,
-                  "details",
-                )}
+                <Info size={16} aria-hidden="true" />
+                <span>
+                  {presentationControlText(
+                    i18n.resolvedLanguage ?? i18n.language,
+                    "details",
+                  )}
+                </span>
               </summary>
               <div>{details}</div>
             </details>

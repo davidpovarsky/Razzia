@@ -1,6 +1,7 @@
 import { backgroundFillSchema } from "../background-fill"
 import { backgroundTreatmentSchema } from "../background-treatment"
 import { z } from "zod"
+import { STAGE_ANIMATION_PRESETS } from "../stage-animation-presets"
 
 export const SHOW_THEME_SLOTS = [
   "firstPaint",
@@ -127,8 +128,201 @@ const audioSelections = z.partialRecord(
   audioSelection,
 )
 
+/** Existing native entrance catalogue plus the two historical element effects. */
+export const THEME_ELEMENT_EFFECTS = [
+  ...STAGE_ANIMATION_PRESETS,
+  "scale",
+  "float",
+] as const
+const customElementEffectIdSchema = z
+  .string()
+  .regex(/^custom-[a-zA-Z0-9_-]{1,60}$/u)
+export const themeElementEffectSchema = z.union([
+  z.enum(THEME_ELEMENT_EFFECTS),
+  customElementEffectIdSchema,
+])
+export type ThemeElementEffect = z.infer<typeof themeElementEffectSchema>
+export const themeElementEffectLabelKeys: Record<
+  (typeof THEME_ELEMENT_EFFECTS)[number],
+  string
+> = {
+  none: "None",
+  fade: "Fade",
+  "slide-up": "Slide up",
+  "slide-side": "Slide sideways",
+  "zoom-soft": "Soft zoom",
+  spotlight: "Spotlight",
+  curtain: "Curtain",
+  "pop-bounce": "Pop bounce",
+  "wobble-settle": "Wobble",
+  cascade: "Cascade",
+  "fan-flip": "Fan flip",
+  "wipe-ripple": "Ripple wipe",
+  scale: "Scale",
+  float: "Float",
+}
+const hebrewEffectLabels: Record<
+  (typeof THEME_ELEMENT_EFFECTS)[number],
+  string
+> = {
+  none: "ללא אפקט",
+  fade: "הופעה",
+  scale: "גדילה",
+  float: "ריחוף",
+  "slide-up": "החלקה מעלה",
+  "slide-side": "החלקה הצידה",
+  "zoom-soft": "זום עדין",
+  spotlight: "זרקור",
+  curtain: "וילון",
+  "pop-bounce": "קפיצה",
+  "wobble-settle": "נדנוד",
+  cascade: "מפל",
+  "fan-flip": "היפוך",
+  "wipe-ripple": "גל חשיפה",
+}
+export function themeElementEffectLabel(
+  id: string,
+  he: boolean,
+  element?: ThemeEditableElement,
+): string {
+  const custom = element?.customEffects?.find((effect) => effect.id === id)
+  if (custom) return (he && custom.label.he) || custom.label.en
+  return (
+    (he ? hebrewEffectLabels : themeElementEffectLabelKeys)[
+      id as keyof typeof themeElementEffectLabelKeys
+    ] ?? id
+  )
+}
+const frame = z.strictObject({
+  opacity: z.number().min(0).max(1).default(1),
+  scale: z.number().min(0.2).max(2).default(1),
+  rotation: z.number().min(-180).max(180).default(0),
+  x: z.number().min(-100).max(100).default(0),
+  y: z.number().min(-100).max(100).default(0),
+})
+export const customThemeEffectSchema = z.strictObject({
+  id: customElementEffectIdSchema,
+  label: z.strictObject({
+    en: z.string().trim().min(1).max(100),
+    he: z.string().trim().min(1).max(100).optional(),
+  }),
+  durationMs: z.number().int().min(250).max(10000),
+  easing: z.enum(["linear", "ease-in", "ease-out", "ease-in-out"]),
+  loop: z.boolean(),
+  from: frame,
+  to: frame,
+})
+export type CustomThemeEffect = z.infer<typeof customThemeEffectSchema>
+export const themeEditablePropertySchema = z.enum([
+  "imageUrl",
+  "effect",
+  "effectDurationMs",
+  "hidden",
+  "rotation",
+  "width",
+  "opacity",
+  "offsetX",
+  "offsetY",
+  "color",
+  "backgroundColor",
+  "fontSize",
+  "fontWeight",
+  "textAlign",
+  "borderRadius",
+])
+export const dynamicThemeElementIdSchema = z
+  .string()
+  .regex(/^theme:[a-zA-Z0-9_-]{1,80}$/u)
+export const themeEditableElementSchema = z
+  .strictObject({
+    id: dynamicThemeElementIdSchema,
+    label: z.strictObject({
+      en: z.string().min(1).max(120),
+      he: z.string().min(1).max(120).optional(),
+    }),
+    properties: z
+      .array(themeEditablePropertySchema)
+      .min(1)
+      .max(themeEditablePropertySchema.options.length)
+      .refine((v) => new Set(v).size === v.length),
+    locked: z.boolean().optional(),
+    effects: z
+      .array(themeElementEffectSchema)
+      .min(1)
+      .max(32)
+      .refine((items) => new Set(items).size === items.length)
+      .optional(),
+    customEffects: z
+      .array(customThemeEffectSchema)
+      .max(16)
+      .refine(
+        (items) => new Set(items.map((item) => item.id)).size === items.length,
+      )
+      .optional(),
+    defaultEffect: themeElementEffectSchema.optional(),
+    defaultEffectDurationMs: z.number().int().min(250).max(10000).optional(),
+    // Optional data-only decoration, rendered by the shared cinematic stage.
+    placement: z
+      .strictObject({
+        assetId: z
+          .string()
+          .regex(/^[a-zA-Z0-9._-]{1,160}$/u)
+          .optional(),
+        imageUrl: z
+          .string()
+          .regex(/^\/media\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|gif|avif)$/iu)
+          .optional(),
+        slots: z
+          .array(z.enum(SHOW_THEME_SLOTS))
+          .min(1)
+          .max(SHOW_THEME_SLOTS.length),
+        roles: z.array(z.enum(SHOW_THEME_ROLES)).min(1).max(3).optional(),
+        x: z.number().min(0).max(100),
+        y: z.number().min(0).max(100),
+        width: z.number().min(1).max(100),
+        height: z.number().min(1).max(100),
+      })
+      .refine(
+        (p) =>
+          p.x + p.width <= 100 &&
+          p.y + p.height <= 100 &&
+          Boolean(p.assetId) !== Boolean(p.imageUrl),
+      )
+      .optional(),
+  })
+  .refine(
+    (item) => item.properties.includes("effect") === Boolean(item.effects),
+    {
+      message: "Editable effects require an explicit allowed effect list",
+    },
+  )
+  .refine((item) => {
+    const effects = new Set<string>([
+      ...THEME_ELEMENT_EFFECTS,
+      ...(item.customEffects ?? []).map((effect) => effect.id),
+    ])
+    return (
+      (item.effects ?? []).every((effect) => effects.has(effect)) &&
+      (!item.defaultEffect || effects.has(item.defaultEffect)) &&
+      (!item.properties.includes("effectDurationMs") ||
+        item.properties.includes("effect"))
+    )
+  }, "Unknown element effect or incompatible duration control")
+export const themeEditableElementsSchema = z
+  .array(themeEditableElementSchema)
+  .max(64)
+  .refine(
+    (items) => new Set(items.map((item) => item.id)).size === items.length,
+  )
+export type ThemeEditableElement = z.infer<typeof themeEditableElementSchema>
+
 /** Typed authoring values shared by Studio, preview and the live stage. No raw CSS. */
 export const themeElementStyleSchema = z.strictObject({
+  imageUrl: themeAssetUrlSchema.optional(),
+  effect: themeElementEffectSchema.optional(),
+  effectDurationMs: z.number().int().min(250).max(10000).optional(),
+  hidden: z.boolean().optional(),
+  rotation: z.number().min(-180).max(180).optional(),
   color: z
     .string()
     .regex(/^#[0-9a-fA-F]{6}$/u)
@@ -149,12 +343,46 @@ export const themeElementStyleSchema = z.strictObject({
 
 export type ThemeElementStyle = z.infer<typeof themeElementStyleSchema>
 
+export function allowedThemeElementStyle(
+  id: string,
+  style: ThemeElementStyle,
+  declaration?: ThemeEditableElement,
+): ThemeElementStyle {
+  const parsed = themeElementStyleSchema.safeParse(style)
+  if (!parsed.success) return {}
+  const values = parsed.data
+  if (!id.startsWith("theme:")) {
+    const {
+      imageUrl: _image,
+      effect: _effect,
+      effectDurationMs: _duration,
+      hidden: _hidden,
+      rotation: _rotation,
+      ...legacy
+    } = values
+    return legacy
+  }
+  if (!declaration || declaration.id !== id || declaration.locked) return {}
+  return Object.fromEntries(
+    Object.entries(values).filter(
+      ([key, value]) =>
+        declaration.properties.includes(
+          key as z.infer<typeof themeEditablePropertySchema>,
+        ) &&
+        (key !== "effect" ||
+          declaration.effects?.includes(
+            value as z.infer<typeof themeElementEffectSchema>,
+          )),
+    ),
+  )
+}
+
 const elementStyles = z
   .record(
     z
       .string()
       .regex(
-        /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|answer:[0-9]{1,2}|answer-badge:[0-9]{1,2}|overlay:[a-zA-Z0-9_-]{1,80})$/u,
+        /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|answer:[0-9]{1,2}|answer-badge:[0-9]{1,2}|overlay:[a-zA-Z0-9_-]{1,80}|theme:[a-zA-Z0-9_-]{1,80})$/u,
       ),
     themeElementStyleSchema,
   )

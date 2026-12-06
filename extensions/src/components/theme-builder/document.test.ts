@@ -173,3 +173,37 @@ describe("Theme Builder atomic bounded authoring", () => {
     ).toEqual([])
   })
 })
+
+describe("versioned author policy", () => {
+  it("edits and restores the exact declarations with existing builder undo/redo", () => {
+    const source = builderDocumentFixture()
+    const ref = { id: "family-mixup", version: "1.1.0" }
+    source.content.selection = { ...ref, overrides: {} }
+    source.content.composition.baseTheme = ref
+    const history = createBuilderHistory(source)
+    const policy = [
+      {
+        id: "theme:family-emblem",
+        label: { en: "Illustration" },
+        properties: ["imageUrl"],
+        locked: true,
+      },
+    ]
+    const changed = applyBuilderEdit(history, {
+      type: "editable-elements",
+      value: policy,
+    })
+    expect(changed.present.content.editableElements).toEqual(policy)
+    expect(builderDigest(changed.present)).not.toBe(builderDigest(source))
+    expect(undoBuilderEdit(changed).present).toEqual(source)
+    expect(redoBuilderEdit(undoBuilderEdit(changed)).present).toEqual(
+      changed.present,
+    )
+    expect(() =>
+      applyBuilderEdit(changed, {
+        type: "editable-elements",
+        value: [{ ...policy[0], id: "theme:unknown" }],
+      }),
+    ).toThrow()
+  })
+})

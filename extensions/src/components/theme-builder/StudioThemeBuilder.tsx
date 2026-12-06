@@ -314,7 +314,14 @@ function AccountThemeBuilder({ accountId }: { accountId: string }) {
                 disabled={pending || !canAuthor}
                 onChange={(event) => setFamily(event.target.value)}
               >
-                {getNativeShowLibrary().families.map((item) => (
+                {Array.from(
+                  new Map(
+                    getNativeShowLibrary().families.map((item) => [
+                      item.ref.id,
+                      item,
+                    ]),
+                  ).values(),
+                ).map((item) => (
                   <option key={item.ref.id} value={item.ref.id}>
                     {nativeBuilderText(locale, item.definition.nameKey)}
                   </option>

@@ -53,7 +53,12 @@ export function admitStudioComposition(
 ): NonNullable<ApplicationPreviewFrame["appearance"]> {
   assertBoundedJson(input)
   const appearance = applicationAppearanceSchema.parse(input)
-  const theme = resolveShowTheme({ selection, registry, role: "manager" })
+  const theme = resolveShowTheme({
+    selection,
+    registry,
+    role: "manager",
+    editableElements: appearance.document.editableElements,
+  })
   const build = getApplicationPreviewManifest().pins.find(
     (entry) => entry.renderer.id === theme.definition.rendererId,
   )
@@ -157,7 +162,10 @@ export async function loadStudioPreviewAdmission({
       if (typeof value === "string" && /url$/iu.test(key) && value) {
         if (value.startsWith("/media/")) {
           requested.add(value)
-        } else if (!builtins.has(value) && !findBuiltinMediaCatalogItem(value)) {
+        } else if (
+          !builtins.has(value) &&
+          !findBuiltinMediaCatalogItem(value)
+        ) {
           throw new SiteApiError(403, "preview-composition-asset-denied")
         }
       }

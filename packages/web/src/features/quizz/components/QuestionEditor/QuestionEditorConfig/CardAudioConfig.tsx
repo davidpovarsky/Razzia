@@ -29,7 +29,7 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { mediaListQuery } from "@razzia/web/features/quizz/queries"
 import { useQuery } from "@tanstack/react-query"
-import { ChevronDown, Music, Play, Square, Volume2 } from "lucide-react"
+import { ChevronDown, Music, Play, Sparkles, Square, Volume2 } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -564,7 +564,10 @@ function CardAudioPanel({
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         <Volume2 className="size-4 shrink-0" />
         {t("extensions:cardAudio.soundAndEffects")}
-        <ChevronDown className="ms-auto size-4 shrink-0" />
+        <ChevronDown
+          className={`ms-auto size-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
       </summary>
       {expanded && (
         <div
@@ -583,9 +586,14 @@ function CardAudioPanel({
                 ),
               )}
           {groups.length > 0 && (
-            <details className="border-accent border-t pt-3">
-              <summary className="cursor-pointer text-xs font-semibold">
+            <details className="group border-accent border-t pt-3">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold [&::-webkit-details-marker]:hidden">
+                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
                 {t("extensions:audioPacks.effects")}
+                <ChevronDown
+                  className="ms-auto size-3.5 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
               </summary>
               <div className="mt-3 flex flex-col gap-4">
                 {groups.map((group) => (

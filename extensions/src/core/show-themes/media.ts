@@ -13,14 +13,17 @@ export function collectThemeMediaUrls(overrides?: ThemeOverrides): string[] {
 
   return [
     ...new Set(
-      groups.flatMap((group) =>
-        [
+      groups.flatMap((group) => [
+        ...Object.values(group.elements ?? {}).flatMap((element) =>
+          element.imageUrl ? [element.imageUrl] : [],
+        ),
+        ...[
           ...Object.values(group.slots ?? {}),
           ...Object.values(group.audio ?? {}),
         ].flatMap((selection) =>
           selection.mediaUrl ? [selection.mediaUrl] : [],
         ),
-      ),
+      ]),
     ),
   ]
 }
@@ -32,6 +35,9 @@ export function detachThemeMedia(
 ): ThemeOverrides {
   const copy = structuredClone(overrides)
   for (const group of [copy, ...Object.values(copy.roles ?? {})]) {
+    for (const element of Object.values(group.elements ?? {})) {
+      if (element.imageUrl === url) delete element.imageUrl
+    }
     for (const selection of [
       ...Object.values(group.slots ?? {}),
       ...Object.values(group.audio ?? {}),

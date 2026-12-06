@@ -156,6 +156,7 @@ export function PresentationControls({
           aria-expanded={"expanded" in state ? state.expanded : undefined}
           data-testid={action.testId}
           data-presentation-action={key}
+          data-next-state={key === "next" ? (next?.state ?? "next") : undefined}
         >
           <span className="tds-presentation-control-icon">
             <Icon size={18} aria-hidden="true" />

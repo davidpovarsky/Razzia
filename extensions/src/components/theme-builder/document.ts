@@ -1,4 +1,6 @@
 import { z } from "zod"
+import { resolveEditableElementPolicy } from "../../core/show-themes/definition"
+import { showThemeRegistry } from "../../core/show-themes/registry"
 import {
   compositionDocumentSchema,
   parseCompositionDocument,
@@ -18,6 +20,7 @@ import {
 } from "../../core/show-library/schemas"
 import {
   themeOverridesSchema,
+  themeEditableElementsSchema,
   updateScopedTheme,
 } from "../../core/show-themes/selection"
 
@@ -44,6 +47,14 @@ export function parseBuilderDocument(input: unknown): BuilderDocument {
   assertBoundedJson(input)
   const document = documentSchema.parse(input)
   parseCompositionDocument(document.content)
+  if (document.content.editableElements !== undefined) {
+    const base = showThemeRegistry.get(
+      document.content.selection.id,
+      document.content.selection.version,
+    )
+    if (!base) throw new Error("theme-builder:unknown-editable-family")
+    resolveEditableElementPolicy(base, document.content.editableElements)
+  }
   createShowLibraryRegistry(document.registry)
 
   if (new TextEncoder().encode(canonicalJson(document)).length > 500_000) {
@@ -60,6 +71,7 @@ export function builderDigest(input: BuilderDocument): string {
 
 export type BuilderEdit =
   | { type: "rename"; name: string }
+  | { type: "editable-elements"; value: unknown }
   | { type: "props"; templateId: string; nodeId: string; value: unknown }
   | { type: "layout"; templateId: string; nodeId: string; value: unknown }
   | {
@@ -102,6 +114,11 @@ export function editBuilderDocument(
 
   if (edit.type === "rename") {
     next.name = edit.name
+  } else if (edit.type === "editable-elements") {
+    // Optional values cleared by the author are omitted from the persisted JSON.
+    next.content.editableElements = JSON.parse(
+      JSON.stringify(themeEditableElementsSchema.parse(edit.value)),
+    )
   } else if (edit.type === "native-overrides") {
     const overrides = themeOverridesSchema.parse(edit.value)
 

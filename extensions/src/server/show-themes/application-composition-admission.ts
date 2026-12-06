@@ -45,6 +45,7 @@ export function admitApplicationComposition(
       candidate.renderer.id ===
       resolveShowTheme({
         selection: document.content.selection,
+        editableElements: document.content.editableElements,
         role: "spectator",
       }).definition.rendererId,
   )
@@ -64,6 +65,7 @@ export function admitApplicationComposition(
   for (const role of ["manager", "player", "spectator"] as const) {
     const theme = resolveShowTheme({
       selection: document.content.selection,
+      editableElements: document.content.editableElements,
       role,
     })
 
@@ -82,6 +84,7 @@ export function admitApplicationComposition(
       if (
         resolveShowTheme({
           selection: document.content.selection,
+          editableElements: document.content.editableElements,
           scope: scope.selection,
           role,
         }).diagnostics.length

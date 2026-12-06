@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Music, Play, Square } from "lucide-react"
+import { ChevronDown, Music, Play, Save, Sparkles, Square, Wand2 } from "lucide-react"
 import {
   BUILT_IN_SOUND_PACKS,
   CUE_IDS,
@@ -731,15 +731,20 @@ export function SoundPackSettings({
           </p>
         )}
         <details
-          className="border-accent rounded-xl border p-3"
+          className="group border-accent rounded-xl border p-3"
           onToggle={(event) => {
             if (!event.currentTarget.open) {
               stopPreview()
             }
           }}
         >
-          <summary className="cursor-pointer text-sm font-semibold">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+            <Music className="size-4 shrink-0" aria-hidden="true" />
             {t("extensions:audioPacks.music")}
+            <ChevronDown
+              className="ms-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
           </summary>
           <div className="mt-3 flex flex-col gap-2">
             {SOUNDTRACK_SLOT_IDS.map((id) =>
@@ -751,15 +756,20 @@ export function SoundPackSettings({
           </div>
         </details>
         <details
-          className="border-accent rounded-xl border p-3"
+          className="group border-accent rounded-xl border p-3"
           onToggle={(event) => {
             if (!event.currentTarget.open) {
               stopPreview()
             }
           }}
         >
-          <summary className="cursor-pointer text-sm font-semibold">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+            <Sparkles className="size-4 shrink-0" aria-hidden="true" />
             {t("extensions:audioPacks.effects")}
+            <ChevronDown
+              className="ms-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
           </summary>
           <div className="mt-3 flex flex-col gap-2">
             {CUE_IDS.filter((id) => id !== "answersMusic").map((id) =>
@@ -770,9 +780,14 @@ export function SoundPackSettings({
                 ),
               ),
             )}
-            <details className="mt-1">
-              <summary className="cursor-pointer text-sm font-medium">
+            <details className="group/anim mt-1">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                <Wand2 className="size-3.5 shrink-0" aria-hidden="true" />
                 {t("extensions:audioPacks.animationEffects")}
+                <ChevronDown
+                  className="ms-auto size-3.5 shrink-0 transition-transform group-open/anim:rotate-180"
+                  aria-hidden="true"
+                />
               </summary>
               <div className="mt-3 flex flex-col gap-2">
                 {SOUND_EFFECT_IDS.map((id) =>
@@ -785,9 +800,14 @@ export function SoundPackSettings({
             </details>
           </div>
         </details>
-        <details className="border-accent rounded-xl border p-3">
-          <summary className="cursor-pointer text-sm font-semibold">
+        <details className="group border-accent rounded-xl border p-3">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+            <Save className="size-4 shrink-0" aria-hidden="true" />
             {t("extensions:audioPacks.saveAs")}
+            <ChevronDown
+              className="ms-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
           </summary>
           {!BUILT_IN_SOUND_PACKS.some((pack) => pack.id === selected.id) &&
             savedPacks.some((pack) => pack.id === selected.id) &&

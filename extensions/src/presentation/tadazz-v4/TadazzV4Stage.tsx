@@ -20,6 +20,7 @@ import {
   useOptionalShowTheme,
   ThemeVisualSlotProvider,
 } from "../show-themes/context"
+import { EditableThemeDecorations } from "../show-themes/EditableThemeDecorations"
 import { themeSlotForStageScene } from "../show-themes/scene"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
@@ -27,6 +28,7 @@ import {
   OriginalThemeScene,
 } from "../original-themes/OriginalThemeScene"
 import "./full-show.css"
+import "../legacy-effects.css"
 import { TadazzV4Motion } from "./motion"
 import {
   pausedCountdownRemainingMsFor,
@@ -606,6 +608,7 @@ export const TadazzV4Stage = forwardRef<
           data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
           data-question-key={data.questionKey ?? ""}
           data-reduced-motion={reducedMotion ? "true" : "false"}
+          data-scene-paused={data.scenePaused ? "true" : "false"}
           style={stageStyle}
           data-testid="tadazz-stage"
         >
@@ -649,6 +652,12 @@ export const TadazzV4Stage = forwardRef<
           {customScreen ? (
             <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
           ) : null}
+          <div
+            className="tzv4-decorations-root"
+            style={{ position: "absolute", inset: 0, zIndex: 7, pointerEvents: "none" }}
+          >
+            <EditableThemeDecorations slot={visualSlot} />
+          </div>
           {overlay as ReactNode}
           <div className="tzv4-fx-root" aria-hidden="true" />
           <div className="tzv4-screen-flash" aria-hidden="true" />

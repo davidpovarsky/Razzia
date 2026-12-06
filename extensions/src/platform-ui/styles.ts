@@ -151,6 +151,7 @@ export const platformComponentCss = `
 .tds-scope.tds-presentation-controls .tds-presentation-control-label{min-width:0}
 .tds-scope.tds-presentation-controls .tds-presentation-control-progress{position:absolute;inset-inline:0;inset-block-end:0;height:3px;background:currentColor;opacity:.45;transform-origin:left center;pointer-events:none}
 .tds-scope.tds-presentation-controls[dir="rtl"] .tds-presentation-control-progress{transform-origin:right center}
+.tds-scope.tds-presentation-controls[dir="rtl"] .tds-presentation-control:is([data-presentation-action="previous"],[data-presentation-action="next"][data-next-state="next"]) .tds-presentation-control-icon svg{transform:scaleX(-1)}
 @media(max-width:40rem){.tds-scope.tds-presentation-controls{gap:4px}.tds-scope.tds-presentation-controls .tds-presentation-control{padding-inline:10px}.tds-scope.tds-presentation-controls .tds-presentation-control-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.tds-scope :is(.tds-spinner,.tds-overlay,.tds-dialog-surface,.tds-menu-surface,.tds-tooltip,[data-platform-motion="feedback"],[data-platform-motion="selection"]){animation:none!important}.tds-scope :is(.tds-button,.tds-switch-thumb,.tds-tab,.tds-card[data-interactive="true"]){transition-duration:.001ms!important}.tds-scope :is(.tds-button:not(:disabled):active,.tds-card[data-interactive="true"]:hover){transform:none}}
 `

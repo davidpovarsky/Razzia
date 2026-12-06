@@ -61,6 +61,7 @@ import {
   Flag,
   FolderOpen,
   Plus,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   Upload,
@@ -1304,7 +1305,10 @@ export const StudioSceneEditor = () => {
       />
 
       <details key={scene.id} className="ux-advanced-options">
-        <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
+        <summary>
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          {t("Advanced options", { ns: "tadazzSite" })}
+        </summary>
         <div className="ux-advanced-content">
           <StudioCardKindBar embedded />
           {/* Answer Recap Settings */}
@@ -1723,7 +1727,7 @@ export const StudioSceneEditor = () => {
                   {overlaysSectionOpen ? (
                     <ChevronDown className="text-muted-foreground size-4" />
                   ) : (
-                    <ChevronRight className="text-muted-foreground size-4" />
+                    <ChevronRight className="text-muted-foreground size-4 rtl:rotate-180" />
                   )}
                   <Sparkles className="text-primary size-3.5" />
                   <span>
@@ -2029,7 +2033,7 @@ export const StudioSceneEditor = () => {
                                 {isExpanded ? (
                                   <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
                                 ) : (
-                                  <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
+                                  <ChevronRight className="text-muted-foreground size-3.5 shrink-0 rtl:rotate-180" />
                                 )}
                                 <span className="min-w-0 flex-1 truncate">
                                   {overlayLabel}
@@ -2975,7 +2979,14 @@ export const StudioSceneEditor = () => {
     <>
       <StudioWorkspaceContent
         inspector={
-          <StudioElementInspector>
+          <StudioElementInspector
+            editableElements={
+              appearance?.document.editableElements ??
+              (defaults.showComposition && admission.status !== "ready"
+                ? []
+                : undefined)
+            }
+          >
             {sceneConfiguration()}
           </StudioElementInspector>
         }
@@ -2983,7 +2994,15 @@ export const StudioSceneEditor = () => {
         <div className="studio-stage-workspace">
           <div aria-hidden="true" />
           <EditorCanvasFrame aspect={previewAspect}>
-            <StudioCanvasEditor disabled={previewEditingLayers}>
+            <StudioCanvasEditor
+              disabled={previewEditingLayers}
+              editableElements={
+                appearance?.document.editableElements ??
+                (defaults.showComposition && admission.status !== "ready"
+                  ? []
+                  : undefined)
+              }
+            >
               {/* Stage Preview Container */}
               <div
                 data-testid="studio-scene-preview-stage"

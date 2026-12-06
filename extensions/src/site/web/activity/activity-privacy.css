@@ -32,6 +32,32 @@
 .activity-privacy-essential {
   color: var(--tds-muted-text);
 }
+.activity-privacy-card summary {
+  display: flex;
+  align-items: center;
+  gap: var(--tds-space-2);
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.activity-privacy-card summary::-webkit-details-marker {
+  display: none;
+}
+.activity-privacy-card summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.activity-privacy-card details[open] summary::after {
+  transform: rotate(225deg);
+}
 .activity-privacy-actions {
   display: flex;
   gap: var(--tds-space-2);

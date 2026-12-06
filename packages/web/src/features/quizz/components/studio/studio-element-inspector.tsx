@@ -9,7 +9,14 @@ import {
 } from "react"
 import { useTranslation } from "react-i18next"
 import { Layers, RotateCcw, X } from "lucide-react"
-import { isQuizExtrasV2, type ThemeElementStyle } from "@razzia/extensions/core"
+import {
+  isQuizExtrasV2,
+  themeElementEffectLabel,
+  type ThemeElementStyle,
+  type ThemeEditableElement,
+} from "@razzia/extensions/core"
+import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
+import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 import { useStudioEditor } from "./studio-editor-context"
 import {
   applyStudioElementStyle,
@@ -18,6 +25,7 @@ import {
   studioElementField,
   studioElementLabel,
   studioElementStyle,
+  studioThemeElement,
   type StudioStyleScope,
 } from "./studio-element-model"
 import "./studio-authoring.css"
@@ -116,7 +124,13 @@ function DraftField({
   )
 }
 
-export function StudioElementInspector({ children }: { children: ReactNode }) {
+export function StudioElementInspector({
+  children,
+  editableElements,
+}: {
+  children: ReactNode
+  editableElements?: readonly ThemeEditableElement[]
+}) {
   const { i18n } = useTranslation()
   const he = i18n.language.startsWith("he")
   const say = (hebrew: string, english: string) => (he ? hebrew : english)
@@ -130,6 +144,8 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     timeline,
     selectedTimelineId,
   } = useStudioEditor()
+  const registry = useInstalledThemeCatalog()
+  const [mediaOpen, setMediaOpen] = useState(false)
   const [tab, setTab] = useState<"content" | "design">("content")
   const [scope, setScope] = useState<StudioStyleScope>("card")
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -149,6 +165,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
 
   if (selectionKey !== previousSelection) {
     setPreviousSelection(selectionKey)
+    setMediaOpen(false)
     setTab(editableContent ? "content" : "design")
   }
 
@@ -227,7 +244,15 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
 
   const { question, scene } = selectedStudioCard(snapshot)
   const field = id ? studioElementField(snapshot, id) : null
-  const style = id ? studioElementStyle(snapshot, id) : {}
+  const declaration = id
+    ? studioThemeElement(snapshot, id, registry, editableElements)
+    : undefined
+  const style = id ? studioElementStyle(snapshot, id, declaration) : {}
+  const dynamic = Boolean(declaration)
+  const unavailable = Boolean(id?.startsWith("theme:") && !declaration)
+  const allowed = (property: keyof ThemeElementStyle) =>
+    !id?.startsWith("theme:") ||
+    Boolean(declaration?.properties.includes(property))
   const candidates = Array.from(
     new Set([
       "title",
@@ -247,7 +272,11 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
         ? ["timer"]
         : []),
       ...(scene && "mediaUrl" in scene ? ["media"] : []),
-      ...canvasElements,
+      ...canvasElements.filter(
+        (element) =>
+          !element.startsWith("theme:") ||
+          studioThemeElement(snapshot, element, registry, editableElements),
+      ),
     ]),
   )
   const save = (value: string) => {
@@ -273,7 +302,14 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     }
 
     editStudioContent((draft) =>
-      applyStudioElementStyle(draft, { id, patch, scope, selectedIds }),
+      applyStudioElementStyle(draft, {
+        id,
+        patch,
+        scope,
+        selectedIds,
+        registry,
+        policy: editableElements,
+      }),
     )
   }
   const numberStyle = ({
@@ -283,41 +319,50 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
     max,
     step = 1,
   }: {
-    name: "fontSize" | "borderRadius" | "opacity"
+    name:
+      | "fontSize"
+      | "borderRadius"
+      | "opacity"
+      | "rotation"
+      | "width"
+      | "offsetX"
+      | "offsetY"
+      | "effectDurationMs"
     label: string
     min: number
     max: number
     step?: number
-  }) => (
-    <DraftField
-      key={`${id}:${name}`}
-      label={label}
-      type="number"
-      value={style[name] ?? ""}
-      placeholder={say("מהערכה", "Theme default")}
-      min={min}
-      max={max}
-      step={step}
-      onCommit={(value) => {
-        const number = Number(value)
+  }) =>
+    allowed(name) ? (
+      <DraftField
+        key={`${id}:${name}`}
+        label={label}
+        type="number"
+        value={style[name] ?? ""}
+        placeholder={say("מהערכה", "Theme default")}
+        min={min}
+        max={max}
+        step={step}
+        onCommit={(value) => {
+          const number = Number(value)
 
-        if (
-          !value.trim() ||
-          !Number.isFinite(number) ||
-          number < min ||
-          number > max
-        ) {
-          return false
-        }
+          if (
+            !value.trim() ||
+            !Number.isFinite(number) ||
+            number < min ||
+            number > max
+          ) {
+            return false
+          }
 
-        appearance({ [name]: number })
+          appearance({ [name]: number })
 
-        return true
-      }}
-    />
-  )
+          return true
+        }}
+      />
+    ) : null
   const label = id
-    ? studioElementLabel(id, he)
+    ? studioElementLabel(id, he, declaration)
     : say("הגדרות המסך", "Screen settings")
 
   return (
@@ -340,7 +385,7 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
           </button>
         </div>
       )}
-      {id && (
+      {id && !unavailable && (
         <>
           <div
             className="studio-property-tabs"
@@ -518,80 +563,111 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 )}
               </>
             )}
-            {tab === "design" && (
+            {tab === "design" && dynamic && (
               <>
-                <div className="studio-property-grid">
-                  <DraftField
-                    label={say("צבע טקסט", "Text color")}
-                    type="color"
-                    value={style.color ?? "#ffffff"}
-                    onCommit={(value) => appearance({ color: value })}
-                  />
-                  <DraftField
-                    label={say("צבע משטח", "Surface color")}
-                    type="color"
-                    value={style.backgroundColor ?? "#30244a"}
-                    onCommit={(value) => appearance({ backgroundColor: value })}
-                  />
-                </div>
-                <div className="studio-property-grid">
-                  {numberStyle({
-                    name: "fontSize",
-                    label: say("גודל טקסט", "Font size"),
-                    min: 10,
-                    max: 180,
-                  })}
-                  {numberStyle({
-                    name: "borderRadius",
-                    label: say("עיגול פינות", "Corner radius"),
-                    min: 0,
-                    max: 80,
-                  })}
-                </div>
-                <div className="studio-property-grid">
+                {allowed("imageUrl") && (
+                  <>
+                    <button
+                      type="button"
+                      className="studio-reset-element"
+                      onClick={() => setMediaOpen(true)}
+                    >
+                      {say("החלפת תמונה", "Replace image")}
+                    </button>
+                    {style.imageUrl && (
+                      <img
+                        src={style.imageUrl}
+                        alt=""
+                        style={{
+                          maxWidth: "100%",
+                          maxHeight: 100,
+                          objectFit: "contain",
+                        }}
+                      />
+                    )}
+                    <MediaLibrary
+                      open={mediaOpen}
+                      onOpenChange={setMediaOpen}
+                      acceptType="image"
+                      onSelect={(item) => {
+                        appearance({ imageUrl: item.url })
+                        setMediaOpen(false)
+                      }}
+                    />
+                  </>
+                )}
+                {allowed("effect") && (
                   <label className="studio-property-field">
-                    <span>{say("משקל", "Weight")}</span>
+                    <span>{say("אפקט", "Effect")}</span>
                     <select
-                      aria-label={say("משקל", "Weight")}
-                      value={style.fontWeight ?? ""}
+                      value={
+                        style.effect &&
+                        declaration?.effects?.includes(style.effect)
+                          ? style.effect
+                          : ""
+                      }
+                      aria-label={say("אפקט", "Effect")}
                       onChange={(event) =>
                         appearance({
-                          fontWeight: event.target
-                            .value as ThemeElementStyle["fontWeight"],
+                          effect: event.target
+                            .value as ThemeElementStyle["effect"],
                         })
                       }
                     >
                       <option value="" disabled>
                         {say("מהערכה", "Theme default")}
                       </option>
-                      {["400", "500", "600", "700", "800", "900"].map(
-                        (value) => (
-                          <option key={value}>{value}</option>
-                        ),
-                      )}
+                      {declaration?.effects?.map((effect) => (
+                        <option key={effect} value={effect}>
+                          {themeElementEffectLabel(effect, he, declaration)}
+                        </option>
+                      ))}
                     </select>
                   </label>
-                  <label className="studio-property-field">
-                    <span>{say("יישור", "Alignment")}</span>
-                    <select
-                      aria-label={say("יישור", "Alignment")}
-                      value={style.textAlign ?? ""}
+                )}
+                {numberStyle({
+                  name: "effectDurationMs",
+                  label: say("משך אפקט (מילישניות)", "Effect duration (ms)"),
+                  min: 250,
+                  max: 10000,
+                  step: 50,
+                })}
+                {allowed("hidden") && (
+                  <label className="studio-property-toggle">
+                    <input
+                      type="checkbox"
+                      checked={!style.hidden}
                       onChange={(event) =>
-                        appearance({
-                          textAlign: event.target
-                            .value as ThemeElementStyle["textAlign"],
-                        })
+                        appearance({ hidden: !event.target.checked })
                       }
-                    >
-                      <option value="" disabled>
-                        {say("מהערכה", "Theme default")}
-                      </option>
-                      <option value="start">{say("התחלה", "Start")}</option>
-                      <option value="center">{say("מרכז", "Center")}</option>
-                      <option value="end">{say("סוף", "End")}</option>
-                    </select>
+                    />
+                    {say("הצג רכיב", "Show element")}
                   </label>
-                </div>
+                )}
+                {numberStyle({
+                  name: "rotation",
+                  label: say("סיבוב", "Rotation"),
+                  min: -180,
+                  max: 180,
+                })}
+                {numberStyle({
+                  name: "width",
+                  label: say("רוחב (%)", "Width (%)"),
+                  min: 10,
+                  max: 100,
+                })}
+                {numberStyle({
+                  name: "offsetX",
+                  label: say("מיקום אופקי", "Horizontal offset"),
+                  min: -40,
+                  max: 40,
+                })}
+                {numberStyle({
+                  name: "offsetY",
+                  label: say("מיקום אנכי", "Vertical offset"),
+                  min: -40,
+                  max: 40,
+                })}
                 {numberStyle({
                   name: "opacity",
                   label: say("אטימות", "Opacity"),
@@ -601,6 +677,115 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 })}
               </>
             )}
+            {tab === "design" &&
+              (!dynamic ||
+                [
+                  "color",
+                  "backgroundColor",
+                  "fontSize",
+                  "borderRadius",
+                  "fontWeight",
+                  "textAlign",
+                ].some((property) =>
+                  declaration?.properties.includes(
+                    property as keyof ThemeElementStyle,
+                  ),
+                )) && (
+                <>
+                  <div className="studio-property-grid">
+                    {allowed("color") && (
+                      <DraftField
+                        label={say("צבע טקסט", "Text color")}
+                        type="color"
+                        value={style.color ?? "#ffffff"}
+                        onCommit={(value) => appearance({ color: value })}
+                      />
+                    )}
+                    {allowed("backgroundColor") && (
+                      <DraftField
+                        label={say("צבע משטח", "Surface color")}
+                        type="color"
+                        value={style.backgroundColor ?? "#30244a"}
+                        onCommit={(value) =>
+                          appearance({ backgroundColor: value })
+                        }
+                      />
+                    )}
+                  </div>
+                  <div className="studio-property-grid">
+                    {numberStyle({
+                      name: "fontSize",
+                      label: say("גודל טקסט", "Font size"),
+                      min: 10,
+                      max: 180,
+                    })}
+                    {numberStyle({
+                      name: "borderRadius",
+                      label: say("עיגול פינות", "Corner radius"),
+                      min: 0,
+                      max: 80,
+                    })}
+                  </div>
+                  <div className="studio-property-grid">
+                    {allowed("fontWeight") && (
+                      <label className="studio-property-field">
+                        <span>{say("משקל", "Weight")}</span>
+                        <select
+                          aria-label={say("משקל", "Weight")}
+                          value={style.fontWeight ?? ""}
+                          onChange={(event) =>
+                            appearance({
+                              fontWeight: event.target
+                                .value as ThemeElementStyle["fontWeight"],
+                            })
+                          }
+                        >
+                          <option value="" disabled>
+                            {say("מהערכה", "Theme default")}
+                          </option>
+                          {["400", "500", "600", "700", "800", "900"].map(
+                            (value) => (
+                              <option key={value}>{value}</option>
+                            ),
+                          )}
+                        </select>
+                      </label>
+                    )}
+                    {allowed("textAlign") && (
+                      <label className="studio-property-field">
+                        <span>{say("יישור", "Alignment")}</span>
+                        <select
+                          aria-label={say("יישור", "Alignment")}
+                          value={style.textAlign ?? ""}
+                          onChange={(event) =>
+                            appearance({
+                              textAlign: event.target
+                                .value as ThemeElementStyle["textAlign"],
+                            })
+                          }
+                        >
+                          <option value="" disabled>
+                            {say("מהערכה", "Theme default")}
+                          </option>
+                          <option value="start">{say("התחלה", "Start")}</option>
+                          <option value="center">
+                            {say("מרכז", "Center")}
+                          </option>
+                          <option value="end">{say("סוף", "End")}</option>
+                        </select>
+                      </label>
+                    )}
+                  </div>
+                  {!dynamic &&
+                    numberStyle({
+                      name: "opacity",
+                      label: say("אטימות", "Opacity"),
+                      min: 0.1,
+                      max: 1,
+                      step: 0.05,
+                    })}
+                </>
+              )}
             {tab !== "content" && (
               <button
                 type="button"
@@ -644,7 +829,16 @@ export function StudioElementInspector({ children }: { children: ReactNode }) {
                 selectElement(element)
               }}
             >
-              {studioElementLabel(element, he)}
+              {studioElementLabel(
+                element,
+                he,
+                studioThemeElement(
+                  snapshot,
+                  element,
+                  registry,
+                  editableElements,
+                ),
+              )}
             </button>
           ))}
         </div>

@@ -3,6 +3,7 @@ import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import {
   useOptionalShowTheme,
+  useThemeEditableElement,
   useThemeVisualSlot,
 } from "../show-themes/context"
 import {
@@ -71,13 +72,16 @@ export function FamilyEmblem({ hero = false }: { hero?: boolean }) {
     theme?.definition.id === "family-mixup"
       ? theme.definition
       : familyMixupTheme
-  const emblem = definition.assets.find(
-    (asset) => asset.id === "family-mixup.family-emblem",
-  )?.url
+  const editable = useThemeEditableElement("theme:family-emblem")
+  const emblem =
+    editable.style?.imageUrl ??
+    definition.assets.find((asset) => asset.id === "family-mixup.family-emblem")
+      ?.url
 
   return (
     <div
       className={`fm-emblem ${hero ? "fm-emblem-hero" : ""}`}
+      {...editable.attributes}
       aria-hidden="true"
     >
       {emblem && <img src={emblem} alt="" />}
@@ -455,15 +459,24 @@ function FamilyFeatureArt({
   paused?: boolean
   celebrate?: boolean
 }) {
+  const trophy = art === "winner" || art === "leaderboard"
+  const editable = useThemeEditableElement(
+    trophy ? "theme:trophy" : "theme:interim-art",
+  )
   if (art === "winner" || art === "leaderboard") {
     return (
       <div
         className="fm-feature-art fm-trophy-art"
+        {...editable.attributes}
         data-family-art={art}
         data-winner-paused={paused}
         aria-hidden="true"
       >
-        <GoldTrophy paused={paused} polished className="fm-gold-trophy" />
+        {editable.style?.imageUrl ? (
+          <img src={editable.style.imageUrl} alt="" />
+        ) : (
+          <GoldTrophy paused={paused} polished className="fm-gold-trophy" />
+        )}
         {celebrate && (
           <div className="fm-trophy-burst" aria-hidden="true">
             {Array.from({ length: 28 }, (_, index) => (
@@ -489,8 +502,13 @@ function FamilyFeatureArt({
   }
 
   return (
-    <div className="fm-feature-art" data-family-art={art} aria-hidden="true">
-      <img src={interimArtwork[art].url} alt="" />
+    <div
+      className="fm-feature-art"
+      {...editable.attributes}
+      data-family-art={art}
+      aria-hidden="true"
+    >
+      <img src={editable.style?.imageUrl ?? interimArtwork[art].url} alt="" />
     </div>
   )
 }

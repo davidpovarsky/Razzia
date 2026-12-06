@@ -136,6 +136,7 @@ export function applicationCompositionRenderer(
   const theme = resolveShowTheme({
     selection: defaults?.showTheme ?? resolved.appearance.document.selection,
     role,
+    editableElements: resolved.appearance.document.editableElements,
   })
 
   if (

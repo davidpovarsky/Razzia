@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Pause, Play, Square, Volume2, VolumeX, X } from "lucide-react"
+import { ChevronDown, Pause, Pencil, Play, Square, Volume2, VolumeX, X } from "lucide-react"
 import NativeButton from "@razzia/web/components/Button"
 import {
   mediaLibraryMetadataSchema,
@@ -71,9 +71,14 @@ function MetadataEditor({
   }
 
   return (
-    <details className="border-accent mt-3 border-t pt-3">
-      <summary className="text-foreground cursor-pointer text-sm font-semibold">
+    <details className="group border-accent mt-3 border-t pt-3">
+      <summary className="text-foreground flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        <Pencil className="size-4 shrink-0" aria-hidden="true" />
         {t("extensions:mediaLibrary.editMetadata")}
+        <ChevronDown
+          className="ms-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
       </summary>
       <div className="mt-3 space-y-3">
         <label className="block text-sm">

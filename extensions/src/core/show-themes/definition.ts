@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { familyMixupEditableElements } from "./family-mixup-editable-elements"
 import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
 import { runtimePinSchema, sandboxDefinitionSchema } from "../packages/protocol"
 import {
@@ -10,6 +11,8 @@ import {
   SHOW_THEME_ROLES,
   SHOW_THEME_SLOTS,
   themeAssetUrlSchema,
+  themeEditableElementsSchema,
+  type ThemeEditableElement,
   themeInheritanceSchema,
   themeIdSchema,
   themeVersionSchema,
@@ -187,6 +190,7 @@ export const showThemeDefinitionSchema = z
         "dark-on-light-with-selected-outline",
       ]),
     }),
+    editableElements: themeEditableElementsSchema.optional(),
     slots: z.record(z.enum(SHOW_THEME_SLOTS), slot),
     audioEvents: z.record(z.enum(SHOW_THEME_AUDIO_EVENTS), audioEvent),
     choreographyCues: z
@@ -279,6 +283,28 @@ export const showThemeDefinitionSchema = z
       }
     }
 
+    for (const element of theme.editableElements ?? []) {
+      if (!element.placement) continue
+      if (
+        ![
+          "tadazz-classic-stage",
+          "tadazz-original-stage",
+          "razzia-native-stage",
+        ].includes(theme.rendererId) ||
+        (element.placement.assetId &&
+          !theme.assets.some(
+            (asset) =>
+              asset.id === element.placement?.assetId && asset.kind === "image",
+          ))
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message:
+            "Editable decoration requires a cinematic renderer and declared image asset",
+          path: ["editableElements", element.id, "placement"],
+        })
+      }
+    }
     const assetIds = new Set(theme.assets.map((a) => a.id))
     const variantIds = new Set<string>()
     for (const item of theme.assets) {
@@ -511,4 +537,81 @@ export function showThemeText(
     definition.localizations?.en[key] ??
     fallback(key)
   )
+}
+
+/** Published composition policy may lock native opt-ins or add bounded decorative image layers.
+ * Never changes the original manifest identity, registry, gameplay bindings or renderer. */
+export function defaultEditableElements(
+  definition: ShowThemeDefinition,
+): readonly ThemeEditableElement[] {
+  if (definition.editableElements) return definition.editableElements
+  return definition.id === "family-mixup" &&
+    definition.rendererId === "tadazz-original-stage"
+    ? familyMixupEditableElements
+    : []
+}
+
+export function resolveEditableElementPolicy(
+  definition: ShowThemeDefinition,
+  input?: unknown,
+): readonly ThemeEditableElement[] {
+  if (input === undefined) return defaultEditableElements(definition)
+  const policy = themeEditableElementsSchema.parse(input)
+  if (
+    policy.length &&
+    ![
+      "tadazz-classic-stage",
+      "tadazz-original-stage",
+      "razzia-native-stage",
+    ].includes(definition.rendererId)
+  ) {
+    throw new Error("theme-builder:unsupported-editable-renderer")
+  }
+  const allowedDecoration = new Set([
+    "imageUrl",
+    "effect",
+    "effectDurationMs",
+    "hidden",
+    "rotation",
+    "width",
+    "opacity",
+    "offsetX",
+    "offsetY",
+    "backgroundColor",
+    "borderRadius",
+  ])
+  for (const element of policy) {
+    const original = defaultEditableElements(definition).find(
+      (item) => item.id === element.id,
+    )
+    if (original && !original.placement) {
+      if (
+        element.placement ||
+        element.properties.some(
+          (property) =>
+            !original.properties.includes(property) &&
+            !(
+              property === "effectDurationMs" &&
+              original.properties.includes("effect")
+            ),
+        )
+      )
+        throw new Error("theme-builder:unsupported-native-property")
+    } else {
+      if (
+        !element.placement ||
+        element.properties.some((property) => !allowedDecoration.has(property))
+      )
+        throw new Error("theme-builder:unsupported-decoration")
+      if (
+        element.placement.assetId &&
+        !definition.assets.some(
+          (asset) =>
+            asset.kind === "image" && asset.id === element.placement?.assetId,
+        )
+      )
+        throw new Error("theme-builder:unknown-decoration-asset")
+    }
+  }
+  return policy
 }

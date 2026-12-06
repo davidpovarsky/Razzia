@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { Button, Card, PlatformScope } from "@razzia/extensions/platform-ui"
-import { ShieldCheck, X } from "lucide-react"
+import { FileText, ShieldCheck, X } from "lucide-react"
 import {
   ACTIVITY_PREFERENCE_KEY,
   activityPageKey,
@@ -214,7 +214,10 @@ export function ActivityPrivacy() {
           <p>{t("consentText")}</p>
           <p className="activity-privacy-essential">{t("consentEssential")}</p>
           <details lang={noticeLanguage} dir={dir}>
-            <summary>{notice.heading}</summary>
+            <summary>
+              <FileText size={15} aria-hidden="true" />
+              <span>{notice.heading}</span>
+            </summary>
             <div
               role="region"
               aria-label={notice.heading}

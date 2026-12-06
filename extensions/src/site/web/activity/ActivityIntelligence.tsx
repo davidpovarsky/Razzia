@@ -12,12 +12,14 @@ import {
   ArrowDownToLine,
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
   CircleCheck,
   Clock3,
   CreditCard,
   Filter,
   Gamepad2,
   Globe2,
+  Info,
   Pause,
   Play,
   Radio,
@@ -311,8 +313,9 @@ export function ActivityWorkspace({
           </SiteButton>
           <details className="activity-export">
             <summary>
-              <ArrowDownToLine size={16} />
+              <ArrowDownToLine size={16} aria-hidden="true" />
               {t("export")}
+              <ChevronDown size={14} aria-hidden="true" />
             </summary>
             <div>
               <p>{t("exportDescription")}</p>
@@ -689,7 +692,7 @@ function Overview({
               aria-label={`${t("viewEvents")}: ${t(metric.key)}`}
               onClick={() => drill(metric.event)}
             >
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="site-directional-icon" aria-hidden="true" />
             </SiteButton>
           </Card>
         ))}
@@ -723,7 +726,7 @@ function Overview({
             onClick={() => drill("checkout.succeeded")}
           >
             {t("viewEvents")}
-            <ArrowRight size={16} />
+            <ArrowRight size={16} className="site-directional-icon" aria-hidden="true" />
           </SiteButton>
         </Card>
         <Card className="activity-summary">
@@ -912,7 +915,7 @@ function EventTable({
                 aria-label={`${t("details")}: ${activityEventLabel(event.name, locale)}`}
               >
                 {t("details")}
-                <ArrowRight size={14} />
+                <ArrowRight size={14} className="site-directional-icon" aria-hidden="true" />
               </SiteButton>
             </TableCell>
           </TableRow>
@@ -1048,7 +1051,7 @@ function ActivityEvents({
               disabled={page === 0}
               onClick={() => setCursors((previous) => previous.slice(0, -1))}
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={16} className="site-directional-icon" aria-hidden="true" />
               {t("previous")}
             </SiteButton>
             <SiteButton
@@ -1060,7 +1063,7 @@ function ActivityEvents({
               }}
             >
               {t("next")}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="site-directional-icon" aria-hidden="true" />
             </SiteButton>
           </div>
         </div>
@@ -1184,7 +1187,7 @@ function Customers({
     return (
       <div className="activity-panel">
         <SiteButton variant="ghost" onClick={() => setCustomer(null)}>
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} className="site-directional-icon" aria-hidden="true" />
           {t("backToCustomers")}
         </SiteButton>
         <div className="activity-customer-heading">
@@ -1285,7 +1288,7 @@ function Customers({
             </p>
             <SiteButton variant="secondary" onClick={() => setCustomer(item)}>
               {t("timeline")}
-              <ArrowRight size={15} />
+              <ArrowRight size={15} className="site-directional-icon" aria-hidden="true" />
             </SiteButton>
           </Card>
         ))}
@@ -1388,7 +1391,10 @@ function Funnel({ context }: { context: QueryContext }) {
           </Card>
           <p className="activity-muted">{t("funnelNote")}</p>
           <details className="activity-coverage">
-            <summary>{t("details")}</summary>
+            <summary>
+              <Info size={16} aria-hidden="true" />
+              {t("details")}
+            </summary>
             <p>{query.data.definition}</p>
           </details>
           <Coverage

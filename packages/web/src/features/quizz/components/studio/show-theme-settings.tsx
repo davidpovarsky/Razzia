@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react"
+import { ChevronDown, Palette, SlidersHorizontal, Volume2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import {
   SHOW_THEME_AUDIO_EVENTS,
@@ -144,7 +145,10 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
           </div>
         )}
         <details className="ux-advanced-options">
-          <summary>{t("Advanced options", { ns: "tadazzSite" })}</summary>
+          <summary>
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            {t("Advanced options", { ns: "tadazzSite" })}
+          </summary>
           <div className="ux-advanced-content">
             <Button
               type="button"
@@ -319,9 +323,14 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
         {showPreview && <ShowThemePreview />}
         {!isLegacyShowRollback(defaults) && (
           <>
-            <details className="border-accent rounded-lg border p-3">
-              <summary className="text-foreground cursor-pointer text-sm font-semibold">
+            <details className="group border-accent rounded-lg border p-3">
+              <summary className="text-foreground flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                <Palette className="size-4 shrink-0" aria-hidden="true" />
                 {t("extensions:themes.sections.visuals")}
+                <ChevronDown
+                  className="ms-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
               </summary>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {SHOW_THEME_SLOTS.map((slot) => {
@@ -508,9 +517,14 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                 })}
               </div>
             </details>
-            <details className="border-accent rounded-lg border p-3">
-              <summary className="text-foreground cursor-pointer text-sm font-semibold">
+            <details className="group border-accent rounded-lg border p-3">
+              <summary className="text-foreground flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                <Volume2 className="size-4 shrink-0" aria-hidden="true" />
                 {t("extensions:themes.sections.audio")}
+                <ChevronDown
+                  className="ms-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
               </summary>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {SHOW_THEME_AUDIO_EVENTS.map((event) => (

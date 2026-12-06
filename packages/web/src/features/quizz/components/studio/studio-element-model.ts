@@ -1,6 +1,11 @@
 import { MIN_ANSWERS } from "@razzia/common/constants"
 import {
   isQuizExtrasV2,
+  allowedThemeElementStyle,
+  showThemeRegistry,
+  type ShowThemeRegistry,
+  type ThemeEditableElement,
+  defaultEditableElements,
   resolveQuestionPlayMode,
   isSafeThemeAssetUrl,
   savedThemeScope,
@@ -291,6 +296,7 @@ export function removeStudioAnswer(
 export function studioElementStyle(
   snapshot: StudioSnapshot,
   id: string,
+  declaration?: ThemeEditableElement,
 ): ThemeElementStyle {
   const { extras, item } = selectedStudioCard(snapshot)
   const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
@@ -302,10 +308,32 @@ export function studioElementStyle(
     scope = extras.scenes[item.sceneId]?.themeOverrides
   }
 
-  return {
+  const style = {
     ...theme.overrides.elements?.[id],
     ...savedThemeScope(scope, theme).elements?.[id],
   }
+  if (!declaration) return style
+  return {
+    ...(declaration.defaultEffect ? { effect: declaration.defaultEffect } : {}),
+    ...(declaration.defaultEffectDurationMs
+      ? { effectDurationMs: declaration.defaultEffectDurationMs }
+      : {}),
+    ...allowedThemeElementStyle(id, style, declaration),
+  }
+}
+
+export function studioThemeElement(
+  snapshot: StudioSnapshot,
+  id: string,
+  registry: ShowThemeRegistry = showThemeRegistry,
+  policy?: readonly ThemeEditableElement[],
+) {
+  const { extras } = selectedStudioCard(snapshot)
+  const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const definition = registry.get(theme.id, theme.version)
+  return (
+    policy ?? (definition ? defaultEditableElements(definition) : [])
+  ).find((item) => item.id === id && !item.locked)
 }
 
 export type StudioStyleScope = "card" | "type" | "selected" | "game"
@@ -317,11 +345,15 @@ export function applyStudioElementStyle(
     patch,
     scope,
     selectedIds = [],
+    registry = showThemeRegistry,
+    policy,
   }: {
     id: string
     patch: Partial<ThemeElementStyle> | null
     scope: StudioStyleScope
     selectedIds?: string[]
+    registry?: ShowThemeRegistry
+    policy?: readonly ThemeEditableElement[]
   },
 ) {
   if (!isQuizExtrasV2(snapshot.extras)) {
@@ -330,10 +362,17 @@ export function applyStudioElementStyle(
 
   const { extras, item } = selectedStudioCard(snapshot)
   const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const declaration = studioThemeElement(snapshot, id, registry, policy)
+  if (id.startsWith("theme:") && !declaration) return
+  const validated =
+    patch === null ? null : allowedThemeElementStyle(id, patch, declaration)
+  if (validated && !Object.keys(validated).length) return
   const change = (elements: Record<string, ThemeElementStyle> = {}) => {
     const next = structuredClone(elements)
 
-    if (patch === null) {
+    if (validated === null && id.startsWith("theme:")) {
+      Reflect.deleteProperty(next, id)
+    } else if (validated === null) {
       const { width, offsetX, offsetY } = next[id] ?? {}
       Reflect.deleteProperty(next, id)
 
@@ -345,7 +384,7 @@ export function applyStudioElementStyle(
         next[id] = { width, offsetX, offsetY }
       }
     } else {
-      next[id] = { ...next[id], ...patch }
+      next[id] = { ...next[id], ...validated }
     }
 
     return next
@@ -406,7 +445,12 @@ export function applyStudioElementStyle(
   }
 }
 
-export function studioElementLabel(id: string, he = false): string {
+export function studioElementLabel(
+  id: string,
+  he = false,
+  declaration?: ReturnType<typeof studioThemeElement>,
+): string {
+  if (declaration) return (he && declaration.label.he) || declaration.label.en
   const names: Record<string, [string, string]> = {
     title: ["כותרת", "Title"],
     subtitle: ["כותרת משנה", "Subtitle"],

@@ -16,6 +16,7 @@ import {
   type ShowThemeSlotId,
   createShowThemeRegistry,
   showThemeRegistry,
+  showThemeSelectionSchema,
 } from "../../core/show-themes/index"
 
 import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
@@ -31,6 +32,25 @@ export const ThemeVisualSlotProvider = ThemeVisualSlotContext.Provider
 export const useThemeVisualSlot = () => useContext(ThemeVisualSlotContext)
 
 export const useOptionalShowTheme = () => useContext(ShowThemeContext)
+
+export function useThemeEditableElement(id: string) {
+  const theme = useOptionalShowTheme()
+  const declaration = (
+    theme?.editableElements ?? theme?.definition.editableElements
+  )?.find((item) => item.id === id)
+  const style = declaration ? theme?.elements?.[id] : undefined
+  return {
+    declaration,
+    style,
+    attributes: declaration
+      ? {
+          "data-theme-element": id,
+          "data-studio-element": declaration.locked ? undefined : id,
+          "data-theme-element-effect": style?.effect,
+        }
+      : {},
+  }
+}
 
 export function useShowTheme(
   role: ShowThemeRole = "manager",
@@ -94,6 +114,13 @@ export function useResolvedShowTheme(
       return showThemeRegistry
     }
   }, [installedDefinition])
+  const selected = showThemeSelectionSchema.safeParse(defaults?.showTheme)
+  const policy =
+    selected.success &&
+    composition?.document.selection.id === selected.data.id &&
+    composition.document.selection.version === selected.data.version
+      ? composition.document.editableElements
+      : undefined
   const theme = useMemo(
     () =>
       resolveShowTheme({
@@ -101,8 +128,9 @@ export function useResolvedShowTheme(
         scope,
         role,
         registry,
+        editableElements: policy,
       }),
-    [defaults?.showTheme, scope, role, registry],
+    [defaults?.showTheme, scope, role, registry, policy],
   )
 
   return theme
@@ -114,8 +142,18 @@ export function ShowThemeScope({
 }: PropsWithChildren<{ theme: ResolvedShowTheme }>) {
   const scope = useId().replace(/[^a-zA-Z0-9_-]/gu, "")
   const css = useMemo(
-    () => elementStyleCss(scope, theme.elements),
-    [scope, theme.elements],
+    () =>
+      elementStyleCss(
+        scope,
+        theme.elements,
+        theme.editableElements ?? theme.definition.editableElements,
+      ),
+    [
+      scope,
+      theme.elements,
+      theme.editableElements,
+      theme.definition.editableElements,
+    ],
   )
   return (
     <ShowThemeContext.Provider value={theme}>

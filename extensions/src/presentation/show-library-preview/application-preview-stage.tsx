@@ -156,6 +156,7 @@ function NativeApplicationPreviewStage({
         scope: frame.stagePhase ? undefined : card?.themeOverrides,
         role: frame.role,
         registry,
+        editableElements: frame.appearance?.document.editableElements,
       }),
     [
       frame.show.defaults?.showTheme,
@@ -163,6 +164,7 @@ function NativeApplicationPreviewStage({
       frame.role,
       frame.stagePhase,
       registry,
+      frame.appearance?.document.editableElements,
     ],
   )
   const activeSceneData = useMemo(

@@ -18,6 +18,7 @@ import {
   Settings2,
   Store,
   Users,
+  Wrench,
   X,
 } from "lucide-react"
 import { clearToken, getClientId } from "@razzia/web/lib/session"
@@ -507,7 +508,10 @@ function StudioWorkspace({ account }: { account: Account }) {
                 section === "themes" || section === "clients" ? true : undefined
               }
             >
-              <summary>{t("Advanced tools")}</summary>
+              <summary>
+                <Wrench size={16} aria-hidden="true" />
+                <span>{t("Advanced tools")}</span>
+              </summary>
               {visibleNavigation
                 .filter(([id]) => ["themes", "clients"].includes(id))
                 .map(([id, label, Icon]) => (

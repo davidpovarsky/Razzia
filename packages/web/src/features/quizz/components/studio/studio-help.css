@@ -183,11 +183,32 @@
   border-block-start: 1px solid var(--help-line);
 }
 .studio-help-screen-types summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   min-block-size: 44px;
   padding-block: 10px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+.studio-help-screen-types summary::-webkit-details-marker {
+  display: none;
+}
+.studio-help-screen-types summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.studio-help-screen-types[open] summary::after {
+  transform: rotate(225deg);
 }
 .studio-help-screen-types summary span {
   margin-inline-start: 8px;

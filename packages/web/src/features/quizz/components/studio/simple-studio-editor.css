@@ -321,12 +321,33 @@
   background: #fbfafd;
 }
 .studio-simple-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   min-block-size: 46px;
   padding: 13px 16px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   overflow-wrap: anywhere;
+}
+.studio-simple-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.studio-simple-disclosure > summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.studio-simple-disclosure[open] > summary::after {
+  transform: rotate(225deg);
 }
 .studio-simple-preview-stage {
   inline-size: min(100%, 560px);

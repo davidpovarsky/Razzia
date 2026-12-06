@@ -2,6 +2,7 @@ import { z } from "zod"
 import {
   scopedThemeOverridesSchema,
   showThemeSelectionSchema,
+  themeEditableElementsSchema,
 } from "../show-themes/selection"
 import { canonicalJson, sha256 } from "./digest"
 import { assertBoundedJson, freeze, identifierSchema } from "./primitives"
@@ -13,6 +14,7 @@ export const compositionDocumentSchema = z
     format: z.literal("tadazz-show-composition"),
     schemaVersion: z.literal(1),
     selection: showThemeSelectionSchema,
+    editableElements: themeEditableElementsSchema.optional(),
     composition: themeCompositionSchema,
     scopes: z
       .array(

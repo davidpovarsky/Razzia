@@ -86,6 +86,57 @@ describe("private immutable composition pins", () => {
       "public-brand.png",
     ])
   })
+  it("keeps manager-only dynamic decorations and their overrides out of audience snapshots", () => {
+    const a = appearance()
+    const privateId = "theme:host-badge"
+    const publicId = "theme:audience-badge"
+    a.document.editableElements = [
+      {
+        id: privateId,
+        label: { en: "Host badge" },
+        properties: ["imageUrl"],
+        placement: {
+          imageUrl: "/media/host-only.png",
+          slots: ["question"],
+          roles: ["manager"],
+          x: 5,
+          y: 5,
+          width: 15,
+          height: 15,
+        },
+      },
+      {
+        id: publicId,
+        label: { en: "Audience badge" },
+        properties: ["imageUrl"],
+        placement: {
+          imageUrl: "/media/audience.png",
+          slots: ["question"],
+          roles: ["spectator"],
+          x: 5,
+          y: 5,
+          width: 15,
+          height: 15,
+        },
+      },
+    ]
+    a.document.selection.overrides.elements = {
+      [privateId]: { imageUrl: "/media/host-override.png" },
+      [publicId]: { imageUrl: "/media/audience-override.png" },
+    }
+    const audience = projectApplicationComposition(a, false)
+    expect(
+      audience.document.editableElements?.map((element) => element.id),
+    ).toEqual([publicId])
+    expect(audience.document.selection.overrides.elements).toEqual({
+      [publicId]: { imageUrl: "/media/audience-override.png" },
+    })
+    expect(publicApplicationCompositionMediaNames(a)).toEqual([
+      "audience-override.png",
+      "audience.png",
+    ])
+    expect(projectApplicationComposition(a, true)).toEqual(a)
+  })
   it("duplicates an immutable visual scope without mutating its source or losing an earlier alias", () => {
     const first = "00000000-0000-4000-8000-000000000001",
       second = "00000000-0000-4000-8000-000000000002",

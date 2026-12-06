@@ -10,7 +10,7 @@ import {
   type PropsWithChildren,
 } from "react"
 import { createPortal } from "react-dom"
-import { CircleHelp, Compass, MousePointer2, X } from "lucide-react"
+import { CircleHelp, Compass, Layers, MousePointer2, X } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { getTimelineKindOptions } from "@razzia/extensions/editor"
 import Button from "@razzia/web/components/Button"
@@ -960,6 +960,7 @@ export function StudioHelpProvider({ children }: PropsWithChildren) {
                         data-testid="studio-help-screen-types"
                       >
                         <summary>
+                          <Layers size={16} aria-hidden="true" />
                           {copy.screenTypes}
                           <span>{screenKinds.length}</span>
                         </summary>

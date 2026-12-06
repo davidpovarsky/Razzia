@@ -7,13 +7,16 @@ import {
   type ReactNode,
 } from "react"
 import { useTranslation } from "react-i18next"
+import type { ThemeEditableElement } from "@razzia/extensions/core"
 import { Check, Pencil, RotateCcw, X } from "lucide-react"
+import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 import { useStudioEditor } from "./studio-editor-context"
 import {
   applyStudioElementStyle,
   setStudioElementValue,
   studioElementField,
   studioElementLabel,
+  studioThemeElement,
 } from "./studio-element-model"
 import "./studio-authoring.css"
 
@@ -69,12 +72,15 @@ export function StudioPreviewAdmission({
 export function StudioCanvasEditor({
   children,
   disabled = false,
+  editableElements,
 }: {
   children: ReactNode
   disabled?: boolean
+  editableElements?: readonly ThemeEditableElement[]
 }) {
   const { i18n } = useTranslation()
   const he = i18n.language.startsWith("he")
+  const registry = useInstalledThemeCatalog()
   const {
     selectedElement,
     selectedTimelineId,
@@ -211,6 +217,8 @@ export function StudioCanvasEditor({
         value: String(field.value),
         error: false,
       })
+    } else if (selectedElement?.startsWith("theme:")) {
+      selectElement(selectedElement)
     }
   }
   const commit = (restoreFocus = true) => {
@@ -262,7 +270,15 @@ export function StudioCanvasEditor({
   )
   const field =
     snapshot && draft ? studioElementField(snapshot, draft.id) : null
-  const label = selectedElement ? studioElementLabel(selectedElement, he) : ""
+  const elementLabel = (id: string) =>
+    studioElementLabel(
+      id,
+      he,
+      snapshot
+        ? studioThemeElement(snapshot, id, registry, editableElements)
+        : undefined,
+    )
+  const label = selectedElement ? elementLabel(selectedElement) : ""
   const secondsLabel = he ? "שניות" : "seconds"
   const newlineLabel = he
     ? "Shift+Enter לשורה חדשה"
@@ -392,7 +408,7 @@ export function StudioCanvasEditor({
             height: hover.box.height,
           }}
         >
-          <span>{studioElementLabel(hover.id, he)}</span>
+          <span>{elementLabel(hover.id)}</span>
         </div>
       )}
       {showSelection && box && selectedElement && (
@@ -555,6 +571,8 @@ export function StudioCanvasEditor({
                     id: selectedElement,
                     patch: null,
                     scope: "card",
+                    registry,
+                    policy: editableElements,
                   }),
                 )
               }

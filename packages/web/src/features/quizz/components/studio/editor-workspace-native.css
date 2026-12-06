@@ -267,11 +267,38 @@
   min-width: 0;
 }
 .native-editor-workspace .ux-advanced-options > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   cursor: pointer;
   padding: 14px 0;
   font-size: 13px;
   font-weight: 700;
   color: #49345d;
+}
+.native-editor-workspace .ux-advanced-options > summary::-webkit-details-marker,
+.native-editor-shell .ux-advanced-options > summary::-webkit-details-marker,
+.native-editor-workspace .ux-screen-menu summary::-webkit-details-marker {
+  display: none;
+}
+.native-editor-workspace .ux-advanced-options > summary::after,
+.native-editor-shell .ux-advanced-options > summary::after,
+.native-editor-workspace .ux-screen-menu summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.native-editor-workspace .ux-advanced-options[open] > summary::after,
+.native-editor-shell .ux-advanced-options[open] > summary::after,
+.native-editor-workspace .ux-screen-menu[open] summary::after {
+  transform: rotate(225deg);
 }
 .native-editor-workspace .ux-advanced-content {
   display: flex;
@@ -325,6 +352,10 @@
   font-size: 12px;
 }
 .native-editor-workspace .ux-screen-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   padding: 8px 4px;
   font-size: 12px;
   font-weight: 600;
@@ -350,6 +381,10 @@
   gap: 16px;
 }
 .native-editor-shell .ux-advanced-options > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   cursor: pointer;
   padding: 12px 0;
   font-size: 14px;

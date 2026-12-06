@@ -1,3 +1,4 @@
+import { STAGE_ANIMATION_PRESETS } from "./stage-animation-presets"
 import { backgroundFillSchema, type BackgroundFill } from "./background-fill"
 import type { BackgroundTreatment } from "./background-treatment"
 import {
@@ -330,20 +331,7 @@ export const resolveEffectiveAudioCue = (params: {
 
 // ── 3. Independent Staged Animations ────────────────────────────────────────
 
-export const STAGE_ANIMATION_PRESETS = [
-  "none",
-  "fade",
-  "slide-up",
-  "slide-side",
-  "zoom-soft",
-  "spotlight",
-  "curtain",
-  "pop-bounce",
-  "wobble-settle",
-  "cascade",
-  "fan-flip",
-  "wipe-ripple",
-] as const
+export { STAGE_ANIMATION_PRESETS } from "./stage-animation-presets"
 
 export type StageAnimationPreset = (typeof STAGE_ANIMATION_PRESETS)[number]
 

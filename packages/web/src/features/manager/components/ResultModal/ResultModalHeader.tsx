@@ -24,7 +24,7 @@ const ResultModalHeader = () => {
           title={t("common:previous")}
           className="text-muted-foreground hover:bg-muted rounded p-1 disabled:opacity-30"
         >
-          <ChevronLeft className="size-5" />
+          <ChevronLeft className="size-5 rtl:rotate-180" />
         </button>
         <button
           disabled={questionIndex === total - 1}
@@ -32,7 +32,7 @@ const ResultModalHeader = () => {
           title={t("common:next")}
           className="text-muted-foreground hover:bg-muted rounded p-1 disabled:opacity-30"
         >
-          <ChevronRight className="size-5" />
+          <ChevronRight className="size-5 rtl:rotate-180" />
         </button>
         <button
           onClick={onClose}

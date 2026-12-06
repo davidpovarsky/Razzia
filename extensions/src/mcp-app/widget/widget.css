@@ -136,9 +136,30 @@ textarea {
   padding: 0.8rem;
 }
 .widget-editor summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   cursor: pointer;
   font-weight: 600;
   min-height: 2rem;
+}
+.widget-editor summary::-webkit-details-marker {
+  display: none;
+}
+.widget-editor summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+.widget-editor details[open] > summary::after {
+  transform: rotate(225deg);
 }
 .widget-editor details > * + * {
   margin-top: 0.8rem;

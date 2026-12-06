@@ -1,3 +1,4 @@
+import { Package } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import { packageStyle } from "../../themes/packages"
 import { useSiteText } from "../../locales"
@@ -38,8 +39,11 @@ export function PackageTools(props: {
         }}
       >
         <summary data-testid="package-tools-toggle">
-          <strong>{t("Advanced packages")}</strong>
-          <span>{t("Install and manage game packages.")}</span>
+          <Package size={20} aria-hidden="true" />
+          <div>
+            <strong>{t("Advanced packages")}</strong>
+            <span>{t("Install and manage game packages.")}</span>
+          </div>
         </summary>
         {(loaded || props.file) && (
           <Suspense

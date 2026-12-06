@@ -21,9 +21,18 @@ export const sitePlatformStyle = `
 .tds-scope .site-contact-form{display:grid;gap:var(--tds-space-5);width:100%;max-width:38rem}
 .tds-scope .site-contact-form>.tds-button{justify-self:start}
 .tds-scope .site-package-tools>details{border:1px solid var(--tds-border);border-radius:var(--tds-radius-card);background:var(--tds-surface);padding:var(--tds-space-4)}
-.tds-scope .site-package-tools summary{color:var(--tds-text);min-height:var(--tds-button-min-height);padding:var(--tds-space-2);cursor:pointer}
+.tds-scope .site-package-tools summary{display:flex;align-items:center;gap:var(--tds-space-3);list-style:none;color:var(--tds-text);min-height:var(--tds-button-min-height);padding:var(--tds-space-2);cursor:pointer}
+.tds-scope .site-package-tools summary::-webkit-details-marker{display:none}
+.tds-scope .site-package-tools summary>svg{flex-shrink:0;color:var(--tds-action)}
+.tds-scope .site-package-tools summary::after{content:"";margin-inline-start:auto;width:7px;height:7px;flex-shrink:0;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .16s ease}
+.tds-scope .site-package-tools details[open]>summary::after{transform:rotate(225deg)}
 .tds-scope .site-package-tools summary span{display:block;color:var(--tds-muted-text);font-size:var(--tds-type-label);margin-block-start:var(--tds-space-1)}
 .tds-scope .site-package-tools details[open]>summary{margin-block-end:var(--tds-space-4)}
+.tds-scope .side-advanced{padding-inline:11px;margin-top:var(--tds-space-2)}
+.tds-scope .side-advanced>summary{display:flex;align-items:center;gap:10px;list-style:none;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--tds-muted-text);cursor:pointer}
+.tds-scope .side-advanced>summary::-webkit-details-marker{display:none}
+.tds-scope .side-advanced>summary::after{content:"";margin-inline-start:auto;width:6px;height:6px;flex-shrink:0;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .16s ease}
+.tds-scope .side-advanced[open]>summary::after{transform:rotate(225deg)}
 .tds-scope .site-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--tds-space-5);max-width:72rem}
 .tds-scope .site-account-card{display:grid;gap:var(--tds-space-4)}
 .tds-scope .site-account-card :is(h2,p){margin:0;overflow-wrap:anywhere}

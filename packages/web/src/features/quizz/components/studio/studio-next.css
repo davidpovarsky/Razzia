@@ -1350,20 +1350,33 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
 .studio-next .studio-layer-list > summary,
 .studio-next .studio-full-settings > summary,
 .studio-next .ux-advanced-options > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   font-size: 14px;
   color: var(--sn-ink);
 }
-.studio-next :is(.studio-layer-list, .studio-full-settings) > summary::after {
+.studio-next
+  :is(.studio-layer-list, .studio-full-settings, .ux-advanced-options)
+  > summary::-webkit-details-marker {
+  display: none;
+}
+.studio-next
+  :is(.studio-layer-list, .studio-full-settings, .ux-advanced-options)
+  > summary::after {
   content: "";
   margin-inline-start: auto;
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-bottom: 2px solid currentColor;
-  border-inline-end: 2px solid currentColor;
+  border-right: 2px solid currentColor;
   transform: rotate(45deg);
+  transition: transform 0.16s ease;
 }
 .studio-next
-  :is(.studio-layer-list, .studio-full-settings)[open]
+  :is(.studio-layer-list, .studio-full-settings, .ux-advanced-options)[open]
   > summary::after {
   transform: rotate(225deg);
 }

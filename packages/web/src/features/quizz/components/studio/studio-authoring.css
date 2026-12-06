@@ -381,7 +381,8 @@
   padding-top: 12px;
 }
 .studio-next .studio-layer-list > summary,
-.studio-next .studio-full-settings > summary {
+.studio-next .studio-full-settings > summary,
+.studio-next .ux-advanced-options > summary {
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -391,6 +392,11 @@
   color: #645473;
   list-style: none;
   margin-bottom: 8px;
+}
+.studio-next
+  :is(.studio-layer-list, .studio-full-settings, .ux-advanced-options)
+  > summary::-webkit-details-marker {
+  display: none;
 }
 .studio-next .studio-layer-list > summary > span {
   margin-inline-start: auto;

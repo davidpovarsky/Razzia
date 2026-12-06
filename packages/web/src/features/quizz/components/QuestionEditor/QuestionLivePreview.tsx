@@ -374,7 +374,9 @@ export function QuestionLivePreview({
         : 0
 
   const stageContent = (
-    <StudioCanvasEditor>
+    <StudioCanvasEditor
+      editableElements={appearance?.document.editableElements}
+    >
       <ShowThemeScope theme={theme}>
         <div
           ref={previewRoot}

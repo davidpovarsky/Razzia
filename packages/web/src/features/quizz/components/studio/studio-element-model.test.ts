@@ -296,3 +296,100 @@ describe("single-editor indexed answer removal", () => {
     expect(snapshot.values.questions[0].solutions).toEqual([])
   })
 })
+
+describe("theme-declared dynamic elements", () => {
+  function family() {
+    const snapshot = fixture()
+    if (snapshot.extras.schemaVersion !== 2) throw Error("fixture")
+    snapshot.extras.defaults.showTheme = {
+      id: "family-mixup",
+      version: "1.1.0",
+      overrides: {},
+    }
+    return snapshot
+  }
+  const id = "theme:family-emblem"
+  it("applies image, effect, geometry and visibility as scoped undoable transactions", () => {
+    const before = family()
+    const after = structuredClone(before)
+    applyStudioElementStyle(after, {
+      id,
+      patch: {
+        imageUrl: "/media/new.png",
+        effect: "float",
+        rotation: 15,
+        hidden: true,
+      },
+      scope: "game",
+    })
+    applyStudioElementStyle(after, {
+      id,
+      patch: { hidden: false, effect: "fade" },
+      scope: "card",
+    })
+    expect(isStudioSnapshot(after)).toBe(true)
+    expect(studioElementStyle(after, id)).toMatchObject({
+      imageUrl: "/media/new.png",
+      effect: "fade",
+      rotation: 15,
+      hidden: false,
+    })
+    const history = recordStudioEdit(createStudioHistory(), before, after)
+    const undo = moveStudioHistory(history, after, "undo")!
+    expect(studioElementStyle(undo.snapshot, id)).toEqual({})
+    expect(
+      studioElementStyle(
+        moveStudioHistory(undo.history, undo.snapshot, "redo")!.snapshot,
+        id,
+      ).effect,
+    ).toBe("fade")
+    applyStudioElementStyle(after, { id, patch: null, scope: "card" })
+    expect(studioElementStyle(after, id)).toMatchObject({
+      effect: "float",
+      hidden: true,
+    })
+    applyStudioElementStyle(after, { id, patch: null, scope: "game" })
+    expect(studioElementStyle(after, id)).toEqual({})
+  })
+  it("keeps protected and undeclared values unchanged", () => {
+    const after = family()
+    const before = structuredClone(after)
+    applyStudioElementStyle(after, {
+      id,
+      patch: { color: "#123456" },
+      scope: "game",
+    })
+    applyStudioElementStyle(after, {
+      id: "theme:unknown",
+      patch: { effect: "float" },
+      scope: "card",
+    })
+    applyStudioElementStyle(after, {
+      id,
+      patch: { imageUrl: "javascript:alert(1)" },
+      scope: "card",
+    })
+    expect(after).toEqual(before)
+  })
+  it("supports screen type and explicit selection without modifying unrelated scope", () => {
+    const after = family()
+    if (after.extras.schemaVersion !== 2) throw Error("fixture")
+    applyStudioElementStyle(after, {
+      id,
+      patch: { opacity: 0.6 },
+      scope: "selected",
+      selectedIds: [after.extras.timeline[1].id],
+    })
+    expect(studioElementStyle(after, id)).toEqual({})
+    after.selectedTimelineId = after.extras.timeline[1].id
+    expect(studioElementStyle(after, id).opacity).toBe(0.6)
+    applyStudioElementStyle(after, {
+      id,
+      patch: { rotation: 20 },
+      scope: "type",
+    })
+    expect(studioElementStyle(after, id).rotation).toBe(20)
+    after.selectedTimelineId = after.extras.timeline[0].id
+    expect(studioElementStyle(after, id)).toEqual({ rotation: 20 })
+  })
+})
