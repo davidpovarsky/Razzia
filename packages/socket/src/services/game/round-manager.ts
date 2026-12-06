@@ -1336,7 +1336,8 @@ export class RoundManager {
     socket
       .to(this.opts.gameId)
       .emit(EVENTS.GAME.PLAYER_ANSWER, this.playersAnswers.length)
-    this.opts.players.broadcastCount()
+    // Answer submission does not change room membership. PlayerManager and the
+    // connection lifecycle publish TOTAL_PLAYERS when that count can change.
     this.opts.onAnswerSubmitted?.(player.id, submitted, points)
     this.opts.onPresenceChange?.()
     this.endIfEveryoneAnswered()

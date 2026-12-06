@@ -189,6 +189,14 @@ async function originalRoom() {
   Registry.getInstance().addGame(game)
   liveGames.push(game)
   const presence: HostPresenceSnapshot[] = []
+  const cardinality: number[] = []
+  const answerCounts: number[] = []
+  manager.socket.on(EVENTS.GAME.TOTAL_PLAYERS, (value) =>
+    cardinality.push(value),
+  )
+  manager.socket.on(EVENTS.GAME.PLAYER_ANSWER, (value) =>
+    answerCounts.push(value),
+  )
   manager.socket.on(EVENTS.MANAGER.HOST_PRESENCE, (value) =>
     presence.push(value),
   )
@@ -218,10 +226,38 @@ async function originalRoom() {
     "original voting window",
   )
   await barrier()
-  return { game, manager, members, presence }
+  return { game, manager, members, presence, cardinality, answerCounts }
 }
 
 describe("TQL-11 real observers for coalesced answer presence", () => {
+  it("publishes membership counts only on membership changes while answer ACKs and progress stay immediate", async () => {
+    const { game, manager, members, cardinality, answerCounts } =
+      await originalRoom()
+    expect(cardinality.at(-1)).toBe(3)
+    const before = cardinality.length
+    for (const member of members.slice(0, 2)) {
+      const result = await member.socket
+        .timeout(3000)
+        .emitWithAck(EVENTS.PLAYER.SELECTED_ANSWER, {
+          gameId: game.gameId,
+          data: { answerKeys: [0] },
+        })
+      expect(result.accepted).toBe(true)
+    }
+    await barrier()
+    expect(answerCounts).toEqual([1, 2])
+    expect(cardinality).toHaveLength(before)
+    manager.socket.emit(EVENTS.MANAGER.KICK_PLAYER, {
+      gameId: game.gameId,
+      playerId: members[2].socket.id!,
+    })
+    await untilLive(
+      () => cardinality.at(-1) === 2,
+      "membership count after actual kick",
+    )
+    expect(cardinality).toHaveLength(before + 1)
+  }, 40_000)
+
   it("delivers the latest answer state once and never replays an earlier phase after completion", async () => {
     const { game, manager, members, presence } = await originalRoom()
     const before = presence.length
