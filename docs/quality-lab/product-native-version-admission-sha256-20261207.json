@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "files": [
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-carnival-pop@1.0.0-en-results.png",
+      "bytes": 138453,
+      "sha256": "03d2783acc5006ffadcd8abcfadc641fb51554d3296a87b5d5500720915853a3"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-carnival-pop@1.0.0-en-voting.png",
+      "bytes": 143159,
+      "sha256": "cb258e221abd19eb83b5d89a300e879503dd86017e85bc4011381f8212cc43e4"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-carnival-pop@1.0.0-he-results.png",
+      "bytes": 140340,
+      "sha256": "d13e8294f037cb55d61b5b01d50849e35aa2d2bb2f06bca4046b90e65e4f8fe8"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-carnival-pop@1.0.0-he-voting.png",
+      "bytes": 144194,
+      "sha256": "380ab2811e38be4cacd4a893cebc31362a8a410609f74103be4ccb553a5e8bac"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-carnival-pop@1.0.0-version-admission.json",
+      "bytes": 32890,
+      "sha256": "c1b13b8fc747a829fae33916b7899dce4487d291b15bf13ae09e4686214e5b4c"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-crystal-future@1.0.0-en-results.png",
+      "bytes": 256140,
+      "sha256": "6d21bc16b56a1207e3ef005ef68180ab23c7e603eae552ea96bfa6cec24c3400"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-crystal-future@1.0.0-en-voting.png",
+      "bytes": 234874,
+      "sha256": "b1c9a63b2ec9b91c4d6074f9f86c0b337edd4c670348f0721671a90a61769045"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-crystal-future@1.0.0-he-results.png",
+      "bytes": 258080,
+      "sha256": "ae21181daef70262c77c8cec2c8b9ed03d758adc0326bbc4b067d60ca1af989a"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-crystal-future@1.0.0-he-voting.png",
+      "bytes": 237649,
+      "sha256": "2607169170ce2a5f34e8055ea38e784e201e1a22b73e7c0b5a49b6240ab7340e"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-crystal-future@1.0.0-version-admission.json",
+      "bytes": 33215,
+      "sha256": "af3359cd12517ee086bfae3432271608947415b3661c71cc52fa09401819f20e"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.0.0-en-results.png",
+      "bytes": 232830,
+      "sha256": "58599175ab995c2ea1ed9a13fb4f844ec2e57a6521267bdee5b1d8d09330a9e2"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.0.0-en-voting.png",
+      "bytes": 227171,
+      "sha256": "e2578491cca25d7c23b42ef59d19999f6792bfb6392ace0713dfa888deb5a801"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.0.0-he-results.png",
+      "bytes": 232574,
+      "sha256": "09e2552533a2106753093849686fd8981a3394caded0ccd32f3b25a4471c9ec0"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.0.0-he-voting.png",
+      "bytes": 226833,
+      "sha256": "70cff95c0aaa5bbda6b106777d01f51fa2ef21035af8b5a37560149add59e275"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.0.0-version-admission.json",
+      "bytes": 33052,
+      "sha256": "caad9f1c27596553ebe2b8de7cd3e7866296d87293d9c3ef29a4c2fee031ad3d"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.1.0-en-results.png",
+      "bytes": 232830,
+      "sha256": "58599175ab995c2ea1ed9a13fb4f844ec2e57a6521267bdee5b1d8d09330a9e2"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.1.0-en-voting.png",
+      "bytes": 227434,
+      "sha256": "078714b48d2d97805bbee9a707aa0828852edab273aa8d25425849b20ac0c3a9"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.1.0-he-results.png",
+      "bytes": 232574,
+      "sha256": "09e2552533a2106753093849686fd8981a3394caded0ccd32f3b25a4471c9ec0"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.1.0-he-voting.png",
+      "bytes": 226836,
+      "sha256": "85052dd0205894523d4b5f30e24d711dc0044a423429e5ee5ce9dcc6c290a9ab"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.1.0-version-admission.json",
+      "bytes": 33041,
+      "sha256": "e86983019c58042cc87e1c25888f858d568cb916fb6fdeb65def46644213d363"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.0.0-en-results.png",
+      "bytes": 194777,
+      "sha256": "997fa89d3e19fd98c7713c4a6a992ee296776c203c17e86143bbbc058212bb18"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.0.0-en-voting.png",
+      "bytes": 194389,
+      "sha256": "a0507120fd2983b0c38457edfd8709f9dbc8e3abc7507e80e6b50fbe1410d90b"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.0.0-he-results.png",
+      "bytes": 197552,
+      "sha256": "88bf50ecbaaea52d0da72099009185c19b7daa1a8f61979024cff0cbf58562ea"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.0.0-he-voting.png",
+      "bytes": 196861,
+      "sha256": "3f2299a3f9f9103d50aaf64faa807804caaadd50697e2e05c614e78d93783da9"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.0.0-version-admission.json",
+      "bytes": 33481,
+      "sha256": "6e16cdef56dc500d15c9769c1ca679d0965565c36abbe17c5f7626b9ffdb6999"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.1.0-en-results.png",
+      "bytes": 582186,
+      "sha256": "ad0c6ea66e96d9abcc19f62321a87e98a1330a649d991ff47a95232e2069ee41"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.1.0-en-voting.png",
+      "bytes": 571423,
+      "sha256": "2f4e8b425501fd8ea4ecaf130f2f61e9af8ceb15963b5dd2e7743c2d6bc9294a"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.1.0-he-results.png",
+      "bytes": 581793,
+      "sha256": "338b1f236d48a8bcdae32704c22bb13e26b84719dceeac0ba6258cf303847b6a"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.1.0-he-voting.png",
+      "bytes": 570931,
+      "sha256": "f1036fb811fd80684bae995d0895e7cca00aadefa904562fef4d9184b498c31c"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.1.0-version-admission.json",
+      "bytes": 33480,
+      "sha256": "5aa14712f9128d1345baf8e605a8dc91ed773f245dd4febc6c884748798abeee"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.0.0-en-results.png",
+      "bytes": 177566,
+      "sha256": "8ed68d8e9dc1fcff5d250bf5dd0729fe81877292eb7000ba9ce4e4266452f297"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.0.0-en-voting.png",
+      "bytes": 181202,
+      "sha256": "44065a63cca2f54be3624fc46bcce9f9c261c4fb82f0018dca5bf10fadea40cb"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.0.0-he-results.png",
+      "bytes": 180573,
+      "sha256": "900283cae1aa6f38965b63fb2737d268eb098d1734e0ed92e067384d316dce15"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.0.0-he-voting.png",
+      "bytes": 183688,
+      "sha256": "ba620e8da6505a8132bf2ac5260ad8759d7f55f7994dd39d0913775e5ee562c9"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.0.0-version-admission.json",
+      "bytes": 32900,
+      "sha256": "dafc79c48cd648cb6ce38a1e762e1da3640fcd05f1c0571c609c702587064870"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.1.0-en-results.png",
+      "bytes": 437566,
+      "sha256": "cb3ad3c6ddeb8f4ae0e89c243a0af688ac1a330f218b12d163bbc7bbd26e4198"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.1.0-en-voting.png",
+      "bytes": 439368,
+      "sha256": "06078ffbb61aa537d79dd1a8cbb16a1307bb3201c043f25d1bf0dc5af809b89c"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.1.0-he-results.png",
+      "bytes": 436919,
+      "sha256": "e5c64e7acb645b0e6e5d4ba646df590fce94cf608d35f29442f4ab6649fa1379"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.1.0-he-voting.png",
+      "bytes": 438609,
+      "sha256": "456ee566d3ec61b600aa05dfd1f4646afb4e3551405ca0eaf52bd37e433e9187"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.1.0-version-admission.json",
+      "bytes": 32900,
+      "sha256": "6108392c6a660895c486a20720cb0dc97f4176f7308535174774ff18b49a441e"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.0.0-en-results.png",
+      "bytes": 159869,
+      "sha256": "25feeee5eadc027594827c63370612f8676214cf9fea3f8c211e4c4c08e8f725"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.0.0-en-voting.png",
+      "bytes": 146173,
+      "sha256": "39206f5e091811be7e98ecff81f2497aaeb8d71d7a496b85aacbccdc7aba74a2"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.0.0-he-results.png",
+      "bytes": 162427,
+      "sha256": "577b6110c33666b35961006266ac6c31358751e1890d456f5be36acf3e173c9f"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.0.0-he-voting.png",
+      "bytes": 148127,
+      "sha256": "97ab69946faa0ccae0d8c084b8e662d6f25fb829f72be532ad5752aeabfcef82"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.0.0-version-admission.json",
+      "bytes": 32701,
+      "sha256": "f2b3d25fa003ceae2defe6a9f18bc9fd1bf9a6adfa32838f52e6bc5e1282d299"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.1.0-en-results.png",
+      "bytes": 475176,
+      "sha256": "a2110b3c131069b47df99b7c05543b1f8cb2934cc5dd952216559686f4d93f66"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.1.0-en-voting.png",
+      "bytes": 466790,
+      "sha256": "eaf33fe32efa463f646bc18f13dc3672d8e986ccfeb64b4a2eee2746875244cc"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.1.0-he-results.png",
+      "bytes": 474047,
+      "sha256": "9aaee4e39748a390b5f608d7b9277cc973474ad4c6fc8fb50c19d6c278915988"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.1.0-he-voting.png",
+      "bytes": 466469,
+      "sha256": "8208dbad6994e10c6bfefc722f1dca454eeedbd7957d1cc76dee989787bf793a"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.1.0-version-admission.json",
+      "bytes": 32701,
+      "sha256": "c611635f45824b742168a372904bc5b377eb70aee512f9a76a6d33353124eb86"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-razzia-original@1.0.0-en-results.png",
+      "bytes": 28790,
+      "sha256": "615cb675ec9c3588d84b428429bf77576c6b6a58d9a3ec578f3d9009bd2efa74"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-razzia-original@1.0.0-en-voting.png",
+      "bytes": 19111,
+      "sha256": "edd341e86d80f85bae26d4367b580f9d0d96f1745cec89794ad5718cb1213dc8"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-razzia-original@1.0.0-he-results.png",
+      "bytes": 27829,
+      "sha256": "a9fa1512845ea12283af8256635f84b041526571bc0dfe7bbb4579dec30a0460"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-razzia-original@1.0.0-he-voting.png",
+      "bytes": 19097,
+      "sha256": "faeac2c26d38fdcdc025ccc34d117f6134a4b051f813dcc9b85d6898e1c6a334"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-razzia-original@1.0.0-version-admission.json",
+      "bytes": 33506,
+      "sha256": "a5543ad991671bf9e14eae53d571253d03425a252b044f3e92f33e8773d6cf7f"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.0.0-en-results.png",
+      "bytes": 131593,
+      "sha256": "a8ba182608b04319260d2baadeb8220fd1cba00d1da3854fc0c36fd53ee3c889"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.0.0-en-voting.png",
+      "bytes": 134508,
+      "sha256": "5ffc0ccf1395710a22ab95565e08178a5689bc491fda9e0794fb0ddb83c0bc4a"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.0.0-he-results.png",
+      "bytes": 133111,
+      "sha256": "9e6ac978313a37315c6692a80d2c777c9e504d42c75c92aa19528a17fc9f6a4c"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.0.0-he-voting.png",
+      "bytes": 135459,
+      "sha256": "f4896c8fe415d9c1b9051e26b87b8532b5ef42f0dc1fb3b8745d50117346fa12"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.0.0-version-admission.json",
+      "bytes": 32059,
+      "sha256": "0b546d3695b7ca6427474cd0d38c9b6ee7adfd8fedfecb5d532f66359c654205"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.1.0-en-results.png",
+      "bytes": 507630,
+      "sha256": "f8511a5bd6d602275e9a3625d1624592ed34edc4a8850847e7e7f46ade6a0660"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.1.0-en-voting.png",
+      "bytes": 494655,
+      "sha256": "4f556610acbb50469cbf5cb6b811c71c267a18b9e2ce0623aafe2f461e0a4353"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.1.0-he-results.png",
+      "bytes": 507064,
+      "sha256": "60778f06c2b27819a7c87ab048708e513a6801f7a3b1c40c19f3acd03c983fec"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.1.0-he-voting.png",
+      "bytes": 494228,
+      "sha256": "8141abf4cc4968d77003dac949dde41f6d1061eaa47b56aef7724059534e3440"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.1.0-version-admission.json",
+      "bytes": 32057,
+      "sha256": "f89821dd065cafa58b07aaf0bc22624b0096543d0bd4529dd8b0c77e62436160"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.0.0-en-results.png",
+      "bytes": 168277,
+      "sha256": "70dfe752d3e6fce0df0437428e38fe30a196ea17a8059566a3119829ba9e6516"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.0.0-en-voting.png",
+      "bytes": 143524,
+      "sha256": "034bba432dffc9964fe3376ec41c3808eb2d09781031a7b153d4e3ee5ba75dd9"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.0.0-he-results.png",
+      "bytes": 171585,
+      "sha256": "f796da922a59ea25f3a08b21821b083a34504fcd474e1ec1b6d5759a1584a523"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.0.0-he-voting.png",
+      "bytes": 147100,
+      "sha256": "4398e156d58587bb0ae5675495f89eba95a571ab7ae95c0bf25b6a305a0b756f"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.0.0-version-admission.json",
+      "bytes": 32495,
+      "sha256": "95dc3ef3a00890a505aba6621e98d70b245464762ffd8c05a287dfcd2adcbb5e"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.1.0-en-results.png",
+      "bytes": 449780,
+      "sha256": "faadb3df025f31f81e6e59625da2a2e1828525bd702515d71a31cf5c8d0a819b"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.1.0-en-voting.png",
+      "bytes": 452069,
+      "sha256": "39be716cb8f0152663dfaf743dd9e34213f6a60c19cdfc31dcc8e1cbf16d46a6"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.1.0-he-results.png",
+      "bytes": 448909,
+      "sha256": "65d0a185743119342d3a67771a96002a71769e7a9a1cab8b42f84c1128895948"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.1.0-he-voting.png",
+      "bytes": 450823,
+      "sha256": "9076f34f2c7898672fe9ec07f455a6d6ecf7302efa217684de9f7dd14038de96"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.1.0-version-admission.json",
+      "bytes": 32505,
+      "sha256": "02f059b08864b1a24f198f23667bbbcedabad47489cf9d982abf7b98909aa34c"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.0.0-en-results.png",
+      "bytes": 141288,
+      "sha256": "44399c8c2693a36f4fd3a92ee88ba93d1127ebc61f36d5e549e7aafc6ea428bc"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.0.0-en-voting.png",
+      "bytes": 123133,
+      "sha256": "fc5807ac0435d34ce01a94152f3a426624cdec2f06c8c53869c2d84aabd83ba9"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.0.0-he-results.png",
+      "bytes": 139230,
+      "sha256": "cfe4d3dbc520083dd73a4f8a7ab8393c0482b2c8d2d6e06bc45eadc5a6d8d753"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.0.0-he-voting.png",
+      "bytes": 122357,
+      "sha256": "42ddd3c65486ae660c7badb2c7292da3adb4b2c275058c55a677120fa53bfd73"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.0.0-version-admission.json",
+      "bytes": 32893,
+      "sha256": "a8d1641995d43cb0936db6a816db6ee1e500f1ea9dcf483f54a5b5587e6c7ce2"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.1.0-en-results.png",
+      "bytes": 544749,
+      "sha256": "d5987bc0e0211c4702b327fe56a510c1e2dc544fd359a3b92c971e3fbf689fef"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.1.0-en-voting.png",
+      "bytes": 533920,
+      "sha256": "db3342676e3292369db1482c30017883ee9641dc1a2166d6917e544048f7fbea"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.1.0-he-results.png",
+      "bytes": 544253,
+      "sha256": "9eb208addd62b99ede560484a1d1300ea86b67badea5aed22167fc5690ffdfd8"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.1.0-he-voting.png",
+      "bytes": 533348,
+      "sha256": "350ddbafea27a8fd48fbec36d16c89ea9c4bcb02935f63beb7ffd90af28eca80"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.1.0-version-admission.json",
+      "bytes": 32877,
+      "sha256": "1a3c0de15d1bf0303d8c6262602f9ca136ebb2a67b7af347c8329e13e3b95104"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-tadazz-classic@1.0.0-en-results.png",
+      "bytes": 407067,
+      "sha256": "66cf8beb0630daaf948b588c14399c4c81e95fa4e3a6babc4e458854fd835011"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-tadazz-classic@1.0.0-en-voting.png",
+      "bytes": 390653,
+      "sha256": "33457690c9c9b83fe8269066ae5f2ba03cc2c201f0bcc257102ff3d7c2e4697d"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-tadazz-classic@1.0.0-he-results.png",
+      "bytes": 407229,
+      "sha256": "5a36674abf9773dcc165bc5901ba8bd24f2a7091ca97ebb6194d469e34dab270"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-tadazz-classic@1.0.0-he-voting.png",
+      "bytes": 390705,
+      "sha256": "01476d3e9d601fd35a2dbff646948928e07a5b5b13dda3aa2f41da6a03741927"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-tadazz-classic@1.0.0-version-admission.json",
+      "bytes": 33373,
+      "sha256": "ae0884d7e8da266708912ba8d4d6de489309b6b3391b27cb9ac0d9ec8dd189af"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/progress.json",
+      "bytes": 1729599,
+      "sha256": "eda813dbece395f02095f74c343f3d39d3e23cd49dff3c162a5f08caec39b1a8"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/receipt.json",
+      "bytes": 1773705,
+      "sha256": "c3d8c198f0a484276b4b22c9a5346a4c366f5f79e934782617a410ad16d5035e"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/runner-receipt.json",
+      "bytes": 1840,
+      "sha256": "afe56d774c33ae8e8c405b677b8e7758d15c5ce422346e58b3ab6d9b679ef627"
+    },
+    {
+      "path": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/runner.log",
+      "bytes": 114747,
+      "sha256": "8e1dbf48c5c53aaf3b25b999956974d9b172b3ef7f32d53ab3690675eb225bb5"
+    },
+    {
+      "path": "docs/quality-lab/product-native-version-admission-20261207.md",
+      "bytes": 2810,
+      "sha256": "add51a2380d2c89471c42a365ad615f8867681ae961b72277d3ac0db74fd2828"
+    },
+    {
+      "path": "docs/quality-lab/product-native-version-admission-results-20261207.json",
+      "bytes": 18405,
+      "sha256": "102503afc27cb7ba35ab132a820253df58d198a8476665ab406af111a01ea269"
+    }
+  ]
+}

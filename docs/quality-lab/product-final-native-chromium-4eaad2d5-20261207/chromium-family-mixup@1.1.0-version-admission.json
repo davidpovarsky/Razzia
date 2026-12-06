@@ -1,0 +1,1049 @@
+{
+  "engine": "chromium",
+  "theme": "family-mixup@1.1.0",
+  "check": "MCP exact version admission, localized five-phase rendering and actual native audio",
+  "ref": {
+    "id": "family-mixup",
+    "version": "1.1.0"
+  },
+  "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+  "rendererId": "tadazz-original-stage",
+  "status": "PASS",
+  "claim": "Isolated original issuer/MCP/AppBridge/native iframe; not production or human listening",
+  "checks": [
+    {
+      "name": "he: question exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "he: answerCards exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "he: voting exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "he: voteLocked exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "he: results exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "he: no native playback before explicit user gesture",
+      "passed": true
+    },
+    {
+      "name": "he: native play promise resolves after the user action",
+      "passed": true
+    },
+    {
+      "name": "he: decoded native media advances at nonzero volume",
+      "passed": true
+    },
+    {
+      "name": "he: at most one looped background owner",
+      "passed": true
+    },
+    {
+      "name": "he: decoded soundtrack matches the admitted current-phase URL",
+      "passed": true
+    },
+    {
+      "name": "he: explicit mute silences native media",
+      "passed": true
+    },
+    {
+      "name": "he: explicit unmute restores native playback",
+      "passed": true
+    },
+    {
+      "name": "he: changing the host tool releases native playback",
+      "passed": true
+    },
+    {
+      "name": "en: question exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "en: answerCards exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "en: voting exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "en: voteLocked exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "en: results exact theme/version/digest and visible native stage",
+      "passed": true
+    },
+    {
+      "name": "en: no native playback before explicit user gesture",
+      "passed": true
+    },
+    {
+      "name": "en: native play promise resolves after the user action",
+      "passed": true
+    },
+    {
+      "name": "en: decoded native media advances at nonzero volume",
+      "passed": true
+    },
+    {
+      "name": "en: at most one looped background owner",
+      "passed": true
+    },
+    {
+      "name": "en: decoded soundtrack matches the admitted current-phase URL",
+      "passed": true
+    },
+    {
+      "name": "en: explicit mute silences native media",
+      "passed": true
+    },
+    {
+      "name": "en: explicit unmute restores native playback",
+      "passed": true
+    },
+    {
+      "name": "en: changing the host tool releases native playback",
+      "passed": true
+    },
+    {
+      "name": "Draft content and revision remain unchanged",
+      "passed": true
+    }
+  ],
+  "phases": [
+    {
+      "locale": "he",
+      "lang": "he",
+      "dir": "rtl",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 388,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "frameDigest": "77905b53b047fe19de015ffa05b9725ce796e50cf8cb38ed122baf5bca86ab33"
+    },
+    {
+      "locale": "he",
+      "lang": "he",
+      "dir": "rtl",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 388,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "frameDigest": "839201f53f23aee069fb7626d1d0f59af92265dd355ef9957c23568689213d2d"
+    },
+    {
+      "locale": "he",
+      "lang": "he",
+      "dir": "rtl",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 388,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "frameDigest": "2443db573e0c0de013c1cf5b6254d14936e586be48b12b90957a92a46c664ad2"
+    },
+    {
+      "locale": "he",
+      "lang": "he",
+      "dir": "rtl",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 388,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "frameDigest": "6ac75f7b5ed53fbfb44d924ca2adf5c43b3977d5fc22004085ad7f6220047139"
+    },
+    {
+      "locale": "he",
+      "lang": "he",
+      "dir": "rtl",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 388,
+        "y": 394.84375,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "frameDigest": "ba9336cfc5d9d6bd23ee6f3e0756b474df71e9e9a6f2f135bbb129696c796c77"
+    },
+    {
+      "locale": "en",
+      "lang": "en",
+      "dir": "ltr",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "kind": "question",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 68,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:question",
+      "frameDigest": "f19dc7e2098fa2509e0b42270a72e89f578ee4e37ce61d930cb86803a1d2a104"
+    },
+    {
+      "locale": "en",
+      "lang": "en",
+      "dir": "ltr",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "kind": "answerCards",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 68,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:answerCards",
+      "frameDigest": "726686df3c59f5381d53fda2b84b0993ee0d112b3b9470b9f49024e5698b6298"
+    },
+    {
+      "locale": "en",
+      "lang": "en",
+      "dir": "ltr",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "kind": "voting",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 68,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voting",
+      "frameDigest": "2e10e54617260520786a7b4ff11cb58bb8a5b837bec924916a173aecfd64b58e"
+    },
+    {
+      "locale": "en",
+      "lang": "en",
+      "dir": "ltr",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "kind": "voteLocked",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 68,
+        "y": 398.25,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:voteLocked",
+      "frameDigest": "f2ba1f604c5f9d497e56e02ad572af161ffe484efbf4a6aed9fec21e3131438b"
+    },
+    {
+      "locale": "en",
+      "lang": "en",
+      "dir": "ltr",
+      "chapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "kind": "results",
+      "themeId": "family-mixup",
+      "bounds": {
+        "x": 68,
+        "y": 394.84375,
+        "width": 824,
+        "height": 463.5
+      },
+      "theme": {
+        "id": "family-mixup",
+        "version": "1.1.0",
+        "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+        "audio": {},
+        "rendererId": "tadazz-original-stage",
+        "slots": {
+          "firstPaint": {
+            "variantId": "family-mixup.firstPaint.default"
+          },
+          "opening": {
+            "variantId": "family-mixup.opening.default"
+          },
+          "lobby": {
+            "variantId": "family-mixup.lobby.default"
+          },
+          "question": {
+            "variantId": "family-mixup.question.default"
+          },
+          "answerCards": {
+            "variantId": "family-mixup.answerCards.default"
+          },
+          "voting": {
+            "variantId": "family-mixup.voting.default"
+          },
+          "timer": {
+            "variantId": "family-mixup.timer.default"
+          },
+          "voteLock": {
+            "variantId": "family-mixup.voteLock.default"
+          },
+          "resultsReveal": {
+            "variantId": "family-mixup.resultsReveal.default"
+          },
+          "leaderboard": {
+            "variantId": "family-mixup.leaderboard.default"
+          },
+          "rankUpdate": {
+            "variantId": "family-mixup.rankUpdate.default"
+          },
+          "zzTransition": {
+            "variantId": "family-mixup.zzTransition.default"
+          },
+          "interlude": {
+            "variantId": "family-mixup.interlude.default"
+          },
+          "closing": {
+            "variantId": "family-mixup.closing.default"
+          },
+          "personalResult": {
+            "variantId": "family-mixup.personalResult.default"
+          }
+        }
+      },
+      "selectedChapterId": "preview-card-a0ebd613d79b925ab08a3ce1d37d06ac9d526df4c53d4d5b47c979e5796e4ce1:results",
+      "frameDigest": "ab42560d14ba062b132492af4e4527f35e6aacfbd48d5d7f425958e349271e43"
+    }
+  ],
+  "audio": [
+    {
+      "expectedMusicUrl": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+      "locale": "he",
+      "beforeGesture": [],
+      "preGestureCalls": [],
+      "first": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.089372,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "second": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.260631,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "advanced": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.260631,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "calls": [
+        {
+          "index": 0,
+          "userGesture": true,
+          "at": 2929.5,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "resolved": 3267.600000023842
+        }
+      ],
+      "muted": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.368404,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": true,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "unmuted": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.464399,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "closed": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": null,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "volume": 0.38,
+          "muted": false,
+          "paused": true,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "expectedMusicUrl": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+      "locale": "en",
+      "beforeGesture": [],
+      "preGestureCalls": [],
+      "first": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.096441,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "second": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.262834,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "advanced": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.262834,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "calls": [
+        {
+          "index": 0,
+          "userGesture": true,
+          "at": 3045.600000023842,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "resolved": 3292.7000000476837
+        }
+      ],
+      "muted": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.374288,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": true,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "unmuted": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": "/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "time": 0.475465,
+          "duration": 108,
+          "readyState": 4,
+          "volume": 0.38,
+          "muted": false,
+          "paused": false,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ],
+      "closed": [
+        {
+          "index": 0,
+          "src": "https://tadazz.com/tadazz-show/music/platform/tzila-determined-pursuit-20261105.mp3",
+          "attributeSrc": null,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "volume": 0.38,
+          "muted": false,
+          "paused": true,
+          "ended": false,
+          "loop": true,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

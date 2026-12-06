@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "startedAt": "2026-12-06T23:11:23.399333+00:00",
+  "sourceRevision": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "buildReadyAt": "2026-12-06T23:10:24.019749+00:00",
+  "widgetManifestSha256": "5a105790300cc1e8a0ffe8b5192f7862aaff16b80e85c3fe92055b46a5f0acb1",
+  "engine": "chromium",
+  "scope": "Original issuer/MCP/AppBridge/native stage admission for all registered versions; synthetic draft data",
+  "contendedWithRootBroadSuite": true,
+  "evidence": "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "qa/phase3-full-show/browser-verify.mjs"
+  ],
+  "loadAtStart": [
+    4.02099609375,
+    2.19384765625,
+    2.86865234375
+  ],
+  "pid": 1549765,
+  "exit": 0,
+  "sourceAfter": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "widgetManifestSha256After": "5a105790300cc1e8a0ffe8b5192f7862aaff16b80e85c3fe92055b46a5f0acb1",
+  "gateSummary": {
+    "failureCount": 0,
+    "sourceHashesUnchanged": true,
+    "requestedRefs": [
+      "tadazz-classic@1.0.0",
+      "razzia-original@1.0.0",
+      "royal-quiz@1.0.0",
+      "neon-arcade@1.0.0",
+      "retro-tv@1.0.0",
+      "magic-storybook@1.0.0",
+      "crystal-future@1.0.0",
+      "carnival-pop@1.0.0",
+      "sports-arena@1.0.0",
+      "mystery-noir@1.0.0",
+      "royal-quiz@1.1.0",
+      "neon-arcade@1.1.0",
+      "retro-tv@1.1.0",
+      "magic-storybook@1.1.0",
+      "sports-arena@1.1.0",
+      "mystery-noir@1.1.0",
+      "family-mixup@1.0.0",
+      "family-mixup@1.1.0"
+    ],
+    "requestedLocales": [
+      "he",
+      "en"
+    ],
+    "registeredVersionAdmissionSkipped": false,
+    "errors": []
+  },
+  "entryCounts": {
+    "PASS": 19,
+    "FAIL": 0
+  },
+  "finishedAt": "2026-12-06T23:34:11.936038+00:00"
+}
