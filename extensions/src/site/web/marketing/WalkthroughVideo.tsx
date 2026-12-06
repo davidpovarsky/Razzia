@@ -2,9 +2,9 @@ import { useState } from "react"
 import { Play } from "lucide-react"
 
 const media = "/tadazz-show/walkthrough"
-const video = media + "/tadazz-walkthrough-f5c63898.mp4"
-const poster = media + "/tadazz-walkthrough-f5c63898-poster.webp"
-const captions = media + "/tadazz-walkthrough-f5c63898-en.vtt"
+const video = media + "/tadazz-walkthrough-78dc39fe.mp4"
+const poster = media + "/tadazz-walkthrough-78dc39fe-poster.webp"
+const captions = media + "/tadazz-walkthrough-78dc39fe-en.vtt"
 
 type Translate = (text: string) => string
 
@@ -17,7 +17,7 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
         <h2>{t("See how it works")}</h2>
         <p>
           {t(
-            "Watch the journey from choosing a game to the winner celebration.",
+            "See how to choose or create a game, make it your own and host it live — step by step.",
           )}
         </p>
       </div>
@@ -32,7 +32,7 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
           aria-label={t("Tadazz product walkthrough")}
         >
           <source
-            src={media + "/tadazz-walkthrough-f5c63898.webm"}
+            src={media + "/tadazz-walkthrough-78dc39fe.webm"}
             type="video/webm"
           />
           <source src={video} type="video/mp4" />
@@ -50,14 +50,9 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
           <span className="tadazz-walkthrough-play" aria-hidden="true">
             <Play size={28} fill="currentColor" />
           </span>
-          <span className="tadazz-walkthrough-duration">1:26</span>
+          <span className="tadazz-walkthrough-duration">1:34</span>
         </button>
       )}
-      <p className="tadazz-walkthrough-note">
-        {t(
-          "Illustrative walkthrough. Editor and checkout screens may differ from the live interface.",
-        )}
-      </p>
     </section>
   )
 }
