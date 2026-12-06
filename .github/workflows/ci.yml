@@ -88,6 +88,11 @@ jobs:
           TQL_MUTATION_ISOLATED: "1"
         run: python3 scripts/qa/mutation_health.py --output-dir work/quality-lab/health-mutation
 
+      - name: Verify actual isolated monitoring crash and restore
+        env:
+          TQL_MUTATION_ISOLATED: "1"
+        run: node --import ./extensions/node_modules/tsx/dist/loader.mjs scripts/qa/activity_store_lab.ts --output-dir work/quality-lab/activity-store 2000
+
       - name: Validate declared scenario inventory
         run: python3 scripts/qa/quality_lab.py validate-registry --registry docs/quality-lab/scenario-registry.json
 

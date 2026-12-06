@@ -158,41 +158,53 @@ export class ActivityStore {
 
   drain(limit = 100): number {
     if (this.closed) return 0
-    let persisted = 0
     const pending = this.db.prepare("SELECT event_id,accepted_at,attempts,payload FROM activity_outbox WHERE next_attempt_at<=? ORDER BY accepted_at,event_id LIMIT ?")
       .all(this.now(), clamp(limit, 1, 500)) as Row[]
-    for (const row of pending) {
-      try {
-        const event = JSON.parse(String(row.payload)) as PendingEvent
-        this.db.exec("BEGIN IMMEDIATE")
-        const exists = this.db.prepare("SELECT 1 AS n FROM activity_outbox WHERE event_id=?").get(event.eventId)
-        if (!exists) { this.db.exec("COMMIT"); continue }
-        const payload = { ...event, receivedAt: iso(Number(row.accepted_at)) }
-        const inserted = this.db.prepare(`INSERT OR IGNORE INTO activity_events(event_id,name,occurred_at,received_at,tenant_id,account_id,client_id,quiz_id,room_id,session_id,actor_class,environment,source,outcome,mode,dedup_key,payload)
-          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(event.eventId, event.name, Date.parse(event.occurredAt), Number(row.accepted_at), event.tenantId,
-          event.accountId,event.clientId,event.quizId,event.roomId,event.sessionId,event.actorClass,event.environment,event.source,event.outcome,event.mode,event.dedupKey ?? null,JSON.stringify(payload))
-        if (Number(inserted.changes)) {
-          this.db.prepare(`INSERT INTO activity_daily(day,name,actor_class,environment,mode,count) VALUES(?,?,?,?,?,1)
-            ON CONFLICT(day,name,actor_class,environment,mode) DO UPDATE SET count=count+1`)
-            .run(event.occurredAt.slice(0,10),event.name,event.actorClass,event.environment,event.mode ?? "unknown")
-          this.metric("persisted")
-          this.db.prepare("INSERT INTO activity_meta(key,value) VALUES('last_persisted_at',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(iso(this.now()))
-          persisted++
-        } else this.metric("duplicate")
-        this.db.prepare("DELETE FROM activity_outbox WHERE event_id=?").run(event.eventId)
-        this.db.exec("COMMIT")
-      } catch {
-        try { this.db.exec("ROLLBACK") } catch { /* retain durable event */ }
-        this.storageFailures++
+    if (!pending.length) return 0
+    let persisted = 0
+    try {
+      // One bounded durable commit avoids a FULL-sync fsync for every event on
+      // the game server's event loop. Per-event savepoints still isolate poison
+      // rows; promotion, counters and dequeue remain atomic across a crash.
+      this.db.exec("BEGIN IMMEDIATE")
+      for (const row of pending) {
+        this.db.exec("SAVEPOINT activity_promotion")
         try {
+          const event = JSON.parse(String(row.payload)) as PendingEvent
+          const exists = this.db.prepare("SELECT 1 AS n FROM activity_outbox WHERE event_id=?").get(event.eventId)
+          if (!exists) { this.db.exec("RELEASE SAVEPOINT activity_promotion"); continue }
+          const payload = { ...event, receivedAt: iso(Number(row.accepted_at)) }
+          const inserted = this.db.prepare(`INSERT OR IGNORE INTO activity_events(event_id,name,occurred_at,received_at,tenant_id,account_id,client_id,quiz_id,room_id,session_id,actor_class,environment,source,outcome,mode,dedup_key,payload)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(event.eventId, event.name, Date.parse(event.occurredAt), Number(row.accepted_at), event.tenantId,
+            event.accountId,event.clientId,event.quizId,event.roomId,event.sessionId,event.actorClass,event.environment,event.source,event.outcome,event.mode,event.dedupKey ?? null,JSON.stringify(payload))
+          if (Number(inserted.changes)) {
+            this.db.prepare(`INSERT INTO activity_daily(day,name,actor_class,environment,mode,count) VALUES(?,?,?,?,?,1)
+              ON CONFLICT(day,name,actor_class,environment,mode) DO UPDATE SET count=count+1`)
+              .run(event.occurredAt.slice(0,10),event.name,event.actorClass,event.environment,event.mode ?? "unknown")
+            this.metric("persisted")
+            this.db.prepare("INSERT INTO activity_meta(key,value) VALUES('last_persisted_at',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(iso(this.now()))
+          } else this.metric("duplicate")
+          this.db.prepare("DELETE FROM activity_outbox WHERE event_id=?").run(event.eventId)
+          this.db.exec("RELEASE SAVEPOINT activity_promotion")
+          if (Number(inserted.changes)) persisted++
+        } catch {
+          this.storageFailures++
+          // A rollback that invalidates the transaction also invalidates every
+          // earlier count in this batch; let the outer catch retain its outbox.
+          this.db.exec("ROLLBACK TO SAVEPOINT activity_promotion; RELEASE SAVEPOINT activity_promotion")
           const attempt = Number(row.attempts) + 1
           this.db.prepare("UPDATE activity_outbox SET attempts=?,next_attempt_at=? WHERE event_id=?")
             .run(attempt,this.now()+Math.min(60_000,250 * 2 ** Math.min(attempt,8)),String(row.event_id))
           this.metric("retried")
-        } catch { /* next startup will retry the intact outbox row */ }
+        }
       }
+      this.db.exec("COMMIT")
+      return persisted
+    } catch {
+      try { this.db.exec("ROLLBACK") } catch { /* SQLite may already have rolled back. */ }
+      this.storageFailures++
+      return 0
     }
-    return persisted
   }
 
   private where(filters: ActivityFilters, scope: ActivityScope, alias = "", directoryMatches?:readonly ActivityDirectoryMatch[]) {
