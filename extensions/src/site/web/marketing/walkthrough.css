@@ -1,0 +1,149 @@
+.tadazz-walkthrough {
+  max-width: 55rem;
+  margin: clamp(2rem, 5vw, 3.5rem) auto;
+  color: var(--tds-text, #fbf7ff);
+}
+.tadazz-walkthrough-copy {
+  text-align: center;
+  margin-block-end: 1.25rem;
+}
+.tadazz-walkthrough-copy h2 {
+  font: inherit;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+.tadazz-walkthrough-copy p,
+.tadazz-walkthrough-note {
+  color: var(--tds-muted-text, #c5b0dc);
+  line-height: 1.5;
+}
+.tadazz-walkthrough-poster,
+.tadazz-walkthrough-media {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--tds-radius-card, 1.25rem);
+  border: 1px solid var(--tds-border, #704399);
+  overflow: hidden;
+  padding: 0;
+  background: var(--tds-color-midnight, #0b0718);
+}
+.tadazz-walkthrough-poster {
+  cursor: pointer;
+}
+.tadazz-walkthrough-poster:focus-visible {
+  outline: 3px solid var(--tds-action, #e7ff37);
+  outline-offset: 4px;
+}
+.tadazz-walkthrough-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tadazz-walkthrough-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  color: var(--tds-action-text, #171029);
+  background: var(--tds-action, #e7ff37);
+  box-shadow: 0 6px 32px #080017aa;
+}
+.tadazz-walkthrough-poster:hover .tadazz-walkthrough-play {
+  filter: brightness(1.12);
+}
+.tadazz-walkthrough-duration {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  bottom: 0.75rem;
+  color: #fff;
+  background: #10091ee0;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+}
+.tadazz-walkthrough-note {
+  margin-block-start: 0.65rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+/* Shared explanatory section: three illustrated steps on home, full steps on guide. */
+.tds-scope .customer-steps-intro {
+  margin-block: 0.25rem 1.5rem;
+  color: var(--tds-muted-text);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+.tds-scope .illustrated-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.tds-scope .illustrated-steps.detailed-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.tds-scope .illustrated-step {
+  position: relative;
+  text-align: center;
+  min-width: 0;
+  padding: 1rem 0.75rem 1.25rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.how-it-works-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 320px;
+  margin: 0 auto 1rem;
+}
+.tds-scope .illustrated-step h3 {
+  margin-block: 0.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+.tds-scope .illustrated-step p {
+  margin-block: 0.5rem 0.65rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.illustrated-step-arrow {
+  position: absolute;
+  inset-inline-end: -1.6rem;
+  top: 34%;
+  color: var(--tds-action, #e5ff37);
+}
+.tds-scope[data-platform-scope="platform.marketing"]
+  .page-intro:has(+ .section[aria-label="How it works"]) {
+  margin-block-end: 0;
+  padding-block-end: 0;
+}
+@media (max-width: 850px) {
+  .tds-scope .illustrated-steps.detailed-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .tds-scope .illustrated-steps,
+  .tds-scope .illustrated-steps.detailed-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .illustrated-step-arrow {
+    display: none;
+  }
+  .tds-scope .illustrated-step {
+    padding: 0.5rem 0.8rem;
+  }
+  .how-it-works-illustration {
+    max-width: 250px;
+  }
+}

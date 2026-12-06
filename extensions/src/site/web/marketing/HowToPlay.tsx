@@ -1,32 +1,54 @@
 import { useEffect, useRef } from "react"
-import { Laptop, Monitor, PencilLine, Phone } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { HowItWorksIllustration } from "./HowItWorksIllustrations"
+import { WalkthroughVideo } from "./WalkthroughVideo"
+import walkthroughStyles from "./walkthrough.css?inline"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { faqGroups, type Faq } from "./customer-faq"
 
-const steps = [
+const homeSteps = [
   {
-    Icon: Laptop,
+    kind: "choose",
+    title: "Choose your game",
+    copy: "Pick a ready-made game and personalise it for your occasion.",
+    browse: true,
+  },
+  {
+    kind: "join",
+    title: "Everyone joins in",
+    copy: "Guests call the number on screen and enter the PIN, or scan the QR code.",
+  },
+  {
+    kind: "show",
+    title: "Let the show begin!",
+    copy: "Control the game from your laptop and enjoy the live results together.",
+  },
+] as const
+
+const detailedSteps = [
+  {
+    kind: "choose",
     title: "Choose your game",
     copy: "Pick a ready-made game for your occasion or create your own.",
     browse: true,
   },
   {
-    Icon: PencilLine,
+    kind: "choose",
     title: "Make it yours",
-    copy: "Personalize the questions, names and pictures.",
+    copy: "Create an account, then use the game as it is or personalise the questions, names and pictures.",
   },
   {
-    Icon: Monitor,
+    kind: "show",
     title: "Set up your screen",
-    copy: "Open your game on a laptop and connect it to a projector or large screen.",
+    copy: "Open your game on a laptop and connect it to a projector or large screen. Choose a licence if you need one.",
   },
   {
-    Icon: Phone,
+    kind: "join",
     title: "Let the fun begin!",
     copy: "Guests call the displayed number and enter the room PIN, or join with their smartphones. You control the show.",
   },
-]
+] as const
 
 function FaqItem({ question, answer, link }: Faq) {
   const t = useSiteText()
@@ -62,20 +84,37 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
   return (
     <section className="section wrap" aria-label={t("How it works")}>
       {compact && <h2 className="section-title">{t("How it works")}</h2>}
-      <div className="explainer-grid customer-steps">
-        {steps.map(({ Icon, title, copy, browse }) => (
-          <article className="explain-card" key={title}>
-            <Icon size={36} aria-hidden="true" />
-            <h3>{t(title)}</h3>
-            <p>{t(copy)}</p>
-            {browse && (
+      <style>{walkthroughStyles}</style>
+      <p className="customer-steps-intro">
+        {t("One laptop. One shared screen. Everyone joins in.")}
+      </p>
+      <div
+        className={
+          "explainer-grid customer-steps illustrated-steps" +
+          (compact ? " compact-steps" : " detailed-steps")
+        }
+      >
+        {(compact ? homeSteps : detailedSteps).map((step, index) => (
+          <article className="explain-card illustrated-step" key={step.title}>
+            <HowItWorksIllustration kind={step.kind} />
+            <h3>{t(step.title)}</h3>
+            <p>{t(step.copy)}</p>
+            {"browse" in step && step.browse && (
               <SiteLink className="text-btn" href="/?view=store">
                 {t("Browse ready-made games")}
               </SiteLink>
             )}
+            {compact && index < homeSteps.length - 1 && (
+              <ArrowRight
+                className="illustrated-step-arrow site-directional-icon"
+                aria-hidden="true"
+                size={20}
+              />
+            )}
           </article>
         ))}
       </div>
+      <WalkthroughVideo t={t} />
       <div className="ux-faq" ref={faq}>
         <h2 className="section-title">{t("Frequently asked questions")}</h2>
         {compact ? (

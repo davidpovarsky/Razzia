@@ -919,3 +919,144 @@
 .tds-scope .occasion-cards p {
   margin: 0.35rem 0 0;
 }
+
+/* Product detail is not the full-screen viewer. Keep decision-making content visible. */
+.tds-scope .catalogue-product-page.wrap {
+  width: min(calc(100% - 48px), 1240px);
+  margin-inline: auto;
+}
+.tds-scope .catalogue-product-page .product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: 1rem 3rem;
+}
+.tds-scope .catalogue-product-page .product-side {
+  min-width: 0;
+}
+.tds-scope .catalogue-product-page .product-side > h1 {
+  font-size: clamp(26px, 3vw, 44px);
+  margin-block: 0 0.75rem;
+}
+.tds-scope .catalogue-product-page .product-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 0;
+  min-width: 0;
+}
+.tds-scope .catalogue-product-page .product-preview .game-preview-poster {
+  height: auto;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.tds-scope .product-customise-note {
+  color: var(--tds-muted-text);
+  line-height: 1.5;
+  margin-block: 0.75rem;
+}
+.tds-scope .ready-made-gallery .catalogue-card-description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-block: 0.45rem 0.65rem;
+}
+.tds-scope .ready-made-gallery label.searchbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  .tds-scope .catalogue-product-page.wrap {
+    width: calc(100% - 32px);
+  }
+  .tds-scope .catalogue-product-page .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+}
+.tds-scope .ready-made-gallery .store-tools {
+  position: relative;
+  align-items: center;
+  gap: 0.75rem;
+}
+.tds-scope .ready-made-gallery .store-tools .occasion-filter {
+  margin: 0;
+}
+.tds-scope .catalogue-extra-filters {
+  position: relative;
+}
+.tds-scope .catalogue-extra-filters > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--tds-border);
+  border-radius: var(--tds-radius-button);
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  font-weight: 600;
+}
+.tds-scope .catalogue-extra-filters > summary::-webkit-details-marker {
+  display: none;
+}
+.tds-scope .catalogue-extra-filters > summary:focus-visible {
+  outline: 2px solid var(--tds-action);
+  outline-offset: 3px;
+}
+.tds-scope .catalogue-extra-filters .filter-count {
+  border-radius: 50%;
+  background: var(--tds-action);
+  color: var(--tds-action-text);
+  min-width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+}
+.tds-scope .catalogue-filter-fields {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 30;
+  width: min(21rem, calc(100vw - 40px));
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  background: var(--tds-surface, #21152f);
+  border: 1px solid var(--tds-border);
+  border-radius: var(--tds-radius-card);
+  box-shadow: 0 12px 36px #08021380;
+}
+.tds-scope .catalogue-filter-fields label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+.tds-scope .catalogue-filter-fields select {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  color: var(--tds-text);
+  background: #24163e;
+  border: 1px solid var(--tds-border);
+  border-radius: 0.65rem;
+}
+@media (max-width: 640px) {
+  .tds-scope .ready-made-gallery .store-tools .searchbox {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .tds-scope .catalogue-extra-filters {
+    position: static;
+  }
+  .tds-scope .catalogue-filter-fields {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+}

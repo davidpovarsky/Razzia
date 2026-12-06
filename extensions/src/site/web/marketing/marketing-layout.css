@@ -168,3 +168,23 @@
 .tds-scope .ux-faq section > details {
   margin-block-end: 0.5rem;
 }
+.tds-scope .hero-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  color: var(--tds-muted-text);
+  font-size: 0.82rem;
+}
+.tds-scope .hero-benefits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tds-scope .hero-benefits svg {
+  color: var(--tds-action);
+  flex: none;
+}

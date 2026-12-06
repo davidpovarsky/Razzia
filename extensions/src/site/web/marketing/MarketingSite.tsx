@@ -41,7 +41,7 @@ import { SESSION_ROLES } from "@razzia/common/constants"
 import { getRole } from "@razzia/web/lib/session"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
 import { BorderBeam } from "../../components/MagicBorderBeam"
-import { ArrowRight, Play, Menu, UserRound } from "lucide-react"
+import { ArrowRight, Check, Play, Menu, UserRound } from "lucide-react"
 
 function selectedCatalogueGame(search: string): Game {
   const params = new URLSearchParams(search)
@@ -346,13 +346,13 @@ export function MarketingSite() {
                 <div className="wide cinema-hero">
                   <div className="cinema-copy">
                     <h1 className="cinema-title">
-                      {t("Turn your event into a")}
+                      {t("Make it a")}
                       <br />
-                      <span>{t("live gameshow.")}</span>
+                      <span>{t("show.")}</span>
                     </h1>
                     <p className="subhead">
                       {t(
-                        "Choose a game, personalize it and play together. Guests can join with ordinary phones, including kosher phones. No smartphone or app needed.",
+                        "Create an unforgettable live gameshow for your family, school or special event. You host from your laptop; your guests play along using their own phones.",
                       )}
                     </p>
                     <div className="button-row cinema-buttons">
@@ -377,6 +377,18 @@ export function MarketingSite() {
                     <SiteButton className="text-btn" onClick={() => openDemo()}>
                       {t("Try a free demo")}
                     </SiteButton>
+                    <ul className="hero-benefits">
+                      {[
+                        "Kosher phones welcome",
+                        "No player accounts",
+                        "Fully customisable",
+                      ].map((benefit) => (
+                        <li key={benefit}>
+                          <Check size={15} aria-hidden="true" />
+                          {t(benefit)}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                   <div className="cinema-stage">
                     <img
@@ -444,18 +456,6 @@ export function MarketingSite() {
                 </SiteButton>
               </div>
               <div className="product-grid">
-                <div className="product-preview">
-                  <GamePreviewSurface
-                    selection={{
-                      kind: "published-demo",
-                      catalogueId: selected.id,
-                    }}
-                    label={t("View {{name}}", { name: t(selected.title) })}
-                    onOpen={() => openPreview(selected)}
-                  >
-                    <Cover game={selected} />
-                  </GamePreviewSurface>
-                </div>
                 <div className="product-side">
                   <h1 dir="auto">{t(selected.title)}</h1>
                   <p className="description" dir="auto">
@@ -473,6 +473,9 @@ export function MarketingSite() {
                   </div>
                   <p className="product-fineprint">
                     {t("English questions · editable in any language")}
+                  </p>
+                  <p className="product-customise-note">
+                    {t("Play as it is, or personalise it for your occasion.")}
                   </p>
                   <div className="catalogue-product-audience">
                     {selected.audience.map((item) => (
@@ -504,6 +507,18 @@ export function MarketingSite() {
                       {installError}
                     </p>
                   )}
+                </div>
+                <div className="product-preview">
+                  <GamePreviewSurface
+                    selection={{
+                      kind: "published-demo",
+                      catalogueId: selected.id,
+                    }}
+                    label={t("View {{name}}", { name: t(selected.title) })}
+                    onOpen={() => openPreview(selected)}
+                  >
+                    <Cover game={selected} />
+                  </GamePreviewSurface>
                 </div>
               </div>
             </div>

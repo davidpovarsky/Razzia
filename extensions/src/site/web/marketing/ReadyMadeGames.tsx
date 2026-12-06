@@ -1,4 +1,13 @@
 import { useEffect, useState } from "react"
+import { SlidersHorizontal } from "lucide-react"
+import {
+  audienceChoices,
+  defaultExtraFilters,
+  formatChoices,
+  matchesExtraFilters,
+  restoreExtraFilters,
+  type ExtraFilters,
+} from "./catalogue-filters"
 import { useTranslation } from "react-i18next"
 import { siteLanguages, useSiteText } from "../../locales"
 import { galleryCatalogue, GameCard, type Game } from "./Catalogue"
@@ -11,12 +20,13 @@ function readFilters() {
   try {
     const value = JSON.parse(sessionStorage.getItem(key) ?? "{}")
     return {
+      ...restoreExtraFilters(value),
       occasion: getOccasion(value.occasion)?.id ?? "",
 
       query: typeof value.query === "string" ? value.query : "",
     }
   } catch {
-    return { occasion: "", query: "" }
+    return { ...defaultExtraFilters, occasion: "", query: "" }
   }
 }
 
@@ -76,6 +86,7 @@ export function ReadyMadeGames({
   const games = galleryCatalogue.filter(
     (game) =>
       (!filters.occasion || matchesOccasion(game.id, filters.occasion)) &&
+      matchesExtraFilters(game, filters) &&
       matchesCatalogueSearch(
         [
           t(game.title),
@@ -88,6 +99,11 @@ export function ReadyMadeGames({
         locale,
       ),
   )
+  const activeExtraCount = [
+    filters.duration,
+    filters.audience,
+    filters.format,
+  ].filter(Boolean).length
   return (
     <section className="ready-made-gallery" aria-label={t("Ready-made games")}>
       <div className="store-tools">
@@ -102,29 +118,106 @@ export function ReadyMadeGames({
             }
           />
         </label>
+
+        <label className="occasion-filter">
+          <span>{t("Occasion")}</span>
+          <select
+            value={filters.occasion}
+            onChange={(event) =>
+              setFilters((value) => ({
+                ...value,
+                occasion: event.target.value,
+              }))
+            }
+          >
+            <option value="">{t("All games")}</option>
+            {gameOccasions
+              .filter((occasion) =>
+                galleryCatalogue.some((entry) =>
+                  matchesOccasion(entry.id, occasion.id),
+                ),
+              )
+              .map(({ id, title }) => (
+                <option key={id} value={id}>
+                  {t(title)}
+                </option>
+              ))}
+          </select>
+        </label>
+
+        <details className="catalogue-extra-filters">
+          <summary>
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            {t("Filters")}
+            {activeExtraCount > 0 && (
+              <span className="filter-count">{activeExtraCount}</span>
+            )}
+          </summary>
+          <div className="catalogue-filter-fields">
+            <label>
+              {t("Duration")}
+              <select
+                value={filters.duration}
+                onChange={(e) =>
+                  setFilters((f) => ({
+                    ...f,
+                    duration: e.target.value as ExtraFilters["duration"],
+                  }))
+                }
+              >
+                <option value="">{t("Any duration")}</option>
+                <option value="short">{t("Up to 15 minutes")}</option>
+                <option value="medium">{t("16–30 minutes")}</option>
+                <option value="long">{t("Over 30 minutes")}</option>
+              </select>
+            </label>
+            <label>
+              {t("Who is playing?")}
+              <select
+                value={filters.audience}
+                onChange={(e) =>
+                  setFilters((f) => ({
+                    ...f,
+                    audience: e.target.value as ExtraFilters["audience"],
+                  }))
+                }
+              >
+                {audienceChoices.map((item) => (
+                  <option key={item} value={item}>
+                    {t(item || "Everyone")}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("Game format")}
+              <select
+                value={filters.format}
+                onChange={(e) =>
+                  setFilters((f) => ({
+                    ...f,
+                    format: e.target.value as ExtraFilters["format"],
+                  }))
+                }
+              >
+                {formatChoices.map((item) => (
+                  <option key={item} value={item}>
+                    {t(item || "All formats")}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <SiteButton
+              className="text-btn"
+              onClick={() =>
+                setFilters((f) => ({ ...f, ...defaultExtraFilters }))
+              }
+            >
+              {t("Clear filters")}
+            </SiteButton>
+          </div>
+        </details>
       </div>
-      <label className="occasion-filter">
-        <span>{t("Occasion")}</span>
-        <select
-          value={filters.occasion}
-          onChange={(event) =>
-            setFilters((value) => ({ ...value, occasion: event.target.value }))
-          }
-        >
-          <option value="">{t("All games")}</option>
-          {gameOccasions
-            .filter((occasion) =>
-              galleryCatalogue.some((entry) =>
-                matchesOccasion(entry.id, occasion.id),
-              ),
-            )
-            .map(({ id, title }) => (
-              <option key={id} value={id}>
-                {t(title)}
-              </option>
-            ))}
-        </select>
-      </label>
       <div className="store-grid">
         {games.map((game) => (
           <GameCard
@@ -142,7 +235,9 @@ export function ReadyMadeGames({
           <p>{t("No games found")}</p>
           <SiteButton
             className="btn ghost"
-            onClick={() => setFilters({ occasion: "", query: "" })}
+            onClick={() =>
+              setFilters({ ...defaultExtraFilters, occasion: "", query: "" })
+            }
           >
             {t("Clear filters")}
           </SiteButton>

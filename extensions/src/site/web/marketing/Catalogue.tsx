@@ -145,11 +145,16 @@ export function GameCard({
           <Cover game={game} />
         </GamePreviewSurface>
         <div className="game-card-body">
-          <h3 dir="auto">
-            <SiteButton className="catalogue-title-link" onClick={open}>
-              {t(game.title)}
-            </SiteButton>
-          </h3>
+          <div className="catalogue-card-intro">
+            <h3 dir="auto">
+              <SiteButton className="catalogue-title-link" onClick={open}>
+                {t(game.title)}
+              </SiteButton>
+            </h3>
+            <p className="catalogue-card-description" dir="auto">
+              {t(game.desc)}
+            </p>
+          </div>
           <div className="game-meta">
             <span>{t(game.category)}</span>
             <span>{catalogueCountLabel(game)}</span>
