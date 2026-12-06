@@ -1,3 +1,4 @@
+import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
 import galleryAssets from "./gallery-assets.json" with { type: "json" }
@@ -444,6 +445,12 @@ const styles: readonly GalleryThemeStyle[] = [
   },
 ]
 
+const celebrationNames: Record<string, string> = {
+  "perfect-pair": "הזוג המושלם",
+  "birthday-spotlight": "יום הולדת באור הזרקורים",
+  "through-the-years": "לאורך השנים",
+}
+
 function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   const theme = showThemeDefinitionSchema.parse(classicManifest)
   const rename = (value: string) =>
@@ -453,7 +460,9 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   theme.nameKey = `gallery:${style.catalogueId}.name`
   theme.descriptionKey = `gallery:${style.catalogueId}.description`
   theme.provenance =
-    "Original Tadazz public gallery theme, authored 19 November 2026. Source-controlled geometric artwork and existing trusted native stage; available to every account."
+    style.id in celebrationNames
+      ? "Tadazz celebration design preview based on the written Asana brief."
+      : "Original Tadazz public gallery theme, authored 19 November 2026. Source-controlled geometric artwork and existing trusted native stage; available to every account."
   const localize = (index: number) => ({
     [theme.nameKey]: style.names[index],
     [theme.descriptionKey]: style.descriptions[index],
@@ -512,7 +521,9 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       bytes: asset.bytes,
       rights: "owner-authorized" as const,
       provenance:
-        "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+        style.id in celebrationNames
+          ? "Text-free Tadazz celebration concept artwork generated for visual review."
+          : "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
       preload: "slot" as const,
     })),
   )
@@ -588,5 +599,14 @@ const storyBuilderTheme = makeGalleryTheme({
 
 export const bundledGalleryThemes = Object.freeze([
   ...styles.map(makeGalleryTheme),
+  ...celebrationContent.map((game) =>
+    makeGalleryTheme({
+      ...game.theme,
+      id: game.id,
+      catalogueId: game.id,
+      names: [...Array<string>(8).fill(game.title), celebrationNames[game.id]],
+      descriptions: Array<string>(9).fill(game.description),
+    }),
+  ),
   storyBuilderTheme,
 ])

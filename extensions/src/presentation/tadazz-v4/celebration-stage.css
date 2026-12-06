@@ -1,0 +1,92 @@
+@layer base {
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="birthday-spotlight"],
+      [data-theme-palette="through-the-years"]
+    )
+    :is(.q-frame, .photo-question-panel) {
+    color: var(--ink);
+    background: linear-gradient(150deg, #fffdf5, var(--cream) 66%, #e4cfad);
+    border: 3px solid var(--gold);
+    border-radius: 26px 8px 26px 8px;
+    box-shadow:
+      inset 0 0 0 5px #fff6d8,
+      inset 0 0 0 7px var(--gold),
+      0 16px 32px #11090c66;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="birthday-spotlight"],
+      [data-theme-palette="through-the-years"]
+    )
+    :is(.q-text, .q-note, .photo-question-head) {
+    color: var(--ink);
+    text-shadow: none;
+    font-weight: 750;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="through-the-years"]
+    )
+    .q-text {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="birthday-spotlight"],
+      [data-theme-palette="through-the-years"]
+    )
+    .q-frame
+    .eyebrow {
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="birthday-spotlight"],
+      [data-theme-palette="through-the-years"]
+    )
+    :is(.answer-card, .photo-option) {
+    border-color: var(--gold);
+    border-radius: 18px 5px 18px 5px;
+    background: linear-gradient(150deg, var(--royal), var(--night));
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--gold) 57%, transparent),
+      0 9px 15px #09040566;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="through-the-years"]
+    )
+    .choice-slot[data-answer-layout="image"]
+    .tz-photo-frame {
+    border: 7px solid var(--cream);
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="birthday-spotlight"],
+      [data-theme-palette="through-the-years"]
+    )
+    .answer-index {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tzv4-stage:is(
+      [data-theme-palette="perfect-pair"],
+      [data-theme-palette="birthday-spotlight"],
+      [data-theme-palette="through-the-years"]
+    )
+    .result-percentage {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}

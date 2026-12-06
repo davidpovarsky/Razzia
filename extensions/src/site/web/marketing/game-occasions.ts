@@ -12,7 +12,7 @@ export const gameOccasions: readonly GameOccasion[] = [
     title: "Sheva Brachos",
     description: "Celebrate the happy couple.",
     featured: true,
-    games: ["couple-quiz"],
+    games: ["perfect-pair", "couple-quiz"],
   },
   {
     id: "family",
@@ -47,12 +47,12 @@ export const gameOccasions: readonly GameOccasion[] = [
     title: "Birthdays",
     description: "Celebrate with a personal quiz.",
     featured: true,
-    games: ["birthday-quiz"],
+    games: ["birthday-spotlight", "birthday-quiz"],
   },
   {
     id: "anniversary",
     title: "Anniversaries",
-    games: ["couple-quiz", "family-generations"],
+    games: ["through-the-years", "couple-quiz", "family-generations"],
   },
   {
     id: "family-reunion",

@@ -38,6 +38,7 @@ import {
 import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
 import "./tadazz-v4.css"
+import "./celebration-stage.css"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
 import familyMixupCss from "../family-mixup/family-mixup.css?inline"
 import {
@@ -654,7 +655,12 @@ export const TadazzV4Stage = forwardRef<
           ) : null}
           <div
             className="tzv4-decorations-root"
-            style={{ position: "absolute", inset: 0, zIndex: 7, pointerEvents: "none" }}
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 7,
+              pointerEvents: "none",
+            }}
           >
             <EditableThemeDecorations slot={visualSlot} />
           </div>

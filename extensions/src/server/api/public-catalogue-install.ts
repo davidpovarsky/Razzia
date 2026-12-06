@@ -3,6 +3,10 @@ import path from "node:path"
 import { randomUUID } from "node:crypto"
 import { z } from "zod"
 import { StatusCodes } from "http-status-codes"
+import {
+  celebrationGame,
+  celebrationShow,
+} from "../../core/show-library/celebration-games"
 import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
 import { CompositeStorageError } from "../storage/error"
 import { CompositeStorageService } from "../storage/service"
@@ -77,7 +81,11 @@ export function installPublicCatalogueGame(
   }
 
   // The established importer validates media and allocates all native IDs.
-  const created = service.importEnhancedBundle(structuredClone(example.show))
+  const celebration = celebrationGame(catalogueId)
+  const show = celebration
+    ? celebrationShow(celebration, { editable: true })
+    : example.show
+  const created = service.importEnhancedBundle(structuredClone(show))
   const temporaryPath = `${receiptPath}.${randomUUID()}.tmp`
 
   try {

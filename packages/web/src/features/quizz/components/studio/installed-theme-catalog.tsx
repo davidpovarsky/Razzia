@@ -36,6 +36,9 @@ const standardDesigns = [
   "number-quest",
   "time-travellers",
   "around-the-world",
+  "perfect-pair",
+  "birthday-spotlight",
+  "through-the-years",
 ]
 
 const bundled: Catalog = {

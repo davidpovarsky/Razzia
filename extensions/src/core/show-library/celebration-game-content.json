@@ -1,0 +1,391 @@
+[
+  {
+    "id": "perfect-pair",
+    "title": "The Perfect Pair",
+    "occasion": "sheva-brachos",
+    "subtitle": "The Sheva Brachos Edition · Celebrating [Chosson] & [Kallah]",
+    "description": "Four rounds of childhood memories, family favourites and playful predictions for a Sheva Brachos celebration.",
+    "headline": "Two families. Two childhoods. One celebration.",
+    "scoreboard": "The Family Scoreboard",
+    "tribute": "Mazel Tov, [Chosson] & [Kallah]!",
+    "wish": "Wishing you a lifetime of simcha, bracha and nachas.",
+    "rounds": [
+      ["Once Upon a Time", "Before they were the chosson and kallah…"],
+      ["It’s All in the Family", "How well do you know the two families?"],
+      ["The Little Things", "It’s the little things that make us who we are."],
+      ["Looking Ahead", "What does the future have in store?"]
+    ],
+    "polls": [5, 10, 15, 16, 17, 18, 19, 20],
+    "photos": [1, 7, 8, 12, 14],
+    "privateKeys": [],
+    "choices": {
+      "1": [
+        "Childhood photo A",
+        "Childhood photo B",
+        "Childhood photo C",
+        "Childhood photo D"
+      ],
+      "2": ["A teacher", "An artist", "A doctor", "A writer"],
+      "3": [
+        "Drawing",
+        "Reading",
+        "Playing a team game",
+        "Making up a new game"
+      ],
+      "4": [
+        "Organised a neighbourhood show",
+        "Built a miniature town",
+        "Came to school in fancy dress",
+        "Wrote a class newspaper"
+      ],
+      "5": ["The Chosson", "The Kallah"],
+      "6": ["8", "10", "12", "14"],
+      "7": ["The chosson’s family", "The kallah’s family"],
+      "8": ["Kugel", "Challah", "Apple cake", "Homemade soup"],
+      "9": [
+        "There’s always room for one more",
+        "Take your time",
+        "Let’s make it a family project",
+        "It’ll all work out"
+      ],
+      "10": [
+        "Enough food for another twenty people",
+        "Someone telling an old family story",
+        "Everyone talking at once",
+        "Someone organising a group photograph"
+      ],
+      "11": [
+        "Read a good book",
+        "Bake something delicious",
+        "Visit a friend",
+        "Go shopping"
+      ],
+      "12": [
+        "Chocolate cake",
+        "Fresh challah",
+        "Potato kugel",
+        "Homemade pizza"
+      ],
+      "13": [
+        "Telling a story",
+        "Making a beautiful table",
+        "Remembering names",
+        "Organising the outing"
+      ],
+      "14": ["A good book", "A travel pillow", "A notebook", "A small camera"],
+      "15": ["The Chosson", "The Kallah"],
+      "16": ["The Chosson", "The Kallah"],
+      "17": ["The Chosson", "The Kallah"],
+      "18": ["The Chosson", "The Kallah"],
+      "19": ["The Chosson", "The Kallah"],
+      "20": ["The Chosson", "The Kallah"]
+    },
+    "theme": {
+      "background": "#183c34",
+      "mid": "#264a3f",
+      "accent": "#c7a46b",
+      "secondary": "#f5eedf",
+      "musicFamily": "royal-quiz"
+    },
+    "questions": [
+      "Which of these adorable children is our chosson?",
+      "What did the kallah want to be when she grew up?",
+      "What was the chosson most likely to be doing during school break?",
+      "Which of these childhood stories actually happened to the kallah?",
+      "Who was the more mischievous child?",
+      "How many siblings do the chosson and kallah have altogether?",
+      "Which family does this childhood photograph belong to?",
+      "Which of these dishes is a famous speciality in the kallah's family?",
+      "Which of these expressions is heard particularly often in the chosson's family?",
+      "What makes a family gathering complete?",
+      "What would the kallah choose to do with an unexpected free afternoon?",
+      "Which of these foods would the chosson never turn down?",
+      "What is the kallah particularly good at?",
+      "Which of these items is the chosson most likely to take on a trip?",
+      "Who is more likely to remember everyone's birthday?",
+      "Who is more likely to have everything ready an hour before Shabbos?",
+      "Who is more likely to come home from shopping with everything except what they went for?",
+      "Who is more likely to insist that there is enough room for a few more guests?",
+      "Who is more likely to pack three days early for a holiday?",
+      "Who is more likely to remember an interesting story from ten years ago?"
+    ]
+  },
+  {
+    "id": "birthday-spotlight",
+    "title": "Birthday Spotlight",
+    "occasion": "birthday",
+    "subtitle": "Celebrating [Name] · [Age] wonderful years",
+    "description": "A television-style birthday gameshow with childhood memories, family stories and a tribute to your birthday star.",
+    "headline": "Four rounds. One birthday star.",
+    "scoreboard": "The Star Players",
+    "tribute": "Happy Birthday, [Name]!",
+    "wish": "[Age] wonderful years. And so many more memories to make.",
+    "rounds": [
+      ["Before Our Time", "Back to the beginning."],
+      ["Through the Years", "Every decade has a story."],
+      ["That’s So Bubby!", "How well do you know our birthday star?"],
+      ["In the Spotlight", "What would our birthday star say?"]
+    ],
+    "polls": [15, 19],
+    "photos": [1, 5, 7, 9, 13],
+    "privateKeys": [16, 17, 18, 20],
+    "choices": {
+      "1": [
+        "Childhood photo A",
+        "Childhood photo B",
+        "Childhood photo C",
+        "Childhood photo D"
+      ],
+      "2": ["London", "Manchester", "Jerusalem", "New York"],
+      "3": ["A teacher", "A baker", "A nurse", "A shopkeeper"],
+      "4": [
+        "Entered a radio competition",
+        "Built a tree house",
+        "Ran a school play",
+        "Delivered the local newspaper"
+      ],
+      "5": [
+        "A colour television",
+        "A compact cassette",
+        "A home computer",
+        "A smartphone"
+      ],
+      "6": ["Teacher", "Receptionist", "Sales assistant", "Bookkeeper"],
+      "7": [
+        "Family photo A",
+        "Family photo B",
+        "Family photo C",
+        "Family photo D"
+      ],
+      "8": ["2", "4", "6", "8"],
+      "9": ["London", "Paris", "Rome", "New York"],
+      "10": [
+        "The Moon landing",
+        "The first email",
+        "The first mobile-phone call",
+        "The opening of the Channel Tunnel"
+      ],
+      "11": [
+        "Take something to eat",
+        "There is room for everyone",
+        "We’ll be ready in a minute",
+        "Don’t forget to take a picture"
+      ],
+      "12": [
+        "A good book",
+        "Tea with a friend",
+        "A family walk",
+        "Baking with the grandchildren"
+      ],
+      "13": ["A notebook", "Glasses", "A packet of tissues", "A spare key"],
+      "14": [
+        "Immediately put the kettle on",
+        "Somehow produce a three-course meal",
+        "Start looking for extra chairs",
+        "Say, “Why didn’t you tell me you were coming?”"
+      ],
+      "15": [
+        "Have you eaten?",
+        "Take a cardigan",
+        "Send me a picture",
+        "Stay a little longer"
+      ],
+      "16": [
+        "The telephone",
+        "The washing machine",
+        "The computer",
+        "The video call"
+      ],
+      "17": [
+        "Childhood",
+        "Teenage years",
+        "Early adulthood",
+        "The last ten years"
+      ],
+      "18": [
+        "Seeing everyone together",
+        "The family stories",
+        "Making a special meal",
+        "Watching the youngest children"
+      ],
+      "19": ["Generous", "Energetic", "Wise", "Unforgettable"],
+      "20": [
+        "Make time for people",
+        "Enjoy the small things",
+        "Carry on family traditions",
+        "Look for a chance to help"
+      ]
+    },
+    "theme": {
+      "background": "#142b69",
+      "mid": "#203f91",
+      "accent": "#ee9a51",
+      "secondary": "#fdf1d5",
+      "musicFamily": "neon-arcade"
+    },
+    "questions": [
+      "Which of these children grew up to become our birthday star?",
+      "Where was Bubby born?",
+      "What did Bubby want to be when she grew up?",
+      "Which of these things did Bubby do as a child that nobody would believe today?",
+      "Which of these inventions had not yet been introduced when Bubby was born?",
+      "Which of these was Bubby's first job?",
+      "Which of these photographs was taken first?",
+      "How many different homes has Bubby lived in?",
+      "Which of these places has Bubby never visited?",
+      "Which of these remarkable events happened in Bubby's lifetime?",
+      "Which of these expressions is Bubby most famous for saying?",
+      "What is Bubby's idea of a perfect afternoon?",
+      "Which of these things would Bubby never leave the house without?",
+      "What would Bubby do if twenty unexpected guests turned up?",
+      "Which of these things does Bubby say most often?",
+      "What does Bubby consider the greatest invention of her lifetime?",
+      "If Bubby could revisit one decade of her life, which would she choose?",
+      "What does Bubby enjoy most about family gatherings?",
+      "Which word best describes our birthday star?",
+      "What would Bubby choose as the most important piece of advice to give the next generation?"
+    ]
+  },
+  {
+    "id": "through-the-years",
+    "title": "Through the Years",
+    "occasion": "anniversary",
+    "subtitle": "The Anniversary Edition · Celebrating [Names] · [Start year]–[Event year]",
+    "description": "A heritage gameshow for an anniversary, built around family history, changing times and generations of memories.",
+    "headline": "A family that keeps growing. A story worth celebrating.",
+    "scoreboard": "The Hall of Memories",
+    "tribute": "Mazel Tov, [Names]!",
+    "wish": "[Milestone] years. Countless memories. Generations of nachas.",
+    "rounds": [
+      ["Where It All Began", "Every family has a first chapter."],
+      [
+        "How Times Have Changed",
+        "Remember when things were a little different?"
+      ],
+      [
+        "Look How We’ve Grown",
+        "From one household to generations of memories."
+      ],
+      ["A Legacy of Memories", "Some things never change."]
+    ],
+    "polls": [10, 15, 18],
+    "photos": [2, 4, 6, 8, 9, 14],
+    "privateKeys": [17, 19, 20],
+    "choices": {
+      "1": ["1972", "1974", "1976", "1978"],
+      "2": [
+        "Family home photo A",
+        "Family home photo B",
+        "Family home photo C",
+        "Family home photo D"
+      ],
+      "3": ["London", "Manchester", "Jerusalem", "New York"],
+      "4": [
+        "Old sewing machine",
+        "Rotary telephone",
+        "Radio",
+        "Vintage washing machine"
+      ],
+      "5": [
+        "A surprise visit",
+        "A journey in the snow",
+        "A meal for unexpected guests",
+        "A forgotten suitcase"
+      ],
+      "6": ["Radio", "Rotary telephone", "Cassette player", "Smartphone"],
+      "7": ["[Price A]", "[Price B]", "[Price C]", "[Price D]"],
+      "8": [
+        "Pressing clothes",
+        "Heating a room",
+        "Cooking food",
+        "Smoothing paper"
+      ],
+      "9": [
+        "Archive photo A",
+        "Archive photo B",
+        "Archive photo C",
+        "Archive photo D"
+      ],
+      "10": [
+        "Handwritten letters",
+        "Life without mobile phones",
+        "Old-fashioned prices",
+        "Having more time to visit people"
+      ],
+      "11": ["32", "46", "58", "72"],
+      "12": ["[Name A]", "[Name B]", "[Name C]", "[Name D]"],
+      "13": ["4", "6", "8", "10"],
+      "14": [
+        "Family gathering A",
+        "Family gathering B",
+        "Family gathering C",
+        "Family gathering D"
+      ],
+      "15": [
+        "Bubby’s food",
+        "All the wonderful stories",
+        "Everyone talking at the same time",
+        "Simply being together"
+      ],
+      "16": [
+        "There is always room",
+        "A little goes a long way",
+        "One thing at a time",
+        "Keep a place for someone else"
+      ],
+      "17": [
+        "How we keep in touch",
+        "How we travel",
+        "Where the family lives",
+        "How we celebrate together"
+      ],
+      "18": [
+        "The annual family gathering",
+        "Bubby’s special recipes",
+        "Our family holidays",
+        "Telling the old family stories"
+      ],
+      "19": [
+        "A family meal",
+        "A family outing",
+        "A holiday gathering",
+        "A family simcha"
+      ],
+      "20": [
+        "Always make time for family",
+        "Appreciate the little things",
+        "Keep our traditions alive",
+        "Always look for opportunities to help others"
+      ]
+    },
+    "theme": {
+      "background": "#342126",
+      "mid": "#642b3b",
+      "accent": "#b99a64",
+      "secondary": "#f2e7d4",
+      "musicFamily": "mystery-noir"
+    },
+    "questions": [
+      "In which year did our family's story begin?",
+      "Which of these houses was Bubby and Zeidy's first home?",
+      "In which town did Bubby and Zeidy first live after their wedding?",
+      "Which of these items did they have in their very first home?",
+      "Which of these stories from their early years actually happened?",
+      "Which of these everyday inventions did not exist when Bubby and Zeidy got married?",
+      "Approximately how much did a loaf of bread cost in the year they got married?",
+      "What would people have used this object for?",
+      "Which of these four photographs was taken earliest?",
+      "Which thing from the old days would you most like to bring back?",
+      "How many grandchildren and great-grandchildren do Bubby and Zeidy have altogether?",
+      "Which first name appears most frequently across the generations of our family?",
+      "In how many different cities does our family live today?",
+      "Which of these photographs shows the earliest family gathering?",
+      "What is the one thing that makes our family gatherings so special?",
+      "Which of these expressions has been passed down through our family?",
+      "What would Bubby and Zeidy say has changed the most over the past 50 years?",
+      "Which family tradition should we make sure continues for another 50 years?",
+      "What would Bubby and Zeidy choose as their favourite type of family occasion?",
+      "What did Bubby and Zeidy choose as the most important message to pass on to the next generation?"
+    ]
+  }
+]

@@ -12,6 +12,7 @@ import { bundledGalleryThemes } from "../show-themes/bundled-gallery-themes"
 import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
 import { ORIGINAL_THEME_IDS } from "../show-themes/original-theme-families"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
+import { celebrationGames } from "./celebration-games"
 import { occasionExamples } from "./occasion-games"
 import { getPublicDemo, publicDemoCatalogue } from "./public-demo-catalogue"
 
@@ -30,6 +31,7 @@ describe("published gallery games", () => {
       "family",
       "classroom",
       "team",
+      ...celebrationGames.map(({ id }) => id),
       ...occasionExamples.map(([id]) => id),
       "family-mixup",
       ...originalDemoIds,
@@ -104,6 +106,35 @@ describe("published gallery games", () => {
         { locale: "en", role: "spectator", reducedMotion: true },
       )
       expect(draft.show.defaults?.showTheme?.id).toBe(metadata.themeId)
+    },
+  )
+
+  it.each(celebrationGames)(
+    "preserves the four authored rounds in $id",
+    (game) => {
+      const sample = getPublicDemo(game.id)
+      if (!sample) throw new Error("Missing celebration")
+      const show = tadaShowV1Schema.parse(sample.show)
+      const questionCards = show.cards.filter(
+        (card) => card.kind === "quiz" || card.kind === "survey",
+      )
+      expect(questionCards.map(({ question }) => question)).toEqual(
+        game.questions,
+      )
+      expect(
+        questionCards
+          .filter((card) => card.kind === "survey")
+          .map(({ key }) => key),
+      ).toEqual(game.polls.map((number) => `question-${number}`))
+      expect(
+        show.cards.filter((card) => card.kind === "leaderboard"),
+      ).toHaveLength(3)
+      expect(show.cards.slice(-4).map((card) => card.key)).toEqual([
+        "results-are-in",
+        "celebration-finale",
+        "tribute",
+        "closing",
+      ])
     },
   )
 

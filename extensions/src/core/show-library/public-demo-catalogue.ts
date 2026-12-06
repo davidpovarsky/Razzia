@@ -2,6 +2,11 @@ import type { TadaShowV1 } from "../show-authoring-schema"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
 import {
+  celebrationGame,
+  celebrationGames,
+  celebrationShow,
+} from "./celebration-games"
+import {
   familyMixupRounds,
   familyMixupDemoDefinition,
   makeFamilyMixupCards,
@@ -690,6 +695,19 @@ const definitions: Definition[] = [
     gradient: "linear-gradient(135deg,#102e35,#27616a 60%,#7b7471)",
     visual: "orb",
   },
+  ...celebrationGames.map((game): Definition => ({
+    id: game.id,
+    title: game.title,
+    desc: game.description,
+    themeId: game.id,
+    themeName: game.title,
+    visual: game.id,
+    accent: game.theme.accent,
+    category: "Trivia",
+    time: "25–35 min",
+    audience: ["Families", "Adults"],
+    gradient: `linear-gradient(135deg,${game.theme.background},${game.theme.mid})`,
+  })),
   ...occasionExamples.map(
     ([
       id,
@@ -740,7 +758,8 @@ export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
     return Object.freeze({
       ...item,
       audience: Object.freeze([...item.audience]),
-      questionCount: rounds[item.id].length,
+      questionCount:
+        celebrationGame(item.id)?.questions.length ?? rounds[item.id].length,
       coverUrl,
     })
   }),
@@ -785,6 +804,9 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
 }
 
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
+  const celebration = celebrationGame(metadata.id)
+  if (celebration) return celebrationShow(celebration)
+
   const questions = structuredClone(rounds[metadata.id])
 
   if (metadata.id === "great-guessoff") {
