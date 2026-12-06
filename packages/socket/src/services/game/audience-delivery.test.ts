@@ -8,7 +8,11 @@ import {
   broadcastSessionSnapshot,
 } from "@razzia/extensions/server"
 import { app, createSocketServer } from "@razzia/socket/app"
-import { mintToken } from "@razzia/socket/services/auth"
+import Game from "@razzia/socket/services/game"
+import Registry from "@razzia/socket/services/registry"
+import { createQuestion, createQuizz } from "@razzia/socket/test/fixtures"
+import type { HostPresenceSnapshot } from "@razzia/extensions/core"
+import { mintJoinTicket, mintToken } from "@razzia/socket/services/auth"
 import { randomUUID } from "node:crypto"
 import type { AddressInfo } from "node:net"
 import { io as connect, type Socket } from "socket.io-client"
@@ -31,7 +35,7 @@ async function client(
     autoConnect: false,
   })
   clients.push(socket)
-  const states: Array<{ extras: Record<string, unknown> }> = []
+  const states: Array<{ phase: string; extras: Record<string, unknown> }> = []
   socket.on(EVENTS.EXTENSIONS.STATE, (state) => states.push(state))
   await new Promise<void>((done, fail) => {
     socket.once("connect", done)
@@ -75,6 +79,8 @@ beforeAll(async () => {
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
 })
 afterEach(() => {
+  for (const game of liveGames.splice(0))
+    Registry.getInstance().removeGame(game.gameId)
   for (const socket of clients.splice(0)) socket.disconnect()
 })
 afterAll(async () => {
@@ -159,4 +165,157 @@ describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
     expect(old.states).toHaveLength(0)
     expect(unrelated.states).toHaveLength(0)
   })
+})
+
+const liveGames: Game[] = []
+async function untilLive(predicate: () => boolean, label: string) {
+  const deadline = Date.now() + 25_000
+  while (!predicate()) {
+    if (Date.now() > deadline) throw new Error("Timed out: " + label)
+    await new Promise<void>((done) => setTimeout(done, 20))
+  }
+}
+async function originalRoom() {
+  const manager = await client("manager")
+  const members = [await client(), await client(), await client()]
+  const quiz = Object.assign(
+    createQuizz([
+      createQuestion({ time: 60, cooldown: 2 }),
+      createQuestion({ time: 60, cooldown: 2 }),
+    ]),
+    { id: randomUUID() },
+  )
+  const game = new Game(io, manager.clientId, quiz)
+  Registry.getInstance().addGame(game)
+  liveGames.push(game)
+  const presence: HostPresenceSnapshot[] = []
+  manager.socket.on(EVENTS.MANAGER.HOST_PRESENCE, (value) =>
+    presence.push(value),
+  )
+  const reconnected = new Promise<void>((done) =>
+    manager.socket.once(EVENTS.MANAGER.SUCCESS_RECONNECT, () => done()),
+  )
+  manager.socket.emit(EVENTS.MANAGER.RECONNECT, { gameId: game.gameId })
+  await reconnected
+  for (const [index, member] of members.entries()) {
+    const joined = new Promise<void>((done) =>
+      member.socket.once(EVENTS.GAME.SUCCESS_JOIN, () => done()),
+    )
+    member.socket.emit(EVENTS.PLAYER.LOGIN, {
+      ticket: await mintJoinTicket(
+        member.clientId,
+        game.gameId,
+        "Test " + index,
+      ),
+    })
+    await joined
+  }
+  // Original host opening, skip, then start, in the native protocol order.
+  for (let i = 0; i < 3; i++)
+    manager.socket.emit(EVENTS.MANAGER.START_GAME, { gameId: game.gameId })
+  await untilLive(
+    () => game.roundManager.isCurrentlyAcceptingAnswers,
+    "original voting window",
+  )
+  await barrier()
+  return { game, manager, members, presence }
+}
+
+describe("TQL-11 real observers for coalesced answer presence", () => {
+  it("delivers the latest answer state once and never replays an earlier phase after completion", async () => {
+    const { game, manager, members, presence } = await originalRoom()
+    const before = presence.length
+    for (const member of members.slice(0, 2))
+      expect(
+        game.selectAnswer(io.sockets.sockets.get(member.socket.id!)!, [0])
+          .accepted,
+      ).toBe(true)
+    expect(
+      game
+        .getHostPresenceSnapshot()
+        .players.filter((p) => p.answeredCurrentQuestion),
+    ).toHaveLength(2)
+    await barrier()
+    expect(presence.length - before).toBe(1)
+    expect(
+      presence.at(-1)!.players.filter((p) => p.answeredCurrentQuestion),
+    ).toHaveLength(2)
+    expect(
+      game.selectAnswer(io.sockets.sockets.get(members[2].socket.id!)!, [0])
+        .accepted,
+    ).toBe(true)
+    game.advance()
+    await untilLive(
+      () => manager.states.some((state) => state.phase === "responses"),
+      "first result phase",
+    )
+    await barrier()
+    const firstResponse = manager.states.findIndex(
+      (state) => state.phase === "responses",
+    )
+    expect(
+      manager.states
+        .slice(firstResponse)
+        .some((state) => state.phase === "question"),
+    ).toBe(false)
+    for (
+      let step = 0;
+      step < 8 && game.roundManager.currentQuestionIndex === 0;
+      step++
+    ) {
+      game.advance()
+      await new Promise<void>((done) => setTimeout(done, 40))
+    }
+    await untilLive(
+      () =>
+        game.roundManager.currentQuestionIndex === 1 &&
+        game.roundManager.isCurrentlyAcceptingAnswers,
+      "second voting window",
+    )
+    for (const member of members)
+      expect(
+        game.selectAnswer(io.sockets.sockets.get(member.socket.id!)!, [0])
+          .accepted,
+      ).toBe(true)
+    game.advance()
+    await untilLive(
+      () => !game.roundManager.isCurrentlyAcceptingAnswers,
+      "second voting closed",
+    )
+    for (
+      let step = 0;
+      step < 12 && !manager.states.some((state) => state.phase === "finished");
+      step++
+    ) {
+      game.advance()
+      await new Promise<void>((done) => setTimeout(done, 100))
+    }
+    await untilLive(
+      () => manager.states.some((state) => state.phase === "finished"),
+      "original finish",
+    )
+    await barrier()
+    const firstFinished = manager.states.findIndex(
+      (state) => state.phase === "finished",
+    )
+    expect(
+      manager.states
+        .slice(firstFinished)
+        .every((state) => state.phase === "finished"),
+    ).toBe(true)
+  }, 40_000)
+
+  it("cancels an outstanding answer presence notification when the real room is disposed", async () => {
+    const { game, manager, members, presence } = await originalRoom()
+    const presenceBefore = presence.length,
+      stateBefore = manager.states.length
+    expect(
+      game.selectAnswer(io.sockets.sockets.get(members[0].socket.id!)!, [0])
+        .accepted,
+    ).toBe(true)
+    game.dispose()
+    await barrier()
+    expect(presence).toHaveLength(presenceBefore)
+    expect(manager.states).toHaveLength(stateBefore)
+  }, 40_000)
 })

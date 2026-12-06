@@ -113,6 +113,7 @@ class Game {
   private readonly temporaryGuestsAllowed: boolean
   private lastCompletedDistribution: RevealDistributionSnapshot | null = null
   private managerGraceTimer: NodeJS.Timeout | null = null
+  private answerPresenceTask: ReturnType<typeof setImmediate> | null = null
 
   private lastBroadcastStatus: {
     name: Status
@@ -351,6 +352,9 @@ class Game {
         broadcastHostPresence: () => this.broadcastHostPresence(),
         broadcastExtensionState: () => this.broadcastExtensionState(),
       }),
+      // Answers and their ACK/count remain authoritative immediately. Collapse
+      // only redundant full presence envelopes from this event-loop turn.
+      onPresenceChange: () => this.scheduleAnswerPresence(),
     })
 
     this.phone = new GamePhoneController({
@@ -815,7 +819,26 @@ class Game {
     }
   }
 
+  private scheduleAnswerPresence(): void {
+    if (this.answerPresenceTask) return
+    this.answerPresenceTask = setImmediate(() => {
+      this.answerPresenceTask = null
+      this.broadcastHostPresence()
+    })
+    this.answerPresenceTask.unref()
+  }
+
+  private cancelAnswerPresence(): void {
+    if (this.answerPresenceTask) {
+      clearImmediate(this.answerPresenceTask)
+      this.answerPresenceTask = null
+    }
+  }
+
   broadcastHostPresence(): void {
+    // A phase, score, roster or security transition publishes its current state
+    // now and supersedes any queued answer-only refresh.
+    this.cancelAnswerPresence()
     this.roster.sequence += 1
     // Displays receive the live roster through the extension envelope as well.
     // Give presence changes a new sequence so clients accept the update.
@@ -1204,6 +1227,7 @@ class Game {
   }
 
   dispose() {
+    this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
     this.presentationLaunch?.dispose()
     this.round.dispose()
