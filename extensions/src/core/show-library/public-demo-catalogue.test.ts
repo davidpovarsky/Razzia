@@ -12,7 +12,11 @@ import { bundledGalleryThemes } from "../show-themes/bundled-gallery-themes"
 import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
 import { ORIGINAL_THEME_IDS } from "../show-themes/original-theme-families"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
-import { celebrationGame, celebrationGames, celebrationShow } from "./celebration-games"
+import {
+  celebrationGame,
+  celebrationGames,
+  celebrationShow,
+} from "./celebration-games"
 import { occasionExamples } from "./occasion-games"
 import { getPublicDemo, publicDemoCatalogue } from "./public-demo-catalogue"
 
@@ -121,6 +125,22 @@ describe("published gallery games", () => {
       expect(questionCards.map(({ question }) => question)).toEqual(
         game.questions,
       )
+      const examplePhotoIndex =
+        game.id === "perfect-pair"
+          ? 0
+          : game.id === "through-the-years"
+            ? 1
+            : undefined
+      if (examplePhotoIndex !== undefined) {
+        const answers = questionCards[examplePhotoIndex].answers
+        expect(answers.map(({ display }) => display)).toEqual([
+          "image",
+          "image",
+          "image",
+          "image",
+        ])
+        expect(new Set(answers.map(({ imageUrl }) => imageUrl)).size).toBe(4)
+      }
       expect(
         questionCards
           .filter((card) => card.kind === "survey")
@@ -149,9 +169,13 @@ describe("published gallery games", () => {
       kind: "quiz",
       note: expect.stringContaining("confirm the correct answer"),
     })
-    expect(cards.filter((card) => card.kind === "survey").every(
-      (card) => card.maxPoints === 0 && card.correctAnswers?.length === 0,
-    )).toBe(true)
+    expect(
+      cards
+        .filter((card) => card.kind === "survey")
+        .every(
+          (card) => card.maxPoints === 0 && card.correctAnswers?.length === 0,
+        ),
+    ).toBe(true)
   })
 
   it("keeps great-guessoff demo captions concise without non-JSON undefined values", () => {

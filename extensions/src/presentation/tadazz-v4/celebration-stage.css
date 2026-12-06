@@ -91,16 +91,20 @@
   }
 }
 
-
 /* The Big 12: its own editable stationery palette, not a global theme override. */
-.tzv4-stage[data-theme-palette="the-big-12"] :is(.q-frame, .photo-question-panel) {
+.tzv4-stage[data-theme-palette="the-big-12"]
+  :is(.q-frame, .photo-question-panel) {
   color: #482a54;
   background: linear-gradient(135deg, #fffdf5, #fff5e8 60%, #f4dce8);
   border: 5px solid #bca9e8;
   border-radius: 38px;
-  box-shadow: inset 0 0 0 3px #fff, 0 12px 0 #d84276, 0 20px 36px #2a153b55;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 12px 0 #d84276,
+    0 20px 36px #2a153b55;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] :is(.q-text, .q-note, .photo-question-head, .q-frame .eyebrow) {
+.tzv4-stage[data-theme-palette="the-big-12"]
+  :is(.q-text, .q-note, .photo-question-head, .q-frame .eyebrow) {
   color: #482a54;
   text-shadow: none;
 }
@@ -108,7 +112,10 @@
   border: 4px solid #f8da79;
   border-radius: 32px;
   background: linear-gradient(155deg, #7d4c96, #482a54);
-  box-shadow: inset 0 0 0 3px #bca9e855, 0 9px 0 #321b40, 0 14px 22px #321b4066;
+  box-shadow:
+    inset 0 0 0 3px #bca9e855,
+    0 9px 0 #321b40,
+    0 14px 22px #321b4066;
 }
 .tzv4-stage[data-theme-palette="the-big-12"] .answer-index {
   background: #fff5e8;
@@ -119,4 +126,336 @@
 .tzv4-stage[data-theme-palette="the-big-12"] .result-percentage {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+/* The selected emerald question frame uses a single ivory mat behind the live
+   heading, timer and independently editable answers. */
+
+.tzv4-stage[data-theme-palette="birthday-spotlight"] {
+  --celebration-mat: radial-gradient(
+    ellipse at 42% 48%,
+    #203e88,
+    #12264e 74%,
+    #0f1c43
+  );
+  --celebration-mat-radius: 110px;
+  --celebration-question-ink: #fff1d7;
+  --celebration-plaque: linear-gradient(180deg, #fff3d6, #efbe7e);
+  --celebration-plaque-ink: #122343;
+}
+
+.tzv4-stage[data-theme-palette="through-the-years"] {
+  --celebration-mat-radius: 57px 11px 57px 11px;
+  --celebration-question-ink: #39212a;
+  --celebration-plaque: linear-gradient(180deg, #eec995, #bb8851);
+  --celebration-plaque-ink: #39212a;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .tzv4-scene-root:has(.q-frame)::before {
+  content: "";
+  position: absolute;
+  inset: 42px 42px 58px;
+  border: 4px solid #b27836;
+  border-radius: var(--celebration-mat-radius, 145px 19px 145px 19px);
+  background: var(
+    --celebration-mat,
+    radial-gradient(ellipse at 35% 28%, #fff7e9, transparent 65%),
+    linear-gradient(138deg, #f7ecd7 14%, #f4e7d0 76%, #e7d3af)
+  );
+  box-shadow:
+    inset 0 0 0 3px #ffecb4,
+    inset 0 0 0 7px #bd9a58,
+    0 0 0 3px #f6d687,
+    0 16px 38px #091c15a6;
+  pointer-events: none;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame {
+  top: 78px;
+  left: 160px;
+  right: 231px;
+  height: 233px;
+  z-index: 2;
+  justify-content: start;
+  gap: 28px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0 8px 12px;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame:is([data-has-result-note="true"]) {
+  height: 248px;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame::before,
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame::after {
+  display: none;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .eyebrow {
+  position: relative;
+  min-width: 440px;
+  min-height: 56px;
+  margin-inline: auto;
+  padding: 12px 36px;
+  color: var(--celebration-plaque-ink, #fff4dd);
+  border: 3px solid #c7a46b;
+  border-radius: 21px 6px 21px 6px;
+  background: var(
+    --celebration-plaque,
+    linear-gradient(180deg, #254f3e, #143329)
+  );
+  box-shadow:
+    inset 0 0 0 2px #193e32,
+    0 7px 16px #79542646;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.16em;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .eyebrow::before,
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .eyebrow::after {
+  content: "";
+  position: absolute;
+  inset-block: 50% auto;
+  width: 130px;
+  border-block-start: 2px solid #ab8647;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .eyebrow::before {
+  inset-inline-end: calc(100% + 24px);
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .eyebrow::after {
+  inset-inline-start: calc(100% + 24px);
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .q-frame
+  .q-text {
+  color: var(--celebration-question-ink, #143529);
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.037em;
+  text-shadow: none;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .countdown-floater {
+  left: auto;
+  right: 84px;
+  top: 74px;
+  border: 6px solid #be9854;
+  background: #f9edd6;
+  box-shadow:
+    inset 0 0 0 3px #fff6d9,
+    0 8px 16px #89663766;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .answers[data-answer-layout="image"] {
+  top: 340px;
+  left: 108px;
+  right: 108px;
+  gap: 32px;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .answer-card {
+  padding: 0;
+  background: #f9efdc;
+  border: 3px solid #9c743d;
+  border-radius: 7px;
+  box-shadow: 0 10px 14px #44341245;
+  overflow: visible;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .tz-photo-frame {
+  position: relative;
+  border: 14px solid #f6ead5;
+  outline: 1px solid #b28c54;
+  border-radius: 8px;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .answer-image {
+  object-fit: cover;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .tz-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, #ecd59a, #ae7c37 45%, transparent 47%) top left,
+    linear-gradient(225deg, #ecd59a, #ae7c37 45%, transparent 47%) top right,
+    linear-gradient(45deg, #ecd59a, #ae7c37 45%, transparent 47%) bottom left,
+    linear-gradient(315deg, #ecd59a, #ae7c37 45%, transparent 47%) bottom right;
+  background-repeat: no-repeat;
+  background-size: 45px 45px;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .answer-index {
+  position: absolute;
+  inset: auto auto -30px 50%;
+  z-index: 5;
+  min-width: 96px;
+  padding: 8px 24px;
+  transform: translateX(-50%);
+  border: 3px solid #b58d4f;
+  border-radius: 14px 7px 14px 7px;
+  background: #fbefd5;
+  color: #15392b;
+  box-shadow:
+    inset 0 0 0 2px #f8da98,
+    0 7px 14px #6c492d4f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+}
+
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .result-percentage {
+  top: auto;
+  bottom: 32px;
+  background: #15392b;
+  color: #fff4dd;
+  text-shadow: none;
+}
+
+.tzv4-stage .celebration-stage-title {
+  position: absolute;
+  inset: 18% 9% 15% 38%;
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  padding: 55px;
+  border-block: 2px solid var(--gold);
+  color: var(--cream);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #1010167a 24%,
+    #1010163d 90%,
+    transparent
+  );
+  text-align: center;
+  text-shadow: 0 6px 16px #0b1118;
+}
+
+.tzv4-stage .celebration-stage-title h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 110px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.tzv4-stage .celebration-stage-title p {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.25;
+  text-wrap: balance;
 }

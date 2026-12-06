@@ -1,3 +1,4 @@
+import { celebrationGame } from "../../../core/show-library/celebration-games"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { useTranslation } from "react-i18next"
@@ -118,6 +119,8 @@ function CataloguePlayer({
   )
   const originalDemo = isOriginalThemeId(demo.metadata.themeId)
   const familyDemo = demo.metadata.id === "family-mixup"
+  const celebration = celebrationGame(demo.metadata.id)
+  const authoredDemo = familyDemo || Boolean(celebration)
   const authoredSequence = useMemo(
     () => catalogueAuthoredSequence(show.cards),
     [show],
@@ -184,10 +187,10 @@ function CataloguePlayer({
         card.kind === "closing",
     )
   }, [originalDemo, familyDemo, question.key, show])
-  const authoredCard = familyDemo
+  const authoredCard = authoredDemo
     ? authoredSequence.at(authoredPosition)?.card
     : undefined
-  const currentAuthoredScene = familyDemo
+  const currentAuthoredScene = authoredDemo
     ? authoredCard?.kind !== "quiz" && authoredCard?.kind !== "survey"
       ? authoredCard
       : undefined
@@ -236,8 +239,8 @@ function CataloguePlayer({
       demo.metadata.id,
       index,
       phase,
-      familyDemo ? currentAuthoredScene?.key : "",
-      familyDemo ? authoredEpoch : "",
+      authoredDemo ? currentAuthoredScene?.key : "",
+      authoredDemo ? authoredEpoch : "",
     ].join(":"),
     selection: show.defaults?.showTheme,
     scope: activeCard?.themeOverrides,
@@ -329,7 +332,7 @@ function CataloguePlayer({
     setReducedMotion(media.matches)
     const update = () => setReducedMotion(media.matches)
     media.addEventListener("change", update)
-    if (familyDemo) void stage.current?.showCustomScreen()
+    if (authoredDemo) void stage.current?.showCustomScreen()
     else void stage.current?.showIntro()
 
     return () => {
@@ -369,7 +372,10 @@ function CataloguePlayer({
       question: card.question,
       number: position + 1,
       totalQuestions: questions.length,
-      round: Math.floor(position / (familyDemo ? 8 : originalDemo ? 2 : 4)) + 1,
+      round:
+        Math.floor(
+          position / (familyDemo ? 8 : originalDemo ? 2 : celebration ? 5 : 4),
+        ) + 1,
       note: card.note,
       ...(card.media?.type === "image"
         ? { questionImage: card.media.url }
@@ -521,7 +527,7 @@ function CataloguePlayer({
     setVotes({})
     setIndex(0)
     setSceneOffset(-1)
-    if (familyDemo) return enterAuthoredCard(0)
+    if (authoredDemo) return enterAuthoredCard(0)
     transition("intro")
     await stage.current?.showIntro()
   }
@@ -556,6 +562,16 @@ function CataloguePlayer({
       return
     }
 
+    if (
+      celebration &&
+      card.kind === "animation" &&
+      card.preset === "grand-finale"
+    ) {
+      transition("interlude")
+      await stage.current?.showFinale({ name: t("You"), score })
+      return
+    }
+
     transition(
       card.kind === "opening"
         ? "intro"
@@ -568,7 +584,7 @@ function CataloguePlayer({
     await stage.current?.showCustomScreen()
   }
   const next = async () => {
-    if (familyDemo) {
+    if (authoredDemo) {
       if (phaseRef.current === "voting") return reveal()
       if (phaseRef.current === "finish") return restart()
       // A failed observation is replayed, never silently bypassed into a quiz.
@@ -773,6 +789,8 @@ function CataloguePlayer({
   ])
 
   const back = async () => {
+    if (celebration)
+      return enterAuthoredCard(Math.max(0, authoredPositionRef.current - 1))
     if (familyDemo) {
       if (index === 0) return restart()
       const target = ["finish", "checkpoint", "interlude", "media"].includes(
@@ -798,15 +816,16 @@ function CataloguePlayer({
 
     await startQuestion(index - 1)
   }
-  let status = familyDemo
-    ? `${t("Round {{current}} of {{total}}", { current: Math.floor(index / 8) + 1, total: 6 })} · ${t("Question {{current}} of {{total}}", { current: index + 1, total: questions.length })}`
+  const rounds = familyDemo ? 6 : celebration?.rounds.length
+  let status = rounds
+    ? `${t("Round {{current}} of {{total}}", { current: Math.floor(index / (familyDemo ? 8 : 5)) + 1, total: rounds })} · ${t("Question {{current}} of {{total}}", { current: index + 1, total: questions.length })}`
     : t("Round {{current}} of {{total}}", {
         current: index + 1,
         total: questions.length,
       })
 
   if (phase === "intro") {
-    status = t("{{count}} rounds", { count: familyDemo ? 6 : questions.length })
+    status = t("{{count}} rounds", { count: rounds ?? questions.length })
   } else if (
     (phase === "checkpoint" || phase === "interlude" || phase === "media") &&
     currentAuthoredScene
@@ -999,6 +1018,24 @@ function CataloguePlayer({
                       id: currentAuthoredScene.key,
                     }}
                   />
+                ) : celebration &&
+                  currentAuthoredScene &&
+                  (currentAuthoredScene.kind === "opening" ||
+                    currentAuthoredScene.kind === "transition" ||
+                    currentAuthoredScene.kind === "closing") ? (
+                  <section
+                    className="celebration-stage-title"
+                    aria-label={currentAuthoredScene.title}
+                  >
+                    <h2 data-studio-element="title">
+                      {currentAuthoredScene.title}
+                    </h2>
+                    <p data-studio-element="subtitle">
+                      {currentAuthoredScene.kind === "transition"
+                        ? currentAuthoredScene.description
+                        : currentAuthoredScene.subtitle}
+                    </p>
+                  </section>
                 ) : familyMedia ? (
                   <div />
                 ) : undefined

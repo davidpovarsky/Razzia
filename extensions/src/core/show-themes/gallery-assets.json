@@ -178,5 +178,53 @@
     "url": "/tadazz-show/gallery/the-big-12-backdrop.png",
     "sha256": "cfa592ffabb32de05cbedb28c3c341923b83099da50d756cf696d3c90b474c72",
     "bytes": 385907
+  },
+  {
+    "name": "perfect-pair-example-1",
+    "url": "/tadazz-show/gallery/perfect-pair-example-1.webp",
+    "bytes": 32406,
+    "sha256": "c3f38e153525788096d5358b7af01bc1764a770a87b45127aadfd43ee92befca"
+  },
+  {
+    "name": "perfect-pair-example-2",
+    "url": "/tadazz-show/gallery/perfect-pair-example-2.webp",
+    "bytes": 22110,
+    "sha256": "678e7bbfb4c6a089ef65873ad09afff22a6a619b0cf773fffb8ad0e14edb1497"
+  },
+  {
+    "name": "perfect-pair-example-3",
+    "url": "/tadazz-show/gallery/perfect-pair-example-3.webp",
+    "bytes": 26760,
+    "sha256": "3bb47888faaa693c160a82bb396d25cec606eb5a110ccbde2727f544a5ee7fa0"
+  },
+  {
+    "name": "perfect-pair-example-4",
+    "url": "/tadazz-show/gallery/perfect-pair-example-4.webp",
+    "bytes": 46148,
+    "sha256": "4d8630dc8398b0da192a7ffaf6f502aea5f02cf58f1ae7c4299611f761792305"
+  },
+  {
+    "name": "through-the-years-example-1",
+    "url": "/tadazz-show/gallery/through-the-years-example-1.webp",
+    "bytes": 53116,
+    "sha256": "5d99b1564c4412cbb31e2a4864da8091a74a251d443d9fbed315f7deff66af40"
+  },
+  {
+    "name": "through-the-years-example-2",
+    "url": "/tadazz-show/gallery/through-the-years-example-2.webp",
+    "bytes": 57824,
+    "sha256": "0514f5021181503fdf96e9aa08382cd3f7364f4309fb7bd9360d3f928176ab22"
+  },
+  {
+    "name": "through-the-years-example-3",
+    "url": "/tadazz-show/gallery/through-the-years-example-3.webp",
+    "bytes": 53464,
+    "sha256": "ed0e00f6b63a0c79d518826fe95dc0181ab534d5fd24bd2475891c26d4f9d058"
+  },
+  {
+    "name": "through-the-years-example-4",
+    "url": "/tadazz-show/gallery/through-the-years-example-4.webp",
+    "bytes": 63476,
+    "sha256": "e67014a23ddb737d9af8b28040424eda1d71a1112cadcf7974973891c97f1801"
   }
 ]

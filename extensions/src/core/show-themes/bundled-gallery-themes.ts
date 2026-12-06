@@ -511,7 +511,9 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
         : asset.name === `${backdrop}-backdrop`) ||
       (style.catalogueId === "picture" &&
         asset.name.startsWith("picture-") &&
-        asset.name !== "picture-backdrop"),
+        asset.name !== "picture-backdrop") ||
+      (style.id in celebrationNames &&
+        asset.name.startsWith(`${style.id}-example-`)),
   )
   theme.assets.push(
     ...extras.map((asset) => ({
