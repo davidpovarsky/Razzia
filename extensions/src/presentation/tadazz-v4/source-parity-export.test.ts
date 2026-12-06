@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest"
+import { afterAll, describe, expect, it } from "vitest"
 import React from "react"
 import { renderToString } from "react-dom/server"
 import { join } from "node:path"
+import { tmpdir } from "node:os"
 import fs from "node:fs"
 import {
   CompanyOpening,
@@ -17,12 +18,17 @@ import {
 } from "./FullShowScenes"
 import { FivePictureAnswersV4 } from "./components"
 import type { TadazzV4Answer } from "./types"
+const requestedEvidenceDir = process.env.TADAZZ_SOURCE_PARITY_EVIDENCE
 const EVIDENCE_DIR =
-  process.env.TADAZZ_SOURCE_PARITY_EVIDENCE ??
-  join(
-    __dirname,
-    "../../../../docs/extensions/qa-evidence/tadazz-next-source-parity-20261106",
-  )
+  requestedEvidenceDir ??
+  fs.mkdtempSync(join(tmpdir(), "tadazz-source-parity-"))
+
+afterAll(() => {
+  if (requestedEvidenceDir === undefined) {
+    fs.rmSync(EVIDENCE_DIR, { recursive: true, force: true })
+  }
+})
+
 const sampleAnswers: TadazzV4Answer[] = [
   {
     title: "The Brave Adventurer Exploring Ancient Crypts",
@@ -88,9 +94,8 @@ const baseInput: FullShowInput = {
     "THE RESOLUTION",
   ],
 }
-describe("Native React Show Source Parity & Visual Evidence Capture", () => {
-  /* oxlint-disable require-await, typescript/require-await -- Retain promise-returning API and rejection semantics for synchronous implementations. */
-  it("renders all scenes into a standalone HTML harness and captures 1920x1080 evidence", async () => {
+describe("Native React show source parity HTML export", () => {
+  it("exports the original scene markup and verifies five visible answer labels", () => {
     fs.mkdirSync(EVIDENCE_DIR, {
       recursive: true,
     })
@@ -461,9 +466,12 @@ describe("Native React Show Source Parity & Visual Evidence Capture", () => {
     expect(scenes["07_picture_answers_cards"]).not.toContain(
       "corner answer-card-badge",
     )
-    expect(scenes["07_picture_answers_cards"]).toContain(
-      'class="answer-index">01</div>',
-    )
+    const answerLabels = [
+      ...scenes["07_picture_answers_cards"].matchAll(
+        /<div\b[^>]*class="answer-index"[^>]*>([^<]*)<\/div>/gu,
+      ),
+    ].map((match) => match[1])
+    expect(answerLabels).toEqual(["01", "02", "03", "04", "05"])
 
     // 2. Results scene contains percentage tracks and numbers
     expect(scenes["10_survey_results_tracks"]).toContain("result-percentage")
@@ -475,5 +483,4 @@ describe("Native React Show Source Parity & Visual Evidence Capture", () => {
     expect(scenes["16_grand_finale_curtains"]).toContain("full-curtain right")
     expect(scenes["16_grand_finale_curtains"]).toContain("full-curtain-seam")
   })
-  /* oxlint-enable require-await, typescript/require-await */
 })

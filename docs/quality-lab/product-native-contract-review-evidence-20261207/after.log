@@ -1,0 +1,62 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+[90mstderr[2m | src/presentation/tadazz-v4/source-parity-export.test.ts[2m > [22m[2mNative React show source parity HTML export[2m > [22m[2mexports the original scene markup and verifies five visible answer labels
+[22m[39mreact-i18next:: useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next. { code: [32m'NO_I18NEXT_INSTANCE'[39m }
+
+ [32m✓[39m src/presentation/tadazz-v4/source-parity-export.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 217[2mms[22m[39m
+ [32m✓[39m src/core/tzila-show-acceptance.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 466[2mms[22m[39m
+ [32m✓[39m src/core/show-library/composition-repository.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m src/core/show-themes/show-themes.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 356[2mms[22m[39m
+ [32m✓[39m src/core/show-themes/approved-themes.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 362[2mms[22m[39m
+ [31m❯[39m src/core/show-themes/family-mixup-privacy-compatibility.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 118[2mms[22m[39m
+   [31m❯[39m Family Mix-Up privacy metadata compatibility [2m(3)[22m
+[31m     [31m×[31m pins exactly seven redacted provenance fields and every remaining definition byte[39m[32m 53[2mms[22m[39m
+[31m     [31m×[31m reopens a saved native 1.0 game, rebinds the current digest, and refuses a stale cached preview pin[39m[32m 54[2mms[22m[39m
+     [32m✓[39m keeps persisted theme references separate from compiled preview definition digests[32m 5[2mms[22m[39m
+ [32m✓[39m src/presentation/show-library-preview/native-theme-admission-v2.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/core/show-themes/family-mixup-privacy-compatibility.test.ts[2m > [22mFamily Mix-Up privacy metadata compatibility[2m > [22mpins exactly seven redacted provenance fields and every remaining definition byte
+[31m[1mAssertionError[22m: expected 'dd68dd77e05d377c06f484da3f910d7692e4e…' to be '7a5ba701cd55fd0ac93e70778edc53afa8341…' // Object.is equality[39m
+
+Expected: [32m"7a5ba701cd55fd0ac93e70778edc53afa8341556e92a7a84af89e4420c9c4b59"[39m
+Received: [31m"dd68dd77e05d377c06f484da3f910d7692e4e74015f93e8c265a017495684d55"[39m
+
+[36m [2m❯[22m src/core/show-themes/family-mixup-privacy-compatibility.test.ts:[2m76:31[22m[39m
+    [90m 74|[39m         )
+    [90m 75|[39m         expect(bytes.byteLength).toBe(asset.bytes)
+    [90m 76|[39m         expect(sha256(bytes)).toBe(asset.sha256)
+    [90m   |[39m                               [31m^[39m
+    [90m 77|[39m         return remainingFields
+    [90m 78|[39m       }),
+[90m [2m❯[22m src/core/show-themes/family-mixup-privacy-compatibility.test.ts:[2m59:33[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/show-themes/family-mixup-privacy-compatibility.test.ts[2m > [22mFamily Mix-Up privacy metadata compatibility[2m > [22mreopens a saved native 1.0 game, rebinds the current digest, and refuses a stale cached preview pin
+[31m[1mError[22m: show-library:preview-subset[39m
+[36m [2m❯[22m parseAuthored src/core/show-library/identity.ts:[2m25:11[22m[39m
+    [90m 23|[39m
+    [90m 24|[39m   if (show.cards.length > 128 || show.settings.length !== 0) {
+    [90m 25|[39m     throw new Error("show-library:preview-subset")
+    [90m   |[39m           [31m^[39m
+    [90m 26|[39m   }
+    [90m 27|[39m
+[90m [2m❯[22m derivePreviewIdentityMap src/core/show-library/identity.ts:[2m88:29[22m[39m
+[90m [2m❯[22m previewInputFixture src/core/show-library/preview-fixtures.ts:[2m61:18[22m[39m
+[90m [2m❯[22m src/core/show-themes/family-mixup-privacy-compatibility.test.ts:[2m139:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m59 passed[39m[22m[90m (61)[39m
+[2m   Start at [22m 23:44:58
+[2m   Duration [22m 7.93s[2m (import 53%, transform 34%, tests 13%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 4.49s[39m[2m · 34% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

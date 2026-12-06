@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "baseCandidate": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "files": [
+    {
+      "path": "docs/quality-lab/product-native-contract-findings-20261207.md",
+      "bytes": 5871,
+      "sha256": "be558d10190d322bd7b57d4559e280cd87caf1eae1c4f122c923879eb4a6feab"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-results-20261207.json",
+      "bytes": 6526,
+      "sha256": "50a5dc3ec057e4a218e100dc22631ec47ae9da8d891f350c03b64516b5f6b251"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-2-receipt.json",
+      "bytes": 1308,
+      "sha256": "509e4e135ca0d5e1638f6372a4bd389e8a629d23124b59ba844b4f735c9bf3d2"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-2-ssr-export/native_scenes_harness.html",
+      "bytes": 180013,
+      "sha256": "f15cd6df6b65cf9e754d20ba8dad90cbfbbc73f48032b99608052e9a48272df6"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-2.log",
+      "bytes": 2366,
+      "sha256": "65da9032450b8185d68c6792887b31b1dbfd1b1be95f342b4a23df94b857b82e"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-3-receipt.json",
+      "bytes": 879,
+      "sha256": "84f35f0cfeb5657b61db3d10e17c72c2f41268f0b60bf758a018e37cdf79a2ba"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-3.log",
+      "bytes": 506,
+      "sha256": "4cb19581bd8960a975177fe19424c37a0d452328c43526c1bd47700641fb0fc3"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-receipt.json",
+      "bytes": 1509,
+      "sha256": "582752c9fb0fe4244728db2b9733b1b6701633ea8ef7249b69c966f10fed184b"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after-ssr-export/native_scenes_harness.html",
+      "bytes": 180013,
+      "sha256": "f15cd6df6b65cf9e754d20ba8dad90cbfbbc73f48032b99608052e9a48272df6"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/after.log",
+      "bytes": 5037,
+      "sha256": "18aaf2f9c9e5ed2d2c4c18969031cf252dfc25c162c75c93b9e76a6c01631835"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/baseline-receipt.json",
+      "bytes": 550,
+      "sha256": "b0e58d8c7c71854d1eb7fde4ec9ca8b01a47261f8e06c2595c47b3e10c374180"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/baseline-ssr-export/native_scenes_harness.html",
+      "bytes": 180013,
+      "sha256": "f15cd6df6b65cf9e754d20ba8dad90cbfbbc73f48032b99608052e9a48272df6"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/baseline.log",
+      "bytes": 24425,
+      "sha256": "246f415952eb05858067b47769b7c10cbdbf0708816a5f0c48fdf1c824ce9472"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/definition-consumer-inventory.json",
+      "bytes": 2839,
+      "sha256": "3c7e559a2668628e41c879868a72d1d582f370769a782abe9260e21ee80b3b4e"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/family-definition-digest-review.json",
+      "bytes": 2343,
+      "sha256": "df71ef8644d686b8d28b083d94eafc03d4ffd17369c00da4b305b1cfc95a1ae7"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/family-definition-digest-review.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-lint.log",
+      "bytes": 91,
+      "sha256": "b4373c26af27bbc21beae19087cf5a2ef61bd4d6329694074447baf670715dcc"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-receipt.json",
+      "bytes": 3101,
+      "sha256": "5d313bd212e4c0c6da188c87b55fc04834cecb3da159822c61399cb2c7de8af0"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-ssr-export/native_scenes_harness.html",
+      "bytes": 180013,
+      "sha256": "f15cd6df6b65cf9e754d20ba8dad90cbfbbc73f48032b99608052e9a48272df6"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-tests.log",
+      "bytes": 2357,
+      "sha256": "0d5ae49c44fd0cc05d5d7fc241af590f8a85d9b510b3e9d70e16a62db01a37a8"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/isolation-format.log",
+      "bytes": 73,
+      "sha256": "3cc3c4addb4e921a2e4626a2ee2267afdf3a283a6d5564b721d7f28e95bebccc"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/isolation-lint.log",
+      "bytes": 90,
+      "sha256": "50af0a88aa5b7e4c33160be2befd729ab922f535bfdd745baa10ae4212fa1a77"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/isolation-receipt.json",
+      "bytes": 1323,
+      "sha256": "6dc549b23cc0008a145f6287d680b85dc5e0af4de28523bd5fc4a254b550bd4f"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/isolation-test.log",
+      "bytes": 989,
+      "sha256": "38155d8d986668e351e82b40377639a4e792e4d48be68707fd49cece46c341f3"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/isolation-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-final-format.log",
+      "bytes": 447,
+      "sha256": "f3bdb2f332d6fa7bda3c4cea894dd464ba78bc539feede9e9d8ff22c4b20e8eb"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-format-2.log",
+      "bytes": 81,
+      "sha256": "481c6d83616ed92c05dd5aab545362a5a330380bfce5bd624716e04eda084789"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-format-3.log",
+      "bytes": 93,
+      "sha256": "3084ae3ba1124fabe7d41e968f55550bc7419376c800b7703df9eab6bf57a398"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-format.log",
+      "bytes": 527,
+      "sha256": "710ee65e028bfe52a918a0aaf633a9b53bcd872139b66b4ce4d3b62c0bfde4f9"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint-2-receipt.json",
+      "bytes": 728,
+      "sha256": "3473dcb1e34ef8d1ff6020081ec19342658b072ec39a112ba666b99b262b4504"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint-2.log",
+      "bytes": 5214,
+      "sha256": "2c0b1baaf7cd86a462af49329c91fb313e0923a893c6263f818857cd8f7778ac"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint-3-receipt.json",
+      "bytes": 728,
+      "sha256": "dc4733070bd7c97a30738358f5c33744ca3fbf06b71898e33db43f77b5951be3"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint-3.log",
+      "bytes": 1595,
+      "sha256": "b7d0c2a7f3beba7824efd3b845150168e03eac377da35ac85bd123c689926215"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint-fix.log",
+      "bytes": 1790,
+      "sha256": "5f264716b8bd1593dd215c801216c36afa812186f9a7f392a84b37401af6d0d0"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint-receipt.json",
+      "bytes": 539,
+      "sha256": "d66b0c93a76675729297bd35188d0b64c315698c03fa45022576ddae5a7b6907"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/scoped-lint.log",
+      "bytes": 103,
+      "sha256": "2d650e9fa5854f8dadd208c45fb9d796938845652dd47e9a533c1ad486ac538f"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/typecheck-2.log",
+      "bytes": 2307,
+      "sha256": "3bf8b2096ee2577f8ef19c47bf22f250a289cc83bc2d95832827195c7d7125d9"
+    },
+    {
+      "path": "docs/quality-lab/product-native-contract-review-evidence-20261207/typecheck-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "extensions/src/core/show-library/composition-repository.test.ts",
+      "bytes": 11901,
+      "sha256": "8d77307e66f2d99ba0c59213e2b745f98c55a4bb6ddce5ac3791e7d3bb8ee2e5"
+    },
+    {
+      "path": "extensions/src/core/show-themes/approved-themes.test.ts",
+      "bytes": 7030,
+      "sha256": "f10e624fde344e0bd2987c735d7d149fb80ba65b8663f71bdb943389bf2381a5"
+    },
+    {
+      "path": "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts",
+      "bytes": 9878,
+      "sha256": "26c6a6145cd10f5b44a55af70f8a0939929e967a287da23f93dfc4a680728c1f"
+    },
+    {
+      "path": "extensions/src/core/show-themes/family-mixup-privacy-correction-20261206.json",
+      "bytes": 2776,
+      "sha256": "0e1cd54adae67ab29d37992ab9929f2c6b732a347dd363ff61d51f05ec70b5e7"
+    },
+    {
+      "path": "extensions/src/core/show-themes/show-themes.test.ts",
+      "bytes": 9161,
+      "sha256": "d401ab836c0a9a4db8e762dcd69e2f91fa98fb748b2f20daea695fb4cccf6325"
+    },
+    {
+      "path": "extensions/src/core/tzila-show-acceptance.test.ts",
+      "bytes": 16989,
+      "sha256": "bcbb831400a32f9be7564ea1a43199fa82eaabdf33b86914fc9e1c378861cd1b"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts",
+      "bytes": 13569,
+      "sha256": "f8b55ab7a207032602ae4c1059e5ace738482b9b843a6b043bf3809c7f4e0051"
+    }
+  ]
+}

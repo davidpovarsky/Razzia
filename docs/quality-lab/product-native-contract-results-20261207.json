@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "baseCandidate": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "status": "PASS_FOR_LISTED_SOURCE_CONTRACTS",
+  "runtimeCodeChanged": false,
+  "baseline": {
+    "files": 5,
+    "tests": 53,
+    "passed": 47,
+    "failed": 6,
+    "receipt": "docs/quality-lab/product-native-contract-review-evidence-20261207/baseline-receipt.json"
+  },
+  "final": {
+    "files": 8,
+    "tests": 73,
+    "passed": 73,
+    "failed": 0,
+    "typecheck": "PASS",
+    "typeAwareScopedLint": "PASS",
+    "format": "PASS",
+    "receipt": "docs/quality-lab/product-native-contract-review-evidence-20261207/final-receipt.json",
+    "additionalDefaultIsolationTest": "docs/quality-lab/product-native-contract-review-evidence-20261207/isolation-receipt.json"
+  },
+  "sourceHashes": {
+    "extensions/src/core/show-library/composition-repository.test.ts": "8d77307e66f2d99ba0c59213e2b745f98c55a4bb6ddce5ac3791e7d3bb8ee2e5",
+    "extensions/src/core/show-themes/approved-themes.test.ts": "f10e624fde344e0bd2987c735d7d149fb80ba65b8663f71bdb943389bf2381a5",
+    "extensions/src/core/show-themes/show-themes.test.ts": "d401ab836c0a9a4db8e762dcd69e2f91fa98fb748b2f20daea695fb4cccf6325",
+    "extensions/src/core/tzila-show-acceptance.test.ts": "bcbb831400a32f9be7564ea1a43199fa82eaabdf33b86914fc9e1c378861cd1b",
+    "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts": "f8b55ab7a207032602ae4c1059e5ace738482b9b843a6b043bf3809c7f4e0051",
+    "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts": "26c6a6145cd10f5b44a55af70f8a0939929e967a287da23f93dfc4a680728c1f",
+    "extensions/src/core/show-themes/family-mixup-privacy-correction-20261206.json": "0e1cd54adae67ab29d37992ab9929f2c6b732a347dd363ff61d51f05ec70b5e7"
+  },
+  "rows": [
+    {
+      "id": "product-native-contract-explicit-library",
+      "status": "PASS",
+      "classification": "TEST_CONTRACT_DRIFT",
+      "expected": "Exact 18 native version references;15 visual slots and16 audio events per reference; no forged families."
+    },
+    {
+      "id": "product-native-contract-registry-isolation",
+      "status": "PASS",
+      "classification": "TEST_CONTRACT_DRIFT",
+      "expected": "Exactly one Classic identity and no duplicate references; independent test registry cannot mutate global definitions."
+    },
+    {
+      "id": "product-native-contract-answer-labels",
+      "status": "PASS",
+      "classification": "TEST_CONTRACT_DRIFT",
+      "expected": "All five visible labels 01–05 in original SSR markup regardless of extra editor attributes."
+    },
+    {
+      "id": "product-native-contract-answer-five-colors",
+      "status": "PASS",
+      "classification": "TEST_CONTRACT_DRIFT",
+      "expected": "Fifth answer retains blue #0072b2 and white #fff semantic foreground and label 5."
+    },
+    {
+      "id": "product-family-privacy-definition",
+      "status": "PASS",
+      "classification": "AUDITED_EXISTING_PRIVACY_CORRECTION",
+      "expected": "Only seven known provenance fields differ; historical hash retained; current full hash and all unchanged definition fields pinned; actual asset bytes verified."
+    },
+    {
+      "id": "product-family-saved-selection-admission",
+      "status": "PASS",
+      "classification": "COMPATIBILITY_REGRESSION",
+      "expected": "Actual saved native files reopen through owner-scoped reader and full application normalizer with Family 1.0; native preview freshly binds current digest; saved bytes unchanged."
+    },
+    {
+      "id": "product-family-stale-preview-pin",
+      "status": "PASS",
+      "classification": "NEGATIVE_CONTROL",
+      "expected": "Disk-roundtripped legacy 65fb digest and arbitrary digest both rejected bycurrent compiled preview admission; no runtime alias."
+    },
+    {
+      "id": "product-family-persisted-reference-schema",
+      "status": "PASS",
+      "classification": "BOUNDARY_REGRESSION",
+      "expected": "Persistedselection and packagecontent store id/version or themeRef, not definitionSha256; injected preview digest rejected."
+    },
+    {
+      "id": "product-source-parity-evidence-isolation",
+      "status": "PASS",
+      "classification": "QUALITY_INFRASTRUCTURE_FIX",
+      "expected": "Default SSR testexport uses owned temporary directory and cleanup, historical path untouched; explicit evidence override retained."
+    }
+  ],
+  "limitations": [
+    "No claimof historicalcustomerdata replay; fixtures are synthetic nativefilebytes emittedby converterunchangedsince historicalrevision.",
+    "V2 deliberatelyrestricts previewcontent; fullsavedapplication projection verifiedseparately, reopenedselectionbound to supportedV2 syntheticquestion.",
+    "No runtimealias, artworkrewrite, customerdata change or productiondeployment.",
+    "An existing NO_I18NEXT_INSTANCE warning in SSR export remains in rawstderr; notbrowser localeacceptance."
+  ],
+  "developmentFailuresRetained": [
+    "Initialcompatibilitytest used textsha helper for binaryassets and sentfullapplication settings into restrictedV2; bothharness issues corrected, initial2failures kept.",
+    "Initialtypecheck rejected unknowncachedbinding argument; schema parse now explicit, finaltypecheck passes.",
+    "Typedlint initially could not findtsgolint because .binlinks absent; explicit existingimmutablebinary PATH used, thenstyle violations corrected withoutdisablingrules."
+  ],
+  "unchangedHistoricalPersistenceContracts": [
+    {
+      "path": "extensions/src/core/show-authoring-convert.ts",
+      "historicalRevision": "af5524f8b3c6fa9e10a2dc05b1df2a4ad8d87ba9",
+      "historicalGitBlob": "77fdda0dd5c71571c991055530f2996c75ff147b",
+      "currentGitBlob": "77fdda0dd5c71571c991055530f2996c75ff147b",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/core/show-themes/selection.ts",
+      "historicalRevision": "af5524f8b3c6fa9e10a2dc05b1df2a4ad8d87ba9",
+      "historicalGitBlob": "417c40001fd97ebc225e4e2e8cc3b023d9f5b89b",
+      "currentGitBlob": "417c40001fd97ebc225e4e2e8cc3b023d9f5b89b",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/core/packages/manifest.ts",
+      "historicalRevision": "af5524f8b3c6fa9e10a2dc05b1df2a4ad8d87ba9",
+      "historicalGitBlob": "8044096b6119aecd920fedf865c777b465a0143f",
+      "currentGitBlob": "8044096b6119aecd920fedf865c777b465a0143f",
+      "unchanged": true
+    }
+  ],
+  "whitespaceCheck": {
+    "sourceAndDerivedDocumentation": "PASS",
+    "rawToolLogs": "Original trailing whitespace/blank lines retained; full diff --check reports these raw bytes."
+  }
+}

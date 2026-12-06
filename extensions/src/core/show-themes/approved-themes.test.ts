@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import { canonicalJson, sha256 } from "../show-library/digest"
 import legacy from "./legacy-theme-definition-hashes.json" with { type: "json" }
 import deployed from "./deployed-theme-definition-hashes-20261206.json" with { type: "json" }
+import privacyCorrection from "./family-mixup-privacy-correction-20261206.json" with { type: "json" }
 import { celebrationGames } from "../show-library/celebration-games"
 import { SHOW_THEME_LOCALES, showThemeDefinitionSchema } from "./definition"
 import { ShowThemeRegistry, showThemeRegistry } from "./registry"
@@ -26,7 +27,7 @@ const families = [
 ] as const
 
 describe("approved image-based theme revisions", () => {
-  it("preserves every canonical legacy definition and every existing version pin", () => {
+  it("preserves deployed version pins with the separately audited privacy metadata correction", () => {
     // Captured read-only at 711c64cb, before creating any revised definitions.
     expect(Object.keys(legacy.hashes)).toHaveLength(20)
     const actual = Object.fromEntries(
@@ -39,17 +40,24 @@ describe("approved image-based theme revisions", () => {
         ]),
     )
     // Pin every definition already running in the 6 December production release.
-    // New themes may add identities but may not change existing hashes.
+    // The historical fixture is immutable. The sole privacy metadata correction
+    // is separately pinned and exercised through actual saved-game/preview consumers.
     expect(Object.keys(deployed.hashes)).toHaveLength(25)
     const existing = Object.fromEntries(
       Object.entries(actual).filter(([key]) => key in deployed.hashes),
     )
-    expect(existing).toEqual(deployed.hashes)
+    expect(deployed.hashes["family-mixup@1.0.0"]).toBe(
+      privacyCorrection.priorDefinitionSha256,
+    )
+    expect(existing).toEqual({
+      ...deployed.hashes,
+      "family-mixup@1.0.0": privacyCorrection.currentDefinitionSha256,
+    })
     const additions = Object.keys(actual).filter(
       (key) => !(key in deployed.hashes),
     )
     expect(additions.sort()).toEqual(
-      celebrationGames.map((game) => game.id + "@1.0.0").sort(),
+      celebrationGames.map((game) => `${game.id}@1.0.0`).sort(),
     )
     expect(showThemeRegistry.list()).toHaveLength(32 + celebrationGames.length)
     const latest = showThemeRegistry.listLatest()

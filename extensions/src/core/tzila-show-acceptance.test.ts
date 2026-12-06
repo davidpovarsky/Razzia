@@ -24,6 +24,10 @@ import { MockProvider } from "../telephony/mock-provider"
 import { KeypadSimulatorCore } from "../telephony/simulator"
 import { CANONICAL_ANSWER_COLORS } from "../editor/components/utils"
 import {
+  ANSWERS_COLORS,
+  ANSWERS_LABELS,
+} from "@razzia/web/features/game/utils/answer-style"
+import {
   MAX_ANSWERS,
   QUESTION_TYPES,
   QUIZZ_MODES,
@@ -258,13 +262,11 @@ describe("Tzila Five-Option Picture Polls Acceptance Suite (A01 - A18)", () => {
     )
 
     // The live game re-exports the same isolated styles used by native previews.
-    const webStylesPath = path.resolve(
-      __dirname,
-      "../../../packages/web/src/features/game/utils/answer-style.ts",
+    expect(ANSWERS_COLORS).toHaveLength(5)
+    expect(ANSWERS_COLORS[4]).toBe(
+      "bg-[var(--color-answer-5)] text-answer-5-foreground",
     )
-    const webContent = fs.readFileSync(webStylesPath, "utf-8")
-    expect(webContent).toContain('"bg-[var(--color-answer-5)] text-white"')
-    expect(webContent).toContain('"5"')
+    expect(ANSWERS_LABELS).toEqual(["1", "2", "3", "4", "5"])
     const webConstantsPath = path.resolve(
       __dirname,
       "../../../packages/web/src/features/game/utils/constants.ts",
@@ -280,6 +282,7 @@ describe("Tzila Five-Option Picture Polls Acceptance Suite (A01 - A18)", () => {
     )
     const cssContent = fs.readFileSync(cssPath, "utf-8")
     expect(cssContent).toContain("--color-answer-5: #0072b2;")
+    expect(cssContent).toContain("--color-answer-5-foreground: #fff;")
   })
 
   // ── A09 & A10 & A11: Telephony Survey DTMF 1-5 ─────────────────────────────

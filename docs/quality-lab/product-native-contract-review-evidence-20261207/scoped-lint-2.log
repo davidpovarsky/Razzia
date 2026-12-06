@@ -1,0 +1,105 @@
+
+  x eslint(curly): Expected { after 'for-of'.
+    ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:36:5]
+ 35 |   for (const root of roots.splice(0))
+ 36 |     rmSync(root, { recursive: true, force: true })
+    :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 37 | })
+    `----
+  help: Replace `rmSync(root, { recursive: true, force: true })` with `{rmSync(root, { recursive: true, force: true })}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+    ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:63:40]
+ 62 |       assets: definition.assets.map((asset) => {
+ 63 |         if (!changedIds.has(asset.id)) return asset
+    :                                        ^^^^^^^^^^^^
+ 64 |         const { provenance, ...remainingFields } = asset
+    `----
+  help: Replace `return asset` with `{return asset}`.
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:156:18]
+ 155 |     )
+ 156 |     const card = preview.draft.show.cards[2]
+     :                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 157 |     if (card.kind !== "quiz" && card.kind !== "survey")
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:158:7]
+ 157 |     if (card.kind !== "quiz" && card.kind !== "survey")
+ 158 |       throw new Error("Synthetic question missing")
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 159 |     const questionId = getPreviewIdentityId(
+     `----
+  help: Replace `throw new Error("Synthetic question missing")` with `{throw new Error("Synthetic question missing")}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:204:7]
+ 203 |     if (produced.kind !== "candidate")
+ 204 |       throw new Error("Saved Family preview unavailable")
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 205 |     const current = produced.input.themeBinding
+     `----
+  help: Replace `throw new Error("Saved Family preview unavailable")` with `{throw new Error("Saved Family preview unavailable")}`.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:64:9]
+ 63 |         if (!changedIds.has(asset.id)) return asset
+ 64 |         const { provenance, ...remainingFields } = asset
+    :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 65 |         const change = correction.changedFields.find(
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:82:9]
+ 81 |         )
+ 82 |         return remainingFields
+    :         ^^^^^^^^^^^^^^^^^^^^^^
+ 83 |       }),
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:157:5]
+ 156 |     const card = preview.draft.show.cards[2]
+ 157 |     if (card.kind !== "quiz" && card.kind !== "survey")
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 158 |       throw new Error("Synthetic question missing")
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:159:5]
+ 158 |       throw new Error("Synthetic question missing")
+ 159 |     const questionId = getPreviewIdentityId(
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 160 |       preview.draft.input.identityMap,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:203:5]
+ 202 |     expect(produced.kind).toBe("candidate")
+ 203 |     if (produced.kind !== "candidate")
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 204 |       throw new Error("Saved Family preview unavailable")
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:205:5]
+ 204 |       throw new Error("Saved Family preview unavailable")
+ 205 |     const current = produced.input.themeBinding
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 206 |     expect(current.theme).toEqual({ id: "family-mixup", version: "1.0.0" })
+     `----
+
+  x eslint(prefer-template): Unexpected string concatenation.
+    ,-[extensions/src/core/show-themes/approved-themes.test.ts:60:38]
+ 59 |     expect(additions.sort()).toEqual(
+ 60 |       celebrationGames.map((game) => game.id + "@1.0.0").sort(),
+    :                                      ^^^^^^^^^^^^^^^^^^
+ 61 |     )
+    `----
+  help: Use template literals instead of string concatenation.
+
+Found 0 warnings and 12 errors.
+Finished in 6.0s on 6 files with 233 rules using 4 threads.

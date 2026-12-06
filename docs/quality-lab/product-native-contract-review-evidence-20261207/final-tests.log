@@ -1,0 +1,25 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [32m✓[39m src/core/tzila-show-acceptance.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 682[2mms[22m[39m
+ [32m✓[39m src/server/api/account-preview-source.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2947[2mms[22m[39m
+   [33m[2m✓[22m[39m public sources bind only approved catalogue IDs and can be explicitly withdrawn[33m 2401[2mms[22m[39m
+ [32m✓[39m src/core/show-themes/approved-themes.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+ [32m✓[39m src/core/show-themes/show-themes.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 215[2mms[22m[39m
+ [32m✓[39m src/core/show-themes/family-mixup-privacy-compatibility.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 311[2mms[22m[39m
+[90mstderr[2m | src/presentation/tadazz-v4/source-parity-export.test.ts[2m > [22m[2mNative React show source parity HTML export[2m > [22m[2mexports the original scene markup and verifies five visible answer labels
+[22m[39mreact-i18next:: useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next. { code: [32m'NO_I18NEXT_INSTANCE'[39m }
+
+ [32m✓[39m src/presentation/tadazz-v4/source-parity-export.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m src/core/show-library/composition-repository.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m src/presentation/show-library-preview/native-theme-admission-v2.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m73 passed[39m[22m[90m (73)[39m
+[2m   Start at [22m 23:50:40
+[2m   Duration [22m 11.81s[2m (import 42%, transform 34%, tests 24%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 6.84s[39m[2m · 34% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
