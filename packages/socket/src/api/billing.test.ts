@@ -240,6 +240,86 @@ describe("real authenticated billing/game integration", () => {
     host.emit(EVENTS.MANAGER.START_GAME, { gameId })
     expect(requireBilling().snapshot(tenantA).grants[0].remainingGames).toBe(0)
   })
+  it("binds a paid event licence to one owned saved quiz and permits new room UUIDs", async () => {
+    const eventQuiz = (
+      await withAccount(tenantA, () =>
+        saveQuizz(createQuizz([createQuestion()])),
+      )
+    ).id
+    const otherQuiz = (
+      await withAccount(tenantA, () =>
+        saveQuizz(createQuizz([createQuestion()])),
+      )
+    ).id
+    const foreignQuiz = (
+      await withAccount(tenantB, () =>
+        saveQuizz(createQuizz([createQuestion()])),
+      )
+    ).id
+    const billing = requireBilling()
+    insertGrant(billing.database, {
+      id: "quiz-licence",
+      tenantId: tenantA,
+      plan: { ...plan, id: "single-20", participants: 20, phoneMinutes: 0 },
+      startsAt: Date.now(),
+      expiresAt: null,
+      transactionId: "synthetic-event-paid",
+    })
+    const assign = (token: string, quizId: string) =>
+      request("/billing/licences/assign", token, {
+        grantId: "quiz-licence",
+        quizId,
+      })
+    expect((await assign(tokenA, foreignQuiz)).status).toBe(404)
+    expect((await assign(tokenB, foreignQuiz)).status).toBe(404)
+    expect((await assign(tokenA, eventQuiz)).status).toBe(200)
+    expect((await assign(tokenA, eventQuiz)).status).toBe(200)
+    expect((await assign(tokenA, otherQuiz)).status).toBe(400)
+    expect(
+      (
+        await request("/billing/licences/assign", playerToken, {
+          grantId: "quiz-licence",
+          quizId: eventQuiz,
+        })
+      ).status,
+    ).toBe(401)
+    const rooms: string[] = []
+    for (let i = 0; i < 2; i++) {
+      const response = await request("/games", tokenA, {
+        quizzId: eventQuiz,
+        requestId: crypto.randomUUID(),
+      })
+      expect(response.status).toBe(201)
+      const room = (await response.json()) as { gameId: string }
+      rooms.push(room.gameId)
+      const native = Registry.getInstance().getGameById(room.gameId)!
+      expect(native.sourceQuizId).toBe(eventQuiz)
+      expect(
+        native.joinOrRebindPhoneCaller({
+          callId: `quiz-call-${i}`,
+          fallbackName: "Phone Player",
+        }).ok,
+      ).toBe(true)
+      billing.entitlements.start(tenantA, room.gameId)
+      Registry.getInstance().removeGame(room.gameId)
+    }
+    expect(rooms[0]).not.toBe(rooms[1])
+    expect(
+      (await request("/games", tokenA, { quizzId: otherQuiz })).status,
+    ).toBe(400)
+    expect(
+      (await request("/games", tokenB, { quizzId: eventQuiz })).status,
+    ).toBe(404)
+    expect(billing.snapshot(tenantA).eventLicences).toContainEqual(
+      expect.objectContaining({
+        id: "quiz-licence",
+        sourceQuizId: eventQuiz,
+        status: "active",
+        participants: 20,
+      }),
+    )
+    expect(billing.snapshot(tenantB).eventLicences).toEqual([])
+  })
   it("keeps the legacy API available when billing is disabled", async () => {
     vi.stubEnv("TADAZZ_BILLING_ENABLED", "false")
     expect(

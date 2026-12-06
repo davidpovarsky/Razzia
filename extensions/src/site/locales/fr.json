@@ -522,5 +522,18 @@
   "Email us": "Nous écrire",
   "Support": "Assistance",
   "See pricing": "Voir les tarifs",
-  "Valid for {{days}} days · unlimited phone participation": "Valable {{days}} jours · participation téléphonique illimitée"
+  "Valid for {{days}} days · unlimited phone participation": "Valable {{days}} jours · participation téléphonique illimitée",
+  "Active licence": "Licence active",
+  "Licence expired": "Licence expirée",
+  "Licence revoked": "Licence révoquée",
+  "Unassigned licence": "Licence non attribuée",
+  "No active licence": "Aucune licence active",
+  "Saved game": "Jeu enregistré",
+  "Valid until": "Valable jusqu’au",
+  "Unlimited game sessions": "Sessions illimitées",
+  "Unlimited phone participation": "Participation téléphonique illimitée",
+  "Assignment is permanent.": "L’attribution est définitive.",
+  "Assign licence": "Attribuer la licence",
+  "Your licences": "Vos licences",
+  "Valid for {{days}} days per saved game · unlimited sessions and phone participation": "Valable {{days}} jours par jeu enregistré · sessions et participation téléphonique illimitées"
 }

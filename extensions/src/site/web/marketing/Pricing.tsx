@@ -61,10 +61,14 @@ export function Pricing({ custom }: { custom: () => void }) {
   )
   const available = Boolean(plans?.length)
   const purchasesOpen = Boolean(data?.enabled && data.configured)
-  const policyDays = plans?.length && plans.every((plan) =>
-    plan.phoneUnlimited && plan.validityDays === plans[0].validityDays)
-    ? plans[0].validityDays
-    : undefined
+  const policyDays =
+    plans?.length &&
+    plans.every(
+      (plan) =>
+        plan.phoneUnlimited && plan.validityDays === plans[0].validityDays,
+    )
+      ? plans[0].validityDays
+      : undefined
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
 
@@ -150,7 +154,10 @@ export function Pricing({ custom }: { custom: () => void }) {
           </div>
           {policyDays && (
             <p className="note">
-              {t("Valid for {{days}} days · unlimited phone participation", { days: number(policyDays) })}
+              {t(
+                "Valid for {{days}} days per saved game · unlimited sessions and phone participation",
+                { days: number(policyDays) },
+              )}
             </p>
           )}
           <SiteLink

@@ -14,6 +14,7 @@ interface GameRow {
   started_at: number | null
   phone_minutes: number
   plan_id: string
+  source_quiz_id: string | null
 }
 
 export class Entitlements {
@@ -40,8 +41,13 @@ export class Entitlements {
     gameId: string,
     now: number,
     minimum = 0,
+    sourceQuizId?: string,
   ): GameRow {
     const existing = this.game(tenantId, gameId)
+
+    if (existing && sourceQuizId && existing.source_quiz_id !== sourceQuizId)
+      throw new BillingError("invalidRequest", 400)
+    const quizId = existing?.source_quiz_id ?? sourceQuizId ?? null
 
     if (existing?.started_at !== null && existing) {
       return existing
@@ -64,7 +70,9 @@ export class Entitlements {
     const grant = grants.find(
       (g) =>
         Math.max(g.participants, extraParticipants) >= minimum &&
-        remainingGames(this.db, g) > 0 &&
+        (isEventLicence(g.planId)
+          ? Boolean(quizId && g.sourceQuizId === quizId)
+          : remainingGames(this.db, g) > 0) &&
         !this.db.sql
           .prepare(
             "SELECT 1 FROM billing_grants WHERE id=? AND target_game IS NOT NULL",
@@ -78,9 +86,9 @@ export class Entitlements {
 
     this.db.sql
       .prepare(
-        `INSERT INTO billing_games (game_id,tenant_id,grant_id,participants,phone_minutes)
-      VALUES (?,?,?,?,?) ON CONFLICT(game_id) DO UPDATE SET grant_id=excluded.grant_id,
-      participants=excluded.participants,phone_minutes=excluded.phone_minutes`,
+        `INSERT INTO billing_games (game_id,tenant_id,grant_id,participants,phone_minutes,source_quiz_id)
+      VALUES (?,?,?,?,?,?) ON CONFLICT(game_id) DO UPDATE SET grant_id=excluded.grant_id,
+      participants=excluded.participants,phone_minutes=excluded.phone_minutes,source_quiz_id=excluded.source_quiz_id`,
       )
       .run(
         gameId,
@@ -88,6 +96,7 @@ export class Entitlements {
         grant.id,
         Math.max(grant.participants, extraParticipants),
         Math.max(grant.phoneMinutes, extraPhoneMinutes),
+        quizId,
       )
 
     const bound = this.game(tenantId, gameId)
@@ -98,9 +107,14 @@ export class Entitlements {
 
     return bound
   }
-  reserve(tenantId: string, gameId: string, now = Date.now()) {
+  reserve(
+    tenantId: string,
+    gameId: string,
+    now = Date.now(),
+    sourceQuizId?: string,
+  ) {
     this.db.transaction(() => {
-      this.bind(tenantId, gameId, now)
+      this.bind(tenantId, gameId, now, 0, sourceQuizId)
     })
   }
   start(tenantId: string, gameId: string, now = Date.now()) {
@@ -145,7 +159,10 @@ export class Entitlements {
           isEventLicence(game.plan_id) &&
           game.started_at === null &&
           !activeGrants(this.db, tenantId, now).some(
-            (grant) => grant.id === game.grant_id,
+            (grant) =>
+              grant.id === game.grant_id &&
+              Boolean(game.source_quiz_id) &&
+              grant.sourceQuizId === game.source_quiz_id,
           )
         ) {
           throw new BillingError("noGames")

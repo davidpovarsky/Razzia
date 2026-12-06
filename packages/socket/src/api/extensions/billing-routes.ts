@@ -8,7 +8,8 @@ import {
   publicBillingCatalog,
   readBillingConfig,
 } from "@razzia/extensions/server"
-import { billingCurrencySchema } from "@razzia/extensions/core"
+import { billingCurrencySchema, isEventLicence } from "@razzia/extensions/core"
+import { getQuizzMeta } from "@razzia/socket/services/config"
 import { requireManager } from "@razzia/socket/api/middleware"
 import type { ApiEnv } from "@razzia/socket/api/factory"
 import {
@@ -63,6 +64,7 @@ const checkoutBody = z.strictObject({
   currency: billingCurrencySchema,
   requestId: z.uuid(),
   gameId: z.string().min(1).max(128).optional(),
+  quizId: z.string().min(1).max(128).optional(),
 })
 
 export const billingRoutes = new Hono<ApiEnv>()
@@ -157,9 +159,30 @@ export const billingRoutes = new Hono<ApiEnv>()
       legacyAccess: isLegacyBillingAccount(c.get("claims").sub),
     }),
   )
+  .post("/licences/assign", async (c) => {
+    const body = z
+      .strictObject({
+        grantId: z.string().min(1).max(256),
+        quizId: z.string().min(1).max(128),
+      })
+      .parse(await c.req.json())
+    if (!getQuizzMeta().some((quiz) => quiz.id === body.quizId))
+      throw new BillingError("notFound", 404)
+    const billing = requireBilling()
+    const tenantId = c.get("claims").sub
+    billing.assignLicence(tenantId, body.grantId, body.quizId)
+    return c.json(billing.snapshot(tenantId))
+  })
   .post("/checkout", async (c) => {
     const body = checkoutBody.parse(await c.req.json())
     const billing = requireBilling()
+    if (
+      body.quizId &&
+      (!isEventLicence(body.planId) ||
+        body.gameId ||
+        !getQuizzMeta().some((quiz) => quiz.id === body.quizId))
+    )
+      throw new BillingError("invalidRequest", 400)
 
     if (isLegacyBillingAccount(c.get("claims").sub)) {
       throw new BillingError("invalidRequest", 400)

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { BillingCurrency } from "../../core/billing"
+import { isEventLicence, type BillingCurrency } from "../../core/billing"
 import type { BillingConfig } from "./config"
 import type { BillingDatabase } from "./database"
 import type { Entitlements } from "./entitlements"
@@ -12,6 +12,7 @@ export interface CheckoutRequest {
   currency: BillingCurrency
   requestId: string
   gameId?: string
+  quizId?: string
 }
 
 export class BillingCheckout {
@@ -46,7 +47,8 @@ export class BillingCheckout {
         prior.tenant_id !== tenantId ||
         priorPlan.id !== request.planId ||
         prior.currency !== request.currency ||
-        prior.game_id !== (request.gameId ?? null)
+        prior.game_id !== (request.gameId ?? null) ||
+        prior.source_quiz_id !== (request.quizId ?? null)
       ) {
         throw new BillingError("invalidRequest", 400)
       }
@@ -67,6 +69,9 @@ export class BillingCheckout {
     if (!plan || !price) {
       throw new BillingError("notConfigured", 503)
     }
+
+    if (request.quizId && !isEventLicence(plan.id))
+      throw new BillingError("invalidRequest", 400)
 
     if (plan.kind === "upgrade") {
       if (!request.gameId) {
@@ -128,8 +133,8 @@ export class BillingCheckout {
 
       this.db.sql
         .prepare(
-          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,game_id,created_at)
-        VALUES (?,?,?,?,?,?,?)`,
+          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,game_id,created_at,source_quiz_id)
+        VALUES (?,?,?,?,?,?,?,?)`,
         )
         .run(
           id,
@@ -139,6 +144,7 @@ export class BillingCheckout {
           request.currency,
           request.gameId ?? null,
           now,
+          request.quizId ?? null,
         )
     })
     const customer = this.db.sql

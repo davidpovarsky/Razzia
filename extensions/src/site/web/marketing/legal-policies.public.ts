@@ -68,9 +68,9 @@ const approvedPolicyBundle: unknown = {
           id: "licences",
           heading: "Licences and participant limits",
           paragraphs: [
-            "Each offer identifies its price, number of game starts, participant limit and any duration. The licence and purchase confirmation determine what you receive. A single-game licence covers one new hosted game; reconnecting to the same game does not purchase another game.",
-            "A one-time payment does not create an automatically renewing subscription. A fixed-duration licence, if offered, ends at the expiry shown for that purchase. Unused single-game credits have no fixed expiry unless the offer expressly states one.",
-            "Participant limits apply to distinct participant identities in a game, including supported participation methods. Telephone participation and any included minutes are available only when expressly included in the purchased offer. Third-party telephone or network charges are not a Tadazz licence payment.",
+            "Each offer identifies its price, participant limit and licence duration. The licence and purchase confirmation determine what you receive. An event licence covers one saved game for the validity period shown at purchase. Rehearsals, restarts and repeated live sessions of that same game are included.",
+            "A one-time payment does not create an automatically renewing subscription. A fixed-duration licence, if offered, ends at the expiry shown for that purchase. An unassigned event licence must be assigned to one saved game within its stated validity period.",
+            "Participant limits apply to distinct participant identities in a game, including supported participation methods. Telephone participation is unlimited for valid event licences, subject to participant capacity and platform availability. Third-party telephone or network charges are not a Tadazz licence payment.",
           ],
         },
         {

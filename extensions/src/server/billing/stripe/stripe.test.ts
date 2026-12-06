@@ -370,6 +370,57 @@ describe("additional fixed GBP Stripe provider", () => {
       }
     },
   )
+  it("freezes the selected quiz in the checkout intent and provisions it on payment", async () => {
+    const f = fixture({
+      config: { ...config, stripe: { ...stripe, automaticTax: false } },
+    })
+    try {
+      const req = { ...f.input(), quizId: "saved-quiz" }
+      const checkout = await f.service.createCheckout("tenant-a", req)
+      await expect(
+        f.service.createCheckout("tenant-a", { ...req, quizId: "other-quiz" }),
+      ).rejects.toThrow("invalidRequest")
+      expect(f.service.snapshot("tenant-a").eventLicences).toEqual([])
+      f.paid(checkout.transactionId)
+      const event = f.event(
+        "checkout.session.completed",
+        checkout.transactionId,
+      )
+      f.deliver(event)
+      f.deliver(event)
+      await f.service.stripe!.drain()
+      expect(f.service.snapshot("tenant-a").eventLicences).toHaveLength(1)
+      expect(f.service.snapshot("tenant-a").eventLicences?.[0]).toMatchObject({
+        sourceQuizId: "saved-quiz",
+        status: "active",
+      })
+      expect(f.service.snapshot("tenant-b").eventLicences).toEqual([])
+      f.service.entitlements.reserve(
+        "tenant-a",
+        "room-one",
+        Date.now(),
+        "saved-quiz",
+      )
+      f.service.entitlements.start("tenant-a", "room-one")
+      f.service.entitlements.reserve(
+        "tenant-a",
+        "room-two",
+        Date.now(),
+        "saved-quiz",
+      )
+      f.service.entitlements.start("tenant-a", "room-two")
+      expect(() =>
+        f.service.entitlements.reserve(
+          "tenant-a",
+          "room-three",
+          Date.now(),
+          "other-quiz",
+        ),
+      ).toThrow("noGames")
+    } finally {
+      f.service.close()
+    }
+  })
   it("retains partial-refund access and revokes a fully refunded untaxed GBP licence once", async () => {
     const f = fixture({
       config: { ...config, stripe: { ...stripe, automaticTax: false } },

@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
-import { billingPlanSchema } from "../../../core/billing"
+import { billingPlanSchema, isEventLicence } from "../../../core/billing"
 import type { CheckoutRequest } from "../checkout"
 import type { BillingDatabase } from "../database"
 import { BillingError } from "../errors"
@@ -124,7 +124,8 @@ export class StripeBilling {
         billingPlanSchema.parse(JSON.parse(prior.plan_json)).id !==
           request.planId ||
         prior.currency !== request.currency ||
-        request.gameId
+        request.gameId ||
+        prior.source_quiz_id !== (request.quizId ?? null)
       ) {
         throw new BillingError("invalidRequest", 400)
       }
@@ -143,7 +144,13 @@ export class StripeBilling {
     const plan = this.config.catalog.find((p) => p.id === request.planId)
     const offer = plan?.prices.find((p) => p.currency === request.currency)
 
-    if (!plan || !offer || request.currency !== "GBP" || request.gameId) {
+    if (
+      !plan ||
+      !offer ||
+      request.currency !== "GBP" ||
+      request.gameId ||
+      (request.quizId && !isEventLicence(plan.id))
+    ) {
       throw new BillingError("invalidRequest", 400)
     }
 
@@ -212,7 +219,7 @@ export class StripeBilling {
 
       this.db.sql
         .prepare(
-          "INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,created_at) VALUES (?,?,?,?,?,?)",
+          "INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,created_at,source_quiz_id) VALUES (?,?,?,?,?,?,?)",
         )
         .run(
           id,
@@ -221,6 +228,7 @@ export class StripeBilling {
           offer.priceId,
           "GBP",
           Date.now(),
+          request.quizId ?? null,
         )
       this.db.sql
         .prepare(
@@ -362,6 +370,7 @@ export class StripeBilling {
           plan,
           startsAt: paidAt,
           expiresAt: null,
+          sourceQuizId: intent.source_quiz_id,
         })
         recordBillingFinancialFact(this.db, {
           transactionId: `stripe:${pi}`,

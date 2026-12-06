@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
-import { billingPlanSchema } from "../../../core/billing"
+import { billingPlanSchema, isEventLicence } from "../../../core/billing"
 import type { CheckoutRequest } from "../checkout"
 import type { BillingConfig } from "../config"
 import type { BillingDatabase } from "../database"
@@ -75,7 +75,8 @@ export class CreemBilling {
         billingPlanSchema.parse(JSON.parse(prior.plan_json)).id !==
           request.planId ||
         prior.currency !== request.currency ||
-        request.gameId
+        request.gameId ||
+        prior.source_quiz_id !== (request.quizId ?? null)
       ) {
         throw new BillingError("invalidRequest", 400)
       }
@@ -95,7 +96,8 @@ export class CreemBilling {
       !price ||
       plan.kind !== "single" ||
       plan.games !== 1 ||
-      request.gameId
+      request.gameId ||
+      (request.quizId && !isEventLicence(plan.id))
     ) {
       throw new BillingError("notConfigured", 503)
     }
@@ -134,7 +136,7 @@ export class CreemBilling {
 
       this.db.sql
         .prepare(
-          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,created_at) VALUES (?,?,?,?,?,?)`,
+          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,created_at,source_quiz_id) VALUES (?,?,?,?,?,?,?)`,
         )
         .run(
           id,
@@ -143,6 +145,7 @@ export class CreemBilling {
           price.priceId,
           price.currency,
           Date.now(),
+          request.quizId ?? null,
         )
     })
     const checkout = creemCheckoutSchema.parse(
@@ -331,6 +334,7 @@ export class CreemBilling {
         plan,
         startsAt: paidAt,
         expiresAt: null,
+        sourceQuizId: intent.source_quiz_id,
       })
       recordBillingFinancialFact(this.db, {
         transactionId: `creem:${order.id}`,

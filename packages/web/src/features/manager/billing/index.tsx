@@ -106,11 +106,13 @@ export function AccountBilling({
           action.planId,
           currency,
           action.gameId,
+          hostQuizId,
         )
         const checkout = await billingRequest<CheckoutResponse>("/checkout", {
           planId: action.planId,
           currency,
           gameId: action.gameId,
+          quizId: hostQuizId,
           requestId: intent.id,
         })
 

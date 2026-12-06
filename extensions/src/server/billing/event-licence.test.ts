@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { BillingService } from "./service"
+import { mkdtempSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { config, plan } from "./test-fixture"
 import { recordPurchase } from "./purchases"
 import { beginPhoneCall, endPhoneCall } from "./phone-meter"
@@ -11,17 +14,14 @@ import { billingPublicCatalogSchema } from "../../core/billing"
 const day = 86_400_000
 const now = Date.parse("2026-12-06T21:10:00Z")
 const services: BillingService[] = []
-function open(participants = 20) {
+function open(participants = 20, path = ":memory:") {
   const offer = {
     ...plan,
     id: `single-${participants}`,
     participants,
     phoneMinutes: 0,
   }
-  const service = new BillingService(
-    { ...config, catalog: [offer] },
-    ":memory:",
-  )
+  const service = new BillingService({ ...config, catalog: [offer] }, path)
   services.push(service)
   recordPurchase(service.database, {
     id: "paid",
@@ -30,6 +30,7 @@ function open(participants = 20) {
     startsAt: now,
     expiresAt: null,
     transactionId: "paid-fixture",
+    sourceQuizId: "quiz-a",
   })
   return { service, offer }
 }
@@ -46,7 +47,7 @@ describe("commercial event licence policy", () => {
       vi.setSystemTime(now)
       const { service: s } = open(seats)
       expect(s.snapshot("customer").grants[0].expiresAt).toBe(now + 30 * day)
-      s.entitlements.reserve("customer", "event")
+      s.entitlements.reserve("customer", "event", Date.now(), "quiz-a")
       for (let n = 0; n < seats + 4; n++) {
         const id = `call-${n}`
         expect(beginPhoneCall(s.database, "customer", "event", id, now)).toBe(
@@ -73,7 +74,12 @@ describe("commercial event licence policy", () => {
         beginPhoneCall(s.database, "other", "event", "x", now),
       ).toThrow("notFound")
       s.entitlements.start("customer", "event")
-      expect(() => s.entitlements.reserve("customer", "second")).toThrow(
+      s.entitlements.reserve("customer", "second", now, "quiz-a")
+      s.entitlements.start("customer", "second", now)
+      expect(() =>
+        s.entitlements.reserve("customer", "other", now, "quiz-b"),
+      ).toThrow("noGames")
+      expect(() => s.entitlements.reserve("customer", "missing", now)).toThrow(
         "noGames",
       )
     },
@@ -82,7 +88,7 @@ describe("commercial event licence policy", () => {
     vi.useFakeTimers()
     vi.setSystemTime(now)
     const { service: s } = open()
-    s.entitlements.reserve("customer", "event")
+    s.entitlements.reserve("customer", "event", Date.now(), "quiz-a")
     expect(beginPhoneCall(s.database, "customer", "event", "old", now)).toBe(
       true,
     )
@@ -106,6 +112,7 @@ describe("commercial event licence policy", () => {
     vi.useFakeTimers()
     vi.setSystemTime(now)
     const { service: s } = open()
+    s.entitlements.reserve("customer", "event", Date.now(), "quiz-a")
     s.entitlements.start("customer", "event")
     vi.setSystemTime(now + 30 * day)
     expect(beginPhoneCall(s.database, "customer", "event", "late")).toBe(true)
@@ -117,32 +124,104 @@ describe("commercial event licence policy", () => {
   it("restores a historical paid zero-minute licence without rewriting payment rows", () => {
     vi.useFakeTimers()
     vi.setSystemTime(now)
-    const { service: s } = open()
-    // Synthetic pre-release fixture: legacy records had no explicit expiration.
-    s.database.sql
-      .prepare(
-        "UPDATE billing_grants SET starts_at=?,expires_at=NULL,paid_ends_at=NULL WHERE id='paid'",
-      )
-      .run(now - 7 * day)
-    const expiry = Date.parse("2026-12-06T21:00:00Z") + 30 * day
-    expect(activeGrants(s.database, "customer", now)[0].expiresAt).toBe(expiry)
-    expect(activeGrants(s.database, "customer", expiry)).toEqual([])
-    s.entitlements.reserve("customer", "event")
-    expect(beginPhoneCall(s.database, "customer", "event", "call")).toBe(true)
-    expect(
+    const dir = mkdtempSync(join(tmpdir(), "tadazz-event-licence-"))
+    const path = join(dir, "billing.sqlite")
+    let current: BillingService | undefined
+    try {
+      const { service: s, offer } = open(20, path)
+      current = s
+      // Simulate the historical schema/rows; no customer database is involved.
       s.database.sql
         .prepare(
-          "SELECT expires_at,phone_minutes FROM billing_grants WHERE id='paid'",
+          "UPDATE billing_grants SET starts_at=?,expires_at=NULL,paid_ends_at=NULL,source_quiz_id=NULL WHERE id='paid'",
         )
-        .get(),
-    ).toMatchObject({ expires_at: null, phone_minutes: 0 })
-    s.database.sql.exec("UPDATE billing_grants SET revoked=1 WHERE id='paid'")
+        .run(now - 7 * day)
+      s.database.sql.exec(
+        "DROP INDEX billing_grants_quiz; ALTER TABLE billing_grants DROP COLUMN source_quiz_id; ALTER TABLE billing_grants DROP COLUMN legacy_event_expires_at; ALTER TABLE billing_games DROP COLUMN source_quiz_id; ALTER TABLE billing_intents DROP COLUMN source_quiz_id",
+      )
+      services.splice(services.indexOf(s), 1)
+      s.close()
+      current = undefined
+      const restored = new BillingService({ ...config, catalog: [offer] }, path)
+      current = restored
+      const expiry = now + 30 * day
+      expect(
+        activeGrants(restored.database, "customer", now)[0].expiresAt,
+      ).toBe(expiry)
+      expect(activeGrants(restored.database, "customer", expiry)).toEqual([])
+      expect(() =>
+        restored.entitlements.reserve("customer", "event", now, "quiz-a"),
+      ).toThrow("noGames")
+      restored.assignLicence("customer", "paid", "quiz-a")
+      restored.entitlements.reserve("customer", "event", now, "quiz-a")
+      expect(
+        beginPhoneCall(restored.database, "customer", "event", "call"),
+      ).toBe(true)
+      expect(
+        restored.database.sql
+          .prepare(
+            "SELECT expires_at,phone_minutes,legacy_event_expires_at FROM billing_grants WHERE id='paid'",
+          )
+          .get(),
+      ).toMatchObject({
+        expires_at: null,
+        phone_minutes: 0,
+        legacy_event_expires_at: expiry,
+      })
+      restored.close()
+      current = undefined
+      vi.setSystemTime(now + day)
+      vi.stubEnv("TADAZZ_EVENT_LICENCE_DAYS", "45")
+      const restarted = new BillingService(
+        { ...config, catalog: [offer] },
+        path,
+      )
+      current = restarted
+      expect(
+        activeGrants(restarted.database, "customer", now + day)[0].expiresAt,
+      ).toBe(expiry)
+      expect(
+        restarted.snapshot("customer").eventLicences?.[0].sourceQuizId,
+      ).toBe("quiz-a")
+      restarted.database.sql.exec(
+        "UPDATE billing_grants SET revoked=1 WHERE id='paid'",
+      )
+      expect(() =>
+        beginPhoneCall(restarted.database, "customer", "event", "another"),
+      ).toThrow("noGames")
+      expect(
+        restarted.entitlements.admit("customer", "event", "new", () => null),
+      ).toContain("noGames")
+    } finally {
+      current?.close()
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+  it("assigns a legacy unbound licence once, idempotently, without spending it on new rooms", () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(now)
+    const { service: s } = open()
+    s.database.sql.exec(
+      "UPDATE billing_grants SET source_quiz_id=NULL WHERE id='paid'",
+    )
+    expect(s.snapshot("customer").eventLicences?.[0].status).toBe("unassigned")
+    expect(() => s.assignLicence("other", "paid", "quiz-b")).toThrow("notFound")
+    s.assignLicence("customer", "paid", "quiz-a")
+    s.assignLicence("customer", "paid", "quiz-a")
+    expect(() => s.assignLicence("customer", "paid", "quiz-b")).toThrow(
+      "invalidRequest",
+    )
+    for (let i = 0; i < 5; i++) {
+      s.entitlements.reserve("customer", `room-${i}`, now, "quiz-a")
+      s.entitlements.start("customer", `room-${i}`, now)
+    }
     expect(() =>
-      beginPhoneCall(s.database, "customer", "event", "another"),
+      s.entitlements.reserve("customer", "new", now, "quiz-b"),
     ).toThrow("noGames")
-    expect(
-      s.entitlements.admit("customer", "event", "new", () => null),
-    ).toContain("noGames")
+    expect(s.snapshot("customer").eventLicences?.[0]).toMatchObject({
+      sourceQuizId: "quiz-a",
+      status: "active",
+    })
   })
   it("supports configured duration for new licences, validates config, and advertises policy", () => {
     vi.stubEnv("TADAZZ_EVENT_LICENCE_DAYS", "45")
@@ -164,33 +243,5 @@ describe("commercial event licence policy", () => {
     })
     vi.stubEnv("TADAZZ_EVENT_LICENCE_DAYS", "0")
     expect(() => eventLicenceDays()).toThrow("configuration")
-  })
-
-  it("preserves remaining games when a legacy paid licence had a failed start before the incident baseline", () => {
-    vi.useFakeTimers()
-    const baseline = Date.parse("2026-12-06T21:00:00Z")
-    const preBaselineStart = Date.parse("2026-12-06T20:46:09Z")
-    vi.setSystemTime(now)
-    const { service: s } = open()
-    s.database.sql
-      .prepare(
-        "UPDATE billing_grants SET starts_at=?,expires_at=NULL,paid_ends_at=NULL WHERE id='paid'",
-      )
-      .run(preBaselineStart - 60_000)
-    s.database.sql
-      .prepare(
-        "INSERT INTO billing_games (game_id,tenant_id,grant_id,participants,started_at,phone_minutes) VALUES ('failed-before-fix','customer','paid',20,?,0)",
-      )
-      .run(preBaselineStart)
-    expect(s.snapshot("customer").grants[0]).toMatchObject({
-      id: "paid",
-      remainingGames: 1,
-      expiresAt: baseline + 30 * day,
-    })
-    s.entitlements.reserve("customer", "retry-after-fix", now)
-    expect(beginPhoneCall(s.database, "customer", "retry-after-fix", "call-1", now)).toBe(true)
-    s.entitlements.start("customer", "retry-after-fix", now)
-    expect(s.snapshot("customer").grants[0].remainingGames).toBe(0)
-    expect(() => s.entitlements.reserve("customer", "third", now)).toThrow("noGames")
   })
 })

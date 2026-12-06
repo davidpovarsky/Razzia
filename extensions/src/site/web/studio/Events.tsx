@@ -22,6 +22,12 @@ import { useSiteText } from "../../locales"
 import type { QuizMeta } from "./MyGames"
 import { GamePoster } from "./GamePoster"
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
+import {
+  useLicenceSnapshot,
+  quizLicence,
+  QuizLicenceStatus,
+  EventLicenceCards,
+} from "./EventLicences"
 
 export interface ResultMeta {
   id: string
@@ -173,6 +179,7 @@ export function Prepare({
   const t = useSiteText()
   const [selection, setSelection] = useState(requestedId)
   const selected = games.some((game) => game.id === selection) ? selection : ""
+  const billing = useLicenceSnapshot(accountId)
   const details = useQuery({
     queryKey: siteKey(accountId, "preflight", selected),
     queryFn: ({ signal }) =>
@@ -355,6 +362,12 @@ export function Prepare({
                 <GamePoster game={selectedGame} className="site-game-cover" />
               </GamePreviewSurface>
               <h3 dir="auto">{selectedGame.subject}</h3>
+              <QuizLicenceStatus
+                licence={quizLicence(billing.data?.eventLicences, selected)}
+                known={Boolean(
+                  billing.data?.eventLicences && !billing.data.legacyAccess,
+                )}
+              />
               {selectedGame.questionCount !== undefined && (
                 <p>
                   {t("{{count}} questions", {
@@ -427,6 +440,16 @@ export function Prepare({
               {t("Back to editing")}
             </SiteLink>
           )}
+          {selected &&
+            billing.data?.eventLicences &&
+            !billing.data.legacyAccess && (
+              <EventLicenceCards
+                accountId={accountId}
+                games={games}
+                licences={billing.data.eventLicences}
+                selectedId={selected}
+              />
+            )}
           {needsLicence && selected && (
             <section
               className="editor-panel"

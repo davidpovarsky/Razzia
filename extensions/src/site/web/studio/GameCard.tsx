@@ -16,9 +16,13 @@ import type { QuizMeta } from "./MyGames"
 import { GamePoster } from "./GamePoster"
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
 import { SiteButton } from "../shared/SiteButton"
+import type { EventLicence } from "@razzia/extensions/core"
+import { QuizLicenceStatus } from "./EventLicences"
 
 export interface GameCardProps {
   game: QuizMeta
+  licence?: EventLicence
+  licenceKnown?: boolean
   busy: boolean
   showActions: boolean
   onDuplicate: () => void
@@ -34,6 +38,8 @@ export interface GameCardProps {
 /** Presentation only: original composite/import/export handlers stay in MyGames. */
 export function GameCard({
   game,
+  licence,
+  licenceKnown = false,
   busy,
   showActions,
   onDuplicate,
@@ -129,6 +135,7 @@ export function GameCard({
             </Menu>
           )}
         </div>
+        <QuizLicenceStatus licence={licence} known={licenceKnown} />
         <p className="muted">
           {game.updatedAt && Number.isFinite(Date.parse(game.updatedAt)) && (
             <span>

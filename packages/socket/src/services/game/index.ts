@@ -177,7 +177,7 @@ class Game {
     }
 
     this.gameId = uuid()
-    reserveBilledGame(this.contentOwnerId, this.gameId)
+    reserveBilledGame(this.contentOwnerId, this.gameId, this.sourceQuizId)
     this.inviteCode = createInviteCode(
       6,
       registry.getAllGames().map((game) => game.inviteCode),
