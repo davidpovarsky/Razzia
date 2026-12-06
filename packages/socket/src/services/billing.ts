@@ -4,6 +4,7 @@ import {
   BillingService,
   readBillingConfig,
   beginPhoneCall,
+  cancelPhoneCallReservation,
   endPhoneCall,
   startBillingMaintenance,
 } from "@razzia/extensions/server"
@@ -159,13 +160,13 @@ export function admitBilledPhone(
     const error = billing.entitlements.admit(tenantId, gameId, identity, join)
 
     if (error && created) {
-      endPhoneCall(billing.database, gameId, callId)
+      cancelPhoneCallReservation(billing.database, gameId, callId)
     }
 
     return error
   } catch (error) {
     if (created) {
-      endPhoneCall(billing.database, gameId, callId)
+      cancelPhoneCallReservation(billing.database, gameId, callId)
     }
 
     return error instanceof BillingError

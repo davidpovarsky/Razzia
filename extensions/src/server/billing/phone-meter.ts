@@ -54,6 +54,7 @@ export function beginPhoneCall(
     }
 
     const unlimited = isEventLicence(game.plan_id)
+
     // Started rooms retain their existing continuity guarantee. An unstarted
     // event must still have a valid paid grant; analytics never gates calls.
     if (
@@ -113,4 +114,34 @@ export function endPhoneCall(
       "UPDATE billing_phone_calls SET ended_at=? WHERE game_id=? AND call_id=? AND ended_at IS NULL",
     )
     .run(now, gameId, callKey(callId))
+}
+
+// Undo only a fresh reservation whose native participant admission failed.
+// A rejected attempt did not end the still-connected provider call. Never erase
+// an ended call, a heartbeat, or provider usage that proves accepted activity.
+// The caller must pass only a call newly created by beginPhoneCall.
+export function cancelPhoneCallReservation(
+  db: BillingDatabase,
+  gameId: string,
+  callId: string,
+): boolean {
+  const key = callKey(callId)
+  const result = db.sql
+    .prepare(
+      `DELETE FROM billing_phone_calls
+       WHERE game_id=? AND call_id=? AND ended_at IS NULL
+         AND started_at=last_seen_at
+         AND NOT EXISTS (
+           SELECT 1 FROM billing_phone_usage u
+           WHERE u.game_id=billing_phone_calls.game_id
+             AND u.call_id=billing_phone_calls.call_id
+         )`,
+    )
+    .run(gameId, key)
+
+  if (Number(result.changes) > 0) {
+    db.notifyCommitted()
+  }
+
+  return Number(result.changes) === 1
 }
