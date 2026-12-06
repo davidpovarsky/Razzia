@@ -1,6 +1,8 @@
 # Tadazz Quality Lab — commerce, saved-quiz licences and phone
 
-**Latest follow-up:** [unpaid checkout recovery](checkout-recovery/README.md), source `2c10704c129de5d826044da740d8de08135eaff4`: 27/27 new HTTP cases, 77/77 provider cases and 3/3 deliberate fault controls pass. The current scenario matrix has 58 rows: 40 PASS at stated evidence layers, 11 BLOCKED and 7 NOT_RUN. The original delivery and verification below describe the earlier `a00fbcae` snapshot; authentic provider/PSTN acceptance remains open.
+**Latest follow-up:** [unpaid checkout recovery](checkout-recovery/README.md), source `2c10704c129de5d826044da740d8de08135eaff4`: 27/27 new HTTP cases, 77/77 provider cases and 3/3 deliberate fault controls pass. The current scenario matrix has 59 rows: 41 PASS at stated evidence layers, 11 BLOCKED and 7 NOT_RUN. The original delivery and verification below describe the earlier `a00fbcae` snapshot; authentic provider/PSTN acceptance remains open.
+
+**Native roster CI correction:** [reveal-clock acceptance](roster-reveal/README.md), source `e16e26836bc2f06a5f93699f16c262d0a38fefc2`, exercises real host commands for 100/85/100 callers, preserves exact scores, and detects deliberate visible-score loss. Final roster file 2/2 PASS.
 
 ## Outcome and acceptance boundary
 

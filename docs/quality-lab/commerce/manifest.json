@@ -45,8 +45,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 13707,
-      "sha256": "2573adaa54b98a5efe2841252ca22c7d49f1cec841566e7b045c5856e56108ba"
+      "bytes": 13992,
+      "sha256": "bc97c7e95287f51dd2d4329a3d4d6c25aeb39efb44a7e55f8814fb3ae4daf27e"
     },
     {
       "path": "checkout-recovery/README.md",
@@ -424,6 +424,101 @@
       "sha256": "397f4d4a1ecde11ed9e09d10721a47013a2c9884dcb63730f61b203f72023746"
     },
     {
+      "path": "roster-reveal/README.md",
+      "bytes": 5111,
+      "sha256": "60941dd9daaa113605ae5f3d09680a2f2aaab7c79c6c2f81fafaadf283cad507"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-ci-original-test.ts.gz",
+      "bytes": 4653,
+      "sha256": "c69387929bf215f062915aa29b3aa51debc3291f17922e8e0ac77d38a6264a62"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-ci-repro-original.json",
+      "bytes": 2444,
+      "sha256": "a3823dbdf75daa939611942982d4e58a4713ebfa0215c9b117a1ba2c919d5105"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-ci-repro-original.log",
+      "bytes": 122,
+      "sha256": "8a604f01617e9b0c9b294192f3a4324665c77e6a56b0bd9c0e028fd7328090d5"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-ci-repro-timing-normalized.json",
+      "bytes": 2618,
+      "sha256": "50efce87405ea45c3e1037f669bea7bf73f3423ee7887f819542b32df4380844"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-ci-repro-timing-normalized.log",
+      "bytes": 131,
+      "sha256": "ca8f950956f1ff37f35bda766f8a834f174d3d1cbaffb5a592d71bc0cf15a755"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-mutation-receipt.json",
+      "bytes": 2703,
+      "sha256": "1fec7a814594740cc706912c633496b818d8e99cca7fb4c3014a2775cf47b3ae"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-mutation-visible-score-loss.json",
+      "bytes": 2217,
+      "sha256": "67fe57b6540366241a9ea292e6d19a0bd6f7809caee18bd5910bcd0a67825685"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-mutation-visible-score-loss.log",
+      "bytes": 132,
+      "sha256": "b75623561e995ce10f682276a4098528443640d80581e1f7d25db863c40415b4"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-after-first.json",
+      "bytes": 1941,
+      "sha256": "4f01075ad4da480c465e3df0829f57836087df362d478bc7aeb08400fd5aaada"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-after-first.log",
+      "bytes": 123,
+      "sha256": "f0cbb9f5a2faa704d3dce1a63d79dc0a65434bd2f1468faebad11c9ea7abc188"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-extensions-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-extensions-types-initial.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-lint-final.log",
+      "bytes": 90,
+      "sha256": "c95b6c85e133598e1f81465cb093bfb13d59c5e92903bc8939a9a271d2e28d22"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-lint-fix.log",
+      "bytes": 90,
+      "sha256": "e898628a689d7278ca83b03fba2fd99f28db464f95f733fd65cf4e093d966d8c"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-lint-initial.log",
+      "bytes": 1706,
+      "sha256": "d9a4f107861bdab001a96df57a21724ca5050d2bae01f3fe24047544a1834ccc"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-restored-final.json",
+      "bytes": 1942,
+      "sha256": "bbc4926ebedb826ab1e4dc5acc4443d4bc8ed3b35c06d24acbe59cbddb176f46"
+    },
+    {
+      "path": "roster-reveal/evidence/roster-native-restored-final.log",
+      "bytes": 126,
+      "sha256": "f7129b94cb5db4167e263e2b6e8fa4bd0b0e3b5039e77880cd8f59e8211a006e"
+    },
+    {
+      "path": "roster-reveal/manifest.json",
+      "bytes": 3701,
+      "sha256": "ab2c598180e80d82a82481d364fbdbddce87e07b8df37a96a6581833ddb16dd9"
+    },
+    {
       "path": "run-negative-controls.py",
       "bytes": 6104,
       "sha256": "b17c16e1d41216436d6d7891dec40aa658f509d532cade4e1f07b601adf2d988"
@@ -435,8 +530,8 @@
     },
     {
       "path": "scenarios.json",
-      "bytes": 38100,
-      "sha256": "9c523127d047dcfb00c4ec9110cfae95a88321bad9ee22058a012df0ceacae7b"
+      "bytes": 39117,
+      "sha256": "ebfed25c50ca3fda043efb6ef59e7c6644028e7632f29f14b38ab713f4c6ccae"
     }
   ],
   "compressed_originals": [
@@ -451,6 +546,11 @@
       "source_sha": "2c10704c129de5d826044da740d8de08135eaff4",
       "manifest": "checkout-recovery/manifest.json",
       "note": "Historical source fields above remain the a00fbcae receipt; current artifact hashes include the separately documented follow-up."
+    },
+    {
+      "source_sha": "e16e26836bc2f06a5f93699f16c262d0a38fefc2",
+      "manifest": "roster-reveal/manifest.json",
+      "note": "Test-only native lifecycle/reveal correctness correction and preserved CI reproduction evidence."
     }
   ]
 }

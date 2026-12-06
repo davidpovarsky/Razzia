@@ -1,0 +1,35 @@
+
+  x eslint(init-declarations): Variable 'hostState' should be initialized on declaration.
+     ,-[extensions/src/server/p0-telephony-roster.test.ts:391:9]
+ 390 |     // manufacture round state or expose points before the shared reveal clock.
+ 391 |     let hostState: ExtensionStateEnvelope | undefined
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 392 |     const host = connect(baseUrl, {
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(no-loop-func): Function declared in a loop contains unsafe references to variable(s)
+     ,-[extensions/src/server/p0-telephony-roster.test.ts:470:9]
+ 469 |           await vi.waitFor(
+ 470 | ,->         () =>
+ 471 | |             expect(
+ 472 | |               (
+ 473 | |                 hostState?.extras.presentationLaunch as
+ 474 | |                   { stage?: string } | undefined
+ 475 | |               )?.stage,
+ 476 | `->           ).toBe(stage),
+ 477 |             { timeout: 10000 },
+     `----
+  help: Variables declared with 'var' are function-scoped, not block-scoped. Consider using 'let' or 'const' for block-scoped variables, or move the function outside the loop.
+
+  x eslint(no-unsafe-optional-chaining): Unsafe usage of optional chaining
+     ,-[extensions/src/server/p0-telephony-roster.test.ts:527:8]
+ 526 |     expect(
+ 527 |       (hostState?.extras.resultPlayback as { elapsedMs: number }).elapsedMs,
+     :        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 528 |     ).toBeLessThan(RESULT_PERCENTAGE_MS)
+     `----
+  help: If this short-circuits with 'undefined' the evaluation will throw TypeError
+
+Found 0 warnings and 3 errors.
+Finished in 4.8s on 1 file with 233 rules using 4 threads.

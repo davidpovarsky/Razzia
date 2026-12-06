@@ -676,6 +676,22 @@
       ],
       "details": "No production orphan inventory or provider-assisted historical remediation performed by this lane; root requested read-only aggregate. Existing signed-webhook recovery remains available.",
       "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
+    },
+    {
+      "id": "TQL-04-ROSTER-REVEAL-CI",
+      "area": "telephony",
+      "critical": true,
+      "expected": "100 original roster identities and exact native scores survive15 hangups/redials; current-question points stay hidden before the authoritative reveal and equal the exact stored totals afterward across2 questions.",
+      "status": "PASS",
+      "evidence_type": "original-http-socketio-native-engine",
+      "evidence": [
+        "roster-reveal/evidence/roster-ci-repro-original.json",
+        "roster-reveal/evidence/roster-ci-repro-timing-normalized.json",
+        "roster-reveal/evidence/roster-mutation-receipt.json",
+        "roster-reveal/evidence/roster-native-restored-final.json"
+      ],
+      "details": "Stale private-field fixture corrected to real host commands; positive/hidden/revealed score checks all retained and strengthened. Deliberate post-reveal zero-score mutation detected. Physical PSTN remains blocked.",
+      "source_sha": "e16e26836bc2f06a5f93699f16c262d0a38fefc2"
     }
   ],
   "scenario_count": 52,
