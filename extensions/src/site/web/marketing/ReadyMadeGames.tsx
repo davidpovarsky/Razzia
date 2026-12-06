@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next"
 import { siteLanguages, useSiteText } from "../../locales"
 import { galleryCatalogue, GameCard, type Game } from "./Catalogue"
 import { matchesCatalogueSearch } from "./catalogue-search"
+import { prioritiseCatalogue } from "./occasion-cover"
 import { SiteButton } from "../shared/SiteButton"
 import { gameOccasions, getOccasion, matchesOccasion } from "./game-occasions"
 
@@ -83,21 +84,24 @@ export function ReadyMadeGames({
     }
     action(game)
   }
-  const games = galleryCatalogue.filter(
-    (game) =>
-      (!filters.occasion || matchesOccasion(game.id, filters.occasion)) &&
-      matchesExtraFilters(game, filters) &&
-      matchesCatalogueSearch(
-        [
-          t(game.title),
-          t(game.desc),
-          t(game.category),
-          t(game.themeName),
-          ...game.audience.map((a) => t(a)),
-        ].join(" "),
-        `${filters.query} ${search}`.trim(),
-        locale,
-      ),
+  const games = prioritiseCatalogue(
+    galleryCatalogue.filter(
+      (game) =>
+        (!filters.occasion || matchesOccasion(game.id, filters.occasion)) &&
+        matchesExtraFilters(game, filters) &&
+        matchesCatalogueSearch(
+          [
+            t(game.title),
+            t(game.desc),
+            t(game.category),
+            t(game.themeName),
+            ...game.audience.map((a) => t(a)),
+          ].join(" "),
+          `${filters.query} ${search}`.trim(),
+          locale,
+        ),
+    ),
+    filters.occasion,
   )
   const activeExtraCount = [
     filters.duration,

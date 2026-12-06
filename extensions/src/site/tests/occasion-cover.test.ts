@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest"
+import { publicDemoCatalogue } from "../../core/show-library/public-demo-catalogue"
+import { gameOccasions } from "../web/marketing/game-occasions"
+import {
+  featuredOccasions,
+  occasionCoverGame,
+  prioritiseCatalogue,
+} from "../web/marketing/occasion-cover"
+
+describe("occasion-first website", () => {
+  it("keeps exactly three distinct homepage choices", () => {
+    expect(featuredOccasions.map((x) => x.id)).toEqual([
+      "family",
+      "staff",
+      "school",
+    ])
+    const images = featuredOccasions.map(
+      (x) => occasionCoverGame(x, publicDemoCatalogue)?.id,
+    )
+    expect(images).toEqual(["family-mixup", "work-quiz", "classroom"])
+    expect(new Set(images).size).toBe(3)
+  })
+  it("keeps approved celebration titles and prioritises their actual templates", () => {
+    const expected = [
+      ["sheva-brachos", "perfect-pair", "The Perfect Pair"],
+      ["birthday", "birthday-spotlight", "Birthday Spotlight"],
+      ["anniversary", "through-the-years", "Through the Years"],
+      ["bas-mitzvah", "the-big-12", "The Big 12!"],
+    ]
+    for (const [occasion, id, title] of expected) {
+      const entry = gameOccasions.find((x) => x.id === occasion)!
+      const game = occasionCoverGame(entry, publicDemoCatalogue)
+      expect(game?.id).toBe(id)
+      expect(game?.title).toBe(title)
+      expect(prioritiseCatalogue(publicDemoCatalogue, occasion)[0].id).toBe(id)
+    }
+  })
+  it("does not remove or mutate any existing game when ordering the catalogue", () => {
+    const ordered = prioritiseCatalogue(publicDemoCatalogue, "")
+    expect(ordered.length).toBe(publicDemoCatalogue.length)
+    expect(new Set(ordered.map((x) => x.id))).toEqual(
+      new Set(publicDemoCatalogue.map((x) => x.id)),
+    )
+    expect(ordered.slice(0, 4).map((x) => x.id)).toEqual([
+      "perfect-pair",
+      "birthday-spotlight",
+      "through-the-years",
+      "the-big-12",
+    ])
+  })
+})

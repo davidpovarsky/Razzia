@@ -34,7 +34,8 @@ export const sitePlatformStyle = `
 .tds-scope .side-advanced>summary::after{content:"";margin-inline-start:auto;width:6px;height:6px;flex-shrink:0;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .16s ease}
 .tds-scope .side-advanced[open]>summary::after{transform:rotate(225deg)}
 .tds-scope .site-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--tds-space-5);max-width:72rem}
-.tds-scope .site-account-card{display:grid;gap:var(--tds-space-4)}
+.tds-scope .site-account-card{display:grid;gap:var(--tds-space-4);padding:clamp(1.25rem,2.5vw,2rem)}
+.tds-scope .site-account-billing{margin-block-end:var(--tds-space-6,24px)}
 .tds-scope .site-account-card :is(h2,p){margin:0;overflow-wrap:anywhere}
 .tds-scope .site-account-card h2{font-size:var(--tds-type-title)}
 .tds-scope .site-account-card .tds-badge,.tds-scope .site-account-card>.btn{justify-self:start}

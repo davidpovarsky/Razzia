@@ -138,5 +138,12 @@
   "Payment confirmed. Your game is ready to continue.": "התשלום אושר. אפשר להמשיך למשחק.",
   "Your selected game is saved. Complete your licence purchase, then return to hosting.": "המשחק שנבחר נשמר. השלימו את רכישת הרישיון וחזרו להנחיית המשחק.",
   "Continue to game": "המשיכו למשחק",
-  "Return to your game": "חזרו למשחק"
+  "Return to your game": "חזרו למשחק",
+  "View all occasions": "כל סוגי האירועים",
+  "Host from your laptop. Guests call the number on screen and enter the PIN, or scan the QR code. Enjoy the live results together.": "הנחו מהמחשב. האורחים מחייגים למספר שעל המסך ומקישים את הקוד או סורקים QR. צפו יחד בתוצאות בזמן אמת.",
+  "Available designs": "עיצובים זמינים",
+  "Preview the designs below. Choose one of your games to change its theme in the editor.": "צפו בתצוגות המקדימות ובחרו משחק כדי לשנות את העיצוב בעורך.",
+  "Choose a game to change its design": "בחרו משחק לשינוי העיצוב",
+  "Preview of {{name}}": "תצוגה מקדימה של {{name}}",
+  "Bas Mitzvah": "בת מצווה"
 }

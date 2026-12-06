@@ -147,3 +147,87 @@
     max-width: 250px;
   }
 }
+
+/* A colourful, readable, left-aligned step system. Graphics remain explanatory. */
+.tds-scope .illustrated-steps {
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: stretch;
+}
+.tds-scope .illustrated-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  padding: clamp(16px, 2vw, 25px);
+  background: linear-gradient(150deg, #28143e, #1b122b 62%);
+  border: 1px solid #63418b;
+  border-radius: var(--tds-radius-card, 20px);
+  box-shadow: 0 8px 30px #0c061c38;
+}
+.illustrated-step-visual {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #6d35a75c, transparent 72%);
+  border-radius: 14px;
+  min-height: 0;
+}
+.illustrated-step-number {
+  position: absolute;
+  inset-inline-start: 6px;
+  top: 4px;
+  color: #e7ff37;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+.how-it-works-illustration {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 18px #ad60f323);
+}
+.tds-scope .illustrated-step h3 {
+  color: #fff8ff;
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+}
+.tds-scope .illustrated-step p {
+  color: #d7c9e7;
+  margin: 0 0 0.75rem;
+  line-height: 1.55;
+}
+.tds-scope .illustrated-step .illustrated-browse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  text-align: start;
+  margin: auto 0 0;
+  padding: 8px 0;
+  min-height: 44px;
+  color: #e7ff37;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.tds-scope .illustrated-step .illustrated-browse:hover {
+  text-decoration: underline;
+}
+.illustrated-step-arrow {
+  z-index: 1;
+  top: 32%;
+  inset-inline-end: calc(-1 * clamp(18px, 2vw, 28px));
+  padding: 3px;
+  border-radius: 50%;
+  box-sizing: content-box;
+  background: #10091e;
+}
+@media (max-width: 600px) {
+  .tds-scope .illustrated-step {
+    padding: 20px;
+  }
+  .how-it-works-illustration {
+    max-width: 300px;
+  }
+}

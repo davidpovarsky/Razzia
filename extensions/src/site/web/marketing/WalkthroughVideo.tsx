@@ -2,9 +2,9 @@ import { useState } from "react"
 import { Play } from "lucide-react"
 
 const media = "/tadazz-show/walkthrough"
-const video = media + "/tadazz-walkthrough-checkout-c5392ac1.mp4"
-const poster = media + "/tadazz-walkthrough-poster.webp"
-const captions = media + "/tadazz-walkthrough-en.vtt"
+const video = media + "/tadazz-walkthrough-f5c63898.mp4"
+const poster = media + "/tadazz-walkthrough-f5c63898-poster.webp"
+const captions = media + "/tadazz-walkthrough-f5c63898-en.vtt"
 
 type Translate = (text: string) => string
 
@@ -32,7 +32,7 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
           aria-label={t("Tadazz product walkthrough")}
         >
           <source
-            src={media + "/tadazz-walkthrough-checkout-c5392ac1.webm"}
+            src={media + "/tadazz-walkthrough-f5c63898.webm"}
             type="video/webm"
           />
           <source src={video} type="video/mp4" />
@@ -50,7 +50,7 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
           <span className="tadazz-walkthrough-play" aria-hidden="true">
             <Play size={28} fill="currentColor" />
           </span>
-          <span className="tadazz-walkthrough-duration">1:29</span>
+          <span className="tadazz-walkthrough-duration">1:26</span>
         </button>
       )}
       <p className="tadazz-walkthrough-note">

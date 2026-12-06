@@ -1060,3 +1060,52 @@
     inset-inline-end: auto;
   }
 }
+
+.tds-scope .occasion-more {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 24px;
+}
+.tds-scope .occasion-more .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.tds-scope .occasion-cards .catalogue-card-layout {
+  border: 1px solid var(--tds-border);
+  border-radius: var(--tds-radius-card, 20px);
+  overflow: hidden;
+  background: var(--tds-surface, #1c132a);
+}
+.tds-scope .occasion-cards .game-card-body {
+  padding: 20px;
+}
+.tds-scope .occasion-cards .catalogue-cover {
+  aspect-ratio: 16/9;
+}
+.tds-scope .catalogue-cover[data-native-poster="true"] .catalogue-cover-art {
+  opacity: 1;
+  filter: none;
+  object-fit: cover;
+}
+.tds-scope .catalogue-cover[data-native-poster="true"] {
+  aspect-ratio: 16/9;
+}
+/* Do not dim readable native question artwork or turn desktop cards into four narrow columns. */
+.tds-scope .catalogue-cover[data-native-poster="true"]::before,
+.tds-scope .catalogue-cover[data-native-poster="true"]::after {
+  display: none;
+}
+.tds-scope .ready-made-gallery .store-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .tds-scope .ready-made-gallery .store-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .tds-scope .ready-made-gallery .store-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

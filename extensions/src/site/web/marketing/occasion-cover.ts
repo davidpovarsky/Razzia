@@ -1,0 +1,49 @@
+import type { PublicDemoMetadata } from "../../../core/show-library/public-demo-catalogue"
+import { gameOccasions } from "./game-occasions"
+
+/** Display three occasions, not six competing cards. Other occasions remain discoverable. */
+export const featuredOccasionIds = ["family", "staff", "school"] as const
+
+export const featuredOccasions = featuredOccasionIds.map((id) =>
+  gameOccasions.find((occasion) => occasion.id === id)!,
+)
+
+const preferred: Record<string, string> = {
+  family: "family-mixup",
+  school: "classroom",
+  staff: "work-quiz",
+  "sheva-brachos": "perfect-pair",
+  birthday: "birthday-spotlight",
+  anniversary: "through-the-years",
+  "bas-mitzvah": "the-big-12",
+}
+
+/** Match by the occasion's priority, never the arbitrary catalogue array order. */
+export function occasionCoverGame(
+  occasion: (typeof gameOccasions)[number],
+  games: readonly PublicDemoMetadata[],
+) {
+  const ids = [preferred[occasion.id], ...occasion.games].filter(Boolean)
+  return ids.map((id) => games.find((game) => game.id === id)).find(Boolean)
+}
+
+/** Prioritise the event-specific, approved games without renaming or removing any older game. */
+const approvedOrder = [
+  "perfect-pair",
+  "birthday-spotlight",
+  "through-the-years",
+  "the-big-12",
+  "family-mixup",
+] as const
+export function prioritiseCatalogue<T extends { id: string }>(
+  games: readonly T[],
+  occasionId: string,
+): T[] {
+  const occasion = gameOccasions.find((item) => item.id === occasionId)
+  const order: readonly string[] = occasion ? occasion.games : approvedOrder
+  const rank = (id: string) => {
+    const i = order.indexOf(id)
+    return i < 0 ? order.length : i
+  }
+  return [...games].sort((a, b) => rank(a.id) - rank(b.id))
+}

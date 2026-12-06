@@ -50,7 +50,7 @@ export function AccountPanel({ account }: { account: Account }) {
       </div>
       {availableCapacity && (
         <Card
-          className="site-account-card"
+          className="site-account-card site-account-billing"
           style={
             {
               "--color-foreground": "var(--tds-text)",

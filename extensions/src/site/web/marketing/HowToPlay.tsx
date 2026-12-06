@@ -15,14 +15,14 @@ const homeSteps = [
     browse: true,
   },
   {
-    kind: "join",
-    title: "Everyone joins in",
-    copy: "Guests call the number on screen and enter the PIN, or scan the QR code.",
+    kind: "edit",
+    title: "Make it yours",
+    copy: "Create an account, then use the game as it is or personalise the questions, names and pictures.",
   },
   {
     kind: "show",
     title: "Let the show begin!",
-    copy: "Control the game from your laptop and enjoy the live results together.",
+    copy: "Host from your laptop. Guests call the number on screen and enter the PIN, or scan the QR code. Enjoy the live results together.",
   },
 ] as const
 
@@ -34,7 +34,7 @@ const detailedSteps = [
     browse: true,
   },
   {
-    kind: "choose",
+    kind: "edit",
     title: "Make it yours",
     copy: "Create an account, then use the game as it is or personalise the questions, names and pictures.",
   },
@@ -96,12 +96,25 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
       >
         {(compact ? homeSteps : detailedSteps).map((step, index) => (
           <article className="explain-card illustrated-step" key={step.title}>
-            <HowItWorksIllustration kind={step.kind} />
+            <div className="illustrated-step-visual">
+              <span className="illustrated-step-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <HowItWorksIllustration kind={step.kind} />
+            </div>
             <h3>{t(step.title)}</h3>
             <p>{t(step.copy)}</p>
             {"browse" in step && step.browse && (
-              <SiteLink className="text-btn" href="/?view=store">
+              <SiteLink
+                className="text-btn illustrated-browse"
+                href="/?view=store"
+              >
                 {t("Browse ready-made games")}
+                <ArrowRight
+                  className="site-directional-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
               </SiteLink>
             )}
             {compact && index < homeSteps.length - 1 && (

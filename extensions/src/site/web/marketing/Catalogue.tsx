@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { useState, type CSSProperties } from "react"
+import { gamePreviewCover } from "./game-preview-covers"
 import { gameOccasions } from "./game-occasions"
 import { isOriginalThemeId } from "../../../core/show-themes/original-theme-families"
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
@@ -72,12 +73,17 @@ const coverIcons: Record<string, LucideIcon | undefined> = {
 
 export function Cover({ game }: { game: Game }) {
   const Icon = coverIcons[game.id] ?? Sparkles
-  const composedArtwork = isOriginalThemeId(game.themeId)
+  const [failedPoster, setFailedPoster] = useState<string>()
+  const nativePoster =
+    failedPoster === game.id ? undefined : gamePreviewCover(game.id)
+  const composedArtwork =
+    Boolean(nativePoster) || isOriginalThemeId(game.themeId)
 
   return (
     <div
       className="game-cover catalogue-cover"
       data-catalogue-cover={game.id}
+      data-native-poster={Boolean(nativePoster) || undefined}
       data-composed-artwork={composedArtwork || undefined}
       style={
         {
@@ -88,7 +94,8 @@ export function Cover({ game }: { game: Game }) {
     >
       <img
         className="catalogue-cover-art"
-        src={game.coverUrl}
+        src={nativePoster ?? game.coverUrl}
+        onError={nativePoster ? () => setFailedPoster(game.id) : undefined}
         alt=""
         loading="lazy"
         style={composedArtwork ? { opacity: 1 } : undefined}

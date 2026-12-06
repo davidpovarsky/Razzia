@@ -1,6 +1,6 @@
 import { useId } from "react"
 
-type Illustration = "choose" | "join" | "show"
+type Illustration = "choose" | "edit" | "join" | "show"
 
 /** Original explanatory artwork: recognisable equipment, not decorative icons. */
 export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
@@ -31,7 +31,7 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
         fill="#090513"
         opacity=".55"
       />
-      {kind === "choose" && (
+      {(kind === "choose" || kind === "edit") && (
         <g>
           <rect x="30" y="20" width="260" height="148" rx="13" fill="#b5a8c7" />
           <rect x="36" y="26" width="248" height="136" rx="8" fill="#fbf8ff" />
@@ -131,6 +131,49 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
           />
           <path d="M12 168h296l-13 12H25z" fill="#a99aba" />
           <path d="M135 168h50l-7 5h-36z" fill="#655575" />
+        </g>
+      )}
+      {kind === "choose" && (
+        <g transform="translate(185 42) rotate(8)">
+          <rect
+            width="88"
+            height="59"
+            rx="8"
+            fill="#25123e"
+            stroke="#e7ff37"
+            strokeWidth="2.5"
+          />
+          <rect x="8" y="8" width="72" height="30" rx="4" fill="#7145c5" />
+          <path
+            d="M40 14l4 7 8 1-6 5 2 8-8-4-7 4 1-8-6-5 8-1z"
+            fill="#e7ff37"
+          />
+          <rect x="8" y="43" width="48" height="4" rx="2" fill="#e5d9fa" />
+          <circle cx="75" cy="50" r="11" fill="#e7ff37" />
+          <path
+            d="M70 50l4 4 6-8"
+            fill="none"
+            stroke="#241336"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {kind === "edit" && (
+        <g transform="translate(221 108) rotate(-32)">
+          <rect
+            x="-5"
+            y="-5"
+            width="66"
+            height="22"
+            rx="10"
+            fill="#10091b"
+            opacity=".35"
+          />
+          <rect width="48" height="13" rx="3" fill="#e7ff37" />
+          <path d="M48 0l15 6.5L48 13z" fill="#ffe9c0" />
+          <path d="M59 4.5l4 2-4 2z" fill="#512a75" />
+          <rect width="9" height="13" rx="3" fill="#e68dff" />
         </g>
       )}
       {kind === "join" && (
@@ -307,6 +350,36 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
           ))}
           <rect x="23" y="16" width="274" height="9" rx="4" fill="#c0b1d2" />
           <rect x="23" y="160" width="274" height="7" rx="3" fill="#c0b1d2" />
+          <g transform="translate(41 110) rotate(-8 22 40)">
+            <rect
+              width="44"
+              height="78"
+              rx="9"
+              fill="#34214f"
+              stroke="#cfb5ee"
+              strokeWidth="2.5"
+            />
+            <rect x="6" y="8" width="32" height="22" rx="3" fill="#10091e" />
+            <path
+              d="M15 18l5 5 10-11"
+              fill="none"
+              stroke="#e7ff37"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {Array.from({ length: 12 }, (_, i) => (
+              <rect
+                key={i}
+                x={6 + (i % 3) * 11}
+                y={36 + Math.floor(i / 3) * 8.5}
+                width="9"
+                height="7"
+                rx="2"
+                fill={i === 0 ? "#e7ff37" : "#7b609e"}
+              />
+            ))}
+          </g>
         </g>
       )}
     </svg>

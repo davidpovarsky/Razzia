@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Palette, Plus } from "lucide-react"
+import { Plus } from "lucide-react"
+import { showThemeRegistry, showThemeText } from "@razzia/extensions/core"
+import { standardDesigns } from "@razzia/web/features/quizz/components/studio/installed-theme-catalog"
+import { publicDemoCatalogue } from "../../../core/show-library/public-demo-catalogue"
+import { GamePoster } from "./GamePoster"
+import { useSiteText } from "../../locales"
+import { gamePreviewCover } from "../marketing/game-preview-covers"
 import { SiteLink } from "../shared/SiteLink"
 import { SiteButton } from "../shared/SiteButton"
 import { siteRequest } from "../../adapters/client"
@@ -22,7 +28,8 @@ export function StudioThemes({
   search: string
   retry: () => unknown
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const siteT = useSiteText()
   const [canAuthor, setCanAuthor] = useState(false)
   useEffect(() => {
     const controller = new AbortController()
@@ -63,6 +70,12 @@ export function StudioThemes({
         .studio-theme-library > header {display:grid;gap:12px}
         .studio-theme-library .theme-game-list {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
         .studio-theme-library .theme-game {display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:24px;min-width:0;background:var(--tds-surface);border:1px solid var(--tds-border);border-radius:var(--tds-radius-card,20px)}
+        .studio-theme-library .theme-game img {width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+        .studio-theme-library .theme-design-list {display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
+        .studio-theme-library .theme-design {display:grid;align-content:start;gap:12px;min-width:0;border:1px solid var(--tds-border);background:var(--tds-surface);border-radius:16px;padding:14px}
+        .studio-theme-library .theme-design img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#25123e}
+        .studio-theme-library .theme-design h3 {font-size:1rem;margin:0}
+        .studio-theme-library .theme-design p {font-size:.875rem;line-height:1.5;color:var(--tds-muted-text)}
         .studio-theme-library .theme-game h2 {font-size:1.2rem;margin:0;overflow-wrap:anywhere}
         .studio-theme-library .theme-game .btn {margin-top:auto;max-width:100%;white-space:normal}
         .studio-theme-library .theme-library-actions {display:flex;flex-wrap:wrap;align-items:center;gap:16px}
@@ -70,6 +83,7 @@ export function StudioThemes({
       <header>
         <h1>{t("extensions:themes.libraryTitle", "Game themes")}</h1>
       </header>
+      <h2>{siteT("Choose a game to change its design")}</h2>
       {pending && <p role="status">{t("common:loading")}</p>}
       {!pending && failed && (
         <div className="empty" role="alert">
@@ -83,7 +97,7 @@ export function StudioThemes({
         <div className="theme-game-list">
           {filtered.map((game) => (
             <article className="theme-game" key={game.id}>
-              <Palette aria-hidden="true" size={24} />
+              <GamePoster game={game} />
               <h2>{game.subject}</h2>
               <SiteLink
                 className="btn primary"
@@ -103,6 +117,59 @@ export function StudioThemes({
           )}
         </div>
       )}
+      <section
+        className="theme-design-section"
+        aria-label={siteT("Available designs")}
+      >
+        <h2>{siteT("Available designs")}</h2>
+        <p>
+          {siteT(
+            "Preview the designs below. Choose one of your games to change its theme in the editor.",
+          )}
+        </p>
+        <div className="theme-design-list" style={{ marginBlockStart: 16 }}>
+          {standardDesigns.flatMap((id) => {
+            const definition = showThemeRegistry
+              .listLatest()
+              .find((theme) => theme.id === id)
+            if (!definition) return []
+            const demo =
+              publicDemoCatalogue.find((game) => game.id === id) ??
+              publicDemoCatalogue.find((game) => game.themeId === id)
+            const poster = definition.assets.find(
+              (asset) => asset.id === definition.posterAssetId,
+            )?.url
+            const name = showThemeText(
+              definition,
+              definition.nameKey,
+              i18n.language,
+              t,
+            )
+            return (
+              <article
+                className="theme-design"
+                key={id}
+                data-theme-preview={id}
+              >
+                <img
+                  src={(demo && gamePreviewCover(demo.id)) || poster}
+                  alt={siteT("Preview of {{name}}", { name })}
+                  loading="lazy"
+                />
+                <h3>{name}</h3>
+                <p>
+                  {showThemeText(
+                    definition,
+                    definition.descriptionKey,
+                    i18n.language,
+                    t,
+                  )}
+                </p>
+              </article>
+            )
+          })}
+        </div>
+      </section>
       <div className="theme-library-actions">
         <SiteLink className="btn ghost" href="/manager/quizz#themes">
           <Plus size={18} />

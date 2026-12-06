@@ -23,7 +23,7 @@ interface CatalogState extends Catalog {
   failed: boolean
   retry: () => void
 }
-const standardDesigns = [
+export const standardDesigns = [
   "tadazz-classic",
   "family-mixup",
   "royal-quiz",
@@ -39,6 +39,7 @@ const standardDesigns = [
   "perfect-pair",
   "birthday-spotlight",
   "through-the-years",
+  "the-big-12",
 ]
 
 const bundled: Catalog = {
