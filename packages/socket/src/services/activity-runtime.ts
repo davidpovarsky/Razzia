@@ -27,6 +27,22 @@ let drainTimer: ReturnType<typeof setInterval> | undefined
 let maintenanceTimer: ReturnType<typeof setInterval> | undefined
 let unavailableEvents = 0
 let lastStorageFailureAt: number | null = null
+type RuntimeTask = "drain" | "maintenance"
+const runtimeTaskFailures = new Map<RuntimeTask, number>()
+
+/** A background failure is not a lost event. Keep it visible until that same
+ * operation succeeds; an unrelated successful enqueue must not hide it. */
+function runStorageTask<T>(operation: RuntimeTask, task: () => T): T {
+  try {
+    const result = task()
+    runtimeTaskFailures.delete(operation)
+    return result
+  } catch (error) {
+    if (!runtimeTaskFailures.has(operation))
+      runtimeTaskFailures.set(operation, Date.now())
+    throw error
+  }
+}
 
 export const activityEnabled = () =>
   process.env.TADAZZ_ACTIVITY_ENABLED === "true"
@@ -80,21 +96,24 @@ export function getActivityStore(): ActivityStore | undefined {
     )
     drainTimer = setInterval(() => {
       try {
-        store?.drain(100)
+        const target = store
+        if (target) runStorageTask("drain", () => target.drain(100))
       } catch {
-        lastStorageFailureAt = Date.now()
+        // runStorageTask retains the failure for the existing health endpoint.
       }
     }, 1000)
     maintenanceTimer = setInterval(() => {
       try {
-        store?.maintain()
+        const target = store
+        if (target) runStorageTask("maintenance", () => target.maintain())
       } catch {
-        lastStorageFailureAt = Date.now()
+        // Retention failures must remain visible even with no producer traffic.
       }
     }, 3_600_000)
     drainTimer.unref?.()
     maintenanceTimer.unref?.()
-    store.maintain()
+    const target = store
+    runStorageTask("maintenance", () => target.maintain())
   }
   return store
 }
@@ -240,7 +259,8 @@ export function recordActivity(
 }
 
 export function flushActivity(limit = 500) {
-  return getActivityStore()?.drain(limit) ?? 0
+  const target = getActivityStore()
+  return target ? runStorageTask("drain", () => target.drain(limit)) : 0
 }
 
 export function activityHealth(
@@ -264,6 +284,14 @@ export function activityHealth(
       alerts: [],
     }
   const health = target.health(filters, scope)
+  for (const [operation, since] of runtimeTaskFailures) {
+    health.status = "degraded"
+    health.alerts.push({
+      code: `runtime_${operation}_failed`,
+      severity: operation === "drain" ? "critical" : "warning",
+      since: new Date(since).toISOString(),
+    })
+  }
   if (unavailableEvents) {
     health.droppedEvents += unavailableEvents
     health.status = "degraded"
@@ -286,9 +314,10 @@ export function stopActivity() {
   drainTimer = undefined
   maintenanceTimer = undefined
   try {
-    store?.drain(500)
+    const target = store
+    if (target) runStorageTask("drain", () => target.drain(500))
   } catch {
-    lastStorageFailureAt = Date.now()
+    // Durable pending records and the failure signal survive this runtime stop.
   }
   store?.close()
   store = undefined
