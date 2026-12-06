@@ -259,3 +259,72 @@ describe("lazy session lifecycle (no accepted renderer fixture)", () => {
     owner.dispose()
   })
 })
+
+describe("preview failure diagnostics", () => {
+  it("reports a real provider failure once and preserves fail-closed UI", async () => {
+    const error = new TypeError("private diagnostic")
+    const onFailure = vi.fn()
+    const onState = vi.fn()
+    const owner = createPreviewSessionOwner({
+      coordinator: createPreviewCoordinator(),
+      selection,
+      provider: { open: vi.fn().mockRejectedValue(error) },
+      onState,
+      onFailure,
+    })
+    await owner.open(host)
+    expect(onFailure).toHaveBeenCalledExactlyOnceWith(
+      "open",
+      error,
+      "playback-unavailable",
+    )
+    await owner.fail()
+    expect(onFailure).toHaveBeenCalledTimes(1)
+    expect(onState).toHaveBeenLastCalledWith({
+      status: "unavailable",
+      reason: "playback-unavailable",
+    })
+    owner.dispose()
+  })
+
+  it("does not report a superseded source failure", async () => {
+    const pending =
+      Promise.withResolvers<Awaited<ReturnType<GamePreviewProvider["open"]>>>()
+    const onFailure = vi.fn()
+    const coordinator = createPreviewCoordinator()
+    const owner = createPreviewSessionOwner({
+      coordinator,
+      selection,
+      onState: vi.fn(),
+      onFailure,
+      provider: { open: () => pending.promise },
+    })
+    const opening = owner.open(host)
+    await Promise.resolve()
+    await Promise.resolve()
+    const next = coordinator.claim(vi.fn())
+    pending.reject(new TypeError("late cancelled source"))
+    await opening
+    expect(onFailure).not.toHaveBeenCalled()
+    next.release()
+  })
+
+  it("does not break the preview if optional error reporting itself throws", async () => {
+    const onState = vi.fn()
+    const owner = createPreviewSessionOwner({
+      coordinator: createPreviewCoordinator(),
+      selection,
+      onState,
+      onFailure: () => {
+        throw new Error("reporter unavailable")
+      },
+      provider: { open: vi.fn().mockRejectedValue(new Error("unavailable")) },
+    })
+    await owner.open(host)
+    expect(onState).toHaveBeenLastCalledWith({
+      status: "unavailable",
+      reason: "playback-unavailable",
+    })
+    owner.dispose()
+  })
+})

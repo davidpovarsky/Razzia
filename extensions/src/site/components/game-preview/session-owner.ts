@@ -12,6 +12,7 @@ import {
 } from "./contracts"
 import type { createPreviewCoordinator } from "./coordinator"
 import { createDeferred } from "./deferred"
+import type { PreviewFailureStage } from "../../web/activity/browser-error-metadata"
 
 export type PreviewConsumerState =
   | { status: "inactive" | "loading" }
@@ -28,6 +29,7 @@ interface Activation {
   released: boolean
   mounted: boolean
   drained: Promise<void> | null
+  failureReported: boolean
 }
 
 /** Lazy original-provider lifecycle. No playback clock, stage implementation or data cache. */
@@ -37,12 +39,18 @@ export function createPreviewSessionOwner({
   selection,
   preferences,
   onState,
+  onFailure,
 }: {
   coordinator: Coordinator
   provider?: GamePreviewProvider
   selection: PreviewSelection
   preferences?: Readonly<PreviewPreferences>
   onState: (state: PreviewConsumerState) => void
+  onFailure?: (
+    stage: PreviewFailureStage,
+    error?: unknown,
+    reason?: PreviewUnavailableReason,
+  ) => void
 }) {
   let current: Activation | null = null
   let disposed = false
@@ -108,7 +116,27 @@ export function createPreviewSessionOwner({
     return settled.promise
   }
 
-  async function fail(activation: Activation) {
+  function reportFailure(
+    activation: Activation,
+    stage: PreviewFailureStage,
+    error?: unknown,
+    reason?: PreviewUnavailableReason,
+  ) {
+    if (!owns(activation) || activation.failureReported) return
+    activation.failureReported = true
+    try {
+      onFailure?.(stage, error, reason)
+    } catch {
+      // Optional diagnostics must never interfere with the preview.
+    }
+  }
+
+  async function fail(
+    activation: Activation,
+    stage: PreviewFailureStage = "interaction",
+    error?: unknown,
+  ) {
+    reportFailure(activation, stage, error, "playback-unavailable")
     await release(activation).catch(() => undefined)
 
     if (owns(activation)) {
@@ -130,6 +158,7 @@ export function createPreviewSessionOwner({
         released: false,
         mounted: false,
         drained: null,
+        failureReported: false,
       }
       activation.lease = coordinator.claim(() => {
         if (current === activation) {
@@ -149,6 +178,12 @@ export function createPreviewSessionOwner({
 
       if (!(await activation.lease.ready())) {
         if (owns(activation)) {
+          reportFailure(
+            activation,
+            "cleanup",
+            undefined,
+            "playback-unavailable",
+          )
           emit({ status: "unavailable", reason: "playback-unavailable" })
         }
 
@@ -161,6 +196,7 @@ export function createPreviewSessionOwner({
         return
       }
 
+      let stage: PreviewFailureStage = "open"
       try {
         const result = parsedPreferences?.success
           ? await provider.open(
@@ -181,6 +217,15 @@ export function createPreviewSessionOwner({
 
         if (result.status === "unavailable") {
           const reason = previewUnavailableReasonSchema.safeParse(result.reason)
+          if (
+            reason.success &&
+            (reason.data === "renderer-unavailable" ||
+              reason.data === "assets-unavailable" ||
+              reason.data === "playback-unavailable" ||
+              reason.data === "stale-revision")
+          ) {
+            reportFailure(activation, "admission", undefined, reason.data)
+          }
           emit({
             status: "unavailable",
             reason: reason.success ? reason.data : "source-unavailable",
@@ -192,6 +237,12 @@ export function createPreviewSessionOwner({
         activation.session = result.session
 
         if (!sessionMatchesSelection(result.session, selected)) {
+          reportFailure(
+            activation,
+            "admission",
+            undefined,
+            "renderer-unavailable",
+          )
           await release(activation)
 
           if (owns(activation)) {
@@ -202,6 +253,7 @@ export function createPreviewSessionOwner({
         }
 
         const { session } = result
+        stage = "mount"
         activation.mounting = Promise.resolve().then(async () => {
           if (usable(activation)) {
             await session.mount(element, { muted: true })
@@ -214,6 +266,7 @@ export function createPreviewSessionOwner({
         }
 
         activation.mounted = true
+        stage = "snapshot"
         const publish = () => {
           if (!usable(activation)) {
             return
@@ -221,8 +274,8 @@ export function createPreviewSessionOwner({
 
           try {
             emit({ status: "ready", snapshot: session.snapshot() })
-          } catch {
-            void fail(activation)
+          } catch (error) {
+            void fail(activation, "snapshot", error)
           }
         }
         const unsubscribe = session.subscribe(publish)
@@ -234,9 +287,9 @@ export function createPreviewSessionOwner({
         }
 
         publish()
-      } catch {
+      } catch (error) {
         // Do not forward provider errors, tokens, private titles or paths to DOM.
-        await fail(activation)
+        await fail(activation, stage, error)
       }
     },
     session() {
@@ -247,9 +300,9 @@ export function createPreviewSessionOwner({
     close() {
       current?.lease?.release()
     },
-    fail() {
+    fail(stage: PreviewFailureStage = "interaction", error?: unknown) {
       if (current && owns(current)) {
-        return fail(current)
+        return fail(current, stage, error)
       }
 
       return Promise.resolve()

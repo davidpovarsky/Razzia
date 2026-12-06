@@ -112,7 +112,9 @@ export const activityBrowser = new Hono()
         // Only the server-issued optional cookie identifies this browser session.
         sessionId,
         metadata: event.metadata,
-        ...(event.name === "editor.previewed"
+        ...(event.name === "editor.previewed" ||
+        (event.name === "error.client" &&
+          event.metadata.previewKind !== undefined)
           ? {
               mode:
                 event.metadata.previewKind === "demo"

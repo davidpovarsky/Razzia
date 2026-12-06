@@ -10,6 +10,7 @@ import {
   observeActivity,
 } from "./browser-telemetry"
 import { useActivityText } from "./i18n"
+import { browserErrorMetadata } from "./browser-error-metadata"
 import { activityPrivacyNotice } from "../marketing/legal-policies.public"
 import { SiteLink } from "../shared/SiteLink"
 import styles from "./activity-privacy.css?inline"
@@ -93,18 +94,13 @@ export function ActivityPrivacy() {
     if (state.consent !== "granted" || !state.enabled) return
     let errors = 0,
       windowAt = Date.now()
-    const error = () => {
+    const error = (event: Event) => {
       if (Date.now() - windowAt > 60_000) {
         errors = 0
         windowAt = Date.now()
       }
       if (errors++ >= 5) return
-      observeActivity("error.client", {
-        reasonCode: "unknown",
-        pageKey: page,
-        component:
-          page === "editor" ? "editor" : page === "game" ? "game" : "unknown",
-      })
+      observeActivity("error.client", browserErrorMetadata(page, event))
     }
     const visibility = () => {
       if (document.visibilityState === "hidden") void controller.flush()

@@ -172,6 +172,7 @@ const error = {
       "api",
       "socket",
       "editor",
+      "preview",
       "game",
       "phone",
       "billing",
@@ -283,7 +284,51 @@ export const activityMetadataSchemas = {
     currency,
   }),
   "error.server": z.strictObject(error),
-  "error.client": z.strictObject(error),
+  "error.client": z.strictObject({
+    ...error,
+    errorKind: z
+      .enum(["javascript_error", "promise_rejection", "preview_failure"])
+      .optional(),
+    exceptionKind: z
+      .enum([
+        "error",
+        "type_error",
+        "reference_error",
+        "range_error",
+        "syntax_error",
+        "abort",
+        "not_allowed",
+        "not_supported",
+        "network",
+        "timeout",
+        "invalid_state",
+        "quota",
+        "unknown",
+      ])
+      .optional(),
+    previewKind: z.enum(["owned", "demo"]).optional(),
+    previewStage: z
+      .enum([
+        "active",
+        "open",
+        "admission",
+        "mount",
+        "snapshot",
+        "interaction",
+        "cleanup",
+      ])
+      .optional(),
+    previewReason: z
+      .enum([
+        "source-unavailable",
+        "access-denied",
+        "stale-revision",
+        "renderer-unavailable",
+        "assets-unavailable",
+        "playback-unavailable",
+      ])
+      .optional(),
+  }),
   "health.sample": z.strictObject({
     component: error.component,
     latencyMs: durationMs.optional(),

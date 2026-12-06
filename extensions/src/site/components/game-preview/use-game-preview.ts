@@ -11,6 +11,11 @@ import { useGamePreviewPage } from "./boundary"
 import { bindPreviewDismissal } from "./preview-dismissal"
 import { createPreviewRequestOwner } from "./request-owner"
 import {
+  activityPageKey,
+  observeActivity,
+} from "../../web/activity/browser-telemetry"
+import { previewFailureMetadata } from "../../web/activity/browser-error-metadata"
+import {
   createPreviewSessionOwner,
   type PreviewConsumerState,
 } from "./session-owner"
@@ -58,6 +63,18 @@ export function useGamePreview(
       provider: page.provider,
       preferences: page.preferences,
       selection: selected,
+      onFailure(stage, error, reason) {
+        observeActivity(
+          "error.client",
+          previewFailureMetadata(
+            activityPageKey(window.location.pathname),
+            selected.kind === "published-demo" ? "demo" : "owned",
+            stage,
+            error,
+            reason,
+          ),
+        )
+      },
       onState(next) {
         if (ownerRef.current !== owner) {
           return
@@ -162,7 +179,7 @@ export function useGamePreview(
       setPending(false)
 
       if (result.status === "failed") {
-        await owner.fail()
+        await owner.fail("interaction", result.error)
 
         return
       }
@@ -174,8 +191,8 @@ export function useGamePreview(
         }
         stateRef.current = next
         setState(next)
-      } catch {
-        await owner.fail()
+      } catch (error) {
+        await owner.fail("snapshot", error)
       }
     },
     [],

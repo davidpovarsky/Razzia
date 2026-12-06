@@ -13,6 +13,7 @@ import { quickPreviewChapters, setPreviewSound } from "./quick-preview"
 import { PreviewTimeline } from "./preview-timeline"
 import { previewNavigation } from "./timeline-input"
 import { gamePreviewCss } from "./styles"
+import { bindActivePreviewErrorContext } from "../../web/activity/browser-error-metadata"
 import type { ApplicationPreviewFrame } from "../../../core/show-library/application-preview-schema"
 import type { ShowThemeAudioEvent } from "../../../core/show-themes/selection"
 import {
@@ -145,6 +146,12 @@ export function GamePreviewSurface({
       pageKey: activityPageKey(window.location.pathname),
       previewKind: selection.kind === "published-demo" ? "demo" : "owned",
     })
+  }, [active, state.status, selection.kind])
+  useEffect(() => {
+    if (!active || state.status !== "ready") return
+    return bindActivePreviewErrorContext(
+      selection.kind === "published-demo" ? "demo" : "owned",
+    )
   }, [active, state.status, selection.kind])
   const { session } = controller
   const initialSelectionKey = JSON.stringify(selection)
