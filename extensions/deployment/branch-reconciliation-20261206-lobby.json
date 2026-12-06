@@ -1,0 +1,630 @@
+{
+  "date": "2026-12-06",
+  "audit_base": "cb60c6e77d504e1670115d0b39884d2252daa953",
+  "target_branch": "integration/tadazz-next-20261206",
+  "remote_branch_count": 158,
+  "ancestor_count_at_audit": 132,
+  "residual_refs": [
+    {
+      "ref": "origin/chatgpt/family-calm-interims-20261203",
+      "sha": "40a9ef2bdc6e5b686ca687d3b9c57d8929227211",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+        "M\textensions/src/presentation/family-mixup/calm-interims.test.ts",
+        "M\textensions/src/presentation/family-mixup/family-mixup.css"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+        "extensions/src/presentation/family-mixup/calm-interims.test.ts"
+      ]
+    },
+    {
+      "ref": "origin/chatgpt/tadazz-presentation-integration-20261204-bf69699b",
+      "sha": "dfa5d43f5a9422f1ae917890579a08e6c5330d7e",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/qa/phase3-full-show/browser-verify.mjs",
+        "M\textensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "M\textensions/src/site/components/game-preview/application-runtime.ts",
+        "M\tpackages/e2e/tests/managed-client-native-preview.spec.ts",
+        "M\tpackages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx"
+      ],
+      "conflict_paths": [
+        "extensions/qa/phase3-full-show/browser-verify.mjs",
+        "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "extensions/src/site/components/game-preview/application-runtime.ts",
+        "packages/e2e/tests/managed-client-native-preview.spec.ts",
+        "packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx"
+      ]
+    },
+    {
+      "ref": "origin/chatgpt/tadazz-wave3-20261203-44c78323",
+      "sha": "6ccf024fe7ad3df7026237fc31eb0391b0c5e290",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "A\textensions/deployment/waves-20261203-44c78323-integration.json",
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/presentation/audio-cue-player.tsx",
+        "M\textensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "M\textensions/src/presentation/tadazz-v4/components.tsx",
+        "M\textensions/src/site/tests/catalogue-audio-policy.test.ts",
+        "M\textensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "M\textensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        "M\textensions/src/site/web/marketing/use-catalogue-audio.ts",
+        "M\textensions/src/telephony/pilot-runtime/README.md",
+        "M\tpackages/socket/src/api/extensions/game-routes.ts",
+        "M\tpackages/socket/src/api/routes/accounts.ts",
+        "M\tpackages/socket/src/api/routes/auth.ts",
+        "M\tpackages/socket/src/services/account-auth.ts"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/presentation/audio-cue-player.tsx",
+        "extensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "extensions/src/presentation/tadazz-v4/components.tsx",
+        "extensions/src/site/tests/catalogue-audio-policy.test.ts",
+        "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "extensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        "extensions/src/site/web/marketing/use-catalogue-audio.ts",
+        "extensions/src/telephony/pilot-runtime/README.md",
+        "packages/socket/src/api/extensions/game-routes.ts",
+        "packages/socket/src/api/routes/accounts.ts",
+        "packages/socket/src/api/routes/auth.ts",
+        "packages/socket/src/services/account-auth.ts"
+      ]
+    },
+    {
+      "ref": "origin/chatgpt/tadazz-wave4-20261203-44c78323",
+      "sha": "24a720ac3d9420309750ebfda7681b257eeaf666",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "A\textensions/deployment/reconciled-waves23-20261203-44c78323.json",
+        "A\textensions/deployment/waves-20261203-44c78323-integration.json",
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/presentation/audio-cue-player.tsx",
+        "M\textensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "M\textensions/src/presentation/tadazz-v4/components.tsx",
+        "M\textensions/src/site/tests/catalogue-audio-policy.test.ts",
+        "M\textensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "M\textensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        "M\textensions/src/site/web/marketing/use-catalogue-audio.ts",
+        "M\textensions/src/telephony/pilot-runtime/README.md",
+        "M\tpackages/socket/src/api/extensions/game-routes.ts",
+        "M\tpackages/socket/src/api/routes/accounts.ts",
+        "M\tpackages/socket/src/api/routes/auth.ts",
+        "M\tpackages/socket/src/services/account-auth.ts"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/presentation/audio-cue-player.tsx",
+        "extensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "extensions/src/presentation/tadazz-v4/components.tsx",
+        "extensions/src/site/tests/catalogue-audio-policy.test.ts",
+        "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "extensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        "extensions/src/site/web/marketing/use-catalogue-audio.ts",
+        "extensions/src/telephony/pilot-runtime/README.md",
+        "packages/socket/src/api/extensions/game-routes.ts",
+        "packages/socket/src/api/routes/accounts.ts",
+        "packages/socket/src/api/routes/auth.ts",
+        "packages/socket/src/services/account-auth.ts"
+      ]
+    },
+    {
+      "ref": "origin/chatgpt/tadazz-waves-20261203-44c78323",
+      "sha": "926b4e8139686383e938b96af4048c731cefc5db",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/presentation/audio-cue-player.tsx",
+        "M\textensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "M\textensions/src/presentation/tadazz-v4/components.tsx",
+        "M\textensions/src/site/tests/catalogue-audio-policy.test.ts",
+        "M\textensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "M\textensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        "M\textensions/src/site/web/marketing/use-catalogue-audio.ts"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/presentation/audio-cue-player.tsx",
+        "extensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "extensions/src/presentation/tadazz-v4/components.tsx",
+        "extensions/src/site/tests/catalogue-audio-policy.test.ts",
+        "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "extensions/src/site/web/marketing/catalogue-audio-policy.ts",
+        "extensions/src/site/web/marketing/use-catalogue-audio.ts"
+      ]
+    },
+    {
+      "ref": "origin/chatgpt/theme-inheritance-20261203",
+      "sha": "5a86aedfb5ee6e1e9dfe5a21b1999bce384049f6",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/core/show-library/public-demo-catalogue.test.ts",
+        "M\textensions/src/core/show-themes/approved-themes.test.ts",
+        "M\textensions/src/core/show-themes/definition.ts",
+        "M\textensions/src/core/show-themes/resolve.ts",
+        "M\textensions/src/core/show-themes/selection.ts",
+        "M\textensions/src/core/show-themes/theme-inheritance.test.ts",
+        "M\textensions/src/presentation/family-mixup/FamilyMixupLobby.tsx",
+        "M\textensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+        "M\textensions/src/presentation/family-mixup/family-mixup.css",
+        "M\textensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+        "M\textensions/src/presentation/show-themes/viewport.tsx",
+        "M\textensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+        "M\textensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+        "M\textensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "M\textensions/src/presentation/tadazz-v4/components.tsx",
+        "M\textensions/src/presentation/tadazz-v4/tadazz-v4.css",
+        "M\textensions/src/presentation/tadazz-v4/types.ts",
+        "M\textensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "M\tpackages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+        "M\tpackages/web/src/features/quizz/components/studio/theme-scope-controls.tsx"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/core/show-library/public-demo-catalogue.test.ts",
+        "extensions/src/core/show-themes/approved-themes.test.ts",
+        "extensions/src/core/show-themes/definition.ts",
+        "extensions/src/core/show-themes/resolve.ts",
+        "extensions/src/core/show-themes/selection.ts",
+        "extensions/src/core/show-themes/theme-inheritance.test.ts",
+        "extensions/src/presentation/family-mixup/FamilyMixupLobby.tsx",
+        "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+        "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+        "extensions/src/presentation/show-themes/viewport.tsx",
+        "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+        "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "extensions/src/presentation/tadazz-v4/components.tsx",
+        "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+        "extensions/src/presentation/tadazz-v4/types.ts",
+        "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+        "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+        "packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx"
+      ]
+    },
+    {
+      "ref": "origin/codex/aa-sip-20261202-qa",
+      "sha": "26e083b74985f18d4cf346601c50039982ab96b9",
+      "disposition": "merged-identical-tree",
+      "changed_paths": [],
+      "conflict_paths": []
+    },
+    {
+      "ref": "origin/codex/ggo-native-v4-20261119",
+      "sha": "2fe1bc99eedd740652b1d40083229df90103b2f5",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/qa/phase2/great-guessoff-cta-balanced-results.smoke.mjs",
+        "A\textensions/qa/phase2/great-guessoff-stable-reveal.smoke.mjs",
+        "M\textensions/qa/phase2/great-guessoff-visible-results-no-repeat.smoke.mjs",
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+        "M\textensions/src/site/web/marketing/great-guessoff.css"
+      ],
+      "conflict_paths": [
+        "extensions/qa/phase2/great-guessoff-cta-balanced-results.smoke.mjs",
+        "extensions/qa/phase2/great-guessoff-visible-results-no-repeat.smoke.mjs",
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+        "extensions/src/site/web/marketing/great-guessoff.css"
+      ]
+    },
+    {
+      "ref": "origin/codex/ggo-no-replay-visible-reveal-20261119",
+      "sha": "2fe1bc99eedd740652b1d40083229df90103b2f5",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/qa/phase2/great-guessoff-cta-balanced-results.smoke.mjs",
+        "A\textensions/qa/phase2/great-guessoff-stable-reveal.smoke.mjs",
+        "M\textensions/qa/phase2/great-guessoff-visible-results-no-repeat.smoke.mjs",
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+        "M\textensions/src/site/web/marketing/great-guessoff.css"
+      ],
+      "conflict_paths": [
+        "extensions/qa/phase2/great-guessoff-cta-balanced-results.smoke.mjs",
+        "extensions/qa/phase2/great-guessoff-visible-results-no-repeat.smoke.mjs",
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+        "extensions/src/site/web/marketing/great-guessoff.css"
+      ]
+    },
+    {
+      "ref": "origin/codex/ggo-restore-classic-opening-20261119",
+      "sha": "9b11cd7cd7f84fb0e121fecf5d99f4f0d4fbdf04",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "A\textensions/qa/phase2/great-guessoff-stable-reveal.smoke.mjs",
+        "M\textensions/src/core/show-library/application-preview-build.json",
+        "M\textensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+        "M\textensions/src/site/web/marketing/great-guessoff.css"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-library/application-preview-build.json",
+        "extensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+        "extensions/src/site/web/marketing/great-guessoff.css"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-actions-dispatch-bootstrap-20261123",
+      "sha": "8b559b931516da0c698600c5b4ab558673067a8b",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\t.github/workflows/tadazz-platform-ui.yml"
+      ],
+      "conflict_paths": [
+        ".github/workflows/tadazz-platform-ui.yml"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-blank-transition-20261121",
+      "sha": "963d90aef6ecebe72463b3235970a0e163782627",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/qa/native-language-direction.mjs",
+        "M\textensions/qa/native-scene-handoff.mjs",
+        "M\textensions/qa/verify-bms-native-flow.mjs",
+        "M\textensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+        "M\textensions/src/presentation/tadazz-v4/components.tsx"
+      ],
+      "conflict_paths": [
+        "extensions/qa/native-language-direction.mjs",
+        "extensions/qa/native-scene-handoff.mjs",
+        "extensions/qa/verify-bms-native-flow.mjs",
+        "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+        "extensions/src/presentation/tadazz-v4/components.tsx"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-managed-client-proxy-20261121",
+      "sha": "8ff75491c74857729b556790642eaac2b59ef356",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/deployment/deploy-mcp-site.py"
+      ],
+      "conflict_paths": [
+        "extensions/deployment/deploy-mcp-site.py"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-managed-clients-backend-20261121",
+      "sha": "14191e9d06806841023f69c1ef7b70fe4231f1f6",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\tdocs/extensions/managed-client-access.md",
+        "M\tpackages/common/src/types/managed-clients.ts",
+        "M\tpackages/socket/src/api/extensions/game-routes.ts",
+        "M\tpackages/socket/src/api/managed-clients.test.ts",
+        "M\tpackages/socket/src/api/routes/accounts.ts",
+        "M\tpackages/socket/src/api/routes/auth.ts",
+        "M\tpackages/socket/src/api/routes/games.ts",
+        "M\tpackages/socket/src/api/routes/managed-clients.ts",
+        "M\tpackages/socket/src/app.ts",
+        "M\tpackages/socket/src/index.ts",
+        "M\tpackages/socket/src/services/account-db.ts",
+        "M\tpackages/socket/src/services/game-launch.ts",
+        "M\tpackages/socket/src/services/game/index.ts",
+        "M\tpackages/socket/src/services/managed-client-errors.ts",
+        "M\tpackages/socket/src/services/managed-client-games.ts",
+        "M\tpackages/socket/src/services/managed-client-owner-cli.ts",
+        "M\tpackages/socket/src/services/managed-client-owner.ts",
+        "M\tpackages/socket/src/services/managed-client-session.ts",
+        "M\tpackages/socket/src/services/managed-clients.ts"
+      ],
+      "conflict_paths": [
+        "docs/extensions/managed-client-access.md",
+        "packages/common/src/types/managed-clients.ts",
+        "packages/socket/src/api/extensions/game-routes.ts",
+        "packages/socket/src/api/managed-clients.test.ts",
+        "packages/socket/src/api/routes/accounts.ts",
+        "packages/socket/src/api/routes/auth.ts",
+        "packages/socket/src/api/routes/games.ts",
+        "packages/socket/src/api/routes/managed-clients.ts",
+        "packages/socket/src/app.ts",
+        "packages/socket/src/index.ts",
+        "packages/socket/src/services/account-db.ts",
+        "packages/socket/src/services/game-launch.ts",
+        "packages/socket/src/services/game/index.ts",
+        "packages/socket/src/services/managed-client-errors.ts",
+        "packages/socket/src/services/managed-client-games.ts",
+        "packages/socket/src/services/managed-client-owner-cli.ts",
+        "packages/socket/src/services/managed-client-owner.ts",
+        "packages/socket/src/services/managed-client-session.ts",
+        "packages/socket/src/services/managed-clients.ts"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-managed-clients-ui-20261121",
+      "sha": "da1a5e09ea636fb261123984e2c3e9263fef624c",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/src/core/show-themes/index.ts",
+        "M\textensions/src/site/adapters/client.ts",
+        "M\textensions/src/site/adapters/managed-clients.ts",
+        "M\textensions/src/site/locales/clients/de.json",
+        "M\textensions/src/site/locales/clients/en.json",
+        "M\textensions/src/site/locales/clients/es.json",
+        "M\textensions/src/site/locales/clients/fr.json",
+        "M\textensions/src/site/locales/clients/he.json",
+        "M\textensions/src/site/locales/clients/it.json",
+        "M\textensions/src/site/locales/clients/ja.json",
+        "M\textensions/src/site/locales/clients/tr.json",
+        "M\textensions/src/site/locales/clients/vi.json",
+        "M\textensions/src/site/web/account/AccountGateway.tsx",
+        "M\textensions/src/site/web/clients/ManagedClientPortal.tsx",
+        "M\textensions/src/site/web/clients/managed-clients.css",
+        "M\textensions/src/site/web/shared/SiteMetadata.tsx",
+        "M\textensions/src/site/web/shared/site-metadata-policy.ts",
+        "M\textensions/src/site/web/studio/ManagedClients.tsx",
+        "M\textensions/src/site/web/studio/Studio.tsx",
+        "M\tpackages/e2e/playwright.package-runtime.config.ts",
+        "M\tpackages/e2e/tests/managed-clients.spec.ts",
+        "M\tpackages/socket/src/api/extensions/package-routes.ts",
+        "M\tpackages/socket/src/api/managed-client-resources.test.ts",
+        "M\tpackages/web/src/features/game/components/ManagerControlToolbar.tsx",
+        "M\tpackages/web/src/features/game/components/tadazz-show/PackageStage.tsx"
+      ],
+      "conflict_paths": [
+        "extensions/src/core/show-themes/index.ts",
+        "extensions/src/site/adapters/client.ts",
+        "extensions/src/site/adapters/managed-clients.ts",
+        "extensions/src/site/locales/clients/de.json",
+        "extensions/src/site/locales/clients/en.json",
+        "extensions/src/site/locales/clients/es.json",
+        "extensions/src/site/locales/clients/fr.json",
+        "extensions/src/site/locales/clients/he.json",
+        "extensions/src/site/locales/clients/it.json",
+        "extensions/src/site/locales/clients/ja.json",
+        "extensions/src/site/locales/clients/tr.json",
+        "extensions/src/site/locales/clients/vi.json",
+        "extensions/src/site/web/account/AccountGateway.tsx",
+        "extensions/src/site/web/clients/ManagedClientPortal.tsx",
+        "extensions/src/site/web/clients/managed-clients.css",
+        "extensions/src/site/web/shared/SiteMetadata.tsx",
+        "extensions/src/site/web/shared/site-metadata-policy.ts",
+        "extensions/src/site/web/studio/ManagedClients.tsx",
+        "extensions/src/site/web/studio/Studio.tsx",
+        "packages/e2e/playwright.package-runtime.config.ts",
+        "packages/e2e/tests/managed-clients.spec.ts",
+        "packages/socket/src/api/extensions/package-routes.ts",
+        "packages/socket/src/api/managed-client-resources.test.ts",
+        "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
+        "packages/web/src/features/game/components/tadazz-show/PackageStage.tsx"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-managed-phone-compat-20261121",
+      "sha": "c73f2f8ebbd2a8070584ba866e9b564e41a532ff",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\tpackages/socket/src/services/game/pilot-dial-target.test.ts",
+        "M\tpackages/socket/src/services/game/pilot-dial-target.ts"
+      ],
+      "conflict_paths": [
+        "packages/socket/src/services/game/pilot-dial-target.test.ts",
+        "packages/socket/src/services/game/pilot-dial-target.ts"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-oauth-persistence-mobile-20261121",
+      "sha": "47929fbfe6e41e3c93457b9e52fb11143bf8ba35",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/src/mcp-app/first-party/oauth-grants.ts",
+        "M\textensions/src/mcp-app/first-party/oauth-protocol.ts",
+        "M\textensions/src/mcp-app/tests/first-party/oauth.nodecheck.ts",
+        "M\tpackages/socket/src/api/routes/auth.ts"
+      ],
+      "conflict_paths": [
+        "extensions/src/mcp-app/first-party/oauth-grants.ts",
+        "extensions/src/mcp-app/first-party/oauth-protocol.ts",
+        "extensions/src/mcp-app/tests/first-party/oauth.nodecheck.ts",
+        "packages/socket/src/api/routes/auth.ts"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-result-badge-20261203",
+      "sha": "97559a5cae0be045cdcc027000baec520c9cd8b2",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\textensions/src/presentation/original-themes/approved-theme.css",
+        "M\textensions/src/presentation/original-themes/approved-theme.test.ts",
+        "M\textensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "M\textensions/src/presentation/tadazz-v4/components.tsx",
+        "M\textensions/src/presentation/tadazz-v4/full-show.test.ts",
+        "M\textensions/src/presentation/tadazz-v4/motion.ts",
+        "M\textensions/src/presentation/tadazz-v4/tadazz-v4.css"
+      ],
+      "conflict_paths": [
+        "extensions/src/presentation/original-themes/approved-theme.css",
+        "extensions/src/presentation/original-themes/approved-theme.test.ts",
+        "extensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx",
+        "extensions/src/presentation/tadazz-v4/components.tsx",
+        "extensions/src/presentation/tadazz-v4/full-show.test.ts",
+        "extensions/src/presentation/tadazz-v4/motion.ts",
+        "extensions/src/presentation/tadazz-v4/tadazz-v4.css"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-site-release-20261201",
+      "sha": "e5940fc4efe21c40c7ef2b230d4496b7ea9c54bc",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\tAGENTS.md",
+        "A\tdocs/extensions/reports/release-20261201/README.md",
+        "A\tdocs/extensions/reports/release-20261201/branch-audit.json",
+        "A\tdocs/extensions/reports/release-20261201/build-receipt.json",
+        "A\tdocs/extensions/reports/release-20261201/deployment-result.json",
+        "A\tdocs/extensions/reports/release-20261201/homepage-receipt.json",
+        "A\tdocs/extensions/reports/release-20261201/live-homepage-desktop.png",
+        "A\tdocs/extensions/reports/release-20261201/live-homepage-mobile.png",
+        "A\tdocs/extensions/reports/release-20261201/live-verification.json",
+        "A\tdocs/extensions/reports/release-20261201/qualification.json",
+        "M\textensions/src/site/locales/de.json",
+        "M\textensions/src/site/locales/en.json",
+        "M\textensions/src/site/locales/es.json",
+        "M\textensions/src/site/locales/fr.json",
+        "M\textensions/src/site/locales/he.json",
+        "M\textensions/src/site/locales/it.json",
+        "M\textensions/src/site/locales/ja.json",
+        "M\textensions/src/site/locales/tr.json",
+        "M\textensions/src/site/locales/vi.json",
+        "M\textensions/src/site/tests/browser/homepage-show-preview.spec.ts",
+        "M\textensions/src/site/web/marketing/HomepageShowPreview.tsx",
+        "M\textensions/src/site/web/marketing/HowToPlay.tsx",
+        "M\textensions/src/site/web/marketing/homepage-show-preview.css"
+      ],
+      "conflict_paths": [
+        "AGENTS.md",
+        "extensions/src/site/locales/de.json",
+        "extensions/src/site/locales/en.json",
+        "extensions/src/site/locales/es.json",
+        "extensions/src/site/locales/fr.json",
+        "extensions/src/site/locales/he.json",
+        "extensions/src/site/locales/it.json",
+        "extensions/src/site/locales/ja.json",
+        "extensions/src/site/locales/tr.json",
+        "extensions/src/site/locales/vi.json",
+        "extensions/src/site/tests/browser/homepage-show-preview.spec.ts",
+        "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+        "extensions/src/site/web/marketing/HowToPlay.tsx",
+        "extensions/src/site/web/marketing/homepage-show-preview.css"
+      ]
+    },
+    {
+      "ref": "origin/codex/tadazz-stripe-evidence-20261201",
+      "sha": "d31faf1da71ce538fba97bbbdb30709cccd3fa70",
+      "disposition": "historical-payment-evidence-not-imported",
+      "changed_paths": [
+        "M\tdocs/extensions/plans/stripe-gbp-20261130/STATUS.md",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/approved-v2-billing.log",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/live-catalog-v2.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/live-readiness-20261201.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/live-unpaid-v2.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/live-webhook-prepared.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/no-tax-controls-tests.log",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/no-tax-lint-final.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/operator-qualification-20261201.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/prepared-config-20261201.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/proposed-e2e-auth-frame-guard-check.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/proposed-e2e-auth-frame-scope.patch",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/release-package-20261201.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/sandbox-v2-settlement.json",
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/verification-20261201.json"
+      ],
+      "conflict_paths": []
+    },
+    {
+      "ref": "origin/codex/tadazz-stripe-gbp-20261130",
+      "sha": "2c291d46b51f4094027bdb61d0cebf2747637d71",
+      "disposition": "historical-payment-evidence-not-imported",
+      "changed_paths": [
+        "A\tdocs/extensions/plans/stripe-gbp-20261130/OWNER_OVERRIDE_20261201.md"
+      ],
+      "conflict_paths": []
+    },
+    {
+      "ref": "origin/codex/tadazz-stripe-release-evidence-20261201",
+      "sha": "d99a7b5c19ef658e687ba17d95218d6b0bd773df",
+      "disposition": "historical-payment-evidence-not-imported",
+      "changed_paths": [
+        "A\tdocs/extensions/reports/stripe-release-20261201/README.md",
+        "A\tdocs/extensions/reports/stripe-release-20261201/archive-status.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser-evidence-summary.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser/runtime-final4-chromium-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser/runtime-final5-webkit-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser/runtime-locked-final-chromium-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser/sequence-final4-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser/sequence-final5-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/browser/staged-final4-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/build-locked-release.py",
+        "A\tdocs/extensions/reports/stripe-release-20261201/package-stripe-immediate.py",
+        "A\tdocs/extensions/reports/stripe-release-20261201/package-stripe.py",
+        "A\tdocs/extensions/reports/stripe-release-20261201/release-operator.py",
+        "A\tdocs/extensions/reports/stripe-release-20261201/run-gate.py",
+        "A\tdocs/extensions/reports/stripe-release-20261201/stripe-current-readiness.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/stripe-live-verification.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/stripe-locked-build-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/stripe-package-receipt.json",
+        "A\tdocs/extensions/reports/stripe-release-20261201/stripe-production-evidence.json"
+      ],
+      "conflict_paths": []
+    },
+    {
+      "ref": "origin/codex/tadazz-urgent-chanie-20261204",
+      "sha": "4e229a5724ed07710dbcc82315e4cf775ab0c0f0",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\tpackages/socket/src/api/managed-client-resources.test.ts"
+      ],
+      "conflict_paths": [
+        "packages/socket/src/api/managed-client-resources.test.ts"
+      ]
+    },
+    {
+      "ref": "origin/diagnostic/1ec-show-bob-62a4d8c1",
+      "sha": "3781805fd40a008189d2b581960fd65d51fea3ff",
+      "disposition": "needs-manual-conflict-reconciliation",
+      "changed_paths": [
+        "M\t.github/workflows/ci.yml",
+        "A\tdiagnostics/tadazz-show/bundle-manifest.CLOSED.json",
+        "A\tdiagnostics/tadazz-show/overlay-manifest.CLOSED.json",
+        "A\tdiagnostics/tadazz-show/overlay/packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+        "A\tdiagnostics/tadazz-show/overlay/packages/e2e/utils/tadazz-show-diagnostic.ts",
+        "A\tdiagnostics/tadazz-show/process-capture.CLOSED.py",
+        "A\tdiagnostics/tadazz-show/run-original-cases.sh",
+        "A\tdiagnostics/tadazz-show/verify-overlay.CLOSED.py"
+      ],
+      "conflict_paths": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "origin/evidence/operator-90c839df5a73-664cad368c8884ffcf0f7cf8b3e3dc360bd9b5939fc158a7965dfb969245ceac",
+      "sha": "6054ff7d076ddfa35b692ac91660ef419c682f3d",
+      "disposition": "excluded-unrelated-history",
+      "changed_paths": [],
+      "conflict_paths": []
+    },
+    {
+      "ref": "origin/temp/bms-preview-il-20261121",
+      "sha": "a2688bd16118fe71fc70ce0cb6c29da53acdf90a",
+      "disposition": "historical-incomplete-client-theme-not-imported",
+      "changed_paths": [
+        "A\textensions/bms-memory-files/theme/src/entry.tsx",
+        "A\textensions/bms-memory-files/theme/src/messages.ts",
+        "A\textensions/bms-memory-files/theme/src/style.css",
+        "A\textensions/bms-memory-files/theme/src/vendor/LightRays.css",
+        "A\textensions/bms-memory-files/theme/src/vendor/LightRays.tsx",
+        "A\textensions/bms-memory-files/theme/src/vendor/model.d.ts",
+        "A\textensions/bms-memory-files/theme/src/vendor/rough-notation.css",
+        "A\textensions/bms-memory-files/theme/src/vendor/rough-notation.d.ts",
+        "A\textensions/bms-memory-files/theme/src/vendor/rough-notation.js",
+        "A\textensions/bms-memory-files/theme/theme.json"
+      ],
+      "conflict_paths": []
+    }
+  ],
+  "scope": "Remote branch snapshot; local uncommitted work and disconnected hosts are not certified. Conflicts are not proof of equivalence. Preserve original refs; no force push, no automatic reactivation of old payment or client-specific deployment material.",
+  "lobby_browser": {
+    "passed": 196,
+    "total": 196,
+    "registered_themes": 29,
+    "synthetic": true
+  },
+  "focused_code": {
+    "passed": 124,
+    "total": 124
+  },
+  "additional_presentation_regressions": {
+    "passed": 140,
+    "total": 140,
+    "note": "139 passed in original six-file run; failing full-show fixture corrected and its 30 tests rerun successfully."
+  },
+  "production_deployment": false
+}

@@ -451,10 +451,14 @@ describe("TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle", () => 
       querySelector: () => null,
       querySelectorAll: () => [],
       replaceChildren: () => undefined,
-      classList: { add: vi.fn(), remove: vi.fn() },
+      getAnimations: vi.fn(() => []),
+      getAttribute: vi.fn(() => null),
+      setAttribute: vi.fn(),
+      classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() },
       animate: vi.fn(
         (_frames: Keyframe[], _options?: KeyframeAnimationOptions) => ({
           finished: Promise.resolve(),
+          currentTime: typeof _options?.duration === "number" ? _options.duration : 0,
           cancel: vi.fn(),
           finish: vi.fn(),
         }),
