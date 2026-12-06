@@ -2169,7 +2169,7 @@
 .tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-join {
   top: var(--join-top);
   --join-phone-color: var(--ap-highlight);
-  --join-pin-color: var(--ap-highlight);
+  --join-pin-color: var(--ap-metal);
   --join-label-color: var(--ap-ink, #fff8ec);
   --join-website-color: var(--ap-ink, #fff8ec);
 }

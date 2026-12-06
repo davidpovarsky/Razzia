@@ -77,9 +77,9 @@ export function RoomDialNumberText({ number, fallback }: {
   ) : <bdi dir="ltr">{number}</bdi>
 }
 
-/** The public website is informational in phone-only mode, never a web-join invitation. */
+/** Only display a website when joining through the web is enabled. */
 export function roomWebsiteLabel(join: RoomJoin): string {
-  return join.showWeb ? join.host : join.host.split("/")[0]
+  return join.showWeb ? join.host : ""
 }
 
 /** One centered order on every lobby: phones, PIN, website. QR lives beside this stack. */

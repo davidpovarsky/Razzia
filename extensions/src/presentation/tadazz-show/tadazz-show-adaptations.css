@@ -913,7 +913,7 @@ button.tz-x-pill:hover {
   --join-label-size: 24px;
   --join-website-size: 32px;
   --join-phone-color: #efff42;
-  --join-pin-color: #efff42;
+  --join-pin-color: #f5c8ff;
   --join-label-color: #d1b1ff;
   --join-website-color: #fff8ec;
 }
@@ -971,7 +971,7 @@ button.tz-x-pill:hover {
   --join-label-size: 20px;
   --join-website-size: 28px;
   --join-phone-color: #efff42;
-  --join-pin-color: #efff42;
+  --join-pin-color: #f5c8ff;
   --join-label-color: #d1b1ff;
   --join-website-color: #fff8ec;
 }
