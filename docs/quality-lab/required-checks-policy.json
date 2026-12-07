@@ -1,0 +1,89 @@
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": [],
+    "checks": [
+      {
+        "context": "E2E / answers-only-normal",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / billing",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / branch-sync",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / cleanup",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / next-native",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / ordinary",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / p0-media-tzila",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / tadazz-show",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E / ui-fidelity",
+        "app_id": 15368
+      },
+      {
+        "context": "E2E identity ledger (153 reviewed cases)",
+        "app_id": 15368
+      },
+      {
+        "context": "Lint & Format",
+        "app_id": 15368
+      },
+      {
+        "context": "Managed client previews",
+        "app_id": 15368
+      },
+      {
+        "context": "Operator E2E / 8 required original cases",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab TypeScript projects",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab golden journey",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab infrastructure",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab original Socket.IO protocol",
+        "app_id": 15368
+      },
+      {
+        "context": "Tests",
+        "app_id": 15368
+      },
+      {
+        "context": "platform-contract",
+        "app_id": 15368
+      }
+    ]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": null,
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}

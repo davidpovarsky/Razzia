@@ -1,0 +1,64 @@
+{
+  "retrievedAt": "2026-12-07T01:09:55.619907+00:00",
+  "originalTask": {
+    "gid": "1221110857236226",
+    "completed": false,
+    "modified_at": "2026-12-02T22:06:17.439Z",
+    "name": "Studio V5 — שבעה תיקוני עורך יחיד + פריסה מאושרת לייצור | 02.12.2026",
+    "notes": "User approval (02.12.2026 22:42 Israel time): the demonstrated Advanced editor is approved for production deployment AFTER the seven new changes below. This supersedes the old two-mode requirement and the review-only release restriction for this specific verified editor release; do not claim production approval for unrelated code.\n\n1. Advanced-only: open Advanced directly for every new/existing game, regardless of persisted Simple preference. Remove the Simple/Advanced switch, Simple editor route/entry points and UI copy; retain shared document and existing saved games/MCP compatibility. Do not delete legacy data or unrelated shared code.\n2. Stage element selection: click title, answer n, timer, media, etc. → right-side Edit panel opens/expands the relevant field/section and scrolls to the exact matching field/card, not top or generic inspector. Stable semantic IDs; keyboard/touch support; no focus theft during typing or scroll loops. Test repeated clicks, offscreen answer, RTL/LTR, compact drawer.\n3. Header and controls: strong, consistent visual hierarchy. Save is primary; Launch distinct, Participants clear, preview secondary; More/back low emphasis; avoid duplicate add controls and gratuitous labels. One-line header on desktop, sensible responsive overflow/compact behavior. Reuse Tadazz design tokens, rounded controls and accessible contrast.\n4. Remove 16:9/4:3 preview size switch from editing canvas; use responsive fit, preserve existing games' saved presentation settings and playback behavior; no migration deleting size data.\n5. Answer text: responsive multiline auto-growing field showing entire answer as typed, shrink naturally on delete, preserve validation, mixed image/text, accessible label and RTL. Restyle editing card backgrounds/numbers/selection in branded Tadazz deep purple/lavender and restrained accent palette with readable text, without changing theme playback colors, correct-answer semantics or old game styling.\n6. Each answer card has a clear corner × delete control, keyboard accessible, respects minimum answer count (disabled with explanation if minimum), removes precisely clicked answer, remaps solution indices, per-answer media/alt/display/element overrides and selection coherently; undo/redo/save/reload preserve data. Replace remove-last-only UI; test deleting middle answer and images, polls, min/max.\n7. Remove canvas movement affordance and ALL authoring paths for repositioning answers/elements on the stage (drag/pointer move, arrow-key nudging, position fields/controls in inspector, applicable hidden shortcuts); leave text/style edits and selection, timeline reorder and existing saved geometry/renderer compatibility intact. Do not silently reset existing positions.\n\nEvidence: screenshot in owner's 22:42 conversation: header shows mode switch, More, Participants, Launch, +, Preview, Save; canvas shows Question/Answers/Results + 16:9/4:3; selected Answer 1 floating pencil/move/cross; right pane yellow and blue cards, truncated single-line answers and no per-card deletion. Targeted Playwright Chromium/WebKit HE/EN, desktop/mobile/iPad viewports; exact element scroll/reveal, long answers, delete/remap, no move, header hierarchy and no overflow, existing game roundtrip, theme/preview/game flow, MCP regression, authentication/account boundaries. Verify updated visual screenshots. Preserve pricing GBP, Stripe checkout, support chat, gallery, game engine, other production changes, production DB/auth/phone and secrets. Compare actual current production baseline against latest unified source; don't replace whole live stack with guest review runtime or old source. Integrate reviewed Wave 2 fixes (82e76bcb) and review-only language hotfix (a095d62a) without overwriting unrelated production changes. Review guest launcher remains strictly review-only. After required critical gates, use authorized established production deployment mechanism with verified rollback/backup, check actual public asset hashes, authenticated editor smoke and production health. No real customer event/charge as test. Keep open until verified production acceptance.",
+    "comments": [
+      {
+        "gid": "1221111411330795",
+        "created_at": "2026-12-02T21:00:23.207Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "יישום ראשון של כל 7 התיקונים בקוד הושלם בענף chatgpt/tadazz-advanced-only-20261202, commit f1880b090ce73c616f505fc50a9be09562b78531 (14 קבצים). ביטול מצב Simple ובורר מצב, הסרת בורר יחס מסך והזזות במה, היררכיית פעולות חדשה, גלילה ממוקדת לרכיב, תשובות בגובה אוטומטי ובצבעי המותג, מחיקה נקודתית עם מיפוי מדיה/פתרונות/עיצוב. בדיקות מודל: 17/17 עברו; TypeScript app/node ו-diff check עברו; build Vite הסתיים בהצלחה, 193MB, index sha256 1e72174cbb3fc86f7ed13473e162e2ae17d918a05adf98d87578586bb8ccb9b4. קובצי build: /mnt/development/projects/tadazz-studio-v5-build-20261201/site-f1880b09. נותרו 80 שגיאות lint ו-22 אזהרות בקבצים שנבדקו; בדיקות דפדפן/מובייל ופריסת review חדשה טרם בוצעו. נדרש מיזוג מול גרסת הייצור הנוכחית תוך שמירה על התמחור, Stripe, Crisp והיתר, ואימות לפני פריסה. אין שינוי ב-tadazz.com; hash index ציבורי 51586ab3e4ac2ab06d84eb38fc027cf4f423fae6afdff3504a70a4f4d9ca6eb1. אין טענה ל-push או לפריסה. המשימה פתוחה.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221112004952629",
+        "created_at": "2026-12-02T21:13:42.591Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "שבעת תיקוני העורך מ־f1880b09 שולבו מול גרסת הייצור המאומתת c9403d46 בענף codex/tadazz-mcp-existing-games-20261202. המיזוג שומר את שינויי הייצור ומוסיף גם עריכת משחקים קיימים דרך MCP. תיקון אזורי העריכה כולל שימור מיקום ופריסה שכבר נשמרו בעת איפוס עיצוב. בדיקות הקבלה של הגרסה המשולבת עדיין בעבודה. המשימה נשארת פתוחה עד לפריסה ואימות.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221112553717411",
+        "created_at": "2026-12-02T21:36:38.280Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "נפרס בייצור בגרסה 77bb9e4495582b9b79bacf76722ef5214b79d7b0. נבדקו על הגרסה הסופית עורך Advanced, בחירה על הבמה וחשיפת שדה התשובה הנכון, התרחבות והתכווצות טקסט, מחיקה נקודתית ושמירה אחרי טעינה מחדש, ותצוגה מקדימה, ב־Chromium וב־WebKit בעברית ובאנגלית בתצורות מחשב, טלפון ו־iPad מדומה. בדיקות lint ו־TypeScript עברו ו־67 בדיקות OAuth/MCP עברו. בארטיפקט החי אומתו זהות הגרסה, שלמות נכסי התצוגה, בריאות השירות ושימור התמחור, מנגנון ההתחברות ושער הטלפוניה. נשמרו גיבוי פרטי וקונטיינר החזרה. נותרה בדיקת העורך וה־Preview הפרטי מתוך חשבון גולדי. מקור: https://github.com/davidpovarsky/Razzia/commit/77bb9e4495582b9b79bacf76722ef5214b79d7b0",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221113095052510",
+        "created_at": "2026-12-02T22:06:17.438Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "Final production verification completed at tadazz.com. Release a8c65b7fe3b287a9228189eaf16560aa45020f77 integrates the seven Studio V5 fixes from f1880b09 with the then-current production changes and the account/marketing update. Scoped lint, app and Node TypeScript, 61 targeted model/rendering/MCP tests and 67 HTTPS OAuth/MCP transport checks passed. Browser acceptance covered Chromium desktop/phone and WebKit desktop/iPad emulation. The live browser verified the branded login and responsive navigation after the final deploy, plus Family Mix-Up preview navigation. The old /manager/config entry was also confirmed in the signed-in browser to open the branded Studio My Games surface. Source: https://github.com/davidpovarsky/Razzia/commit/a8c65b7fe3b287a9228189eaf16560aa45020f77",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  }
+}

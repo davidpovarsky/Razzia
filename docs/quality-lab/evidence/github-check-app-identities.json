@@ -1,0 +1,211 @@
+{
+  "source": "GitHub authenticated check-runs API",
+  "checks": [
+    {
+      "id": 146304798616,
+      "name": "E2E / branch-sync",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798616"
+    },
+    {
+      "id": 146304798601,
+      "name": "E2E / cleanup",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798601"
+    },
+    {
+      "id": 146304798598,
+      "name": "E2E / next-native",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798598"
+    },
+    {
+      "id": 146304798586,
+      "name": "E2E / tadazz-show",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798586"
+    },
+    {
+      "id": 146304798564,
+      "name": "E2E / p0-media-tzila",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798564"
+    },
+    {
+      "id": 146304798555,
+      "name": "E2E / ordinary",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798555"
+    },
+    {
+      "id": 146304798534,
+      "name": "E2E / ui-fidelity",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798534"
+    },
+    {
+      "id": 146304798528,
+      "name": "E2E / answers-only-normal",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798528"
+    },
+    {
+      "id": 146304798523,
+      "name": "E2E / billing",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798523"
+    },
+    {
+      "id": 146304798481,
+      "name": "Operator E2E / 8 required original cases",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304798481"
+    },
+    {
+      "id": 146304506431,
+      "name": "Quality Lab infrastructure",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304506431"
+    },
+    {
+      "id": 146304506411,
+      "name": "Quality Lab golden journey",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304506411"
+    },
+    {
+      "id": 146304506396,
+      "name": "Managed client previews",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304506396"
+    },
+    {
+      "id": 146304506373,
+      "name": "E2E identity ledger (153 original cases)",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304506373"
+    },
+    {
+      "id": 146304506240,
+      "name": "Tests",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304506240"
+    },
+    {
+      "id": 146304506107,
+      "name": "Lint & Format",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "failure",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/job/146304506107"
+    },
+    {
+      "id": 146304506050,
+      "name": "platform-contract",
+      "head_sha": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "status": "completed",
+      "conclusion": "success",
+      "app": {
+        "id": 15368,
+        "slug": "github-actions"
+      },
+      "url": "https://github.com/davidpovarsky/Razzia/actions/runs/47719784598/job/146304506050"
+    }
+  ],
+  "metadataRecordedAt": "2026-12-07T01:40:05.488873+00:00",
+  "observationTimeNote": "Exact connector response capture time is not embedded in the original API payload; individual check timestamps are independently retained in original logs."
+}

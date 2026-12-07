@@ -713,7 +713,7 @@
         },
         {
           "file": "ui-fidelity.spec.ts",
-          "title": "native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving"
+          "title": "native overlays preserve saved geometry while allowing selection, style edits and saving"
         }
       ],
       "existingGuardedCases": []
@@ -872,5 +872,23 @@
       }
     ],
     "existingGuardedCases": []
-  }
+  },
+  "originalCaseBaseline": {
+    "path": "packages/e2e/ci-original-case-identities.json",
+    "sha256": "1145b115fc46f3934ea3b5b8599a3a8d38b51598ef1b014619e372963f645315"
+  },
+  "identityMigrations": [
+    {
+      "file": "ui-fidelity.spec.ts",
+      "previousTitle": "native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving",
+      "currentTitle": "native overlays preserve saved geometry while allowing selection, style edits and saving",
+      "requirementReference": "https://app.asana.com/0/1219846276680200/1221110857236226",
+      "approvedAt": "2026-12-02T22:42:00+02:00",
+      "reason": "Studio V5 item7 explicitly removes every authoring path for stage repositioning while preserving saved geometry, selection and style edits. The obsolete movement oracle is replaced, not counted as a historical movement PASS. Both original engine executions and case count remain.",
+      "authorityArtifact": {
+        "path": "docs/quality-lab/evidence/studio-v5-original-authority.json",
+        "sha256": "a521fcb488319d60a5adc91ddba6f0f1985f4387090b8c38087b09418173f1b8"
+      }
+    }
+  ]
 }
