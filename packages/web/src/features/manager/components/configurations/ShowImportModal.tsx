@@ -1,6 +1,6 @@
 import Button from "@razzia/web/components/Button"
 import { getTimelineKindOptions } from "@razzia/extensions/editor"
-import { useEffect, useRef, type RefObject } from "react"
+import { useEffect, useRef, type RefObject, type ReactNode } from "react"
 import { describeShowImportIssue } from "./show-import-issue"
 import "./show-import.css"
 import { type ShowPreflightResult } from "@razzia/extensions/core"
@@ -21,6 +21,13 @@ interface Props {
   isImporting: boolean
   onConfirm: () => void
   fileInputRef: RefObject<HTMLInputElement | null>
+  review?: {
+    title: string
+    description: string
+    confirmLabel: string
+    disabled?: boolean
+    children?: ReactNode
+  }
 }
 
 type ImportFocusScope = Document | ShadowRoot
@@ -94,6 +101,7 @@ export const ShowImportModal = ({
   isImporting,
   onConfirm,
   fileInputRef,
+  review,
 }: Props) => {
   const { t, i18n } = useTranslation()
   const focusOrigin = useRef<HTMLElement | null>(null)
@@ -135,6 +143,8 @@ export const ShowImportModal = ({
           for (const selector of [
             '[data-testid="choose-show-file"]',
             '[data-testid="import-show-button"]',
+            '[data-testid="studio-question-import-button"]',
+            '[data-testid="studio-question-library-button"]',
           ]) {
             target =
               Array.from(scope.querySelectorAll<HTMLElement>(selector)).find(
@@ -221,11 +231,12 @@ export const ShowImportModal = ({
 
                   return <FileText className="text-primary size-5" />
                 })()}
-                {t("extensions:showImport.dialogTitle")}
+                {review?.title ?? t("extensions:showImport.dialogTitle")}
               </RadixAlertDialog.Title>
 
               <RadixAlertDialog.Description className="text-muted-foreground mt-1 text-sm">
-                {t("extensions:showImport.dialogDescription")}
+                {review?.description ??
+                  t("extensions:showImport.dialogDescription")}
               </RadixAlertDialog.Description>
             </div>
 
@@ -372,6 +383,8 @@ export const ShowImportModal = ({
               </>
             )}
 
+            {review?.children}
+
             {/* Error Messages */}
             {errors.length > 0 && (
               <div
@@ -443,12 +456,13 @@ export const ShowImportModal = ({
             <Button
               className="bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold disabled:opacity-50"
               onClick={onConfirm}
-              disabled={hasErrors || isImporting}
+              disabled={hasErrors || isImporting || review?.disabled}
               data-testid="show-import-commit"
             >
               {isImporting
                 ? t("extensions:showImport.importing")
-                : t("extensions:showImport.commitButton")}
+                : (review?.confirmLabel ??
+                  t("extensions:showImport.commitButton"))}
             </Button>
           </div>
         </RadixAlertDialog.Content>

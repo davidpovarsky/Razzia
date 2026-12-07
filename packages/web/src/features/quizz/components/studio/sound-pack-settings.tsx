@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { ChevronDown, Music, Play, Save, Sparkles, Square, Wand2 } from "lucide-react"
+import {
+  ChevronDown,
+  Music,
+  Play,
+  Save,
+  Sparkles,
+  Square,
+  Wand2,
+} from "lucide-react"
 import {
   BUILT_IN_SOUND_PACKS,
   CUE_IDS,
@@ -29,6 +37,13 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { ensureSession, getClientId } from "@razzia/web/lib/session"
 import { StudioSelect } from "./studio-select"
+import {
+  editTimerSound,
+  timerSoundMode,
+  timerSoundSummary,
+  timerSoundTracks,
+  visibleSoundEffectIds,
+} from "./sound-pack-editor-model"
 import { MoodPresetSettings } from "./mood-preset-settings"
 import { moodPresetId, type MoodBackgroundFill } from "./mood-preset-model"
 
@@ -178,6 +193,8 @@ export function SoundPackSettings({
     })
   }
   const baseCue = (id: CueId) => selected.cues[id]
+  const resolveTimerStage = (id: SoundEffectId) =>
+    resolvePlatformSoundEffect(id, source) ?? { volume: 0, loop: false }
   const effective = (choice: Choice): ResolvedChoice => {
     if (choice.kind === "cue") {
       const cue = resolved.cues[choice.id]
@@ -190,6 +207,8 @@ export function SoundPackSettings({
     }
 
     if (choice.kind === "effect") {
+      if (choice.id === "timer-tick")
+        return timerSoundSummary(resolveTimerStage)
       return (
         resolvePlatformSoundEffect(choice.id, source) ?? {
           volume: 0,
@@ -227,6 +246,9 @@ export function SoundPackSettings({
 
       return cue.source === "media" ? "custom" : "inherit"
     }
+
+    if (choice.kind === "effect" && choice.id === "timer-tick")
+      return timerSoundMode(source.effects)
 
     const value =
       choice.kind === "effect"
@@ -282,6 +304,14 @@ export function SoundPackSettings({
       }
 
       if (choice.kind === "effect") {
+        if (choice.id === "timer-tick") {
+          return {
+            ...audio,
+            effects: editTimerSound(audio.effects, resolveTimerStage, {
+              mode: mode === "mute" ? "mute" : "inherit",
+            }),
+          }
+        }
         return {
           ...audio,
           effects:
@@ -354,6 +384,15 @@ export function SoundPackSettings({
       }
 
       if (choice.kind === "effect") {
+        if (choice.id === "timer-tick") {
+          return {
+            ...audio,
+            effects: editTimerSound(audio.effects, resolveTimerStage, {
+              mode: "recording",
+              url: item.url,
+            }),
+          }
+        }
         return {
           ...audio,
           effects: {
@@ -401,6 +440,15 @@ export function SoundPackSettings({
       }
 
       if (choice.kind === "effect") {
+        if (choice.id === "timer-tick") {
+          return {
+            ...audio,
+            effects: editTimerSound(audio.effects, resolveTimerStage, {
+              mode: "volume",
+              volume,
+            }),
+          }
+        }
         return {
           ...audio,
           effects: {
@@ -435,41 +483,43 @@ export function SoundPackSettings({
       }
     })
   }
-  const preview = (key: string, value: ResolvedChoice) => {
+  const preview = (key: string, value: ResolvedChoice, stages = [value]) => {
     const wasPlaying = previewing === key
     stopPreview()
     setPreviewError(false)
-
-    if (wasPlaying || !value.url) {
-      return
-    }
-
-    const player = new Audio(value.url)
-    audioRef.current = player
-    player.volume = value.volume
-    player.loop = value.loop
+    const tracks = stages.filter((track) => track.url && track.volume > 0)
+    if (wasPlaying || tracks.length === 0) return
     setPreviewing(key)
-    const finish = (failed = false) => {
-      if (audioRef.current !== player) {
+    const play = (index: number) => {
+      const track = tracks[index]
+      if (!track?.url) {
+        stopPreview()
         return
       }
-
-      stopPreview()
-
-      if (failed) {
-        setPreviewError(true)
-      }
-    }
-    player.onended = () => finish()
-    player.onerror = () => finish(true)
-    void player
-      .play()
-      .then(() => {
-        if (audioRef.current !== player) {
-          player.pause()
+      const player = new Audio(track.url)
+      audioRef.current = player
+      player.volume = track.volume
+      player.loop = track.loop
+      const finish = (failed = false) => {
+        if (audioRef.current !== player) return
+        if (failed) {
+          stopPreview()
+          setPreviewError(true)
+        } else {
+          releasePreview()
+          play(index + 1)
         }
-      })
-      .catch(() => finish(true))
+      }
+      player.onended = () => finish()
+      player.onerror = () => finish(true)
+      void player
+        .play()
+        .then(() => {
+          if (audioRef.current !== player) player.pause()
+        })
+        .catch(() => finish(true))
+    }
+    play(0)
   }
   const savePack = async (replace = false) => {
     if ((!replace && !packName.trim()) || saving) {
@@ -605,7 +655,15 @@ export function SoundPackSettings({
                 : "extensions:audioPacks.play",
               { name: label },
             )}
-            onClick={() => preview(key, value)}
+            onClick={() =>
+              preview(
+                key,
+                value,
+                choice.kind === "effect" && choice.id === "timer-tick"
+                  ? timerSoundTracks(resolveTimerStage)
+                  : [value],
+              )
+            }
           >
             {previewing === key ? (
               <Square className="size-4" />
@@ -627,8 +685,10 @@ export function SoundPackSettings({
             >
               <Music className="size-4 shrink-0" />
               <span className="truncate">
-                {value.url?.split("/").at(-1) ??
-                  t("extensions:audioPacks.choose")}
+                {choice.kind === "effect" && choice.id === "timer-tick"
+                  ? t("extensions:audioPacks.events.timer-sound")
+                  : (value.url?.split("/").at(-1) ??
+                    t("extensions:audioPacks.choose"))}
               </span>
             </Button>
             <input
@@ -790,10 +850,12 @@ export function SoundPackSettings({
                 />
               </summary>
               <div className="mt-3 flex flex-col gap-2">
-                {SOUND_EFFECT_IDS.map((id) =>
+                {visibleSoundEffectIds(SOUND_EFFECT_IDS).map((id) =>
                   row(
                     { kind: "effect", id },
-                    t(`extensions:audioPacks.events.${id}`),
+                    t(
+                      `extensions:audioPacks.events.${id === "timer-tick" ? "timer-sound" : id}`,
+                    ),
                   ),
                 )}
               </div>
