@@ -1,6 +1,6 @@
 # Bounded Hebrew Quality Lab reporting
 
-## Current acceptance
+## Source handoff before operational activation
 
 The coordinator is prepared and tested. It has **not** been installed as a
 service and has sent **no email**. The existing production relay source was
@@ -139,3 +139,7 @@ finite schedule and grace, no old-ledger writes, early completion, receipt
 validation and explicit-send admission.
 
 The existing mandatory CI unittest discovery under `scripts/qa/test_*.py` includes this new reporter suite. An independent product-lane read-only review found no concrete blocker in exact identity, stale-data honesty, immutable retries or fresh-ledger separation; it did not execute a mail operation.
+
+## Operational activation
+
+The root coordinator reviewed the source and verified the existing strict-host-key SSH route to `tadazz-quiz-server`. A new independent reporting run and private relay configuration were installed; the old fleet run and application were not changed. The GCP reporting service is active, with the first scheduled message at **2026-12-07 00:05 UTC / 02:05 Asia/Hebron** and subsequent messages every30minutes. Its maximum schedule is26hours and it stops early on a fresh exact-root completion report. At activation, the first send was not yet due; no delivery acceptance was inferred. See `evidence/reporting/reporter-activation.json` for the pinned source, unit, identity, fixed recipient and exact window.

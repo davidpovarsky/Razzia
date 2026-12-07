@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-06T23:58:21.984588+00:00",
-  "workingSource": "af3257868298992c11f695305381f72b685dcdb0",
+  "workingSource": "8d4226ad8ad9ab6c7409e4468179beb06e45a0cc",
   "qualifiesCurrentCandidate": false,
   "entries": [
     {
@@ -300,6 +300,19 @@
       "artifact": {
         "path": "docs/quality-lab/evidence/reporting/email-3-receipt.json",
         "sha256": "be49477a42431c33df8a71213902943f061dfce9d65d30f0a71ac5ee7229dcbb"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "reporter-activation",
+      "title": "Operational30-minute report schedule",
+      "outcome": "Service active; first message not yet due at activation",
+      "source": "8d4226ad8ad9ab6c7409e4468179beb06e45a0cc",
+      "observedAt": "2026-12-07T00:01:59.357601+00:00",
+      "scope": "New independent26-hour run, fixed authorized self-recipient, old fleet config/ledger untouched. Credentials remain on relay host. This is reporting setup, not an application deployment or test result.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-activation.json",
+        "sha256": "a0ddfb7298449a13ee273a88fd7f5642461048c1093008df7ad4ba30c62482bb"
       },
       "qualifiesCurrentCandidate": false
     }
