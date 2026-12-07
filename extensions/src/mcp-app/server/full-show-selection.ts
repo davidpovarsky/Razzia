@@ -1,4 +1,5 @@
 // HOST ONLY. Never forward the native source, authoring JSON or defaults to UI.
+import { resolveSequenceTheme } from "../../core/show-themes/sequence.ts"
 import { tadaShowV1Schema } from "../../core/show-authoring-schema.ts"
 import { authoredShowToNativeBundleDraft } from "../../core/show-authoring-convert.ts"
 import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline.ts"
@@ -235,7 +236,14 @@ export function createFullShowSelectionPortV3(
           (chapter) => chapter.id === selection.inventory.selectedChapterId,
         ),
         card,
-        defaults: source.native.extras.defaults,
+        defaults: {
+          ...source.native.extras.defaults,
+          showTheme: resolveSequenceTheme(
+            source.native.extras.defaults,
+            source.native.extras.timeline,
+            source.cardIndex,
+          ),
+        },
         audio: source.native.extras.audio,
         ...(item.kind === "question"
           ? {

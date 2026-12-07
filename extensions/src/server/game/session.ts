@@ -12,6 +12,7 @@ import {
   type LobbyPresentation,
   normalizeLegacyStageLook,
   resolveStageLook,
+  resolveSequenceTheme,
   type ActiveSceneData,
   type AnyQuizExtras,
   type ExtensionCommand,
@@ -437,11 +438,28 @@ export class ExtensionGameSession {
         : undefined
 
     const extrasPayload: Record<string, unknown> = {}
+    const studio =
+      this.extras && isQuizExtrasV2(this.extras) ? this.extras : undefined
+    const activeIndex =
+      !studio ||
+      (this.phase === "lobby" && !this.showCoordinator?.isSceneActive())
+        ? -1
+        : (this.showCoordinator?.currentStep?.index ??
+          studio.timeline.findIndex(
+            (item) =>
+              item.kind === "question" && item.questionId === questionId,
+          ))
+    const activeTheme = studio
+      ? resolveSequenceTheme(studio.defaults, studio.timeline, activeIndex)
+      : undefined
+    const activeDefaults = studio
+      ? { ...studio.defaults, showTheme: activeTheme }
+      : undefined
 
     if (
       this.extras &&
       isQuizExtrasV2(this.extras) &&
-      resolveStageLook(this.extras.defaults) === "guess-off"
+      resolveStageLook(activeDefaults) === "guess-off"
     ) {
       extrasPayload.stageLook = "guess-off"
     }
@@ -585,7 +603,7 @@ export class ExtensionGameSession {
 
     // Studio V2 timeline & scene payload
     if (this.extras && isQuizExtrasV2(this.extras)) {
-      const publicDefaults = { ...this.extras.defaults }
+      const publicDefaults = { ...this.extras.defaults, showTheme: activeTheme }
       delete publicDefaults.lobby
       extrasPayload.defaults = publicDefaults
 
@@ -639,12 +657,9 @@ export class ExtensionGameSession {
           const stepKind = currentStep?.item.kind
 
           const familyWinner =
-            stepKind === "closing" &&
-            this.extras.defaults.showTheme?.id === "family-mixup"
+            stepKind === "closing" && activeTheme?.id === "family-mixup"
 
-          const celebration = celebrationGame(
-            this.extras.defaults.showTheme?.id ?? "",
-          )
+          const celebration = celebrationGame(activeTheme?.id ?? "")
           const remaining = currentStep
             ? this.extras.timeline.slice(currentStep.index + 1)
             : []
@@ -661,8 +676,7 @@ export class ExtensionGameSession {
             const rawEntries = this.delegate?.getLeaderboard?.() ?? []
             const sorted = [...rawEntries].sort((a, b) => b.points - a.points)
             const visibleRanks =
-              this.extras.defaults.showTheme?.id === "family-mixup" ||
-              celebrationWinner
+              activeTheme?.id === "family-mixup" || celebrationWinner
                 ? sorted
                 : sorted.slice(0, 10)
             const entries: PublicRankEntry[] = visibleRanks.map((e, idx) => ({
@@ -775,7 +789,7 @@ export class ExtensionGameSession {
       if (forRole === "manager") {
         extrasPayload.timeline = this.extras.timeline
         extrasPayload.scenes = this.extras.scenes
-        extrasPayload.defaults = this.extras.defaults
+        extrasPayload.defaults = activeDefaults
       }
     }
 

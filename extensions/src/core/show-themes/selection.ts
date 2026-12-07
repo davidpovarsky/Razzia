@@ -528,6 +528,22 @@ export const showThemeSelectionSchema = z.strictObject({
 
 export type ShowThemeSelection = z.infer<typeof showThemeSelectionSchema>
 
+/** Version-pinned identities only: media and overrides remain on the existing scoped contract. */
+export const sequenceThemeChoiceSchema = z.union([
+  z.literal("default"),
+  showThemeSelectionSchema.pick({ id: true, version: true }),
+])
+
+export const sequenceThemeAssignmentSchema = z.strictObject({
+  round: sequenceThemeChoiceSchema.optional(),
+  card: sequenceThemeChoiceSchema.optional(),
+})
+
+export type SequenceThemeChoice = z.infer<typeof sequenceThemeChoiceSchema>
+export type SequenceThemeAssignment = z.infer<
+  typeof sequenceThemeAssignmentSchema
+>
+
 export const CLASSIC_THEME_ID = "tadazz-classic"
 
 export const CLASSIC_THEME_VERSION = "1.0.0"

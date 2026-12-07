@@ -13,7 +13,10 @@ import {
   resolveGameAudioEffect,
   AudioCuePlayer,
 } from "@razzia/extensions/presentation"
-import { useStudioEditor } from "@razzia/web/features/quizz/components/studio/studio-editor-context"
+import {
+  useActiveStudioTheme,
+  useStudioEditor,
+} from "@razzia/web/features/quizz/components/studio/studio-editor-context"
 import {
   cardEffectGroups,
   clearCurrentThemeSound,
@@ -29,7 +32,14 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { mediaListQuery } from "@razzia/web/features/quizz/queries"
 import { useQuery } from "@tanstack/react-query"
-import { ChevronDown, Music, Play, Sparkles, Square, Volume2 } from "lucide-react"
+import {
+  ChevronDown,
+  Music,
+  Play,
+  Sparkles,
+  Square,
+  Volume2,
+} from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -64,13 +74,9 @@ function CardAudioPanel({
 }: CardAudioConfigProps) {
   const { currentQuestionId, extras, setExtras } = useQuizzEditor()
   const { t } = useTranslation()
-  const {
-    defaults,
-    selectedTimelineItem,
-    selectedKind,
-    scenes,
-    updateSceneConfig,
-  } = useStudioEditor()
+  const { selectedTimelineItem, selectedKind, scenes, updateSceneConfig } =
+    useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
   const registry = useInstalledThemeCatalog()
   const sceneId =
     selectedTimelineItem?.kind !== "question"
@@ -82,13 +88,13 @@ function CardAudioPanel({
     : undefined
   const card = kind === "scene" ? scene : currentPerQ
   const theme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeTheme,
     scope: card?.themeOverrides,
     role: "manager",
     registry,
   })
   const playerTheme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeTheme,
     scope: card?.themeOverrides,
     role: "player",
     registry,
@@ -195,7 +201,7 @@ function CardAudioPanel({
             ? {
                 themeOverrides: clearCurrentThemeSound(
                   scene.themeOverrides,
-                  defaults.showTheme,
+                  activeTheme,
                   sceneSoundEvents(scene.kind),
                 ),
               }
@@ -243,7 +249,7 @@ function CardAudioPanel({
 
         item.themeOverrides = clearCurrentThemeSound(
           item.themeOverrides,
-          defaults.showTheme,
+          activeTheme,
           [target.key],
         )
       }

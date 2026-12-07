@@ -19,7 +19,7 @@ import Button from "@razzia/web/components/Button"
 import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
 import ConfigSection from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigSection"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
-import { useStudioEditor } from "./studio-editor-context"
+import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
 import { ThemeAudioOptions } from "./theme-audio-options"
 import { sceneSoundEvents } from "./sound-pack-editor-model"
 import { StudioSelect } from "./studio-select"
@@ -69,8 +69,8 @@ export function ThemeScopeControls({
 }) {
   const { t, i18n } = useTranslation()
   const registry = useInstalledThemeCatalog()
-  const { defaults, selectedTimelineItem, scenes, updateSceneConfig } =
-    useStudioEditor()
+  const { selectedTimelineItem, scenes, updateSceneConfig } = useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
   const { extras, setExtras, currentQuestionId } = useQuizzEditor()
   const [picker, setPicker] = useState(false)
   const [archiveFull, setArchiveFull] = useState(false)
@@ -84,7 +84,7 @@ export function ThemeScopeControls({
     ? extras?.perQuestion[currentQuestionId]
     : undefined
   const card = sceneId ? scenes[sceneId] : questionCard
-  const selection = defaults.showTheme ?? createDefaultShowTheme()
+  const selection = activeTheme ?? createDefaultShowTheme()
   const theme = resolveShowTheme({
     selection,
     scope: card?.themeOverrides,
@@ -231,15 +231,14 @@ export function ThemeScopeControls({
               </label>
               <StudioSelect
                 value={local.slots?.[slot]?.inheritance ?? "__inherit"}
-                ariaLabel={
-                  t("extensions:themes.designInheritance.label")
-                }
+                ariaLabel={t("extensions:themes.designInheritance.label")}
                 dataTestId="studio-card-inheritance"
                 items={[
                   {
                     value: "__inherit",
-                    label:
-                      t("extensions:themes.designInheritance.themeDefault"),
+                    label: t(
+                      "extensions:themes.designInheritance.themeDefault",
+                    ),
                   },
                   {
                     value: "inherited",
@@ -247,8 +246,7 @@ export function ThemeScopeControls({
                   },
                   {
                     value: "extended",
-                    label:
-                      t("extensions:themes.designInheritance.extended"),
+                    label: t("extensions:themes.designInheritance.extended"),
                   },
                   {
                     value: "independent",

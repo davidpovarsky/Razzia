@@ -11,6 +11,7 @@ import {
   savedThemeScope,
   updateScopedTheme,
   createDefaultShowTheme,
+  resolveSequenceTheme,
   type ThemeElementStyle,
   type QuizExtrasV2,
 } from "@razzia/extensions/core"
@@ -293,13 +294,24 @@ export function removeStudioAnswer(
   return true
 }
 
+function selectedSequenceTheme(snapshot: StudioSnapshot) {
+  const { extras, item } = selectedStudioCard(snapshot)
+  return (
+    resolveSequenceTheme(
+      extras.defaults,
+      extras.timeline,
+      extras.timeline.findIndex((entry) => entry.id === item?.id),
+    ) ?? createDefaultShowTheme()
+  )
+}
+
 export function studioElementStyle(
   snapshot: StudioSnapshot,
   id: string,
   declaration?: ThemeEditableElement,
 ): ThemeElementStyle {
   const { extras, item } = selectedStudioCard(snapshot)
-  const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const theme = selectedSequenceTheme(snapshot)
   let scope: Parameters<typeof savedThemeScope>[0] = undefined
 
   if (item?.kind === "question") {
@@ -328,8 +340,7 @@ export function studioThemeElement(
   registry: ShowThemeRegistry = showThemeRegistry,
   policy?: readonly ThemeEditableElement[],
 ) {
-  const { extras } = selectedStudioCard(snapshot)
-  const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const theme = selectedSequenceTheme(snapshot)
   const definition = registry.get(theme.id, theme.version)
   return (
     policy ?? (definition ? defaultEditableElements(definition) : [])
@@ -361,7 +372,7 @@ export function applyStudioElementStyle(
   }
 
   const { extras, item } = selectedStudioCard(snapshot)
-  const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
+  const theme = selectedSequenceTheme(snapshot)
   const declaration = studioThemeElement(snapshot, id, registry, policy)
   if (id.startsWith("theme:") && !declaration) return
   const validated =
@@ -390,7 +401,12 @@ export function applyStudioElementStyle(
     return next
   }
 
-  if (scope === "game") {
+  const base = extras.defaults.showTheme ?? createDefaultShowTheme()
+  if (
+    scope === "game" &&
+    base.id === theme.id &&
+    base.version === theme.version
+  ) {
     extras.defaults.showTheme = {
       ...theme,
       overrides: {
@@ -408,7 +424,12 @@ export function applyStudioElementStyle(
           snapshot.questionIds.indexOf(entry.questionId)
         ]?.playMode ?? snapshot.values.gameMode)
       : entry.kind
-  for (const entry of extras.timeline) {
+  for (const [index, entry] of extras.timeline.entries()) {
+    const effective =
+      resolveSequenceTheme(extras.defaults, extras.timeline, index) ??
+      createDefaultShowTheme()
+    if (effective.id !== theme.id || effective.version !== theme.version)
+      continue
     if (scope === "card" && entry.id !== item?.id) {
       continue
     }

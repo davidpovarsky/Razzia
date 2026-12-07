@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react"
+import toast from "react-hot-toast"
 import { ChevronDown, Palette, SlidersHorizontal, Volume2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import {
@@ -10,6 +11,7 @@ import {
   resolveShowTheme,
   preserveCompatibleThemeAudio,
   showThemeText,
+  supportsThemeSequence,
   type ShowThemeSelection,
   type ThemeOverrides,
   type ThemeInheritance,
@@ -59,7 +61,7 @@ const ThemePackageImporter = lazy(() =>
 
 export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
   const { t, i18n } = useTranslation()
-  const { defaults, updateDefaults, setActiveTab } = useStudioEditor()
+  const { defaults, timeline, updateDefaults, setActiveTab } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
   const available = useAvailableShowThemes()
   const catalog = useThemeCatalogStatus()
@@ -91,6 +93,21 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     next: ShowThemeSelection,
     composition?: ApplicationCompositionPin,
   ) => {
+    if (
+      timeline.some(
+        (item) =>
+          item.themeAssignment?.round !== undefined ||
+          item.themeAssignment?.card !== undefined,
+      ) &&
+      !supportsThemeSequence({ showTheme: next, showComposition: composition })
+    ) {
+      toast.error(
+        i18n.dir() === "rtl"
+          ? "יש להסיר את בחירות הערכה המקומיות לפני בחירת ערכת חבילה או קומפוזיציה."
+          : "Remove local theme selections before choosing a package or composition.",
+      )
+      return false
+    }
     const history = defaults.themeHistory ?? []
     const archived = history.filter(
       (item) =>
