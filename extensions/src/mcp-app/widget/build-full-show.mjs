@@ -76,6 +76,12 @@ if ([...raw.matchAll(marker)].length !== 1) {
 }
 
 const js = raw.replace(marker, () => JSON.stringify(css))
+// The HTML resource already includes the stylesheet for the widget shell.
+// The same trusted text can be copied into the preview shadow root.
+const htmlScript = raw.replace(
+  marker,
+  () => 'document.getElementById("tadazz-full-show-css").textContent',
+)
 const origin = process.env.TADAZZ_WIDGET_PUBLIC_ORIGIN ?? "https://tadazz.com"
 const parsed = new URL(origin)
 
@@ -85,10 +91,10 @@ if (parsed.protocol !== "https:" || parsed.origin !== origin) {
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${
   origin
-}/"><style>${css.replace(
+}/"><style id="tadazz-full-show-css">${css.replace(
   /<\/style/giu,
   "<\\/style",
-)}</style></head><body><div id="tadazz-widget"></div><script>${js.replace(
+)}</style></head><body><div id="tadazz-widget"></div><script>${htmlScript.replace(
   /<\/script/giu,
   "<\\/script",
 )}</script></body></html>`

@@ -917,6 +917,17 @@ export const TadazzV4StageAdapter = forwardRef<
     theme?.definition.id === "the-big-12" &&
     screenMode === "win" &&
     Boolean(winner)
+  const schoolFinale = schoolFiles ? (
+    <SchoolFilesWinner
+      key={confettiKey}
+      name={winner?.name}
+      score={winner?.score}
+      title={screenText.title}
+      subtitle={screenText.subtitle}
+      paused={screenMode !== "win" || Boolean(livePlayback?.paused)}
+      reducedMotion={reducedMotion}
+    />
+  ) : null
   const customSlot: ReactNode = (
     <>
       <div

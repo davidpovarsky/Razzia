@@ -7,6 +7,7 @@ import { readFile, mkdir, writeFile, stat, readdir } from "node:fs/promises"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import path from "node:path"
 import familyInterimArtwork from "../src/presentation/family-mixup/family-interim-assets.json" with { type: "json" }
+import { nativeThemeInlineCss } from "./native-preview-inline-css.mjs"
 const cliArguments = process.argv.slice(2)
 
 if (
