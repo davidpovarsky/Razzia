@@ -66,7 +66,9 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     let active = true
     void readReviewEnvironment().then((label) => {
-      if (active) setReviewLabel(label)
+      if (active) {
+        setReviewLabel(label)
+      }
     })
 
     return () => {
@@ -78,7 +80,9 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
     () => ({
       addKind,
       setAddKind(kind: TimelineItemKind) {
-        if (!kinds.has(kind)) return
+        if (!kinds.has(kind)) {
+          return
+        }
 
         updateAddKind(kind)
 
@@ -101,7 +105,9 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
 export function useStudioNextUi() {
   const value = useContext(UiContext)
 
-  if (!value) throw new Error("StudioNextUiProvider is required")
+  if (!value) {
+    throw new Error("StudioNextUiProvider is required")
+  }
 
   return value
 }

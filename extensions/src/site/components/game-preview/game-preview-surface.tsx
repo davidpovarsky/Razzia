@@ -142,7 +142,9 @@ export function GamePreviewSurface({
       return
     }
 
-    if (state.status !== "ready" || observedActivation.current) return
+    if (state.status !== "ready" || observedActivation.current) {
+      return
+    }
 
     observedActivation.current = true
     observeActivity("editor.previewed", {
@@ -151,7 +153,9 @@ export function GamePreviewSurface({
     })
   }, [active, state.status, selection.kind])
   useEffect(() => {
-    if (!active || state.status !== "ready") return
+    if (!active || state.status !== "ready") {
+      return
+    }
 
     return bindActivePreviewErrorContext(
       selection.kind === "published-demo" ? "demo" : "owned",
@@ -161,7 +165,9 @@ export function GamePreviewSurface({
   const initialSelectionKey = JSON.stringify(selection)
   useEffect(() => {
     if (initiallyOpen && controller.enabled) {
-      if (playOnOpen) playbackIntent.current = "sound"
+      if (playOnOpen) {
+        playbackIntent.current = "sound"
+      }
 
       controller.open()
     }
@@ -313,8 +319,9 @@ export function GamePreviewSurface({
   const teaser = inlineTeaser && active && mode === "teaser"
   const wasActive = useRef(false)
   useEffect(() => {
-    if (active) wasActive.current = true
-    else if (wasActive.current) {
+    if (active) {
+      wasActive.current = true
+    } else if (wasActive.current) {
       wasActive.current = false
       onClose?.()
     }
@@ -330,8 +337,9 @@ export function GamePreviewSurface({
       controller.pending ||
       mode === "teaser" ||
       !snapshot.clock.paused
-    )
+    ) {
       return
+    }
 
     const tour = quickPreviewChapters(session.chapters)
     const currentIndex = session.chapters.findIndex(
@@ -361,7 +369,9 @@ export function GamePreviewSurface({
     return () => {
       window.clearTimeout(timer)
 
-      if (quickTimer.current === timer) quickTimer.current = undefined
+      if (quickTimer.current === timer) {
+        quickTimer.current = undefined
+      }
     }
   }, [
     quickRunning,

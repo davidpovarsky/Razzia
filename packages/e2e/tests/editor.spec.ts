@@ -328,7 +328,7 @@ test("exports and imports a quizz as JSON", async ({ page }) => {
   ).toHaveValue(subject)
   expect(readQuizz(subject)?.questions).toHaveLength(2)
   await page.getByTestId("editor-exit-btn").click()
-  await expect(page).toHaveURL(/\/studio\/games$/u)
+  await expect(page).toHaveURL(/\/manager\/config$/u)
   await openQuizzTab(page)
   await expect(page.getByText(subject, { exact: true })).toBeVisible()
 })
@@ -350,6 +350,7 @@ test("attaches an uploaded image to a question", async ({ page }) => {
     mediaPanel.getByRole("button", {
       name: t("quizz:media.library"),
       exact: true,
+      includeHidden: true,
     }),
   )
   await expect(mediaPanel).toHaveAttribute("open", "")

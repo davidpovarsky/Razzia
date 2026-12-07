@@ -25,7 +25,9 @@ export function allowSupportChat({
   managedClient?: boolean
   fullscreen?: boolean
 }): boolean {
-  if (embedded || managedClient || fullscreen) return false
+  if (embedded || managedClient || fullscreen) {
+    return false
+  }
 
   const params = new URLSearchParams(search)
 
@@ -33,8 +35,9 @@ export function allowSupportChat({
     ["pin", "client", "embed", "embedded", "preview", "token", "returnTo"].some(
       (key) => params.has(key),
     )
-  )
+  ) {
     return false
+  }
 
   const path = pathname.replace(/\/$/u, "") || "/"
 
@@ -56,11 +59,15 @@ export function allowSupportChat({
     )
   }
 
-  if (path === "/studio" || path === "/site/studio") return true
+  if (path === "/studio" || path === "/site/studio") {
+    return true
+  }
 
   const studio = /^\/studio\/([^/]+)$/u.exec(path)
 
-  if (studio) return studioSections.has(studio[1])
+  if (studio) {
+    return studioSections.has(studio[1])
+  }
 
   return (
     /^\/manager\/quizz(?:\/[^/]+)?$/u.test(path) ||

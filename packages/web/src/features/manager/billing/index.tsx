@@ -55,7 +55,9 @@ export function AccountBilling({
     const id =
       new URLSearchParams(window.location.search).get("checkout_id") ?? ""
 
-    if (validCheckoutTransaction(id)) return id
+    if (validCheckoutTransaction(id)) {
+      return id
+    }
 
     return hostIntent?.transactionId ?? ""
   })

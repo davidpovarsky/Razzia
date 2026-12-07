@@ -631,6 +631,7 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
       .getByRole("heading", {
         name: t("extensions:themes.sections.background"),
         exact: true,
+        includeHidden: true,
       })
       .locator("..")
     await openSceneAdvancedOptions(page, background)

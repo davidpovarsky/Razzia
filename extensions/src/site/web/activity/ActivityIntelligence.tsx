@@ -130,13 +130,15 @@ export function ActivityIntelligence({ accountId }: { accountId: string }) {
   const access = useActivityAccess(accountId)
   const { t } = useActivityText()
 
-  if (access.isPending)
+  if (access.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
+  }
 
-  if (access.isError)
+  if (access.isError) {
     return <Failure error={access.error} retry={() => void access.refetch()} />
+  }
 
-  if (!access.data.enabled)
+  if (!access.data.enabled) {
     return (
       <StatusState
         kind="empty"
@@ -144,6 +146,7 @@ export function ActivityIntelligence({ accountId }: { accountId: string }) {
         description={t("disabledDetail")}
       />
     )
+  }
 
   return <ActivityWorkspace accountId={accountId} capabilities={access.data} />
 }
@@ -206,8 +209,9 @@ export function ActivityWorkspace({
       if (
         Date.parse(from) > Date.parse(to) ||
         Date.parse(to) - Date.parse(from) > 366 * 86_400_000
-      )
+      ) {
         return null
+      }
 
       return {
         from,
@@ -265,7 +269,9 @@ export function ActivityWorkspace({
       queryKey: siteKey(accountId, "activity"),
     })
   const download = async (format: "csv" | "json") => {
-    if (!filters || exportState === "busy") return
+    if (!filters || exportState === "busy") {
+      return
+    }
 
     setExportState("busy")
 
@@ -646,11 +652,13 @@ function Overview({
   const { t, locale } = useActivityText(),
     query = useActivityData<ActivityOverview>("overview", context, {}, true)
 
-  if (query.isPending)
+  if (query.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
+  }
 
-  if (query.isError)
+  if (query.isError) {
     return <Failure error={query.error} retry={() => void query.refetch()} />
+  }
 
   const data = query.data
   const metrics = [
@@ -803,7 +811,9 @@ function useLiveEvents(
   const durableCursor = useRef(seed)
   const query = activityQuery(context.filters)
   useEffect(() => {
-    if (!ready || !enabled) return
+    if (!ready || !enabled) {
+      return
+    }
 
     const owner = new AbortController()
     let cursor = Math.max(seed, durableCursor.current),
@@ -816,7 +826,9 @@ function useLiveEvents(
           { signal: owner.signal },
         )
 
-        if (!response.body) throw new Error("stream-unavailable")
+        if (!response.body) {
+          throw new Error("stream-unavailable")
+        }
 
         const reader = response.body.getReader(),
           decoder = new TextDecoder()
@@ -826,7 +838,9 @@ function useLiveEvents(
         while (!owner.signal.aborted) {
           const chunk = await reader.read()
 
-          if (chunk.done) break
+          if (chunk.done) {
+            break
+          }
 
           buffer += decoder.decode(chunk.value, { stream: true })
           const parsed = activityFrames(buffer)
@@ -836,14 +850,19 @@ function useLiveEvents(
             cursor = Math.max(cursor, Number(message.cursor))
             durableCursor.current = cursor
 
-            if (message.type === "event" && message.event)
+            if (message.type === "event" && message.event) {
               events.push(message.event)
+            }
           }
 
-          if (events.length) onReceive.current(events)
+          if (events.length) {
+            onReceive.current(events)
+          }
         }
       } catch (error) {
-        if (owner.signal.aborted) return
+        if (owner.signal.aborted) {
+          return
+        }
 
         if (
           error instanceof SiteApiError &&
@@ -865,7 +884,9 @@ function useLiveEvents(
     return () => {
       owner.abort()
 
-      if (retryTimer) clearTimeout(retryTimer)
+      if (retryTimer) {
+        clearTimeout(retryTimer)
+      }
     }
   }, [context.accountId, query, ready, enabled, seed])
 
@@ -1278,13 +1299,15 @@ function Customers({
     )
   }
 
-  if (query.isPending)
+  if (query.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
+  }
 
-  if (query.isError)
+  if (query.isError) {
     return <Failure error={query.error} retry={() => void query.refetch()} />
+  }
 
-  if (!query.data.items.length)
+  if (!query.data.items.length) {
     return (
       <>
         <StatusState
@@ -1299,6 +1322,7 @@ function Customers({
         )}
       </>
     )
+  }
 
   return (
     <div className="activity-panel">

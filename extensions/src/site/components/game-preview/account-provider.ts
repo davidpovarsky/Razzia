@@ -216,7 +216,9 @@ export function createStoredGamePreviewProvider(
         let packageContext = source.packageContext
         let packageReceiptAt = Date.now()
         const packageBinding = (context: typeof packageContext) => {
-          if (!context) return undefined
+          if (!context) {
+            return undefined
+          }
 
           const { runtimeUrls: _tickets, ...immutable } = context
 

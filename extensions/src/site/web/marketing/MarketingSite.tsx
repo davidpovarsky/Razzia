@@ -79,7 +79,9 @@ export function MarketingSite() {
   const [view, setView] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get("view")
 
-    if (isRetiredCatalogueLink(window.location.search)) return "store"
+    if (isRetiredCatalogueLink(window.location.search)) {
+      return "store"
+    }
 
     return requested &&
       ([

@@ -29,7 +29,9 @@ function SupportPanel({ url }: { url: string }) {
   }
 
   useEffect(() => {
-    if (!open) return
+    if (!open) {
+      return
+    }
 
     closeButton.current?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
@@ -124,8 +126,9 @@ export function SupportChat() {
       managedClient: isManagedClientMode(),
       fullscreen,
     })
-  )
+  ) {
     return null
+  }
 
   const url = crispChatUrl(websiteId, i18n.resolvedLanguage ?? i18n.language)
 

@@ -2,41 +2,31 @@
 
 ## Release decision
 
-**NO_GO.** This is a source candidate for the next complete CI run. All 18 audit domains remain open. No application deployment was performed by this audit.
+**NO_GO. All18 audit domains remain open.** This is a new source candidate for the unchanged complete CI workflow. It is not a merge or deployment acceptance. Real PSTN is NOT_RUN following the user's explicit instruction to skip and document it. No real PSP charge was performed.
 
-The latest independently checked native Studio Exit repair passed the two unchanged original C11/C13 cases on source 312e9822d8306a0307320e85c13224a655eb9b75. The original 90-second case and 20-second assertion limits, one worker, and zero retries were preserved. Both cases had reproduced the incorrect route and 404 before the one-line shared route repair. The independent rerun passed 2/2 with zero skipped, flaky, or failed cases, and all tracked source bytes remained unchanged.
+The preceding public candidate `93e2b7e98f01a5a4f5d50af89efe6341887c948c` completed26 checks:17PASS and9FAIL. Its failed logs and original encrypted artifacts remain retained. The integration and observed production revision remain `06e71ebee725134e4e7a1df78b48e2ff609a86d0`. The 26 required contexts, strict status checks and administrator enforcement were independently read back before this projection.
 
-## Source and evidence boundaries
+## Reviewed source in this candidate
 
-This public snapshot is based on public parent c84213b2ba3054f866a699b29e6c7f98002291c1. Its reviewed source files were copied byte-for-byte from the isolated audit source; no private commit objects or ancestry were imported. The source projection manifest records every copied file hash and Git mode.
+- Authored interim-result scenes keep at least3000 active milliseconds; actual pause/reconnect clocks retain the server's elapsed point. Original engine/Socket.IO and component regressions passed in their recorded source scopes.
+- Saved theme versions remain explicitly selectable after switching, saving and reloading. One family card exposes exact eligible versions. Four original-editor Chromium/WebKit executions passed; the existing16 curated fresh-game offerings are unchanged. Fresh Razzia availability remains an unresolved product-authority question and its two original failures remain open.
+- The media type label is restored. The unchanged original media-library case passed after reproducing the missing accessible type label. Original editor remainder cases and the P0 appearance case retain their separately scoped evidence.
+- The Wave2 recap layout repair passed the unchanged original case across its eight viewports. The native application-preview manifest was rebuilt and verified against the final application source.
+- The cinematic regression now uses a complete independent oracle and exercises real native download/import, document reload, editor Save, server readback and re-export for all three formats. One original Chromium case passed oncf911 with zero retries/skips/flaky results. The second original case and WebKit were not rerun in that scoped lane. The older three-versus-two contradictory assertion and the initial incorrect branded-route attempt remain failures in historical evidence.
+- Full-show assertions follow the approved sentence-case result badges. A real paused display reload verifies the partial result clock and percentage. Read-only first-question inspections now occur during the original Pause so they do not consume the finite20-second answer timer. All original scoring/geometry/flow assertions and180-second case/20-second assertion bounds remain. Source gates passed; the latest two original browser identities are still awaiting execution at this checkpoint. Earlier5PASS/1FAIL,0PASS/2FAIL and0PASS/1FAIL runs remain distinct.
+- Reviewed frontend brace corrections preserve emitted JavaScript. Global lint is still failing on the preceding candidate; no global success or rule waiver is claimed.
+- Artifact qualification now handles the observed OpenSSL ASN.1 variant. The preceding CI's24 encrypted artifacts were actually authenticated, decrypted and checked against every inner-file hash. The private recovery key has no independently verified off-host backup.
+- The package runner now records bounded read-only cgroup resource observations.27 new controls and22 existing controls passed in an independent run. Actual Docker resource behavior and capacity remain unverified until fresh CI. This diagnostic does not change package loads, memory/CPU/PID/shared-memory limits or acceptance thresholds.
+- The quality CLI now validates optional historical evidence manifests and renders that history separately from current-candidate statuses.29 controls and a deliberate hash-bypass fault establish the scoped guard behavior. Original browser verification passed778 inventory rows/104 history entries; the same document with the actual missing-scroll fault failed mobile overflow. Later inventory additions are not relabeled as browser-verified.
 
-New raw screenshots, traces, customer-origin images, full task payloads, and email delivery receipts remain in protected operator custody. The two explicitly reviewed metadata files record the privacy classification and artifact-sealing qualification. They are summaries, not replacements for the retained original evidence.
+## Evidence and publication boundaries
 
-The existing executable dashboard and its supporting evidence retain their explicitly dated c22 acceptance snapshot. The newer protected dashboard records 770 scenarios for c842: 17 PASS, 9 FAIL, 13 BLOCKED, and 731 NOT_RUN. Its inventory remains incomplete, release image/configuration are unverified, and later component passes do not certify c842 or this new candidate. Public preservation of the older complete evidence set avoids pretending that private evidence is present in this checkout.
+Only reviewed source bytes and explicitly reviewed source/numeric/hash summaries are projected into a standalone public checkout. The projection manifest records the exact75-file source delta from public93. No private Git objects or ancestry are imported. Raw screenshots, traces, customer assets, full Asana/Gmail payloads and private recovery material remain outside this public change.
 
-## Changes ready for complete CI
+The existing public executable dashboard and its underlying evidence preserve their dated historical snapshot. The separate protected live audit currently records781 inventory rows and111 verified historical entries for candidate93:17PASS,9FAIL,13BLOCKED and742NOT_RUN, with18 open critical defects. These are inventory/candidate statuses, not totals of passing unit tests. New source-scope passes are not assigned to this candidate before its own CI executes.
 
-- Native result phases retain at least 5000 active milliseconds for scored results and 3000 for surveys, preserving longer configured delays, pause/resume, manual control, and legacy behavior. A real original Game/Socket.IO baseline ended after 3007ms; the known early-transition fault was detected. Fifty scoped compatibility/component cases passed. A six-case original browser run passed five and retained one host presentation oracle failure.
-- Original host presentation assertions distinguish the actual correct-choice card and its accessibility announcement. Its prior failures remain retained. This final scoped oracle correction is awaiting a fresh original host result.
-- Original host screenshots now use the owned test-results directory. The actual custody check retained all three historical image hashes, collected eight new outputs, and confirmed unchanged source.
-- Account fixture session reuse, editor/media fixture alignment, isolated package account ownership, public participant projection, localized empty-room errors, native preview compatibility, and the dashboard counter/filter repair retain their independently documented source scopes.
-- Type-aware lint corrections add only blank lines in reviewed server and frontend batches, with unchanged emitted JavaScript. The complete lint job still requires a passing result; no rules were disabled.
-- The dedicated Node 24.22.1 x64 job is present but has not yet run. The older Node 26 x64 1250-participant success and three local Node 24.22.0 shutdown failures remain distinct. No production arm64 performance or SLA acceptance is claimed.
+Three reviewed summaries accompany this checkpoint: exact saved-theme selection, bounded package-resource collection and native three-format cinematic roundtrips. They preserve their limitations and original source hashes. The current26-check policy is also recorded. The new shutdown diagnostic is still under independent review and is not included in this source candidate.
 
-## CI artifact privacy boundary
+## Remaining acceptance
 
-All 13 original artifact upload sites now pass through the same local sealing action. Their job identities, dependencies, test commands, deadlines, names, selected inputs, retention, and no-files policy were preserved. Original input files are captured without mutation, with an encrypted internal file manifest.
-
-The public upload contains only a CMS authenticated envelope and a restricted numeric/hash receipt. OpenSSL uses AES-256-GCM and RSA-OAEP with SHA-256 for both OAEP and MGF1. A failure in capture, encryption, or the public guard creates no upload authorization and has no plaintext fallback.
-
-The 20 local controls also passed in an independent root run on source 513849df2b2ab6704336ca6a8b582507f118828a. A deliberately broken producer that copied plaintext while returning success was rejected. Separate real-recipient roundtrips restored every byte of incompressible 8 and 64 MiB synthetic inputs.
-
-Actual GitHub composite execution and artifact upload remain NOT_RUN at this checkpoint. The public guard is a bounded format/hash check, not private-key authentication or a sender signature. The 1.77 GB historical artifact was not exercised, private recovery is not claimed streaming, and the dedicated private key has one protected GCP custody location without a verified off-host backup. Existing public history, console logs, and other workflows are outside this change.
-
-## Unresolved acceptance
-
-The previous original c842 ordinary suite remains 59 PASS / 38 FAIL / 7 SKIP. Full new-candidate CI, global lint, remaining critical original browser journeys, production runtime parity, valid legacy theme access, exact missing original artwork, and the authorized private operator fixture remain open.
-
-Live PSP charging was not performed. Real PSTN calls are NOT_RUN following the user's explicit instruction to skip and document that test. Protocol and synthetic provider checks are not live payment or PSTN acceptance.
-
-The draft PR and enforced integration checks are not a deployment authorization. No missing critical evidence is waived by this checkpoint.
+The fresh full CI, global lint, original full-show and cleanup failures, trusted eight-case operator evidence, exact missing original assets, production arm64 parity, live payment approval, physical-device checks and verified restore/off-host recovery remain open. Load failures must be explained and fixed without relaxing original shutdown limits. No deployment is allowed while open P0/P1 defects or unverified critical journeys remain.

@@ -43,8 +43,9 @@ export async function readPublicPreviewResponse(
           error instanceof TypeError ||
           (error instanceof DOMException && error.name === "TimeoutError")
         )
-      )
+      ) {
         throw error
+      }
     }
   }
   throw new Error("Public example unavailable")

@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 from ci_managed_previews import require, verify_container
 from quality_managed_preview_ci import routing
+from operator_container_resources import ResourceSampler
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLCHAIN = "esbuild@0.28.2;react@19.3.0;ffmpeg@5.1.9"
@@ -354,6 +355,7 @@ def verify_sequence(proof, revision, source_run):
 def source_refs(lane):
     paths = [
         "scripts/qa/ci_operator_packages.py", "scripts/qa/ci_managed_previews.py",
+        "scripts/qa/operator_container_resources.py",
         "scripts/qa/quality_managed_preview_ci.py", "scripts/qa/ci-e2e-routing.py",
         "scripts/qa/managed-preview-ci.Dockerfile", "scripts/qa/package-build-worker.py",
         "scripts/qa/start-package-server.ts", "scripts/qa/package-fixture-accounts.ts",
@@ -444,6 +446,8 @@ def main():
                 stopped.wait(1)
 
     thread = threading.Thread(target=broker)
+    resource_sampler = None
+    receipt["resourceEvidence"] = {"diagnosticOnly": True, "status": "NOT_STARTED"}
     try:
         listing = subprocess.run([*base, "--rm", args.image, *test, "--list"],
                                  cwd=ROOT, capture_output=True, text=True, timeout=60)
@@ -451,7 +455,7 @@ def main():
         (evidence / "discovery-stderr.log").write_text(listing.stderr)
         require(listing.returncode == 0, "Original operator discovery failed")
         write_json(evidence / "discovery-verification.json", routing.verify_list(lane, listing.stdout))
-        subprocess.run([*base, "--detach", args.image, *test, "--output=/evidence/artifacts",
+        launched = subprocess.run([*base, "--detach", args.image, *test, "--output=/evidence/artifacts",
                         "--trace=on", "--reporter=list,json"], cwd=ROOT, check=True,
                        capture_output=True, text=True, timeout=60)
         observed = json.loads(subprocess.check_output(["docker", "inspect", name], text=True))[0]
@@ -464,6 +468,12 @@ def main():
             "mountDestinations": [mount["Destination"] for mount in observed["Mounts"]],
             "memoryBytes": observed["HostConfig"]["Memory"], "nanoCpus": observed["HostConfig"]["NanoCpus"],
         })
+        try:
+            resource_sampler = ResourceSampler(evidence, launched.stdout.strip(), observed).start()
+        except Exception as error:
+            receipt["resourceEvidence"] = {
+                "diagnosticOnly": True, "status": "ERROR", "errorType": type(error).__name__,
+            }
         thread.start()
         completed = subprocess.run(["docker", "wait", name], capture_output=True, text=True,
                                    timeout=LANES[args.lane][2])
@@ -495,6 +505,13 @@ def main():
         if thread.is_alive() or errors:
             receipt["status"] = "FAIL"
             receipt.setdefault("error", "Build broker did not finish cleanly")
+        if resource_sampler is not None:
+            try:
+                receipt["resourceEvidence"] = resource_sampler.finish()
+            except Exception as error:
+                receipt["resourceEvidence"] = {
+                    "diagnosticOnly": True, "status": "ERROR", "errorType": type(error).__name__,
+                }
         try:
             log = subprocess.run(["docker", "logs", name], capture_output=True, text=True, timeout=30)
             (evidence / "browser.log").write_text(log.stdout + log.stderr)

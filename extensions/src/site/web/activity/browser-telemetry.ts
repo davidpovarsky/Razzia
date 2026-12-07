@@ -48,23 +48,41 @@ interface Dependencies {
 
 /** A coarse route label only. Never return a path, code, game ID or search string. */
 export function activityPageKey(pathname: string): ActivityPageKey {
-  if (pathname === "/") return "landing"
+  if (pathname === "/") {
+    return "landing"
+  }
 
-  if (/^\/client(?:\/access)?\/?$/u.test(pathname)) return "client_access"
+  if (/^\/client(?:\/access)?\/?$/u.test(pathname)) {
+    return "client_access"
+  }
 
-  if (pathname.startsWith("/client")) return "client_games"
+  if (pathname.startsWith("/client")) {
+    return "client_games"
+  }
 
-  if (pathname.startsWith("/manager/quizz")) return "editor"
+  if (pathname.startsWith("/manager/quizz")) {
+    return "editor"
+  }
 
-  if (pathname.startsWith("/studio/account")) return "account"
+  if (pathname.startsWith("/studio/account")) {
+    return "account"
+  }
 
-  if (pathname.startsWith("/studio/explore")) return "gallery"
+  if (pathname.startsWith("/studio/explore")) {
+    return "gallery"
+  }
 
-  if (pathname.startsWith("/studio/create")) return "editor"
+  if (pathname.startsWith("/studio/create")) {
+    return "editor"
+  }
 
-  if (pathname.startsWith("/studio")) return "studio"
+  if (pathname.startsWith("/studio")) {
+    return "studio"
+  }
 
-  if (/^\/(?:manager|party|display|game)(?:\/|$)/u.test(pathname)) return "game"
+  if (/^\/(?:manager|party|display|game)(?:\/|$)/u.test(pathname)) {
+    return "game"
+  }
 
   return "unknown"
 }
@@ -85,8 +103,9 @@ export function activityPageMetadata(
       !url.username &&
       !url.password &&
       url.origin.length <= 200
-    )
+    ) {
       metadata.referrerOrigin = url.origin
+    }
   } catch {
     /* No referrer is expected for direct navigation. */
   }
@@ -103,8 +122,9 @@ export function activityPageMetadata(
       value &&
       allowedCampaigns.includes(value) &&
       /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/u.test(value)
-    )
+    ) {
       metadata[output] = value
+    }
   }
 
   return metadata
@@ -117,7 +137,9 @@ export function createBrowserActivity(deps: Dependencies) {
   try {
     const stored = deps.storage.getItem(ACTIVITY_PREFERENCE_KEY)
 
-    if (stored === "granted" || stored === "denied") consent = stored
+    if (stored === "granted" || stored === "denied") {
+      consent = stored
+    }
   } catch {
     /* Storage may be disabled. */
   }
@@ -144,11 +166,15 @@ export function createBrowserActivity(deps: Dependencies) {
   const listeners = new Set<() => void>()
   const publish = (changes: Partial<Snapshot>) => {
     snapshot = { ...snapshot, ...changes }
-    for (const listener of listeners) listener()
+    for (const listener of listeners) {
+      listener()
+    }
   }
   const permitted = () => snapshot.consent === "granted" && snapshot.enabled
   const schedule = () => {
-    if (!permitted() || timer || !queue.length) return
+    if (!permitted() || timer || !queue.length) {
+      return
+    }
 
     timer = setTimeout(() => {
       timer = undefined
@@ -156,9 +182,13 @@ export function createBrowserActivity(deps: Dependencies) {
     }, 1000)
   }
   const flush = (): Promise<void> => {
-    if (pending) return pending
+    if (pending) {
+      return pending
+    }
 
-    if (!permitted() || !queue.length) return Promise.resolve()
+    if (!permitted() || !queue.length) {
+      return Promise.resolve()
+    }
 
     const managed = deps.managed?.() ?? false
     const token = managed ? null : deps.token()
@@ -176,7 +206,9 @@ export function createBrowserActivity(deps: Dependencies) {
       ? managedClientHeaders({ "Content-Type": "application/json" })
       : new Headers({ "Content-Type": "application/json" })
 
-    if (token) headers.set("Authorization", `Bearer ${token}`)
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`)
+    }
 
     pending = deps
       .fetch("/api/activity/collect", {
@@ -193,14 +225,19 @@ export function createBrowserActivity(deps: Dependencies) {
         }),
       })
       .then((response) => {
-        if (response.status >= 500 || response.status === 429)
+        if (response.status >= 500 || response.status === 429) {
           throw new Error("retry")
+        }
         // Invalid or disabled observations must not loop or affect the real action.
 
-        if (response.status === 403) publish({ enabled: false })
+        if (response.status === 403) {
+          publish({ enabled: false })
+        }
       })
       .catch(() => {
-        if (version !== generation || !permitted()) return
+        if (version !== generation || !permitted()) {
+          return
+        }
 
         queue = [
           ...batch
@@ -222,7 +259,9 @@ export function createBrowserActivity(deps: Dependencies) {
     queue = []
     queueCredential = undefined
 
-    if (timer) clearTimeout(timer)
+    if (timer) {
+      clearTimeout(timer)
+    }
 
     timer = undefined
     controller?.abort()
@@ -244,7 +283,9 @@ export function createBrowserActivity(deps: Dependencies) {
           cache: "no-store",
         })
         .then(async (response) => {
-          if (!response.ok) throw new Error("configuration-unavailable")
+          if (!response.ok) {
+            throw new Error("configuration-unavailable")
+          }
 
           const result = (await response.json()) as CollectorConfig
           config = {
@@ -268,12 +309,13 @@ export function createBrowserActivity(deps: Dependencies) {
     },
     campaigns: () => config.allowedCampaigns,
     async choose(value: Exclude<ActivityConsent, null>, persist = true) {
-      if (persist)
+      if (persist) {
         try {
           deps.storage.setItem(ACTIVITY_PREFERENCE_KEY, value)
         } catch {
           /* Keep the current choice in memory. */
         }
+      }
 
       publish({ consent: value, failed: false })
 
@@ -295,13 +337,17 @@ export function createBrowserActivity(deps: Dependencies) {
           keepalive: true,
         })
 
-        if (!response.ok) throw new Error("revoke-unavailable")
+        if (!response.ok) {
+          throw new Error("revoke-unavailable")
+        }
       } catch {
         publish({ failed: true })
       }
     },
     observe(name: BrowserActivityName, metadata: ActivityMetadata = {}) {
-      if (!permitted()) return false
+      if (!permitted()) {
+        return false
+      }
 
       const managed = deps.managed?.() ?? false
       const credential = managed ? null : deps.token()
@@ -309,13 +355,16 @@ export function createBrowserActivity(deps: Dependencies) {
       if (
         queueCredential !== undefined &&
         (credential !== queueCredential || managed !== queueManaged)
-      )
+      ) {
         discard()
+      }
 
       queueCredential = credential
       queueManaged = managed
 
-      if (queue.length >= 100) return false
+      if (queue.length >= 100) {
+        return false
+      }
       // UUIDs and timestamps are created only after explicit consent.
 
       queue.push({
@@ -367,6 +416,7 @@ export function observeActivity(
 
 /** Only the fact of a successful native save/launch; no document payload. */
 export function noteEditorProgress() {
-  if (typeof window !== "undefined")
+  if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("tadazz:editor-progress"))
+  }
 }

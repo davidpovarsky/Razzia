@@ -50,10 +50,7 @@ import {
 import { joinGame } from "@razzia/e2e/utils/player"
 import { openQuizzTab, quizzRow, seedQuizz } from "@razzia/e2e/utils/editor"
 import type { Page } from "@playwright/test"
-const SCREENSHOT_DIR = join(
-  import.meta.dirname,
-  "../../../docs/extensions/qa-evidence/tadazz-show-20261105",
-)
+const SCREENSHOT_DIR = join(import.meta.dirname, "../test-results/tadazz-show")
 const CANONICAL_HTML_PATH = join(
   import.meta.dirname,
   "../../../docs/extensions/references/TADAZZ_Motion_Showcase_One_Click_20261105.html",
@@ -61,17 +58,20 @@ const CANONICAL_HTML_PATH = join(
 const SOCKET_API_URL = "http://127.0.0.1:3011/api/games/pilot-phone"
 const TZILA_TITLE = "Build Our Story — Tzila · Two-Round Audience Vote"
 const saveShot = async (page: Page, name: string, allowWebkit = false) => {
-  const isWebkit = page.context().browser()?.browserType().name() === "webkit"
+  const browserName =
+    page.context().browser()?.browserType().name() ?? "unknown"
+  const isWebkit = browserName === "webkit"
 
   if (isWebkit && !allowWebkit) {
     return
   }
 
-  fs.mkdirSync(SCREENSHOT_DIR, {
+  const screenshotDir = join(SCREENSHOT_DIR, browserName)
+  fs.mkdirSync(screenshotDir, {
     recursive: true,
   })
   await page.screenshot({
-    path: join(SCREENSHOT_DIR, name),
+    path: join(screenshotDir, name),
     fullPage: false,
   })
 }
@@ -88,6 +88,37 @@ const endVotingNow = async (managerPage: Page) => {
   await expect(button).toBeVisible()
   await expect(button).toBeEnabled()
   await button.click()
+}
+const renderedResultClocks = (page: Page) =>
+  page.getByTestId("tadazz-show").evaluate((stage) =>
+    stage
+      .getAnimations({ subtree: true })
+      .filter((animation) => animation.id === "tadazz-result-clock")
+      .map((animation) => ({
+        currentTime:
+          typeof animation.currentTime === "number"
+            ? animation.currentTime
+            : null,
+        playState: animation.playState,
+      })),
+  )
+const pausedResultClock = async (page: Page) => {
+  const clocks = await renderedResultClocks(page)
+  expect(clocks).toHaveLength(1)
+  const [clock] = clocks
+  assert(typeof clock.currentTime === "number")
+  expect(clock.playState).toBe("paused")
+
+  return clock.currentTime
+}
+const renderedFavouritePercentage = async (page: Page) => {
+  const text = await page
+    .getByTestId("tadazz-card-3")
+    .locator(".tz-result-number")
+    .innerText()
+  assert(/^\d+%$/u.test(text))
+
+  return Number(text.slice(0, -1))
 }
 const activeStep = (rows: LiveObservation[]) =>
   liveRecord(liveRecord(latestState(rows)?.extras).activeTimelineStep)
@@ -356,25 +387,9 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     )
     await expect(nativeTzilaTimer(managerPage)).toBeVisible()
 
-    // Verify 5 cards with square photo frames and canonical classes in 2 fast round-trips
+    // Preserve the live voting and enabled-player checks before Alice answers.
+    // Read-only native geometry is checked during the existing pause below.
     await expect(managerPage.locator(".tz-card.is-vote-open")).toHaveCount(5)
-    /* oxlint-disable require-await, typescript/require-await -- Retain promise-returning API and rejection semantics for synchronous implementations. */
-    await expect
-      .poll(async () =>
-        managerPage
-          .locator(".tz-card .tz-photo-frame img")
-          .evaluateAll(
-            (imgs) =>
-              imgs.length === 5 &&
-              imgs.every(
-                (el) =>
-                  (el as HTMLImageElement).complete &&
-                  (el as HTMLImageElement).naturalWidth > 0,
-              ),
-          ),
-      )
-      .toBe(true)
-
     await Promise.all([
       assertTzilaChoices({
         page: alice,
@@ -382,25 +397,9 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
         surface: "player",
       }),
       expect(alice.getByTestId("game-question-title")).toContainText(q1Text),
-      assertTzilaChoices({
-        page: spectator,
-        questionIndex: 0,
-        surface: "native",
-      }),
     ])
-    await expect
-      .poll(() => activeStep(hostWire))
-      .toMatchObject({
-        id: imported.extras.timeline[1].id,
-        kind: "question",
-        questionId: imported.extras.questionIds[0],
-        stepIndex: 1,
-        totalSteps: 23,
-      })
-
-    // Cast PSTN telephony vote + Alice + Bob first (3 of 4 players -> voting stays open!):
+    // Cast the isolated pilot-phone vote + Alice + Bob first (3 of 4 players):
     // Option 3 (index 3, Businessman) gets Phone + Alice + Bob = 3 votes (75%)
-    /* oxlint-enable require-await, typescript/require-await */
     const phoneVote = await managerPage.request.post(SOCKET_API_URL, {
       headers: { "x-tada-pilot-secret": TZILA_PILOT_SECRET },
       data: {
@@ -427,6 +426,61 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       questionId: imported.extras.questionIds[0],
       count: 3,
     })
+    // Freeze the real finite question clock immediately after the three votes.
+    // These inspections must not consume Dana's remaining answer opportunity.
+    await managerPage.bringToFront()
+    await setTzilaPaused(managerPage, true)
+    const firstQuestionPauseState = latestState(hostWire)
+    await testInfo.attach("first-question-voting-pause", {
+      body: Buffer.from(
+        JSON.stringify({
+          phase: firstQuestionPauseState?.phase,
+          epoch: firstQuestionPauseState?.epoch,
+          pause: firstQuestionPauseState?.pause,
+          authoredTimeSeconds: imported.quizz.questions[0].time,
+          observedVotes: hostWire.findLast(
+            (row) => row.name === EVENTS.GAME.PLAYER_ANSWER,
+          )?.data.count,
+          nativeConnectedCounter: await managerPage
+            .getByTestId("host-connected-counter")
+            .textContent(),
+        }),
+      ),
+      contentType: "application/json",
+    })
+    /* oxlint-disable require-await, typescript/require-await -- Retain promise-returning API and rejection semantics for synchronous implementations. */
+    await expect
+      .poll(async () =>
+        managerPage
+          .locator(".tz-card .tz-photo-frame img")
+          .evaluateAll(
+            (imgs) =>
+              imgs.length === 5 &&
+              imgs.every(
+                (el) =>
+                  (el as HTMLImageElement).complete &&
+                  (el as HTMLImageElement).naturalWidth > 0,
+              ),
+          ),
+      )
+      .toBe(true)
+
+    await assertTzilaChoices({
+      page: spectator,
+      questionIndex: 0,
+      surface: "native",
+    })
+    await expect
+      .poll(() => activeStep(hostWire))
+      .toMatchObject({
+        id: imported.extras.timeline[1].id,
+        kind: "question",
+        questionId: imported.extras.questionIds[0],
+        stepIndex: 1,
+        totalSteps: 23,
+      })
+
+    /* oxlint-enable require-await, typescript/require-await */
     await expect
       .poll(
         () =>
@@ -446,8 +500,6 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       q1Text,
     )
     await expect(dana.getByTestId("game-question-title")).toContainText(q1Text)
-    await managerPage.bringToFront()
-    await setTzilaPaused(managerPage, true)
     /* oxlint-disable require-await, typescript/require-await -- Retain promise-returning API and rejection semantics for synchronous implementations. */
     await expect
       .poll(async () =>
@@ -482,8 +534,266 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       count: 4,
     })
 
-    // The real manual setting keeps voting open until this host End Timer action.
+    // Manual scene progression does not remove the authored 20-second timer.
+    // With four votes recorded, use the real End Timer action before expiry.
     await endVotingNow(managerPage)
+
+    // 1221155880155574: a real display reload during pause must keep the authored
+    // percentage clock, not replay the reveal from zero or count paused wall time.
+    await expect
+      .poll(() => {
+        const state = latestState(hostWire)
+
+        return {
+          phase: state?.phase,
+          currentScene: liveRecord(state?.extras).currentScene,
+        }
+      })
+      .toMatchObject({
+        phase: "scene",
+        currentScene: {
+          kind: "interimResults",
+          advance: "manual",
+          durationMs: 10000,
+        },
+      })
+    // Arrange the same real pointer action from the authoritative scene. The
+    // prior animation-availability poll consumed time before the pointer action.
+    const phaseObservedAt = Date.now()
+    await managerPage.waitForTimeout(500)
+    const prePointerState = latestState(hostWire)
+    const prePointer = await managerPage
+      .getByTestId("tadazz-show")
+      .evaluate((stage) => {
+        const inspect = (element: Element | null) => {
+          if (!element) {
+            return null
+          }
+
+          const rect = element.getBoundingClientRect()
+          const style = getComputedStyle(element)
+          let visible = rect.width > 0 && rect.height > 0
+
+          for (
+            let ancestor: Element | null = element;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            const ancestorStyle = getComputedStyle(ancestor)
+            visible &&=
+              ancestorStyle.display !== "none" &&
+              ancestorStyle.visibility === "visible" &&
+              Number(ancestorStyle.opacity) > 0
+          }
+
+          return {
+            visible,
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            transform: style.transform,
+            transitionProperty: style.transitionProperty,
+            animationName: style.animationName,
+          }
+        }
+        const percentage = stage.querySelector(
+          '[data-testid="tadazz-card-3"] .tz-result-number',
+        )
+        const pause = document.querySelector<HTMLButtonElement>(
+          '[data-testid="host-pause-resume-btn"]',
+        )
+
+        return {
+          sampledAt: Date.now(),
+          documentVisibility: document.visibilityState,
+          paused: stage.getAttribute("data-game-paused"),
+          clocks: stage
+            .getAnimations({ subtree: true })
+            .filter((animation) => animation.id === "tadazz-result-clock")
+            .map((animation) => ({
+              currentTime:
+                typeof animation.currentTime === "number"
+                  ? animation.currentTime
+                  : null,
+              playState: animation.playState,
+            })),
+          percentage: {
+            text: percentage?.textContent ?? null,
+            layout: inspect(percentage),
+          },
+          pauseButton: {
+            disabled: pause?.disabled ?? null,
+            layout: inspect(pause),
+          },
+          toolbar: inspect(
+            pause?.closest('[data-testid="manager-control-toolbar"]') ?? null,
+          ),
+        }
+      })
+    const prePointerText = prePointer.percentage.text ?? ""
+    const prePointerPercentage = /^\d+%$/u.test(prePointerText)
+      ? Number(prePointerText.slice(0, -1))
+      : null
+    const visiblePartialRevealBeforePointer =
+      prePointer.documentVisibility === "visible" &&
+      prePointer.percentage.layout?.visible === true &&
+      prePointerPercentage !== null &&
+      prePointerPercentage > 0 &&
+      prePointerPercentage < 75
+    await testInfo.attach("authored-result-before-pointer", {
+      body: Buffer.from(
+        JSON.stringify({
+          phaseObservedAt,
+          intendedWaitMs: 500,
+          state: {
+            phase: prePointerState?.phase,
+            epoch: prePointerState?.epoch,
+            startedAt: prePointerState?.startedAt,
+            sampledElapsedMs: liveRecord(prePointerState?.extras)
+              .sceneElapsedMs,
+          },
+          visiblePartialRevealBeforePointer,
+          rendered: prePointer,
+        }),
+      ),
+      contentType: "application/json",
+    })
+    const pausePointerStartedAt = Date.now()
+    await setTzilaPaused(managerPage, true)
+    const pausePointerCompletedAt = Date.now()
+    const pausedScene = latestState(hostWire)
+    await testInfo.attach("authored-result-pointer-pause", {
+      body: Buffer.from(
+        JSON.stringify({
+          pausePointerStartedAt,
+          pausePointerCompletedAt,
+          phase: pausedScene?.phase,
+          epoch: pausedScene?.epoch,
+          startedAt: pausedScene?.startedAt,
+          pause: pausedScene?.pause,
+          frozenElapsedMs: liveRecord(pausedScene?.extras).sceneElapsedMs,
+        }),
+      ),
+      contentType: "application/json",
+    })
+    expect(pausedScene?.phase).toBe("scene")
+    expect(liveRecord(pausedScene?.extras).currentScene).toMatchObject({
+      kind: "interimResults",
+      advance: "manual",
+      durationMs: 10000,
+    })
+    expect(liveRecord(pausedScene?.pause)).toMatchObject({
+      paused: true,
+      remainingMs: null,
+      deadline: null,
+    })
+    const frozenElapsedMs = liveRecord(pausedScene?.extras).sceneElapsedMs
+    assert(typeof frozenElapsedMs === "number")
+    expect(frozenElapsedMs).toBeGreaterThanOrEqual(400)
+    expect(frozenElapsedMs).toBeLessThan(3000)
+    // Pause acknowledgement can arrive before the native result effect mounts.
+    // Use the same semantic readiness condition as the reloaded display below.
+    const hostClockReadinessStartedAt = Date.now()
+    await expect
+      .poll(async () => {
+        const clocks = await renderedResultClocks(managerPage)
+
+        return clocks.length === 1
+          ? clocks[0].playState
+          : "missing-or-duplicate"
+      })
+      .toBe("paused")
+    const hostClockReadinessMs = Date.now() - hostClockReadinessStartedAt
+    const hostResultClock = await pausedResultClock(managerPage)
+    // 150ms allows presentation/transport sampling; it is not a latency SLA.
+    expect(Math.abs(hostResultClock - frozenElapsedMs)).toBeLessThanOrEqual(150)
+    const hostPartialPercentage = await renderedFavouritePercentage(managerPage)
+    expect(hostPartialPercentage).toBeGreaterThan(0)
+    expect(hostPartialPercentage).toBeLessThan(75)
+    await expect(managerPage.locator(".tz-card.is-favourite")).toHaveCount(0)
+    await expect(
+      managerPage
+        .getByTestId("tadazz-show")
+        .locator(".answer-result-badge:visible"),
+    ).toHaveCount(0)
+    await expect(
+      managerPage
+        .getByTestId("tadazz-show")
+        .locator('.answer-result-badge[aria-hidden="false"]'),
+    ).toHaveCount(0)
+
+    await spectator.reload()
+    await expect(spectator.getByTestId("tadazz-show")).toHaveAttribute(
+      "data-game-paused",
+      "true",
+    )
+    await expect
+      .poll(async () => {
+        const clocks = await renderedResultClocks(spectator)
+
+        return clocks.length === 1
+          ? clocks[0].playState
+          : "missing-or-duplicate"
+      })
+      .toBe("paused")
+    const reconnectedResultClock = await pausedResultClock(spectator)
+    expect(
+      Math.abs(reconnectedResultClock - frozenElapsedMs),
+    ).toBeLessThanOrEqual(150)
+    const reconnectedPartialPercentage =
+      await renderedFavouritePercentage(spectator)
+    expect(reconnectedPartialPercentage).toBeGreaterThan(0)
+    expect(reconnectedPartialPercentage).toBeLessThan(75)
+    expect(
+      Math.abs(reconnectedPartialPercentage - hostPartialPercentage),
+    ).toBeLessThanOrEqual(5)
+    await expect(spectator.locator(".tz-card.is-favourite")).toHaveCount(0)
+    await expect(
+      spectator
+        .getByTestId("tadazz-show")
+        .locator(".answer-result-badge:visible"),
+    ).toHaveCount(0)
+    await expect(
+      spectator
+        .getByTestId("tadazz-show")
+        .locator('.answer-result-badge[aria-hidden="false"]'),
+    ).toHaveCount(0)
+    // A finite observation interval verifies the real paused browser clock.
+    await spectator.waitForTimeout(400)
+    expect(await pausedResultClock(spectator)).toBe(reconnectedResultClock)
+    expect(await renderedFavouritePercentage(spectator)).toBe(
+      reconnectedPartialPercentage,
+    )
+    expect(liveRecord(latestState(hostWire)?.extras).sceneElapsedMs).toBe(
+      frozenElapsedMs,
+    )
+    await testInfo.attach("authored-result-paused-reconnect", {
+      body: await spectator.screenshot({ fullPage: false }),
+      contentType: "image/png",
+    })
+    await testInfo.attach("authored-result-clock-receipt", {
+      body: JSON.stringify({
+        phase: pausedScene?.phase,
+        epoch: pausedScene?.epoch,
+        frozenElapsedMs,
+        hostResultClock,
+        reconnectedResultClock,
+        hostPartialPercentage,
+        reconnectedPartialPercentage,
+        observedPauseMs: 400,
+        authoredAdvance: "manual",
+        authoredDurationMs: 10000,
+        anchorToleranceMs: 150,
+        hostClockReadinessMs,
+        visiblePartialRevealBeforePointer,
+        pausePointerDurationMs: pausePointerCompletedAt - pausePointerStartedAt,
+        reload: "real spectator document and socket reconnect",
+      }),
+      contentType: "application/json",
+    })
+    await managerPage.bringToFront()
+    await setTzilaPaused(managerPage, false)
 
     // 6. A07 & A08: Verify revealResults() on stage (75% vs 25%, AUDIENCE FAVOURITE on card 3)
     await expect(managerPage.getByTestId("tadazz-status")).toContainText(
@@ -557,9 +867,25 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     await expect(managerPage.getByTestId("tadazz-card-1")).toHaveClass(
       /is-favourite/u,
     )
-    await expect(
-      managerPage.getByTestId("tadazz-card-0").locator(".tz-winner-tag"),
-    ).toHaveText("JOINT AUDIENCE FAVOURITE")
+    // Approved shared badge contract: 1221142637559504 requires sentence case;
+    // both tied leaders must retain a visible result pill after the reveal.
+    for (const index of [0, 1]) {
+      const badge = managerPage
+        .getByTestId(`tadazz-card-${index}`)
+        .locator(".answer-result-badge")
+      await expect(badge).toHaveText("Joint audience favourite")
+      await expect(badge).toHaveAttribute("aria-hidden", "false")
+      await expect(badge).toBeVisible()
+      await expect(badge).toHaveCSS("text-transform", "none")
+    }
+
+    for (const index of [2, 3, 4]) {
+      const badge = managerPage
+        .getByTestId(`tadazz-card-${index}`)
+        .locator(".answer-result-badge")
+      await expect(badge).toHaveAttribute("aria-hidden", "true")
+      await expect(badge).toBeHidden()
+    }
     await Promise.all([
       assertNativeTzilaResult({
         page: managerPage,
@@ -965,9 +1291,21 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     await expect(managerPage.getByTestId("tadazz-card-2")).toHaveClass(
       /is-incorrect/u,
     )
-    await expect(
-      managerPage.getByTestId("tadazz-card-1").locator(".tz-winner-tag"),
-    ).toHaveText("CORRECT ANSWER")
+    const correctBadge = managerPage
+      .getByTestId("tadazz-card-1")
+      .locator(".answer-result-badge")
+    await expect(correctBadge).toHaveText("Correct answer")
+    await expect(correctBadge).toHaveAttribute("aria-hidden", "false")
+    await expect(correctBadge).toBeVisible()
+    await expect(correctBadge).toHaveCSS("text-transform", "none")
+
+    for (const index of [0, 2]) {
+      const badge = managerPage
+        .getByTestId(`tadazz-card-${index}`)
+        .locator(".answer-result-badge")
+      await expect(badge).toHaveAttribute("aria-hidden", "true")
+      await expect(badge).toBeHidden()
+    }
     await saveShot(managerPage, "08_quiz_correct_incorrect_3_options.png")
 
     // A manual authored leaderboard is the supported cardOnly contract. Its

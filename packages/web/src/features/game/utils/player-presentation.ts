@@ -22,7 +22,9 @@ export function reconnectPlayerBeforeResult(
   status: { name: Status; data: StatusDataMap[Status] },
   player: { username: string; points: number },
 ) {
-  if (mode !== "extensions" || status.name !== STATUS.SHOW_RESULT) return player
+  if (mode !== "extensions" || status.name !== STATUS.SHOW_RESULT) {
+    return player
+  }
 
   const result = status.data as CommonStatusDataMap["SHOW_RESULT"]
 

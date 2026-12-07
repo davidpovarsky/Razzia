@@ -2,7 +2,35 @@
 from html import escape
 
 
-def render(report):
+def render_history(history):
+    """Render only separately verified history, outside the scenario filter."""
+    if history is None:
+        return ""
+    e = lambda value: escape(str(value if value is not None else "Unverified"), quote=True)
+    untimed = sum(entry["observedAt"] is None for entry in history["entries"])
+    rows = []
+    for entry in history["entries"]:
+        artifact = entry["artifact"]
+        rows.append(
+            f'<tr><td>{e(entry["title"])}</td><td>{e(entry["outcome"])}</td>'
+            f'<td><code>{e(entry["source"])}</code><br>{e(entry["observedAt"])}</td>'
+            f'<td>{e(entry["scope"])}</td><td><code>{e(artifact["path"])}</code>'
+            f'<br><small>{e(artifact["sha256"])}</small></td></tr>'
+        )
+    return (
+        '<section id="evidence-history"><h2>Prior and component evidence</h2>'
+        f'<p>{len(rows)} original receipt hashes independently verified. '
+        'These records retain their exact version and scope; they do not automatically '
+        'qualify the current candidate.</p>'
+        f'<p>Historical observation time is unverified for {untimed} receipts.</p>'
+        '<div class="scroll"><table><thead><tr>'
+        '<th>Evidence</th><th>Outcome</th><th>Version and time</th>'
+        '<th>Scope and limits</th><th>Original receipt</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div></section>'
+    )
+
+
+def render(report, history=None):
     def e(value):
         return escape(str(value if value is not None else "Unverified"), quote=True)
     coverage = report.get("coverage", {})
@@ -55,6 +83,7 @@ li{margin:7px 0}footer{font-size:13px;color:#485363}
 <p>{e(summary)}</p>
 <p>Critical evidence: {e(coverage.get('criticalPassed',0))} / {e(coverage.get('criticalRequired',0))}
  · Inventory complete: {e(report.get('inventoryComplete',False))}</p></header>
+{render_history(history)}
 <section class="facts"><div><strong>Candidate commit</strong><br><code>{e(candidate.get('commit'))}</code></div>
 <div><strong>Image</strong><br><code>{e(candidate.get('imageDigest'))}</code></div>
 <div><strong>Configuration</strong><br><code>{e(candidate.get('configDigest'))}</code></div>

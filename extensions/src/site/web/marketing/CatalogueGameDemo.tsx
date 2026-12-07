@@ -149,7 +149,9 @@ function CataloguePlayer({
   const [sound, setSound] = useState(false)
   const soundPreference = useRef<boolean | null>(null)
   const enableSoundForPlayback = () => {
-    if (soundPreference.current === false) return
+    if (soundPreference.current === false) {
+      return
+    }
     // Start/Replay is the explicit playback gesture. Commit the audio owner
     // inside that gesture while preserving a deliberate mute for this game.
 
@@ -160,7 +162,9 @@ function CataloguePlayer({
     soundPreference.current = !sound
     flushSync(() => setSound(!sound))
 
-    if (!sound) unlockAudio()
+    if (!sound) {
+      unlockAudio()
+    }
   }
   const [reducedMotion, setReducedMotion] = useState(false)
   const mounted = useRef(true)
@@ -335,8 +339,11 @@ function CataloguePlayer({
     const update = () => setReducedMotion(media.matches)
     media.addEventListener("change", update)
 
-    if (authoredDemo) void stage.current?.showCustomScreen()
-    else void stage.current?.showIntro()
+    if (authoredDemo) {
+      void stage.current?.showCustomScreen()
+    } else {
+      void stage.current?.showIntro()
+    }
 
     return () => {
       mounted.current = false
@@ -531,7 +538,9 @@ function CataloguePlayer({
     setIndex(0)
     setSceneOffset(-1)
 
-    if (authoredDemo) return enterAuthoredCard(0)
+    if (authoredDemo) {
+      return enterAuthoredCard(0)
+    }
 
     transition("intro")
     await stage.current?.showIntro()
@@ -541,7 +550,9 @@ function CataloguePlayer({
   const enterAuthoredCard = async (position: number) => {
     const step = authoredSequence.at(position)
 
-    if (!step || !mounted.current) return
+    if (!step || !mounted.current) {
+      return
+    }
 
     const card = step.card
     leadIn.cancel()
@@ -596,9 +607,13 @@ function CataloguePlayer({
   }
   const next = async () => {
     if (authoredDemo) {
-      if (phaseRef.current === "voting") return reveal()
+      if (phaseRef.current === "voting") {
+        return reveal()
+      }
 
-      if (phaseRef.current === "finish") return restart()
+      if (phaseRef.current === "finish") {
+        return restart()
+      }
       // A failed observation is replayed, never silently bypassed into a quiz.
 
       if (phaseRef.current === "media" && mediaProblemRef.current) {
@@ -738,8 +753,9 @@ function CataloguePlayer({
       authoredEpochRef.current !== epoch ||
       completedAuthoredEpochRef.current === epoch ||
       authoredSequence.at(authoredPositionRef.current)?.card.key !== key
-    )
+    ) {
       return
+    }
 
     completedAuthoredEpochRef.current = epoch
     run(() => nextRef.current())
@@ -750,15 +766,18 @@ function CataloguePlayer({
       authoredEpochRef.current !== epoch ||
       authoredSequence.at(authoredPositionRef.current)?.card.key !== key ||
       phaseRef.current !== "media"
-    )
+    ) {
       return
+    }
 
     mediaProblemRef.current = true
     setMediaProblem(true)
     setError(t("This clip could not finish. Replay it to continue."))
   }
   useEffect(() => {
-    if (!familyDemo || !currentAuthoredScene) return
+    if (!familyDemo || !currentAuthoredScene) {
+      return
+    }
 
     const card = currentAuthoredScene
     const epoch = authoredEpoch
@@ -778,7 +797,9 @@ function CataloguePlayer({
       return () => window.clearTimeout(timer)
     }
 
-    if (phase !== "media" || card.kind !== "media" || mediaProblem) return
+    if (phase !== "media" || card.kind !== "media" || mediaProblem) {
+      return
+    }
 
     const timers: number[] = []
 
@@ -814,11 +835,14 @@ function CataloguePlayer({
   ])
 
   const back = async () => {
-    if (celebration)
+    if (celebration) {
       return enterAuthoredCard(Math.max(0, authoredPositionRef.current - 1))
+    }
 
     if (familyDemo) {
-      if (index === 0) return restart()
+      if (index === 0) {
+        return restart()
+      }
 
       const target = ["finish", "checkpoint", "interlude", "media"].includes(
         phaseRef.current,

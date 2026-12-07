@@ -13,14 +13,17 @@ export function useResultRevealReady(
   const offset = knownServerOffset ?? sampledOffset
   const [, render] = useState(0)
   useEffect(() => {
-    if (!active || resultRevealReady(state, offset) || state?.pause?.paused)
+    if (!active || resultRevealReady(state, offset) || state?.pause?.paused) {
       return
+    }
 
     let raf = 0
     const tick = () => {
       render((revision) => revision + 1)
 
-      if (!resultRevealReady(state, offset)) raf = requestAnimationFrame(tick)
+      if (!resultRevealReady(state, offset)) {
+        raf = requestAnimationFrame(tick)
+      }
     }
     raf = requestAnimationFrame(tick)
 

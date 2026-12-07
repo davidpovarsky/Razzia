@@ -283,18 +283,24 @@ function StudioWorkspace({ account }: { account: Account }) {
     const update = () => {
       setCompactNavigation(query.matches)
 
-      if (!query.matches) setMenu(false)
+      if (!query.matches) {
+        setMenu(false)
+      }
     }
     query.addEventListener("change", update)
 
     return () => query.removeEventListener("change", update)
   }, [])
   useEffect(() => {
-    if (!menu || !compactNavigation) return
+    if (!menu || !compactNavigation) {
+      return
+    }
 
     const panel = navigationRef.current
 
-    if (!panel) return
+    if (!panel) {
+      return
+    }
 
     const focusable = () =>
       Array.from(

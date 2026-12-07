@@ -28,15 +28,21 @@ const Result = ({
   })
 
   useEffect(() => {
-    if (!revealReady) return
+    if (!revealReady) {
+      return
+    }
 
     updatePlayer(({ player }) => ({ player: { ...player, points: myPoints } }))
 
-    if (!extensionState) sfxResults()
+    if (!extensionState) {
+      sfxResults()
+    }
     // oxlint-disable-next-line
   }, [sfxResults, revealReady, myPoints, updatePlayer, extensionState])
 
-  if (!revealReady) return <Wait data={{ text: "game:answerNoted" }} />
+  if (!revealReady) {
+    return <Wait data={{ text: "game:answerNoted" }} />
+  }
 
   return (
     <NativeRazziaPlayerResult

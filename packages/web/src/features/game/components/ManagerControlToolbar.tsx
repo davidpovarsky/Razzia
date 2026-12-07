@@ -202,10 +202,13 @@ export const ManagerControlToolbar = ({
   let questionOrdinal = 0
   const jumpTargets =
     timeline?.flatMap((item, index) => {
-      if (item.kind === "question") questionOrdinal += 1
+      if (item.kind === "question") {
+        questionOrdinal += 1
+      }
 
-      if (currentStepIndex === undefined || index === currentStepIndex)
+      if (currentStepIndex === undefined || index === currentStepIndex) {
         return []
+      }
 
       const scene =
         item.kind === "question" ? undefined : scenes?.[item.sceneId]
@@ -652,7 +655,9 @@ export const ManagerControlToolbar = ({
                 onSubmit={(event) => {
                   event.preventDefault()
 
-                  if (epoch === undefined || isPaused || !selectedJump) return
+                  if (epoch === undefined || isPaused || !selectedJump) {
+                    return
+                  }
 
                   if (
                     sendCommand({

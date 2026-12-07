@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tarfile
@@ -106,8 +107,32 @@ class ArtifactSealingTests(unittest.TestCase):
 
     def test_ciphertext_bit_corruption_fails_authenticated_decryption(self):
         output, _ = self.capture()
-        data = bytearray((output / "evidence.cms").read_bytes())
-        data[len(data) // 2] ^= 1
+        envelope = output / "evidence.cms"
+        data = bytearray(envelope.read_bytes())
+        # This bounded fixture is parsed by OpenSSL independently of the upload
+        # header guard. BER streams contain chunk headers at arbitrary offsets.
+        structure = seal.openssl([
+            "asn1parse", "-inform", "DER", "-in", str(envelope), "-dlimit", "1",
+        ]).decode("ascii")
+        algorithm = re.search(
+            r"^\s*\d+:d=(\d+)\s+hl=\d+\s+l=\s*\d+\s+prim:\s+OBJECT\s+:aes-256-gcm$",
+            structure, re.MULTILINE,
+        )
+        self.assertIsNotNone(algorithm)
+        depth = int(algorithm[1])
+        # encryptedContent is the [0] sibling of the GCM AlgorithmIdentifier;
+        # the following primitive OCTET STRING is its first ciphertext chunk.
+        chunk = re.search(
+            rf"^\s*\d+:d={depth - 1}\s+hl=\d+\s+l=\s*inf\s+cons:\s+cont \[\s*0\s*\]\s*\n"
+            rf"\s*(\d+):d={depth}\s+hl=(\d+)\s+l=\s*(\d+)\s+prim:\s+OCTET STRING",
+            structure[algorithm.end():], re.MULTILINE,
+        )
+        self.assertIsNotNone(chunk)
+        offset, header_bytes, content_bytes = map(int, chunk.groups())
+        self.assertGreater(content_bytes, 0)
+        position = offset + header_bytes + content_bytes // 2
+        self.assertLess(position, len(data))
+        data[position] ^= 1
         corrupted = self.root / "corrupted.cms"
         corrupted.write_bytes(data)
         # OpenSSL parses this small control: failure below tests the GCM tag.

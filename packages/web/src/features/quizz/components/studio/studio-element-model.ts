@@ -313,7 +313,9 @@ export function studioElementStyle(
     ...savedThemeScope(scope, theme).elements?.[id],
   }
 
-  if (!declaration) return style
+  if (!declaration) {
+    return style
+  }
 
   return {
     ...(declaration.defaultEffect ? { effect: declaration.defaultEffect } : {}),
@@ -367,12 +369,16 @@ export function applyStudioElementStyle(
   const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
   const declaration = studioThemeElement(snapshot, id, registry, policy)
 
-  if (id.startsWith("theme:") && !declaration) return
+  if (id.startsWith("theme:") && !declaration) {
+    return
+  }
 
   const validated =
     patch === null ? null : allowedThemeElementStyle(id, patch, declaration)
 
-  if (validated && !Object.keys(validated).length) return
+  if (validated && !Object.keys(validated).length) {
+    return
+  }
 
   const change = (elements: Record<string, ThemeElementStyle> = {}) => {
     const next = structuredClone(elements)
@@ -457,7 +463,9 @@ export function studioElementLabel(
   he = false,
   declaration?: ReturnType<typeof studioThemeElement>,
 ): string {
-  if (declaration) return (he && declaration.label.he) || declaration.label.en
+  if (declaration) {
+    return (he && declaration.label.he) || declaration.label.en
+  }
 
   const names: Record<string, [string, string]> = {
     title: ["כותרת", "Title"],

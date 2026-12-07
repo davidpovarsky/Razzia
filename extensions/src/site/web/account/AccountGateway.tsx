@@ -147,7 +147,9 @@ export function AccountGateway() {
       cache: "no-store",
     })
       .then(async (response) => {
-        if (!response.ok) throw new Error("accounts-unavailable")
+        if (!response.ok) {
+          throw new Error("accounts-unavailable")
+        }
 
         const mode = (await response.json()) as {
           accountsEnabled: boolean
@@ -181,7 +183,9 @@ export function AccountGateway() {
         socialLoginRequest<SocialLoginResult>("social/complete")
       void completion.current
         .then(async (result) => {
-          if (!active) return
+          if (!active) {
+            return
+          }
 
           if (
             result.status === "link_required" &&
@@ -285,7 +289,9 @@ export function AccountGateway() {
     window.location.assign(destination)
   }
   const beginSocial = async (provider: SocialProvider) => {
-    if (busy || !available) return
+    if (busy || !available) {
+      return
+    }
 
     setBusy(true)
     setError("")
@@ -301,7 +307,9 @@ export function AccountGateway() {
           ? "https://accounts.google.com"
           : "https://appleid.apple.com"
 
-      if (url.origin !== expected) throw new Error("social-login-failed")
+      if (url.origin !== expected) {
+        throw new Error("social-login-failed")
+      }
 
       window.location.assign(url.href)
     } catch (failure) {
@@ -353,7 +361,9 @@ export function AccountGateway() {
           { password },
         )
 
-        if (!result.token) throw new Error("social-login-failed")
+        if (!result.token) {
+          throw new Error("social-login-failed")
+        }
 
         await finishLogin(result.token, safeReturnTo(result.returnTo))
 
@@ -391,7 +401,9 @@ export function AccountGateway() {
               password,
             })
 
-            if (!login.token) throw new Error("missing-token")
+            if (!login.token) {
+              throw new Error("missing-token")
+            }
 
             await finishLogin(login.token)
 

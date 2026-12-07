@@ -122,7 +122,9 @@ export function createPreviewSessionOwner({
     error?: unknown,
     reason?: PreviewUnavailableReason,
   ) {
-    if (!owns(activation) || activation.failureReported) return
+    if (!owns(activation) || activation.failureReported) {
+      return
+    }
 
     activation.failureReported = true
 

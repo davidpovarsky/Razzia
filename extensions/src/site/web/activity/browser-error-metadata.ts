@@ -25,7 +25,9 @@ const exceptionKinds = new Map([
 
 export function browserExceptionKind(value: unknown): string {
   try {
-    if (typeof value !== "object" || value === null) return "unknown"
+    if (typeof value !== "object" || value === null) {
+      return "unknown"
+    }
 
     const name = (value as { name?: unknown }).name
 
@@ -67,7 +69,9 @@ export function bindActivePreviewErrorContext(kind: PreviewKind): () => void {
   activePreview = scope
 
   return () => {
-    if (activePreview === scope) activePreview = undefined
+    if (activePreview === scope) {
+      activePreview = undefined
+    }
   }
 }
 

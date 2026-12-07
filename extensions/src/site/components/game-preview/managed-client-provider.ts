@@ -19,13 +19,16 @@ export function createManagedClientPreviewProvider(clientId: string) {
     const assertSession = async (signal: AbortSignal) => {
       const session = await readManagedClientSession(signal)
 
-      if (session.client.id !== clientId)
+      if (session.client.id !== clientId) {
         throw new SiteApiError(403, "preview-client-changed")
+      }
     }
 
     return {
       async readSource(id, signal) {
-        if (id !== quizId) throw new SiteApiError(403, "preview-game-changed")
+        if (id !== quizId) {
+          throw new SiteApiError(403, "preview-game-changed")
+        }
 
         await assertSession(signal)
         const source = sourceSchema.parse(await clientRequest(path, { signal }))

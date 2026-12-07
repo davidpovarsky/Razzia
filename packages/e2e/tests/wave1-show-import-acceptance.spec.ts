@@ -225,6 +225,12 @@ test.describe("TADA Studio Show Import/Export Acceptance (JSON + Excel)", () => 
     // Expect navigation to imported studio editor
     await expect(page).toHaveURL(/\/manager\/quizz\/[a-zA-Z0-9_-]+$/u)
 
+    // The imported opening keeps its native Screen type in Advanced options.
+    expect(canonicalShow.cards[0]?.kind).toBe("opening")
+    await openSceneAdvancedOptions(
+      page,
+      page.getByTestId("studio-card-type-select"),
+    )
     // Verify Studio Shell and Header Rows
     await expectAdvancedEditor(page)
     await expect(page.getByTestId("editor-save-btn")).toBeVisible()

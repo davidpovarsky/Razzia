@@ -17,6 +17,7 @@ const openMediaPanel = async (page: Page) => {
   const library = panel.getByRole("button", {
     name: t("quizz:media.library"),
     exact: true,
+    includeHidden: true,
   })
   await openSceneAdvancedOptions(page, library)
   await expect(panel).toHaveAttribute("open", "")

@@ -54,7 +54,9 @@ export function QuizLicenceStatus({
 }) {
   const t = useSiteText()
 
-  if (!known) return null
+  if (!known) {
+    return null
+  }
 
   return (
     <Badge
@@ -194,7 +196,9 @@ export function EventLicenceCards({
       )
     : licences
 
-  if (!items.length) return null
+  if (!items.length) {
+    return null
+  }
 
   return (
     <section className="site-event-licences" aria-label={t("Your licences")}>

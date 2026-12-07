@@ -22,7 +22,9 @@ export function ActivityPrivacyPreference() {
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
   const { t } = useActivityText()
 
-  if (!state.enabled && state.consent !== "granted") return null
+  if (!state.enabled && state.consent !== "granted") {
+    return null
+  }
 
   return (
     <Button
@@ -65,7 +67,9 @@ export function ActivityPrivacy() {
   }, [])
   useEffect(() => {
     const storage = (event: StorageEvent) => {
-      if (event.key !== ACTIVITY_PREFERENCE_KEY) return
+      if (event.key !== ACTIVITY_PREFERENCE_KEY) {
+        return
+      }
 
       void controller.choose(
         event.newValue === "granted" ? "granted" : "denied",
@@ -84,7 +88,9 @@ export function ActivityPrivacy() {
     }
     // Route changes within an editor do not expose the document identifier.
 
-    if (lastPage.current === pathname) return
+    if (lastPage.current === pathname) {
+      return
+    }
 
     lastPage.current = pathname
     const metadata = activityPageMetadata(
@@ -95,13 +101,16 @@ export function ActivityPrivacy() {
     )
     observeActivity("page.viewed", metadata)
 
-    if (page === "client_access")
+    if (page === "client_access") {
       observeActivity("client.link.opened", metadata)
+    }
 
     void controller.flush()
   }, [controller, page, pathname, state.consent, state.enabled])
   useEffect(() => {
-    if (state.consent !== "granted" || !state.enabled) return
+    if (state.consent !== "granted" || !state.enabled) {
+      return
+    }
 
     let errors = 0,
       windowAt = Date.now()
@@ -111,12 +120,16 @@ export function ActivityPrivacy() {
         windowAt = Date.now()
       }
 
-      if (errors++ >= 5) return
+      if (errors++ >= 5) {
+        return
+      }
 
       observeActivity("error.client", browserErrorMetadata(page, event))
     }
     const visibility = () => {
-      if (document.visibilityState === "hidden") void controller.flush()
+      if (document.visibilityState === "hidden") {
+        void controller.flush()
+      }
     }
     const checkout = (event: Event) => {
       const provider = (event as CustomEvent<{ provider?: unknown }>).detail
@@ -126,8 +139,9 @@ export function ActivityPrivacy() {
         provider !== "stripe" &&
         provider !== "creem" &&
         provider !== "paddle"
-      )
+      ) {
         return
+      }
 
       observeActivity("checkout.opened", { provider, pageKey: "checkout" })
       void controller.flush()
@@ -145,8 +159,9 @@ export function ActivityPrivacy() {
     }
   }, [controller, page, state.consent, state.enabled])
   useEffect(() => {
-    if (page !== "editor" || state.consent !== "granted" || !state.enabled)
+    if (page !== "editor" || state.consent !== "granted" || !state.enabled) {
       return
+    }
 
     let started = Date.now(),
       lastInteraction = started,
@@ -191,12 +206,15 @@ export function ActivityPrivacy() {
     }
   }, [page, state.consent, state.enabled])
 
-  if (liveStage || (!state.enabled && state.consent !== "granted")) return null
+  if (liveStage || (!state.enabled && state.consent !== "granted")) {
+    return null
+  }
 
   const expanded = open || state.consent === null
 
-  if (!expanded && (pathname.startsWith("/studio") || page === "editor"))
+  if (!expanded && (pathname.startsWith("/studio") || page === "editor")) {
     return null
+  }
 
   const choose = (value: "granted" | "denied") => {
     void controller.choose(value)

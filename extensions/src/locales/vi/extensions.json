@@ -1032,6 +1032,7 @@
       "independentHelp": "Màn hình này không kế thừa nền của chủ đề. Logic trò chơi vẫn được dùng chung."
     },
     "title": "Chủ đề chương trình",
+    "version": "Phiên bản chủ đề",
     "classicDescription": "Chương trình Goldy hiện tại với chuyển động và tài nguyên gốc.",
     "default": "Mặc định của chủ đề",
     "inherited": "Kế thừa từ chương trình",

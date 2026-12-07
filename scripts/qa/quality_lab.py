@@ -103,6 +103,33 @@ def verify_artifact(value, evidence_root):
     return {"path": name, "sha256": actual, "bytes": path.stat().st_size}
 
 
+def verified_history(value, evidence_root):
+    """Verify historical receipts without admitting them as candidate scenarios."""
+    require(isinstance(value, dict) and value.get("schemaVersion") == 1,
+            "Unsupported evidence history schema")
+    require(value.get("qualifiesCurrentCandidate") is False,
+            "History cannot qualify the current candidate")
+    entries = value.get("entries")
+    require(isinstance(entries, list), "History entries must be explicit")
+    seen = set()
+    verified = []
+    for entry in entries:
+        require(isinstance(entry, dict), "History entry must be an object")
+        identity = text(entry.get("id"), "history.id")
+        require(identity not in seen, f"Duplicate history receipt: {identity}")
+        seen.add(identity)
+        for field in ("title", "outcome", "source", "scope"):
+            text(entry.get(field), f"{identity}.{field}")
+        require("observedAt" in entry, f"{identity}: observation time must be explicit")
+        if entry["observedAt"] is not None:
+            utc(entry["observedAt"], f"{identity}.observedAt")
+        require(entry.get("qualifiesCurrentCandidate") is False,
+                f"{identity}: history cannot qualify the current candidate")
+        original = verify_artifact(entry.get("artifact"), evidence_root)
+        verified.append({**entry, "artifact": original})
+    return {**value, "entries": verified}
+
+
 def evaluate(registry, run, evidence_root, expected_commit=None, now=None):
     """Return a complete honest report; schema/provenance failures are NO-GO."""
     now = now or datetime.now(timezone.utc)
@@ -230,7 +257,9 @@ def main():
     parser.add_argument("--commit")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--dashboard", type=Path)
+    parser.add_argument("--history", type=Path)
     args = parser.parse_args()
+    checked_history = None
     try:
         if args.command == "gate":
             require(args.commit is not None and bool(SHA.fullmatch(args.commit)), "gate requires --commit with the expected revision")
@@ -243,6 +272,16 @@ def main():
             require(args.run is not None, "--run is required")
             report = evaluate(registry, json.loads(args.run.read_text()),
                               args.evidence_root, args.commit)
+            if args.history:
+                history_bytes = args.history.read_bytes()
+                checked_history = verified_history(json.loads(history_bytes), args.evidence_root)
+                report["evidenceHistory"] = {
+                    "verifiedReceipts": len(checked_history["entries"]),
+                    "unverifiedObservationTimes": sum(entry["observedAt"] is None
+                                                       for entry in checked_history["entries"]),
+                    "inputSha256": hashlib.sha256(history_bytes).hexdigest(),
+                    "qualifiesCurrentCandidate": False,
+                }
     except (EvidenceError, ValueError, OSError) as error:
         report = {"verdict": "NO_GO", "validationError": str(error), "releaseAccepted": False}
     output = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
@@ -252,7 +291,7 @@ def main():
     if args.dashboard:
         from quality_lab_dashboard import render
         args.dashboard.parent.mkdir(parents=True, exist_ok=True)
-        args.dashboard.write_text(render(report))
+        args.dashboard.write_text(render(report, checked_history))
     print(output, end="")
     if report.get("validationError") or args.command == "gate" and report.get("verdict") != "GO":
         return 1

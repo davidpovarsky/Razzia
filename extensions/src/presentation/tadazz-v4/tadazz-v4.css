@@ -2224,7 +2224,8 @@
 }
 .tzv4-stage:not([data-original-family]) .answers.text-answers.recap-answers {
   top: 266px;
-  bottom: 155px;
+  /* Leave the lower stage for the story connection and authored title/subtitle. */
+  bottom: 335px;
 }
 .tzv4-stage:not([data-original-family]) .answers.text-answers .choice-slot {
   height: 100%;

@@ -181,6 +181,13 @@ export class ExtensionGameSession {
     return this.extras !== null
   }
 
+  hasInterimResultsOptions(): boolean {
+    return (
+      (this.delegate?.getLastCompletedQuestionSummary?.()?.options.length ??
+        0) > 0
+    )
+  }
+
   hasUnresolvedStoryTie(): boolean {
     const summary = this.delegate?.getLastCompletedQuestionSummary?.()
 
@@ -1222,7 +1229,9 @@ export class ExtensionGameSession {
           },
         )
 
-        if (!ok) throw new Error("errors:extensions.sceneSkipFailed")
+        if (!ok) {
+          throw new Error("errors:extensions.sceneSkipFailed")
+        }
 
         this.seq += 1
 

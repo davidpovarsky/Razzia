@@ -146,7 +146,9 @@ export function useStudioPreviewSource() {
   const subject = useWatch({ control, name: "subject" })
   const locale = defaults.presentationLocale ?? i18n.language
   const source = useMemo(() => {
-    if (!extras) return null
+    if (!extras) {
+      return null
+    }
 
     try {
       return provisionalStudioSource(

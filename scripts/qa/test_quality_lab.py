@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from quality_lab import EvidenceError, evaluate, registry_cases
+from quality_lab import EvidenceError, evaluate, registry_cases, verified_history
 from quality_lab_dashboard import render
 
 
@@ -188,6 +188,107 @@ class QualityEvidenceAdmission(unittest.TestCase):
             result = subprocess.run([sys.executable, script, mode, *args], capture_output=True, text=True)
             self.assertEqual(result.returncode, expected_exit, result.stderr)
             self.assertEqual(json.loads(result.stdout)["verdict"], "NO_GO")
+
+
+    def history(self):
+        return {
+            "schemaVersion": 1, "workingSource": self.sha, "qualifiesCurrentCandidate": False,
+            "entries": [{
+                "id": "previous-component", "title": "Earlier independent receipt",
+                "outcome": "PASS at its own source", "source": "d" * 40,
+                "observedAt": self.now.isoformat(), "scope": "Synthetic validator control only",
+                "artifact": dict(self.artifact), "qualifiesCurrentCandidate": False,
+            }],
+        }
+
+    def test_verified_history_does_not_change_scenario_coverage_or_verdict(self):
+        before = self.result()
+        history = verified_history(self.history(), self.root)
+        after = self.result()
+        self.assertEqual(before, after)
+        page = render(after, history)
+        self.assertEqual(page.count('<tr data-status='), 18)
+        self.assertIn('id="evidence-history"', page)
+        self.assertIn('<div class="scroll"><table>', page)
+        self.assertEqual(len(history["entries"]), 1)
+        self.assertEqual(before["coverage"]["executed"], 18)
+
+    def test_history_checks_actual_hash_and_rejects_missing_original(self):
+        history = self.history()
+        (self.root / "original.log").write_text("changed original receipt")
+        with self.assertRaisesRegex(EvidenceError, "readback digest mismatch"):
+            verified_history(history, self.root)
+        (self.root / "original.log").unlink()
+        with self.assertRaisesRegex(EvidenceError, "does not exist"):
+            verified_history(history, self.root)
+
+    def test_history_rejects_duplicate_identity_and_candidate_promotion(self):
+        history = self.history()
+        history["entries"].append(copy.deepcopy(history["entries"][0]))
+        with self.assertRaisesRegex(EvidenceError, "Duplicate history"):
+            verified_history(history, self.root)
+        for outer in (True, False):
+            history = self.history()
+            target = history if outer else history["entries"][0]
+            target["qualifiesCurrentCandidate"] = True
+            with self.assertRaisesRegex(EvidenceError, "cannot qualify"):
+                verified_history(history, self.root)
+
+    def test_history_keeps_path_and_timezone_guards(self):
+        for path in ("../original.log", "/etc/passwd"):
+            history = self.history()
+            history["entries"][0]["artifact"]["path"] = path
+            with self.assertRaisesRegex(EvidenceError, "Artifact path"):
+                verified_history(history, self.root)
+        history = self.history()
+        history["entries"][0]["observedAt"] = "2026-12-07T08:00:00+02:00"
+        with self.assertRaisesRegex(EvidenceError, "UTC timestamp"):
+            verified_history(history, self.root)
+
+    def test_history_content_is_escaped_and_cannot_inject_scenario_rows(self):
+        history = self.history()
+        history["entries"][0]["title"] = '<tr data-status="PASS"><script>bad()</script>'
+        page = render(self.result(), verified_history(history, self.root))
+        self.assertEqual(page.count('<tr data-status='), 18)
+        self.assertNotIn("<script>bad()", page)
+        self.assertIn("&lt;script&gt;bad()", page)
+
+    def test_history_retains_explicit_unknown_time_without_inventing_observation(self):
+        history = self.history()
+        history["entries"][0]["observedAt"] = None
+        checked = verified_history(history, self.root)
+        self.assertIsNone(checked["entries"][0]["observedAt"])
+        page = render(self.result(), checked)
+        self.assertIn("observation time is unverified for 1 receipts", page)
+        self.assertIn("Unverified", page)
+        del history["entries"][0]["observedAt"]
+        with self.assertRaisesRegex(EvidenceError, "observation time must be explicit"):
+            verified_history(history, self.root)
+
+    def test_history_cli_verifies_receipts_and_fails_closed_on_tamper(self):
+        registry, run, history, dashboard = (self.root / name for name in
+                                            ("registry.json", "run.json", "history.json", "dashboard.html"))
+        registry.write_text(json.dumps(self.registry))
+        run.write_text(json.dumps(self.run))
+        history.write_text(json.dumps(self.history()))
+        args = [sys.executable, str(Path(__file__).with_name("quality_lab.py")), "report",
+                "--registry", str(registry), "--run", str(run), "--history", str(history),
+                "--evidence-root", str(self.root), "--commit", self.sha, "--dashboard", str(dashboard)]
+        result = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["coverage"]["inventory"], 18)
+        self.assertEqual(report["evidenceHistory"]["verifiedReceipts"], 1)
+        self.assertFalse(report["evidenceHistory"]["qualifiesCurrentCandidate"])
+        self.assertIn('id="evidence-history"', dashboard.read_text())
+        payload = self.history()
+        payload["entries"][0]["artifact"]["sha256"] = "0" * 64
+        history.write_text(json.dumps(payload))
+        result = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["verdict"], "NO_GO")
+        self.assertIn("readback digest mismatch", result.stdout)
+        self.assertNotIn('id="evidence-history"', dashboard.read_text())
 
 
 if __name__ == "__main__":

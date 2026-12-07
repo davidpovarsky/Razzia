@@ -39,13 +39,17 @@ export const loadBranding = async (): Promise<BrandingTheme | null> => {
 
 // Pair configurable brand surfaces with readable text; an explicit foreground wins.
 const readableForeground = (background: string): string | undefined => {
-  if (!CSS.supports("color", background)) return
+  if (!CSS.supports("color", background)) {
+    return
+  }
 
   const canvas = document.createElement("canvas")
   canvas.width = canvas.height = 1
   const context = canvas.getContext("2d", { willReadFrequently: true })
 
-  if (!context) return
+  if (!context) {
+    return
+  }
 
   context.fillStyle = background
   context.fillRect(0, 0, 1, 1)
@@ -59,7 +63,9 @@ const readableForeground = (background: string): string | undefined => {
   const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
   const inkLuminance = 0.010491254104434765 // #21152d
 
-  if ((luminance + 0.05) / (inkLuminance + 0.05) >= 4.5) return "#21152d"
+  if ((luminance + 0.05) / (inkLuminance + 0.05) >= 4.5) {
+    return "#21152d"
+  }
 
   return 1.05 / (luminance + 0.05) >= 4.5 ? "#fff" : "#000"
 }
@@ -84,8 +90,9 @@ export const applyBranding = (theme: BrandingTheme | null): void => {
       if (color && !theme.colors[`${name}-foreground`]) {
         const foreground = readableForeground(color)
 
-        if (foreground)
+        if (foreground) {
           root.style.setProperty(`--color-${name}-foreground`, foreground)
+        }
       }
     }
   }
@@ -94,11 +101,12 @@ export const applyBranding = (theme: BrandingTheme | null): void => {
     root.style.setProperty(`--color-answer-${index + 1}`, color)
     const foreground = readableForeground(color)
 
-    if (foreground && !theme.colors?.[`answer-${index + 1}-foreground`])
+    if (foreground && !theme.colors?.[`answer-${index + 1}-foreground`]) {
       root.style.setProperty(
         `--color-answer-${index + 1}-foreground`,
         foreground,
       )
+    }
   })
 
   if (theme.font) {

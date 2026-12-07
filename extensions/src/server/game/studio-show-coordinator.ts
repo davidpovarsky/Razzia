@@ -16,6 +16,7 @@ export interface StudioCoordinatorCallbacks {
   onShowCompletedQuestionResults?: (questionIndex: number) => void
   onFinish: (authoredClosingStartedAt?: number) => void
   onBroadcastState: () => void
+  minimumSceneHoldMs?: (scene: SceneConfig | undefined) => number
 }
 
 export interface StudioShowCoordinatorOptions {
@@ -147,7 +148,9 @@ export class StudioShowCoordinator {
 
     const step = this.runner.jumpTo(stepIndex)
 
-    if (!step) return false
+    if (!step) {
+      return false
+    }
 
     cancelRoundWork()
     this.clearTimer()
@@ -168,10 +171,7 @@ export class StudioShowCoordinator {
       this.phase = "scene"
 
       if (step.advanceMode !== "manual") {
-        this.scheduleAutoAdvance(
-          step.safetyTimeoutMs ?? step.durationMs,
-          this.epoch,
-        )
+        this.scheduleAutoAdvance(this.sceneAutoAdvanceDelayMs(step), this.epoch)
       }
 
       this.callbacks.onBroadcastState()
@@ -287,6 +287,21 @@ export class StudioShowCoordinator {
     this.timerRemainingMs = null
   }
 
+  private minimumSceneHoldMs(step: TimelineStepState): number {
+    if (step.advanceMode === "manual") {
+      return 0
+    }
+
+    return this.callbacks.minimumSceneHoldMs?.(step.scene) ?? 0
+  }
+
+  private sceneAutoAdvanceDelayMs(step: TimelineStepState): number {
+    return Math.max(
+      step.safetyTimeoutMs ?? step.durationMs,
+      this.minimumSceneHoldMs(step),
+    )
+  }
+
   private scheduleAutoAdvance(durationMs: number, expectedEpoch: number): void {
     this.clearTimer()
     this.timerRemainingMs = durationMs
@@ -387,10 +402,7 @@ export class StudioShowCoordinator {
       this.phase = "scene"
 
       if (step.advanceMode === "auto" || step.advanceMode === "onMediaEnd") {
-        this.scheduleAutoAdvance(
-          step.safetyTimeoutMs ?? step.durationMs,
-          this.epoch,
-        )
+        this.scheduleAutoAdvance(this.sceneAutoAdvanceDelayMs(step), this.epoch)
       }
 
       this.callbacks.onBroadcastState()
@@ -455,6 +467,21 @@ export class StudioShowCoordinator {
       return false
     }
 
+    if (mediaId !== undefined && activeStep) {
+      const remainingHoldMs =
+        this.minimumSceneHoldMs(activeStep) - this.getSceneElapsedMs()
+
+      if (remainingHoldMs > 0) {
+        // A verified media completion is automatic. Finish the same percentage
+        // phase first; explicit host Next still uses the immediate path below.
+        this.scheduleAutoAdvance(remainingHoldMs, this.epoch)
+        this.seq += 1
+        this.callbacks.onBroadcastState()
+
+        return true
+      }
+    }
+
     this.clearTimer()
 
     const { step, done } = this.runner.advance()
@@ -485,10 +512,7 @@ export class StudioShowCoordinator {
       this.phase = "scene"
 
       if (step.advanceMode === "auto" || step.advanceMode === "onMediaEnd") {
-        this.scheduleAutoAdvance(
-          step.safetyTimeoutMs ?? step.durationMs,
-          this.epoch,
-        )
+        this.scheduleAutoAdvance(this.sceneAutoAdvanceDelayMs(step), this.epoch)
       }
 
       this.callbacks.onBroadcastState()
@@ -570,10 +594,7 @@ export class StudioShowCoordinator {
       this.phase = "scene"
 
       if (step.advanceMode === "auto" || step.advanceMode === "onMediaEnd") {
-        this.scheduleAutoAdvance(
-          step.safetyTimeoutMs ?? step.durationMs,
-          this.epoch,
-        )
+        this.scheduleAutoAdvance(this.sceneAutoAdvanceDelayMs(step), this.epoch)
       }
 
       this.callbacks.onBroadcastState()
@@ -619,7 +640,10 @@ export class StudioShowCoordinator {
           this.startedAt = Date.now()
 
           if (step.advanceMode === "auto") {
-            this.scheduleAutoAdvance(step.durationMs, this.epoch)
+            this.scheduleAutoAdvance(
+              this.sceneAutoAdvanceDelayMs(step),
+              this.epoch,
+            )
           }
 
           this.callbacks.onBroadcastState()
@@ -675,10 +699,7 @@ export class StudioShowCoordinator {
       this.phase = "scene"
 
       if (step.advanceMode === "auto" || step.advanceMode === "onMediaEnd") {
-        this.scheduleAutoAdvance(
-          step.safetyTimeoutMs ?? step.durationMs,
-          this.epoch,
-        )
+        this.scheduleAutoAdvance(this.sceneAutoAdvanceDelayMs(step), this.epoch)
       }
 
       this.callbacks.onBroadcastState()
@@ -713,7 +734,7 @@ export class StudioShowCoordinator {
       totalSteps: step.total,
       advance: step.advanceMode,
       startedAt: this.startedAt,
-      durationMs: step.durationMs,
+      durationMs: Math.max(step.durationMs, this.minimumSceneHoldMs(step)),
       epoch: this.epoch,
       seq: this.seq,
       scene: step.scene,

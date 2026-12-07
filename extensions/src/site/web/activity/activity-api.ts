@@ -37,8 +37,11 @@ export function activityQuery(
   extra: Record<string, string | undefined> = {},
 ) {
   const query = new URLSearchParams()
-  for (const [key, value] of Object.entries({ ...filters, ...extra }))
-    if (value !== undefined && value !== "") query.set(key, String(value))
+  for (const [key, value] of Object.entries({ ...filters, ...extra })) {
+    if (value !== undefined && value !== "") {
+      query.set(key, String(value))
+    }
+  }
 
   return query.toString()
 }
@@ -55,13 +58,16 @@ export async function rawActivityRequest(
   path: string,
   options: RequestInit = {},
 ) {
-  if (!path.startsWith("/api/activity/"))
+  if (!path.startsWith("/api/activity/")) {
     throw new Error("Invalid activity path")
+  }
 
   const headers = new Headers(options.headers)
   const token = getToken()
 
-  if (token) headers.set("Authorization", `Bearer ${token}`)
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`)
+  }
 
   const response = await fetch(path, {
     ...options,
@@ -70,8 +76,9 @@ export async function rawActivityRequest(
     cache: "no-store",
   })
 
-  if (!response.ok)
+  if (!response.ok) {
     throw new SiteApiError(response.status, "activity-request-failed")
+  }
 
   return response
 }
@@ -82,8 +89,9 @@ export function mergeActivityEvents(
   limit = 200,
 ): ActivityEvent[] {
   const records = new Map<string, ActivityEvent>()
-  for (const event of [...current, ...incoming])
+  for (const event of [...current, ...incoming]) {
     records.set(event.eventId, event)
+  }
 
   return [...records.values()]
     .sort((a, b) => b.sequence - a.sequence)
@@ -105,7 +113,9 @@ export function activityFrames(buffer: string): {
       .map((line) => line.slice(5).trimStart())
       .join("\n")
 
-    if (!data) continue
+    if (!data) {
+      continue
+    }
 
     try {
       const item = JSON.parse(data) as ActivityStreamMessage
@@ -114,8 +124,9 @@ export function activityFrames(buffer: string): {
         ["event", "heartbeat", "reset"].includes(item.type) &&
         /^\d+$/u.test(item.cursor) &&
         typeof item.generatedAt === "string"
-      )
+      ) {
         messages.push(item)
+      }
     } catch {
       /* Ignore an incomplete/invalid server frame; never render raw text. */
     }
@@ -143,14 +154,17 @@ export function calendarDateUtc(
   timezone: string,
   nextDay = false,
 ): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) throw new Error("Invalid date")
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
+    throw new Error("Invalid date")
+  }
 
   const [year, month, day] = value.split("-").map(Number)
   const target = Date.UTC(year, month - 1, day + (nextDay ? 1 : 0))
   const checked = new Date(Date.UTC(year, month - 1, day))
 
-  if (checked.toISOString().slice(0, 10) !== value)
+  if (checked.toISOString().slice(0, 10) !== value) {
     throw new Error("Invalid date")
+  }
 
   let candidate = target
   const formatter = new Intl.DateTimeFormat("en-CA", {
@@ -177,7 +191,9 @@ export function calendarDateUtc(
     )
     const correction = target - displayed
 
-    if (!correction) break
+    if (!correction) {
+      break
+    }
 
     candidate += correction
   }
@@ -208,7 +224,9 @@ export function activityDate(
   timezone: string,
   locale: string,
 ) {
-  if (!value) return "—"
+  if (!value) {
+    return "—"
+  }
 
   try {
     return new Intl.DateTimeFormat(locale, {

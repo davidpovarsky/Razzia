@@ -113,10 +113,14 @@ const QuizzEditorSidebar = () => {
   useLayoutEffect(() => {
     const element = timelineScroller.current
 
-    if (!element) return
+    if (!element) {
+      return
+    }
 
     const restore = () => {
-      if (element.clientHeight > 0) element.scrollTop = timelineScroll.current
+      if (element.clientHeight > 0) {
+        element.scrollTop = timelineScroll.current
+      }
     }
     restore()
     // A compact drawer or desktop docking can initially mount hidden.
@@ -167,8 +171,9 @@ const QuizzEditorSidebar = () => {
       <div
         ref={timelineScroller}
         onScroll={(event) => {
-          if (event.currentTarget.clientHeight > 0)
+          if (event.currentTarget.clientHeight > 0) {
             timelineScroll.current = event.currentTarget.scrollTop
+          }
         }}
         className="studio-next-timeline-scroll flex min-h-0 flex-1 flex-col"
       >

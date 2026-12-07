@@ -1,7 +1,6 @@
 {
   "required_status_checks": {
     "strict": true,
-    "contexts": [],
     "checks": [
       {
         "context": "E2E / answers-only-normal",
@@ -93,6 +92,10 @@
       },
       {
         "context": "Quality Lab original Socket.IO protocol",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab production-major runtime / Node 24.22.1 x64",
         "app_id": 15368
       },
       {

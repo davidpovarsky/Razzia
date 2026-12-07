@@ -1032,6 +1032,7 @@
       "independentHelp": "この画面ではテーマの背景を継承しません。ゲームのロジックは共通です。"
     },
     "title": "ショーのテーマ",
+    "version": "テーマのバージョン",
     "classicDescription": "現在のGoldyショーの動きと素材をそのまま使用します。",
     "default": "テーマの既定値",
     "inherited": "ショーから継承",

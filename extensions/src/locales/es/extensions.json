@@ -1032,6 +1032,7 @@
       "independentHelp": "Esta pantalla no hereda el fondo del tema. La lógica del juego sigue siendo compartida."
     },
     "title": "Tema del espectáculo",
+    "version": "Versión del tema",
     "classicDescription": "El espectáculo Goldy actual con sus movimientos y recursos originales.",
     "default": "Valor del tema",
     "inherited": "Heredado del espectáculo",

@@ -698,10 +698,13 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       aside.locator('[data-testid^="editor-question-card-"]'),
     ).toHaveCount(3)
     await expect(aside.getByTestId("editor-scene-card")).toHaveCount(2)
+    await expect(
+      questionCard(page, 1).getByTestId("editor-question-select"),
+    ).toHaveAttribute("aria-label", "Original Q2")
     const cardToDelete = questionCard(page, 2)
     await expect(
       cardToDelete.getByTestId("editor-question-select"),
-    ).toHaveAttribute("aria-label", "Original Q2")
+    ).toHaveAttribute("aria-label", "Original Q2 (Copy)")
     await cardToDelete.hover()
     await cardToDelete
       .locator(`button[aria-label="${t("quizz:question.deleteQuestion")}"]`)

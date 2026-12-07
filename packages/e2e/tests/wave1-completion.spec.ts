@@ -167,8 +167,14 @@ test.describe("Wave 1 Acceptance: Studio Navigation, Launch Protection & Live Ga
     await expect(
       page
         .getByTestId("studio-scene-preview-stage")
+        .getByTestId("tadazz-intro-screen")
         .locator('[data-studio-element="title"]'),
     ).toHaveText("Welcome to TADA Studio Show")
+    await expect(
+      page
+        .getByTestId("studio-scene-preview-stage")
+        .getByTestId("tadazz-intro-screen"),
+    ).toHaveClass(/\bis-visible\b/u)
     await expect(page.getByTestId("studio-scene-preview-stage")).toBeVisible()
     await saveScreenshot(page, "01_studio_scene_editor.png")
 

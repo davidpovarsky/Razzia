@@ -23,7 +23,9 @@ export function OccasionCards() {
           {featuredOccasions.map((occasion) => {
             const game = occasionCoverGame(occasion, galleryCatalogue)
 
-            if (!game) return null
+            if (!game) {
+              return null
+            }
 
             return (
               <article key={occasion.id} className="catalogue-card-layout">

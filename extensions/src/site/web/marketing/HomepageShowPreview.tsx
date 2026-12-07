@@ -54,11 +54,15 @@ function FitText({
     const container = box.current
     const span = text.current
 
-    if (!container || !span) return
+    if (!container || !span) {
+      return
+    }
 
     let cancelled = false
     const fit = () => {
-      if (cancelled || !container.clientWidth || !container.clientHeight) return
+      if (cancelled || !container.clientWidth || !container.clientHeight) {
+        return
+      }
 
       let low = 10
       let high = Math.min(limit, Math.max(10, container.clientHeight))
@@ -69,9 +73,11 @@ function FitText({
         if (
           span.scrollHeight <= container.clientHeight &&
           span.scrollWidth <= container.clientWidth
-        )
+        ) {
           low = candidate
-        else high = candidate
+        } else {
+          high = candidate
+        }
       }
       span.style.fontSize = Math.max(10, Math.floor(low * scale)) + "px"
     }
@@ -111,14 +117,18 @@ export function HomepageShowPreview() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const update = () => {
-      if (motion.matches) setPaused(true)
+      if (motion.matches) {
+        setPaused(true)
+      }
     }
     motion.addEventListener("change", update)
 
     return () => motion.removeEventListener("change", update)
   }, [])
   useEffect(() => {
-    if (paused) return
+    if (paused) {
+      return
+    }
 
     let last = performance.now()
     const timer = window.setInterval(() => {
@@ -126,8 +136,9 @@ export function HomepageShowPreview() {
       const delta = now - last
       last = now
 
-      if (!document.hidden)
+      if (!document.hidden) {
         setElapsed((value) => (value + Math.min(delta, 250)) % LOOP_MS)
+      }
     }, 80)
 
     return () => window.clearInterval(timer)

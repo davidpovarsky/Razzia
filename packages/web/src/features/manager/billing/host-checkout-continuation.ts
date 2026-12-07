@@ -22,7 +22,9 @@ export function readHostCheckout(
   accountId: string,
   now = Date.now(),
 ): HostCheckoutContinuation | null {
-  if (!safeId.test(accountId)) return null
+  if (!safeId.test(accountId)) {
+    return null
+  }
 
   try {
     const value = JSON.parse(
@@ -38,8 +40,9 @@ export function readHostCheckout(
       !Number.isFinite(value.createdAt) ||
       value.createdAt > now ||
       now - value.createdAt > hostCheckoutLifetime
-    )
+    ) {
       return null
+    }
 
     return value
   } catch {
@@ -58,8 +61,9 @@ export function rememberHostCheckout(
     !safeId.test(accountId) ||
     !safeId.test(quizId) ||
     !validCheckoutTransaction(transactionId)
-  )
+  ) {
     return
+  }
 
   try {
     store?.setItem(
