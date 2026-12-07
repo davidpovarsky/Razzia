@@ -1,6 +1,10 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
 import content from "./celebration-game-content.json" with { type: "json" }
 import { poll, quiz } from "./public-demo-authoring"
+import {
+  CELEBRATION_COVER_VERSION,
+  celebrationCover,
+} from "../show-themes/celebration-cover-art"
 
 export const celebrationGames = content
 
@@ -133,9 +137,17 @@ export function celebrationShow(
     format: "tada-show",
     version: 1,
     title: game.title,
-    posterUrl: `/tadazz-show/gallery/${game.id}-backdrop.png`,
+    posterUrl:
+      celebrationCover(game.id)?.url ??
+      `/tadazz-show/gallery/${game.id}-backdrop.png`,
     baseGameMode: "quiz",
-    defaults: { showTheme: { id: game.id, version: "1.0.0", overrides: {} } },
+    defaults: {
+      showTheme: {
+        id: game.id,
+        version: CELEBRATION_COVER_VERSION,
+        overrides: {},
+      },
+    },
     settings: [],
     cards,
     ...(editable

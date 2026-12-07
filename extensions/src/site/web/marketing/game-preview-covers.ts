@@ -1,4 +1,5 @@
 // Native game-frame previews and approved theme artwork.
+import { celebrationCover } from "../../../core/show-themes/celebration-cover-art"
 const covers = new Set<string>([
   "around-the-world",
   "birthday-quiz",
@@ -24,6 +25,9 @@ const covers = new Set<string>([
   "work-quiz",
 ])
 export function gamePreviewCover(id: string): string | undefined {
+  const celebrationArtwork = celebrationCover(id)
+  if (celebrationArtwork) return celebrationArtwork.url
+
   if (id === "classroom") {
     return "/tadazz-show/school-files/poster.png"
   }

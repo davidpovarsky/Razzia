@@ -1,0 +1,38 @@
+[
+  {
+    "id": "perfect-pair",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+    "sha256": "f7f0decfab7513e5a341cea4cb3952d17517a98aeef8a7eca0305502cd0305d2",
+    "bytes": 120914,
+    "width": 836,
+    "height": 470,
+    "source_sha256": "23cc5053f9914cc13ff673f72d0178199a2bb974aee119f11789b0c10e9930a0"
+  },
+  {
+    "id": "birthday-spotlight",
+    "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+    "sha256": "d77bf800f084bf30b053fa567e36837da94ced99eaf81f2cd4d0f1e1bd8311f6",
+    "bytes": 107834,
+    "width": 836,
+    "height": 471,
+    "source_sha256": "9c601019cc55dabd7af439914539720de98191b175cc6046dfb3be7ae8fb7b15"
+  },
+  {
+    "id": "through-the-years",
+    "url": "/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+    "sha256": "22114b7fc3adbc19c24c095123ceef3440a894c6d528e38896145ef906da99c6",
+    "bytes": 139204,
+    "width": 836,
+    "height": 471,
+    "source_sha256": "a4dfe3acc40205b307d70fe62df2a9ce759de7e8a0a572e91ded526e538e0f0a"
+  },
+  {
+    "id": "the-big-12",
+    "url": "/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+    "sha256": "591e3956bfea1074d60e1ea705b1ce808f9428eae69592dfc97dfba4a80ab478",
+    "bytes": 98016,
+    "width": 836,
+    "height": 470,
+    "source_sha256": "224b70a00a682f0e4a304f0bbfc698882f0b470f7c24e3bc9b22ca30f0a42f46"
+  }
+]

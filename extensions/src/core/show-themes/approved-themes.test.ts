@@ -45,11 +45,15 @@ describe("approved image-based theme revisions", () => {
       Object.entries(actual).filter(([key]) => key in deployed.hashes),
     )
     expect(existing).toEqual(deployed.hashes)
-    const additions = Object.keys(actual).filter((key) => !(key in deployed.hashes))
+    const additions = Object.keys(actual).filter(
+      (key) => !(key in deployed.hashes),
+    )
     expect(additions.sort()).toEqual(
       celebrationGames.map((game) => game.id + "@1.0.0").sort(),
     )
-    expect(showThemeRegistry.list()).toHaveLength(32 + celebrationGames.length)
+    expect(showThemeRegistry.list()).toHaveLength(
+      32 + 2 * celebrationGames.length,
+    )
     const latest = showThemeRegistry.listLatest()
     expect(latest).toHaveLength(25 + celebrationGames.length)
     expect(new Set(latest.map((theme) => theme.id)).size).toBe(latest.length)
@@ -57,7 +61,11 @@ describe("approved image-based theme revisions", () => {
       latest
         .filter((theme) => theme.version === "1.1.0")
         .map((theme) => theme.id),
-    ).toEqual(["family-mixup", ...families])
+    ).toEqual([
+      "family-mixup",
+      ...celebrationGames.map((game) => game.id),
+      ...families,
+    ])
     expect(showThemeRegistry.get("crystal-future", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("carnival-pop", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("family-mixup", "1.1.0")).toBeDefined()
