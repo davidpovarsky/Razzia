@@ -3,6 +3,7 @@ import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
 import type { CheckoutRequest } from "../checkout"
 import { CheckoutRecovery } from "../checkout-recovery"
+import { ReconciliationQueue } from "../reconciliation-queue"
 import type { BillingConfig } from "../config"
 import type { BillingDatabase } from "../database"
 import { BillingError } from "../errors"
@@ -47,6 +48,7 @@ export class CreemBilling {
   private readonly db: BillingDatabase
   private readonly config: BillingConfig
   private readonly recovery: CheckoutRecovery
+  private readonly reconciliation: ReconciliationQueue
 
   constructor(
     db: BillingDatabase,
@@ -56,6 +58,7 @@ export class CreemBilling {
     this.db = db
     this.config = config
     this.recovery = new CheckoutRecovery(db)
+    this.reconciliation = new ReconciliationQueue(db)
     this.client = new CreemClient(config, request)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_creem_checkouts (
       checkout_id TEXT PRIMARY KEY, intent_id TEXT NOT NULL UNIQUE REFERENCES billing_intents(id),
@@ -302,15 +305,7 @@ export class CreemBilling {
     }
   }
   async reconcile(tenantId: string) {
-    const rows = this.db.sql
-      .prepare(
-        `SELECT id,transaction_id FROM billing_intents WHERE tenant_id=? AND completed=0
-      AND price_id LIKE 'prod_%' ORDER BY created_at DESC LIMIT 20`,
-      )
-      .all(tenantId) as unknown as Array<{
-      id: string
-      transaction_id: string | null
-    }>
+    const rows = this.reconciliation.take(tenantId, "creem")
     // Sequential provider requests bound the reconciliation request rate.
     let failure: Error | undefined = undefined
     // oxlint-disable no-await-in-loop -- Sequential bounded provider recovery/status requests.

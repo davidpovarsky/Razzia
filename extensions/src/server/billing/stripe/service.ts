@@ -3,6 +3,7 @@ import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
 import type { CheckoutRequest } from "../checkout"
 import { CheckoutRecovery } from "../checkout-recovery"
+import { ReconciliationQueue } from "../reconciliation-queue"
 import type { BillingDatabase } from "../database"
 import { BillingError } from "../errors"
 import type { IntentRow } from "../paddle/transactions"
@@ -52,6 +53,7 @@ export class StripeBilling {
   private readonly db: BillingDatabase
   readonly config: StripeBillingConfig
   private readonly recovery: CheckoutRecovery
+  private readonly reconciliation: ReconciliationQueue
 
   constructor(
     db: BillingDatabase,
@@ -61,6 +63,7 @@ export class StripeBilling {
     this.db = db
     this.config = config
     this.recovery = new CheckoutRecovery(db)
+    this.reconciliation = new ReconciliationQueue(db)
     this.client = new StripeBillingClient(config, request)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_stripe_sessions (
       session_id TEXT PRIMARY KEY, intent_id TEXT UNIQUE NOT NULL REFERENCES billing_intents(id),
@@ -840,14 +843,7 @@ export class StripeBilling {
     }
   }
   async reconcile(tenantId: string) {
-    const rows = this.db.sql
-      .prepare(
-        `SELECT i.id,i.transaction_id FROM billing_intents i JOIN billing_stripe_intents s ON s.intent_id=i.id WHERE i.tenant_id=? AND i.completed=0 ORDER BY i.created_at DESC LIMIT 20`,
-      )
-      .all(tenantId) as unknown as Array<{
-      id: string
-      transaction_id: string | null
-    }>
+    const rows = this.reconciliation.take(tenantId, "stripe")
     let failure: Error | undefined = undefined
     // oxlint-disable no-await-in-loop -- Sequential bounded provider recovery/status requests.
     for (const row of rows) {
