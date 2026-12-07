@@ -6,6 +6,9 @@ import { createAdaptorServer } from "@hono/node-server"
 import { app, createSocketServer } from "../../packages/socket/src/app"
 import { initConfig } from "../../packages/socket/src/services/config"
 import { checkAccountConfiguration } from "../../packages/socket/src/services/account-db"
+import Registry from "../../packages/socket/src/services/registry"
+import { stopAccountActivityReconciliation } from "../../packages/socket/src/services/activity-reconcile"
+import { stopActivity } from "../../packages/socket/src/services/activity-runtime"
 
 const root = process.env.CONFIG_PATH
 
@@ -57,6 +60,10 @@ server.listen(Number(process.env.SOCKET_PORT), "127.0.0.1", () =>
   console.log("Isolated site QA server ready"),
 )
 const stop = () => {
+  // Match the original process lifecycle before transport disconnect handlers.
+  Registry.getInstance().cleanup()
+  stopAccountActivityReconciliation()
+  stopActivity()
   io.close()
   server.close()
   process.exit(0)
