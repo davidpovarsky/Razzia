@@ -103,6 +103,9 @@ export function MarketingSite() {
   const [selected, setSelected] = useState(() =>
     selectedCatalogueGame(window.location.search),
   )
+  const visibleAudience = selected.audience.filter(
+    (item) => item !== "Schools" && item !== "Children",
+  )
   const [installing, setInstalling] = useState<string | null>(null)
   const [installError, setInstallError] = useState("")
   const [menu, setMenu] = useState(false)
@@ -508,11 +511,13 @@ export function MarketingSite() {
                   <p className="product-customise-note">
                     {t("Play as it is, or personalise it for your occasion.")}
                   </p>
-                  <div className="catalogue-product-audience">
-                    {selected.audience.map((item) => (
-                      <span key={item}>{t(item)}</span>
-                    ))}
-                  </div>
+                  {visibleAudience.length > 0 && (
+                    <div className="catalogue-product-audience">
+                      {visibleAudience.map((item) => (
+                        <span key={item}>{t(item)}</span>
+                      ))}
+                    </div>
+                  )}
                   <div className="product-actions">
                     <SiteButton
                       className="btn btn-primary"
