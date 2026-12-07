@@ -12,6 +12,7 @@ import {
   createDefaultOverlayAnimation,
 } from "../../../extensions/src/core"
 import { join } from "node:path"
+import { deepStrictEqual } from "node:assert"
 import { skipPlatformOpening } from "@razzia/e2e/utils/manager"
 import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
 import {
@@ -24,6 +25,8 @@ import {
   observeLiveFlow,
   setManualProgression,
 } from "@razzia/e2e/utils/extension-manager"
+const SAVED_OVERLAY_POSITION = Object.freeze({ x: 0.37, y: 0.62 })
+
 const families = [
   "tadazz-classic",
   "tadazz-demo-cosmic",
@@ -149,6 +152,8 @@ async function room(
           createDefaultOverlayAnimation({
             id: "native-edit-overlay",
             label: "Editable overlay",
+            position: SAVED_OVERLAY_POSITION,
+            rotationDeg: 15,
             assetUrl: "/media/native-overlay.json",
             timeBase: "scene",
             durationMs: 10000,
@@ -784,7 +789,7 @@ test("native public lobby reuses the Razzia invitation and QR without management
     await context.close()
   }
 })
-test("native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving", async ({
+test("native overlays preserve saved geometry while allowing selection, style edits and saving", async ({
   page,
   request,
 }, info) => {
@@ -815,51 +820,58 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
       )
     }
   }
+  const selectSavedOverlay = async () => {
+    await openPanel("timeline")
+    const openingCard = page
+      .getByTestId("editor-timeline")
+      .getByTestId("editor-scene-card")
+      .filter({
+        has: page.getByRole("button", {
+          name: "Native overlay controls",
+          exact: true,
+        }),
+      })
+    await expect(openingCard).toHaveCount(1)
+    await expect(openingCard).toHaveAttribute("data-scene-kind", "opening")
+    await openingCard.getByTestId("editor-scene-select").click()
+    await openPanel("edit")
+    await expect(page.getByTestId("scene-title-input")).toHaveValue(
+      "Native overlay controls",
+    )
+    await page.getByTestId("scene-preview-mode-layers").click()
+    const track = page.getByTestId("studio-preview-track-native-edit-overlay")
+    await expect(track).toHaveJSProperty("tagName", "BUTTON")
+    await track.click()
+    await page.getByTestId("studio-preview-scrub-slider").fill("1000")
+    await closeDrawer()
+  }
+  // Studio V5 approval 1221110857236226 item 7 removes every position
+  // authoring path while preserving geometry already stored in old games.
   await page.goto(`/manager/quizz/${game.quizId}`)
-  await openPanel("timeline")
-  const openingCard = page
-    .getByTestId("editor-timeline")
-    .getByTestId("editor-scene-card")
-    .filter({
-      has: page.getByRole("button", {
-        name: "Native overlay controls",
-        exact: true,
-      }),
-    })
-  await expect(openingCard).toHaveCount(1)
-  await expect(openingCard).toHaveAttribute("data-scene-kind", "opening")
-  await openingCard.getByTestId("editor-scene-select").click()
-  await openPanel("edit")
-  await expect(page.getByTestId("scene-title-input")).toHaveValue(
-    "Native overlay controls",
-  )
-  await page.getByTestId("scene-preview-mode-layers").click()
-  const track = page.getByTestId("studio-preview-track-native-edit-overlay")
-  await expect(track).toHaveJSProperty("tagName", "BUTTON")
-  await track.click()
-  const scrub = page.getByTestId("studio-preview-scrub-slider")
-  await scrub.fill("1000")
-  // Close the edit drawer before interacting with the original canvas.
-  await closeDrawer()
-  const overlay = page.getByTestId("cinematic-overlay-native-edit-overlay")
+  await selectSavedOverlay()
+  const stage = page.getByTestId("scene-preview-opening")
+  await expect(stage).toHaveCount(1)
+  const overlay = stage.getByTestId("cinematic-overlay-native-edit-overlay")
+  await expect(overlay).toHaveCount(1)
   await expect(overlay).toBeVisible()
   await expect(overlay).toHaveJSProperty("tagName", "BUTTON")
   await expect(overlay).toHaveAttribute("data-control-source", "razzia")
+  const expectRetainedPosition = async () => {
+    await expect
+      .poll(() =>
+        overlay.evaluate((element) => ({
+          left: element.style.left,
+          top: element.style.top,
+        })),
+      )
+      .toEqual({ left: "37%", top: "62%" })
+  }
+  await expectRetainedPosition()
   await overlay.focus()
   await overlay.press("ArrowRight")
-  await openPanel("edit")
-  await expect(
-    page.getByTestId("studio-overlay-x-native-edit-overlay"),
-  ).toHaveValue("51")
-  await closeDrawer()
-  await overlay.focus()
   await overlay.press("Shift+ArrowDown")
-  await openPanel("edit")
-  await expect(
-    page.getByTestId("studio-overlay-y-native-edit-overlay"),
-  ).toHaveValue("55")
-  await closeDrawer()
-  const plane = await page
+  await expectRetainedPosition()
+  const plane = await stage
     .getByTestId("cinematic-layer-stack-opening")
     .boundingBox()
   const box = await overlay.boundingBox()
@@ -870,47 +882,45 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
   await page.mouse.move(
     plane!.x + plane!.width * 0.65,
     plane!.y + plane!.height * 0.45,
-    {
-      steps: 5,
-    },
+    { steps: 5 },
   )
   await page.mouse.up()
+  await expectRetainedPosition()
+  await expect(
+    overlay.getByTestId("cinematic-overlay-handle-native-edit-overlay"),
+  ).toBeVisible()
+  await expect(overlay).not.toHaveClass(/cursor-move/u)
   await openPanel("edit")
-  await expect
-    .poll(async () =>
-      Number(
-        await page
-          .getByTestId("studio-overlay-x-native-edit-overlay")
-          .inputValue(),
-      ),
-    )
-    .toBeGreaterThanOrEqual(64)
-  expect(
-    Number(
-      await page
-        .getByTestId("studio-overlay-x-native-edit-overlay")
-        .inputValue(),
-    ),
-  ).toBeLessThanOrEqual(66)
-  const y = Number(
-    await page.getByTestId("studio-overlay-y-native-edit-overlay").inputValue(),
+  for (const id of ["x", "y", "reset-center"]) {
+    await expect(
+      page.getByTestId(`studio-overlay-${id}-native-edit-overlay`),
+    ).toHaveCount(0)
+  }
+  const label = page.getByTestId("studio-overlay-label-native-edit-overlay")
+  const width = page.getByTestId("studio-overlay-width-native-edit-overlay")
+  const opacity = page.getByTestId("studio-overlay-opacity-native-edit-overlay")
+  const rotation = page.getByTestId(
+    "studio-overlay-rotation-native-edit-overlay",
   )
-  expect(y).toBeGreaterThanOrEqual(44)
-  expect(y).toBeLessThanOrEqual(46)
+  await expect(width).toHaveValue("28")
+  await expect(rotation).toHaveValue("15")
+  await label.fill("Geometry preserved layer")
+  await width.fill("42")
+  await opacity.fill("70")
+  await closeDrawer()
+  await expectRetainedPosition()
+  await expect
+    .poll(() => overlay.evaluate((element) => element.style.width))
+    .toBe("42%")
+  await expect(overlay).toHaveCSS("opacity", "0.7")
   await expect(page.locator('[data-control-source="standalone"]')).toHaveCount(
     0,
   )
-  await closeDrawer()
-  await page.screenshot({
-    path: info.outputPath("native-overlay-controls.png"),
-  })
   await saveStudioQuiz(page, game.quizId)
   const saved = await request.get(`/api/extensions/quizzes/${game.quizId}`, {
-    headers: {
-      Authorization: `Bearer ${game.token}`,
-    },
+    headers: { Authorization: `Bearer ${game.token}` },
   })
-  expect(saved.ok()).toBe(true)
+  expect(saved.status()).toBe(200)
   const { extras } = (await saved.json()) as {
     extras: import("../../../extensions/src/core").QuizExtrasV2
   }
@@ -918,22 +928,67 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
     string,
     {
       kind: string
-      overlayAnimations: Array<{
-        position: {
-          x: number
-          y: number
-        }
-      }>
+      overlayAnimations?: Array<
+        import("../../../extensions/src/core").CinematicOverlayAnimation
+      >
     }
   >
-  const opening = Object.values(scenes).find(
-    (scene) => scene.kind === "opening",
-  )
-
-  if (!opening) {
-    throw new Error("Saved opening is missing")
+  const overlays = Object.values(scenes)
+    .filter((scene) => scene.kind === "opening")
+    .flatMap((scene) => scene.overlayAnimations ?? [])
+    .filter((item) => item.id === "native-edit-overlay")
+  expect(overlays).toHaveLength(1)
+  const [savedOverlay] = overlays
+  const assertSavedPosition = (position: unknown) =>
+    deepStrictEqual(
+      position,
+      SAVED_OVERLAY_POSITION,
+      "Saved overlay geometry must remain unchanged",
+    )
+  assertSavedPosition(savedOverlay.position)
+  expect(savedOverlay.widthPct).toBe(42)
+  expect(savedOverlay.opacity).toBe(0.7)
+  expect(savedOverlay.rotationDeg).toBe(15)
+  expect(savedOverlay.label).toBe("Geometry preserved layer")
+  // These isolated response mutations prove this exact saved-position oracle
+  // rejects movement, silent recentering and loss; they do not mutate a server.
+  for (const mutatedPosition of [
+    { x: 0.38, y: 0.62 },
+    { x: 0.5, y: 0.5 },
+    undefined,
+  ]) {
+    expect(() => assertSavedPosition(mutatedPosition)).toThrow()
   }
-
-  expect(opening.overlayAnimations[0].position.x).toBeCloseTo(0.65, 1)
-  expect(opening.overlayAnimations[0].position.y).toBeCloseTo(0.45, 1)
+  await page.reload()
+  await selectSavedOverlay()
+  await expectRetainedPosition()
+  await openPanel("edit")
+  await expect(label).toHaveValue("Geometry preserved layer")
+  await expect(width).toHaveValue("42")
+  await expect(opacity).toHaveValue("70")
+  await expect(rotation).toHaveValue("15")
+  await closeDrawer()
+  await expectRetainedPosition()
+  await page.screenshot({
+    path: info.outputPath("native-overlay-controls.png"),
+  })
+  await info.attach("native-overlay-geometry.json", {
+    body: JSON.stringify(
+      {
+        authorityTask: "1221110857236226",
+        authorityItem: 7,
+        savedPosition: savedOverlay.position,
+        savedWidthPct: savedOverlay.widthPct,
+        savedOpacity: savedOverlay.opacity,
+        savedRotationDeg: savedOverlay.rotationDeg,
+        keyboardAndPointerMovedGeometry: false,
+        actualSaveAndReload: true,
+        serializedPositionNegativeControlsDetected: 3,
+        physicalSafari: false,
+      },
+      null,
+      2,
+    ),
+    contentType: "application/json",
+  })
 })
