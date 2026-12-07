@@ -211,7 +211,10 @@ export default async function seedTzilaShow(config: FullConfig) {
 
     const mode = await api.get("/api/auth/mode")
     assert.equal(mode.status(), 200)
-    assert.deepEqual(await mode.json(), { accountsEnabled: false })
+    assert.deepEqual(await mode.json(), {
+      accountsEnabled: false,
+      socialProviders: [],
+    })
     const login = await api.post("/api/auth/manager", {
       data: { password: MANAGER_PASSWORD },
     })
