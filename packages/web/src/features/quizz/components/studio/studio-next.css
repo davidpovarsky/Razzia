@@ -1107,7 +1107,8 @@ body:has(.studio-next)
     margin-inline-end: auto;
     font-size: 10px;
   }
-  .studio-next :is(.ux-editor-primary, .ux-editor-secondary) {
+  :is(.studio-next, .studio-embedded)
+    :is(.ux-editor-primary, .ux-editor-secondary) {
     padding: 7px 9px;
     font-size: 11px;
     min-height: 33px;
