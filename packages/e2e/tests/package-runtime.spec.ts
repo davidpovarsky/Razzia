@@ -1,6 +1,6 @@
 /* oxlint-disable no-await-in-loop -- Real install and scene transitions must be verified sequentially. */
 /* oxlint-disable typescript/no-non-null-assertion -- Expected successful fixtures/frames are asserted before indexed use. */
-import { test, expect, type APIRequestContext } from "@playwright/test"
+import { test, expect } from "@playwright/test"
 import { createHash } from "node:crypto"
 import { join } from "node:path"
 import { createPackageFixture } from "../../../extensions/src/testkit/package-fixtures"
@@ -9,17 +9,11 @@ import {
   packageSha,
 } from "../../../extensions/src/server/packages/archive"
 
-async function login(request: APIRequestContext, name: string) {
-  const response = await request.post("/api/accounts/login", {
-    data: {
-      email: `package-${name}@example.invalid`,
-      password: "Package-QA-only-password-2026",
-    },
-  })
-  expect(response.ok(), await response.text()).toBe(true)
-
-  return response.json() as Promise<{ token: string; clientId: string }>
-}
+import { loginPackageAccount } from "../utils/package-auth"
+import {
+  expectRuntimeLobby,
+  expectRuntimePlayerWait,
+} from "../utils/package-lobby"
 
 function imagesLoaded(images: Element[]) {
   return images.every(
@@ -36,8 +30,8 @@ test("declarative package previews decoded private assets before installation", 
   browserName,
   browser,
 }, info) => {
-  const author = await login(page.request, "author")
-  const stranger = await login(request, "stranger")
+  const author = await loginPackageAccount(page.request, browserName)
+  const stranger = await loginPackageAccount(request, browserName, "stranger")
   const headers = { Authorization: `Bearer ${author.token}` }
   await page.addInitScript((token) => {
     if (
@@ -124,7 +118,11 @@ test("declarative package previews decoded private assets before installation", 
 
   try {
     const reviewerPage = await context.newPage()
-    const reviewer = await login(reviewerPage.request, "reviewer")
+    const reviewer = await loginPackageAccount(
+      reviewerPage.request,
+      browserName,
+      "reviewer",
+    )
     await reviewerPage.addInitScript((token) => {
       if (
         window !== window.top ||
@@ -163,8 +161,8 @@ test("one-file complete React installation without review, independent layouts, 
   browser,
   browserName,
 }, info) => {
-  const author = await login(page.request, "author"),
-    stranger = await login(request, "stranger")
+  const author = await loginPackageAccount(page.request, browserName),
+    stranger = await loginPackageAccount(request, browserName, "stranger")
   const headers = { Authorization: `Bearer ${author.token}` }
   await page.addInitScript((token) => {
     if (
@@ -418,9 +416,7 @@ test("one-file complete React installation without review, independent layouts, 
   await page.goto(`/party/manager/${game.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
-  await expect(
-    page.frameLocator("[data-testid=package-runtime-frame]").locator("main"),
-  ).toHaveAttribute("data-theme-layout", style)
+  await expectRuntimeLobby(page, game.inviteCode)
   const playerContext = await browser.newContext({
     ignoreHTTPSErrors: true,
     viewport: { width: 390, height: 844 },
@@ -437,16 +433,24 @@ test("one-file complete React installation without review, independent layouts, 
     await player.goto(`http://127.0.0.1:3190/game?pin=${game.inviteCode}`)
     await player.getByPlaceholder("Username here").fill("Package Player")
     await player.getByRole("button", { name: "Submit", exact: true }).click()
+    await expectRuntimePlayerWait(player, game.gameId)
+    await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
     await display.goto(`http://127.0.0.1:3190/display/${game.gameId}`)
-    await expect(
-      display.frameLocator("iframe").locator("main"),
-    ).toHaveAttribute("data-theme-layout", style)
+    await expectRuntimeLobby(display, game.inviteCode)
     await page.getByRole("button", { name: "Start", exact: true }).click()
     await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
       "data-voting-open",
       "true",
       { timeout: 40_000 },
     )
+    // Native joining ends at Start; both original package layouts remain
+    // mandatory once the real question is active.
+    await expect(
+      page.frameLocator("[data-testid=package-runtime-frame]").locator("main"),
+    ).toHaveAttribute("data-theme-layout", style)
+    await expect(
+      display.frameLocator("iframe").locator("main"),
+    ).toHaveAttribute("data-theme-layout", style)
     const frame = player.frameLocator("iframe")
     await expect(frame.locator(".answers button")).toHaveCount(5)
     await expect(frame.locator(".answers img")).toHaveCount(5)
@@ -647,7 +651,7 @@ test("networkless builder rejects unapproved dependencies and executable import 
   request,
   browserName,
 }) => {
-  const author = await login(request, "author")
+  const author = await loginPackageAccount(request, browserName)
   const headers = { Authorization: `Bearer ${author.token}` }
   for (const [name, code] of [
     [

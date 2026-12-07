@@ -632,6 +632,7 @@ export function expandApprovedThemeRounds(
   const extra = additions[family]
   // Two original rounds plus four authored additions per act. Storybook uses
   // this same order to place two real scored riddles among four audience votes.
+
   return [0, 1, 2].flatMap((act) => [
     extra[act * 4 + (family === "magic-storybook" ? 1 : 0)],
     existing[act * 2],

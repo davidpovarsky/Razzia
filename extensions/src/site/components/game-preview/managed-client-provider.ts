@@ -18,21 +18,26 @@ export function createManagedClientPreviewProvider(clientId: string) {
     const path = `/games/${encodeURIComponent(quizId)}/preview`
     const assertSession = async (signal: AbortSignal) => {
       const session = await readManagedClientSession(signal)
+
       if (session.client.id !== clientId)
         throw new SiteApiError(403, "preview-client-changed")
     }
+
     return {
       async readSource(id, signal) {
         if (id !== quizId) throw new SiteApiError(403, "preview-game-changed")
+
         await assertSession(signal)
         const source = sourceSchema.parse(await clientRequest(path, { signal }))
         await assertSession(signal)
+
         if (
           source.source.kind !== "account-owned" ||
           source.source.quizId !== quizId
         ) {
           throw new SiteApiError(403, "preview-game-changed")
         }
+
         return source
       },
       async readComposition(pin, signal) {
@@ -42,11 +47,14 @@ export function createManagedClientPreviewProvider(clientId: string) {
           appearance: unknown
         }>(`${path}/appearance`, { signal })
         const actualPin = applicationCompositionPinSchema.parse(result.pin)
+
         if (JSON.stringify(actualPin) !== JSON.stringify(pin)) {
           throw new SiteApiError(409, "preview-composition-changed")
         }
+
         const appearance = applicationAppearanceSchema.parse(result.appearance)
         await assertSession(signal)
+
         return appearance
       },
       async authorizeMedia(urls, signal) {
@@ -61,12 +69,14 @@ export function createManagedClientPreviewProvider(clientId: string) {
         )
         const assets = mediaBindingsSchema.parse(result.assets)
         await assertSession(signal)
+
         if (
           JSON.stringify(assets.map((asset) => asset.url)) !==
           JSON.stringify(urls)
         ) {
           throw new SiteApiError(403, "preview-assets-changed")
         }
+
         return assets
       },
     }

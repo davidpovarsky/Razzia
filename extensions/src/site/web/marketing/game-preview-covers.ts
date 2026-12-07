@@ -24,6 +24,7 @@ const covers = new Set<string>([
   "torah-quiz",
   "work-quiz",
 ])
+
 export function gamePreviewCover(id: string): string | undefined {
   return covers.has(id)
     ? "/tadazz-show/catalogue-previews/" + id + ".webp"

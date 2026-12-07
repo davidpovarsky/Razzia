@@ -18,7 +18,8 @@ test("same-window host presentation hides manager UI and controls authoritative 
 }) => {
   const evidenceDir = join(
     import.meta.dirname,
-    "../../../docs/extensions/plans/ux-unified-20261119/host-presentation/screenshots",
+    "../test-results/host-presentation",
+    browserName,
   )
   fs.mkdirSync(evidenceDir, { recursive: true })
   const socketConnections: string[] = []
@@ -112,6 +113,13 @@ test("same-window host presentation hides manager UI and controls authoritative 
     overrides: {},
   }
   extras.defaults.advanceMode = "manual"
+  // This presentation case explicitly exercises QR; unconfigured rooms stay phone-only.
+  extras.defaults.lobby = {
+    ...extras.defaults.lobby,
+    joinMode: "both",
+    showQr: true,
+    showRoster: extras.defaults.lobby?.showRoster ?? false,
+  }
   const token = await getLegacyManagerToken(request)
   const save = await request.post("/api/extensions/quizzes", {
     headers: { Authorization: `Bearer ${token}` },
@@ -363,10 +371,26 @@ test("same-window host presentation hides manager UI and controls authoritative 
   const authoritativePause = pauseStates.at(-1)
   expect(authoritativePause?.paused).toBe(true)
   expect(authoritativePause?.remainingMs).toBeGreaterThan(0)
-  const expectedTimer = String(
-    Math.ceil((authoritativePause?.remainingMs ?? 0) / 1000),
-  ).padStart(2, "0")
-  await expect(visibleTimer).toHaveText(expectedTimer)
+  const expectedTimerSeconds = Math.ceil(
+    (authoritativePause?.remainingMs ?? 0) / 1000,
+  )
+  await expect
+    .poll(async () => {
+      const text = (await visibleTimer.textContent())?.trim() ?? ""
+
+      if (/^\d+$/u.test(text)) {
+        return Number(text)
+      }
+
+      const clock = /^(\d+):([0-5]\d)$/u.exec(text)
+      expect(
+        clock,
+        "The visible countdown must be seconds or a valid minutes:seconds clock",
+      ).not.toBeNull()
+
+      return Number(clock?.[1] ?? 0) * 60 + Number(clock?.[2] ?? Number.NaN)
+    })
+    .toBe(expectedTimerSeconds)
   const pausedTimer = await visibleTimer.textContent()
   await expect.poll(async () => (await readVotingAudio()).playing).toBe(0)
   const pausedVotingAudio = await readVotingAudio()
@@ -402,12 +426,20 @@ test("same-window host presentation hides manager UI and controls authoritative 
     "results",
   )
   await player.screenshot({ path: join(evidenceDir, "results-player-390.png") })
+  const correctAnswer = host.getByRole("button", {
+    name: "Correct answer 01",
+    exact: true,
+  })
+  await expect(correctAnswer).toBeVisible()
+  await expect(correctAnswer).toBeDisabled()
   await expect(
-    host.getByTestId("tadazz-question-panel").locator(".eyebrow"),
+    correctAnswer.getByRole("figure", { name: "One", exact: true }),
   ).toBeVisible()
+  await expect(correctAnswer.getByText("100%", { exact: true })).toBeVisible()
   await expect(
-    host.getByTestId("tadazz-question-panel").locator(".eyebrow"),
-  ).toHaveText("CORRECT ANSWER")
+    correctAnswer.getByText("Correct answer", { exact: true }),
+  ).toBeVisible()
+  await expect(host.getByTestId("tadazz-status")).toHaveText("Correct answer")
   await host.screenshot({ path: join(evidenceDir, "results-host-present.png") })
 
   await host.keyboard.press("Escape")

@@ -45,6 +45,7 @@ export function AccountBilling({
   const owner = getClientId()
   const [hostIntent, setHostIntent] = useState(() => {
     const saved = readHostCheckout(hostSessionStorage(), owner)
+
     return saved?.quizId === hostQuizId ? saved : null
   })
   const [preferredCurrency, setCurrency] = useState<BillingCurrency>("GBP")
@@ -55,6 +56,7 @@ export function AccountBilling({
       new URLSearchParams(window.location.search).get("checkout_id") ?? ""
 
     if (validCheckoutTransaction(id)) return id
+
     return hostIntent?.transactionId ?? ""
   })
   const confirmation = useQuery({

@@ -94,6 +94,7 @@ function useStudioThemeAdmission(
       : required && !query.data
         ? { status: "loading" as const }
         : { status: "ready" as const }
+
   return {
     themeRegistry,
     appearance: admission.status === "ready" ? appearance : undefined,
@@ -132,6 +133,7 @@ export function provisionalStudioSource<
           : "Thanks for playing"
     }
   }
+
   return source
 }
 
@@ -145,6 +147,7 @@ export function useStudioPreviewSource() {
   const locale = defaults.presentationLocale ?? i18n.language
   const source = useMemo(() => {
     if (!extras) return null
+
     try {
       return provisionalStudioSource(
         nativeBundleToAuthoredShow(
@@ -175,6 +178,7 @@ export function useStudioPreviewSource() {
   const keys = useMemo(() => {
     let question = 0,
       scene = 0
+
     return timeline.map((item) =>
       item.kind === "question"
         ? `Q${String(++question).padStart(2, "0")}`
@@ -182,6 +186,7 @@ export function useStudioPreviewSource() {
     )
   }, [timeline])
   const admission = useStudioThemeAdmission(source)
+
   return { source, keys, locale, timeline, ...admission }
 }
 
@@ -211,6 +216,7 @@ export function useStudioCatalogueSource() {
       answers: words.map((text) => ({ text, display: "text" })),
       timeSeconds: 20,
     }
+
     return tadaShowV1Schema.parse({
       format: "tada-show",
       version: 1,
@@ -290,6 +296,7 @@ export function useStudioCatalogueSource() {
     registry,
   ])
   const admission = useStudioThemeAdmission(source)
+
   return {
     source,
     keys: source.cards.map((card) => card.key),

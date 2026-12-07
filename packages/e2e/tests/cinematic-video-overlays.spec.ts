@@ -18,6 +18,7 @@ import {
 } from "@razzia/e2e/utils/extension-manager"
 import { joinGame } from "@razzia/e2e/utils/player"
 import type { Page } from "@playwright/test"
+import { openSceneAdvancedOptions } from "../utils/studio-navigation"
 const SCREENSHOT_DIR = join(
   import.meta.dirname,
   "../test-results/screenshots/cinematic-video-overlays",
@@ -32,10 +33,7 @@ const saveScreenshot = async (page: Page, filename: string) => {
   })
 }
 
-async function openStudioPanel(
-  page: Page,
-  id: "edit" | "preview" | "timeline",
-) {
+async function openStudioPanel(page: Page, id: "edit" | "timeline") {
   const openDrawer = page.locator("[data-editor-drawer-close]:visible")
   const drawerCount = await openDrawer.count()
   expect(drawerCount).toBeLessThanOrEqual(1)
@@ -45,9 +43,13 @@ async function openStudioPanel(
   }
 
   const panel = page.getByTestId(`editor-panel-${id}`)
+  const toggle = page.getByTestId(`editor-panel-toggle-${id}`)
+  await expect
+    .poll(async () => (await panel.isVisible()) || (await toggle.isVisible()))
+    .toBe(true)
 
   if (!(await panel.isVisible())) {
-    await page.getByTestId(`editor-panel-toggle-${id}`).click()
+    await toggle.click()
   }
 
   await expect(panel).toBeVisible()
@@ -1091,11 +1093,7 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
       height: 900,
     })
     await page.goto(`/manager/quizz/${createdShow.quizId}`)
-    await expect(
-      page.locator(
-        '[data-testid="studio-card-type-bar"][data-embedded="false"]',
-      ),
-    ).toBeVisible({
+    await expect(page.getByTestId("editor-workspace-canvas")).toBeVisible({
       timeout: 15_000,
     })
 
@@ -1115,6 +1113,7 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     const overlaySection = page.locator(
       '[data-testid="studio-overlay-animations-section"]',
     )
+    await openSceneAdvancedOptions(page, overlaySection)
     await expect(overlaySection).toBeVisible({
       timeout: 10_000,
     })
@@ -1152,18 +1151,38 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
       .locator(`[data-testid="studio-overlay-duration-${thirdRowId}"]`)
       .fill("2")
 
-    // Use the controlled layer preview before changing aspect ratio or scrubbing.
-    const previewPanel = await openStudioPanel(page, "preview")
-    await previewPanel.getByTestId("scene-preview-mode-layers").click()
-    await page.locator('[data-testid="studio-preview-aspect-4-3"]').click()
-    await expect(
-      page.locator('[data-testid="studio-scene-preview-stage"]'),
-    ).toHaveAttribute("data-preview-aspect", "4:3")
-    await saveScreenshot(page, "01_editor_opening_preview_4_3.png")
-    await page.locator('[data-testid="studio-preview-aspect-16-9"]').click()
-    await expect(
-      page.locator('[data-testid="studio-scene-preview-stage"]'),
-    ).toHaveAttribute("data-preview-aspect", "16:9")
+    // Owner 1221110857236226 item 4 removes authoring aspect switches.
+    // The original controlled layer preview must fit its responsive canvas.
+    const previewControls = page.getByTestId("studio-scene-preview-controls")
+    await openSceneAdvancedOptions(page, previewControls)
+    await previewControls.getByTestId("scene-preview-mode-layers").click()
+    await expect(page.getByTestId("studio-preview-aspect-4-3")).toHaveCount(0)
+    await expect(page.getByTestId("studio-preview-aspect-16-9")).toHaveCount(0)
+    const openingStage = page.getByTestId("studio-scene-preview-stage")
+
+    for (const viewport of [
+      { width: 1280, height: 900 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await expect(openingStage).toBeVisible()
+      await expect(openingStage).toHaveAttribute("data-preview-aspect", "16:9")
+      const bounds = await openingStage.boundingBox()
+      expect(bounds).not.toBeNull()
+      expect(bounds!.x).toBeGreaterThanOrEqual(-1)
+      expect(bounds!.y).toBeGreaterThanOrEqual(-1)
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width + 1)
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(
+        viewport.height + 1,
+      )
+
+      if (viewport.width === 1280) {
+        await saveScreenshot(
+          page,
+          "01_editor_opening_preview_responsive_1280.png",
+        )
+      }
+    }
 
     // Test scrubbing the timeline slider and verifying active overlay state in the stage preview!
     const scrubSlider = page.locator(
@@ -1204,7 +1223,7 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
       page.locator(`[data-testid="cinematic-overlay-${thirdRowId}"]`),
     ).toHaveAttribute("data-overlay-phase", "playing")
 
-    // Return to the editable inspector; the preview drawer makes the canvas inert.
+    // The preview controls and layer authoring share the retained Edit inspector.
     await openStudioPanel(page, "edit")
     // Test Duplicate & Remove layer (Remove detaches from scene without deleting file from library)
     await page
@@ -1307,7 +1326,9 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     await expect(recapCard).toHaveCount(1)
     await recapCard.getByTestId("editor-scene-select").click()
     const recapEdit = await openStudioPanel(page, "edit")
-    await expect(recapEdit.getByTestId("answer-recap-settings")).toBeVisible()
+    const recapSettings = recapEdit.getByTestId("answer-recap-settings")
+    await openSceneAdvancedOptions(page, recapSettings)
+    await expect(recapSettings).toBeVisible()
     const editorPreview = page.getByTestId("studio-scene-preview-stage")
     const nativePreview = editorPreview.locator(
       '[data-editor-preview-renderer="application-native"]',

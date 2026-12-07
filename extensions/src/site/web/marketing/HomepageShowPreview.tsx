@@ -24,6 +24,7 @@ const formatScore = (score: number) =>
 
 export function homepagePreviewPhase(ms: number) {
   const t = ((ms % LOOP_MS) + LOOP_MS) % LOOP_MS
+
   return t < 4000
     ? "question"
     : t < 8000
@@ -52,15 +53,19 @@ function FitText({
   useLayoutEffect(() => {
     const container = box.current
     const span = text.current
+
     if (!container || !span) return
+
     let cancelled = false
     const fit = () => {
       if (cancelled || !container.clientWidth || !container.clientHeight) return
+
       let low = 10
       let high = Math.min(limit, Math.max(10, container.clientHeight))
       for (let i = 0; i < 10; i++) {
         const candidate = (low + high) / 2
         span.style.fontSize = candidate + "px"
+
         if (
           span.scrollHeight <= container.clientHeight &&
           span.scrollWidth <= container.clientWidth
@@ -75,12 +80,14 @@ function FitText({
     observer.observe(container)
     window.addEventListener("resize", fit)
     void document.fonts?.ready.then(fit)
+
     return () => {
       cancelled = true
       observer.disconnect()
       window.removeEventListener("resize", fit)
     }
   }, [children, limit, scale])
+
   return (
     <div ref={box} className={"homepage-show-fit " + className}>
       <span ref={text}>{children}</span>
@@ -107,20 +114,25 @@ export function HomepageShowPreview() {
       if (motion.matches) setPaused(true)
     }
     motion.addEventListener("change", update)
+
     return () => motion.removeEventListener("change", update)
   }, [])
   useEffect(() => {
     if (paused) return
+
     let last = performance.now()
     const timer = window.setInterval(() => {
       const now = performance.now()
       const delta = now - last
       last = now
+
       if (!document.hidden)
         setElapsed((value) => (value + Math.min(delta, 250)) % LOOP_MS)
     }, 80)
+
     return () => window.clearInterval(timer)
   }, [paused])
+
   return (
     <section
       className="homepage-show-preview"

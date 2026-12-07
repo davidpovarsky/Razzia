@@ -15,6 +15,7 @@ import sys
 import threading
 import uuid
 import zipfile
+from urllib.parse import urlsplit
 
 from ci_managed_previews import require, verify_container
 from quality_managed_preview_ci import routing
@@ -128,6 +129,15 @@ def fixture_identity(manifest, lane_name, revision):
         style = f"sequence-{revision[:12]}"
         require(package_id == f"fixture-complete-{style}", "Unexpected sequence build")
         return "sequence", "fixture-" + style, False, None
+    if package_id.startswith("game-"):
+        project = re.fullmatch(r"Synthetic complete (chromium|webkit)-arcade",
+                               manifest.get("displayName", ""))
+        require(project is not None and re.fullmatch(r"game-[0-9a-f]{12}-[0-9a-f]{8}", package_id),
+                "Unexpected exported-game build fixture")
+        require(manifest.get("contents") == [
+            {"kind": "game", "id": "exported-game", "path": "games/export.json", "demo": False}
+        ], "Only the original one-file game's export is admitted")
+        return f"{project[1]}-exported-game", "", True, None
     match = re.fullmatch(
         r"fixture-(complete|theme|declarative)-(chromium|webkit)-"
         r"(managed-client|load-[0-9]+|heavy-[0-9]+|declarative|arcade|cinematic|reject-(?:node|dynamic|css))",
@@ -154,7 +164,7 @@ def expected_builds(lane_name):
         return {"sequence"}
     return {f"{project}-{category}" for project in ("chromium", "webkit")
             for category in ("managed-client", "load", "heavy", "declarative", "arcade",
-                             "cinematic", "reject-node", "reject-dynamic", "reject-css")}
+                             "cinematic", "exported-game", "reject-node", "reject-dynamic", "reject-css")}
 
 
 def build_diagnostics(evidence):
@@ -170,8 +180,94 @@ def build_diagnostics(evidence):
     return diagnostics
 
 
+
+def verify_export_lineage(evidence, project, arcade, exported):
+    """Bind the extra real build to the original test's install/export bytes."""
+    report = read_json(evidence / "playwright-report.json", evidence)
+    title = ("one-file complete React installation without review, independent layouts, "
+             "live core and sandbox boundary")
+    matches = [test for engine, filename, case, test in routing.report_cases(report)
+               if engine == project and filename == "package-runtime.spec.ts" and case == title]
+    require(len(matches) == 1 and len(matches[0]["results"]) == 1,
+            "Original one-file execution required for export lineage")
+    attachments = [item for item in matches[0]["results"][0].get("attachments", [])
+                   if item.get("name") == "trace"]
+    require(len(attachments) == 1, "Original one-file trace required for export lineage")
+    trace_path = PurePosixPath(attachments[0]["path"])
+    require(trace_path.is_relative_to("/evidence") and ".." not in trace_path.parts,
+            "Export trace must belong to the owned evidence")
+    trace = checked_file(evidence / trace_path.relative_to("/evidence"), evidence)
+    source_digest = arcade["source"]["sha256"]
+    upload = arcade["job"].name
+    imported_upload = exported["job"].name
+    with zipfile.ZipFile(trace) as archive:
+        snapshots = []
+        for member in archive.infolist():
+            if not member.filename.endswith(".network"):
+                continue
+            for line in zip_member(archive, member.filename, 32_000_000).splitlines():
+                snapshot = json.loads(line).get("snapshot", {})
+                request = snapshot.get("request", {})
+                url = urlsplit(request.get("url", ""))
+                if (request.get("method") == "POST" and url.scheme == "http"
+                        and url.netloc == "127.0.0.1:3190"):
+                    snapshots.append((url.path, snapshot.get("response", {})))
+
+        def response(path, status):
+            found = [value for url, value in snapshots if url == path]
+            require(len(found) == 1 and found[0].get("status") == status,
+                    "Missing or ambiguous original install/export response")
+            content = found[0].get("content", {})
+            member = PurePosixPath(content.get("_file", ""))
+            require(member.is_relative_to("resources") and ".." not in member.parts,
+                    "Original trace response body required")
+            body = zip_member(archive, str(member), 100_000_000)
+            require(content.get("size") == len(body), "Trace response size mismatch")
+            return body
+
+        installed = json.loads(response(f"/api/packages/uploads/{upload}/install", 201))
+        games = installed.get("installedGames", [])
+        require(isinstance(games, list) and len(games) == 2 and isinstance(games[0], str),
+                "Original complete fixture must install both games")
+        game = games[0]
+        require(re.fullmatch(r"[0-9a-f-]{36}", game), "Original installed game identity required")
+        body = response(f"/api/packages/uploads/{upload}/games/{game}/export", 200)
+        digest = hashlib.sha256(body).hexdigest()
+        require(digest == exported["source"]["sha256"],
+                "Exported build is not the exact original export response")
+        imported = json.loads(response(f"/api/packages/uploads/{imported_upload}/install", 201))
+        imported_games = imported.get("installedGames", [])
+        require(isinstance(imported_games, list) and len(imported_games) == 1
+                and isinstance(imported_games[0], str) and imported_games[0] not in games,
+                "The original exported game must be imported as a new game")
+
+    original = arcade["manifest"]
+    manifest = exported["manifest"]
+    require(manifest["id"] == f"game-{source_digest[:12]}-{game[:8]}",
+            "Export manifest does not bind the original source and installed game")
+    require(all(manifest.get(key) == original.get(key)
+                for key in ("format", "formatVersion", "version", "displayName", "author", "requires")),
+            "Export changed the original package identity metadata")
+    assets = [item for item in original["files"]
+              if item.get("kind") not in ("descriptor", "source", "style")]
+    files = manifest.get("files", [])
+    require(len(files) == len(assets) + 1 and files[:-1] == assets,
+            "Export must retain the original asset inventory and rights")
+    with zipfile.ZipFile(exported["job"] / "source.tadazz") as archive:
+        document = zip_member(archive, "games/export.json", 1_000_000)
+        require(files[-1] == {
+            "path": "games/export.json", "kind": "descriptor", "bytes": len(document),
+            "sha256": hashlib.sha256(document).hexdigest(), "rights": "owner-authorized",
+            "provenance": "Authenticated owner export of authored game; original asset rights retained",
+            "exportable": True,
+        }, "Exported game descriptor must bind its actual bytes")
+    return {"project": project, "sourceUpload": upload, "installedGame": game,
+            "importedUpload": imported_upload, "importedGame": imported_games[0],
+            "exportSha256": digest, "trace": file_ref(trace, evidence)}
+
 def verify_builds(store, evidence, lane_name, revision):
     builds = []
+    records = {}
     identities = set()
     rejected_jobs = set()
     diagnostics = build_diagnostics(evidence)
@@ -196,6 +292,7 @@ def verify_builds(store, evidence, lane_name, revision):
             identity, theme, declarative, rejection = fixture_identity(manifest, lane_name, revision)
             require(identity not in identities, "Duplicate fixture build receipt")
             identities.add(identity)
+            records[identity] = {"job": job, "manifest": manifest, "source": source_ref}
             expected_themes = [] if declarative else [{"id": theme, "entry": "theme/src/entry.tsx"}]
             require(request.get("themes") == expected_themes, "Build request theme identity changed")
             item = {"identity": identity, "source": source_ref,
@@ -235,8 +332,12 @@ def verify_builds(store, evidence, lane_name, revision):
             builds.append(item)
     require(set(diagnostics) == rejected_jobs, "Unexpected or missing job failure diagnostics")
     require(identities == expected_builds(lane_name), "Missing or extra original fixture builds")
+    exports = ([verify_export_lineage(evidence, project, records[f"{project}-arcade"],
+                                     records[f"{project}-exported-game"])
+                for project in ("chromium", "webkit")] if lane_name == "package-runtime" else [])
     return {"builds": builds, "successful": sum(item["outcome"] == "success" for item in builds),
-            "expectedRejections": sum(item["outcome"] == "expected-rejection" for item in builds)}
+            "expectedRejections": sum(item["outcome"] == "expected-rejection" for item in builds),
+            "exportLineage": exports}
 
 
 def verify_sequence(proof, revision, source_run):
@@ -255,10 +356,12 @@ def source_refs(lane):
         "scripts/qa/ci_operator_packages.py", "scripts/qa/ci_managed_previews.py",
         "scripts/qa/quality_managed_preview_ci.py", "scripts/qa/ci-e2e-routing.py",
         "scripts/qa/managed-preview-ci.Dockerfile", "scripts/qa/package-build-worker.py",
-        "scripts/qa/start-package-server.ts", "packages/e2e/ci-case-routing.json",
+        "scripts/qa/start-package-server.ts", "scripts/qa/package-fixture-accounts.ts",
+        "packages/e2e/ci-case-routing.json",
         "extensions/qa/package-builder.ts", "extensions/qa/package-runtime-server.ts",
         "extensions/qa/package-runtime-tls-server.ts", "extensions/src/testkit/package-fixtures.ts",
-        "packages/e2e/utils/package-install.ts",
+        "packages/e2e/utils/package-install.ts", "packages/e2e/utils/package-auth.ts",
+        "packages/e2e/utils/package-lobby.ts",
         "packages/e2e/" + lane["config"],
         *["packages/e2e/tests/" + name for name in lane["files"]],
     ]

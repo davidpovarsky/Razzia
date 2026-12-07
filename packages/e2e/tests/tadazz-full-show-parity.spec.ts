@@ -231,6 +231,23 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     expect(gameIdMatch).not.toBeNull()
     const { 1: gameId } = gameIdMatch!
 
+    // This journey explicitly exercises both QR/PIN players and a phone vote.
+    // Preserve the authored show and the approved phone-only default for other rooms.
+    const roomHostToken = await managerPage.evaluate(() =>
+      localStorage.getItem("token"),
+    )
+    expect(roomHostToken).toBeTruthy()
+    const lobbySettings = await managerPage.request.patch(
+      `/api/games/${gameId}/settings`,
+      {
+        headers: { Authorization: `Bearer ${roomHostToken}` },
+        data: {
+          lobbyPresentation: { joinMode: "both", showPin: true, showQr: true },
+        },
+      },
+    )
+    expect(lobbySettings.status(), await lobbySettings.text()).toBe(200)
+
     // Verify ZERO iframe is mounted anywhere in the show (strict native port check)
     await expect(managerPage.locator("iframe")).toHaveCount(0)
     await expect(managerPage.locator('img[alt="background"]')).toHaveCount(0)
@@ -875,11 +892,21 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       .getByTestId("tadazz-show")
       .getByTestId(/^tadazz-card-[0-3]$/u)
     await expect(nativeCards).toHaveCount(3)
-    await expect(nativeCards.locator(".answer-monogram")).toHaveText([
-      "1",
-      "2",
-      "3",
+    await expect(nativeCards.locator(".answer-index")).toHaveText([
+      "01",
+      "02",
+      "03",
     ])
+    await expect(nativeCards.locator(".answer-title")).toHaveText([
+      "Venus",
+      "Mars",
+      "Jupiter",
+    ])
+    for (const card of await nativeCards.all()) {
+      await expect(card).toHaveAttribute("data-answer-layout", "text")
+      await expect(card.locator(".answer-index")).toBeVisible()
+      await expect(card.locator(".answer-title")).toBeVisible()
+    }
     await expect(nativeCards.locator(".tz-photo-frame img")).toHaveCount(0)
     await Promise.all([
       alice.getByRole("button", { name: "2 Mars", exact: true }).click(),
@@ -1013,12 +1040,23 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     await managerPage.getByTestId("host-next-screen-btn").click()
     await waitForRecordedVoting(hostWire, secondStep.questionId)
     await expect(nativeCards).toHaveCount(4)
-    await expect(nativeCards.locator(".answer-monogram")).toHaveText([
-      "1",
-      "2",
-      "3",
-      "4",
+    await expect(nativeCards.locator(".answer-index")).toHaveText([
+      "01",
+      "02",
+      "03",
+      "04",
     ])
+    await expect(nativeCards.locator(".answer-title")).toHaveText([
+      "Water",
+      "Glass",
+      "Vacuum",
+      "Air",
+    ])
+    for (const card of await nativeCards.all()) {
+      await expect(card).toHaveAttribute("data-answer-layout", "text")
+      await expect(card.locator(".answer-index")).toBeVisible()
+      await expect(card.locator(".answer-title")).toBeVisible()
+    }
     await expect(nativeCards.locator(".tz-photo-frame img")).toHaveCount(0)
     await Promise.all([
       bob.getByRole("button", { name: "3 Vacuum", exact: true }).click(),
@@ -1195,8 +1233,8 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     page,
     browser,
   }, testInfo) => {
-    // A20: The library remains Studio UI. A plain Classic bookend's editable
-    // card name is preserved, while its existing native preset owns stage text.
+    // A20: The library remains Studio UI. A plain Classic bookend preserves its
+    // editable card name, authored stage copy and existing native ceremony.
     const beforeEditor = readStoredTzila()
     await openQuizzTab(page)
     await expect(page.getByTestId("tadazz-stage")).toHaveCount(0)
@@ -1226,10 +1264,45 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       await expect(page.getByTestId("scene-title-input")).toHaveValue(
         scene.title,
       )
-      await expect(page.getByTestId("scene-preset-title-hint")).toHaveText(
-        t("extensions:studio.scene.cardNameHint"),
+      const cardNameLabel = page
+        .getByTestId("scene-title-input")
+        .locator("..")
+        .locator("label")
+      await expect(cardNameLabel).toBeVisible()
+      await expect(cardNameLabel).toHaveText(
+        t("extensions:studio.scene.cardNameLabel"),
       )
       await expect(page.getByTestId("studio-scene-preview-stage")).toBeVisible()
+      const nativePreset = page
+        .getByTestId("studio-scene-preview-stage")
+        .getByTestId(
+          scene.kind === "opening"
+            ? "tadazz-intro-screen"
+            : "tadazz-finale-screen",
+        )
+      await expect(nativePreset).toBeVisible()
+      await expect(nativePreset).toHaveClass(/\bis-visible\b/u)
+      const nativeLogo = nativePreset.getByAltText("TADAZZ!", { exact: true })
+      await expect(nativeLogo).toBeVisible()
+      await expect
+        .poll(() =>
+          nativeLogo.evaluate(
+            (image) =>
+              image instanceof HTMLImageElement &&
+              image.complete &&
+              image.naturalWidth > 0,
+          ),
+        )
+        .toBe(true)
+      const stageTitle = nativePreset.locator('[data-studio-element="title"]')
+      await expect(stageTitle).toHaveText(scene.title)
+      await expect(stageTitle).toBeVisible()
+      assert(scene.subtitle)
+      const stageSubtitle = nativePreset.locator(
+        '[data-studio-element="subtitle"]',
+      )
+      await expect(stageSubtitle).toHaveText(scene.subtitle)
+      await expect(stageSubtitle).toBeVisible()
     }
     expect(readStoredTzila()).toEqual(beforeEditor)
     await saveShot(page, "13b_editor_native_bookend_names.png")

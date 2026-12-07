@@ -307,11 +307,13 @@ function bindAccountPreviewSource(
     : undefined
   for (const asset of packageContext?.assets ?? []) {
     const existing = assets.find((item) => item.url === asset.url)
+
     if (
       existing &&
       (existing.sha256 !== asset.sha256 || existing.bytes !== asset.bytes)
     )
       throw new PreviewSourceError(409)
+
     if (!existing) assets.push(asset)
   }
 

@@ -154,9 +154,11 @@ export function safeReturnTo(value: string | null): string {
 /** A selected catalogue game is recognised only after the redirect allowlist checks it. */
 export function catalogueEditSelection(value: string | null) {
   const target = new URL(safeReturnTo(value), "https://tadazz.invalid")
+
   if (target.pathname !== "/" || target.searchParams.get("intent") !== "edit") {
     return undefined
   }
+
   return publicDemoCatalogue.find(
     (game) => game.id === target.searchParams.get("game"),
   )
@@ -169,12 +171,15 @@ export async function installCatalogueCopy(
   if (!publicDemoCatalogue.some((game) => game.id === catalogueId)) {
     throw new Error("Invalid catalogue selection")
   }
+
   const result = await siteRequest<{ quizzId: string }>(
     "/api/extensions/catalogue/" + encodeURIComponent(catalogueId) + "/install",
     { method: "POST", body: "{}", signal: AbortSignal.timeout(30_000) },
   )
+
   if (!/^[A-Za-z0-9_-]{1,160}$/u.test(result.quizzId)) {
     throw new Error("Invalid installed game")
   }
+
   return "/manager/quizz/" + encodeURIComponent(result.quizzId)
 }

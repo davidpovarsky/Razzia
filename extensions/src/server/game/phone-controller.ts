@@ -226,11 +226,15 @@ export class GamePhoneController {
       ? (this.roster.verdicts.get(rosterPlayerId) ?? null)
       : null
     // A survey never gives a personal correct/incorrect verdict to the gateway.
+
     if (this.round.isSurvey()) return { lastVerdict: null, points }
+
     const session = this.extensionSession
+
     if (!verdict || !session || verdict.epoch !== session.currentEpoch) {
       return { lastVerdict: verdict, points }
     }
+
     const phase = session.currentPhase
     const waitingForReveal =
       phase === "question" ||
@@ -239,6 +243,7 @@ export class GamePhoneController {
         (session.getResultPlaybackSnapshot()?.elapsedMs ?? 0) <
           RESULT_PERCENTAGE_MS)
     // Project the previous total until the shared reveal boundary; do not change scores.
+
     return waitingForReveal
       ? { lastVerdict: null, points: points - verdict.points }
       : { lastVerdict: verdict, points }

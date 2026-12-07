@@ -8,10 +8,12 @@ export interface ActivityDirectoryMatch {
   accountId: string | null
   clientId: string | null
 }
+
 export interface ActivityDirectorySearch {
   matches: ActivityDirectoryMatch[]
   truncated: boolean
 }
+
 const permits = (scope: ActivityScope, tenant: string) =>
   !scope.tenants || scope.tenants.includes(tenant)
 const label = (value: unknown) =>
@@ -34,9 +36,12 @@ export class ActivityCustomerDirectory {
     scope: ActivityScope,
   ): ActivityCustomer[] {
     const db = this.database()
+
     return customers.map((customer) => {
       if (!permits(scope, customer.tenantId)) return customer
+
       let record: Record<string, unknown> | undefined
+
       if (customer.clientId)
         record = db
           .prepare(
@@ -47,7 +52,9 @@ export class ActivityCustomerDirectory {
         record = db
           .prepare("SELECT email label FROM accounts WHERE id=?")
           .get(customer.accountId)
+
       const displayName = label(record?.label)
+
       return displayName ? { ...customer, displayName } : customer
     })
   }
@@ -58,8 +65,10 @@ export class ActivityCustomerDirectory {
   ): ActivityDirectorySearch {
     if (tenantId && !permits(scope, tenantId))
       return { matches: [], truncated: false }
+
     if (scope.tenants && !scope.tenants.length)
       return { matches: [], truncated: false }
+
     const scopeIds = tenantId ? [tenantId] : scope.tenants
     const condition = (column: string) =>
       scopeIds ? ` AND ${column} IN (${scopeIds.map(() => "?").join(",")})` : ""
@@ -87,6 +96,7 @@ export class ActivityCustomerDirectory {
         clientId: r.id,
       })),
     ]
+
     return { matches: matches.slice(0, 500), truncated: matches.length > 500 }
   }
 }

@@ -41,6 +41,7 @@ export function useServerClockOffset(enabled = true) {
       clearTimeout(third)
     }
   }, [isConnected, socket, enabled])
+
   return enabled && isConnected && sampledClock?.connection === socket.id
     ? sampledClock?.offset
     : undefined

@@ -9,7 +9,9 @@ import {
 } from "./social-identity"
 
 export const SOCIAL_FLOW_SECONDS = 10 * 60
+
 export const SOCIAL_HANDOFF_SECONDS = 3 * 60
+
 const opaque = (value: string | undefined): value is string =>
   typeof value === "string" && /^[A-Za-z0-9_-]{43}$/u.test(value)
 const digest = (purpose: string, value: string) =>
@@ -26,8 +28,11 @@ export function socialReturnTo(value: unknown): string {
     !value.startsWith("/")
   )
     return "/studio"
+
   const url = new URL(value, "https://tadazz.invalid")
+
   if (url.origin !== "https://tadazz.invalid" || url.hash) return "/studio"
+
   if (
     url.pathname === "/" &&
     url.searchParams.size === 2 &&
@@ -36,7 +41,9 @@ export function socialReturnTo(value: unknown): string {
   ) {
     return `/?view=product&game=${encodeURIComponent(url.searchParams.get("game")!)}`
   }
+
   if (url.search) return "/studio"
+
   if (
     /^\/studio\/package-preview\/[A-Za-z0-9_-]{1,160}\/[1-9][0-9]{0,15}\/[A-Za-z0-9._-]{1,160}$/u.test(
       url.pathname,
@@ -47,6 +54,7 @@ export function socialReturnTo(value: unknown): string {
     /^\/studio\/native-save-consent\/[A-Za-z0-9_-]{54}$/u.test(url.pathname)
   )
     return url.pathname
+
   return /^\/(?:studio(?:\/(?:games|events|account|explore|prepare|clients|oauth-consent))?|manager\/quizz(?:\/[a-zA-Z0-9_-]+)?)\/?$/u.test(
     url.pathname,
   )
@@ -93,6 +101,7 @@ export function beginSocialLogin(provider: SocialProvider, returnTo: unknown) {
     now,
     now + SOCIAL_FLOW_SECONDS * 1000,
   )
+
   return { state, browser, nonce, verifier }
 }
 
@@ -103,6 +112,7 @@ export function consumeSocialFlow(
   browser: string | undefined,
 ): FlowRow | null {
   if (!opaque(state) || !opaque(browser)) return null
+
   return (
     (getAccountDb()
       .prepare(
@@ -139,6 +149,7 @@ export function createSocialHandoff(
       socialReturnTo(returnPath),
       Date.now() + SOCIAL_HANDOFF_SECONDS * 1000,
     )
+
   return token
 }
 
@@ -147,6 +158,7 @@ function pendingHandoff(
   browser: string | undefined,
 ): HandoffRow | null {
   if (!opaque(token) || !opaque(browser)) return null
+
   return (
     (getAccountDb()
       .prepare(
@@ -189,8 +201,10 @@ export async function completeSocialLogin(
   password?: string,
 ): Promise<SocialCompletion> {
   const pending = pendingHandoff(token, browser)
+
   if (!pending || pending.provider !== provider)
     throw new Error("social-session-expired")
+
   const db = getAccountDb()
   const known = db
     .prepare(
@@ -199,14 +213,18 @@ export async function completeSocialLogin(
     .get(socialIssuer(provider), pending.subject) as
     { user_id: string } | undefined
   let linkOwner: PublicAccount | null = null
+
   if (!known) {
     if (!pending.email) throw new Error("social-email-required")
+
     const candidate = db
       .prepare("SELECT id FROM accounts WHERE email=?")
       .get(pending.email) as { id: string } | undefined
+
     if (candidate) {
       if (!activeAccount(candidate.id))
         throw new Error("social-account-unavailable")
+
       if (!password)
         return {
           status: "link_required",
@@ -214,19 +232,25 @@ export async function completeSocialLogin(
           provider,
           returnTo: pending.return_path,
         }
+
       const attempted = db
         .prepare(
           `UPDATE social_login_handoffs SET attempts=attempts+1
         WHERE digest=? AND expires_at>? AND attempts<5 RETURNING digest`,
         )
         .get(pending.digest, Date.now())
+
       if (!attempted) throw new Error("social-session-expired")
+
       linkOwner = await authenticate(pending.email, password)
+
       if (!linkOwner || linkOwner.id !== candidate.id)
         throw new Error("invalid-credentials")
     }
   }
+
   db.exec("BEGIN IMMEDIATE")
+
   try {
     // Recheck and consume after any asynchronous password verification.
     const consumed = db
@@ -234,7 +258,9 @@ export async function completeSocialLogin(
         "DELETE FROM social_login_handoffs WHERE digest=? AND expires_at>? RETURNING digest",
       )
       .get(pending.digest, Date.now())
+
     if (!consumed) throw new Error("social-session-expired")
+
     const identity = db
       .prepare(
         "SELECT user_id FROM social_identities WHERE issuer=? AND subject=?",
@@ -243,15 +269,18 @@ export async function completeSocialLogin(
       { user_id: string } | undefined
     let account: PublicAccount | null
     let createdAccount = false
+
     if (identity) {
       account = activeAccount(identity.user_id)
     } else {
       const candidate = db
         .prepare("SELECT id FROM accounts WHERE email=?")
         .get(pending.email!) as { id: string } | undefined
+
       if (candidate) {
         if (!linkOwner || candidate.id !== linkOwner.id)
           throw new Error("social-link-required")
+
         account = activeAccount(linkOwner.id)
       } else {
         if (!pending.email || linkOwner)
@@ -259,8 +288,10 @@ export async function completeSocialLogin(
         // An old Google Account can retain a verified external address after
         // the mailbox changes hands. Do not create a persistent social login
         // anchored to that address until Tadazz has verified current ownership.
+
         if (pending.email_authoritative !== 1)
           throw new Error("social-email-verification-required")
+
         const id = randomUUID(),
           now = Date.now()
         // A new social-only account has no known password. A later verified
@@ -278,13 +309,17 @@ export async function completeSocialLogin(
         account = { id, email: pending.email, verified: true }
         createdAccount = true
       }
+
       if (account)
         db.prepare(
           "INSERT INTO social_identities(issuer,subject,user_id,created_at) VALUES(?,?,?,?)",
         ).run(socialIssuer(provider), pending.subject, account.id, Date.now())
     }
+
     if (!account) throw new Error("social-account-unavailable")
+
     db.exec("COMMIT")
+
     return {
       status: "authenticated",
       account,

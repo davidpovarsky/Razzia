@@ -97,6 +97,19 @@ test("shows a streak badge after two right answers in a row", async ({
 
 test("expands the QR code in the waiting room", async ({ page }) => {
   await createGame(page)
+  // The approved default is phone-only; this original QR case selects web joining.
+  await expect(
+    page.getByRole("button", { name: t("game:showQrCode") }),
+  ).toHaveCount(0)
+  await page.getByRole("button", { name: t("game:settings.title") }).click()
+  const settings = page.getByRole("dialog")
+  const channels = settings.getByLabel(t("extensions:lobbyJoin.channels"))
+  await expect(channels).toHaveValue("phone-only")
+  await channels.selectOption("web-only")
+  await settings
+    .getByRole("button", { name: t("common:save"), exact: true })
+    .click()
+  await expect(settings).toBeHidden()
 
   await page.getByRole("button", { name: t("game:showQrCode") }).click()
 

@@ -481,6 +481,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     vi: localize(7),
     he: localize(8),
   }
+
   if (!style.useClassicArtwork) {
     theme.tokens = {
       ...theme.tokens,
@@ -503,6 +504,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       },
     }
   }
+
   const backdrop = style.backdrop ?? style.catalogueId
   const extras = galleryAssets.filter(
     (asset) =>
@@ -534,6 +536,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     })),
   )
   const backdropId = `gallery-${backdrop}-backdrop`
+
   if (style.useClassicArtwork) {
     theme.posterAssetId = "gallery-story-builder-poster"
   } else {
@@ -542,10 +545,12 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     theme.adapterAssets.questionBackdrop = backdropId
     theme.adapterAssets.showBackdrop = backdropId
   }
+
   for (const slot of Object.values(theme.slots)) {
     slot.defaultVariantId = rename(slot.defaultVariantId)
     for (const variant of slot.variants) {
       variant.id = rename(variant.id)
+
       if (!style.useClassicArtwork) variant.backgroundAssetId = backdropId
     }
   }
@@ -567,6 +572,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   const defaultVoting = voting.variants.find(
     (variant) => variant.id === voting.defaultVariantId,
   )
+
   if (music && defaultVoting) {
     const id = `${style.id}.voting-bed`
     theme.assets.push({

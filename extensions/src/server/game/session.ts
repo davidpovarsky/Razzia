@@ -210,6 +210,7 @@ export class ExtensionGameSession {
 
   private sampleResultPlayback() {
     const sampledAt = Date.now()
+
     return {
       elapsedMs: Math.max(
         0,
@@ -1220,8 +1221,11 @@ export class ExtensionGameSession {
             this.viewingHistoryIndex = null
           },
         )
+
         if (!ok) throw new Error("errors:extensions.sceneSkipFailed")
+
         this.seq += 1
+
         break
       }
 

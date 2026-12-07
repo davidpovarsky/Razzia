@@ -3,7 +3,7 @@ import { BASIC_QUIZZ, MANAGER_PASSWORD } from "@razzia/e2e/utils/constants"
 import { t } from "@razzia/e2e/utils/i18n"
 import {
   readSeededLegacyManagerToken,
-  usesOrdinaryManagerFixture,
+  usesSeededManagerFixture,
 } from "./seed-legacy-manager"
 
 export const loginManagerWithPassword = async (page: Page) => {
@@ -34,7 +34,7 @@ export const loginManagerWithPassword = async (page: Page) => {
 
 /** Reuse the real isolated login once; never reinstall it on later navigation/logout. */
 export const loginManager = async (page: Page) => {
-  if (!usesOrdinaryManagerFixture()) {
+  if (!usesSeededManagerFixture()) {
     return loginManagerWithPassword(page)
   }
 

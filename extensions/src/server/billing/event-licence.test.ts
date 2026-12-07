@@ -32,6 +32,7 @@ function open(participants = 20, path = ":memory:") {
     transactionId: "paid-fixture",
     sourceQuizId: "quiz-a",
   })
+
   return { service, offer }
 }
 afterEach(() => {
@@ -127,6 +128,7 @@ describe("commercial event licence policy", () => {
     const dir = mkdtempSync(join(tmpdir(), "tadazz-event-licence-"))
     const path = join(dir, "billing.sqlite")
     let current: BillingService | undefined
+
     try {
       const { service: s, offer } = open(20, path)
       current = s

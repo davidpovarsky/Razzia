@@ -13,6 +13,7 @@ export async function readPublicPreviewResponse(
   const url = `/api/extensions/preview/public/${encodeURIComponent(id)}`
   for (let attempt = 0; attempt < 2; attempt += 1) {
     signal.throwIfAborted()
+
     try {
       const response = await request(url, {
         signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
@@ -20,6 +21,7 @@ export async function readPublicPreviewResponse(
         cache: "no-store",
         redirect: "error",
       })
+
       if (
         attempt === 0 &&
         (response.status === 408 ||
@@ -27,11 +29,14 @@ export async function readPublicPreviewResponse(
           response.status >= 500)
       ) {
         await response.body?.cancel()
+
         continue
       }
+
       return response
     } catch (error) {
       signal.throwIfAborted()
+
       if (
         attempt ||
         !(

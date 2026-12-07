@@ -112,7 +112,9 @@ const QuizzEditorSidebar = () => {
   const timelineScroller = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const element = timelineScroller.current
+
     if (!element) return
+
     const restore = () => {
       if (element.clientHeight > 0) element.scrollTop = timelineScroll.current
     }
@@ -120,6 +122,7 @@ const QuizzEditorSidebar = () => {
     // A compact drawer or desktop docking can initially mount hidden.
     const observer = new ResizeObserver(restore)
     observer.observe(element)
+
     return () => observer.disconnect()
   }, [timelineScroll])
   const isDragging = useRef(false)

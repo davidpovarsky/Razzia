@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sealedAt": "2026-12-07T04:26:00.425000+00:00",
+  "baseline": "c84213b2",
+  "observedHead": "c5b8645ad7b47e0183646f3da2003a1fbc4f2a00",
+  "observedAt": "2026-12-07T04:18:08.276736+00:00",
+  "presentDeltaFiles": 1297,
+  "imageFiles": 262,
+  "imageStatusCounts": {
+    "PRIVATE_NOT_CLEARED": 153,
+    "PRIVATE_CUSTOMER_PHOTO_CONFIRMED": 7,
+    "PRIVATE_CUSTOMER_FIXTURE_PROVENANCE": 102
+  },
+  "imageClearanceCount": 0,
+  "fullOriginalAsanaPayloadFiles": 6,
+  "privateReporterReceiptFiles": 8,
+  "gzipFilesStructurallyScanned": 146,
+  "remainingRawArtifactPolicy": "NOT_CLEARED: exclude all new or modified raw docs/evidence by default; public snapshot receives reviewed code plus sanitized outcome/hash summaries only.",
+  "proof": {
+    "sourceRevision": "c84213b2",
+    "primaryPhotoProvenance": [
+      "extensions/fixtures/tzila-show/README.md",
+      "extensions/fixtures/tzila-show/TOMER_IMPLEMENTATION_PROMPT.md"
+    ],
+    "finding": "These tracked source descriptions identify the photographic media as original customer supplied assets; synthetic game participants and pilot-phone API events do not establish synthetic artwork or public consent.",
+    "notClaimed": [
+      "all 262 images individually inspected",
+      "approval to republish customer photographs",
+      "private 37-representative roster exercised",
+      "all source/runtime logs globally free of private information",
+      "deletion changes existing public history"
+    ],
+    "retention": "Original files remain unchanged in private local custody; no source-tree deletion or public push performed by reviewer."
+  }
+}

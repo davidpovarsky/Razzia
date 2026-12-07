@@ -47,6 +47,7 @@ const byGame: Record<string, Record<number, Media>> = {
     18: illustrated("the-big-12", 18),
   },
 }
+
 export function celebrationMedia(
   id: string,
   number: number,

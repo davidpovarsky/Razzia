@@ -46,6 +46,7 @@ import { ArrowRight, Check, Play, Menu, UserRound } from "lucide-react"
 function isRetiredCatalogueLink(search: string) {
   const params = new URLSearchParams(search)
   const id = params.get("game")
+
   return (
     ["product", "preview", "demo"].includes(params.get("view") ?? "") &&
     Boolean(
@@ -109,10 +110,13 @@ export function MarketingSite() {
   useEffect(() => {
     const onBack = () => {
       const requested = new URLSearchParams(searchString).get("view")
+
       if (isRetiredCatalogueLink(searchString)) {
         setView("store")
+
         return
       }
+
       setView(
         requested &&
           ([
@@ -242,6 +246,7 @@ export function MarketingSite() {
       ))}
     </>
   )
+
   return (
     <InlineGamePreviewBoundary
       enabled

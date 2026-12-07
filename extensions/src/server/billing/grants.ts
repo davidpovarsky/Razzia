@@ -26,6 +26,7 @@ export function activeGrants(
     ORDER BY expires_at IS NULL, expires_at, id`,
     )
     .all(tenantId, now, now) as unknown as BillingGrant[]
+
   return grants
     .map((grant) => ({
       ...grant,
@@ -86,6 +87,7 @@ export function remainingGames(
   grant: BillingGrant,
 ): number {
   if (isEventLicence(grant.planId)) return grant.sourceQuizId ? 0 : 1
+
   const row = db.sql
     .prepare(
       "SELECT COUNT(*) AS n FROM billing_games WHERE grant_id=? AND started_at IS NOT NULL",
@@ -106,10 +108,12 @@ export function eventLicences(
       `SELECT ${grantColumns} FROM billing_grants WHERE tenant_id=? ORDER BY starts_at DESC,id`,
     )
     .all(tenantId) as unknown as BillingGrant[]
+
   return rows
     .filter((g) => isEventLicence(g.planId))
     .map((g) => {
       const expiresAt = eventLicenceExpiry(g.planId, g.startsAt, g.expiresAt)!
+
       return {
         id: g.id,
         sourceQuizId: g.sourceQuizId ?? null,
@@ -138,20 +142,26 @@ export function assignEventLicence(
     const grant = activeGrants(db, tenantId, now).find(
       (g) => g.id === grantId && isEventLicence(g.planId),
     )
+
     if (!grant) throw new BillingError("notFound", 404)
+
     if (grant.sourceQuizId === quizId) return
+
     if (grant.sourceQuizId) throw new BillingError("invalidRequest", 400)
+
     if (
       activeGrants(db, tenantId, now).some(
         (g) => isEventLicence(g.planId) && g.sourceQuizId === quizId,
       )
     )
       throw new BillingError("invalidRequest", 400)
+
     const result = db.sql
       .prepare(
         "UPDATE billing_grants SET source_quiz_id=? WHERE id=? AND tenant_id=? AND source_quiz_id IS NULL AND revoked=0",
       )
       .run(quizId, grantId, tenantId)
+
     if (Number(result.changes) !== 1)
       throw new BillingError("invalidRequest", 400)
   })

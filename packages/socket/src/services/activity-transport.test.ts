@@ -21,6 +21,7 @@ describe("native production transport facts", () => {
           geoLookup: (ip) => (ip === "8.8.8.8" ? "US" : null),
         },
       )
+
       return c.json({ peer, country })
     })
     const inFlight = new Set<Promise<void>>()
@@ -37,6 +38,7 @@ describe("native production transport facts", () => {
     server.listen(0, "127.0.0.1")
     await once(server, "listening")
     const address = server.address() as { port: number }
+
     try {
       const normal = await fetch(`http://127.0.0.1:${address.port}/api/probe`, {
         headers: {

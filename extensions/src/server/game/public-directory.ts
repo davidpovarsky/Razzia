@@ -59,6 +59,7 @@ function usesSeatingPlan(
 /** Saved table shows keep their seating configuration instead of list defaults. */
 export function usesSavedLobbyDirectory(extras: AnyQuizExtras | null): boolean {
   const directory = directoryScene(extras)
+
   return Boolean(directory?.dialNumber) || usesSeatingPlan(extras, directory)
 }
 

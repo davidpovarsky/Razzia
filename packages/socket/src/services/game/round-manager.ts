@@ -316,29 +316,54 @@ export class RoundManager {
   clearAutoAdvance() {
     this.scheduling.clearAutoAdvance()
   }
-  /** Apply the optional auto-advance switch without interrupting voting,
-   * authored scene transitions or the active mandatory reveal hold. */
+  // Apply the optional auto-advance switch without interrupting voting,
+  // authored scene transitions or the active mandatory reveal hold.
   onAutoAdvanceToggle(enabled: boolean): void {
-    if (!this.started || this.currentStep < 0) return
+    if (!this.started || this.currentStep < 0) {
+      return
+    }
+
     const step = this.steps[this.currentStep]
-    if (!step || (step.name !== "reveal" && step.name !== "leaderboard")) return
+
+    if (!step || (step.name !== "reveal" && step.name !== "leaderboard")) {
+      return
+    }
+
     const forced =
       step.name === "reveal" &&
       typeof this.opts.quickResultsHoldSeconds?.() === "number"
-    if (forced) return
-    if (!enabled) {
-      this.clearAutoAdvance()
+
+    if (forced) {
       return
     }
+
+    if (!enabled) {
+      this.clearAutoAdvance()
+
+      return
+    }
+
     const delay = step.delay(this.opts.getSettings())
-    if (delay > 0) this.scheduleAutoAdvance(delay)
+
+    if (delay > 0) {
+      this.scheduleAutoAdvance(delay)
+    }
   }
 
   private clearInterludeTimer() {
     this.scheduling.clearInterludeTimer()
   }
   private scheduleAutoAdvance(delay: number, force = false) {
-    this.scheduling.scheduleAutoAdvance(delay, force)
+    const minimumMs =
+      this.steps[this.currentStep]?.name === "reveal"
+        ? (this.opts.minimumResultsHoldMs?.(this.isSurvey()) ?? 0)
+        : 0
+    // Authored delays retain the existing game-speed contract. The shared native
+    // result clock is real time, so convert only its minimum into scheduler ticks.
+    this.scheduling.scheduleAutoAdvance(
+      Math.max(delay, minimumMs / SECOND_MS),
+      force,
+    )
   }
   private captureCheckpoint(index: number): void {
     this.checkpoints.capture(index, {
@@ -1166,6 +1191,7 @@ export class RoundManager {
       hasScoredQuestions && this.leaderboard.length
         ? this.leaderboard
         : this.opts.players.getAll()
+
     return {
       id: this.resultId,
       gameMode: hasScoredQuestions ? QUIZZ_MODES.QUIZ : QUIZZ_MODES.SURVEY,
@@ -1199,6 +1225,7 @@ export class RoundManager {
     }
     // Keep the last fully completed result if the host reopens an earlier
     // question; replace that same run ID once every question is complete again.
+
     this.completedResult = this.buildResult()
     this.persistResult(this.completedResult)
   }
@@ -1210,12 +1237,14 @@ export class RoundManager {
     this.clearAutoAdvance()
     this.clearInterludeTimer()
     const result = this.completedResult ?? this.buildResult()
+
     if (!this.completedResult) {
       this.completedResult = result
       this.persistResult(result)
     } else if (!this.resultsPersisted) {
       this.persistResult(result)
     }
+
     this.opts.onGameFinished(result)
 
     if (result.gameMode === QUIZZ_MODES.SURVEY) {
@@ -1408,6 +1437,7 @@ export class RoundManager {
     if (this.completedResult && !this.resultsPersisted) {
       this.persistResult(this.completedResult)
     }
+
     this.started = false
     this.paused = false
     this.pausedAt = null

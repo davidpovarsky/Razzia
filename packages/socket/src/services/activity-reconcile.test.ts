@@ -66,6 +66,7 @@ function client() {
 }
 const events = () => {
   flushActivity()
+
   return getActivityStore()!.events(filters()).items
 }
 

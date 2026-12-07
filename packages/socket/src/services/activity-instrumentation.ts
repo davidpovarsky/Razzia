@@ -24,22 +24,28 @@ import { activityBrowserSessionId } from "./activity-browser-session"
 import { localActivityCountry } from "./activity-geoip"
 
 export type ActivityContext = Partial<Omit<ActivityEventInput, "name">>
+
 const requestCorrelations = new WeakMap<Context, string>()
 
 /** A context contains trusted application identities and coarse request facts only. */
 function requestFacts(request?: Context): ActivityContext {
   if (!request) return {}
+
   let correlationId = requestCorrelations.get(request)
+
   if (!correlationId) {
     correlationId = randomUUID()
     requestCorrelations.set(request, correlationId)
   }
+
   let peerAddress: string | undefined
+
   try {
     peerAddress = getConnInfo(request).remote.address
   } catch {
     /* In-process fixtures have no peer. */
   }
+
   return {
     correlationId,
     ...coarseActivityDevice(request.req.header("User-Agent")),
@@ -85,6 +91,7 @@ export function activityContextForPrincipal(
   request?: Context,
 ): ActivityContext {
   const policy = parseActivityActorConfig()
+
   return {
     ...requestFacts(request),
     tenantId: principal.ownerId,
@@ -112,12 +119,15 @@ export function activityContextForClaims(
   try {
     if (claims?.managedClientId) {
       const principal = new ManagedClientStore().session(claims.sub, claims.sid)
+
       return principal
         ? activityContextForPrincipal(principal, request)
         : requestFacts(request)
     }
+
     if (claims?.role === SESSION_ROLES.MANAGER)
       return activityContextForAccount(claims.sub, request, claims.sid)
+
     return requestFacts(request)
   } catch {
     return {}
@@ -131,6 +141,7 @@ export function activityForRequest(
   input: Omit<ActivityEventInput, "name"> = {},
 ) {
   const claims = request.get("claims") as SessionClaims | undefined
+
   return recordActivity({
     ...activityContextForClaims(claims, request),
     ...input,
@@ -163,13 +174,17 @@ export async function activityLogin(
   method: "password" | "code" | "session" | "unknown",
 ) {
   let sessionId: string | undefined
+
   try {
     const claims = await verifyToken(token)
+
     if (claims.sub === accountId) sessionId = claims.sid
   } catch {
     /* Authentication already succeeded; telemetry must not change it. */
   }
+
   const occurrence = activityPseudonym("session", sessionId)
+
   return recordActivity({
     ...activityContextForAccount(accountId, request, sessionId),
     name: "auth.login",

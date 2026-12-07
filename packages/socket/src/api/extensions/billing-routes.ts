@@ -166,16 +166,20 @@ export const billingRoutes = new Hono<ApiEnv>()
         quizId: z.string().min(1).max(128),
       })
       .parse(await c.req.json())
+
     if (!getQuizzMeta().some((quiz) => quiz.id === body.quizId))
       throw new BillingError("notFound", 404)
+
     const billing = requireBilling()
     const tenantId = c.get("claims").sub
     billing.assignLicence(tenantId, body.grantId, body.quizId)
+
     return c.json(billing.snapshot(tenantId))
   })
   .post("/checkout", async (c) => {
     const body = checkoutBody.parse(await c.req.json())
     const billing = requireBilling()
+
     if (
       body.quizId &&
       (!isEventLicence(body.planId) ||

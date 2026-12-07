@@ -146,6 +146,7 @@ function makeFamilyMixupTheme(extended = false) {
           : {}),
       },
     ]
+
     if (
       extended &&
       (slotId === "leaderboard" ||
@@ -176,9 +177,11 @@ function makeFamilyMixupTheme(extended = false) {
   for (const cue of Object.values(theme.choreographyCues)) {
     cue.variantId = cue.variantId.replace(/^tadazz-classic\./u, "family-mixup.")
   }
+
   return showThemeDefinitionSchema.parse(theme)
 }
 
 // Keep the exact previously published manifest and add a distinct revision.
 export const familyMixupTheme = makeFamilyMixupTheme()
+
 export const familyMixupThemeV1_1 = makeFamilyMixupTheme(true)

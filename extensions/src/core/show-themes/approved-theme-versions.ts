@@ -11,6 +11,7 @@ export const APPROVED_THEME_IDS = [
 export type ApprovedThemeId = (typeof APPROVED_THEME_IDS)[number]
 
 export const APPROVED_THEME_VERSION = "1.1.0" as const
+
 export const FAMILY_INHERITANCE_VERSION = "1.1.0" as const
 
 export function isApprovedThemeId(id: string): id is ApprovedThemeId {
@@ -28,5 +29,6 @@ export function isCompiledOriginalThemeVersion(id: string, version: string) {
 
 export function currentOriginalThemeVersion(id: string): string {
   if (id === "family-mixup") return FAMILY_INHERITANCE_VERSION
+
   return isApprovedThemeId(id) ? APPROVED_THEME_VERSION : "1.0.0"
 }

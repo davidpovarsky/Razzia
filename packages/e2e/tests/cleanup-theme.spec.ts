@@ -279,10 +279,23 @@ test("explicit rollback uses extracted scene presenter and original Studio contr
   })
   await page.goto(`/manager/quizz/${game.quizId}`)
   const editPanel = page.getByTestId("editor-panel-edit")
+  const editToggle = page.getByTestId("editor-panel-toggle-edit")
+  const openEditPanel = async () => {
+    // Hydration may mount the desktop panel after the first visibility read.
+    await expect
+      .poll(
+        async () =>
+          (await editPanel.isVisible()) || (await editToggle.isVisible()),
+      )
+      .toBe(true)
 
-  if (!(await editPanel.isVisible())) {
-    await page.getByTestId("editor-panel-toggle-edit").click()
+    if (!(await editPanel.isVisible())) {
+      await editToggle.click()
+    }
+
+    await expect(editPanel).toBeVisible()
   }
+  await openEditPanel()
 
   const kinds = editPanel.getByTestId("studio-card-type-select")
   await openSceneAdvancedOptions(page, kinds)
@@ -294,11 +307,7 @@ test("explicit rollback uses extracted scene presenter and original Studio contr
   await title.fill(savedTitle)
   await saveStudioQuiz(page, game.quizId)
   await page.reload()
-
-  if (!(await editPanel.isVisible())) {
-    await page.getByTestId("editor-panel-toggle-edit").click()
-  }
-
+  await openEditPanel()
   await expect(title).toHaveValue(savedTitle)
   await participantContext.close()
 })

@@ -65,11 +65,13 @@ const sameBinary = (
   actual.length === expected.length &&
   (!objectIdentity ||
     (actual.dev === expected.dev && actual.ino === expected.ino))
+
 class StagedMediaJournalPreserved extends Error {}
 
 function hasSameMediaJournal(file: string, expected: DurableImage) {
   try {
     const current = readDurableFile(file)
+
     return current !== null && sameDurableImage(current, expected)
   } catch {
     return false
@@ -83,13 +85,16 @@ function persistMediaJournal(
 ): DurableImage | null {
   const temporary = `${file}.tmp.${uuidv7()}`
   const raw = JSON.stringify(entry, null, 2)
+
   if (entry.durability !== "linux-fsync-v1") {
     fs.writeFileSync(temporary, raw, "utf8")
     fs.renameSync(temporary, file)
+
     return null
   }
 
   let prepared: DurableImage
+
   try {
     prepared = writeDurableExclusive(temporary, raw)
     fs.renameSync(temporary, file)
@@ -165,6 +170,7 @@ function restoreDurableMediaBinary({
       getPath,
       path.relative(getPath(), temporary).split(path.sep).join("/"),
     )
+
     if (!sameBinary(restored, entry.binary, false)) {
       throw new Error("Restored binary differs from original bytes")
     }
@@ -531,6 +537,7 @@ export function executeMediaDeleteTransaction(
 
   const journalParent = getPath("extensions/quizzes/.journal/media-delete")
   const journalPrefix = `media-${cleanMediaName}-`
+
   if (
     fs.existsSync(journalParent) &&
     fs
@@ -574,6 +581,7 @@ export function executeMediaDeleteTransaction(
     process.platform === "linux" &&
     mediaExists &&
     options?.deleteMediaFn !== undefined
+
   try {
     if (durable) {
       requireLinuxFences()
@@ -708,6 +716,7 @@ export function executeMediaDeleteTransaction(
     show.bindings.base,
     show.bindings.sidecar,
   ])
+
   if (durable) {
     const prepared = physicalBindings.flatMap((binding) => [
       binding.preparedTarget,
@@ -1041,6 +1050,7 @@ export function executeMediaDeleteTransaction(
     }
 
     commitFencePending = durable
+
     if (durable) {
       syncCommittedMediaDelete(getPath, physicalBindings, mediaFilePath)
     }
@@ -1296,6 +1306,7 @@ export function recoverMediaDeleteJournals(
       const durable =
         entry.durability === "linux-fsync-v1" ||
         (process.platform === "linux" && targetQuarantinePath !== null)
+
       if (durable) {
         requireLinuxFences()
         entry.durability = "linux-fsync-v1"

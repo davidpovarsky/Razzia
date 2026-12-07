@@ -581,6 +581,7 @@ export const familyMixupRounds: Round[] = familyMixupQuestions.map(
   (question) => {
     const picture = familyQuestionMedia[question.key]
     const answerPictures = familyAnswerPictures[question.key]
+
     return {
       ...question,
       ...(picture?.url
@@ -716,12 +717,16 @@ export function makeFamilyMixupCards(
     }
 
     const before = observations[question.key]
+
     if (before) cards.push(mediaCard(`${question.key}-observe`, before))
+
     cards.push(question)
     const after = reveals[question.key]
+
     if (after) cards.push(mediaCard(`${question.key}-reveal`, after))
 
     const completedQuestions = index + 1
+
     if (
       completedQuestions === 16 ||
       completedQuestions === 32 ||
@@ -765,5 +770,6 @@ export function makeFamilyMixupCards(
     durationMs: 5000,
     advance: "manual",
   })
+
   return cards
 }

@@ -824,14 +824,17 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
       scene("story-assembly", round, "main", 60000, "auto"),
       scene("story-live", round),
     )
+
     if (round === 1) cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
   }
   cards.push(scene("grand-finale", 2))
+
   return cards
 }
 
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   const celebration = celebrationGame(metadata.id)
+
   if (celebration) return celebrationShow(celebration)
 
   const questions = structuredClone(rounds[metadata.id])
@@ -953,6 +956,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
 /** Internal historical samples only, never a public preview or install admission. */
 export function getAuthoredDemo(id: string): PublicDemo | undefined {
   const metadata = authoredDemoCatalogue.find((item) => item.id === id)
+
   return metadata ? { metadata, show: makeShow(metadata) } : undefined
 }
 

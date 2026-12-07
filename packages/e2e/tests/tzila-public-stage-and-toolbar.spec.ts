@@ -30,6 +30,182 @@ const saveScreenshot = async (page: Page, filename: string) => {
   }
 }
 
+// Asana 1221150885678999, item 3: one horizontal host row on desktop;
+// compact layout/internal scrolling on narrow screens, with every control accessible.
+async function assertToolbarControlsReachable(
+  page: Page,
+  viewport: { width: number; height: number },
+  phase: "voting" | "results",
+) {
+  const toolbar = page.getByTestId("manager-control-toolbar")
+  const requiredControls = [
+    "host-open-display-btn",
+    "host-copy-display-btn",
+    "host-present-from-host-btn",
+    "host-jump-to-slide",
+    "host-exit-btn",
+    "host-shortcuts-btn",
+    "host-previous-screen-btn",
+    "host-pause-resume-btn",
+    ...(phase === "voting"
+      ? [
+          "host-skip-question-btn",
+          "host-end-timer-btn",
+          "host-restart-question-btn",
+        ]
+      : ["host-next-screen-btn"]),
+  ]
+
+  for (const id of requiredControls) {
+    await expect(toolbar.getByTestId(id)).toHaveCount(1)
+    await expect(toolbar.getByTestId(id)).toBeVisible()
+  }
+
+  const scroller = await toolbar.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    overflowX: getComputedStyle(element).overflowX,
+    direction: getComputedStyle(element).direction,
+  }))
+  const maxScroll = scroller.scrollWidth - scroller.clientWidth
+  const wheelPositions: number[] = []
+
+  // Preserve the original full-width reference; this is not a new breakpoint.
+  if (viewport.width === 1920) {
+    expect(maxScroll).toBeLessThanOrEqual(2)
+  }
+
+  if (maxScroll > 2) {
+    expect(scroller.overflowX).toMatch(/^(?:auto|scroll)$/u)
+    const toolbarBox = await toolbar.boundingBox()
+    expect(toolbarBox).not.toBeNull()
+    await page.mouse.move(
+      toolbarBox!.x + toolbarBox!.width / 2,
+      toolbarBox!.y + toolbarBox!.height / 2,
+    )
+
+    // Exercise the user's horizontal wheel path, not a programmatic scrollLeft.
+    for (const direction of [-1, 1]) {
+      await page.mouse.wheel(direction * scroller.scrollWidth, 0)
+      let target = 0
+
+      if (scroller.direction === "rtl" && direction < 0) {
+        target = -maxScroll
+      } else if (scroller.direction !== "rtl" && direction > 0) {
+        target = maxScroll
+      }
+
+      await expect
+        .poll(async () =>
+          Math.abs(
+            (await toolbar.evaluate((element) => element.scrollLeft)) - target,
+          ),
+        )
+        .toBeLessThanOrEqual(2)
+      wheelPositions.push(
+        await toolbar.evaluate((element) => element.scrollLeft),
+      )
+    }
+
+    expect(Math.abs(wheelPositions[1]! - wheelPositions[0]!)).toBeGreaterThan(2)
+  }
+
+  const buttons = toolbar.locator("button")
+  const count = await buttons.count()
+  const observations = []
+
+  for (let index = 0; index < count; index += 1) {
+    const button = buttons.nth(index)
+
+    const reservedUnavailableAction = await button.evaluate((element) => {
+      const row = element.closest('[data-testid="manager-control-toolbar"]')
+
+      return (
+        (element.matches(".tds-host-skip-action") &&
+          row?.getAttribute("data-host-skip-available") === "false") ||
+        (element.matches('[data-presentation-action="next"]') &&
+          row?.getAttribute("data-host-next-available") === "false")
+      )
+    })
+
+    if (reservedUnavailableAction) {
+      // The approved stable row retains unavailable action footprints.
+      await expect(button).toBeHidden()
+      continue
+    }
+
+    await expect(button).toBeVisible()
+    const enabled = await button.isEnabled()
+
+    if (enabled) {
+      expect(
+        await button.evaluate((element) => element.tabIndex),
+      ).toBeGreaterThanOrEqual(0)
+      await button.focus()
+      await expect(button).toBeFocused()
+      // Native keyboard navigation must return to this same actionable control.
+      await page.keyboard.press("Shift+Tab")
+      await page.keyboard.press("Tab")
+      await expect(button).toBeFocused()
+    } else {
+      // Disabled controls still need to remain perceivable in the scrollable row.
+      await button.scrollIntoViewIfNeeded()
+    }
+
+    const box = await button.boundingBox()
+    expect(box).not.toBeNull()
+    expect(box!.width).toBeGreaterThan(0)
+    expect(box!.height).toBeGreaterThan(0)
+    expect(box!.x).toBeGreaterThanOrEqual(0)
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 2)
+
+    const toolbarBox = await toolbar.boundingBox()
+    expect(toolbarBox).not.toBeNull()
+    expect(box!.y).toBeGreaterThanOrEqual(toolbarBox!.y - 2)
+    expect(box!.y + box!.height).toBeLessThanOrEqual(
+      toolbarBox!.y + toolbarBox!.height + 2,
+    )
+
+    if (enabled) {
+      expect(
+        await button.evaluate((element) => {
+          const rect = element.getBoundingClientRect()
+          const hit = document.elementFromPoint(
+            rect.x + rect.width / 2,
+            rect.y + rect.height / 2,
+          )
+
+          return hit !== null && (hit === element || element.contains(hit))
+        }),
+      ).toBe(true)
+    }
+
+    observations.push({
+      testId: await button.getAttribute("data-testid"),
+      label: (await button.innerText()).trim(),
+      enabled,
+      box,
+    })
+  }
+
+  expect(observations.length).toBeGreaterThan(0)
+  const centerYs = observations.map(({ box }) => box!.y + box!.height / 2)
+  expect(Math.max(...centerYs) - Math.min(...centerYs)).toBeLessThanOrEqual(2)
+  const pageBounds = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(pageBounds.scrollWidth).toBeLessThanOrEqual(pageBounds.clientWidth + 2)
+  await test.info().attach(`host-toolbar-${phase}-${viewport.width}.json`, {
+    body: JSON.stringify(
+      { viewport, scroller, wheelPositions, observations, pageBounds },
+      null,
+      2,
+    ),
+    contentType: "application/json",
+  })
+}
+
 const SOCKET_API_URL = "http://127.0.0.1:3011/api/games/pilot-phone"
 
 test.describe("P0: Tzila Public Stage, Single Poll Reveal, and Responsive Toolbar", () => {
@@ -512,21 +688,9 @@ test.describe("P0: Tzila Public Stage, Single Poll Reveal, and Responsive Toolba
       expect(toolbarText).not.toMatch(/common:\w+/)
       expect(toolbarText).not.toMatch(/game:\w+/)
 
-      // 4. All visible buttons have valid bounding boxes within viewport
-      const buttons = toolbar.locator("button")
-      const btnCount = await buttons.count()
-      for (let i = 0; i < btnCount; i += 1) {
-        const btn = buttons.nth(i)
-
-        if (await btn.isVisible()) {
-          const box = await btn.boundingBox()
-          expect(box).not.toBeNull()
-          expect(box!.width).toBeGreaterThan(0)
-          expect(box!.height).toBeGreaterThan(0)
-          expect(box!.x).toBeGreaterThanOrEqual(0)
-          expect(box!.x + box!.width).toBeLessThanOrEqual(vp.width + 2)
-        }
-      }
+      // 4. Reach every control through the approved internal scroll/keyboard paths.
+      // Page and toolbar bounds remain fixed; controls must fit once reached.
+      await assertToolbarControlsReachable(managerPage, vp, "voting")
 
       // Save required screenshots
       if (vp.screenshot) {
@@ -564,8 +728,12 @@ test.describe("P0: Tzila Public Stage, Single Poll Reveal, and Responsive Toolba
       const toolbarText = await toolbar.innerText()
       expect(toolbarText).not.toMatch(/extensions:host\./)
 
+      await assertToolbarControlsReachable(managerPage, vp, "results")
+      await nextBtn.focus()
+      await expect(nextBtn).toBeFocused()
       const nextBox = await nextBtn.boundingBox()
       expect(nextBox).not.toBeNull()
+      expect(nextBox!.x).toBeGreaterThanOrEqual(0)
       expect(nextBox!.x + nextBox!.width).toBeLessThanOrEqual(vp.width + 2)
     }
 

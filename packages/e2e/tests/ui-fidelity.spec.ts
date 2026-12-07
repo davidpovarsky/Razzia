@@ -806,9 +806,16 @@ test("native overlays preserve saved geometry while allowing selection, style ed
   const openPanel = async (id: "timeline" | "edit") => {
     await closeDrawer()
     const panel = page.getByTestId(`editor-panel-${id}`)
+    const toggle = page.getByTestId(`editor-panel-toggle-${id}`)
+
+    // Reload can finish before the responsive workspace has hydrated. An
+    // absent desktop panel is not evidence that its hidden mobile toggle opens it.
+    await expect
+      .poll(async () => (await panel.isVisible()) || (await toggle.isVisible()))
+      .toBe(true)
 
     if (!(await panel.isVisible())) {
-      await page.getByTestId(`editor-panel-toggle-${id}`).click()
+      await toggle.click()
     }
 
     await expect(panel).toBeVisible()

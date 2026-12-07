@@ -23,6 +23,7 @@ interface CatalogState extends Catalog {
   failed: boolean
   retry: () => void
 }
+
 export const standardDesigns = [
   "tadazz-classic",
   "family-mixup",

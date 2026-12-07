@@ -49,6 +49,7 @@ const noStore = (c: Context) => {
 }
 const browserWrite = (c: Context) => {
   const origin = socialAuthOrigin()
+
   return (
     origin !== null &&
     c.req.header("Origin") === origin &&
@@ -60,26 +61,35 @@ const browserWrite = (c: Context) => {
 
 async function smallBody(c: Context, max: number): Promise<string> {
   const reader = c.req.raw.body?.getReader()
+
   if (!reader) return ""
+
   const chunks: Uint8Array[] = []
   let size = 0
+
   try {
     for (;;) {
       const { value, done } = await reader.read()
+
       if (done) break
+
       size += value.byteLength
+
       if (size > max) throw new Error("request-too-large")
+
       chunks.push(value)
     }
   } finally {
     await reader.cancel().catch(() => undefined)
   }
+
   return Buffer.concat(chunks).toString("utf8")
 }
 
 function pendingCookie(c: Context) {
   const value = getCookie(c, cookieName("complete")) ?? ""
   const match = /^(google|apple)\.([A-Za-z0-9_-]{43})$/u.exec(value)
+
   return match
     ? { provider: match[1] as SocialProvider, token: match[2] }
     : null
@@ -99,25 +109,35 @@ export function createSocialAuthRoutes(
     const config = isSocialProvider(provider)
       ? socialProviderConfig(provider)
       : null
+
     if (!config) return c.json({ error: "social-provider-unavailable" }, 404)
+
     if (!browserWrite(c)) return c.json({ error: "invalid-origin" }, 403)
+
     checkAccountConfiguration()
+
     if (!limitAction("social-start:global", 5000, 3600000))
       return c.json({ error: "too-many-requests" }, 429)
+
     let returnTo: unknown
+
     try {
       const body: unknown = JSON.parse(await smallBody(c, 2048))
+
       if (!body || typeof body !== "object" || Array.isArray(body))
         throw new Error()
+
       returnTo = (body as { returnTo?: unknown }).returnTo
     } catch {
       return c.json({ error: "invalid-request" }, 400)
     }
+
     const flow = beginSocialLogin(config.provider, returnTo)
     setCookie(c, cookieName(config.provider), flow.browser, {
       ...cookieOptions(config.provider),
       maxAge: SOCIAL_FLOW_SECONDS,
     })
+
     return c.json({
       url: socialAuthorizationUrl(
         config,
@@ -135,12 +155,15 @@ export function createSocialAuthRoutes(
       provider && isSocialProvider(provider)
         ? socialProviderConfig(provider)
         : null
+
     if (!config) return c.json({ error: "social-provider-unavailable" }, 404)
+
     if (
       (config.provider === "google" && c.req.method !== "GET") ||
       (config.provider === "apple" && c.req.method !== "POST")
     )
       return c.json({ error: "invalid-request" }, 400)
+
     checkAccountConfiguration()
     const failed = (
       reason: "cancelled" | "failed" = "failed",
@@ -150,6 +173,7 @@ export function createSocialAuthRoutes(
         `/login?social=${reason}&returnTo=${encodeURIComponent(returnTo)}`,
         303,
       )
+
     try {
       if (
         c.req.method === "POST" &&
@@ -157,24 +181,30 @@ export function createSocialAuthRoutes(
           "application/x-www-form-urlencoded"
       )
         return failed()
+
       const parameters =
         c.req.method === "POST"
           ? new URLSearchParams(await smallBody(c, 16_384))
           : new URL(c.req.url).searchParams
+
       if (
         parameters.getAll("state").length !== 1 ||
         parameters.getAll("code").length > 1 ||
         parameters.getAll("error").length > 1
       )
         return failed()
+
       const browser = getCookie(c, cookieName(config.provider))
       const flow = consumeSocialFlow(
         config.provider,
         parameters.get("state") ?? undefined,
         browser,
       )
+
       if (!flow) return failed()
+
       if (parameters.has("error")) return failed("cancelled", flow.return_path)
+
       const identity = await identityVerifier.exchange(
         config,
         parameters.get("code") ?? "",
@@ -188,6 +218,7 @@ export function createSocialAuthRoutes(
         maxAge: SOCIAL_HANDOFF_SECONDS,
       })
       // No bearer, authorization code or provider identity data goes into this URL.
+
       return c.redirect(
         `/login?social=complete&returnTo=${encodeURIComponent(flow.return_path)}`,
         303,
@@ -202,18 +233,27 @@ export function createSocialAuthRoutes(
 
   routes.post("/social/complete", async (c) => {
     noStore(c)
+
     if (!accountsEnabled()) return c.json({ error: "accounts-disabled" }, 404)
+
     if (!browserWrite(c)) return c.json({ error: "invalid-origin" }, 403)
+
     checkAccountConfiguration()
     const pending = pendingCookie(c)
+
     if (!pending || !socialProviderConfig(pending.provider))
       return c.json({ error: "social-session-expired" }, 401)
+
     let password: string | undefined
+
     try {
       const body: unknown = JSON.parse(await smallBody(c, 2048))
+
       if (!body || typeof body !== "object" || Array.isArray(body))
         throw new Error()
+
       const value = (body as { password?: unknown }).password
+
       if (
         value !== undefined &&
         (typeof value !== "string" ||
@@ -222,10 +262,12 @@ export function createSocialAuthRoutes(
           Buffer.byteLength(value) > 256)
       )
         throw new Error()
+
       password = value as string | undefined
     } catch {
       return c.json({ error: "invalid-request" }, 400)
     }
+
     try {
       const result = await completeSocialLogin(
         pending.token,
@@ -233,7 +275,9 @@ export function createSocialAuthRoutes(
         pending.provider,
         password,
       )
+
       if (result.status === "link_required") return c.json(result)
+
       if (result.createdAccount)
         recordActivity({
           ...activityContextForAccount(result.account.id, c),
@@ -242,6 +286,7 @@ export function createSocialAuthRoutes(
           dedupKey: `signup:${result.account.id}`,
           metadata: { method: "unknown", provenance: "accounts" },
         })
+
       ensureAccountStorage(result.account.id)
       const session = await mintToken(result.account.id, SESSION_ROLES.MANAGER)
       await retireManagedClientCookie(c)
@@ -259,6 +304,7 @@ export function createSocialAuthRoutes(
         cookieOptions(pending.provider),
       )
       await activityLogin(result.account.id, session.token, c, "unknown")
+
       return c.json({
         ...session,
         email: result.account.email,
@@ -277,6 +323,7 @@ export function createSocialAuthRoutes(
         "social-account-unavailable",
         "social-link-required",
       ]
+
       return c.json(
         { error: publicErrors.includes(code) ? code : "social-login-failed" },
         401,
@@ -285,9 +332,13 @@ export function createSocialAuthRoutes(
   })
   routes.post("/social/cancel", async (c) => {
     noStore(c)
+
     if (!accountsEnabled()) return c.json({ error: "accounts-disabled" }, 404)
+
     if (!browserWrite(c)) return c.json({ error: "invalid-origin" }, 403)
+
     const pending = pendingCookie(c)
+
     if (pending) {
       discardSocialHandoff(pending.token)
       deleteCookie(
@@ -296,9 +347,12 @@ export function createSocialAuthRoutes(
         cookieOptions(pending.provider),
       )
     }
+
     deleteCookie(c, cookieName("complete"), cookieOptions())
+
     return c.json({ status: "cancelled" })
   })
+
   return routes
 }
 

@@ -109,6 +109,7 @@ export function resolveShowTheme(input: {
   const installed = registry.get(requested.id, requested.version)
   const definition = installed ?? registry.classic()
   let editableElements: readonly ThemeEditableElement[] = []
+
   if (installed) {
     try {
       editableElements = resolveEditableElementPolicy(
@@ -319,6 +320,7 @@ export function resolveShowTheme(input: {
         style,
         editableElements.find((item) => item.id === id),
       )
+
       if (Object.keys(allowed).length)
         elements[id] = { ...elements[id], ...allowed }
     }

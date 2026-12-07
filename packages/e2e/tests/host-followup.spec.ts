@@ -15,6 +15,7 @@ import {
 } from "../../../extensions/src/core"
 import { createGame, skipPlatformOpening, startGame } from "../utils/manager"
 import { joinGame } from "../utils/player"
+import { t } from "../utils/i18n"
 
 const evidence = join(
   import.meta.dirname,
@@ -428,6 +429,40 @@ test("ordinary show keeps private roster out of the public lobby in every displa
 }) => {
   const room = await openFixture(host, request, false)
   const display = await browser.newPage()
+  const publicSnapshots: unknown[] = []
+  display.on("websocket", (socket) => {
+    socket.on("framereceived", ({ payload }) => {
+      if (typeof payload !== "string" || !payload.startsWith("42")) {
+        return
+      }
+
+      let packet: unknown = undefined
+
+      try {
+        packet = JSON.parse(payload.slice(2))
+      } catch {
+        return
+      }
+
+      if (Array.isArray(packet) && packet[0] === "extensions:state") {
+        publicSnapshots.push(packet[1])
+      }
+    })
+  })
+  const expectPrivatePhonesAbsent = async () => {
+    await expect.poll(() => publicSnapshots.length).toBeGreaterThan(0)
+    const publicWire = JSON.stringify(publicSnapshots)
+    const publicDom = (await display.locator("body").textContent()) ?? ""
+    const hostStage = await publicContent(host)
+    expect(publicWire).not.toContain("phoneE164")
+
+    for (let number = 1; number <= 38; number += 1) {
+      const privatePhone = `+447700900${String(number).padStart(3, "0")}`
+      expect(publicWire).not.toContain(privatePhone)
+      expect(publicDom).not.toContain(privatePhone)
+      expect(hostStage).not.toContain(privatePhone)
+    }
+  }
 
   try {
     await serveFixtureAudio(display)
@@ -436,9 +471,37 @@ test("ordinary show keeps private roster out of the public lobby in every displa
     await expect(display.getByTestId("tadazz-lobby-pin")).toHaveText(
       (await host.getByTestId("tadazz-lobby-pin").textContent()) ?? "",
     )
+    // The approved default publishes registered display names, never private phone fields.
+    await expect(host.getByTestId("tadazz-screen-lobby")).toContainText(
+      "QA Table",
+    )
+    await expect(display.getByTestId("tadazz-screen-lobby")).toContainText(
+      "QA Table",
+    )
+    await expectPrivatePhonesAbsent()
+
+    await host.getByRole("button", { name: t("game:settings.title") }).click()
+    const settings = host.getByRole("dialog")
+    const playerDisplay = settings.getByLabel(
+      t("extensions:lobbyJoin.playerDisplay"),
+    )
+    await expect(playerDisplay).toHaveValue("registered")
+    await playerDisplay.selectOption("hidden")
+    await settings
+      .getByRole("button", { name: t("common:save"), exact: true })
+      .click()
+    await expect(settings).toBeHidden()
+    await expect(host.getByTestId("tadazz-screen-lobby")).not.toContainText(
+      "QA Table",
+    )
+    await expect(display.getByTestId("tadazz-screen-lobby")).not.toContainText(
+      "QA Table",
+    )
+
     const before = await publicContent(host)
     expect(before).not.toContain("QA Table")
-    expect(await publicContent(display)).toBe(before)
+    await expect.poll(() => publicContent(display)).toBe(before)
+    await expectPrivatePhonesAbsent()
     await host.getByTestId("host-present-from-host-btn").click()
     await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
       "data-host-presenting",
@@ -446,8 +509,10 @@ test("ordinary show keeps private roster out of the public lobby in every displa
     )
     expect(await publicContent(host)).toBe(before)
     await expect(host.getByTestId("tadazz-full-directory")).toHaveCount(0)
+    await expectPrivatePhonesAbsent()
     await host.keyboard.press("Escape")
     await expect(host.getByTestId("tadazz-full-directory")).toHaveCount(0)
+    await expectPrivatePhonesAbsent()
   } finally {
     await display.close()
   }

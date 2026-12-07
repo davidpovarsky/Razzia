@@ -447,10 +447,14 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     await expect(player).toHaveURL(
       new URL(game.gameId, "http://127.0.0.1:3190/party/").href,
     )
-    await expect(player.getByTestId("tadazz-show")).toHaveAttribute(
-      "data-show-scene",
-      "lobby",
-    )
+    // SHOW_ROOM keeps joined players in their native waiting screen; the
+    // shared lobby/PIN is the host/projector surface, not a player stage.
+    const playerStage = player.getByTestId("tadazz-show")
+    await expect(playerStage).toHaveAttribute("data-role", "player")
+    await expect(playerStage).toHaveAttribute("data-show-scene", "wait")
+    const playerWait = player.getByTestId("tadazz-screen-wait")
+    await expect(playerWait).toBeVisible()
+    await expect(playerWait).toHaveText("Waiting for players")
     await expect(player.getByTestId("package-runtime-frame")).toHaveCount(0)
     await expect(page.getByTestId("host-connected-counter")).toHaveText(
       /^1\s*\/\s*1$/u,

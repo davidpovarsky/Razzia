@@ -12,9 +12,12 @@ export const observeActivityHttp: MiddlewareHandler = async (c, next) => {
     c.req.path === "/api/health"
   ) {
     await next()
+
     return
   }
+
   const start = performance.now()
+
   try {
     await next()
   } finally {
@@ -39,6 +42,7 @@ export const observeActivityHttp: MiddlewareHandler = async (c, next) => {
           available: statusCode < 500,
         },
       })
+
       if (statusCode >= 500) {
         recordActivity({
           ...identity,

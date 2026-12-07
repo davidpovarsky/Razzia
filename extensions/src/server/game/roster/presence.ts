@@ -1,3 +1,4 @@
+import type { Player } from "@razzia/common/types/game"
 import {
   generateRosterPlayerId,
   type HostPlayerStatus,
@@ -17,9 +18,16 @@ export function projectHostPresence(
 ): HostPresenceSnapshot {
   const { answeredIds } = input
   const playersList: HostPlayerStatus[] = []
+  const playersByClientId = new Map<string, Player>()
 
   // Ensure any player in playerManager that wasn't indexed yet is indexed
   for (const p of ports.players.getAll()) {
+    // Match the original Array.find first occurrence, including duplicate identities.
+    // This index is rebuilt on every projection so reconnect replacements are current.
+    if (!playersByClientId.has(p.clientId)) {
+      playersByClientId.set(p.clientId, p)
+    }
+
     let rId = state.clientIndex.get(p.clientId)
 
     if (!rId) {
@@ -45,7 +53,7 @@ export function projectHostPresence(
 
   for (const entry of state.entries.values()) {
     const livePlayer = entry.clientId
-      ? ports.players.findByClientId(entry.clientId)
+      ? playersByClientId.get(entry.clientId)
       : undefined
     let status: "not_joined" | "connected" | "disconnected" = entry.status
 

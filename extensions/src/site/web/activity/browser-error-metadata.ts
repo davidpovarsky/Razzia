@@ -3,6 +3,7 @@ import type { ActivityPageKey } from "./browser-telemetry"
 import type { PreviewUnavailableReason } from "../../components/game-preview/contracts"
 
 export type PreviewKind = "owned" | "demo"
+
 export type PreviewFailureStage =
   "open" | "admission" | "mount" | "snapshot" | "interaction" | "cleanup"
 
@@ -25,7 +26,9 @@ const exceptionKinds = new Map([
 export function browserExceptionKind(value: unknown): string {
   try {
     if (typeof value !== "object" || value === null) return "unknown"
+
     const name = (value as { name?: unknown }).name
+
     return typeof name === "string"
       ? (exceptionKinds.get(name) ?? "unknown")
       : "unknown"
@@ -38,14 +41,19 @@ function reasonFor(kind: string): string {
   switch (kind) {
     case "abort":
       return "cancelled"
+
     case "not_allowed":
       return "forbidden"
+
     case "not_supported":
       return "unsupported"
+
     case "network":
       return "network"
+
     case "timeout":
       return "timeout"
+
     default:
       return "unknown"
   }
@@ -53,9 +61,11 @@ function reasonFor(kind: string): string {
 
 // The current ready preview is context, not proof that it caused a global error.
 let activePreview: { kind: PreviewKind } | undefined
+
 export function bindActivePreviewErrorContext(kind: PreviewKind): () => void {
   const scope = { kind }
   activePreview = scope
+
   return () => {
     if (activePreview === scope) activePreview = undefined
   }
@@ -67,6 +77,7 @@ export function browserErrorMetadata(
 ): ActivityMetadata {
   const rejection = event.type === "unhandledrejection"
   let value: unknown
+
   try {
     value = rejection
       ? (event as PromiseRejectionEvent).reason
@@ -74,7 +85,9 @@ export function browserErrorMetadata(
   } catch {
     value = undefined
   }
+
   const exceptionKind = browserExceptionKind(value)
+
   return {
     reasonCode: reasonFor(exceptionKind),
     pageKey,
@@ -96,6 +109,7 @@ export function previewFailureMetadata(
   previewReason?: PreviewUnavailableReason,
 ): ActivityMetadata {
   const exceptionKind = browserExceptionKind(value)
+
   return {
     pageKey,
     component: "preview",

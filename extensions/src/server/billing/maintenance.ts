@@ -9,6 +9,7 @@ export function startBillingMaintenance(
     cursor = ""
   const inbox = setInterval(() => {
     if (stopped || !canRun()) return
+
     try {
       service.inbox.drain()
       service.creem?.drain()

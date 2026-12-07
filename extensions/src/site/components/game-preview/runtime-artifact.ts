@@ -58,6 +58,7 @@ export async function readRuntimeArtifact(
     })
   } catch (error) {
     signal.throwIfAborted()
+
     if (
       !(error instanceof TypeError) &&
       !(error instanceof DOMException && error.name === "TimeoutError")
@@ -70,6 +71,7 @@ export async function readRuntimeArtifact(
   if (publicExample === "managed-client" && !response) {
     throw new Error("Preview unavailable")
   }
+
   if (
     publicExample !== "managed-client" &&
     (!response || canRecover(response.status))
@@ -94,14 +96,17 @@ export async function readRuntimeArtifact(
 
   const bytes = await response.arrayBuffer()
   signal.throwIfAborted()
+
   if (bytes.byteLength !== file.bytes) {
     throw new Error("Preview artifact changed")
   }
+
   const digest = Array.from(
     new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
     (n) => n.toString(16).padStart(2, "0"),
   ).join("")
   signal.throwIfAborted()
+
   if (digest !== file.sha256) {
     throw new Error("Preview artifact changed")
   }

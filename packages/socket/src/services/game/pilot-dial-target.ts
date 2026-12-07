@@ -25,12 +25,14 @@ export function resolveSharedDialNumber(
     >
     const get = (country: "il" | "uk") => {
       const line = lines[country]
+
       return typeof line === "string" &&
         /^\+[0-9]{5,20}$/u.test(line) &&
         getLobbyPhoneRegion(line) === country
         ? line
         : undefined
     }
+
     return region === "auto" ? (get("il") ?? get("uk")) : get(region)
   } catch {
     return undefined

@@ -12,6 +12,7 @@ type Translate = (text: string) => string
 /** Optional, shared How it works video; no network media download until requested. */
 export function WalkthroughVideo({ t }: { t: Translate }) {
   const [opened, setOpened] = useState(false)
+
   return (
     <section className="tadazz-walkthrough" aria-label={t("See how it works")}>
       <div className="tadazz-walkthrough-copy">

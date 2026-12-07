@@ -599,6 +599,7 @@ function makeApprovedThemeCards(
     })
     const chapter = questions.slice(act * 6, act * 6 + 6)
     cards.push(...chapter)
+
     if (story) {
       cards.push({
         key: `chapter-${act + 1}-choices`,
@@ -613,6 +614,7 @@ function makeApprovedThemeCards(
         advance: "manual",
       })
     }
+
     cards.push({
       key: `act-${act + 1}-scores`,
       kind: "leaderboard",

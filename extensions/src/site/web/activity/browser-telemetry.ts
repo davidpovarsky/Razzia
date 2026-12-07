@@ -10,6 +10,7 @@ import {
 } from "@razzia/web/lib/managed-client-session"
 
 export type ActivityConsent = "granted" | "denied" | null
+
 export type ActivityPageKey =
   | "landing"
   | "studio"
@@ -21,12 +22,15 @@ export type ActivityPageKey =
   | "checkout"
   | "account"
   | "unknown"
+
 export const ACTIVITY_PREFERENCE_KEY = "tadazz.activity.preference.v1"
+
 export interface CollectorConfig {
   enabled: boolean
   consentRequired: true
   allowedCampaigns: string[]
 }
+
 interface Snapshot {
   consent: ActivityConsent
   configured: boolean
@@ -45,14 +49,23 @@ interface Dependencies {
 /** A coarse route label only. Never return a path, code, game ID or search string. */
 export function activityPageKey(pathname: string): ActivityPageKey {
   if (pathname === "/") return "landing"
+
   if (/^\/client(?:\/access)?\/?$/u.test(pathname)) return "client_access"
+
   if (pathname.startsWith("/client")) return "client_games"
+
   if (pathname.startsWith("/manager/quizz")) return "editor"
+
   if (pathname.startsWith("/studio/account")) return "account"
+
   if (pathname.startsWith("/studio/explore")) return "gallery"
+
   if (pathname.startsWith("/studio/create")) return "editor"
+
   if (pathname.startsWith("/studio")) return "studio"
+
   if (/^\/(?:manager|party|display|game)(?:\/|$)/u.test(pathname)) return "game"
+
   return "unknown"
 }
 
@@ -63,8 +76,10 @@ export function activityPageMetadata(
   allowedCampaigns: readonly string[],
 ): ActivityMetadata {
   const metadata: ActivityMetadata = { pageKey }
+
   try {
     const url = new URL(referrer)
+
     if (
       ["https:", "http:"].includes(url.protocol) &&
       !url.username &&
@@ -75,6 +90,7 @@ export function activityPageMetadata(
   } catch {
     /* No referrer is expected for direct navigation. */
   }
+
   const query = new URLSearchParams(search)
   for (const [input, output] of [
     ["utm_source", "utmSource"],
@@ -82,6 +98,7 @@ export function activityPageMetadata(
     ["utm_campaign", "utmCampaign"],
   ] as const) {
     const value = query.get(input)
+
     if (
       value &&
       allowedCampaigns.includes(value) &&
@@ -89,18 +106,22 @@ export function activityPageMetadata(
     )
       metadata[output] = value
   }
+
   return metadata
 }
 
 /** Optional observations are bounded in memory and discarded on revocation. */
 export function createBrowserActivity(deps: Dependencies) {
   let consent: ActivityConsent = null
+
   try {
     const stored = deps.storage.getItem(ACTIVITY_PREFERENCE_KEY)
+
     if (stored === "granted" || stored === "denied") consent = stored
   } catch {
     /* Storage may be disabled. */
   }
+
   let snapshot: Snapshot = {
     consent,
     configured: false,
@@ -128,6 +149,7 @@ export function createBrowserActivity(deps: Dependencies) {
   const permitted = () => snapshot.consent === "granted" && snapshot.enabled
   const schedule = () => {
     if (!permitted() || timer || !queue.length) return
+
     timer = setTimeout(() => {
       timer = undefined
       void flush()
@@ -135,20 +157,27 @@ export function createBrowserActivity(deps: Dependencies) {
   }
   const flush = (): Promise<void> => {
     if (pending) return pending
+
     if (!permitted() || !queue.length) return Promise.resolve()
+
     const managed = deps.managed?.() ?? false
     const token = managed ? null : deps.token()
+
     if (token !== queueCredential || managed !== queueManaged) {
       discard()
+
       return Promise.resolve()
     }
+
     const batch = queue.splice(0, 25),
       version = generation
     controller = new AbortController()
     const headers = managed
       ? managedClientHeaders({ "Content-Type": "application/json" })
       : new Headers({ "Content-Type": "application/json" })
+
     if (token) headers.set("Authorization", `Bearer ${token}`)
+
     pending = deps
       .fetch("/api/activity/collect", {
         method: "POST",
@@ -167,10 +196,12 @@ export function createBrowserActivity(deps: Dependencies) {
         if (response.status >= 500 || response.status === 429)
           throw new Error("retry")
         // Invalid or disabled observations must not loop or affect the real action.
+
         if (response.status === 403) publish({ enabled: false })
       })
       .catch(() => {
         if (version !== generation || !permitted()) return
+
         queue = [
           ...batch
             .filter((item) => item.attempts < 2)
@@ -183,20 +214,25 @@ export function createBrowserActivity(deps: Dependencies) {
         controller = undefined
         schedule()
       })
+
     return pending
   }
   const discard = () => {
     generation++
     queue = []
     queueCredential = undefined
+
     if (timer) clearTimeout(timer)
+
     timer = undefined
     controller?.abort()
   }
+
   return {
     snapshot: () => snapshot,
     subscribe(listener: () => void) {
       listeners.add(listener)
+
       return () => {
         listeners.delete(listener)
       }
@@ -209,6 +245,7 @@ export function createBrowserActivity(deps: Dependencies) {
         })
         .then(async (response) => {
           if (!response.ok) throw new Error("configuration-unavailable")
+
           const result = (await response.json()) as CollectorConfig
           config = {
             enabled: result.enabled === true && result.consentRequired === true,
@@ -226,6 +263,7 @@ export function createBrowserActivity(deps: Dependencies) {
           publish({ configured: true, enabled: config.enabled })
         })
         .catch(() => publish({ configured: true, enabled: false }))
+
       return initialization
     },
     campaigns: () => config.allowedCampaigns,
@@ -236,14 +274,19 @@ export function createBrowserActivity(deps: Dependencies) {
         } catch {
           /* Keep the current choice in memory. */
         }
+
       publish({ consent: value, failed: false })
+
       if (value === "granted") {
         schedule()
+
         return
       }
+
       const inFlight = pending
       discard()
       await inFlight
+
       try {
         const response = await deps.fetch("/api/activity/collect", {
           method: "DELETE",
@@ -251,6 +294,7 @@ export function createBrowserActivity(deps: Dependencies) {
           cache: "no-store",
           keepalive: true,
         })
+
         if (!response.ok) throw new Error("revoke-unavailable")
       } catch {
         publish({ failed: true })
@@ -258,17 +302,22 @@ export function createBrowserActivity(deps: Dependencies) {
     },
     observe(name: BrowserActivityName, metadata: ActivityMetadata = {}) {
       if (!permitted()) return false
+
       const managed = deps.managed?.() ?? false
       const credential = managed ? null : deps.token()
+
       if (
         queueCredential !== undefined &&
         (credential !== queueCredential || managed !== queueManaged)
       )
         discard()
+
       queueCredential = credential
       queueManaged = managed
+
       if (queue.length >= 100) return false
       // UUIDs and timestamps are created only after explicit consent.
+
       queue.push({
         event: {
           eventId: deps.uuid(),
@@ -279,6 +328,7 @@ export function createBrowserActivity(deps: Dependencies) {
         attempts: 0,
       })
       schedule()
+
       return true
     },
     flush,
@@ -287,6 +337,7 @@ export function createBrowserActivity(deps: Dependencies) {
 }
 
 let browser: ReturnType<typeof createBrowserActivity> | undefined
+
 export function browserActivity() {
   browser ??= createBrowserActivity({
     fetch: (...args) => fetch(...args),
@@ -299,8 +350,10 @@ export function browserActivity() {
     uuid: () => crypto.randomUUID(),
     now: Date.now,
   })
+
   return browser
 }
+
 export function observeActivity(
   name: BrowserActivityName,
   metadata: ActivityMetadata = {},

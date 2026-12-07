@@ -10,11 +10,16 @@ import {
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
 import { listMediaFiles, pngFile, wavFile } from "@razzia/e2e/utils/media"
+import { openSceneAdvancedOptions } from "@razzia/e2e/utils/studio-navigation"
 
 const openMediaPanel = async (page: Page) => {
-  await page.getByTestId("editor-panel-toggle-media").click()
-  const panel = page.getByTestId("editor-panel-media")
-  await expect(panel).toBeVisible()
+  const panel = page.locator('details[data-studio-edit-target="media"]')
+  const library = panel.getByRole("button", {
+    name: t("quizz:media.library"),
+    exact: true,
+  })
+  await openSceneAdvancedOptions(page, library)
+  await expect(panel).toHaveAttribute("open", "")
 
   return panel
 }
@@ -101,10 +106,12 @@ test("uploads, searches, filters and picks a media", async ({ page }) => {
   await expect(dialog).toBeHidden()
   await expect(
     page
-      .getByTestId("editor-panel-media")
+      .locator('details[data-studio-edit-target="media"]')
       .getByRole("img", { name: "Which media?", exact: true }),
   ).toBeVisible()
-  await page.getByTestId("editor-panel-close-media").click()
+  await page
+    .locator('details[data-studio-edit-target="media"] > summary')
+    .click()
   await saveQuizz(page)
 
   expect(readQuizz(`Library quizz ${tag}`)?.questions[0].media).toMatchObject({
@@ -125,10 +132,12 @@ test("deletes a media and detaches it from the question", async ({ page }) => {
   await dialog.getByTitle(new RegExp(`^${tag}-`, "u")).click()
   await expect(
     page
-      .getByTestId("editor-panel-media")
+      .locator('details[data-studio-edit-target="media"]')
       .getByRole("img", { name: "Which media?", exact: true }),
   ).toBeVisible()
-  await page.getByTestId("editor-panel-close-media").click()
+  await page
+    .locator('details[data-studio-edit-target="media"] > summary')
+    .click()
 
   await addQuestionCard(page)
   dialog = await openLibrary(page)
@@ -143,7 +152,9 @@ test("deletes a media and detaches it from the question", async ({ page }) => {
   expect(listMediaFiles().some((file) => file.startsWith(tag))).toBe(false)
 
   await dialog.getByRole("button", { name: t("common:close") }).click()
-  await page.getByTestId("editor-panel-close-media").click()
+  await page
+    .locator('details[data-studio-edit-target="media"] > summary')
+    .click()
   await questionCard(page, 0).click()
   await expect(
     page.getByPlaceholder(t("quizz:question.placeholder")),
@@ -175,10 +186,12 @@ test("attaches a media from a URL", async ({ page }) => {
 
   await expect(
     page
-      .getByTestId("editor-panel-media")
+      .locator('details[data-studio-edit-target="media"]')
       .getByRole("img", { name: "Which media?", exact: true }),
   ).toBeVisible()
-  await page.getByTestId("editor-panel-close-media").click()
+  await page
+    .locator('details[data-studio-edit-target="media"] > summary')
+    .click()
   await saveQuizz(page)
 
   expect(readQuizz(subject)?.questions[0].media).toEqual({

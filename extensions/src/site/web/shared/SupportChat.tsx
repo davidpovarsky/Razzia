@@ -30,6 +30,7 @@ function SupportPanel({ url }: { url: string }) {
 
   useEffect(() => {
     if (!open) return
+
     closeButton.current?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -38,6 +39,7 @@ function SupportPanel({ url }: { url: string }) {
       }
     }
     document.addEventListener("keydown", onKeyDown)
+
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [open])
 
@@ -109,8 +111,10 @@ export function SupportChat() {
   useEffect(() => {
     const update = () => setFullscreen(Boolean(document.fullscreenElement))
     document.addEventListener("fullscreenchange", update)
+
     return () => document.removeEventListener("fullscreenchange", update)
   }, [])
+
   if (
     !enabled ||
     !allowSupportChat({
@@ -122,7 +126,9 @@ export function SupportChat() {
     })
   )
     return null
+
   const url = crispChatUrl(websiteId, i18n.resolvedLanguage ?? i18n.language)
+
   return url ? (
     <SupportPanel key={location.pathname + location.searchStr} url={url} />
   ) : null

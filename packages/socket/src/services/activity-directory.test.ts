@@ -16,6 +16,7 @@ function fixture() {
   db.exec(`CREATE TABLE accounts(id TEXT PRIMARY KEY,email TEXT);CREATE TABLE managed_clients(id TEXT PRIMARY KEY,owner_id TEXT,name TEXT);
     INSERT INTO accounts VALUES('tenant-a','alice@example.invalid'),('tenant-b','bob@example.invalid');
     INSERT INTO managed_clients VALUES('client-a','tenant-a','Chani Family'),('client-b','tenant-b','Chani Family');`)
+
   return { db, directory: new ActivityCustomerDirectory(() => db) }
 }
 const filters: ActivityFilters = {

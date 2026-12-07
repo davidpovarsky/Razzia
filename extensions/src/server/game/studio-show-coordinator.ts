@@ -146,6 +146,7 @@ export class StudioShowCoordinator {
     }
 
     const step = this.runner.jumpTo(stepIndex)
+
     if (!step) return false
 
     cancelRoundWork()
@@ -157,6 +158,7 @@ export class StudioShowCoordinator {
     if (step.item.kind === "question") {
       this.phase = "question"
       const questionIndex = this.getQuestionIndex(step.item.questionId)
+
       if (stepIndex < fromIndex && this.callbacks.onReopenQuestion) {
         void this.callbacks.onReopenQuestion(questionIndex)
       } else {
@@ -164,14 +166,17 @@ export class StudioShowCoordinator {
       }
     } else {
       this.phase = "scene"
+
       if (step.advanceMode !== "manual") {
         this.scheduleAutoAdvance(
           step.safetyTimeoutMs ?? step.durationMs,
           this.epoch,
         )
       }
+
       this.callbacks.onBroadcastState()
     }
+
     return true
   }
 

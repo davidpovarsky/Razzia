@@ -45,6 +45,7 @@ export class AccountActivityReconciler {
         "SELECT value FROM activity_meta WHERE key='collection_started_at'",
       )
       .get() as { value: string } | undefined
+
     return row ? Date.parse(row.value) : Date.now()
   }
   private actor(
@@ -61,6 +62,7 @@ export class AccountActivityReconciler {
             { accountId: id, authenticated: !managedClient, managedClient },
             config,
           )
+
     return at < this.cutoff() &&
       !["staff", "developer", "automated_test"].includes(actor)
       ? "unknown"
@@ -70,8 +72,11 @@ export class AccountActivityReconciler {
     const row = this.target.db
       .prepare("SELECT value FROM activity_meta WHERE key=?")
       .get(cursorKey(source)) as { value: string } | undefined
+
     if (!row) return { at: 0, row: 0 }
+
     const parsed = JSON.parse(row.value) as Cursor
+
     if (
       !Number.isSafeInteger(parsed.at) ||
       parsed.at < 0 ||
@@ -79,6 +84,7 @@ export class AccountActivityReconciler {
       parsed.row < 0
     )
       throw new Error("Invalid reconciliation cursor")
+
     return parsed
   }
   private save(source: string, cursor: Cursor) {
@@ -109,23 +115,32 @@ export class AccountActivityReconciler {
     for (const row of rows) {
       if (!validTime(row.at) || !Number.isSafeInteger(Number(row.cursor))) {
         this.blocked = true
+
         break
       }
+
       const event = toEvent(row)
+
       if (!event) {
         this.blocked = true
+
         break
       }
+
       const receipt = this.emit(event)
       // The store returns an accepted duplicate for erased/expired replay. Such
       // terminal receipts advance without resurrecting personal activity.
+
       if (!receipt.accepted) {
         this.blocked = true
+
         break
       }
+
       this.save(source, { at: Number(row.at), row: Number(row.cursor) })
       accepted++
     }
+
     return accepted
   }
   reconcile(limit = 50) {
@@ -195,7 +210,9 @@ export class AccountActivityReconciler {
           "session",
           `historical-managed-session:${row.digest}`,
         )
+
         if (!sessionId) return null
+
         return {
           ...base(row),
           name: "client.session.recorded",
@@ -226,17 +243,23 @@ export class AccountActivityReconciler {
           : "account_reconcile.last_success_at",
         new Date().toISOString(),
       )
+
     return accepted
   }
 }
 
 let reconciler: AccountActivityReconciler | undefined
 let timer: ReturnType<typeof setInterval> | undefined
+
 export function reconcileAccountActivity(limit = 50): number {
   if (!activityEnabled() || !accountsEnabled()) return 0
+
   const target = getActivityStore()
+
   if (!target) return 0
+
   reconciler ??= new AccountActivityReconciler(getAccountDb(), target)
+
   try {
     return reconciler.reconcile(limit)
   } catch {
@@ -245,12 +268,16 @@ export function reconcileAccountActivity(limit = 50): number {
         "INSERT INTO activity_meta(key,value) VALUES('account_reconcile.last_failure_at',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
       )
       .run(new Date().toISOString())
+
     return 0
   }
 }
+
 export function startAccountActivityReconciliation(): boolean {
   if (timer) return true
+
   if (!activityEnabled() || !accountsEnabled()) return false
+
   try {
     reconcileAccountActivity()
     timer = setInterval(() => {
@@ -261,13 +288,16 @@ export function startAccountActivityReconciliation(): boolean {
       }
     }, 30_000)
     timer.unref?.()
+
     return true
   } catch {
     return false
   }
 }
+
 export function stopAccountActivityReconciliation() {
   if (timer) clearInterval(timer)
+
   timer = undefined
   reconciler = undefined
 }

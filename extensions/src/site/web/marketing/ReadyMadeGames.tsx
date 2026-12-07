@@ -20,6 +20,7 @@ const key = "tadazz-gallery-filters-v1"
 function readFilters() {
   try {
     const value = JSON.parse(sessionStorage.getItem(key) ?? "{}")
+
     return {
       ...restoreExtraFilters(value),
       occasion: getOccasion(value.occasion)?.id ?? "",
@@ -74,6 +75,7 @@ export function ReadyMadeGames({
       const scroll = Number(sessionStorage.getItem(`${key}-scroll`) ?? 0)
       sessionStorage.removeItem(`${key}-scroll`)
       const frame = requestAnimationFrame(() => window.scrollTo(0, scroll))
+
       return () => cancelAnimationFrame(frame)
     } catch {
       /* A blocked store does not prevent browsing. */
@@ -85,6 +87,7 @@ export function ReadyMadeGames({
     } catch {
       /* Optional. */
     }
+
     action(game)
   }
   const games = prioritiseCatalogue(
@@ -111,6 +114,7 @@ export function ReadyMadeGames({
     filters.audience,
     filters.format,
   ].filter(Boolean).length
+
   return (
     <section className="ready-made-gallery" aria-label={t("Ready-made games")}>
       <div

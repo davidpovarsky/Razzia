@@ -56,7 +56,9 @@ class OperatorMetadataTests(unittest.TestCase):
         entry = (operator.REJECTIONS[rejection] if rejection else
                  "offline metadata fixture; never compiled").encode()
         manifest = {"format": "tadazz-package", "formatVersion": 1, "id": package_id,
-                    "files": [{"path": "theme/src/entry.tsx", "bytes": len(entry),
+                    "version": "1.0.1", "displayName": package_id.replace("fixture-complete-", "Synthetic complete "),
+                    "author": "TADAZZ QA fixture", "requires": {"packageApi": 1, "runtimeApi": 1},
+                    "files": [{"path": "theme/src/entry.tsx", "kind": "source", "bytes": len(entry),
                                "sha256": hashlib.sha256(entry).hexdigest()}]}
         with zipfile.ZipFile(job / "source.tadazz", "w") as archive:
             archive.writestr("manifest.json", json.dumps(manifest))
@@ -96,7 +98,75 @@ class OperatorMetadataTests(unittest.TestCase):
                     category.removeprefix("reject-") if category.startswith("reject-") else None,
                     category == "declarative",
                 ))
+        report = self.report()
+        operator.write_json(self.evidence / "playwright-report.json", report)
+        for project, arcade in (("chromium", jobs[4]), ("webkit", jobs[13])):
+            jobs.append(self.make_export_job(project, arcade, report))
         return jobs
+
+    def make_export_job(self, project, arcade, report):
+        source_digest = json.loads((arcade / "request.json").read_text())["sourceDigest"]
+        with zipfile.ZipFile(arcade / "source.tadazz") as archive:
+            original = json.loads(archive.read("manifest.json"))
+        game = ("1" if project == "chromium" else "2") * 8 + "-1111-1111-1111-111111111111"
+        imported_game = "3" * 8 + "-1111-1111-1111-111111111111"
+        package_id = f"game-{source_digest[:12]}-{game[:8]}"
+        job = self.make_job(package_id, "", declarative=True)
+        document = b'{"offline":"metadata fixture, not a real browser or build"}'
+        manifest = {**original, "id": package_id,
+                    "contents": [{"kind": "game", "id": "exported-game",
+                                  "path": "games/export.json", "demo": False}],
+                    "files": [{"path": "games/export.json", "kind": "descriptor",
+                               "bytes": len(document), "sha256": hashlib.sha256(document).hexdigest(),
+                               "rights": "owner-authorized",
+                               "provenance": "Authenticated owner export of authored game; original asset rights retained",
+                               "exportable": True}]}
+        with zipfile.ZipFile(job / "source.tadazz", "w") as archive:
+            archive.writestr("manifest.json", json.dumps(manifest))
+            archive.writestr("games/export.json", document)
+        exported = (job / "source.tadazz").read_bytes()
+        digest = hashlib.sha256(exported).hexdigest()
+        self.mutate_json(job / "request.json", sourceDigest=digest)
+        self.mutate_json(job / "result.json", sourceDigest=digest)
+        title = "one-file complete React installation without review, independent layouts, live core and sandbox boundary"
+        test = next(test for engine, filename, case, test in operator.routing.report_cases(report)
+                    if engine == project and filename == "package-runtime.spec.ts" and case == title)
+        trace = self.evidence / Path(test["results"][0]["attachments"][0]["path"]).relative_to("/evidence")
+        resources = {
+            "resources/install.json": json.dumps({"installedGames": [game, "4" * 36]}).encode(),
+            "resources/export.tadazz": exported,
+            "resources/import.json": json.dumps({"installedGames": [imported_game]}).encode(),
+        }
+        paths = [
+            (f"/api/packages/uploads/{arcade.name}/install", 201, "resources/install.json"),
+            (f"/api/packages/uploads/{arcade.name}/games/{game}/export", 200, "resources/export.tadazz"),
+            (f"/api/packages/uploads/{job.name}/install", 201, "resources/import.json"),
+        ]
+        snapshots = [{"snapshot": {
+            "request": {"method": "POST", "url": "http://127.0.0.1:3190" + path},
+            "response": {"status": status, "content": {"size": len(resources[resource]), "_file": resource}},
+        }} for path, status, resource in paths]
+        with zipfile.ZipFile(trace, "w") as archive:
+            archive.writestr("0-trace.network", "\n".join(json.dumps(item) for item in snapshots))
+            for path, body in resources.items():
+                archive.writestr(path, body)
+        return job
+
+    def export_trace(self, project="chromium"):
+        report = json.loads((self.evidence / "playwright-report.json").read_text())
+        test = next(test for engine, filename, case, test in operator.routing.report_cases(report)
+                    if engine == project and filename == "package-runtime.spec.ts"
+                    and case.startswith("one-file complete React installation"))
+        return self.evidence / Path(test["results"][0]["attachments"][0]["path"]).relative_to("/evidence")
+
+    @staticmethod
+    def rewrite_trace(path, mutate):
+        with zipfile.ZipFile(path) as archive:
+            contents = {item.filename: archive.read(item) for item in archive.infolist()}
+        mutate(contents)
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, content in contents.items():
+                archive.writestr(name, content)
 
     def verify_builds(self, name="package-runtime"):
         return operator.verify_builds(self.store, self.evidence, name, self.revision)
@@ -214,11 +284,79 @@ class OperatorMetadataTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             operator.verify_report(self.lane(), original, self.evidence)
 
-    def test_build_metadata_requires_twelve_successes_and_six_specific_rejections(self):
+    def test_build_metadata_requires_fourteen_successes_and_six_specific_rejections(self):
         self.all_builds()
         result = self.verify_builds()
-        self.assertEqual((result["successful"], result["expectedRejections"]), (12, 6))
-        self.assertEqual(len(result["builds"]), 18)
+        self.assertEqual((result["successful"], result["expectedRejections"]), (14, 6))
+        self.assertEqual(len(result["builds"]), 20)
+        self.assertEqual({item["project"] for item in result["exportLineage"]}, {"chromium", "webkit"})
+
+    def test_export_requires_original_same_project_trace(self):
+        self.all_builds()
+        chromium, webkit = self.export_trace(), self.export_trace("webkit")
+        chromium.write_bytes(webkit.read_bytes())
+        with self.assertRaisesRegex(RuntimeError, "original install/export response"):
+            self.verify_builds()
+
+    def test_export_requires_exact_response_bytes_not_only_digest_bearing_receipt(self):
+        self.all_builds()
+        trace = self.export_trace()
+        def mutate(contents):
+            contents["resources/export.tadazz"] = b"unrelated export with a successful response"
+            lines = [json.loads(line) for line in contents["0-trace.network"].splitlines()]
+            lines[1]["snapshot"]["response"]["content"]["size"] = len(contents["resources/export.tadazz"])
+            contents["0-trace.network"] = "\n".join(json.dumps(item) for item in lines).encode()
+        self.rewrite_trace(trace, mutate)
+        with self.assertRaisesRegex(RuntimeError, "exact original export response"):
+            self.verify_builds()
+
+    def test_export_rejects_missing_body_and_wrong_original_game(self):
+        self.all_builds()
+        trace = self.export_trace()
+        original = trace.read_bytes()
+        self.rewrite_trace(trace, lambda contents: contents.pop("resources/export.tadazz"))
+        with self.assertRaises(RuntimeError):
+            self.verify_builds()
+        trace.write_bytes(original)
+        def mutate(contents):
+            wrong = json.dumps({"installedGames": ["9" * 8 + "-1111-1111-1111-111111111111", "4" * 36]}).encode()
+            contents["resources/install.json"] = wrong
+        self.rewrite_trace(trace, mutate)
+        with self.assertRaisesRegex(RuntimeError, "original install/export response"):
+            self.verify_builds()
+
+    def test_export_rejects_ambiguous_lineage_and_reused_original_game(self):
+        self.all_builds()
+        trace = self.export_trace()
+        original = trace.read_bytes()
+        def duplicate(contents):
+            first = contents["0-trace.network"].splitlines()[0]
+            contents["0-trace.network"] += b"\n" + first
+        self.rewrite_trace(trace, duplicate)
+        with self.assertRaisesRegex(RuntimeError, "ambiguous original"):
+            self.verify_builds()
+        trace.write_bytes(original)
+        def reused(contents):
+            contents["resources/import.json"] = json.dumps({
+                "installedGames": ["1" * 8 + "-1111-1111-1111-111111111111"]
+            }).encode()
+        self.rewrite_trace(trace, reused)
+        with self.assertRaisesRegex(RuntimeError, "imported as a new game"):
+            self.verify_builds()
+
+    def test_export_does_not_admit_arbitrary_extra_game_or_missing_export(self):
+        jobs = self.all_builds()
+        with zipfile.ZipFile(jobs[-1] / "source.tadazz") as archive:
+            manifest = json.loads(archive.read("manifest.json"))
+        changed = {**manifest, "displayName": "Unrelated game"}
+        with self.assertRaisesRegex(RuntimeError, "Unexpected exported-game"):
+            operator.fixture_identity(changed, "package-runtime", self.revision)
+        changed = {**manifest, "contents": manifest["contents"] * 2}
+        with self.assertRaisesRegex(RuntimeError, "Only the original"):
+            operator.fixture_identity(changed, "package-runtime", self.revision)
+        shutil.rmtree(jobs[-1])
+        with self.assertRaisesRegex(RuntimeError, "Missing or extra"):
+            self.verify_builds()
 
     def test_sequence_metadata_requires_one_real_build(self):
         self.all_builds("package-sequence")

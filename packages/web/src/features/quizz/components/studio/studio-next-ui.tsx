@@ -39,9 +39,11 @@ function readReviewEnvironment() {
       ) {
         return value.label.slice(0, 180)
       }
+
       return null
     })
     .catch(() => null)
+
   return reviewRequest
 }
 
@@ -52,6 +54,7 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
   const [addKind, updateAddKind] = useState<TimelineItemKind>(() => {
     try {
       const saved = sessionStorage.getItem(storageKey)
+
       return saved && kinds.has(saved) ? (saved as TimelineItemKind) : "quiz"
     } catch {
       return "quiz"
@@ -65,6 +68,7 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
     void readReviewEnvironment().then((label) => {
       if (active) setReviewLabel(label)
     })
+
     return () => {
       active = false
     }
@@ -75,7 +79,9 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
       addKind,
       setAddKind(kind: TimelineItemKind) {
         if (!kinds.has(kind)) return
+
         updateAddKind(kind)
+
         try {
           sessionStorage.setItem(storageKey, kind)
         } catch {
@@ -94,12 +100,15 @@ export function StudioNextUiProvider({ children }: PropsWithChildren) {
 
 export function useStudioNextUi() {
   const value = useContext(UiContext)
+
   if (!value) throw new Error("StudioNextUiProvider is required")
+
   return value
 }
 
 export function StudioNextReviewNotice() {
   const { reviewLabel } = useStudioNextUi()
+
   return reviewLabel ? (
     <div
       className="studio-next-review-notice"

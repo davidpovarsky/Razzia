@@ -1,0 +1,50 @@
+name: Seal original evidence before upload
+description: Encrypt original artifacts to the pinned offline recipient; upload no plaintext.
+inputs:
+  name:
+    description: Original artifact name.
+    required: true
+  path:
+    description: Original newline-separated paths or globs.
+    required: true
+  if-no-files-found:
+    description: Preserve upload-artifact's no-files policy.
+    default: warn
+  retention-days:
+    description: Original artifact retention in days.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Seal originals to the public recipient
+      id: seal
+      if: always()
+      shell: bash
+      env:
+        TQL_ARTIFACT_PATHS: ${{ inputs.path }}
+        TQL_ARTIFACT_NO_FILES: ${{ inputs.if-no-files-found }}
+      run: |
+        python3 "$GITHUB_WORKSPACE/scripts/qa/seal_artifact.py" seal \
+          --certificate "$GITHUB_ACTION_PATH/recipient.pem" \
+          --fingerprint-file "$GITHUB_ACTION_PATH/recipient.sha256"
+
+    - name: Reject plaintext or incomplete upload directories
+      id: guard
+      if: always() && steps.seal.outcome == 'success' && steps.seal.outputs.sealed == 'true'
+      shell: bash
+      env:
+        TQL_SEALED_OUTPUT: ${{ steps.seal.outputs.upload-dir }}
+      run: |
+        python3 "$GITHUB_WORKSPACE/scripts/qa/seal_artifact.py" guard \
+          --certificate "$GITHUB_ACTION_PATH/recipient.pem" \
+          --fingerprint-file "$GITHUB_ACTION_PATH/recipient.sha256" \
+          --output-dir "$TQL_SEALED_OUTPUT"
+
+    - name: Upload only the sealed envelope and restricted receipt
+      if: always() && steps.seal.outcome == 'success' && steps.guard.outcome == 'success' && steps.seal.outputs.sealed == 'true'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ steps.seal.outputs.upload-dir }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}

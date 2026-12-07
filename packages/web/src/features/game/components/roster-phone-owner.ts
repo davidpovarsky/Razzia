@@ -10,7 +10,9 @@ export function findRosterPhoneOwner(
   editingId: string | null,
 ): HostPlayerStatus | undefined {
   const normalized = normalizePhoneE164(phone)
+
   if (!normalized) return undefined
+
   return players.find(
     (player) =>
       player.rosterPlayerId !== editingId &&

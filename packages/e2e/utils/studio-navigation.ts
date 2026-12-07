@@ -7,12 +7,18 @@ export async function openStudioSettings(page: Page) {
   await expect(page.getByTestId("show-theme-settings")).toBeVisible()
 }
 
-/** Advanced scene controls remain inside the original, user-opened details. */
-export async function openSceneAdvancedOptions(page: Page, control: Locator) {
-  const advanced = page.locator("details.ux-advanced-options").filter({
-    has: control,
-  })
+/** Return through More without changing the selected card or authored values. */
+export async function openStudioQuestions(page: Page) {
+  await page.getByTestId("studio-navigation-menu").click()
+  await page.getByTestId("studio-tab-questions").click()
+  await expect(page.getByTestId("editor-workspace-canvas")).toBeVisible()
+}
+
+/** Resolve from the retained control, including locators scoped to its ancestors. */
+export async function openSceneAdvancedOptions(_page: Page, control: Locator) {
+  const advanced = control.locator("xpath=ancestor::details[1]")
   await expect(advanced).toHaveCount(1)
+  await expect(advanced).toHaveClass(/\bux-advanced-options\b/u)
 
   if ((await advanced.getAttribute("open")) === null) {
     await advanced.locator(":scope > summary").click()

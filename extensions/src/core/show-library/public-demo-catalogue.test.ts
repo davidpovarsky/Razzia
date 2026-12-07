@@ -86,6 +86,7 @@ describe("published gallery games", () => {
       )
       expect(questions).toHaveLength(metadata.questionCount)
       expect(questions.length).toBeGreaterThanOrEqual(5)
+
       if (metadata.id === "story") {
         expect(show.cards[0]).toMatchObject({
           kind: "animation",
@@ -106,6 +107,7 @@ describe("published gallery games", () => {
         expect(show.cards[0].kind).toBe("opening")
         expect(show.cards.at(-1)?.kind).toBe("closing")
       }
+
       expect(show.settings).toEqual([])
       expect(show.note).toBeUndefined()
       expect(
@@ -131,7 +133,9 @@ describe("published gallery games", () => {
     "preserves the four authored rounds in $id",
     (game) => {
       const sample = getPublicDemo(game.id)
+
       if (!sample) throw new Error("Missing celebration")
+
       const show = tadaShowV1Schema.parse(sample.show)
       const questionCards = show.cards.filter(
         (card) => card.kind === "quiz" || card.kind === "survey",

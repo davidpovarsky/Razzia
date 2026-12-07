@@ -8,8 +8,10 @@ export function resultPlaybackElapsed(
   now = Date.now(),
 ): number | undefined {
   if (state?.phase !== "responses") return undefined
+
   const playback = state.extras.resultPlayback as
     { elapsedMs?: unknown; sampledAt?: unknown } | undefined
+
   if (
     typeof playback?.elapsedMs === "number" &&
     Number.isFinite(playback.elapsedMs) &&
@@ -26,6 +28,7 @@ export function resultPlaybackElapsed(
   }
   // Old server snapshots have no frozen result clock. A paused reconnect must
   // remain conservative instead of revealing correctness from wall-clock time.
+
   return state.pause?.paused || serverClockOffset === undefined
     ? 0
     : Math.max(0, now + serverClockOffset - state.startedAt)
@@ -38,8 +41,11 @@ export function resultRevealReady(
   now = Date.now(),
 ): boolean {
   if (!state) return true
+
   if (state.phase === "question" || state.phase === "prepared") return false
+
   if (state.phase !== "responses") return true
+
   return (
     (resultPlaybackElapsed(state, serverClockOffset, now) ?? 0) >=
     RESULT_PERCENTAGE_MS

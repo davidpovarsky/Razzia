@@ -7,12 +7,17 @@ export function activityIpBytes(
   input: string,
 ): { family: number; bytes: Buffer } | null {
   let address = input.toLowerCase()
+
   if (address.startsWith("::ffff:") && isIP(address.slice(7)) === 4)
     address = address.slice(7)
+
   const family = isIP(address)
+
   if (!family) return null
+
   if (family === 4)
     return { family, bytes: Buffer.from(address.split(".").map(Number)) }
+
   if (address.includes(".")) {
     const last = address.lastIndexOf(":")
     const octets = address
@@ -25,6 +30,7 @@ export function activityIpBytes(
       ":" +
       ((octets[2] << 8) | octets[3]).toString(16)
   }
+
   const [prefix, suffix] = address.split("::")
   const left = prefix ? prefix.split(":") : []
   const right = suffix ? suffix.split(":") : []
@@ -32,17 +38,21 @@ export function activityIpBytes(
     suffix !== undefined
       ? [...left, ...Array(8 - left.length - right.length).fill("0"), ...right]
       : left
+
   if (words.length !== 8) return null
+
   const bytes = Buffer.alloc(16)
   words.forEach((value, index) =>
     bytes.writeUInt16BE(parseInt(value, 16), index * 2),
   )
+
   return { family, bytes }
 }
 
 function publicAddress(family: number, bytes: Buffer): boolean {
   if (family === 4) {
     const [a, b, c] = bytes
+
     return !(
       a === 0 ||
       a === 10 ||
@@ -59,6 +69,7 @@ function publicAddress(family: number, bytes: Buffer): boolean {
     )
   }
   // Global unicast only, excluding the documentation prefix.
+
   return (
     (bytes[0] & 0xe0) === 0x20 &&
     !(
@@ -72,29 +83,39 @@ function publicAddress(family: number, bytes: Buffer): boolean {
 
 export function createActivityGeoLookup(path: string) {
   const info = lstatSync(path)
+
   if (!info.isFile() || info.isSymbolicLink() || info.size > 150_000_000)
     throw new Error("Invalid local country database")
+
   const db = new DatabaseSync(path, { readOnly: true })
+
   try {
     const format = db
       .prepare("SELECT value FROM geoip_meta WHERE key='format'")
       .get()?.value
+
     if (format !== "tadazz-country-v1")
       throw new Error("Invalid local country schema")
+
     const statement = db.prepare(
       "SELECT ip_end,country FROM geoip_ranges WHERE family=? AND ip_start<=? ORDER BY ip_start DESC LIMIT 1",
     )
+
     return {
       lookup(address: string): string | null {
         const parsed = activityIpBytes(address)
+
         if (!parsed || !publicAddress(parsed.family, parsed.bytes)) return null
+
         const row = statement.get(parsed.family, parsed.bytes)
+
         if (
           !row ||
           !(row.ip_end instanceof Uint8Array) ||
           Buffer.compare(parsed.bytes, row.ip_end) > 0
         )
           return null
+
         return typeof row.country === "string" &&
           /^[A-Z]{2}$/u.test(row.country) &&
           row.country !== "ZZ"
@@ -119,18 +140,23 @@ let currentMtime = 0
 export function localActivityCountry(address: string): string | null {
   try {
     const path = process.env.TADAZZ_ACTIVITY_GEOIP_DATABASE
+
     if (!path) return null
+
     if (path !== currentPath || Date.now() - checkedAt > 60_000) {
       checkedAt = Date.now()
       const mtime = existsSync(path) ? statSync(path).mtimeMs : 0
+
       if (path !== currentPath || mtime !== currentMtime) {
         cached?.close()
         cached = undefined
         currentPath = path
         currentMtime = mtime
+
         if (mtime) cached = createActivityGeoLookup(path)
       }
     }
+
     return cached?.lookup(address) ?? null
   } catch {
     return null

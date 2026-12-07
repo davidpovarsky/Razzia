@@ -15,15 +15,19 @@ export function useResultRevealReady(
   useEffect(() => {
     if (!active || resultRevealReady(state, offset) || state?.pause?.paused)
       return
+
     let raf = 0
     const tick = () => {
       render((revision) => revision + 1)
+
       if (!resultRevealReady(state, offset)) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
+
     return () => cancelAnimationFrame(raf)
   }, [state, active, offset])
   // Read the current snapshot during render as well: a new question must never
   // paint the preceding question's ready state before an effect has reset it.
+
   return active && resultRevealReady(state, offset)
 }

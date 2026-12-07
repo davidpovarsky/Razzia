@@ -92,6 +92,7 @@ function seed(
     expect(receipt.accepted).toBe(true)
   }
   store.drain(500)
+
   return ids
 }
 
@@ -106,6 +107,7 @@ async function open(router = app(), after = 0, query = "") {
   expect(response.status).toBe(200)
   const reader = response.body!.getReader()
   readers.push(reader)
+
   return reader
 }
 
@@ -150,24 +152,31 @@ describe("live activity authorization and replay across real account sessions", 
         reader = await open(router)
       expect(decode((await reader.read()).value)).toContain("event: activity")
       expect(decode((await reader.read()).value)).toContain("event: heartbeat")
+
       if (reason === "logout") revokeAccountSession(sid)
+
       if (reason === "account-disabled")
         getAccountDb()
           .prepare("UPDATE accounts SET disabled=1 WHERE id=?")
           .run(accountId)
+
       if (reason === "admin-removed") vi.stubEnv("TADAZZ_ACTIVITY_ADMINS", "")
+
       if (reason === "scope-changed")
         vi.stubEnv(
           "TADAZZ_ACTIVITY_ADMIN_TENANTS",
           JSON.stringify({ [accountId]: ["different-tenant"] }),
         )
+
       if (reason === "feature-disabled")
         vi.stubEnv("TADAZZ_ACTIVITY_ENABLED", "false")
+
       seed()
       expect(await reader.read()).toEqual({ value: undefined, done: true })
       const reconnect = await router.request("/stream?after=1", {
         headers: headers(),
       })
+
       if (reason === "scope-changed") {
         // A fresh, separately audited request may use only the newly granted scope.
         const next = reconnect.body!.getReader()
@@ -196,7 +205,9 @@ describe("live activity authorization and replay across real account sessions", 
     let text = ""
     for (;;) {
       const chunk = await reader.read()
+
       if (chunk.done) break
+
       text += decode(chunk.value)
     }
     // Middleware, poll and each emission all validate the account. This closes

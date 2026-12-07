@@ -138,9 +138,12 @@ export function GamePreviewSurface({
   useEffect(() => {
     if (!active) {
       observedActivation.current = false
+
       return
     }
+
     if (state.status !== "ready" || observedActivation.current) return
+
     observedActivation.current = true
     observeActivity("editor.previewed", {
       pageKey: activityPageKey(window.location.pathname),
@@ -149,6 +152,7 @@ export function GamePreviewSurface({
   }, [active, state.status, selection.kind])
   useEffect(() => {
     if (!active || state.status !== "ready") return
+
     return bindActivePreviewErrorContext(
       selection.kind === "published-demo" ? "demo" : "owned",
     )
@@ -158,6 +162,7 @@ export function GamePreviewSurface({
   useEffect(() => {
     if (initiallyOpen && controller.enabled) {
       if (playOnOpen) playbackIntent.current = "sound"
+
       controller.open()
     }
   }, [
@@ -231,6 +236,7 @@ export function GamePreviewSurface({
 
           if (playback && (s.source.kind === "published-demo" || playOnOpen)) {
             playbackIntent.current = null
+
             if (s.setSoundEnabled) {
               await s.setSoundEnabled(playback === "sound", signal)
               signal.throwIfAborted()
@@ -326,6 +332,7 @@ export function GamePreviewSurface({
       !snapshot.clock.paused
     )
       return
+
     const tour = quickPreviewChapters(session.chapters)
     const currentIndex = session.chapters.findIndex(
       (chapter) => chapter.id === snapshot.chapterId,
@@ -335,10 +342,13 @@ export function GamePreviewSurface({
         session.chapters.indexOf(chapter) > currentIndex &&
         canSeekChapter(session, chapter),
     )
+
     if (!nextStop) {
       setQuickRunning(false)
+
       return
     }
+
     const timer = window.setTimeout(
       () =>
         void controller.run((current, signal) =>
@@ -419,6 +429,7 @@ export function GamePreviewSurface({
       : "paused"
   const seek = (chapter: typeof previous) => {
     setQuickRunning(false)
+
     if (session && chapter && canSeekChapter(session, chapter)) {
       void controller.run(async (current, signal) => {
         await current.seekChapter(chapter.id, signal)
@@ -532,8 +543,10 @@ export function GamePreviewSurface({
                             if (quickRunning) {
                               setQuickRunning(false)
                               void controller.run((s) => s.pause())
+
                               return
                             }
+
                             if (snapshot.clock.paused) {
                               startPlayback()
                             } else {
@@ -564,6 +577,7 @@ export function GamePreviewSurface({
                             snapshot.screenPhase === "lobby",
                           onClick: () => {
                             setQuickRunning(false)
+
                             if (publishedDemo) {
                               startPlayback()
                             } else {

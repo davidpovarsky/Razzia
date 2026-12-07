@@ -109,6 +109,7 @@ export function normalizeApplicationPreviewDraft(
     source.packageContext &&
     source.packageContext.assets.some((asset) => {
       const retained = source.assets.find((item) => item.url === asset.url)
+
       return (
         !retained ||
         retained.sha256 !== asset.sha256 ||

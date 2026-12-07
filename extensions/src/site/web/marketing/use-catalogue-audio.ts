@@ -89,6 +89,7 @@ export function useCatalogueAudio({
   )
   const captureControls = useCallback((controls: AudioControlState) => {
     controlsRef.current = controls
+
     return null
   }, [])
   const unlockAudio = useCallback(() => {
@@ -97,12 +98,15 @@ export function useCatalogueAudio({
   const playEffect = useCallback(
     (name: string, identity?: string) => {
       if (name === "curtains-closed") setClosedScreenKey(screenKey)
+
       if (
         !enabledRef.current ||
         (identity && playedActions.current.has(identity))
       )
         return
+
       if (identity) playedActions.current.add(identity)
+
       sequence.current += 1
       events.dispatchEvent(
         new CustomEvent("tadazz:sfx", {
@@ -153,6 +157,7 @@ export function useCatalogueAudio({
       }),
     }),
   )
+
   return {
     playEffect,
     musicUrl: enabled && !closed ? (track?.url ?? "") : "",

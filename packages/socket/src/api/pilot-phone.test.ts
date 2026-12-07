@@ -808,7 +808,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         verdictPending: true,
       })
       expect(acknowledged.correct).toBeUndefined()
+
       if (!endOnAllAnswered) game.advance()
+
       await vi.advanceTimersByTimeAsync(1000)
       expect(game.roundManager.currentStepName).toBe("reveal")
       const snapshot = () =>
@@ -830,6 +832,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
           },
         })
         expect(response.status).toBe(StatusCodes.OK)
+
         return json<{
           state: {
             points: number
@@ -889,6 +892,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         time: 60,
       })
       let game: Game
+
       if (survey) {
         const { id: quizzId } = saveQuizz(
           createQuizz([question], QUIZZ_MODES.SURVEY),
@@ -905,6 +909,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         game = new Game(runtimeIo.io, "manager", createQuizz([question]))
         Registry.getInstance().addGame(game)
       }
+
       const phone = survey ? "+972590000002" : "+972590000003"
       const callId = survey ? "survey-reveal" : "legacy-reveal"
       const joined = await request("/games/pilot-phone", {
@@ -919,6 +924,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       expect(joined.status).toBe(StatusCodes.OK)
       const { rosterPlayerId } = await json<{ rosterPlayerId: string }>(joined)
       game.updateSettings({ endOnAllAnswered: false })
+
       if (survey) {
         await startPersistedGame(game, question)
       } else {
@@ -928,6 +934,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         )
         await started
       }
+
       const epoch = game.getCurrentQuestionPstnSupport().epoch
       const response = await request("/games/pilot-phone", {
         method: "POST",
@@ -966,6 +973,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
           lastVerdict: { correct: boolean } | null
         }
       }>(polled)
+
       if (survey) {
         expect(state.isSurvey).toBe(true)
         expect(state.lastVerdict).toBeNull()

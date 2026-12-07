@@ -29,6 +29,7 @@ const Result = ({
 
   useEffect(() => {
     if (!revealReady) return
+
     updatePlayer(({ player }) => ({ player: { ...player, points: myPoints } }))
 
     if (!extensionState) sfxResults()

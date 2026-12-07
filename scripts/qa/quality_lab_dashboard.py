@@ -69,7 +69,7 @@ A source/unit pass does not establish production success. Missing or invalid evi
 No credentials, customer payloads, network calls or external analytics are embedded.</footer>
 """ + """</main><script>
 const statusSelect=document.querySelector('#status'), search=document.querySelector('#search');
-function filterRows(){let visible=0;const rows=[...document.querySelectorAll('tbody tr')];for(const row of rows){row.hidden=Boolean(statusSelect.value&&row.dataset.status!==statusSelect.value)||!row.textContent.toLowerCase().includes(search.value.toLowerCase());if(!row.hidden)visible++;}document.querySelector('#shown').textContent=visible+' / '+rows.length+' scenarios shown';}
+function filterRows(){let visible=0;const rows=[...document.querySelectorAll('tbody tr[data-status]')];for(const row of rows){row.hidden=Boolean(statusSelect.value&&row.dataset.status!==statusSelect.value)||!row.textContent.toLowerCase().includes(search.value.toLowerCase());if(!row.hidden)visible++;}document.querySelector('#shown').textContent=visible+' / '+rows.length+' scenarios shown';}
 statusSelect.addEventListener('change',filterRows);search.addEventListener('input',filterRows);filterRows();
 </script></body></html>
 """

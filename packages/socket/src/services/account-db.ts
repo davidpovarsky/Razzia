@@ -615,6 +615,7 @@ export function getAccountDb(): DatabaseSync {
   `)
     // Existing short-lived handoffs have no proof of provider mailbox authority.
     // An additive default keeps them fail-closed without changing account data.
+
     if (
       !db
         .prepare("PRAGMA table_info(social_login_handoffs)")

@@ -2463,7 +2463,9 @@
   filter: none;
 }
 .tzv4-stage:not([data-original-family]) .countdown-floater .countdown-value {
-  top: 68px;
+  /* Contain the font's ascenders/descenders without moving the authored digits. */
+  top: calc(68px - 0.1em);
+  padding-block: 0.1em;
   font-size: 49px;
   line-height: 1;
   font-weight: 900;

@@ -49,6 +49,7 @@ export class ShowThemeRegistry {
     const latest = new Map<string, ShowThemeDefinition>()
     for (const definition of this.definitions.values()) {
       const previous = latest.get(definition.id)
+
       if (
         !previous ||
         definition.version.localeCompare(previous.version, "en", {

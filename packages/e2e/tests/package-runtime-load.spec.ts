@@ -5,17 +5,7 @@ import {
   joinIdleRuntimePlayer,
 } from "../utils/package-install"
 
-async function expectGovernedLobby(page: Page, inviteCode: string) {
-  expect(inviteCode).toMatch(/^\d{6}$/u)
-  await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
-    "data-show-scene",
-    "lobby",
-  )
-  const lobby = page.getByTestId("tadazz-screen-lobby")
-  await expect(lobby).toBeVisible()
-  await expect(lobby.getByTestId("tadazz-lobby-pin")).toHaveText(inviteCode)
-  await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
-}
+import { expectRuntimeLobby } from "../utils/package-lobby"
 
 async function waitForPhase(page: Page, phase: string) {
   await expect(
@@ -31,7 +21,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
 }, info) => {
   test.setTimeout(420_000)
   const style = `${browserName}-load-${Date.now()}`
-  const installed = await installRuntimeFixture(request, style)
+  const installed = await installRuntimeFixture(request, style, browserName)
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -45,7 +35,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
-  await expectGovernedLobby(page, installed.inviteCode)
+  await expectRuntimeLobby(page, installed.inviteCode)
   // Forty real Chromium clients qualify fanout. Forty WPE tabs exceed this
   // shared host's 8 GiB cap even at 400x300; retain that failed capacity probe
   // in evidence and qualify twenty WebKit clients at full 800x600 instead.
@@ -58,7 +48,12 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   })
   const displays: Page[] = []
   const loadMs: number[] = []
-  const participant = await joinIdleRuntimePlayer(browser, installed.inviteCode)
+  const participant = await joinIdleRuntimePlayer(
+    browser,
+    installed.inviteCode,
+    installed.gameId,
+  )
+  await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
   try {
     // Four concurrent navigations avoid a startup burst that measures the test
@@ -70,7 +65,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
           displays.push(display)
           const started = Date.now()
           await display.goto(`/display/${installed.gameId}`)
-          await expectGovernedLobby(display, installed.inviteCode)
+          await expectRuntimeLobby(display, installed.inviteCode)
           loadMs.push(Date.now() - started)
         }),
       )
@@ -224,7 +219,12 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   browserName,
 }, info) => {
   const style = `${browserName}-heavy-${Date.now()}`
-  const installed = await installRuntimeFixture(request, style, true)
+  const installed = await installRuntimeFixture(
+    request,
+    style,
+    browserName,
+    true,
+  )
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -238,17 +238,22 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
-  await expectGovernedLobby(page, installed.inviteCode)
+  await expectRuntimeLobby(page, installed.inviteCode)
   const context = await browser.newContext({
     ignoreHTTPSErrors: true,
     viewport: { width: 800, height: 600 },
   })
-  const participant = await joinIdleRuntimePlayer(browser, installed.inviteCode)
+  const participant = await joinIdleRuntimePlayer(
+    browser,
+    installed.inviteCode,
+    installed.gameId,
+  )
+  await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
   try {
     const display = await context.newPage()
     await display.goto(`/display/${installed.gameId}`)
-    await expectGovernedLobby(display, installed.inviteCode)
+    await expectRuntimeLobby(display, installed.inviteCode)
     await page.getByRole("button", { name: "Start", exact: true }).click()
     await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
       "data-voting-open",

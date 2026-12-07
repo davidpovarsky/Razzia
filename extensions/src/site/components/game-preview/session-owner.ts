@@ -123,7 +123,9 @@ export function createPreviewSessionOwner({
     reason?: PreviewUnavailableReason,
   ) {
     if (!owns(activation) || activation.failureReported) return
+
     activation.failureReported = true
+
     try {
       onFailure?.(stage, error, reason)
     } catch {
@@ -197,6 +199,7 @@ export function createPreviewSessionOwner({
       }
 
       let stage: PreviewFailureStage = "open"
+
       try {
         const result = parsedPreferences?.success
           ? await provider.open(
@@ -217,6 +220,7 @@ export function createPreviewSessionOwner({
 
         if (result.status === "unavailable") {
           const reason = previewUnavailableReasonSchema.safeParse(result.reason)
+
           if (
             reason.success &&
             (reason.data === "renderer-unavailable" ||
@@ -226,6 +230,7 @@ export function createPreviewSessionOwner({
           ) {
             reportFailure(activation, "admission", undefined, reason.data)
           }
+
           emit({
             status: "unavailable",
             reason: reason.success ? reason.data : "source-unavailable",

@@ -8,6 +8,10 @@ import { computeCanonicalBaseDigest } from "@razzia/extensions/core"
 import { preflightShowImport } from "../../../extensions/src/core/show-import-preflight"
 import { quizExtrasV2Schema } from "../../../extensions/src/core/studio-timeline-schema"
 import { CONFIG_PATH, MANAGER_PASSWORD } from "./constants"
+import {
+  recordSeededLegacyManagerLogin,
+  usesP0ManagerFixture,
+} from "./seed-legacy-manager"
 
 const fixtureRoot = path.resolve(
   import.meta.dirname,
@@ -223,6 +227,13 @@ export default async function seedTzilaShow(config: FullConfig) {
     assert.equal(loginResult.role, "manager")
     const token = asString(loginResult.token)
     assert(token.length > 0)
+
+    if (usesP0ManagerFixture()) {
+      await recordSeededLegacyManagerLogin(login)
+      receipt.managerSetupSessionReused = true
+      receipt.managerLoginRequests = 1
+    }
+
     const headers = { Authorization: `Bearer ${token}` }
     const before = await api.get("/api/quizz", { headers })
     assert.equal(before.status(), 200)

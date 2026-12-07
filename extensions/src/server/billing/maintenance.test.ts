@@ -8,6 +8,7 @@ function fixture() {
   const creem = vi.fn()
   const stripe = vi.fn(async () => undefined)
   const reconcile = vi.fn(async () => undefined)
+
   return {
     nextTenant,
     inbox,
@@ -33,6 +34,7 @@ describe("billing maintenance during a release admission hold", () => {
     const f = fixture()
     let held = true
     const stop = startBillingMaintenance(f.service, () => !held)
+
     try {
       await vi.advanceTimersByTimeAsync(60_000)
       for (const operation of [

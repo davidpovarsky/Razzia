@@ -19,6 +19,7 @@ import {
 } from "@razzia/e2e/utils/extension-manager"
 import { joinGame } from "@razzia/e2e/utils/player"
 import type { Page } from "@playwright/test"
+import { openSceneAdvancedOptions } from "../utils/studio-navigation"
 const SCREENSHOT_DIR = join(
   import.meta.dirname,
   "../test-results/screenshots/media-appearance-stage",
@@ -33,10 +34,7 @@ const saveScreenshot = async (page: Page, filename: string) => {
   })
 }
 
-async function openStudioPanel(
-  page: Page,
-  id: "edit" | "preview" | "settings",
-) {
+async function openStudioPanel(page: Page, id: "edit") {
   const drawer = page.locator("[data-editor-drawer-close]:visible")
   const count = await drawer.count()
   expect(count).toBeLessThanOrEqual(1)
@@ -46,9 +44,13 @@ async function openStudioPanel(
   }
 
   const panel = page.getByTestId(`editor-panel-${id}`)
+  const toggle = page.getByTestId(`editor-panel-toggle-${id}`)
+  await expect
+    .poll(async () => (await panel.isVisible()) || (await toggle.isVisible()))
+    .toBe(true)
 
   if (!(await panel.isVisible())) {
-    await page.getByTestId(`editor-panel-toggle-${id}`).click()
+    await toggle.click()
   }
 
   await expect(panel).toBeVisible()
@@ -519,29 +521,45 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
   }) => {
     await loginManager(page)
     await page.goto("/manager/quizz")
-    const headerKinds = page.locator(
-      '[data-testid="studio-card-type-bar"][data-embedded="false"]',
-    )
-    await expect(headerKinds).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByTestId("editor-workspace-canvas")).toBeVisible({
+      timeout: 15_000,
+    })
 
     const editorWidths = [1280, 1024, 844, 768, 390, 320]
+    const expectedKinds = [
+      "quiz",
+      "survey",
+      "media",
+      "animation",
+      "transition",
+      "opening",
+      "closing",
+      "countdown",
+      "leaderboard",
+      "interimResults",
+      "answerRecap",
+    ]
     for (const width of editorWidths) {
       await page.setViewportSize({ width, height: 800 })
-      let kinds = headerKinds
-
-      if (width < 1100) {
-        await expect(headerKinds).toBeHidden()
-        const editPanel = await openStudioPanel(page, "edit")
-        kinds = editPanel.locator(
-          '[data-testid="studio-card-type-bar"][data-embedded="true"]',
-        )
-      }
-
+      const editPanel = await openStudioPanel(page, "edit")
+      const kinds = editPanel.getByTestId("studio-card-type-select")
       await expect(kinds).toHaveCount(1)
       await expect(kinds).toBeVisible()
-      await expect(kinds.getByRole("radio")).toHaveCount(2)
-      await expect(kinds.getByRole("radio", { name: /Quiz/i })).toBeVisible()
-      await expect(kinds.getByRole("radio", { name: /Survey/i })).toBeVisible()
+      // Advanced-only Studio retains every original card kind in this native select.
+      await expect(kinds.locator("option")).toHaveCount(expectedKinds.length)
+      expect(
+        await kinds
+          .locator("option")
+          .evaluateAll((options) =>
+            options.map((option) => (option as HTMLOptionElement).value),
+          ),
+      ).toEqual(expectedKinds)
+      await expect(kinds.locator('option[value="quiz"]')).toHaveText(
+        t("Quiz question", { ns: "tadazzSite" }),
+      )
+      await expect(kinds.locator('option[value="survey"]')).toHaveText(
+        t("Poll", { ns: "tadazzSite" }),
+      )
       const overflow = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
@@ -557,23 +575,22 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
     await drawerClose.click()
     await page.setViewportSize({ width: 1280, height: 900 })
 
-    // Transition and Answer Recap belong to the explicit Advanced card chooser.
-    await page.getByTestId("editor-mode-advanced").click()
+    // Owner 1221110857236226 item 1 removes the Simple/Advanced mode switch.
+    await expect(page.getByTestId("editor-mode-advanced")).toHaveCount(0)
     await page.getByTestId("studio-add-card-btn").click()
-    const transitionToggle = headerKinds.getByRole("radio", {
-      name: /Transition/i,
-    })
-    await transitionToggle.click()
-    await openStudioPanel(page, "edit")
+    const edit = await openStudioPanel(page, "edit")
+    const kinds = edit.getByTestId("studio-card-type-select")
+    await kinds.selectOption("transition")
     await expect(page.getByTestId("scene-title-input")).toBeVisible({
       timeout: 5_000,
     })
-    await headerKinds.getByRole("radio", { name: /Quiz/i }).click()
-    const edit = await openStudioPanel(page, "edit")
+    // Scene kind selection is retained inside native Advanced details.
+    await openSceneAdvancedOptions(page, kinds)
+    await kinds.selectOption("quiz")
     const titleInput = edit.getByPlaceholder(t("quizz:question.placeholder"))
     await expect(titleInput).toHaveCount(1)
     await titleInput.fill("Populated Question Title")
-    await transitionToggle.click()
+    await kinds.selectOption("transition")
     const dialogDesc = page.getByText(/replace its question content/i)
     await expect(dialogDesc).toBeVisible()
     expect(
@@ -609,20 +626,14 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
     await uploadedThumb.click()
     await expect(edit.getByTestId("answer-image-preview-0")).toBeVisible()
 
-    // Native theme sections own background/audio/motion; legacy controls are rollback-only.
-    const settings = await openStudioPanel(page, "settings")
-    const advanced = settings.getByTestId("question-advanced-settings-toggle")
-
-    if ((await advanced.getAttribute("aria-expanded")) === "false") {
-      await advanced.click()
-    }
-
-    const background = settings
+    // Background and motion remain in the original question Advanced details.
+    const background = edit
       .getByRole("heading", {
         name: t("extensions:themes.sections.background"),
         exact: true,
       })
       .locator("..")
+    await openSceneAdvancedOptions(page, background)
     await background
       .getByRole("button", {
         name: t("extensions:themes.customMedia"),
@@ -640,21 +651,29 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
       sharedUrl ?? "",
     )
 
-    const showQuestionAudio = settings.getByTestId("theme-audio-showQuestion")
-    await showQuestionAudio
-      .getByRole("button", {
-        name: t("extensions:themes.customMedia"),
+    // The retained per-card sound panel displays the selected recording.
+    const audioConfig = edit.getByTestId("card-audio-config")
+    await audioConfig.locator(":scope > summary").click()
+    const showQuestionAudio = audioConfig.getByTestId(
+      "card-audio-slot-showQuestion",
+    )
+    await showQuestionAudio.getByRole("combobox").click()
+    await page
+      .getByRole("option", {
+        name: t("extensions:audioPacks.choose"),
         exact: true,
       })
       .click()
     await expect(dialog).toBeVisible()
     await dialog.getByTestId("media-scope-builtin").click()
     const preview = dialog.getByTestId(
-      "builtin-sound-preview-classic-transition",
+      "builtin-sound-preview-tadazz-silky-transition-20261108.mp3",
     )
     await expect(preview).toBeVisible()
     await preview.click()
-    const select = dialog.getByTestId("builtin-sound-select-classic-transition")
+    const select = dialog.getByTestId(
+      "builtin-sound-select-tadazz-silky-transition-20261108.mp3",
+    )
     await expect(select).toBeVisible()
     await select.click()
     await expect(showQuestionAudio.getByRole("combobox")).toHaveAttribute(
@@ -662,10 +681,16 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
       "closed",
     )
     await expect(showQuestionAudio.getByRole("combobox")).toHaveText(
-      t("extensions:themes.default"),
+      "tadazz-silky-transition-20261108.mp3",
     )
+    await expect(
+      showQuestionAudio.getByTestId("card-audio-choose-showQuestion"),
+    ).toBeVisible()
+    await expect(
+      showQuestionAudio.getByTestId("card-audio-preview-showQuestion"),
+    ).toBeEnabled()
 
-    const motion = settings
+    const motion = edit
       .getByRole("heading", {
         name: t("extensions:themes.sections.motion"),
         exact: true,
@@ -674,15 +699,12 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
     await expect(
       motion.getByText(t("extensions:themes.motionOwned"), { exact: true }),
     ).toBeVisible()
-    await expect(settings.getByTestId("staged-animation-section")).toHaveCount(
-      0,
+    await expect(edit.getByTestId("staged-animation-section")).toHaveCount(0)
+    await expect(edit.getByTestId("question-decoration-preset")).toHaveCount(0)
+    await expect(kinds.locator('option[value="answerRecap"]')).toHaveText(
+      t("extensions:timeline.answerRecap"),
     )
-    await expect(
-      settings.getByTestId("question-decoration-preset"),
-    ).toHaveCount(0)
-    await expect(
-      headerKinds.getByRole("radio", { name: /Answer Recap/i }),
-    ).toBeVisible()
+    await expect(kinds.locator('option[value="answerRecap"]')).toBeEnabled()
     await saveScreenshot(page, "02_editor_card_appearance_configured.png")
 
     // Reset only the local background; the same library asset remains an answer visual.
@@ -1318,6 +1340,45 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
         '[data-testid="tadazz-timer"]',
         `Q1 Timer @ ${vp.name}`,
       )
+      const timerGeometry = await spectatorPage
+        .getByTestId("tadazz-timer")
+        .evaluate((element) => {
+          const textRange = document.createRange()
+          textRange.selectNodeContents(element)
+          const style = getComputedStyle(element)
+          const bounds = (rect: DOMRect) => ({
+            x: rect.x,
+            y: rect.y,
+            top: rect.top,
+            right: rect.right,
+            bottom: rect.bottom,
+            left: rect.left,
+            width: rect.width,
+            height: rect.height,
+          })
+
+          return {
+            text: element.textContent,
+            box: bounds(element.getBoundingClientRect()),
+            textBox: bounds(textRange.getBoundingClientRect()),
+            clientHeight: element.clientHeight,
+            scrollHeight: element.scrollHeight,
+            fontFamily: style.fontFamily,
+            fontSize: style.fontSize,
+            fontWeight: style.fontWeight,
+          }
+        })
+      // Include the actual font bounds, not only the element's CSS line box.
+      expect(timerGeometry.textBox.top).toBeGreaterThanOrEqual(
+        timerGeometry.box.top - 1.5,
+      )
+      expect(timerGeometry.textBox.bottom).toBeLessThanOrEqual(
+        timerGeometry.box.bottom + 1.5,
+      )
+      await test.info().attach(`timer-geometry-${vp.name}.json`, {
+        body: JSON.stringify(timerGeometry, null, 2),
+        contentType: "application/json",
+      })
       await assertVisualContainment(
         spectatorPage,
         '[data-testid="tadazz-live-answered"]',
@@ -1431,6 +1492,34 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
         playerPage,
         '[data-testid="photo-card-choice-4"]',
         `Player Q1 Card 4 @ ${playerVp.name}`,
+      )
+      await expect(
+        playerPage.getByTestId(/^photo-card-choice-[0-4]$/u),
+      ).toHaveCount(5)
+
+      // A fitted row must retain every authored image and its complete caption.
+      for (let index = 0; index < 5; index += 1) {
+        await assertVisualContainment(
+          playerPage,
+          `[data-testid="photo-card-choice-${index}"]`,
+          `Player Q1 Card ${index} @ ${playerVp.name}`,
+        )
+        await assertVisualContainment(
+          playerPage,
+          `[data-testid="photo-card-image-${index}"]`,
+          `Player Q1 Image ${index} @ ${playerVp.name}`,
+          { checkImageLoaded: true, checkTextCompleteness: false },
+        )
+        await assertVisualContainment(
+          playerPage,
+          `[data-testid="photo-card-caption-${index}"]`,
+          `Player Q1 Caption ${index} @ ${playerVp.name}`,
+        )
+      }
+
+      await saveScreenshot(
+        playerPage,
+        `05_player_q1_voting_${playerVp.name}.png`,
       )
     }
 
@@ -1919,7 +2008,9 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
     expect(createRes.status()).toBe(201)
     const { quizId } = (await createRes.json()) as { quizId: string }
     await managerPage.goto(`/manager/quizz/${quizId}`)
-    await managerPage.getByTestId("editor-mode-advanced").click()
+    await expect(
+      managerPage.getByTestId("editor-workspace-canvas"),
+    ).toBeVisible()
     const recapCard = managerPage
       .getByTestId("editor-timeline")
       .getByTestId("editor-scene-card")
@@ -1947,18 +2038,28 @@ test.describe("Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audi
       editorStage.locator("[data-editor-preview-fallback]"),
     ).toHaveCount(0)
     const stableRecap = await editorRecap.elementHandle()
-    // Aspect controls live in the preview panel, separate from the visible stage.
-    const previewPanel = await openStudioPanel(managerPage, "preview")
-    // Layout changes allocate equivalent scene data without replaying the scene.
-    for (const aspect of ["4-3", "16-9"]) {
-      const control = previewPanel.getByTestId(
-        `studio-preview-aspect-${aspect}`,
-      )
-      await control.click()
-      await expect(control).toHaveAttribute("aria-pressed", "true")
-      await expect(editorStage).toHaveAttribute(
-        "data-preview-aspect",
-        aspect.replace("-", ":"),
+    // Owner 1221110857236226 item 4 removes the authoring aspect switch.
+    // Responsive canvas changes must retain this exact native recap node.
+    await expect(
+      managerPage.getByTestId("studio-preview-aspect-4-3"),
+    ).toHaveCount(0)
+    await expect(
+      managerPage.getByTestId("studio-preview-aspect-16-9"),
+    ).toHaveCount(0)
+    for (const viewport of [
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+    ]) {
+      await managerPage.setViewportSize(viewport)
+      await expect(editorRecap).toBeVisible()
+      await expect(editorStage).toHaveAttribute("data-preview-aspect", "16:9")
+      const bounds = await editorStage.boundingBox()
+      expect(bounds).not.toBeNull()
+      expect(bounds!.x).toBeGreaterThanOrEqual(-1)
+      expect(bounds!.y).toBeGreaterThanOrEqual(-1)
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width + 1)
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(
+        viewport.height + 1,
       )
       await managerPage.evaluate(
         () =>

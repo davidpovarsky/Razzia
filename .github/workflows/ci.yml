@@ -55,7 +55,7 @@ jobs:
 
       - name: Upload original format and lint results
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: root-checks-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/quality-lab/root-checks
@@ -89,7 +89,7 @@ jobs:
 
       - name: Upload original source asset receipt
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: source-assets-tests-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/quality-lab/source-assets.json
@@ -137,7 +137,7 @@ jobs:
 
       - name: Upload original mutation evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: quality-lab-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/quality-lab
@@ -173,7 +173,7 @@ jobs:
 
       - name: Upload all original functional and fault evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: quality-lab-socket-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
@@ -208,10 +208,109 @@ jobs:
 
       - name: Upload original protocol, performance and shutdown outcomes
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: quality-lab-five-rooms-${{ matrix.seats }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/tql-five-rooms
+          if-no-files-found: error
+          retention-days: 14
+
+  quality_production_runtime:
+    name: Quality Lab production-major runtime / Node 24.22.1 x64
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      TQL_SOCKET_CI_ISOLATED: "1"
+      NODE_ENV: "test"
+    steps:
+      - name: Checkout candidate head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup exact production Node patch on x64
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24.22.1"
+
+      - name: Require and record the actual runtime identity
+        id: toolchain
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/tql-production-major-runtime"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/revision.txt"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          pnpm --version > "$evidence/pnpm.txt"
+          python3 --version > "$evidence/python.txt"
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict"
+          import { writeFileSync } from "node:fs"
+          import { join } from "node:path"
+
+          const receipt = {
+            observedAt: new Date().toISOString(),
+            candidateSha: process.env.CANDIDATE_SHA,
+            expected: { node: "v24.22.1", moduleAbi: "137", arch: "x64", platform: "linux" },
+            actual: {
+              node: process.version,
+              versions: process.versions,
+              arch: process.arch,
+              platform: process.platform,
+              execPath: process.execPath,
+            },
+            runner: {
+              name: process.env.RUNNER_NAME,
+              os: process.env.RUNNER_OS,
+              arch: process.env.RUNNER_ARCH,
+              runId: process.env.GITHUB_RUN_ID,
+              attempt: process.env.GITHUB_RUN_ATTEMPT,
+            },
+            scope: {
+              observedProductionNode: "v24.22.1",
+              observedProductionArch: "arm64",
+              productionObservationAt: "2026-12-07T02:59:39.441183+00:00",
+              productionArchitectureEquivalent: false,
+              productionImageAcceptance: false,
+              providerAcceptance: false,
+              latencyAcceptance: false,
+            },
+          }
+          writeFileSync(
+            join(process.env.RUNNER_TEMP, "tql-production-major-runtime", "toolchain.json"),
+            JSON.stringify(receipt, null, 2) + "\n",
+          )
+          assert.equal(process.version, receipt.expected.node, "Exact observed production Node patch required")
+          assert.equal(process.versions.modules, receipt.expected.moduleAbi, "Expected native-module ABI required")
+          assert.equal(process.arch, receipt.expected.arch, "This gate is explicitly x64, not production ARM64")
+          assert.equal(process.platform, receipt.expected.platform, "Linux runtime required")
+          NODE
+
+      - name: Verify real fixture shutdown and genuine Activity persistence
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          pnpm --dir extensions exec vitest run src/server/tql-fixture-shutdown.test.ts --maxWorkers=1 2>&1 | tee "$RUNNER_TEMP/tql-production-major-runtime/lifecycle.log"
+
+      - name: Verify original 20/250 and the actual wrong-score fault on Node 24
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: python3 -B scripts/qa/socket_load_ci.py run --candidate-sha "$CANDIDATE_SHA" --output-dir "$RUNNER_TEMP/tql-node24-original-socket"
+
+      - name: Verify five rooms with 250 players each on Node 24
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: python3 -B scripts/qa/socket_load_ci.py run-matrix --candidate-sha "$CANDIDATE_SHA" --rooms 5 --seats-per-room 250 --output-dir "$RUNNER_TEMP/tql-node24-five-rooms"
+
+      - name: Upload runtime identity and every original outcome
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: quality-lab-node24-x64-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/tql-production-major-runtime
+            ${{ runner.temp }}/tql-node24-original-socket
+            ${{ runner.temp }}/tql-node24-five-rooms
           if-no-files-found: error
           retention-days: 14
 
@@ -253,7 +352,7 @@ jobs:
 
       - name: Upload exact project scope and compiler output
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: quality-lab-typescript-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/quality-lab/typescript-projects
@@ -305,9 +404,15 @@ jobs:
         if: always() && steps.run.outcome != 'skipped'
         run: python3 scripts/qa/quality_golden_ci.py verify-result "$PLAYWRIGHT_JSON_OUTPUT_FILE" --evidence-root "$GITHUB_WORKSPACE/work/quality-lab/golden" > work/quality-lab/golden/result-verification.json
 
+      - name: Verify rendered quality dashboard counts and filters
+        if: always() && !cancelled() && steps.run.outcome != 'skipped'
+        run: |
+          python3 -B extensions/qa/quality-lab/build-audit-dashboard.py
+          node packages/e2e/scripts/verify-quality-dashboard.ts
+
       - name: Upload original golden journey evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: quality-lab-golden-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/quality-lab/golden
@@ -345,7 +450,7 @@ jobs:
 
       - name: Upload original managed preview evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: managed-client-previews-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
@@ -398,7 +503,7 @@ jobs:
 
       - name: Upload original package, boundary and browser evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: operator-package-${{ matrix.lane }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
@@ -432,7 +537,7 @@ jobs:
 
       - name: Upload identity ledger evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: e2e-inventory-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/ci-e2e/inventory
@@ -567,7 +672,7 @@ jobs:
 
       - name: Upload Playwright evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: e2e-${{ matrix.lane }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
@@ -613,7 +718,7 @@ jobs:
 
       - name: Upload pending contract and observed status
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: ./.github/actions/seal-artifact
         with:
           name: e2e-operator-${{ github.event.pull_request.head.sha || github.sha }}
           path: work/ci-e2e/operator

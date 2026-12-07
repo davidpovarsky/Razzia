@@ -12,6 +12,11 @@ import type { Page } from "@playwright/test"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
 import { loginManager } from "@razzia/e2e/utils/manager"
+import { expectAdvancedEditor } from "@razzia/e2e/utils/editor"
+import {
+  openSceneAdvancedOptions,
+  saveStudioQuiz,
+} from "@razzia/e2e/utils/studio-navigation"
 import {
   createZipArchive,
   exportTadaShowWorkbook,
@@ -167,26 +172,61 @@ test.describe("TADA Studio Show Import/Export Acceptance (JSON + Excel)", () => 
     // Verify Preflight Modal opens
     const dialog = page.getByTestId("show-import-dialog")
     await expect(dialog).toBeVisible()
-    await expect(dialog).toContainText("Tada Interactive Studio Showcase")
+    const canonicalShow = JSON.parse(
+      fs.readFileSync(sampleJsonPath, "utf-8"),
+    ) as TadaShowV1
+    await expect(dialog).toContainText(canonicalShow.title)
     await expect(dialog).toContainText("Tada Show JSON (.tada.json)")
-
-    // Verify warning for remote HTTPS media
-    await expect(page.getByTestId("show-import-warnings")).toBeVisible()
+    await expect(dialog.locator("tbody tr td:nth-child(3)")).toHaveText(
+      canonicalShow.cards.map((card) => card.key),
+    )
+    // The approved full example now uses admitted public media and has no warning.
+    await expect(page.getByTestId("show-import-warnings")).toHaveCount(0)
 
     // Capture dialog screenshots at 1024 and 1280
     await saveScreenshot(page, "03_preflight_dialog_1280.png")
     await page.setViewportSize({ width: 1024, height: 768 })
     await saveScreenshot(page, "04_preflight_dialog_1024.png")
 
-    // Commit Import
+    // Retain the remote-HTTPS warning oracle with a separate synthetic input.
+    await page.getByTestId("show-import-cancel").click()
+    await expect(dialog).toBeHidden()
+    const remoteShow = structuredClone(canonicalShow)
+    const remoteQuestion = remoteShow.cards.find(
+      (card): card is AuthoredQuizCard => card.kind === "quiz",
+    )
+    expect(remoteQuestion).toBeDefined()
+
+    if (!remoteQuestion) {
+      throw new Error("The original full example must retain a quiz question")
+    }
+
+    remoteQuestion.media = {
+      type: "image",
+      url: "https://example.com/tql-remote-warning.png",
+    }
+    await fileInput.setInputFiles({
+      name: "tql-remote-warning.tada.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(remoteShow)),
+    })
+    await expect(dialog).toBeVisible()
+    await expect(page.getByTestId("show-import-warnings")).toBeVisible()
+    await expect(page.getByTestId("show-import-commit")).toBeEnabled()
+    await page.getByTestId("show-import-cancel").click()
+    await expect(dialog).toBeHidden()
+
+    // Commit the unchanged reviewed original example, not the warning input.
     await page.setViewportSize({ width: 1280, height: 800 })
+    await fileInput.setInputFiles(sampleJsonPath)
+    await expect(dialog).toContainText(canonicalShow.title)
     await page.getByTestId("show-import-commit").click()
 
     // Expect navigation to imported studio editor
     await expect(page).toHaveURL(/\/manager\/quizz\/[a-zA-Z0-9_-]+$/u)
 
     // Verify Studio Shell and Header Rows
-    await expect(page.getByTestId("studio-tab-questions")).toBeVisible()
+    await expectAdvancedEditor(page)
     await expect(page.getByTestId("editor-save-btn")).toBeVisible()
     await expect(page.getByTestId("editor-exit-btn")).toBeVisible()
 
@@ -216,7 +256,9 @@ test.describe("TADA Studio Show Import/Export Acceptance (JSON + Excel)", () => 
     // Verify Dialog for XLSX
     const dialog = page.getByTestId("show-import-dialog")
     await expect(dialog).toBeVisible()
-    await expect(dialog).toContainText("Tada Multi-Sheet Excel (.xlsx)")
+    await expect(dialog).toContainText(
+      t("extensions:showImport.formatTadaXlsx"),
+    )
 
     // Test Cancel Safety: Zero writes
     await page.getByTestId("show-import-cancel").click()
@@ -380,6 +422,10 @@ test.describe("TADA Studio Show Import/Export Acceptance (JSON + Excel)", () => 
       }
 
       await expect(edit).toBeVisible()
+      await openSceneAdvancedOptions(
+        page,
+        edit.getByTestId("answer-recap-settings"),
+      )
       await expect(edit.getByTestId("answer-recap-settings")).toBeVisible()
 
       return edit
@@ -485,6 +531,11 @@ test.describe("TADA Studio Show Import/Export Acceptance (JSON + Excel)", () => 
     await expect(page.getByTestId("editor-save-btn")).toBeVisible()
     const importedQuizId = new URL(page.url()).pathname.split("/").at(-1)
     expect(importedQuizId).toBeTruthy()
+
+    if (!importedQuizId) {
+      throw new Error("The real import must return a stored quiz identity")
+    }
+
     await saveScreenshot(page, "08_import05_show_editor_1280.png")
 
     // 4. Edit real recap text, save, and reopen the same stored show.
@@ -506,9 +557,9 @@ test.describe("TADA Studio Show Import/Export Acceptance (JSON + Excel)", () => 
       .getByPlaceholder(subtitlePlaceholder, { exact: true })
       .fill(savedRecapSubtitle)
     await closeEditorDrawer()
-    await page.getByTestId("editor-save-btn").click()
-    await expect(page).toHaveURL(/\/manager\/config$/u)
-    await page.goto(`/manager/quizz/${importedQuizId}`)
+    await saveStudioQuiz(page, importedQuizId)
+    await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
+    await page.reload()
     const reopenedRecap = await openRecapEditor(savedRecapTitle)
     await expect(reopenedRecap.getByTestId("scene-title-input")).toHaveValue(
       savedRecapTitle,

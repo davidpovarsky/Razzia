@@ -280,6 +280,26 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       title: "First-question interlude",
     })
 
+    // Existing games autosave through the same revision-checked API. Observe every
+    // confirmed write without changing the browser clock or suppressing autosave.
+    const confirmedWrites: Array<
+      Promise<{ status: number; revision: number }>
+    > = []
+    page.on("response", (response) => {
+      if (
+        response.request().method() === "PUT" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${actualQuizId}`
+      ) {
+        confirmedWrites.push(
+          response.json().then((body: { revision: number }) => ({
+            status: response.status(),
+            revision: body.revision,
+          })),
+        )
+      }
+    })
+
     // 10. Reopen through the real composite GET and verify persisted editor state.
     await openQuizzTab(page)
     const reopenResponse = page.waitForResponse(
@@ -365,7 +385,16 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     const sidecarData2 = JSON.parse(
       fs.readFileSync(sidecarPath, "utf-8"),
     ) as typeof sidecarData
-    expect(sidecarData2.revision).toBe(2)
+    const writes = await Promise.all(confirmedWrites)
+    expect(writes.length).toBeGreaterThan(0)
+    expect(writes.map((write) => write.status)).toEqual(writes.map(() => 200))
+    expect(writes.map((write) => write.revision)).toEqual(
+      writes.map((_, index) => (sidecarData.revision ?? 0) + index + 1),
+    )
+    expect(sidecarData2.revision).toBe(writes.at(-1)?.revision)
+    expect(sidecarData2.revision).toBe(
+      (sidecarData.revision ?? 0) + writes.length,
+    )
     expect(sidecarData2.questionIds).toHaveLength(2)
 
     const [finalQ0, finalQ1] = sidecarData2.questionIds
@@ -1035,9 +1064,19 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       await page.keyboard.press("Escape")
       await expect(page.getByTestId("studio-tab-questions")).toHaveCount(0)
       const visuals = page.getByTestId("answer-display-mode-0")
-      await expect(visuals).toContainText(locData.visuals.displayText)
-      await expect(visuals).toContainText(locData.visuals.displayImage)
-      await expect(visuals).toContainText(locData.visuals.displayBoth)
+      const expectedModes =
+        loc === "en"
+          ? ["Text", "Image", "Both"]
+          : [
+              locData.visuals.displayText,
+              locData.visuals.displayImage,
+              locData.visuals.displayBoth,
+            ]
+      await expect(visuals.getByRole("radio")).toHaveText(expectedModes)
+      await expect(visuals.getByTestId("answer-mode-0-text")).toHaveAttribute(
+        "data-state",
+        "on",
+      )
 
       await page.getByTestId("studio-tab-participants").click()
       await expect(page.getByTestId("panel-teams")).toBeVisible()
