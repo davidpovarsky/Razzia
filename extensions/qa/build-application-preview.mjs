@@ -77,6 +77,10 @@ const result = await build({
             root,
             "extensions/src/presentation/family-mixup/family-mixup.css",
           ),
+          path.join(
+            root,
+            "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+          ),
         ])
         bundler.onResolve(
           {
@@ -91,7 +95,10 @@ const result = await build({
           }),
         )
         bundler.onLoad(
-          { filter: /(?:original-themes|approved-theme|family-mixup)\.css$/ },
+          {
+            filter:
+              /(?:original-themes|approved-theme|family-mixup|celebration-stage)\.css$/,
+          },
           async (loadArgs) => {
             if (!nativeThemeStyles.has(loadArgs.path)) {
               return
