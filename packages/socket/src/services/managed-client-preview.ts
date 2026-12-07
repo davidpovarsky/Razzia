@@ -5,6 +5,10 @@ import { managedClientGameId } from "@razzia/common/validators/managed-clients"
 import {
   ownedMediaPath,
   projectApplicationComposition,
+  sequenceAppearanceReferences,
+  compositionSelectionKey,
+  applicationCompositionPinSchema,
+  type ApplicationCompositionPin,
 } from "@razzia/extensions/core"
 import {
   projectAccountPreviewContent,
@@ -49,14 +53,24 @@ function injections(ownerId: string) {
 function appearance(
   ownerId: string,
   show: ReturnType<typeof projectAccountPreviewContent>["show"],
+  requested?: ApplicationCompositionPin,
 ) {
-  const pin = show.defaults?.showComposition
+  const pin = requested ?? show.defaults?.showComposition
   if (!pin) return undefined
-  const published = publishedCompositionForPin(ownerId, pin)
+  const reference = sequenceAppearanceReferences(
+    show.defaults,
+    show.cards,
+  ).find(
+    (entry) =>
+      entry.composition &&
+      compositionSelectionKey(entry.composition) ===
+        compositionSelectionKey(pin),
+  )
+  const published = reference ? publishedCompositionForPin(ownerId, pin) : null
   if (
     !published ||
-    published.document.selection.id !== show.defaults?.showTheme?.id ||
-    published.document.selection.version !== show.defaults?.showTheme?.version
+    published.document.selection.id !== reference?.selection?.id ||
+    published.document.selection.version !== reference?.selection?.version
   )
     throw new ManagedClientFailure("client-game-theme-unavailable", 409)
   return projectApplicationComposition(
@@ -85,8 +99,23 @@ function selectedMediaUrls(
 ) {
   const urls = privateMediaUrls(show)
   privateMediaUrls(appearance(ownerId, show), urls)
-  const theme = installedThemeForSelection(ownerId, show.defaults?.showTheme)
-  privateMediaUrls(theme?.assets, urls)
+  for (const { selection, composition } of sequenceAppearanceReferences(
+    show.defaults,
+    show.cards,
+  )) {
+    const theme = installedThemeForSelection(ownerId, selection)
+    privateMediaUrls(theme?.assets, urls)
+    if (composition) {
+      const published = publishedCompositionForPin(ownerId, composition)
+      if (
+        !published ||
+        published.document.selection.id !== selection?.id ||
+        published.document.selection.version !== selection?.version
+      )
+        throw new ManagedClientFailure("client-game-theme-unavailable", 409)
+      privateMediaUrls(projectApplicationComposition(published, false), urls)
+    }
+  }
   return urls
 }
 
@@ -116,7 +145,12 @@ export function readManagedClientPreview(
   return readAssigned(claims, quizId, (ownerId) => {
     const source = readAccountPreviewSource(injections(ownerId), quizId)
     // A stale/missing pinned publication must fail before any runtime opens.
-    appearance(ownerId, source.show)
+    for (const { composition } of sequenceAppearanceReferences(
+      source.show.defaults,
+      source.show.cards,
+    )) {
+      if (composition) appearance(ownerId, source.show, composition)
+    }
     return source
   })
 }
@@ -124,13 +158,17 @@ export function readManagedClientPreview(
 export function readManagedClientPreviewAppearance(
   claims: SessionClaims,
   quizId: string,
+  requested?: string,
 ) {
   return readAssigned(claims, quizId, (ownerId) => {
     const source = projectAccountPreviewContent({ getPath }, quizId)
-    const selected = appearance(ownerId, source.show)
+    const pin = requested
+      ? applicationCompositionPinSchema.parse(JSON.parse(requested))
+      : source.show.defaults?.showComposition
+    const selected = appearance(ownerId, source.show, pin)
     if (!selected)
       throw new ManagedClientFailure("client-game-theme-unavailable", 404)
-    return { pin: source.show.defaults?.showComposition, appearance: selected }
+    return { pin, appearance: selected }
   })
 }
 

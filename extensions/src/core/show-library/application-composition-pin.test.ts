@@ -7,6 +7,8 @@ import {
   cloneApplicationCardScope,
   type ApplicationCompositionAppearance,
 } from "./application-composition-pin"
+import { compositionSelectionKey } from "../show-themes/sequence"
+import { ExtensionGameSession } from "../../server/game/session"
 import { getApplicationShowLibrary } from "./application-library"
 import { authoredFixture } from "./preview-fixtures"
 import {
@@ -71,6 +73,44 @@ function appearance(): ApplicationCompositionAppearance {
   }
 }
 describe("private immutable composition pins", () => {
+  it("projects the active published composition and preserves role separation when returning to the ordinary theme", () => {
+    const source = authoredFixture(3, 3)
+    const converted = authoredShowToNativeBundleDraft({
+      ...source,
+      defaults: { showTheme: { id: "tadazz-classic", version: "1.0.0" } },
+    })
+    expect(converted.ok).toBe(true)
+    const extras = converted.bundleDraft!.extras
+    extras.timeline[1].themeAssignment = {
+      card: { id: "tadazz-classic", version: "1.0.0", composition: pin },
+    }
+    const a = appearance()
+    const room = new ExtensionGameSession(
+      "composition-sequence",
+      extras,
+      null,
+      null,
+      {
+        definitions: [],
+        compositions: new Map([[compositionSelectionKey(pin), a]]),
+      },
+    )
+    for (const i of [0, 1, 2, 1, 0]) {
+      room.onQuestionStart(i)
+      const manager = room.getStateSnapshot("manager", []).extras
+      const player = room.getStateSnapshot("player", []).extras
+      if (i === 1) {
+        expect(JSON.stringify(manager)).toContain("PRIVATE_MANAGER_SENTINEL")
+        expect(JSON.stringify(player)).not.toContain("PRIVATE_MANAGER_SENTINEL")
+        expect(player.applicationCompositionJson).toBeDefined()
+        expect(player.defaults).toMatchObject({ showComposition: pin })
+      } else {
+        expect(manager.applicationCompositionJson).toBeUndefined()
+        expect(player.applicationCompositionJson).toBeUndefined()
+      }
+    }
+  })
+
   it("grants room media only from the audience projection of an admitted composition", () => {
     const a = appearance()
     const publicTemplate = a.registry.templates.find(

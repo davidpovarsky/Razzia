@@ -2372,3 +2372,16 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
     grid-row: 2;
   }
 }
+
+.studio-next .studio-card-theme-fields {
+  min-width: 0;
+  width: 100%;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+}
+.studio-next .studio-card-theme-fields > summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}

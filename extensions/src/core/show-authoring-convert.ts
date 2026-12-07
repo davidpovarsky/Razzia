@@ -30,6 +30,7 @@ import {
 } from "./show-authoring-schema"
 import { isQuizExtrasV2, upgradeLegacyExtrasToV2 } from "./studio-migrate"
 import type { PerQuestionItem } from "./quiz-extras"
+import { sequenceAppearanceReferences } from "./show-themes/sequence"
 import { normalizeLegacyStageLook } from "./stage-look"
 
 export interface ConversionDiagnostic {
@@ -172,6 +173,9 @@ export function authoredShowToNativeBundleDraft(
         id: timelineItemId,
         kind: "question",
         questionId: qId,
+        ...(card.themeAssignment
+          ? { themeAssignment: card.themeAssignment }
+          : {}),
       })
     } else {
       const sceneId = crypto.randomUUID()
@@ -586,6 +590,9 @@ export function authoredShowToNativeBundleDraft(
         id: timelineItemId,
         kind: card.kind,
         sceneId,
+        ...(card.themeAssignment
+          ? { themeAssignment: card.themeAssignment }
+          : {}),
       })
     }
   }
@@ -876,6 +883,9 @@ export function nativeBundleToAuthoredShow(
           stageAnimations: perQ?.stageAnimations,
           questionDecoration: perQ?.questionDecoration,
           themeOverrides: perQ?.themeOverrides,
+          ...(item.themeAssignment
+            ? { themeAssignment: item.themeAssignment }
+            : {}),
         })
       } else {
         const correctAnswers =
@@ -912,6 +922,9 @@ export function nativeBundleToAuthoredShow(
           stageAnimations: perQ?.stageAnimations,
           questionDecoration: perQ?.questionDecoration,
           themeOverrides: perQ?.themeOverrides,
+          ...(item.themeAssignment
+            ? { themeAssignment: item.themeAssignment }
+            : {}),
         })
       }
     } else {
@@ -926,6 +939,9 @@ export function nativeBundleToAuthoredShow(
       sceneIdToCardKey.set(item.sceneId, sKey)
 
       const sceneAppearance = {
+        ...(item.themeAssignment
+          ? { themeAssignment: item.themeAssignment }
+          : {}),
         ...(scene.background
           ? {
               background: scene.background,
@@ -1445,7 +1461,10 @@ export function nativeBundleToAuthoredShow(
       ? { posterUrl: extrasV2.authoring.posterUrl }
       : {}),
     baseGameMode: (quizz.gameMode as "quiz" | "survey") ?? "quiz",
-    defaults: extrasV2.defaults?.showComposition
+    defaults: sequenceAppearanceReferences(
+      extrasV2.defaults,
+      extrasV2.timeline,
+    ).some((entry) => entry.composition)
       ? {
           ...extrasV2.defaults,
           showCompositionScopeAliases: Object.fromEntries(

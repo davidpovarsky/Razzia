@@ -17,6 +17,7 @@ import { getPath, getQuizz } from "./config"
 import { ManagedClientFailure, ManagedClientStore } from "./managed-clients"
 import {
   installedThemeForSelection,
+  admitRoomThemeSequence,
   publishedCompositionForPin,
 } from "./theme-installation"
 
@@ -55,10 +56,17 @@ export function describeManagedClientGame(
   const compositionAvailable =
     !composition ||
     Boolean(publishedCompositionForPin(ownerId, composition, quiz.subject))
+  let sequenceAvailable = true
+  try {
+    admitRoomThemeSequence(ownerId, extras, quiz.subject)
+  } catch {
+    sequenceAvailable = false
+  }
   const available =
     (extras !== null || !sidecarExists(getPath, quiz.id)) &&
     selectedAvailable &&
-    compositionAvailable
+    compositionAvailable &&
+    sequenceAvailable
 
   return {
     id: quiz.id,

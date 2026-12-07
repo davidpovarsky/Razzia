@@ -206,6 +206,7 @@ export function useStudioTimelineSidebar({
         timeline={previewSource.timeline}
         themeRegistry={previewSource.themeRegistry}
         appearance={previewSource.appearance}
+        appearances={previewSource.appearances}
         packageContext={previewSource.packageContext}
         admission={previewSource.admission}
         title={title}
@@ -356,6 +357,7 @@ export function useStudioTimelineSidebar({
                         locale={catalogueSource.locale}
                         themeRegistry={catalogueSource.themeRegistry}
                         appearance={catalogueSource.appearance}
+                        appearances={catalogueSource.appearances}
                         packageContext={catalogueSource.packageContext}
                         admission={catalogueSource.admission}
                         title={item.label}

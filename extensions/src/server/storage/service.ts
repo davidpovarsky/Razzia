@@ -16,6 +16,7 @@ import {
   quizExtrasV1Schema,
   quizExtrasV2Schema,
   remapQuestionIds,
+  sequenceAppearanceReferences,
   RevisionConflictError,
   upgradeLegacyExtrasToV2,
   validateBundleMedia,
@@ -587,7 +588,10 @@ export class CompositeStorageService {
             )
           : undefined
       const freshDefaults =
-        extras.schemaVersion === 2 && extras.defaults.showComposition
+        extras.schemaVersion === 2 &&
+        sequenceAppearanceReferences(extras.defaults, extras.timeline).some(
+          (entry) => entry.composition,
+        )
           ? {
               ...extras.defaults,
               showCompositionScopeAliases: Object.fromEntries([

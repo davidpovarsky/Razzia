@@ -1,4 +1,7 @@
-import { scopedThemeOverridesSchema } from "./show-themes/selection"
+import {
+  scopedThemeOverridesSchema,
+  sequenceThemeAssignmentSchema,
+} from "./show-themes/selection"
 import { z } from "zod"
 import { gamePosterUrlSchema } from "./game-poster"
 import {
@@ -145,6 +148,7 @@ export const authoredQuizCardSchema = z
     audioCues: cardAudioOverridesSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     questionDecoration: questionDecorationSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
@@ -214,6 +218,7 @@ export const authoredSurveyCardSchema = z
     audioCues: cardAudioOverridesSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     questionDecoration: questionDecorationSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
@@ -251,6 +256,7 @@ export const authoredTransitionCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
@@ -284,6 +290,7 @@ export const authoredAnimationCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
@@ -325,6 +332,7 @@ export const authoredMediaCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((data, ctx) => {
@@ -358,6 +366,7 @@ export const authoredLeaderboardCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
@@ -385,6 +394,7 @@ export const authoredInterimResultsCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
@@ -418,6 +428,7 @@ export const authoredAnswerRecapCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
@@ -445,6 +456,7 @@ export const authoredCountdownCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((card, ctx) => {
@@ -498,6 +510,7 @@ export const authoredOpeningCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((data, ctx) => {
@@ -534,6 +547,7 @@ export const authoredClosingCardSchema = z
     audio: sceneAudioSchema.optional(),
     stageAnimations: cardStageAnimationsSchema.optional(),
     themeOverrides: scopedThemeOverridesSchema.optional(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
     extraJson: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((data, ctx) => {

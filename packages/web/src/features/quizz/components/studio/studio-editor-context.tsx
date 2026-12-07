@@ -16,6 +16,8 @@ import {
   isQuizExtrasV2,
   isLegacyShowRollback,
   resolveShowTheme,
+  resolveSequenceTheme,
+  sequenceAppearanceReferences,
   upgradeLegacyExtrasToV2,
 } from "@razzia/extensions/core"
 import { resolveThemeAnimationPreset } from "@razzia/extensions/presentation"
@@ -108,6 +110,15 @@ export const useStudioEditor = () => {
   }
 
   return ctx
+}
+
+/** Theme for the selected screen, while the Design tab still edits the game default. */
+export function useActiveStudioTheme() {
+  const { defaults, timeline, selectedTimelineIndex } = useStudioEditor()
+  return useMemo(
+    () => resolveSequenceTheme(defaults, timeline, selectedTimelineIndex),
+    [defaults, timeline, selectedTimelineIndex],
+  )
 }
 
 export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
@@ -972,6 +983,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           entry.id === item.id
             ? {
                 id: item.id,
+                themeAssignment: item.themeAssignment,
                 kind: toKind as never,
                 sceneId,
               }
@@ -1048,6 +1060,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           entry.id === item.id
             ? {
                 id: item.id,
+                themeAssignment: item.themeAssignment,
                 kind: "question" as const,
                 questionId: newQId,
               }
@@ -1106,6 +1119,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           entry.id === item.id
             ? {
                 id: item.id,
+                themeAssignment: item.themeAssignment,
                 kind: toKind as never,
                 sceneId,
               }
@@ -1415,6 +1429,10 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             id: crypto.randomUUID(),
             kind: "question",
             questionId: newQId,
+            themeAssignment:
+              item.themeAssignment?.card !== undefined
+                ? { card: item.themeAssignment.card }
+                : undefined,
           }
           const nextTimeline = [
             ...currentTimeline.slice(0, index + 1),
@@ -1440,6 +1458,9 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
               defaults,
               item.questionId,
               newQId,
+              sequenceAppearanceReferences(defaults, currentTimeline).some(
+                (entry) => entry.composition,
+              ),
             ),
           })
         }
@@ -1484,6 +1505,10 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           id: crypto.randomUUID(),
           kind: item.kind,
           sceneId: newSceneId,
+          themeAssignment:
+            item.themeAssignment?.card !== undefined
+              ? { card: item.themeAssignment.card }
+              : undefined,
         }
         const nextTimeline = [
           ...currentTimeline.slice(0, index + 1),
@@ -1501,6 +1526,9 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             defaults,
             item.sceneId,
             newSceneId,
+            sequenceAppearanceReferences(defaults, currentTimeline).some(
+              (entry) => entry.composition,
+            ),
           ),
         })
       }

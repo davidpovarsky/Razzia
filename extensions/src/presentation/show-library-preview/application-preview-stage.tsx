@@ -1,3 +1,8 @@
+import { applicationCardThemeScope } from "../../core/show-library/application-composition-pin"
+import {
+  resolveSequenceTheme,
+  hasThemeSequence,
+} from "../../core/show-themes/sequence"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { TadazzEstimationResultScreen } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen"
 import { TadazzEstimationPad } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad"
@@ -90,7 +95,28 @@ interface ApplicationPreviewStageProps {
 }
 
 export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
-  return props.frame.packageContext ? (
+  const { frame, themeRegistry } = props
+  const chapters = useMemo(
+    () => compileFullShowPreviewTimeline(frame.show),
+    [frame.show],
+  )
+  const index = frame.stagePhase
+    ? -1
+    : (chapters[frame.chapterIndex]?.cardIndex ?? -1)
+  const registry = useMemo(
+    () =>
+      themeRegistry ??
+      createShowThemeRegistry(frame.packageContext?.definitions),
+    [themeRegistry, frame.packageContext?.definitions],
+  )
+  const selection = useMemo(
+    () => resolveSequenceTheme(frame.show.defaults, frame.show.cards, index),
+    [frame.show, index],
+  )
+  const definition = selection
+    ? registry.get(selection.id, selection.version)
+    : registry.classic()
+  return frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
       renderNative={(frame) => (
@@ -98,7 +124,7 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
       )}
     />
   ) : (
-    <NativeApplicationPreviewStage {...props} />
+    <NativeApplicationPreviewStage {...props} themeRegistry={registry} />
   )
 }
 
@@ -121,6 +147,15 @@ function NativeApplicationPreviewStage({
   )
   const chapter = chapters[frame.chapterIndex]
   const card = chapter ? frame.show.cards[chapter.cardIndex] : undefined
+  const activeSelection = useMemo(
+    () =>
+      resolveSequenceTheme(
+        frame.show.defaults,
+        frame.show.cards,
+        frame.stagePhase === "lobby" ? -1 : (chapter?.cardIndex ?? -1),
+      ),
+    [frame.show, chapter?.cardIndex, frame.stagePhase],
+  )
   const phase: PreviewPhase =
     frame.stagePhase ??
     applicationChapterPhase(chapter?.phase ?? "question", frame.role)
@@ -144,22 +179,35 @@ function NativeApplicationPreviewStage({
   )?.props.fit
   const registry = useMemo(
     () =>
-      frame.packageContext
-        ? createShowThemeRegistry(frame.packageContext.definitions)
-        : (themeRegistry ?? createShowThemeRegistry()),
+      themeRegistry ??
+      createShowThemeRegistry(frame.packageContext?.definitions),
     [frame.packageContext, themeRegistry],
   )
+  const mixedAppearance =
+    frame.appearance && hasThemeSequence(frame.show.cards)
+      ? frame.appearance
+      : undefined
   const theme = useMemo(
     () =>
       resolveShowTheme({
-        selection: frame.show.defaults?.showTheme,
-        scope: frame.stagePhase ? undefined : card?.themeOverrides,
+        selection: mixedAppearance?.document.selection ?? activeSelection,
+        scope: frame.stagePhase
+          ? undefined
+          : mixedAppearance
+            ? applicationCardThemeScope(
+                mixedAppearance,
+                card ? (frame.scopeIds?.[card.key] ?? card.key) : undefined,
+                card?.themeOverrides,
+              )
+            : card?.themeOverrides,
         role: frame.role,
         registry,
         editableElements: frame.appearance?.document.editableElements,
       }),
     [
-      frame.show.defaults?.showTheme,
+      activeSelection,
+      mixedAppearance,
+      frame.scopeIds,
       card,
       frame.role,
       frame.stagePhase,
@@ -197,7 +245,8 @@ function NativeApplicationPreviewStage({
   const guessOffLook =
     !original &&
     !originalFamily &&
-    resolveStageLook(frame.show.defaults) === "guess-off"
+    resolveStageLook({ ...frame.show.defaults, showTheme: activeSelection }) ===
+      "guess-off"
   const guessOffTextAnswers =
     guessOffLook &&
     (card?.kind === "quiz" || card?.kind === "survey") &&

@@ -1,7 +1,12 @@
-/** Native stored-game preview receives only its selected installed package theme. */
+/** Native stored-game preview admits every exact theme used by the show. */
 import {
   ownedMediaPath,
+  mergeApplicationThemeContexts,
+  type ApplicationPackagePreview,
   showThemeRegistry,
+  sequenceAppearanceReferences,
+  type ShowThemeDefinition,
+  type ShowThemeSelection,
   type TadaShowV1,
 } from "@razzia/extensions/core"
 import {
@@ -26,15 +31,60 @@ export function readStoredPreviewPackage(
   show: TadaShowV1,
   sourceAssets: readonly { url: string; bytes: number; sha256: string }[],
 ) {
-  const selection = show.defaults?.showTheme
-  if (
-    !selection ||
-    showThemeRegistry.get(selection.id, selection.version) ||
-    !packageInstallerEnabled()
-  )
-    return undefined
-  const definition = installedThemeForSelection(ownerId, selection)
-  if (!definition) throw new PreviewSourceError(409)
+  const contexts: ApplicationPackagePreview[] = []
+  const definitions: ShowThemeDefinition[] = []
+  const assets: Array<{ url: string; bytes: number; sha256: string }> = []
+  const seen = new Set<string>()
+  for (const { selection } of sequenceAppearanceReferences(
+    show.defaults,
+    show.cards,
+  )) {
+    if (!selection || showThemeRegistry.get(selection.id, selection.version))
+      continue
+    const key = `${selection.id}@${selection.version}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    const definition = installedThemeForSelection(ownerId, selection)
+    if (!definition) throw new PreviewSourceError(409)
+    const context = packageInstallerEnabled()
+      ? readPackageReceipt(ownerId, selection, definition, sourceAssets)
+      : undefined
+    if (context) contexts.push(context)
+    else {
+      if (definition.kind === "sandboxed-react")
+        throw new PreviewSourceError(409)
+      definitions.push(definition)
+      const retained = readAccountPreviewAssets(
+        {
+          getPath,
+          readInstalledMedia: (name) => readInstalledThemeMedia(ownerId, name),
+        },
+        [
+          ...new Set(
+            definition.assets
+              .map((asset) => asset.url)
+              .filter((url) => ownedMediaPath(url)),
+          ),
+        ],
+      )
+      for (const asset of definition.assets) {
+        if (!ownedMediaPath(asset.url)) continue
+        const actual = retained.find((entry) => entry.url === asset.url)
+        if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes)
+          throw new PreviewSourceError(409)
+      }
+      assets.push(...retained)
+    }
+  }
+  return mergeApplicationThemeContexts(contexts, definitions, assets)
+}
+
+function readPackageReceipt(
+  ownerId: string,
+  selection: ShowThemeSelection,
+  definition: ShowThemeDefinition,
+  sourceAssets: readonly { url: string; bytes: number; sha256: string }[],
+): ApplicationPackagePreview | undefined {
   const store = packageStore()
   const rows = store.db
     .prepare(

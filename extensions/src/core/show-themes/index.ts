@@ -1,5 +1,7 @@
 export * from "./selection"
 
+export * from "./sequence"
+
 export * from "./definition"
 
 export * from "./registry"

@@ -5,6 +5,7 @@ import {
   createDefaultShowTheme,
   isLegacyShowRollback,
   scopedThemeOverridesSchema,
+  sequenceThemeAssignmentSchema,
   showThemeSelectionSchema,
 } from "./show-themes/selection"
 import {
@@ -60,6 +61,7 @@ export const timelineQuestionItemSchema = z.strictObject({
   id: z.uuid(),
   kind: z.literal("question"),
   questionId: z.uuid(),
+  themeAssignment: sequenceThemeAssignmentSchema.optional(),
 })
 
 export type TimelineQuestionItem = z.infer<typeof timelineQuestionItemSchema>
@@ -86,46 +88,55 @@ export const timelineItemSchema = z.discriminatedUnion("kind", [
     id: z.uuid(),
     kind: z.literal("transition"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("animation"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("media"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("leaderboard"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("interimResults"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("answerRecap"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("countdown"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("opening"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("closing"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
 ])
 
@@ -509,7 +520,8 @@ export function resolveSavedLobbyPresentation(
 
   return lobbyPresentationSchema.strip().parse({
     ...lobby,
-    playerDisplay: lobby.playerDisplay ?? (lobby.showRoster ? "registered" : undefined),
+    playerDisplay:
+      lobby.playerDisplay ?? (lobby.showRoster ? "registered" : undefined),
   })
 }
 
@@ -544,11 +556,14 @@ export function getAuthoredLobbyDialNumber(
   return region === "auto"
     ? (authored ?? policy?.dialNumbers?.il ?? policy?.dialNumbers?.uk)
     : (policy?.dialNumbers?.[region] ??
-        (authored && getLobbyPhoneRegion(authored) === region ? authored : undefined))
+        (authored && getLobbyPhoneRegion(authored) === region
+          ? authored
+          : undefined))
 }
 
 function isSameLobbyPhoneLine(number: string, shared: string): boolean {
-  const digits = (value: string) => value.replace(/[^0-9]/gu, "").replace(/^00/u, "")
+  const digits = (value: string) =>
+    value.replace(/[^0-9]/gu, "").replace(/^00/u, "")
   const actual = digits(number)
   const configured = digits(shared)
 
@@ -569,7 +584,9 @@ function isSameLobbyPhoneLine(number: string, shared: string): boolean {
     prefix = "44"
   }
 
-  return Boolean(prefix && actual.startsWith("0") && prefix + actual.slice(1) === configured)
+  return Boolean(
+    prefix && actual.startsWith("0") && prefix + actual.slice(1) === configured,
+  )
 }
 
 /** Publish only the chosen public line(s); alternate numbers stay private unless enabled. */
@@ -581,7 +598,13 @@ export function projectLobbyJoin(
   shared?: (region: LobbyPhoneRegion) => string | undefined,
 ): Pick<
   PublicFullShowData,
-  "joinMode" | "joinPrimary" | "dialNumber" | "dialNumbers" | "showPin" | "pinRequired" | "showQr"
+  | "joinMode"
+  | "joinPrimary"
+  | "dialNumber"
+  | "dialNumbers"
+  | "showPin"
+  | "pinRequired"
+  | "showQr"
 > {
   const joinMode = policy?.joinMode ?? "phone-only"
   const region = policy?.phoneRegion ?? "auto"
@@ -592,7 +615,9 @@ export function projectLobbyJoin(
     getAuthoredLobbyDialNumber(
       { ...policy, joinMode, phoneRegion: country },
       legacy,
-    ) ?? shared?.(country) ?? assigned?.(country)
+    ) ??
+    shared?.(country) ??
+    assigned?.(country)
   const dialNumbers =
     joinMode !== "web-only" && policy?.showBothPhoneRegions
       ? { il: regionalLine("il"), uk: regionalLine("uk") }
@@ -602,10 +627,12 @@ export function projectLobbyJoin(
     : [dialNumber]
   const pinRequired =
     joinMode !== "web-only" &&
-    publicLines.some((number) =>
-      number && [sharedLine, shared?.("il"), shared?.("uk")].some(
-        (line) => line && isSameLobbyPhoneLine(number, line),
-      ),
+    publicLines.some(
+      (number) =>
+        number &&
+        [sharedLine, shared?.("il"), shared?.("uk")].some(
+          (line) => line && isSameLobbyPhoneLine(number, line),
+        ),
     )
   const showPin = shouldShowLobbyPin({ showPin: policy?.showPin, pinRequired })
 

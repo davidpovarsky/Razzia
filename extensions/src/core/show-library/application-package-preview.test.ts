@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest"
 import classic from "../show-themes/classic.manifest.json" with { type: "json" }
 import { RUNTIME_PHASES } from "../packages/protocol"
-import { applicationPackagePreviewSchema } from "./application-package-preview"
+import {
+  applicationPackagePreviewSchema,
+  applicationThemeSequenceContextSchema,
+  mergeApplicationThemeContexts,
+  previewRuntimeUrl,
+} from "./application-package-preview"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
 import {
   resolveApplicationPreviewPlan,
@@ -68,6 +73,91 @@ function packageReceipt() {
 }
 
 describe("private package application preview receipt", () => {
+  it("binds multiple independently installed versions without global registration or cross-version tickets", () => {
+    const first = applicationPackagePreviewSchema.parse(packageReceipt())
+    const second = structuredClone(first)
+    second.uploadId = "second-upload"
+    second.revision = 7
+    second.sourceDigest = "e".repeat(64)
+    second.buildDigest = "f".repeat(64)
+    second.definitions[0].version = "2.0.0"
+    second.definitions[0].runtime = {
+      ...second.definitions[0].runtime!,
+      version: "2.0.0",
+      sourceDigest: second.sourceDigest,
+      buildDigest: second.buildDigest,
+    }
+    second.runtimeUrls["private-package-theme"] =
+      "https://isolated.example/render?ticket=second.receipt&theme=private-package-theme"
+    const context = mergeApplicationThemeContexts([first, second])!
+    expect("kind" in context).toBe(true)
+    expect(previewRuntimeUrl(context, first.definitions[0])).toBe(
+      first.runtimeUrls["private-package-theme"],
+    )
+    expect(previewRuntimeUrl(context, second.definitions[0])).toBe(
+      second.runtimeUrls["private-package-theme"],
+    )
+    const fixture = authoredFixture(3, 4)
+    const source = {
+      source: {
+        kind: "account-owned",
+        quizId: "mixed-package-preview",
+        immutableRevision: "d".repeat(64),
+      },
+      show: {
+        ...fixture,
+        defaults: { showTheme: { id: classic.id, version: classic.version } },
+        cards: fixture.cards.map((card, index) => ({
+          ...card,
+          ...(index === 1
+            ? {
+                themeAssignment: {
+                  round: { id: "private-package-theme", version: "1.0.0" },
+                },
+              }
+            : index === 2
+              ? {
+                  themeAssignment: {
+                    card: { id: "private-package-theme", version: "2.0.0" },
+                  },
+                }
+              : index === 3
+                ? { themeAssignment: { round: "default" } }
+                : {}),
+        })),
+      },
+      assets: context.assets,
+      packageContext: context,
+    }
+    const preferences = {
+      role: "spectator",
+      locale: "en",
+      reducedMotion: false,
+    }
+    const plan = resolveApplicationPreviewPlan(
+      normalizeApplicationPreviewDraft(source, preferences),
+    )
+    expect(plan.resolution.kind).toBe("exact")
+    expect(
+      resolveApplicationPreviewPlan(
+        normalizeApplicationPreviewDraft(
+          { ...source, packageContext: first },
+          preferences,
+        ),
+      ).resolution.kind,
+    ).toBe("unavailable")
+    expect(
+      showThemeRegistry.get("private-package-theme", "2.0.0"),
+    ).toBeUndefined()
+    if (!("kind" in context)) throw new Error("Expected sequence context")
+    expect(
+      applicationThemeSequenceContextSchema.safeParse({
+        ...context,
+        receipts: context.receipts.slice(0, 1),
+      }).success,
+    ).toBe(false)
+  })
+
   it("accepts a game-only package receipt and resolves the same bundled native plan", () => {
     const receipt = {
       ...packageReceipt(),
