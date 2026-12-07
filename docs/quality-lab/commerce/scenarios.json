@@ -3,9 +3,9 @@
   "owner": "/root/commerce_telephony",
   "areas": ["TQL-02", "TQL-03", "TQL-04"],
   "base_sha": "d062464226c000fcd6b114ed22d8ea0014643f0d",
-  "candidate_sha": "2c10704c129de5d826044da740d8de08135eaff4",
+  "candidate_sha": "c37debde54ee2341cfda2123580d1f8beed3623e",
   "authority_task": "1221203110143886",
-  "status_semantics": "PASS applies only to the explicitly named evidence type and scenario. BLOCKED/NOT_RUN critical rows keep release acceptance open. Scenario rows are not counts of individual automated test cases.",
+  "status_semantics": "PASS applies only to the named evidence layer. BLOCKED and NOT_RUN identify remaining acceptance gaps. User-deferred PSTN is recorded as NOT_RUN, never success; release scope follows that explicit user decision. This lane does not approve deployment.",
   "scenarios": [
     {
       "id": "TQL-02-PUBLIC-CATALOG",
@@ -481,55 +481,60 @@
       "area": "phone",
       "critical": true,
       "expected": "An authorized real call to+443306131984 reaches the selected paid QA room, hears enabled EN prompts/music, submits real DTMF and receives correct score.",
-      "status": "BLOCKED",
+      "status": "NOT_RUN",
       "evidence_type": "real-pstn",
       "evidence": ["pstn-acceptance-runbook.md"],
-      "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-PSTN-UK-AA",
       "area": "phone",
       "critical": true,
       "expected": "An authorized real call to+443331124923 traverses the actual A&A/SIP adapter and completes the same paid-room audible/DTMF/score journey.",
-      "status": "BLOCKED",
+      "status": "NOT_RUN",
       "evidence_type": "real-pstn",
       "evidence": ["pstn-acceptance-runbook.md"],
-      "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-PSTN-IL-SHARED",
       "area": "phone",
       "critical": true,
       "expected": "An authorized real call to+972772263533 hears enabled Hebrew prompts/music and completes the same paid-room audible/DTMF/score journey.",
-      "status": "BLOCKED",
+      "status": "NOT_RUN",
       "evidence_type": "real-pstn",
       "evidence": ["pstn-acceptance-runbook.md"],
-      "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-PSTN-REPEAT",
       "area": "phone",
       "critical": true,
       "expected": "The real caller hangs up, redials and joins a fresh room of the same saved quiz with the same active licence, retaining correct identity/counting.",
-      "status": "BLOCKED",
+      "status": "NOT_RUN",
       "evidence_type": "real-pstn",
       "evidence": ["pstn-acceptance-runbook.md"],
-      "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-PSTN-ERRORS",
       "area": "phone",
       "critical": true,
       "expected": "Real wrong/expired PIN, invalid/rapid/late digits, timeout and disconnect recover without customer-room misrouting, phantom seats or incorrect scores.",
-      "status": "BLOCKED",
+      "status": "NOT_RUN",
       "evidence_type": "real-pstn",
       "evidence": ["pstn-acceptance-runbook.md"],
-      "details": "Authorized owned handset/operator, approved QA paid licences, tariff and cost cap are still required. No real call was placed.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-AUDIO-DTMF",
@@ -538,9 +543,10 @@
       "expected": "All enabled languages, prompt/music timing, supported question key mappings and exact reveal/score timing are verified through the actual telephone media path.",
       "status": "NOT_RUN",
       "evidence_type": "telephony-end-to-end",
-      "evidence": [],
-      "details": "Not executed by this lane. Existing source tests or API playback success alone cannot establish real audibility/production acceptance.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "evidence": ["pstn-acceptance-runbook.md"],
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-CONCURRENT-PSTN",
@@ -549,9 +555,10 @@
       "expected": "Simultaneous authorized physical calls plus web participants obey all four caps with measured latency and recovery under an approved bounded cost/load budget.",
       "status": "NOT_RUN",
       "evidence_type": "telephony-end-to-end",
-      "evidence": [],
-      "details": "Not executed by this lane. Existing source tests or API playback success alone cannot establish real audibility/production acceptance.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "evidence": ["pstn-acceptance-runbook.md"],
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-NETWORK-RECOVERY",
@@ -560,9 +567,10 @@
       "expected": "Gateway/provider outage, timeout, duplicate callback, delayed hangup and reconnection recover with correct native identity and immutable accounting.",
       "status": "NOT_RUN",
       "evidence_type": "telephony-end-to-end",
-      "evidence": [],
-      "details": "Not executed by this lane. Existing source tests or API playback success alone cannot establish real audibility/production acceptance.",
-      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f"
+      "evidence": ["pstn-acceptance-runbook.md"],
+      "details": "Explicitly skipped/deferred by the user in response to the proposed real PSTN pilot: דלג על בדיקה זו ותעד בasana. No physical call or carrier/audio/DTMF success is claimed. Do not re-request the skipped test.",
+      "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+      "user_decision": "explicit_skip"
     },
     {
       "id": "TQL-04-PHONE-UI",
@@ -671,10 +679,8 @@
       "expected": "Determine whether production has unbound historical intents and resolve affected customers using canonical provider evidence without blind reposts.",
       "status": "BLOCKED",
       "evidence_type": "production-provider-reconciliation",
-      "evidence": [
-        "checkout-recovery/README.md"
-      ],
-      "details": "No production orphan inventory or provider-assisted historical remediation performed by this lane; root requested read-only aggregate. Existing signed-webhook recovery remains available.",
+      "evidence": ["checkout-recovery/README.md"],
+      "details": "Parent reported read-only production aggregate at 2026-12-06 23:10 UTC (minute precision): unbound_pending_intent_counts=[]. No affected orphan cohort was established at that snapshot. This lane did not inspect the original production/provider receipt; provider-assisted remediation and ongoing monitoring are not accepted here. Signed late webhook recovery remains available.",
       "source_sha": "2c10704c129de5d826044da740d8de08135eaff4"
     },
     {
@@ -690,17 +696,145 @@
         "roster-reveal/evidence/roster-mutation-receipt.json",
         "roster-reveal/evidence/roster-native-restored-final.json"
       ],
-      "details": "Stale private-field fixture corrected to real host commands; positive/hidden/revealed score checks all retained and strengthened. Deliberate post-reveal zero-score mutation detected. Physical PSTN remains blocked.",
+      "details": "Stale private-field fixture corrected to real host commands; positive/hidden/revealed score checks all retained and strengthened. Deliberate post-reveal zero-score mutation detected. Physical PSTN was explicitly skipped by the user and is NOT_RUN.",
       "source_sha": "e16e26836bc2f06a5f93699f16c262d0a38fefc2"
+    },
+    {
+      "id": "TQL-02-STORAGE-RETRY",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Repeated attempts under denied read/write storage retain the same request identity until its lifecycle is explicitly cleared.",
+      "status": "PASS",
+      "evidence_type": "isolated-original-web-helper",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-http-web.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Seven focused helper cases pass; three denied-storage modes reproduced before the fix.",
+      "source_sha": "aaea2bef5e1af52b8a4a6bab46ce8e69ab456444"
+    },
+    {
+      "id": "TQL-02-STORAGE-SCOPE",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Account, plan, currency, live-room and saved-quiz coordinates never share a fallback purchase identity.",
+      "status": "PASS",
+      "evidence_type": "isolated-original-web-helper",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-http-web.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Independent coordinate changes yield distinct IDs; each coordinate tuple reuses its own pending ID.",
+      "source_sha": "aaea2bef5e1af52b8a4a6bab46ce8e69ab456444"
+    },
+    {
+      "id": "TQL-02-STORAGE-BOUND",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Fallback retains at most 256 pending IDs without eviction; successful clear frees capacity; a late callback cannot erase a replacement; working storage remains usable.",
+      "status": "PASS",
+      "evidence_type": "isolated-original-web-helper",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-http-web.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Capacity 257 fails closed ; 270 persisted IDs work; unreadable uncached identities remain closed. No cross-reload memory persistence is claimed.",
+      "source_sha": "aaea2bef5e1af52b8a4a6bab46ce8e69ab456444"
+    },
+    {
+      "id": "TQL-02-FAIR-OLDER-KNOWN",
+      "area": "commerce",
+      "critical": true,
+      "expected": "An older canonical paid checkout progresses despite twenty newer unbound failures for each provider.",
+      "status": "PASS",
+      "evidence_type": "native-billing-service-synthetic-psp",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-providers.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Original newest-twenty selection fails for Stripe and Creem; final service regressions grant the exact selected-quiz entitlement.",
+      "source_sha": "c37debde54ee2341cfda2123580d1f8beed3623e"
+    },
+    {
+      "id": "TQL-02-FAIR-NEWER-KNOWN",
+      "area": "commerce",
+      "critical": true,
+      "expected": "New known payments progress despite more than twenty older persistent failures.",
+      "status": "PASS",
+      "evidence_type": "native-billing-service-synthetic-psp",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-providers.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Both providers pass the independent anti-oldest-first-starvation oracle; disabling rotation causes both to fail.",
+      "source_sha": "c37debde54ee2341cfda2123580d1f8beed3623e"
+    },
+    {
+      "id": "TQL-02-FAIR-DURABLE",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Restart and arrivals preserve progress, tenant separation, immutable intent coordinates and historical financial facts.",
+      "status": "PASS",
+      "evidence_type": "native-billing-service-synthetic-psp",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-providers.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Durable SQLite restart, mixed pending identities, later success, other-tenant isolation and exact historical-row comparison all pass.",
+      "source_sha": "c37debde54ee2341cfda2123580d1f8beed3623e"
+    },
+    {
+      "id": "TQL-02-FAIR-PROVIDER-BOUND",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Each provider selects at most 20 intents per cycle while both provider queues make independent progress.",
+      "status": "PASS",
+      "evidence_type": "native-billing-service-synthetic-psp",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-providers.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Mixed Stripe/Creem queues pass; 21-intent mutation fails. The limit is intents, not HTTP requests; actual synthetic reads/POSTs are recorded.",
+      "source_sha": "c37debde54ee2341cfda2123580d1f8beed3623e"
+    },
+    {
+      "id": "TQL-02-FAIR-DATABASE-BOUND",
+      "area": "commerce",
+      "critical": true,
+      "expected": "A 10,001-intent backlog returns at most 20 rows from each candidate SELECT and only selected intents gain scheduling metadata.",
+      "status": "PASS",
+      "evidence_type": "native-sqlite-scheduling",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-providers.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "First/second cycles have 20/30 metadata rows; actual SQL read sizes [20,0,20,20]. Original queue failed 10,001 versus 20; removing SELECT limit fails returned-row assertion.",
+      "source_sha": "c37debde54ee2341cfda2123580d1f8beed3623e"
+    },
+    {
+      "id": "TQL-02-FAIR-CONTINUING-ARRIVALS",
+      "area": "commerce",
+      "critical": true,
+      "expected": "Continuing new arrivals and persistent prior failures both receive progress without exceeding the per-provider cycle cap.",
+      "status": "PASS",
+      "evidence_type": "native-billing-service-synthetic-psp",
+      "evidence": [
+        "checkout-followup/evidence/bounded-final-providers.json",
+        "checkout-followup/README.md"
+      ],
+      "details": "Each provider receives12 new known checkouts across 4 successive cycles while 25 original failures continue; both pools advance and all 48 fresh payments eventually complete.",
+      "source_sha": "c37debde54ee2341cfda2123580d1f8beed3623e"
     }
   ],
-  "scenario_count": 52,
+  "scenario_count": 68,
   "status_counts": {
-    "PASS": 34,
-    "BLOCKED": 10,
-    "NOT_RUN": 8,
+    "PASS": 50,
+    "BLOCKED": 6,
+    "NOT_RUN": 12,
     "FAIL": 0
   },
   "followup_base_sha": "54869db2a45991d4c5ed76245006d6366bb0732c",
-  "integration_comparison_sha": "518925cbb9165198918e9298c6b98d235093aca5"
+  "integration_comparison_sha": "518925cbb9165198918e9298c6b98d235093aca5",
+  "latest_followup_sha": "c37debde54ee2341cfda2123580d1f8beed3623e",
+  "updated_at": "2026-12-07T00:18:53.998422+00:00"
 }

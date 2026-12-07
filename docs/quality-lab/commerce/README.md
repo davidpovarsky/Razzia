@@ -1,6 +1,8 @@
 # Tadazz Quality Lab — commerce, saved-quiz licences and phone
 
-**Latest follow-up:** [unpaid checkout recovery](checkout-recovery/README.md), source `2c10704c129de5d826044da740d8de08135eaff4`: 27/27 new HTTP cases, 77/77 provider cases and 3/3 deliberate fault controls pass. The current scenario matrix has 59 rows: 41 PASS at stated evidence layers, 11 BLOCKED and 7 NOT_RUN. The original delivery and verification below describe the earlier `a00fbcae` snapshot; authentic provider/PSTN acceptance remains open.
+**Latest follow-up:** [stable checkout identity and fair bounded reconciliation](checkout-followup/README.md), source `c37debde54ee2341cfda2123580d1f8beed3623e` after `aaea2bef5e1af52b8a4a6bab46ce8e69ab456444`: 87/87 provider/queue cases and 48/48 HTTP/web-helper cases; all three type checks, typed lint and formatting pass. Four distinct fault families are detected. The current matrix has 68 rows: 50 PASS at stated layers, 6 BLOCKED and 12 NOT_RUN. Real PSTN is explicitly skipped by the user, not successful.
+
+**Previous checkout-recovery follow-up:** [unpaid checkout recovery](checkout-recovery/README.md), source `2c10704c129de5d826044da740d8de08135eaff4`: 27/27 new HTTP cases, 77/77 provider cases and 3/3 deliberate fault controls pass. That historical follow-up had 59 rows: 41 PASS, 11 BLOCKED and 7 NOT_RUN. The original delivery and verification below describe the earlier `a00fbcae` snapshot; authentic provider acceptance remains open; physical PSTN was subsequently skipped by the user.
 
 **Native roster CI correction:** [reveal-clock acceptance](roster-reveal/README.md), source `e16e26836bc2f06a5f93699f16c262d0a38fefc2`, exercises real host commands for 100/85/100 callers, preserves exact scores, and detects deliberate visible-score loss. Final roster file 2/2 PASS.
 
@@ -10,7 +12,7 @@ The independent audit reproduced and corrected **TQL-04-RETRY**, a real native-e
 
 Code delivery: **a00fbcae086146710be7ff827a99dd5b469d0a0f**, based on **d062464226c000fcd6b114ed22d8ea0014643f0d**. The work was performed only in the dedicated quality worktree and did not change production.
 
-**These three acceptance areas remain open.** There is source and native-engine evidence, but no authorized real payment or physical PSTN call was performed. The deployed image observed during this work still represented the earlier room-based remediation, not the saved-quiz candidate. Browser, provider and physical-call evidence must be attached at the final integrated version before acceptance.
+**Original acceptance boundary:** the a00fbcae delivery established source and native-engine behavior, with no authentic payment or physical PSTN call. Its production observation concerned the then-current room-based remediation and is historical. Final browser/provider acceptance belongs to the integrated version. Physical PSTN was subsequently explicitly skipped by the user and is recorded as NOT_RUN.
 
 Authority: [master task](https://app.asana.com/0/1219846276680200/1221203579710515), [latest business decision](https://app.asana.com/0/1219846276680200/1221203110143886), [TQL-02](https://app.asana.com/0/1219846276680200/1221203579997360), [TQL-03](https://app.asana.com/0/1219846276680200/1221203427928783), [TQL-04](https://app.asana.com/0/1219846276680200/1221203671097887).
 
@@ -83,7 +85,7 @@ The current implemented provider paths are Stripe, Creem and Paddle compatibilit
 
 Stripe's four GBP tiers and selected-quiz intent binding have executed synthetic regressions. Creem's existing fixture verifies one configured USD product; it does not independently prove all four live product objects. The live public catalog advertises GBP 50/70/100/200 and USD 60.13/83.51/106.89/167.02, but an API response cannot prove a provider checkout settles those amounts.
 
-A remaining investigation is the unpaid lost-create-response journey. Both provider services retain an intent before a potentially uncertain provider POST and refuse duplicate POSTs when no transaction is attached. The existing Stripe test recovers through a later paid webhook. That does not establish how a browser that never received its unpaid checkout URL recovers. This is recorded as NOT_RUN user-journey coverage, not an invented confirmed defect. No speculative provider retry change was made.
+The original unpaid lost-create-response investigation subsequently reproduced real recovery failures and was corrected in 2c10704c; see the checkout-recovery follow-up. The later storage and reconciliation starvation findings, plus bounded preparation work, are corrected in aaea2bef/c37debde and documented in checkout-followup. Their original failures remain in the evidence history. Authentic provider/browser acceptance remains separate.
 
 ### Open Stripe PR 19 provenance
 
@@ -105,14 +107,14 @@ Read-only live inspection verified:
 
 The source shared-line language mapping is English for the UK shared number and Hebrew for the Israel number. The A&A audible language still needs observation/configuration-specific confirmation.
 
-Legacy dial-target configuration remains restricted to one existing owner and two existing saved quizzes. In global PIN mode, the gateway deliberately sends the entered invite code, then the confirmed room ID, without the dialed-number routing selector. Root readback at 22:30:14Z verified global join enabled and no active-game or invite override in backend, gateway, adapter or proxy. Thus no configuration evidence currently establishes legacy pinning as a defect. A real call is still necessary.
+Legacy dial-target configuration remains restricted to one existing owner and two existing saved quizzes. In global PIN mode, the gateway deliberately sends the entered invite code, then the confirmed room ID, without the dialed-number routing selector. Root readback at 22:30:14Z verified global join enabled and no active-game or invite override in backend, gateway, adapter or proxy. Thus no configuration evidence currently establishes legacy pinning as a defect. This configuration readback cannot establish real-call acceptance; those physical-call tests were subsequently explicitly skipped by the user.
 
-The reviewable pilot plan is in pstn-acceptance-runbook.md: six calls, at most two minutes each, two per verified line, only authorized owned handsets and labelled paid QA fixtures. The user must identify the operator/handset, approve the real cost ceiling after tariff verification and identify valid test licences or separately authorize purchase. No unknown tariff is represented as free. No real calls, checkout charges or customer audio were generated.
+The user explicitly instructed “דלג על בדיקה זו ותעד בasana” in response to the proposed six-call pilot. Physical PSTN rows are NOT_RUN — skipped by the user. The former pilot remains an inactive reference in pstn-acceptance-runbook.md. No physical call, checkout charge or customer audio was generated, and no further PSTN authorization is requested.
 
 ## Coverage and release handling
 
-scenarios.json contains 52 individually stated scenarios, currently 34 PASS at their named evidence layer, 10 BLOCKED and 8 NOT_RUN. This denominator counts scenario rows, not tests, assertions, provider products or calls. A source PASS never silently satisfies a production row.
+scenarios.json contains 68 individually stated scenarios, currently 50 PASS at their named evidence layer, 6 BLOCKED and 12 NOT_RUN. This denominator counts scenario rows, not tests, assertions, provider products or calls. A source PASS never silently satisfies a production row.
 
-All areas remain incomplete until the blocked critical gates are accepted at the final integrated SHA, image and relevant configuration. Existing source simulation, even with successful mutation checks, cannot replace a real browser purchase journey, actual signed provider settlement, or physical PSTN audio/DTMF evidence.
+Final acceptance is tracked against the integrated SHA, image and configuration. User-deferred PSTN remains an explicit scope exception with no success evidence; other open critical provider/browser gates remain distinct. Existing source simulation, even with successful mutation checks, cannot replace a real browser purchase journey, actual signed provider settlement, or physical PSTN audio/DTMF evidence.
 
 The parent integrates a00fbcae, preserves concurrent development, runs the shared gates and controls any safe deployment. This lane has performed no deployment, migration against customer data, payment or call.

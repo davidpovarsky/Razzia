@@ -28,18 +28,18 @@ After resume, the original HTTP endpoint must return every redialed participant'
 
 ## Independent verification
 
-| Check | Result |
-| --- | --- |
-| Full original roster file after correction | 2/2 passed |
-| Deliberate visible-score-loss fault | Detected: 0 compared with expected original 989 after legitimate reveal |
-| Runtime source restoration | Byte-identical SHA-256 |
-| Full roster file after restoration | 2/2 passed |
-| Scoped typed lint | 0 warnings, 0 errors |
-| Extensions TypeScript | Exit 0 |
+| Check                                      | Result                                                                  |
+| ------------------------------------------ | ----------------------------------------------------------------------- |
+| Full original roster file after correction | 2/2 passed                                                              |
+| Deliberate visible-score-loss fault        | Detected: 0 compared with expected original 989 after legitimate reveal |
+| Runtime source restoration                 | Byte-identical SHA-256                                                  |
+| Full roster file after restoration         | 2/2 passed                                                              |
+| Scoped typed lint                          | 0 warnings, 0 errors                                                    |
+| Extensions TypeScript                      | Exit 0                                                                  |
 
 The deliberate fault changes only the controller's post-reveal returned total to zero. Its pre-reveal zero behavior remains intact. Therefore, the new test cannot pass merely by expecting zero everywhere: its exact-score assertion fails after the real reveal boundary. The controller was restored in a `finally` block before the passing rerun.
 
-These are actual loopback HTTP / Socket.IO / native-engine checks with synthetic test callers. They are not PSTN media, physical handset, carrier, DTMF audio or production traffic evidence. Physical telephone acceptance remains in the separate authorized-call runbook.
+These are actual loopback HTTP / Socket.IO / native-engine checks with synthetic test callers. They are not PSTN media, physical handset, carrier, DTMF audio or production traffic evidence. Physical telephone acceptance is NOT_RUN after the user explicitly skipped the proposed pilot; the separate runbook is retained as an inactive reference.
 
 ## Type-check scope correction
 

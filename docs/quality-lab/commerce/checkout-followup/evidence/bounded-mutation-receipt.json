@@ -1,0 +1,112 @@
+{
+  "started_at": "2026-12-07T00:12:40.016859+00:00",
+  "base_sha": "aaea2bef5e1af52b8a4a6bab46ce8e69ab456444",
+  "environment": "Isolated worktree; original services with synthetic PSP; no provider network or customer data.",
+  "cases": [
+    {
+      "name": "bounded-turn-rotation-disabled",
+      "path": "extensions/src/server/billing/reconciliation-queue.ts",
+      "original_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+      "mutation_sha256": "682c652eadff587c1ee9a17c6de10d18a4f6f6256531dcd604db21cd8d5be01b",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/tql-reconciliation-fairness.test.ts",
+        "-t",
+        "does not replace newest-first starvation",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/bounded-mutation-bounded-turn-rotation-disabled.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 8,
+      "failed_cases": [
+        {
+          "name": "TQL fair bounded reconciliation \u2014 stripe, synthetic PSP does not replace newest-first starvation with oldest-failure starvation",
+          "assertion": "AssertionError: expected false to be true // Object.is equality"
+        },
+        {
+          "name": "TQL fair bounded reconciliation \u2014 creem, synthetic PSP does not replace newest-first starvation with oldest-failure starvation",
+          "assertion": "AssertionError: expected false to be true // Object.is equality"
+        }
+      ],
+      "detected_by_assertion": true,
+      "restored_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+      "restored_exact": true
+    },
+    {
+      "name": "bounded-intent-cap-raised",
+      "path": "extensions/src/server/billing/reconciliation-queue.ts",
+      "original_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+      "mutation_sha256": "0b2b9c28c2037891023f999d6b251a39f3bfa3bcff23bd5a0064accf73d6ea07",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/tql-reconciliation-fairness.test.ts",
+        "-t",
+        "independent twenty-intent",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/bounded-mutation-bounded-intent-cap-raised.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 9,
+      "failed_cases": [
+        {
+          "name": "keeps independent twenty-intent turns for simultaneous Stripe and Creem queues",
+          "assertion": "AssertionError: expected 21 to be less than or equal to 20"
+        }
+      ],
+      "detected_by_assertion": true,
+      "restored_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+      "restored_exact": true
+    },
+    {
+      "name": "unbounded-arrival-read",
+      "path": "extensions/src/server/billing/reconciliation-queue.ts",
+      "original_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+      "mutation_sha256": "cf21e494357e236a6ce4b30cdde69fae6ac0bd5a4f84296333d279221b51c726",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/tql-reconciliation-fairness.test.ts",
+        "-t",
+        "ten thousand accumulated",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/bounded-mutation-unbounded-arrival-read.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 9,
+      "failed_cases": [
+        {
+          "name": "bounds scheduling metadata for ten thousand accumulated pending intents",
+          "assertion": "AssertionError: expected 10001 to be less than or equal to 20"
+        }
+      ],
+      "detected_by_assertion": true,
+      "restored_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+      "restored_exact": true
+    }
+  ],
+  "finished_at": "2026-12-07T00:12:49.780985+00:00",
+  "all_detected_and_restored": true
+}

@@ -71,23 +71,29 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 12252,
-      "sha256": "d16142a7275a30eb923b91b5b2623ae9cae3391c20e70911075ef6d4d7319b09"
+      "bytes": 12876,
+      "sha256": "0c973c754f8a0abe21f65a4709e58171633386ffdcccef85c1a126d391fcb463"
     },
     {
       "path": "evidence/baseline-tql-checkout-provider.ts.gz",
       "bytes": 2683,
-      "sha256": "f8261d0450b6218ff1c97589b06ab84c574ccd274458187c255be0c590c4811d"
+      "sha256": "f8261d0450b6218ff1c97589b06ab84c574ccd274458187c255be0c590c4811d",
+      "decoded_bytes": 7966,
+      "decoded_sha256": "409ac2d51f90401bc3799b4683dbe75fc4bc4c3086561c0b29f0868f53353018"
     },
     {
       "path": "evidence/baseline-tql-checkout-recovery.test.ts.gz",
       "bytes": 2260,
-      "sha256": "a7266c1e139eb0fa0dca653fb142197a45b2fd2a43e524f0ac9e5db979d4884c"
+      "sha256": "a7266c1e139eb0fa0dca653fb142197a45b2fd2a43e524f0ac9e5db979d4884c",
+      "decoded_bytes": 6984,
+      "decoded_sha256": "19ed0e6205ea6eaec1b9d2a5ebe47156cf28187034b92fb294ad0076ad3634ad"
     },
     {
       "path": "evidence/checkout-adjacent-before-source.patch.gz",
       "bytes": 3147,
-      "sha256": "cbf5ed316c8f4370680b6642abb259406ad40a22145e7cecd4dff49a76dd4e37"
+      "sha256": "cbf5ed316c8f4370680b6642abb259406ad40a22145e7cecd4dff49a76dd4e37",
+      "decoded_bytes": 13144,
+      "decoded_sha256": "80c9709aa0e1ccd0644752119d1ff002788b33a1919059790c17ea5cfe8dceea"
     },
     {
       "path": "evidence/checkout-adjacent-before.json",
@@ -202,7 +208,9 @@
     {
       "path": "evidence/checkout-recovery-lint-fix.log.gz",
       "bytes": 2405,
-      "sha256": "e140586a14e6b00802fbcbe9e689c80e292a895daa20983d23f9bf7b1823edf4"
+      "sha256": "e140586a14e6b00802fbcbe9e689c80e292a895daa20983d23f9bf7b1823edf4",
+      "decoded_bytes": 9938,
+      "decoded_sha256": "6fcc10d048b26579afbd2d01a512cdc93c25618c0744d9a5607bd8ba1f180c64"
     },
     {
       "path": "evidence/checkout-recovery-lint-fix2.log",
@@ -212,7 +220,9 @@
     {
       "path": "evidence/checkout-recovery-lint-initial.log.gz",
       "bytes": 5857,
-      "sha256": "811a4ccf5883520367832ed498a3e83385ae68f1dd3f27216d58c473306e1d0d"
+      "sha256": "811a4ccf5883520367832ed498a3e83385ae68f1dd3f27216d58c473306e1d0d",
+      "decoded_bytes": 38673,
+      "decoded_sha256": "95b23597ce1fe579c6010df2e29d642a3bb8b58c29b5c1c022aeff42a3acb6e8"
     },
     {
       "path": "evidence/checkout-recovery-types-final.log",
@@ -262,5 +272,6 @@
       "decoded_bytes": 38673,
       "reason": "Preserve original diagnostic whitespace byte-for-byte without a text patch whitespace violation."
     }
-  ]
+  ],
+  "documentation_updated_at": "2026-12-07T00:19:53.664759+00:00"
 }

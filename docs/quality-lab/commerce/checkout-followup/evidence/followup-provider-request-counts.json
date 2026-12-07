@@ -1,0 +1,321 @@
+{
+  "scope": "Original billing services and validation with deterministic synthetic PSP only. These are actual observed in-process fetch counts, not external HTTP calls or carrier/provider evidence. Empty provider inboxes in this fixture.",
+  "cycles": [
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 21,
+      "requestCounts": {
+        "stripe GET /v1/checkout/sessions/:id": 1,
+        "stripe GET /v1/payment_intents/:id": 1,
+        "stripe POST /v1/checkout/sessions": 19
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > does not starve an older known payment behind twenty newer unbound failures",
+      "cycle_index": 1
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 20,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > does not replace newest-first starvation with oldest-failure starvation",
+      "cycle_index": 2
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 25,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 15,
+        "stripe GET /v1/checkout/sessions/:id": 5,
+        "stripe GET /v1/payment_intents/:id": 5
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > does not replace newest-first starvation with oldest-failure starvation",
+      "cycle_index": 3
+    },
+    {
+      "counts": {
+        "stripe": 1,
+        "creem": 0
+      },
+      "httpCalls": 2,
+      "requestCounts": {
+        "stripe GET /v1/checkout/sessions/:id": 1,
+        "stripe GET /v1/payment_intents/:id": 1
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 4
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 20,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 5
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 20,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 6
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 32,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 8,
+        "stripe GET /v1/checkout/sessions/:id": 12,
+        "stripe GET /v1/payment_intents/:id": 12
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 7
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 0
+      },
+      "httpCalls": 60,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 20,
+        "stripe GET /v1/checkout/sessions/:id": 20,
+        "stripe GET /v1/payment_intents/:id": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 8
+    },
+    {
+      "counts": {
+        "stripe": 5,
+        "creem": 0
+      },
+      "httpCalls": 15,
+      "requestCounts": {
+        "stripe POST /v1/checkout/sessions": 5,
+        "stripe GET /v1/checkout/sessions/:id": 5,
+        "stripe GET /v1/payment_intents/:id": 5
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 9
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 0
+      },
+      "httpCalls": 0,
+      "requestCounts": {},
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 10
+    },
+    {
+      "counts": {
+        "stripe": 1,
+        "creem": 0
+      },
+      "httpCalls": 2,
+      "requestCounts": {
+        "stripe GET /v1/checkout/sessions/:id": 1,
+        "stripe GET /v1/payment_intents/:id": 1
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 stripe, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 11
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 39,
+      "requestCounts": {
+        "creem GET /v1/checkouts": 1,
+        "creem GET /v1/products": 19,
+        "creem POST /v1/checkouts": 19
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > does not starve an older known payment behind twenty newer unbound failures",
+      "cycle_index": 12
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 40,
+      "requestCounts": {
+        "creem GET /v1/products": 20,
+        "creem POST /v1/checkouts": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > does not replace newest-first starvation with oldest-failure starvation",
+      "cycle_index": 13
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 35,
+      "requestCounts": {
+        "creem GET /v1/products": 15,
+        "creem POST /v1/checkouts": 15,
+        "creem GET /v1/checkouts": 5
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > does not replace newest-first starvation with oldest-failure starvation",
+      "cycle_index": 14
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 1
+      },
+      "httpCalls": 1,
+      "requestCounts": {
+        "creem GET /v1/checkouts": 1
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 15
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 40,
+      "requestCounts": {
+        "creem GET /v1/products": 20,
+        "creem POST /v1/checkouts": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 16
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 40,
+      "requestCounts": {
+        "creem GET /v1/products": 20,
+        "creem POST /v1/checkouts": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 17
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 28,
+      "requestCounts": {
+        "creem GET /v1/products": 8,
+        "creem POST /v1/checkouts": 8,
+        "creem GET /v1/checkouts": 12
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 18
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 20
+      },
+      "httpCalls": 60,
+      "requestCounts": {
+        "creem GET /v1/products": 20,
+        "creem POST /v1/checkouts": 20,
+        "creem GET /v1/checkouts": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 19
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 5
+      },
+      "httpCalls": 15,
+      "requestCounts": {
+        "creem GET /v1/products": 5,
+        "creem POST /v1/checkouts": 5,
+        "creem GET /v1/checkouts": 5
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 20
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 0
+      },
+      "httpCalls": 0,
+      "requestCounts": {},
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 21
+    },
+    {
+      "counts": {
+        "stripe": 0,
+        "creem": 1
+      },
+      "httpCalls": 1,
+      "requestCounts": {
+        "creem GET /v1/checkouts": 1
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > TQL fair bounded reconciliation \u2014 creem, synthetic PSP > retains fair turns across restart and new arrivals, isolates tenants, and preserves financial history",
+      "cycle_index": 22
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 20
+      },
+      "httpCalls": 40,
+      "requestCounts": {
+        "creem GET /v1/checkouts": 20,
+        "stripe POST /v1/checkout/sessions": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > keeps independent twenty-intent turns for simultaneous Stripe and Creem queues",
+      "cycle_index": 23
+    },
+    {
+      "counts": {
+        "stripe": 20,
+        "creem": 3
+      },
+      "httpCalls": 23,
+      "requestCounts": {
+        "creem GET /v1/checkouts": 3,
+        "stripe POST /v1/checkout/sessions": 20
+      },
+      "case": "src/server/billing/tql-reconciliation-fairness.test.ts > keeps independent twenty-intent turns for simultaneous Stripe and Creem queues",
+      "cycle_index": 24
+    }
+  ],
+  "cycle_count": 24,
+  "max_intents_per_provider": 20,
+  "max_requests_in_one_observed_cycle": 60,
+  "stripe_inbox_unchanged": "Up to 3 passes x 30 events, with canonical provider reads as required; separate from 20 selected intents.",
+  "creem_inbox_unchanged": "Up to 3 passes x 100 events; existing canonical validation unchanged."
+}

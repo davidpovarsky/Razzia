@@ -1,0 +1,150 @@
+{
+  "started_at": "2026-12-07T00:13:59.507587+00:00",
+  "base_sha": "aaea2bef5e1af52b8a4a6bab46ce8e69ab456444",
+  "source_files": [
+    {
+      "path": "packages/web/src/features/manager/billing/checkout-intent.ts",
+      "sha256": "841454366e9189c2715be34da92ac2339cd0a0a0e22fb75721cd6fe13a308af4"
+    },
+    {
+      "path": "packages/web/src/features/manager/billing/tql-checkout-intent.test.ts",
+      "sha256": "8b1bb897ee4f68148313508727d77be0b7435111e9dd8ded3c6b656cd212f491"
+    },
+    {
+      "path": "extensions/src/server/billing/reconciliation-queue.ts",
+      "sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391"
+    },
+    {
+      "path": "extensions/src/server/billing/tql-reconciliation-fairness.test.ts",
+      "sha256": "33ad1536aa6d6689fd013576a9c2a2297dd7c9285306cefd8ae6d4e7108a0213"
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/service.ts",
+      "sha256": "5b2155609f8c9e975a38443378ebc73e910e9888285d37f50f59e4a684b28dce"
+    },
+    {
+      "path": "extensions/src/server/billing/creem/service.ts",
+      "sha256": "1802fb94f6d1854d5b459b6fb903086ea3575b9faf842948e142402a9f29efdf"
+    }
+  ],
+  "commands": [
+    {
+      "name": "bounded-final-providers",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/stripe/stripe.test.ts",
+        "src/server/billing/creem/creem.test.ts",
+        "src/server/billing/tql-reconciliation-fairness.test.ts",
+        "--maxWorkers",
+        "1",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/bounded-final-providers.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "exit_code": 0,
+      "tests": {
+        "numTotalTests": 87,
+        "numPassedTests": 87,
+        "numFailedTests": 0
+      }
+    },
+    {
+      "name": "bounded-final-http-web",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "packages/web/src/features/manager/billing/tql-checkout-intent.test.ts",
+        "packages/web/src/features/manager/billing/host-checkout-continuation.test.ts",
+        "packages/web/src/features/manager/billing/open-checkout.test.ts",
+        "--maxWorkers",
+        "1",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/bounded-final-http-web.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 0,
+      "tests": {
+        "numTotalTests": 48,
+        "numPassedTests": 48,
+        "numFailedTests": 0
+      }
+    },
+    {
+      "name": "bounded-final-types-extensions",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "extensions/tsconfig.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 0
+    },
+    {
+      "name": "bounded-final-types-socket",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/socket/tsconfig.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 0
+    },
+    {
+      "name": "bounded-final-types-web",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 0
+    },
+    {
+      "name": "bounded-final-typed-lint",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "packages/web/src/features/manager/billing/checkout-intent.ts",
+        "packages/web/src/features/manager/billing/tql-checkout-intent.test.ts",
+        "extensions/src/server/billing/reconciliation-queue.ts",
+        "extensions/src/server/billing/tql-reconciliation-fairness.test.ts",
+        "extensions/src/server/billing/stripe/service.ts",
+        "extensions/src/server/billing/creem/service.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 0
+    },
+    {
+      "name": "bounded-final-format",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "packages/web/src/features/manager/billing/checkout-intent.ts",
+        "packages/web/src/features/manager/billing/tql-checkout-intent.test.ts",
+        "extensions/src/server/billing/reconciliation-queue.ts",
+        "extensions/src/server/billing/tql-reconciliation-fairness.test.ts",
+        "extensions/src/server/billing/stripe/service.ts",
+        "extensions/src/server/billing/creem/service.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 0
+    }
+  ],
+  "finished_at": "2026-12-07T00:15:37.210692+00:00",
+  "all_passed": true
+}

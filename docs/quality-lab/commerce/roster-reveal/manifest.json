@@ -10,13 +10,15 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 5111,
-      "sha256": "60941dd9daaa113605ae5f3d09680a2f2aaab7c79c6c2f81fafaadf283cad507"
+      "bytes": 5759,
+      "sha256": "53fe6adb4ab0230970ad83df2d778599d1535295e89d41adfa98d80519abf345"
     },
     {
       "path": "evidence/roster-ci-original-test.ts.gz",
       "bytes": 4653,
-      "sha256": "c69387929bf215f062915aa29b3aa51debc3291f17922e8e0ac77d38a6264a62"
+      "sha256": "c69387929bf215f062915aa29b3aa51debc3291f17922e8e0ac77d38a6264a62",
+      "decoded_bytes": 18872,
+      "decoded_sha256": "6eb7ec3ac16d9c4a114aea0b729c28dad53a84c480d5759da1a8b67a9cf084b2"
     },
     {
       "path": "evidence/roster-ci-repro-original.json",
@@ -98,5 +100,6 @@
       "bytes": 126,
       "sha256": "f7129b94cb5db4167e263e2b6e8fa4bd0b0e3b5039e77880cd8f59e8211a006e"
     }
-  ]
+  ],
+  "documentation_updated_at": "2026-12-07T00:19:53.664759+00:00"
 }

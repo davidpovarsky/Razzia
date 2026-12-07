@@ -12,14 +12,14 @@ Authority and tracking: [TQL-02](https://app.asana.com/0/1219846276680200/122120
 
 ## Independently reproduced behavior
 
-| Scenario | Expected result | Observed before correction |
-| --- | --- | --- |
-| Stripe timeout before provider accepts create | Same browser request can recover one unpaid checkout | Initial HTTP 502; retry HTTP 409 `checkoutPending` |
-| Stripe creates checkout, response is lost | Retry recovers the same checkout identity and original price | Initial HTTP 502; retry HTTP 409 |
-| Creem timeout before provider accepts create | Same browser request can recover one unpaid checkout | Initial HTTP 502; retry HTTP 409 |
-| Creem creates checkout, response is lost | Retry recovers the same checkout identity and original price | Initial HTTP 502; retry HTTP 409 |
-| Browser loses the response after server stored the provider ID | Reuse known checkout without another POST | Passed for both providers |
-| Provider later completes the purchase and sends duplicate signed notifications | Exactly one entitlement for the original saved quiz | Passed for both providers |
+| Scenario                                                                       | Expected result                                              | Observed before correction                         |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------ | -------------------------------------------------- |
+| Stripe timeout before provider accepts create                                  | Same browser request can recover one unpaid checkout         | Initial HTTP 502; retry HTTP 409 `checkoutPending` |
+| Stripe creates checkout, response is lost                                      | Retry recovers the same checkout identity and original price | Initial HTTP 502; retry HTTP 409                   |
+| Creem timeout before provider accepts create                                   | Same browser request can recover one unpaid checkout         | Initial HTTP 502; retry HTTP 409                   |
+| Creem creates checkout, response is lost                                       | Retry recovers the same checkout identity and original price | Initial HTTP 502; retry HTTP 409                   |
+| Browser loses the response after server stored the provider ID                 | Reuse known checkout without another POST                    | Passed for both providers                          |
+| Provider later completes the purchase and sends duplicate signed notifications | Exactly one entitlement for the original saved quiz          | Passed for both providers                          |
 
 The original eight-case receipt records **4 failures and 4 passing controls**. The refresh endpoint originally returned success while omitting these unbound intents. The initial reproduction used the actual `checkoutRequestId` function with isolated session storage to retain the same account/plan/currency/quiz request identity. It did not replace a failed request with a fresh ID.
 

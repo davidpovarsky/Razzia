@@ -1,6 +1,8 @@
 # Controlled PSTN and payment acceptance runbook
 
-Status: **BLOCKED — authorization and owned fixtures not yet provided**. This document is a concrete proposed pilot, not a report of completed calls.
+Status: **NOT_RUN — explicitly skipped by the user**. The user replied “דלג על בדיקה זו ותעד בasana” to the proposed real PSTN pilot. No calls were placed; no simulated result is promoted to a physical-call success. Do not place calls or repeat the authorization request.
+
+The procedure below is preserved as an inactive reference for a future explicit scope change. Its prerequisites are not an active request for permission. Authentic PSP acceptance remains separate.
 
 ## Verified targets
 
@@ -16,7 +18,7 @@ The gateway and activity proxy image digest observed on 2026-12-06 is sha256:db1
 
 Global join is enabled. No active-game/invite override was present in backend, gateway, adapter or proxy at 22:30:14Z. Recheck these narrowly scoped flags immediately before calls, along with the accepted game SHA/image. Do not change legacy owner-specific targets merely to make a test pass.
 
-## Required authorization and setup
+## Archived prerequisites if the user reopens this test
 
 The operator must supply an owned authorized handset and a means to place/terminate calls under that person's control, the named test operator, an approved labelled QA account and the saved quiz IDs privately, and a cost ceiling covering both caller and backend-provider charges. Verify actual tariffs before calculating or approving any total. Six two-minute calls means at most 12 call-minutes, not a known monetary cost.
 

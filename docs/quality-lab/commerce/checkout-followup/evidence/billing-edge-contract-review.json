@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-12-06T23:40:53.354566+00:00",
+  "source_sha": "77a1387c3922fdde91d2cd0c084d663e2106216e",
+  "restricted_storage_helper": {
+    "sameAccountPlanCurrencyQuiz": true,
+    "storageThrows": true,
+    "sameRequestIdentity": false,
+    "idsAreNonempty": true
+  },
+  "original_helper_sha256": "1ea89114b21e8de91886e83b2113750be1706a50d14d45c700a41c0b9fe2df1e",
+  "orphan_query_controls": [
+    {
+      "provider": "stripe",
+      "query": "SELECT i.id,i.transaction_id FROM billing_intents i JOIN billing_stripe_intents s ON s.intent_id=i.id WHERE i.tenant_id=? AND i.completed=0 ORDER BY i.created_at DESC LIMIT 20",
+      "query_sha256": "5c497e474864cb161f0eb600a5290de059cc71803d24726042a508a18457ad1c",
+      "evidence_kind": "exact source SQL executed in isolated SQLite; no external provider call",
+      "fixture_intents": 21,
+      "returned": 20,
+      "older_known_checkout_selected": false,
+      "selected_missing_transaction_count": 20
+    },
+    {
+      "provider": "creem",
+      "query": "SELECT id,transaction_id FROM billing_intents WHERE tenant_id=? AND completed=0\n      AND price_id LIKE 'prod_%' ORDER BY created_at DESC LIMIT 20",
+      "query_sha256": "3e038a507333ccef1da9f5d746523860752eb08527233fd765303eb0ab811f34",
+      "evidence_kind": "exact source SQL executed in isolated SQLite; no external provider call",
+      "fixture_intents": 21,
+      "returned": 20,
+      "older_known_checkout_selected": false,
+      "selected_missing_transaction_count": 20
+    }
+  ],
+  "production_inventory_from_parent": {
+    "observed_at_utc": "2026-12-06T23:10:00Z",
+    "unbound_pending_intent_counts": [],
+    "recovery_table_exists": false,
+    "evidence_kind": "parent read-only report; original production receipt maintained by root"
+  }
+}
