@@ -1,0 +1,35 @@
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[packages/e2e/utils/seed-legacy-manager.ts:20:3]
+ 19 |   assert(stat.isDirectory() && !stat.isSymbolicLink())
+ 20 |   return root
+    :   ^^^^^^^^^^^
+ 21 | }
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[packages/e2e/utils/seed-legacy-manager.ts:30:3]
+ 29 |   assert(record.expiresAt * 1000 > Date.now() + 60_000)
+ 30 |   return { token: record.token, expiresAt: record.expiresAt, role: "manager" }
+    :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 31 | }
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[packages/e2e/utils/seed-legacy-manager.ts:41:3]
+ 40 |   const api = await request.newContext({ baseURL: origin, timeout: 20_000 })
+ 41 |   try {
+    :   ^^^^^
+ 42 |     const mode = await api.get("/api/auth/mode")
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[packages/e2e/utils/seed-legacy-manager.ts:85:3]
+ 84 |   const value: unknown = JSON.parse(readFileSync(file, "utf8"))
+ 85 |   return managerSession(value).token
+    :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 86 | }
+    `----
+
+Found 0 warnings and 4 errors.
+Finished in 5.7s on 3 files with 233 rules using 4 threads.

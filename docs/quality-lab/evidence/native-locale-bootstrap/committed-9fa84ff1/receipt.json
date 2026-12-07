@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "9fa84ff19b17288c6e8fd5e821c7cb4fb69c9643",
+  "startedAt": "2026-12-07T01:23:48.320382+00:00",
+  "checks": [
+    {
+      "name": "native-bootstrap10",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/i18n-native.test.ts",
+        "--maxWorkers=1"
+      ],
+      "startedAt": "2026-12-07T01:23:48.320411+00:00",
+      "completedAt": "2026-12-07T01:23:52.475130+00:00",
+      "exit": 0,
+      "logSha256": "ad73fbd04bb4d39fdc040e36a0631fe540a50bea284c3667a17b409949e4b402"
+    },
+    {
+      "name": "web-app",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "startedAt": "2026-12-07T01:23:52.479284+00:00",
+      "completedAt": "2026-12-07T01:24:09.807519+00:00",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-node",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "packages/web/tsconfig.node.json",
+        "--noEmit"
+      ],
+      "startedAt": "2026-12-07T01:24:09.808189+00:00",
+      "completedAt": "2026-12-07T01:24:10.125102+00:00",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "extensions",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "extensions/tsconfig.json",
+        "--noEmit"
+      ],
+      "startedAt": "2026-12-07T01:24:10.125749+00:00",
+      "completedAt": "2026-12-07T01:24:32.376505+00:00",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "note": "Explicit web app/node leaf configurations; wrapper tsconfig.json files[] alone does not check referenced applications.",
+  "completedAt": "2026-12-07T01:24:32.377145+00:00",
+  "sourceStillSame": true,
+  "exit": 0
+}

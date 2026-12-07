@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "inventoryComplete": false,
-  "generatedAt": "2026-12-06T22:43:35.410853+00:00",
+  "generatedAt": "2026-12-07T00:33:02.698386+00:00",
   "policy": "Discovery is not execution. Full dynamic surface and original-asset reconciliation remains open. Mandatory evidence types are not interchangeable. All rows not explicitly evidenced remain NOT_RUN.",
   "scenarios": [
     {
@@ -15605,6 +15605,329 @@
       "mandatory": true,
       "requiredEvidenceType": "ISOLATED_ENGINE_LOAD",
       "expected": "Original Hono/Game/Socket.IO accepts250 synthetic protocol clients across2isolated rooms, accepts500 answers, rejects500 duplicate attempts, preserves distinct rooms and exact per-player/per-question persisted scores through bounded reconnects. This component does not qualify paid caps, browser rendering, PSTN or latency.",
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-LINT-FORMAT",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P2",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "The repository formatter and typed lint both execute and pass.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-BUILD-ROOT",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "Complete original product build and root unit suite succeeds, with no skipped failures.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-IDENTITY",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All153 original generic test identities are preserved.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-MANAGED-PREVIEWS",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "Both native and installed managed journeys pass in Chromium and WebKit using real networkless package builds.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-GOLDEN",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "The exact original real-browser account/scoring/reconnect journey passes; trace and independent oracle verified.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-INFRASTRUCTURE",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All extension regressions and strict infrastructure/negative controls pass.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-OPERATOR",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "Trusted same-head operator result contains all8 required original cases.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-BILLING",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "Every dedicated billing browser identity passes in its declared engines and exact result verifier passes.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-ANSWERS-ONLY",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All7 dedicated original normal-speed browser cases and exact result verifier pass.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-UI-FIDELITY",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All dedicated original fidelity cases pass at declared viewport and engine.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-ORDINARY",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All exact ordinary-lane identities execute and pass with final resultverification.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-MEDIA-TZILA",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All dedicated media/Tzila cases execute and pass after actual pinnedfixture import.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-TADAZZ-SHOW",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All dedicated Tadazz show cases execute and pass after actual pinnedfixture import.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-NEXT-NATIVE",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "Both dedicated native next cases pass using original platform interfaces.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-CLEANUP",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "All dedicated cleanup/legacy browser cases pass in both declared engines.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-16-CI-BRANCH-SYNC",
+      "lane": "TQL-16",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203621258655",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "ORIGINAL_CI_EVIDENCE",
+      "expected": "Every dedicated branch-sync browser identity and exact result verifier pass.",
+      "preconditions": [
+        "Exact candidate head checked out",
+        "Original declared dedicated configuration and cases"
+      ],
+      "steps": [
+        "Execute complete dedicated CI job",
+        "Verify final case identities/results and retain original logs/artifacts"
+      ],
+      "owner": "root",
+      "maxAgeHours": 24
+    },
+    {
+      "id": "TQL-05-MANAGED-NATIVE-CI",
+      "lane": "TQL-05",
+      "requirement": "https://app.asana.com/0/1219846276680200/1221203671100607",
+      "severity": "P1",
+      "mandatory": true,
+      "requiredEvidenceType": "REAL_MANAGED_BROWSER",
+      "expected": "Assigned client rehearses built-in native originalgame/privateaudio then launches actualroom, pauses and reconnects, inChromium andWebKit.",
+      "preconditions": [
+        "Owned syntheticaccount",
+        "Real isolated originalserver and networkless packagedtoolchain"
+      ],
+      "steps": [
+        "Execute unchanged native managedcase inboth engines",
+        "Retain actualtrace and finalframeworkresult"
+      ],
       "owner": "root",
       "maxAgeHours": 24
     }

@@ -1,0 +1,107 @@
+
+Running 4 tests using 1 worker
+
+QA checkpoint: canonical native preview mounted
+QA checkpoint: actual HTML audio decoded and progressing
+QA checkpoint: private media decoded; closing preview
+QA checkpoint: launching original assigned room
+QA checkpoint: synthetic participant submitted native join
+QA checkpoint: verifying frozen reveal across projector reload
+  ✓  1 [chromium] › tests/managed-client-native-preview.spec.ts:73:1 › assigned client rehearses a built-in native game with private audio, then pauses and reconnects its live room (32.9s)
+QA checkpoint: canonical native preview mounted
+QA checkpoint: actual HTML audio decoded and progressing
+QA checkpoint: private media decoded; closing preview
+QA checkpoint: launching original assigned room
+  ✘  2 [chromium] › tests/managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room (42.8s)
+QA checkpoint: canonical native preview mounted
+QA checkpoint: actual HTML audio decoded and progressing
+QA checkpoint: private media decoded; closing preview
+QA checkpoint: launching original assigned room
+QA checkpoint: synthetic participant submitted native join
+QA checkpoint: verifying frozen reveal across projector reload
+  ✓  3 [webkit] › tests/managed-client-native-preview.spec.ts:73:1 › assigned client rehearses a built-in native game with private audio, then pauses and reconnects its live room (49.5s)
+QA checkpoint: canonical native preview mounted
+QA checkpoint: actual HTML audio decoded and progressing
+QA checkpoint: private media decoded; closing preview
+QA checkpoint: launching original assigned room
+  ✘  4 [webkit] › tests/managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room (49.0s)
+
+
+  1) [chromium] › tests/managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-testid=package-runtime-frame]').contentFrame().locator('main')
+    Expected: "chromium-client-preview"
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid=package-runtime-frame]').contentFrame().locator('main') with timeout 20000ms
+      - waiting for locator('[data-testid=package-runtime-frame]').contentFrame().locator('main')
+
+
+      496 |     await expect(
+      497 |       page.frameLocator("[data-testid=package-runtime-frame]").locator("main"),
+    > 498 |     ).toHaveAttribute("data-theme-layout", style)
+          |       ^
+      499 |     const guestJoin = page.getByTestId("host-guest-join-toggle")
+      500 |     if ((await guestJoin.getAttribute("aria-checked")) !== "true")
+      501 |       await guestJoin.click()
+        at /cleanup/packages/e2e/tests/managed-client-preview.spec.ts:498:7
+
+    attachment #1: initial-live-state-observer (text/plain) ────────────────────────────────────────
+    Observes real Socket.IO events before connect, including polling transport.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../evidence/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-chromium/error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../evidence/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../evidence/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit] › tests/managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-testid=package-runtime-frame]').contentFrame().locator('main')
+    Expected: "webkit-client-preview"
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid=package-runtime-frame]').contentFrame().locator('main') with timeout 20000ms
+      - waiting for locator('[data-testid=package-runtime-frame]').contentFrame().locator('main')
+
+
+      496 |     await expect(
+      497 |       page.frameLocator("[data-testid=package-runtime-frame]").locator("main"),
+    > 498 |     ).toHaveAttribute("data-theme-layout", style)
+          |       ^
+      499 |     const guestJoin = page.getByTestId("host-guest-join-toggle")
+      500 |     if ((await guestJoin.getAttribute("aria-checked")) !== "true")
+      501 |       await guestJoin.click()
+        at /cleanup/packages/e2e/tests/managed-client-preview.spec.ts:498:7
+
+    attachment #1: initial-live-state-observer (text/plain) ────────────────────────────────────────
+    Observes real Socket.IO events before connect, including polling transport.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../evidence/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-webkit/error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../evidence/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../evidence/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room 
+    [webkit] › tests/managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room 
+  2 passed (3.1m)

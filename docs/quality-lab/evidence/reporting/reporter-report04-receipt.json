@@ -1,0 +1,83 @@
+{
+  "accepted_epoch": 1796609120.9398656,
+  "attempts": 1,
+  "created_at": 1796609120.9398656,
+  "due": 1796609100,
+  "last_attempt_epoch": 1796609120.9398656,
+  "observations": {
+    "capturedAt": "2026-12-07T02:05:20.939866+00:00",
+    "heartbeat": {
+      "ageSeconds": 138,
+      "collectedAt": "2026-12-07T02:03:38+00:00",
+      "collectorAgeSeconds": 102,
+      "completed": false,
+      "evidence": "dee4872:18c+28e nativeChrome/WebKit2PASS.5x250strictFAIL/8s latency retained;shutdown3clientold/fixedrunning. Original1.29GB CIarchive hashverified. ghowneradmin verified. CI23requiredcontexts prepared;notyetapplied. PSTNskipped.",
+      "fresh": true,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "reportedAt": "2026-12-07T02:03:02+00:00",
+      "sha256": "41147c8eb6356399d66560543e611d77327a73dc7c6ae541dfcff80682bf2ca1",
+      "stage": "TQL W14: מיקוד וUndo תוקנו ואומתו2/2; תיקון כיבוי fixture, שערי עומס וCI, הכנת אכיפה בGitHub; NO_GO",
+      "state": "working",
+      "status": "FRESH"
+    },
+    "previousDelivery": {
+      "missed": 0,
+      "unconfirmed": 0
+    },
+    "quality": {
+      "ageSeconds": 94,
+      "blockerCount": 767,
+      "blockers": [
+        "Product inventory is not fully classified",
+        "Exact candidate image/config identity is unverified",
+        "TQL-D-HEALTH-FALSE-GREEN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-PHONE-RETRY: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-UNCERTAIN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-STORAGE: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-RECONCILE-STARVATION: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-NATIVE-PREVIEW: unresolved P1 (FIXED_PENDING_RETEST)"
+      ],
+      "candidate": {
+        "commit": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+        "configDigest": null,
+        "imageDigest": null
+      },
+      "coverage": {
+        "blocked": 14,
+        "criticalPassed": 7,
+        "criticalRequired": 761,
+        "executed": 16,
+        "failed": 9,
+        "inventory": 761,
+        "notApplicable": 0,
+        "notRun": 731,
+        "passed": 7
+      },
+      "effectiveVerdict": "NO_GO",
+      "environment": "GitHub Actions exact c22 source snapshot. Jobs use separate disposable runtimes; no unified release image/configuration is admitted. Later working-source repairs are listed separately.",
+      "generatedAt": "2026-12-07T02:03:46.423558+00:00",
+      "openCriticalDefects": 11,
+      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+      "reportedVerdict": "NO_GO",
+      "runGeneratedAt": "2026-12-07T02:03:46.303199+00:00",
+      "sha256": "78a0605ef9832cf94c28d0709ac156731f8a2ea4bca495fa93f23d133bc8b1dc",
+      "status": "FRESH"
+    }
+  },
+  "payload_sha256": "6100b36d3f6f884c45f107e065a3d571e5ca130bd3a3596487b87d560f61dfab",
+  "receipt": {
+    "from": "accounts@send.goldypov.com",
+    "message_id": "01a24e3f-a31a-7c8c-97eb-d2d4d48393c6",
+    "ok": true,
+    "payload_sha256": "6100b36d3f6f884c45f107e065a3d571e5ca130bd3a3596487b87d560f61dfab",
+    "slot": "report-04",
+    "status": "accepted",
+    "to": "davidpovarski1@gmail.com"
+  },
+  "request": {
+    "slot": "report-04",
+    "subject": "Tadazz Quality Lab — דיווח התקדמות — 2026-12-07 04:05:20 EET",
+    "text": "דיווח איכות אוטומטי בעברית\nריצה: tql-report-20261207T000500Z-86734a17 | משבצת: report-04\nמועד מתוכנן: 2026-12-07 04:05:00 EET | תמונת מצב נאספה: 2026-12-07 04:05:20 EET\nחלון הדיווח: 2026-12-07 02:05:00 EET עד 2026-12-08 04:05:00 EET\n\nמצב העבודה לפי Development Heartbeat:\nהסוכן הראשי דיווח שהוא עובד; גיל הדיווח העצמי 138 שניות.\nשלב מדווח: TQL W14: מיקוד וUndo תוקנו ואומתו2/2; תיקון כיבוי fixture, שערי עומס וCI, הכנת אכיפה בGitHub; NO_GO\nראיה שעליה דיווח הסוכן: dee4872:18c+28e nativeChrome/WebKit2PASS.5x250strictFAIL/8s latency retained;shutdown3clientold/fixedrunning. Original1.29GB CIarchive hashverified. ghowneradmin verified. CI23requiredcontexts prepared;notyetapplied. PSTNskipped.\nפעולת מנגנון הדיוור לבדה אינה מעידה שהצ'אט או עבודת הבדיקות פעילים.\n\nמצב האיכות לפי קובץ הדוח:\nהשער בדוח: NO_GO; גיל תמונת הריצה 94 שניות.\nגרסת המקור בדוח: c22fb9d1f0b300e5a6589aef082e78d39eb84cba\nסביבה מדווחת: GitHub Actions exact c22 source snapshot. Jobs use separate disposable runtimes; no unified release image/configuration is admitted. Later working-source repairs are listed separately.\nImage: לא אומת\nConfig: לא אומת\nמתוך 761 תרחישים רשומים: 7 עברו, 9 נכשלו, 14 חסומים, 731 טרם הורצו, 0 הוגדרו לא ישימים.\nתרחישי חובה/קריטיים שעברו: 7/761.\nממצאי P0/P1 פתוחים בדוח: 11; סיבות חסימה: 767.\n• Product inventory is not fully classified\n• Exact candidate image/config identity is unverified\n• TQL-D-HEALTH-FALSE-GREEN: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-PHONE-RETRY: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-CHECKOUT-UNCERTAIN: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-CHECKOUT-STORAGE: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-RECONCILE-STARVATION: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-NATIVE-PREVIEW: unresolved P1 (FIXED_PENDING_RETEST)\nיתר סיבות החסימה מפורטות בקובץ הדוח המלא.\n\nספירת הצלחות אינה מוכיחה היעדר תקלות. המדווח קורא ראיות ואינו מבצע בדיקות או מאשר פריסה.\nדוח האיכות המקורי: /mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json\nSHA-256 של קובץ הדוח: 78a0605ef9832cf94c28d0709ac156731f8a2ea4bca495fa93f23d133bc8b1dc\nSHA-256 של תמונת Heartbeat: 41147c8eb6356399d66560543e611d77327a73dc7c6ae541dfcff80682bf2ca1\nמשימת העל: https://app.asana.com/0/1219846276680200/1221203579710515"
+  },
+  "status": "accepted"
+}

@@ -1,0 +1,9 @@
+{
+  "network": "none",
+  "readonly": true,
+  "user": "1001:1001",
+  "ports": {},
+  "mountDestinations": [
+    "/evidence"
+  ]
+}

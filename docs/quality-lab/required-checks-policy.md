@@ -22,7 +22,7 @@ Repository: `davidpovarsky/Razzia`. Exact branch: `integration/tadazz-next-20261
 
 The scope is the named integration branch only. Before applying, read its current protection and rulesets again; if another owner has added rules, merge with those requirements rather than replacing their policy. This prepared body assumes the observed unprotected state and must not remove subsequently introduced protections.
 
-GitHub's [official endpoint documentation](https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection) requires repository administration write permission to update protection. It documents `checks[].context`, `checks[].app_id`, strict status checks and administrator enforcement. Our current connector returned an administration 403 even for the protection read, so this change cannot be claimed through that connection.
+GitHub's [official endpoint documentation](https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection) requires repository administration write permission to update protection. It documents `checks[].context`, `checks[].app_id`, strict status checks and administrator enforcement. Our connector returned an administration 403 even for the protection read. A separate existing authenticated owner CLI session has since returned repository admin=true and a genuine Branch not protected404. No credential was read or exported. The prepared policy can be applied through that existing authorized session after publication of the new exact workflow check names. Until read-back confirms it, it remains unapplied.
 
 ## Acceptance after authorized administration access
 
@@ -31,3 +31,11 @@ Apply the reviewed policy using the exact request body only after confirming the
 A failing required check must leave a candidate unmergeable. Verify this from an isolated draft test change with a deliberately failing check; do not attempt a production merge to test enforcement. A fully passing candidate must still satisfy Quality Lab acceptance, including current image/config identity and critical scenario evidence. All green workflow jobs alone do not authorize a deployment with an open P0/P1 or an unverified required customer journey.
 
 Until read-back and the negative enforcement proof exist, `TQL-D-REQUIRED-CHECKS-UNENFORCED` stays open and the release decision remains NO_GO.
+
+## Concurrent-room gate
+
+Four additional independent disposable jobs run five original rooms with20,50,100or250participants per room. The original engine, per-player scores, duplicate refusals, fresh reconnects and persisted ledgers remain exact. Shutdown must finish normally; a pre-cleanup driver PASS cannot override a forced-kill failure. Raw timing and resource receipts are uploaded, and these functional jobs do not constitute a response-time SLA, paid-license admission or PSTN approval. The existing total20/250 wrong-score negative-control job remains separate.
+
+## Original package operator components
+
+Two separate required jobs execute the original synthetic package runtime and question-sequence lanes in the same-candidate, network-disabled Docker boundary. They preserve seven source cases and 13 browser executions. The original eight-case trusted operator gate remains independently required: these component jobs neither execute the private staged Tzila case nor publish its trusted acceptance status. Expected compiler rejections require the specific original dependency-policy diagnostic, not a generic build failure. The prepared policy now lists 25 exact GitHub Actions contexts.

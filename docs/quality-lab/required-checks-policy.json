@@ -56,7 +56,31 @@
         "app_id": 15368
       },
       {
+        "context": "Operator package / package-runtime",
+        "app_id": 15368
+      },
+      {
+        "context": "Operator package / package-sequence",
+        "app_id": 15368
+      },
+      {
         "context": "Quality Lab TypeScript projects",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab concurrent rooms / 100",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab concurrent rooms / 20",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab concurrent rooms / 250",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab concurrent rooms / 50",
         "app_id": 15368
       },
       {

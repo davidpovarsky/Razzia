@@ -1,0 +1,47 @@
+{
+  "source": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+  "run": 47719784599,
+  "downloadedAt": "2026-12-07T00:09:10.595954+00:00",
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506107.log",
+      "bytes": 29568,
+      "sha256": "98df7b0615d8d91c5f135e26ec5ae6cf3e2ec8c958c60bdcf215d9c84153db9f"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506240.log",
+      "bytes": 130579,
+      "sha256": "965a73caca1687de350540b3cbcd1e1eb30a37e7fd0a4636c5795dec50828691"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506411.log",
+      "bytes": 86655,
+      "sha256": "9341247703cd20f5e8d8155029d6510c17aecf357297276c28bb024c5170720e"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506431.log",
+      "bytes": 298980,
+      "sha256": "86c903b4292e58918c63d4da58b0cdab0a01b149ba0a03aeafb424da46ecbd5b"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798528.log",
+      "bytes": 110455,
+      "sha256": "7b1c05d0513ab072ce47ed33e2f56f5fb032664085f96826adad75f501fe9957"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798564.log",
+      "bytes": 127599,
+      "sha256": "ab73fed9f22225507cb7652a39224f6efe03aee25c3b71da2c18389806b9ba78"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798586.log",
+      "bytes": 177867,
+      "sha256": "9b2a4c303078f6a36921f67c669a63bc3f9d41e6eac8a6ad8e6b33dc93dfc77b"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798598.log",
+      "bytes": 85904,
+      "sha256": "96a965f0503d96eec74353e5c627a94aced8da3d21c55465c0842389089f0e39"
+    }
+  ]
+}

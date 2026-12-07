@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-07T00:05:44.330127+00:00",
+  "run": "tql-report-20261207T000500Z-86734a17",
+  "slots": {
+    "opening": {
+      "status": "accepted",
+      "due": 1796601900,
+      "created_at": 1796601929.5371516,
+      "accepted_epoch": 1796601929.5371516,
+      "attempts": 1,
+      "last_error": null,
+      "receipt": {
+        "from": "accounts@send.goldypov.com",
+        "message_id": "01a24dd1-e6b2-7306-8401-d40004a8407c",
+        "ok": true,
+        "payload_sha256": "5192e1271c61b77a7fdb0734e52f7f8728283341404326abc9fe401270045da0",
+        "slot": "opening",
+        "status": "accepted",
+        "to": "davidpovarski1@gmail.com"
+      }
+    }
+  },
+  "meaning": "Provider acceptance only; inbox verification separate"
+}

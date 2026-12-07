@@ -1,0 +1,68 @@
+{
+  "baseCommit": "e9be3dcde994b532b286d01b3dc8b8d9910ea646",
+  "trackedWorkingChanges": true,
+  "startedAt": "2026-12-07T01:19:28.228710+00:00",
+  "scope": "Actual native i18n bootstrap unit regression, isolated missing-registration fault, exact restore; browser acceptance separate",
+  "originalWorkingSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+  "runs": [
+    {
+      "name": "fixed-before",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/i18n-native.test.ts",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/native-locale-bootstrap/fixed-before.json"
+      ],
+      "startedAt": "2026-12-07T01:19:28.228987+00:00",
+      "finishedAt": "2026-12-07T01:19:30.905822+00:00",
+      "exit": 0,
+      "passed": 10,
+      "failed": 0,
+      "total": 10
+    },
+    {
+      "name": "known-missing-namespace",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/i18n-native.test.ts",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/native-locale-bootstrap/known-missing-namespace.json"
+      ],
+      "startedAt": "2026-12-07T01:19:30.906299+00:00",
+      "finishedAt": "2026-12-07T01:19:33.129815+00:00",
+      "exit": 1,
+      "passed": 0,
+      "failed": 10,
+      "total": 10
+    },
+    {
+      "name": "fixed-restored",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/i18n-native.test.ts",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/native-locale-bootstrap/fixed-restored.json"
+      ],
+      "startedAt": "2026-12-07T01:19:33.130186+00:00",
+      "finishedAt": "2026-12-07T01:19:36.167773+00:00",
+      "exit": 0,
+      "passed": 10,
+      "failed": 0,
+      "total": 10
+    }
+  ],
+  "mutatedSha256": "b43eb707ed7e03ef0ced30cb27c6d171549076b158c8bd4dfda5f95827694f96",
+  "faultDetected": true,
+  "restoredExactly": true,
+  "finishedAt": "2026-12-07T01:19:36.168217+00:00",
+  "exit": 0
+}

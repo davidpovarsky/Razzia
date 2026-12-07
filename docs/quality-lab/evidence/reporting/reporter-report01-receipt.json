@@ -1,0 +1,76 @@
+{
+  "run": "tql-report-20261207T000500Z-86734a17",
+  "slot": "report-01",
+  "status": "accepted",
+  "receipt": {
+    "from": "accounts@send.goldypov.com",
+    "message_id": "01a24ded-033b-76e3-96a9-c60223373fc2",
+    "ok": true,
+    "payload_sha256": "52cda534f92315c6c195f69795d238739484b87a9de297969fc670def49e939f",
+    "slot": "report-01",
+    "status": "accepted",
+    "to": "davidpovarski1@gmail.com"
+  },
+  "observations": {
+    "capturedAt": "2026-12-07T00:35:06.030555+00:00",
+    "heartbeat": {
+      "ageSeconds": 1218,
+      "collectedAt": "2026-12-07T00:33:38+00:00",
+      "collectorAgeSeconds": 88,
+      "completed": false,
+      "evidence": "c22: root1091 + extensions2919 + golden PASS; browser lanes FAIL retained; bounded queue regression10001->20 in progress; PSTN skipped by user; reporter02:05 inbox confirmed",
+      "fresh": false,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "reportedAt": "2026-12-07T00:14:48+00:00",
+      "sha256": "f0efafef6bcaaa39f098c57c19aefdcfeac7b86d2b69c2fbca62ebff8a6d03d7",
+      "stage": "W7: CI מלא עבר בבנייה וביחידות; מתקנים כשלים בדפדפן ובתור התשלומים; NO_GO",
+      "state": "working",
+      "status": "STALE"
+    },
+    "previousDelivery": {
+      "missed": 0,
+      "unconfirmed": 0
+    },
+    "quality": {
+      "ageSeconds": 123,
+      "blockerCount": 766,
+      "blockers": [
+        "Product inventory is not fully classified",
+        "Exact candidate image/config identity is unverified",
+        "TQL-D-HEALTH-FALSE-GREEN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-PHONE-RETRY: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-UNCERTAIN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-STORAGE: unresolved P1 (OPEN)",
+        "TQL-D-RECONCILE-STARVATION: unresolved P1 (OPEN)",
+        "TQL-D-NATIVE-PREVIEW: unresolved P1 (FIXED_PENDING_RETEST)"
+      ],
+      "candidate": {
+        "commit": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+        "configDigest": null,
+        "imageDigest": null
+      },
+      "coverage": {
+        "blocked": 14,
+        "criticalPassed": 7,
+        "criticalRequired": 761,
+        "executed": 15,
+        "failed": 8,
+        "inventory": 761,
+        "notApplicable": 0,
+        "notRun": 732,
+        "passed": 7
+      },
+      "effectiveVerdict": "NO_GO",
+      "environment": "GitHub Actions exact c22 source snapshot. Jobs use separate disposable runtimes; no unified release image/configuration is admitted. Later working-source repairs are listed separately.",
+      "generatedAt": "2026-12-07T00:33:26.542631+00:00",
+      "openCriticalDefects": 10,
+      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+      "reportedVerdict": "NO_GO",
+      "runGeneratedAt": "2026-12-07T00:33:02.698386+00:00",
+      "sha256": "eea32318a72bd499eedf1979fc386c37b2e941d2b7384ea8ca73538aeb4aa381",
+      "status": "FRESH"
+    }
+  },
+  "acceptedEpoch": 1796603706.0305552,
+  "note": "Collector snapshot predates actual W8 root heartbeat; stale status retained as actually delivered. Quality report was fresh."
+}

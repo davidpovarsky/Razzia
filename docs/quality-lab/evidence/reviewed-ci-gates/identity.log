@@ -1,0 +1,17 @@
+test_changed_status_body_is_denied (test_ci_e2e_routing.OperatorStatusAdmission.test_changed_status_body_is_denied) ... ok
+test_combined_status_without_creator_uses_exact_detail (test_ci_e2e_routing.OperatorStatusAdmission.test_combined_status_without_creator_uses_exact_detail) ... ok
+test_legacy_response_with_trusted_creator (test_ci_e2e_routing.OperatorStatusAdmission.test_legacy_response_with_trusted_creator) ... ok
+test_old_sha_cannot_be_reused (test_ci_e2e_routing.OperatorStatusAdmission.test_old_sha_cannot_be_reused) ... ok
+test_wrong_creator_is_denied (test_ci_e2e_routing.OperatorStatusAdmission.test_wrong_creator_is_denied) ... ok
+test_wrong_id_or_duplicate_is_denied (test_ci_e2e_routing.OperatorStatusAdmission.test_wrong_id_or_duplicate_is_denied) ... ok
+test_duplicate_migration_is_rejected (test_ci_e2e_routing.ReviewedCaseIdentity.test_duplicate_migration_is_rejected) ... ok
+test_migration_without_original_requirement_is_rejected (test_ci_e2e_routing.ReviewedCaseIdentity.test_migration_without_original_requirement_is_rejected) ... ok
+test_old_movement_title_cannot_be_reported_as_new_contract (test_ci_e2e_routing.ReviewedCaseIdentity.test_old_movement_title_cannot_be_reported_as_new_contract) ... ok
+test_original_count_and_explicit_authorized_migration_pass (test_ci_e2e_routing.ReviewedCaseIdentity.test_original_count_and_explicit_authorized_migration_pass) ... ok
+test_removed_case_is_rejected (test_ci_e2e_routing.ReviewedCaseIdentity.test_removed_case_is_rejected) ... ok
+test_unreviewed_rename_is_rejected (test_ci_e2e_routing.ReviewedCaseIdentity.test_unreviewed_rename_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.025s
+
+OK

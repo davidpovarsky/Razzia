@@ -1,0 +1,58 @@
+{
+  "scope": "Metadata/negative evidence validators; no browser or product-runtime acceptance",
+  "sourceCommit": "e9be3dcde994b532b286d01b3dc8b8d9910ea646",
+  "workingDiffPresent": true,
+  "checks": [
+    {
+      "name": "identity",
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/qa",
+        "-p",
+        "test_ci_e2e_routing.py",
+        "-v"
+      ],
+      "observedAt": "2026-12-07T01:13:34.744610+00:00"
+    },
+    {
+      "name": "assets",
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/qa",
+        "-p",
+        "test_quality_original_assets.py",
+        "-v"
+      ],
+      "observedAt": "2026-12-07T01:13:35.408629+00:00"
+    },
+    {
+      "name": "socket-evidence",
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/qa",
+        "-p",
+        "test_socket_load_ci.py",
+        "-v"
+      ],
+      "observedAt": "2026-12-07T01:13:36.505467+00:00"
+    }
+  ]
+}

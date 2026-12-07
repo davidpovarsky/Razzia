@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "9667805b94221e14a9c1581b82e8a974eb555d8a",
+  "startedAt": "2026-12-07T00:41:49.700126+00:00",
+  "scope": "Both original P0 Tzila cases after exact auth-mode and host PIN repairs; synthetic phone endpoint only, no physical PSTN",
+  "production": false,
+  "commands": [
+    {
+      "name": "ordinary-build",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207/packages/web",
+      "startedAt": "2026-12-07T00:41:49.700159+00:00",
+      "completedAt": "2026-12-07T00:42:04.795664+00:00",
+      "exit": 0
+    },
+    {
+      "name": "p0-tzila",
+      "command": [
+        "node",
+        "../../extensions/node_modules/@playwright/test/cli.js",
+        "test",
+        "-c",
+        "playwright.p0-acceptance.config.ts",
+        "tests/p0-tzila-acceptance.spec.ts",
+        "--project=chromium",
+        "--workers=1",
+        "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9667805b/artifacts",
+        "--reporter=list,json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e",
+      "startedAt": "2026-12-07T00:42:04.796203+00:00",
+      "completedAt": "2026-12-07T00:45:45.288710+00:00",
+      "exit": 0
+    }
+  ],
+  "builtIndexSha256": "4b1020ee08d476b6da79627ed9b93611241f0a7db103d7bc747c3efdee7fc715",
+  "completedAt": "2026-12-07T00:45:45.290546+00:00",
+  "finalExit": 0,
+  "sourceStillSame": true
+}

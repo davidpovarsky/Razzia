@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-07T02:22:12.852812+00:00",
+  "sourceHead": "13018708a2caf5bdb6d160c98a1d05997e7a3037",
+  "sourceDirty": true,
+  "priorInvocation": {
+    "jobId": "job_687cc8b24e60",
+    "outcome": "HARNESS_START_FAILED",
+    "reason": "Incorrect .bin/prettier path; no Python checks executed"
+  },
+  "checks": [
+    {
+      "label": "new-workflow-format",
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        ".github/workflows/ci.yml",
+        "docs/quality-lab/required-checks-policy.json",
+        "docs/quality-lab/required-checks-policy.md",
+        "docs/quality-lab/ci-contract-migrations.md"
+      ],
+      "exit": 0,
+      "bytes": 226,
+      "sha256": "6c94311bcb87b6c65f0360b6582ce52d50ad52501054f760ebf83eb8ebb45d04"
+    },
+    {
+      "label": "all-qa-python",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/qa",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit": 0,
+      "bytes": 21800,
+      "sha256": "2cf93ba3d407971e3791efbb6c73c5ccaa213b8dc9a7c9e773bafeb495765ae6"
+    }
+  ],
+  "completedAt": "2026-12-07T02:22:20.703014+00:00"
+}

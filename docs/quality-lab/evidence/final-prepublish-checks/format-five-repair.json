@@ -1,0 +1,21 @@
+{
+  "sourceBase": "8cb002ba9d51616c4566a10483a01f574cbc10b9",
+  "at": "2026-12-07T02:07:30.066134+00:00",
+  "reason": "Actual full formatter reported exactly these five maintained executable QA source files. Immutable historical evidence remains excluded; no blanket QA exclusion.",
+  "before": {
+    "extensions/qa/answer-digits-20261204/fixture.tsx": "8ed234a3f7437e534e73d9af8ba78eb691b17eb232cb4956e3d8f04f1e48e7e9",
+    "extensions/qa/catalog-inventory-20261204/catalog-browser-check.mjs": "4adf03e83f3b81417ca4869b44d3a325032bf41ba9b89241327947680b4a3abd",
+    "extensions/qa/catalog-inventory-20261204/inventory-entry.ts": "e1e49365c73458dfb9e44579859f02ba6d182c1444a08234e5f392ec73486ec9",
+    "extensions/qa/catalog-inventory-20261204/picker-fixture/browser-check.mjs": "ee1bbd52229e38f88a5e27ffdb0c92c4c0c401bf6ec69ed1fab00f9fd99da2e3",
+    "extensions/qa/rich-media-picker-20261203/browser-check.mjs": "6051ba085ea2cce616e8ef3479cc4add8f6acc52bff3a7ce0a48232780c13a79"
+  },
+  "after": {
+    "extensions/qa/answer-digits-20261204/fixture.tsx": "42130e2427e9df4cddb4f668e6e844f7706275465a035077de84d698c29b217e",
+    "extensions/qa/catalog-inventory-20261204/catalog-browser-check.mjs": "025803f50610f6f1fac01a418a2975b888af7ccd87d4ccd368452c68519193e7",
+    "extensions/qa/catalog-inventory-20261204/inventory-entry.ts": "1eaf854541634214ffba945a23d7583ef163f876f847226b2a314b25b8b397c1",
+    "extensions/qa/catalog-inventory-20261204/picker-fixture/browser-check.mjs": "e1a280fc73a788ac4601b26613dcbe1adb563136a77ab92aedac57badf66e48e",
+    "extensions/qa/rich-media-picker-20261203/browser-check.mjs": "c989f2aa4d500da4c76b03d01f6846b3b03ec387fdb5b25d5fff89d6ac724c3a"
+  },
+  "focusedCheckExit": 0,
+  "scope": "Whitespace/format only; no runtime test acceptance"
+}

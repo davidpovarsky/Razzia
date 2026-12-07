@@ -30,4 +30,4 @@ The mandatory workflow job now explicitly compiles `packages/web/tsconfig.app.js
 
 ## Enforcement remains a separate requirement
 
-Adding required workflow jobs does not activate branch protection. The authenticated repository observation currently reports an unprotected integration branch and no rulesets. The connector cannot administer branch protection. See `required-checks-policy.md` for the concrete proposed policy and its unapplied status.
+Adding required workflow jobs does not activate branch protection. The authenticated repository observation currently reports an unprotected integration branch and no rulesets. The connector cannot administer branch protection; a subsequently verified existing owner CLI session provides an authorized administrative route. See `required-checks-policy.md` for the concrete proposed policy and its unapplied status.

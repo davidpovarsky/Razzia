@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "05767166d471227ed00993e3cfde6569fb25a22b",
+  "startedAt": "2026-12-07T01:02:24.697067+00:00",
+  "command": [
+    "node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.config.ts",
+    "tests/manager.spec.ts",
+    "--project=chromium",
+    "--workers=1",
+    "--retries=0",
+    "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts",
+    "--reporter=list,json"
+  ],
+  "production": false,
+  "scope": "Original4manager cases: actual password rejection, real login/reload/logout and language persistence; fixture uses one real setup login, no persistent auth reinjection",
+  "completedAt": "2026-12-07T01:03:17.591859+00:00",
+  "exit": 1,
+  "sourceStillSame": true,
+  "privateTokenFileMode": "0o600"
+}

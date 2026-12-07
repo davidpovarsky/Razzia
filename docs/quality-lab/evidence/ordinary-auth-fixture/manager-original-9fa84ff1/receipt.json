@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "9fa84ff19b17288c6e8fd5e821c7cb4fb69c9643",
+  "startedAt": "2026-12-07T01:29:47.117102+00:00",
+  "production": false,
+  "scope": "Original4 manager cases with real passwords/session/logout and independently expected French Join labels before/after reload",
+  "commands": [
+    [
+      "node",
+      "../../extensions/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.config.ts",
+      "tests/manager.spec.ts",
+      "--project=chromium",
+      "--workers=1",
+      "--retries=0",
+      "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-9fa84ff1/artifacts",
+      "--reporter=list,json"
+    ]
+  ],
+  "hostLoadBefore": [
+    0.66455078125,
+    1.5595703125,
+    2.4013671875
+  ],
+  "trackedRuntimeInputsMatchHead": true,
+  "completedAt": "2026-12-07T01:30:14.052157+00:00",
+  "exit": 0,
+  "sourceStillSame": true,
+  "hostLoadAfter": [
+    2.10791015625,
+    1.8125,
+    2.458984375
+  ],
+  "builtIndexSha256": "457d9af576ec66de6cb180b3acac097b43f9b6efdc2ebecf2c88e97dc55c49e0"
+}

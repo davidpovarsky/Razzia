@@ -1,0 +1,83 @@
+{
+  "accepted_epoch": 1796607316.5195968,
+  "attempts": 1,
+  "created_at": 1796607316.5195968,
+  "due": 1796607300,
+  "last_attempt_epoch": 1796607316.5195968,
+  "observations": {
+    "capturedAt": "2026-12-07T01:35:16.519597+00:00",
+    "heartbeat": {
+      "ageSeconds": 1469,
+      "collectedAt": "2026-12-07T01:34:18+00:00",
+      "collectorAgeSeconds": 58,
+      "completed": false,
+      "evidence": "e9be source + pendingnativei18n. Reset37/62to50/50 reproduced; scopedfixawaitsbrowser.20/250+real501faultPASSf61.057manager3authPASS1FRlocaleFAIL.03:05emailINBOX/FRESH. PSTNuserskip; noappdeploy.",
+      "fresh": false,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "reportedAt": "2026-12-07T01:10:47+00:00",
+      "sha256": "0c4ed23fabad35212d6be46290fc34bb7720411e0c4b3ac6df4a7db1a2ebb169",
+      "stage": "W11: תוקנה דריסת מיקום בסטודיו; תיקון תרגום ו-CI; בדיקות דפדפן בפועל; NO_GO",
+      "state": "working",
+      "status": "STALE"
+    },
+    "previousDelivery": {
+      "missed": 0,
+      "unconfirmed": 0
+    },
+    "quality": {
+      "ageSeconds": 2228,
+      "blockerCount": 766,
+      "blockers": [
+        "Product inventory is not fully classified",
+        "Exact candidate image/config identity is unverified",
+        "TQL-D-HEALTH-FALSE-GREEN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-PHONE-RETRY: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-UNCERTAIN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-STORAGE: unresolved P1 (OPEN)",
+        "TQL-D-RECONCILE-STARVATION: unresolved P1 (OPEN)",
+        "TQL-D-NATIVE-PREVIEW: unresolved P1 (FIXED_PENDING_RETEST)"
+      ],
+      "candidate": {
+        "commit": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+        "configDigest": null,
+        "imageDigest": null
+      },
+      "coverage": {
+        "blocked": 14,
+        "criticalPassed": 7,
+        "criticalRequired": 761,
+        "executed": 16,
+        "failed": 9,
+        "inventory": 761,
+        "notApplicable": 0,
+        "notRun": 731,
+        "passed": 7
+      },
+      "effectiveVerdict": "UNKNOWN",
+      "environment": "GitHub Actions exact c22 source snapshot. Jobs use separate disposable runtimes; no unified release image/configuration is admitted. Later working-source repairs are listed separately.",
+      "generatedAt": "2026-12-07T00:58:08.188096+00:00",
+      "openCriticalDefects": 10,
+      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+      "reportedVerdict": "NO_GO",
+      "runGeneratedAt": "2026-12-07T00:58:08.044777+00:00",
+      "sha256": "4dc6eb49aaf356a27a85173d7c103fd3728493601a7356e58c306fc028496e22",
+      "status": "STALE"
+    }
+  },
+  "payload_sha256": "a079ecc4a95a461aedbcdbb3a045c6769d99beaa6264bede87a9ac6a508df192",
+  "receipt": {
+    "from": "accounts@send.goldypov.com",
+    "message_id": "01a24e24-1996-7bec-8d32-07868f6c1352",
+    "ok": true,
+    "payload_sha256": "a079ecc4a95a461aedbcdbb3a045c6769d99beaa6264bede87a9ac6a508df192",
+    "slot": "report-03",
+    "status": "accepted",
+    "to": "davidpovarski1@gmail.com"
+  },
+  "request": {
+    "slot": "report-03",
+    "subject": "Tadazz Quality Lab — דיווח התקדמות — 2026-12-07 03:35:16 EET",
+    "text": "דיווח איכות אוטומטי בעברית\nריצה: tql-report-20261207T000500Z-86734a17 | משבצת: report-03\nמועד מתוכנן: 2026-12-07 03:35:00 EET | תמונת מצב נאספה: 2026-12-07 03:35:16 EET\nחלון הדיווח: 2026-12-07 02:05:00 EET עד 2026-12-08 04:05:00 EET\n\nמצב העבודה לפי Development Heartbeat:\nלא ניתן לקבוע שהסוכן הראשי פעיל כעת: אין דיווח עצמי עדכני ומאומת לזהות המדויקת.\nהדיווח האחרון נשמר מ־2026-12-07T01:10:47+00:00; מצב מדווח קודם: working; גיל 1469 שניות.\nשלב קודם, שאינו אישור לפעילות כעת: W11: תוקנה דריסת מיקום בסטודיו; תיקון תרגום ו-CI; בדיקות דפדפן בפועל; NO_GO\nפעולת מנגנון הדיוור לבדה אינה מעידה שהצ'אט או עבודת הבדיקות פעילים.\n\nמצב האיכות לפי קובץ הדוח:\nUNKNOWN — הדוח מיושן (2228 שניות). פסק הדין ההיסטורי NO_GO אינו קביעה עדכנית.\nהנתונים הבאים שייכים לדוח ההיסטורי המיושן:\nגרסת המקור בדוח: c22fb9d1f0b300e5a6589aef082e78d39eb84cba\nסביבה מדווחת: GitHub Actions exact c22 source snapshot. Jobs use separate disposable runtimes; no unified release image/configuration is admitted. Later working-source repairs are listed separately.\nImage: לא אומת\nConfig: לא אומת\nמתוך 761 תרחישים רשומים: 7 עברו, 9 נכשלו, 14 חסומים, 731 טרם הורצו, 0 הוגדרו לא ישימים.\nתרחישי חובה/קריטיים שעברו: 7/761.\nממצאי P0/P1 פתוחים בדוח: 10; סיבות חסימה: 766.\n• Product inventory is not fully classified\n• Exact candidate image/config identity is unverified\n• TQL-D-HEALTH-FALSE-GREEN: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-PHONE-RETRY: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-CHECKOUT-UNCERTAIN: unresolved P1 (FIXED_PENDING_RETEST)\n• TQL-D-CHECKOUT-STORAGE: unresolved P1 (OPEN)\n• TQL-D-RECONCILE-STARVATION: unresolved P1 (OPEN)\n• TQL-D-NATIVE-PREVIEW: unresolved P1 (FIXED_PENDING_RETEST)\nיתר סיבות החסימה מפורטות בקובץ הדוח המלא.\n\nספירת הצלחות אינה מוכיחה היעדר תקלות. המדווח קורא ראיות ואינו מבצע בדיקות או מאשר פריסה.\nדוח האיכות המקורי: /mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json\nSHA-256 של קובץ הדוח: 4dc6eb49aaf356a27a85173d7c103fd3728493601a7356e58c306fc028496e22\nSHA-256 של תמונת Heartbeat: 0c4ed23fabad35212d6be46290fc34bb7720411e0c4b3ac6df4a7db1a2ebb169\nמשימת העל: https://app.asana.com/0/1219846276680200/1221203579710515"
+  },
+  "status": "accepted"
+}

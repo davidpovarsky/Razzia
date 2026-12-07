@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "dee4872f68efbd4f6d1935f4db2070380a8fa208",
+  "startedAt": "2026-12-07T02:05:18.872081+00:00",
+  "workingChanges": "CI matrix and evidence metadata pending commit; runtime tracked files match source head",
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    ".",
+    "--log-level",
+    "warn"
+  ],
+  "exit": 1,
+  "completedAt": "2026-12-07T02:06:29.284130+00:00",
+  "logSha256": "3cbb6df32f15c24537f44cf2bdd94080ce2371d281a27e2bd10d42d9b7224b1a"
+}

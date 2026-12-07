@@ -1,0 +1,335 @@
+{
+  "startedAt": "2026-12-07T02:22:15.761150+00:00",
+  "sourceHead": "13018708a2caf5bdb6d160c98a1d05997e7a3037",
+  "workingMetadataDirty": true,
+  "command": [
+    "/usr/local/bin/node",
+    "node_modules/oxlint/bin/oxlint",
+    "--format=json"
+  ],
+  "exit": 1,
+  "completedAt": "2026-12-07T02:23:34.953877+00:00",
+  "logSha256": "22cff5f541f0c2e9be4cfc1ce2b5a05abc58d0bc2549c88fb4d92991de09b9bd",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "summaryFields": {
+    "number_of_files": 2115,
+    "number_of_rules": 233,
+    "threads_count": 4,
+    "start_time": 78.841689108
+  },
+  "topCodes": [
+    [
+      "@stylistic(padding-line-between-statements)",
+      3518
+    ],
+    [
+      "eslint(curly)",
+      1419
+    ],
+    [
+      "typescript(no-unsafe-member-access)",
+      1065
+    ],
+    [
+      "eslint(prefer-template)",
+      672
+    ],
+    [
+      "typescript(no-unsafe-call)",
+      639
+    ],
+    [
+      "typescript(no-unsafe-assignment)",
+      443
+    ],
+    [
+      "eslint(init-declarations)",
+      244
+    ],
+    [
+      "typescript(no-explicit-any)",
+      170
+    ],
+    [
+      "typescript(no-unsafe-return)",
+      159
+    ],
+    [
+      "eslint(no-plusplus)",
+      127
+    ],
+    [
+      "eslint(no-shadow)",
+      127
+    ],
+    [
+      "typescript(no-non-null-assertion)",
+      123
+    ],
+    [
+      "eslint(no-nested-ternary)",
+      109
+    ],
+    [
+      "eslint(no-promise-executor-return)",
+      103
+    ],
+    [
+      "eslint(no-await-in-loop)",
+      85
+    ],
+    [
+      "eslint(prefer-destructuring)",
+      84
+    ],
+    [
+      "typescript(restrict-plus-operands)",
+      77
+    ],
+    [
+      "typescript(no-unsafe-argument)",
+      76
+    ],
+    [
+      "typescript(no-unnecessary-condition)",
+      71
+    ],
+    [
+      "eslint(no-empty-function)",
+      42
+    ],
+    [
+      "typescript(TS7006)",
+      41
+    ],
+    [
+      "typescript(TS7031)",
+      41
+    ],
+    [
+      "eslint(max-params)",
+      37
+    ],
+    [
+      "typescript(require-await)",
+      35
+    ],
+    [
+      "eslint(no-unused-vars)",
+      30
+    ],
+    [
+      "typescript(TS2339)",
+      28
+    ],
+    [
+      "eslint(require-await)",
+      25
+    ],
+    [
+      "typescript(TS2307)",
+      23
+    ],
+    [
+      "typescript(no-unnecessary-type-assertion)",
+      22
+    ],
+    [
+      "eslint(func-names)",
+      20
+    ]
+  ],
+  "topFiles": [
+    [
+      "extensions/qa/theme-builder/theme-builder.spec.ts",
+      390
+    ],
+    [
+      "extensions/qa/theme-builder/native-save.spec.ts",
+      350
+    ],
+    [
+      "extensions/qa/player-vote-scope-20261204/live-flow.ts",
+      300
+    ],
+    [
+      "extensions/qa/wave7-host-opening-20261204/live-flow.ts",
+      241
+    ],
+    [
+      "extensions/deployment/studio-review-server.ts",
+      214
+    ],
+    [
+      "extensions/qa/theme-builder/oauth-consent.spec.ts",
+      203
+    ],
+    [
+      "packages/socket/src/api/activity/index.ts",
+      183
+    ],
+    [
+      "extensions/qa/host-opening-ack-20261204/live-flow.ts",
+      162
+    ],
+    [
+      "extensions/qa/host-command-ack-20261204/live-flow.ts",
+      154
+    ],
+    [
+      "extensions/qa/presentation-engine-20261204/browser-final/fixture.ts",
+      131
+    ],
+    [
+      "extensions/qa/theme-builder/account-boundary.spec.ts",
+      130
+    ],
+    [
+      "extensions/qa/preview-label-geometry-20261204/baseline/fixture.ts",
+      119
+    ],
+    [
+      "extensions/qa/presentation-audio-20261204/browser-check.mjs",
+      112
+    ],
+    [
+      "extensions/src/telephony/aa-sip-runtime/aa-sip-adapter.cjs",
+      107
+    ],
+    [
+      "extensions/src/mcp-app/submission/qa/production-coverage.mjs",
+      104
+    ],
+    [
+      "extensions/qa/approved-themes/themes-acceptance.mjs",
+      102
+    ],
+    [
+      "packages/socket/src/services/activity-privacy.ts",
+      100
+    ],
+    [
+      "packages/e2e/tests/managed-client-preview.spec.ts",
+      98
+    ],
+    [
+      "extensions/src/mcp-app/submission/qa/production-acceptance.mjs",
+      96
+    ],
+    [
+      "extensions/src/telephony/aa-sip-qa/backend-actual.ts",
+      95
+    ],
+    [
+      "extensions/src/mcp-app/submission/qa/production-readback.mjs",
+      94
+    ],
+    [
+      "extensions/src/site/web/activity/browser-telemetry.ts",
+      92
+    ],
+    [
+      "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+      86
+    ],
+    [
+      "extensions/src/site/web/activity/ActivityIntelligence.tsx",
+      86
+    ],
+    [
+      "packages/socket/src/services/social-identity.ts",
+      84
+    ],
+    [
+      "packages/socket/src/api/routes/social-auth.ts",
+      83
+    ],
+    [
+      "packages/e2e/tests/managed-client-native-preview.spec.ts",
+      80
+    ],
+    [
+      "extensions/src/mcp-app/submission/qa/production-package-delete.mjs",
+      79
+    ],
+    [
+      "scripts/activity/production-ui-acceptance.mjs",
+      78
+    ],
+    [
+      "extensions/qa/presentation-engine-20261204/browser-final/sweep.mjs",
+      76
+    ],
+    [
+      "extensions/qa/editor-inheritance-20261204/browser-check.mts",
+      74
+    ],
+    [
+      "extensions/qa/background-fill-20261204/browser-check.mjs",
+      73
+    ],
+    [
+      "extensions/src/presentation/tadazz-v4/motion.ts",
+      72
+    ],
+    [
+      "extensions/qa/background-fill-20261204/fixture.tsx",
+      71
+    ],
+    [
+      "extensions/qa/preview-label-geometry-20261204/geometry-check.mjs",
+      71
+    ]
+  ],
+  "diagnosticCount": 9914,
+  "sample": [
+    {
+      "message": "Expected multiple line comments instead of a block comment.",
+      "code": "@stylistic(multiline-comment-style)",
+      "severity": "error",
+      "filename": "extensions/src/core/billing/event-licence.ts",
+      "labels": [
+        {
+          "span": {
+            "offset": 0,
+            "length": 2,
+            "line": 1,
+            "column": 1
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/core/billing/index.ts",
+      "labels": [
+        {
+          "span": {
+            "offset": 28,
+            "length": 31,
+            "line": 2,
+            "column": 1
+          }
+        }
+      ]
+    },
+    {
+      "message": "Expected blank line before this statement.",
+      "code": "@stylistic(padding-line-between-statements)",
+      "severity": "error",
+      "filename": "extensions/src/core/billing/contracts.ts",
+      "labels": [
+        {
+          "span": {
+            "offset": 3830,
+            "length": 34,
+            "line": 130,
+            "column": 1
+          }
+        }
+      ]
+    }
+  ]
+}

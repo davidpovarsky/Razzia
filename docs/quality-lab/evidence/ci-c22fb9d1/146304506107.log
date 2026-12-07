@@ -1,0 +1,376 @@
+﻿2026-12-07T00:02:49.1800537Z Current runner version: '2.338.2'
+2026-12-07T00:02:49.1817410Z ##[group]Runner Image Provisioner
+2026-12-07T00:02:49.1817972Z Hosted Compute Agent
+2026-12-07T00:02:49.1818314Z Version: 20261111.635
+2026-12-07T00:02:49.1818656Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:02:49.1819100Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:02:49.1819515Z Worker ID: {180da7e9-f74f-4953-aa36-161555bf081a}
+2026-12-07T00:02:49.1819930Z Region: westus3
+2026-12-07T00:02:49.1820260Z Cloud: Azure
+2026-12-07T00:02:49.1820591Z ##[endgroup]
+2026-12-07T00:02:49.1821337Z ##[group]Operating System
+2026-12-07T00:02:49.1821711Z Ubuntu
+2026-12-07T00:02:49.1822036Z 26.04.1
+2026-12-07T00:02:49.1822341Z LTS
+2026-12-07T00:02:49.1822640Z ##[endgroup]
+2026-12-07T00:02:49.1823104Z ##[group]Runner Image
+2026-12-07T00:02:49.1823473Z Image: ubuntu-26.04
+2026-12-07T00:02:49.1823789Z Version: 20261129.15.1
+2026-12-07T00:02:49.1824528Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T00:02:49.1825372Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T00:02:49.1825930Z ##[endgroup]
+2026-12-07T00:02:49.1826582Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:02:49.1827657Z Contents: read
+2026-12-07T00:02:49.1828046Z Metadata: read
+2026-12-07T00:02:49.1828406Z ##[endgroup]
+2026-12-07T00:02:49.1829582Z Secret source: Actions
+2026-12-07T00:02:49.1830114Z Cache mode: write
+2026-12-07T00:02:49.1830500Z Prepare workflow directory
+2026-12-07T00:02:49.2024635Z Prepare all required actions
+2026-12-07T00:02:49.2067881Z Getting action download info
+2026-12-07T00:02:49.4909108Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T00:02:49.6068563Z Complete job name: Lint & Format
+2026-12-07T00:02:49.6585901Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T00:02:49.6586398Z with:
+2026-12-07T00:02:49.6586727Z   ref: c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:02:49.6587062Z   repository: davidpovarsky/Razzia
+2026-12-07T00:02:49.6589046Z   token: ***
+2026-12-07T00:02:49.6589280Z   ssh-strict: true
+2026-12-07T00:02:49.6589514Z   ssh-user: git
+2026-12-07T00:02:49.6589755Z   persist-credentials: true
+2026-12-07T00:02:49.6590017Z   clean: true
+2026-12-07T00:02:49.6590261Z   sparse-checkout-cone-mode: true
+2026-12-07T00:02:49.6590544Z   fetch-depth: 1
+2026-12-07T00:02:49.6590779Z   fetch-tags: false
+2026-12-07T00:02:49.6591019Z   show-progress: true
+2026-12-07T00:02:49.6591259Z   lfs: false
+2026-12-07T00:02:49.6591482Z   submodules: false
+2026-12-07T00:02:49.6591723Z   set-safe-directory: true
+2026-12-07T00:02:49.6591996Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:02:49.6592341Z ##[endgroup]
+2026-12-07T00:02:49.8445062Z Syncing repository: davidpovarsky/Razzia
+2026-12-07T00:02:49.8446045Z ##[group]Getting Git version info
+2026-12-07T00:02:49.8446398Z Working directory is '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:02:49.8446909Z [command]/usr/bin/git version
+2026-12-07T00:02:49.8455626Z git version 2.56.1
+2026-12-07T00:02:49.8470100Z ##[endgroup]
+2026-12-07T00:02:49.8491379Z Temporarily overriding HOME='/home/runner/work/_temp/032dce90-2e4c-4b3a-9c05-5fa7a79235e1' before making global git config changes
+2026-12-07T00:02:49.8501440Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:02:49.8502390Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:02:49.8540752Z Deleting the contents of '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:02:49.8542617Z ##[group]Determining repository object format
+2026-12-07T00:02:49.8543746Z ##[endgroup]
+2026-12-07T00:02:49.8544448Z ##[group]Initializing the repository
+2026-12-07T00:02:49.8553147Z [command]/usr/bin/git init /home/runner/work/Razzia/Razzia
+2026-12-07T00:02:49.8623952Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:02:49.8625105Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:02:49.8625835Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:02:49.8626333Z hint: call:
+2026-12-07T00:02:49.8626656Z hint:
+2026-12-07T00:02:49.8627943Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:02:49.8630107Z hint:
+2026-12-07T00:02:49.8630664Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:02:49.8631363Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:02:49.8631843Z hint:
+2026-12-07T00:02:49.8632189Z hint: 	git branch -m <name>
+2026-12-07T00:02:49.8632592Z hint:
+2026-12-07T00:02:49.8633268Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:02:49.8634010Z Initialized empty Git repository in /home/runner/work/Razzia/Razzia/.git/
+2026-12-07T00:02:49.8640566Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/Razzia
+2026-12-07T00:02:49.8692766Z ##[endgroup]
+2026-12-07T00:02:49.8693528Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:02:49.8695193Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:02:49.8731466Z ##[endgroup]
+2026-12-07T00:02:49.8732320Z ##[group]Setting up auth
+2026-12-07T00:02:49.8732752Z Removing SSH command configuration
+2026-12-07T00:02:49.8735942Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:02:49.8767636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:02:49.9101663Z Removing HTTP extra header
+2026-12-07T00:02:49.9106472Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:02:49.9132167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:02:49.9339659Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:02:49.9343693Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:02:49.9368898Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:02:49.9570629Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:02:49.9599128Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git.path /home/runner/work/_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:02:49.9624960Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:02:49.9652498Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:02:49.9678201Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:02:49.9702275Z ##[endgroup]
+2026-12-07T00:02:49.9703015Z ##[group]Fetching the repository
+2026-12-07T00:02:49.9706945Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:09.0879813Z From https://github.com/davidpovarsky/Razzia
+2026-12-07T00:03:09.0880376Z  * branch            c22fb9d1f0b300e5a6589aef082e78d39eb84cba -> FETCH_HEAD
+2026-12-07T00:03:09.0887238Z [command]/usr/bin/git rev-parse --verify --quiet c22fb9d1f0b300e5a6589aef082e78d39eb84cba^{object}
+2026-12-07T00:03:09.0911078Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:09.0914814Z ##[endgroup]
+2026-12-07T00:03:09.0915432Z ##[group]Determining the checkout info
+2026-12-07T00:03:09.0915990Z ##[endgroup]
+2026-12-07T00:03:09.0918012Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:03:09.0960332Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:03:09.0987112Z ##[group]Checking out the ref
+2026-12-07T00:03:09.0990144Z [command]/usr/bin/git checkout --progress --force c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:10.1269233Z Updating files:  19% (3124/15838)
+2026-12-07T00:03:10.1454855Z Updating files:  20% (3168/15838)
+2026-12-07T00:03:10.1659925Z Updating files:  21% (3326/15838)
+2026-12-07T00:03:10.1847130Z Updating files:  22% (3485/15838)
+2026-12-07T00:03:10.2501610Z Updating files:  23% (3643/15838)
+2026-12-07T00:03:10.3149180Z Updating files:  24% (3802/15838)
+2026-12-07T00:03:10.3655850Z Updating files:  25% (3960/15838)
+2026-12-07T00:03:10.4161699Z Updating files:  26% (4118/15838)
+2026-12-07T00:03:10.4584708Z Updating files:  27% (4277/15838)
+2026-12-07T00:03:10.5049997Z Updating files:  28% (4435/15838)
+2026-12-07T00:03:10.5415602Z Updating files:  29% (4594/15838)
+2026-12-07T00:03:10.5489142Z Updating files:  30% (4752/15838)
+2026-12-07T00:03:10.5567931Z Updating files:  31% (4910/15838)
+2026-12-07T00:03:10.5635535Z Updating files:  32% (5069/15838)
+2026-12-07T00:03:10.5790368Z Updating files:  33% (5227/15838)
+2026-12-07T00:03:10.5846276Z Updating files:  34% (5385/15838)
+2026-12-07T00:03:10.5897628Z Updating files:  35% (5544/15838)
+2026-12-07T00:03:10.5939764Z Updating files:  36% (5702/15838)
+2026-12-07T00:03:10.6009576Z Updating files:  37% (5861/15838)
+2026-12-07T00:03:10.6064380Z Updating files:  38% (6019/15838)
+2026-12-07T00:03:10.6113458Z Updating files:  39% (6177/15838)
+2026-12-07T00:03:10.6214156Z Updating files:  40% (6336/15838)
+2026-12-07T00:03:10.6321303Z Updating files:  41% (6494/15838)
+2026-12-07T00:03:10.6416895Z Updating files:  42% (6652/15838)
+2026-12-07T00:03:10.6491827Z Updating files:  43% (6811/15838)
+2026-12-07T00:03:10.6547283Z Updating files:  44% (6969/15838)
+2026-12-07T00:03:10.6620652Z Updating files:  45% (7128/15838)
+2026-12-07T00:03:10.6722416Z Updating files:  46% (7286/15838)
+2026-12-07T00:03:10.6798668Z Updating files:  47% (7444/15838)
+2026-12-07T00:03:10.6959087Z Updating files:  48% (7603/15838)
+2026-12-07T00:03:10.7046212Z Updating files:  49% (7761/15838)
+2026-12-07T00:03:10.7216865Z Updating files:  50% (7919/15838)
+2026-12-07T00:03:10.7286016Z Updating files:  51% (8078/15838)
+2026-12-07T00:03:10.7417118Z Updating files:  52% (8236/15838)
+2026-12-07T00:03:10.7478093Z Updating files:  53% (8395/15838)
+2026-12-07T00:03:10.7538876Z Updating files:  54% (8553/15838)
+2026-12-07T00:03:10.7605802Z Updating files:  55% (8711/15838)
+2026-12-07T00:03:10.7692684Z Updating files:  56% (8870/15838)
+2026-12-07T00:03:10.7761055Z Updating files:  57% (9028/15838)
+2026-12-07T00:03:10.7858515Z Updating files:  58% (9187/15838)
+2026-12-07T00:03:10.7925606Z Updating files:  59% (9345/15838)
+2026-12-07T00:03:10.7993090Z Updating files:  60% (9503/15838)
+2026-12-07T00:03:10.8049603Z Updating files:  61% (9662/15838)
+2026-12-07T00:03:10.8228779Z Updating files:  62% (9820/15838)
+2026-12-07T00:03:10.9409634Z Updating files:  63% (9978/15838)
+2026-12-07T00:03:10.9465913Z Updating files:  64% (10137/15838)
+2026-12-07T00:03:10.9512692Z Updating files:  65% (10295/15838)
+2026-12-07T00:03:10.9558899Z Updating files:  66% (10454/15838)
+2026-12-07T00:03:10.9918186Z Updating files:  67% (10612/15838)
+2026-12-07T00:03:11.1005643Z Updating files:  68% (10770/15838)
+2026-12-07T00:03:11.1114776Z Updating files:  69% (10929/15838)
+2026-12-07T00:03:11.1191805Z Updating files:  69% (11005/15838)
+2026-12-07T00:03:11.2183617Z Updating files:  70% (11087/15838)
+2026-12-07T00:03:11.2324551Z Updating files:  71% (11245/15838)
+2026-12-07T00:03:11.2801164Z Updating files:  72% (11404/15838)
+2026-12-07T00:03:11.3016400Z Updating files:  73% (11562/15838)
+2026-12-07T00:03:11.3320272Z Updating files:  74% (11721/15838)
+2026-12-07T00:03:11.3542416Z Updating files:  75% (11879/15838)
+2026-12-07T00:03:11.3721211Z Updating files:  76% (12037/15838)
+2026-12-07T00:03:11.3992103Z Updating files:  77% (12196/15838)
+2026-12-07T00:03:11.4057661Z Updating files:  78% (12354/15838)
+2026-12-07T00:03:11.4100643Z Updating files:  79% (12513/15838)
+2026-12-07T00:03:11.4350510Z Updating files:  80% (12671/15838)
+2026-12-07T00:03:11.4564917Z Updating files:  81% (12829/15838)
+2026-12-07T00:03:11.4631769Z Updating files:  82% (12988/15838)
+2026-12-07T00:03:11.4767321Z Updating files:  83% (13146/15838)
+2026-12-07T00:03:11.4841021Z Updating files:  84% (13304/15838)
+2026-12-07T00:03:11.4935283Z Updating files:  85% (13463/15838)
+2026-12-07T00:03:11.5064706Z Updating files:  86% (13621/15838)
+2026-12-07T00:03:11.5131714Z Updating files:  87% (13780/15838)
+2026-12-07T00:03:11.5202220Z Updating files:  88% (13938/15838)
+2026-12-07T00:03:11.5289253Z Updating files:  89% (14096/15838)
+2026-12-07T00:03:11.5359190Z Updating files:  90% (14255/15838)
+2026-12-07T00:03:11.5419192Z Updating files:  91% (14413/15838)
+2026-12-07T00:03:11.5502262Z Updating files:  92% (14571/15838)
+2026-12-07T00:03:11.6008861Z Updating files:  93% (14730/15838)
+2026-12-07T00:03:11.7596729Z Updating files:  94% (14888/15838)
+2026-12-07T00:03:11.9785530Z Updating files:  95% (15047/15838)
+2026-12-07T00:03:12.1197806Z Updating files:  96% (15205/15838)
+2026-12-07T00:03:12.6089743Z Updating files:  96% (15281/15838)
+2026-12-07T00:03:12.6147924Z Updating files:  97% (15363/15838)
+2026-12-07T00:03:12.6221020Z Updating files:  98% (15522/15838)
+2026-12-07T00:03:12.6296914Z Updating files:  99% (15680/15838)
+2026-12-07T00:03:12.6297267Z Updating files: 100% (15838/15838)
+2026-12-07T00:03:12.6298050Z Updating files: 100% (15838/15838), done.
+2026-12-07T00:03:12.6499714Z Note: switching to 'c22fb9d1f0b300e5a6589aef082e78d39eb84cba'.
+2026-12-07T00:03:12.6500287Z 
+2026-12-07T00:03:12.6500462Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:03:12.6500842Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:03:12.6501115Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:03:12.6501261Z 
+2026-12-07T00:03:12.6501368Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:03:12.6501714Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:03:12.6501953Z 
+2026-12-07T00:03:12.6502039Z   git switch -c <new-branch-name>
+2026-12-07T00:03:12.6502186Z 
+2026-12-07T00:03:12.6502271Z Or undo this operation with:
+2026-12-07T00:03:12.6502411Z 
+2026-12-07T00:03:12.6502490Z   git switch -
+2026-12-07T00:03:12.6502585Z 
+2026-12-07T00:03:12.6502772Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:03:12.6503185Z 
+2026-12-07T00:03:12.6503408Z HEAD is now at c22fb9d docs(quality): record safe integration and bounded reporting activation
+2026-12-07T00:03:12.6750439Z ##[endgroup]
+2026-12-07T00:03:12.6794804Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:03:12.6816927Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:12.7037443Z Prepare all required actions
+2026-12-07T00:03:12.7037819Z Getting action download info
+2026-12-07T00:03:12.8317545Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-07T00:03:13.5676744Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-12-07T00:03:14.3661049Z ##[group]Run ./.github/actions/setup
+2026-12-07T00:03:14.3661303Z ##[endgroup]
+2026-12-07T00:03:14.3697976Z ##[start-action display=Setup pnpm;id=__self.__pnpm_action-setup]
+2026-12-07T00:03:14.4064161Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-07T00:03:14.4064598Z with:
+2026-12-07T00:03:14.4064707Z   version: 11
+2026-12-07T00:03:14.4064818Z   dest: ~/setup-pnpm
+2026-12-07T00:03:14.4064935Z   run_install: null
+2026-12-07T00:03:14.4065051Z   cache: false
+2026-12-07T00:03:14.4065219Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-07T00:03:14.4065382Z   package_json_file: package.json
+2026-12-07T00:03:14.4065522Z   standalone: false
+2026-12-07T00:03:14.4065642Z ##[endgroup]
+2026-12-07T00:03:14.4999245Z ##[group]Running self-installer...
+2026-12-07T00:03:18.2054775Z 
+2026-12-07T00:03:18.2055333Z added 1 package, and audited 2 packages in 2s
+2026-12-07T00:03:18.2055572Z 
+2026-12-07T00:03:18.2055651Z 1 package is looking for funding
+2026-12-07T00:03:18.2055810Z   run `npm fund` for details
+2026-12-07T00:03:18.2061179Z 
+2026-12-07T00:03:18.2061299Z found 0 vulnerabilities
+2026-12-07T00:03:18.6425520Z Checking for updates...
+2026-12-07T00:03:18.7962502Z Switching pnpm from v11.25.0 to v11.29.0...
+2026-12-07T00:03:19.3300551Z .../v11/8b7-1a24dcfe201-fc816e637490b004 | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:03:19.3311810Z .../v11/8b7-1a24dcfe201-fc816e637490b004 |   +1 +
+2026-12-07T00:03:19.5132617Z .../v11/8b7-1a24dcfe201-fc816e637490b004 | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-07T00:03:20.0902261Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-07T00:03:20.0940089Z Successfully updated pnpm to v11.29.0
+2026-12-07T00:03:20.1243474Z ##[endgroup]
+2026-12-07T00:03:20.1243747Z Installation Completed!
+2026-12-07T00:03:20.1334782Z ##[end-action id=__self.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=5763]
+2026-12-07T00:03:20.1337033Z ##[start-action display=Setup Node.js;id=__self.__actions_setup-node]
+2026-12-07T00:03:20.1380745Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-07T00:03:20.1380970Z with:
+2026-12-07T00:03:20.1381087Z   node-version: 26
+2026-12-07T00:03:20.1381214Z   cache: pnpm
+2026-12-07T00:03:20.1381331Z   check-latest: false
+2026-12-07T00:03:20.1382551Z   token: ***
+2026-12-07T00:03:20.1382690Z   package-manager-cache: true
+2026-12-07T00:03:20.1383168Z env:
+2026-12-07T00:03:20.1383381Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:20.1383563Z ##[endgroup]
+2026-12-07T00:03:20.2506477Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-07T00:03:20.2508409Z ##[group]Environment details
+2026-12-07T00:03:22.7014501Z node: v26.13.1
+2026-12-07T00:03:22.7014751Z npm: 11.20.0
+2026-12-07T00:03:22.7014868Z yarn: 1.22.22
+2026-12-07T00:03:22.7015807Z ##[endgroup]
+2026-12-07T00:03:22.7025890Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-07T00:03:23.3323051Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:03:23.6188463Z pnpm cache is not found
+2026-12-07T00:03:23.6275508Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=3493]
+2026-12-07T00:03:23.6277327Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-12-07T00:03:23.6671763Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-07T00:03:23.6672067Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-12-07T00:03:23.6701696Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:03:23.6701898Z env:
+2026-12-07T00:03:23.6702045Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:23.6702221Z ##[endgroup]
+2026-12-07T00:03:24.0214065Z Scope: all 7 workspace projects
+2026-12-07T00:03:24.2006328Z ? Verifying lockfile against supply-chain policies (510 entries)...
+2026-12-07T00:03:24.2236430Z Lockfile is up to date, resolution step is skipped
+2026-12-07T00:03:24.3108747Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:03:24.3279637Z Packages: +370
+2026-12-07T00:03:24.3303344Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-07T00:03:24.7088279Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-07T00:03:24.7089334Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:03:24.7117794Z   Virtual store is at:             node_modules/.pnpm
+2026-12-07T00:03:25.3234412Z Progress: resolved 370, reused 0, downloaded 92, added 10
+2026-12-07T00:03:26.3279391Z Progress: resolved 370, reused 0, downloaded 284, added 25
+2026-12-07T00:03:27.0978676Z Progress: resolved 370, reused 0, downloaded 370, added 370, done
+2026-12-07T00:03:27.4629855Z 
+2026-12-07T00:03:27.4643273Z devDependencies:
+2026-12-07T00:03:27.4643632Z + @stylistic/eslint-plugin 5.10.0
+2026-12-07T00:03:27.4643823Z + @vitest/coverage-v8 5.0.3
+2026-12-07T00:03:27.4643976Z + dotenv-cli 11.0.0
+2026-12-07T00:03:27.4644096Z + oxlint 1.90.0
+2026-12-07T00:03:27.4644229Z + oxlint-tsgolint 7.0.2004
+2026-12-07T00:03:27.4644395Z + prettier 3.9.10
+2026-12-07T00:03:27.4644549Z + prettier-plugin-tailwindcss 0.8.1
+2026-12-07T00:03:27.4644783Z + typescript 7.0.2
+2026-12-07T00:03:27.4644905Z + vitest 5.0.3
+2026-12-07T00:03:27.4644982Z 
+2026-12-07T00:03:27.6635526Z ✓ Lockfile passes supply-chain policies (510 entries in 3.4s)
+2026-12-07T00:03:27.7002581Z Done in 3.9s using pnpm v11.29.0
+2026-12-07T00:03:27.8526381Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=4224]
+2026-12-07T00:03:27.8560574Z ##[group]Run pnpm format
+2026-12-07T00:03:27.8560819Z [36;1mpnpm format[0m
+2026-12-07T00:03:27.8594177Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:03:27.8594388Z env:
+2026-12-07T00:03:27.8594602Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:27.8594874Z ##[endgroup]
+2026-12-07T00:03:28.1664283Z $ prettier --check . --log-level warn
+2026-12-07T00:03:29.2329723Z [[33mwarn[39m] docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts
+2026-12-07T00:03:29.2515611Z [[33mwarn[39m] docs/extensions/plans/approved-themes-20261129/ops/README.md
+2026-12-07T00:03:29.2875645Z [[33mwarn[39m] docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts
+2026-12-07T00:03:29.2919225Z [[33mwarn[39m] docs/extensions/plans/creem-live-20261129/STATUS.md
+2026-12-07T00:03:36.1314020Z [[33mwarn[39m] docs/extensions/reports/goldy-readability-20261130/REPORT.md
+2026-12-07T00:03:36.2050312Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/candidate-browser.cjs
+2026-12-07T00:03:36.2212167Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/mcp-linux-validation.md
+2026-12-07T00:03:36.2382657Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/oauth-fix/consent-browser.cjs
+2026-12-07T00:03:36.2630205Z [[33mwarn[39m] docs/extensions/reports/social-public-release-20261129/README.md
+2026-12-07T00:03:36.3939838Z [[33mwarn[39m] docs/extensions/reports/ux-release-20261130/combined-browser.mjs
+2026-12-07T00:03:36.4058794Z [[33mwarn[39m] docs/extensions/reports/ux-release-20261130/live-browser.mjs
+2026-12-07T00:03:36.4271794Z [[33mwarn[39m] docs/extensions/reports/ux-release-20261130/README.md
+2026-12-07T00:03:36.6568293Z [[33mwarn[39m] docs/quality-lab/commerce/checkout-recovery/README.md
+2026-12-07T00:03:36.6871437Z [[33mwarn[39m] docs/quality-lab/commerce/roster-reveal/README.md
+2026-12-07T00:03:36.6982147Z [[33mwarn[39m] docs/quality-lab/commerce/scenarios.json
+2026-12-07T00:03:37.5300028Z [[33mwarn[39m] docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/progress.json
+2026-12-07T00:03:37.8875417Z [[33mwarn[39m] docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/receipt.json
+2026-12-07T00:03:37.8896453Z [[33mwarn[39m] docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/runner-receipt.json
+2026-12-07T00:03:55.9819695Z [[33mwarn[39m] Code style issues found in 18 files. Run Prettier with --write to fix.
+2026-12-07T00:03:56.0504041Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-07T00:03:56.0752641Z ##[error]Process completed with exit code 1.
+2026-12-07T00:03:56.0818980Z Post job cleanup.
+2026-12-07T00:03:56.0821647Z ##[start-action display=Setup Node.js;id=__33c958d7-8971-41f6-b344-49a0d73bcaa4.__actions_setup-node]
+2026-12-07T00:03:56.0823869Z ##[end-action id=__33c958d7-8971-41f6-b344-49a0d73bcaa4.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-07T00:03:56.0824999Z ##[start-action display=Setup pnpm;id=__33c958d7-8971-41f6-b344-49a0d73bcaa4.__pnpm_action-setup]
+2026-12-07T00:03:56.0845808Z Post job cleanup.
+2026-12-07T00:03:56.1798711Z Pruning is unnecessary.
+2026-12-07T00:03:56.1868663Z ##[end-action id=__33c958d7-8971-41f6-b344-49a0d73bcaa4.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=104]
+2026-12-07T00:03:56.1916678Z Post job cleanup.
+2026-12-07T00:03:56.2560986Z [command]/usr/bin/git version
+2026-12-07T00:03:56.2626891Z git version 2.56.1
+2026-12-07T00:03:56.2650410Z Temporarily overriding HOME='/home/runner/work/_temp/6e61870c-f7c2-4318-9156-c7bcaa2235db' before making global git config changes
+2026-12-07T00:03:56.2651373Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:03:56.2653896Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:03:56.2684351Z Removing SSH command configuration
+2026-12-07T00:03:56.2688602Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:03:56.2718487Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:03:56.2980864Z Removing HTTP extra header
+2026-12-07T00:03:56.2985508Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:03:56.3023707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:03:56.3286952Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:03:56.3292806Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:03:56.3314625Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:03:56.3315206Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:03:56.3315584Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:03:56.3315845Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:03:56.3320730Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:03:56.3340203Z /home/runner/work/_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:03:56.3347815Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-29d86527\-d5f5\-4d9f\-af75\-340deb4c2f3d\.config
+2026-12-07T00:03:56.3396408Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:03:56.3415739Z /home/runner/work/_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:03:56.3421446Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-29d86527\-d5f5\-4d9f\-af75\-340deb4c2f3d\.config
+2026-12-07T00:03:56.3447542Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:03:56.3466159Z /github/runner_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:03:56.3470529Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-29d86527\-d5f5\-4d9f\-af75\-340deb4c2f3d\.config
+2026-12-07T00:03:56.3496152Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:03:56.3514159Z /github/runner_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config
+2026-12-07T00:03:56.3519028Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-29d86527\-d5f5\-4d9f\-af75\-340deb4c2f3d\.config
+2026-12-07T00:03:56.3545085Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:03:56.3773625Z Removing credentials config '/home/runner/work/_temp/git-credentials-29d86527-d5f5-4d9f-af75-340deb4c2f3d.config'
+2026-12-07T00:03:56.3914006Z Cleaning up orphan processes

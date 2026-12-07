@@ -1,0 +1,10 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/p0-tzila-acceptance.spec.ts:34:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › Full Tzila Show Lifecycle: 5-option cards, PSTN DTMF 1-5, spectator display, tie, zero votes (2.2m)
+  ✓  2 [chromium] › tests/p0-tzila-acceptance.spec.ts:457:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › P0 Previous Screen True Revote: reopens completed question, resets timer and votes, allows revoting via DTMF, and preserves subsequent results (1.2m)
+
+  2 passed (3.6m)
