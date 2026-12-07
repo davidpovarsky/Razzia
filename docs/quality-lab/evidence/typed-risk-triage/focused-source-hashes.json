@@ -1,0 +1,13 @@
+{
+  "referenceCommit": "701098f6c3807a31ff3e25005e4176778dfd06bd",
+  "localCheckout": "/mnt/development/projects/tadazz-tql-infra-lint-20261207",
+  "sourceSha256": {
+    "packages/socket/src/services/activity-geoip.ts": "3847d028bb29bc48505b67322d0bedcfd4fcb3e03a209e746cdeb6761c655679",
+    "packages/socket/src/services/activity-reconcile.ts": "0f6e134a6b694addeff23ad6ef1b1c6fe5a739960db58e350e8b5fbed6623503",
+    "packages/socket/src/services/activity-directory.ts": "561e5dd988724d2f216883f34a4f2111cc08248641d4563b139f66b7c43b3806",
+    "extensions/src/site/web/activity/ActivityIntelligence.tsx": "f70e781724f006ccfe42834a0fbc0b8558b315b9ebaa7a3b0d7eefa368347c9b",
+    "extensions/src/site/web/marketing/ReadyMadeGames.tsx": "f17a6f2125638c8c4e628cef6b9c8bdb378506b9c78998ffcfcc784f21b40085",
+    "extensions/src/site/web/shared/SupportChat.tsx": "1d5d2f7d0f008f1343cfd1e2c741da002de79813536637e5a21ccebdf5d4adce",
+    "extensions/src/site/web/shared/support-chat-policy.ts": "087a42cae4a44ee855a765bf3b92c1953ad3762ba725a5a13e3fcc2397d8f214"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-07T00:37:16.070799+00:00",
+  "artifactId": 16016664999,
+  "path": "/mnt/development/projects/tadazz-quality-archive-20261207/c22-managed-previews-original.zip",
+  "bytes": 127561169,
+  "actualSha256": "5233755b40a7e5b142102e1855df1cf91b4804e507c5fbc9e656d90bf08e5e87",
+  "expectedSha256": "5233755b40a7e5b142102e1855df1cf91b4804e507c5fbc9e656d90bf08e5e87",
+  "expectedSource": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ci-c22fb9d1/original-log-manifest-complete.json",
+  "expectedSourceSha256": "867d5d2145789c8ed6b9804461c335c958863f9d857dab2171c34d075c555cfc",
+  "match": true,
+  "scope": "Complete archived ZIP bytes match original GitHub artifact digest; extracted traces left unchanged"
+}

@@ -1,0 +1,18 @@
+{
+  "sourceRevision": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+  "scope": "Historical original CI file-level receipts; not newly executed or current whole-program acceptance",
+  "records": [
+    {
+      "file": "evidence/ci-c22fb9d1/146304506240.log",
+      "line": "2026-12-07T00:04:45.3945422Z  \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m packages/socket/src/services/activity-reconcile.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 166\u001b[2mms\u001b[22m\u001b[39m"
+    },
+    {
+      "file": "evidence/ci-c22fb9d1/146304506240.log",
+      "line": "2026-12-07T00:05:00.3333509Z  \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m packages/socket/src/services/activity-directory.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 30\u001b[2mms\u001b[22m\u001b[39m"
+    },
+    {
+      "file": "evidence/ci-c22fb9d1/146304506240.log",
+      "line": "2026-12-07T00:05:04.7211318Z  \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m socket \u001b[49m\u001b[39m packages/socket/src/services/activity-geoip.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m"
+    }
+  ]
+}
