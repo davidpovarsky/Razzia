@@ -77,9 +77,10 @@ docs/design-reference/upstream/**
 /docs/quality-lab/*-evidence-20261207/**
 
 
-# Archived original QA inputs and receipts keep their recorded byte hashes.
-# Current product sources and undated QA drivers remain covered by formatting.
-/extensions/qa/**/*-2026*/**
+# Original dated QA reports and machine receipts keep their recorded bytes.
+# Dated executable QA drivers and fixtures remain covered by formatting.
+/extensions/qa/**/*-2026*/**/*.json
+/extensions/qa/**/*-2026*/**/*.md
 /extensions/qa/**/evidence/**
 /docs/activity-intelligence/evidence/**
 /docs/activity-intelligence/archive-receipt-corrective.json
@@ -98,3 +99,31 @@ docs/design-reference/upstream/**
 /docs/quality-lab/quality-report.json
 /docs/quality-lab/quality-run.json
 /docs/quality-lab/acceptance-registry.json
+
+# Exact published release receipts and their archived executed scripts.
+/docs/extensions/reports/goldy-readability-20261130/REPORT.md
+/docs/extensions/reports/social-public-release-20261129/candidate-browser.cjs
+/docs/extensions/reports/social-public-release-20261129/mcp-linux-validation.md
+/docs/extensions/reports/social-public-release-20261129/oauth-fix/consent-browser.cjs
+/docs/extensions/reports/social-public-release-20261129/README.md
+/docs/extensions/reports/ux-release-20261130/combined-browser.mjs
+/docs/extensions/reports/ux-release-20261130/live-browser.mjs
+/docs/extensions/reports/ux-release-20261130/README.md
+
+# Original native browser run output, bound by its published hash manifest.
+/docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/**
+
+# Original failed/baseline inputs and captured final-run source copies.
+/extensions/qa/catalog-admission-20261204/initial-fixture.tsx
+/extensions/qa/catalog-admission-20261204/initial-mock-queries.ts
+/extensions/qa/family-result-clearance-20261204/baseline/family-badge-baseline.mjs
+/extensions/qa/presentation-engine-20261204/browser-final/fixture.ts
+/extensions/qa/presentation-engine-20261204/browser-final/natural-full-show.mjs
+/extensions/qa/presentation-engine-20261204/browser-final/public-export.ts
+/extensions/qa/presentation-engine-20261204/browser-final/server.mjs
+/extensions/qa/presentation-engine-20261204/browser-final/sweep.mjs
+/extensions/qa/preview-label-geometry-20261204/baseline/fixture.ts
+/extensions/qa/preview-label-geometry-20261204/baseline/public-export.ts
+/extensions/qa/preview-label-geometry-20261204/baseline/server.mjs
+/extensions/qa/preview-label-geometry-20261204/geometry-check-initial.mjs
+/extensions/qa/preview-label-geometry-20261204/scoped-layout-patch-initial.css

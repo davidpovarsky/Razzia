@@ -11,6 +11,7 @@ Owned isolated Oracle branch/worktree: codex/tadazz-creem-integration-20261129.
 Windows mirror is an edit staging directory; existing dirty worktrees preserved.
 
 Scoped upstream touch ledger, before edits:
+
 - packages/socket/src/api/extensions/billing-routes.ts: select provider, receive
   signed Creem events, enforce tenant-owned checkout reads and preserve Paddle.
 - packages/socket/src/services/billing.ts: preserve existing game access during

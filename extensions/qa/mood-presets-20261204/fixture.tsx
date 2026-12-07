@@ -19,8 +19,15 @@ import vi from "../../src/locales/vi/extensions.json"
 
 const resources = { de, en, es, fr, he, it, ja, tr, vi }
 await i18next.init({
-  lng: "en", fallbackLng: "en", defaultNS: "extensions",
-  resources: Object.fromEntries(Object.entries(resources).map(([locale, extensions]) => [locale, { extensions }])),
+  lng: "en",
+  fallbackLng: "en",
+  defaultNS: "extensions",
+  resources: Object.fromEntries(
+    Object.entries(resources).map(([locale, extensions]) => [
+      locale,
+      { extensions },
+    ]),
+  ),
   interpolation: { escapeValue: false },
 })
 const players: HTMLAudioElement[] = []
@@ -42,13 +49,25 @@ function Fixture() {
     audio.effects = { "timer-ended": { mode: "mute", volume: 0, loop: false } }
     return {
       audio,
-      perQuestion: { "00000000-0000-4000-8000-000000000001": { audioCues: { answersMusic: { mode: "mute", volume: 0, loop: false } } } },
+      perQuestion: {
+        "00000000-0000-4000-8000-000000000001": {
+          audioCues: { answersMusic: { mode: "mute", volume: 0, loop: false } },
+        },
+      },
     }
   })
   Object.assign(window, {
     moodQa: {
       snapshot: () => structuredClone({ extras, quizzId, fills }),
-      players: () => players.map((player) => ({ paused: player.paused, currentTime: player.currentTime, readyState: player.readyState, src: player.getAttribute("src"), loop: player.loop, volume: player.volume })),
+      players: () =>
+        players.map((player) => ({
+          paused: player.paused,
+          currentTime: player.currentTime,
+          readyState: player.readyState,
+          src: player.getAttribute("src"),
+          loop: player.loop,
+          volume: player.volume,
+        })),
       setGame,
       language: async (locale: string) => {
         document.documentElement.lang = locale
@@ -61,11 +80,23 @@ function Fixture() {
   return (
     <I18nextProvider i18n={i18next}>
       <FixtureEditor.Provider value={{ extras, setExtras, quizzId }}>
-        <PlatformThemeProvider context="platform.studio" appearance="light" dir={locale === "he" ? "rtl" : "ltr"}>
-          <div className="native-editor-shell studio-next relative flex max-w-full flex-col" dir={locale === "he" ? "rtl" : "ltr"} data-mood-locale={locale}>
+        <PlatformThemeProvider
+          context="platform.studio"
+          appearance="light"
+          dir={locale === "he" ? "rtl" : "ltr"}
+        >
+          <div
+            className="native-editor-shell studio-next relative flex max-w-full flex-col"
+            dir={locale === "he" ? "rtl" : "ltr"}
+            data-mood-locale={locale}
+          >
             <div className="studio-next-page bg-muted flex min-w-0 flex-1 flex-col overflow-y-auto p-6 md:p-10">
               <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-                <SoundPackSettings onMoodBackgroundChange={(fill) => setFills((previous) => [...previous, fill])} />
+                <SoundPackSettings
+                  onMoodBackgroundChange={(fill) =>
+                    setFills((previous) => [...previous, fill])
+                  }
+                />
               </div>
             </div>
           </div>

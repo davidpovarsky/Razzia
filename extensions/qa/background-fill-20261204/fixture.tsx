@@ -196,7 +196,11 @@ Object.assign(window, {
         },
         // Preview admission only accepts manager/spectator. The independent
         // renderer update below receives the requested native player role.
-        { role: role === "player" ? "manager" : role, locale: "en", reducedMotion: true },
+        {
+          role: role === "player" ? "manager" : role,
+          locale: "en",
+          reducedMotion: true,
+        },
       )
       const plan = resolveApplicationPreviewPlan(draft)
       if (plan.resolution.kind !== "exact")
