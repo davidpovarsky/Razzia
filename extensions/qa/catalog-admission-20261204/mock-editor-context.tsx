@@ -4,6 +4,7 @@ import {
   showThemeRegistry,
 } from "@razzia/extensions/core"
 const Context = createContext<any>(null)
+
 export function MockEditorProvider({
   children,
 }: {
@@ -44,9 +45,11 @@ export function MockEditorProvider({
         library: { category: "background", tags: ["Evening"], mood: "Calm" },
       },
     ]
+
     return initial
   })
   Object.assign(window.__pickerQA, { extras })
+
   return (
     <Context.Provider
       value={{
@@ -64,4 +67,5 @@ export function MockEditorProvider({
     </Context.Provider>
   )
 }
+
 export const useQuizzEditor = () => useContext(Context)

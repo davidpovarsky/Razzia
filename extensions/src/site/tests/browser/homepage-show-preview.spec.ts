@@ -69,6 +69,7 @@ test("home hero plays all five scenes and keeps the existing primary actions", a
       hero.locator(".homepage-show-fit").evaluateAll((elements) =>
         elements.every((element) => {
           const text = element.querySelector("span")
+
           return (
             !!text &&
             text.scrollHeight <= element.clientHeight + 1 &&

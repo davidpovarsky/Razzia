@@ -15,8 +15,11 @@ page.on("pageerror", (e) => {
   console.log("PAGE ERROR", e.message)
 })
 page.on("response", (r) => {
-  if (r.status() >= 400) issues.push(`${r.status()} ${r.url()}`)
+  if (r.status() >= 400) {
+    issues.push(`${r.status()} ${r.url()}`)
+  }
 })
+
 try {
   await page.goto("http://127.0.0.1:39521/?view=preview&game=the-big-12", {
     waitUntil: "domcontentloaded",

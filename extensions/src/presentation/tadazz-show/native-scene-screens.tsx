@@ -5,6 +5,12 @@ import {
   useThemeVisualSlot,
 } from "../show-themes/context"
 import { FamilyFrame, FamilyMixupEvent } from "../family-mixup/FamilyMixupScene"
+import {
+  SchoolFilesOpening,
+  SchoolFilesWinner,
+  SchoolFilesNativeFrame,
+} from "../school-files/SchoolFilesScene"
+import { SCHOOL_FILES_THEME_VERSION } from "../../core/show-themes/approved-theme-versions"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useTranslation } from "react-i18next"
 import type { ActiveSceneData } from "../../core/studio-timeline-schema"
@@ -30,6 +36,17 @@ function NativeSceneFrame({
     theme.definition.id === "razzia-original"
   ) {
     return children
+  }
+
+  if (
+    theme.definition.id === "school-files" &&
+    theme.definition.version === SCHOOL_FILES_THEME_VERSION
+  ) {
+    return (
+      <SchoolFilesNativeFrame slot={activeSlot}>
+        {children}
+      </SchoolFilesNativeFrame>
+    )
   }
 
   const tone = theme.slots[activeSlot].surfaceTone
@@ -274,6 +291,29 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
+
+  if (
+    theme?.definition.id === "school-files" &&
+    theme.definition.version === SCHOOL_FILES_THEME_VERSION
+  ) {
+    if (scene.kind === "opening") {
+      return (
+        <SchoolFilesOpening
+          title={scene.title}
+          subtitle={scene.subtitle ?? scene.description}
+        />
+      )
+    }
+
+    if (scene.kind === "closing") {
+      return (
+        <SchoolFilesWinner
+          title={scene.title}
+          subtitle={scene.subtitle ?? scene.description}
+        />
+      )
+    }
+  }
 
   if (theme?.definition.id === "family-mixup") {
     return <FamilyMixupEvent scene={scene} />

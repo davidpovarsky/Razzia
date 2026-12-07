@@ -35,6 +35,7 @@ const OriginalAudio = window.Audio
 window.Audio = function RecordingAudio(source?: string) {
   const player = new OriginalAudio(source)
   players.push(player)
+
   return player
 } as typeof Audio
 window.Audio.prototype = OriginalAudio.prototype
@@ -47,6 +48,7 @@ function Fixture() {
     const audio = createPlatformAudioExtras()
     audio.cues.start = { ...audio.cues.start, enabled: false }
     audio.effects = { "timer-ended": { mode: "mute", volume: 0, loop: false } }
+
     return {
       audio,
       perQuestion: {
@@ -77,6 +79,7 @@ function Fixture() {
       },
     },
   })
+
   return (
     <I18nextProvider i18n={i18next}>
       <FixtureEditor.Provider value={{ extras, setExtras, quizzId }}>

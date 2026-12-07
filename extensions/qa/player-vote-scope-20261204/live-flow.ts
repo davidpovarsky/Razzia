@@ -20,6 +20,7 @@ const baseURL = "http://127.0.0.1:33751"
 const expect = baseExpect.configure({ timeout: 20000 })
 const root = path.resolve(import.meta.dirname, "../../..")
 const baseline = process.env.TADAZZ_QA_BASELINE === "1"
+
 if (baseline) {
   assert.equal(
     execFileSync("git", ["rev-parse", "HEAD"], {
@@ -44,6 +45,7 @@ if (baseline) {
     { cwd: root, stdio: "pipe" },
   )
 }
+
 const themeId = process.env.TADAZZ_QA_THEME ?? "tadazz-classic"
 assert(["tadazz-classic", "razzia-original"].includes(themeId))
 const out = path.join(
@@ -94,7 +96,11 @@ for (const [role, page] of [
   const connections = new Map<string, Map<string, (typeof commands)[number]>>()
   const pendingFor = (url: string) => {
     const sid = new URL(url).searchParams.get("sid") ?? "initial-handshake"
-    if (!connections.has(sid)) connections.set(sid, new Map())
+
+    if (!connections.has(sid)) {
+      connections.set(sid, new Map())
+    }
+
     return connections.get(sid)!
   }
   const receive = (
@@ -102,17 +108,28 @@ for (const [role, page] of [
     pending: Map<string, (typeof commands)[number]>,
   ) => {
     const start = text.indexOf("[")
-    if (start < 0) return
+
+    if (start < 0) {
+      return
+    }
+
     if (text.startsWith("43")) {
       const row = pending.get(text.slice(2, start))
+
       if (row) {
         row.ack = JSON.parse(text.slice(start))[0]
         row.ackAt = Date.now()
       }
+
       return
     }
-    if (!text.startsWith("42")) return
+
+    if (!text.startsWith("42")) {
+      return
+    }
+
     const [event, data] = JSON.parse(text.slice(start))
+
     if (
       [
         EVENTS.EXTENSIONS.STATE,
@@ -131,51 +148,75 @@ for (const [role, page] of [
     text: string,
     pending: Map<string, (typeof commands)[number]>,
   ) => {
-    if (!text.startsWith("42")) return
+    if (!text.startsWith("42")) {
+      return
+    }
+
     const start = text.indexOf("[")
-    if (start < 0) return
+
+    if (start < 0) {
+      return
+    }
+
     const [event, data] = JSON.parse(text.slice(start))
+
     if (!(
       (role === "host" && event === EVENTS.EXTENSIONS.COMMAND) ||
       (role === "player" && event === EVENTS.PLAYER.SELECTED_ANSWER)
-    ))
+    )) {
       return
+    }
+
     const ackId = text.slice(2, start)
     const row = { command: data, role, event, at: Date.now(), ackId }
     commands.push(row)
-    if (ackId) pending.set(ackId, row)
+
+    if (ackId) {
+      pending.set(ackId, row)
+    }
   }
   // Native Socket.IO begins with HTTP polling; reconnect snapshots can precede its WebSocket upgrade.
   // Parse only whitelisted game events. Authentication packets are never recorded.
   page.on("request", (request) => {
     const url = new URL(request.url())
+
     if (
       url.pathname.replace(/\/$/u, "") !== "/ws" ||
       url.searchParams.get("transport") !== "polling" ||
       request.method() !== "POST"
-    )
+    ) {
       return
-    for (const packet of (request.postData() ?? "").split("\x1e"))
+    }
+
+    for (const packet of (request.postData() ?? "").split("\x1e")) {
       send(packet, pendingFor(request.url()))
+    }
   })
   page.on("response", (response) => {
     const url = new URL(response.url())
+
     if (
       url.pathname.replace(/\/$/u, "") !== "/ws" ||
       url.searchParams.get("transport") !== "polling" ||
       response.request().method() !== "GET"
-    )
+    ) {
       return
+    }
+
     void response
       .text()
       .then((body) => {
-        for (const packet of body.split("\x1e"))
+        for (const packet of body.split("\x1e")) {
           receive(packet, pendingFor(response.url()))
+        }
       })
       .catch(() => undefined) // An intentionally disconnected long poll may not have a response body.
   })
   page.on("websocket", (socket) => {
-    if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") return
+    if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") {
+      return
+    }
+
     connectionCounts[role] += 1
     const pending = pendingFor(socket.url())
     socket.on("framesent", ({ payload }) => {
@@ -271,19 +312,29 @@ try {
   await host.getByRole("button", { name: "Game settings", exact: true }).click()
   const settings = host.getByRole("dialog")
   const completion = settings.getByTestId("settings-end-on-all-answered")
-  if ((await completion.getAttribute("aria-checked")) === "true")
+
+  if ((await completion.getAttribute("aria-checked")) === "true") {
     await completion.click()
+  }
+
   const auto = settings.getByRole("switch", {
     name: t("game:settings.autoAdvance.label"),
     exact: true,
   })
-  if ((await auto.getAttribute("aria-checked")) === "true") await auto.click()
+
+  if ((await auto.getAttribute("aria-checked")) === "true") {
+    await auto.click()
+  }
+
   await settings.getByRole("button", { name: "Save", exact: true }).click()
   await expect(settings).toBeHidden()
   await joinGame(player, pin, "Owned scoped voter")
   await display.goto(`/display/${gameId}`)
   await host.locator('[data-presentation-action="next"]').click()
-  const firstButton = player.getByRole("button", { name: "1 One", exact: true })
+  const firstButton = player.getByRole("button", {
+    name: "1 One",
+    exact: true,
+  })
   const secondButton = player.getByRole("button", {
     name: "1 Three",
     exact: true,
@@ -292,8 +343,11 @@ try {
   await player.evaluate((voteEvent) => {
     const win = window as any,
       socket = win.__socket
-    if (!socket?.connected)
+
+    if (!socket?.connected) {
       throw new Error("Native player Socket.IO transport is not connected")
+    }
+
     const original = socket.emit
     const fault: any = {
       mode: "normal",
@@ -303,14 +357,17 @@ try {
       voteEvent,
     }
     socket.emit = function (event: string, ...args: any[]) {
-      if (event !== voteEvent || fault.mode === "normal")
+      if (event !== voteEvent || fault.mode === "normal") {
         return original.apply(socket, [event, ...args])
+      }
+
       const mode = fault.mode
       fault.mode = "normal"
       const userAck =
         typeof args.at(-1) === "function" ? args.at(-1) : undefined
       const transportFlags = { ...socket.flags }
       socket.flags = {}
+
       if (mode === "hold-packet") {
         fault.packets.push({
           event,
@@ -319,11 +376,14 @@ try {
           transportFlags,
           result: undefined,
         })
+
         return socket
       }
+
       const entry: any = { payload: args[0], userAck, result: undefined }
       fault.acknowledgements.push(entry)
       socket.flags = transportFlags
+
       return original.call(socket, event, args[0], (...received: any[]) => {
         entry.ackArgs = received
         entry.result = received.length > 1 ? received[1] : received[0]
@@ -344,13 +404,19 @@ try {
     }
     fault.releaseAck = (index: number) => {
       const entry = fault.acknowledgements[index]
-      if (!entry?.result) throw new Error("No authoritative ACK captured")
+
+      if (!entry?.result) {
+        throw new Error("No authoritative ACK captured")
+      }
+
       entry.userAck?.(...entry.ackArgs)
     }
     window.addEventListener("tadazz:sfx", (event: Event) => {
       const detail = (event as CustomEvent).detail
-      if (detail?.name === "answer-submitted")
+
+      if (detail?.name === "answer-submitted") {
         fault.sfx.push({ name: detail.name, identity: detail.identity })
+      }
     })
     win.__qaVoteFault = fault
   }, EVENTS.PLAYER.SELECTED_ANSWER)
@@ -376,6 +442,7 @@ try {
     await confirm.click()
     await expect.poll(() => state()?.epoch).toBeGreaterThan(oldEpoch)
     await expect(secondButton).toBeEnabled()
+
     return { oldEpoch, newEpoch: state().epoch }
   }
 
@@ -407,6 +474,7 @@ try {
     .toBe(true)
   const delayedPacket = await player.evaluate(() => {
     const row = (window as any).__qaVoteFault.packets[0]
+
     return { payload: row.payload, result: row.result }
   })
   check(
@@ -424,7 +492,11 @@ try {
   // Exercise the real Socket.IO disconnected send buffer through an ordinary answer click.
   await player.evaluate(() => (window as any).__socket.disconnect())
   const offlineEnabled = await secondButton.isEnabled()
-  if (offlineEnabled) await secondButton.click()
+
+  if (offlineEnabled) {
+    await secondButton.click()
+  }
+
   const bufferedVotes = await player.evaluate(
     (event) =>
       (window as any).__socket.sendBuffer.filter(
@@ -494,7 +566,11 @@ try {
   await player.screenshot({
     path: path.join(out, "after-delayed-ack-new-epoch.png"),
   })
-  if (!enabledAfterOldAck) await player.reload()
+
+  if (!enabledAfterOldAck) {
+    await player.reload()
+  }
+
   await expect(secondButton).toBeEnabled()
 
   if (!baseline) {
@@ -553,6 +629,7 @@ try {
   await expect
     .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
     .toBe(1)
+
   if (!baseline) {
     await expect
       .poll(() =>
@@ -565,6 +642,7 @@ try {
       { currentSfxBefore, currentSfxAfter: currentSfxBefore + 1 },
     )
   }
+
   const priorResults = observations.player.filter(
     (row) =>
       row.event === EVENTS.GAME.STATUS && row.data.name === STATUS.SHOW_RESULT,
@@ -671,5 +749,8 @@ try {
       errors,
     }),
   )
-  if (receipt.status !== "passed") process.exitCode = 1
+
+  if (receipt.status !== "passed") {
+    process.exitCode = 1
+  }
 }

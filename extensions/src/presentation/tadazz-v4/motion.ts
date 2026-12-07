@@ -976,11 +976,14 @@ export class TadazzV4Motion {
     )
 
     if (hasResults) {
-      const cards = all(this.root(), ".choice-slot")
+      const cards = all(
+        this.root(),
+        ".choice-slot, .photo-option[data-v4-choice]",
+      )
       const percentages = percentagesFor(data, cards.length)
       const showPercentages = data.showPercentages !== false
       cards.forEach((slot, i) => {
-        const number = query(slot, ".result-percentage")
+        const number = query(slot, ".result-percentage, .photo-choice-result")
         const track = query(slot, ".result-track")
         const fill = query(slot, ".result-track-fill")
         const target = Math.round(percentages[i] || 0)
@@ -996,7 +999,7 @@ export class TadazzV4Motion {
         }
 
         if (fill) {
-          fill.style.transform = `scaleX(${Math.max(0.003, (percentages[i] || 0) / 100)})`
+          fill.style.transform = `scaleX(${(percentages[i] || 0) / 100})`
           fill.style.transformOrigin = "left center"
         }
       })
@@ -1041,7 +1044,7 @@ export class TadazzV4Motion {
 
   private results(data: TadazzV4Data) {
     const root = this.root()
-    const cards = all(root, ".choice-slot")
+    const cards = all(root, ".choice-slot, .photo-option[data-v4-choice]")
     const percentages = percentagesFor(data, cards.length)
     const winners = new Set(topIndicesFor(data, cards.length))
     const quiz = data.mode === "quiz" && Boolean(data.solutions?.length)
@@ -1075,7 +1078,7 @@ export class TadazzV4Motion {
     }
     const paint = (progress: number, labelProgress = progress) => {
       cards.forEach((slot, i) => {
-        const number = query(slot, ".result-percentage")
+        const number = query(slot, ".result-percentage, .photo-choice-result")
         const track = query(slot, ".result-track")
         const fill = query(slot, ".result-track-fill")
 

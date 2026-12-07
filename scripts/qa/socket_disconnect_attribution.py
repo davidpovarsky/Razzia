@@ -10,7 +10,8 @@ import stat
 
 import socket_shutdown_observation as original
 
-PROFILE = "tql-disconnect-attribution-df020f03-v1"
+LEGACY_PROFILE = "tql-disconnect-attribution-df020f03-v1"
+PROFILE = "tql-disconnect-attribution-47ccfbdf-v2"
 MAX_RECORDS = 64
 MAX_RECORD_BYTES = 4096
 MAX_BYTES = 262144
@@ -22,11 +23,25 @@ LABELS = (
 )
 HASH_FIELDS = ("collectorSha256", "fixtureSha256", "targetProfileSha256", "pinProfileSha256")
 IDENTITY_FIELDS = ("sourceCommit", "runId", "pid", "parentPid") + HASH_FIELDS
-FIELDS = set(IDENTITY_FIELDS) | {
+LEGACY_FIELDS = set(IDENTITY_FIELDS) | {
     "schemaVersion", "profile", "sequence", "stage", "triggerMask", "at",
     "monotonicNs", "priorRecordSha256", "completedDisconnectCallbacks", "managerCallsCompleted",
     "rows", "openLabels", "completedWrites", "cpuMicros", "rssBytes", "errorCode",
 }
+FIELDS = LEGACY_FIELDS | {"recipientRows"}
+RECIPIENT_GROUPS = (
+    "game:totalPlayers", "extensions:state", "other-broadcast",
+    "unscoped-apply-or-encode",
+)
+RECIPIENT_FIELDS = (
+    "broadcastEntered", "broadcastReturned", "broadcastThrew",
+    "encodeEntered", "encodeReturned", "encodeThrew",
+    "applyEntered", "applyReturned", "applyThrew",
+    "recipientEntered", "recipientReturned", "recipientThrew",
+    "zeroVisitBroadcastReturned", "positiveVisitBroadcastReturned",
+    "noApplyBroadcastReturned", "callbackWrapperAllocations",
+    "maxRecipientsPerBroadcast",
+)
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DECIMAL = re.compile(r"(?:0|[1-9][0-9]{0,23})")
 
@@ -79,11 +94,48 @@ def identity_valid(identity):
                 "EXPECTED_HASH")
 
 
-def validate_row(record, index, expected, previous, prior_line):
-    require(isinstance(record, dict) and set(record) == FIELDS, "RECORD_FIELDS")
-    require(type(record["schemaVersion"]) is int and record["schemaVersion"] == 1,
+def validate_recipients(record, previous, numeric):
+    rows = record["recipientRows"]
+    require(isinstance(rows, list) and len(rows) == len(RECIPIENT_GROUPS),
+            "RECIPIENT_GROUP_COUNT")
+    for index, row in enumerate(rows):
+        require(isinstance(row, list) and len(row) == len(RECIPIENT_FIELDS)
+                and all(integer(value) for value in row), "RECIPIENT_COUNTERS")
+        for start in (0, 3, 6, 9):
+            require(row[start] == row[start + 1] + row[start + 2],
+                    "RECIPIENT_COMPLETION_COUNT")
+        require(sum(row[12:15]) == row[1], "RECIPIENT_BROADCAST_OUTCOMES")
+        require(row[12] + row[13] <= row[6], "RECIPIENT_BROADCAST_WITHOUT_APPLY")
+        require(row[15] == row[6], "RECIPIENT_WRAPPER_COUNT")
+        require(row[13] == 0 or row[16] > 0, "POSITIVE_RECIPIENT_MAXIMUM")
+        require(row[13] <= row[9] and row[16] <= row[9],
+                "RECIPIENT_VISIT_RELATION")
+        require(row[6] > 0 or row[9] == 0, "RECIPIENT_WITHOUT_APPLY")
+        require(row[0] > 0 or all(row[field] == 0 for field in (12, 13, 14, 16)),
+                "RECIPIENT_WITHOUT_BROADCAST")
+        if index == 3:
+            require(all(row[field] == 0 for field in (0, 1, 2, 12, 13, 14, 16)),
+                    "UNSCOPED_BROADCAST_COUNTER")
+        if previous is None:
+            require(all(value == 0 for value in row), "READY_RECIPIENT_COUNTERS")
+        else:
+            require(all(value >= old for value, old in
+                        zip(row, previous["recipientRows"][index])),
+                    "RECIPIENT_COUNTER_REVERSED")
+    for field in range(3):
+        require(sum(row[field] for row in rows) == numeric[6][field],
+                "RECIPIENT_BROADCAST_SPAN_MISMATCH")
+        require(sum(row[3 + field] for row in rows) == numeric[7][field],
+                "RECIPIENT_ENCODE_SPAN_MISMATCH")
+
+
+def validate_row(record, index, expected, previous, prior_line, profile=PROFILE):
+    legacy = profile == LEGACY_PROFILE
+    require(isinstance(record, dict) and set(record) == (LEGACY_FIELDS if legacy else FIELDS),
+            "RECORD_FIELDS")
+    require(type(record["schemaVersion"]) is int and record["schemaVersion"] == (1 if legacy else 2),
             "RECORD_SCHEMA")
-    require(record["profile"] == PROFILE, "PROFILE_MISMATCH")
+    require(record["profile"] == profile, "PROFILE_MISMATCH")
     for field in IDENTITY_FIELDS:
         require(type(record[field]) is type(expected[field])
                 and record[field] == expected[field], "RECORD_IDENTITY_MISMATCH")
@@ -121,6 +173,8 @@ def validate_row(record, index, expected, previous, prior_line):
                 "SPAN_DURATION_RELATION")
         require(entered > 0 or (inclusive == exclusive == maximum == 0), "EMPTY_SPAN_TIME")
         numeric.append([entered, returned, threw, inclusive, exclusive, maximum])
+    if not legacy:
+        validate_recipients(record, previous, numeric)
     require(integer(record["completedDisconnectCallbacks"])
             and record["completedDisconnectCallbacks"] == numeric[0][0], "DISCONNECT_COUNT")
     require(integer(record["managerCallsCompleted"]) and record["managerCallsCompleted"] == numeric[15][0],
@@ -164,10 +218,11 @@ def validate_row(record, index, expected, previous, prior_line):
     return {**record, "_numeric": numeric}
 
 
-def parse_chain(raw, expected, original_exit):
+def parse_chain(raw, expected, original_exit, profile=PROFILE):
     """Return only a validated prefix. A final record never assigns the unmeasured tail."""
     result = {
-        "schemaVersion": 1,
+        "schemaVersion": 1 if profile == LEGACY_PROFILE else 2,
+        "profile": profile,
         "diagnosticOnly": True,
         "status": "INCOMPLETE",
         "originalAcceptanceOverridden": False,
@@ -184,6 +239,7 @@ def parse_chain(raw, expected, original_exit):
     }
     parsed = []
     try:
+        require(profile in (LEGACY_PROFILE, PROFILE), "EXPECTED_PROFILE")
         identity_valid(expected)
         require(isinstance(original_exit, dict)
                 and set(original_exit) == {"code", "signal"}
@@ -200,7 +256,7 @@ def parse_chain(raw, expected, original_exit):
         for index, line in enumerate(lines):
             require(line.endswith(b"\n"), "PARTIAL_LAST_WRITE")
             require(0 < len(line) <= MAX_RECORD_BYTES, "RECORD_BYTE_CAP")
-            record = validate_row(decode(line), index, expected, previous, prior_line)
+            record = validate_row(decode(line), index, expected, previous, prior_line, profile)
             parsed.append(record)
             previous = record
             prior_line = line
@@ -241,6 +297,15 @@ def parse_chain(raw, expected, original_exit):
             }
             for label, row in zip(LABELS, last["_numeric"])
         ]
+        if profile == PROFILE:
+            result["recipientCounts"] = [
+                {"eventGroup": group, **dict(zip(RECIPIENT_FIELDS, row))}
+                for group, row in zip(RECIPIENT_GROUPS, last["recipientRows"])
+            ]
+            result["recipientIntervals"] = []
+            result["recipientVisitsProveTransportDelivery"] = False
+            result["eventGroupIdentifiesRecipientRole"] = False
+            result["recipientBookkeepingSeparatelyTimed"] = False
         for before, after in zip(parsed, parsed[1:]):
             elapsed = duration(after["monotonicNs"]) - duration(before["monotonicNs"])
             exclusive = sum(b[4] - a[4] for a, b in zip(before["_numeric"], after["_numeric"]))
@@ -256,6 +321,19 @@ def parse_chain(raw, expected, original_exit):
                 ],
                 "rssBytesAtEnd": after["rssBytes"],
             })
+            if profile == PROFILE:
+                result["recipientIntervals"].append({
+                    "fromSequence": before["sequence"],
+                    "toSequence": after["sequence"],
+                    "events": [
+                        {"eventGroup": group,
+                         **{field: b - a for field, a, b in
+                            zip(RECIPIENT_FIELDS[:-1], old[:-1], current[:-1])},
+                         "maxRecipientsPerBroadcastAtEnd": current[-1]}
+                        for group, old, current in zip(
+                            RECIPIENT_GROUPS, before["recipientRows"], after["recipientRows"])
+                    ],
+                })
     result["limits"] = [
         "Completed spans only; no claim to account for the final call/batch or all teardown time.",
         "Nested inclusive durations must not be added; exclusive sums avoid that double count.",
@@ -267,10 +345,18 @@ def parse_chain(raw, expected, original_exit):
         "CPU values are process-wide; unassigned time is not attributed to SQLite or event-loop backlog.",
         "Original gameplay/5000ms normal-shutdown verdict remains authoritative and unchanged.",
     ]
+    if profile == PROFILE:
+        result["limits"].extend([
+            "Recipient counts are actual adapter.apply callback invocations, not packet delivery acknowledgements.",
+            "Only fixed event names are classified; extensions:state does not identify a manager versus public recipient.",
+            "Counter wrappers and bookkeeping add unmeasured overhead inside parent spans; callback counts and completed writes do not quantify it.",
+            "Activity.enqueue spans include validation and statement work; only BEGIN/COMMIT/ROLLBACK are separately timed SQL spans.",
+            "Recipient counters cover the validated prefix only; interrupted callbacks and unparsed tail have unknown counts.",
+        ])
     return result
 
 
-def assess(driver_raw, server_raw, attribution_raw, source, observer_sha, hashes):
+def assess(driver_raw, server_raw, attribution_raw, source, observer_sha, hashes, profile=PROFILE):
     try:
         require(isinstance(source, str) and original.SHA.fullmatch(source), "EXPECTED_SOURCE")
         require(isinstance(observer_sha, str) and DIGEST.fullmatch(observer_sha), "EXPECTED_OBSERVER_HASH")
@@ -284,7 +370,7 @@ def assess(driver_raw, server_raw, attribution_raw, source, observer_sha, hashes
             "parentPid": driver["parentPid"],
             **hashes,
         }
-        result = parse_chain(attribution_raw, expected, driver["originalExit"])
+        result = parse_chain(attribution_raw, expected, driver["originalExit"], profile)
         if result["validPrefixRecords"]:
             require(duration(result["firstMonotonicNs"]) <= original.event_clock(server[0]),
                     "READY_AFTER_ORIGINAL_ARMING")
@@ -331,6 +417,7 @@ def main():
     parser.add_argument("--fixture-sha256", required=True)
     parser.add_argument("--targets-sha256", required=True)
     parser.add_argument("--pin-profile-sha256", required=True)
+    parser.add_argument("--profile", choices=(LEGACY_PROFILE, PROFILE), default=PROFILE)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
@@ -343,7 +430,7 @@ def main():
                 "fixtureSha256": args.fixture_sha256,
                 "targetProfileSha256": args.targets_sha256,
                 "pinProfileSha256": args.pin_profile_sha256,
-            },
+            }, args.profile,
         )
     except (AttributionError, OSError) as error:
         result = {

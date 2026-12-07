@@ -23,7 +23,11 @@ await build({
   },
 })
 const result = spawnSync("node", [bundle], { encoding: "utf8" })
-if (result.status !== 0) throw new Error(result.stderr)
+
+if (result.status !== 0) {
+  throw new Error(result.stderr)
+}
+
 await writeFile(path.join(here, "inventory-declarations.json"), result.stdout)
 console.log(
   JSON.stringify({ source, rows: JSON.parse(result.stdout).items.length }),

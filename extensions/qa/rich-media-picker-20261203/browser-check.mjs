@@ -22,13 +22,14 @@ for (const locale of ["en", "he", "fr", "de", "es", "it", "ja", "tr", "vi"]) {
       ),
     ),
   }
-  for (const ns of ["common", "quizz", "errors"])
+  for (const ns of ["common", "quizz", "errors"]) {
     resources[locale][ns] = JSON.parse(
       await readFile(
         path.join(root, "packages/web/src/locales", locale, ns + ".json"),
         "utf8",
       ),
     )
+  }
 }
 await writeFile(
   path.join(here, "fixture-locales.json"),
@@ -116,11 +117,12 @@ wav.writeUInt16LE(2, 32)
 wav.writeUInt16LE(16, 34)
 wav.write("data", 36)
 wav.writeUInt32LE(wav.length - 44, 40)
-for (let i = 0; i < Math.floor(samples); i++)
+for (let i = 0; i < Math.floor(samples); i++) {
   wav.writeInt16LE(
     Math.round(Math.sin((i * 2 * Math.PI * 220) / sampleRate) * 900),
     44 + i * 2,
   )
+}
 const background =
   '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><defs><linearGradient id="g"><stop stop-color="#172554"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/><circle cx="1000" cy="150" r="80" fill="#c4b5fd"/></svg>'
 const site =
@@ -130,29 +132,40 @@ const server = createServer(async (req, res) => {
   if (!["GET", "HEAD"].includes(req.method)) {
     res.writeHead(405)
     res.end()
+
     return
   }
+
   const url = new URL(req.url, "http://127.0.0.1")
+
   if (url.pathname === "/media/broken.wav") {
     res.writeHead(404)
     res.end()
+
     return
   }
+
   if (url.pathname.startsWith("/media/") && url.pathname.endsWith(".wav")) {
-    if (url.pathname === "/media/slow.wav")
+    if (url.pathname === "/media/slow.wav") {
       await new Promise((resolve) => setTimeout(resolve, 1600))
+    }
+
     res.writeHead(200, {
       "Content-Type": "audio/wav",
       "Content-Length": wav.length,
     })
     res.end(wav)
+
     return
   }
+
   if (url.pathname === "/media/background.svg") {
     res.writeHead(200, { "Content-Type": "image/svg+xml" })
     res.end(background)
+
     return
   }
+
   if (url.pathname === "/fixture.js" || url.pathname === "/fixture.css") {
     res.writeHead(200, {
       "Content-Type": url.pathname.endsWith(".js")
@@ -160,13 +173,16 @@ const server = createServer(async (req, res) => {
         : "text/css",
     })
     res.end(await readFile(path.join(output, path.basename(url.pathname))))
+
     return
   }
+
   if (
     url.pathname.startsWith("/tadazz-show/") ||
     url.pathname.startsWith("/sounds/")
   ) {
     const filename = path.resolve(site, "." + url.pathname)
+
     if (filename.startsWith(site + path.sep) && existsSync(filename)) {
       const extension = path.extname(filename)
       res.writeHead(200, {
@@ -181,12 +197,16 @@ const server = createServer(async (req, res) => {
           }[extension] ?? "application/octet-stream",
       })
       res.end(await readFile(filename))
+
       return
     }
+
     res.writeHead(404)
     res.end()
+
     return
   }
+
   res.writeHead(200, { "Content-Type": "text/html" })
   res.end(
     '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/fixture.css"/></head><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
@@ -227,6 +247,7 @@ const active = () =>
       (audio) => !audio.paused && !audio.ended && audio.currentTime > 0.05,
     ),
   )
+
 try {
   await page.goto(origin)
   await page.locator("#open-picker").click()
@@ -255,7 +276,9 @@ try {
   const volume = page.getByRole("slider", { name: "Preview volume" })
   await volume.focus()
   await volume.press("Home")
-  for (let i = 0; i < 5; i++) await volume.press("ArrowRight")
+  for (let i = 0; i < 5; i++) {
+    await volume.press("ArrowRight")
+  }
   await page.getByRole("button", { name: "Mute", exact: true }).click()
   assert.equal(
     await page.evaluate(() => window.__pickerQA.observed.at(-1).volume),

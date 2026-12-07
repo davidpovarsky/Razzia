@@ -21,11 +21,12 @@ const results: any = {
 }
 page.on("pageerror", (e) => results.errors.push(e.message))
 page.on("response", (r) => {
-  if (r.status() >= 400 && !r.url().endsWith("/branding/theme.json"))
+  if (r.status() >= 400 && !r.url().endsWith("/branding/theme.json")) {
     results.httpErrors.push({
       status: r.status(),
       path: new URL(r.url()).pathname,
     })
+  }
 })
 const record = (name: string, details: any = {}) => {
   results.checks.push({ name, status: "PASS", ...details })
@@ -34,11 +35,16 @@ const record = (name: string, details: any = {}) => {
 }
 async function panel(id: string) {
   const panel = page.getByTestId(`editor-panel-${id}`)
-  if (!(await panel.isVisible()))
+
+  if (!(await panel.isVisible())) {
     await page.getByTestId(`editor-panel-toggle-${id}`).click()
+  }
+
   await expect(panel).toBeVisible()
+
   return panel
 }
+
 try {
   const address = `tql-product-${Date.now()}@example.invalid`
   const password = "Synthetic-only-product-passphrase"

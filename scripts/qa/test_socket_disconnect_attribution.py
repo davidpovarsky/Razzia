@@ -28,7 +28,7 @@ OBSERVER = "f" * 64
 def records():
     empty = [[0, 0, 0, "0", "0", "0"] for _ in probe.LABELS]
     ready = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "profile": probe.PROFILE,
         **EXPECTED,
         "sequence": 0,
@@ -40,6 +40,8 @@ def records():
         "completedDisconnectCallbacks": 0,
         "managerCallsCompleted": 0,
         "rows": empty,
+        "recipientRows": [[0] * len(probe.RECIPIENT_FIELDS)
+                          for _ in probe.RECIPIENT_GROUPS],
         "openLabels": [],
         "completedWrites": [0, "0", "0"],
         "cpuMicros": [100, 100],
@@ -73,6 +75,18 @@ def encode(values):
 def assess(values=None, exit_value=None):
     return probe.parse_chain(encode(records() if values is None else values),
                              EXPECTED, NORMAL if exit_value is None else exit_value)
+
+
+def recipient_records():
+    values = records()
+    count = [2, 2, 0, 2, 2, 0, 2, 2, 0, 2, 2, 0, 1, 1, 0, 2, 2]
+    state = [1, 1, 0, 1, 1, 0, 1, 1, 0, 2, 2, 0, 0, 1, 0, 1, 2]
+    for row in values[1:]:
+        row["rows"][6] = [3, 3, 0, "30", "20", "10"]
+        row["rows"][7] = [3, 3, 0, "10", "10", "5"]
+        row["recipientRows"][0] = list(count)
+        row["recipientRows"][1] = list(state)
+    return values
 
 
 def original_observation(exit_value=None, stages=8):
@@ -137,6 +151,109 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(result["intervals"][0]["completedDiagnosticWriteNs"], "7")
         self.assertEqual(result["intervals"][0]["unassignedNs"], str(4900 - 320 - 7))
         self.assertEqual(result["originalExit"], NORMAL)
+
+    def test_recipient_counts_distinguish_zero_union_and_visits_without_delivery_claim(self):
+        result = assess(recipient_records())
+        self.assertEqual(result["status"], "RECORDED_WITH_LIMITS")
+        count, state, other, unscoped = result["recipientCounts"]
+        self.assertEqual(count["broadcastReturned"], 2)
+        self.assertEqual(count["zeroVisitBroadcastReturned"], 1)
+        self.assertEqual(count["recipientEntered"], 2)
+        self.assertEqual(state["recipientEntered"], 2)
+        self.assertEqual(state["positiveVisitBroadcastReturned"], 1)
+        self.assertEqual(other["recipientEntered"], 0)
+        self.assertEqual(unscoped["recipientEntered"], 0)
+        self.assertEqual(result["recipientIntervals"][0]["events"][0]["recipientEntered"], 2)
+        self.assertEqual(result["recipientIntervals"][1]["events"][0]["recipientEntered"], 0)
+        self.assertFalse(result["recipientVisitsProveTransportDelivery"])
+        self.assertFalse(result["eventGroupIdentifiesRecipientRole"])
+        self.assertFalse(result["recipientBookkeepingSeparatelyTimed"])
+
+    def test_legacy_v1_remains_readable_only_with_explicit_matching_profile(self):
+        values = records()
+        for row in values:
+            row["schemaVersion"] = 1
+            row["profile"] = probe.LEGACY_PROFILE
+            del row["recipientRows"]
+        result = probe.parse_chain(encode(values), EXPECTED, NORMAL, probe.LEGACY_PROFILE)
+        self.assertEqual(result["status"], "RECORDED_WITH_LIMITS")
+        self.assertEqual(result["knownCompletedWriteNs"], "14")
+        self.assertNotIn("recipientCounts", result)
+        self.incomplete(probe.parse_chain(encode(values), EXPECTED, NORMAL), "RECORD_FIELDS")
+
+    def test_missing_unknown_boolean_or_extra_recipient_fields_fail_closed(self):
+        for change, error in (
+            (lambda row: row.pop("recipientRows"), "RECORD_FIELDS"),
+            (lambda row: row["recipientRows"].pop(), "RECIPIENT_GROUP_COUNT"),
+            (lambda row: row["recipientRows"][0].append(0), "RECIPIENT_COUNTERS"),
+            (lambda row: row["recipientRows"][0].__setitem__(0, True), "RECIPIENT_COUNTERS"),
+        ):
+            with self.subTest(error=error):
+                values = recipient_records()
+                change(values[1])
+                self.incomplete(assess(values), error)
+
+    def test_recipient_triplets_and_outcomes_require_completed_counts(self):
+        for field, value, error in (
+            (11, 1, "RECIPIENT_COMPLETION_COUNT"),
+            (12, 2, "RECIPIENT_BROADCAST_OUTCOMES"),
+            (15, 1, "RECIPIENT_WRAPPER_COUNT"),
+            (16, 3, "RECIPIENT_VISIT_RELATION"),
+        ):
+            with self.subTest(field=field):
+                values = recipient_records()
+                values[1]["recipientRows"][0][field] = value
+                self.incomplete(assess(values), error)
+
+    def test_recipient_counts_bind_to_original_broadcast_and_encode_spans(self):
+        for span, error in ((6, "RECIPIENT_BROADCAST_SPAN_MISMATCH"),
+                            (7, "RECIPIENT_ENCODE_SPAN_MISMATCH")):
+            with self.subTest(span=span):
+                values = recipient_records()
+                values[1]["rows"][span][:3] = [4, 4, 0]
+                self.incomplete(assess(values), error)
+
+    def test_rehashed_broadcast_outcomes_require_actual_apply_and_positive_maximum(self):
+        for replacement, error in (
+            ([2, 2, 0, 2, 2, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1],
+             "RECIPIENT_BROADCAST_WITHOUT_APPLY"),
+            ([1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+             "RECIPIENT_BROADCAST_WITHOUT_APPLY"),
+            ([2, 2, 0, 2, 2, 0, 2, 2, 0, 2, 2, 0, 1, 1, 0, 2, 0],
+             "POSITIVE_RECIPIENT_MAXIMUM"),
+        ):
+            with self.subTest(error=error, replacement=replacement):
+                values = recipient_records()
+                values[1]["recipientRows"][0] = replacement
+                for span, offset in ((6, 0), (7, 3)):
+                    values[1]["rows"][span][:3] = [
+                        sum(row[offset + field] for row in values[1]["recipientRows"])
+                        for field in range(3)
+                    ]
+                self.incomplete(assess(values), error)
+
+    def test_rehashed_reversed_recipient_counter_is_still_rejected(self):
+        values = recipient_records()
+        values[-1]["recipientRows"][0][9:11] = [1, 1]
+        values[-1]["recipientRows"][0][16] = 1
+        self.incomplete(assess(values), "RECIPIENT_COUNTER_REVERSED")
+
+    def test_unscoped_apply_cannot_be_relabelled_as_a_completed_broadcast(self):
+        values = recipient_records()
+        values[1]["recipientRows"][3] = list(values[1]["recipientRows"][1])
+        self.incomplete(assess(values), "UNSCOPED_BROADCAST_COUNTER")
+
+    def test_recipient_prefix_survives_kill_without_zero_for_unknown_tail(self):
+        values = recipient_records()
+        result = assess(values[:2], KILLED)
+        self.incomplete(result, "FINAL_RECORD_MISSING")
+        self.assertEqual(result["recipientCounts"][0]["recipientEntered"], 2)
+        self.assertTrue(result["unfinishedOrRejectedWriteMayExist"])
+        self.assertFalse(result["completeTeardownAttribution"])
+        fault = copy.deepcopy(result)
+        fault["recipientCounts"][0]["recipientEntered"] = 0
+        with self.assertRaises(AssertionError):
+            self.assertEqual(fault["recipientCounts"][0]["recipientEntered"], 2)
 
     def test_killed_child_preserves_prefix_without_manufacturing_final(self):
         result = assess(records()[:2], KILLED)

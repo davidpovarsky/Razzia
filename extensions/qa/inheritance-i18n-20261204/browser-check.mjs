@@ -75,6 +75,7 @@ async function moduleFile(base) {
   ]) {
     try {
       await access(candidate)
+
       return candidate
     } catch {}
   }
@@ -84,9 +85,11 @@ const plugin = {
   name: "synthetic-editor-context-only",
   setup(builder) {
     builder.onResolve({ filter: /.*/ }, async (args) => {
-      if (Object.hasOwn(aliases, args.path))
+      if (Object.hasOwn(aliases, args.path)) {
         return { path: args.path, namespace: "fixture-context" }
-      if (args.path.startsWith("@razzia/extensions/"))
+      }
+
+      if (args.path.startsWith("@razzia/extensions/")) {
         return {
           path: await moduleFile(
             join(
@@ -96,7 +99,9 @@ const plugin = {
             ),
           ),
         }
-      if (args.path.startsWith("@razzia/web/"))
+      }
+
+      if (args.path.startsWith("@razzia/web/")) {
         return {
           path: await moduleFile(
             join(
@@ -106,14 +111,19 @@ const plugin = {
             ),
           ),
         }
+      }
+
       if (!args.path.startsWith(".") && !args.path.startsWith("/")) {
-        if (/^react(?:-dom)?(?:\/.*)?$/.test(args.path))
+        if (/^react(?:-dom)?(?:\/.*)?$/.test(args.path)) {
           return { path: dependenciesRequire.resolve(args.path) }
+        }
+
         if (args.importer.startsWith("/")) {
           try {
             return { path: createRequire(args.importer).resolve(args.path) }
           } catch {}
         }
+
         return { path: dependenciesRequire.resolve(args.path) }
       }
     })
@@ -156,8 +166,11 @@ const errors = [],
   checks = []
 let success = false
 const assert = (pass, message) => {
-  if (!pass) throw new Error(message)
+  if (!pass) {
+    throw new Error(message)
+  }
 }
+
 try {
   server = createServer((request, response) => {
     response.setHeader(
@@ -181,13 +194,18 @@ try {
         .request()
         .url()
         .startsWith(origin + "/")
-    )
+    ) {
       return route.continue()
+    }
+
     blocked.push(route.request().url())
+
     return route.abort()
   })
   for (const locale of locales) {
-    await page.goto(origin + "/?locale=" + locale, { waitUntil: "networkidle" })
+    await page.goto(origin + "/?locale=" + locale, {
+      waitUntil: "networkidle",
+    })
     const expected = dictionaries[locale].themes.designInheritance
     const trigger = page.getByTestId("studio-card-inheritance")
     await trigger.waitFor({ state: "visible" })
@@ -206,11 +224,14 @@ try {
         .count()) === 1,
       locale + " visible label",
     )
-    if (locale !== "en")
+
+    if (locale !== "en") {
       assert(
         expected.label !== dictionaries.en.themes.designInheritance.label,
         locale + " English fallback",
       )
+    }
+
     await trigger.focus()
     await trigger.press("Space")
     const list = page.getByRole("listbox")
@@ -255,7 +276,9 @@ try {
       await trigger.evaluate((element) => document.activeElement === element),
       locale + " focus restoration",
     )
-    await page.screenshot({ path: join(evidence, locale + "-independent.png") })
+    await page.screenshot({
+      path: join(evidence, locale + "-independent.png"),
+    })
     await trigger.press("Enter")
     await list.waitFor()
     await page.keyboard.press("Home")
@@ -300,7 +323,11 @@ try {
   errors.push(String(error?.stack ?? error))
 } finally {
   await browser?.close()
-  if (server) await new Promise((resolve) => server.close(resolve))
+
+  if (server) {
+    await new Promise((resolve) => server.close(resolve))
+  }
+
   const checkedFiles = await Promise.all(
     hashes.map(async (entry) => ({
       ...entry,
@@ -311,10 +338,12 @@ try {
           .digest("hex"),
     })),
   )
+
   if (checkedFiles.some((item) => !item.unchanged)) {
     success = false
     errors.push("Source changed during run")
   }
+
   await writeFile(
     join(evidence, "result.json"),
     JSON.stringify(
@@ -332,7 +361,11 @@ try {
     ),
   )
 }
+
 console.log(
   JSON.stringify({ success, locales: checks.length, errors, evidence }),
 )
-if (!success) process.exitCode = 1
+
+if (!success) {
+  process.exitCode = 1
+}

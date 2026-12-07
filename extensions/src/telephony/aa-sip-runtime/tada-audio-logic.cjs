@@ -52,7 +52,9 @@ function isDigit(v) {
 }
 
 function syncServerState(s, serverState) {
-  if (!serverState || typeof serverState !== "object") return
+  if (!serverState || typeof serverState !== "object") {
+    return
+  }
 
   if (serverState.rosterPlayerId) {
     s.rosterPlayerId = serverState.rosterPlayerId
@@ -255,9 +257,13 @@ function event(s, keyValue, current, options = {}) {
 }
 
 function newQuestion(s, epoch) {
-  if (!Number.isSafeInteger(epoch) || epoch < 1) throw new Error("bad epoch")
+  if (!Number.isSafeInteger(epoch) || epoch < 1) {
+    throw new Error("bad epoch")
+  }
 
-  if (s.questionEpoch === epoch) return false
+  if (s.questionEpoch === epoch) {
+    return false
+  }
 
   s.questionEpoch = epoch
   s.answered = false

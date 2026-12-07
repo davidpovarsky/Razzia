@@ -50,7 +50,11 @@ function Fixture({ phase }: { phase: string }) {
   })
   useLayoutEffect(() => {
     const key = layoutKey.current
-    if (!key) return
+
+    if (!key) {
+      return
+    }
+
     layoutKey.current = null
     target.current!.dispatchEvent(
       new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
@@ -69,6 +73,7 @@ function Fixture({ phase }: { phase: string }) {
       }
     },
   }
+
   return (
     <div
       ref={target}

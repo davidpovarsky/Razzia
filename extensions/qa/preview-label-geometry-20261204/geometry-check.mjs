@@ -72,6 +72,7 @@ report.inheritedSource = affectedFiles.map((file) => {
     cwd: root,
   })
   assert.equal(hash(old), hash(now))
+
   return { file, baselineSha256: hash(old), candidateSha256: hash(now) }
 })
 const browser = await (engine === "webkit" ? webkit : chromium).launch(
@@ -98,6 +99,7 @@ const screenshot = async (page, name, evidence) => {
     bytes: bytes.length,
   }
   report.screenshots.push(item)
+
   return item.file
 }
 async function open(server, game, viewport) {
@@ -110,13 +112,16 @@ async function open(server, game, viewport) {
   )
   await page.route("**/*", (route) => {
     const req = route.request()
+
     if (
       !["GET", "HEAD"].includes(req.method()) ||
       new URL(req.url()).origin !== server.origin
     ) {
       report.blockedRequests.push({ method: req.method(), url: req.url() })
+
       return route.abort()
     }
+
     return route.continue()
   })
   await page.goto(server.origin + "/?game=" + game, {
@@ -128,6 +133,7 @@ async function open(server, game, viewport) {
     null,
     { timeout: 120_000 },
   )
+
   return page
 }
 async function seek(page, index) {
@@ -141,6 +147,7 @@ async function seek(page, index) {
   await page.waitForFunction(
     (index) => {
       const view = window.fullPreviewQA.inspect()
+
       return (
         view.index === index &&
         view.native?.ready === "true" &&
@@ -163,6 +170,7 @@ async function state(page) {
       shadow = document.querySelector("#stage").shadowRoot
     const box = (element) => {
       const r = element.getBoundingClientRect()
+
       return {
         x: r.x,
         y: r.y,
@@ -172,6 +180,7 @@ async function state(page) {
         height: r.height,
       }
     }
+
     return {
       ...state,
       badges: [...shadow.querySelectorAll(".answer-result-badge")]
@@ -192,59 +201,92 @@ async function state(page) {
 }
 function issues(value) {
   const result = []
-  if (value.native?.ready !== "true") result.push("stage not committed")
-  if (value.choices.length !== value.expected.answers.length)
+
+  if (value.native?.ready !== "true") {
+    result.push("stage not committed")
+  }
+
+  if (value.choices.length !== value.expected.answers.length) {
     result.push("answer count changed")
+  }
+
   for (const run of value.textRuns) {
     if (
       run.text &&
       (!inside(run.rect, value.stageRect) ||
         (run.container && !inside(run.rect, run.container, 3)))
-    )
+    ) {
       result.push("clipped authored text: " + run.text)
+    }
   }
   for (const choice of value.choices) {
-    if (!inside(choice.rect, value.stageRect))
+    if (!inside(choice.rect, value.stageRect)) {
       result.push("card outside stage: " + choice.index)
-    if (value.question && overlap(choice.rect, value.question.rect))
+    }
+
+    if (value.question && overlap(choice.rect, value.question.rect)) {
       result.push("card overlaps question: " + choice.index)
+    }
   }
   for (const badge of value.badges) {
-    if (!inside(badge.rect, value.stageRect))
+    if (!inside(badge.rect, value.stageRect)) {
       result.push("result badge outside stage")
-    if (value.question && overlap(badge.rect, value.question.rect))
+    }
+
+    if (value.question && overlap(badge.rect, value.question.rect)) {
       result.push("result badge overlaps question")
-    if (value.numbers.some((number) => overlap(badge.rect, number.rect)))
+    }
+
+    if (value.numbers.some((number) => overlap(badge.rect, number.rect))) {
       result.push("result badge overlaps answer number")
-    if (value.images.some((image) => overlap(badge.rect, image.rect)))
+    }
+
+    if (value.images.some((image) => overlap(badge.rect, image.rect))) {
       result.push("result badge overlaps answer image")
-    if (value.textRuns.some((run) => run.text && overlap(run.rect, badge.rect)))
+    }
+
+    if (
+      value.textRuns.some((run) => run.text && overlap(run.rect, badge.rect))
+    ) {
       result.push("result badge overlaps answer text")
+    }
   }
+
   if (
     value.numbers.length !== value.choices.length ||
     value.numbers.some((item, index) => Number(item.text.trim()) !== index + 1)
-  )
+  ) {
     result.push("answer numbering changed")
+  }
+
   for (const number of value.numbers) {
-    if (!inside(number.rect, value.stageRect))
+    if (!inside(number.rect, value.stageRect)) {
       result.push("answer number outside stage")
+    }
+
     if (
       value.textRuns.some((run) => run.text && overlap(number.rect, run.rect))
-    )
+    ) {
       result.push("answer number overlaps authored text")
+    }
   }
-  if (value.fitOverflow.length)
+
+  if (value.fitOverflow.length) {
     result.push(
       "text fitter reports overflow: " + value.fitOverflow.join(" | "),
     )
-  if (value.images.some((image) => !image.complete || image.width <= 0))
+  }
+
+  if (value.images.some((image) => !image.complete || image.width <= 0)) {
     result.push("image did not decode")
+  }
+
   return result
 }
 const failing = initial.failures.filter((item) =>
   item.issues?.some((issue) => issue.includes("fits its panel")),
 )
+
 try {
   for (const viewport of [
     { name: "desktop", width: 1280, height: 820 },
@@ -254,15 +296,19 @@ try {
       if (
         attempt !== "initial" &&
         ["great-guessoff", "family-mixup"].includes(game.id)
-      )
+      ) {
         continue
+      }
+
       const known = failing.filter((item) => item.game === game.id)
+
       if (
         attempt === "initial" &&
         known.length &&
         ["royal-quiz", "neon-arcade", "retro-tv"].includes(game.id)
       ) {
         const page = await open(baseline, game.id, viewport)
+
         try {
           const index = known[0].index
           await seek(page, index)
@@ -289,7 +335,9 @@ try {
           await page.close()
         }
       }
+
       const page = await open(current, game.id, viewport)
+
       try {
         const inventory = await page.evaluate(() => ({
           chapters: window.fullPreviewQA.session.chapters,
@@ -326,8 +374,9 @@ try {
                     card.key === chapter.authoredKey &&
                     card.answers.some((answer) => answer.imageUrl),
                 )
-          )
+          ) {
             indices.add(index)
+          }
         })
         await page.evaluate((css) => {
           const shadow = document.querySelector("#stage").shadowRoot
@@ -354,20 +403,26 @@ try {
             numbers: value.numbers.map((item) => item.text),
             textRuns: value.textRuns,
           }
+
           if (errors.length) {
             record.state = value
             report.failures.push(record)
-          } else report.checks.push(record)
+          } else {
+            report.checks.push(record)
+          }
+
           if (
             errors.length ||
             (known.length && index === known[0].index) ||
             index === Math.min(...indices)
-          )
+          ) {
             record.screenshot = await screenshot(
               page,
               `${game.id}-${viewport.name}-${index}-${errors.length ? "failure" : "fixed"}`,
               { game: game.id, viewport: viewport.name, index, patched: true },
             )
+          }
+
           console.log(
             JSON.stringify({
               game: game.id,
@@ -401,6 +456,7 @@ try {
   report.finishedAt = new Date().toISOString()
   await save()
 }
+
 console.log(
   JSON.stringify({
     complete: report.complete,
@@ -414,4 +470,7 @@ console.log(
     error: report.error,
   }),
 )
-if (!report.complete) process.exitCode = 1
+
+if (!report.complete) {
+  process.exitCode = 1
+}

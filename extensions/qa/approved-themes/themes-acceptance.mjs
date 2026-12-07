@@ -78,8 +78,9 @@ async function watch(page) {
     if (
       r.status() >= 400 &&
       /\.(?:webp|png|mp3|mp4|woff2|css|m?js)(?:\?|$)/.test(r.url())
-    )
+    ) {
       report.failedAssets.push({ url: r.url(), status: r.status() })
+    }
   })
 }
 async function contextFor(browser, options = {}) {
@@ -97,10 +98,12 @@ async function contextFor(browser, options = {}) {
   await context.addCookies(state.cookies)
   const page = await context.newPage()
   await watch(page)
+
   return { context, page }
 }
 async function shot(page, name, locator) {
   const file = path.join(out, name + ".jpg")
+
   if (locator) {
     await expect(locator).toBeVisible({ timeout: 15000 })
     const box = await locator.boundingBox()
@@ -115,13 +118,15 @@ async function shot(page, name, locator) {
       type: "jpeg",
       quality: 90,
     })
-  } else
+  } else {
     await page.screenshot({
       path: file,
       animations: "allow",
       type: "jpeg",
       quality: 90,
     })
+  }
+
   const data = await fs.readFile(file)
   report.screenshots.push({
     path: name + ".jpg",
@@ -137,6 +142,7 @@ async function settleEntrances(locator) {
       const openingText =
         target instanceof Element &&
         target.matches(".full-opening-tag,.full-opening-footnote")
+
       return (
         a.playState === "running" &&
         t &&
@@ -159,31 +165,37 @@ async function layout(stage, label) {
     for (const n of nodes) {
       const b = n.getBoundingClientRect(),
         c = getComputedStyle(n)
+
       if (
         !b.width ||
         !b.height ||
         c.visibility === "hidden" ||
         c.display === "none"
-      )
+      ) {
         continue
+      }
+
       const text = n.textContent?.trim().slice(0, 130)
+
       if (
         b.left < bound.left - 2 ||
         b.right > bound.right + 2 ||
         b.top < bound.top - 2 ||
         b.bottom > bound.bottom + 2
-      )
+      ) {
         issues.push({
           kind: "outside-stage",
           class: n.className,
           text,
           box: { x: b.x, y: b.y, w: b.width, h: b.height },
         })
+      }
+
       if (
         n.matches(".og-question-text,.og-choice-title") &&
         (n.scrollWidth > n.clientWidth + 2 ||
           n.scrollHeight > n.clientHeight + 2)
-      )
+      ) {
         issues.push({
           kind: "text-overflow",
           class: n.className,
@@ -191,6 +203,7 @@ async function layout(stage, label) {
           client: [n.clientWidth, n.clientHeight],
           scroll: [n.scrollWidth, n.scrollHeight],
         })
+      }
     }
     const images = [...el.querySelectorAll("img")]
       .filter((n) => n.getBoundingClientRect().width > 0)
@@ -198,6 +211,7 @@ async function layout(stage, label) {
         src: n.currentSrc || n.src,
         loaded: n.complete && n.naturalWidth > 0,
       }))
+
     return {
       theme: el.getAttribute("data-original-theme"),
       version: el.getAttribute("data-original-version"),
@@ -220,6 +234,7 @@ async function layout(stage, label) {
     observation.images.every((i) => i.loaded),
     `${label}: unloaded images ${JSON.stringify(observation.images)}`,
   )
+
   return observation
 }
 async function openGame(page, id) {
@@ -237,10 +252,15 @@ async function openGame(page, id) {
   const range = tile.locator("input[type=range]").first()
   await expect(range).toHaveAttribute("aria-busy", "false", { timeout: 15000 })
   await expect(play).toBeEnabled()
-  if ((await play.getAttribute("aria-label")) === "Pause") await play.click()
+
+  if ((await play.getAttribute("aria-label")) === "Pause") {
+    await play.click()
+  }
+
   await expect(range).toHaveAttribute("aria-busy", "false", { timeout: 15000 })
   await expect(play).toBeEnabled()
   await expect(play).not.toHaveAccessibleName("Pause")
+
   return {
     tile,
     stage: tile.locator('.tzv4-stage[data-original-version="1.1.0"]').last(),
@@ -249,7 +269,11 @@ async function openGame(page, id) {
 }
 async function pressTimeline(range, key) {
   await expect(range).toHaveAttribute("aria-busy", "false", { timeout: 15000 })
-  if (key === "Home" && (await range.inputValue()) === "0") return
+
+  if (key === "Home" && (await range.inputValue()) === "0") {
+    return
+  }
+
   await range.press(key)
   await expect(range).toHaveAttribute("aria-busy", "false", { timeout: 15000 })
 }
@@ -289,21 +313,28 @@ async function gameFlow(page, game) {
     flow = []
   for (let i = 0; i < stops.length; i++) {
     const chapter = stops[i]
-    if (i > 0) await pressTimeline(range, "ArrowRight")
+
+    if (i > 0) {
+      await pressTimeline(range, "ArrowRight")
+    }
+
     await readyChapter(tile, range, chapter, i)
     await expect(stage).toBeVisible()
     assert.equal(await stage.getAttribute("data-original-theme"), game.id)
+
     if (chapter.questionIndex !== undefined) {
       const q = game.questions[chapter.questionIndex]
       await expect(stage.locator(".og-question-text")).toHaveText(q.title, {
         timeout: 10000,
       })
+
       if (chapter.phase === "voting") {
         await expect(stage.locator("[data-v4-choice]")).toHaveCount(
           q.answers.length,
         )
         seen.add(q.index)
       }
+
       if (chapter.phase === "results") {
         await expect(stage.locator(".ap-world")).toHaveAttribute(
           "data-approved-scene",
@@ -346,6 +377,7 @@ async function gameFlow(page, game) {
           correctMarked: correct,
         })
       }
+
       if (
         chapter.questionIndex === 0 ||
         q.answers.length === 5 ||
@@ -353,8 +385,10 @@ async function gameFlow(page, game) {
       ) {
         await settleEntrances(stage)
         await layout(stage, game.id + ":" + chapter.id)
-        if (chapter.questionIndex === 0)
+
+        if (chapter.questionIndex === 0) {
           await shot(page, game.id + "-gallery-" + chapter.phase, stage)
+        }
       }
     } else {
       await settleEntrances(stage)
@@ -374,11 +408,14 @@ async function gameFlow(page, game) {
   assert.equal(stops.at(-1).phase, "closing")
   // A paused seek presents the closing frame; play its real duration before replay.
   const finish = page.getByTestId("game-preview-play-pause")
+
   if (
     (await finish.count()) &&
     (await finish.getAttribute("aria-label")) !== "Pause"
-  )
+  ) {
     await finish.click()
+  }
+
   await expect(page.getByTestId("game-preview-replay")).toBeVisible({
     timeout: 15000,
   })
@@ -406,8 +443,11 @@ async function fixtureCall(page, method, ...args) {
   return page.evaluate(
     async ({ method, args }) => {
       const api = window.__approvedThemeQA
-      if (!api || typeof api[method] !== "function")
+
+      if (!api || typeof api[method] !== "function") {
         throw Error("Fixture method unavailable: " + method)
+      }
+
       return api[method](...args)
     },
     { method, args },
@@ -435,6 +475,7 @@ async function rendererCoverage(page, game) {
       ...(slot === "zzTransition" ? { pauseAtCue: "wipe-covered" } : {}),
     })
     await expect(stage).toBeVisible()
+
     if (slot === "zzTransition") {
       await page.waitForFunction(
         (offset) =>
@@ -453,6 +494,7 @@ async function rendererCoverage(page, game) {
       })
       await fixtureCall(page, "resume")
     }
+
     if (slot === "closing") {
       await page.waitForFunction(
         (offset) =>
@@ -467,6 +509,7 @@ async function rendererCoverage(page, game) {
           .getAnimations({ subtree: true })
           .filter((animation) => {
             const end = animation.effect?.getComputedTiming().endTime
+
             return Number.isFinite(end) && end > 0 && end <= 6000
           })
         await Promise.allSettled(
@@ -475,11 +518,18 @@ async function rendererCoverage(page, game) {
       })
       await fixtureCall(page, "pause")
     }
+
     await settleEntrances(stage)
     await layout(stage, game.id + ":" + slot)
-    if (slot !== "zzTransition")
+
+    if (slot !== "zzTransition") {
       await shot(page, game.id + "-slot-" + slot, stage)
-    if (slot === "closing") await fixtureCall(page, "resume")
+    }
+
+    if (slot === "closing") {
+      await fixtureCall(page, "resume")
+    }
+
     coverage.renderedSlots.push(slot)
   }
   record(game.id + "-all15slots", {
@@ -494,7 +544,10 @@ async function rendererCoverage(page, game) {
     await settleEntrances(stage)
     await layout(stage, game.id + ":images" + count)
     assert.equal(await stage.locator(".og-choice-image").count(), count)
-    if (count === 5) await shot(page, game.id + "-five-image-answers", stage)
+
+    if (count === 5) {
+      await shot(page, game.id + "-five-image-answers", stage)
+    }
   }
   for (const [label, counts] of [
     ["survey-tie", [9, 9, 3, 0]],
@@ -598,8 +651,12 @@ try {
   browsers.push(browser)
   report.browsers.push("chromium")
   const { context, page } = await contextFor(browser)
-  for (const game of expected.games) await gameFlow(page, game)
-  for (const game of expected.games) await rendererCoverage(page, game)
+  for (const game of expected.games) {
+    await gameFlow(page, game)
+  }
+  for (const game of expected.games) {
+    await rendererCoverage(page, game)
+  }
   await context.close()
   await browser.close()
   const safari = await webkit.launch({ headless: true })
@@ -614,7 +671,9 @@ try {
       .filter((c) => c.phase !== "question" && c.phase !== "answerCards")
       .findIndex((c) => c.phase === "voting")
     await pressTimeline(range, "Home")
-    for (let i = 0; i < first; i++) await pressTimeline(range, "ArrowRight")
+    for (let i = 0; i < first; i++) {
+      await pressTimeline(range, "ArrowRight")
+    }
     await expect(stage.locator(".og-question-text")).toHaveText(
       game.questions[0].title,
       { timeout: 15000 },
@@ -638,15 +697,20 @@ try {
   report.success = true
 } catch (error) {
   report.failure = error.stack || String(error)
+
   try {
-    if (currentPage && !currentPage.isClosed())
+    if (currentPage && !currentPage.isClosed()) {
       await shot(currentPage, "failure")
+    }
   } catch {}
+
   process.exitCode = 1
 } finally {
   report.finished = new Date().toISOString()
   await persist()
-  for (const browser of browsers) await browser.close()
+  for (const browser of browsers) {
+    await browser.close()
+  }
   console.log(
     JSON.stringify({
       success: report.success,

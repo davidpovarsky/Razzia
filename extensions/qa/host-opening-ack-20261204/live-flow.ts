@@ -62,7 +62,11 @@ for (const [role, page] of [
   const connections = new Map<string, Map<string, (typeof commands)[number]>>()
   const pendingFor = (url: string) => {
     const sid = new URL(url).searchParams.get("sid") ?? "initial-handshake"
-    if (!connections.has(sid)) connections.set(sid, new Map())
+
+    if (!connections.has(sid)) {
+      connections.set(sid, new Map())
+    }
+
     return connections.get(sid)!
   }
   const receive = (
@@ -70,17 +74,28 @@ for (const [role, page] of [
     pending: Map<string, (typeof commands)[number]>,
   ) => {
     const start = text.indexOf("[")
-    if (start < 0) return
+
+    if (start < 0) {
+      return
+    }
+
     if (text.startsWith("43")) {
       const row = pending.get(text.slice(2, start))
+
       if (row) {
         row.ack = JSON.parse(text.slice(start))[0]
         row.ackAt = Date.now()
       }
+
       return
     }
-    if (!text.startsWith("42")) return
+
+    if (!text.startsWith("42")) {
+      return
+    }
+
     const [event, data] = JSON.parse(text.slice(start))
+
     if (
       [
         EVENTS.EXTENSIONS.STATE,
@@ -99,47 +114,72 @@ for (const [role, page] of [
     text: string,
     pending: Map<string, (typeof commands)[number]>,
   ) => {
-    if (role !== "host" || !text.startsWith("42")) return
+    if (role !== "host" || !text.startsWith("42")) {
+      return
+    }
+
     const start = text.indexOf("[")
-    if (start < 0) return
+
+    if (start < 0) {
+      return
+    }
+
     const [event, data] = JSON.parse(text.slice(start))
-    if (event !== EVENTS.EXTENSIONS.COMMAND) return
+
+    if (event !== EVENTS.EXTENSIONS.COMMAND) {
+      return
+    }
+
     const ackId = text.slice(2, start)
     const row = { command: data, at: Date.now(), ackId }
     commands.push(row)
-    if (ackId) pending.set(ackId, row)
+
+    if (ackId) {
+      pending.set(ackId, row)
+    }
   }
   // Native Socket.IO begins with HTTP polling; reconnect snapshots can precede its WebSocket upgrade.
   // Parse only whitelisted game events. Authentication packets are never recorded.
   page.on("request", (request) => {
     const url = new URL(request.url())
+
     if (
       url.pathname.replace(/\/$/u, "") !== "/ws" ||
       url.searchParams.get("transport") !== "polling" ||
       request.method() !== "POST"
-    )
+    ) {
       return
-    for (const packet of (request.postData() ?? "").split("\x1e"))
+    }
+
+    for (const packet of (request.postData() ?? "").split("\x1e")) {
       send(packet, pendingFor(request.url()))
+    }
   })
   page.on("response", (response) => {
     const url = new URL(response.url())
+
     if (
       url.pathname.replace(/\/$/u, "") !== "/ws" ||
       url.searchParams.get("transport") !== "polling" ||
       response.request().method() !== "GET"
-    )
+    ) {
       return
+    }
+
     void response
       .text()
       .then((body) => {
-        for (const packet of body.split("\x1e"))
+        for (const packet of body.split("\x1e")) {
           receive(packet, pendingFor(response.url()))
+        }
       })
       .catch(() => undefined) // An intentionally disconnected long poll may not have a response body.
   })
   page.on("websocket", (socket) => {
-    if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") return
+    if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") {
+      return
+    }
+
     connectionCounts[role] += 1
     const pending = pendingFor(socket.url())
     socket.on("framesent", ({ payload }) => {
@@ -229,6 +269,7 @@ try {
       advance: "manual",
       durationMs: 10000,
     }
+
     return { id: randomUUID(), kind: "animation" as const, sceneId: id }
   }
   const final = randomUUID()
@@ -291,8 +332,10 @@ try {
           !["ArrowRight", "ArrowLeft", " ", "Enter", "Escape", "r"].includes(
             event.key,
           )
-        )
+        ) {
           return
+        }
+
         const target = event.target as HTMLElement | null
         win.__qaHostKeys.push({
           key: event.key,
@@ -314,8 +357,11 @@ try {
   await host.getByRole("button", { name: "Game settings", exact: true }).click()
   const settings = host.getByRole("dialog")
   const completion = settings.getByTestId("settings-end-on-all-answered")
-  if ((await completion.getAttribute("aria-checked")) === "true")
+
+  if ((await completion.getAttribute("aria-checked")) === "true") {
     await completion.click()
+  }
+
   const autoSwitches = settings.getByRole("switch")
   const labels = await autoSwitches.evaluateAll((nodes) =>
     nodes.map((node) => ({
@@ -328,8 +374,11 @@ try {
     name: t("game:settings.autoAdvance.label"),
     exact: true,
   })
-  if ((await autoByLabel.getAttribute("aria-checked")) === "true")
+
+  if ((await autoByLabel.getAttribute("aria-checked")) === "true") {
     await autoByLabel.click()
+  }
+
   await expect(autoByLabel).toHaveAttribute("aria-checked", "false")
   await expect(completion).toHaveAttribute("aria-checked", "false")
   await settings.getByRole("button", { name: "Save", exact: true }).click()
@@ -654,4 +703,7 @@ try {
     }),
   )
 }
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

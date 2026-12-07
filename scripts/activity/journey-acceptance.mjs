@@ -54,11 +54,17 @@ const start = (name, args, cwd = root) => {
 }
 const until = async (action, label, timeout = 30000) => {
   const deadline = Date.now() + timeout
+
   while (Date.now() < deadline) {
     const result = await action()
-    if (result) return result
+
+    if (result) {
+      return result
+    }
+
     await new Promise((done) => setTimeout(done, 700))
   }
+
   throw new Error(`Timed out: ${label}`)
 }
 const ready = (url) =>
@@ -94,6 +100,7 @@ let captureFailed = false
 const capture = async (page, path) => {
   try {
     let foregroundDeadline
+
     try {
       await Promise.race([
         page.bringToFront(),
@@ -107,6 +114,7 @@ const capture = async (page, path) => {
     } finally {
       clearTimeout(foregroundDeadline)
     }
+
     await page.screenshot({
       path,
       fullPage: false,
@@ -134,10 +142,13 @@ const call = async (
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
   const result = await response.json().catch(() => null)
-  if (!response.ok)
+
+  if (!response.ok) {
     throw new Error(
       `${method} ${path} ${response.status}: ${JSON.stringify(result)}`,
     )
+  }
+
   return result
 }
 const events = async (actorClass = "all") => {
@@ -150,6 +161,7 @@ const events = async (actorClass = "all") => {
     source: "all",
     limit: "200",
   })
+
   return (await call(`/activity/events?${query}`)).items
 }
 const expectEvent = (name, predicate = () => true) =>
@@ -171,6 +183,7 @@ const login = async (page) => {
     .getByRole("heading", { name: "Activity intelligence", exact: true })
     .waitFor()
 }
+
 try {
   start("api", [
     "--import",
@@ -194,6 +207,7 @@ try {
   )
   await ready(base)
   let launch = { headless: true }
+
   if (process.env.ACTIVITY_BROWSER_MODULE) {
     const { default: runtime } = await import(
       pathToFileURL(resolve(process.env.ACTIVITY_BROWSER_MODULE)).href
@@ -203,8 +217,10 @@ try {
       executablePath: await runtime.executablePath(),
       args: runtime.args.filter((arg) => arg !== "--disable-web-security"),
     }
-  } else if (process.env.ACTIVITY_BROWSER_EXECUTABLE)
+  } else if (process.env.ACTIVITY_BROWSER_EXECUTABLE) {
     launch.executablePath = process.env.ACTIVITY_BROWSER_EXECUTABLE
+  }
+
   browser = await chromium.launch(launch)
   const owner = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
@@ -367,8 +383,11 @@ try {
           body: JSON.stringify(request),
         },
       )
-      if (response.status !== 201)
+
+      if (response.status !== 201) {
         throw new Error(`launch retry ${response.status}`)
+      }
+
       return response.json()
     },
     { quizId, request },
@@ -452,13 +471,15 @@ try {
       window.__socket.emit("manager:startGame", { gameId })
     }, room.gameId)
     await new Promise((done) => setTimeout(done, 350))
+
     if (
       (await events()).some(
         (event) =>
           event.name === "room.started" && event.roomId === room.gameId,
       )
-    )
+    ) {
       break
+    }
   }
   await expectEvent("room.started", (event) => event.roomId === room.gameId)
   await until(
@@ -479,12 +500,14 @@ try {
       window.__socket.emit("manager:advance", { gameId })
     }, room.gameId)
     await new Promise((done) => setTimeout(done, 350))
+
     if (
       (await events()).some(
         (event) => event.name === "room.ended" && event.roomId === room.gameId,
       )
-    )
+    ) {
       break
+    }
   }
   const ended = await expectEvent(
     "room.ended",
@@ -516,8 +539,9 @@ try {
     "game.launched",
     "client.game.opened",
     "client.code.redeemed",
-  ])
+  ]) {
     expect(selected.filter((event) => event.name === name)).toHaveLength(1)
+  }
   expect(
     (await events("customer")).some(
       (event) =>
@@ -535,8 +559,9 @@ try {
     ownerToken,
     playerToken,
     cookie,
-  ])
+  ]) {
     expect(serialized).not.toContain(forbidden)
+  }
   mark(
     "All journey business events marked automated_test, excluded from customer totals, emitted once and free of code/content/credentials",
   )
@@ -624,13 +649,17 @@ try {
     ),
   )
   console.error(error)
+
   // Persist the failure first. A failed capture is never retried or treated as a pass.
   if (!captureFailed) {
     for (const [page, name] of [
       [ownerPage, "synthetic-owner-failure.png"],
       [clientPage, "synthetic-client-failure.png"],
     ]) {
-      if (!page) continue
+      if (!page) {
+        continue
+      }
+
       try {
         await page.screenshot({
           path: resolve(output, name),
@@ -645,7 +674,11 @@ try {
     }
   }
 } finally {
-  for (const socket of sockets) socket.disconnect()
-  for (const child of children) child.kill("SIGTERM")
+  for (const socket of sockets) {
+    socket.disconnect()
+  }
+  for (const child of children) {
+    child.kill("SIGTERM")
+  }
   await browser?.close()
 }

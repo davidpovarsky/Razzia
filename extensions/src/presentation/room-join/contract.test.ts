@@ -150,6 +150,7 @@ describe("shared-phone PIN and lock invariants", () => {
           displayPin: "246810",
           pin: "246810",
         })
+
         if (joinMode === "phone-only") {
           expect(join.joinUrl).toBeUndefined()
           expect(join.qrUrl).toBeUndefined()

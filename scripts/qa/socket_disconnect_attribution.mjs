@@ -16,7 +16,37 @@ import { createRequire } from "node:module"
 import { dirname, isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
-export const PROFILE = "tql-disconnect-attribution-df020f03-v1"
+export const PROFILE = "tql-disconnect-attribution-47ccfbdf-v2"
+
+// Only fixed event names are classified. Payloads, rooms and socket identities
+// are neither inspected nor retained. A visit is an adapter callback, not proof
+// of transport delivery; closing transports can still discard the packet.
+export const RECIPIENT_GROUPS = Object.freeze([
+  "game:totalPlayers",
+  "extensions:state",
+  "other-broadcast",
+  "unscoped-apply-or-encode",
+])
+
+export const RECIPIENT_FIELDS = Object.freeze([
+  "broadcastEntered",
+  "broadcastReturned",
+  "broadcastThrew",
+  "encodeEntered",
+  "encodeReturned",
+  "encodeThrew",
+  "applyEntered",
+  "applyReturned",
+  "applyThrew",
+  "recipientEntered",
+  "recipientReturned",
+  "recipientThrew",
+  "zeroVisitBroadcastReturned",
+  "positiveVisitBroadcastReturned",
+  "noApplyBroadcastReturned",
+  "callbackWrapperAllocations",
+  "maxRecipientsPerBroadcast",
+])
 
 export const LIMITS = Object.freeze({
   records: 64,
@@ -65,10 +95,12 @@ const DESCRIPTOR_KEYS = [
   "configurable",
 ]
 const SOURCE_PINS = Object.freeze({
+  "packages/common/src/constants.ts":
+    "8724c674cc0c650d8791ae4f1bba4ac50746e61d59b99ef86a379e4753104159",
   "packages/socket/src/handlers/game.ts":
     "bb4462434cd4b08d4b497d444393ca776c5bf2c760b9d1cc292dba3c0a40ebf0",
   "packages/socket/src/services/game/index.ts":
-    "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e",
+    "03e7ae377bee27d5ff3e725d8ed7f7cb7405981656ccf9bda06a5e577a7f76d0",
   "packages/socket/src/services/registry.ts":
     "b3a05a1458fea796292d9a4073e24ac4e343845b62461b12c028a05a9f4afdae",
   "extensions/src/server/game/session.ts":
@@ -163,6 +195,7 @@ function targetSpecs(targets) {
     ],
     ["adapter-broadcast", targets.adapter, "broadcast"],
     ["adapter-encode", targets.adapter, "_encode"],
+    ["adapter-apply", targets.adapter, "apply"],
     ["roster-reconcile", targets.GameRoster?.prototype, "reconcilePresence"],
     [
       "activity-participant",
@@ -194,7 +227,9 @@ export function inspectSpecs(specs) {
       !owner ||
       (typeof owner !== "object" && typeof owner !== "function") ||
       typeof key !== "string" ||
-      (!LABELS.includes(label) && label !== "sqlite-command")
+      (!LABELS.includes(label) &&
+        label !== "sqlite-command" &&
+        label !== "adapter-apply")
     ) {
       fail("TARGET_INVALID")
     }
@@ -510,6 +545,9 @@ export function createSpanCollector({
     exclusive: 0n,
     max: 0n,
   }))
+  const recipientRows = RECIPIENT_GROUPS.map(() =>
+    RECIPIENT_FIELDS.map(() => 0),
+  )
   const stack = []
   let enabled = true
   let errorCode = null
@@ -564,6 +602,7 @@ export function createSpanCollector({
       row.exclusive.toString(),
       row.max.toString(),
     ]),
+    recipientRows: recipientRows.map((row) => [...row]),
     completedWrites: [writeCount, writeNs.toString(), maxWriteNs.toString()],
   })
   const checkpoint = (stage, triggerMask = 0) => {
@@ -580,7 +619,7 @@ export function createSpanCollector({
       const current = snapshot()
       const usage = resources()
       const record = {
-        schemaVersion: 1,
+        schemaVersion: 2,
         profile: PROFILE,
         ...identity,
         sequence,
@@ -592,6 +631,7 @@ export function createSpanCollector({
         completedDisconnectCallbacks,
         managerCallsCompleted,
         rows: current.rows,
+        recipientRows: current.recipientRows,
         openLabels: current.openLabels,
         completedWrites: current.completedWrites,
         cpuMicros: usage.cpuMicros,
@@ -664,6 +704,45 @@ export function createSpanCollector({
 
     return LABELS.indexOf(label)
   }
+  const broadcastFrame = () => {
+    for (let index = stack.length - 1; index >= 0; index -= 1) {
+      if (stack[index].index === 6) {
+        return stack[index]
+      }
+    }
+
+    return null
+  }
+  const eventGroup = (args) => {
+    // Inspect own data properties only; never execute a packet getter or read
+    // any event payload. Unknown events share one count-only bucket.
+    const [packet] = args
+    const data =
+      packet !== null &&
+      (typeof packet === "object" || typeof packet === "function")
+        ? ownDescriptor(packet, "data")?.value
+        : undefined
+    const event = Array.isArray(data) ? ownDescriptor(data, "0")?.value : null
+
+    if (event === RECIPIENT_GROUPS[0]) {
+      return 0
+    }
+
+    if (event === RECIPIENT_GROUPS[1]) {
+      return 1
+    }
+
+    return 2
+  }
+  const increment = (group, field) => {
+    const value = recipientRows[group][field] + 1
+
+    if (!Number.isSafeInteger(value)) {
+      fail("RECIPIENT_COUNTER_OVERFLOW")
+    }
+
+    recipientRows[group][field] = value
+  }
   const begin = (label, args) => {
     if (!enabled) {
       return null
@@ -680,7 +759,25 @@ export function createSpanCollector({
         fail("STACK_CAP")
       }
 
-      const frame = { index, start: clock(), child: 0n }
+      const frame = {
+        index,
+        start: clock(),
+        child: 0n,
+        group: -1,
+        applyCalls: 0,
+        visits: 0,
+      }
+
+      if (index === 6) {
+        frame.group = eventGroup(args)
+        frame.applyCalls = 0
+        frame.visits = 0
+        increment(frame.group, 0)
+      } else if (index === 7) {
+        frame.group = broadcastFrame()?.group ?? 3
+        increment(frame.group, 3)
+      }
+
       rows[index].entered += 1
       stack.push(frame)
 
@@ -717,6 +814,29 @@ export function createSpanCollector({
       row.inclusive += duration
       row.exclusive += duration - frame.child
       row.max = duration > row.max ? duration : row.max
+
+      if (frame.index === 6) {
+        increment(frame.group, threw ? 2 : 1)
+
+        if (!threw) {
+          let outcome = 13
+
+          if (frame.applyCalls === 0) {
+            outcome = 14
+          } else if (frame.visits === 0) {
+            outcome = 12
+          }
+
+          increment(frame.group, outcome)
+        }
+
+        recipientRows[frame.group][16] = Math.max(
+          recipientRows[frame.group][16],
+          frame.visits,
+        )
+      } else if (frame.index === 7) {
+        increment(frame.group, threw ? 5 : 4)
+      }
 
       if (stack.length) {
         stack.at(-1).child += duration
@@ -755,8 +875,112 @@ export function createSpanCollector({
     }
   }
 
+  const startApply = (args) => {
+    if (!enabled || !stack.length) {
+      return null
+    }
+
+    try {
+      if (typeof args[1] !== "function") {
+        fail("ADAPTER_CALLBACK_REQUIRED")
+      }
+
+      const broadcast = broadcastFrame()
+      const capture = {
+        group: broadcast?.group ?? 3,
+        broadcast,
+        callback: args[1],
+        open: true,
+      }
+      increment(capture.group, 6)
+      increment(capture.group, 15)
+
+      if (broadcast) {
+        broadcast.applyCalls += 1
+      }
+
+      return capture
+    } catch (error) {
+      disable(safeCode(error))
+
+      return null
+    }
+  }
+  const startVisit = (capture) => {
+    if (!enabled) {
+      return false
+    }
+
+    try {
+      if (!capture.open) {
+        fail("LATE_ADAPTER_CALLBACK")
+      }
+
+      increment(capture.group, 9)
+
+      if (capture.broadcast) {
+        capture.broadcast.visits += 1
+      }
+
+      return true
+    } catch (error) {
+      disable(safeCode(error))
+
+      return false
+    }
+  }
+  const endCount = (capture, field) => {
+    if (!enabled) {
+      return
+    }
+
+    try {
+      increment(capture.group, field)
+    } catch (error) {
+      disable(safeCode(error))
+    }
+  }
+
   return {
     wrap(binding) {
+      if (binding.label === "adapter-apply") {
+        return function observedApply(...args) {
+          const capture = startApply(args)
+
+          if (!capture) {
+            return applyOriginal(binding.original, this, args)
+          }
+
+          const forwarded = [...args]
+          forwarded[1] = function observedRecipient(...values) {
+            const tracked = startVisit(capture)
+            let threw = true
+
+            try {
+              const result = applyOriginal(capture.callback, this, values)
+              threw = false
+
+              return result
+            } finally {
+              if (tracked) {
+                endCount(capture, threw ? 11 : 10)
+              }
+            }
+          }
+          let threw = true
+
+          try {
+            const result = applyOriginal(binding.original, this, forwarded)
+            threw = false
+
+            return result
+          } finally {
+            capture.open = false
+            endCount(capture, threw ? 8 : 7)
+          }
+        }
+      }
+
       return function observedInvocation(...args) {
         const frame = begin(binding.label, args)
         let threw = true

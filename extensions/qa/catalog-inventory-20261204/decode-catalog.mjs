@@ -17,25 +17,35 @@ const server = createServer(async (req, res) => {
     if (!["GET", "HEAD"].includes(req.method)) {
       res.writeHead(405)
       res.end()
+
       return
     }
+
     const url = new URL(req.url, "http://127.0.0.1")
+
     if (url.pathname === "/") {
       res.writeHead(200, { "Content-Type": "text/html" })
       res.end("<!doctype html><title>Catalog decoding</title>")
+
       return
     }
+
     if (!allowed.has(url.pathname)) {
       res.writeHead(404)
       res.end()
+
       return
     }
+
     const file = path.resolve(site, "." + url.pathname)
+
     if (!file.startsWith(site + path.sep)) {
       res.writeHead(403)
       res.end()
+
       return
     }
+
     const bytes = await readFile(file)
     res.writeHead(200, {
       "Content-Type": file.endsWith(".wav") ? "audio/wav" : "audio/mpeg",
@@ -68,13 +78,19 @@ const report = {
   items: [],
   complete: false,
 }
+
 try {
   for (const item of items) {
     let result
+
     try {
       result = await page.evaluate(async (url) => {
         const response = await fetch(url)
-        if (!response.ok) throw new Error("HTTP " + response.status)
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status)
+        }
+
         const buffer = await window.catalogContext.decodeAudioData(
           await response.arrayBuffer(),
         )
@@ -88,18 +104,32 @@ try {
           const samples = buffer.getChannelData(channel)
           for (let i = 0; i < samples.length; i++) {
             const absolute = Math.abs(samples[i])
-            if (absolute > peak) peak = absolute
+
+            if (absolute > peak) {
+              peak = absolute
+            }
+
             sumSquares += samples[i] * samples[i]
-            if (absolute >= 1) clipped++
+
+            if (absolute >= 1) {
+              clipped++
+            }
+
             if (absolute >= threshold) {
-              if (i < first) first = i
-              if (i > last) last = i
+              if (i < first) {
+                first = i
+              }
+
+              if (i > last) {
+                last = i
+              }
             }
           }
         }
         const rms = Math.sqrt(
           sumSquares / (buffer.length * buffer.numberOfChannels),
         )
+
         return {
           decoded: true,
           durationSeconds: buffer.duration,
@@ -124,6 +154,7 @@ try {
     } catch (error) {
       result = { decoded: false, error: String(error) }
     }
+
     report.items.push({
       url: item.url,
       sha256: item.actualSha256,
@@ -151,7 +182,10 @@ try {
     path.join(here, "audio-decode.json"),
     JSON.stringify(report, null, 2) + "\n",
   )
-  if (!report.passed) process.exitCode = 1
+
+  if (!report.passed) {
+    process.exitCode = 1
+  }
 } finally {
   await page.evaluate(() => window.catalogContext.close()).catch(() => {})
   await browser.close()

@@ -52,6 +52,7 @@ const check = async (name, run) => {
   await run()
   receipts.push({ name, passed: true, milliseconds: Date.now() - started })
 }
+
 try {
   server = await createServer({
     configFile: false,
@@ -65,42 +66,59 @@ try {
         configureServer(app) {
           app.middlewares.use((req, res, next) => {
             const url = (req.url || "").split("?")[0]
+
             if (url === "/api/sound-packs") {
               res.setHeader("Content-Type", "application/json")
               res.end(JSON.stringify({ packs: [], digests: {} }))
+
               return
             }
+
             if (url.startsWith("/api/")) {
               res.statusCode = 404
               res.end()
+
               return
             }
+
             const recording = recordings.get(url)
-            if (!recording) return next()
+
+            if (!recording) {
+              return next()
+            }
+
             res.setHeader("Content-Type", recording.contentType)
             res.setHeader("Accept-Ranges", "bytes")
             let start = 0,
               end = recording.data.length - 1
+
             if (req.headers.range) {
               const match = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range)
+
               if (!match) {
                 res.statusCode = 416
                 res.end()
+
                 return
               }
+
               start = Number(match[1])
               end = match[2] ? Math.min(Number(match[2]), end) : end
+
               if (start > end) {
                 res.statusCode = 416
                 res.end()
+
                 return
               }
+
               res.statusCode = 206
               res.setHeader(
                 "Content-Range",
                 `bytes ${start}-${end}/${recording.data.length}`,
               )
             }
+
             res.setHeader("Content-Length", end - start + 1)
             res.end(
               req.method === "HEAD"
@@ -201,6 +219,7 @@ try {
                 .firstElementChild,
             ).backgroundColor,
           )
+
           return {
             swatchHeight: swatch.getBoundingClientRect().height,
             swatchBackground: getComputedStyle(swatch).backgroundImage,

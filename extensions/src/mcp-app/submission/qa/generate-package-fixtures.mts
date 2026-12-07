@@ -4,8 +4,11 @@ import path from "node:path"
 import { createHash } from "node:crypto"
 import { createPackageFixture } from "../../../testkit/package-fixtures.ts"
 const output = process.env.TADAZZ_REVIEW_PACKAGE_FIXTURE_DIRECTORY
-if (!output || !path.isAbsolute(output))
+
+if (!output || !path.isAbsolute(output)) {
   throw new Error("Absolute private fixture directory required")
+}
+
 fs.mkdirSync(output, { recursive: true })
 const manifest = []
 for (const [kind, style, name] of [

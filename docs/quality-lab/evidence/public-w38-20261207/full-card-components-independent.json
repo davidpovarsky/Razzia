@@ -1,0 +1,94 @@
+{
+  "schema": "tadazz.full-card-independent-review.v1",
+  "reviewedAt": "2026-12-07T19:22:02.175187+00:00",
+  "source": "aab1de7433676e66c624095c0e823dbee41025a7",
+  "sourcePinsRehashed": 4096,
+  "engines": [
+    {
+      "engine": "chromium",
+      "orderedCheckpoints": 366,
+      "uniqueCheckpointIdentities": 360,
+      "nativeThemeVersions": 36,
+      "edgeThemeVersions": 6,
+      "retainedFilesRehashed": 22,
+      "retainedBytes": 30855854,
+      "originalOutputMatchesPrivateCopy": true,
+      "pngs": 18,
+      "pngDimensions": [
+        1280,
+        720
+      ],
+      "cardsIndependentlyRechecked": 1458,
+      "labelsIndependentlyRechecked": 1434,
+      "presentedPaintNodesIndependentlyRechecked": 6174,
+      "maximumAncestry": 15,
+      "outputManifestSha256": "e152cfa59420adab11a27ec49cc16744a32e50fc4981171b9d45007c0150e59c",
+      "rawReceiptSha256": "35956171a0c262b19f36e8f5d073f9bb6dab09b4721efba82ad47d23a2434a25",
+      "paintObservationsSha256": "5465f11cc739c839ded7de50fd3207636d6a2d13f1d3637cc8644acff00d648c",
+      "executionReceiptSha256": "7d880c4648d78c11d90d784176117852e88826f033e6fce89434c57336bb83bd",
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "observedOwnedIdentities": 11,
+      "remainingOwnedIdentities": []
+    },
+    {
+      "engine": "webkit",
+      "orderedCheckpoints": 366,
+      "uniqueCheckpointIdentities": 360,
+      "nativeThemeVersions": 36,
+      "edgeThemeVersions": 6,
+      "retainedFilesRehashed": 22,
+      "retainedBytes": 30194893,
+      "originalOutputMatchesPrivateCopy": true,
+      "pngs": 18,
+      "pngDimensions": [
+        1280,
+        720
+      ],
+      "cardsIndependentlyRechecked": 1458,
+      "labelsIndependentlyRechecked": 1434,
+      "presentedPaintNodesIndependentlyRechecked": 6174,
+      "maximumAncestry": 15,
+      "outputManifestSha256": "200eb121907f0339fcad6b3775d7ab852523990777cad7549011ac4444fba94e",
+      "rawReceiptSha256": "35956171a0c262b19f36e8f5d073f9bb6dab09b4721efba82ad47d23a2434a25",
+      "paintObservationsSha256": "d7f716a9f57d25e23b372471bd1a18ebcb667160b584d20285c487a32da8293a",
+      "executionReceiptSha256": "fe9587179d7076d23b58a20008cc6c9aee5e2877f07903efb428d66b9dfdbf86",
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "observedOwnedIdentities": 6,
+      "remainingOwnedIdentities": []
+    }
+  ],
+  "manualVisualSample": [
+    {
+      "engine": "chromium",
+      "file": "tadazz-classic-1.0.0.png",
+      "sha256": "2d268e08d4c6b8a77c7198682f58d25e3416881ab162c64f3e250ae0366a04cd"
+    },
+    {
+      "engine": "chromium",
+      "file": "family-mixup-1.1.0-photo.png",
+      "sha256": "3f538dae3e869435d1c04c610b2c7bc0987f1c1ea786846560eedc5acecf6ba6"
+    },
+    {
+      "engine": "webkit",
+      "file": "the-big-12-1.0.0-images.png",
+      "sha256": "f09ee26e2e462680fe05967b6040facb6385e01efe7cb68d4be5eadc587cfe06"
+    }
+  ],
+  "visualObservation": "Three original 1280x720 screenshots inspected: question and answer text readable, 20/10/60/10 labels present, third answer identified correct, native full-card result colouring visible. The photo/image placeholders are the original component fixture inputs.",
+  "limits": [
+    "Native component fixture supplies paused result elapsed times; this is not a Game/Socket journey or production/PSTN proof.",
+    "366 ordered checkpoints per engine include six deliberate repeated photo/1500 identities; they are not 366 distinct end-to-end journeys.",
+    "Retained paint data independently supports geometry and composed visibility. Original runner asserts fill-progress, digit and correctness fields, but those full field samples are not persisted for independent replay.",
+    "Manual visual inspection covers three selected screenshots; 36 PNG files were integrity/dimension checked, not all manually inspected.",
+    "Node24.22.0 / Playwright1.64.0 run. Actual WebKit binary version is not independently established by this runner."
+  ],
+  "verdict": "PASS_SCOPED_COMPONENT_EVIDENCE",
+  "releaseVerdict": "NO_GO",
+  "kind": "ORIGINAL_COMPONENT_MATRIX_INDEPENDENT_REVIEW",
+  "recordedAt": "2026-12-07T19:26:18.533290+00:00",
+  "independentReviewSha256": "d143cf052661d1c941362a55a4dc25df27e1df1e350b7957d1039d6e34bee3aa",
+  "qualifiesCurrentCandidate": false,
+  "sourceEquivalence": "Application source bytes unchanged by the following ed14 CI-only commit; execution itself was at aab1."
+}

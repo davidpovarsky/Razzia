@@ -101,9 +101,10 @@ try {
 
   stage = "fresh-browser"
   let launch = { headless: true }
-  if (process.env.ACTIVITY_BROWSER_EXECUTABLE)
+
+  if (process.env.ACTIVITY_BROWSER_EXECUTABLE) {
     launch.executablePath = resolve(process.env.ACTIVITY_BROWSER_EXECUTABLE)
-  else if (process.env.ACTIVITY_BROWSER_MODULE) {
+  } else if (process.env.ACTIVITY_BROWSER_MODULE) {
     const { default: runtime } = await import(
       pathToFileURL(resolve(process.env.ACTIVITY_BROWSER_MODULE)).href
     )
@@ -118,6 +119,7 @@ try {
       ),
     }
   }
+
   browser = await chromium.launch(launch)
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
@@ -146,13 +148,16 @@ try {
     .getByRole("heading", { name: "Activity intelligence", exact: true })
     .waitFor()
   const identity = await page.evaluate(async () => {
-    const headers = { Authorization: `Bearer ${localStorage.getItem("token")}` }
+    const headers = {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    }
     const [me, caps] = await Promise.all([
       fetch("/api/accounts/me", { headers }),
       fetch("/api/activity/capabilities", { headers }),
     ])
     const account = await me.json(),
       capabilities = await caps.json()
+
     return {
       ok: me.ok && caps.ok,
       accountId: account.id,
@@ -310,7 +315,8 @@ try {
 } catch (error) {
   process.exitCode = 1
   const code = error.safeCode ?? `timeline-capture-failed-at-${stage}`
-  if (output)
+
+  if (output) {
     receipt("failure.json", {
       mode: "synthetic_acceptance_timeline_capture",
       status: "failed",
@@ -322,6 +328,8 @@ try {
       geometry,
       priorJourney,
     })
+  }
+
   console.error(`Timeline capture acceptance failed: ${code}`)
 } finally {
   await browser?.close()

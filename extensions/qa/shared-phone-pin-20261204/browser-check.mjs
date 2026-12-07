@@ -35,6 +35,7 @@ const server = await createServer({
 const results = [],
   errors = []
 let browser
+
 try {
   await server.listen()
   const port = server.httpServer.address().port
@@ -43,12 +44,17 @@ try {
     headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   })
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  })
   page.on("pageerror", (error) => errors.push(String(error)))
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url())
-    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost")
+
+    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
       return route.abort()
+    }
+
     return route.continue()
   })
   await page.goto(
@@ -90,6 +96,7 @@ try {
               height: node.getBoundingClientRect().height,
             }
           : null
+
       return {
         phone: phone?.textContent?.trim(),
         pin: pin?.textContent?.trim(),
@@ -131,14 +138,21 @@ try {
       projected.directory.pinRequired === true &&
       projected.directory.showPin === true &&
       Boolean(geometry)
-    const result = { ...config, passed, actual, directory: projected.directory }
+    const result = {
+      ...config,
+      passed,
+      actual,
+      directory: projected.directory,
+    }
     results.push(result)
+
     return result
   }
   for (const theme of themes) {
     for (const role of ["manager", "spectator"]) {
-      for (const mode of ["phone-only", "both"])
+      for (const mode of ["phone-only", "both"]) {
         await inspect({ ...theme, role, mode })
+      }
     }
   }
   for (const viewport of [
@@ -152,7 +166,11 @@ try {
           item.id === id ||
           (id === "razzia-native" && item.rendererId === "razzia-native-stage"),
       )
-      if (!theme) continue
+
+      if (!theme) {
+        continue
+      }
+
       for (const mode of ["phone-only", "both"]) {
         const result = await inspect({
           ...theme,
@@ -161,6 +179,7 @@ try {
           language: "he",
           region: "il",
         })
+
         if (mode === "phone-only") {
           const file = "pin-" + theme.id + "-" + viewport.width + ".jpg"
           await page.screenshot({
@@ -175,8 +194,9 @@ try {
   }
   const theme = themes.find((item) => item.id === "family-mixup") ?? themes[0]
   await page.setViewportSize({ width: 1440, height: 900 })
-  for (const role of ["manager", "spectator"])
+  for (const role of ["manager", "spectator"]) {
     await inspect({ ...theme, role, mode: "phone-only", roster: true })
+  }
   await inspect({
     ...theme,
     role: "spectator",
@@ -230,7 +250,10 @@ try {
       pageErrors: errors,
     }),
   )
-  if (receipt.failed.length || errors.length) process.exitCode = 1
+
+  if (receipt.failed.length || errors.length) {
+    process.exitCode = 1
+  }
 } catch (error) {
   fs.writeFileSync(
     path.join(evidence, "browser-error.json"),

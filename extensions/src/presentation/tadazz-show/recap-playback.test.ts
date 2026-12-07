@@ -193,7 +193,11 @@ describe("real director recap contract", () => {
       expect(steps).toHaveLength(1)
       const step = steps[0]
       expect(step.op).toBe("showRoundRecap")
-      if (step.op !== "showRoundRecap") throw new Error("Missing recap")
+
+      if (step.op !== "showRoundRecap") {
+        throw new Error("Missing recap")
+      }
+
       expect(step.winners).toHaveLength(7)
       expect(step.winners.slice(5).map((winner) => winner.label)).toEqual([
         "Winner 6",
@@ -223,7 +227,11 @@ describe("real director recap contract", () => {
       mode: "custom",
       questionKey: null,
     })
-    if (step.op !== "showRoundRecap") throw new Error("Missing recap")
+
+    if (step.op !== "showRoundRecap") {
+      throw new Error("Missing recap")
+    }
+
     const pager = createRecapPager(
       step.playback,
       Math.ceil(step.winners.length / 5),

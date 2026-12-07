@@ -14,10 +14,18 @@ from pathlib import Path
 import re
 import stat
 import threading
+import time
 
 INTERVAL_SECONDS = 1
 SHUTDOWN_TIMEOUT_SECONDS = 2
 READ_LIMIT = 16 * 1024
+CENSUS_MEMBER_LIMIT = 512
+CENSUS_DIRECTORY_LIMIT = 256
+CENSUS_EXECUTABLE_LIMIT = 64
+CENSUS_SOFT_BUDGET_NS = 100_000_000
+CENSUS_OUTPUT_LIMIT = 16 * 1024 * 1024
+CENSUS_SUMMARY_RESERVE = 64 * 1024
+CENSUS_NODE_EXECUTABLE = "/usr/local/bin/node"
 COUNTERS = {
     "pids.current": "number", "pids.peak": "number", "pids.max": "limit",
     "pids.events": "keys", "memory.current": "number", "memory.peak": "number",
@@ -143,9 +151,331 @@ def counter_value(kind, raw):
     return values
 
 
+def process_number(text):
+    if re.fullmatch(r"[0-9]{1,20}", text) is None or int(text) >= 2**64:
+        raise EvidenceProblem("INVALID_PROCESS_NUMBER", "ERROR")
+    return int(text)
+
+
+def process_stat(raw, pid):
+    # comm can contain spaces and parentheses. Never retain or classify by it.
+    end = raw.rfind(") ")
+    if not raw.startswith(f"{pid} (") or end < len(str(pid)) + 2:
+        raise EvidenceProblem("INVALID_PROCESS_STAT", "ERROR")
+    fields = raw[end + 2:].split()
+    if len(fields) < 22 or re.fullmatch(r"[A-Za-z]", fields[0]) is None:
+        raise EvidenceProblem("INVALID_PROCESS_STAT", "ERROR")
+    values = {name: process_number(fields[index]) for name, index in (
+        ("parentPid", 1), ("userTicks", 11), ("systemTicks", 12),
+        ("threads", 17), ("startTicks", 19),
+    )}
+    if values["parentPid"] >= 2**31 or values["threads"] == 0:
+        raise EvidenceProblem("INVALID_PROCESS_STAT", "ERROR")
+    if fields[0] in ("Z", "X", "x"):
+        raise EvidenceProblem("PROCESS_EXITING", "MISSING")
+    return {"pid": pid, **values}
+
+
+def process_status(raw, pid):
+    selected = {}
+    for line in raw.splitlines():
+        key, separator, text = line.partition(":")
+        if key not in ("Pid", "Tgid", "PPid", "Threads", "VmRSS"):
+            continue
+        if not separator or key in selected:
+            raise EvidenceProblem("DUPLICATE_PROCESS_FIELD", "ERROR")
+        words = text.split()
+        if len(words) != (2 if key == "VmRSS" else 1) or (key == "VmRSS" and words[1] != "kB"):
+            raise EvidenceProblem("INVALID_PROCESS_FIELD", "ERROR")
+        selected[key] = process_number(words[0])
+    if (not all(key in selected for key in ("Pid", "Tgid", "PPid", "Threads"))
+            or selected["Pid"] != pid or selected["Tgid"] != pid
+            or selected["PPid"] >= 2**31 or selected["Threads"] == 0):
+        raise EvidenceProblem("PROCESS_STATUS_IDENTITY_MISMATCH", "ERROR")
+    return selected
+
+
+def process_members(raw):
+    values = [process_number(line) for line in raw.splitlines()]
+    if len(values) > CENSUS_MEMBER_LIMIT:
+        raise EvidenceProblem("PROCESS_MEMBER_LIMIT", "INCOMPLETE")
+    if any(not 0 < value < 2**31 for value in values):
+        raise EvidenceProblem("INVALID_MEMBER_PID", "ERROR")
+    if len(values) != len(set(values)):
+        raise EvidenceProblem("DUPLICATE_MEMBER_PID", "INCOMPLETE")
+    return sorted(values)
+
+
+def census_totals(rows):
+    """Recomputable sums of admitted observations, never an atomic charge total."""
+    groups = {}
+    for row in rows:
+        group = groups.setdefault(row["category"], {
+            "processes": 0, "threads": 0, "userTicks": 0, "systemTicks": 0,
+            "rssApproxBytes": 0, "rssUnknownProcesses": 0,
+        })
+        group["processes"] += 1
+        group["threads"] += row["threads"]
+        group["userTicks"] += row["userTicks"]
+        group["systemTicks"] += row["systemTicks"]
+        if row["rssApproxBytes"] is None:
+            group["rssUnknownProcesses"] += 1
+        else:
+            group["rssApproxBytes"] += row["rssApproxBytes"]
+    return groups
+
+
+class ProcessCensus:
+    """One observer thread, exact cgroup members, numeric data and explicit gaps."""
+
+    def __init__(self, container_id, observed, proc_root, *, cancelled=None, allowed=None):
+        self.container_id = container_id
+        self.pid = observed["State"]["Pid"]
+        self.proc_root = proc_root
+        self.cancelled = cancelled or (lambda: False)
+        self.allowed = allowed or (lambda: True)
+        self.previous = {}
+        self.init_identity = None
+        self.executables = {}
+        self.node_executable = None
+        try:
+            ticks = os.sysconf("SC_CLK_TCK")
+            self.clock_ticks_per_second = ticks if type(ticks) is int and ticks > 0 else None
+        except (AttributeError, OSError, ValueError):
+            self.clock_ticks_per_second = None
+        # Executable categories only refer to the already-verified read-only image.
+        # stat/status comm/Name text is discarded and never used for classification.
+        # argv, environment, payload and executable contents are never read.
+        mounts = observed.get("Mounts", [])
+        host = observed.get("HostConfig", {})
+        config = observed.get("Config", {})
+        self.image_bound = (
+            isinstance(observed.get("Image"), str)
+            and re.fullmatch(r"sha256:[0-9a-f]{64}", observed["Image"]) is not None
+            and isinstance(host, dict) and host.get("ReadonlyRootfs") is True
+            and isinstance(config, dict) and config.get("Entrypoint") == ["node"]
+            and isinstance(mounts, list) and bool(mounts)
+            and all(isinstance(item, dict) and item.get("Destination") in ("/evidence", "/tmp")
+                    for item in mounts)
+        )
+
+    def _step(self):
+        if self.cancelled():
+            raise EvidenceProblem("PROCESS_CENSUS_CANCELLED", "INCOMPLETE")
+        if time.monotonic_ns() - self.started > CENSUS_SOFT_BUDGET_NS:
+            raise EvidenceProblem("PROCESS_CENSUS_SOFT_BUDGET", "INCOMPLETE")
+
+    def _read(self, fd, name):
+        self._step()
+        self.overhead["fixedFileReadAttempts"] += 1
+        text = read_file(fd, name)
+        self.overhead["decodedBytesLowerBound"] += len(text)
+        return text
+
+    def _executable(self, fd):
+        self._step()
+        self.overhead["executableMetadataAttempts"] += 1
+        path = os.readlink("exe", dir_fd=fd)
+        if (not path.startswith("/") or len(path) > 4096
+                or any(part in ("", ".", "..") for part in path.split("/")[1:])
+                or any(ord(char) < 32 or ord(char) > 126 for char in path)
+                or path.endswith(" (deleted)")):
+            raise EvidenceProblem("EXECUTABLE_PATH_UNAVAILABLE", "INCOMPLETE")
+        # This is metadata for the fixed kernel /proc/PID/exe link, never a file
+        # open using its returned text. Unknown paths are not included in evidence.
+        self._step()
+        self.overhead["executableMetadataAttempts"] += 1
+        info = os.stat("exe", dir_fd=fd, follow_symlinks=True)
+        if not stat.S_ISREG(info.st_mode):
+            raise EvidenceProblem("EXECUTABLE_NOT_REGULAR", "INCOMPLETE")
+        return path, (info.st_dev, info.st_ino, info.st_size)
+
+    def _process(self, pid, parts):
+        self._step()
+        with directory(self.proc_root / str(pid)) as fd:
+            first = process_stat(self._read(fd, "stat"), pid)
+            if membership(self._read(fd, "cgroup"), self.container_id) != parts:
+                raise EvidenceProblem("PROCESS_MEMBERSHIP_CHANGED", "INCOMPLETE")
+            status = process_status(self._read(fd, "status"), pid)
+            executable = None
+            executable_problem = None
+            try:
+                executable = self._executable(fd)
+            except Exception as error:
+                executable_problem = failure(error)
+            if membership(self._read(fd, "cgroup"), self.container_id) != parts:
+                raise EvidenceProblem("PROCESS_MEMBERSHIP_CHANGED", "INCOMPLETE")
+            second = process_stat(self._read(fd, "stat"), pid)
+            if (first["startTicks"] != second["startTicks"]
+                    or first["parentPid"] != second["parentPid"]
+                    or first["threads"] != second["threads"]
+                    or status["PPid"] != second["parentPid"]
+                    or status["Threads"] != second["threads"]):
+                raise EvidenceProblem("PROCESS_IDENTITY_OR_THREAD_COUNT_CHANGED", "INCOMPLETE")
+            if any(second[key] < first[key] for key in ("userTicks", "systemTicks")):
+                raise EvidenceProblem("PROCESS_CPU_COUNTER_REGRESSED", "INCOMPLETE")
+            if executable is not None:
+                try:
+                    if self._executable(fd) != executable:
+                        raise EvidenceProblem("EXECUTABLE_CHANGED_DURING_READ", "INCOMPLETE")
+                except Exception as error:
+                    executable = None
+                    executable_problem = failure(error)
+        previous = self.previous.get(pid)
+        delta = None
+        if previous is not None and previous["startTicks"] == second["startTicks"]:
+            if any(second[key] < previous[key] for key in ("userTicks", "systemTicks")):
+                raise EvidenceProblem("PROCESS_CPU_COUNTER_REGRESSED", "INCOMPLETE")
+            delta = {key: second[key] - previous[key] for key in ("userTicks", "systemTicks")}
+        return {
+            **second, "rssApproxBytes": status["VmRSS"] * 1024 if "VmRSS" in status else None,
+            "cpuDeltaFromPreviousObservation": delta,
+            "observedAtMonotonicNs": time.monotonic_ns(),
+            "previousObservationAt": previous["at"] if delta is not None else None,
+            "previousObservationMonotonicNs": previous["observedAtMonotonicNs"] if delta is not None else None,
+            "pidReusedSincePreviousObservation": previous is not None and previous["startTicks"] != second["startTicks"],
+            "category": "unclassified", "executableProblem": executable_problem,
+            "_executable": executable,
+        }
+
+    def _topology(self, fd):
+        if self._read(fd, "cgroup.type").strip() != "domain":
+            raise EvidenceProblem("PROCESS_CGROUP_TOPOLOGY_UNSUPPORTED", "UNSUPPORTED")
+        self._step()
+        with os.scandir(fd) as entries:
+            for index, entry in enumerate(entries):
+                self._step()
+                self.overhead["directoryEntriesInspected"] += 1
+                if index >= CENSUS_DIRECTORY_LIMIT:
+                    raise EvidenceProblem("PROCESS_TOPOLOGY_SCAN_LIMIT", "INCOMPLETE")
+                if entry.is_dir(follow_symlinks=False) or entry.is_symlink():
+                    raise EvidenceProblem("PROCESS_CGROUP_DESCENDANTS_UNSUPPORTED", "UNSUPPORTED")
+
+    def _categories(self, rows):
+        by_pid = {row["pid"]: row for row in rows}
+        initial = by_pid.get(self.pid)
+        if initial is not None:
+            current = (self.pid, initial["startTicks"])
+            if self.init_identity is None:
+                self.init_identity = current
+            if self.init_identity != current:
+                initial["ancestry"] = "CONTAINER_INIT_IDENTITY_CHANGED"
+            elif initial["_executable"] is None:
+                initial["ancestry"] = "CONTAINER_INIT_EXECUTABLE_UNAVAILABLE"
+            elif initial["_executable"][0] != CENSUS_NODE_EXECUTABLE:
+                initial["ancestry"] = "CONTAINER_INIT_EXECUTABLE_UNQUALIFIED"
+            elif initial["_executable"] is not None and self.image_bound:
+                identity = initial["_executable"][1]
+                if self.node_executable is None:
+                    self.node_executable = identity
+                elif self.node_executable != identity:
+                    initial["ancestry"] = "CONTAINER_INIT_EXECUTABLE_CHANGED"
+        init_valid = initial is not None and "ancestry" not in initial
+        for row in rows:
+            chain = set()
+            cursor = row
+            while cursor["pid"] != self.pid:
+                if cursor["pid"] in chain or cursor["pidReusedSincePreviousObservation"]:
+                    break
+                chain.add(cursor["pid"])
+                parent = by_pid.get(cursor["parentPid"])
+                if parent is None or parent["startTicks"] > cursor["startTicks"]:
+                    break
+                cursor = parent
+            bound = cursor["pid"] == self.pid and init_valid
+            row.setdefault("ancestry", "BOUND_TO_CONTAINER_INIT" if bound else "UNRESOLVED_PARENT_IDENTITY")
+            executable = row.pop("_executable")
+            if not bound or not self.image_bound or executable is None:
+                continue
+            path, identity = executable
+            row["executableIdentity"] = dict(zip(("device", "inode", "bytes"), identity))
+            if identity == self.node_executable:
+                row["category"] = "node-server-and-harness"
+                continue
+            match = re.fullmatch(r"/opt/playwright/(chromium(?:_headless_shell)?|webkit)-[0-9]+/(?:[A-Za-z0-9_.+-]+/)*[A-Za-z0-9_.+-]+", path)
+            if match is None:
+                continue
+            previous = self.executables.get(path)
+            if previous is not None and previous != identity:
+                row["executableProblem"] = {"status": "INCOMPLETE", "code": "READONLY_EXECUTABLE_IDENTITY_CHANGED"}
+                continue
+            if previous is None and len(self.executables) >= CENSUS_EXECUTABLE_LIMIT:
+                row["executableProblem"] = {"status": "INCOMPLETE", "code": "EXECUTABLE_CATALOG_LIMIT"}
+                continue
+            self.executables[path] = identity
+            row["executablePath"] = path
+            row["category"] = "playwright-" + ("webkit" if match[1] == "webkit" else "chromium")
+
+    def snapshot(self, fd, parts):
+        self.started = time.monotonic_ns()
+        cpu_started = time.thread_time_ns()
+        self.overhead = {"fixedFileReadAttempts": 0, "decodedBytesLowerBound": 0,
+                         "executableMetadataAttempts": 0, "directoryEntriesInspected": 0}
+        result = {"schemaVersion": 1, "at": utc(), "status": "INCOMPLETE", "atomic": False,
+                  "rows": [], "problems": [], "observedPartitionComplete": False,
+                  "processObservationsComplete": False, "taskCountsReconciled": False,
+                  "imageExecutableBinding": self.image_bound,
+                  "inspectedInitPid": self.pid,
+                  "expectedInitExecutablePath": CENSUS_NODE_EXECUTABLE,
+                  "clockTicksPerSecond": self.clock_ticks_per_second}
+        try:
+            if not self.allowed():
+                raise EvidenceProblem("PROCESS_CENSUS_OUTPUT_LIMIT", "INCOMPLETE")
+            self._topology(fd)
+            before = process_members(self._read(fd, "cgroup.procs"))
+            result["membersBefore"] = before
+            result["tasksBefore"] = process_number(self._read(fd, "pids.current").strip())
+            for pid in sorted(before, key=lambda value: (value != self.pid, value)):
+                self._step()
+                try:
+                    result["rows"].append(self._process(pid, parts))
+                except Exception as error:
+                    result["problems"].append({"pid": pid, **failure(error)})
+            after = process_members(self._read(fd, "cgroup.procs"))
+            result["membersAfter"] = after
+            result["tasksAfter"] = process_number(self._read(fd, "pids.current").strip())
+            self._topology(fd)
+            if before != after:
+                result["problems"].append({"status": "INCOMPLETE", "code": "PROCESS_MEMBERS_CHANGED"})
+            present = set(after)
+            result["rows"] = [row for row in result["rows"] if row["pid"] in present]
+            result["processObservationsComplete"] = before == after and len(result["rows"]) == len(before) and not result["problems"]
+        except Exception as error:
+            result["problems"].append(failure(error))
+        self._categories(result["rows"])
+        result["boundInitStartTicks"] = self.init_identity[1] if self.init_identity else None
+        result["initExecutableQualified"] = any(row["pid"] == self.pid and
+            row["category"] == "node-server-and-harness" for row in result["rows"])
+        result["groups"] = census_totals(result["rows"])
+        result["observedThreads"] = sum(group["threads"] for group in result["groups"].values())
+        result["taskCountsReconciled"] = (result["processObservationsComplete"]
+            and result["observedThreads"] == result.get("tasksBefore") == result.get("tasksAfter"))
+        result["observedPartitionComplete"] = (result["taskCountsReconciled"]
+            and not result["groups"].get("unclassified", {}).get("processes", 0))
+        result["rssObservationsComplete"] = (result["processObservationsComplete"]
+            and all(row["rssApproxBytes"] is not None for row in result["rows"]))
+        if result["observedPartitionComplete"] and result["rssObservationsComplete"] and self.clock_ticks_per_second:
+            result["status"] = "COLLECTED"
+        elif result["rows"]:
+            result["status"] = "PARTIAL"
+        self.previous = {row["pid"]: {**row, "at": result["at"]} for row in result["rows"]}
+        result["overhead"] = {**self.overhead, "wallNs": time.monotonic_ns() - self.started,
+                              "readerThreadCpuNs": time.thread_time_ns() - cpu_started,
+                              "softBudgetNs": CENSUS_SOFT_BUDGET_NS,
+                              "includesSerializationOrWrites": False}
+        result["limits"] = {
+            "rss": "Approximate per-process RSS; shared pages may be counted repeatedly. Not cgroup charges.",
+            "cpu": "Process ticks use host SC_CLK_TCK when available; deltas span non-atomic observations, not a CPU-utilization claim.",
+            "roles": "Executable categories only. Node includes servers and test harness; unknowns are not assigned by comm or ancestry alone.",
+            "completeness": "Checked observations are not atomic; one-second sampling misses short-lived tasks and allocation errno.",
+            "readTiming": "Soft checks only between operations; procfs reads and metadata operations have no hard wall-time bound.",
+        }
+        return result
+
+
 class CgroupReader:
     def __init__(self, container_id, observed, proc_root=Path("/proc"),
-                 cgroup_root=Path("/sys/fs/cgroup")):
+                 cgroup_root=Path("/sys/fs/cgroup"), *, cancelled=None, census_allowed=None):
         if not isinstance(container_id, str) or re.fullmatch(r"[0-9a-f]{64}", container_id) is None:
             raise EvidenceProblem("FULL_CONTAINER_ID_REQUIRED")
         if observed.get("Id") != container_id:
@@ -160,6 +490,8 @@ class CgroupReader:
         self.cgroup_root = Path(cgroup_root)
         self.parts = None
         self.identity = None
+        self.census = ProcessCensus(container_id, observed, self.proc_root,
+                                    cancelled=cancelled, allowed=census_allowed)
 
     def snapshot(self):
         result = {"at": utc(), "status": "ERROR", "files": {}}
@@ -185,6 +517,12 @@ class CgroupReader:
                         if raw is not None:
                             value["raw"] = raw
                     result["files"][name] = value
+                # Census failure never replaces the original fixed counter observations.
+                try:
+                    result["processCensus"] = self.census.snapshot(group_fd, self.parts)
+                except Exception as error:
+                    result["processCensus"] = {"schemaVersion": 1, "status": "ERROR",
+                                               "problem": failure(error), "observedPartitionComplete": False}
             available = sum(item["status"] == "OK" for item in result["files"].values())
             result["status"] = ("COLLECTED" if available == len(COUNTERS) else
                                 "PARTIAL" if available else
@@ -193,6 +531,10 @@ class CgroupReader:
         except Exception as error:
             result.update(failure(error))
         return result
+
+
+def counter_snapshot(snapshot):
+    return None if snapshot is None else {key: value for key, value in snapshot.items() if key != "processCensus"}
 
 
 class ResourceSampler:
@@ -223,6 +565,19 @@ class ResourceSampler:
         self.operation = None
         self.closed = False
         self.final_metadata = None
+        self.census_bytes = 0
+        self.census_exhausted = False
+        self.census_disabled_at = None
+        self.census_admitted = 0
+        self.census_omitted = 0
+        self.census_status_counts = {}
+        self.census_last_status = None
+        self.census_encode_ns = 0
+        self.snapshot_write_ns = 0
+
+    def _census_allowed(self):
+        with self.state_lock:
+            return not self.closed and not self.census_exhausted
 
     def _closed(self):
         with self.state_lock:
@@ -290,10 +645,35 @@ class ResourceSampler:
         return self._operation(None)
 
     def _record(self, snapshot):
+        # Encoding is bounded by the census member/field limits, but stays outside
+        # the state lock so finish never waits for it after its original join.
+        census = snapshot.get("processCensus")
+        size = 0
+        encode_ns = 0
+        if census is not None:
+            encode_started = time.monotonic_ns()
+            size = len(json.dumps(census, separators=(",", ":")).encode("utf-8")) + len(',"processCensus":')
+            encode_ns = time.monotonic_ns() - encode_started
         with self.state_lock:
             if self.closed:
                 return False
             snapshot["sequence"] = self.sample_count
+            if census is not None:
+                self.census_encode_ns += encode_ns
+                if (self.census_exhausted or self.census_bytes + size
+                        > CENSUS_OUTPUT_LIMIT - CENSUS_SUMMARY_RESERVE):
+                    self.census_exhausted = True
+                    if self.census_disabled_at is None:
+                        self.census_disabled_at = self.sample_count
+                    self.census_omitted += 1
+                    del snapshot["processCensus"]
+                else:
+                    self.census_bytes += size
+                    self.census_admitted += 1
+                    self.census_last_status = census["status"]
+                    self.census_status_counts[census["status"]] = self.census_status_counts.get(census["status"], 0) + 1
+            else:
+                self.census_omitted += 1
             self.sample_count += 1
             self.status_counts[snapshot["status"]] = self.status_counts.get(snapshot["status"], 0) + 1
             self.initial = snapshot if self.initial is None else self.initial
@@ -301,12 +681,14 @@ class ResourceSampler:
             if any(item["status"] == "OK" for item in snapshot.get("files", {}).values()):
                 self.last_valid = snapshot
                 self.valid_count += 1
+        write_started = time.monotonic_ns()
         if not self._write(self.log_fd, json.dumps(snapshot, separators=(",", ":")) + "\n"):
             return False
         with self.state_lock:
             if self.closed:
                 return False
             self.written_count += 1
+            self.snapshot_write_ns += time.monotonic_ns() - write_started
         return True
 
     def _metadata(self):
@@ -323,6 +705,21 @@ class ResourceSampler:
             "summaryPath": "container-resources/summary.json" if self.summary_fd is not None else None,
             "summaryFinalized": self.summary_finalized,
             "collectionErrors": [dict(item) for item in self.errors],
+            "processCensusEvidence": {
+                "diagnosticOnly": True, "additionalByteLimit": CENSUS_OUTPUT_LIMIT,
+                "summaryByteReserve": CENSUS_SUMMARY_RESERVE,
+                "admittedSampleBytes": self.census_bytes,
+                "admittedSamples": self.census_admitted, "omittedSamples": self.census_omitted,
+                "statusCounts": dict(self.census_status_counts),
+                "lastAdmittedStatus": self.census_last_status,
+                "outputLimitReached": self.census_exhausted,
+                "disabledAtSequence": self.census_disabled_at,
+                "admissionEncodingWallNs": self.census_encode_ns,
+                "completedCombinedSnapshotWriteWallNs": self.snapshot_write_ns,
+                "completedCombinedSnapshotWrites": self.written_count,
+                "writeTimingScope": "Whole counter-plus-census encoding/write; excludes summary writes. An admitted unfinished write has unknown duration.",
+                "dataLocation": "processCensus field in admitted samples.jsonl rows; omitted data is not zero.",
+            },
         }
 
     def metadata(self):
@@ -345,8 +742,10 @@ class ResourceSampler:
                     and re.fullmatch(r"[0-9a-f]{64}", self.container_id) else None,
                 "inspectedPid": self.reader.pid if self.reader is not None else None,
                 "snapshotStatusCounts": dict(self.status_counts),
-                "initialSnapshot": self.initial, "lastSnapshot": self.last,
-                "lastValidSnapshot": self.last_valid,
+                # Original counter summaries remain intact; census rows appear once
+                # in samples.jsonl, not duplicated three times in the final summary.
+                "initialSnapshot": counter_snapshot(self.initial), "lastSnapshot": counter_snapshot(self.last),
+                "lastValidSnapshot": counter_snapshot(self.last_valid),
                 "validSnapshotDefinition": "At least one fixed file read and parsed; per-file gaps remain explicit.",
                 "limits": [
                     "Not a capacity or acceptance gate; original browser outcome remains authoritative.",
@@ -370,7 +769,8 @@ class ResourceSampler:
                 return
             try:
                 reader = CgroupReader(self.container_id, self.observed,
-                                      self.proc_root, self.cgroup_root)
+                                      self.proc_root, self.cgroup_root,
+                                      cancelled=self.stop_event.is_set, census_allowed=self._census_allowed)
             except Exception as error:
                 self._record({"at": utc(), "files": {}, **failure(error)})
                 self._error(error)

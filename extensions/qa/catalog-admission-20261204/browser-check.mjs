@@ -67,18 +67,22 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://127.0.0.1")
     requests.push({ method: req.method, path: url.pathname, status: null })
+
     if (!["GET", "HEAD"].includes(req.method)) {
       res.writeHead(405)
       res.end()
+
       return
     }
+
     let file
-    if (["/fixture.js", "/fixture.css"].includes(url.pathname))
+
+    if (["/fixture.js", "/fixture.css"].includes(url.pathname)) {
       file = path.join(here, path.basename(url.pathname))
-    else if (
+    } else if (
       url.pathname.startsWith("/tadazz-show/") ||
       url.pathname.startsWith("/sounds/")
-    )
+    ) {
       file = roots
         .map((base) => ({ base, file: path.resolve(base, "." + url.pathname) }))
         .find(
@@ -86,11 +90,13 @@ const server = createServer(async (req, res) => {
             value.file.startsWith(value.base + path.sep) &&
             existsSync(value.file),
         )?.file
-    else if (url.pathname !== "/") {
+    } else if (url.pathname !== "/") {
       res.writeHead(404)
       res.end()
+
       return
     }
+
     if (file) {
       const bytes = await readFile(file),
         type =
@@ -104,17 +110,21 @@ const server = createServer(async (req, res) => {
             ".png": "image/png",
           }[path.extname(file)] ?? "application/octet-stream"
       const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "")
+
       if (range) {
         const start = Number(range[1]),
           end = Math.min(
             range[2] ? Number(range[2]) : bytes.length - 1,
             bytes.length - 1,
           )
+
         if (start > end) {
           res.writeHead(416, { "Content-Range": "bytes */" + bytes.length })
           res.end()
+
           return
         }
+
         res.writeHead(206, {
           "Content-Type": type,
           "Accept-Ranges": "bytes",
@@ -124,21 +134,27 @@ const server = createServer(async (req, res) => {
         res.end(
           req.method === "HEAD" ? undefined : bytes.subarray(start, end + 1),
         )
+
         return
       }
+
       res.writeHead(200, {
         "Content-Type": type,
         "Accept-Ranges": "bytes",
         "Content-Length": bytes.length,
       })
       res.end(req.method === "HEAD" ? undefined : bytes)
+
       return
     }
+
     if (url.pathname !== "/") {
       res.writeHead(404)
       res.end()
+
       return
     }
+
     res.writeHead(200, { "Content-Type": "text/html" })
     res.end(
       '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/fixture.css"/></head><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
@@ -170,6 +186,7 @@ page.setDefaultTimeout(30000)
 page.on("pageerror", (error) => report.pageErrors.push(String(error)))
 await page.route("**/*", (route) => {
   const request = route.request()
+
   if (
     new URL(request.url()).origin !== origin ||
     !["GET", "HEAD"].includes(request.method())
@@ -178,8 +195,10 @@ await page.route("**/*", (route) => {
       method: request.method(),
       url: request.url(),
     })
+
     return route.abort()
   }
+
   return route.continue()
 })
 const mark = (name, details = {}) => {
@@ -206,6 +225,7 @@ const pick = async (entry, event) => {
   await button.click()
   await expect(page.getByRole("dialog")).toBeHidden()
 }
+
 try {
   await page.goto(origin, { waitUntil: "domcontentloaded", timeout: 60000 })
   await page.waitForFunction(() => Boolean(window.__catalogQA?.theme))
@@ -243,6 +263,7 @@ try {
     .click()
   await page.waitForFunction(() => {
     const image = document.querySelector("#selected-backdrop")
+
     return image?.complete && image.naturalWidth === 1600
   })
   assert.equal(
@@ -371,6 +392,7 @@ try {
   await browser.close()
   await new Promise((resolve) => server.close(resolve))
 }
+
 report.requests = requests
 report.fixtureCssSha256 = createHash("sha256")
   .update(await readFile(path.join(here, "fixture.css")))
@@ -380,4 +402,7 @@ await writeFile(
   JSON.stringify(report, null, 2) + "\n",
 )
 console.log(JSON.stringify(report))
-if (!report.complete) process.exitCode = 1
+
+if (!report.complete) {
+  process.exitCode = 1
+}

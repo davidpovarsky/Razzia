@@ -90,8 +90,11 @@ for (const file of [
 report.workspaceExtension = await fs.realpath(
   path.join(source, "packages/web/node_modules/@razzia/extensions"),
 )
-if (report.workspaceExtension !== path.join(source, "extensions"))
+
+if (report.workspaceExtension !== path.join(source, "extensions")) {
   throw new Error("QA must resolve the candidate extension checkout")
+}
+
 const short = [
   "Getting everyone ready",
   "Finding missing things",
@@ -111,7 +114,9 @@ const hebrew = [
   "סוף סוף יוצאים מהדלת ביחד בשמחה",
 ]
 function check(condition, message, data) {
-  if (!condition) throw Object.assign(new Error(message), { detail: data })
+  if (!condition) {
+    throw Object.assign(new Error(message), { detail: data })
+  }
 }
 async function settle() {
   await page.evaluate(async () => {
@@ -126,6 +131,7 @@ async function measure() {
     const stage = document.querySelector(".tzv4-stage")
     const rect = (n) => {
       const r = n.getBoundingClientRect()
+
       return {
         left: r.left,
         right: r.right,
@@ -160,7 +166,11 @@ async function measure() {
         ? label
         : label?.querySelector("[data-fit-overflow]")
       const range = document.createRange()
-      if (child) range.selectNodeContents(child)
+
+      if (child) {
+        range.selectNodeContents(child)
+      }
+
       const text = child ? rect(range) : null
       const b = rect(card),
         n = badge ? rect(badge) : null,
@@ -179,6 +189,7 @@ async function measure() {
       ]
         .filter((node) => {
           const css = getComputedStyle(node)
+
           return (
             node.textContent.trim() &&
             css.visibility !== "hidden" &&
@@ -188,8 +199,10 @@ async function measure() {
         .map((node) => {
           const range = document.createRange()
           range.selectNodeContents(node)
+
           return rect(range)
         })
+
       return {
         text: child?.textContent,
         font: child ? parseFloat(getComputedStyle(child).fontSize) : 0,
@@ -211,6 +224,7 @@ async function measure() {
         numberText: badge?.textContent,
       }
     })
+
     return {
       stage: stage ? rect(stage) : null,
       rows,
@@ -220,6 +234,7 @@ async function measure() {
     }
   })
 }
+
 try {
   await page.goto(
     "http://127.0.0.1:4382/extensions/qa/readability/fixture.html",
@@ -234,16 +249,21 @@ try {
     if (
       remaining &&
       (theme.version !== "1.0.0" || theme.renderer !== "tadazz-original-stage")
-    )
+    ) {
       continue
+    }
+
     console.log("THEME " + theme.id + "@" + theme.version)
+
     if (
       limited &&
       !["tadazz-classic", "royal-quiz", "family-mixup", "retro-tv"].includes(
         theme.id,
       )
-    )
+    ) {
       continue
+    }
+
     const cases = [
       { name: "short-vote", titles: short, scene: "voting-open" },
       { name: "long-results", titles: long, scene: "survey-results" },
@@ -298,7 +318,11 @@ try {
         ...c,
       })
       await settle()
-      if (c.broken) await page.waitForTimeout(70)
+
+      if (c.broken) {
+        await page.waitForTimeout(70)
+      }
+
       const g = await measure()
       const ok =
         g.rows.length === c.titles.length &&
@@ -316,15 +340,20 @@ try {
         ) &&
         !g.overlap
       results.push({ name, ok, geometry: g })
+
       if (
         !ok ||
         (c.name === "short-vote" &&
           ["tadazz-classic", "royal-quiz", "family-mixup", "retro-tv"].includes(
             theme.id,
           ))
-      )
+      ) {
         await page.screenshot({ path: path.join(out, name + ".png") })
-      if (!ok) console.log("FAIL " + name)
+      }
+
+      if (!ok) {
+        console.log("FAIL " + name)
+      }
     }
   }
   // A fixed logical stage scales inside narrow previews, tablets and projectors.
@@ -359,10 +388,12 @@ try {
         ok,
         geometry: g,
       })
-      if (viewport.width !== 2560)
+
+      if (viewport.width !== 2560) {
         await page.screenshot({
           path: path.join(out, id + "-" + viewport.width + ".png"),
         })
+      }
     }
   }
   await page.setViewportSize({ width: 1920, height: 1080 })
@@ -432,6 +463,7 @@ try {
             range = document.createRange()
           range.selectNodeContents(p)
           const t = range.getBoundingClientRect()
+
           return {
             font: getComputedStyle(p).fontSize,
             numberFont: getComputedStyle(
@@ -451,17 +483,19 @@ try {
         ok: g.length === 4 && g.every((x) => x.inside),
         geometry: g,
       })
+
       if (
         c.name === "text" ||
         (viewport.width === 390 && c.name === "long") ||
         !g.every((x) => x.inside)
-      )
+      ) {
         await page.screenshot({
           path: path.join(
             out,
             "native-" + viewport.width + "-" + c.name + ".png",
           ),
         })
+      }
     }
   }
   report.passed = results.every((x) => x.ok) && errors.length === 0

@@ -123,6 +123,7 @@ export function FullShowAudioV3({
             <div className="widget-toolbar">
               {!enabled || controls.blocked ? (
                 <NativeButton
+                  className="ux-editor-secondary"
                   classNameContent="contents"
                   data-control-source="razzia"
                   type="button"
@@ -137,6 +138,7 @@ export function FullShowAudioV3({
                 </NativeButton>
               ) : (
                 <NativeButton
+                  className="ux-editor-secondary"
                   classNameContent="contents"
                   data-control-source="razzia"
                   type="button"

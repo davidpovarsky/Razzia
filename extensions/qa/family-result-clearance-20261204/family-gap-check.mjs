@@ -63,6 +63,7 @@ const capture = async (page, name) => {
     sha256: createHash("sha256").update(bytes).digest("hex"),
   }
   report.screenshots.push(value)
+
   return value
 }
 const read = async (page) =>
@@ -71,6 +72,7 @@ const read = async (page) =>
     const grid = document
       .getElementById("stage")
       .shadowRoot.querySelector(".fm-answers")
+
     return {
       ...state,
       grid: grid
@@ -87,6 +89,7 @@ const read = async (page) =>
         : null,
     }
   })
+
 try {
   for (const viewport of [
     { name: "desktop", width: 1280, height: 820 },
@@ -100,15 +103,19 @@ try {
     )
     await page.route("**/*", (route) => {
       const request = route.request()
+
       if (
         !["GET", "HEAD"].includes(request.method()) ||
         new URL(request.url()).origin !== server.origin
       ) {
         report.blocked.push({ method: request.method(), url: request.url() })
+
         return route.abort()
       }
+
       return route.continue()
     })
+
     try {
       await page.goto(server.origin + "/?game=family-mixup", {
         waitUntil: "domcontentloaded",
@@ -133,6 +140,7 @@ try {
                 (answer) =>
                   answer.imageUrl && ["image", "both"].includes(answer.display),
               )
+
             return { index, chapter, affected }
           })
           .filter(
@@ -155,6 +163,7 @@ try {
         await page.waitForFunction(
           (index) => {
             const s = window.fullPreviewQA.inspect()
+
             return (
               s.index === index &&
               s.native?.index === String(index) &&
@@ -194,54 +203,86 @@ try {
         )
         const after = await read(page)
         const errors = []
-        if (knownFailure && beforeOverlaps.length === 0)
+
+        if (knownFailure && beforeOverlaps.length === 0) {
           errors.push("Expected native pre-fix overlap was not reproduced")
-        if (JSON.stringify(before.expected) !== JSON.stringify(after.expected))
+        }
+
+        if (
+          JSON.stringify(before.expected) !== JSON.stringify(after.expected)
+        ) {
           errors.push("Authored question/answer/media changed")
+        }
+
         if (
           JSON.stringify(before.numbers.map((item) => item.text)) !==
           JSON.stringify(after.numbers.map((item) => item.text))
-        )
+        ) {
           errors.push("Answer numbering changed")
+        }
+
         if (
           before.plays !== 0 ||
           after.plays !== 0 ||
           !after.snapshot.clock.paused
-        )
+        ) {
           errors.push("Paused gallery started media")
-        if (after.fitOverflow.length)
+        }
+
+        if (after.fitOverflow.length) {
           errors.push("Visible fitted text overflows")
-        for (const choice of after.choices)
-          if (!inside(choice.rect, after.stageRect))
+        }
+
+        for (const choice of after.choices) {
+          if (!inside(choice.rect, after.stageRect)) {
             errors.push("Choice leaves the stage")
-        for (const number of after.numbers)
-          if (!inside(number.rect, after.stageRect))
+          }
+        }
+        for (const number of after.numbers) {
+          if (!inside(number.rect, after.stageRect)) {
             errors.push("Number plate leaves the stage")
+          }
+        }
         for (const badge of after.badges) {
-          if (!inside(badge.rect, after.stageRect))
+          if (!inside(badge.rect, after.stageRect)) {
             errors.push("Badge leaves the stage")
-          if (after.question && overlaps(badge.rect, after.question.rect))
+          }
+
+          if (after.question && overlaps(badge.rect, after.question.rect)) {
             errors.push("Badge overlaps question")
-          if (after.numbers.some((number) => overlaps(badge.rect, number.rect)))
+          }
+
+          if (
+            after.numbers.some((number) => overlaps(badge.rect, number.rect))
+          ) {
             errors.push("Badge overlaps number")
+          }
+
           if (
             after.images
               .filter((image) => image.choice !== undefined)
               .some((image) => overlaps(badge.rect, image.rect))
-          )
+          ) {
             errors.push("Badge overlaps answer image")
+          }
         }
+
         if (!before.grid?.scoped) {
-          if (JSON.stringify(before.grid) !== JSON.stringify(after.grid))
+          if (JSON.stringify(before.grid) !== JSON.stringify(after.grid)) {
             errors.push("Unrelated grid setting changed")
+          }
+
           if (
             before.choices.some(
               (choice, index) => !same(choice.rect, after.choices[index].rect),
             )
-          )
+          ) {
             errors.push("Unrelated choice geometry changed")
-        } else if (after.grid.gap !== "64px")
+          }
+        } else if (after.grid.gap !== "64px") {
           errors.push("Committed row clearance did not apply")
+        }
+
         const afterScreenshot =
           knownFailure || errors.length
             ? await capture(page, `${viewport.name}-${item.index}-after`)
@@ -265,9 +306,14 @@ try {
           errors,
           passed: errors.length === 0,
         }
-        if (record.passed) report.checks.push(record)
-        else report.failures.push(record)
-        if (knownFailure || errors.length)
+
+        if (record.passed) {
+          report.checks.push(record)
+        } else {
+          report.failures.push(record)
+        }
+
+        if (knownFailure || errors.length) {
           console.log(
             JSON.stringify({
               viewport: viewport.name,
@@ -277,6 +323,7 @@ try {
               beforeOverlaps,
             }),
           )
+        }
       }
     } finally {
       await page.close()
@@ -295,6 +342,7 @@ try {
   report.finishedAt = new Date().toISOString()
   await persist()
 }
+
 console.log(
   JSON.stringify({
     engine,
@@ -304,4 +352,7 @@ console.log(
     error: report.error,
   }),
 )
-if (!report.complete) process.exitCode = 1
+
+if (!report.complete) {
+  process.exitCode = 1
+}

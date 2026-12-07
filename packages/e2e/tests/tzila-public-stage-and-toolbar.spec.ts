@@ -131,6 +131,7 @@ async function assertToolbarControlsReachable(
     if (reservedUnavailableAction) {
       // The approved stable row retains unavailable action footprints.
       await expect(button).toBeHidden()
+
       continue
     }
 

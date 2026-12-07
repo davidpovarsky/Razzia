@@ -21,7 +21,9 @@ const errors = []
 const blocked = []
 let server, browser
 const assert = (value, message) => {
-  if (!value) throw new Error(message)
+  if (!value) {
+    throw new Error(message)
+  }
 }
 const check = async (name, run) => {
   const started = Date.now()
@@ -50,6 +52,7 @@ const inputHashes = await Promise.all(
   })),
 )
 let success = false
+
 try {
   server = await createServer({
     configFile: false,
@@ -83,8 +86,13 @@ try {
   page.on("pageerror", (error) => errors.push(String(error)))
   await page.route("**/*", (route) => {
     const url = route.request().url()
-    if (url.startsWith("http://127.0.0.1:4483/")) return route.continue()
+
+    if (url.startsWith("http://127.0.0.1:4483/")) {
+      return route.continue()
+    }
+
     blocked.push(url)
+
     return route.abort()
   })
   await page.goto("http://127.0.0.1:4483/", { waitUntil: "networkidle" })
@@ -120,6 +128,7 @@ try {
           canvas.height = image.height
           const ctx = canvas.getContext("2d")
           ctx.drawImage(image, 0, 0)
+
           return {
             width: image.width,
             height: image.height,
@@ -128,13 +137,16 @@ try {
         }
         const a = await pixels(css),
           b = await pixels(projected)
-        if (a.width !== b.width || a.height !== b.height)
+
+        if (a.width !== b.width || a.height !== b.height) {
           throw new Error("Screenshot geometry differs")
+        }
+
         let max = 0,
           sum = 0,
           count = 0
-        for (let y = 2; y < a.height - 2; y += 7)
-          for (let x = 2; x < a.width - 2; x += 7)
+        for (let y = 2; y < a.height - 2; y += 7) {
+          for (let x = 2; x < a.width - 2; x += 7) {
             for (let channel = 0; channel < 3; channel += 1) {
               const at = (y * a.width + x) * 4 + channel
               const delta = Math.abs(a.data[at] - b.data[at])
@@ -142,6 +154,9 @@ try {
               sum += delta
               count += 1
             }
+          }
+        }
+
         return {
           width: a.width,
           height: a.height,
@@ -158,6 +173,7 @@ try {
       result.maximumChannelDifference <= 3 && result.meanChannelDifference <= 1,
       "CSS/PNG gradient differs: " + JSON.stringify(result),
     )
+
     return result
   }
 
@@ -190,6 +206,7 @@ try {
           !current.leaksTypedFill,
         "Solid projection contract",
       )
+
       return compare("solid")
     },
   )
@@ -239,6 +256,7 @@ try {
           angle,
         )
         await ready()
+
         return compare("landscape-" + angle)
       },
     )
@@ -251,9 +269,11 @@ try {
       )
       await page.waitForFunction(() => {
         const s = window.packageFillQa.snapshot()
+
         return s.width === 288 && s.height === 512
       })
       await ready()
+
       return compare("portrait")
     },
   )
@@ -265,9 +285,11 @@ try {
       )
       await page.waitForFunction(() => {
         const s = window.packageFillQa.snapshot()
+
         return s.width === 230 && s.height === 512
       })
       await ready()
+
       return compare("portrait-resized")
     },
   )
@@ -277,6 +299,7 @@ try {
     )
     await page.waitForFunction(() => {
       const s = window.packageFillQa.snapshot()
+
       return s.width === 512 && s.height === 288
     })
     await ready()
@@ -375,10 +398,12 @@ try {
           .digest("hex"),
     })),
   )
+
   if (unchanged.some((item) => !item.unchanged)) {
     success = false
     errors.push("Tested source changed during browser run")
   }
+
   await writeFile(
     resolve(evidence, "result.json"),
     JSON.stringify(
@@ -396,7 +421,11 @@ try {
     ),
   )
 }
+
 console.log(
   JSON.stringify({ success, groups: receipts.length, evidence, errors }),
 )
-if (!success) process.exitCode = 1
+
+if (!success) {
+  process.exitCode = 1
+}

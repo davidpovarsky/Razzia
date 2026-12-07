@@ -84,6 +84,7 @@ function report() {
         (id) => game.getRosterEntry(id)?.status === "connected",
       )
       const current = game.getQuestionStateForGateway()
+
       return {
         id: definitions[index].id,
         code,
@@ -111,20 +112,29 @@ function launchRooms() {
     hostSequenceStarted ||
     rooms.length !== 2 ||
     !rooms.every(({ roster, expected }) => roster.size === expected)
-  )
+  ) {
     return
+  }
+
   hostSequenceStarted = true
   for (const { game, socket, expected } of rooms) {
-    if (!expected) continue
+    if (!expected) {
+      continue
+    }
+
     const start = () => {
-      if (!game.started)
+      if (!game.started) {
         socket.emit(EVENTS.MANAGER.START_GAME, { gameId: game.gameId })
+      }
     }
     start()
     // Advance the normal host-controlled launch stages if this game has them.
     const timer = setInterval(() => {
-      if (game.started) clearInterval(timer)
-      else start()
+      if (game.started) {
+        clearInterval(timer)
+      } else {
+        start()
+      }
     }, 350)
     timer.unref()
   }
@@ -133,52 +143,86 @@ function launchRooms() {
 const server = createAdaptorServer({
   fetch: async (req) => {
     const path = new URL(req.url).pathname
-    if (path === "/qa/receipt") return Response.json(report())
+
+    if (path === "/qa/receipt") {
+      return Response.json(report())
+    }
+
     if (req.method !== "POST" || path !== "/api/games/pilot-phone") {
       return app.fetch(req)
     }
+
     const frame = await req.clone().json()
     const res = await app.fetch(req)
     const result = await res.clone().json()
     const callerIndex = Number(String(frame.phone).slice(-4))
     const expectedRoom = rooms[callerIndex % 2]
+
     if (frame.action === "join_or_poll" && frame.inviteCode) {
-      if (!res.ok) counters.failures++
-      else {
+      if (!res.ok) {
+        counters.failures++
+      } else {
         const actualRoom = rooms.find(
           (room) => room.game.gameId === result.state.gameId,
         )
-        if (!actualRoom || actualRoom !== expectedRoom) counters.wrongRoom++
-        else {
+
+        if (!actualRoom || actualRoom !== expectedRoom) {
+          counters.wrongRoom++
+        } else {
           const prior = actualRoom.roster.get(frame.phone)
+
           if (prior) {
             counters.reconnects++
-            if (prior !== result.rosterPlayerId) counters.changedRoster++
+
+            if (prior !== result.rosterPlayerId) {
+              counters.changedRoster++
+            }
           } else {
             counters.joins++
           }
+
           actualRoom.roster.set(frame.phone, result.rosterPlayerId)
           launchRooms()
         }
       }
     } else {
-      if (!expectedRoom || frame.gameId !== expectedRoom.game.gameId)
+      if (!expectedRoom || frame.gameId !== expectedRoom.game.gameId) {
         counters.wrongRoom++
-      if (res.status === 403) counters.bindingErrors++
-      if (!res.ok) counters.failures++
-      if (frame.action === "join_or_poll") counters.polls++
-      if (frame.action === "hangup" && result.disconnected) counters.hangups++
+      }
+
+      if (res.status === 403) {
+        counters.bindingErrors++
+      }
+
+      if (!res.ok) {
+        counters.failures++
+      }
+
+      if (frame.action === "join_or_poll") {
+        counters.polls++
+      }
+
+      if (frame.action === "hangup" && result.disconnected) {
+        counters.hangups++
+      }
+
       if (frame.action === "answer") {
         counters.answerRequests++
+
         if (result.accepted) {
           const key =
             frame.gameId + ":" + frame.rosterPlayerId + ":" + frame.epoch
-          if (answered.has(key)) counters.duplicateAnswers++
+
+          if (answered.has(key)) {
+            counters.duplicateAnswers++
+          }
+
           answered.add(key)
           counters.accepted++
         }
       }
     }
+
     return res
   },
 })
@@ -197,6 +241,7 @@ async function api(path: string, payload: object, token?: string) {
     signal: AbortSignal.timeout(6_000),
   })
   assert.ok(response.ok, `Fixture API ${path} failed with ${response.status}`)
+
   return response.json()
 }
 

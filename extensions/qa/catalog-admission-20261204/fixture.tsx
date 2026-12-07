@@ -33,9 +33,10 @@ window.Audio = function (url?: string) {
     original = element.play.bind(element)
   element.play = () => {
     qa.plays.push({ url: element.src, loop: element.loop })
+
     return original()
   }
-  for (const name of ["loadedmetadata", "timeupdate", "ended"])
+  for (const name of ["loadedmetadata", "timeupdate", "ended"]) {
     element.addEventListener(name, () =>
       qa.progress.push({
         event: name,
@@ -46,13 +47,16 @@ window.Audio = function (url?: string) {
         volume: element.volume,
       }),
     )
+  }
   qa.observed.push(element)
+
   return element
 } as typeof Audio
 const originalFetch = window.fetch.bind(window)
 window.fetch = (input, init) => {
   if (input === "/api/extensions/media/associate") {
     qa.associations.push(JSON.parse(String(init?.body)))
+
     return Promise.resolve(
       new Response(JSON.stringify({ ok: true }), {
         status: 200,
@@ -60,6 +64,7 @@ window.fetch = (input, init) => {
       }),
     )
   }
+
   return originalFetch(input, init)
 }
 await i18next.init({
@@ -120,6 +125,7 @@ function Fixture() {
         detail: { name, identity: crypto.randomUUID() },
       }),
     )
+
   return (
     <main
       style={{

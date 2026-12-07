@@ -37,6 +37,7 @@ function Fixture() {
       }),
     )
   ;(window as any).nativeQa = { ready: true }
+
   return (
     <>
       <button

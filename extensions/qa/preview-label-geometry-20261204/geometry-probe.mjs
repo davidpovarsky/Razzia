@@ -35,9 +35,11 @@ const inspect = () =>
       card.querySelector(".og-choice-result"),
       card.querySelector(".result-track"),
     ]
+
     return nodes.map((el) => {
       const st = getComputedStyle(el)
       const r = el.getBoundingClientRect()
+
       return {
         class: el.className,
         html: el.outerHTML.slice(0, 1600),

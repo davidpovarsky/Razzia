@@ -1,4 +1,5 @@
 export const mediaKeys = { all: ["media"] as const }
+
 export const mediaListQuery = () => ({
   queryKey: mediaKeys.all,
   queryFn: async () => ({
@@ -12,4 +13,5 @@ export const mediaListQuery = () => ({
     ],
   }),
 })
+
 export const deleteMedia = async () => undefined

@@ -63,32 +63,42 @@ const mime = {
 const missing = []
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost")
+
   if (url.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111;color:white"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (url.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(builtJs)
+
     return
   }
+
   if (url.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(builtCss)
+
     return
   }
+
   const filename = path.resolve(
     publicRoot,
     "." + decodeURIComponent(url.pathname),
   )
+
   if (!filename.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     const bytes = await readFile(filename)
     res.writeHead(200, {
@@ -108,6 +118,7 @@ const checks = [],
   screenshots = [],
   errors = []
 const record = (text) => checks.push(text)
+
 try {
   browser = await chromium.launch({
     executablePath:
@@ -153,17 +164,23 @@ try {
     for (let i = 0; i < 4; i++) {
       const card = cards.nth(i)
       await card.waitFor({ state: "visible" })
-      if (mode !== "razzia")
+
+      if (mode !== "razzia") {
         assert.match(
           await card.getAttribute("aria-label"),
           new RegExp("^" + (i + 1) + "(?: |:)"),
         )
-      else assert.match(await card.innerText(), new RegExp(String(i + 1)))
-      if (mode === "v4-photo")
+      } else {
+        assert.match(await card.innerText(), new RegExp(String(i + 1)))
+      }
+
+      if (mode === "v4-photo") {
         assert.equal(
           await card.locator(".photo-choice-label").innerText(),
           String(i + 1),
         )
+      }
+
       await card.click()
       const sent = await page.evaluate(() =>
         window.answerDigits.selections().at(-1),
@@ -179,14 +196,19 @@ try {
     const resultCards = mode.startsWith("razzia")
       ? page.locator("#root button")
       : page.locator("#root [data-index]")
-    for (let i = 0; i < 4; i++)
+    for (let i = 0; i < 4; i++) {
       assert.equal(await resultCards.nth(i).isDisabled(), true)
-    if (mode === "v4-photo")
-      for (let i = 0; i < 4; i++)
+    }
+
+    if (mode === "v4-photo") {
+      for (let i = 0; i < 4; i++) {
         assert.equal(
           await resultCards.nth(i).locator(".photo-choice-label").innerText(),
           String(i + 1),
         )
+      }
+    }
+
     record(
       mode +
         ": locked/result view does not gain voting authority; photo labels remain numeric",
@@ -205,7 +227,7 @@ try {
     colors: expectedColors,
     labels: ["1", "2", "3", "4", "5"],
   })
-  for (let i = 0; i < 4; i++)
+  for (let i = 0; i < 4; i++) {
     assert.equal(
       await page
         .locator("#root span")
@@ -219,6 +241,7 @@ try {
         ),
       true,
     )
+  }
   record(
     "original Razzia prepared view retains digits 1–4 and every original color class",
   )
@@ -251,6 +274,7 @@ try {
   await browser?.close()
   await new Promise((resolve) => server.close(resolve))
 }
+
 const sourcePaths = [
   "extensions/src/presentation/tadazz-v4/components.tsx",
   "extensions/src/presentation/tadazz-show/TadazzStage.tsx",
@@ -290,4 +314,7 @@ await writeFile(
   JSON.stringify(receipt, null, 2) + "\n",
 )
 console.log(JSON.stringify(receipt, null, 2))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

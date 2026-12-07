@@ -50,11 +50,12 @@ wav.writeUInt16LE(2, 32)
 wav.writeUInt16LE(16, 34)
 wav.write("data", 36)
 wav.writeUInt32LE(samples * 2, 40)
-for (let n = 0; n < samples; n++)
+for (let n = 0; n < samples; n++) {
   wav.writeInt16LE(
     Math.round(Math.sin((n * 2 * Math.PI * 440) / sampleRate) * 1200),
     44 + n * 2,
   )
+}
 const js = await readFile(bundle)
 const server = createServer((req, res) => {
   if (req.url?.startsWith("/qa/")) {
@@ -63,13 +64,17 @@ const server = createServer((req, res) => {
       "Content-Length": wav.length,
     })
     res.end(wav)
+
     return
   }
+
   if (req.url === "/fixture.js") {
     res.writeHead(200, { "Content-Type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   res.writeHead(200, { "Content-Type": "text/html" })
   res.end(
     '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
@@ -79,6 +84,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
 const address = server.address()
 const url = `http://127.0.0.1:${address.port}/`
 const results = []
+
 try {
   for (const [name, type] of [
     ["chromium", chromium],
@@ -88,6 +94,7 @@ try {
     const errors = []
     const checks = []
     const record = (check) => checks.push(check)
+
     try {
       browser = await type.launch({
         headless: true,
@@ -255,6 +262,7 @@ try {
 } finally {
   await new Promise((resolve) => server.close(resolve))
 }
+
 const receipt = {
   at: new Date().toISOString(),
   scope:
@@ -266,4 +274,7 @@ await writeFile(
   JSON.stringify(receipt, null, 2),
 )
 console.log(JSON.stringify(receipt))
-if (results.some((r) => r.status !== "passed")) process.exitCode = 1
+
+if (results.some((r) => r.status !== "passed")) {
+  process.exitCode = 1
+}

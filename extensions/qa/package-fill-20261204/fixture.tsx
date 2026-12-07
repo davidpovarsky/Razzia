@@ -63,6 +63,7 @@ function Harness({ unmount }: { unmount: () => void }) {
       leaksTypedFill: Object.hasOwn(snapshot, "backgroundFill"),
     }),
   }
+
   return (
     <main>
       <p data-testid="status">{result.status}</p>
@@ -100,6 +101,7 @@ function Harness({ unmount }: { unmount: () => void }) {
 
 function App() {
   const [visible, setVisible] = useState(true)
+
   return visible ? (
     <Harness unmount={() => setVisible(false)} />
   ) : (

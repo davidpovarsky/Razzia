@@ -30,6 +30,7 @@ const render = (
       })
     : undefined
   const theme = resolveShowTheme({ selection, scope, role: "manager" })
+
   return renderToStaticMarkup(
     createElement(
       ShowThemeScope,

@@ -84,8 +84,12 @@ function render() {
 }
 function geometry() {
   const box = (node: Element | null) => {
-    if (!node) return null
+    if (!node) {
+      return null
+    }
+
     const b = node.getBoundingClientRect()
+
     return {
       x: b.x,
       y: b.y,
@@ -95,6 +99,7 @@ function geometry() {
       bottom: b.bottom,
     }
   }
+
   return {
     cards: [...document.querySelectorAll<HTMLElement>("[data-v4-choice]")].map(
       (node) => {
@@ -102,6 +107,7 @@ function geometry() {
           title = node.querySelector<HTMLElement>(".answer-title")!,
           pct = node.querySelector<HTMLElement>(".result-percentage")!,
           bar = node.querySelector<HTMLElement>(".result-track")!
+
         return {
           index: node.dataset.v4Choice,
           source: node.dataset.controlSource,
@@ -147,12 +153,14 @@ Object.assign(window, {
       render()
       await frame()
       await new Promise((r) => setTimeout(r, 120))
+
       return geometry()
     },
     async patch(next: any) {
       config = { ...config, ...next }
       render()
       await frame()
+
       return geometry()
     },
     sample: geometry,

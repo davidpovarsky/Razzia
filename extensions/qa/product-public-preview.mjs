@@ -1,6 +1,13 @@
 import { chromium, webkit, expect } from "@playwright/test"
 import { mkdirSync, writeFileSync } from "node:fs"
 import { createHash } from "node:crypto"
+// BEGIN first-authored-question paint import
+import {
+  beginFirstQuestionPaint,
+  remainingFirstQuestionBudget,
+  requireFirstQuestionPaint,
+} from "./public-preview-paint.mjs"
+// END first-authored-question paint import
 const origin = process.env.TQL_PRODUCT_ORIGIN ?? "http://127.0.0.1:39521"
 const ids = [
   "great-guessoff",
@@ -90,9 +97,19 @@ try {
       }
       if (!item.firstQuestion)
         throw Error("could not reach first authored question using Next")
+
+      // BEGIN first-authored-question paint checkpoint
+      item.firstQuestionPaint = await beginFirstQuestionPaint(stage, {
+        firstQuestion,
+        theme: source.show.defaults?.showTheme,
+        id,
+      })
+      // END first-authored-question paint checkpoint
       await expect(
         stage.getByText(firstQuestion.question, { exact: true }),
-      ).toBeVisible()
+      ).toBeVisible({
+        timeout: remainingFirstQuestionBudget(item.firstQuestionPaint, 5000),
+      })
       item.phase = await stage.getAttribute("data-preview-phase")
       await expect
         .poll(
@@ -102,7 +119,7 @@ try {
               .evaluateAll((images) =>
                 images.every((img) => img.complete && img.naturalWidth > 0),
               ),
-          { timeout: 15000 },
+          { timeout: remainingFirstQuestionBudget(item.firstQuestionPaint) },
         )
         .toBe(true)
       item.images = await stage.locator("img").evaluateAll((images) =>
@@ -112,6 +129,9 @@ try {
           width: img.naturalWidth,
         })),
       )
+      // BEGIN first-authored-question paint admission
+      await requireFirstQuestionPaint(stage, item.firstQuestionPaint, expect)
+      // END first-authored-question paint admission
       await page.screenshot({ path: `${out}/preview-${id}.png` })
       if (errors.length) throw Error("page error")
       if (failures.some((f) => !f.url.endsWith("/branding/theme.json")))

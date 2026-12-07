@@ -64,7 +64,10 @@ describe("authored native scene text", () => {
       expect(html).toContain(title)
       expect(html).toContain(subtitle)
       expect(html).not.toContain("Native default caption")
-      if (kind === "closing") expect(receivedWinner).toBeNull()
+
+      if (kind === "closing") {
+        expect(receivedWinner).toBeNull()
+      }
     },
   )
 

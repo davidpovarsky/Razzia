@@ -49,8 +49,12 @@ const result = {
 let server, browser, page
 const verify = (name, ok, evidence) => {
   checks.push({ name, ok, evidence })
-  if (!ok) throw new Error(name)
+
+  if (!ok) {
+    throw new Error(name)
+  }
 }
+
 try {
   server = await createServer({
     configFile: false,
@@ -74,7 +78,11 @@ try {
                   fs.existsSync(file) &&
                   fs.statSync(file).isFile(),
               )
-            if (!file) return next()
+
+            if (!file) {
+              return next()
+            }
+
             const size = fs.statSync(file).size,
               ext = path.extname(file),
               types = {
@@ -94,10 +102,12 @@ try {
             const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? "")
             const start = range ? Number(range[1]) : 0,
               end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1
+
             if (range) {
               res.statusCode = 206
               res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`)
             }
+
             res.setHeader("Content-Length", end - start + 1)
             fs.createReadStream(file, { start, end }).pipe(res)
           })
@@ -178,7 +188,8 @@ try {
       ]) {
         a.addEventListener(event, () => {
           const attempt = latest.get(a)
-          if (attempt && attempt.src === a.getAttribute("src"))
+
+          if (attempt && attempt.src === a.getAttribute("src")) {
             attempt.samples.push({
               event,
               at: performance.now(),
@@ -187,8 +198,10 @@ try {
               paused: a.paused,
               volume: a.volume,
             })
+          }
         })
       }
+
       return a
     }
     window.Audio.prototype = Original.prototype
@@ -205,9 +218,11 @@ try {
         plays.push(attempt)
         latest.set(this, attempt)
       }
+
       const promise = play.call(this)
       const attempt = latest.get(this)
-      if (attempt)
+
+      if (attempt) {
         promise.then(
           () => {
             attempt.resolvedAt = performance.now()
@@ -217,6 +232,8 @@ try {
             attempt.errorName = error?.name
           },
         )
+      }
+
       return promise
     }
   })
@@ -273,6 +290,7 @@ try {
       .getByTestId("catalogue-game-demo")
       .getAttribute("data-audio-url"),
   })
+
   if (mode.includes("mute-clock")) {
     await page.waitForFunction(
       () =>
@@ -311,6 +329,7 @@ try {
       { before, after },
     )
   }
+
   if (mode.includes("cue-boundary")) {
     await page.waitForFunction(
       () =>
@@ -386,6 +405,7 @@ try {
     await audible()
     verify("Replay retains enabled music", true, await snap())
   }
+
   await page.getByRole("button", { name: "Close", exact: true }).click()
   await page.waitForTimeout(100)
   verify(
@@ -397,6 +417,7 @@ try {
 } catch (error) {
   result.ok = false
   result.failure = String(error)
+
   if (page) {
     result.html = await page
       .locator("body")
@@ -434,5 +455,8 @@ try {
   )
   await browser?.close()
   await server?.close()
-  if (!result.ok) process.exitCode = 1
+
+  if (!result.ok) {
+    process.exitCode = 1
+  }
 }

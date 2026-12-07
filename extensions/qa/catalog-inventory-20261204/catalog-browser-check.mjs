@@ -18,8 +18,9 @@ for (const [file, type] of [
   ["audition.css", "text/css"],
   ["catalog.json", "application/json"],
   ["LICENSES.md", "text/plain"],
-])
+]) {
   types.set(prefix + file, type)
+}
 const report = {
   schema: 1,
   startedAtUtc: new Date().toISOString(),
@@ -45,25 +46,35 @@ const server = createServer(async (req, res) => {
     if (!["GET", "HEAD"].includes(req.method)) {
       res.writeHead(405)
       res.end()
+
       return
     }
+
     const pathname = new URL(req.url, "http://127.0.0.1").pathname
+
     if (pathname === "/favicon.ico") {
       res.writeHead(204)
       res.end()
+
       return
     }
+
     if (!types.has(pathname)) {
       res.writeHead(404)
       res.end()
+
       return
     }
+
     const file = path.resolve(publicRoot, "." + pathname)
+
     if (!file.startsWith(publicRoot + path.sep)) {
       res.writeHead(403)
       res.end()
+
       return
     }
+
     const bytes = await readFile(file),
       headers = {
         "Content-Type": types.get(pathname),
@@ -72,26 +83,36 @@ const server = createServer(async (req, res) => {
     let start = 0,
       end = bytes.length - 1,
       status = 200
+
     if (req.headers.range) {
       const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range)
+
       if (!match) {
         res.writeHead(416, { "Content-Range": "bytes */" + bytes.length })
         res.end()
+
         return
       }
+
       if (match[1]) {
         start = Number(match[1])
         end = match[2] ? Math.min(end, Number(match[2])) : end
-      } else if (match[2]) start = Math.max(0, bytes.length - Number(match[2]))
+      } else if (match[2]) {
+        start = Math.max(0, bytes.length - Number(match[2]))
+      }
+
       if (start > end || start >= bytes.length) {
         res.writeHead(416, { "Content-Range": "bytes */" + bytes.length })
         res.end()
+
         return
       }
+
       status = 206
       headers["Content-Range"] =
         "bytes " + start + "-" + end + "/" + bytes.length
     }
+
     headers["Content-Length"] = end - start + 1
     res.writeHead(status, headers)
     res.end(req.method === "HEAD" ? undefined : bytes.subarray(start, end + 1))
@@ -109,6 +130,7 @@ const browser = await chromium.launch({
 })
 report.browser = browser.version()
 report.origin = origin
+
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
@@ -144,6 +166,7 @@ try {
         await page.waitForFunction(
           (url) => {
             const a = document.querySelector("audio")
+
             return (
               a.getAttribute("src") === url &&
               Number.isFinite(a.duration) &&
@@ -180,6 +203,7 @@ try {
           durationSeconds: state.duration,
           declaredDurationSeconds: item.durationSeconds,
         }
+
         if (category === "sfx") {
           await page.waitForFunction(
             () => document.querySelector("audio").ended,
@@ -195,6 +219,7 @@ try {
           await page.waitForFunction(
             (t) => {
               const a = document.querySelector("audio")
+
               return !a.seeking && a.currentTime > t + 0.02
             },
             target,
@@ -208,6 +233,7 @@ try {
           await page.waitForFunction(
             () => {
               const a = document.querySelector("audio")
+
               return (
                 !a.seeking &&
                 !a.paused &&
@@ -222,6 +248,7 @@ try {
           record.seamlessLoopClaim = false
           await page.locator("#loop").uncheck()
         }
+
         report.audio.push(record)
         await page.locator("#stop").click()
         assert.equal(
@@ -283,6 +310,7 @@ try {
       const data = c.getImageData(0, 0, 640, 360).data
       const linear = (value) => {
         const s = value / 255
+
         return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
       }
       let maximum = 0
@@ -291,8 +319,12 @@ try {
           0.2126 * linear(data[i]) +
           0.7152 * linear(data[i + 1]) +
           0.0722 * linear(data[i + 2])
-        if (lum > maximum) maximum = lum
+
+        if (lum > maximum) {
+          maximum = lum
+        }
       }
+
       return {
         url: new URL(img.src).pathname,
         width: img.naturalWidth,

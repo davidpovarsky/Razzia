@@ -31,7 +31,11 @@ const themeFor = (id: string) => {
   const definition = showThemeRegistry
     .listLatest()
     .find((theme) => theme.id === id)
-  if (!definition) throw new Error("Unknown test theme: " + id)
+
+  if (!definition) {
+    throw new Error("Unknown test theme: " + id)
+  }
+
   return resolveShowTheme({
     selection: { id, version: definition.version, overrides: {} },
     role: "manager",
@@ -49,7 +53,11 @@ function render() {
       : count === 5
         ? [1, 0, 0, 0, 99]
         : [0, 0, 0, 100].slice(0, count)
-  if (count === 2) percentages.splice(0, 2, 0, 100)
+
+  if (count === 2) {
+    percentages.splice(0, 2, 0, 100)
+  }
+
   const data = {
     question: "Which family moment should we celebrate?",
     title: config.mode === "interlude" ? "The Freunds Up Close" : undefined,
@@ -113,20 +121,27 @@ async function load(next: Record<string, any>) {
   generation++
   stage = createRef<TadazzStageHandle>()
   theme = themeFor(config.theme)
-  if (theme.definition.id !== config.theme)
+
+  if (theme.definition.id !== config.theme) {
     throw new Error(
       "Theme fell back: " + config.theme + " -> " + theme.definition.id,
     )
+  }
+
   render()
-  if (config.mode === "winner")
+
+  if (config.mode === "winner") {
     await stage.current!.showFinale(
       config.name === null
         ? null
         : { name: config.name ?? "QA Champion", score: config.score ?? 4800 },
       { title: "And the winner is…" },
     )
+  }
+
   await frame()
   await frame()
+
   return { theme: theme.definition.id, mode: config.mode }
 }
 async function paused(value: boolean) {

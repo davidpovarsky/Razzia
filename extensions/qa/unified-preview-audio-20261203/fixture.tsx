@@ -15,9 +15,11 @@ window.Audio = function (url?: string) {
   const play = element.play.bind(element)
   element.play = () => {
     plays.push(element.getAttribute("src") ?? "")
+
     return play()
   }
   observed.push(element)
+
   return element
 } as typeof Audio
 
@@ -70,6 +72,7 @@ function Catalogue({ enabled, screen }: { enabled: boolean; screen: string }) {
       },
     },
   })
+
   return (
     <div data-music={musicUrl}>
       <button
@@ -116,6 +119,7 @@ function Harness() {
         },
       }),
     )
+
   return (
     <>
       <button id="mode-catalogue" onClick={() => setMode("catalogue")}>

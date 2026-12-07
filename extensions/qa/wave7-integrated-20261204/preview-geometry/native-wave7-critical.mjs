@@ -66,6 +66,7 @@ const inside = (a, b, tolerance = 3) =>
 const overlaps = (a, b) =>
   Math.min(a.right, b.right) - Math.max(a.x, b.x) > 2 &&
   Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 2
+
 try {
   for (const viewport of [
     { name: "desktop", width: 1280, height: 820 },
@@ -80,15 +81,19 @@ try {
       )
       await page.route("**/*", (route) => {
         const req = route.request()
+
         if (
           !["GET", "HEAD"].includes(req.method()) ||
           new URL(req.url()).origin !== server.origin
         ) {
           report.blocked.push({ method: req.method(), url: req.url() })
+
           return route.abort()
         }
+
         return route.continue()
       })
+
       try {
         await page.goto(server.origin + "/?game=" + game, {
           waitUntil: "domcontentloaded",
@@ -113,6 +118,7 @@ try {
           await page.waitForFunction(
             (index) => {
               const value = window.fullPreviewQA.inspect()
+
               return (
                 value.index === index &&
                 value.native?.ready === "true" &&
@@ -126,46 +132,63 @@ try {
             window.fullPreviewQA.inspect(),
           )
           const errors = []
-          if (state.fitOverflow.length)
+
+          if (state.fitOverflow.length) {
             errors.push(
               "fit overflow: " +
                 state.fitOverflow.map((item) => item.text).join(" | "),
             )
-          for (const run of state.textRuns)
+          }
+
+          for (const run of state.textRuns) {
             if (
               run.text &&
               (!inside(run.rect, state.stageRect) ||
                 (run.container &&
                   (!inside(run.rect, run.container) ||
                     (run.ink && !inside(run.ink, run.container)))))
-            )
+            ) {
               errors.push("clipped text: " + run.text)
+            }
+          }
           for (const badge of state.badges) {
-            if (!inside(badge.rect, state.stageRect))
+            if (!inside(badge.rect, state.stageRect)) {
               errors.push("badge outside stage")
-            if (state.question && overlaps(badge.rect, state.question.rect))
+            }
+
+            if (state.question && overlaps(badge.rect, state.question.rect)) {
               errors.push("badge overlaps question")
+            }
+
             if (
               state.numbers.some((number) => overlaps(badge.rect, number.rect))
-            )
+            ) {
               errors.push("badge overlaps number")
+            }
+
             if (
               state.images
                 .filter((image) => image.choice !== undefined)
                 .some((image) => overlaps(badge.rect, image.rect))
-            )
+            ) {
               errors.push("badge overlaps answer image")
+            }
           }
+
           if (
             state.numbers.length !== state.expected.answers.length ||
             state.numbers.some((number, i) => Number(number.text) !== i + 1)
-          )
+          ) {
             errors.push("answer numbering changed")
+          }
+
           if (
             state.plays ||
             state.renderedMedia.some((media) => !media.paused && !media.ended)
-          )
+          ) {
             errors.push("muted paused preview started playback")
+          }
+
           const record = {
             game,
             viewport: viewport.name,
@@ -189,8 +212,13 @@ try {
             bytes: bytes.length,
           })
           record.screenshot = path.relative(here, file)
-          if (record.passed) report.checks.push(record)
-          else report.failures.push(record)
+
+          if (record.passed) {
+            report.checks.push(record)
+          } else {
+            report.failures.push(record)
+          }
+
           console.log(
             JSON.stringify({
               game,
@@ -226,6 +254,7 @@ try {
     JSON.stringify(report, null, 2),
   )
 }
+
 console.log(
   JSON.stringify({
     engine,
@@ -235,4 +264,7 @@ console.log(
     error: report.error,
   }),
 )
-if (!report.complete) process.exitCode = 1
+
+if (!report.complete) {
+  process.exitCode = 1
+}

@@ -23,11 +23,12 @@ const pin = JSON.parse(
   ),
 )
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex")
-for (const item of pin.files)
+for (const item of pin.files) {
   assert.equal(
     sha(await readFile(path.join(runtimeDir, item.name))),
     item.sha256,
   )
+}
 await build({
   absWorkingDir: root,
   entryPoints: [path.join(here, "fixture.ts")],
@@ -59,18 +60,23 @@ const mime = {
 const requests = []
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost")
+
   if (url.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#111"><div id="surface" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (url.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   const allowedRuntime = ["/renderer.mjs", "/renderer.css"].includes(
     url.pathname,
   )
@@ -78,11 +84,14 @@ const server = createServer(async (req, res) => {
     ? runtimeDir
     : path.join(root, "packages/web/public")
   const file = path.resolve(base, "." + decodeURIComponent(url.pathname))
+
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     const bytes = await readFile(file)
     res.writeHead(200, {
@@ -103,6 +112,7 @@ const errors = [],
   screenshots = []
 const record = (text) => checks.push(text)
 let failure
+
 try {
   browser = await chromium.launch({
     executablePath:
@@ -135,11 +145,12 @@ try {
   for (const theme of ["tadazz-classic", "razzia-original"]) {
     await load({ theme, kind: "choice" })
     await seek("voting")
-    for (let i = 1; i <= 5; i++)
+    for (let i = 1; i <= 5; i++) {
       await page
         .getByText("Choice " + i, { exact: true })
         .first()
         .waitFor({ state: "visible" })
+    }
     record(theme + ": all five actual choice cards render")
     await seek("results")
     await page
@@ -173,6 +184,7 @@ try {
     )
     await seek("voteLocked")
     await seek("results")
+
     if (theme === "tadazz-classic") {
       await page
         .getByTestId("tadazz-screen-estimation")
@@ -181,10 +193,12 @@ try {
         await page.getByTestId("tadazz-screen-estimation").innerText(),
         /-12\.5/,
       )
-    } else
+    } else {
       await page
         .getByText("-12.5", { exact: true })
         .waitFor({ state: "visible" })
+    }
+
     await capture(theme + "-estimation-results")
     record(
       theme +
@@ -194,11 +208,14 @@ try {
     await load({ theme, survey: true })
     await seek("results")
     assert.equal(await page.getByText("-12.5", { exact: true }).count(), 0)
-    if (theme === "tadazz-classic")
+
+    if (theme === "tadazz-classic") {
       assert.match(
         await page.getByTestId("tadazz-screen-estimation").innerText(),
         /No responses recorded yet/,
       )
+    }
+
     record(theme + ": survey estimate has no invented correct target")
 
     await load({ theme, role: "player", inputMode: "input" })
@@ -207,12 +224,15 @@ try {
     await input.waitFor({ state: "visible" })
     assert.equal(await input.isDisabled(), true)
     const hint = await input.getAttribute("placeholder")
-    if (theme === "tadazz-classic") assert.match(hint, /-100.*100/)
-    else {
+
+    if (theme === "tadazz-classic") {
+      assert.match(hint, /-100.*100/)
+    } else {
       assert.equal(await input.getAttribute("min"), "-100")
       assert.equal(await input.getAttribute("max"), "100")
       assert.equal(await input.getAttribute("step"), "0.25")
     }
+
     await capture(theme + "-player-numeric-input")
     record(
       theme +
@@ -286,6 +306,7 @@ try {
   await browser?.close()
   await new Promise((resolve) => server.close(resolve))
 }
+
 const receipt = {
   at: new Date().toISOString(),
   status: failure ? "failed" : "passed",
@@ -308,4 +329,7 @@ await writeFile(
   JSON.stringify(receipt, null, 2) + "\n",
 )
 console.log(JSON.stringify(receipt, null, 2))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

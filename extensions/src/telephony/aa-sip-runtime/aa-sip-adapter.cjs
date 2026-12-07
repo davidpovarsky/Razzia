@@ -32,7 +32,9 @@ function continueWith(...cues) {
 }
 
 function readCallFrame(input, expectedDid) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) return null
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    return null
+  }
 
   const { event, callId, eventId, did, caller, digit } = input
 
@@ -111,13 +113,16 @@ function createCallAdapter({ backend, now = Date.now }) {
     callerQueues.set(call.callerKey, tail)
 
     return next.finally(() => {
-      if (callerQueues.get(call.callerKey) === tail)
+      if (callerQueues.get(call.callerKey) === tail) {
         callerQueues.delete(call.callerKey)
+      }
     })
   }
 
   function closeCall(call) {
-    if (call.closedAt !== undefined) return HANGUP
+    if (call.closedAt !== undefined) {
+      return HANGUP
+    }
 
     call.ending = true
     call.closedAt = now()
@@ -142,14 +147,17 @@ function createCallAdapter({ backend, now = Date.now }) {
       cleanupTargets.delete(call.callId)
     }
 
-    if (rosterCalls.get(call.rosterKey) === call)
+    if (rosterCalls.get(call.rosterKey) === call) {
       rosterCalls.delete(call.rosterKey)
+    }
 
     return HANGUP
   }
 
   async function cleanup(target) {
-    if (cleanupTargets.get(target.callId) !== target) return HANGUP
+    if (cleanupTargets.get(target.callId) !== target) {
+      return HANGUP
+    }
 
     const res = await backend({
       action: "hangup",
@@ -177,7 +185,9 @@ function createCallAdapter({ backend, now = Date.now }) {
 
   async function tryInviteCode(call, inviteCode) {
     // Reserve cleanup space before asking the local API to mutate a game.
-    if (cleanupTargets.size >= MAX_CLEANUP_TARGETS) return closeCall(call)
+    if (cleanupTargets.size >= MAX_CLEANUP_TARGETS) {
+      return closeCall(call)
+    }
 
     call.cleanup = { inviteCode, phone: call.caller }
     cleanupTargets.set(call.callId, call)
@@ -198,7 +208,9 @@ function createCallAdapter({ backend, now = Date.now }) {
       cleanupTargets.delete(call.callId)
       call.codeAttempts += 1
 
-      if (call.ending) return closeCall(call)
+      if (call.ending) {
+        return closeCall(call)
+      }
 
       return call.codeAttempts >= MAX_CODE_ATTEMPTS
         ? playUnavailable(call)
@@ -207,7 +219,9 @@ function createCallAdapter({ backend, now = Date.now }) {
 
     const binding = res.ok ? callBinding(res.data) : null
 
-    if (!binding) return closeCall(call)
+    if (!binding) {
+      return closeCall(call)
+    }
 
     call.binding = binding
     call.cleanup = {
@@ -216,7 +230,9 @@ function createCallAdapter({ backend, now = Date.now }) {
       phone: binding.phone,
     }
 
-    if (call.ending || binding.inviteCode !== inviteCode) return closeCall(call)
+    if (call.ending || binding.inviteCode !== inviteCode) {
+      return closeCall(call)
+    }
 
     call.rosterKey = JSON.stringify([binding.gameId, binding.rosterPlayerId])
     const oldCall = rosterCalls.get(call.rosterKey)
@@ -239,9 +255,13 @@ function createCallAdapter({ backend, now = Date.now }) {
   }
 
   async function collectCode(call, frame) {
-    if (now() - call.startedAt >= CODE_TIMEOUT_MS) return playUnavailable(call)
+    if (now() - call.startedAt >= CODE_TIMEOUT_MS) {
+      return playUnavailable(call)
+    }
 
-    if (frame.event === "poll") return CONTINUE
+    if (frame.event === "poll") {
+      return CONTINUE
+    }
 
     if (frame.digit === "*" || frame.digit === "#") {
       call.code = ""
@@ -253,7 +273,9 @@ function createCallAdapter({ backend, now = Date.now }) {
 
     call.code += frame.digit
 
-    if (call.code.length < 6) return CONTINUE
+    if (call.code.length < 6) {
+      return CONTINUE
+    }
 
     const inviteCode = call.code
     call.code = ""
@@ -265,14 +287,21 @@ function createCallAdapter({ backend, now = Date.now }) {
     const payload = { callId: call.backendId, ...call.cleanup }
     const poll = await backend({ action: "join_or_poll", ...payload })
 
-    if (call.ending) return HANGUP
+    if (call.ending) {
+      return HANGUP
+    }
 
-    if (poll.status === 404) return playUnavailable(call)
+    if (poll.status === 404) {
+      return playUnavailable(call)
+    }
 
-    if ([401, 403].includes(poll.status)) return closeCall(call)
+    if ([401, 403].includes(poll.status)) {
+      return closeCall(call)
+    }
 
-    if (!poll.ok)
+    if (!poll.ok) {
       return frame.event === "digit" ? continueWith(CUES.neutral) : CONTINUE
+    }
 
     const binding = callBinding(poll.data)
 
@@ -319,9 +348,13 @@ function createCallAdapter({ backend, now = Date.now }) {
           epoch: state.epoch,
         })
 
-        if (call.ending) return HANGUP
+        if (call.ending) {
+          return HANGUP
+        }
 
-        if ([401, 403, 404].includes(res.status)) return closeCall(call)
+        if ([401, 403, 404].includes(res.status)) {
+          return closeCall(call)
+        }
 
         if (
           res.ok &&
@@ -376,8 +409,9 @@ function createCallAdapter({ backend, now = Date.now }) {
         !frame.caller ||
         closedCalls.has(frame.callId) ||
         calls.size >= MAX_ACTIVE_CALLS
-      )
+      ) {
         return HANGUP
+      }
 
       call = {
         callId: frame.callId,
@@ -398,10 +432,15 @@ function createCallAdapter({ backend, now = Date.now }) {
       calls.set(frame.callId, call)
     }
 
-    if (call.caller !== frame.caller) return HANGUP
+    if (call.caller !== frame.caller) {
+      return HANGUP
+    }
 
-    if (frame.event === "hangup") call.ending = true
-    else if (call.ending) return HANGUP
+    if (frame.event === "hangup") {
+      call.ending = true
+    } else if (call.ending) {
+      return HANGUP
+    }
 
     call.lastSeen = at
 
@@ -412,7 +451,9 @@ function createCallAdapter({ backend, now = Date.now }) {
         return call.closedCleanup ? cleanup(call.closedCleanup) : HANGUP
       }
 
-      if (call.ending) return HANGUP
+      if (call.ending) {
+        return HANGUP
+      }
 
       if (frame.event === "start") {
         return frame.eventId === call.startId && !call.binding
@@ -420,7 +461,9 @@ function createCallAdapter({ backend, now = Date.now }) {
           : HANGUP
       }
 
-      if (frame.eventId === call.startId) return HANGUP
+      if (frame.eventId === call.startId) {
+        return HANGUP
+      }
 
       const receipt =
         call.receipts.get(frame.eventId) ??
@@ -439,13 +482,17 @@ function createCallAdapter({ backend, now = Date.now }) {
         return closeCall(call)
       }
 
-      if (call.terminal) return HANGUP
+      if (call.terminal) {
+        return HANGUP
+      }
 
       const reply = call.binding
         ? await playGame(call, frame)
         : await collectCode(call, frame)
 
-      if (call.ending) return HANGUP
+      if (call.ending) {
+        return HANGUP
+      }
 
       const nextReceipt = {
         eventId: frame.eventId,
@@ -454,8 +501,11 @@ function createCallAdapter({ backend, now = Date.now }) {
         reply,
       }
 
-      if (frame.event === "poll") call.pollReceipt = nextReceipt
-      else call.receipts.set(frame.eventId, nextReceipt)
+      if (frame.event === "poll") {
+        call.pollReceipt = nextReceipt
+      } else {
+        call.receipts.set(frame.eventId, nextReceipt)
+      }
 
       return reply
     })
@@ -464,15 +514,23 @@ function createCallAdapter({ backend, now = Date.now }) {
   function reap() {
     const at = now()
     for (const [callId, closedAt] of closedCalls) {
-      if (at - closedAt >= CLOSED_TTL_MS) closedCalls.delete(callId)
+      if (at - closedAt >= CLOSED_TTL_MS) {
+        closedCalls.delete(callId)
+      }
     }
     for (const call of calls.values()) {
-      if (callerQueues.has(call.callerKey)) continue
+      if (callerQueues.has(call.callerKey)) {
+        continue
+      }
 
-      if (call.ending || at - call.lastSeen >= IDLE_TIMEOUT_MS) closeCall(call)
+      if (call.ending || at - call.lastSeen >= IDLE_TIMEOUT_MS) {
+        closeCall(call)
+      }
     }
     for (const target of cleanupTargets.values()) {
-      if (target.closedAt === undefined) continue
+      if (target.closedAt === undefined) {
+        continue
+      }
 
       if (at - target.closedAt >= CLOSED_TTL_MS) {
         cleanupTargets.delete(target.callId)

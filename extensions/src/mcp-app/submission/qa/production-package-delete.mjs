@@ -26,9 +26,13 @@ const scopes = [
   "tadazz.exports.read",
 ]
 const sha = (data) => createHash("sha256").update(data).digest("hex")
+
 class AcceptanceFailure extends Error {}
+
 const need = (condition, code) => {
-  if (!condition) throw new AcceptanceFailure(code)
+  if (!condition) {
+    throw new AcceptanceFailure(code)
+  }
 }
 
 need(
@@ -105,12 +109,14 @@ function loadDedicatedCredentials() {
   )
   need(result.status === 0, "PRIVATE_CREDENTIAL_READ_FAILED")
   let parsed
+
   try {
     parsed = JSON.parse(result.stdout.toString("utf8"))
   } finally {
     result.stdout.fill(0)
     result.stderr?.fill(0)
   }
+
   need(
     parsed.reviewer.accountId === expectedAccount &&
       parsed.reviewer.email === expectedEmail &&
@@ -124,6 +130,7 @@ function loadDedicatedCredentials() {
       typeof parsed.client.clientSecret === "string",
     "CLIENT_CONTRACT_MISMATCH",
   )
+
   return parsed
 }
 
@@ -153,13 +160,15 @@ async function tokenRequest(fields) {
 }
 
 async function refresh() {
-  if (!refreshPending)
+  if (!refreshPending) {
     refreshPending = tokenRequest({
       grant_type: "refresh_token",
       refresh_token: tokens.refresh_token,
     }).finally(() => {
       refreshPending = undefined
     })
+  }
+
   await refreshPending
 }
 
@@ -187,8 +196,11 @@ async function call(name, args, allowBlocked = false) {
   }
   receipt.calls.push(item)
   record()
-  if (!allowBlocked)
+
+  if (!allowBlocked) {
     need(item.ok, "TOOL_FAILED_" + name + "_" + (item.errorCode ?? "UNKNOWN"))
+  }
+
   return result
 }
 
@@ -212,6 +224,7 @@ try {
   receipt.uiCalls = []
   page.on("response", (response) => {
     const url = new URL(response.url())
+
     if (
       url.origin === origin &&
       (url.pathname.startsWith("/oauth/") ||
@@ -220,12 +233,13 @@ try {
           "/api/accounts/login",
           "/studio/oauth-consent",
         ].includes(url.pathname))
-    )
+    ) {
       receipt.http.push({
         path: url.pathname,
         method: response.request().method(),
         status: response.status(),
       })
+    }
   })
   page.setDefaultTimeout(30000)
   receipt.publicPagesEvidenceReused =
@@ -352,7 +366,10 @@ try {
     new StreamableHTTPClientTransport(new URL(origin + "/mcp"), {
       authProvider: {
         token: async () => {
-          if (Date.now() >= accessExpiry - 30000) await refresh()
+          if (Date.now() >= accessExpiry - 30000) {
+            await refresh()
+          }
+
           return tokens.access_token
         },
         onUnauthorized: refresh,
@@ -441,6 +458,7 @@ try {
       JSON.stringify(keys),
       { mode: 0o600 },
     )
+
     return keys[label]
   }
   stage = "disposable_package_upload"
@@ -549,10 +567,13 @@ try {
     error instanceof AcceptanceFailure
       ? error.message
       : (error?.constructor?.name ?? "UnknownError")
-  if (!(error instanceof AcceptanceFailure))
+
+  if (!(error instanceof AcceptanceFailure)) {
     receipt.failureOperation =
       String(error?.message ?? "").match(/^[A-Za-z0-9_.]{1,100}(?=:)/)?.[0] ??
       "unknown"
+  }
+
   if (stage === "oauth_consent" && page) {
     try {
       const state = await page.evaluate(() => ({
@@ -576,9 +597,11 @@ try {
       receipt.consentPageState = { unavailable: true }
     }
   }
+
   process.exitCode = 1
 } finally {
   await mcp?.close().catch(() => {})
+
   if (tokens?.refresh_token && credentials) {
     try {
       const response = await fetch(origin + "/oauth/revoke", {
@@ -597,6 +620,7 @@ try {
       receipt.revocationStatus = "unconfirmed"
     }
   }
+
   if (nativeToken) {
     try {
       const response = await fetch(origin + "/api/auth/logout", {
@@ -615,6 +639,7 @@ try {
       receipt.logoutStatus = "unconfirmed"
     }
   }
+
   if (
     receipt.status === "completed" &&
     (receipt.revocationStatus !== 200 || receipt.logoutStatus !== 200)
@@ -624,10 +649,15 @@ try {
     receipt.failure = "REVIEWER_SESSION_CLEANUP_UNCONFIRMED"
     process.exitCode = 1
   }
+
   await hostContext?.close().catch(() => {})
   await loginContext?.close().catch(() => {})
   await browser?.close().catch(() => {})
-  if (server) await new Promise((resolve) => server.close(resolve))
+
+  if (server) {
+    await new Promise((resolve) => server.close(resolve))
+  }
+
   credentials = undefined
   tokens = undefined
   nativeToken = undefined

@@ -75,37 +75,50 @@ const mime = {
 }
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost")
+
   if (url.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (url.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (url.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (url.pathname === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   const relative = decodeURIComponent(url.pathname).slice(1)
   const filename = path.resolve(publicRoot, relative)
+
   if (!filename.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     let bytes = cache.get(relative)
+
     if (!bytes) {
       try {
         bytes = await readFile(filename)
@@ -125,8 +138,10 @@ const server = createServer(async (req, res) => {
           stdio: ["ignore", "pipe", "ignore"],
         })
       }
+
       cache.set(relative, bytes)
     }
+
     res.writeHead(200, {
       "content-type":
         mime[path.extname(filename)] ?? "application/octet-stream",
@@ -145,6 +160,7 @@ const checks = [],
   errors = [],
   observations = []
 const record = (text) => checks.push(text)
+
 try {
   browser = await chromium.launch({
     executablePath:
@@ -190,13 +206,19 @@ try {
   assert.equal(initial.confetti, 72)
   assert.equal(initial.spotlightCount, 2)
   assert.equal(initial.background, "none")
-  if (!baseline) assert.equal(initial.sparkCount, 28)
+
+  if (!baseline) {
+    assert.equal(initial.sparkCount, 28)
+  }
+
   record(
     "actual Family adapter shows supplied score/name with a static background and the existing continuous celebration",
   )
+
   if (!baseline) {
     const state = await page.evaluate(() => {
       const canvas = document.querySelector(".fm-gold-trophy")
+
       return {
         alpha: canvas.getContext("2d").getImageData(0, 0, 1, 1).data[3],
         angle: canvas.dataset.angle,
@@ -381,6 +403,7 @@ try {
       "leaderboard retains its first-place class and clean trophy without winner-only particles or timing changes",
     )
   }
+
   await page.emulateMedia({ reducedMotion: "reduce" })
   const themes = baseline
     ? ["family-mixup"]
@@ -406,7 +429,7 @@ try {
       ]
   for (const width of baseline ? [1280] : [1280, 390]) {
     await page.setViewportSize({ width, height: width === 1280 ? 720 : 844 })
-    for (const theme of themes)
+    for (const theme of themes) {
       for (const scenario of cases) {
         await load({ mode: "results", theme, ...scenario })
         const geometry = await page.evaluate(() => {
@@ -432,6 +455,7 @@ try {
                   overlaps(b, el.getBoundingClientRect()),
               )
               .map((el) => el.className)
+
             return {
               text: badge.textContent,
               conflicts,
@@ -461,6 +485,7 @@ try {
                 el.scrollHeight <= el.clientHeight + 1,
               whiteSpace: getComputedStyle(el).whiteSpace,
             }))
+
           return { badges, percentages }
         })
         observations.push({ theme, width, scenario, geometry })
@@ -483,10 +508,12 @@ try {
           )
           assert.equal(percentage.whiteSpace, "nowrap")
         }
+
         if (!baseline && theme === "family-mixup") {
           assert.match(geometry.badges[0].bg, /228, 255, 87/)
           assert.equal(geometry.badges[0].fg, "rgb(41, 19, 69)")
         }
+
         record(
           theme +
             " / " +
@@ -495,15 +522,18 @@ try {
             JSON.stringify(scenario) +
             ": badge and every percentage fit without content overlap",
         )
+
         if (
           (theme === "family-mixup" && scenario.count === 4) ||
           (!baseline &&
             theme === "family-mixup" &&
             width === 390 &&
             scenario.images)
-        )
+        ) {
           await capture(theme + "-" + width + "-" + scenario.count + "-results")
+        }
       }
+    }
   }
   assert.deepEqual(errors, [])
   assert.deepEqual(missing, [])
@@ -514,6 +544,7 @@ try {
   await browser?.close()
   await new Promise((resolve) => server.close(resolve))
 }
+
 const paths = [
   "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
   "extensions/src/presentation/family-mixup/family-mixup.css",
@@ -565,4 +596,7 @@ console.log(
     2,
   ),
 )
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

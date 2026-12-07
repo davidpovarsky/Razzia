@@ -17,6 +17,7 @@ const expectedConfig = resolve(
   root,
   ".wave-host-command-evidence/loopback-config",
 )
+
 if (
   process.env.CONFIG_PATH !== expectedConfig ||
   process.env.TADAZZ_ACCOUNTS_ENABLED !== "false"
@@ -25,8 +26,12 @@ if (
     "An explicit disposable host-command configuration is required",
   )
 }
+
 const port = Number(process.env.SOCKET_PORT)
-if (port !== 33732) throw new Error("Unexpected QA socket port")
+
+if (port !== 33732) {
+  throw new Error("Unexpected QA socket port")
+}
 
 const { app, createSocketServer } = await import("@razzia/socket/app")
 const { default: Registry } = await import("@razzia/socket/services/registry")

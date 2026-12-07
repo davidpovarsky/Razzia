@@ -47,7 +47,8 @@ await build({
         b.onResolve({ filter: /(?:^|\/)socket-context$/ }, () => ({
           path: path.join(here, "socket-fixture.tsx"),
         }))
-        if (baseline)
+
+        if (baseline) {
           b.onLoad(
             { filter: /(?:ManagerControlToolbar|PlatformGameOpening)\.tsx$/ },
             ({ path: filename }) => ({
@@ -59,6 +60,8 @@ await build({
               loader: "tsx",
             }),
           )
+        }
+
         b.onResolve(
           {
             filter:
@@ -97,18 +100,24 @@ const server = createServer((req, res) => {
   if (req.url === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (req.url === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (req.url !== "/") {
     res.writeHead(404)
     res.end()
+
     return
   }
+
   res.writeHead(200, { "content-type": "text/html" })
   res.end(
     '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
@@ -118,6 +127,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
 const checks = [],
   errors = []
 let browser
+
 try {
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
@@ -380,7 +390,11 @@ try {
     JSON.stringify(receipt, null, 2) + "\n",
   )
   console.log(JSON.stringify(receipt))
-  if (receipt.status !== "passed") process.exitCode = 1
+
+  if (receipt.status !== "passed") {
+    process.exitCode = 1
+  }
+
   await browser?.close()
   server.close()
 }

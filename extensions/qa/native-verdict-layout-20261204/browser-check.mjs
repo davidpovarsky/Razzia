@@ -68,34 +68,46 @@ const js = await readFile(path.join(out, "fixture.mjs")),
 const publicRoot = path.join(root, "packages/web/public")
 const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? "/", "http://localhost")
+
   if (u.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<html><head><style>.contents{display:contents}</style><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (u.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (u.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (u.pathname === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   const f = path.resolve(publicRoot, decodeURIComponent(u.pathname).slice(1))
+
   if (!f.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     const bytes = await readFile(f)
     res.writeHead(200, {
@@ -116,6 +128,7 @@ const server = createServer(async (req, res) => {
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 let browser, failure
+
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
@@ -126,7 +139,9 @@ try {
           args: ["--no-sandbox"],
         },
   )
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+  })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
   await page.goto("http://127.0.0.1:" + server.address().port)
   await page.waitForFunction(() => !!window.badgeQA)
@@ -153,8 +168,9 @@ try {
       percentage: c.percentage,
       bar: c.bar,
       number: c.number,
-    }))
+    })) {
       assert(!overlaps(c.badge, b), "verdict badge overlaps " + name)
+    }
     assert(c.label.width > 0 && c.label.height > 0)
     assert(
       c.label.x >= c.badge.x - 1 &&
@@ -173,6 +189,7 @@ try {
     test: "first reveal with actual platform Button",
     state: before,
   })
+
   if (baseline) {
     assert.equal(before.cards[1].badgePosition, "static")
     assert(
@@ -271,6 +288,7 @@ try {
     )
     checks.push("unmount leaves no running animation")
   }
+
   assert.deepEqual(errors, [])
   assert.deepEqual(missing, [])
   checks.push("zero JavaScript errors and missing assets")
@@ -280,6 +298,7 @@ try {
   await browser?.close()
   await new Promise((r) => server.close(r))
 }
+
 const sourcePaths = [
   "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
   "extensions/src/presentation/family-mixup/family-mixup.css",
@@ -330,4 +349,7 @@ console.log(
     failure,
   }),
 )
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

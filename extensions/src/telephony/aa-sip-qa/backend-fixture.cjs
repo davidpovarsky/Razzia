@@ -67,6 +67,7 @@ function report() {
     pollHistogram: { upToMs: timeBounds, counts: pollHistogram },
     rooms: [...rooms].map(([code, room]) => {
       const players = [...room.players.values()]
+
       return {
         id: room.id,
         code,
@@ -81,22 +82,36 @@ function report() {
 
 async function route(req, res) {
   const started = performance.now()
-  if (req.method === "GET" && req.url === "/qa/receipt")
+
+  if (req.method === "GET" && req.url === "/qa/receipt") {
     return reply(res, 200, report())
-  if (req.method !== "POST" || req.url !== "/api/games/pilot-phone")
+  }
+
+  if (req.method !== "POST" || req.url !== "/api/games/pilot-phone") {
     return reply(res, 404, {})
-  if (req.headers["x-tada-pilot-secret"] !== process.env.TADA_PILOT_SECRET)
+  }
+
+  if (req.headers["x-tada-pilot-secret"] !== process.env.TADA_PILOT_SECRET) {
     return reply(res, 401, {})
+  }
+
   const chunks = []
-  for await (const chunk of req) chunks.push(chunk)
+  for await (const chunk of req) {
+    chunks.push(chunk)
+  }
   const frame = JSON.parse(Buffer.concat(chunks))
   const phone = frame.phone
   const records = frame.inviteCode
     ? { code: frame.inviteCode, room: rooms.get(frame.inviteCode) }
     : roomById.get(frame.gameId)
-  if (!records?.room) return reply(res, 404, { error: "errors:game.notFound" })
+
+  if (!records?.room) {
+    return reply(res, 404, { error: "errors:game.notFound" })
+  }
+
   const { code, room } = records
   let player = room.players.get(phone)
+
   if (frame.action === "join_or_poll" && frame.inviteCode) {
     if (!player) {
       player = { id: randomUUID(), phone, answered: false, points: 0 }
@@ -105,34 +120,44 @@ async function route(req, res) {
     } else {
       counters.reconnects++
     }
+
     if (!player.callId) {
       active++
       peakActive = Math.max(active, peakActive)
     }
+
     player.callId = frame.callId
+
     return reply(res, 200, state(room, code, player))
   }
+
   if (
     !player ||
     frame.rosterPlayerId !== player.id ||
     frame.callId !== player.callId
   ) {
     counters.bindingErrors++
+
     return reply(res, 403, {})
   }
+
   if (frame.action === "hangup") {
     counters.hangups++
     active--
     player.callId = null
+
     return reply(res, 200, { ok: true })
   }
+
   if (frame.action === "join_or_poll") {
     counters.polls++
     const latency = performance.now() - started
     const bucket = timeBounds.findIndex((ms) => latency <= ms)
     pollHistogram[bucket < 0 ? timeBounds.length : bucket]++
+
     return reply(res, 200, state(room, code, player))
   }
+
   if (frame.action === "answer") {
     assert.equal(frame.epoch, 1)
     assert.ok(
@@ -142,6 +167,7 @@ async function route(req, res) {
     )
     const accepted = !player.answered
     const correct = frame.answerIndex === room.answer
+
     if (accepted) {
       counters.accepted++
       counters[correct ? "correct" : "wrong"]++
@@ -150,14 +176,19 @@ async function route(req, res) {
     } else {
       counters.duplicateAnswers++
     }
+
     return reply(res, 200, { ...state(room, code, player), accepted, correct })
   }
+
   return reply(res, 400, {})
 }
 
 createServer((req, res) => {
   route(req, res).catch(() => {
     counters.failures++
-    if (!res.headersSent) reply(res, 500, {})
+
+    if (!res.headersSent) {
+      reply(res, 500, {})
+    }
   })
 }).listen(3019, "127.0.0.1")

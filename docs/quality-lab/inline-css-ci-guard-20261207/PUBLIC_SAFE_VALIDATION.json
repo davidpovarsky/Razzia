@@ -1,0 +1,97 @@
+{
+  "schema": "tadazz.public-preview-inline-css-ci-qualification.v1",
+  "state": "PASS_SOURCE_AND_SYNTHETIC_CONTROLS_ONLY",
+  "base": "bf77cf64213d363a19ac2bf9795eb1d171420959",
+  "sourceCommit": "ada87596c48cba7a9e99578e66099525514d7371",
+  "sourcePins": {
+    "scripts/qa/ci_public_previews.py": "f4f796785c95d402707d4823147c48f084d03b67c16222373ad0d9bc60b80eba",
+    "scripts/qa/quality_public_preview_ci.py": "53c5900f533b01a716dc0f127c0861dd58f2cfb3dcee50e1a9321102cfaa9288",
+    "scripts/qa/test_quality_public_preview_ci.py": "62bea43f59a1d10ac0db75e242ed6654fb769c4739cc72a62e0314fef8f0ff56"
+  },
+  "change": {
+    "guard": "native-inline-css-controls",
+    "command": [
+      "node",
+      "--test",
+      "extensions/qa/native-preview-inline-css.test.mjs"
+    ],
+    "position": "After original-assets normal completion; before preview-build",
+    "newOuterBoundSeconds": 20,
+    "independentlyRequiredReceipt": true,
+    "sourcePathsAdded": [
+      "extensions/qa/native-preview-inline-css.mjs",
+      "extensions/qa/native-preview-inline-css.test.mjs"
+    ],
+    "check": "Quality Lab public previews / 11 original sources in 2 browsers",
+    "existingRequiredCheckIdentities": 28,
+    "workflowChanged": false,
+    "originalPreflightBounds": [
+      90,
+      30,
+      360,
+      90
+    ],
+    "originalSiteBuildBoundSeconds": 360,
+    "originalBrowserBoundSeconds": 600,
+    "originalWorkflowMinutes": 40,
+    "originalSources": 11,
+    "originalBrowsers": 2,
+    "originalScopesAndOraclesUnchanged": true,
+    "evidenceDirectoryPrecreated": false
+  },
+  "validation": {
+    "originalPreimage": {
+      "selectedNewControls": 4,
+      "expectedAssertionFailures": 4,
+      "unexpectedErrors": 0,
+      "exit": 1
+    },
+    "fixed": {
+      "pythonTests": 121,
+      "pythonPass": 121,
+      "pythonFail": 0,
+      "pythonSkip": 0,
+      "originalPythonMethods": 111,
+      "newPythonMethods": 10,
+      "nestedNodePaintTests": 35,
+      "nestedNodePaintPass": 35,
+      "nestedNodePaintFail": 0,
+      "nestedNodePaintSkipped": 0
+    },
+    "fullOriginalAstEqualityAfterOnlyApprovedAdditionsRemoved": true,
+    "sourceUnchanged": true,
+    "reruns": 0,
+    "sourceProofSha256": "21f2e8725a2e276bd20581a98eaf241c81e50061a23944d41e6d5d60900aa94f",
+    "actualNewCssNodeGuardExecutedHere": false,
+    "producerInvocationChecks": "Mocked subprocess boundary; does not claim actual Node CSS execution",
+    "originalOuterParserResult": "ERROR_RETAINED",
+    "originalOuterParserReceiptSha256": "ca88ae75934b6f8c10a383ff7d733c8d7f039160f3378d5ad47f5cbf8a9c3487",
+    "offlineAdmissionSha256": "a5db04901ee31f790e89f52428e58220e10aa78774c9264ec50969b2ed868df0",
+    "originalPreimageLogSha256": "c0cacea93d21d102a351a167e2c367ea81fcaf5951272643560e784fd7e06ca8",
+    "fixedControlLogSha256": "fe32f631c92df6add1e1293d485f00c62cb574fdd52a0e98bdc9333b7445359a",
+    "parserErrorExplanation": "Unittest OK at line126 precedes buffered nested Node TAP plan at line339; offline admission binds all121 Python identities and35 numbered Node results to retained original output.",
+    "sparsePreparationErrorRetained": true
+  },
+  "cleanup": {
+    "releasedAt": "2026-12-07T18:57:21.818570+00:00",
+    "allOwnedChildGroupsAbsent": true,
+    "forced": false
+  },
+  "limits": {
+    "applicationServerExecuted": false,
+    "browserExecuted": false,
+    "previewBuildExecuted": false,
+    "dockerExecuted": false,
+    "loadExecuted": false,
+    "freshGitHubExecuted": false,
+    "Node26AcceptanceClaim": false,
+    "productionChanged": false,
+    "originalFailuresReclassified": false
+  },
+  "privateCustody": {
+    "fileCount": 21,
+    "fileBytes": 323642,
+    "manifestSha256": "fd86baabc10db3e30b3753101040b5aba98d0f5e7100c7e4b74fd67406be7c30",
+    "offlineParserSha256": "d4ba5ef7d673c2c8287daeaf66e18aee0c9026a7ca10f1041870bbbad1b7e472"
+  }
+}

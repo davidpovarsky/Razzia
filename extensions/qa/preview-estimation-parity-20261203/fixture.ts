@@ -39,7 +39,11 @@ function showSource(count = 5) {
 async function seek(phase: string) {
   const chapters = compileFullShowPreviewTimeline(current.show)
   const chapterIndex = chapters.findIndex((c) => c.phase === phase)
-  if (chapterIndex < 0 || !runtime) throw new Error("Missing native chapter")
+
+  if (chapterIndex < 0 || !runtime) {
+    throw new Error("Missing native chapter")
+  }
+
   const outcome = await runtime.update({
     show: current.show,
     chapterIndex,
@@ -57,6 +61,7 @@ async function seek(phase: string) {
       paused: true,
     },
   })
+
   return {
     outcome,
     unavailable,
@@ -79,8 +84,13 @@ Object.assign(window, {
         unavailable += 1
       })
       const converted = authoredShowToNativeBundleDraft(showSource())
-      if (!converted.bundleDraft) throw new Error("Missing native bundle")
+
+      if (!converted.bundleDraft) {
+        throw new Error("Missing native bundle")
+      }
+
       const native = converted.bundleDraft
+
       if (kind === "estimation") {
         native.quizz.questions[0] = {
           ...native.quizz.questions[0],
@@ -94,6 +104,7 @@ Object.assign(window, {
           options: { inputMode, min: -100, max: 100, step: 0.25, margin: 1.5 },
         }
       }
+
       const authored = nativeBundleToAuthoredShow(native)
       authored.defaults = {
         ...authored.defaults,
@@ -103,8 +114,11 @@ Object.assign(window, {
         authored,
         native.extras.timeline,
       )
-      if (!snapshot)
+
+      if (!snapshot) {
         throw new Error("Valid native question was rejected by the editor")
+      }
+
       const draft = normalizeApplicationPreviewDraft(
         {
           source: {
@@ -118,9 +132,13 @@ Object.assign(window, {
         { role: "manager", locale: "en", reducedMotion: true },
       )
       const plan = resolveApplicationPreviewPlan(draft)
-      if (plan.resolution.kind !== "exact")
+
+      if (plan.resolution.kind !== "exact") {
         throw new Error("Native question has no exact preview")
+      }
+
       current = { native, show: snapshot.show, role, plan }
+
       return { plan, question: native.quizz.questions[0], show: snapshot.show }
     },
     seek,
@@ -129,6 +147,7 @@ Object.assign(window, {
       const converted = authoredShowToNativeBundleDraft(show)
       let admission = "",
         renderer = ""
+
       try {
         normalizeApplicationPreviewDraft(
           {
@@ -145,6 +164,7 @@ Object.assign(window, {
       } catch (error) {
         admission = String(error)
       }
+
       try {
         await runtime?.update({
           show,
@@ -164,6 +184,7 @@ Object.assign(window, {
       } catch (error) {
         renderer = String(error)
       }
+
       return {
         converted,
         admission,

@@ -95,15 +95,23 @@
         "app_id": 15368
       },
       {
-        "context": "Quality Lab production-major runtime / Node 24.22.1 x64",
-        "app_id": 15368
-      },
-      {
         "context": "Tests",
         "app_id": 15368
       },
       {
         "context": "platform-contract",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab production-major runtime / Node 24.22.1 x64",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab native account session / 4 browser controls",
+        "app_id": 15368
+      },
+      {
+        "context": "Quality Lab public previews / 11 original sources in 2 browsers",
         "app_id": 15368
       }
     ]

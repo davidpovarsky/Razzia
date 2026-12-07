@@ -8,14 +8,17 @@ import { fileURLToPath } from "node:url"
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 const base = process.env.ACTIVITY_PRIVACY_BASE
 const output = process.env.ACTIVITY_PRIVACY_OUTPUT
+
 if (
   process.env.NODE_ENV !== "test" ||
   !base ||
   !/^http:\/\/127\.0\.0\.1:\d+$/u.test(base) ||
   !output ||
   !process.env.ACTIVITY_BROWSER_EXECUTABLE
-)
+) {
   throw new Error("Explicit isolated test URL, output and browser are required")
+}
+
 mkdirSync(output, { recursive: true })
 const require = createRequire(
   new URL("../../extensions/package.json", import.meta.url),
@@ -29,6 +32,7 @@ let browser,
   failed
 const bounded = async (promise, label, ms = 12000) => {
   let timer
+
   try {
     return await Promise.race([
       promise,
@@ -101,8 +105,9 @@ try {
       if (
         new URL(request.url()).pathname === "/api/activity/collect" &&
         request.method() === "POST"
-      )
+      ) {
         optionalPosts++
+      }
     })
     await page.goto(`${base}/login?lng=${locale.lng}`, {
       waitUntil: "domcontentloaded",
@@ -142,6 +147,7 @@ try {
     })
     const fits = await region.evaluate((element) => {
       const box = element.getBoundingClientRect()
+
       return (
         box.left >= 0 &&
         box.right <= innerWidth + 1 &&
@@ -193,10 +199,12 @@ try {
         (cookie) => cookie.name === "tadazz_activity_session",
       ),
     ).toBe(false)
+
     if (locale.lng === "en") {
       await policyHeading.scrollIntoViewIfNeeded()
       await capture(page, "synthetic-published-privacy-policy.png")
     }
+
     checks.push(
       `${locale.lng}: keyboard-activated policy link reaches the published anchored disclosure; choosing essential only still creates no optional event or identifier`,
     )
@@ -229,8 +237,10 @@ try {
     }
   }
 }
-if (failed) process.exitCode = 1
-else {
+
+if (failed) {
+  process.exitCode = 1
+} else {
   const sourceHashes = Object.fromEntries(
     [
       "extensions/src/site/web/marketing/legal-policies.public.ts",

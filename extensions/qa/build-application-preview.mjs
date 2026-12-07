@@ -1,4 +1,5 @@
 import { build } from "esbuild"
+import { nativeThemeInlineCss } from "./native-preview-inline-css.mjs"
 import { build as buildStyles } from "vite"
 import { createRequire } from "node:module"
 import { createHash } from "node:crypto"
@@ -59,57 +60,10 @@ const result = await build({
     ".webp": "dataurl",
   },
   plugins: [
+    nativeThemeInlineCss(root),
     {
       name: "existing-native-public-resources",
       setup(bundler) {
-        // Vite's inline CSS query is a string import. Preserve that contract
-        // in the isolated esbuild renderer, including its ShadowRoot.
-        const nativeThemeStyles = new Set([
-          path.join(
-            root,
-            "extensions/src/presentation/original-themes/original-themes.css",
-          ),
-          path.join(
-            root,
-            "extensions/src/presentation/original-themes/approved-theme.css",
-          ),
-          path.join(
-            root,
-            "extensions/src/presentation/family-mixup/family-mixup.css",
-          ),
-          path.join(
-            root,
-            "extensions/src/presentation/tadazz-v4/celebration-stage.css",
-          ),
-        ])
-        bundler.onResolve(
-          {
-            filter:
-              /(?:original-themes|approved-theme|family-mixup|celebration-stage)\.css\?inline$/,
-          },
-          (resolveArgs) => ({
-            path: path.resolve(
-              resolveArgs.resolveDir,
-              resolveArgs.path.replace(/\?inline$/u, ""),
-            ),
-          }),
-        )
-        bundler.onLoad(
-          {
-            filter:
-              /(?:original-themes|approved-theme|family-mixup|celebration-stage)\.css$/,
-          },
-          async (loadArgs) => {
-            if (!nativeThemeStyles.has(loadArgs.path)) {
-              return
-            }
-
-            return {
-              contents: await readFile(loadArgs.path, "utf8"),
-              loader: "text",
-            }
-          },
-        )
         bundler.onResolve(
           { filter: /^\/(tadazz-show|sounds)\// },
           (resolveArgs) => ({
@@ -268,13 +222,14 @@ const styleFiles = (
 const inputPaths = new Set([
   ...Object.keys(result.metafile.inputs),
   ...styleFiles,
+  "extensions/qa/native-preview-inline-css.mjs",
 ])
 // Compile only the source-controlled first-party definitions. This is neither
 // an executable pack loader nor an admission of caller-supplied code.
 const definitionsPath = path.join(directory, "original-definitions.mjs")
 const definitionsBuild = await build({
   absWorkingDir: root,
-  entryPoints: ["extensions/src/core/show-themes/original-themes.ts"],
+  entryPoints: ["extensions/src/core/show-themes/registry.ts"],
   outfile: definitionsPath,
   bundle: true,
   platform: "node",
@@ -287,9 +242,7 @@ const definitionsBuild = await build({
 for (const name of Object.keys(definitionsBuild.metafile.inputs)) {
   inputPaths.add(name)
 }
-const { bundledOriginalThemes } = await import(
-  pathToFileURL(definitionsPath).href
-)
+const { showThemeRegistry } = await import(pathToFileURL(definitionsPath).href)
 const source = await Promise.all(
   [...inputPaths]
     .sort((a, b) => a.localeCompare(b))
@@ -311,20 +264,7 @@ if (
   )
 }
 
-const sourceThemes = await Promise.all(
-  ["classic", "razzia"].map(async (name) =>
-    JSON.parse(
-      await readFile(
-        path.join(
-          root,
-          `extensions/src/core/show-themes/${name}.manifest.json`,
-        ),
-        "utf8",
-      ),
-    ),
-  ),
-)
-sourceThemes.push(...bundledOriginalThemes)
+const sourceThemes = showThemeRegistry.list()
 const registry = {
   id: "tadazz-native-application",
   version: "1.0.0",

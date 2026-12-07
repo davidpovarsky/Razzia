@@ -4,11 +4,14 @@ const http = require("node:http")
 const crypto = require("node:crypto")
 const { execFileSync } = require("node:child_process")
 const assert = (value, code) => {
-  if (!value) throw new Error(code)
+  if (!value) {
+    throw new Error(code)
+  }
 }
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const until = async (predicate, code, milliseconds = 8000) => {
   const deadline = Date.now() + milliseconds
+
   while (!predicate()) {
     assert(Date.now() < deadline, code)
     await sleep(25)
@@ -22,7 +25,10 @@ const nginxProcesses = () =>
   fs
     .readdirSync("/proc")
     .filter((name) => {
-      if (!/^\d+$/u.test(name)) return false
+      if (!/^\d+$/u.test(name)) {
+        return false
+      }
+
       try {
         return fs.readFileSync(`/proc/${name}/comm`, "utf8").trim() === "nginx"
       } catch {
@@ -76,8 +82,10 @@ const deadline = setTimeout(() => {
   origin = http.createServer((request, response) => {
     if (request.url !== "/api/activity-isolated-reload") {
       response.writeHead(404).end()
+
       return
     }
+
     heldResponse = response
     response.writeHead(200, { "Content-Type": "text/plain" })
     response.flushHeaders()
@@ -259,5 +267,8 @@ const deadline = setTimeout(() => {
     wsRequest?.destroy()
     wsSocket?.destroy()
     upstreamWs?.destroy()
-    if (origin) await new Promise((resolve) => origin.close(resolve))
+
+    if (origin) {
+      await new Promise((resolve) => origin.close(resolve))
+    }
   })

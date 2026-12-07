@@ -7,8 +7,13 @@ describe("public preview loading", () => {
       new Response(null, { status: 503 }),
     ]) {
       const request = vi.fn<typeof fetch>()
-      if (failure instanceof Error) request.mockRejectedValueOnce(failure)
-      else request.mockResolvedValueOnce(failure)
+
+      if (failure instanceof Error) {
+        request.mockRejectedValueOnce(failure)
+      } else {
+        request.mockResolvedValueOnce(failure)
+      }
+
       request.mockResolvedValueOnce(new Response("{}"))
       const response = await readPublicPreviewResponse(
         "the-big-12",

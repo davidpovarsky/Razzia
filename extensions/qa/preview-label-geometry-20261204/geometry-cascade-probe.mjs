@@ -35,9 +35,11 @@ const inspect = () =>
       card.querySelector(".og-choice-result"),
       card.querySelector(".result-track"),
     ]
+
     return nodes.map((el) => {
       const st = getComputedStyle(el)
       const r = el.getBoundingClientRect()
+
       return {
         class: el.className,
         html: el.outerHTML.slice(0, 1600),
@@ -61,19 +63,29 @@ const inspect = () =>
                     (rule.style.padding ||
                       rule.style.paddingTop ||
                       rule.style.height)
-                  )
+                  ) {
                     hits.push({
                       selector: rule.selectorText,
                       css: rule.style.cssText,
                     })
+                  }
                 } catch {}
               }
-              if (rule.cssRules) visit(rule.cssRules)
+
+              if (rule.cssRules) {
+                visit(rule.cssRules)
+              }
             }
           }
-          for (const sheet of root.adoptedStyleSheets) visit(sheet.cssRules)
-          for (const style of root.querySelectorAll("style"))
-            if (style.sheet) visit(style.sheet.cssRules)
+          for (const sheet of root.adoptedStyleSheets) {
+            visit(sheet.cssRules)
+          }
+          for (const style of root.querySelectorAll("style")) {
+            if (style.sheet) {
+              visit(style.sheet.cssRules)
+            }
+          }
+
           return hits
         })(),
         styles: Object.fromEntries(

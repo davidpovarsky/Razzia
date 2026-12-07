@@ -308,8 +308,10 @@ function Fixture() {
       selected: [],
       cues: [],
       async setTheme(id) {
-        if (!APPROVED_THEME_IDS.includes(id))
+        if (!APPROVED_THEME_IDS.includes(id)) {
           throw new Error(`Unknown approved theme: ${id}`)
+        }
+
         api.ready = false
         pauseAtCue.current = null
         update({
@@ -334,7 +336,11 @@ function Fixture() {
       async showSlot(slot, options = {}) {
         api.ready = false
         pauseAtCue.current = null
-        if (options.role) update({ role: options.role })
+
+        if (options.role) {
+          update({ role: options.role })
+        }
+
         const direction = options.direction ?? "ltr"
         document.documentElement.dir = direction
         let custom: ReactNode = null
@@ -411,25 +417,38 @@ function Fixture() {
         const scene = slots[slot]
         pauseAtCue.current = options.pauseAtCue ?? null
 
-        if (slot === "firstPaint") direct.current?.clear()
-        else if (slot === "zzTransition") void direct.current?.wipe()
-        else if (slot === "winner")
+        if (slot === "firstPaint") {
+          direct.current?.clear()
+        } else if (slot === "zzTransition") {
+          void direct.current?.wipe()
+        } else if (slot === "winner") {
           void adapter.current?.showFinale({ name: "Blue Stars", score: 1420 })
-        else if (isAdapter) void adapter.current?.showCustomScreen()
-        else if (scene) void direct.current?.play(scene, data)
-        else throw new Error(`Unknown fixture slot: ${slot}`)
+        } else if (isAdapter) {
+          void adapter.current?.showCustomScreen()
+        } else if (scene) {
+          void direct.current?.play(scene, data)
+        } else {
+          throw new Error(`Unknown fixture slot: ${slot}`)
+        }
 
         await paint()
         api.ready = true
+
         return { slot, scene }
       },
       pause() {
-        if (stateRef.current.driver === "direct") direct.current?.pause()
-        else adapter.current?.pauseAnimations?.()
+        if (stateRef.current.driver === "direct") {
+          direct.current?.pause()
+        } else {
+          adapter.current?.pauseAnimations?.()
+        }
       },
       resume() {
-        if (stateRef.current.driver === "direct") direct.current?.resume()
-        else adapter.current?.resumeAnimations?.()
+        if (stateRef.current.driver === "direct") {
+          direct.current?.resume()
+        } else {
+          adapter.current?.resumeAnimations?.()
+        }
       },
       async setReducedMotion(value) {
         update({ reducedMotion: value })
@@ -452,6 +471,7 @@ function Fixture() {
       },
     }
     window.__approvedThemeQA = api
+
     return () => {
       api.ready = false
     }
@@ -460,6 +480,7 @@ function Fixture() {
   const onCue = (cue: TadazzV4Cue) => {
     const api = window.__approvedThemeQA
     api?.cues.push(cue)
+
     if (pauseAtCue.current === cue.name) {
       pauseAtCue.current = null
       api?.pause()

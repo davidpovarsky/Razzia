@@ -1,0 +1,141 @@
+{
+  "kind": "school-native-two-engine-source-qualification",
+  "sourceCommit": "492306f927cddc4198f2d5421d6a09f89c780be1",
+  "sourceParent": "aab1de7433676e66c624095c0e823dbee41025a7",
+  "scope": "Seven new QA files only; the 153 reviewed E2E identity inventory and original six full-show executions remain unchanged.",
+  "sourceFiles": [
+    {
+      "path": "packages/e2e/playwright.school-native.config.ts",
+      "sha256": "0d2d209cf0cd5aeccbab04c586cc42b460ee033e12e79ec8f38e00fc32e08dae",
+      "bytes": 3564
+    },
+    {
+      "path": "packages/e2e/qa/school-native/browser-observation.ts",
+      "sha256": "e5e760d0dca8debde1e66b0ba807a0a2ad447d8b8c65de1db4bf54f9aa504842",
+      "bytes": 7821
+    },
+    {
+      "path": "packages/e2e/qa/school-native/global-setup.ts",
+      "sha256": "8e894db7f6100a7b43a56a3899609dc2aaff22a07cb6cb8e73ff1008e3a03ddc",
+      "bytes": 7793
+    },
+    {
+      "path": "packages/e2e/qa/school-native/owned-run.ts",
+      "sha256": "e66066146f1a5bc3a985ccc5042f77c6277e5f30494344dc2489766609fc0440",
+      "bytes": 2871
+    },
+    {
+      "path": "packages/e2e/qa/school-native/oracles.ts",
+      "sha256": "759f9679608298c6c8d02ba9ba551c3ead1733311da0307c570426e057f9635b",
+      "bytes": 10985
+    },
+    {
+      "path": "packages/e2e/qa/school-native/oracles.test.ts",
+      "sha256": "4953220547c62d51d045eae2eb8cb70d1064ce23e2ec1fb234a460c81dd3ee68",
+      "bytes": 7052
+    },
+    {
+      "path": "packages/e2e/qa/school-native/school-native.spec.ts",
+      "sha256": "9f3c471514236c718d4826d755263e612d89532af1ab80f43c60491f56a07e69",
+      "bytes": 35725
+    }
+  ],
+  "sourceBytes": 75811,
+  "finalGates": {
+    "configuredFormatter": "PASS",
+    "typedLint": {
+      "status": "PASS",
+      "explicitTypeAware": true,
+      "rules": 233,
+      "files": 7,
+      "threads": 1,
+      "errors": 0,
+      "warnings": 0
+    },
+    "typescript": {
+      "version": "7.0.2",
+      "project": "packages/e2e/tsconfig.json",
+      "status": "PASS",
+      "allSevenFilesListed": true,
+      "noEmit": true,
+      "incremental": false
+    },
+    "pureControls": {
+      "status": "PASS",
+      "uniqueCases": 18,
+      "skipped": 0
+    },
+    "scoreCopyFault": {
+      "detected": true,
+      "onlyRemovedGuard": "independent980..988point window",
+      "reportedPoints": 1000,
+      "originalSelectedTitle": "a correct-looking result outside the independent score window is rejected",
+      "mutantPreExecutionSha256": "15cb615ea250c71b8fca44b1f1a47083c365fee936fb78cea463a1826307f04d",
+      "unchangedNegativeOutcome": "FAIL:Missing expected exception",
+      "restoredSelected": "1PASS0skip",
+      "originalSourceUnchanged": true
+    }
+  },
+  "receipts": {
+    "firstSourceGate": "b3f9a6fa135142c81be7711ece34a89cd427038441572e3e309d093eab84e34b",
+    "finalSourceGate": "09f1d814285851f6db2509acad9e8c2064406fe83a809a75589ae3aebb699808",
+    "terminalReadback": "e51b501001bdb74700c5a2b00060d95d90dbf8c40377c67445f97b2663a0cd90",
+    "sourceCommitManifest": "b81712e5380447008a1d33e0cca8524f7aaf3b0cc5d33bc3020fd8708d58ae3a",
+    "supplementalAssertionProjection": "3fc8c2c2a5f94639e3aa1b3e43e7da7a5aab2b7ddb8a6b37ff3ddf36e49365eb"
+  },
+  "retainedFirstFailures": {
+    "typedLint": "24errors1warning",
+    "typeClosure": "Original519Bimport absent from sparse tree; restored exactly from resident candidate Git object",
+    "parserApiPreflight": "ERROR before comparison",
+    "rawAssertionTrees": "6of7equal; main spec raw-treeFAIL retained"
+  },
+  "supplementalAssertionProof": {
+    "parserVersion": "5.9.3",
+    "status": "PASS_WITH_EXPLICIT_PARENTHESIS_AND_ADDED_NAME_VALIDATOR_PROJECTION",
+    "orderedCallNodes": 455,
+    "mainSpecBeforeAfter": [
+      299,
+      299
+    ],
+    "configSetupOwnedRunAndControlAstUnchanged": true,
+    "negativeControls": [
+      "deleted assertion",
+      "changed operator grouping",
+      "changed comparison",
+      "changed template text"
+    ],
+    "limit": "Supplemental source proof only, not full runtime/emission equality or TS7 substitution"
+  },
+  "nativeAcceptance": {
+    "status": "NOT_RUN",
+    "newCases": 2,
+    "engines": [
+      "chromium",
+      "webkit-ipad"
+    ],
+    "originalQuestions": 8,
+    "originalQuestionSeconds": 25,
+    "caseTimeoutMs": 180000,
+    "expectTimeoutMs": 20000,
+    "retries": 0,
+    "participants": 3,
+    "spectator": 1,
+    "scoreClaim": "Bounded score reconciliation, not exact acceptance-instant arithmetic"
+  },
+  "limits": [
+    "No application/server/browser/build executed in this qualification",
+    "No global lint PASS inferred",
+    "No full22/School native/font/artwork/RTL/production acceptance",
+    "Prior framework failures remain unchanged",
+    "Synthetic/real opacity faults remain NOT_RUN"
+  ],
+  "sourceGateFinishedAt": "2026-12-07T19:32:46.557363+00:00",
+  "independentCleanupAt": "2026-12-07T19:33:20.487645+00:00",
+  "supplementalProofFinishedAt": "2026-12-07T19:44:54.953049+00:00",
+  "publicCuration": {
+    "originalSummarySha256": "63122148a8116c9f58e1bd9c867913c8dea4a23d45d696239b73105a0370ee65",
+    "clarification": "153 denotes reviewed E2E identities, not 153 ordinary executions; no source or outcome change.",
+    "integratedPrivateSource": "08b50b0c7cad8655653cbc5c7193204592ca832c",
+    "nativeCasesExecuted": 0
+  }
+}

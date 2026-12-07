@@ -3,38 +3,47 @@ import { useSyncExternalStore } from "react"
 type Ack = (result: { success: boolean; error?: string }) => void
 const listeners = new Map<string, Set<() => void>>()
 const reactListeners = new Set<() => void>()
+
 export const sent: {
   event: string
   command: any
   ack?: Ack
   buffered: boolean
 }[] = []
+
 export const socket = {
   connected: true,
   emit(event: string, command: any, ack?: Ack) {
     sent.push({ event, command, ack, buffered: !socket.connected })
   },
   on(event: string, handler: () => void) {
-    if (!listeners.has(event)) listeners.set(event, new Set())
+    if (!listeners.has(event)) {
+      listeners.set(event, new Set())
+    }
+
     listeners.get(event)!.add(handler)
   },
   off(event: string, handler: () => void) {
     listeners.get(event)?.delete(handler)
   },
 }
+
 export function setConnected(connected: boolean) {
   socket.connected = connected
   listeners.get(connected ? "connect" : "disconnect")?.forEach((fn) => fn())
   reactListeners.forEach((fn) => fn())
 }
+
 export function useSocket() {
   const isConnected = useSyncExternalStore(
     (listener) => {
       reactListeners.add(listener)
+
       return () => reactListeners.delete(listener)
     },
     () => socket.connected,
   )
+
   return {
     socket,
     isConnected,
@@ -47,4 +56,5 @@ export function useSocket() {
     },
   }
 }
+
 export const useEvent = () => undefined

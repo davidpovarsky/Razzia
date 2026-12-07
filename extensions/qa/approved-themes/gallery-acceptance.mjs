@@ -72,6 +72,7 @@ async function contextFor(browser, options = {}) {
           () => (item.resolved = true),
           (error) => (item.error = error.name),
         )
+
         return result
       }
     },
@@ -80,6 +81,7 @@ async function contextFor(browser, options = {}) {
   await context.addCookies(state.cookies)
   const page = await context.newPage()
   page.on("pageerror", (error) => report.errors.push(error.message))
+
   return { context, page }
 }
 async function gallery(page, lang = "en") {
@@ -95,11 +97,13 @@ async function overflow(page) {
     scrollWidth: document.documentElement.scrollWidth,
   }))
   assert(value.scrollWidth <= value.width + 1, JSON.stringify(value))
+
   return value
 }
 async function fullControlsVisible(page) {
   const boxes = await page.locator("dialog:modal").evaluate((dialog) => {
     const d = dialog.getBoundingClientRect()
+
     return [...dialog.querySelectorAll("button,input[type=range]")]
       .filter(
         (e) =>
@@ -107,6 +111,7 @@ async function fullControlsVisible(page) {
       )
       .map((e) => {
         const b = e.getBoundingClientRect()
+
         return {
           name: e.getAttribute("aria-label"),
           x: b.x,
@@ -119,7 +124,7 @@ async function fullControlsVisible(page) {
         }
       })
   })
-  for (const b of boxes)
+  for (const b of boxes) {
     assert(
       b.x >= b.dialog.x - 1 &&
         b.y >= b.dialog.y - 1 &&
@@ -127,8 +132,11 @@ async function fullControlsVisible(page) {
         b.bottom <= b.dialog.bottom + 1,
       JSON.stringify(b),
     )
+  }
+
   return boxes
 }
+
 try {
   const browser = await chromium.launch({
     headless: true,
@@ -155,6 +163,7 @@ try {
       .evaluate((e) =>
         [...e.children].map((n) => {
           const b = n.getBoundingClientRect()
+
           return { x: b.x, y: b.y, w: b.width, h: b.height }
         }),
       )
@@ -254,6 +263,7 @@ try {
   const deadline = Date.now() + 65000
   let resultsIndex = null
   let secondQuestion = false
+
   while (Date.now() < deadline) {
     const stage = family.locator("[data-preview-phase]")
     const p = await stage.getAttribute("data-preview-phase")
@@ -261,15 +271,24 @@ try {
       await stage.getAttribute("data-preview-chapter-index"),
     )
     phases.add(p)
-    if (flow.at(-1)?.chapter !== chapter)
+
+    if (flow.at(-1)?.chapter !== chapter) {
       flow.push({ chapter, phase: p, at: new Date().toISOString() })
-    if (p === "results") resultsIndex = chapter
+    }
+
+    if (p === "results") {
+      resultsIndex = chapter
+    }
+
     if (p === "question" && resultsIndex !== null && chapter > resultsIndex) {
       secondQuestion = true
+
       break
     }
+
     await page.waitForTimeout(150)
   }
+
   report.flow = flow
   assert(
     secondQuestion,
@@ -420,7 +439,9 @@ try {
     path.join(out, "report.json"),
     JSON.stringify(report, null, 2),
   )
-  for (const browser of browsers) await browser.close()
+  for (const browser of browsers) {
+    await browser.close()
+  }
   console.log(
     JSON.stringify({
       success: report.success,

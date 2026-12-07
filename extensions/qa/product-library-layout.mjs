@@ -10,6 +10,7 @@ const results = {
   evidenceType: "real Chromium original site, responsive viewport emulation",
   scenarios: [],
 }
+
 try {
   for (const locale of process.env.TQL_LAYOUT_LOCALES?.split(",") ?? [
     "en",
@@ -21,7 +22,7 @@ try {
     "tr",
     "vi",
     "he",
-  ])
+  ]) {
     for (const width of process.env.TQL_LAYOUT_WIDTHS?.split(",").map(
       Number,
     ) ?? [320, 768, 1440]) {
@@ -32,6 +33,7 @@ try {
       page.setDefaultTimeout(15000)
       const item = { locale, width, status: "NOT_RUN", errors: [] }
       page.on("pageerror", (e) => item.errors.push(e.message))
+
       try {
         await page.goto(`${origin}/?view=store&lng=${locale}`, {
           waitUntil: "domcontentloaded",
@@ -56,6 +58,7 @@ try {
           ].map((node) => {
             const r = node.getBoundingClientRect()
             const s = getComputedStyle(node)
+
             return {
               left: r.left,
               right: r.right,
@@ -93,11 +96,14 @@ try {
         await expect(panel).toHaveCount(0)
         await expect(trigger).toBeFocused()
         await expect(trigger).toHaveAttribute("aria-expanded", "false")
-        if (["en", "he", "ja"].includes(locale))
+
+        if (["en", "he", "ja"].includes(locale)) {
           await page.screenshot({
             path: `${out}/${locale}-${width}.png`,
             fullPage: false,
           })
+        }
+
         expect(item.errors).toEqual([])
         item.status = "PASS"
       } catch (e) {
@@ -107,12 +113,17 @@ try {
           .screenshot({ path: `${out}/${locale}-${width}-failure.png` })
           .catch(() => {})
       }
+
       results.scenarios.push(item)
       writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 2))
       console.log(JSON.stringify(item))
       await page.close()
     }
+  }
 } finally {
   await browser.close()
 }
-if (results.scenarios.some((s) => s.status !== "PASS")) process.exitCode = 1
+
+if (results.scenarios.some((s) => s.status !== "PASS")) {
+  process.exitCode = 1
+}

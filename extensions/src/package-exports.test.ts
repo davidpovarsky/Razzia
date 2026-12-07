@@ -8,7 +8,11 @@ const root = resolve(import.meta.dirname, "../..")
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((item) => {
     const path = resolve(directory, item.name)
-    if (item.isDirectory()) return sourceFiles(path)
+
+    if (item.isDirectory()) {
+      return sourceFiles(path)
+    }
+
     return /\.[cm]?[jt]sx?$/.test(item.name) &&
       !/\.(test|spec|fixture)\./.test(item.name)
       ? [path]
@@ -31,22 +35,36 @@ describe("published extension package boundary", () => {
             node.type !== "ImportDeclaration" &&
             node.type !== "ExportNamedDeclaration" &&
             node.type !== "ExportAllDeclaration"
-          )
+          ) {
             continue
+          }
+
           const specifier = node.source?.value
-          if (!specifier?.startsWith("@razzia/extensions/")) continue
+
+          if (!specifier?.startsWith("@razzia/extensions/")) {
+            continue
+          }
+
           if (node.type === "ImportDeclaration") {
-            if (node.importKind === "type") continue
+            if (node.importKind === "type") {
+              continue
+            }
+
             if (
               node.specifiers.length > 0 &&
               node.specifiers.every(
                 (item) =>
                   item.type === "ImportSpecifier" && item.importKind === "type",
               )
-            )
+            ) {
               continue
-          } else if (node.exportKind === "type") continue
+            }
+          } else if (node.exportKind === "type") {
+            continue
+          }
+
           checked++
+
           try {
             createRequire(file).resolve(specifier)
           } catch {

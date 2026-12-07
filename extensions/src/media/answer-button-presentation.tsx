@@ -116,19 +116,41 @@ export function AnswerVisualContent({
   )
 }
 
-export function AnswerPercentageBar({ percentage }: { percentage?: number }) {
+/** The shared response timeline supplies percentage samples. Fill the card,
+ * not a separate track, and never lag a pause/seek with a CSS transition. */
+export function AnswerPercentageBar({
+  percentage,
+  correct,
+  leader = false,
+  testId = "answer-horizontal-bar",
+}: {
+  percentage?: number
+  correct?: boolean
+  leader?: boolean
+  testId?: string
+}) {
+  if (percentage === undefined) {
+    return null
+  }
+
   return (
-    <>
-      {" "}
-      {percentage !== undefined && (
-        <span
-          className="pointer-events-none absolute bottom-0 left-0 h-1 bg-current transition-[width] duration-150 ease-out"
-          style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }}
-          data-testid="answer-horizontal-bar"
-          data-studio-element="results"
-        />
-      )}
-    </>
+    <span
+      className="pointer-events-none absolute inset-y-0 left-0"
+      style={{
+        width: `${Math.min(100, Math.max(0, percentage))}%`,
+        backgroundColor:
+          correct === true
+            ? "#4ade8073"
+            : correct === false
+              ? "#f8717173"
+              : leader
+                ? "#fbbf2459"
+                : "#ffffff40",
+      }}
+      aria-hidden="true"
+      data-testid={testId}
+      data-studio-element="results"
+    />
   )
 }
 
@@ -147,7 +169,7 @@ export function AnswerPercentageLabel({
           data-studio-element="results"
           className="flex flex-col items-end text-right leading-tight"
         >
-          <span className="text-base font-extrabold drop-shadow-md md:text-xl">
+          <span className="text-base font-extrabold whitespace-nowrap tabular-nums drop-shadow-md md:text-xl" dir="ltr">
             {percentage}%
           </span>
           {count !== undefined && (

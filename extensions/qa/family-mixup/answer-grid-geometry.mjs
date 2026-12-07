@@ -19,6 +19,7 @@ const browser = await chromium.launch({
     ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE }
     : {}),
 })
+
 try {
   const page = await browser.newPage({
     viewport: { width: 1920, height: 1080 },
@@ -68,9 +69,11 @@ try {
           cards +
           "</div></div></div>",
       )
+
       return page.locator(".fm-choice").evaluateAll((cards) =>
         cards.map((card) => {
           const r = card.getBoundingClientRect()
+
           return {
             x: r.x,
             y: r.y,

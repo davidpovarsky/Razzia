@@ -46,23 +46,26 @@ const page = await context.newPage(),
   observations: any[] = []
 page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
 page.on("console", (m) => {
-  if (m.type() === "error" && !m.text().startsWith("Failed to load resource"))
+  if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) {
     errors.push(
       m.text().replace(/Bearer\s+[A-Za-z0-9._-]+/gi, "Bearer [redacted]"),
     )
+  }
 })
 page.on("response", (response) => {
-  if (response.status() >= 400)
+  if (response.status() >= 400) {
     network.push({
       status: response.status(),
       path: new URL(response.url()).pathname,
     })
+  }
 })
 let quizId: string | undefined,
   ids: string[] = [],
   failure: string | undefined
 const checkpoint = (step: string) =>
   console.log(JSON.stringify({ step, at: new Date().toISOString() }))
+
 try {
   const login = await page.request.post("/api/accounts/login", {
     data: { email: "package-author@example.invalid", password },
@@ -127,16 +130,21 @@ try {
       headers,
     })
     assert(r.ok())
+
     return (await r.json()).extras
   }
   const closePanels = async () => {
     for (const id of ["timeline", "edit"]) {
       const close = page.getByTestId("editor-panel-close-" + id)
-      if (await close.isVisible()) await close.click()
+
+      if (await close.isVisible()) {
+        await close.click()
+      }
     }
   }
   const ensurePanel = async (id: string) => {
     const panel = page.getByTestId("editor-panel-" + id)
+
     if (!(await panel.isVisible())) {
       await closePanels()
       await page.getByTestId("editor-panel-toggle-" + id).click()
@@ -166,6 +174,7 @@ try {
       nodes.map((n) => {
         const p = n.querySelector("[data-preview-theme]"),
           stage = n.querySelector(".tzv4-stage")
+
         return {
           key: n.getAttribute("data-studio-thumbnail-key"),
           theme: p?.getAttribute("data-preview-theme"),
@@ -222,10 +231,12 @@ try {
     for (const parent of await target
       .locator("xpath=ancestor::details")
       .all()) {
-      if (!(await parent.evaluate((n) => (n as HTMLDetailsElement).open)))
+      if (!(await parent.evaluate((n) => (n as HTMLDetailsElement).open))) {
         await parent.locator("summary").first().click()
+      }
     }
     await expect(target).toBeVisible()
+
     return target
   }
   const selectInheritance = async (label: string) => {
@@ -312,8 +323,9 @@ try {
   await expect(independentStage.locator(".veil")).toHaveCount(0)
   for (const part of await independentStage
     .locator(".fm-brand,.fm-emblem,.og-atmosphere,.ap-atmosphere")
-    .all())
+    .all()) {
     await expect(part).toBeHidden()
+  }
   assert(
     (await info())[0].fills.every(
       (value: string) => !value.includes("stage-bright.webp"),
@@ -380,7 +392,10 @@ try {
   const savedScene = Object.values((await readExtras()).scenes).find(
     (scene: any) => scene.kind === "transition",
   )
-  observations.push({ stage: "native transition persisted", scene: savedScene })
+  observations.push({
+    stage: "native transition persisted",
+    scene: savedScene,
+  })
   checks.push(
     "scene title and duration edits coexist in authoritative saved document after reload",
   )
@@ -405,6 +420,7 @@ try {
 } finally {
   await browser.close()
 }
+
 const receipt = {
   at: new Date().toISOString(),
   engine,
@@ -427,4 +443,7 @@ await writeFile(resolve(out, "receipt.json"), JSON.stringify(receipt, null, 2))
 console.log(
   JSON.stringify({ status: receipt.status, checks, failure, errors, network }),
 )
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

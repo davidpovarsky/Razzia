@@ -1,0 +1,48 @@
+{
+  "schema": "tadazz.reviewed-source-projection.v1",
+  "recordedAt": "2026-12-07T19:56:55.887244+00:00",
+  "publicParent": "47ccfbdfaeaf80a7c8f71d10c53d7159e84fa0c9",
+  "integratedPrivateSource": "08b50b0c7cad8655653cbc5c7193204592ca832c",
+  "privateAncestryImported": false,
+  "sourcePaths": 227,
+  "sourceBytes": 2878543,
+  "sourceVectorSha256": "387a6adf3e88ef19e5dae6a336b4fe245b57bf596d1bda4e61a0cfc910a21099",
+  "mechanicalBeforeAfterPairsAlreadyQualified": 147,
+  "schoolNewQaSourcePaths": 7,
+  "nativeApplicationSourceBase": "aab1de7433676e66c624095c0e823dbee41025a7",
+  "applicationSourcePinsIndependentlyRehashed": 4092,
+  "sourceChanges": [
+    "Native School Files1.1 design; saved1.0 retained; original approved eight public classroom questions retained; private event questions/audio excluded.",
+    "Full-card proportional result presentation and independent composed-paint admission; original component366ordered/360unique checkpoints per engine passed, not end-to-end journeys.",
+    "Fail-closed five-style inline CSS loader and required existing previewCI preflight/receipt binding.",
+    "Native preview paint observation; reviewed formatting changes; bounded process census and count-only shutdown diagnostic repairs.",
+    "Seven source-qualified School native QA files:18pure controls; real native two-browser execution remainsNOT_RUN and notyet added toCI."
+  ],
+  "scopedEvidence": {
+    "componentReviewSha256": "d143cf052661d1c941362a55a4dc25df27e1df1e350b7957d1039d6e34bee3aa",
+    "schoolSourceManifestSha256": "69edb9dfac5642dda08e3868863f65543c952f2ffcaac524bb24dd0a0c11e684",
+    "schoolRootIntegrationReceiptSha256": "80ba18f6dffe17677e5f2b949222d7642453d738787f6fd8d373eaf009ce16a2",
+    "ciGuardRawManifestSha256": "fd86baabc10db3e30b3753101040b5aba98d0f5e7100c7e4b74fd67406be7c30",
+    "ciGuardPythonControls": 121,
+    "nestedNodeControlsIncludedWithinPythonInvocation": 35,
+    "combinedCssPaintControlsUnique": 29,
+    "combinedSourceVitestCasesUnique": 161
+  },
+  "existingWorkflowFilesUnchanged": 5,
+  "requiredCheckIdentities": 28,
+  "originalPublicOnlyDocumentPathsPreserved": 46,
+  "allOtherPublicTrackedBytesAndModesMustRemainUnchanged": true,
+  "historyNotMirroredFromPrivate": true,
+  "rawTracesImagesHeadersAndDatabasesPublished": false,
+  "localNode24EvidenceIsNotNode26CIAcceptance": true,
+  "currentCandidateFreshCI": "NOT_RUN_BEFORE_PUBLIC_COMMIT",
+  "releaseVerdict": "NO_GO",
+  "openP0P1": 23,
+  "criticalLimits": [
+    "Original strict1250-player5000ms shutdown failure remains unresolved.",
+    "Package40Chromium/20WebKit display capacity remainsunqualified at original4GiB/2CPU/512PID budget.",
+    "Fresh Razzia offering is awaiting owner clarification; original failed assertion preserved.",
+    "Complete real provider/production acceptance remainsunverified; real PSTN isUSER_SKIPPED/NOT_RUN.",
+    "New School full Game/Socket and original fullshow combined-source runs pending; no production merge or deployment."
+  ]
+}

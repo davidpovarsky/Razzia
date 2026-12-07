@@ -16,6 +16,7 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
   const events = []
   const backend = async (body) => {
     requests.push(body)
+
     return body.action === "hangup"
       ? { ok: true, status: 200, data: { ok: true } }
       : {
@@ -73,6 +74,7 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
       },
       body: JSON.stringify(body),
     })
+
     return { status: response.status, body: await response.json() }
   }
   const status = async () =>
@@ -151,7 +153,9 @@ test("numeric adapter facts distinguish outstanding cleanup from no native state
     ...extra,
   })
   await adapter.handle(frame("start"))
-  for (const digit of "012345") await adapter.handle(frame("digit", { digit }))
+  for (const digit of "012345") {
+    await adapter.handle(frame("digit", { digit }))
+  }
   assert.equal(adapter.snapshot().activeAdapterCalls, 0)
   assert.equal(adapter.snapshot().cleanupTargets, 1)
   assert.equal(adapter.snapshot().runtimeStateEmpty, false)

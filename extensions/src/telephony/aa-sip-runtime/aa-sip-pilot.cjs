@@ -22,8 +22,9 @@ const MAINTENANCE_INTERVAL_MS = 15_000
 function readSecret(env, key) {
   const file = env[key + "_FILE"]
 
-  if (file && env[key])
+  if (file && env[key]) {
     throw new Error("Conflicting secret configuration for " + key)
+  }
 
   let secret
 
@@ -45,7 +46,9 @@ function readSecret(env, key) {
 }
 
 function readConfig(env = process.env) {
-  if (env.TADA_AA_SIP_ENABLED !== "1") return null
+  if (env.TADA_AA_SIP_ENABLED !== "1") {
+    return null
+  }
 
   if (env.TADA_ACTIVE_GAME_ID) {
     throw new Error(
@@ -84,8 +87,9 @@ function readConfig(env = process.env) {
   const token = readSecret(env, "TADA_AA_SIP_TOKEN")
   const pilotSecret = readSecret(env, "TADA_PILOT_SECRET")
 
-  if (token === pilotSecret)
+  if (token === pilotSecret) {
     throw new Error("The SIP token and pilot secret must be distinct")
+  }
 
   return {
     did,
@@ -183,7 +187,9 @@ function createServer(config, backend = createBackend(config), options = {}) {
       enabled: config.activityEnabled,
     })
   const report = (frame, event) => {
-    if (!config.activityEnabled) return
+    if (!config.activityEnabled) {
+      return
+    }
 
     try {
       reporter({
@@ -206,7 +212,9 @@ function createServer(config, backend = createBackend(config), options = {}) {
       maxHeaderSize: 8_192,
     },
     async (req, res) => {
-      if (req.socket.remoteAddress !== BIND_HOST) return reply(res, 403, HANGUP)
+      if (req.socket.remoteAddress !== BIND_HOST) {
+        return reply(res, 403, HANGUP)
+      }
 
       if (req.url === "/health" && req.method === "GET") {
         return reply(res, 200, { status: "ready" })
@@ -217,8 +225,9 @@ function createServer(config, backend = createBackend(config), options = {}) {
           String(req.headers["x-tada-pilot-secret"] || ""),
         )
 
-        if (!timingSafeEqual(credential, expectedStatus))
+        if (!timingSafeEqual(credential, expectedStatus)) {
           return reply(res, 404, HANGUP)
+        }
 
         return reply(res, 200, {
           service: "tadazz-aa-sip-adapter",
@@ -228,55 +237,70 @@ function createServer(config, backend = createBackend(config), options = {}) {
         })
       }
 
-      if (req.url !== CALL_PATH || req.method !== "POST")
+      if (req.url !== CALL_PATH || req.method !== "POST") {
         return reply(res, 404, HANGUP)
+      }
 
       const credential = hashAuthorization(req.headers.authorization ?? "")
 
-      if (!timingSafeEqual(credential, expected)) return reply(res, 401, HANGUP)
+      if (!timingSafeEqual(credential, expected)) {
+        return reply(res, 401, HANGUP)
+      }
 
       const mediaType = req.headers["content-type"]
         ?.split(";", 1)[0]
         .trim()
         .toLowerCase()
 
-      if (mediaType !== "application/json") return reply(res, 415, HANGUP)
+      if (mediaType !== "application/json") {
+        return reply(res, 415, HANGUP)
+      }
 
       try {
         const body = await parseBody(req)
 
-        if (body.status !== 200) return reply(res, body.status, HANGUP)
+        if (body.status !== 200) {
+          return reply(res, body.status, HANGUP)
+        }
 
         const frame = readCallFrame(body.data, config.did)
 
-        if (!frame) return reply(res, 400, HANGUP)
+        if (!frame) {
+          return reply(res, 400, HANGUP)
+        }
 
-        if (frame.event === "start") report(frame, { name: "phone.inbound" })
+        if (frame.event === "start") {
+          report(frame, { name: "phone.inbound" })
+        }
 
         const directive = await adapter.handle(frame)
         reply(res, directive ? 200 : 503, directive ?? HANGUP)
         // These are instructions handed to FastAGI. The transport has no
         // provider playback receipt, so caller hearing is never asserted.
 
-        if (directive?.cues?.includes("000"))
+        if (directive?.cues?.includes("000")) {
           report(frame, {
             name: "phone.playback",
             asset: "greeting",
             verification: "requested",
             occurrence: "greeting",
           })
+        }
 
-        if (directive?.cues?.includes("001"))
+        if (directive?.cues?.includes("001")) {
           report(frame, {
             name: "phone.playback",
             asset: "join_music",
             verification: "requested",
             occurrence: "join_music",
           })
+        }
 
         return
       } catch {
-        if (!res.destroyed) reply(res, 503, HANGUP)
+        if (!res.destroyed) {
+          reply(res, 503, HANGUP)
+        }
       }
     },
   )

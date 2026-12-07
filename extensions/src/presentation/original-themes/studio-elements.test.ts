@@ -42,6 +42,7 @@ function render(family: OriginalThemeId, scene: TadazzV4Scene, data = sample) {
     },
     role: "manager",
   })
+
   return renderToString(
     createElement(
       I18nextProvider,

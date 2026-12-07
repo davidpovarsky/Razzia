@@ -176,10 +176,12 @@ Object.assign(window, {
       ),
     )
     await tick()
+
     if (!native && !config.settings) {
       await stage.current?.showCustomScreen()
       await tick()
     }
+
     return { theme: theme.definition.id, role: config.role, directory, join }
   },
 })

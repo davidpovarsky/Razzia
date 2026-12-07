@@ -11,19 +11,25 @@ const log = (k, v) => {
   rows.push({ ms: Date.now() - t, k, v })
   console.log(k, v)
 }
-for (const event of ["request", "requestfinished", "requestfailed"])
+for (const event of ["request", "requestfinished", "requestfailed"]) {
   page.on(event, (r) => {
-    if (/preview|renderer/.test(r.url()))
+    if (/preview|renderer/.test(r.url())) {
       log(event, { url: r.url(), failure: r.failure() })
+    }
   })
+}
 page.on("response", (r) => {
-  if (/preview|renderer/.test(r.url()))
+  if (/preview|renderer/.test(r.url())) {
     log("response", { url: r.url(), status: r.status() })
+  }
 })
 page.on("pageerror", (e) => log("pageerror", e.message))
 page.on("console", (m) => {
-  if (m.type() === "error") log("console", m.text())
+  if (m.type() === "error") {
+    log("console", m.text())
+  }
 })
+
 try {
   await page.goto("http://127.0.0.1:39521/?view=preview&game=the-big-12", {
     waitUntil: "domcontentloaded",

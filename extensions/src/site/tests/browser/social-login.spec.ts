@@ -56,6 +56,7 @@ test("Windows prefers Google, retains Apple, and starts only the chosen method",
   let returnTo = ""
   await page.route("**/api/auth/google/start", (route) => {
     returnTo = (route.request().postDataJSON() as { returnTo: string }).returnTo
+
     return route.fulfill({
       json: {
         url: "https://accounts.google.com/o/oauth2/v2/auth?state=browser-fixture",
@@ -92,7 +93,9 @@ test("StrictMode completes once and preserves first-party MCP consent without ap
   let completions = 0
   const approvals: string[] = []
   page.on("request", (req) => {
-    if (req.url().endsWith("/approve")) approvals.push(req.url())
+    if (req.url().endsWith("/approve")) {
+      approvals.push(req.url())
+    }
   })
   await page.route("**/api/auth/social/complete", async (route) => {
     completions++
@@ -135,7 +138,8 @@ test("existing-account linking requires a password and keeps the provider email 
     const submitted = (route.request().postDataJSON() as { password?: string })
       .password
     attempts.push(submitted)
-    if (!submitted)
+
+    if (!submitted) {
       return route.fulfill({
         json: {
           status: "link_required",
@@ -144,11 +148,15 @@ test("existing-account linking requires a password and keeps the provider email 
           returnTo: "/studio",
         },
       })
-    if (submitted !== password)
+    }
+
+    if (submitted !== password) {
       return route.fulfill({
         status: 401,
         json: { error: "invalid-credentials" },
       })
+    }
+
     return route.fulfill({
       json: { ...session, status: "authenticated", returnTo: "/studio" },
     })

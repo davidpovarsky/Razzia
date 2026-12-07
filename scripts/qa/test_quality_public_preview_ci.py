@@ -1,10 +1,12 @@
 """Synthetic false-positive controls. No application, browser or provider runs."""
 
+import copy
 import json
 import os
 from pathlib import Path
 import struct
 import subprocess
+import re
 import sys
 import tempfile
 import unittest
@@ -40,8 +42,58 @@ def png(index):
 PNG_FIXTURES = tuple(png(index) for index in range(len(quality.IDS)))
 
 
-def result():
+def painted_target():
     return {
+        "connected": True, "chainComplete": True, "presented": True,
+        "bounds": {"x": 10, "y": 10, "width": 200, "height": 40},
+        "viewportIntersection": {"width": 200, "height": 40}, "opacityProduct": 1,
+        "ancestry": [
+            {"tag": "H2", "display": "block", "visibility": "visible", "opacity": 1,
+             "shadowHostBoundary": True},
+            {"tag": "HTML", "display": "block", "visibility": "visible", "opacity": 1,
+             "shadowHostBoundary": False},
+        ],
+    }
+
+
+def paint_receipt(row, voting=False):
+    family = row["id"] == "family-mixup"
+    expected = {
+        "cardKey": "synthetic-first-" + row["id"], "question": row["firstQuestion"],
+        "answerCount": 2, "timerRequiredInVoting": True,
+        "themeId": quality.PAINT_THEMES[row["id"]],
+        "themeVersion": "1.1.0" if family else "1.0.0",
+        "engine": "tadazz-original-stage" if family else "tadazz-classic-stage",
+        "originalFamily": quality.PAINT_THEMES[row["id"]] if family else None,
+        "opacityFloor": 0.01,
+    }
+    initial = {
+        "sampledAt": 10001, "visibilityState": "visible", "ready": "true",
+        "phase": "voting" if voting else "question", "chapter": "1",
+        "themeId": expected["themeId"], "engine": expected["engine"], "root": painted_target(),
+        "nativeCount": 1, "nativeQuestionKey": expected["cardKey"], "nativeScene": "question",
+        "nativeFamily": expected["originalFamily"],
+        "nativeVersion": expected["themeVersion"] if family else None,
+        "heading": [{**painted_target(), "text": expected["question"]}],
+        "choices": [{**painted_target(), "index": str(index)} for index in range(2)] if voting else [],
+        "timerFrames": [painted_target()] if voting else [],
+        "timerDigits": [{**painted_target(), "text": "00:20"}] if voting else [],
+        "timerDigitsOwnedByFrame": voting, "animationCount": 1,
+        "animations": [{"playState": "running", "currentTime": 1}],
+    }
+    final = copy.deepcopy(initial)
+    final["sampledAt"] = 10002
+    return {
+        "schema": quality.PAINT_SCHEMA, "id": row["id"], "status": "COMPOSED_FOREGROUND_READY",
+        "expected": expected, "readinessMs": 15000, "startedAt": 10000, "deadlineAt": 25000,
+        "finishedAt": 10003, "elapsedMs": 3, "sampleCount": 1, "initial": initial, "final": final,
+        "nativeClockMutated": False, "animationSeekOrFinish": False, "actualRasterPaintClaim": False,
+        "votingPaint": "COMPOSED_FOREGROUND_READY" if voting else "NOT_RUN",
+    }
+
+
+def result():
+    report = {
         "at": "2026-12-07T00:00:01.000Z", "origin": quality.ORIGIN, "browser": "synthetic-1",
         "evidenceType": "real-browser-original-application-original-api",
         "scenarios": [{
@@ -52,6 +104,9 @@ def result():
             "phase": "question", "images": [], "closed": True, "elapsedMs": 1000,
         } for identifier in quality.IDS],
     }
+    for row in report["scenarios"]:
+        row["firstQuestionPaint"] = paint_receipt(row)
+    return report
 
 
 class ResultControls(unittest.TestCase):
@@ -182,6 +237,222 @@ class ResultControls(unittest.TestCase):
     def test_nan_duration_is_rejected(self):
         self.report["scenarios"][6]["elapsedMs"] = float("nan")
         self.rejected()
+
+    def test_missing_paint_proof_cannot_reuse_old_visibility_only_pass(self):
+        self.report["scenarios"][0].pop("firstQuestionPaint")
+        self.rejected()
+
+    def test_paint_failure_or_retained_error_cannot_be_relabeled_pass(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["error"] = "Original opacity guard rejected the scene"
+        self.rejected()
+
+    def test_ready_flag_does_not_override_zero_opacity_measurement(self):
+        target = self.report["scenarios"][0]["firstQuestionPaint"]["final"]["heading"][0]
+        target["ancestry"][0]["opacity"] = 0
+        target["opacityProduct"] = 0
+        self.rejected()
+
+    def test_individually_positive_ancestors_do_not_override_low_product(self):
+        target = self.report["scenarios"][0]["firstQuestionPaint"]["final"]["heading"][0]
+        target["ancestry"][0]["opacity"] = 0.02
+        target["ancestry"][1]["opacity"] = 0.02
+        target["opacityProduct"] = 0.0004
+        self.rejected()
+
+    def test_forged_opacity_product_and_truncated_chain_are_rejected(self):
+        target = self.report["scenarios"][0]["firstQuestionPaint"]["final"]["heading"][0]
+        target["opacityProduct"] = 0.5
+        self.rejected()
+        target["opacityProduct"] = 1
+        target["ancestry"].pop()
+        self.rejected()
+
+    def test_collapsed_or_detached_heading_is_not_admitted(self):
+        target = self.report["scenarios"][0]["firstQuestionPaint"]["final"]["heading"][0]
+        target["ancestry"][0]["visibility"] = "collapse"
+        self.rejected()
+        target["ancestry"][0]["visibility"] = "visible"
+        target["connected"] = False
+        self.rejected()
+
+    def test_false_viewport_intersection_is_not_admitted(self):
+        target = self.report["scenarios"][0]["firstQuestionPaint"]["final"]["heading"][0]
+        target["bounds"]["x"] = 1600
+        self.rejected()
+
+    def test_duplicate_heading_or_native_stage_is_rejected(self):
+        final = self.report["scenarios"][0]["firstQuestionPaint"]["final"]
+        final["heading"].append(copy.deepcopy(final["heading"][0]))
+        self.rejected()
+        final["heading"].pop()
+        final["nativeCount"] = 2
+        self.rejected()
+
+    def test_wrong_authored_text_or_question_key_is_rejected(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["final"]["heading"][0]["text"] = "Unrelated heading"
+        self.rejected()
+        paint["final"]["heading"][0]["text"] = paint["expected"]["question"]
+        paint["final"]["nativeQuestionKey"] = "other-card"
+        self.rejected()
+
+    def test_initially_unmounted_native_surface_can_paint_in_the_same_checkpoint(self):
+        row = self.report["scenarios"][0]
+        for voting in (False, True):
+            row["firstQuestionPaint"] = paint_receipt(row, voting=voting)
+            paint = row["firstQuestionPaint"]
+            paint["initial"].update(phase="question", nativeCount=0, nativeQuestionKey=None,
+                                    heading=[], choices=[], timerFrames=[], timerDigits=[])
+            self.verify()
+            paint["final"]["chapter"] = "2"
+            self.rejected()
+            paint["final"]["chapter"] = paint["initial"]["chapter"]
+            paint["final"]["nativeQuestionKey"] = "another-card"
+            self.rejected()
+
+    def test_conflicting_or_ambiguous_initial_identity_is_not_delayed_mount(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        for count, key in ((1, "another-card"), (1, None),
+                           (2, paint["expected"]["cardKey"]), (0, paint["expected"]["cardKey"]),
+                           (False, None)):
+            paint["initial"].update(nativeCount=count, nativeQuestionKey=key)
+            self.rejected()
+        paint["initial"]["nativeCount"] = 0
+        paint["initial"].pop("nativeQuestionKey")
+        self.rejected()
+
+    def test_unrelated_chapter_or_backwards_phase_is_rejected(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["final"]["chapter"] = "2"
+        self.rejected()
+        paint["final"]["chapter"] = "1"
+        paint["initial"]["phase"] = "voting"
+        self.rejected()
+
+    def test_shared_readiness_budget_cannot_be_extended(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["readinessMs"] = 20000
+        self.rejected()
+        paint["readinessMs"] = 15000
+        paint["deadlineAt"] += 1
+        self.rejected()
+
+    def test_late_sample_cannot_claim_readiness_within_original_budget(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["final"]["sampledAt"] = 25001
+        paint["finishedAt"] = 25002
+        paint["elapsedMs"] = 15002
+        self.rejected()
+
+    def test_clock_seek_or_raster_claim_is_rejected(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["animationSeekOrFinish"] = True
+        self.rejected()
+        paint["animationSeekOrFinish"] = False
+        paint["actualRasterPaintClaim"] = True
+        self.rejected()
+
+    def test_question_only_cannot_claim_positive_voting_acceptance(self):
+        self.report["scenarios"][0]["firstQuestionPaint"]["votingPaint"] = "COMPOSED_FOREGROUND_READY"
+        self.rejected()
+
+    def test_actual_voting_shape_with_two_authored_answers_qualifies_metadata_only(self):
+        row = self.report["scenarios"][0]
+        row["firstQuestionPaint"] = paint_receipt(row, voting=True)
+        verified = self.verify()
+        self.assertEqual(verified["firstQuestionPaint"][0]["votingPaint"], "COMPOSED_FOREGROUND_READY")
+
+    def test_voting_requires_all_authored_cards_without_visibility_filtering(self):
+        row = self.report["scenarios"][0]
+        row["firstQuestionPaint"] = paint_receipt(row, voting=True)
+        row["firstQuestionPaint"]["final"]["choices"].pop()
+        self.rejected()
+
+    def test_voting_timer_requires_one_frame_and_one_contained_digits(self):
+        row = self.report["scenarios"][0]
+        for change in ("missing", "duplicate", "outside"):
+            row["firstQuestionPaint"] = paint_receipt(row, voting=True)
+            final = row["firstQuestionPaint"]["final"]
+            if change == "missing":
+                final["timerDigits"] = []
+            elif change == "duplicate":
+                final["timerFrames"].append(painted_target())
+            else:
+                final["timerDigitsOwnedByFrame"] = False
+            self.rejected()
+
+    def test_voting_timer_itself_must_be_painted(self):
+        row = self.report["scenarios"][0]
+        row["firstQuestionPaint"] = paint_receipt(row, voting=True)
+        row["firstQuestionPaint"]["final"]["timerDigits"][0]["presented"] = False
+        self.rejected()
+
+    def test_unreviewed_theme_revision_or_engine_is_not_a_fallback(self):
+        paint = self.report["scenarios"][0]["firstQuestionPaint"]
+        paint["expected"]["themeVersion"] = "9.0.0"
+        self.rejected()
+        paint["expected"]["themeVersion"] = "1.0.0"
+        paint["final"]["engine"] = "razzia-native-stage"
+        self.rejected()
+
+    def test_school_revision_requires_its_explicit_original_family_contract(self):
+        row = self.report["scenarios"][7]
+        paint = row["firstQuestionPaint"]
+        paint["expected"].update(themeVersion="1.1.0", engine="tadazz-original-stage",
+                                 originalFamily="school-files")
+        self.rejected()
+        for snapshot in (paint["initial"], paint["final"]):
+            snapshot.update(engine="tadazz-original-stage", nativeFamily="school-files",
+                            nativeVersion="1.1.0")
+        self.verify()
+        paint["final"]["nativeVersion"] = "1.0.0"
+        self.rejected()
+
+
+class PaintSourceControls(unittest.TestCase):
+    def test_exact_additive_projection_preserves_all_original_runner_bytes(self):
+        projected = quality.original_runner_projection((REPOSITORY / quality.RUNNER).read_bytes())
+        self.assertEqual(quality.hashlib.sha256(projected).hexdigest(), quality.ORIGINAL_RUNNER_SHA256)
+
+    def test_removing_original_image_or_close_oracle_is_rejected(self):
+        source = (REPOSITORY / quality.RUNNER).read_bytes()
+        for before, after in ((b"img.complete && img.naturalWidth > 0", b"true"),
+                              (b'getByRole("button", { name: "Close", exact: true })',
+                               b'getByRole("button", { name: "Next", exact: true })')):
+            self.assertIn(before, source)
+            with self.assertRaises(ValueError):
+                quality.original_runner_projection(source.replace(before, after, 1))
+
+    def test_code_inside_addition_markers_cannot_hide_arbitrary_changes(self):
+        source = (REPOSITORY / quality.RUNNER).read_bytes()
+        changed = source.replace(b"await requireFirstQuestionPaint(stage, item.firstQuestionPaint, expect)",
+                                 b"void requireFirstQuestionPaint(stage, item.firstQuestionPaint, expect)")
+        with self.assertRaises(ValueError):
+            quality.original_runner_projection(changed)
+
+    def test_original_heading_five_second_cap_cannot_be_widened(self):
+        source = (REPOSITORY / quality.RUNNER).read_bytes()
+        before = b"remainingFirstQuestionBudget(item.firstQuestionPaint, 5000)"
+        self.assertEqual(source.count(before), 1)
+        with self.assertRaises(ValueError):
+            quality.original_runner_projection(source.replace(
+                before, b"remainingFirstQuestionBudget(item.firstQuestionPaint, 15000)", 1))
+
+    def test_existing_bounded_ci_control_command_executes_real_node_paint_controls(self):
+        completed = subprocess.run(
+            ["node", "--test", "--test-reporter=tap", str(REPOSITORY / quality.PAINT_CONTROLS)],
+            cwd=REPOSITORY, capture_output=True, timeout=30, check=False,
+        )
+        self.assertLessEqual(len(completed.stdout) + len(completed.stderr), 256 * 1024)
+        output = completed.stdout.decode("utf-8")
+        self.assertEqual(completed.returncode, 0, output + completed.stderr.decode("utf-8"))
+        total = re.search(r"^# tests (\d+)$", output, re.MULTILINE)
+        self.assertIsNotNone(total)
+        self.assertGreaterEqual(int(total.group(1)), 35)
+        for field in ("fail", "cancelled", "skipped", "todo"):
+            self.assertRegex(output, rf"(?m)^# {field} 0$")
+        sys.stdout.write("Synthetic native-paint Node controls; no browser execution.\n" + output)
 
 
 def server_receipt(repository, dist, web_exit=0):
@@ -366,6 +637,87 @@ class LaunchEnvironmentControls(unittest.TestCase):
         self.assertEqual(supplied["TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED"], "false")
 
 
+class InlineCssProducerControls(unittest.TestCase):
+    """Exercise the real producer ordering without launching any subprocess."""
+
+    def capture_until_build(self, guard_changes=None):
+        with tempfile.TemporaryDirectory(prefix="tql-inline-css-producer-control-") as temporary:
+            repository = Path(temporary)
+            evidence = repository / "work/quality-lab/public-previews"
+            manifest = repository / custody.MANIFEST
+            manifest.parent.mkdir(parents=True)
+            original = b'{"synthetic":"unchanged"}\n'
+            manifest.write_bytes(original)
+            seen = []
+
+            def inspect_without_launching(name, command, cwd, env, directory, output, seconds):
+                seen.append({
+                    "name": name, "command": command, "cwd": str(cwd),
+                    "directory": str(directory), "evidence": str(output), "seconds": seconds,
+                })
+                if name == "preview-build":
+                    raise RuntimeError("Synthetic control stops before any build")
+                receipt = {
+                    "state": "COMPLETED", "exit": 0,
+                    "cleanup": {"forced": False, "groupAbsent": True},
+                }
+                if name == "native-inline-css-controls":
+                    receipt.update(guard_changes or {})
+                return receipt
+
+            with (
+                mock.patch.object(producer, "REPOSITORY", repository),
+                mock.patch.object(sys, "argv", [
+                    "ci_public_previews.py", "--revision", CANDIDATE,
+                    "--evidence", str(evidence),
+                ]),
+                mock.patch.object(producer.signal, "signal"),
+                mock.patch.object(producer.os, "umask"),
+                mock.patch.object(producer, "budget"),
+                mock.patch.object(producer, "source_hashes", return_value={}),
+                mock.patch.object(producer, "candidate_bytes"),
+                mock.patch.object(producer, "first_party_roots"),
+                mock.patch.object(producer, "clean_environment", return_value={}),
+                mock.patch.object(producer, "read_toolchain", return_value={"node": "v26.synthetic"}),
+                mock.patch.object(producer, "git", return_value=(CANDIDATE + "\n").encode()),
+                mock.patch.object(producer, "run_command", side_effect=inspect_without_launching),
+                mock.patch("builtins.print"),
+            ):
+                exit_code = producer.main()
+            receipt = json.loads((evidence / "run.json").read_bytes())
+            self.assertEqual(exit_code, 1)
+            self.assertEqual(receipt["state"], "ERROR")
+            self.assertTrue(receipt["manifestRestored"])
+            self.assertEqual(manifest.read_bytes(), original)
+            return seen, receipt, str(repository), str(evidence)
+
+    def test_inline_css_guard_runs_after_assets_and_before_original_build(self):
+        seen, receipt, repository, evidence = self.capture_until_build()
+        self.assertEqual([row["name"] for row in seen], [
+            "verifier-controls", "original-assets", "native-inline-css-controls", "preview-build",
+        ])
+        self.assertEqual(seen[2], {
+            "name": "native-inline-css-controls",
+            "command": ["node", "--test", "extensions/qa/native-preview-inline-css.test.mjs"],
+            "cwd": repository, "directory": evidence, "evidence": evidence, "seconds": 20,
+        })
+        self.assertEqual(receipt["error"], "Synthetic control stops before any build")
+
+    def test_failed_inline_css_guard_prevents_original_build(self):
+        seen, receipt, _, _ = self.capture_until_build({"state": "ERROR", "exit": 1})
+        self.assertEqual([row["name"] for row in seen], [
+            "verifier-controls", "original-assets", "native-inline-css-controls",
+        ])
+        self.assertEqual(receipt["error"], "Native inline CSS controls failed")
+
+    def test_zero_exit_inline_css_guard_without_cleanup_prevents_original_build(self):
+        seen, receipt, _, _ = self.capture_until_build({
+            "cleanup": {"forced": False, "groupAbsent": False},
+        })
+        self.assertNotIn("preview-build", [row["name"] for row in seen])
+        self.assertEqual(receipt["error"], "Native inline CSS controls failed")
+
+
 def local_git(repository, *args):
     return subprocess.run(
         ["git", "-c", "gc.auto=0", "-c", "maintenance.auto=false",
@@ -427,6 +779,21 @@ class SourceControls(unittest.TestCase):
         (self.repository / quality.RUNNER).write_text("process.exit(0)\n")
         with self.assertRaises((ValueError, RuntimeError)):
             quality.source_hashes(self.repository)
+
+    def test_inline_css_loader_and_controls_are_required_source_bindings(self):
+        for name in (
+            "extensions/qa/native-preview-inline-css.mjs",
+            "extensions/qa/native-preview-inline-css.test.mjs",
+        ):
+            with self.subTest(source=name):
+                self.assertIn(name, quality.SOURCE_PATHS)
+                self.assertEqual(self.hashes[name], quality.sha256(self.repository / name))
+                original = self.hashes.pop(name)
+                try:
+                    with self.assertRaisesRegex(ValueError, "Incomplete source vector"):
+                        self.verify()
+                finally:
+                    self.hashes[name] = original
 
     def test_missing_required_source_binding_is_rejected(self):
         self.hashes.pop(quality.RUNNER)
@@ -579,6 +946,8 @@ class PreflightControls(unittest.TestCase):
                                    "scripts/qa", "-p", "test_quality_public_preview_ci.py", "-v"], 90),
             ("original-assets", [self.python, "scripts/qa/quality_original_assets.py", "--output",
                                  str(self.evidence / "original-assets.json")], 30),
+            ("native-inline-css-controls",
+             ["node", "--test", "extensions/qa/native-preview-inline-css.test.mjs"], 20),
             ("preview-build", ["node", "extensions/qa/build-application-preview.mjs"], 360),
             ("preview-capture", [self.python, "scripts/qa/capture_application_preview.py",
                                  "--repo-root", str(self.repository), "--candidate", CANDIDATE,
@@ -610,6 +979,44 @@ class PreflightControls(unittest.TestCase):
 
     def test_all_four_original_preflight_receipts_are_bound(self):
         self.verify()
+
+    def test_additive_inline_css_preflight_receipt_qualifies(self):
+        receipt = json.loads((self.evidence / "native-inline-css-controls-command.json").read_bytes())
+        self.assertEqual(receipt["command"], [
+            "node", "--test", "extensions/qa/native-preview-inline-css.test.mjs",
+        ])
+        self.assertEqual(receipt["outerBoundSeconds"], 20)
+        self.verify()
+
+    def test_missing_inline_css_preflight_receipt_is_rejected(self):
+        (self.evidence / "native-inline-css-controls-command.json").unlink()
+        with self.assertRaises((ValueError, OSError)):
+            self.verify()
+
+    def test_failed_inline_css_preflight_is_rejected(self):
+        self.mutate("native-inline-css-controls", {"state": "ERROR", "exit": 1})
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_wrong_inline_css_preflight_command_is_rejected(self):
+        self.mutate("native-inline-css-controls", {
+            "command": ["node", "--test", "extensions/qa/public-preview-paint.test.mjs"],
+        })
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_inline_css_preflight_twenty_second_bound_is_required(self):
+        self.mutate("native-inline-css-controls", {"outerBoundSeconds": 21})
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_inline_css_preflight_requires_its_owned_cleanup(self):
+        self.mutate("native-inline-css-controls", {
+            "cleanup": {"started": True, "pid": 33003, "exit": 0, "forced": False,
+                        "groupAbsent": False},
+        })
+        with self.assertRaises(ValueError):
+            self.verify()
 
     def test_missing_original_asset_preflight_receipt_is_rejected(self):
         (self.evidence / "original-assets-command.json").unlink()

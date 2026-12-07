@@ -20,6 +20,8 @@ import test from "node:test"
 import {
   LIMITS,
   PIN_PROFILE_SHA256,
+  RECIPIENT_FIELDS,
+  RECIPIENT_GROUPS,
   createPrivateAttributionSink,
   createSpanCollector,
   inspectAttributionTargets,
@@ -100,6 +102,55 @@ function rig(specs, options = {}) {
 }
 
 const spec = (owner, key, label) => ({ owner, key, label })
+
+function recipientRig(
+  exercise,
+  adapter = {
+    _encode(packet) {
+      return packet
+    },
+    apply(options, callback) {
+      for (const values of options.values) {
+        const returned = Reflect.apply(callback, options.receiver, values)
+        assert.equal(returned, options.callbackReturn)
+      }
+
+      return options.returned
+    },
+    broadcast(packet, options) {
+      this._encode(packet)
+
+      return this.apply(options, options.callback)
+    },
+  },
+) {
+  const root = {
+    close() {
+      return exercise(adapter)
+    },
+  }
+  const probe = rig([
+    spec(root, "close", "native-disconnect"),
+    spec(adapter, "broadcast", "adapter-broadcast"),
+    spec(adapter, "_encode", "adapter-encode"),
+    spec(adapter, "apply", "adapter-apply"),
+  ])
+
+  return { ...probe, close: () => root.close(), adapter }
+}
+
+const recipientCounts = (probe) =>
+  Object.fromEntries(
+    RECIPIENT_GROUPS.map((group, index) => [
+      group,
+      Object.fromEntries(
+        RECIPIENT_FIELDS.map((field, position) => [
+          field,
+          probe.records().at(-1).recipientRows[index][position],
+        ]),
+      ),
+    ]),
+  )
 
 async function nativeProfile() {
   // Caller supplies the existing isolated fixture environment and tsx loader.
@@ -480,6 +531,283 @@ if (process.argv.includes("--native-profile")) {
     ])
     assert.equal(probe.raw().includes(Buffer.from("SELECT synthetic")), false)
     probe.restored()
+  })
+
+  test("recipient v2 counts actual callbacks and preserves receiver, argument and return identities", () => {
+    const receiver = {}
+    const first = { syntheticPrivateIdentity: "never-serialize-recipient" }
+    const second = {}
+    const returned = Promise.resolve({})
+    const callbackReturn = Promise.resolve({})
+    const seen = []
+    const options = {
+      receiver,
+      values: [
+        [first, second],
+        [second, first],
+      ],
+      callbackReturn,
+      returned,
+      callback(a, b) {
+        assert.equal(this, receiver)
+        seen.push([a, b])
+
+        return callbackReturn
+      },
+    }
+    const packet = { data: ["game:totalPlayers", first] }
+    const probe = recipientRig((adapter) => adapter.broadcast(packet, options))
+    assert.equal(probe.ready(), true)
+    assert.equal(probe.close(), returned)
+    assert.deepEqual(seen, [
+      [first, second],
+      [second, first],
+    ])
+    assert.equal(probe.collector.finish(0), true)
+    assert.deepEqual(recipientCounts(probe)["game:totalPlayers"], {
+      broadcastEntered: 1,
+      broadcastReturned: 1,
+      broadcastThrew: 0,
+      encodeEntered: 1,
+      encodeReturned: 1,
+      encodeThrew: 0,
+      applyEntered: 1,
+      applyReturned: 1,
+      applyThrew: 0,
+      recipientEntered: 2,
+      recipientReturned: 2,
+      recipientThrew: 0,
+      zeroVisitBroadcastReturned: 0,
+      positiveVisitBroadcastReturned: 1,
+      noApplyBroadcastReturned: 0,
+      callbackWrapperAllocations: 1,
+      maxRecipientsPerBroadcast: 2,
+    })
+    assert.equal(
+      probe.raw().includes(Buffer.from("never-serialize-recipient")),
+      false,
+    )
+    probe.restored()
+  })
+
+  test("recipient v2 separates encoded empty unions and does not execute packet getters", () => {
+    let read = 0
+    const getterPacket = {
+      get data() {
+        read += 1
+        throw new Error("DIAGNOSTIC_MUST_NOT_READ_GETTER")
+      },
+    }
+    const options = {
+      values: [],
+      callback() {
+        /* Empty-union callback is not invoked. */
+      },
+      returned: 7,
+    }
+    const probe = recipientRig((adapter) => {
+      adapter.broadcast({ data: ["extensions:state", {}] }, options)
+
+      return adapter.broadcast(getterPacket, options)
+    })
+    assert.equal(probe.ready(), true)
+    assert.equal(probe.close(), 7)
+    assert.equal(probe.collector.finish(0), true)
+    assert.equal(read, 0)
+    for (const group of ["extensions:state", "other-broadcast"]) {
+      const counts = recipientCounts(probe)[group]
+      assert.equal(counts.encodeReturned, 1)
+      assert.equal(counts.applyReturned, 1)
+      assert.equal(counts.zeroVisitBroadcastReturned, 1)
+      assert.equal(counts.recipientEntered, 0)
+    }
+    probe.restored()
+  })
+
+  test("recipient v2 preserves exact callback exceptions and records thrown calls without success", () => {
+    const error = { privateSynthetic: "callback-exception-not-retained" }
+    const probe = recipientRig((adapter) =>
+      adapter.broadcast(
+        { data: ["extensions:state", {}] },
+        {
+          values: [[{}]],
+          callback() {
+            throw error
+          },
+        },
+      ),
+    )
+    assert.equal(probe.ready(), true)
+    assert.throws(
+      () => probe.close(),
+      (thrown) => thrown === error,
+    )
+    assert.equal(probe.collector.finish(0), true)
+    const counts = recipientCounts(probe)["extensions:state"]
+    assert.equal(counts.broadcastThrew, 1)
+    assert.equal(counts.applyThrew, 1)
+    assert.equal(counts.recipientThrew, 1)
+    assert.equal(counts.zeroVisitBroadcastReturned, 0)
+    assert.equal(counts.positiveVisitBroadcastReturned, 0)
+    assert.equal(
+      probe.raw().includes(Buffer.from("callback-exception-not-retained")),
+      false,
+    )
+    probe.restored()
+  })
+
+  test("recipient v2 assigns nested broadcasts to their own event without double counting", () => {
+    let nested = false
+    const empty = {
+      values: [],
+      callback() {
+        /* Empty-union callback is not invoked. */
+      },
+      returned: 3,
+    }
+    const probe = recipientRig((adapter) =>
+      adapter.broadcast(
+        { data: ["game:totalPlayers"] },
+        {
+          values: [[{}]],
+          callback() {
+            assert.equal(nested, false)
+            nested = true
+            adapter.broadcast({ data: ["extensions:state"] }, empty)
+          },
+        },
+      ),
+    )
+    assert.equal(probe.ready(), true)
+    probe.close()
+    assert.equal(probe.collector.finish(0), true)
+    const counts = recipientCounts(probe)
+    assert.equal(counts["game:totalPlayers"].recipientEntered, 1)
+    assert.equal(counts["game:totalPlayers"].positiveVisitBroadcastReturned, 1)
+    assert.equal(counts["extensions:state"].recipientEntered, 0)
+    assert.equal(counts["extensions:state"].zeroVisitBroadcastReturned, 1)
+    probe.restored()
+  })
+
+  test("recipient v2 leaves an out-of-context callback object unchanged and uncounted", () => {
+    const callback = () => 12
+    const options = { values: [] }
+    const adapter = {
+      _encode() {
+        /* Synthetic adapter has no encoding work. */
+      },
+      broadcast() {
+        /* Out-of-context test does not broadcast. */
+      },
+      apply(actual, actualCallback) {
+        assert.equal(actual, options)
+        assert.equal(actualCallback, callback)
+
+        return 19
+      },
+    }
+    const probe = recipientRig(() => undefined, adapter)
+    assert.equal(probe.ready(), true)
+    assert.equal(adapter.apply(options, callback), 19)
+    assert.equal(probe.records().length, 1)
+    assert.equal(probe.collector.finish(0), true)
+    assert.ok(
+      probe
+        .records()
+        .at(-1)
+        .recipientRows.every((row) => row.every((n) => n === 0)),
+    )
+    probe.restored()
+  })
+
+  test("recipient v2 rejects a late callback diagnostically while preserving its original result", () => {
+    let saved = undefined
+    const callback = () => 23
+    const adapter = {
+      _encode() {
+        /* Synthetic adapter has no encoding work. */
+      },
+      broadcast(packet, options) {
+        return this.apply(options, callback)
+      },
+      apply(_options, actualCallback) {
+        saved = actualCallback
+
+        return 11
+      },
+    }
+    const probe = recipientRig(
+      (value) => value.broadcast({ data: ["game:totalPlayers"] }, {}),
+      adapter,
+    )
+    assert.equal(probe.ready(), true)
+    assert.equal(probe.close(), 11)
+    assert.equal(saved(), 23)
+    assert.equal(probe.collector.snapshot().errorCode, "LATE_ADAPTER_CALLBACK")
+    assert.equal(probe.collector.finish(0), false)
+    probe.restored()
+  })
+
+  test("recipient v2 actual installed adapter deduplicates unions and skips missing namespace sockets", () => {
+    const requireSocket = createRequire(
+      new URL("../../packages/socket/package.json", import.meta.url),
+    )
+    const { Server } = requireSocket("socket.io")
+    const io = new Server()
+    const { adapter } = io.sockets
+    const writes = [0, 0, 0]
+    for (const [index, id] of [
+      "synthetic-a",
+      "synthetic-b",
+      "synthetic-outsider",
+    ].entries()) {
+      io.sockets.sockets.set(id, {
+        id,
+        notifyOutgoingListeners() {
+          /* Synthetic recipient has no listeners. */
+        },
+        client: {
+          writeToEngine() {
+            writes[index] += 1
+          },
+        },
+      })
+    }
+    adapter.addAll("synthetic-a", new Set(["union-a", "union-b"]))
+    adapter.addAll("synthetic-b", new Set(["union-b"]))
+    adapter.addAll("synthetic-missing-socket", new Set(["union-b"]))
+    const probe = recipientRig(() => {
+      io.to(["union-a", "union-b", "absent-room"]).emit("game:totalPlayers", 2)
+      io.to(["union-a", "union-b"]).emit("extensions:state", {
+        synthetic: true,
+      })
+      io.to(["absent-room"]).emit("game:totalPlayers", 0)
+    }, adapter)
+
+    try {
+      assert.equal(probe.ready(), true)
+      probe.close()
+      assert.equal(probe.collector.finish(0), true)
+      assert.deepEqual(writes, [2, 2, 0])
+      const counts = recipientCounts(probe)
+      assert.equal(counts["game:totalPlayers"].broadcastReturned, 2)
+      assert.equal(counts["game:totalPlayers"].encodeReturned, 2)
+      assert.equal(counts["game:totalPlayers"].recipientEntered, 2)
+      assert.equal(counts["game:totalPlayers"].zeroVisitBroadcastReturned, 1)
+      assert.equal(counts["extensions:state"].recipientEntered, 2)
+      const fault = structuredClone(counts)
+      fault["game:totalPlayers"].recipientEntered = 3
+      assert.throws(
+        () => assert.equal(fault["game:totalPlayers"].recipientEntered, 2),
+        assert.AssertionError,
+      )
+      probe.restored()
+    } finally {
+      probe.collector.disable("CONTROL_CLEANUP")
+      io.sockets.sockets.clear()
+      adapter.rooms.clear()
+      adapter.sids.clear()
+    }
   })
 
   test("actual known delayed span is attributed to its label and a relabel fault is rejected", () => {

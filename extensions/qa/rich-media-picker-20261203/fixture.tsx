@@ -24,15 +24,18 @@ window.Audio = function (url?: string) {
   const original = audio.play.bind(audio)
   audio.play = () => {
     window.__pickerQA.plays.push({ url: audio.src, at: performance.now() })
+
     return original()
   }
   window.__pickerQA.observed.push(audio)
+
   return audio
 } as typeof Audio
 const originalFetch = window.fetch.bind(window)
 window.fetch = (input, init) => {
   if (input === "/api/extensions/media/associate") {
     window.__pickerQA.associations.push(JSON.parse(String(init?.body)))
+
     return Promise.resolve(
       new Response(JSON.stringify({ ok: true }), {
         status: 200,
@@ -40,6 +43,7 @@ window.fetch = (input, init) => {
       }),
     )
   }
+
   return originalFetch(input, init)
 }
 await i18next.init({
@@ -57,6 +61,7 @@ function Fixture() {
   const [mounted, setMounted] = useState(true)
   window.__pickerQA.close = () => setOpen(false)
   window.__pickerQA.unmount = () => setMounted(false)
+
   return (
     <main style={{ padding: 24, fontFamily: "sans-serif" }}>
       <button id="open-picker" onClick={() => setOpen(true)}>

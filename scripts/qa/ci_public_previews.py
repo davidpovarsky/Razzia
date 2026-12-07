@@ -316,6 +316,12 @@ def main():
             REPOSITORY, env, evidence, evidence, 30,
         )
         require(command_passed(assets), "Original canonical asset preflight failed")
+        inline_css = run_command(
+            "native-inline-css-controls",
+            ["node", "--test", "extensions/qa/native-preview-inline-css.test.mjs"],
+            REPOSITORY, env, evidence, evidence, 20,
+        )
+        require(command_passed(inline_css), "Native inline CSS controls failed")
         preview = run_command(
             "preview-build", ["node", "extensions/qa/build-application-preview.mjs"],
             REPOSITORY, env, evidence, evidence, 360,

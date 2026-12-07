@@ -89,11 +89,16 @@ const pause = (milliseconds) =>
 const persist = () =>
   writeFile(path.join(output, "report.json"), JSON.stringify(report, null, 2))
 function check(condition, message, evidence) {
-  if (!condition) report.issues.push({ message, evidence })
+  if (!condition) {
+    report.issues.push({ message, evidence })
+  }
 }
 
 async function startServer() {
-  if (process.env.FAMILY_QA_EXTERNAL_SERVER === "1") return
+  if (process.env.FAMILY_QA_EXTERNAL_SERVER === "1") {
+    return
+  }
+
   const address = new URL(origin)
   server = spawn(
     process.execPath,
@@ -123,12 +128,18 @@ async function startServer() {
   server.stdout.on("data", collect)
   server.stderr.on("data", collect)
   for (let attempt = 0; attempt < 120; attempt += 1) {
-    if (server.exitCode !== null) throw new Error(`Vite exited: ${serverLog}`)
+    if (server.exitCode !== null) {
+      throw new Error(`Vite exited: ${serverLog}`)
+    }
+
     try {
-      if ((await fetch(origin)).ok) return
+      if ((await fetch(origin)).ok) {
+        return
+      }
     } catch {
       /* The child is still starting. */
     }
+
     await pause(500)
   }
   throw new Error(`Vite did not become ready: ${serverLog}`)
@@ -145,13 +156,15 @@ async function observeGallery(page) {
         at: performance.now(),
       }
       const previous = window.__familyQa.phases.at(-1)
+
       if (
         !previous ||
         previous.phase !== entry.phase ||
         previous.scene !== entry.scene ||
         previous.question !== entry.question
-      )
+      ) {
         window.__familyQa.phases.push(entry)
+      }
     }
     new MutationObserver(record).observe(root, {
       attributes: true,
@@ -166,7 +179,10 @@ async function observeGallery(page) {
       root.addEventListener(
         name,
         (event) => {
-          if (!(event.target instanceof HTMLVideoElement)) return
+          if (!(event.target instanceof HTMLVideoElement)) {
+            return
+          }
+
           const video = event.target
           window.__familyQa.media.push({
             event: name,
@@ -196,24 +212,28 @@ async function installObservations(page) {
         status: response.status(),
       })
     }
+
     if (/rubik.*\.woff2?(\?|$)/.test(response.url())) {
       report.fontResponses.push({
         url: response.url(),
         status: response.status(),
       })
     }
+
     if (
       response.status() >= 400 &&
       /\.(png|webp|mp4|mp3|woff2?|css|m?js)(\?|$)/.test(response.url())
-    )
+    ) {
       report.failedAssets.push({
         url: response.url(),
         status: response.status(),
       })
+    }
   })
   await page.route("**/api/**", (route) => {
     const request = route.request()
     const url = new URL(request.url())
+
     // The root SocketProvider calls ensureSession() for a fresh browser. Keep
     // its exact anonymous bootstrap blocked and visible in the report; this is
     // not a game mutation or permission to allow any authentication request.
@@ -231,12 +251,16 @@ async function installObservations(page) {
         bodyShape: "empty-object",
         action: "aborted",
       })
+
       return route.abort()
     }
+
     if (!["GET", "HEAD", "OPTIONS"].includes(request.method())) {
       report.writes.push({ url: request.url(), method: request.method() })
+
       return route.abort()
     }
+
     return route.continue()
   })
 }
@@ -254,6 +278,7 @@ async function capture(
       .getAnimations({ subtree: true })
       .filter((animation) => {
         const end = animation.effect?.getComputedTiming().endTime
+
         return (
           animation.playState === "running" &&
           typeof end === "number" &&
@@ -277,9 +302,14 @@ async function layout(page, label) {
     .evaluate((element) => {
       const world = [...element.querySelectorAll(".fm-world")].find((node) => {
         const bounds = node.getBoundingClientRect()
+
         return bounds.width > 0 && bounds.height > 0
       })
-      if (!world) return { error: "Family world is missing" }
+
+      if (!world) {
+        return { error: "Family world is missing" }
+      }
+
       const stage = world.closest(".tzv4-stage")
       const bounds = world.getBoundingClientRect()
       const selectors =
@@ -287,24 +317,31 @@ async function layout(page, label) {
       const issues = []
       for (const node of world.querySelectorAll(selectors)) {
         const box = node.getBoundingClientRect()
-        if (!box.width || !box.height) continue
+
+        if (!box.width || !box.height) {
+          continue
+        }
+
         const text = node.textContent.trim().slice(0, 130)
+
         if (
           box.left < bounds.left - 2 ||
           box.right > bounds.right + 2 ||
           box.top < bounds.top - 2 ||
           box.bottom > bounds.bottom + 2
-        )
+        ) {
           issues.push({
             reason: "outside-stage",
             selector: node.className,
             text,
           })
+        }
+
         if (
           node.matches(".fm-question-text,.fm-answer-title,.fm-result-note") &&
           (node.scrollWidth > node.clientWidth + 2 ||
             node.scrollHeight > node.clientHeight + 2)
-        )
+        ) {
           issues.push({
             reason: "text-overflow",
             selector: node.className,
@@ -312,15 +349,19 @@ async function layout(page, label) {
             client: [node.clientWidth, node.clientHeight],
             scroll: [node.scrollWidth, node.scrollHeight],
           })
+        }
+
         if (node.matches(".fm-answer-title")) {
           const body = node.closest(".fm-choice-body").getBoundingClientRect()
+
           if (
             box.left < body.left - 2 ||
             box.right > body.right + 2 ||
             box.top < body.top - 2 ||
             box.bottom > body.bottom + 2
-          )
+          ) {
             issues.push({ reason: "answer-clipped", text })
+          }
         }
       }
       const images = [...world.querySelectorAll("img")].map((image) => ({
@@ -331,6 +372,7 @@ async function layout(page, label) {
       const heading = world.querySelector(".fm-question-text")
       const clock = world.querySelector(".fm-clock")
       const clockBounds = clock?.getBoundingClientRect()
+
       return {
         family: stage?.getAttribute("data-original-family"),
         aspect: bounds.width / bounds.height,
@@ -342,7 +384,11 @@ async function layout(page, label) {
       }
     })
   check(!evidence.error, `${label}: family renderer exists`, evidence)
-  if (evidence.error) return evidence
+
+  if (evidence.error) {
+    return evidence
+  }
+
   check(
     evidence.family === "family-mixup",
     `${label}: family theme is active`,
@@ -368,6 +414,7 @@ async function layout(page, label) {
     `${label}: images loaded`,
     evidence.images.filter((image) => !image.loaded),
   )
+
   return evidence
 }
 
@@ -378,8 +425,10 @@ async function questionIdentity(page, phase) {
       const panel = element.querySelector(".fm-question")
       const heading = element.querySelector(".fm-question-text")
       const text = heading?.textContent
+
       if (phase === "question") {
         element.__identity = { panel, heading, text }
+
         return {
           phase,
           text,
@@ -388,7 +437,9 @@ async function questionIdentity(page, phase) {
           count: element.querySelectorAll(".fm-question-text").length,
         }
       }
+
       const baseline = element.__identity
+
       return {
         phase,
         text,
@@ -406,6 +457,7 @@ async function questionIdentity(page, phase) {
     `${phase}: question panel and heading retain their identity`,
     evidence,
   )
+
   return evidence
 }
 
@@ -435,6 +487,7 @@ async function gallery(page) {
     })
     await expect(page.locator(".fm-choice").first()).toBeEnabled()
     identity.push(await questionIdentity(page, "voting"))
+
     if (number === 2) {
       const clock = page.locator(".fm-clock .countdown-value")
       const before = Number(await clock.textContent())
@@ -455,6 +508,7 @@ async function gallery(page) {
       await expect(root).toHaveAttribute("data-game-phase", "voting")
       report.liveClock = { before, after }
     }
+
     await expect
       .poll(
         () =>
@@ -473,11 +527,14 @@ async function gallery(page) {
       `Q${number}: voting clock is visible`,
       votingLayout,
     )
-    if (captures.has(number))
+
+    if (captures.has(number)) {
       await capture(
         page,
         `q${String(number).padStart(2, "0")}-${captures.get(number)}-voting`,
       )
+    }
+
     if (number === 6) {
       report.duck = await page
         .locator(".fm-shadow-puzzle")
@@ -499,19 +556,25 @@ async function gallery(page) {
         report.duck,
       )
     }
+
     const choice = (correct[number] ?? 1) - 1
     await page.locator(`.fm-choice[data-v4-choice="${choice}"]`).click()
     await expect(root).toHaveAttribute("data-game-phase", "results")
     await expect(next).toBeEnabled({ timeout: 15000 })
     identity.push(await questionIdentity(page, "results"))
+
     if (correct[number]) {
       await expect(
         page.locator(`.fm-choice[data-v4-choice="${choice}"]`),
       ).toHaveClass(/is-correct/)
     }
+
     const resultLayout = await layout(page, `Q${number} results`)
-    if ([1, 2, 3, 6, 10, 14, 36, 39, 48].includes(number))
+
+    if ([1, 2, 3, 6, 10, 14, 36, 39, 48].includes(number)) {
       await capture(page, `q${String(number).padStart(2, "0")}-results`)
+    }
+
     report.questions.push({
       number,
       kind: correct[number] ? "quiz" : "survey",
@@ -525,12 +588,14 @@ async function gallery(page) {
       `Verified Q${String(number).padStart(2, "0")}/48 (${correct[number] ? "quiz" : "survey"})`,
     )
     await next.click()
+
     if ([16, 32, 48].includes(number)) {
       await expect(root).toHaveAttribute("data-game-phase", "checkpoint")
       await expect(page.getByTestId("tadazz-leaderboard-screen")).toBeVisible()
       await expect(next).toBeEnabled()
       await capture(page, `after-q${number}-leaderboard`)
       await layout(page, `Leaderboard after Q${number}`)
+
       if (number === 48) {
         report.finalScore = await page
           .locator(".fm-team .team-score")
@@ -541,6 +606,7 @@ async function gallery(page) {
           report.finalScore,
         )
       }
+
       await next.click()
     }
   }
@@ -625,7 +691,9 @@ async function nativePreview(page) {
   await slider.focus()
   await slider.press("End")
   await expect(slider).toHaveValue(String(last))
-  await expect(slider).toHaveAttribute("aria-busy", "false", { timeout: 30000 })
+  await expect(slider).toHaveAttribute("aria-busy", "false", {
+    timeout: 30000,
+  })
   await expect(stage).toHaveAttribute("data-preview-chapter-index", "260", {
     timeout: 30000,
   })
@@ -633,11 +701,15 @@ async function nativePreview(page) {
   await capture(page, "native-preview-closing", stage)
   await slider.press("Home")
   await expect(slider).toHaveValue("0")
-  await expect(slider).toHaveAttribute("aria-busy", "false", { timeout: 30000 })
+  await expect(slider).toHaveAttribute("aria-busy", "false", {
+    timeout: 30000,
+  })
   await slider.press("ArrowRight")
   await slider.press("ArrowRight")
   await expect(slider).toHaveValue("2")
-  await expect(slider).toHaveAttribute("aria-busy", "false", { timeout: 30000 })
+  await expect(slider).toHaveAttribute("aria-busy", "false", {
+    timeout: 30000,
+  })
   await expect(stage).toHaveAttribute("data-preview-phase", "voting", {
     timeout: 30000,
   })
@@ -661,8 +733,12 @@ async function failedClipReplay(context) {
   let allowClip = false
   let blocked = 0
   await page.route("**/cups-observe.mp4", (route) => {
-    if (allowClip) return route.continue()
+    if (allowClip) {
+      return route.continue()
+    }
+
     blocked += 1
+
     return route.abort("failed")
   })
   await page.goto(`${origin}/?view=demo&game=family-mixup`, {
@@ -784,9 +860,11 @@ try {
   report.status = "failed"
   report.fatalError = String(error.stack || error)
   report.serverLog = serverLog
+
   if (currentPage && !currentPage.isClosed()) {
     try {
       const catalogue = currentPage.getByTestId("catalogue-game-demo")
+
       if (await catalogue.count()) {
         report.failureState = await catalogue.evaluate((root) => ({
           phase: root.getAttribute("data-game-phase"),
@@ -803,6 +881,7 @@ try {
           .first()
           .innerText({ timeout: 3000 })
       }
+
       await currentPage.screenshot({
         path: path.join(output, "failure.png"),
         fullPage: true,
@@ -812,6 +891,7 @@ try {
       /* Preserve the original error when the browser itself failed. */
     }
   }
+
   await persist()
   console.error(report.fatalError)
   process.exitCode = 1

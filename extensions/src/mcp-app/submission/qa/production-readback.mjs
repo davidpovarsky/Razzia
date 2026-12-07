@@ -25,9 +25,13 @@ const scopes = [
   "tadazz.exports.read",
 ]
 const sha = (data) => createHash("sha256").update(data).digest("hex")
+
 class AcceptanceFailure extends Error {}
+
 const need = (condition, code) => {
-  if (!condition) throw new AcceptanceFailure(code)
+  if (!condition) {
+    throw new AcceptanceFailure(code)
+  }
 }
 
 need(
@@ -104,12 +108,14 @@ function loadDedicatedCredentials() {
   )
   need(result.status === 0, "PRIVATE_CREDENTIAL_READ_FAILED")
   let parsed
+
   try {
     parsed = JSON.parse(result.stdout.toString("utf8"))
   } finally {
     result.stdout.fill(0)
     result.stderr?.fill(0)
   }
+
   need(
     parsed.reviewer.accountId === expectedAccount &&
       parsed.reviewer.email === expectedEmail &&
@@ -123,6 +129,7 @@ function loadDedicatedCredentials() {
       typeof parsed.client.clientSecret === "string",
     "CLIENT_CONTRACT_MISMATCH",
   )
+
   return parsed
 }
 
@@ -152,13 +159,15 @@ async function tokenRequest(fields) {
 }
 
 async function refresh() {
-  if (!refreshPending)
+  if (!refreshPending) {
     refreshPending = tokenRequest({
       grant_type: "refresh_token",
       refresh_token: tokens.refresh_token,
     }).finally(() => {
       refreshPending = undefined
     })
+  }
+
   await refreshPending
 }
 
@@ -187,6 +196,7 @@ async function call(name, args) {
   receipt.calls.push(item)
   record()
   need(item.ok, "TOOL_FAILED_" + name + "_" + (item.errorCode ?? "UNKNOWN"))
+
   return result
 }
 
@@ -227,19 +237,28 @@ async function startHost(build) {
       response.writeHead(status, { "Content-Type": type })
       response.end(data)
     }
+
     try {
-      if (request.method === "GET" && request.url === "/")
+      if (request.method === "GET" && request.url === "/") {
         return send(
           200,
           "text/html",
           '<!doctype html><meta charset="utf-8"><title>Tadazz SDK acceptance host</title><style>body{margin:0;background:#f4f5f7;font:16px system-ui}header{padding:12px}iframe{display:block;width:1440px;height:1120px;border:0;background:white}</style><header>Actual Tadazz MCP response in an owner test host — not a ChatGPT or Claude session</header><iframe id="tadazz-response" title="Actual Tadazz app response" sandbox="allow-scripts"></iframe><script type="module" src="/host.js"></script>',
         )
-      if (request.method === "GET" && request.url === "/host.js")
+      }
+
+      if (request.method === "GET" && request.url === "/host.js") {
         return send(200, "text/javascript", javascript)
-      if (request.method === "GET" && request.url === "/widget")
+      }
+
+      if (request.method === "GET" && request.url === "/widget") {
         return send(200, "text/html", widgetHtml)
-      if (request.method === "GET" && request.url === "/initial")
+      }
+
+      if (request.method === "GET" && request.url === "/initial") {
         return send(200, "application/json", JSON.stringify(currentPacket))
+      }
+
       if (request.method === "POST" && request.url === "/call") {
         need(request.headers.origin === auth.hostOrigin, "HOST_ORIGIN_REJECTED")
         let body = ""
@@ -249,23 +268,29 @@ async function startHost(build) {
         }
         const parsed = JSON.parse(body)
         need(uiReads.has(parsed.name), "HOST_WRITE_NOT_ENABLED")
-        if (parsed.name !== "list_themes")
+
+        if (parsed.name !== "list_themes") {
           need(
             parsed.arguments?.draftId === allowedDraft,
             "HOST_DRAFT_REJECTED",
           )
+        }
+
         const result = await mcp.callTool(parsed)
         receipt.uiCalls.push({
           name: parsed.name,
           ok: result.structuredContent?.ok === true && !result.isError,
           revision: result.structuredContent?.data?.revision,
         })
+
         return send(200, "application/json", JSON.stringify(result))
       }
+
       send(404, "text/plain", "Not found")
     } catch {
-      if (!response.headersSent)
+      if (!response.headersSent) {
         send(403, "text/plain", "Acceptance scope refused")
+      }
     }
   })
   await new Promise((resolve, reject) => {
@@ -290,15 +315,22 @@ async function previewAndCapture(page, revision, title, filename, chapterId) {
       actions: "synthetic-only",
     },
   }
-  if (chapterId) selection.chapterId = chapterId
+
+  if (chapterId) {
+    selection.chapterId = chapterId
+  }
+
   const result = await call("preview_show", selection)
   const inventory = result._meta?.["tadazz/full-show-v3"]?.inventory
   need(
     inventory && Array.isArray(inventory.chapters),
     "RETURNED_CHAPTER_INVENTORY_MISSING",
   )
-  if (chapterId)
+
+  if (chapterId) {
     need(inventory.selectedChapterId === chapterId, "SELECTED_CHAPTER_MISMATCH")
+  }
+
   need(
     result.structuredContent.data.revision === revision,
     "PREVIEW_REVISION_MISMATCH",
@@ -334,6 +366,7 @@ async function previewAndCapture(page, revision, title, filename, chapterId) {
   })
   record()
   await page.evaluate(() => window.__reviewHost.dispose())
+
   return inventory
 }
 
@@ -357,6 +390,7 @@ try {
   receipt.uiCalls = []
   page.on("response", (response) => {
     const url = new URL(response.url())
+
     if (
       url.origin === origin &&
       (url.pathname.startsWith("/oauth/") ||
@@ -365,12 +399,13 @@ try {
           "/api/accounts/login",
           "/studio/oauth-consent",
         ].includes(url.pathname))
-    )
+    ) {
       receipt.http.push({
         path: url.pathname,
         method: response.request().method(),
         status: response.status(),
       })
+    }
   })
   page.setDefaultTimeout(30000)
   receipt.publicPagesEvidenceReused =
@@ -497,7 +532,10 @@ try {
     new StreamableHTTPClientTransport(new URL(origin + "/mcp"), {
       authProvider: {
         token: async () => {
-          if (Date.now() >= accessExpiry - 30000) await refresh()
+          if (Date.now() >= accessExpiry - 30000) {
+            await refresh()
+          }
+
           return tokens.access_token
         },
         onUnauthorized: refresh,
@@ -698,10 +736,13 @@ try {
     error instanceof AcceptanceFailure
       ? error.message
       : (error?.constructor?.name ?? "UnknownError")
-  if (!(error instanceof AcceptanceFailure))
+
+  if (!(error instanceof AcceptanceFailure)) {
     receipt.failureOperation =
       String(error?.message ?? "").match(/^[A-Za-z0-9_.]{1,100}(?=:)/)?.[0] ??
       "unknown"
+  }
+
   if (stage === "oauth_consent" && page) {
     try {
       const state = await page.evaluate(() => ({
@@ -725,9 +766,11 @@ try {
       receipt.consentPageState = { unavailable: true }
     }
   }
+
   process.exitCode = 1
 } finally {
   await mcp?.close().catch(() => {})
+
   if (tokens?.refresh_token && credentials) {
     try {
       const response = await fetch(origin + "/oauth/revoke", {
@@ -746,6 +789,7 @@ try {
       receipt.revocationStatus = "unconfirmed"
     }
   }
+
   if (nativeToken) {
     try {
       const response = await fetch(origin + "/api/auth/logout", {
@@ -764,6 +808,7 @@ try {
       receipt.logoutStatus = "unconfirmed"
     }
   }
+
   if (
     receipt.status === "passed" &&
     (receipt.revocationStatus !== 200 || receipt.logoutStatus !== 200)
@@ -773,10 +818,15 @@ try {
     receipt.failure = "REVIEWER_SESSION_CLEANUP_UNCONFIRMED"
     process.exitCode = 1
   }
+
   await hostContext?.close().catch(() => {})
   await loginContext?.close().catch(() => {})
   await browser?.close().catch(() => {})
-  if (server) await new Promise((resolve) => server.close(resolve))
+
+  if (server) {
+    await new Promise((resolve) => server.close(resolve))
+  }
+
   credentials = undefined
   tokens = undefined
   nativeToken = undefined

@@ -6,8 +6,11 @@ const { appendFileSync } = require("node:fs")
 const { monitorEventLoopDelay, performance } = require("node:perf_hooks")
 
 const role = process.env.TADAZZ_QA_PROBE_ROLE
-if (!["adapter", "fixture"].includes(role))
+
+if (!["adapter", "fixture"].includes(role)) {
   throw new Error("Invalid probe role")
+}
+
 const file = role + "-probe.jsonl"
 const delay = monitorEventLoopDelay({ resolution: 20 })
 delay.enable()
@@ -25,7 +28,10 @@ function count(key) {
 }
 
 function latency(key, started) {
-  if (started === undefined) return
+  if (started === undefined) {
+    return
+  }
+
   const elapsed = performance.now() - started
   const bucket = boundsMs.find((bound) => elapsed <= bound) ?? "over"
   const histogram = histograms[key] ?? (histograms[key] = Object.create(null))
@@ -37,10 +43,15 @@ function subscribe(name, listener) {
 }
 
 subscribe("http.server.request.start", ({ request }) => {
-  if (request.method === "POST") inbound.set(request, performance.now())
+  if (request.method === "POST") {
+    inbound.set(request, performance.now())
+  }
 })
 subscribe("http.server.response.finish", ({ request, response }) => {
-  if (!inbound.has(request)) return
+  if (!inbound.has(request)) {
+    return
+  }
+
   count("server.status." + response.statusCode)
   latency("server.response", inbound.get(request))
   inbound.delete(request)
@@ -51,18 +62,27 @@ subscribe("undici:request:create", ({ request }) => {
   count("client.requests")
 })
 subscribe("undici:request:headers", ({ request, response }) => {
-  if (!outbound.has(request)) return
+  if (!outbound.has(request)) {
+    return
+  }
+
   count("client.status." + response.statusCode)
   latency("client.headers", outbound.get(request))
 })
 subscribe("undici:request:trailers", ({ request }) => {
-  if (!outbound.has(request)) return
+  if (!outbound.has(request)) {
+    return
+  }
+
   latency("client.complete", outbound.get(request))
   outstanding--
   outbound.delete(request)
 })
 subscribe("undici:request:error", ({ request, error }) => {
-  if (!outbound.has(request)) return
+  if (!outbound.has(request)) {
+    return
+  }
+
   const safeCode = typeof error.code === "string" ? error.code : error.name
   const code =
     typeof safeCode === "string" && /^[A-Za-z0-9_]+$/.test(safeCode)

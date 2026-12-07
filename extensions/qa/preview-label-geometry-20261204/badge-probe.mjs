@@ -52,6 +52,7 @@ for (const [name, css] of [
     const badge = shadow.querySelector(
       '.answer-result-badge[aria-hidden="false"]',
     )
+
     return [
       badge,
       badge.querySelector(".answer-result-label"),
@@ -60,6 +61,7 @@ for (const [name, css] of [
     ].map((el) => {
       const s = getComputedStyle(el),
         r = el.getBoundingClientRect()
+
       return {
         class: el.className?.baseVal ?? el.className,
         text: el.textContent,

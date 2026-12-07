@@ -52,6 +52,11 @@ export function EditorWorkspace({
   const panelElements = useRef(new Map<string, HTMLElement>())
   const trigger = useRef<HTMLElement | null>(null)
   const focusFrame = useRef(0)
+  const pendingCloseFocus = useRef<{
+    target: HTMLElement | null
+    previous: Element | null
+    panel: HTMLElement | undefined
+  } | null>(null)
   const handledRequest = useRef<string | null>(null)
   const [wide, setWide] = useState(false)
   const [active, setActive] = useState<string | null>(defaultPanel ?? null)
@@ -115,6 +120,7 @@ export function EditorWorkspace({
       return
     }
 
+    pendingCloseFocus.current = null
     cancelAnimationFrame(focusFrame.current)
     handledRequest.current = `${panelRequest.id}:${panelRequest.sequence}`
     const requestedPanel = panelElements.current.get(panelRequest.id)
@@ -149,22 +155,44 @@ export function EditorWorkspace({
           (button) =>
             button.getAttribute("aria-controls") === `${id}-${active}`,
         ) ?? trigger.current)
-    const previousFocus = document.activeElement
     cancelAnimationFrame(focusFrame.current)
+    const previous = document.activeElement
+    const panel = active ? panelElements.current.get(active) : undefined
+    // A rail toggle is not inert while its drawer is open. Move focus before
+    // hiding the drawer, avoiding WebKit retaining focus on a hidden button.
+    // Canvas triggers are inert until commit and use the deferred path below.
+    if (returnTo?.isConnected && !returnTo.closest("[inert],[hidden]")) {
+      returnTo.focus({ preventScroll: true })
+    }
+    pendingCloseFocus.current =
+      document.activeElement === returnTo
+        ? null
+        : { target: returnTo, previous, panel }
     setActive(null)
-    // The canvas remains inert until the closed state commits.
+  }
+
+  useLayoutEffect(() => {
+    const pending = pendingCloseFocus.current
+    if (!pending || modalPanel) return
+    pendingCloseFocus.current = null
+    // Restore only after the closed state has committed. Never displace a
+    // later explicit focus outside the dismissed drawer.
+    cancelAnimationFrame(focusFrame.current)
     focusFrame.current = requestAnimationFrame(() => {
       const focused = document.activeElement
-
       if (
-        (focused === previousFocus || focused === document.body) &&
-        returnTo?.isConnected &&
-        !returnTo.closest("[inert],[hidden]")
+        (focused === pending.previous ||
+          focused === document.body ||
+          focused === document.documentElement ||
+          focused === null ||
+          pending.panel?.contains(focused)) &&
+        pending.target?.isConnected &&
+        !pending.target.closest("[inert],[hidden]")
       ) {
-        returnTo.focus({ preventScroll: true })
+        pending.target.focus({ preventScroll: true })
       }
     })
-  }
+  }, [modalPanel])
 
   useEffect(() => {
     if (!modalPanel) {
@@ -267,6 +295,7 @@ export function EditorWorkspace({
                 aria-expanded={active === panel.id || docked.has(panel.id)}
                 aria-controls={`${id}-${panel.id}`}
                 onClick={(event) => {
+                  pendingCloseFocus.current = null
                   cancelAnimationFrame(focusFrame.current)
                   trigger.current = event.currentTarget
 

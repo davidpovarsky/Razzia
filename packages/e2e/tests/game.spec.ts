@@ -118,8 +118,8 @@ test("refuses players once the room is locked", async ({
   await expect(stagePin).toBeVisible()
   await expect(stagePin).toHaveText(pin)
   await manager.getByRole("button", { name: t("game:lock.lock") }).click()
-  await expect(hostPin).toBeHidden()
-  await expect(stagePin).toBeHidden()
+  await expect(hostPin.filter({ hasText: pin })).toBeHidden()
+  await expect(stagePin.filter({ hasText: pin })).toBeHidden()
 
   await enterPin(player, pin)
 

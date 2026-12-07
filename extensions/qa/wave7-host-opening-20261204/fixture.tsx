@@ -92,6 +92,7 @@ function Fixture({ options }: { options: any }) {
         })),
       ),
   }
+
   return (
     <div
       ref={target}

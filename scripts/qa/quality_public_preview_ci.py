@@ -1,4 +1,4 @@
-"""Independent admission for the unchanged eleven-source public preview runner.
+"""Independent admission for the original runner plus first-question paint guard.
 
 Screenshots, the original JSON/log and exact build bytes are retained. The
 original runner does not capture Playwright traces; this verifier never calls
@@ -25,6 +25,17 @@ from quality_native_auth_ci import file_record, regular_file, require, sha256, v
 SCHEMA = "tadazz-public-preview-ci-v1"
 RUNNER = "extensions/qa/product-public-preview.mjs"
 ORIGINAL_RUNNER_SHA256 = "eefe7a47605b42ba88c18e1098f12ac9cfdd3250fd9b7c71708ffa2db8f71e58"
+PAINT_HELPER = "extensions/qa/public-preview-paint.mjs"
+PAINT_CONTROLS = "extensions/qa/public-preview-paint.test.mjs"
+PAINT_SCHEMA = "tadazz.public-preview-first-question-paint.v1"
+PAINT_THEMES = {
+    "great-guessoff": "tadazz-classic", "story": "story-builder",
+    "family-mixup": "family-mixup", "perfect-pair": "perfect-pair",
+    "birthday-spotlight": "birthday-spotlight", "through-the-years": "through-the-years",
+    "the-big-12": "the-big-12", "classroom": "school-files",
+    "number-quest": "number-quest", "time-travellers": "time-travellers",
+    "around-the-world": "around-the-world",
+}
 ORIGIN = "http://127.0.0.1:3000"
 ENGINES = ("chromium", "webkit")
 IDS = (
@@ -36,6 +47,8 @@ REVISION = re.compile(r"[0-9a-f]{40}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 SOURCE_PATHS = (
     RUNNER,
+    PAINT_HELPER,
+    PAINT_CONTROLS,
     "scripts/qa/ci_public_previews.py",
     "scripts/qa/quality_public_preview_ci.py",
     "scripts/qa/test_quality_public_preview_ci.py",
@@ -49,6 +62,8 @@ SOURCE_PATHS = (
     ".github/actions/setup/action.yml",
     ".github/actions/seal-artifact/action.yml",
     "extensions/qa/build-application-preview.mjs",
+    "extensions/qa/native-preview-inline-css.mjs",
+    "extensions/qa/native-preview-inline-css.test.mjs",
     "extensions/qa/site-fixture-server.ts",
     "extensions/site.vite.config.ts",
     "extensions/package.json",
@@ -92,9 +107,49 @@ def source_hashes(repository):
         path = regular_file(repository / name, repository)
         require(path.stat().st_size <= 2 * 1024 * 1024, "Source size outside bounds")
         values[name] = sha256(path)
-    require(values[RUNNER] == ORIGINAL_RUNNER_SHA256,
-            "The original public-preview runner body changed")
+    original_runner_projection((repository / RUNNER).read_bytes())
     return values
+
+
+def original_runner_projection(content):
+    """Remove only the exact reviewed additions, then bind every original byte."""
+    inserts = (
+        '// BEGIN first-authored-question paint import\n'
+        'import {\n'
+        '  beginFirstQuestionPaint,\n'
+        '  remainingFirstQuestionBudget,\n'
+        '  requireFirstQuestionPaint,\n'
+        '} from "./public-preview-paint.mjs"\n'
+        '// END first-authored-question paint import\n',
+        '\n      // BEGIN first-authored-question paint checkpoint\n'
+        '      item.firstQuestionPaint = await beginFirstQuestionPaint(stage, {\n'
+        '        firstQuestion,\n'
+        '        theme: source.show.defaults?.showTheme,\n'
+        '        id,\n'
+        '      })\n'
+        '      // END first-authored-question paint checkpoint\n',
+        '      // BEGIN first-authored-question paint admission\n'
+        '      await requireFirstQuestionPaint(stage, item.firstQuestionPaint, expect)\n'
+        '      // END first-authored-question paint admission\n',
+    )
+    projected = content
+    for insertion in inserts:
+        encoded = insertion.encode()
+        require(projected.count(encoded) == 1, "Reviewed paint addition changed or is missing")
+        projected = projected.replace(encoded, b"", 1)
+    replacements = (
+        ('      ).toBeVisible({\n'
+         '        timeout: remainingFirstQuestionBudget(item.firstQuestionPaint, 5000),\n'
+         '      })', '      ).toBeVisible()'),
+        ('          { timeout: remainingFirstQuestionBudget(item.firstQuestionPaint) },',
+         '          { timeout: 15000 },'),
+    )
+    for addition, original in replacements:
+        require(projected.count(addition.encode()) == 1, "Shared original readiness bound changed")
+        projected = projected.replace(addition.encode(), original.encode(), 1)
+    require(hashlib.sha256(projected).hexdigest() == ORIGINAL_RUNNER_SHA256,
+            "The preserved original public-preview runner body changed")
+    return projected
 
 
 def candidate_bytes(repository, candidate, expected_hashes):
@@ -178,6 +233,143 @@ def result_directory(evidence, engine):
             / ("public-preview-" + engine))
 
 
+def paint_number(value):
+    require(type(value) in (int, float) and math.isfinite(value),
+            "Nonfinite or missing native paint measurement")
+    return value
+
+
+def verify_painted_target(target):
+    """Recompute composed visibility from measurements, not the producer flag."""
+    require(isinstance(target, dict) and target.get("connected") is True
+            and target.get("chainComplete") is True and target.get("presented") is True,
+            "Native paint target is detached, incomplete or not presented")
+    bounds = target.get("bounds", {})
+    for field in ("x", "y", "width", "height"):
+        paint_number(bounds.get(field))
+    require(bounds["width"] > 0 and bounds["height"] > 0, "Native target has no area")
+    intersection = target.get("viewportIntersection", {})
+    width, height = paint_number(intersection.get("width")), paint_number(intersection.get("height"))
+    require(0 < width <= min(bounds["width"], 1440) + 1e-9
+            and 0 < height <= min(bounds["height"], 1000) + 1e-9,
+            "Native target is outside the original viewport")
+    expected_width = max(0, min(bounds["x"] + bounds["width"], 1440) - max(bounds["x"], 0))
+    expected_height = max(0, min(bounds["y"] + bounds["height"], 1000) - max(bounds["y"], 0))
+    require(math.isclose(width, expected_width, rel_tol=1e-12, abs_tol=1e-9)
+            and math.isclose(height, expected_height, rel_tol=1e-12, abs_tol=1e-9),
+            "Native viewport-intersection measurement is inconsistent")
+    ancestry = target.get("ancestry")
+    require(isinstance(ancestry, list) and 1 <= len(ancestry) <= 64
+            and ancestry[-1].get("tag") == "HTML", "Incomplete composed ancestor chain")
+    product = 1.0
+    for ancestor in ancestry:
+        require(isinstance(ancestor.get("tag"), str) and bool(ancestor["tag"])
+                and isinstance(ancestor.get("display"), str) and bool(ancestor["display"])
+                and ancestor["display"] != "none"
+                and ancestor.get("visibility") == "visible"
+                and type(ancestor.get("shadowHostBoundary")) is bool,
+                "A composed ancestor suppresses native foreground")
+        opacity = paint_number(ancestor.get("opacity"))
+        require(0.01 < opacity <= 1, "A composed ancestor has no usable opacity")
+        product *= opacity
+    recorded = paint_number(target.get("opacityProduct"))
+    require(product > 0.01 and math.isclose(recorded, product, rel_tol=1e-12, abs_tol=1e-15),
+            "Accumulated native opacity is absent or below the floor")
+
+
+def verify_first_question_paint(row):
+    paint = row.get("firstQuestionPaint")
+    require(isinstance(paint, dict) and paint.get("schema") == PAINT_SCHEMA
+            and paint.get("id") == row["id"]
+            and paint.get("status") == "COMPOSED_FOREGROUND_READY"
+            and "error" not in paint, "First-question paint evidence is missing or failed")
+    require(paint.get("readinessMs") == 15000
+            and paint.get("nativeClockMutated") is False
+            and paint.get("animationSeekOrFinish") is False
+            and paint.get("actualRasterPaintClaim") is False,
+            "Original readiness budget or observation-only boundary changed")
+    started, finished = paint_number(paint.get("startedAt")), paint_number(paint.get("finishedAt"))
+    require(started > 0 and finished >= started
+            and paint.get("deadlineAt") == started + 15000
+            and paint.get("elapsedMs") == finished - started
+            and type(paint.get("sampleCount")) is int and 1 <= paint["sampleCount"] <= 160,
+            "Invalid native paint timing or sample inventory")
+    expected = paint.get("expected", {})
+    require(set(expected) == {"cardKey", "question", "answerCount", "timerRequiredInVoting",
+                             "themeId", "themeVersion", "engine", "originalFamily", "opacityFloor"},
+            "Authored paint expectation inventory is incomplete")
+    family = (row["id"] == "family-mixup"
+              or (row["id"] == "classroom" and expected.get("themeVersion") == "1.1.0"))
+    require(expected.get("themeId") == PAINT_THEMES[row["id"]]
+            and expected.get("themeVersion") in (
+                ("1.0.0", "1.1.0") if row["id"] in ("family-mixup", "classroom") else ("1.0.0",))
+            and expected.get("engine") == ("tadazz-original-stage" if family else "tadazz-classic-stage")
+            and expected.get("originalFamily") == (expected.get("themeId") if family else None)
+            and expected.get("opacityFloor") == 0.01,
+            "Public theme has no reviewed native paint contract")
+    require(isinstance(expected.get("cardKey"), str) and 0 < len(expected["cardKey"]) <= 512
+            and expected.get("question") == " ".join(row["firstQuestion"].split())
+            and type(expected.get("answerCount")) is int and 1 <= expected["answerCount"] <= 64
+            and type(expected.get("timerRequiredInVoting")) is bool,
+            "Paint expectation is not bound to the first authored question")
+    initial, final = paint.get("initial", {}), paint.get("final", {})
+    require("nativeFamily" in final and "nativeVersion" in final
+            and all(isinstance(final.get(field), list)
+                    for field in ("heading", "choices", "timerFrames", "timerDigits")),
+            "Native paint shape inventory is incomplete")
+    require(isinstance(initial.get("chapter"), str)
+            and re.fullmatch(r"[0-9]+", initial["chapter"]) is not None
+            and initial.get("phase") in ("question", "voting")
+            and type(initial.get("nativeCount")) is int
+            and "nativeQuestionKey" in initial
+            and ((initial["nativeCount"] == 0 and initial["nativeQuestionKey"] is None)
+                 or (initial["nativeCount"] == 1
+                     and initial["nativeQuestionKey"] == expected["cardKey"]))
+            and final.get("chapter") == initial["chapter"]
+            and (final.get("phase") == initial["phase"]
+                 or (initial["phase"] == "question" and final.get("phase") == "voting")),
+            "Paint observation moved to a different authored checkpoint")
+    require(started <= paint_number(initial.get("sampledAt")) <= paint["deadlineAt"]
+            and initial["sampledAt"] <= paint_number(final.get("sampledAt"))
+            <= min(paint["deadlineAt"], finished),
+            "Paint sample is outside the original shared readiness budget")
+    require(final.get("ready") == "true" and final.get("visibilityState") == "visible"
+            and final.get("nativeCount") == 1 and type(final["nativeCount"]) is int
+            and final.get("nativeQuestionKey") == expected["cardKey"]
+            and final.get("nativeFamily") == expected["originalFamily"]
+            and final.get("nativeVersion") == (expected["themeVersion"] if family else None)
+            and final.get("themeId") == expected["themeId"]
+            and final.get("engine") == expected["engine"], "Wrong or unready native stage")
+    verify_painted_target(final.get("root"))
+    headings = final.get("heading")
+    require(isinstance(headings, list) and len(headings) == 1
+            and headings[0].get("text") == expected["question"],
+            "Exact authored heading is absent or duplicated")
+    verify_painted_target(headings[0])
+    voting = final["phase"] == "voting"
+    require(paint.get("votingPaint") == ("COMPOSED_FOREGROUND_READY" if voting else "NOT_RUN"),
+            "Question-only paint was mislabeled as voting acceptance")
+    if voting:
+        choices = final.get("choices")
+        require(isinstance(choices, list) and len(choices) == expected["answerCount"],
+                "Authored voting choices are missing or duplicated")
+        for index, choice in enumerate(choices):
+            require(choice.get("index") == str(index), "Native voting choice order changed")
+            verify_painted_target(choice)
+        if expected["timerRequiredInVoting"]:
+            frames, digits = final.get("timerFrames"), final.get("timerDigits")
+            require(isinstance(frames, list) and len(frames) == 1
+                    and isinstance(digits, list) and len(digits) == 1
+                    and final.get("timerDigitsOwnedByFrame") is True
+                    and isinstance(digits[0].get("text"), str) and bool(digits[0]["text"].strip()),
+                    "Timed voting requires one frame containing one digits element")
+            verify_painted_target(frames[0])
+            verify_painted_target(digits[0])
+    return {"id": row["id"], "phase": final["phase"], "chapter": final["chapter"],
+            "firstQuestionPaint": "COMPOSED_FOREGROUND_READY", "votingPaint": paint["votingPaint"],
+            "actualRasterPaintClaim": False}
+
+
 def verify_results(report, engine, directory):
     require(report.get("origin") == ORIGIN, "Wrong original loopback origin")
     require(report.get("evidenceType") ==
@@ -196,6 +388,7 @@ def verify_results(report, engine, directory):
     require({path.name for path in directory.iterdir()} == expected_files,
             "Original screenshots missing, duplicated or mixed with failed/reused output")
     screenshots = []
+    paint_results = []
     for row in rows:
         require(row.get("status") == "PASS", "Original preview did not pass: " + row["id"])
         require("error" not in row, "Failed preview error was relabeled as passing")
@@ -231,12 +424,14 @@ def verify_results(report, engine, directory):
         for image in images:
             require(image.get("complete") is True and type(image.get("width")) is int
                     and image["width"] > 0, "Rendered image did not decode")
+        paint_results.append(verify_first_question_paint(row))
         screenshots.append(verify_png(directory / ("preview-" + row["id"] + ".png"),
                                       directory))
     return {"engine": engine, "sourceIds": list(IDS), "actualCases": len(rows),
             "browserVersion": report["browser"], "screenshots": screenshots,
+            "firstQuestionPaint": paint_results,
             "traceEvidence": "NOT_CAPTURED_BY_ORIGINAL_RUNNER",
-            "scope": "First authored question, rendered images and Close only"}
+            "scope": "First authored question composed foreground, decoded images and Close only"}
 
 
 def verify_command(receipt, command, cwd, outer_seconds):
@@ -266,6 +461,8 @@ def verify_preflights(evidence, repository, candidate, python_executable):
                                "scripts/qa", "-p", "test_quality_public_preview_ci.py", "-v"], 90),
         ("original-assets", [python_executable, "scripts/qa/quality_original_assets.py",
                              "--output", str(evidence / "original-assets.json")], 30),
+        ("native-inline-css-controls",
+         ["node", "--test", "extensions/qa/native-preview-inline-css.test.mjs"], 20),
         ("preview-build", ["node", "extensions/qa/build-application-preview.mjs"], 360),
         ("preview-capture", [python_executable, "scripts/qa/capture_application_preview.py",
                              "--repo-root", str(repository), "--candidate", candidate,

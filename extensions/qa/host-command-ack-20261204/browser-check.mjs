@@ -44,7 +44,7 @@ await build({
     {
       name: "owned-source",
       setup(b) {
-        if (baseline)
+        if (baseline) {
           b.onLoad(
             {
               filter:
@@ -59,6 +59,8 @@ await build({
               loader: "tsx",
             }),
           )
+        }
+
         b.onResolve({ filter: /\.css\?inline$/ }, (args) => ({
           path: path.resolve(args.resolveDir, args.path.slice(0, -7)),
           namespace: "inline-css",
@@ -90,18 +92,24 @@ const server = createServer((req, res) => {
   if (req.url === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (req.url === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (req.url === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   res.writeHead(200, { "content-type": "text/html" })
   res.end(
     '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
@@ -112,13 +120,16 @@ const checks = [],
   errors = [],
   shots = []
 let browser
+
 try {
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
     headless: true,
     args: ["--no-sandbox"],
   })
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  })
   page.setDefaultTimeout(5000)
   page.on("pageerror", (error) => errors.push(String(error.stack ?? error)))
   await page.goto("http://127.0.0.1:" + server.address().port)
@@ -144,7 +155,11 @@ try {
     async () => {
       await reset({ connected: false })
       const button = page.getByTestId("host-end-timer-btn")
-      if (await button.isEnabled()) await button.click()
+
+      if (await button.isEnabled()) {
+        await button.click()
+      }
+
       assert.equal(
         (await records()).filter((record) => record.buffered).length,
         0,
@@ -394,6 +409,7 @@ try {
   await browser?.close()
   await new Promise((resolve) => server.close(resolve))
 }
+
 const files = []
 for (const filename of originalFiles) {
   const bytes = baseline
@@ -401,7 +417,8 @@ for (const filename of originalFiles) {
     : await readFile(path.join(root, filename))
   files.push({ path: filename, sha256: hash(bytes) })
 }
-if (!baseline)
+
+if (!baseline) {
   for (const filename of [
     "host-command-channel.ts",
     "use-host-game-command.ts",
@@ -412,6 +429,8 @@ if (!baseline)
       sha256: hash(await readFile(path.join(root, relative))),
     })
   }
+}
+
 const receipt = {
   at: new Date().toISOString(),
   baseline,
@@ -447,4 +466,7 @@ console.log(
     2,
   ),
 )
-if (receipt.status !== "passed") process.exitCode = 1
+
+if (receipt.status !== "passed") {
+  process.exitCode = 1
+}

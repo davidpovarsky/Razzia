@@ -46,12 +46,31 @@ class SyntheticElement {
     this.approximate1060 = approximate1060
   }
 
+  // The fixture indexes simple selectors in its declared element order.
+  // A selector list is a union, as in DOM queries; it is not one map key.
   querySelector(selector: string) {
-    return this.elements.get(selector) ?? null
+    const alternatives = new Set(
+      selector.split(",").map((value) => value.trim()),
+    )
+
+    for (const [indexed, element] of this.elements) {
+      if (alternatives.has(indexed)) {
+        return element
+      }
+    }
+
+    return null
   }
 
   querySelectorAll(selector: string) {
-    return this.lists.get(selector) ?? []
+    const alternatives = new Set(
+      selector.split(",").map((value) => value.trim()),
+    )
+    const matched = Array.from(this.lists)
+      .filter(([indexed]) => alternatives.has(indexed))
+      .flatMap(([, elements]) => elements)
+
+    return Array.from(new Set(matched))
   }
 
   getAttribute(name: string) {
@@ -75,6 +94,7 @@ class SyntheticElement {
 }
 
 interface SceneOptions {
+  photo?: boolean
   approximate1060?: boolean
   reducedMotion?: boolean
   quiz?: boolean
@@ -93,7 +113,7 @@ function createScene(options: SceneOptions = {}) {
     card.setAttribute("aria-label", String(index))
 
     for (const selector of [
-      ".result-percentage",
+      options.photo ? ".photo-choice-result" : ".result-percentage",
       ".result-track",
       ".result-track-fill",
       ".answer-result-badge",
@@ -106,7 +126,10 @@ function createScene(options: SceneOptions = {}) {
 
     return card
   })
-  root.lists.set(".choice-slot", cards)
+  root.lists.set(
+    options.photo ? ".photo-option[data-v4-choice]" : ".choice-slot",
+    cards,
+  )
   root.elements.set('[data-v4="answer-cards"]', root)
   const cues: TadazzV4Cue[] = []
   const engine = new TadazzV4Motion(root as unknown as HTMLElement, {
@@ -175,6 +198,50 @@ afterEach(() => {
   owners.clear()
   frames.clear()
   vi.unstubAllGlobals()
+})
+
+describe("photo result labels through the original Motion paint path", () => {
+  it("keeps the authoritative paused label and the original verdict boundary", () => {
+    const view = createScene({ photo: true, quiz: true })
+    void view.start(0)
+    view.engine.syncResults(AUTHORITATIVE_HOLD)
+    const nativeFill = view.element(".result-track-fill").style.transform
+    view.engine.pause(undefined, AUTHORITATIVE_HOLD)
+
+    expect(view.element(".photo-choice-result").textContent).toBe("27%")
+    expect(view.element(".result-track-fill").style.transform).toBe(nativeFill)
+    expect(view.card.classes.has("is-correct")).toBe(false)
+    view.engine.resume()
+    view.clock().currentTime = 2999
+    paintNextFrame()
+    expect(view.card.classes.has("is-correct")).toBe(false)
+
+    view.clock().currentTime = 3000
+    paintNextFrame()
+    expect(view.element(".photo-choice-result").textContent).toBe("75%")
+    expect(view.card.classes.has("is-correct")).toBe(true)
+    expect(
+      view.cues.filter((cue) => cue.name === "top-pick-reveal"),
+    ).toHaveLength(1)
+  })
+
+  it("keeps photo percentages hidden without exposing an early verdict", () => {
+    const view = createScene({
+      photo: true,
+      quiz: true,
+      showPercentages: false,
+    })
+    void view.start()
+    view.engine.pause(undefined, AUTHORITATIVE_HOLD)
+    paintNextFrame()
+
+    expect(view.element(".photo-choice-result").textContent).toBe("")
+    expect(view.element(".photo-choice-result").style.visibility).toBe("hidden")
+    expect(view.card.classes.has("is-correct")).toBe(false)
+    expect(
+      view.element(".answer-result-badge").getAttribute("aria-hidden"),
+    ).toBe("true")
+  })
 })
 
 describe("authoritative paused result labels through the original Motion paint path", () => {

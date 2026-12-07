@@ -16,11 +16,14 @@ const rows = selection.items.map((item, index) => ({
 }))
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1")
+
   if (!["GET", "HEAD"].includes(req.method)) {
     res.writeHead(405)
     res.end()
+
     return
   }
+
   if (url.pathname === "/") {
     res.writeHead(200, { "Content-Type": "text/html" })
     res.end(
@@ -39,14 +42,19 @@ const server = createServer(async (req, res) => {
           .join("") +
         "</main>",
     )
+
     return
   }
+
   const row = rows.find((item) => item.url === url.pathname)
+
   if (!row) {
     res.writeHead(404)
     res.end()
+
     return
   }
+
   res.writeHead(200, { "Content-Type": "image/png" })
   res.end(await readFile(path.join(site, url.pathname.slice(1))))
 })
@@ -56,6 +64,7 @@ const browser = await chromium.launch({
   headless: true,
   args: ["--no-sandbox"],
 })
+
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1100 },
@@ -74,6 +83,7 @@ try {
       const data = c.getImageData(0, 0, 640, 360).data
       const linear = (value) => {
         const s = value / 255
+
         return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
       }
       let maximumLuminance = 0,
@@ -87,9 +97,16 @@ try {
           0.2126 * linear(data[i] * 0.35) +
           0.7152 * linear(data[i + 1] * 0.35) +
           0.0722 * linear(data[i + 2] * 0.35)
-        if (raw > rawMaximum) rawMaximum = raw
-        if (adjusted > maximumLuminance) maximumLuminance = adjusted
+
+        if (raw > rawMaximum) {
+          rawMaximum = raw
+        }
+
+        if (adjusted > maximumLuminance) {
+          maximumLuminance = adjusted
+        }
       }
+
       return {
         url: new URL(img.src).pathname,
         naturalWidth: img.naturalWidth,

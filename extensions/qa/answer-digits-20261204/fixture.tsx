@@ -64,7 +64,7 @@ async function load(mode: string, result = false, count = 4) {
       : {}),
   }
   flushSync(() => {
-    if (mode.startsWith("v4"))
+    if (mode.startsWith("v4")) {
       root.render(
         <TadazzV4Stage
           key={key}
@@ -82,7 +82,7 @@ async function load(mode: string, result = false, count = 4) {
           }}
         />,
       )
-    else if (mode === "motion")
+    } else if (mode === "motion") {
       root.render(
         <TadazzStage
           key={key}
@@ -93,9 +93,9 @@ async function load(mode: string, result = false, count = 4) {
           backdropUrl={photo}
         />,
       )
-    else if (mode === "razzia-prepared")
+    } else if (mode === "razzia-prepared") {
       root.render(<PreparedAnswers key={key} totalAnswers={count} />)
-    else if (mode === "razzia-photo")
+    } else if (mode === "razzia-photo") {
       root.render(
         <PhotoCardGrid
           key={key}
@@ -104,7 +104,7 @@ async function load(mode: string, result = false, count = 4) {
           readOnly={result}
         />,
       )
-    else
+    } else {
       root.render(
         <SingleAnswers
           key={key}
@@ -114,7 +114,9 @@ async function load(mode: string, result = false, count = 4) {
           fill={false}
         />,
       )
+    }
   })
+
   if (mode === "motion") {
     const question = {
       key: "digits-qa/1",
@@ -125,6 +127,7 @@ async function load(mode: string, result = false, count = 4) {
     }
     await legacy.current!.showQuestion(question)
     await legacy.current!.openVoting(30, undefined, question)
+
     if (result) {
       await legacy.current!.lockVoting()
       await legacy.current!.revealResults({
@@ -134,8 +137,10 @@ async function load(mode: string, result = false, count = 4) {
       })
     }
   }
+
   await nextFrame()
   await nextFrame()
+
   return { mode, result, answers }
 }
 
