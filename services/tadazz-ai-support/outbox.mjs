@@ -58,7 +58,7 @@ export class AlertWorker {
     let outcome;
     if(!transport)outcome={kind:'permanent'};
     else{
-      const key=createHash('sha256').update([row.incident,row.recipient,row.channel].join(':')).digest('hex');
+      const key=createHash('sha256').update([row.incident,row.severity,row.recipient,row.channel].join(':')).digest('hex');
       try{outcome=await transport({recipient:row.recipient,incidentId:row.incident,severity:row.severity,code:row.code,evidence:row.evidence,idempotencyKey:key});}
       catch{outcome={kind:'uncertain'};}
     }

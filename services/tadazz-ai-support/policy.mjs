@@ -199,13 +199,18 @@ export class SupportPolicy {
   incident({principal,severity,code,evidence,correlationId}) {
     if(principal?.verified!==true || !id(principal.accountId) || !id(principal.gameId) ||
       !['P0','P1'].includes(severity) || !id(code) || !id(correlationId) ||
-      !['verified','suspected_live_failure'].includes(evidence)) throw new Error('Invalid incident evidence');
+      !['verified','suspected_live_failure','customer_reported_unresolved'].includes(evidence)) throw new Error('Invalid incident evidence');
     const now=this.clock();
     const fp=createHash('sha256').update(JSON.stringify([principal.accountId,principal.gameId,code,correlationId])).digest('hex');
     return this.tx(()=>{
       const existing=this.db.prepare('SELECT id,severity FROM incidents WHERE fingerprint=?').get(fp);
       if(existing){
-        if(existing.severity==='P1' && severity==='P0') this.db.prepare("UPDATE incidents SET severity='P0', evidence=? WHERE id=?").run(evidence,existing.id);
+        if(existing.severity==='P1' && severity==='P0'){
+          this.db.prepare("UPDATE incidents SET severity='P0', evidence=? WHERE id=?").run(evidence,existing.id);
+          const cols=new Set(this.db.prepare('PRAGMA table_info(alert_outbox)').all().map(c=>c.name));
+          if(cols.has('attempts'))this.db.prepare("UPDATE alert_outbox SET state='pending', attempts=0,next_at=0,lease_token=NULL,lease_until=NULL,receipt=NULL,sent_at=NULL,delivery_at=NULL,error_code=NULL WHERE incident=?").run(existing.id);
+          else this.db.prepare("UPDATE alert_outbox SET state='pending' WHERE incident=?").run(existing.id);
+        }
         return {incidentId:existing.id,duplicate:true};
       }
       const incidentId=randomUUID();

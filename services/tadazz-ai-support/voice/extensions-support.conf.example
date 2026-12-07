@@ -1,0 +1,8 @@
+; Install ONLY in a dedicated inbound support DID context after real acceptance.
+; Do not include this context in the game telephony dialplan.
+[tadazz-support-inbound]
+exten => s,1,NoOp(Tadazz separate support)
+ same => n,Set(TIMEOUT(absolute)=720)
+ same => n,AGI(/opt/tadazz-ai-support/voice/support-agi.py)
+ same => n,Hangup()
+exten => h,1,AGI(/opt/tadazz-ai-support/voice/support-agi.py,end,${CDR(billsec)})

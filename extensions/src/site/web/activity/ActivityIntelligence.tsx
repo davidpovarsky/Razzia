@@ -73,6 +73,7 @@ import {
 } from "./activity-api"
 import { activityEventLabel, useActivityText } from "./i18n"
 import styles from "./activity.css?inline"
+import { SupportOperations } from "./SupportOperations"
 
 type View = "overview" | "live" | "customers" | "funnel" | "health"
 type QueryContext = { accountId: string; filters: ActivityFilters }
@@ -139,7 +140,7 @@ export function ActivityIntelligence({ accountId }: { accountId: string }) {
         description={t("disabledDetail")}
       />
     )
-  return <ActivityWorkspace accountId={accountId} capabilities={access.data} />
+  return <>{access.data.scope === "platform" && <SupportOperations />}<ActivityWorkspace accountId={accountId} capabilities={access.data} /></>
 }
 
 export function ActivityWorkspace({

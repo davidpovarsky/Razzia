@@ -19,7 +19,7 @@ export function resendTransport(config,fetcher=fetch){
   return async a=>{
     if(enabled!==true||!key||typeof from!=='string'||!valid(a)||!safeEmail(contacts?.[a.recipient]))return {kind:'permanent'};
     const r=await request(fetcher,'https://api.resend.com/emails',{Authorization:'Bearer '+key,'Idempotency-Key':a.idempotencyKey},
-      {from,to:[contacts[a.recipient]],subject:'Tadazz support: '+a.severity,text:'Urgent Tadazz support incident '+a.incidentId+' ('+a.code+'). Open the authenticated Tadazz support dashboard. No customer details are included.'});
+      {from,to:[contacts[a.recipient]],subject:'Tadazz support: '+a.severity,text:'Urgent Tadazz support incident '+a.incidentId+' ('+a.code+'). Open https://tadazz.com/studio/activity (authenticated Tadazz support dashboard). No customer details are included.'});
     return r.kind==='json'?(safeId(r.body?.id)?{kind:'accepted',receipt:r.body.id}:{kind:'uncertain'}):r;
   };
 }

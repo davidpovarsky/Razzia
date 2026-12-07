@@ -1,0 +1,36 @@
+{
+  "en": {
+    "welcome": "Welcome to Tadazz AI technical support. This is an AI-generated voice. For English press 1. לעברית הקישו שתיים.",
+    "code": "Enter the ten digit support code from your Tadazz account.",
+    "phone": "Check that you are using the phone number and current PIN shown by the host. Ask the host to confirm phone participation is enabled. If the line still fails, tell me whether it disconnects, rejects the PIN, or does not register answers.",
+    "join": "Check that the host has opened the game room. Use the current PIN or QR code shown on the host screen. If joining fails, tell me what appears on the screen.",
+    "billing": "Open My Games and check the licence attached to this saved game. A paid single-game licence is time-based; telephone participation is not metered by minutes. Do not pay again if you already paid.",
+    "save": "Keep the editor open. Check the connection and try saving once. If there is an error, tell me what it says; do not close the editor or discard unsaved changes.",
+    "audio": "Check the host device's volume and audio output. Browser audio may require a click on the host screen. A playback request alone does not prove that audio was heard.",
+    "launch": "Open the saved game in My Games and use its host/launch action. Use preview to check the design before opening a live room. Do not restart a live event without human guidance.",
+    "editor": "Open the saved game in the editor. Select the slide or question you want to change and use its editing controls. Save before leaving.",
+    "clarify": "I am Tadazz's AI technical support. Is the issue with joining, phone calls, a licence, saving, sound, or starting the game?",
+    "scope": "I can only help with Tadazz technical support. Please describe the issue with your game.",
+    "human": "I cannot confirm a solution. Human support is needed; please use the support contact shown in your account if you have not heard back. Keep your game open if it is running.",
+    "denied": "AI support requires verification and an active paid game licence. Please use the human support option for help with payment or account access.",
+    "limit": "The AI session has ended. You can still report a genuine Tadazz issue for human review.",
+    "linked": "Verified. I am Tadazz's AI support. What is happening with your game?"
+  },
+  "he": {
+    "welcome": "ברוכים הבאים לתמיכה החכמה של טאדאז. זהו קול שנוצר באמצעות בינה מלאכותית. לעברית הקישו שתיים.",
+    "code": "הקישו את קוד התמיכה בן עשר הספרות שקיבלתם בחשבון שלכם.",
+    "phone": "בדקו שהמספר והקוד הם אלה המוצגים אצל המנחה ושאפשרות ההצטרפות בטלפון מופעלת. האם השיחה מתנתקת, הקוד נדחה, או שהתשובות לא נקלטות?",
+    "join": "בדקו שהמנחה פתח את חדר המשחק. השתמשו בקוד או ב־QR שמופיעים במסך המנחה. אם ההצטרפות נכשלת, מה מוצג על המסך?",
+    "billing": "פתחו את המשחקים שלי ובדקו את הרישיון המשויך למשחק השמור. הרישיון מוגבל בזמן, לא בדקות שיחה של משתתפים. אם כבר שילמתם, אל תשלמו שוב.",
+    "save": "השאירו את העורך פתוח. בדקו את החיבור ונסו לשמור פעם אחת. אם יש שגיאה, ספרו לי מה כתוב בה ואל תסגרו את העורך או תוותרו על שינויים שלא נשמרו.",
+    "audio": "בדקו את עוצמת השמע ויציאת השמע במכשיר המנחה. לעיתים הדפדפן דורש לחיצה כדי להתחיל לנגן. בקשת ניגון אינה הוכחה שהשמע נשמע.",
+    "launch": "פתחו את המשחק השמור מתוך המשחקים שלי והפעילו אותו כמנחה. אפשר לבדוק את העיצוב בתצוגה מקדימה לפני פתיחת חדר חי. אל תאתחלו אירוע פעיל בלי הנחיה.",
+    "editor": "פתחו את המשחק השמור בעורך. בחרו את השקופית או השאלה שתרצו לשנות והשתמשו בפקדי העריכה. שמרו לפני היציאה.",
+    "clarify": "אני סוכן התמיכה הטכנית של Tadazz. האם הבעיה בהצטרפות, בטלפון, ברישיון, בשמירה, בשמע או בהפעלת המשחק?",
+    "scope": "אני יכול לסייע רק בתמיכה הטכנית של Tadazz. אנא תארו את הבעיה במשחק.",
+    "human": "לא הצלחתי לאמת פתרון. נדרש טיפול אנושי; אם טרם קיבלתם מענה, פנו לפרטי התמיכה בחשבון. אם המשחק פועל, השאירו אותו פתוח.",
+    "denied": "תמיכת AI דורשת אימות ורישיון משחק בתוקף. לבעיית תשלום או גישה לחשבון אפשר לפנות לתמיכה האנושית.",
+    "limit": "שיחת התמיכה החכמה הסתיימה. עדיין אפשר לדווח על תקלה אמיתית לבדיקה אנושית.",
+    "linked": "האימות הצליח. אני סוכן התמיכה של Tadazz. מה קורה במשחק?"
+  }
+}

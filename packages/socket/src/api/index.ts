@@ -37,6 +37,7 @@ import Registry from "../services/registry"
 import { activityForRequest } from "../services/activity-instrumentation"
 import { activityEnvironment } from "../services/activity-runtime"
 import { billingRoutes } from "@razzia/socket/api/extensions/billing-routes"
+import { supportRoutes, supportAuthorityRoutes } from "./support-routes"
 import {
   isSavedThemeMediaReferenced,
   readInstalledThemeMedia,
@@ -122,6 +123,8 @@ const routes = new Hono()
   .route("/client-access", clientAccess)
   .route("/contact", contact)
   .route("/billing", billingRoutes)
+  .route("/internal/support", supportAuthorityRoutes)
+  .route("/support", supportRoutes)
   .route("/quizz", quizz)
   .route("/results", results)
   .route("/games", games)
