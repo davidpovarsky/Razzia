@@ -1,8 +1,9 @@
 import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { z } from "zod"
 import { tadaShowV1Schema } from "../show-authoring-schema"
+import { sequenceAppearanceReferences } from "../show-themes/sequence"
 import { createShowThemeRegistry } from "../show-themes/registry"
-import { applicationPackagePreviewSchema } from "./application-package-preview"
+import { applicationThemePreviewContextSchema } from "./application-package-preview"
 import { deriveAuthoredShowPreviewIdentityMap } from "./identity"
 import { assertBoundedJson, freeze } from "./primitives"
 import { canonicalJson } from "./digest"
@@ -26,7 +27,7 @@ const sourceSchema = z.strictObject({
     }),
   ]),
   show: tadaShowV1Schema,
-  packageContext: applicationPackagePreviewSchema.optional(),
+  packageContext: applicationThemePreviewContextSchema.optional(),
   assets: z
     .array(
       z.strictObject({
@@ -57,7 +58,7 @@ export interface ApplicationPreviewDraft {
   readonly assets: z.infer<typeof sourceSchema>["assets"]
   readonly identityMap: ReturnType<typeof deriveAuthoredShowPreviewIdentityMap>
   readonly context: z.infer<typeof preferencesSchema>
-  readonly packageContext?: z.infer<typeof applicationPackagePreviewSchema>
+  readonly packageContext?: z.infer<typeof applicationThemePreviewContextSchema>
 }
 
 // Account HTTP authorization is owned by the provider, not by this pure parser.
@@ -78,7 +79,10 @@ export function normalizeApplicationPreviewDraft(
       source.assets.length ||
       source.show.note ||
       source.show.settings.length ||
-      source.show.defaults?.showComposition ||
+      sequenceAppearanceReferences(
+        source.show.defaults,
+        source.show.cards,
+      ).some((entry) => entry.composition) ||
       source.packageContext ||
       source.show.cards.some((card) => "note" in card && card.note))
   ) {

@@ -1,3 +1,5 @@
+import { themeVersionSchema } from "./version"
+import { applicationCompositionPinSchema } from "../show-library/application-composition-pin-schema"
 import { backgroundFillSchema } from "../background-fill"
 import { backgroundTreatmentSchema } from "../background-treatment"
 import { z } from "zod"
@@ -50,9 +52,7 @@ export type ShowThemeRole = (typeof SHOW_THEME_ROLES)[number]
 
 export const themeIdSchema = z.string().regex(/^[a-z][a-z0-9-]{1,79}$/u)
 
-export const themeVersionSchema = z
-  .string()
-  .regex(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u)
+export { themeVersionSchema } from "./version"
 
 const identifier = z
   .string()
@@ -560,7 +560,9 @@ export type ShowThemeSelection = z.infer<typeof showThemeSelectionSchema>
 /** Version-pinned identities only: media and overrides remain on the existing scoped contract. */
 export const sequenceThemeChoiceSchema = z.union([
   z.literal("default"),
-  showThemeSelectionSchema.pick({ id: true, version: true }),
+  showThemeSelectionSchema
+    .pick({ id: true, version: true })
+    .extend({ composition: applicationCompositionPinSchema.optional() }),
 ])
 
 export const sequenceThemeAssignmentSchema = z.strictObject({

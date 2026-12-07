@@ -4,7 +4,13 @@ import {
   quizExtrasV2Schema,
 } from "../studio-timeline-schema"
 import { createDefaultShowTheme } from "./selection"
-import { resolveSequenceTheme, validateThemeSequence } from "./sequence"
+import {
+  resolveSequenceTheme,
+  resolveSequenceAppearance,
+  validateThemeSequence,
+  sequenceAppearanceReferences,
+} from "./sequence"
+import { createShowThemeRegistry, showThemeRegistry } from "./registry"
 import {
   authoredShowToNativeBundleDraft,
   nativeBundleToAuthoredShow,
@@ -43,7 +49,7 @@ function fixture() {
   return { quizz, extras }
 }
 
-describe("mixed native theme sequences", () => {
+describe("universal theme sequences", () => {
   it("inherits a round, applies a single-screen override, resets, and seeks backwards", () => {
     const { extras } = fixture()
     const at = (i: number) =>
@@ -57,7 +63,13 @@ describe("mixed native theme sequences", () => {
       classic.id,
       family.id,
     ])
-    expect(validateThemeSequence(extras.defaults, extras.timeline)).toEqual([])
+    expect(
+      validateThemeSequence(
+        extras.defaults,
+        extras.timeline,
+        showThemeRegistry,
+      ),
+    ).toEqual([])
     expect(resolveSequenceTheme(extras.defaults, extras.timeline, 4)).toEqual(
       classic,
     )
@@ -177,20 +189,95 @@ describe("mixed native theme sequences", () => {
     }
   })
 
-  it("rejects unknown, external and composition-incompatible theme pins", () => {
+  it("preserves portable future pins, checks the supplied account registry, and never changes the global catalogue", () => {
     const { extras } = fixture()
-    extras.timeline[1].themeAssignment = {
-      round: { id: "unknown-theme", version: "1.0.0" },
-    }
-    expect(quizExtrasV2Schema.safeParse(extras).success).toBe(false)
-    extras.timeline[1].themeAssignment = { round: family }
-    extras.defaults.showComposition = {
+    const id = "future-installed-theme"
+    const future = JSON.parse(
+      JSON.stringify(showThemeRegistry.classic()).replaceAll(
+        "tadazz-classic.",
+        id + ".",
+      ),
+    )
+    future.id = id
+    future.kind = "declarative"
+    const selection = { id, version: future.version }
+    extras.timeline[1].themeAssignment = { round: selection }
+    expect(quizExtrasV2Schema.safeParse(extras).success).toBe(true)
+    expect(
+      validateThemeSequence(
+        extras.defaults,
+        extras.timeline,
+        showThemeRegistry,
+      ),
+    ).toHaveLength(1)
+    const registry = createShowThemeRegistry([future])
+    expect(
+      validateThemeSequence(extras.defaults, extras.timeline, registry),
+    ).toEqual([])
+    expect(
+      resolveSequenceTheme(extras.defaults, extras.timeline, 3),
+    ).toMatchObject(selection)
+    expect(showThemeRegistry.get(id, future.version)).toBeUndefined()
+  })
+
+  it("inherits published composition pins and drops them on an explicit plain theme", () => {
+    const { quizz, extras } = fixture()
+    const pin = {
       workspaceId: "00000000-0000-4000-8000-000000000099",
       documentId: "explicit-composition",
       version: "1.0.0",
       digest: "1".repeat(64),
       rendererBuildSha256: "2".repeat(64),
     }
-    expect(quizExtrasV2Schema.safeParse(extras).success).toBe(false)
+    extras.defaults.showComposition = pin
+    extras.timeline[1].themeAssignment = {
+      round: {
+        ...family,
+        composition: { ...pin, documentId: "family-composition" },
+      },
+    }
+    expect(quizExtrasV2Schema.safeParse(extras).success).toBe(true)
+    expect(
+      resolveSequenceAppearance(extras.defaults, extras.timeline, 0)
+        .composition,
+    ).toEqual(pin)
+    expect(
+      resolveSequenceAppearance(extras.defaults, extras.timeline, 1).composition
+        ?.documentId,
+    ).toBe("family-composition")
+    expect(
+      resolveSequenceAppearance(extras.defaults, extras.timeline, 2)
+        .composition,
+    ).toBeUndefined()
+    expect(
+      resolveSequenceAppearance(extras.defaults, extras.timeline, 3).composition
+        ?.documentId,
+    ).toBe("family-composition")
+    expect(
+      resolveSequenceAppearance(extras.defaults, extras.timeline, 4)
+        .composition,
+    ).toEqual(pin)
+    expect(
+      sequenceAppearanceReferences(extras.defaults, extras.timeline),
+    ).toHaveLength(3)
+    const portable = nativeBundleToAuthoredShow({ quizz, extras })
+    const workbook = parseTadaShowWorkbook(
+      exportTadaShowWorkbook({ quizz, extras }),
+    )
+    for (const source of [portable, workbook]) {
+      expect(source.defaults?.showComposition).toEqual(pin)
+      expect(source.cards[1].themeAssignment).toEqual(
+        extras.timeline[1].themeAssignment,
+      )
+      const restored = authoredShowToNativeBundleDraft(source)
+      expect(restored.ok, JSON.stringify(restored.diagnostics)).toBe(true)
+      expect(restored.bundleDraft?.extras.defaults.showComposition).toEqual(pin)
+      expect(restored.bundleDraft?.extras.timeline[1].themeAssignment).toEqual(
+        extras.timeline[1].themeAssignment,
+      )
+      expect(
+        restored.bundleDraft?.extras.defaults.showCompositionScopeAliases,
+      ).toBeDefined()
+    }
   })
 })

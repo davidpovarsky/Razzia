@@ -1943,6 +1943,21 @@ export function parseTadaShowWorkbook(
   const motionKit = showMap.get("motionKit")
   const presentationLocale = showMap.get("presentationLocale")
   const preservedDefaults = createStudioDefaults({
+    ...(showMap.has("showCompositionJson")
+      ? {
+          showComposition: studioDefaultsSchema.shape.showComposition.parse(
+            JSON.parse(showMap.get("showCompositionJson")!),
+          ),
+        }
+      : {}),
+    ...(showMap.has("showCompositionScopeAliasesJson")
+      ? {
+          showCompositionScopeAliases:
+            studioDefaultsSchema.shape.showCompositionScopeAliases.parse(
+              JSON.parse(showMap.get("showCompositionScopeAliasesJson")!),
+            ),
+        }
+      : {}),
     ...(presentationLocale
       ? {
           presentationLocale:
@@ -2114,6 +2129,16 @@ export function exportTadaShowWorkbook(
     }
   }
 
+  if (show.defaults?.showComposition)
+    showData.push([
+      "showCompositionJson",
+      JSON.stringify(show.defaults.showComposition),
+    ])
+  if (show.defaults?.showCompositionScopeAliases)
+    showData.push([
+      "showCompositionScopeAliasesJson",
+      JSON.stringify(show.defaults.showCompositionScopeAliases),
+    ])
   if (show.defaults?.themeHistory) {
     showData.push([
       "themeHistoryJson",

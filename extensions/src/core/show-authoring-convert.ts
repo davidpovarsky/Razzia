@@ -30,6 +30,7 @@ import {
 } from "./show-authoring-schema"
 import { isQuizExtrasV2, upgradeLegacyExtrasToV2 } from "./studio-migrate"
 import type { PerQuestionItem } from "./quiz-extras"
+import { sequenceAppearanceReferences } from "./show-themes/sequence"
 import { normalizeLegacyStageLook } from "./stage-look"
 
 export interface ConversionDiagnostic {
@@ -1460,7 +1461,10 @@ export function nativeBundleToAuthoredShow(
       ? { posterUrl: extrasV2.authoring.posterUrl }
       : {}),
     baseGameMode: (quizz.gameMode as "quiz" | "survey") ?? "quiz",
-    defaults: extrasV2.defaults?.showComposition
+    defaults: sequenceAppearanceReferences(
+      extrasV2.defaults,
+      extrasV2.timeline,
+    ).some((entry) => entry.composition)
       ? {
           ...extrasV2.defaults,
           showCompositionScopeAliases: Object.fromEntries(

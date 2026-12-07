@@ -1,3 +1,7 @@
+import {
+  resolveSequenceAppearance,
+  compositionSelectionKey,
+} from "../../../core/show-themes/sequence"
 import { findBuiltinMediaCatalogItem } from "../../../core/media-library-catalog"
 // oxlint-disable typescript/no-unnecessary-condition -- Disposal and generation change across awaits and callbacks; keep cancellation guards.
 import { createDemoClock } from "../../../presentation/show-library-preview/demo-clock"
@@ -47,6 +51,10 @@ export function createApplicationPreviewSession(options: {
     signal: AbortSignal,
   ) => Promise<Array<{ url: string; sha256: string; bytes: number }>>
   getPackageContext?: () => ApplicationPreviewFrame["packageContext"]
+  sequenceAppearances?: Record<
+    string,
+    NonNullable<ApplicationPreviewFrame["appearance"]>
+  >
 }): GamePreviewSession {
   assertApplicationPreviewPlan(options.show, options.plan)
   const clock = createDemoClock()
@@ -55,7 +63,11 @@ export function createApplicationPreviewSession(options: {
       const card = options.show.cards[chapter.cardIndex]
       const defaultFamilyOpening =
         options.fullPlayback &&
-        options.show.defaults?.showTheme?.id === "family-mixup" &&
+        resolveSequenceAppearance(
+          options.show.defaults,
+          options.show.cards,
+          chapter.cardIndex,
+        ).selection?.id === "family-mixup" &&
         chapter.cardIndex === 0 &&
         card.kind === "opening" &&
         !card.mediaUrl &&
@@ -149,6 +161,17 @@ export function createApplicationPreviewSession(options: {
 
     timer = undefined
   }
+  const frameAppearance = () => {
+    if (!options.sequenceAppearances) return appearance
+    const pin = resolveSequenceAppearance(
+      show.defaults,
+      show.cards,
+      stagePhase ? -1 : (chapters[chapterIndex]?.cardIndex ?? -1),
+    ).composition
+    return pin
+      ? options.sequenceAppearances[compositionSelectionKey(pin)]
+      : undefined
+  }
   const frame = (): ApplicationPreviewFrame => ({
     show,
     scopeIds: options.scopeIds ?? {},
@@ -163,7 +186,7 @@ export function createApplicationPreviewSession(options: {
     ...(audioAudition ? { audioAudition } : {}),
     ...options.preferences,
     appearanceRevision,
-    ...(appearance ? { appearance } : {}),
+    ...(frameAppearance() ? { appearance: frameAppearance() } : {}),
     ...(options.getPackageContext
       ? { packageContext: options.getPackageContext() }
       : {}),

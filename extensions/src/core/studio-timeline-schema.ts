@@ -8,7 +8,6 @@ import {
   sequenceThemeAssignmentSchema,
   showThemeSelectionSchema,
 } from "./show-themes/selection"
-import { validateThemeSequence } from "./show-themes/sequence"
 import {
   cardAudioModeSchema,
   cardSoundEffectsSchema,
@@ -779,16 +778,6 @@ export const quizExtrasV2Schema = z
     mediaCatalog: z.array(showMediaCatalogItemSchema).max(500).optional(),
   })
   .superRefine((extras, ctx) => {
-    for (const error of validateThemeSequence(
-      extras.defaults,
-      extras.timeline,
-    )) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["timeline", error.index, "themeAssignment", error.scope],
-        message: error.reason,
-      })
-    }
     // 1. questionIds must be unique
     const qIdSet = new Set(extras.questionIds)
 

@@ -457,6 +457,7 @@ function SelectedCardPreview({ card }: { card: SimpleStudioCard }) {
             activeSceneData={scenePreview?.scenePreviewData}
             themeRegistry={preview.themeRegistry}
             appearance={preview.appearance}
+            appearances={preview.appearances}
             packageContext={preview.packageContext}
             admission={preview.admission}
             title={card.title}

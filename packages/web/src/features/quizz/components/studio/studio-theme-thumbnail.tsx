@@ -16,6 +16,7 @@ export interface StudioThemeThumbnailProps {
   phase?: string
   className?: string
   appearance?: ComponentProps<typeof LiveEditorStagePreview>["appearance"]
+  appearances?: ComponentProps<typeof LiveEditorStagePreview>["appearances"]
   packageContext?: ComponentProps<
     typeof LiveEditorStagePreview
   >["packageContext"]
@@ -41,6 +42,7 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
   phase,
   className,
   appearance,
+  appearances,
   packageContext,
   themeRegistry,
   admission,
@@ -159,6 +161,7 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
               staticPreview
               mediaRevealed
               appearance={appearance}
+              appearances={appearances}
               packageContext={packageContext}
               themeRegistry={themeRegistry}
             >

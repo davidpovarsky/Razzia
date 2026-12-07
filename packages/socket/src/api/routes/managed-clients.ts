@@ -280,6 +280,7 @@ export const clientAccess = apiFactory
       await readManagedClientPreviewAppearance(
         c.get("claims"),
         c.req.param("quizId"),
+        c.req.query("pin"),
       ),
     ),
   )
