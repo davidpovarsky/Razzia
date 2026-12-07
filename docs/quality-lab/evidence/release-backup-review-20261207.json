@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-07T01:00:26.994638+00:00",
+  "reviewSourceCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+  "evidenceType": "READ_ONLY_METADATA_REVIEW",
+  "productionOperationsPerformed": false,
+  "newBackupPerformed": false,
+  "newRestorePerformed": false,
+  "securityTestsRun": false,
+  "evidenceGroups": [
+    {
+      "manifest": "docs/quality-lab/evidence/activity-store-manifest.json",
+      "manifestSha256": "1696b7b105b8a4feb48e8b9fbdd919aac8f387a304b1a93de2fdf20ba3e24032",
+      "verified": true,
+      "artifacts": [
+        {
+          "path": "docs/quality-lab/evidence/activity-store-before/activity-store-lab.json",
+          "expectedSha256": "7dc8d1250a2966d8bcf9cb463c15ed75e98d638d8f7ae63639d55ef2d126117b",
+          "actualSha256": "7dc8d1250a2966d8bcf9cb463c15ed75e98d638d8f7ae63639d55ef2d126117b",
+          "expectedBytes": 3368,
+          "actualBytes": 3368,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-before/owned-child-stderr.log",
+          "expectedSha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+          "actualSha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+          "expectedBytes": 17,
+          "actualBytes": 17,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-before/writer-receipt.json",
+          "expectedSha256": "f669bfc80c88dd546bead20fba3af0357136789983fd8704cb4b0ef0d357883d",
+          "actualSha256": "f669bfc80c88dd546bead20fba3af0357136789983fd8704cb4b0ef0d357883d",
+          "expectedBytes": 47536,
+          "actualBytes": 47536,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-after/activity-store-lab.json",
+          "expectedSha256": "9a5bc8ecc3019aeca8a6bb1650c87daf9cc39ebd0fd863700b7ede73d6ab0ec2",
+          "actualSha256": "9a5bc8ecc3019aeca8a6bb1650c87daf9cc39ebd0fd863700b7ede73d6ab0ec2",
+          "expectedBytes": 3365,
+          "actualBytes": 3365,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-after/owned-child-stderr.log",
+          "expectedSha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+          "actualSha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+          "expectedBytes": 17,
+          "actualBytes": 17,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-after/writer-receipt.json",
+          "expectedSha256": "7f59c23f63e12317da8f93df7518d7004fb41a00ac524b6689c4545fae76af27",
+          "actualSha256": "7f59c23f63e12317da8f93df7518d7004fb41a00ac524b6689c4545fae76af27",
+          "expectedBytes": 47777,
+          "actualBytes": 47777,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-before-run.log",
+          "expectedSha256": "7dc8d1250a2966d8bcf9cb463c15ed75e98d638d8f7ae63639d55ef2d126117b",
+          "actualSha256": "7dc8d1250a2966d8bcf9cb463c15ed75e98d638d8f7ae63639d55ef2d126117b",
+          "expectedBytes": 3368,
+          "actualBytes": 3368,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-after-run.log",
+          "expectedSha256": "9a5bc8ecc3019aeca8a6bb1650c87daf9cc39ebd0fd863700b7ede73d6ab0ec2",
+          "actualSha256": "9a5bc8ecc3019aeca8a6bb1650c87daf9cc39ebd0fd863700b7ede73d6ab0ec2",
+          "expectedBytes": 3365,
+          "actualBytes": 3365,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-batch-tests.log",
+          "expectedSha256": "91fa6f32b19a49c4a8775c8d16ba0ea1afaa6789fb336f153cb42129c6f64970",
+          "actualSha256": "91fa6f32b19a49c4a8775c8d16ba0ea1afaa6789fb336f153cb42129c6f64970",
+          "expectedBytes": 2820,
+          "actualBytes": 2820,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/activity-store-batch-tests.json",
+          "expectedSha256": "edd6234a23193ff24b5bfc155d5674e018bf89b07b0ea5c947a7aca0f4ae4a66",
+          "actualSha256": "edd6234a23193ff24b5bfc155d5674e018bf89b07b0ea5c947a7aca0f4ae4a66",
+          "expectedBytes": 13170,
+          "actualBytes": 13170,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "docs/quality-lab/evidence/native-rollback-manifest.json",
+      "manifestSha256": "a93acf22a46475b04be897c28d9f300dc2125a1db91080d85259c33d791097dd",
+      "verified": true,
+      "artifacts": [
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-repro/r2-binary-rollback-copy-failure.json",
+          "expectedSha256": "46dcf19be1b18e0dbffbd4e04dbdd54299f2a2e04b179558f49a41bcc63f6661",
+          "actualSha256": "46dcf19be1b18e0dbffbd4e04dbdd54299f2a2e04b179558f49a41bcc63f6661",
+          "expectedBytes": 20160,
+          "actualBytes": 20160,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-repro/run.log",
+          "expectedSha256": "a6e5628dcb77439975685c2b113a3cadba4452220812dd9966487a9c83667e46",
+          "actualSha256": "a6e5628dcb77439975685c2b113a3cadba4452220812dd9966487a9c83667e46",
+          "expectedBytes": 4654,
+          "actualBytes": 4654,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-repro/vitest.json",
+          "expectedSha256": "3fb32ef8be7507c3f4a1e488c999b9f6c3a0dd0fa722bd4dc61584d1a0d54466",
+          "actualSha256": "3fb32ef8be7507c3f4a1e488c999b9f6c3a0dd0fa722bd4dc61584d1a0d54466",
+          "expectedBytes": 12499,
+          "actualBytes": 12499,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-after/r2-binary-rollback-copy-failure.json",
+          "expectedSha256": "4568718c054b32abdc7485a7383f5e2b367c71deb9df77ad08738e670be2ea1f",
+          "actualSha256": "4568718c054b32abdc7485a7383f5e2b367c71deb9df77ad08738e670be2ea1f",
+          "expectedBytes": 75637,
+          "actualBytes": 75637,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-after/run.log",
+          "expectedSha256": "f707f79f2a32fb4cc55f7f22f14e57a37ef1627072253eec803b5afc0d1c2804",
+          "actualSha256": "f707f79f2a32fb4cc55f7f22f14e57a37ef1627072253eec803b5afc0d1c2804",
+          "expectedBytes": 3623,
+          "actualBytes": 3623,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-after/vitest.json",
+          "expectedSha256": "f0ecd81ae2e0adf439f66fa8b2974dbd494947a0ac8eff56c89c41d7c6a2fb7f",
+          "actualSha256": "f0ecd81ae2e0adf439f66fa8b2974dbd494947a0ac8eff56c89c41d7c6a2fb7f",
+          "expectedBytes": 10261,
+          "actualBytes": 10261,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-mutation/mutation-receipt.json",
+          "expectedSha256": "9c7a4441f51482fccf344e75f7c6af008af10cae040072a3de03e5c76deafa01",
+          "actualSha256": "9c7a4441f51482fccf344e75f7c6af008af10cae040072a3de03e5c76deafa01",
+          "expectedBytes": 438,
+          "actualBytes": 438,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-mutation/r2-binary-rollback-copy-failure.json",
+          "expectedSha256": "209c0f5aba97d35dad283782165d048e806de7b08a4d3e85b8e7b4fe0690c4e9",
+          "actualSha256": "209c0f5aba97d35dad283782165d048e806de7b08a4d3e85b8e7b4fe0690c4e9",
+          "expectedBytes": 56879,
+          "actualBytes": 56879,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-mutation/run.log",
+          "expectedSha256": "677efee9ff8f3bcefbb21cbe9c506ef900754aa7d738dfac60c4e1ba979beb1a",
+          "actualSha256": "677efee9ff8f3bcefbb21cbe9c506ef900754aa7d738dfac60c4e1ba979beb1a",
+          "expectedBytes": 6931,
+          "actualBytes": 6931,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/native-rollback-mutation/vitest.json",
+          "expectedSha256": "4748e554907d5eac060ddd1d582dac634e4d92a8ae723d14a4907507391ffb82",
+          "actualSha256": "4748e554907d5eac060ddd1d582dac634e4d92a8ae723d14a4907507391ffb82",
+          "expectedBytes": 12514,
+          "actualBytes": 12514,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "docs/quality-lab/evidence/typed-lint/committed-harness-manifest.json",
+      "manifestSha256": "49c01ec061690d8c487c71e22468e00bff82c193d3b6d65af4a6576344802111",
+      "verified": true,
+      "artifacts": [
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/committed-harness-receipts.json",
+          "expectedSha256": "dd934c102823493814a3a600c5ea70dec6162952958e75eb5d4b25297616d5c0",
+          "actualSha256": "dd934c102823493814a3a600c5ea70dec6162952958e75eb5d4b25297616d5c0",
+          "expectedBytes": 964,
+          "actualBytes": 964,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/socket20-runner.log",
+          "expectedSha256": "00e3e528d16eac47adcd79df397955bed7179134aca49ebb80295afeab25bee5",
+          "actualSha256": "00e3e528d16eac47adcd79df397955bed7179134aca49ebb80295afeab25bee5",
+          "expectedBytes": 1023,
+          "actualBytes": 1023,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/store400-runner.log",
+          "expectedSha256": "55d31b677467e20f61d75a7773ca38bb8e47c16d2cd6f80a4f46585bbedcbf4a",
+          "actualSha256": "55d31b677467e20f61d75a7773ca38bb8e47c16d2cd6f80a4f46585bbedcbf4a",
+          "expectedBytes": 3474,
+          "actualBytes": 3474,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/socket20/phase.txt",
+          "expectedSha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+          "actualSha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+          "expectedBytes": 18,
+          "actualBytes": 18,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/socket20/server-metrics.ndjson",
+          "expectedSha256": "5ff98b8539b6ed4b06f35c3003e8e38e6390245723f06d364e83e879d85f9207",
+          "actualSha256": "5ff98b8539b6ed4b06f35c3003e8e38e6390245723f06d364e83e879d85f9207",
+          "expectedBytes": 8330,
+          "actualBytes": 8330,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/socket20/server.log",
+          "expectedSha256": "af1a3881e151793ecbf6f698fac01c1d8b58375e96bc7dc6fd3ebd7b597bad94",
+          "actualSha256": "af1a3881e151793ecbf6f698fac01c1d8b58375e96bc7dc6fd3ebd7b597bad94",
+          "expectedBytes": 4448,
+          "actualBytes": 4448,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/socket20/socket-load.json",
+          "expectedSha256": "6359deec3c3055c0a48561890a29c7abb26bc79dd7dc1159bf81425f661a9ff8",
+          "actualSha256": "6359deec3c3055c0a48561890a29c7abb26bc79dd7dc1159bf81425f661a9ff8",
+          "expectedBytes": 47695,
+          "actualBytes": 47695,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/store400/activity-store-lab.json",
+          "expectedSha256": "55d31b677467e20f61d75a7773ca38bb8e47c16d2cd6f80a4f46585bbedcbf4a",
+          "actualSha256": "55d31b677467e20f61d75a7773ca38bb8e47c16d2cd6f80a4f46585bbedcbf4a",
+          "expectedBytes": 3474,
+          "actualBytes": 3474,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/store400/owned-child-stderr.log",
+          "expectedSha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+          "actualSha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+          "expectedBytes": 17,
+          "actualBytes": 17,
+          "matches": true
+        },
+        {
+          "path": "docs/quality-lab/evidence/typed-lint/store400/writer-receipt.json",
+          "expectedSha256": "7a57228083e1b15df3604ee982cb757b4b366a6df0505b84c5916bdb4a4b0c27",
+          "actualSha256": "7a57228083e1b15df3604ee982cb757b4b366a6df0505b84c5916bdb4a4b0c27",
+          "expectedBytes": 10227,
+          "actualBytes": 10227,
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "latestActivityStoreSourceReadback": {
+    "activityStore": {
+      "path": "packages/socket/src/services/activity-store.ts",
+      "currentSha256": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+      "testedSha256": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+      "matches": true
+    },
+    "harness": {
+      "path": "scripts/qa/activity_store_lab.ts",
+      "currentSha256": "bb388148ec5e1cac874c38c8a36ceec05bad21ad6d4da056178cad05da058214",
+      "testedSha256": "bb388148ec5e1cac874c38c8a36ceec05bad21ad6d4da056178cad05da058214",
+      "matches": true
+    }
+  },
+  "latestObservedLivePackageReadback": {
+    "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+    "manifestPath": "/mnt/development/projects/tadazz-phone-retry-release-20261207-r1Q3Xd/operator/release.json",
+    "manifestSha256": "0f2d4a39f90a2421073f68295f8a6a7c80e6cc56676d65ad7dc73550359eeadf",
+    "manifestMatches": true,
+    "bundlePath": "/mnt/development/projects/tadazz-phone-retry-release-20261207-r1Q3Xd/operator/integrated-release.tgz",
+    "bundleBytes": 151503529,
+    "bundleSha256": "aa792a45fd2ca4f255880a9b47729e2e81c9854f6c19d5e72771a503027a8cfb",
+    "bundleMatches": true,
+    "deploymentPerformedByPackaging": false,
+    "liveObservationIsSeparate": true
+  },
+  "encryptedBackupSyntheticSourceReadback": {
+    "receipt": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/result.actual.json",
+    "receiptSha256": "df7d1b427e5419275440632fe8a86e08b80723a18a219c4543595c1791ab2cdc",
+    "productionAccess": false,
+    "checks": [
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/.gitignore",
+        "expectedSha256": "dd1e6785fd78bbb6ceed762b44294be243b5c42893f67358bcfd3f83442c8250",
+        "actualSha256": "dd1e6785fd78bbb6ceed762b44294be243b5c42893f67358bcfd3f83442c8250",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/README.md",
+        "expectedSha256": "5e0164e38589b76925388fe8f42973a0be6d7cabe18fe69cab8086f469b64684",
+        "actualSha256": "5e0164e38589b76925388fe8f42973a0be6d7cabe18fe69cab8086f469b64684",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/backup_core.py",
+        "expectedSha256": "d81617560cb9902193a0ece8456807085d800b3efc1b948f22bff85edfe145dc",
+        "actualSha256": "d81617560cb9902193a0ece8456807085d800b3efc1b948f22bff85edfe145dc",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/prepare_configs.py",
+        "expectedSha256": "555f784c78713ad2dd1c5f8dcd29f85cb9a6310ec1c1d59d8335905b9f997dba",
+        "actualSha256": "555f784c78713ad2dd1c5f8dcd29f85cb9a6310ec1c1d59d8335905b9f997dba",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/register_task.ps1",
+        "expectedSha256": "3759d6c719306cbadd40767bf0ea5d0f80a414c75e4511cd941658e9b6906bf4",
+        "actualSha256": "3759d6c719306cbadd40767bf0ea5d0f80a414c75e4511cd941658e9b6906bf4",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/remote_snapshot.py",
+        "expectedSha256": "ddac845ee9028f73e25399103c0ff4074fac93ae3b9d94e3078cd782267c8fd2",
+        "actualSha256": "ddac845ee9028f73e25399103c0ff4074fac93ae3b9d94e3078cd782267c8fd2",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/test_backup_commit_recovery.py",
+        "expectedSha256": "f6123d9cea9552720e00a312e0d97724fab0f65ad2db2b82f58d67bd4af67581",
+        "actualSha256": "f6123d9cea9552720e00a312e0d97724fab0f65ad2db2b82f58d67bd4af67581",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/test_backup_synthetic.py",
+        "expectedSha256": "c02d2e2670e1dcbaa56fbc78beb234b952045156b99d15f6732f84f330281494",
+        "actualSha256": "c02d2e2670e1dcbaa56fbc78beb234b952045156b99d15f6732f84f330281494",
+        "matches": true
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-backup-prep-20261125-cad48291/qualification-v4-acl-delta/windows_backup.py",
+        "expectedSha256": "76df8163bb9807450771ede1227953760cb11c97ac275b44b8cad620c841ac4a",
+        "actualSha256": "76df8163bb9807450771ede1227953760cb11c97ac275b44b8cad620c841ac4a",
+        "matches": true
+      }
+    ]
+  },
+  "releaseVerdict": "NO_GO",
+  "reviewedRepositoryInputs": [
+    {
+      "path": "docs/extensions/plans/ux-unified-20261119/release-evidence/backup-qualification-result.json",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "a20d232084af90541c3f09dd3c1c783c2603641686623620ea5af1f33b164a16",
+      "bytes": 5874
+    },
+    {
+      "path": "docs/extensions/plans/ux-unified-20261119/backup-qualification-receipt-pin.json",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "87549051345461df1771ad01cca42dcedaff12cc3f0913ff7588fd54f84f7530",
+      "bytes": 585
+    },
+    {
+      "path": "docs/extensions/plans/phase3-takeover-20261117/production-handoff-20261118/backup-and-provenance-review.json",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "eea4fddad7978d0abbaa9704c7d8d8f8930b4cf5d25467a24b54f190ad68074c",
+      "bytes": 21365
+    },
+    {
+      "path": "docs/activity-intelligence/archive-receipt-corrective.json",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "53e5021ee43a1afc9838293f5ff69cef0f4833c8936a013b02a6d40610bfb95f",
+      "bytes": 1370
+    },
+    {
+      "path": "docs/activity-intelligence/release-runbook.md",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "d9fe3587f4a1d8b48a09fd0e1335c137649e00b298ebb3f6a04823adb189b4f6",
+      "bytes": 20030
+    },
+    {
+      "path": "docs/activity-intelligence/release-closeout.md",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "2ebe44f554cc1d6e2b2cc0cb1976d4e57f149f7812427387a08e5b7492d5f8e3",
+      "bytes": 21195
+    },
+    {
+      "path": "scripts/activity/upgrade-activity.py",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "4461092832ef8ca66562c2d90cb126243874ae25c37850157e7622e461db6519",
+      "bytes": 30041
+    },
+    {
+      "path": "scripts/activity/upgrade-coherent-activity.py",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "af8ea69bdb92052be6d3208e412c459ae6d77c6d149e5adc4aefc5520d1c603e",
+      "bytes": 16487
+    },
+    {
+      "path": "scripts/activity/deploy-activity.py",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "468e52a283d703b583b119b6e3b6d911d4c454f2603b8c5e0a64e3a5802e138f",
+      "bytes": 49165
+    },
+    {
+      "path": "scripts/activity/release-gate.py",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "c3941166b3ff7962ad399aa5eb965d7a2078cebc90ffb85fbb7aa5a6aeb3d196",
+      "bytes": 33033
+    },
+    {
+      "path": "extensions/deployment/releases/help-excel-20261203/deploy-integrated.py",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "fa0d0e48bc3afd83b0968c0b2b024289bedc75bcfcdebc706775674faaac50da",
+      "bytes": 23930
+    },
+    {
+      "path": "extensions/deployment/releases/help-excel-20261203/deploy_base.py",
+      "gitCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+      "sha256": "29dca90211f9a18625eab908ae81628b6c058270409612fd4764b08f03661bf3",
+      "bytes": 15973
+    }
+  ],
+  "coordinatorLiveObservation": {
+    "sourcePath": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/production-observation-0048.json",
+    "sourceSha256": "9f73c51841f3ad92659d6bdf4bd8bb015fdbe154f0bfa7a476fd4252e6ed601d",
+    "observedAt": "2026-12-07T00:47:34.541495+00:00",
+    "readOnly": true,
+    "application": {
+      "id": "14a076b5e27a68d610c451de9c6f45ea53e41569fc9d2c47b5d8cba0f9092831",
+      "name": "/tadazz",
+      "image": "sha256:6b214b5c483a18d6270e87e898f7839e976b90e0b5019e9688ae4d89ddd0cccc",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "startedAt": "2026-12-06T23:46:02.814664969Z"
+    },
+    "configDigest": null,
+    "scope": "Previously captured coordinator observation; no new production read in this lane"
+  },
+  "currentReleaseHandoffOperators": [
+    {
+      "path": "/mnt/development/projects/tadazz-phone-retry-release-20261207-r1Q3Xd/operator-r2/upgrade-activity.py",
+      "sha256": "3f504317aaf71013dbd20652bc1f735578e9789e75c3b69262b51e21967089c9",
+      "bytes": 34853,
+      "historicalExecutionProven": false
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-phone-retry-release-20261207-r1Q3Xd/operator-r2/upgrade-coherent-activity.py",
+      "sha256": "76519ac3420cb553231b0517977f9e11d4c8370a028f02ea40cf96e42781f08f",
+      "bytes": 16557,
+      "historicalExecutionProven": false
+    }
+  ],
+  "requirementSources": [
+    {
+      "task": "1221203579710515",
+      "role": "master acceptance contract"
+    },
+    {
+      "task": "1221203598576505",
+      "role": "TQL-12 resilience and restore"
+    },
+    {
+      "task": "1221203621258655",
+      "role": "TQL-16 release acceptance"
+    },
+    {
+      "task": "1221203110143886",
+      "comment": "1221204741743886",
+      "createdAt": "2026-12-06T23:46:59.167Z",
+      "role": "Attributed release owner report; no independent backup proof"
+    }
+  ],
+  "currentCandidateAcceptance": {
+    "sourceCommit": "90eb2e05d64b36b8a2331823152b0361cc701b56",
+    "imageDigest": null,
+    "configDigest": null,
+    "encryptedProductionBackup": "BLOCKED_MISSING_CURRENT_ACCEPTED_EVIDENCE",
+    "isolatedFullRestore": "NOT_RUN_IN_THIS_LANE",
+    "currentSchemaRollback": "BLOCKED_MISSING_CURRENT_ACCEPTED_EVIDENCE",
+    "productRtoRpo": "NOT_RUN",
+    "qualityLabReleaseVerdict": "NO_GO",
+    "backupServiceFailureClaimed": false
+  },
+  "boundaries": [
+    "No current production data accessed or printed",
+    "Existing receipts are retained at their original scopes and revisions",
+    "Thirty artifact references verified; no new product-test count",
+    "Current operator handoff bytes reviewed, not executed or newly qualified",
+    "PSTN skipped by owner; no call or charge; security testing not performed"
+  ],
+  "verificationSummary": {
+    "existingManifestReferences": 30,
+    "existingManifestGroups": 3,
+    "allRecordedHashesAndSizesMatched": true,
+    "encryptedBackupSyntheticSourceFiles": 9,
+    "allSyntheticSourcePinsMatched": true,
+    "packageManifestAndBundleMatched": true,
+    "documentationRelativeLinksResolved": 10,
+    "productionTestsAddedToPassCount": 0
+  },
+  "verificationMethods": [
+    {
+      "operation": "repository artifact readback",
+      "argvTemplate": [
+        "git",
+        "-C",
+        "/mnt/development/projects/tadazz-tql-root-20261207",
+        "show",
+        "90eb2e05d64b36b8a2331823152b0361cc701b56:<artifact path>"
+      ],
+      "comparison": "Python hashlib.sha256 on returned exact bytes and len(bytes), compared with recorded sha256/bytes"
+    },
+    {
+      "operation": "external metadata/source and compiled package readback",
+      "method": "Python pathlib reads for pinned metadata/source; compiled archive hashed in 1 MiB blocks; no extraction or database open"
+    },
+    {
+      "operation": "formatting",
+      "argv": [
+        "/usr/local/bin/node",
+        "/mnt/development/projects/tadazz-tql-root-20261207/node_modules/prettier/bin/prettier.cjs",
+        "--config",
+        "/mnt/development/projects/tadazz-tql-release-evidence-20261207/.prettierrc.json",
+        "--check",
+        "/mnt/development/projects/tadazz-tql-release-evidence-20261207/docs/quality-lab/release-runbook.md",
+        "/mnt/development/projects/tadazz-tql-release-evidence-20261207/docs/quality-lab/evidence/release-backup-review-20261207.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207"
+    },
+    {
+      "operation": "staged whitespace validation",
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/tadazz-tql-release-evidence-20261207",
+        "diff",
+        "--cached",
+        "--check"
+      ]
+    }
+  ]
+}
