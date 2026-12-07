@@ -263,6 +263,89 @@ async function originalRoom() {
 }
 
 describe("TQL-11 real observers for coalesced answer presence", () => {
+  it("preserves ordered answer progress for host, native players and display without cross-room delivery", async () => {
+    const { game, members, answerCounts } = await originalRoom()
+    const display = await client("spectator")
+    const displayJoined = new Promise<void>((done) => {
+      display.socket.once(EVENTS.SPECTATOR.SUCCESS_JOIN, () => done())
+    })
+    display.socket.emit(EVENTS.SPECTATOR.JOIN, { gameId: game.gameId })
+    await displayJoined
+
+    const unrelated = await client()
+    const otherGame = new Game(
+      activeServer(),
+      randomUUID(),
+      Object.assign(createQuizz([createQuestion()]), { id: randomUUID() }),
+    )
+    Registry.getInstance().addGame(otherGame)
+    liveGames.push(otherGame)
+    const unrelatedJoined = new Promise<void>((done) => {
+      unrelated.socket.once(EVENTS.GAME.SUCCESS_JOIN, () => done())
+    })
+    unrelated.socket.emit(EVENTS.PLAYER.LOGIN, {
+      ticket: await mintJoinTicket(
+        unrelated.clientId,
+        otherGame.gameId,
+        "Other room",
+      ),
+    })
+    await unrelatedJoined
+    await barrier()
+
+    const playerCounts = members.map((): number[] => [])
+    const displayCounts: number[] = []
+    const unrelatedCounts: number[] = []
+    members.forEach((member, index) => {
+      member.socket.on(EVENTS.GAME.PLAYER_ANSWER, (count) =>
+        playerCounts[index].push(count),
+      )
+    })
+    display.socket.on(EVENTS.GAME.PLAYER_ANSWER, (count) =>
+      displayCounts.push(count),
+    )
+    unrelated.socket.on(EVENTS.GAME.PLAYER_ANSWER, (count) =>
+      unrelatedCounts.push(count),
+    )
+
+    const submit = (member: (typeof members)[number]) =>
+      member.socket.timeout(3000).emitWithAck(EVENTS.PLAYER.SELECTED_ANSWER, {
+        gameId: game.gameId,
+        data: { answerKeys: [0] },
+      })
+    expect(await submit(members[0])).toEqual({ accepted: true })
+    await barrier()
+    expect.soft(answerCounts).toEqual([1])
+    expect.soft(displayCounts).toEqual([1])
+    // The existing socket.to(room) contract excludes the submitting socket
+    // from its own progress event; its accepted ACK and WAIT status are direct.
+    expect.soft(playerCounts).toEqual([[], [1], [1]])
+    expect.soft(unrelatedCounts).toEqual([])
+
+    expect(await submit(members[1])).toEqual({ accepted: true })
+    await barrier()
+    expect.soft(answerCounts).toEqual([1, 2])
+    expect.soft(displayCounts).toEqual([1, 2])
+    // Both answering sockets still receive progress submitted by their peers.
+    expect.soft(playerCounts).toEqual([[2], [1], [1, 2]])
+    expect.soft(unrelatedCounts).toEqual([])
+    expect(
+      game
+        .getHostPresenceSnapshot()
+        .players.filter((player) => player.answeredCurrentQuestion),
+    ).toHaveLength(2)
+
+    expect(await submit(members[0])).toEqual({
+      accepted: false,
+      reason: "duplicate_answer",
+    })
+    await barrier()
+    expect.soft(answerCounts).toEqual([1, 2])
+    expect.soft(displayCounts).toEqual([1, 2])
+    expect.soft(playerCounts).toEqual([[2], [1], [1, 2]])
+    expect.soft(unrelatedCounts).toEqual([])
+  }, 40_000)
+
   it("publishes membership counts only on membership changes while answer ACKs and progress stay immediate", async () => {
     const { game, manager, members, cardinality, answerCounts } =
       await originalRoom()
