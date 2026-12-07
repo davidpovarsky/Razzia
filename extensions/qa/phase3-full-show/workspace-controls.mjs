@@ -97,6 +97,87 @@ export async function openWorkspacePanel(page, id) {
   return panel
 }
 
+// Test actual embedded controls and the canonical Studio CSS scope using the
+// same DOM primitives. This is a style-contract probe, not a full Studio login.
+export async function verifyStudioChromeContract(child) {
+  const observed = await child.evaluate(async () => {
+    const scope = document.querySelector(".studio-embedded")
+    if (!scope) throw new Error("Shared Studio chrome scope is missing")
+    const fontFaces = await document.fonts.load(
+      '450 13px "Rubik Variable"',
+      "Tadazz",
+    )
+    const root = document.createElement("div")
+    root.className = "studio-next"
+    root.style.cssText =
+      "position:fixed;left:-2000px;top:0;width:320px;visibility:hidden;pointer-events:none;"
+    const panel = document.createElement("div")
+    panel.className = "editor-workspace-panel native-editor-fields"
+    root.append(panel)
+    document.body.append(root)
+    const properties = [
+      "backgroundColor",
+      "color",
+      "borderTopColor",
+      "borderTopWidth",
+      "borderTopLeftRadius",
+      "fontFamily",
+      "fontSize",
+      "fontWeight",
+      "lineHeight",
+      "paddingTop",
+      "paddingLeft",
+      "opacity",
+    ]
+    const sample = (element) => {
+      const style = getComputedStyle(element)
+      return Object.fromEntries(properties.map((key) => [key, style[key]]))
+    }
+    try {
+      const fields = [
+        "full-show-title",
+        "full-show-question-text",
+        "full-show-apply-title",
+      ]
+      const controls = Object.fromEntries(
+        fields.map((id) => {
+          const actual = scope.querySelector('[data-testid="' + id + '"]')
+          if (!actual) throw new Error("Missing control: " + id)
+          const reference = actual.cloneNode(true)
+          reference.removeAttribute("data-testid")
+          reference.removeAttribute("id")
+          panel.append(reference)
+          return [id, { actual: sample(actual), reference: sample(reference) }]
+        }),
+      )
+      return {
+        controls,
+        palette: getComputedStyle(scope).getPropertyValue("--sn-violet").trim(),
+        fontLoaded: fontFaces.some((face) => face.status === "loaded"),
+        fontFamily: getComputedStyle(scope).fontFamily,
+      }
+    } finally {
+      root.remove()
+    }
+  })
+  assert.equal(observed.palette, "#7151d3")
+  assert(observed.fontLoaded, JSON.stringify(observed))
+  assert.match(observed.fontFamily, /Rubik Variable/u)
+  for (const [id, result] of Object.entries(observed.controls)) {
+    assert.deepEqual(
+      result.actual,
+      result.reference,
+      id + " shared Studio CSS parity",
+    )
+  }
+  assert.equal(
+    observed.controls["full-show-apply-title"].actual.backgroundColor,
+    "rgb(113, 81, 211)",
+  )
+  assert.equal(observed.controls["full-show-title"].actual.fontSize, "13px")
+  return observed
+}
+
 // Scoped development proof using the real issuer, MCP client and AppBridge.
 // No authored changes, live votes or native-save responses are fabricated here.
 export async function verifyWorkspaceControls({
@@ -201,6 +282,7 @@ export async function verifyWorkspaceControls({
   )
 
   const layout = []
+  let studioChrome = null
   for (const [width, height] of [
     [320, 640],
     [390, 844],
@@ -299,6 +381,13 @@ export async function verifyWorkspaceControls({
       )
 
       if (wide && id === "edit") {
+        studioChrome = await verifyStudioChromeContract(child)
+        await page.screenshot({
+          path: path.join(
+            evidence,
+            `${engine}-${theme}-studio-chrome-wide.png`,
+          ),
+        })
         assert.equal(await panel.getAttribute("data-docked"), "true")
         assert(await panel.isVisible())
 
@@ -319,6 +408,15 @@ export async function verifyWorkspaceControls({
       )
 
       if (id === "edit") {
+        studioChrome = await verifyStudioChromeContract(child)
+        if (width === 390) {
+          await page.screenshot({
+            path: path.join(
+              evidence,
+              `${engine}-${theme}-studio-chrome-narrow.png`,
+            ),
+          })
+        }
         const title = iframe.getByTestId("full-show-title")
         const originalTitle = await title.inputValue()
         await title.fill(`${originalTitle} unsaved`)
@@ -423,6 +521,7 @@ export async function verifyWorkspaceControls({
     localAnswerPreservesZeroVotes: true,
     drawerStateAndFocusPreserved: true,
     draftUnchanged: true,
+    studioChrome,
     layout,
   }
 }

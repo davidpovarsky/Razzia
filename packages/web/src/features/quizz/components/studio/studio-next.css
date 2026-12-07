@@ -1,5 +1,5 @@
 /* Studio chrome is scoped here; game theme artwork and renderer styles stay independent. */
-.studio-next {
+:is(.studio-next, .studio-embedded) {
   --sn-workspace: #f7f7fb;
   --sn-surface: #ffffff;
   --sn-muted: #f0edf6;
@@ -30,7 +30,7 @@
   min-width: 0;
   overflow: hidden;
 }
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(
     .ux-editor-header,
     .editor-workspace-panel,
@@ -64,7 +64,7 @@ body:has(.studio-next)
 }
 
 /* Header: the document and its actions, followed by a quiet navigation row. */
-.studio-next .ux-editor-header {
+:is(.studio-next, .studio-embedded) .ux-editor-header {
   background: var(--sn-surface);
   color: var(--sn-ink);
   border-bottom: 1px solid var(--sn-line);
@@ -177,7 +177,7 @@ body:has(.studio-next)
 }
 
 /* Controls share size, corner radius and focus behavior across panels and portals. */
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(
     .ux-editor-header,
     .editor-workspace-panel,
@@ -208,7 +208,8 @@ body:has(.studio-next)
   border-radius: var(--sn-radius, 8px);
   line-height: 1.35;
 }
-.studio-next :is(.ux-editor-primary, .ux-editor-secondary),
+:is(.studio-next, .studio-embedded)
+  :is(.ux-editor-primary, .ux-editor-secondary),
 .studio-next-catalogue :is(.ux-editor-primary, .ux-editor-secondary) {
   min-height: 34px;
   padding: 8px 12px;
@@ -221,36 +222,37 @@ body:has(.studio-next)
     border-color 120ms ease,
     box-shadow 120ms ease;
 }
-.studio-next .ux-editor-primary,
+:is(.studio-next, .studio-embedded) .ux-editor-primary,
 .studio-next-catalogue .ux-editor-primary {
   background: var(--sn-violet);
   color: #fff;
   border-color: var(--sn-violet);
 }
-.studio-next .ux-editor-primary:hover:not(:disabled),
+:is(.studio-next, .studio-embedded) .ux-editor-primary:hover:not(:disabled),
 .studio-next-catalogue .ux-editor-primary:hover:not(:disabled) {
   background: var(--sn-violet-hover);
   border-color: var(--sn-violet-hover);
   filter: none;
 }
-.studio-next .ux-editor-secondary,
+:is(.studio-next, .studio-embedded) .ux-editor-secondary,
 .studio-next-catalogue .ux-editor-secondary {
   background: #fff;
   border-color: var(--sn-line);
   color: #4e4265;
 }
-.studio-next .ux-editor-secondary:hover:not(:disabled),
+:is(.studio-next, .studio-embedded) .ux-editor-secondary:hover:not(:disabled),
 .studio-next-catalogue .ux-editor-secondary:hover:not(:disabled) {
   background: var(--sn-workspace);
   border-color: #bcaed4;
   filter: none;
 }
-.studio-next :is(.ux-editor-primary, .ux-editor-secondary):disabled {
+:is(.studio-next, .studio-embedded)
+  :is(.ux-editor-primary, .ux-editor-secondary):disabled {
   opacity: 0.48;
   filter: none;
   cursor: not-allowed;
 }
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(
     .editor-workspace-panel,
     .ux-editor-header,
@@ -263,7 +265,7 @@ body:has(.studio-next)
   outline: 2px solid var(--sn-violet, #7151d3);
   outline-offset: 3px;
 }
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(.native-editor-fields, .scene-config-panel, .studio-next-sample-card)
   :is(
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -282,23 +284,25 @@ body:has(.studio-next)
   line-height: 1.55;
   padding: 9px 11px;
 }
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(.native-editor-fields, .scene-config-panel, .studio-next-sample-card)
   :is(input, textarea, select)[aria-invalid="true"] {
   border-color: var(--sn-danger);
   background: #fff8fa;
 }
-.studio-next :is(.native-editor-fields, .scene-config-panel) button {
+:is(.studio-next, .studio-embedded)
+  :is(.native-editor-fields, .scene-config-panel)
+  button {
   max-width: 100%;
 }
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(.native-editor-fields, .scene-config-panel)
   :is(label, legend) {
   font-size: 12px;
   font-weight: 550;
   line-height: 1.5;
 }
-.studio-next
+:is(.studio-next, .studio-embedded)
   :is(.native-editor-fields, .scene-config-panel)
   input[type="range"] {
   accent-color: var(--sn-violet);
@@ -351,7 +355,7 @@ body:has(.studio-next)
 }
 
 /* Three-part workspace with fixed viewport and independent panel scrolling. */
-.studio-next .editor-workspace {
+:is(.studio-next, .studio-embedded) .editor-workspace {
   --workspace-surface: #fff;
   --workspace-ink: #272231;
   --workspace-muted: #e4deec;
@@ -367,26 +371,27 @@ body:has(.studio-next)
 .studio-next .editor-workspace[data-layout="wide"] .editor-workspace-rail {
   display: none;
 }
-.studio-next .editor-workspace-panel[data-docked="true"] {
+:is(.studio-next, .studio-embedded)
+  .editor-workspace-panel[data-docked="true"] {
   margin: 0;
   border-block: 0;
   border-radius: 0;
   box-shadow: none;
 }
-.studio-next .editor-workspace-panel {
+:is(.studio-next, .studio-embedded) .editor-workspace-panel {
   border-color: var(--sn-line);
   background: var(--sn-surface);
 }
-.studio-next .editor-workspace-panel-heading {
+:is(.studio-next, .studio-embedded) .editor-workspace-panel-heading {
   min-height: 48px;
   padding: 10px 15px;
   border-color: var(--sn-line);
   font-size: 13px;
 }
-.studio-next .editor-workspace-panel-heading strong {
+:is(.studio-next, .studio-embedded) .editor-workspace-panel-heading strong {
   font-weight: 650;
 }
-.studio-next .editor-workspace-panel-body {
+:is(.studio-next, .studio-embedded) .editor-workspace-panel-body {
   padding: 14px;
   scrollbar-color: #d3cadd transparent;
 }
@@ -398,39 +403,41 @@ body:has(.studio-next)
   overflow: hidden;
   padding: 14px 14px 0;
 }
-.studio-next .editor-workspace-canvas {
+:is(.studio-next, .studio-embedded) .editor-workspace-canvas {
   padding: clamp(12px, 1.6vw, 26px);
   background-image: radial-gradient(#ded9e9 0.7px, transparent 0.7px);
   background-size: 14px 14px;
 }
-.studio-next .editor-workspace-toolbar {
+:is(.studio-next, .studio-embedded) .editor-workspace-toolbar {
   padding: 9px 14px;
   border-bottom: 1px solid var(--sn-line);
 }
-.studio-next .editor-workspace-rail {
+:is(.studio-next, .studio-embedded) .editor-workspace-rail {
   border-color: var(--sn-line);
   background: #fff;
   padding: 8px 3px;
 }
-.studio-next .editor-workspace-toggle {
+:is(.studio-next, .studio-embedded) .editor-workspace-toggle {
   border-radius: 8px;
   background: #f7f7fb;
   color: var(--sn-subtle);
 }
-.studio-next .editor-workspace-toggle[aria-expanded="true"] {
+:is(.studio-next, .studio-embedded)
+  .editor-workspace-toggle[aria-expanded="true"] {
   background: var(--sn-selection);
   color: var(--sn-violet);
   border-color: #c3b3e8;
 }
-.studio-next .editor-workspace-panel:not([data-docked="true"]) {
+:is(.studio-next, .studio-embedded)
+  .editor-workspace-panel:not([data-docked="true"]) {
   border-radius: 12px;
   box-shadow: 0 16px 50px rgb(39 34 49 / 20%);
 }
-.studio-next .editor-workspace-scrim {
+:is(.studio-next, .studio-embedded) .editor-workspace-scrim {
   background: rgb(27 21 41 / 30%);
   backdrop-filter: blur(2px);
 }
-.studio-next .editor-workspace-close {
+:is(.studio-next, .studio-embedded) .editor-workspace-close {
   min-width: 34px;
   min-height: 34px;
   padding: 6px;
@@ -438,8 +445,8 @@ body:has(.studio-next)
   background: var(--sn-workspace);
   color: var(--sn-subtle);
 }
-.studio-next .native-editor-fields,
-.studio-next .scene-config-panel {
+:is(.studio-next, .studio-embedded) .native-editor-fields,
+:is(.studio-next, .studio-embedded) .scene-config-panel {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -458,18 +465,18 @@ body:has(.studio-next)
   min-width: 0;
   overflow-x: auto;
 }
-.studio-next .ux-advanced-options {
+:is(.studio-next, .studio-embedded) .ux-advanced-options {
   border-top: 1px solid var(--sn-line);
   min-width: 0;
 }
-.studio-next .ux-advanced-options > summary {
+:is(.studio-next, .studio-embedded) .ux-advanced-options > summary {
   cursor: pointer;
   padding: 13px 0;
   color: #58496d;
   font-size: 12px;
   font-weight: 600;
 }
-.studio-next .ux-advanced-content {
+:is(.studio-next, .studio-embedded) .ux-advanced-content {
   display: flex;
   min-width: 0;
   flex-direction: column;

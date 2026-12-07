@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 import { EditorWorkspace } from "../../presentation/editor-workspace"
 import { PresentationControls } from "../../platform-ui"
+import { Select as StudioFieldSelect } from "../../platform-ui/fields"
 import { restoreNativeCspConfiguration } from "../../presentation/show-library-preview/renderer-csp-admission.ts"
 import { App } from "@modelcontextprotocol/ext-apps"
 import { createRoot, type Root } from "react-dom/client"
@@ -47,6 +48,8 @@ import { FullShowSaveV3 } from "./full-show-save.tsx"
 import { FullShowNativeStageV3 } from "./full-show-stage.tsx"
 import { createWidgetI18n, locales } from "./i18n.ts"
 import "./widget.css"
+import "../../../../packages/web/src/features/quizz/components/studio/studio-next.css"
+import "./full-show-studio-layout.css"
 
 declare const __TADAZZ_FULL_SHOW_BUILD_ID__: string
 restoreNativeCspConfiguration()
@@ -701,35 +704,31 @@ function FullShowWidget() {
   }
 
   const displayControls = frame ? (
-    <div className="widget-toolbar widget-display-options">
-      <label>
-        {t("aspectRatio")}
-        <select
-          data-testid="full-show-aspect"
-          value={aspect}
-          onChange={(event) =>
-            setAspect(event.target.value === "4 / 3" ? "4 / 3" : "16 / 9")
-          }
-        >
-          <option value="16 / 9">16:9</option>
-          <option value="4 / 3">4:3</option>
-        </select>
-      </label>
-      <label>
-        {t("language")}
-        <select
-          data-testid="full-show-language"
-          disabled={!canCall || manualBusy}
-          value={frame.inventory.context.locale}
-          onChange={(event) =>
-            void previewDisplayPreferences({ locale: event.target.value })
-          }
-        >
-          {locales.map((locale) => (
-            <option key={locale}>{locale}</option>
-          ))}
-        </select>
-      </label>
+    <div className="widget-toolbar widget-display-options native-editor-fields">
+      <StudioFieldSelect
+        label={t("aspectRatio")}
+        data-testid="full-show-aspect"
+        value={aspect}
+        onChange={(event) =>
+          setAspect(event.target.value === "4 / 3" ? "4 / 3" : "16 / 9")
+        }
+      >
+        <option value="16 / 9">16:9</option>
+        <option value="4 / 3">4:3</option>
+      </StudioFieldSelect>
+      <StudioFieldSelect
+        label={t("language")}
+        data-testid="full-show-language"
+        disabled={!canCall || manualBusy}
+        value={frame.inventory.context.locale}
+        onChange={(event) =>
+          void previewDisplayPreferences({ locale: event.target.value })
+        }
+      >
+        {locales.map((locale) => (
+          <option key={locale}>{locale}</option>
+        ))}
+      </StudioFieldSelect>
       <label className="widget-checkbox-label">
         <input
           data-testid="full-show-reduce-motion"
@@ -748,7 +747,7 @@ function FullShowWidget() {
     </div>
   ) : null
   const saveControls = (
-    <div className="widget-save-panel">
+    <div className="widget-save-panel native-editor-fields">
       {current.selected && (
         <FullShowSaveV3
           key={`${current.selected.draftId}:${current.selected.expectedRevision}`}
@@ -760,6 +759,7 @@ function FullShowWidget() {
       )}
       {pendingMutation && (
         <NativeButton
+          className="ux-editor-primary"
           classNameContent="contents"
           data-control-source="razzia"
           type="button"
@@ -808,12 +808,12 @@ function FullShowWidget() {
 
   return (
     <main
-      className="widget-shell widget-workspace-shell"
+      className="widget-shell widget-workspace-shell studio-embedded"
       data-testid="full-show-widget"
       dir={i18n.dir()}
       lang={i18n.language}
     >
-      <header className="widget-workspace-header">
+      <header className="widget-workspace-header ux-editor-header">
         <div className="widget-heading">
           <h1 title={frame?.inventory.title ?? t("title")}>
             {frame?.inventory.title ?? t("title")}
@@ -822,6 +822,7 @@ function FullShowWidget() {
         </div>
         <div className="widget-header-actions">
           <NativeButton
+            className="ux-editor-secondary"
             classNameContent="contents"
             data-control-source="razzia"
             type="button"
@@ -835,6 +836,7 @@ function FullShowWidget() {
           </NativeButton>
           {canExpand && (
             <NativeButton
+              className="ux-editor-secondary"
               classNameContent="contents"
               data-control-source="razzia"
               type="button"
@@ -896,6 +898,7 @@ function FullShowWidget() {
                           })}
                         </p>
                         <NativeButton
+                          className="ux-editor-secondary"
                           classNameContent="contents"
                           data-control-source="razzia"
                           type="button"
