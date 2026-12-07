@@ -1,5 +1,6 @@
 import {
   getExtensionResources,
+  getSiteResources,
   registerHostLocaleAdditions,
 } from "@razzia/extensions/locales"
 import i18n, { type Resource, type ResourceKey } from "i18next"
@@ -32,6 +33,12 @@ registerHostLocaleAdditions(resources)
 for (const [lang, nsMap] of Object.entries(extensionResources)) {
   resources[lang] ??= {}
   resources[lang].extensions = nsMap.extensions
+}
+
+// Native routes use this namespace independently of the optional website entry.
+for (const [language, namespaces] of Object.entries(getSiteResources())) {
+  resources[language] ??= {}
+  resources[language].tadazzSite = namespaces.tadazzSite
 }
 
 i18n.on("languageChanged", syncDocumentLanguage)
