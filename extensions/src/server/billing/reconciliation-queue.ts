@@ -16,7 +16,9 @@ export class ReconciliationQueue {
       intent_id TEXT PRIMARY KEY REFERENCES billing_intents(id),
       tenant_id TEXT NOT NULL, provider TEXT NOT NULL, turn INTEGER NOT NULL);
       CREATE INDEX IF NOT EXISTS billing_reconciliation_turn
-      ON billing_reconciliation_queue(tenant_id,provider,turn);`)
+      ON billing_reconciliation_queue(tenant_id,provider,turn);
+      CREATE INDEX IF NOT EXISTS billing_intents_reconciliation
+      ON billing_intents(tenant_id,completed,created_at,id);`)
   }
 
   take(tenantId: string, provider: Provider): PendingIntent[] {
@@ -33,23 +35,13 @@ export class ReconciliationQueue {
           : "i.price_id LIKE 'prod_%'"
       const arrivals = this.db.sql
         .prepare(
-          `SELECT i.id FROM billing_intents i WHERE i.tenant_id=? AND i.completed=0
+          `SELECT i.id,i.transaction_id FROM billing_intents i WHERE i.tenant_id=? AND i.completed=0
           AND ${ownership}
           AND NOT EXISTS (SELECT 1 FROM billing_reconciliation_queue q WHERE q.intent_id=i.id)
-          ORDER BY i.created_at,i.id`,
+          ORDER BY i.created_at,i.id LIMIT 20`,
         )
-        .all(tenantId) as Array<{ id: string }>
-      const append = this.db.sql.prepare(
-        "INSERT INTO billing_reconciliation_queue(intent_id,tenant_id,provider,turn) VALUES (?,?,?,?)",
-      )
-
-      // New arrivals join behind pending turns; they cannot postpone existing work.
-      for (const row of arrivals) {
-        turn += 1
-        append.run(row.id, tenantId, provider, turn)
-      }
-
-      const rows = this.db.sql
+        .all(tenantId) as unknown as PendingIntent[]
+      const pending = this.db.sql
         .prepare(
           `SELECT i.id,i.transaction_id FROM billing_reconciliation_queue q
           JOIN billing_intents i ON i.id=q.intent_id
@@ -57,15 +49,27 @@ export class ReconciliationQueue {
           ORDER BY q.turn LIMIT 20`,
         )
         .all(tenantId, provider, tenantId) as unknown as PendingIntent[]
+
+      // Both pools progress under continued arrivals or persistent failures.
+      // Unused slots transfer to the other pool, keeping at most twenty intents.
+      const freshCount = Math.min(
+        arrivals.length,
+        Math.max(10, 20 - pending.length),
+      )
+      const rows = [
+        ...pending.slice(0, 20 - freshCount),
+        ...arrivals.slice(0, freshCount),
+      ]
       const rotate = this.db.sql.prepare(
-        "UPDATE billing_reconciliation_queue SET turn=? WHERE intent_id=?",
+        `INSERT INTO billing_reconciliation_queue(intent_id,tenant_id,provider,turn)
+        VALUES (?,?,?,?) ON CONFLICT(intent_id) DO UPDATE SET turn=excluded.turn`,
       )
 
-      // Advance before I/O, including failed attempts. Restart preserves progress;
-      // one uncertain provider response cannot monopolize each bounded cycle.
+      // Only selected intents gain metadata. Advance before I/O so a restart or
+      // uncertain provider response cannot repeatedly monopolize the same slots.
       for (const row of rows) {
         turn += 1
-        rotate.run(turn, row.id)
+        rotate.run(row.id, tenantId, provider, turn)
       }
 
       return rows

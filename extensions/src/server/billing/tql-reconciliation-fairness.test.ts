@@ -4,6 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { BillingService } from "./service"
+import { ReconciliationQueue } from "./reconciliation-queue"
 import { readBillingConfig } from "./config"
 import {
   configureRecoveryBilling,
@@ -315,3 +316,124 @@ it("keeps independent twenty-intent turns for simultaneous Stripe and Creem queu
     expect(second.ids).toContain(entry.intentId)
   }
 })
+
+// A deterministic ledger backlog fixture exercises scheduler work, not PSP acceptance.
+it("bounds scheduling metadata for ten thousand accumulated pending intents", async () => {
+  const f = fixture("creem")
+  const tenant = randomUUID()
+  const original = await f.create(tenant)
+  const { database } = f.current()
+  const seed = database.sql.prepare(
+    `INSERT INTO billing_intents(id,tenant_id,plan_json,price_id,currency,created_at,source_quiz_id)
+     SELECT ?,tenant_id,plan_json,price_id,currency,created_at+?,? FROM billing_intents WHERE id=?`,
+  )
+  database.transaction(() => {
+    for (let index = 1; index <= 10000; index += 1) {
+      seed.run(
+        index.toString(16).padStart(64, "0"),
+        index,
+        `backlog-quiz-${index}`,
+        original.intentId,
+      )
+    }
+  })
+  const readSizes: number[] = []
+  const prepare = database.sql.prepare.bind(database.sql)
+  vi.spyOn(database.sql, "prepare").mockImplementation((sql) => {
+    const statement = prepare(sql)
+    const read = statement.all.bind(statement)
+    vi.spyOn(statement, "all").mockImplementation((...parameters) => {
+      const rows = read(...parameters)
+      readSizes.push(rows.length)
+
+      return rows
+    })
+
+    return statement
+  })
+  const queue = new ReconciliationQueue(database)
+  const started = performance.now()
+  const first = queue.take(tenant, "creem")
+  const firstMs = performance.now() - started
+  const firstMetadata = database.sql
+    .prepare("SELECT COUNT(*) AS n FROM billing_reconciliation_queue")
+    .get()?.n
+  expect(first).toHaveLength(20)
+  expect(firstMetadata).toBe(20)
+  expect(Math.max(0, ...readSizes)).toBeLessThanOrEqual(20)
+  const secondStarted = performance.now()
+  const second = queue.take(tenant, "creem")
+  const secondMs = performance.now() - secondStarted
+  const secondMetadata = database.sql
+    .prepare("SELECT COUNT(*) AS n FROM billing_reconciliation_queue")
+    .get()?.n
+  expect(second).toHaveLength(20)
+  expect(secondMetadata).toBe(30)
+  expect(Math.max(0, ...readSizes)).toBeLessThanOrEqual(20)
+  expect(
+    second.filter((row) => first.some((prior) => prior.id === row.id)),
+  ).toHaveLength(10)
+  console.info(
+    "TQL_BACKLOG_SCHEDULER",
+    JSON.stringify({
+      pending: 10001,
+      firstMs,
+      secondMs,
+      firstMetadata,
+      secondMetadata,
+      readSizes,
+    }),
+  )
+  expect(
+    database.sql.prepare("SELECT COUNT(*) AS n FROM billing_purchases").get()
+      ?.n,
+  ).toBe(0)
+})
+
+describe.each(["stripe", "creem"] as const)(
+  "TQL continued arrivals — %s, synthetic PSP",
+  (selected) => {
+    it("progresses both fresh checkouts and prior failures while arrivals continue", async () => {
+      const f = fixture(selected)
+      const tenant = randomUUID()
+      const delayed = []
+      // oxlint-disable no-await-in-loop -- Real sequential isolated service operations, respecting the creation throttle.
+      for (let index = 0; index < 25; index += 1) {
+        delayed.push(await f.create(tenant, true))
+      }
+      await f.sync(tenant)
+      const delayedIds = new Set(delayed.map((entry) => entry.intentId))
+      const later = []
+      const seenDelayed = new Set<string>()
+      for (let cycle = 0; cycle < 4; cycle += 1) {
+        for (let arrival = 0; arrival < 12; arrival += 1) {
+          later.push(await f.create(tenant))
+        }
+        const priorCompleted = later.filter((entry) =>
+          f.completed(entry.intentId),
+        ).length
+        const result = await f.sync(tenant)
+        const oldAttempts = result.ids.filter((id) => delayedIds.has(id))
+        expect(oldAttempts.length).toBeGreaterThanOrEqual(10)
+        for (const id of oldAttempts) {
+          seenDelayed.add(id)
+        }
+        expect(
+          later.filter((entry) => f.completed(entry.intentId)).length,
+        ).toBeGreaterThan(priorCompleted)
+      }
+      expect(seenDelayed.size).toBe(25)
+      await f.sync(tenant)
+      await f.sync(tenant)
+      // oxlint-enable no-await-in-loop
+      expect(later.every((entry) => f.completed(entry.intentId))).toBe(true)
+      expect(delayed.some((entry) => f.completed(entry.intentId))).toBe(false)
+      expect(
+        f
+          .current()
+          .database.sql.prepare("SELECT COUNT(*) AS n FROM billing_purchases")
+          .get()?.n,
+      ).toBe(48)
+    })
+  },
+)
