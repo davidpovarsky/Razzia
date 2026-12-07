@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "84f0c9a09a5082674fa07e42a23384efa8440fcf",
+  "steps": [
+    {
+      "name": "socket20",
+      "argv": [
+        "node",
+        "scripts/qa/socket_load.mjs",
+        "20",
+        "/mnt/development/projects/tadazz-tql-infra-lint-20261207/docs/quality-lab/evidence/typed-lint/socket20"
+      ],
+      "startedEpoch": 1796602693.3984559,
+      "finishedEpoch": 1796602732.2280116,
+      "returncode": 0,
+      "runnerStatus": "COMPLETED"
+    },
+    {
+      "name": "store400",
+      "argv": [
+        "node",
+        "--import",
+        "./extensions/node_modules/tsx/dist/loader.mjs",
+        "scripts/qa/activity_store_lab.ts",
+        "--output-dir",
+        "/mnt/development/projects/tadazz-tql-infra-lint-20261207/docs/quality-lab/evidence/typed-lint/store400",
+        "400"
+      ],
+      "startedEpoch": 1796602732.2285764,
+      "finishedEpoch": 1796602743.0523415,
+      "returncode": 0,
+      "runnerStatus": "COMPLETED"
+    }
+  ]
+}
