@@ -943,6 +943,11 @@ test("native overlays preserve saved geometry while allowing selection, style ed
   await expect(opacity).toHaveValue("0")
   await closeDrawer()
   await expectRetainedPosition()
+  // A selected hidden layer is intentionally shown as an editor ghost.
+  // Deselect using the native canvas before asserting actual transparency.
+  await stage.getByTestId("cinematic-layer-stack-opening").click({
+    position: { x: 8, y: 8 },
+  })
   await expect(overlay).toHaveCSS("opacity", "0")
   await saveStudioQuiz(page, game.quizId)
   const transparentOverlay = await readSavedOverlay()
@@ -952,6 +957,10 @@ test("native overlays preserve saved geometry while allowing selection, style ed
   await page.reload()
   await selectSavedOverlay()
   await expectRetainedPosition()
+  await stage.getByTestId("cinematic-layer-stack-opening").click({
+    position: { x: 8, y: 8 },
+  })
+  await expect(overlay).toHaveCSS("opacity", "0")
   await openPanel("edit")
   await expect(opacity).toHaveValue("0")
   await expect(width).toHaveValue("42")
