@@ -210,3 +210,7 @@ Its gate is explicitly about original protocol functionality. The full
 rendered-browser load and commercial/provider capacity remain distinct
 acceptance gaps. The open responsiveness finding is not closed by adding
 this gate.
+
+## Subsequent type-check scope correction
+
+The archived web command using packages/web/tsconfig.json targeted an umbrella with files:[] and did not check its references. Its historical zero exit is preserved but is not full web source acceptance. The actual app and Node leaf projects were subsequently checked explicitly, alongside extensions and socket, and passed on the fixture-alignment source. [The follow-up report and original receipts](fixture-shutdown.md) record the exact commands and scope.

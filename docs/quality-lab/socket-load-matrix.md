@@ -124,3 +124,7 @@ Responsiveness remains a distinct P1: at five rooms of 250, p95 ACK plus duplica
 [The machine-readable matrix index](evidence/socket-matrix-20261207/matrix-index.json) records the four scenario IDs, expected and observed outcomes, source/config/toolchain and remaining gaps. [The original evidence manifest](evidence/socket-matrix-20261207/manifest.json) records every archived raw receipt, NDJSON sample, server log, wrapper result, initial validation failure and independent review with stored and decoded SHA-256 hashes. No raw receipt was rewritten to correct wording or replace an earlier result.
 
 The source interface and verifier are in commits 40ca1bb2a6790de273965b8f3dce659769ce9716 and be4d511b66dff4f9882eb3baacae6789892d6f05. Root integration and CI acceptance are owned separately; these local results do not authorize release.
+
+## Post-alignment retest
+
+The fixture lifecycle alignment passed its real SIGTERM/SIGINT regression and deliberate fault control. The unchanged five-by-250 retest still failed the five-second shutdown guard. [The follow-up report](fixture-shutdown.md) preserves the second failure, 10-second response measurements, exact source and the remaining signal-starvation inference. This original checkpoint remains three PASS / one FAIL; no raw evidence was replaced.
