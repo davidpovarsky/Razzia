@@ -886,6 +886,10 @@ test("native overlays preserve saved geometry while allowing selection, style ed
   )
   await page.mouse.up()
   await expectRetainedPosition()
+  // Releasing on the canvas background intentionally clears selection.
+  // Select the original native button with Enter before editing its style.
+  await overlay.focus()
+  await overlay.press("Enter")
   await expect(
     overlay.getByTestId("cinematic-overlay-handle-native-edit-overlay"),
   ).toBeVisible()
