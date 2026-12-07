@@ -845,6 +845,32 @@ test("native overlays preserve saved geometry while allowing selection, style ed
     await page.getByTestId("studio-preview-scrub-slider").fill("1000")
     await closeDrawer()
   }
+  const readSavedOverlay = async () => {
+    const saved = await request.get(`/api/extensions/quizzes/${game.quizId}`, {
+      headers: { Authorization: `Bearer ${game.token}` },
+    })
+    expect(saved.status()).toBe(200)
+    const { extras } = (await saved.json()) as {
+      extras: import("../../../extensions/src/core").QuizExtrasV2
+    }
+    const scenes = extras.scenes as Record<
+      string,
+      {
+        kind: string
+        overlayAnimations?: Array<
+          import("../../../extensions/src/core").CinematicOverlayAnimation
+        >
+      }
+    >
+    const overlays = Object.values(scenes)
+      .filter((scene) => scene.kind === "opening")
+      .flatMap((scene) => scene.overlayAnimations ?? [])
+      .filter((item) => item.id === "native-edit-overlay")
+    expect(overlays).toHaveLength(1)
+    const [savedOverlay] = overlays
+
+    return savedOverlay
+  }
   // Studio V5 approval 1221110857236226 item 7 removes every position
   // authoring path while preserving geometry already stored in old games.
   await page.goto(`/manager/quizz/${game.quizId}`)
@@ -910,6 +936,25 @@ test("native overlays preserve saved geometry while allowing selection, style ed
   await expect(rotation).toHaveValue("15")
   await label.fill("Geometry preserved layer")
   await width.fill("42")
+  await expect(opacity).toHaveValue("100")
+  await opacity.fill("")
+  await expect(opacity).toHaveValue("100")
+  await opacity.fill("0")
+  await expect(opacity).toHaveValue("0")
+  await closeDrawer()
+  await expectRetainedPosition()
+  await expect(overlay).toHaveCSS("opacity", "0")
+  await saveStudioQuiz(page, game.quizId)
+  const transparentOverlay = await readSavedOverlay()
+  expect(transparentOverlay.opacity).toBe(0)
+  expect(transparentOverlay.position).toEqual(SAVED_OVERLAY_POSITION)
+  expect(transparentOverlay.rotationDeg).toBe(15)
+  await page.reload()
+  await selectSavedOverlay()
+  await expectRetainedPosition()
+  await openPanel("edit")
+  await expect(opacity).toHaveValue("0")
+  await expect(width).toHaveValue("42")
   await opacity.fill("70")
   await closeDrawer()
   await expectRetainedPosition()
@@ -921,28 +966,7 @@ test("native overlays preserve saved geometry while allowing selection, style ed
     0,
   )
   await saveStudioQuiz(page, game.quizId)
-  const saved = await request.get(`/api/extensions/quizzes/${game.quizId}`, {
-    headers: { Authorization: `Bearer ${game.token}` },
-  })
-  expect(saved.status()).toBe(200)
-  const { extras } = (await saved.json()) as {
-    extras: import("../../../extensions/src/core").QuizExtrasV2
-  }
-  const scenes = extras.scenes as Record<
-    string,
-    {
-      kind: string
-      overlayAnimations?: Array<
-        import("../../../extensions/src/core").CinematicOverlayAnimation
-      >
-    }
-  >
-  const overlays = Object.values(scenes)
-    .filter((scene) => scene.kind === "opening")
-    .flatMap((scene) => scene.overlayAnimations ?? [])
-    .filter((item) => item.id === "native-edit-overlay")
-  expect(overlays).toHaveLength(1)
-  const [savedOverlay] = overlays
+  const savedOverlay = await readSavedOverlay()
   const assertSavedPosition = (position: unknown) =>
     deepStrictEqual(
       position,
@@ -987,6 +1011,9 @@ test("native overlays preserve saved geometry while allowing selection, style ed
         savedRotationDeg: savedOverlay.rotationDeg,
         keyboardAndPointerMovedGeometry: false,
         actualSaveAndReload: true,
+        zeroOpacitySavedAndReloaded: true,
+        zeroOpacityObserved: transparentOverlay.opacity,
+        emptyOpacityInputDefaultsToPercent: 100,
         serializedPositionNegativeControlsDetected: 3,
         physicalSafari: false,
       },

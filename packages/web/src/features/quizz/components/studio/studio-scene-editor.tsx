@@ -1,4 +1,5 @@
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
+import { overlayOpacityFromPercent } from "./studio-overlay-settings"
 import {
   StudioCanvasEditor,
   StudioPreviewAdmission,
@@ -2357,15 +2358,10 @@ export const StudioSceneEditor = () => {
                                     step={5}
                                     value={Math.round(ov.opacity * 100)}
                                     onChange={(e) => {
-                                      const pct = Math.max(
-                                        0,
-                                        Math.min(
-                                          100,
-                                          Number(e.target.value) || 100,
-                                        ),
-                                      )
                                       handleUpdateOverlay(ov.id, {
-                                        opacity: Number((pct / 100).toFixed(2)),
+                                        opacity: overlayOpacityFromPercent(
+                                          e.currentTarget.valueAsNumber,
+                                        ),
                                       })
                                     }}
                                     variant="sm"
