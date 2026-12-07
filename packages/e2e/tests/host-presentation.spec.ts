@@ -1,3 +1,4 @@
+import { getLegacyManagerToken } from "../utils/seed-legacy-manager"
 import { expect, test } from "@playwright/test"
 import fs from "node:fs"
 import { join } from "node:path"
@@ -111,10 +112,7 @@ test("same-window host presentation hides manager UI and controls authoritative 
     overrides: {},
   }
   extras.defaults.advanceMode = "manual"
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  const { token } = (await login.json()) as { token: string }
+  const token = await getLegacyManagerToken(request)
   const save = await request.post("/api/extensions/quizzes", {
     headers: { Authorization: `Bearer ${token}` },
     data: { quizz, extras },

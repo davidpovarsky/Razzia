@@ -1,3 +1,4 @@
+import { getLegacyManagerToken } from "../utils/seed-legacy-manager"
 import {
   expect,
   test,
@@ -107,11 +108,7 @@ async function openFixture(
     }
   }
 
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  expect(login.ok()).toBe(true)
-  const { token } = (await login.json()) as { token: string }
+  const token = await getLegacyManagerToken(request)
   const headers = { Authorization: `Bearer ${token}` }
   const saved = await request.post("/api/extensions/quizzes", {
     headers,
@@ -528,11 +525,7 @@ test("manual music expires between authored screens in the same automatic audio 
       sceneId: id,
     })
   }
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  expect(login.ok()).toBe(true)
-  const { token } = (await login.json()) as { token: string }
+  const token = await getLegacyManagerToken(request)
   const saved = await request.post("/api/extensions/quizzes", {
     headers: { Authorization: `Bearer ${token}` },
     data: { quizz, extras },

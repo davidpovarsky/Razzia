@@ -2,15 +2,33 @@ import assert from "node:assert/strict"
 import { lstatSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { basename, dirname, join, resolve } from "node:path"
-import { request, type FullConfig } from "@playwright/test"
-import { MANAGER_PASSWORD } from "./constants"
+import {
+  request,
+  type FullConfig,
+  type APIRequestContext,
+} from "@playwright/test"
+import { CONFIG_PATH, MANAGER_PASSWORD } from "./constants"
 
 const allowedOrigins = new Set([
+  "http://localhost:3000",
   "http://127.0.0.1:3170",
   "http://127.0.0.1:3190",
 ])
 
+export function usesOrdinaryManagerFixture() {
+  return process.env.TADAZZ_ORDINARY_AUTH_FIXTURE === "1"
+}
+
 function fixtureRoot() {
+  if (usesOrdinaryManagerFixture()) {
+    const root = resolve(CONFIG_PATH)
+    assert.equal(root, resolve(import.meta.dirname, "../.config"))
+    const stat = lstatSync(root)
+    assert(stat.isDirectory() && !stat.isSymbolicLink())
+
+    return root
+  }
+
   assert.equal(process.env.TADAZZ_REMOTE_QA, "1")
   const root = resolve(process.env.TADAZZ_CLEANUP_TEST_CONFIG ?? "")
   assert.equal(dirname(root), resolve(tmpdir()))
@@ -38,6 +56,7 @@ export default async function seedLegacyManager(config: FullConfig) {
   assert.equal(origins.size, 1)
   const origin = config.projects[0]?.use.baseURL
   assert(typeof origin === "string" && allowedOrigins.has(origin))
+  assert.equal(origin === "http://localhost:3000", usesOrdinaryManagerFixture())
   const root = fixtureRoot()
   const api = await request.newContext({ baseURL: origin, timeout: 20_000 })
 
@@ -85,6 +104,21 @@ export function readSeededLegacyManagerToken() {
   assert(stat.isFile() && !stat.isSymbolicLink())
   assert.equal(stat.mode & 0o777, 0o600)
   const value: unknown = JSON.parse(readFileSync(file, "utf8"))
+
+  return managerSession(value).token
+}
+
+/** Authentication is setup for these game fixtures, not their subject under test. */
+export async function getLegacyManagerToken(api: APIRequestContext) {
+  if (usesOrdinaryManagerFixture()) {
+    return readSeededLegacyManagerToken()
+  }
+
+  const login = await api.post("/api/auth/manager", {
+    data: { password: MANAGER_PASSWORD },
+  })
+  assert.equal(login.status(), 200)
+  const value: unknown = await login.json()
 
   return managerSession(value).token
 }

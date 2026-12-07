@@ -1,8 +1,12 @@
 import { expect, type Page } from "@playwright/test"
 import { BASIC_QUIZZ, MANAGER_PASSWORD } from "@razzia/e2e/utils/constants"
 import { t } from "@razzia/e2e/utils/i18n"
+import {
+  readSeededLegacyManagerToken,
+  usesOrdinaryManagerFixture,
+} from "./seed-legacy-manager"
 
-export const loginManager = async (page: Page) => {
+export const loginManagerWithPassword = async (page: Page) => {
   if (page.url().includes("/manager/config")) {
     return
   }
@@ -26,6 +30,23 @@ export const loginManager = async (page: Page) => {
     await page.getByRole("button", { name: t("common:submit") }).click()
     await expect(page).toHaveURL(/\/manager\/config$/u)
   }
+}
+
+/** Reuse the real isolated login once; never reinstall it on later navigation/logout. */
+export const loginManager = async (page: Page) => {
+  if (!usesOrdinaryManagerFixture()) {
+    return loginManagerWithPassword(page)
+  }
+
+  if (page.url().includes("/manager/config")) {
+    return
+  }
+
+  const token = readSeededLegacyManagerToken()
+  await page.goto("/manager")
+  await page.evaluate((value) => localStorage.setItem("token", value), token)
+  await page.reload()
+  await expect(page).toHaveURL(/\/manager\/config$/u)
 }
 
 /** The manager toolbar owns this value; the public stage renders its own PIN. */

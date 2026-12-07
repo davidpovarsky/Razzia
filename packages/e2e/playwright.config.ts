@@ -9,6 +9,9 @@ import { join } from "path"
 
 const root = join(import.meta.dirname, "../..")
 
+// Game/editor scenarios share one genuine login; password behavior has explicit cases.
+process.env.TADAZZ_ORDINARY_AUTH_FIXTURE = "1"
+
 if (!process.env.TEST_WORKER_INDEX) {
   fs.rmSync(CONFIG_PATH, { recursive: true, force: true })
   fs.mkdirSync(join(CONFIG_PATH, "quizz"), { recursive: true })
@@ -20,6 +23,7 @@ if (!process.env.TEST_WORKER_INDEX) {
 }
 
 export default defineConfig({
+  globalSetup: "./utils/seed-legacy-manager.ts",
   testDir: "tests",
   // These journeys require their dedicated server/account fixtures and configs.
   testIgnore: [
@@ -54,6 +58,7 @@ export default defineConfig({
         TADA_PILOT_SECRET: TZILA_PILOT_SECRET,
         JWT_SECRET: "e2e-secret-that-is-at-least-32-characters",
         GAME_SPEED: "10",
+        TADAZZ_ACCOUNTS_ENABLED: "false",
       },
     },
     {

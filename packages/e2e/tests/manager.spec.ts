@@ -1,6 +1,6 @@
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
-import { loginManager } from "@razzia/e2e/utils/manager"
+import { loginManagerWithPassword } from "@razzia/e2e/utils/manager"
 
 test("refuses a wrong manager password", async ({ page }) => {
   await page.goto("/manager")
@@ -14,14 +14,14 @@ test("refuses a wrong manager password", async ({ page }) => {
 })
 
 test("keeps the manager logged in after a reload", async ({ page }) => {
-  await loginManager(page)
+  await loginManagerWithPassword(page)
   await page.reload()
 
   await expect(page.getByText(t("manager:configurationsTitle"))).toBeVisible()
 })
 
 test("logs the manager out", async ({ page }) => {
-  await loginManager(page)
+  await loginManagerWithPassword(page)
   await page.getByRole("button", { name: t("manager:logout") }).click()
 
   await expect(page).toHaveURL(/\/manager$/u)
