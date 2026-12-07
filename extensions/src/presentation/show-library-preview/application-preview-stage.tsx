@@ -167,9 +167,48 @@ function NativeApplicationPreviewStage({
       frame.appearance?.document.editableElements,
     ],
   )
+  const celebrationResult = useMemo(() => {
+    if (
+      frame.show.defaults?.showTheme?.id !== "the-big-12" ||
+      !chapter ||
+      !card
+    ) {
+      return undefined
+    }
+
+    const remaining = frame.show.cards.slice(chapter.cardIndex + 1)
+    const afterLastQuestion = !remaining.some(
+      (next) => next.kind === "quiz" || next.kind === "survey",
+    )
+
+    if (card.kind === "leaderboard") {
+      const final =
+        afterLastQuestion &&
+        !remaining.some((next) => next.kind === "leaderboard")
+      return final ? "podium" : "leaderboard"
+    }
+    if (
+      card.kind === "animation" &&
+      card.preset === "grand-finale" &&
+      afterLastQuestion
+    ) {
+      return "winner"
+    }
+    if (card.kind === "closing") {
+      return "closing"
+    }
+    return undefined
+  }, [card, chapter, frame.show.cards, frame.show.defaults?.showTheme?.id])
+
   const activeSceneData = useMemo(
-    () => previewSampleSceneData(card?.kind, suppliedSceneData, frame.locale),
-    [card?.kind, suppliedSceneData, frame.locale],
+    () =>
+      previewSampleSceneData(
+        card?.kind,
+        suppliedSceneData,
+        frame.locale,
+        celebrationResult,
+      ),
+    [card?.kind, suppliedSceneData, frame.locale, celebrationResult],
   )
   const labels = useMemo(
     () => previewNativeLabels(frame.locale),

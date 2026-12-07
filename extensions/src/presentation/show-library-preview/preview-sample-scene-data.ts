@@ -5,11 +5,15 @@ export function previewSampleSceneData(
   kind: string | undefined,
   supplied: ActiveSceneData | null | undefined,
   locale: string,
+  celebration?: "leaderboard" | "podium" | "winner" | "closing",
 ): ActiveSceneData | null | undefined {
-  if (kind !== "leaderboard" && kind !== "closing") return supplied
-
   if (supplied?.leaderboard?.entries.length) return supplied
-
+  if (
+    celebration === "closing" ||
+    (kind !== "leaderboard" && kind !== "closing" && celebration !== "winner")
+  ) {
+    return supplied
+  }
   const sampleNames: Record<string, string> = {
     en: "Sample player",
     he: "שחקן לדוגמה",
@@ -21,13 +25,20 @@ export function previewSampleSceneData(
     tr: "Örnek oyuncu",
     vi: "Người chơi mẫu",
   }
+  const revealFromRank =
+    celebration === "podium" ? 3 : celebration === "leaderboard" ? 5 : undefined
+  const scores = [1480, 1320, 1150, 960, 830]
 
   return {
     ...supplied,
     leaderboard: {
       ...supplied?.leaderboard,
-      isFinal: kind === "closing",
-      entries: [1480, 1320, 1150, 960].map((points, index) => ({
+      isFinal:
+        kind === "closing" ||
+        celebration === "podium" ||
+        celebration === "winner",
+      ...(revealFromRank ? { revealFromRank } : {}),
+      entries: scores.slice(0, revealFromRank ?? 4).map((points, index) => ({
         rank: index + 1,
         displayName:
           (sampleNames[locale] ?? sampleNames.en) + " " + (index + 1),
