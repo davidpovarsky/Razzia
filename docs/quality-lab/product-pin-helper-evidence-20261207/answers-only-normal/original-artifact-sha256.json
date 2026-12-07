@@ -1,0 +1,160 @@
+{
+  "privateArchive": "/mnt/development/qa-evidence/tadazz-product-20261207/answers-only-fc873",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 145,
+      "sha256": "febebc9300c55212ce1e348041e4fcac3a554a149b2f2651990fb3b39d8e5edc"
+    },
+    {
+      "path": "answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/attachments/classic-long-explanation-3319129a85843110ac62bdaeca632914b14e8d0a.json",
+      "bytes": 53417,
+      "sha256": "7861d66fa3ee2a32c9fda72d86b117f653bf7d720112896c1880f8ef83f116da"
+    },
+    {
+      "path": "answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/classic-long-explanation.json",
+      "bytes": 53417,
+      "sha256": "7861d66fa3ee2a32c9fda72d86b117f653bf7d720112896c1880f8ef83f116da"
+    },
+    {
+      "path": "answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/error-context.md",
+      "bytes": 670,
+      "sha256": "0fbcc8bf51e35a32ba1220d015dc7e9d9f164b7219b7bbbcf04a24bbb9efc398"
+    },
+    {
+      "path": "answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/trace.zip",
+      "bytes": 37490973,
+      "sha256": "caf2381a6668ecd435f880eb88ba0fb9419b9bd8f406d0a9aced1162ad92fcbb"
+    },
+    {
+      "path": "answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/answers-only-true.json",
+      "bytes": 1947,
+      "sha256": "b62ae0a78bbd4be0c68566c0c9ea096d9fad8abc55eeecdd1280c7b69fdcc02f"
+    },
+    {
+      "path": "answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/attachments/answers-only-true-c7e2626c7eeaa4fcf6a8a8fdeacd2856d3d142c2.json",
+      "bytes": 1947,
+      "sha256": "b62ae0a78bbd4be0c68566c0c9ea096d9fad8abc55eeecdd1280c7b69fdcc02f"
+    },
+    {
+      "path": "answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/error-context.md",
+      "bytes": 11591,
+      "sha256": "c2810108a9bd63108dbc6bfbe2c6c8e8abcf9fd163072c078ef281fee1a5b907"
+    },
+    {
+      "path": "answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/trace.zip",
+      "bytes": 40605437,
+      "sha256": "33dd157702ee917fcf4ed2383d8f443404ddeb05745cc07844a3b875840885de"
+    },
+    {
+      "path": "answers-only-and-explanati-35eaa-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-classic-estimation-60332837e1441ce87eb89d0eac2df37313344302.json",
+      "bytes": 19769,
+      "sha256": "c18d7b267de3896bf861dcf35f950972552873b582488ce7ae791fc3ff29dd1f"
+    },
+    {
+      "path": "answers-only-and-explanati-35eaa-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-classic-estimation-reveal-f419afd388dd4a16e2f2a3ec37ce3e9325d474e7.png",
+      "bytes": 249101,
+      "sha256": "f8418c9cc439b3a2e43d1b65551e7075664276e572e58d0ac555cc04ffc7b444"
+    },
+    {
+      "path": "answers-only-and-explanati-35eaa-tion-in-the-existing-reveal-chromium/manager-explanation-classic-estimation-reveal.png",
+      "bytes": 249101,
+      "sha256": "f8418c9cc439b3a2e43d1b65551e7075664276e572e58d0ac555cc04ffc7b444"
+    },
+    {
+      "path": "answers-only-and-explanati-35eaa-tion-in-the-existing-reveal-chromium/manager-explanation-classic-estimation.json",
+      "bytes": 19769,
+      "sha256": "c18d7b267de3896bf861dcf35f950972552873b582488ce7ae791fc3ff29dd1f"
+    },
+    {
+      "path": "answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/answers-only-false-q1-voting.png",
+      "bytes": 122578,
+      "sha256": "840187898bf7ba0c9c3e891f77e2e74e82a4d3d7f5a07086bfd716d416918d1b"
+    },
+    {
+      "path": "answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/answers-only-false-q2-voting.png",
+      "bytes": 124869,
+      "sha256": "72b9e2aa46ab664553b11a4fdf126bcf21653e95497adabf3bbf21214654330d"
+    },
+    {
+      "path": "answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/answers-only-false.json",
+      "bytes": 5733,
+      "sha256": "bd311d48d991791d9d9c4dc8808c97a976c8238b6ed54e69d835679cbaec61e6"
+    },
+    {
+      "path": "answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/attachments/answers-only-false-e348ffc95e9d2ddeebadec8a91569bfe9466cccf.json",
+      "bytes": 5733,
+      "sha256": "bd311d48d991791d9d9c4dc8808c97a976c8238b6ed54e69d835679cbaec61e6"
+    },
+    {
+      "path": "answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/attachments/answers-only-false-q1-voting-664fc93c12caea85b294cf19f942cc63d37fb5e6.png",
+      "bytes": 122578,
+      "sha256": "840187898bf7ba0c9c3e891f77e2e74e82a4d3d7f5a07086bfd716d416918d1b"
+    },
+    {
+      "path": "answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/attachments/answers-only-false-q2-voting-1d8255101aee407a47f6b0a9d8136a83fd5c010e.png",
+      "bytes": 124869,
+      "sha256": "72b9e2aa46ab664553b11a4fdf126bcf21653e95497adabf3bbf21214654330d"
+    },
+    {
+      "path": "answers-only-and-explanati-8d723-orted-explanation-at-reveal-chromium/attachments/manager-explanation-razzia-choice-a91a6160ede9d9c6a4863ea52e37441e75e82ef2.json",
+      "bytes": 16607,
+      "sha256": "e1189f5aedca05df0d77b41c410eac5650b421937ed58b0d0a08caf6a847530e"
+    },
+    {
+      "path": "answers-only-and-explanati-8d723-orted-explanation-at-reveal-chromium/attachments/manager-explanation-razzia-choice-reveal-76bf3b1658b6a8af58ea9a75bc4ff3e9d7d4f581.png",
+      "bytes": 480929,
+      "sha256": "cad042f272c8895af14434b3f650cc553aa822a3bd6ca1da1635293eea45eacd"
+    },
+    {
+      "path": "answers-only-and-explanati-8d723-orted-explanation-at-reveal-chromium/manager-explanation-razzia-choice-reveal.png",
+      "bytes": 480929,
+      "sha256": "cad042f272c8895af14434b3f650cc553aa822a3bd6ca1da1635293eea45eacd"
+    },
+    {
+      "path": "answers-only-and-explanati-8d723-orted-explanation-at-reveal-chromium/manager-explanation-razzia-choice.json",
+      "bytes": 16607,
+      "sha256": "e1189f5aedca05df0d77b41c410eac5650b421937ed58b0d0a08caf6a847530e"
+    },
+    {
+      "path": "answers-only-and-explanati-9fdb8--single-manager-explanation-chromium/attachments/manager-explanation-classic-choice-d6b9f8f8c568cd53a3edf6f4a05ba3097c8e0ce9.json",
+      "bytes": 16228,
+      "sha256": "ce373111a605978d396dd453343274842d6ef3629b4f1b65ac1adb9bac051f85"
+    },
+    {
+      "path": "answers-only-and-explanati-9fdb8--single-manager-explanation-chromium/attachments/manager-explanation-classic-choice-reveal-baed8dd8b6e6a9542216edcf41e9a5f4f0ed6211.png",
+      "bytes": 502130,
+      "sha256": "ba73bbef52aa0a261f48b4ff989d1907e0ee70810ee17f21fcbaf49b8a84b656"
+    },
+    {
+      "path": "answers-only-and-explanati-9fdb8--single-manager-explanation-chromium/manager-explanation-classic-choice-reveal.png",
+      "bytes": 502130,
+      "sha256": "ba73bbef52aa0a261f48b4ff989d1907e0ee70810ee17f21fcbaf49b8a84b656"
+    },
+    {
+      "path": "answers-only-and-explanati-9fdb8--single-manager-explanation-chromium/manager-explanation-classic-choice.json",
+      "bytes": 16228,
+      "sha256": "ce373111a605978d396dd453343274842d6ef3629b4f1b65ac1adb9bac051f85"
+    },
+    {
+      "path": "answers-only-and-explanati-c63f9-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-razzia-estimation-e7f4db5785bee4db9a3cdc8109b7128a83df31d8.json",
+      "bytes": 16625,
+      "sha256": "c33c2c65a3eacce06b8e9b094973db9b3ec00759965c03a49205564f7e81242a"
+    },
+    {
+      "path": "answers-only-and-explanati-c63f9-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-razzia-estimation-reveal-8c86a1efbba2da340ac53b3005eed751ac1da72e.png",
+      "bytes": 504932,
+      "sha256": "cdae4f1f171617a41818295c7e65346a9ddbe2ae914cd5d76a35cbd00290f19f"
+    },
+    {
+      "path": "answers-only-and-explanati-c63f9-tion-in-the-existing-reveal-chromium/manager-explanation-razzia-estimation-reveal.png",
+      "bytes": 504932,
+      "sha256": "cdae4f1f171617a41818295c7e65346a9ddbe2ae914cd5d76a35cbd00290f19f"
+    },
+    {
+      "path": "answers-only-and-explanati-c63f9-tion-in-the-existing-reveal-chromium/manager-explanation-razzia-estimation.json",
+      "bytes": 16625,
+      "sha256": "c33c2c65a3eacce06b8e9b094973db9b3ec00759965c03a49205564f7e81242a"
+    }
+  ]
+}

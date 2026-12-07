@@ -1,0 +1,24 @@
+Listing tests:
+  [chromium] › ui-fidelity.spec.ts:280:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector
+  [chromium] › ui-fidelity.spec.ts:280:3 › tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector
+  [chromium] › ui-fidelity.spec.ts:280:3 › tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector
+  [chromium] › ui-fidelity.spec.ts:280:3 › razzia-original: native operator, responsive iPad, fixed brand and projector
+  [chromium] › ui-fidelity.spec.ts:439:3 › native multi retains scoring, picture cards and confirmation
+  [chromium] › ui-fidelity.spec.ts:439:3 › native estimation retains scoring, picture cards and confirmation
+  [chromium] › ui-fidelity.spec.ts:520:1 › native game keeps timeline scenes and original editor remains outside game styles
+  [chromium] › ui-fidelity.spec.ts:568:1 › operator projection preserves native audio preferences and can return to responsive controls
+  [chromium] › ui-fidelity.spec.ts:669:1 › native iPad keeps the upstream five choices reachable and scores the last choice
+  [chromium] › ui-fidelity.spec.ts:737:1 › native public lobby reuses the Razzia invitation and QR without management controls
+  [chromium] › ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving
+  [webkit-ipad] › ui-fidelity.spec.ts:280:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector
+  [webkit-ipad] › ui-fidelity.spec.ts:280:3 › tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector
+  [webkit-ipad] › ui-fidelity.spec.ts:280:3 › tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector
+  [webkit-ipad] › ui-fidelity.spec.ts:280:3 › razzia-original: native operator, responsive iPad, fixed brand and projector
+  [webkit-ipad] › ui-fidelity.spec.ts:439:3 › native multi retains scoring, picture cards and confirmation
+  [webkit-ipad] › ui-fidelity.spec.ts:439:3 › native estimation retains scoring, picture cards and confirmation
+  [webkit-ipad] › ui-fidelity.spec.ts:520:1 › native game keeps timeline scenes and original editor remains outside game styles
+  [webkit-ipad] › ui-fidelity.spec.ts:568:1 › operator projection preserves native audio preferences and can return to responsive controls
+  [webkit-ipad] › ui-fidelity.spec.ts:669:1 › native iPad keeps the upstream five choices reachable and scores the last choice
+  [webkit-ipad] › ui-fidelity.spec.ts:737:1 › native public lobby reuses the Razzia invitation and QR without management controls
+  [webkit-ipad] › ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving
+Total: 22 tests in 1 file

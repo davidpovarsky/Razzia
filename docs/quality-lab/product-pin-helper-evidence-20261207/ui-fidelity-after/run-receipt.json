@@ -1,0 +1,68 @@
+{
+  "candidate": "ee1fb6bf829569fa15550fec900706393e37c73e",
+  "startedAt": "2026-12-07T00:39:18.568554+00:00",
+  "status": "FINISHED",
+  "loadAtStart": [
+    4.18505859375,
+    4.01806640625,
+    5.58740234375
+  ],
+  "logicalCpuCount": 4,
+  "gameSpeed": 1,
+  "engines": [
+    "Chromium",
+    "WebKit iPad emulation"
+  ],
+  "physicalSafari": false,
+  "sharedHostContention": "Focused two-case normal-speed browser rerun overlaps the beginning; root may run a separate P0 lane on3010/3011. These are functional receipts, not uncontended performance measurements.",
+  "ordinarySiteIndexSha256": "28f87eb1c863d526fe09dc39f5d88011893b31adcc3549e885b393a70399f2ec",
+  "commands": [
+    {
+      "label": "list",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config=playwright.ui-fidelity.config.ts",
+        "--list"
+      ],
+      "code": 0,
+      "finishedAt": "2026-12-07T00:39:20.842059+00:00"
+    },
+    {
+      "label": "verify-list",
+      "command": [
+        "python3",
+        "scripts/qa/ci-e2e-routing.py",
+        "verify-list",
+        "ui-fidelity",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-pin-helper-evidence-20261207/ui-fidelity-after/list.log"
+      ],
+      "code": 0,
+      "finishedAt": "2026-12-07T00:39:20.957313+00:00"
+    },
+    {
+      "label": "browser",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config=playwright.ui-fidelity.config.ts",
+        "--reporter=list,json"
+      ],
+      "code": 1,
+      "finishedAt": "2026-12-07T00:53:13.153507+00:00"
+    }
+  ],
+  "finishedAt": "2026-12-07T00:53:13.155068+00:00",
+  "headAfter": "ee1fb6bf829569fa15550fec900706393e37c73e",
+  "ordinarySiteIndexSha256After": "28f87eb1c863d526fe09dc39f5d88011893b31adcc3549e885b393a70399f2ec",
+  "finalFrameworkStats": {
+    "startTime": "2026-12-07T00:39:21.872Z",
+    "duration": 831203.22,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

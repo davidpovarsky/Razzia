@@ -1,0 +1,54 @@
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:107:3]
+ 106 |   }
+ 107 |   if (webJoin) {
+     :   ^^^^^^^^^^^^^^
+ 108 |     extras.defaults.lobby = {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:116:3]
+ 115 |   }
+ 116 |   extras.scenes = {}
+     :   ^^^^^^^^^^^^^^^^^^
+ 117 |   extras.timeline = [
+     `----
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[packages/e2e/tests/answers-only-and-explanations.acceptance.ts:541:29]
+ 540 |             )
+ 541 |             const heading = headings[0]
+     :                             ^^^^^^^^^^^
+ 542 | 
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/answers-only-and-explanations.acceptance.ts:556:9]
+ 555 |         }
+ 556 |         await expect(
+     :         ^^^^^^^^^^^^^
+ 557 |           player.getByRole("button", { name: "1 Paris", exact: true }),
+     `----
+
+  x typescript(no-unnecessary-condition): Unnecessary optional chain on a non-nullish value.
+     ,-[packages/e2e/tests/answers-only-and-explanations.acceptance.ts:544:15]
+ 543 |             return headings.length === 1 &&
+ 544 |               heading?.textContent === expectedQuestion
+     :               ^^^^^^^^^^^^^^^^^^^^
+ 545 |               ? heading
+     `----
+  help: The checked value has type `Element`. Remove the optional chain; the value cannot be `null` or `undefined`.
+
+  x typescript(no-unnecessary-condition): Unnecessary optional chain on a non-nullish value.
+      ,-[packages/e2e/tests/answers-only-and-explanations.acceptance.ts:1588:12]
+ 1587 |         if (
+ 1588 |           !element.textContent?.endsWith(endMarker) ||
+      :            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 1589 |           !node ||
+      `----
+  help: The checked value has type `string`. Remove the optional chain; the value cannot be `null` or `undefined`.
+
+Found 0 warnings and 6 errors.
+Finished in 3.0s on 5 files with 233 rules using 4 threads.

@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2026-12-07T00:40:21.888169+00:00",
+  "plannedOverlapNoteWasIncorrect": true,
+  "focusedRunEndedAt": "2026-12-07T00:39:05.630427+00:00",
+  "uiRunStartedAt": "2026-12-07T00:39:18.568554+00:00",
+  "actualOverlapBetweenTheseTwoLanes": false,
+  "note": "The initial UI receipt contains a scheduling assumption; exact completed receipts establish no overlap between these two owned lanes. Other shared-host activity is not excluded. No uncontended performance claim."
+}

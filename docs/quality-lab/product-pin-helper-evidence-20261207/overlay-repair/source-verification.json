@@ -1,0 +1,49 @@
+[
+  {
+    "label": "format-final",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "extensions/src/presentation/cinematic-layer-stack.tsx",
+      "extensions/src/presentation/cinematic-overlay.tsx",
+      "extensions/src/presentation/cinematic-editor-position.test.ts",
+      "packages/e2e/tests/ui-fidelity.spec.ts",
+      "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:05:31.901778+00:00",
+    "finishedAt": "2026-12-07T01:05:33.714061+00:00"
+  },
+  {
+    "label": "unit-final",
+    "command": [
+      "node",
+      "../node_modules/vitest/vitest.mjs",
+      "run",
+      "src/presentation/cinematic-editor-position.test.ts",
+      "--maxWorkers",
+      "1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:05:33.714291+00:00",
+    "finishedAt": "2026-12-07T01:05:35.331697+00:00"
+  },
+  {
+    "label": "lint-final",
+    "command": [
+      "node",
+      "node_modules/oxlint/bin/oxlint",
+      "--type-aware",
+      "--deny-warnings",
+      "extensions/src/presentation/cinematic-layer-stack.tsx",
+      "extensions/src/presentation/cinematic-overlay.tsx",
+      "extensions/src/presentation/cinematic-editor-position.test.ts",
+      "packages/e2e/tests/ui-fidelity.spec.ts",
+      "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx"
+    ],
+    "exitCode": 1,
+    "startedAt": "2026-12-07T01:05:35.332046+00:00",
+    "finishedAt": "2026-12-07T01:05:41.578915+00:00"
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "candidateCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "startedAt": "2026-12-07T01:09:18.346005+00:00",
+  "status": "ABORTED",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "caseTimeoutMs": 90000,
+  "expectTimeoutMs": 15000,
+  "workerCount": 1,
+  "gameSpeed": 1,
+  "steps": [
+    {
+      "label": "asset-preflight-mutant",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-pin-helper-evidence-20261207/overlay-integrated-focused/asset-preflight-mutant.json"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:09:18.351862+00:00",
+      "finishedAt": "2026-12-07T01:09:18.467320+00:00",
+      "loadAverageAfter": [
+        1.39501953125,
+        2.359375,
+        4.23583984375
+      ]
+    },
+    {
+      "label": "build-mutant",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:09:18.467790+00:00",
+      "finishedAt": "2026-12-07T01:09:26.983033+00:00",
+      "loadAverageAfter": [
+        1.76416015625,
+        2.419921875,
+        4.24560546875
+      ]
+    },
+    {
+      "label": "mutant-reset-control",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "chromium",
+        "--grep",
+        "^native overlays preserve saved geometry while allowing selection, style edits and saving$"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:09:26.985510+00:00",
+      "finishedAt": "2026-12-07T01:09:33.982783+00:00",
+      "loadAverageAfter": [
+        1.64599609375,
+        2.37255859375,
+        4.21044921875
+      ]
+    },
+    {
+      "label": "mutant-reset-control-corrected",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "chromium",
+        "--grep",
+        "native overlays preserve saved geometry while allowing selection, style edits and saving"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:10:56.462871+00:00",
+      "finishedAt": "2026-12-07T01:11:31.230200+00:00",
+      "loadAverageAfter": [
+        1.2900390625,
+        1.86572265625,
+        3.7998046875
+      ]
+    }
+  ],
+  "mutation": {
+    "description": "Restore the exact removed Reset to Center button and original position/rotation handler in the native Studio source",
+    "sourcePath": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "fixedFileSha256": "8db393e95476e017ee9322a4b19bf3e6e9f66c14a623caf795113a42e280172b",
+    "mutantFileSha256": "0eec48244bb906f9dbfdf9b5a5692215a673eb3222a1709b4b94d7cb76abddc5",
+    "removedControlSha256": "e224f6474a0584087372a212f2bc6959d83a69dc4979d403654bebfddcc9361b",
+    "siteIndexSha256": "faa47d9c9e2e4402322e9ea7efea933e4a4ed43eb69b0867b18d514bf2e847ca",
+    "sourceRestoredExactly": true,
+    "detectedByOriginalBrowserOracle": false,
+    "browserStats": {
+      "startTime": "2026-12-07T01:10:57.359Z",
+      "duration": 33791.967,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    }
+  },
+  "sourceCommitAfter": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "trackedDiffAfter": [],
+  "discoveryCorrection": {
+    "initialOutcome": "No tests found; zero executions; mutation detection NOT accepted",
+    "cause": "Anchors applied to a short title while Playwright grep matches the full project/file/title string",
+    "correction": "Use the exact distinctive scenario title unanchored and require one expected mutation failure",
+    "originalReceiptPreserved": "initial-discovery-receipt.json"
+  },
+  "resumedAt": "2026-12-07T01:10:56.460697+00:00",
+  "abortType": "AssertionError",
+  "abortReason": "Mutation did not fail at the intended reset-control oracle",
+  "finishedAt": "2026-12-07T01:11:31.361426+00:00"
+}

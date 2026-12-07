@@ -1,0 +1,181 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 22 tests using 1 worker
+
+  ✓   1 [chromium] › tests/ui-fidelity.spec.ts:275:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector (30.1s)
+[WebServer] 12:40:00 AM [vite] ws proxy error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 12:40:00 AM [vite] ws proxy socket error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   2 [chromium] › tests/ui-fidelity.spec.ts:275:3 › tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector (30.6s)
+[WebServer] 12:41:03 AM [vite] ws proxy error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 12:41:03 AM [vite] ws proxy socket error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   3 [chromium] › tests/ui-fidelity.spec.ts:275:3 › tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector (32.9s)
+  ✓   4 [chromium] › tests/ui-fidelity.spec.ts:275:3 › razzia-original: native operator, responsive iPad, fixed brand and projector (36.1s)
+[WebServer] 12:42:03 AM [vite] ws proxy error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 12:42:03 AM [vite] ws proxy socket error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   5 [chromium] › tests/ui-fidelity.spec.ts:434:3 › native multi retains scoring, picture cards and confirmation (24.0s)
+  ✓   6 [chromium] › tests/ui-fidelity.spec.ts:434:3 › native estimation retains scoring, picture cards and confirmation (25.8s)
+  ✓   7 [chromium] › tests/ui-fidelity.spec.ts:515:1 › native game keeps timeline scenes and original editor remains outside game styles (30.8s)
+[WebServer] 12:43:13 AM [vite] ws proxy error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+[WebServer] 12:43:13 AM [vite] ws proxy socket error:
+[WebServer] Error: read ECONNRESET
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+  ✓   8 [chromium] › tests/ui-fidelity.spec.ts:563:1 › operator projection preserves native audio preferences and can return to responsive controls (12.3s)
+  ✓   9 [chromium] › tests/ui-fidelity.spec.ts:664:1 › native iPad keeps the upstream five choices reachable and scores the last choice (40.7s)
+  ✓  10 [chromium] › tests/ui-fidelity.spec.ts:732:1 › native public lobby reuses the Razzia invitation and QR without management controls (22.0s)
+  ✘  11 [chromium] › tests/ui-fidelity.spec.ts:787:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving (22.8s)
+  ✘  12 [webkit-ipad] › tests/ui-fidelity.spec.ts:275:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector (1.6m)
+  ✓  13 [webkit-ipad] › tests/ui-fidelity.spec.ts:275:3 › tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector (1.3m)
+[WebServer] 12:49:05 AM [vite] ws proxy error:
+[WebServer] Error: write ECONNRESET
+[WebServer]     at afterWriteDispatched (node:internal/stream_base_commons:138:10)
+[WebServer]     at writeGeneric (node:internal/stream_base_commons:126:10)
+[WebServer]     at Socket._writeGeneric (node:net:1324:11)
+[WebServer]     at Socket._write (node:net:1336:8)
+[WebServer]     at writeOrBuffer (node:internal/streams/writable:574:12)
+[WebServer]     at _write (node:internal/streams/writable:503:10)
+[WebServer]     at Writable.write (node:internal/streams/writable:512:10)
+[WebServer]     at Socket.ondata (node:internal/streams/readable:1031:24)
+[WebServer]     at Socket.emit (node:events:514:28)
+[WebServer]     at addChunk (node:internal/streams/readable:569:12)
+[WebServer] 12:49:05 AM [vite] ws proxy socket error:
+[WebServer] Error: write ECONNRESET
+[WebServer]     at afterWriteDispatched (node:internal/stream_base_commons:138:10)
+[WebServer]     at writeGeneric (node:internal/stream_base_commons:126:10)
+[WebServer]     at Socket._writeGeneric (node:net:1324:11)
+[WebServer]     at Socket._write (node:net:1336:8)
+[WebServer]     at writeOrBuffer (node:internal/streams/writable:574:12)
+[WebServer]     at _write (node:internal/streams/writable:503:10)
+[WebServer]     at Writable.write (node:internal/streams/writable:512:10)
+[WebServer]     at Socket.ondata (node:internal/streams/readable:1031:24)
+[WebServer]     at Socket.emit (node:events:514:28)
+[WebServer]     at addChunk (node:internal/streams/readable:569:12)
+  ✓  14 [webkit-ipad] › tests/ui-fidelity.spec.ts:275:3 › tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector (1.1m)
+  ✓  15 [webkit-ipad] › tests/ui-fidelity.spec.ts:275:3 › razzia-original: native operator, responsive iPad, fixed brand and projector (50.6s)
+  ✓  16 [webkit-ipad] › tests/ui-fidelity.spec.ts:434:3 › native multi retains scoring, picture cards and confirmation (40.2s)
+  ✓  17 [webkit-ipad] › tests/ui-fidelity.spec.ts:434:3 › native estimation retains scoring, picture cards and confirmation (27.5s)
+  ✓  18 [webkit-ipad] › tests/ui-fidelity.spec.ts:515:1 › native game keeps timeline scenes and original editor remains outside game styles (36.1s)
+  ✓  19 [webkit-ipad] › tests/ui-fidelity.spec.ts:563:1 › operator projection preserves native audio preferences and can return to responsive controls (11.7s)
+  ✓  20 [webkit-ipad] › tests/ui-fidelity.spec.ts:664:1 › native iPad keeps the upstream five choices reachable and scores the last choice (28.9s)
+  ✓  21 [webkit-ipad] › tests/ui-fidelity.spec.ts:732:1 › native public lobby reuses the Razzia invitation and QR without management controls (13.4s)
+  ✘  22 [webkit-ipad] › tests/ui-fidelity.spec.ts:787:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving (35.5s)
+
+
+  1) [chromium] › tests/ui-fidelity.spec.ts:787:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('cinematic-overlay-native-edit-overlay')
+    Expected: visible
+    Error: strict mode violation: getByTestId('cinematic-overlay-native-edit-overlay') resolved to 2 elements:
+        1) <button type="button" data-overlay-order="0" data-overlay-visible="true" data-overlay-phase="playing" data-control-source="razzia" data-overlay-timebase="scene" aria-label="Editable overlay" data-overlay-layer="aboveTitle" data-overlay-id="native-edit-overlay" data-studio-element="overlay:native-edit-overlay" data-testid="cinematic-overlay-native-edit-overlay" class="text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:bright…>…</button> aka getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')
+        2) <button disabled type="button" aria-hidden="true" data-overlay-order="0" data-overlay-visible="true" data-overlay-phase="playing" data-control-source="razzia" data-overlay-timebase="scene" data-overlay-layer="aboveTitle" data-overlay-id="native-edit-overlay" data-studio-element="overlay:native-edit-overlay" data-testid="cinematic-overlay-native-edit-overlay" class="text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:brightne…>…</button> aka getByTestId('studio-scene-presenter').getByTestId('cinematic-overlay-native-edit-overlay')
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms
+      - waiting for getByTestId('cinematic-overlay-native-edit-overlay')
+
+
+      843 |   await closeDrawer()
+      844 |   const overlay = page.getByTestId("cinematic-overlay-native-edit-overlay")
+    > 845 |   await expect(overlay).toBeVisible()
+          |                         ^
+      846 |   await expect(overlay).toHaveJSProperty("tagName", "BUTTON")
+      847 |   await expect(overlay).toHaveAttribute("data-control-source", "razzia")
+      848 |   await overlay.focus()
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:845:25
+
+    Error Context: test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-ipad] › tests/ui-fidelity.spec.ts:275:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: Test timeout of 90000ms exceeded
+
+       at ../utils/extension-manager.ts:158
+
+      156 |       questionId: latestState(rows)?.questionId,
+      157 |     }))
+    > 158 |     .toEqual({
+          |      ^
+      159 |       status: STATUS.SELECT_ANSWER,
+      160 |       statusQuestionId: questionId,
+      161 |       phase: "question",
+        at waitForRecordedVoting (/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/extension-manager.ts:158:6)
+        at endRecordedVote (/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/extension-manager.ts:181:24)
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:408:13
+
+    Error Context: test-results/ui-fidelity/ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-fidelity/ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-fidelity/ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [webkit-ipad] › tests/ui-fidelity.spec.ts:787:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByTestId('studio-overlay-x-native-edit-overlay')
+    Expected: "51"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('studio-overlay-x-native-edit-overlay') with timeout 15000ms
+      - waiting for getByTestId('studio-overlay-x-native-edit-overlay')
+
+
+      851 |   await expect(
+      852 |     page.getByTestId("studio-overlay-x-native-edit-overlay"),
+    > 853 |   ).toHaveValue("51")
+          |     ^
+      854 |   await closeDrawer()
+      855 |   await overlay.focus()
+      856 |   await overlay.press("Shift+ArrowDown")
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:853:5
+
+    Error Context: test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [chromium] › tests/ui-fidelity.spec.ts (5.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 failed
+    [chromium] › tests/ui-fidelity.spec.ts:787:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving 
+    [webkit-ipad] › tests/ui-fidelity.spec.ts:275:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector 
+    [webkit-ipad] › tests/ui-fidelity.spec.ts:787:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving 
+  19 passed (13.9m)

@@ -1,0 +1,12 @@
+{
+  "patternFile": "/mnt/development/projects/tadazz-lobby-next-sync-20261206-zcQBhQ/source/.git/worktrees/tadazz-tql-product-20261207/info/sparse-checkout",
+  "beforeSha256": "1fdac0b9d545de3d7a3d814e1cbd9967111ffea854acd9b7ac72c26927a268ad",
+  "afterSha256": "d00579978c35e0d2dcb8676c05607fe53e7d39c0481cc51f236d0e74323a96e5",
+  "addedPatterns": [
+    "/extensions/assets/",
+    "!/extensions/assets/*",
+    "/extensions/assets/tadazz-question-background.png"
+  ],
+  "scope": "this owned worktree only",
+  "backgroundSha256": "fb3dba4bc8587abf8e10165f02191c649610923f4c6bc8625218065965c3a31c"
+}

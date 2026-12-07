@@ -1,0 +1,52 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [31m❯[39m src/presentation/cinematic-editor-position.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 59[2mms[22m[39m
+   [31m❯[39m cinematic editor position capability [2m(3)[22m
+[31m     [31m×[31m keeps behindTitle geometry and selection without a move affordance when editing position is unavailable[39m[32m 45[2mms[22m[39m
+[31m     [31m×[31m keeps aboveTitle geometry and selection without a move affordance when editing position is unavailable[39m[32m 8[2mms[22m[39m
+     [32m✓[39m retains the explicit optional renderer capability for compatible callers[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 01:04:53
+[2m   Duration [22m 1.13s[2m (transform 51%, import 41%, tests 7%, worker 1%)[22m
+
+[90mstderr[2m | src/presentation/cinematic-editor-position.test.ts[2m > [22m[2mcinematic editor position capability[2m > [22m[2mkeeps behindTitle geometry and selection without a move affordance when editing position is unavailable
+[22m[39mreact-i18next:: useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next. { code: [32m'NO_I18NEXT_INSTANCE'[39m }
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/presentation/cinematic-editor-position.test.ts[2m > [22mcinematic editor position capability[2m > [22mkeeps behindTitle geometry and selection without a move affordance when editing position is unavailable
+[31m[1mAssertionError[22m: expected '<div data-testid="cinematic-layer-sta…' to contain 'left:37%'[39m
+
+Expected: [32m"left:37%"[39m
+Received: [31m"<div data-testid="cinematic-layer-stack-opening" data-scene-id="saved-scene" data-scene-epoch="0" data-has-video="false" data-video-time-ms="1000" data-scene-time-ms="1000" data-overlay-count="1" class="relative flex h-full w-full flex-1 flex-col items-center justify-center overflow-hidden select-none"><div data-testid="cinematic-layer-behind-title" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"><button type="button" data-testid="cinematic-overlay-saved-overlay" data-overlay-id="saved-overlay" data-studio-element="overlay:saved-overlay" data-overlay-layer="behindTitle" data-overlay-order="0" data-overlay-timebase="scene" data-overlay-visible="true" data-overlay-phase="playing" aria-label="Saved layer" class="rounded-none border-0 bg-transparent p-0 disabled:opacity-100 transition-shadow select-none cursor-pointer shadow-[0_0_0_2px_rgba(0,0,0,0.6)] ring-2 ring-amber-400" style="position:absolute;left:37.00%;top:62.00%;width:28.00%;aspect-ratio:1 / 1;transform:translate(-50%, -50%) rotate(15deg);opacity:1;z-index:0;visibility:visible;pointer-events:auto" data-control-source="standalone"><div data-testid="cinematic-overlay-player-saved-overlay" data-lottie-engine="dotlottie-web" data-lottie-ready="false" data-lottie-fit="contain" data-lottie-loop="false" data-lottie-speed="1" data-lottie-reduced-motion="false" data-lottie-frame="60" data-lottie-hidden="false" aria-hidden="true" class="pointer-events-none overflow-hidden select-none h-full w-full" style="opacity:1;background-color:transparent"><div class="pointer-events-none h-full w-full"><canvas style="width:100%;height:100%"></canvas></div></div><span data-testid="cinematic-overlay-handle-saved-overlay" class="pointer-events-none absolute start-0 -top-5 rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">Saved layer 37%,62%</span></button></div><div data-testid="cinematic-layer-above-title" class="pointer-events-none absolute inset-0 z-40 overflow-hidden"></div><div data-testid="cinematic-layer-interactive" class="relative z-50 flex w-full flex-col items-center justify-center"></div></div>"[39m
+
+[36m [2m❯[22m src/presentation/cinematic-editor-position.test.ts:[2m37:20[22m[39m
+    [90m 35|[39m         'data-testid="cinematic-overlay-handle-saved-overlay"',
+    [90m 36|[39m       )
+    [90m 37|[39m       expect(html).toContain("left:37%")
+    [90m   |[39m                    [31m^[39m
+    [90m 38|[39m       expect(html).toContain("top:62%")
+    [90m 39|[39m       expect(html).toContain("rotate(15deg)")
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/presentation/cinematic-editor-position.test.ts[2m > [22mcinematic editor position capability[2m > [22mkeeps aboveTitle geometry and selection without a move affordance when editing position is unavailable
+[31m[1mAssertionError[22m: expected '<div data-testid="cinematic-layer-sta…' to contain 'left:37%'[39m
+
+Expected: [32m"left:37%"[39m
+Received: [31m"<div data-testid="cinematic-layer-stack-opening" data-scene-id="saved-scene" data-scene-epoch="0" data-has-video="false" data-video-time-ms="1000" data-scene-time-ms="1000" data-overlay-count="1" class="relative flex h-full w-full flex-1 flex-col items-center justify-center overflow-hidden select-none"><div data-testid="cinematic-layer-behind-title" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"></div><div data-testid="cinematic-layer-above-title" class="pointer-events-none absolute inset-0 z-40 overflow-hidden"><button type="button" data-testid="cinematic-overlay-saved-overlay" data-overlay-id="saved-overlay" data-studio-element="overlay:saved-overlay" data-overlay-layer="aboveTitle" data-overlay-order="0" data-overlay-timebase="scene" data-overlay-visible="true" data-overlay-phase="playing" aria-label="Saved layer" class="rounded-none border-0 bg-transparent p-0 disabled:opacity-100 transition-shadow select-none cursor-pointer shadow-[0_0_0_2px_rgba(0,0,0,0.6)] ring-2 ring-amber-400" style="position:absolute;left:37.00%;top:62.00%;width:28.00%;aspect-ratio:1 / 1;transform:translate(-50%, -50%) rotate(15deg);opacity:1;z-index:0;visibility:visible;pointer-events:auto" data-control-source="standalone"><div data-testid="cinematic-overlay-player-saved-overlay" data-lottie-engine="dotlottie-web" data-lottie-ready="false" data-lottie-fit="contain" data-lottie-loop="false" data-lottie-speed="1" data-lottie-reduced-motion="false" data-lottie-frame="60" data-lottie-hidden="false" aria-hidden="true" class="pointer-events-none overflow-hidden select-none h-full w-full" style="opacity:1;background-color:transparent"><div class="pointer-events-none h-full w-full"><canvas style="width:100%;height:100%"></canvas></div></div><span data-testid="cinematic-overlay-handle-saved-overlay" class="pointer-events-none absolute start-0 -top-5 rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950 shadow">Saved layer 37%,62%</span></button></div><div data-testid="cinematic-layer-interactive" class="relative z-50 flex w-full flex-col items-center justify-center"></div></div>"[39m
+
+[36m [2m❯[22m src/presentation/cinematic-editor-position.test.ts:[2m37:20[22m[39m
+    [90m 35|[39m         'data-testid="cinematic-overlay-handle-saved-overlay"',
+    [90m 36|[39m       )
+    [90m 37|[39m       expect(html).toContain("left:37%")
+    [90m   |[39m                    [31m^[39m
+    [90m 38|[39m       expect(html).toContain("top:62%")
+    [90m 39|[39m       expect(html).toContain("rotate(15deg)")
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+

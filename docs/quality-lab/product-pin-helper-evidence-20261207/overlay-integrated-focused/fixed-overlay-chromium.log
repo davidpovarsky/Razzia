@@ -1,0 +1,9 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving (15.7s)
+
+  1 passed (23.1s)

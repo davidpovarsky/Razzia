@@ -1,0 +1,52 @@
+{
+  "candidate": "fc8731a87d98613bca95a39ed62d09ed27c40af0",
+  "startedAt": "2026-12-07T00:17:53.018268+00:00",
+  "loadAtStart": [
+    7.1337890625,
+    4.27880859375,
+    3.21875
+  ],
+  "config": "packages/e2e/playwright.answers-only-acceptance.config.ts",
+  "status": "FINISHED",
+  "commands": [
+    {
+      "label": "list",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config=playwright.answers-only-acceptance.config.ts",
+        "--list"
+      ],
+      "code": 0,
+      "finishedAt": "2026-12-07T00:18:10.384520+00:00"
+    },
+    {
+      "label": "verify-list",
+      "command": [
+        "python3",
+        "scripts/qa/ci-e2e-routing.py",
+        "verify-list",
+        "answers-only-normal",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-pin-helper-evidence-20261207/answers-only-normal/list.log"
+      ],
+      "code": 0,
+      "finishedAt": "2026-12-07T00:18:10.653842+00:00"
+    },
+    {
+      "label": "browser",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config=playwright.answers-only-acceptance.config.ts",
+        "--reporter=list,json"
+      ],
+      "code": 1,
+      "finishedAt": "2026-12-07T00:28:00.373402+00:00"
+    }
+  ],
+  "finishedAt": "2026-12-07T00:28:00.374377+00:00",
+  "headAfter": "fc8731a87d98613bca95a39ed62d09ed27c40af0",
+  "ordinarySiteIndexSha256": "28f87eb1c863d526fe09dc39f5d88011893b31adcc3549e885b393a70399f2ec"
+}

@@ -1,0 +1,11 @@
+{
+  "lane": "ui-fidelity",
+  "discoveryMatched": true,
+  "sourceCases": 11,
+  "projectExecutions": 22,
+  "projects": [
+    "chromium",
+    "webkit-ipad"
+  ],
+  "runtimeExecuted": false
+}

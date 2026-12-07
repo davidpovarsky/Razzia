@@ -1,0 +1,90 @@
+{
+  "answersOnlyRequested": true,
+  "gameSpeed": 1,
+  "applicationClockMocked": false,
+  "passiveWireObserver": true,
+  "leadInProtocolSeconds": 2,
+  "wireObservationToleranceMs": 50,
+  "observations": [],
+  "hostWire": [
+    {
+      "name": "SHOW_START",
+      "observedAt": 147329.479799
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 154156.195575,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 155308.885854,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 157399.454257,
+      "questionNumber": 1,
+      "answersOnly": true,
+      "votingStartsAt": 1796602902743
+    }
+  ],
+  "playerWire": [
+    {
+      "name": "SHOW_START",
+      "observedAt": 147329.536022
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 153359.810856,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 155399.616485,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 157421.358329,
+      "questionNumber": 1,
+      "answersOnly": true,
+      "votingStartsAt": 1796602902743
+    }
+  ],
+  "spectatorWire": [
+    {
+      "name": "SHOW_ROOM",
+      "observedAt": 145986.937288
+    },
+    {
+      "name": "SHOW_START",
+      "observedAt": 149022.106488
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 153312.188488,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 155199.80081,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 157256.004373,
+      "questionNumber": 1,
+      "answersOnly": true,
+      "votingStartsAt": 1796602902743
+    }
+  ],
+  "selectedTheme": "razzia-original",
+  "completedQuestions": 0,
+  "playwrightStatusAtFinally": "passed",
+  "assertionErrorCount": 0,
+  "requiredBehaviorPassed": false
+}

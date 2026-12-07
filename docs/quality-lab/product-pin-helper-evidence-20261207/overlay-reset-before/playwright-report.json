@@ -1,0 +1,190 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.product-overlay-repro.config.ts"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.product-overlay-repro.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-reset-repro",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "product-overlay-reset-repro.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-reset-repro",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "product-overlay-reset-repro.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/product-overlay-reset-repro-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "product-overlay-reset-repro.spec.ts",
+      "file": "product-overlay-reset-repro.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "approved geometry contract rejects the remaining Reset to Center authoring path",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 945,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts:18:28",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts",
+                      "column": 28,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   const headers = { Authorization: \"Bearer \" + token }\n  17 |   const created = await request.post(\"/api/extensions/quizzes\", { headers, data: { quizz, extras } })\n> 18 |   expect(created.status()).toBe(200)\n     |                            ^\n  19 |   const { quizId } = await created.json()\n  20 |   await page.addInitScript((value) => localStorage.setItem(\"token\", value), token)\n  21 |   await page.goto(\"/manager/quizz/\" + quizId)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts",
+                        "column": 28,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  16 |   const headers = { Authorization: \"Bearer \" + token }\n  17 |   const created = await request.post(\"/api/extensions/quizzes\", { headers, data: { quizz, extras } })\n> 18 |   expect(created.status()).toBe(200)\n     |                            ^\n  19 |   const { quizId } = await created.json()\n  20 |   await page.addInitScript((value) => localStorage.setItem(\"token\", value), token)\n  21 |   await page.goto(\"/manager/quizz/\" + quizId)\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts:18:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:02:22.115Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts",
+                    "column": 28,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "91490a2734291e2398cb-4cf905ef1eb3ee818cef",
+          "file": "product-overlay-reset-repro.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:02:10.228Z",
+    "duration": 13994.625,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

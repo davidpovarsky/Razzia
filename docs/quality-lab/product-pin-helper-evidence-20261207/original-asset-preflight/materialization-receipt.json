@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-07T01:00:22.992636+00:00",
+  "sourceCommit": "ee1fb6bf829569fa15550fec900706393e37c73e",
+  "operation": "Materialize exact tracked HEAD bytes omitted by inherited sparse checkout",
+  "path": "extensions/assets/tadazz-question-background.png",
+  "bytes": 1610338,
+  "sha256": "fb3dba4bc8587abf8e10165f02191c649610923f4c6bc8625218065965c3a31c",
+  "gitBlob": "de0b2f73f4af797c4d3a0a6bca5170cd6c4206fc",
+  "replacementOrGeneratedArt": false,
+  "newBuildExecuted": false,
+  "previousBuildVisualScopeRetroactivelyExpanded": false
+}

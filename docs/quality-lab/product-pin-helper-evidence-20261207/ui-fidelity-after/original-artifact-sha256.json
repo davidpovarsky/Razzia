@@ -1,0 +1,192 @@
+{
+  "sourceCommit": "ee1fb6bf829569fa15550fec900706393e37c73e",
+  "artifactRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/ui-fidelity-ee1",
+  "privateRawEvidence": true,
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 194,
+      "sha256": "c05344f42fa53e6aaa525989ab41b41340cce60de75ca84e986ffb08c73eb356"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/error-context.md",
+      "bytes": 26419,
+      "sha256": "f4b47d830000ef81c64f021dde9d29ea45d9f852acd88b64f9c6849abdbe8948"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/trace.zip",
+      "bytes": 23603966,
+      "sha256": "6d2d4a5c15fae2ee7b76a98bfe9da54973288793062c605017649e96618b1d27"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/error-context.md",
+      "bytes": 13039,
+      "sha256": "e8666a88b111ba2272f04dbabe9479ccdbeea6044b4f4864ebd92bfceb9fda9d"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/trace.zip",
+      "bytes": 24798025,
+      "sha256": "59e16aad93babea2fbe81be320b4856e52afd26be5676bf85b96a5c2b671bcbd"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-chromium/ipad-landscape.png",
+      "bytes": 381542,
+      "sha256": "02e8a2eb83e5371934c1b164e3d52c9d9419445e06fcf900ddce52173c070fca"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-chromium/ipad-portrait.png",
+      "bytes": 386110,
+      "sha256": "e2c8765bbde961cb5e4f6322cb02ab76f5b83556e254038c24212d7518684592"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-chromium/native-host.png",
+      "bytes": 560244,
+      "sha256": "d080997a470c5ec28a92cb1cefe573d3ca96945781b80a0eb79718e0304255c7"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-chromium/projector.png",
+      "bytes": 377877,
+      "sha256": "93fff20b3a02e6717ffde749ba41c775b8b09604dd7e050e40e6cb921f86e4ab"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-webkit-ipad/ipad-landscape.png",
+      "bytes": 434295,
+      "sha256": "1b21fd2bb0e0b0db64f324da96e30dc0f0859cc0c724d8de08f5c8807784c460"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-webkit-ipad/ipad-portrait.png",
+      "bytes": 461352,
+      "sha256": "fc011eeadfda254bbcdc684e426d878161ff26660cd4ea66ac42bbef40f00b9d"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-webkit-ipad/native-host.png",
+      "bytes": 466497,
+      "sha256": "bd2b196b97e83848cfd62fc9bae1f91aeccd486d931a9fc9a152fbe22fe05c45"
+    },
+    {
+      "path": "ui-fidelity-razzia-origina-cddae-d-fixed-brand-and-projector-webkit-ipad/projector.png",
+      "bytes": 498635,
+      "sha256": "e4a1d39c59d1516caf09a5ccad9c0012338d4b2fca1b4a3a56082f737a1a9a98"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-chromium/ipad-landscape.png",
+      "bytes": 323927,
+      "sha256": "f7a8b9d8e35a243850889c5302d53e096ed24625248aecde4dd220c3099c32dd"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-chromium/ipad-portrait.png",
+      "bytes": 305077,
+      "sha256": "b0e665577133294fdf3ed6ac570af8cc491227e612454f41e398e27025a05167"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-chromium/native-host.png",
+      "bytes": 595019,
+      "sha256": "27aaa8549fa35700ff69c9b07e0bfbb7e2137214ed7b43946b3c1a63480cc990"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-chromium/projector.png",
+      "bytes": 798780,
+      "sha256": "60931f1f51f7ba75b5127277c7177275bbe7cacbe8afe4b42cfa20057639d3c2"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/error-context.md",
+      "bytes": 7436,
+      "sha256": "227386410b2742ad89bc4acb38917ad50bfa3e404166c60ecd9ebc8d3fe27e92"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/ipad-landscape.png",
+      "bytes": 350161,
+      "sha256": "b57df16a66281cc3a05ebc0a44859eb04dff684b5354f0756fd77a8f8e0bfe49"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/ipad-portrait.png",
+      "bytes": 325152,
+      "sha256": "d6df45115cd62ec38518f9dbdbc25daa2b83bd5f785473897aa94edb9086406e"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/trace.zip",
+      "bytes": 41339665,
+      "sha256": "8f61495900089956f3584abeb699f195be4e023d61b449a0131a7755475e0cab"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-chromium/ipad-landscape.png",
+      "bytes": 264252,
+      "sha256": "b0a4f1aba245ad9c7f7727a7b1177457d1ac75c9f631d167c7f63868410fdb7c"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-chromium/ipad-portrait.png",
+      "bytes": 217406,
+      "sha256": "d227269c56a0f21a50a1b4d0833e906fce7b411e41cb22f6edb5f26916847ff1"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-chromium/native-host.png",
+      "bytes": 456498,
+      "sha256": "0a1b17b0dd63368ff3168cda5ab047597c662db24895fe3080982f002398c294"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-chromium/projector.png",
+      "bytes": 578519,
+      "sha256": "ca7e080ec9c0fe75c4b1e44354c11c62cc48490ceaf3c99f563b71a7ee8ee239"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-webkit-ipad/ipad-landscape.png",
+      "bytes": 379736,
+      "sha256": "6a9859d930198f28d8b497c82d8043c35333b0dc8eb364e91eda16948e9a719b"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-webkit-ipad/ipad-portrait.png",
+      "bytes": 379685,
+      "sha256": "8c7b80da5f2337709549c87402187a0107465bfee069b0f8332c1de10e77c6b7"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-webkit-ipad/native-host.png",
+      "bytes": 385603,
+      "sha256": "ab1150ff38ee8b54ee162e3c7cfd905e81a4d20078aa4f52529d9de5b04d5dca"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-co-39afd-d-fixed-brand-and-projector-webkit-ipad/projector.png",
+      "bytes": 530869,
+      "sha256": "c737adb5d896dd781fef65092c08797a58427654cd5559bd11f79f099fd58384"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-chromium/ipad-landscape.png",
+      "bytes": 252702,
+      "sha256": "1d7edcc5184396909f4f4eff920b81401d57c8dff4c509983cfbe947f8914691"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-chromium/ipad-portrait.png",
+      "bytes": 238861,
+      "sha256": "5581d68748475b51a1ff76b072e08706c185d31e5437238c8c4f42c1a8335b38"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-chromium/native-host.png",
+      "bytes": 478234,
+      "sha256": "077d8be5b3d0f36cdc3ada9c839647f57ce2747c3ddb1c97adc24466b23d08c4"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-chromium/projector.png",
+      "bytes": 605197,
+      "sha256": "8baa509437477f21f346cc070fc72bd73be4b3a65b31969eb2f47f3209c553cb"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-webkit-ipad/ipad-landscape.png",
+      "bytes": 355184,
+      "sha256": "854f4bbb00cb15924aadf610cdd3fe63374da02e5c0b835fdb1661714ce43281"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-webkit-ipad/ipad-portrait.png",
+      "bytes": 402150,
+      "sha256": "5148de2eb3c5926c3a45e3f90025be4bfa37e316c576719da13a0f522f0e4303"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-webkit-ipad/native-host.png",
+      "bytes": 392737,
+      "sha256": "b5415a4bca0b96060fe1e64400bdd48b414255d77a908f7cb42ebaf009aacb07"
+    },
+    {
+      "path": "ui-fidelity-tadazz-demo-ja-b3e4e-d-fixed-brand-and-projector-webkit-ipad/projector.png",
+      "bytes": 557197,
+      "sha256": "e2d1ab6fbe3476e81e4849cd403a3ba98eaef07e7a13607f4035851e73372c66"
+    }
+  ]
+}

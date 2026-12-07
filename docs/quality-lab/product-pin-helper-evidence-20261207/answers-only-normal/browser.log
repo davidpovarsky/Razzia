@@ -1,0 +1,91 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[WebServer] 
+[WebServer] new URL("../../assets/tadazz-question-background.png", import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 2000 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium] › tests/answers-only-and-explanations.acceptance.ts:432:3 › ordinary player answers-only disabled control (1.4m)
+  ✘  2 [chromium] › tests/answers-only-and-explanations.acceptance.ts:432:3 › ordinary player answers-only enabled regression (2.0m)
+  ✓  3 [chromium] › tests/answers-only-and-explanations.acceptance.ts:800:3 › ordinary manager receives the supported explanation at reveal (54.8s)
+  ✓  4 [chromium] › tests/answers-only-and-explanations.acceptance.ts:800:3 › Razzia estimation manager receives the explanation in the existing reveal (59.3s)
+  ✓  5 [chromium] › tests/answers-only-and-explanations.acceptance.ts:800:3 › Classic choice preserves its existing single manager explanation (49.1s)
+  ✓  6 [chromium] › tests/answers-only-and-explanations.acceptance.ts:800:3 › Classic estimation manager receives the explanation in the existing reveal (52.5s)
+  ✘  7 [chromium] › tests/answers-only-and-explanations.acceptance.ts:1232:1 › Classic long question and explanation remain readable through real scrolling (1.3m)
+
+
+  1) [chromium] › tests/answers-only-and-explanations.acceptance.ts:432:3 › ordinary player answers-only enabled regression 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-native-question-round][data-question-phase="question"]').locator('[data-native-question-heading]')
+    Expected: "Answers-only text question: choose Paris"
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-native-question-round][data-question-phase="question"]').locator('[data-native-question-heading]') with timeout 20000ms
+      - waiting for locator('[data-native-question-round][data-question-phase="question"]').locator('[data-native-question-heading]')
+
+
+      534 |         await expect(
+      535 |           hostRound.locator("[data-native-question-heading]"),
+    > 536 |         ).toHaveText(question.question)
+          |           ^
+      537 |         await expect(
+      538 |           player.getByRole("button", { name: "1 Paris", exact: true }),
+      539 |         ).toBeEnabled()
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts:536:11
+
+    attachment #1: answers-only-true (application/json) ────────────────────────────────────────────
+    test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/attachments/answers-only-true-c7e2626c7eeaa4fcf6a8a8fdeacd2856d3d142c2.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/answers-only-and-explanations.acceptance.ts:1232:1 › Classic long question and explanation remain readable through real scrolling 
+
+    Error: locator.evaluate: Error: The unchanged final text must remain in the existing scroll region
+        at eval (eval at evaluate (:370:30), <anonymous>:4:17)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (eval at evaluate (:370:30), <anonymous>:4:17)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts:1553:37
+
+    attachment #1: classic-long-explanation (application/json) ─────────────────────────────────────
+    test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/attachments/classic-long-explanation-3319129a85843110ac62bdaeca632914b14e8d0a.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/answers-only-and-explanations.acceptance.ts:432:3 › ordinary player answers-only enabled regression 
+    [chromium] › tests/answers-only-and-explanations.acceptance.ts:1232:1 › Classic long question and explanation remain readable through real scrolling 
+  5 passed (9.8m)

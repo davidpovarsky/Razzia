@@ -1,0 +1,30 @@
+{
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/overlay-reset-original-defect",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 96,
+      "sha256": "2e5567abda2afc0f2008a20f047e9f441e10a6728ce5c72fe54a348abf36828e"
+    },
+    {
+      "path": "product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/error-context.md",
+      "bytes": 22692,
+      "sha256": "a2303123102ad04d7e5b2ddc8077044449658d124a8304a27d708db05ca58cdd"
+    },
+    {
+      "path": "product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/geometry-reproduction.json",
+      "bytes": 497,
+      "sha256": "ada36e9dcc09081520a5ee0b9efd0e7a1560dd7ba16e903439ff29115e031334"
+    },
+    {
+      "path": "product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/reset-center-authoring-path.png",
+      "bytes": 198358,
+      "sha256": "331606a7726f283d385183b3140ee6f8e692fb8c880a8db164e62e8c7291f216"
+    },
+    {
+      "path": "product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/trace.zip",
+      "bytes": 11130750,
+      "sha256": "0646addb8301583fec7f858905f7a1863f53b3724df1e28009cc92cdbc0afc62"
+    }
+  ]
+}

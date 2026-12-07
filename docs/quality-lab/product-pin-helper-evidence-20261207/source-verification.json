@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-07T00:36:44.971887+00:00",
+  "base": "6f265c971f26f17bf77d07b1eb0fc52bbcdf3aed",
+  "results": [
+    {
+      "label": "format-ui-oracles-final",
+      "exit": 0,
+      "command": [
+        "node",
+        "/mnt/development/projects/tadazz-tql-root-20261207/node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+        "packages/e2e/tests/cleanup-legacy-flow.spec.ts",
+        "packages/e2e/tests/cleanup-theme.spec.ts",
+        "packages/e2e/tests/ui-fidelity.spec.ts",
+        "packages/e2e/utils/studio-navigation.ts"
+      ]
+    },
+    {
+      "label": "lint-ui-oracles-final",
+      "exit": 0,
+      "command": [
+        "node",
+        "/mnt/development/projects/tadazz-tql-root-20261207/node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "--deny-warnings",
+        "packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+        "packages/e2e/tests/cleanup-legacy-flow.spec.ts",
+        "packages/e2e/tests/cleanup-theme.spec.ts",
+        "packages/e2e/tests/ui-fidelity.spec.ts",
+        "packages/e2e/utils/studio-navigation.ts"
+      ]
+    },
+    {
+      "label": "diff-ui-oracles-final",
+      "exit": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ]
+    }
+  ],
+  "browserAfterFix": "NOT_RUN"
+}

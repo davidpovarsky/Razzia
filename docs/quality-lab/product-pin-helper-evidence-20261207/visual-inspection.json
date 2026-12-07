@@ -1,0 +1,26 @@
+{
+  "reviewed": [
+    {
+      "path": "overlay-reset-before-corrected/reset-center-authoring-path.png",
+      "sha256": "331606a7726f283d385183b3140ee6f8e692fb8c880a8db164e62e8c7291f216",
+      "observation": "Actual Reset button present and selected saved layer50%/50%, rotation0 after reset"
+    },
+    {
+      "path": "overlay-integrated-focused/fixed-overlay-chromium/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/native-overlay-controls.png",
+      "sha256": "db18bcfdedbf1434d73695a6c504de351d6a0d9c9289dff2adf48d96747e7720",
+      "observation": "Original Studio selected rotated layer retains37%/62% after width/style and full reload"
+    },
+    {
+      "path": "overlay-integrated-focused/fixed-webkit-focused/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/native-overlay-controls.png",
+      "sha256": "216d95fb572cd95c82c141a3137c8a5878792005b5c228666a5c267d87db572d",
+      "observation": "Same retained geometry in compact original WebKit editor, drawers closed"
+    },
+    {
+      "path": "overlay-integrated-focused/fixed-webkit-focused/ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/projector.png",
+      "sha256": "d404110fa4c06f8058063bc4575f732baf9a60055bf8cc0ba22d31fbd57d760b",
+      "observation": "Original Classic projector cards and captions; animated intermediate90% is not used as a final tally oracle"
+    }
+  ],
+  "physicalDevice": false,
+  "fullArtworkParity": false
+}

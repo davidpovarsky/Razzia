@@ -1,0 +1,10 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+  ✓  1 [webkit-ipad] › tests/ui-fidelity.spec.ts:280:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector (51.1s)
+  ✓  2 [webkit-ipad] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving (24.9s)
+
+  2 passed (1.4m)

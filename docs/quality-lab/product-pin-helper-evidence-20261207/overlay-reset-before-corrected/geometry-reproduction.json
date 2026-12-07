@@ -1,0 +1,26 @@
+{
+  "authorityTask": "1221110857236226",
+  "requirement": "item7: remove all stage repositioning paths and retain saved geometry",
+  "expectedPosition": {
+    "x": 0.37,
+    "y": 0.62
+  },
+  "before": {
+    "left": "37%",
+    "top": "62%",
+    "cursor": "pointer"
+  },
+  "after": {
+    "left": "50%",
+    "top": "50%",
+    "cursor": "pointer"
+  },
+  "savedPosition": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "savedRotationDeg": 0,
+  "realSaveStatus": 200,
+  "customerData": false,
+  "verdict": "FAIL"
+}

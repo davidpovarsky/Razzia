@@ -1,0 +1,10 @@
+Listing tests:
+  [chromium] › answers-only-and-explanations.acceptance.ts:432:3 › ordinary player answers-only disabled control
+  [chromium] › answers-only-and-explanations.acceptance.ts:432:3 › ordinary player answers-only enabled regression
+  [chromium] › answers-only-and-explanations.acceptance.ts:800:3 › ordinary manager receives the supported explanation at reveal
+  [chromium] › answers-only-and-explanations.acceptance.ts:800:3 › Razzia estimation manager receives the explanation in the existing reveal
+  [chromium] › answers-only-and-explanations.acceptance.ts:800:3 › Classic choice preserves its existing single manager explanation
+  [chromium] › answers-only-and-explanations.acceptance.ts:800:3 › Classic estimation manager receives the explanation in the existing reveal
+  [chromium] › answers-only-and-explanations.acceptance.ts:1232:1 › Classic long question and explanation remain readable through real scrolling
+Total: 7 tests in 1 file
+::notice title=🎭 Playwright Run Summary::  7 did not run

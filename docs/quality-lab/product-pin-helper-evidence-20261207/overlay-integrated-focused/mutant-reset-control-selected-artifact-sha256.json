@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/mutant-reset-control-selected",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 96,
+      "sha256": "5584b52f3626d10897977206c0e919354eab5180b458a172ee7a685952d95fbb"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/error-context.md",
+      "bytes": 28914,
+      "sha256": "d6e92185ec6506f87c1392eb3aadd6e685fb9f7b5f7bc37051f8ada6c1df5811"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip",
+      "bytes": 24872741,
+      "sha256": "fd44c1379717cf6f95809bca12a95e80f02f9504a862f5070fe5a80fbc3f7de7"
+    }
+  ]
+}
