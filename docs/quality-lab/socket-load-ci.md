@@ -13,8 +13,10 @@ receipts, server metrics, logs and independently checked durable ledgers.
 
 This is **protocol functionality acceptance only**. There is no invented
 latency threshold. The original TQL-11 task requires measured objectives
-but does not supply a numerical latency budget. Its 50/100-seat, five-room,
-long-soak and rendered-browser requirements remain separate gaps.
+but does not supply a numerical latency budget. The additional per-room
+matrix, including five simultaneous rooms and its preserved shutdown
+failure, is documented in [socket-load-matrix.md](socket-load-matrix.md).
+Long-soak and rendered-browser requirements remain separate gaps.
 Accounts and billing are disabled by the original isolated fixture; this
 gate proves neither purchased-tier capacity nor authentic PSP/PSTN behavior.
 PSTN calls remain NOT_RUN under the user's explicit deferral.
