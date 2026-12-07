@@ -3,6 +3,8 @@ import { defineConfig, type OxlintConfig } from "oxlint"
 const config: OxlintConfig = defineConfig({
   // Imported artifacts are evidence, not maintained source. Keep their bytes intact.
   ignorePatterns: [
+    // Frozen initial mutation evidence; maintained producer remains checked.
+    "docs/quality-lab/product-evidence-20261207/mutation-initial-script.mjs",
     "docs/design-reference/handoff-20261110/**",
     "docs/design-reference/upstream/**",
     "docs/extensions/references/**",

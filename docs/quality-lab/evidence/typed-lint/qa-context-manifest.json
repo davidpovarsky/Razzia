@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "14e132d76122835894607e36b8405afa1dc3ae71",
+  "beforeDiagnostics": 87,
+  "afterDiagnostics": 64,
+  "removedOnly": {
+    "TS17004": 15,
+    "TS6142": 8
+  },
+  "otherDiagnosticsUnchanged": true,
+  "ruleDefinitionsChanged": false,
+  "fixtureSourceChanged": false,
+  "scope": "two maintained JSX QA fixture files; not full-root lint acceptance",
+  "immutableEvidence": {
+    "path": "docs/quality-lab/product-evidence-20261207/mutation-initial-script.mjs",
+    "sha256": "6f0c37d0fd9f6e4e9c540e3498c3b1356c743c8121039cf353e614d8fcd3d028",
+    "maintainedSuccessor": "extensions/qa/product-readiness-diagnostic.mjs"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/typed-lint/qa-context-before.json",
+      "sha256": "ea1287f5b2cde478052608bae6cf59ef0efccadff568594359847f7c9311b31f",
+      "bytes": 34479
+    },
+    {
+      "path": "evidence/typed-lint/qa-context-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/qa-context-with-qa-project.json",
+      "sha256": "2d99927ddbef13e3a066cc7bd6720dfbc44cc09ee6cbb79357beda77102a4741",
+      "bytes": 27263
+    },
+    {
+      "path": "evidence/typed-lint/qa-context-with-qa-project.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/qa-context-command.json",
+      "sha256": "aa4dfaf309b9b03a5dd9962dbf329eab1df9b696ba94f628285677f3c7b832ef",
+      "bytes": 1330
+    },
+    {
+      "path": "evidence/typed-lint/evidence-source-discovery.log",
+      "sha256": "fd0b535f1da33efc6d63b996751285eae7a3c430b5c2dbbbcc7fbdf8ba105de8",
+      "bytes": 47
+    }
+  ]
+}

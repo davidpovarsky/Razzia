@@ -1,0 +1,58 @@
+{
+  "argv": [
+    "node",
+    "node_modules/oxlint/bin/oxlint",
+    "--config",
+    "oxlint.config.ts",
+    "--threads",
+    "1",
+    "--format",
+    "json",
+    "extensions/qa/readability/fixture.tsx",
+    "extensions/qa/unified-lobby-20261206/fixture.tsx"
+  ],
+  "fixtureFilesUnchanged": true,
+  "sourceCommit": "14e132d76122835894607e36b8405afa1dc3ae71",
+  "rootRulesChanged": false,
+  "existingProjectContext": "extensions/qa/tsconfig.json",
+  "beforeProjectSha256": "ba0867f2189a88a47363fc1cd82c435a0f6604d8e5172583488879a017b44656",
+  "afterProjectSha256": "caee13e057e013b2c2cd4c0220b81f3004314be92794cb0b786f595624c06b41",
+  "beforeConfig": {
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+      "allowJs": true,
+      "checkJs": false,
+      "types": [
+        "node",
+        "vite/client"
+      ]
+    },
+    "include": [
+      "tds*.ts",
+      "tds*.tsx",
+      "tds*.mjs",
+      "theme-builder/*.ts",
+      "theme-builder/*.tsx",
+      "../src/**/*.d.ts"
+    ]
+  },
+  "afterConfig": {
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+      "allowJs": true,
+      "checkJs": false,
+      "types": [
+        "node",
+        "vite/client"
+      ]
+    },
+    "include": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.mts",
+      "**/*.cts",
+      "tds*.mjs",
+      "../src/**/*.d.ts"
+    ]
+  }
+}
