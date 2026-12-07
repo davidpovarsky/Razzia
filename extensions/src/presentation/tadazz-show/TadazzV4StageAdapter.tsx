@@ -902,17 +902,6 @@ export const TadazzV4StageAdapter = forwardRef<
     [auxEngine, buildQuestionData, setMode],
   )
   useImperativeHandle(ref, () => api, [api])
-  const schoolFinale = schoolFiles ? (
-    <SchoolFilesWinner
-      key={confettiKey}
-      name={winner?.name}
-      score={winner?.score}
-      title={screenText.title}
-      subtitle={screenText.subtitle}
-      paused={screenMode !== "win" || Boolean(livePlayback?.paused)}
-      reducedMotion={reducedMotion}
-    />
-  ) : null
   const big12Winner =
     theme?.definition.id === "the-big-12" &&
     screenMode === "win" &&
