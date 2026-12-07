@@ -1,0 +1,42 @@
+[
+  {
+    "name": "managed-attempt1",
+    "exitCode": 1,
+    "status": "HARNESS_ENV",
+    "cause": "EACCES on root-private /evidence; no browser/server executed"
+  },
+  {
+    "name": "managed",
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.package-runtime.config.ts",
+      "--list",
+      "--reporter=list",
+      "(^|/)managed\\-client\\-native\\-preview\\.spec\\.ts$",
+      "(^|/)managed\\-client\\-preview\\.spec\\.ts$"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 13.75812315940857,
+    "configurationOnly": true,
+    "sudo": true
+  },
+  {
+    "name": "next-native",
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.next.config.ts",
+      "--list",
+      "--reporter=list",
+      "(^|/)tadazz\\-native\\-directory\\.spec\\.ts$",
+      "(^|/)tadazz\\-next\\-live\\.spec\\.ts$"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 3.7344915866851807,
+    "configurationOnly": true,
+    "sudo": true
+  }
+]

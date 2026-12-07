@@ -1,0 +1,4 @@
+Listing tests:
+  [chromium] › tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress
+  [chromium] › tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains
+Total: 2 tests in 2 files

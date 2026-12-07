@@ -1,0 +1,6 @@
+Listing tests:
+  [chromium] › managed-client-native-preview.spec.ts:73:1 › assigned client rehearses a built-in native game with private audio, then pauses and reconnects its live room
+  [chromium] › managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room
+  [webkit] › managed-client-native-preview.spec.ts:73:1 › assigned client rehearses a built-in native game with private audio, then pauses and reconnects its live room
+  [webkit] › managed-client-preview.spec.ts:73:1 › assigned client rehearses the canonical installed game with native private media, then opens its real room
+Total: 4 tests in 2 files

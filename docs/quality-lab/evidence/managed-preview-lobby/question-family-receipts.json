@@ -1,0 +1,35 @@
+{
+  "sourceRestoredSha256": "8944530e4d1dde2b7ac69428a380733edb86ba04b7f02ebd07c09be544689e24",
+  "mutation": "Remove platform-owned lobby guard only in this isolated checkout, then restore original bytes",
+  "productionMutation": false,
+  "runs": [
+    {
+      "name": "question-family-positive",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=1",
+        "src/presentation/package-runtime/question-family.test.ts"
+      ],
+      "cwd": "extensions",
+      "exitCode": 0,
+      "durationSeconds": 7.728274822235107,
+      "sourceSha256": "8944530e4d1dde2b7ac69428a380733edb86ba04b7f02ebd07c09be544689e24"
+    },
+    {
+      "name": "question-family-negative-control",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=1",
+        "src/presentation/package-runtime/question-family.test.ts"
+      ],
+      "cwd": "extensions",
+      "exitCode": 1,
+      "durationSeconds": 4.789756536483765,
+      "sourceSha256": "13676e2c8953e8e416e02050782b37e34c28ddf94ef6bb94fa49eaf650012763"
+    }
+  ]
+}

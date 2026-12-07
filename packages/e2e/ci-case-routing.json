@@ -746,7 +746,7 @@
       "browsers": "chromium",
       "buildOrdinarySite": true,
       "remoteQa": "1",
-      "gameSpeed": 3,
+      "gameSpeed": 1,
       "files": ["tadazz-native-directory.spec.ts", "tadazz-next-live.spec.ts"],
       "cases": [
         {
