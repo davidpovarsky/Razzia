@@ -36,6 +36,8 @@ function fixture() {
     { locale: "en", reducedMotion: false, role: "spectator" },
   )
   let heldValidation: (() => Promise<void>) | undefined = undefined
+  let heldRender: (() => Promise<void>) | undefined = undefined
+  let nativeUnavailable: (() => void) | undefined = undefined
   const session = createApplicationPreviewSession({
     source: draft.source,
     show: draft.show,
@@ -49,11 +51,18 @@ function fixture() {
     },
     authorizeMedia: () => Promise.resolve([]),
     runtime: {
-      mount: () => ({
-        update: () => Promise.resolve(),
-        mediaElement: () => null,
-        dispose: () => undefined,
-      }),
+      mount: (_element, unavailable) => {
+        nativeUnavailable = unavailable
+        return {
+          update: () => {
+            const held = heldRender
+            heldRender = undefined
+            return held?.() ?? Promise.resolve()
+          },
+          mediaElement: () => null,
+          dispose: () => undefined,
+        }
+      },
       dispose: () => undefined,
     },
   })
@@ -73,7 +82,25 @@ function fixture() {
     }
   }
 
-  return { session, holdValidation }
+  const holdRender = () => {
+    const entered = Promise.withResolvers<undefined>()
+    const released = Promise.withResolvers<undefined>()
+    heldRender = () => {
+      entered.resolve(undefined)
+      return released.promise
+    }
+    return {
+      entered: entered.promise,
+      reject: () => released.reject(new Error("superseded native frame")),
+    }
+  }
+
+  return {
+    session,
+    holdValidation,
+    holdRender,
+    nativeFailure: () => nativeUnavailable?.(),
+  }
 }
 
 describe("preview navigation cancellation", () => {
@@ -116,6 +143,51 @@ describe("preview navigation cancellation", () => {
     await vi.advanceTimersByTimeAsync(250)
     expect(session.snapshot().clock.elapsedMs).toBe(250)
     requests.dispose()
+  })
+
+  it("does not destroy the new chapter when an older timer frame rejects", async () => {
+    const { session, holdRender } = fixture()
+    const signal = new AbortController().signal
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.play()
+    const oldFrame = holdRender()
+    await vi.advanceTimersByTimeAsync(100)
+    await oldFrame.entered
+
+    const last = session.chapters.at(-1)!.id
+    await session.seekChapter(last, signal)
+    oldFrame.reject()
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(session.snapshot()).toMatchObject({
+      chapterId: last,
+      clock: { paused: true },
+    })
+    await session.play()
+    expect(session.snapshot().clock.paused).toBe(false)
+    expect(vi.getTimerCount()).toBe(1)
+  })
+
+  it("ignores a queued native failure superseded by navigation", async () => {
+    const { session, nativeFailure } = fixture()
+    await session.mount({} as HTMLElement, { muted: true })
+    const last = session.chapters.at(-1)!.id
+    nativeFailure()
+    await session.seekChapter(last, new AbortController().signal)
+    expect(session.snapshot().chapterId).toBe(last)
+  })
+
+  it("still fails closed when a current timer frame rejects", async () => {
+    const { session, holdRender } = fixture()
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.play()
+    const frame = holdRender()
+    await vi.advanceTimersByTimeAsync(100)
+    await frame.entered
+    frame.reject()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(() => session.snapshot()).toThrow("Preview disposed")
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   it.each(["play", "replay", "seekChapter"] as const)(

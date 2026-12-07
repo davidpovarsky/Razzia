@@ -29,6 +29,7 @@ import type {
 } from "./contracts"
 import { isSeekableMediaTime } from "./timeline-input"
 import { demoPlaybackDuration } from "./demo-playback"
+import { retryPreviewValidation } from "./preview-validation"
 import { PLATFORM_OPENING_VIDEO_DURATION_MS } from "../../../core/platform-opening"
 import type {
   ApplicationPreviewMount,
@@ -128,20 +129,28 @@ export function createApplicationPreviewSession(options: {
   let appearanceAssets: Awaited<ReturnType<typeof options.authorizeMedia>> = []
   let lastPackageValidation = Date.now()
   const revalidate = async (signal: AbortSignal) => {
-    await options.revalidate(signal)
-    lastPackageValidation = Date.now()
-
-    if (
-      appearanceAssets.length &&
-      JSON.stringify(
-        await options.authorizeMedia(
-          appearanceAssets.map((asset) => asset.url),
-          signal,
-        ),
-      ) !== JSON.stringify(appearanceAssets)
-    ) {
-      throw new Error("Preview assets changed")
+    const validate = async (nextSignal: AbortSignal) => {
+      await options.revalidate(nextSignal)
+      if (
+        appearanceAssets.length &&
+        JSON.stringify(
+          await options.authorizeMedia(
+            appearanceAssets.map((asset) => asset.url),
+            nextSignal,
+          ),
+        ) !== JSON.stringify(appearanceAssets)
+      ) {
+        throw new Error("Preview assets changed")
+      }
     }
+    // Public responses already have their own bounded retry. All private
+    // validations remain fresh, including access and immutable asset checks.
+    if (options.source.kind === "account-owned") {
+      await retryPreviewValidation(validate, signal)
+    } else {
+      await validate(signal)
+    }
+    lastPackageValidation = Date.now()
   }
   const preserveRehearsal =
     options.fullPlayback && options.source.kind === "account-owned"
@@ -357,24 +366,7 @@ export function createApplicationPreviewSession(options: {
 
     emit()
 
-    if (!disposed && !clock.snapshot().paused) {
-      const duration = demoPlaybackDuration(
-        options.source,
-        chapters[chapterIndex],
-        Boolean(native?.mediaElement()),
-        options.fullPlayback,
-      )
-      const remaining =
-        !stagePhase && duration !== null
-          ? Math.max(0, duration - clock.snapshot().elapsedMs)
-          : 100
-      timer = setTimeout(
-        () => {
-          void tick().catch(fail)
-        },
-        Math.min(100, remaining),
-      )
-    }
+    scheduleTick()
   }
   const fail = () => {
     const observers = [...listeners]
@@ -383,6 +375,35 @@ export function createApplicationPreviewSession(options: {
     for (const listener of observers) {
       listener()
     }
+  }
+  const failCurrent = (ticket: number) => {
+    if (!disposed && ticket === generation) {
+      fail()
+    }
+  }
+  const scheduleTick = () => {
+    clear()
+    if (disposed || clock.snapshot().paused) {
+      return
+    }
+    const duration = demoPlaybackDuration(
+      options.source,
+      chapters[chapterIndex],
+      Boolean(native?.mediaElement()),
+      options.fullPlayback,
+    )
+    const remaining =
+      !stagePhase && duration !== null
+        ? Math.max(0, duration - clock.snapshot().elapsedMs)
+        : 100
+    timer = setTimeout(
+      () => {
+        timer = undefined
+        const ticket = generation
+        void tick().catch(() => failCurrent(ticket))
+      },
+      Math.min(100, remaining),
+    )
   }
   const visibility = () => {
     if (disposed) {
@@ -411,7 +432,9 @@ export function createApplicationPreviewSession(options: {
     ) {
       // Keep the same session, chapter, elapsed time and media position.
       // A deliberate Pause/seek/close clears the intent and never restarts.
-      void Promise.resolve(startPlayback()).catch(fail)
+      const resumed = startPlayback()
+      const ticket = generation
+      void Promise.resolve(resumed).catch(() => failCurrent(ticket))
     }
   }
   const measured = () => {
@@ -461,6 +484,8 @@ export function createApplicationPreviewSession(options: {
 
     playRequested = true
     generation += 1
+    // An earlier tick must not run in parallel while Play revalidates.
+    stop(true)
 
     const ticket = generation,
       combined = signal ? AbortSignal.any([signal, abort.signal]) : abort.signal
@@ -488,23 +513,7 @@ export function createApplicationPreviewSession(options: {
     }
 
     emit()
-    clear()
-    const duration = demoPlaybackDuration(
-      options.source,
-      chapters[chapterIndex],
-      Boolean(native?.mediaElement()),
-      options.fullPlayback,
-    )
-    const remaining =
-      !stagePhase && duration !== null
-        ? Math.max(0, duration - clock.snapshot().elapsedMs)
-        : 100
-    timer = setTimeout(
-      () => {
-        void tick().catch(fail)
-      },
-      Math.min(100, remaining),
-    )
+    scheduleTick()
   }
 
   beginChapter()
@@ -520,7 +529,10 @@ export function createApplicationPreviewSession(options: {
         throw new Error("Preview unavailable")
       }
 
-      native = options.runtime.mount(element, () => queueMicrotask(fail))
+      native = options.runtime.mount(element, () => {
+        const ticket = generation
+        queueMicrotask(() => failCurrent(ticket))
+      })
       document.addEventListener("visibilitychange", visibility)
       await render()
 
@@ -604,22 +616,7 @@ export function createApplicationPreviewSession(options: {
       }
 
       emit()
-      const duration = demoPlaybackDuration(
-        options.source,
-        chapters[chapterIndex],
-        Boolean(native?.mediaElement()),
-        options.fullPlayback,
-      )
-      const remaining =
-        !stagePhase && duration !== null
-          ? Math.max(0, duration - clock.snapshot().elapsedMs)
-          : 100
-      timer = setTimeout(
-        () => {
-          void tick().catch(fail)
-        },
-        Math.min(100, remaining),
-      )
+      scheduleTick()
     },
     async seekChapter(id, signal) {
       signal.throwIfAborted()
@@ -781,7 +778,10 @@ export function createApplicationPreviewSession(options: {
 
       const ticket = generation
       stop()
-      await options.revalidate(AbortSignal.any([signal, abort.signal]))
+      await retryPreviewValidation(
+        options.revalidate,
+        AbortSignal.any([signal, abort.signal]),
+      )
       const assets = requested.size
         ? await options.authorizeMedia(
             [...requested].sort(),
@@ -892,7 +892,10 @@ export function createApplicationPreviewSession(options: {
 
       mediaRevealed = next
       await render()
-      emit()
+      if (!disposed && ticket === generation && !combined.aborted) {
+        emit()
+        scheduleTick()
+      }
     },
     async setSoundEnabled(next, signal) {
       if (disposed || typeof next !== "boolean") {

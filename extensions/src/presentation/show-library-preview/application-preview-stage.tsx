@@ -748,6 +748,7 @@ function NativeApplicationPreviewStage({
       return
     }
 
+    let current = true
     if (!frame.clock.paused) {
       handle.resumeAnimations?.()
     }
@@ -767,7 +768,11 @@ function NativeApplicationPreviewStage({
             : Date.now() +
                 Math.max(0, frame.clock.deadlineMs - frame.clock.elapsedMs),
         )
-        .catch(() => callbacks.current.onUnavailable())
+        .catch(() => {
+          if (current) {
+            callbacks.current.onUnavailable()
+          }
+        })
     }
 
     if (previewScene) {
@@ -783,6 +788,9 @@ function NativeApplicationPreviewStage({
 
     if (frame.clock.paused) {
       handle.pauseAnimations?.(countdownRemainingMs)
+    }
+    return () => {
+      current = false
     }
   }, [
     key,
