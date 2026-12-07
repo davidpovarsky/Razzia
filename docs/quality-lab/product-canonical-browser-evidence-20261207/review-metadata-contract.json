@@ -1,0 +1,50 @@
+{
+  "candidate": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "reviewMetadataContract": "Only dedicated review wrappers define /api/review-environment. The original application provider intentionally maps non-OK responses to null; absent notice asserted in the actual non-review fixture. Only manager GET 404 is classified; all other HTTP errors remain failures.",
+  "paths": [
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-next-ui.tsx",
+      "sha256": "3e1ad374d15824f6324e2d11a7d33f444fe9973ca89ebc02dbad8d452389f695",
+      "excerpts": [
+        {
+          "startLine": 27,
+          "text": "\nfunction readReviewEnvironment() {\n  reviewRequest ??= fetch(\"/api/review-environment\", { cache: \"no-store\" })\n    .then(async (response) => (response.ok ? response.json() : null))\n    .then((value: unknown) => {\n      if (\n        value &&"
+        },
+        {
+          "startLine": 28,
+          "text": "function readReviewEnvironment() {\n  reviewRequest ??= fetch(\"/api/review-environment\", { cache: \"no-store\" })\n    .then(async (response) => (response.ok ? response.json() : null))\n    .then((value: unknown) => {\n      if (\n        value &&\n        typeof value === \"object\" &&"
+        }
+      ]
+    },
+    {
+      "path": "extensions/deployment/studio-review-server.ts",
+      "sha256": "b632a2da8e8b82ec2734079cffcb082f23afa9b205894c5c70e857f3012f77d8",
+      "excerpts": [
+        {
+          "startLine": 658,
+          "text": "    const nativeFetch = async (request: Request) => {\n      const path = new URL(request.url).pathname\n      if (path === \"/api/review-environment\") return reviewMetadata()\n      if (blockedReviewRequest(path))\n        return safeFailure(\"review-operation-unavailable\")\n      const response = await app.fetch(request)\n      return completeAuthorizedMedia(request, response)"
+        }
+      ]
+    },
+    {
+      "path": "extensions/deployment/studio-review-guest-server.ts",
+      "sha256": "7e6cfa9a3a537fb6c782b65575404c650073988732e75c56fa00a84ccd535ac2",
+      "excerpts": [
+        {
+          "startLine": 991,
+          "text": "      }\n\n      if (path === \"/api/review-environment\") {\n        return reviewMetadata()\n      }\n\n      if (blockedReviewRequest(path)) {"
+        }
+      ]
+    },
+    {
+      "path": "extensions/qa/site-fixture-server.ts",
+      "sha256": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804",
+      "excerpts": [
+        {
+          "startLine": 52,
+          "text": "initConfig()\ncheckAccountConfiguration()\nconst server = createAdaptorServer({ fetch: app.fetch })\nconst io = createSocketServer(server)\nserver.listen(Number(process.env.SOCKET_PORT), \"127.0.0.1\", () =>\n  console.log(\"Isolated site QA server ready\"),\n)"
+        }
+      ]
+    }
+  ]
+}

@@ -77,16 +77,33 @@ async function observedPage(language) {
       states: [],
       longTasks: [],
     }
+    const deepQuery = (selector, root = document) => {
+      const match = root.querySelector(selector)
+
+      if (match) {
+        return match
+      }
+
+      for (const element of root.querySelectorAll("*")) {
+        if (!element.shadowRoot) {
+          continue
+        }
+
+        const nested = deepQuery(selector, element.shadowRoot)
+
+        if (nested) {
+          return nested
+        }
+      }
+
+      return null
+    }
+    window.__tqlDeepQuery = deepQuery
     window.__tqlReadiness = trace
     let previous = ""
     const sample = () => {
-      const gallery = document.querySelector(".ready-made-gallery")
-      const host = document.querySelector(
-        "[data-preview-active] .game-preview-stage",
-      )
-      const native = host?.shadowRoot?.querySelector(
-        "[data-native-application-preview]",
-      )
+      const gallery = deepQuery(".ready-made-gallery")
+      const native = deepQuery("[data-native-application-preview]")
       const state = {
         gallery: Boolean(gallery),
         native: native
@@ -97,10 +114,11 @@ async function observedPage(language) {
               visibility: getComputedStyle(native).visibility,
             }
           : null,
-        message: document.querySelector(".game-preview-message")?.textContent,
+        message: deepQuery(".game-preview-message")?.textContent,
         fonts: document.fonts.status,
       }
       const encoded = JSON.stringify(state)
+
       if (encoded !== previous) {
         previous = encoded
         trace.states.push({ ms: performance.now(), ...state })
@@ -111,13 +129,15 @@ async function observedPage(language) {
       sample()
       clearInterval(interval)
     }
+
     try {
       new PerformanceObserver((list) => {
-        for (const entry of list.getEntries())
+        for (const entry of list.getEntries()) {
           trace.longTasks.push({
             start: entry.startTime,
             duration: entry.duration,
           })
+        }
       }).observe({ type: "longtask", buffered: true })
     } catch {
       // Timing support is diagnostic only and never controls acceptance.
@@ -127,6 +147,7 @@ async function observedPage(language) {
     ...observations,
     page: await page.evaluate(() => {
       window.__stopTqlReadiness?.()
+
       return {
         trace: window.__tqlReadiness,
         navigation: performance
@@ -134,12 +155,14 @@ async function observedPage(language) {
           .map((x) => x.toJSON()),
         resources: performance.getEntriesByType("resource").map((x) => {
           const entry = x.toJSON()
+
           return { ...entry, name: new URL(entry.name).pathname }
         }),
-        heading: document.querySelector("h1")?.textContent,
+        heading: window.__tqlDeepQuery("h1")?.textContent,
       }
     }),
   })
+
   return { page, collect }
 }
 
@@ -165,8 +188,9 @@ try {
       status: "NOT_RUN",
     }
     const { page, collect } = await observedPage("es-ES")
+
     try {
-      await page.goto(origin + "/?view=store&lng=es", {
+      await page.goto(`${origin}/?view=store&lng=es`, {
         waitUntil: "domcontentloaded",
       })
       item.assertionStartedAt = Date.now()
@@ -209,7 +233,7 @@ try {
         })
       item.screenshotFinishedAt = Date.now()
       item.afterScreenshot = await page.evaluate(() => ({
-        gallery: Boolean(document.querySelector(".ready-made-gallery")),
+        gallery: Boolean(window.__tqlDeepQuery(".ready-made-gallery")),
         at: performance.now(),
       }))
       result.cases.push(item)
@@ -225,12 +249,14 @@ try {
       injected: [],
     }
     const { page, collect } = await observedPage("en-US")
+
     try {
       await page.route("**/renderer.css", (route) => {
         item.injected.push(new URL(route.request().url()).pathname)
+
         return route.fulfill({ status: 404, body: "Isolated known CSS fault" })
       })
-      await page.goto(origin + "/?view=preview&game=the-big-12", {
+      await page.goto(`${origin}/?view=preview&game=the-big-12`, {
         waitUntil: "domcontentloaded",
       })
       await expect(page.locator(".game-preview-message")).toContainText(
@@ -242,12 +268,14 @@ try {
         '[data-native-application-preview][data-preview-ready="true"]',
       )
       let detected = false
+
       try {
         await expect(native).toBeVisible({ timeout: 1200 })
       } catch (error) {
         detected = true
         item.negativeAssertion = String(error)
       }
+
       assert(
         detected,
         "The normal ready assertion must detect the known missing CSS",
@@ -273,12 +301,10 @@ try {
         })
       item.screenshotFinishedAt = Date.now()
       item.afterScreenshot = await page.evaluate(() => {
-        const host = document.querySelector(
-          "[data-preview-active] .game-preview-stage",
-        )
-        const native = host?.shadowRoot?.querySelector(
+        const native = window.__tqlDeepQuery(
           "[data-native-application-preview]",
         )
+
         return {
           at: performance.now(),
           ready: native?.getAttribute("data-preview-ready") ?? null,
@@ -295,6 +321,24 @@ try {
     revision,
     "Source candidate moved during the run",
   )
+  result.traceIntegrity = {
+    boundary: "Document and every open ShadowRoot",
+    galleryObserved: result.cases[0].beforeScreenshot.page.trace.states.some(
+      (state) => state.gallery,
+    ),
+    readyNativeObserved:
+      result.cases[1].beforeScreenshot.page.trace.states.some(
+        (state) => state.native?.ready === "true",
+      ),
+  }
+  assert(
+    result.traceIntegrity.galleryObserved,
+    "Gallery must appear in the trace",
+  )
+  assert(
+    result.traceIntegrity.readyNativeObserved,
+    "Ready native renderer must appear in the trace",
+  )
   result.status = result.cases.every((item) => item.status === "PASS")
     ? "PASS"
     : "FAIL"
@@ -306,4 +350,7 @@ try {
   persist()
   await browser.close()
 }
-if (result.status !== "PASS") process.exitCode = 1
+
+if (result.status !== "PASS") {
+  process.exitCode = 1
+}

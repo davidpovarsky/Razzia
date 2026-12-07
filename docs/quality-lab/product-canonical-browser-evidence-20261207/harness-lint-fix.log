@@ -1,0 +1,461 @@
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:83:7]
+ 82 |       if (match) return match
+ 83 |       for (const element of root.querySelectorAll("*")) {
+    :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 84 |         if (!element.shadowRoot) continue
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:85:9]
+ 84 |         if (!element.shadowRoot) continue
+ 85 |         const nested = deepQuery(selector, element.shadowRoot)
+    :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 86 |         if (nested) return nested
+    `----
+
+  x eslint(no-shadow): 'index' is already declared in the upper scope.
+     ,-[extensions/qa/product-canonical-controls.mjs:234:9]
+ 233 | try {
+ 234 |   const index = await manager.request.get("/")
+     :         ^^|^^
+     :           `-- shadowed declaration is here
+ 235 |   assert.equal(index.status(), 200)
+     `----
+     ,-[extensions/qa/product-canonical-controls.mjs:480:20]
+ 479 |           await player.goto("/game?lng=en")
+ 480 |           for (let index = 0; index < 6; index++)
+     :                    ^^|^^
+     :                      `-- 'index' is declared here
+ 481 |             await player
+     `----
+  help: Consider renaming 'index' to avoid shadowing the variable from the outer scope.
+
+  x eslint(no-shadow): 'index' is already declared in the upper scope.
+     ,-[extensions/qa/product-canonical-controls.mjs:234:9]
+ 233 | try {
+ 234 |   const index = await manager.request.get("/")
+     :         ^^|^^
+     :           `-- shadowed declaration is here
+ 235 |   assert.equal(index.status(), 200)
+ 236 |   result.siteIndexSha256 = hash(await index.body())
+ 237 |   assert.equal(
+ 238 |     result.siteIndexSha256,
+ 239 |     hash(
+ 240 |       readFileSync(path.join(candidateRoot, "packages/web/dist/index.html")),
+ 241 |     ),
+ 242 |   )
+ 243 |   const accountReady = await runCase(
+ 244 |     "account-register-mailtrap-login",
+ 245 |     manager,
+ 246 |     async () => {
+ 247 |       const address = "tql-canonical-" + Date.now() + "@example.invalid"
+ 248 |       const password = "Synthetic-only-product-passphrase"
+ 249 |       await manager.goto("/signup?lng=en")
+ 250 |       await manager.getByLabel("Email address", { exact: true }).fill(address)
+ 251 |       await manager.getByLabel("Password", { exact: true }).fill(password)
+ 252 |       await manager
+ 253 |         .getByRole("button", { name: "Create free account", exact: true })
+ 254 |         .click()
+ 255 |       await expect(manager.getByLabel("Six-digit code")).toBeVisible()
+ 256 |       const mail = JSON.parse(
+ 257 |         readFileSync(
+ 258 |           path.join(
+ 259 |             candidateRoot,
+ 260 |             "extensions/.site-test-config/test-mail.json",
+ 261 |           ),
+ 262 |           "utf8",
+ 263 |         ),
+ 264 |       )
+ 265 |       assert(/^\d{6}$/u.test(mail[address]?.code))
+ 266 |       await manager.getByLabel("Six-digit code").fill(mail[address].code)
+ 267 |       await manager
+ 268 |         .getByRole("button", { name: "Verify email", exact: true })
+ 269 |         .click()
+ 270 |       await expect(
+ 271 |         manager.getByText("Email verified. You can now log in.", {
+ 272 |           exact: true,
+ 273 |         }),
+ 274 |       ).toBeVisible()
+ 275 |       await manager.getByLabel("Password", { exact: true }).fill(password)
+ 276 |       await manager.getByRole("button", { name: "Log in", exact: true }).click()
+ 277 |       await manager.waitForURL(/\/studio(?:\/games)?(?:[?#].*)?$/u)
+ 278 |       const token = await manager.evaluate(() => localStorage.getItem("token"))
+ 279 |       assert(token)
+ 280 |       headers = { Authorization: "Bearer " + token }
+ 281 |       game = await seedSynthetic(
+ 282 |         manager,
+ 283 |         headers,
+ 284 |         "TQL canonical control " + randomUUID(),
+ 285 |       )
+ 286 |       return {
+ 287 |         syntheticEmail: address,
+ 288 |         quizId: game.id,
+ 289 |         landingPath: new URL(manager.url()).pathname,
+ 290 |         emailTransport: "isolated test outbox; no email sent",
+ 291 |       }
+ 292 |     },
+ 293 |   )
+ 294 |   if (accountReady) {
+ 295 |     const selected = await runCase(
+ 296 |       "editor-second-selection",
+ 297 |       manager,
+ 298 |       async () => {
+ 299 |         await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+ 300 |         await expect(manager.getByTestId("editor-save-btn")).toBeEnabled({
+ 301 |           timeout: 30000,
+ 302 |         })
+ 303 |         await expect(manager.getByTestId("studio-review-notice")).toHaveCount(0)
+ 304 |         await panel(manager, "timeline")
+ 305 |         await manager.getByTestId("editor-question-card-1").click()
+ 306 |         const edit = await panel(manager, "edit")
+ 307 |         await expect(edit.locator('[name$=".question"]')).toHaveValue(
+ 308 |           "Second fixture?",
+ 309 |         )
+ 310 |         await expect(
+ 311 |           manager.getByTestId("question-preview-native-stage"),
+ 312 |         ).toContainText("Second fixture?")
+ 313 |         await expect(
+ 314 |           manager.getByTestId("question-preview-native-stage"),
+ 315 |         ).not.toContainText("First fixture?")
+ 316 |         return {
+ 317 |           selectedOrdinal: 2,
+ 318 |           editValue: "Second fixture?",
+ 319 |           nativeCanvasValue: "Second fixture?",
+ 320 |         }
+ 321 |       },
+ 322 |     )
+ 323 |     if (selected) {
+ 324 |       const saved = await runCase(
+ 325 |         "editor-save-native-200",
+ 326 |         manager,
+ 327 |         async () => {
+ 328 |           const edit = await panel(manager, "edit")
+ 329 |           await edit
+ 330 |             .locator('[name$=".question"]')
+ 331 |             .fill("Second question independently edited?")
+ 332 |           await manager
+ 333 |             .getByTestId("answer-text-0")
+ 334 |             .fill("Correct second answer")
+ 335 |           await expect(
+ 336 |             manager.getByTestId("question-preview-native-stage"),
+ 337 |           ).toContainText("Second question independently edited?")
+ 338 |           const pending = manager.waitForResponse(
+ 339 |             (response) =>
+ 340 |               new URL(response.url()).pathname ===
+ 341 |                 "/api/extensions/quizzes/" + game.id &&
+ 342 |               response.request().method() === "PUT",
+ 343 |           )
+ 344 |           await manager.getByTestId("editor-save-btn").click()
+ 345 |           const response = await pending
+ 346 |           expect(response.status()).toBe(200)
+ 347 |           const storedResponse = await manager.request.get(
+ 348 |             "/api/quizz/" + game.id,
+ 349 |             { headers },
+ 350 |           )
+ 351 |           expect(storedResponse.status()).toBe(200)
+ 352 |           const stored = await storedResponse.json()
+ 353 |           expect(stored.questions.map((question) => question.question)).toEqual(
+ 354 |             ["First fixture?", "Second question independently edited?"],
+ 355 |           )
+ 356 |           expect(stored.questions[1].answers[0]).toBe("Correct second answer")
+ 357 |           return {
+ 358 |             method: "PUT",
+ 359 |             status: response.status(),
+ 360 |             storedQuestions: stored.questions.map(
+ 361 |               (question) => question.question,
+ 362 |             ),
+ 363 |             storedSecondAnswer: stored.questions[1].answers[0],
+ 364 |           }
+ 365 |         },
+ 366 |       )
+ 367 |       if (saved)
+ 368 |         await runCase(
+ 369 |           "editor-reload-data-and-reselection",
+ 370 |           manager,
+ 371 |           async () => {
+ 372 |             await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+ 373 |             await expect(manager.getByTestId("editor-save-btn")).toBeEnabled()
+ 374 |             await panel(manager, "timeline")
+ 375 |             await manager.getByTestId("editor-question-card-1").click()
+ 376 |             const edit = await panel(manager, "edit")
+ 377 |             await expect(edit.locator('[name$=".question"]')).toHaveValue(
+ 378 |               "Second question independently edited?",
+ 379 |             )
+ 380 |             await expect(manager.getByTestId("answer-text-0")).toHaveValue(
+ 381 |               "Correct second answer",
+ 382 |             )
+ 383 |             await expect(
+ 384 |               manager.getByTestId("question-preview-native-stage"),
+ 385 |             ).toContainText("Second question independently edited?")
+ 386 |             await manager.screenshot({
+ 387 |               path: path.join(output, "editor-second-slide-reloaded.png"),
+ 388 |               timeout: 5000,
+ 389 |             })
+ 390 |             return {
+ 391 |               selectedOrdinal: 2,
+ 392 |               explicitlyReselectedAfterReload: true,
+ 393 |               answer: "Correct second answer",
+ 394 |             }
+ 395 |           },
+ 396 |         )
+ 397 |       else block(["editor-reload-data-and-reselection"], "Save failed")
+ 398 |     } else
+ 399 |       block(
+ 400 |         ["editor-save-native-200", "editor-reload-data-and-reselection"],
+ 401 |         "Editor selection failed",
+ 402 |       )
+ 403 | 
+ 404 |     const roomReady = await runCase(
+ 405 |       "native-room-launch-original-ui",
+ 406 |       manager,
+ 407 |       async () => {
+ 408 |         const response = await manager.request.post("/api/games", {
+ 409 |           headers,
+ 410 |           data: { quizzId: game.id, requestId: randomUUID() },
+ 411 |         })
+ 412 |         expect(response.status(), await response.text()).toBe(201)
+ 413 |         launched = await response.json()
+ 414 |         assert(/^\d{6}$/u.test(launched.inviteCode))
+ 415 |         await manager.goto("/party/manager/" + launched.gameId + "?lng=en")
+ 416 |         const opening = manager.getByTestId("platform-game-opening")
+ 417 |         const start = manager.getByTestId("platform-opening-start")
+ 418 |         const skip = manager.getByTestId("platform-opening-skip")
+ 419 |         await expect(opening).toBeVisible({ timeout: 20000 })
+ 420 |         await expect(start.or(skip).first()).toBeVisible({ timeout: 20000 })
+ 421 |         if (await start.isVisible()) await start.click()
+ 422 |         await expect(skip).toBeVisible({ timeout: 20000 })
+ 423 |         await skip.click()
+ 424 |         await expect(opening).toHaveCount(0, { timeout: 20000 })
+ 425 |         await expect(
+ 426 |           manager.getByText(launched.inviteCode, { exact: true }).first(),
+ 427 |         ).toBeVisible({ timeout: 20000 })
+ 428 |         return {
+ 429 |           gameId: launched.gameId,
+ 430 |           launchStatus: 201,
+ 431 |           nativeLobbyVisible: true,
+ 432 |         }
+ 433 |       },
+ 434 |     )
+ 435 |     if (roomReady) {
+ 436 |       const player = await newPage("player", { width: 390, height: 844 })
+ 437 |       await runCase("join-invalid-pin-validation", player, async () => {
+ 438 |         await player.goto("/game?lng=en")
+ 439 |         const button = player.getByRole("button", {
+ 440 |           name: "Join game",
+ 441 |           exact: true,
+ 442 |         })
+ 443 |         await expect(button).toHaveAttribute("type", "submit")
+ 444 |         const invalid = launched.inviteCode === "000000" ? "999999" : "000000"
+ 445 |         for (let index = 0; index < 6; index++)
+     :                  ^^|^^
+     :                    `-- 'index' is declared here
+ 446 |           await player
+     `----
+  help: Consider renaming 'index' to avoid shadowing the variable from the outer scope.
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[extensions/qa/product-canonical-controls.mjs:158:23]
+ 157 |       try {
+ 158 |         const event = JSON.parse(payload.slice(2))[0]
+     :                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 159 |         if (typeof event === "string" && !target.includes(event))
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x eslint(no-empty): Unexpected empty block statements
+     ,-[extensions/qa/product-canonical-controls.mjs:161:15]
+ 160 |           target.push(event)
+ 161 |       } catch {}
+     :               ^^
+ 162 |     }
+     `----
+  help: Remove this block or add a comment inside it
+
+  x eslint(no-empty-function): Unexpected empty function
+     ,-[extensions/qa/product-canonical-controls.mjs:193:22]
+ 192 |         })
+ 193 |         .catch(() => {})
+     :                      ^^
+ 194 |     }
+     `----
+  help: Consider removing this function or adding logic to it.
+
+  x eslint(require-await): Async function has no `await` expression.
+     ,-[extensions/qa/product-canonical-controls.mjs:215:16]
+ 214 | }
+ 215 | async function buttonGeometry(button) {
+     :                ^^^^^^^^^^^^^^
+ 216 |   return button.evaluate((element) => {
+     `----
+  help: Consider removing the `async` keyword.
+
+  x eslint(init-declarations): Variable 'game' should be initialized on declaration.
+     ,-[extensions/qa/product-canonical-controls.mjs:230:5]
+ 229 | const manager = await newPage("manager")
+ 230 | let game
+     :     ^^^^
+ 231 | let headers
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(init-declarations): Variable 'headers' should be initialized on declaration.
+     ,-[extensions/qa/product-canonical-controls.mjs:231:5]
+ 230 | let game
+ 231 | let headers
+     :     ^^^^^^^
+ 232 | let launched
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(init-declarations): Variable 'launched' should be initialized on declaration.
+     ,-[extensions/qa/product-canonical-controls.mjs:232:5]
+ 231 | let headers
+ 232 | let launched
+     :     ^^^^^^^^
+ 233 | try {
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(no-plusplus): Unary operator '++' used.
+     ,-[extensions/qa/product-canonical-controls.mjs:445:40]
+ 444 |         const invalid = launched.inviteCode === "000000" ? "999999" : "000000"
+ 445 |         for (let index = 0; index < 6; index++)
+     :                                        ^^^^^^^
+ 446 |           await player
+     `----
+  help: Use the assignment operator `+=` instead.
+
+  x eslint(no-plusplus): Unary operator '++' used.
+     ,-[extensions/qa/product-canonical-controls.mjs:480:42]
+ 479 |           await player.goto("/game?lng=en")
+ 480 |           for (let index = 0; index < 6; index++)
+     :                                          ^^^^^^^
+ 481 |             await player
+     `----
+  help: Use the assignment operator `+=` instead.
+
+  x eslint(require-await): Async function has no `await` expression.
+     ,-[extensions/qa/product-canonical-controls.mjs:613:54]
+ 612 |         )
+ 613 | ,->   await runCase("browser-console-and-http", manager, async () => {
+ 614 | |       expect(result.pageErrors).toEqual([])
+ 615 | |       expect(result.httpErrors).toEqual([])
+ 616 | |       return {
+ 617 | |         pageErrors: 0,
+ 618 | |         unexpectedHttpErrors: 0,
+ 619 | |         expectedInvalidPinResponses: result.expectedHttpErrors.filter(
+ 620 | |           (item) => item.classification === "intentional-invalid-pin",
+ 621 | |         ).length,
+ 622 | |         expectedReviewMetadataAbsent: result.expectedHttpErrors.filter(
+ 623 | |           (item) => item.classification === "optional-review-metadata-absent",
+ 624 | |         ).length,
+ 625 | |       }
+ 626 | `->   })
+ 627 |       assert.equal(head(), revision)
+     `----
+  help: Consider removing the `async` keyword.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:111:5]
+ 110 |     if (response.status() < 400) return
+ 111 |     const pathname = new URL(response.url()).pathname
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 112 |     if (pathname === "/branding/theme.json") return
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:112:5]
+ 111 |     const pathname = new URL(response.url()).pathname
+ 112 |     if (pathname === "/branding/theme.json") return
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 113 |     const item = {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:113:5]
+ 112 |     if (pathname === "/branding/theme.json") return
+ 113 |     const item = {
+     :     ^^^^^^^^^^^^^^
+ 114 |       role,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:157:7]
+ 156 |       if (!payload.startsWith("42")) return
+ 157 |       try {
+     :       ^^^^^
+ 158 |         const event = JSON.parse(payload.slice(2))[0]
+     `----
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:211:28]
+ 210 |   if (!(await locator.isVisible()))
+ 211 |     await page.getByTestId("editor-panel-toggle-" + id).click()
+     :                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 212 |   await expect(locator).toBeVisible()
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:212:3]
+ 211 |     await page.getByTestId("editor-panel-toggle-" + id).click()
+ 212 |   await expect(locator).toBeVisible()
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 213 |   return locator
+     `----
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:372:32]
+ 371 |           async () => {
+ 372 |             await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+     :                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 373 |             await expect(manager.getByTestId("editor-save-btn")).toBeEnabled()
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:390:13]
+ 389 |             })
+ 390 |             return {
+     :             ^^^^^^^^
+ 391 |               selectedOrdinal: 2,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:422:9]
+ 421 |         if (await start.isVisible()) await start.click()
+ 422 |         await expect(skip).toBeVisible({ timeout: 20000 })
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 423 |         await skip.click()
+     `----
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:447:25]
+ 446 |           await player
+ 447 |             .getByLabel("PIN digit " + (index + 1), { exact: true })
+     :                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 448 |             .fill(invalid[index])
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:482:27]
+ 481 |             await player
+ 482 |               .getByLabel("PIN digit " + (index + 1), { exact: true })
+     :                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 483 |               .fill(launched.inviteCode[index])
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:613:3]
+ 612 |     )
+ 613 |   await runCase("browser-console-and-http", manager, async () => {
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 614 |     expect(result.pageErrors).toEqual([])
+     `----
+
+Found 0 warnings and 26 errors.
+Finished in 1.4s on 2 files with 233 rules using 4 threads.

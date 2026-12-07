@@ -1,0 +1,16 @@
+{
+  "candidate": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "startedAt": "2026-12-06T23:58:02.505286+00:00",
+  "command": [
+    "node",
+    "qa/product-readiness-diagnostic.mjs"
+  ],
+  "loadAtStart": [
+    0.78271484375,
+    1.93408203125,
+    3.23974609375
+  ],
+  "harnessSha256": "5567a456de9958a7759c5f8cc5d9931dd83b8dedaeee3fe290ccd1aa10fd3894",
+  "exitCode": 0,
+  "finishedAt": "2026-12-06T23:58:11.583802+00:00"
+}

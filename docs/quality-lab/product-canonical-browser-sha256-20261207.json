@@ -1,0 +1,282 @@
+{
+  "at": "2026-12-07T00:11:01.277624+00:00",
+  "testedCandidate": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "scope": "Original component browser receipts and preserved failed attempts; raw bytes remain unformatted. Maintained harness and exact run-byte snapshots are distinct.",
+  "files": [
+    {
+      "path": "docs/quality-lab/product-canonical-browser-20261207.md",
+      "bytes": 12167,
+      "sha256": "7934bddeefa854a442bfb542f178f62ef411c202b3d511273d9e234a14b7c032"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/api-server.log",
+      "bytes": 1828,
+      "sha256": "29ef4455ea491aec8e12c109f47fd3dc4049dacdb68fe090548d7281cd969213"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/build-receipt.json",
+      "bytes": 1231,
+      "sha256": "8bbe4a3cb4519ab07840558f60ec4090738948e4bdf75a33b1cff649f8ea72f8"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/candidate-application-preview-build.json",
+      "bytes": 1754,
+      "sha256": "fdfd6d37dc8a5625c915cc728153d1b62ea29c1e4f459b2f695b54f689a82b0a"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/candidate-site-index.html.txt",
+      "bytes": 4376,
+      "sha256": "163a07337328bec4f8fd54d31e72b126425a7e1cfbb19feaaddccf220beb7978"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified-run-receipt.json",
+      "bytes": 516,
+      "sha256": "1d1131313dfd1ea4fd9febe28ff2ab02a150ee16f8ecd7988a90c98696c69b6b"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified/editor-second-slide-reloaded.png",
+      "bytes": 604597,
+      "sha256": "a5edf70baed5d36404a07a8dd26b29c44f92d3685da0577c7f172d540b5df71d"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified/join-invalid-pin.png",
+      "bytes": 69398,
+      "sha256": "721c740b3da76c319ede023532dca0735573a87f46b54bf43fa06a2cb66e6589"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified/joined-waiting.png",
+      "bytes": 118406,
+      "sha256": "480c5e4c4d79a72606a6f1e6a36f3e408f8506eadb405b50cf8f8715dbc51105"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified/reconnect-card.png",
+      "bytes": 78094,
+      "sha256": "a638f73c01a7ce8d05b791c8e8dfc96a421fb377d965171efcaf588c64275dcd"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-classified/results.json",
+      "bytes": 7250,
+      "sha256": "3c2501ff081daa068ecb3bdbfa52f34880a50da2a8bdf52a188e721e59e98a4a"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-run-receipt.json",
+      "bytes": 527,
+      "sha256": "41cd70e2f2d4eedf51b9bf46f995c54faabd6a19864655268de847581e3a5469"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls-syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls/browser-console-and-http-failure.png",
+      "bytes": 493394,
+      "sha256": "1adff1b982af04fe170f967e244127e16d1bbd2fbe3aac8d855dd71ec509e036"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls/editor-second-slide-reloaded.png",
+      "bytes": 605179,
+      "sha256": "d53d8174455a97b691ea43bc58e739f287580ed1d94a1810895d5fb880b372f2"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls/join-invalid-pin.png",
+      "bytes": 71089,
+      "sha256": "06146b5b23f70d23f92fb046f544052c6dc9cbe2d0f4e233cc9e2522df91d985"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls/joined-waiting.png",
+      "bytes": 119254,
+      "sha256": "bdc94f449425e9217e80521cdd26926cdab6fe18d3783fce09d877c8e8408097"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls/reconnect-card.png",
+      "bytes": 78094,
+      "sha256": "a638f73c01a7ce8d05b791c8e8dfc96a421fb377d965171efcaf588c64275dcd"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/controls/results.json",
+      "bytes": 7845,
+      "sha256": "f0f9bd870f5604fb0b3f6fcfef3313b37bc859f8b3edec93887809a0d6b86f62"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-format-verified.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-format.log",
+      "bytes": 103,
+      "sha256": "173f9f9eee13d64cd9b3573bd83664877bc7b946b0e3f2ef40444c22c4a21ed1"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-lint-final.log",
+      "bytes": 1084,
+      "sha256": "a912e6fbca25d0ece47c12dd36e74e874bb006a1de2675a8c22bfca60061e00b"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-lint-fix.log",
+      "bytes": 20247,
+      "sha256": "8cc6020ef78d7e3c969ddcc956ae548acca9886ee3b2c9472b1e50d0e20ba912"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-lint-fix2.log",
+      "bytes": 1087,
+      "sha256": "f742b72105fa23bf27d67480fa46c129459d9645be56cad78865331cc7a9cdee"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-lint-initial.log",
+      "bytes": 54726,
+      "sha256": "f88a1db36a88b3217bd581eb94534b2535e442bd319ef999f9e2d24c96b82b0a"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-lint-verified.log",
+      "bytes": 92,
+      "sha256": "236fc8d80331eb9fefe2e41e6ad940ea2dab38ecee78fd91d83e10f54a8f825f"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/harness-verification-receipt.json",
+      "bytes": 1872,
+      "sha256": "5689f05be6a9f73fddd9e067579299653d0aadd50d689da1b729e48a933cd849"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/native-build.log",
+      "bytes": 2632,
+      "sha256": "e4d3508ab4cdcda209b99d3359403ac0915decca450e9a0a97ad8480a56da99a"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/native-pin-commit.log",
+      "bytes": 171,
+      "sha256": "ce10a374e77b3ae1a51c80e0a4b008e2455ea5d148ca91a495576e23fd3dbf1a"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/product-canonical-controls.initial-run.mjs.txt",
+      "bytes": 21835,
+      "sha256": "d71857c52fac37a0bb09959fc20fb5992187c4e4aa83de24a90e51ee60678062"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/product-canonical-controls.mjs.run.txt",
+      "bytes": 22696,
+      "sha256": "a9e481a576521550cb08de927af39520667dd5d185f0a25716cff051a47629c8"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/product-readiness-diagnostic.initial-run.mjs.txt",
+      "bytes": 10318,
+      "sha256": "5567a456de9958a7759c5f8cc5d9931dd83b8dedaeee3fe290ccd1aa10fd3894"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/product-readiness-diagnostic.mjs.run.txt",
+      "bytes": 10989,
+      "sha256": "b1e7930280c5d7644b5754df03aedee2e34c02e8b639a6b1acd2306279b660dd"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-run-receipt.json",
+      "bytes": 423,
+      "sha256": "2225aa9e75c520a6cb64ec901e76d0551b094af192ae660acb91b93151a2c190"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-shadow-trace-run-receipt.json",
+      "bytes": 496,
+      "sha256": "7a484e815af0f920acdaf08cc491a2da5675c3f895847883164e006cdd7ae541"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-shadow-trace-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-shadow-trace/css-retry.png",
+      "bytes": 461990,
+      "sha256": "a6e711dd672f0984f5791deb6779b79146380c94ac8a34189a26a146ddfd2ed6"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-shadow-trace/es-1440.png",
+      "bytes": 487940,
+      "sha256": "2e8ad6cfeb672843cc318be3094a0f11ccdc44260ca344eb8c3624592b2cf62e"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-shadow-trace/results.json",
+      "bytes": 266768,
+      "sha256": "1eeb7c77f2ece972615dcae3a8ef4309900ea3f9189093ee0b0ba4c421098daa"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness-syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness/css-retry.png",
+      "bytes": 461990,
+      "sha256": "a6e711dd672f0984f5791deb6779b79146380c94ac8a34189a26a146ddfd2ed6"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness/es-1440.png",
+      "bytes": 488605,
+      "sha256": "625a78d073d48636879b20fdd9c7d6f1e930f8d0e97cea33e5237f795c19eec5"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/readiness/results.json",
+      "bytes": 265293,
+      "sha256": "ad2e8a9780976bc3a6aa51f6687edc2c9ba749f5477779457cceb93ac927779a"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/review-metadata-contract.json",
+      "bytes": 2827,
+      "sha256": "88d4c7aa95844e1c1895c5886dd5a62c066fbf29239e239de74430421fb54736"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/server-receipt.json",
+      "bytes": 1412,
+      "sha256": "11b6ca7f49c1d8d644fa1785c719067d7b4659d0d86d2460812d3aa20abef27b"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/server-stop-receipt.json",
+      "bytes": 825,
+      "sha256": "8a177a75507c485ca3890881fc1fc828acddb546c7efa9f3363786e2cad43ef5"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/site-build.log",
+      "bytes": 12793,
+      "sha256": "8b3a22dcaee261dcddefb9dd9b51a272faaace50e6c0e9f5443220dada6dae4b"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/site-server.log",
+      "bytes": 510,
+      "sha256": "8b03145168923d79d470ebcfe69dedf4c1e602bb0242eccc8ac20e1b4333a9cf"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-evidence-20261207/source-diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/product-canonical-browser-results-20261207.json",
+      "bytes": 11153,
+      "sha256": "29d5d83f2b3389e1a769da6a94f2804750ce64f9176efd66c9d58928353c2b5a"
+    },
+    {
+      "path": "extensions/qa/product-canonical-controls.mjs",
+      "bytes": 23124,
+      "sha256": "f538ad7404d37d38533db9368381ec8ebf020f73c0fa2b094a520b62fbe90dc7"
+    },
+    {
+      "path": "extensions/qa/product-readiness-diagnostic.mjs",
+      "bytes": 11086,
+      "sha256": "0eca0bab8ad53e72eb7b04379be85358fddd2fa3f0ceff2ea95c593f75e6f5ee"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "baseSource": "b771e167944783e81fe85da6c1d9f18724352fbe",
+  "startedAt": "2026-12-06T23:55:52.078935+00:00",
+  "environment": {
+    "NODE_ENV": "production",
+    "TADAZZ_SITE_ENABLED": "true",
+    "VITE_TADAZZ_INLINE_GAME_PREVIEW": "true",
+    "SOCKET_PORT": "39522",
+    "WEB_PORT": "39521",
+    "TADAZZ_ACCOUNTS_ENABLED": "true",
+    "CONFIG_PATH": "/mnt/development/projects/tadazz-tql-product-20261207/extensions/.site-test-config"
+  },
+  "steps": [
+    {
+      "command": [
+        "node",
+        "qa/build-application-preview.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "deployment/build-production-site.mjs"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "claim": "Owned isolated frontend-component build, not final combined release",
+  "manifestBeforeSha256": "555f4a2c1540d5976e8df73b91a4b8eaacd412923d725c1a3ad6e3c29faa5c96",
+  "candidateCommit": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "manifestSha256": "fdfd6d37dc8a5625c915cc728153d1b62ea29c1e4f459b2f695b54f689a82b0a",
+  "siteIndexSha256": "163a07337328bec4f8fd54d31e72b126425a7e1cfbb19feaaddccf220beb7978",
+  "buildReadyAt": "2026-12-06T23:56:05.748767+00:00",
+  "finishedAt": "2026-12-06T23:56:05.748785+00:00"
+}

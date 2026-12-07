@@ -1,0 +1,20 @@
+{
+  "candidate": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "startedAt": "2026-12-07T00:03:44.395016+00:00",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "qa/product-canonical-controls.mjs"
+  ],
+  "loadAtStart": [
+    1.7138671875,
+    2.458984375,
+    3.08740234375
+  ],
+  "harnessSha256": "d71857c52fac37a0bb09959fc20fb5992187c4e4aa83de24a90e51ee60678062",
+  "status": "FINISHED",
+  "exitCode": 1,
+  "finishedAt": "2026-12-07T00:04:11.552980+00:00",
+  "headAfter": "e6d2377c3450f21e6dd15212a8aedd828d9fed34"
+}

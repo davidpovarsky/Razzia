@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-07T00:09:14.222543+00:00",
+  "processes": [
+    {
+      "pid": 1601367,
+      "verifiedStartTime": "54095373",
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/extensions",
+      "command": "node --import tsx qa/site-fixture-server.ts ",
+      "signal": "SIGTERM",
+      "after": "exited"
+    },
+    {
+      "pid": 1601368,
+      "verifiedStartTime": "54095373",
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/web",
+      "command": "node --experimental-strip-types node_modules/vite/bin/vite.js preview --config ../../extensions/site.vite.config.ts --host 127.0.0.1 --port 39521 --strictPort ",
+      "signal": "SIGTERM",
+      "after": "exited"
+    }
+  ],
+  "scope": "Only exact-owned isolated QA processes; no shared/root/production process signalled."
+}

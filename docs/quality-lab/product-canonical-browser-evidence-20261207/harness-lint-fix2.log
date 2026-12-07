@@ -1,0 +1,31 @@
+
+  x eslint(no-shadow): 'error' is already declared in the upper scope.
+     ,-[extensions/qa/product-canonical-controls.mjs:185:12]
+ 184 |     item.status = "PASS"
+ 185 |   } catch (error) {
+     :            ^^|^^
+     :              `-- shadowed declaration is here
+ 186 |     item.status = "FAIL"
+ 187 |     item.error = String(error)
+ 188 | 
+ 189 |     if (page) {
+ 190 |       item.visibleText = (
+ 191 |         await page
+ 192 |           .locator("body")
+ 193 |           .innerText()
+ 194 |           .catch(() => "")
+ 195 |       ).slice(-5000)
+ 196 |       await page
+ 197 |         .screenshot({
+ 198 |           path: path.join(output, `${id  }-failure.png`),
+ 199 |           timeout: 5000,
+ 200 |         })
+ 201 |         .catch((error) => {
+     :                 ^^|^^
+     :                   `-- 'error' is declared here
+ 202 |           item.screenshotError = String(error)
+     `----
+  help: Consider renaming 'error' to avoid shadowing the variable from the outer scope.
+
+Found 0 warnings and 1 error.
+Finished in 966ms on 2 files with 233 rules using 4 threads.
