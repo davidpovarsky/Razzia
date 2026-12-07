@@ -155,6 +155,8 @@ export async function verifyStudioChromeContract(child) {
         palette: getComputedStyle(scope).getPropertyValue("--sn-violet").trim(),
         fontLoaded: fontFaces.some((face) => face.status === "loaded"),
         fontFamily: getComputedStyle(scope).fontFamily,
+        touchTypography: matchMedia("(max-width: 1279px), (pointer: coarse)")
+          .matches,
       }
     } finally {
       root.remove()
@@ -174,7 +176,10 @@ export async function verifyStudioChromeContract(child) {
     observed.controls["full-show-apply-title"].actual.backgroundColor,
     "rgb(113, 81, 211)",
   )
-  assert.equal(observed.controls["full-show-title"].actual.fontSize, "13px")
+  assert.equal(
+    observed.controls["full-show-title"].actual.fontSize,
+    observed.touchTypography ? "16px" : "13px",
+  )
   return observed
 }
 

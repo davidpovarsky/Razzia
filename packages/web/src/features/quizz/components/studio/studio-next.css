@@ -1901,7 +1901,7 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   max-inline-size: 100%;
 }
 @media (max-width: 1279px) {
-  .studio-next {
+  :is(.studio-next, .studio-embedded) {
     --studio-field-font-size: 16px;
   }
   .studio-next .studio-main-toolbar .studio-next-document-title {
@@ -1910,12 +1910,12 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   .studio-next .studio-header-navigation {
     flex: 0 0 auto;
   }
-  .studio-next
+  :is(.studio-next, .studio-embedded)
     :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
     :is(input, select, textarea) {
     font-size: 16px;
   }
-  .studio-next
+  :is(.studio-next, .studio-embedded)
     :is(.editor-workspace-panel, .studio-element-inspector)
     :is(button, [role="button"]) {
     min-block-size: 44px;
@@ -2009,15 +2009,15 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   }
 }
 @media (pointer: coarse) {
-  .studio-next {
+  :is(.studio-next, .studio-embedded) {
     --studio-field-font-size: 16px;
   }
-  .studio-next
+  :is(.studio-next, .studio-embedded)
     :is(.native-editor-fields, .scene-config-panel, .studio-element-inspector)
     :is(input, textarea, select) {
     font-size: 16px;
   }
-  .studio-next .editor-workspace-panel button {
+  :is(.studio-next, .studio-embedded) .editor-workspace-panel button {
     min-block-size: 44px;
   }
 }
