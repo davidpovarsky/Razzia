@@ -125,9 +125,13 @@ def read_metrics(path):
 
 
 def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
-    require(count in (20, 250), "Only reviewed 20/250 probes are supported")
+    require(count in (20, 250), "Only reviewed legacy20/250 total-client probes are supported")
+    return _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, 2, count // 2, 1)
+
+
+def _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, room_count, seats_per_room, schema_version):
     require(isinstance(receipt, dict), "Receipt must be an object")
-    require(receipt.get("schemaVersion") == 1, "Unsupported receipt schema")
+    require(receipt.get("schemaVersion") == schema_version, "Unsupported receipt schema")
     require(receipt.get("status") == "PASS", "Original driver did not PASS")
     require(receipt.get("candidate", {}).get("commit") == candidate, "Wrong candidate SHA")
     require(receipt.get("sourceSha256") == sources, "Original source digests differ")
@@ -136,9 +140,9 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
     require(receipt.get("config") == CONFIG, "Original isolated fixture configuration differs")
     require(receipt.get("targetParticipants") == count, "Wrong requested participant count")
     require(receipt.get("actualParticipants") == count, "Missing actual participants")
-    require(receipt.get("targetRooms") == 2, "Original two-room scope differs")
+    require(receipt.get("targetRooms") == room_count, "Original room scope differs")
     require(
-        receipt.get("maximumSimultaneousSocketConnectionsIncludingManagers") == count + 2,
+        receipt.get("maximumSimultaneousSocketConnectionsIncludingManagers") == count + room_count,
         "All original participants and managers were not simultaneously connected",
     )
     require(receipt.get("reconnects") == math.ceil(count / 10), "Wrong actual reconnect count")
@@ -164,7 +168,7 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
 
     participants = receipt.get("participants", [])
     require(len(participants) == count, "Wrong participant receipt denominator")
-    expected_keys = {(room, index) for room in range(2) for index in range(count // 2)}
+    expected_keys = {(room, index) for room in range(room_count) for index in range(seats_per_room)}
     actual_keys = [(row.get("roomIndex"), row.get("index")) for row in participants]
     require(set(actual_keys) == expected_keys and len(set(actual_keys)) == count, "Missing or duplicate participant identities")
     for row in participants:
@@ -191,17 +195,17 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
             require(result.get("myPoints") == (points if question == 0 else final), f"{name}: wrong personal cumulative score")
 
     ledgers = receipt.get("resultLedgers", [])
-    require(len(ledgers) == 2, "Two durable original result ledgers are required")
-    require(len({row.get("id") for row in ledgers}) == 2 and all(row.get("id") for row in ledgers), "Duplicate/missing durable result identity")
-    require(len({row.get("quizId") for row in ledgers}) == 2 and all(row.get("quizId") for row in ledgers), "Duplicate/missing saved-quiz identity")
+    require(len(ledgers) == room_count, "One durable original result ledger per room is required")
+    require(len({row.get("id") for row in ledgers}) == room_count and all(row.get("id") for row in ledgers), "Duplicate/missing durable result identity")
+    require(len({row.get("quizId") for row in ledgers}) == room_count and all(row.get("quizId") for row in ledgers), "Duplicate/missing saved-quiz identity")
     by_subject = {row.get("subject"): row for row in ledgers}
-    require(set(by_subject) == {f"SYNTHETIC TQL load room {room}" for room in range(2)}, "Wrong durable room subjects")
-    for room in range(2):
+    require(set(by_subject) == {f"SYNTHETIC TQL load room {room}" for room in range(room_count)}, "Wrong durable room subjects")
+    for room in range(room_count):
         ledger = by_subject[f"SYNTHETIC TQL load room {room}"]
         require(ledger.get("gameMode") == "quiz", "Wrong original game mode")
-        expected_names = {f"TQL {room} {index:03d}" for index in range(count // 2)}
+        expected_names = {f"TQL {room} {index:03d}" for index in range(seats_per_room)}
         players = ledger.get("players", [])
-        require(len(players) == count // 2, "Wrong durable roster count")
+        require(len(players) == seats_per_room, "Wrong durable roster count")
         require({p.get("username") for p in players} == expected_names, "Cross-room or duplicate durable roster")
         for player in players:
             index = int(player["username"].split()[-1])
@@ -210,7 +214,7 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
         require(len(questions) == 2, "Wrong durable question count")
         for question_index, question in enumerate(questions):
             answers = question.get("playerAnswers", [])
-            require(question.get("playerAnswersCount") == count // 2 and len(answers) == count // 2, "Wrong durable answer count")
+            require(question.get("playerAnswersCount") == seats_per_room and len(answers) == seats_per_room, "Wrong durable answer count")
             require({a.get("playerName") for a in answers} == expected_names, "Missing/duplicate/cross-room durable answer")
             for answer in answers:
                 index = int(answer["playerName"].split()[-1])
@@ -260,11 +264,11 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
         "scope": "Original protocol functionality only; no latency SLA, purchased capacity, rendered browser or provider acceptance",
         "candidate": candidate,
         "participants": count,
-        "rooms": 2,
+        "rooms": room_count,
         "acceptedAnswers": count * 2,
         "refusedDuplicates": count * 2,
         "reconnects": math.ceil(count / 10),
-        "exactDurableLedgers": 2,
+        "exactDurableLedgers": room_count,
         "latencyThreshold": None,
         "latencyBudgetStatus": "NOT_DEFINED_BY_ORIGINAL_TQL11",
         "phaseMetricScope": "One-second intervals labelled at interval end can straddle transitions; absent short phases have no interval sample.",
@@ -283,6 +287,131 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
         "hostBefore": receipt["hostBefore"],
         "hostAfter": receipt["hostAfter"],
     }
+
+
+def matrix_shape(room_count, seats_per_room):
+    require(type(room_count) is int and room_count in (1, 2, 5), "Reviewed room counts are1/2/5")
+    require(type(seats_per_room) is int and seats_per_room in (20, 50, 100, 250), "Reviewed per-room counts are20/50/100/250")
+    return room_count * seats_per_room
+
+
+def verify_matrix_receipt(receipt, metrics, room_count, seats_per_room, candidate, sources, harness_hash, options_hash):
+    count = matrix_shape(room_count, seats_per_room)
+    result = _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, room_count, seats_per_room, 2)
+    require(receipt.get("targetSeatsPerRoom") == seats_per_room, "Per-room count was not declared explicitly")
+    require(receipt.get("loadScope") == {
+        "participantUnit": "per-room",
+        "rooms": room_count,
+        "participantsPerRoom": seats_per_room,
+        "totalParticipants": count,
+        "licenceCapacityAcceptance": False,
+    }, "Total clients must not be reinterpreted as purchased seats")
+    require(receipt.get("optionsModuleSha256") == options_hash, "Explicit options module digest differs")
+    bindings = receipt.get("roomBindings", [])
+    require(len(bindings) == room_count, "Missing actual room bindings")
+    require({row.get("roomIndex") for row in bindings} == set(range(room_count)), "Room bindings are not unique and complete")
+    require(len({row.get("gameId") for row in bindings}) == room_count and all(row.get("gameId") for row in bindings), "Missing or duplicate live room identity")
+    require(len({row.get("quizId") for row in bindings}) == room_count and all(row.get("quizId") for row in bindings), "Missing or duplicate saved-quiz binding")
+    by_room = {row["roomIndex"]: row for row in bindings}
+    ledgers = {row["subject"]: row for row in receipt["resultLedgers"]}
+    for room in range(room_count):
+        require(by_room[room]["quizId"] == ledgers[f"SYNTHETIC TQL load room {room}"]["quizId"], "Durable results bound to the wrong saved quiz")
+    checkpoints = {row["phase"]: iso(row["at"], row["phase"]) for row in receipt["checkpoints"]}
+    concurrent = receipt.get("roomConcurrencyObservation", {})
+    observed_at = iso(concurrent.get("at"), "concurrent room observation")
+    require(checkpoints["start-rooms"] <= observed_at <= checkpoints["answer-burst-1"], "Concurrent observation is outside original first voting")
+    observed_rooms = concurrent.get("rooms", [])
+    require(len(observed_rooms) == room_count, "Not all rooms were observed concurrently")
+    require({row.get("roomIndex") for row in observed_rooms} == set(range(room_count)), "Concurrent room observations are incomplete or duplicated")
+    for row in observed_rooms:
+        require(row.get("gameId") == by_room[row["roomIndex"]]["gameId"], "Concurrent observation belongs to another live room")
+        require(row.get("managerConnected") is True, "Concurrent manager was disconnected")
+        require(row.get("phase") == "question", "Room was not in the original voting phase")
+        require(row.get("connectedParticipants") == seats_per_room, "Per-room participants were not simultaneously connected")
+
+    reconnects = receipt.get("reconnectObservations", [])
+    # Alternate correct/incorrect first-round players across consecutive groups
+    # of ten, covering both outcomes in every explicit matrix room.
+    expected_keys = {(room, 10 * group + group % 2) for room in range(room_count) for group in range(seats_per_room // 10)}
+    actual_keys = [(row.get("roomIndex"), row.get("index")) for row in reconnects]
+    require(len(actual_keys) == len(expected_keys) and set(actual_keys) == expected_keys, "Actual reconnect observations do not cover every required room/identity")
+    require(len({row.get("socketId") for row in reconnects}) == len(reconnects), "Reconnected sockets are duplicated")
+    for row in reconnects:
+        room, index = row["roomIndex"], row["index"]
+        require(row.get("username") == f"TQL {room} {index:03d}", "Reconnect changed room/player identity")
+        require(row.get("previousSocketId") and row.get("socketId") and row["previousSocketId"] != row["socketId"], "Reconnect did not use a fresh socket")
+        require(row.get("points") == (500 if index % 2 == 0 else 0), "Reconnect changed first-question score")
+        at = iso(row.get("at"), "reconnect timestamp")
+        require(checkpoints["reconnect-after-score"] <= at <= checkpoints["advance-second-question"], "Reconnect evidence belongs to another phase")
+
+    return {
+        **result,
+        "schemaVersion": 2,
+        "scope": "Explicit per-room original protocol functionality; no purchased licence or provider capacity acceptance",
+        "participantsPerRoom": seats_per_room,
+        "concurrentRoomsObserved": room_count,
+        "reconnectsPerRoom": {str(room): seats_per_room // 10 for room in range(room_count)},
+        "optionsModuleSha256": options_hash,
+    }
+
+
+def matrix_options_hash(candidate):
+    return digest(subprocess.check_output(["git", "show", f"{candidate}:scripts/qa/socket_load_options.mjs"], cwd=ROOT))
+
+
+def verify_matrix_artifact(directory, room_count, seats_per_room, candidate, sources, harness_hash, options_hash):
+    try:
+        receipt = json.loads((directory / "socket-load.json").read_text())
+    except (ValueError, OSError) as error:
+        raise GateError("Missing or malformed explicit matrix socket-load.json") from error
+    return verify_matrix_receipt(receipt, read_metrics(directory / "server-metrics.ndjson"), room_count, seats_per_room, candidate, sources, harness_hash, options_hash)
+
+
+def run_matrix(output, candidate, room_count, seats_per_room):
+    count = matrix_shape(room_count, seats_per_room)
+    require(os.environ.get("TQL_SOCKET_CI_ISOLATED") == "1", "Explicit isolated CI authorization required")
+    require(os.environ.get("NODE_ENV") != "production", "Production load is forbidden")
+    require(not output.exists(), "Matrix evidence directory must be new")
+    require(not output.is_relative_to(ROOT), "Place matrix output outside checkout")
+    sources, harness_hash = source_contract(candidate)
+    options_hash = matrix_options_hash(candidate)
+    ensure_source(candidate, sources, harness_hash)
+    output.mkdir(parents=True)
+    report = {
+        "schemaVersion": 2, "status": "FAIL", "candidate": candidate,
+        "startedAt": stamp(), "productionAcceptance": False,
+        "rooms": room_count, "participantsPerRoom": seats_per_room,
+        "totalParticipants": count, "licenceCapacityAcceptance": False,
+        "sourceSha256": sources, "harnessSha256": harness_hash,
+        "optionsModuleSha256": options_hash,
+    }
+    write_json(output / "matrix.json", report)
+    try:
+        directory = output / "original"
+        code = run_probe(count, directory, candidate, matrix={"rooms": room_count, "seatsPerRoom": seats_per_room})
+        if code != 0:
+            path = directory / "socket-load.json"
+            if path.is_file():
+                failed = json.loads(path.read_text())
+                report["driverStatus"] = failed.get("status")
+                if failed.get("status") == "BLOCKED":
+                    report["status"] = "BLOCKED"
+            raise GateError("Original explicit matrix failed or resource-held")
+        ensure_source(candidate, sources, harness_hash)
+        require(digest((ROOT / "scripts/qa/socket_load_options.mjs").read_bytes()) == options_hash, "Explicit options module changed during run")
+        verified = verify_matrix_artifact(directory, room_count, seats_per_room, candidate, sources, harness_hash, options_hash)
+        write_json(directory / "verification.json", verified)
+        report["verification"] = verified
+        report["status"] = "PASS"
+    except BaseException as error:
+        report["error"] = f"{type(error).__name__}: {error}"
+        raise
+    finally:
+        report["finishedAt"] = stamp()
+        write_json(output / "matrix.json", report)
+        files = sorted(p for p in output.rglob("*") if p.is_file() and p.name != "manifest.json")
+        write_json(output / "manifest.json", {"candidate": candidate, "files": [{"path": str(p.relative_to(output)), "bytes": p.stat().st_size, "sha256": digest(p.read_bytes())} for p in files]})
+    return report
 
 
 def verify_artifact(directory, count, candidate, sources, harness_hash):
@@ -323,16 +452,20 @@ def ensure_source(candidate, sources, harness_hash):
         require(digest((ROOT / path).read_bytes()) == expected, f"Working source differs: {path}")
 
 
-def run_probe(count, directory, candidate, timeout=240):
+def run_probe(count, directory, candidate, timeout=240, matrix=None):
     require(not directory.exists(), "Probe output must be fresh")
     directory.mkdir(parents=True)
     config = ROOT / "packages/e2e/.config"
     require(not config.exists() and not config.is_symlink(), "Existing original fixture config must be preserved")
-    command = ["node", DRIVER, str(count), str(directory)]
+    command = ["node", DRIVER]
+    if matrix is None:
+        command += [str(count), str(directory)]
+    else:
+        command += ["--rooms", str(matrix["rooms"]), "--seats-per-room", str(matrix["seatsPerRoom"]), "--output-dir", str(directory)]
     env = os.environ.copy()
     env["TQL_LOAD_ISOLATED"] = "1"
     env.pop("TQL_LOAD_CPU_PROFILE", None)
-    record = {"command": command, "candidate": candidate, "startedAt": stamp(), "timeoutSeconds": timeout}
+    record = {"command": command, "candidate": candidate, "startedAt": stamp(), "timeoutSeconds": timeout, "toolchain": {"node": subprocess.check_output(["node", "--version"], text=True).strip(), "python": sys.version}}
     process = None
     with (directory / "driver.log").open("w") as log:
         try:
@@ -427,10 +560,21 @@ def main():
     verify.add_argument("--candidate-sha", required=True)
     verify.add_argument("--participants", type=int, choices=(20, 250), required=True)
     verify.add_argument("--output-dir", type=Path, required=True)
+    for operation in ("run-matrix", "verify-matrix"):
+        matrix = sub.add_parser(operation)
+        matrix.add_argument("--candidate-sha", required=True)
+        matrix.add_argument("--rooms", type=int, choices=(1, 2, 5), required=True)
+        matrix.add_argument("--seats-per-room", type=int, choices=(20, 50, 100, 250), required=True)
+        matrix.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.operation == "run":
             result = run_ci(args.output_dir.resolve(), args.candidate_sha)
+        elif args.operation == "run-matrix":
+            result = run_matrix(args.output_dir.resolve(), args.candidate_sha, args.rooms, args.seats_per_room)
+        elif args.operation == "verify-matrix":
+            sources, harness_hash = source_contract(args.candidate_sha)
+            result = verify_matrix_artifact(args.output_dir.resolve(), args.rooms, args.seats_per_room, args.candidate_sha, sources, harness_hash, matrix_options_hash(args.candidate_sha))
         else:
             sources, harness_hash = source_contract(args.candidate_sha)
             result = verify_artifact(args.output_dir.resolve(), args.participants, args.candidate_sha, sources, harness_hash)

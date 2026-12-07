@@ -1,5 +1,6 @@
 /** Real original Hono/Game/Socket.IO protocol load. No fake engine or provider. */
 import assert from "node:assert/strict"
+import { parseSocketLoadOptions } from "./socket_load_options.mjs"
 import { spawn, execFileSync } from "node:child_process"
 import { createRequire } from "node:module"
 import { randomUUID, createHash } from "node:crypto"
@@ -21,14 +22,11 @@ const require = createRequire(
   new URL("../../extensions/package.json", import.meta.url),
 )
 const { io } = require("socket.io-client")
-const count = Number(process.argv[2] ?? 20)
-const output = resolve(
-  process.argv[3] ?? join(root, "work/quality-lab/socket-load"),
+const load = parseSocketLoadOptions(
+  process.argv.slice(2),
+  join(root, "work/quality-lab/socket-load"),
 )
-assert(
-  [20, 250].includes(count),
-  "Only the reviewed 20/250 client probes are supported",
-)
+const { count, roomCount, seatsPerRoom, output } = load
 assert.equal(process.env.TQL_LOAD_ISOLATED, "1")
 assert.notEqual(process.env.NODE_ENV, "production")
 const api = "http://127.0.0.1:39532"
@@ -40,6 +38,26 @@ const sockets = [],
   checkpoints = [],
   health = [],
   errors = []
+const reconnectObservations = []
+let roomConcurrencyObservation = null
+const reconnectingParticipants = () =>
+  participants.filter((participant, index) =>
+    load.schemaVersion === 1
+      ? index % 10 === 0
+      : participant.index % 10 === Math.floor(participant.index / 10) % 2,
+  )
+const matrixObservations = () =>
+  load.schemaVersion === 2
+    ? {
+        roomConcurrencyObservation,
+        reconnectObservations,
+        roomBindings: rooms.map((room) => ({
+          roomIndex: room.roomIndex,
+          gameId: room.gameId,
+          quizId: room.quizId,
+        })),
+      }
+    : {}
 let phase = "preflight",
   child = undefined,
   healthTimer = undefined,
@@ -226,7 +244,22 @@ const publicParticipant = (p) => ({
   finalExpectedPoints: p.index % 2 === 0 ? 500 : 700,
 })
 const receipt = {
-  schemaVersion: 1,
+  schemaVersion: load.schemaVersion,
+  ...(load.schemaVersion === 2
+    ? {
+        targetSeatsPerRoom: seatsPerRoom,
+        loadScope: {
+          participantUnit: "per-room",
+          rooms: roomCount,
+          participantsPerRoom: seatsPerRoom,
+          totalParticipants: count,
+          licenceCapacityAcceptance: false,
+        },
+        optionsModuleSha256: digest(
+          readFileSync(new URL("./socket_load_options.mjs", import.meta.url)),
+        ),
+      }
+    : {}),
   startedAt: now(),
   status: "NOT_RUN",
   candidate: {
@@ -248,7 +281,7 @@ const receipt = {
   harnessSha256: digest(readFileSync(fileURLToPath(import.meta.url))),
   cpuProfiled: process.env.TQL_LOAD_CPU_PROFILE === "1",
   targetParticipants: count,
-  targetRooms: 2,
+  targetRooms: roomCount,
   config: {
     accountsEnabled: false,
     billingEnabled: false,
@@ -264,7 +297,7 @@ const receipt = {
   },
   expected: {
     joined: count,
-    rooms: 2,
+    rooms: roomCount,
     acceptedAnswers: count * 2,
     noDuplicateScoring: true,
     correctEstimationPoints: [500, 700],
@@ -296,7 +329,7 @@ let ownedConfig = false
 try {
   assertResourceBudget()
 
-  if (count === 250 && loadavg()[0] > availableParallelism() * 2) {
+  if (count >= 250 && loadavg()[0] > availableParallelism() * 2) {
     throw new Error(
       "RESOURCE_HOLD: shared one-minute load exceeds twice available CPUs",
     )
@@ -450,15 +483,18 @@ try {
       results: [],
     })
   }
-  await series([0, 1], createRoom)
+  await series(
+    Array.from({ length: roomCount }, (_, index) => index),
+    createRoom,
+  )
   mark("join-ramp")
   await bounded(
     Array.from({ length: count }, (_, index) => index),
     async (index) => {
-      const roomIndex = index % 2,
+      const roomIndex = index % roomCount,
         room = rooms[roomIndex]
       // Alternate scores within each room, independent of which room is selected.
-      const playerIndex = Math.floor(index / 2)
+      const playerIndex = Math.floor(index / roomCount)
       const username = `TQL ${roomIndex} ${String(playerIndex).padStart(3, "0")}`
       const started = performance.now()
       const session = await call("/auth/session", {})
@@ -508,7 +544,7 @@ try {
     const check = waitEvent(room.manager, "manager:successReconnect")
     room.manager.emit("manager:reconnect", { gameId: room.gameId })
     const snapshot = await check
-    assert.equal(snapshot.players.length, count / 2)
+    assert.equal(snapshot.players.length, seatsPerRoom)
     assert(
       snapshot.players.every((p) =>
         p.username.startsWith(`TQL ${room.roomIndex} `),
@@ -539,6 +575,29 @@ try {
     "first voting window",
     30000,
   )
+
+  if (load.schemaVersion === 2) {
+    roomConcurrencyObservation = {
+      at: now(),
+      rooms: rooms.map((room) => ({
+        roomIndex: room.roomIndex,
+        gameId: room.gameId,
+        managerConnected: room.manager.connected,
+        phase: room.extension.current?.phase,
+        connectedParticipants: participants.filter(
+          (participant) =>
+            participant.roomIndex === room.roomIndex &&
+            participant.socket.connected,
+        ).length,
+      })),
+    }
+    for (const room of roomConcurrencyObservation.rooms) {
+      assert.equal(room.managerConnected, true)
+      assert.equal(room.phase, "question")
+      assert.equal(room.connectedParticipants, seatsPerRoom)
+    }
+  }
+
   const answerRounds = []
   async function runAnswerRound(round) {
     mark(`answer-burst-${round + 1}`)
@@ -600,10 +659,11 @@ try {
 
     if (round === 0) {
       mark("reconnect-after-score")
-      const reconnecting = participants.filter((_, index) => index % 10 === 0)
+      const reconnecting = reconnectingParticipants()
       await bounded(
         reconnecting,
         async (p) => {
+          const previousSocketId = p.socket.id
           p.socket.disconnect()
           const socket = await connect(p.token)
           p.socket = socket
@@ -624,6 +684,19 @@ try {
           const state = await resumed
           assert.equal(state.player.username, p.username)
           assert.equal(state.player.points, p.index % 2 === 0 ? 500 : 0)
+
+          if (load.schemaVersion === 2) {
+            assert.notEqual(socket.id, previousSocketId)
+            reconnectObservations.push({
+              roomIndex: p.roomIndex,
+              index: p.index,
+              username: p.username,
+              previousSocketId,
+              socketId: socket.id,
+              points: state.player.points,
+              at: now(),
+            })
+          }
         },
         5,
       )
@@ -712,11 +785,14 @@ try {
       room.owner.token,
     )
     assert.equal(result.quizId, room.quizId)
-    assert.equal(result.players.length, count / 2)
+    assert.equal(result.players.length, seatsPerRoom)
     const expectedPlayers = participants.filter(
       (p) => p.roomIndex === room.roomIndex,
     )
-    assert.equal(new Set(result.players.map((p) => p.username)).size, count / 2)
+    assert.equal(
+      new Set(result.players.map((p) => p.username)).size,
+      seatsPerRoom,
+    )
     for (const expected of expectedPlayers) {
       const persisted = result.players.find(
         (p) => p.username === expected.username,
@@ -726,11 +802,11 @@ try {
     }
     assert.equal(result.questions.length, 2)
     for (const [round, question] of result.questions.entries()) {
-      assert.equal(question.playerAnswersCount, count / 2)
-      assert.equal(question.playerAnswers.length, count / 2)
+      assert.equal(question.playerAnswersCount, seatsPerRoom)
+      assert.equal(question.playerAnswers.length, seatsPerRoom)
       assert.equal(
         new Set(question.playerAnswers.map((a) => a.playerName)).size,
-        count / 2,
+        seatsPerRoom,
       )
       for (const expected of expectedPlayers) {
         const answer = question.playerAnswers.find(
@@ -758,7 +834,8 @@ try {
     joinMs: stats(participants.map((p) => p.joinMs)),
     participants: participants.map(publicParticipant),
     resultLedgers,
-    reconnects: participants.filter((_, index) => index % 10 === 0).length,
+    reconnects: reconnectingParticipants().length,
+    ...matrixObservations(),
     checkpoints,
     health,
     errors,
@@ -773,6 +850,7 @@ try {
     completedAt: now(),
     error: error.stack ?? String(error),
     phase,
+    ...matrixObservations(),
     checkpoints,
     health,
     errors,
