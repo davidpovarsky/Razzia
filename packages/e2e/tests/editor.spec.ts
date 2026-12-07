@@ -544,12 +544,23 @@ test("uses original Studio controls for every card kind, keyboard navigation and
   }
   await expect(kindSelect.locator("option")).toHaveCount(kinds.length)
   await kindSelect.focus()
+  const originalSelect = await kindSelect.elementHandle()
+  const expectOriginalSelectFocused = async () => {
+    expect(
+      await originalSelect?.evaluate((select) => ({
+        connected: select.isConnected,
+        active: document.activeElement === select,
+      })),
+    ).toEqual({ connected: true, active: true })
+  }
   await kindSelect.press("ArrowDown")
   await expect(kindSelect).toBeFocused()
   await expect(kindSelect).toHaveValue("survey")
+  await expectOriginalSelectFocused()
   await kindSelect.press("ArrowUp")
   await expect(kindSelect).toBeFocused()
   await expect(kindSelect).toHaveValue("quiz")
+  await expectOriginalSelectFocused()
   await page.getByTestId("answer-mode-0-both").click()
   await expect(page.getByTestId("answer-mode-0-both")).toHaveAttribute(
     "data-state",

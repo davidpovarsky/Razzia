@@ -579,7 +579,9 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
           .click(),
       ])
       expect(loaded.status()).toBe(200)
-      expect((await loaded.json()).extras).toMatchObject({
+      expect(
+        ((await loaded.json()) as { extras: unknown }).extras,
+      ).toMatchObject({
         schemaVersion: 2,
         revision: 1,
         defaults: { leaderboardPolicy: "everyN" },

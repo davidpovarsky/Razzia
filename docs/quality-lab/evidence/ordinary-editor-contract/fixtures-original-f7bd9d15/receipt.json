@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "f7bd9d15fd54edf9d25293d46970e6c7663a6b25",
+  "startedAt": "2026-12-07T01:41:31.551120+00:00",
+  "cwd": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e",
+  "sourceHashesBefore": {
+    "packages/e2e/utils/editor.ts": "675d3e6f208706711cf75d176e31bee509f0c613c19c28ed90c4e3ce75132a70",
+    "packages/e2e/tests/editor.spec.ts": "6c260b5f490f841efa567da2541389b5b93491d6574149d438efaf5115df4204",
+    "packages/e2e/tests/browser-acceptance.spec.ts": "45e63fe5ca0b92b8f5cdf8e3b2c11e595411593825f667bbe59dd29e7a0cc535",
+    "packages/e2e/utils/manager.ts": "69630a7b2d8d4c34bbf5d6fc667ec826f2f954e38916d2686c6aba5b9fdca89e",
+    "packages/e2e/utils/seed-legacy-manager.ts": "79f3733d3a7bd02d82a46a7a90c98ebc03b2b92a2308759e167dc7ee989b0727",
+    "packages/e2e/playwright.config.ts": "57d58f1de78d6b0a205debc569b4315eafa812515e16752b7ff1f32bbcfcafe1",
+    "extensions/src/locales/index.ts": "59e4a77d364b9c3069793b8e761a6476d94381b1944b291fcde66843b970a955",
+    "extensions/src/locales/site-resources.ts": "7aa4a3cd58a88b02ba71c7e209c30a614a81d8ce7fd0e2c83b8201f62075d49c",
+    "extensions/src/site/locales/index.ts": "0bf8660dced2ae39babf1d7c5728b625f7aaf4cb5fb1ca38ad53c0062e4fa70c",
+    "packages/e2e/tests/manager.spec.ts": "cdefca4ecde2a4e84a64572ca30895ec132d58ac4c7cb1171010c5f935b102d3",
+    "packages/e2e/utils/i18n.ts": "0fbc3068b18bce6d6c60a4a90b32490717088c314d2dac99ef8e161a9aa442bf",
+    "packages/web/src/i18n-native.test.ts": "04e80c223aec9a9e311900772f97a30f98a42c8149ceb19ff377cba5fb937fbe",
+    "packages/web/src/i18n.ts": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+    "packages/web/src/features/quizz/components/QuestionEditor/index.tsx": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9",
+    "packages/web/src/features/quizz/components/studio/header-controls.tsx": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+    "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts": "2d63c2e8bf59c9c40426643b3cfc59c5a6e07e988016b055eb24f2cb32933429"
+  },
+  "productionActionsPerformed": false,
+  "config": "packages/e2e/playwright.config.ts",
+  "testTimeoutMs": 90000,
+  "expectTimeoutMs": 20000,
+  "workers": 1,
+  "retries": 0,
+  "assetPreflightExit": 0,
+  "stage": "completed",
+  "command": [
+    "/usr/local/bin/node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.config.ts",
+    "tests/editor.spec.ts",
+    "tests/browser-acceptance.spec.ts",
+    "--project=chromium",
+    "--workers=1",
+    "--retries=0",
+    "--grep",
+    "Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling|Scenario 3: HTTP 409 Conflict Handling",
+    "--reporter=list,json",
+    "--output=/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/artifacts"
+  ],
+  "browserCache": "/mnt/development/tooling/tadazz/ms-playwright",
+  "reportPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/report.json",
+  "logPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/run.log",
+  "trackedSourceCleanBefore": true,
+  "nodeVersion": "v24.22.0",
+  "playwrightVersion": "1.64.0",
+  "hostCpuCount": 4,
+  "hostLoadSamples": [
+    {
+      "observedAt": "2026-12-07T01:41:31.647899+00:00",
+      "loadAverage1m5m15m": [
+        0.39013671875,
+        0.62548828125,
+        1.5498046875
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:41:36.648250+00:00",
+      "loadAverage1m5m15m": [
+        0.439453125,
+        0.6318359375,
+        1.54638671875
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:41:41.648509+00:00",
+      "loadAverage1m5m15m": [
+        1.205078125,
+        0.78759765625,
+        1.591796875
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:41:46.648765+00:00",
+      "loadAverage1m5m15m": [
+        1.1884765625,
+        0.79150390625,
+        1.58837890625
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:41:51.649009+00:00",
+      "loadAverage1m5m15m": [
+        1.494140625,
+        0.86181640625,
+        1.60693359375
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:41:56.649311+00:00",
+      "loadAverage1m5m15m": [
+        1.4541015625,
+        0.8642578125,
+        1.603515625
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:42:01.649520+00:00",
+      "loadAverage1m5m15m": [
+        1.73828125,
+        0.93310546875,
+        1.6220703125
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:42:06.649748+00:00",
+      "loadAverage1m5m15m": [
+        1.99951171875,
+        1.0009765625,
+        1.640625
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:42:11.650014+00:00",
+      "loadAverage1m5m15m": [
+        2.0,
+        1.017578125,
+        1.642578125
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T01:42:16.650354+00:00",
+      "loadAverage1m5m15m": [
+        2.16015625,
+        1.0673828125,
+        1.6552734375
+      ]
+    }
+  ],
+  "sharedHostContext": "Shared host; root coordinates browser/build and load-probe windows. No performance threshold claim.",
+  "exitCode": 0,
+  "completedAt": "2026-12-07T01:42:16.764769+00:00",
+  "durationSeconds": 45.11770071904175,
+  "sourceCommitAfter": "f7bd9d15fd54edf9d25293d46970e6c7663a6b25",
+  "sourceHashesAfter": {
+    "packages/e2e/utils/editor.ts": "675d3e6f208706711cf75d176e31bee509f0c613c19c28ed90c4e3ce75132a70",
+    "packages/e2e/tests/editor.spec.ts": "6c260b5f490f841efa567da2541389b5b93491d6574149d438efaf5115df4204",
+    "packages/e2e/tests/browser-acceptance.spec.ts": "45e63fe5ca0b92b8f5cdf8e3b2c11e595411593825f667bbe59dd29e7a0cc535",
+    "packages/e2e/utils/manager.ts": "69630a7b2d8d4c34bbf5d6fc667ec826f2f954e38916d2686c6aba5b9fdca89e",
+    "packages/e2e/utils/seed-legacy-manager.ts": "79f3733d3a7bd02d82a46a7a90c98ebc03b2b92a2308759e167dc7ee989b0727",
+    "packages/e2e/playwright.config.ts": "57d58f1de78d6b0a205debc569b4315eafa812515e16752b7ff1f32bbcfcafe1",
+    "extensions/src/locales/index.ts": "59e4a77d364b9c3069793b8e761a6476d94381b1944b291fcde66843b970a955",
+    "extensions/src/locales/site-resources.ts": "7aa4a3cd58a88b02ba71c7e209c30a614a81d8ce7fd0e2c83b8201f62075d49c",
+    "extensions/src/site/locales/index.ts": "0bf8660dced2ae39babf1d7c5728b625f7aaf4cb5fb1ca38ad53c0062e4fa70c",
+    "packages/e2e/tests/manager.spec.ts": "cdefca4ecde2a4e84a64572ca30895ec132d58ac4c7cb1171010c5f935b102d3",
+    "packages/e2e/utils/i18n.ts": "0fbc3068b18bce6d6c60a4a90b32490717088c314d2dac99ef8e161a9aa442bf",
+    "packages/web/src/i18n-native.test.ts": "04e80c223aec9a9e311900772f97a30f98a42c8149ceb19ff377cba5fb937fbe",
+    "packages/web/src/i18n.ts": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+    "packages/web/src/features/quizz/components/QuestionEditor/index.tsx": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9",
+    "packages/web/src/features/quizz/components/studio/header-controls.tsx": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+    "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts": "2d63c2e8bf59c9c40426643b3cfc59c5a6e07e988016b055eb24f2cb32933429"
+  },
+  "sourceHashesUnchanged": true,
+  "trackedSourceCleanAfter": true,
+  "reportStats": {
+    "startTime": "2026-12-07T01:41:32.547Z",
+    "duration": 44169.848,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "artifacts": [
+    {
+      "path": "run.log",
+      "bytes": 1668,
+      "sha256": "014379567ddbd47ab1b6e019d0bdec0fe69d504a330248827c7dea0c611290f2"
+    },
+    {
+      "path": "report.json",
+      "bytes": 7184,
+      "sha256": "286a499c6a1d238400a53fd41ff1088605ec3a2f8739fa9fe23355d307870ccf"
+    },
+    {
+      "path": "asset-preflight.json",
+      "bytes": 1118,
+      "sha256": "d550d5ae71c125c920f4431b7c28f8150012fe0a9488cb8f7a8b533cb48a62f2"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-07T01:45:15.337726+00:00",
+  "testedCommit": "f7bd9d15fd54edf9d25293d46970e6c7663a6b25",
+  "sourceChain": [
+    "05767166d471227ed00993e3cfde6569fb25a22b",
+    "bc3926eebf68b930fa547975f1edb9dd45ad2480",
+    "b1ccf1bf0ff08554f46d5752808e636e20470da0",
+    {
+      "localeOriginalCommit": "9fa84ff19b17288c6e8fd5e821c7cb4fb69c9643",
+      "localeCherry": "f7bd9d15fd54edf9d25293d46970e6c7663a6b25"
+    }
+  ],
+  "config": "packages/e2e/playwright.config.ts",
+  "startedAt": "2026-12-07T01:41:31.551120+00:00",
+  "completedAt": "2026-12-07T01:42:16.764769+00:00",
+  "outcome": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0
+  },
+  "cases": [
+    {
+      "title": "Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling",
+      "status": "passed",
+      "durationMs": 5385,
+      "retry": 0,
+      "errorCount": 0
+    },
+    {
+      "title": "Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)",
+      "status": "passed",
+      "durationMs": 19890,
+      "retry": 0,
+      "errorCount": 0
+    }
+  ],
+  "sourceHashesUnchangedDuringRun": true,
+  "trackedSourceCleanBefore": true,
+  "trackedSourceCleanAfter": true,
+  "runtime": {
+    "node": "v24.22.0",
+    "playwright": "1.64.0"
+  },
+  "hostLoad": {
+    "oneMinuteMinimum": 0.39013671875,
+    "oneMinuteMaximum": 2.16015625,
+    "sampleCount": 10,
+    "performanceAcceptanceClaim": false
+  },
+  "originalOraclesExecuted": {
+    "scenario2": [
+      "Held actual composite GET before editor opens",
+      "Question input absent, title disabled and Save disabled until release",
+      "Actual GET200 with original question and media association",
+      "Deliberate edit, real media response200 and PUT200",
+      "Exact saved base/sidecar contents",
+      "Actual page.reload, composite GET200, edited question and media still present"
+    ],
+    "scenario3": [
+      "Two independent sessions GET200 same schema2/revision1 baseline",
+      "Explicit everyN5 PUT200 then exact disk revision2",
+      "409 Cancel preserves unsaved everyN3",
+      "409 Reload performs actual GET200 and restores server everyN5",
+      "Separate session save advances server state before second conflict",
+      "Confirmed Force Overwrite PUT200, exact final disk revision4 and everyN7"
+    ]
+  },
+  "postRunSourceChanges": [
+    {
+      "path": "packages/e2e/tests/editor.spec.ts",
+      "change": "Adds same-original-SELECT connected/activeElement checks after the existing ArrowDown and ArrowUp focus/value assertions; no identity/count/timeout change. Product-owner runtime validation pending."
+    },
+    {
+      "path": "packages/e2e/tests/browser-acceptance.spec.ts",
+      "change": "Adds a type-only {extras:unknown} annotation to the same validated GET JSON; emitted runtime behavior unchanged."
+    }
+  ],
+  "ownedProcessesReleased": {
+    "verifiedRunnerPidAbsent": 1684876,
+    "listenersOn3000And3001": 0,
+    "handoff": "commerce_telephony final bounded load window"
+  },
+  "notProven": [
+    "All18 scenarios on final integrated source",
+    "Product keyboard-focus fix with the strengthened same-node oracle",
+    "Eight-locale browser case",
+    "Operator-gated cases",
+    "Production or release acceptance"
+  ],
+  "productionActionsPerformed": false,
+  "postRunSourceVerification": {
+    "identityChecks": [
+      {
+        "path": "packages/e2e/tests/editor.spec.ts",
+        "testCount": 11,
+        "testTitlesIdentical": true,
+        "skipTimeoutOnlyDirectivesIdentical": true,
+        "sha256": "d2a5e27568a3c968209e95834474943643d7fddda4aa5c9ff29615d43a3fefb3"
+      },
+      {
+        "path": "packages/e2e/tests/browser-acceptance.spec.ts",
+        "testCount": 7,
+        "testTitlesIdentical": true,
+        "skipTimeoutOnlyDirectivesIdentical": true,
+        "sha256": "dbc6e64f5ab0c8c605d29678fdff7160fe59272c35d81101996b3af3040d95ae"
+      }
+    ],
+    "prettier": "PASS",
+    "originalConfigDiscovery": {
+      "exit": 0,
+      "tests": 18,
+      "log": "same-node-discovery.log"
+    },
+    "keyboardRuntime": "pending product repair; no new run here"
+  }
+}

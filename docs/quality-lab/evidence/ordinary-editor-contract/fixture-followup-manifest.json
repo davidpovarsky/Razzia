@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "f7bd9d15fd54edf9d25293d46970e6c7663a6b25",
+  "evidenceRoot": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15",
+  "artifacts": [
+    {
+      "path": "artifacts/.last-run.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/artifacts/.last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "retention": "shared-host-original"
+    },
+    {
+      "path": "asset-preflight.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/asset-preflight.json",
+      "bytes": 1118,
+      "sha256": "d550d5ae71c125c920f4431b7c28f8150012fe0a9488cb8f7a8b533cb48a62f2",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "receipt.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/receipt.json",
+      "bytes": 8109,
+      "sha256": "302757410d90f353640854334b215d8cef1cf7e91148802ba59b5b764a2c973f",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "report.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/report.json",
+      "bytes": 7184,
+      "sha256": "286a499c6a1d238400a53fd41ff1088605ec3a2f8739fa9fe23355d307870ccf",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "run.log",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/run.log",
+      "bytes": 1668,
+      "sha256": "014379567ddbd47ab1b6e019d0bdec0fe69d504a330248827c7dea0c611290f2",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "synthetic-persistence/base-async-race-quizz-1796607711342.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/synthetic-persistence/base-async-race-quizz-1796607711342.json",
+      "bytes": 370,
+      "sha256": "7ad9ddd94c963502ae63956eea86635214345b3b321d82fccd84713779bab0f5",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "synthetic-persistence/base-conflict-409-quiz-1796607716719.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/synthetic-persistence/base-conflict-409-quiz-1796607716719.json",
+      "bytes": 365,
+      "sha256": "1d581f08d66914c18be6d4f960bea16e0a2617a0c19b178e95b3f3feb3c4474c",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "synthetic-persistence/extras-async-race-quizz-1796607711342.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/synthetic-persistence/extras-async-race-quizz-1796607711342.json",
+      "bytes": 3665,
+      "sha256": "53be3caa31e3a8ea87069d9ef20a52b17b84f1b3e499f4bbcd664650f850bbed",
+      "retention": "repository-raw-evidence"
+    },
+    {
+      "path": "synthetic-persistence/extras-conflict-409-quiz-1796607716719.json",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/synthetic-persistence/extras-conflict-409-quiz-1796607716719.json",
+      "bytes": 3398,
+      "sha256": "6647f94426dfb772826e5c122c3e9b5d09216ccf76104b7c86759abde7f23495",
+      "retention": "repository-raw-evidence"
+    }
+  ],
+  "productionActionsPerformed": false
+}
