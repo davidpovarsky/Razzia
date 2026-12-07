@@ -7,6 +7,7 @@ import type {
   StageAnimationSlot,
 } from "@razzia/extensions/core"
 import { isValidAnswerVisual } from "@razzia/extensions/media"
+import { AnswerPercentageBar } from "@razzia/extensions/media/answer-button"
 import { answerImageTreatmentStyle } from "@razzia/extensions/media/answer-image-treatment"
 import {
   CANONICAL_ANSWER_COLORS,
@@ -274,6 +275,11 @@ export const PhotoCardGrid = ({
                     : "w-[calc(50%-0.5rem)] max-w-xs sm:max-w-sm",
                 )}
               >
+                <AnswerPercentageBar
+                  percentage={winner.percentage}
+                  leader
+                  testId={`photo-card-bar-${index}`}
+                />
                 {/* Top bar inside Hero */}
                 <div className="z-10 mb-1 flex w-full shrink-0 flex-wrap items-center justify-between gap-1.5">
                   <span
@@ -324,7 +330,7 @@ export const PhotoCardGrid = ({
                   data-testid={`photo-card-media-${index}`}
                   data-media-kind={showImage ? "image" : "text"}
                   style={{
-                    backgroundColor: cardBg,
+                    backgroundColor: showImage ? cardBg : "transparent",
                     height: `${heroPhotoHeightPx}px`,
                     maxHeight: `${heroPhotoHeightPx}px`,
                   }}
@@ -373,7 +379,7 @@ export const PhotoCardGrid = ({
 
                 {/* Image captions stay separate; text-only answers occupy the card body. */}
                 {showImage && showText ? (
-                  <div className="mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
+                  <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
                     <p
                       className="w-full text-center text-[11px] leading-tight font-black break-words text-white drop-shadow-md sm:text-xs md:text-sm"
                       data-testid={`photo-card-caption-${index}`}
@@ -385,17 +391,6 @@ export const PhotoCardGrid = ({
                   <span className="sr-only">{winner.label}</span>
                 ) : null}
 
-                {/* Bottom vote bar */}
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/25 sm:mt-1.5 sm:h-2">
-                  <div
-                    className="h-full rounded-full bg-amber-400 transition-all duration-700 ease-out"
-                    style={{
-                      width: `${Math.min(100, Math.max(0, winner.percentage))}%`,
-                    }}
-                    data-testid={`photo-card-bar-${index}`}
-                    data-studio-element="results"
-                  />
-                </div>
               </div>
             )
           })}
@@ -441,6 +436,10 @@ export const PhotoCardGrid = ({
                     cardPreset !== "none" && `tada-entrance-${cardPreset}`,
                   )}
                 >
+                  <AnswerPercentageBar
+                    percentage={runner.percentage}
+                    testId={`photo-card-bar-${index}`}
+                  />
                   {/* Top Bar */}
                   <div className="z-10 mb-0.5 flex w-full items-center justify-between gap-1">
                     <span
@@ -473,7 +472,7 @@ export const PhotoCardGrid = ({
                     data-testid={`photo-card-media-${index}`}
                     data-media-kind={showImage ? "image" : "text"}
                     style={{
-                      backgroundColor: cardBg,
+                      backgroundColor: showImage ? cardBg : "transparent",
                       height: `${runnerPhotoHeightPx}px`,
                       maxHeight: `${runnerPhotoHeightPx}px`,
                     }}
@@ -524,7 +523,7 @@ export const PhotoCardGrid = ({
 
                   {/* Caption */}
                   {showImage && showText ? (
-                    <div className="mt-1 flex w-full flex-col items-center justify-center px-0.5">
+                    <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-0.5">
                       <p
                         className="w-full text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs"
                         data-testid={`photo-card-caption-${index}`}
@@ -536,17 +535,6 @@ export const PhotoCardGrid = ({
                     <span className="sr-only">{runner.label}</span>
                   ) : null}
 
-                  {/* Vote bar */}
-                  <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/20 sm:h-1.5">
-                    <div
-                      className="h-full rounded-full bg-white transition-all duration-700 ease-out"
-                      style={{
-                        width: `${Math.min(100, Math.max(0, runner.percentage))}%`,
-                      }}
-                      data-testid={`photo-card-bar-${index}`}
-                      data-studio-element="results"
-                    />
-                  </div>
                 </div>
               )
             })}
@@ -651,6 +639,13 @@ export const PhotoCardGrid = ({
                   isSelected && "scale-[1.01] shadow-2xl ring-4 ring-white",
                 )}
               >
+                {hasResults && (
+                  <AnswerPercentageBar
+                    percentage={pct}
+                    correct={correct}
+                    testId={`photo-card-bar-${index}`}
+                  />
+                )}
                 {/* Top bar inside Card */}
                 <div className="z-10 mb-1 flex w-full shrink-0 items-center justify-between gap-1">
                   <span
@@ -675,7 +670,7 @@ export const PhotoCardGrid = ({
                       data-testid={`photo-card-overlay-${index}`}
                       data-studio-element="results"
                     >
-                      <span className="text-xs font-black drop-shadow-md sm:text-sm">
+                      <span className="text-xs font-black whitespace-nowrap tabular-nums drop-shadow-md sm:text-sm" dir="ltr">
                         {pct}%
                       </span>
                       {count !== undefined && (
@@ -711,7 +706,7 @@ export const PhotoCardGrid = ({
                   data-testid={`photo-card-media-${index}`}
                   data-media-kind={showImage ? "image" : "text"}
                   style={{
-                    backgroundColor: cardBg,
+                    backgroundColor: showImage || !hasResults ? cardBg : "transparent",
                     height: `${votingPhotoHeightPx}px`,
                     maxHeight: `${votingPhotoHeightPx}px`,
                   }}
@@ -760,7 +755,7 @@ export const PhotoCardGrid = ({
 
                 {/* Caption / Label Text */}
                 {showImage && showText ? (
-                  <div className="mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
+                  <div className="relative z-10 mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
                     <p
                       className="w-full text-center text-[11px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs md:text-sm"
                       data-testid={`photo-card-caption-${index}`}
@@ -772,21 +767,6 @@ export const PhotoCardGrid = ({
                   <span className="sr-only">{answer}</span>
                 ) : null}
 
-                {/* Bottom bar when revealed in zero-votes state */}
-                {hasResults && pct !== undefined && (
-                  <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
-                    <div
-                      className="h-full rounded-full bg-white transition-all duration-700 ease-out"
-                      style={{
-                        width: `${Math.min(100, Math.max(0, pct))}%`,
-                        // The caller supplies the shared reveal clock; do not add CSS lag.
-                        transition: "none",
-                      }}
-                      data-testid={`photo-card-bar-${index}`}
-                      data-studio-element="results"
-                    />
-                  </div>
-                )}
               </NativeButton>
             </div>
           )
