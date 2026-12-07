@@ -555,6 +555,11 @@
   --big12-cream: #fff5e8;
 }
 
+.tzv4-stage[data-theme-palette="the-big-12"][data-v4-scene="leaderboard"]
+  .stage-round-pill {
+  display: none;
+}
+
 .tzv4-stage[data-theme-palette="the-big-12"]
   [data-reveal-from-rank]
   .leader-head
@@ -746,8 +751,9 @@
 }
 
 .tzv4-stage [data-big12-winner] .tz-win-score {
-  inset: 838px auto auto 50%;
-  transform: translateX(-50%);
+  inset: 838px 0 auto;
+  width: max-content;
+  margin-inline: auto;
   padding: 15px 40px;
   border-radius: 28px;
   background: #f8da79;
