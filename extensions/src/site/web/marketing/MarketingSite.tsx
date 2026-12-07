@@ -10,6 +10,7 @@ import {
 import { corrections } from "../../themes/corrections"
 import { sitePlatformStyle } from "../../themes/platform"
 import { ContactForm } from "./ContactForm"
+import { ActivityPrivacyPreference } from "../activity/ActivityPrivacy"
 import { Pricing } from "./Pricing"
 import { LegalPolicyLinks, LegalPolicyPage } from "./LegalPolicies"
 import { ConnectedServicesPage, SupportPage } from "./ConnectedServices"
@@ -336,14 +337,20 @@ export function MarketingSite() {
                   </SiteLink>
                 </>
               ) : (
-                <>
-                  <SiteLink href="/login" primary>
+                <div className="mobile-auth-actions">
+                  <SiteLink
+                    className="btn btn-outline mobile-login"
+                    href="/login"
+                  >
                     {t("Log in")}
                   </SiteLink>
-                  <SiteLink className="btn btn-primary" href="/signup">
+                  <SiteLink
+                    className="btn btn-primary mobile-signup"
+                    href="/signup"
+                  >
                     {t("Sign up free")}
                   </SiteLink>
-                </>
+                </div>
               )}
             </nav>
           )}
@@ -655,16 +662,15 @@ export function MarketingSite() {
                 {t("Help")}
               </SiteButton>
               <SiteLink href="/?view=integrations">
-                <span lang="en">AI integrations</span>
+                {t("AI integrations")}
               </SiteLink>
-              <SiteLink href="/?view=support">
-                <span lang="en">Support</span>
-              </SiteLink>
-              <LegalPolicyLinks policies={publishedLegalPolicies} />
+              <SiteLink href="/?view=support">{t("Support")}</SiteLink>
             </div>
           </div>
           <div className="wrap footer-bottom">
             <span>{t("© 2026 TADAZZ!")}</span>
+            <LegalPolicyLinks policies={publishedLegalPolicies} localized />
+            <ActivityPrivacyPreference className="footer-privacy-preference" />
           </div>
         </footer>
       </ReferenceCanvas>
