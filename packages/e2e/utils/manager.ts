@@ -28,12 +28,16 @@ export const loginManager = async (page: Page) => {
   }
 }
 
+/** The manager toolbar owns this value; the public stage renders its own PIN. */
+export const getHostRoomPin = (page: Page) =>
+  page.getByTestId("manager-control-toolbar").getByTestId("host-room-pin")
+
 /** General game tests start at the lobby; platform-opening.spec covers the ident. */
 export const skipPlatformOpening = async (page: Page) => {
   const opening = page.getByTestId("platform-game-opening")
   const start = page.getByTestId("platform-opening-start")
   const skip = page.getByTestId("platform-opening-skip")
-  const pin = page.getByText(/^\d{6}$/u).first()
+  const pin = getHostRoomPin(page)
 
   // A new room must receive its authoritative launch snapshot before setup
   // advances it; the native lobby can render before that socket event arrives.
@@ -49,6 +53,7 @@ export const skipPlatformOpening = async (page: Page) => {
 
   await expect(opening).toHaveCount(0, { timeout: 20_000 })
   await expect(pin).toBeVisible({ timeout: 20_000 })
+  await expect(pin).toHaveText(/^\d{6}$/u)
 }
 
 export const createGame = async (page: Page, subject = BASIC_QUIZZ) => {
@@ -57,11 +62,12 @@ export const createGame = async (page: Page, subject = BASIC_QUIZZ) => {
   await page.getByRole("button", { name: t("manager:quizz.startGame") }).click()
   await skipPlatformOpening(page)
 
-  const pin = page.getByText(/^\d{6}$/u)
+  const pin = getHostRoomPin(page)
 
   await expect(pin).toBeVisible()
+  await expect(pin).toHaveText(/^\d{6}$/u)
 
-  return (await pin.textContent()) ?? ""
+  return (await pin.innerText()).trim()
 }
 
 export const startGame = async (manager: Page) => {

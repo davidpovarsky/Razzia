@@ -13,7 +13,7 @@ import {
   showThemeRegistry,
 } from "../../../extensions/src/core"
 import { join } from "node:path"
-import { skipPlatformOpening } from "@razzia/e2e/utils/manager"
+import { getHostRoomPin, skipPlatformOpening } from "@razzia/e2e/utils/manager"
 import {
   endRecordedVote,
   latestState,
@@ -182,7 +182,9 @@ test("Classic host, player and display keep the current lobby and authoritative 
   await expect(hostStage).toHaveAttribute("data-show-theme", "tadazz-classic")
   await expect(hostStage.getByTestId("tadazz-stage")).toHaveCount(1)
   await expect(hostStage.getByTestId("tadazz-stage")).toBeVisible()
-  await expect(page.getByText(game.inviteCode, { exact: true })).toBeVisible()
+  const hostPin = getHostRoomPin(page)
+  await expect(hostPin).toBeVisible()
+  await expect(hostPin).toHaveText(game.inviteCode)
   const playerContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
   })
