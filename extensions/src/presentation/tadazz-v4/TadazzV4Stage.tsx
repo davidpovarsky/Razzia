@@ -38,6 +38,7 @@ import {
 import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
 import "./tadazz-v4.css"
+import "./full-card-result.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
 import familyMixupCss from "../family-mixup/family-mixup.css?inline"
