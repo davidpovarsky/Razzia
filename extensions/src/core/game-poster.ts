@@ -10,6 +10,7 @@ const posterPath =
 const approvedPosterPaths = new Set([
   "/tadazz-show/gallery/the-big-12-poster.webp",
   "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+  "/tadazz-show/school-files/poster.png",
   ...APPROVED_THEME_IDS.map(
     (id) =>
       `/tadazz-show/originals/${id}/${APPROVED_THEME_VERSION}/poster.webp`,

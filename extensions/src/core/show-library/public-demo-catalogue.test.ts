@@ -10,7 +10,6 @@ import {
 import { resolveShowTheme } from "../show-themes/resolve"
 import { bundledGalleryThemes } from "../show-themes/bundled-gallery-themes"
 import { isApprovedThemeId } from "../show-themes/approved-theme-versions"
-import { ORIGINAL_THEME_IDS } from "../show-themes/original-theme-families"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
 import {
   celebrationGame,
@@ -26,7 +25,18 @@ import {
   publishedGameIds,
 } from "./public-demo-catalogue"
 
-const originalDemoIds = ORIGINAL_THEME_IDS.filter((id) => id !== "family-mixup")
+// These eight authored catalogue identities predate the School 1.1 renderer.
+// A renderer family ID does not create or withdraw a standalone catalogue game.
+const originalDemoIds = [
+  "royal-quiz",
+  "neon-arcade",
+  "retro-tv",
+  "magic-storybook",
+  "crystal-future",
+  "carnival-pop",
+  "sports-arena",
+  "mystery-noir",
+] as const
 
 describe("published gallery games", () => {
   it("binds every gallery slot and every required audience to a real authored game", () => {
@@ -311,6 +321,63 @@ describe("published gallery games", () => {
       expect(getAuthoredDemo(id)?.show.title).not.toBe("Private edits")
     },
   )
+
+  it("keeps classroom on its eight-question public source and exact School 1.1 revision", () => {
+    const demo = getPublicDemo("classroom")!
+    const original = structuredClone(demo.show)
+    const show = tadaShowV1Schema.parse(demo.show)
+    expect(getAuthoredDemo("school-files")).toBeUndefined()
+    expect(getPublicDemo("school-files")).toBeUndefined()
+    expect(demo.metadata).toMatchObject({
+      id: "classroom",
+      title: "School Files",
+      themeId: "school-files",
+      questionCount: 8,
+      coverUrl: "/tadazz-show/school-files/poster.png",
+    })
+    expect(show.defaults?.showTheme).toEqual({
+      id: "school-files",
+      version: "1.1.0",
+      overrides: {},
+    })
+    expect(show.cards.map((card) => card.key)).toEqual([
+      "welcome",
+      "maths",
+      "language",
+      "science",
+      "geometry",
+      "halfway",
+      "fractions",
+      "science-sky",
+      "time",
+      "reflection",
+      "final-scores",
+      "thank-you",
+    ])
+    const questions = show.cards.filter(
+      (card) => card.kind === "quiz" || card.kind === "survey",
+    )
+    expect(
+      questions.map((card) => [
+        card.key,
+        card.kind,
+        card.timeSeconds,
+        card.maxPoints,
+      ]),
+    ).toEqual([
+      ["maths", "quiz", 25, 1000],
+      ["language", "quiz", 25, 1000],
+      ["science", "quiz", 25, 1000],
+      ["geometry", "quiz", 25, 1000],
+      ["fractions", "quiz", 25, 1000],
+      ["science-sky", "quiz", 25, 1000],
+      ["time", "quiz", 25, 1000],
+      ["reflection", "survey", 25, 0],
+    ])
+    demo.show.cards.splice(1, 3)
+    demo.show.title = "Private School edits"
+    expect(getPublicDemo("classroom")?.show).toEqual(original)
+  })
 
   it("gives each editor/import caller an independent copy of the public master", () => {
     const first = getPublicDemo("family-mixup")

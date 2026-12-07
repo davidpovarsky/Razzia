@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest"
-import { ORIGINAL_THEME_IDS } from "../../core/show-themes/original-theme-families"
 import {
   APPROVED_THEME_IDS,
   APPROVED_THEME_VERSION,
@@ -67,13 +66,28 @@ const answers = [
   "Lamplighter",
 ]
 
+// Exact pre-School native pins. School 1.0 remains the declarative classic
+// design; only its separately authorized 1.1 revision has the native layout.
+const originalNativeV1Ids = [
+  "royal-quiz",
+  "neon-arcade",
+  "retro-tv",
+  "magic-storybook",
+  "crystal-future",
+  "carnival-pop",
+  "sports-arena",
+  "mystery-noir",
+  "family-mixup",
+] as const
+
 describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () => {
   it.each([
-    ...ORIGINAL_THEME_IDS.map((id) => ({ id, version: "1.0.0" })),
+    ...originalNativeV1Ids.map((id) => ({ id, version: "1.0.0" })),
     ...APPROVED_THEME_IDS.map((id) => ({
       id,
       version: APPROVED_THEME_VERSION,
     })),
+    { id: "school-files", version: "1.1.0" },
   ])(
     "$id@$version retains question media alongside two to five answer images in every phase",
     ({ id, version }) => {
@@ -121,6 +135,74 @@ describe("computeShowScene — every Razzia status maps to a TADAZZ screen", () 
       }
     },
   )
+
+  it("preserves saved School 1.0 media eligibility without upgrading its native layout", () => {
+    const media = { type: "image", url: "/media/authored-question.webp" }
+    for (const role of ["manager", "spectator", "player"] as const) {
+      for (const count of [2, 3, 4, 5]) {
+        for (const withAnswerImages of [false, true]) {
+          for (const [name, kind] of [
+            ["SHOW_QUESTION", "question"],
+            ["SELECT_ANSWER", "voting"],
+            ["SHOW_RESPONSES", "results"],
+          ] as const) {
+            const scene = computeShowScene(
+              base({
+                role,
+                envelope: envelope({
+                  defaults: {
+                    showTheme: { id: "school-files", version: "1.0.0" },
+                  },
+                  ...(withAnswerImages
+                    ? { answerVisuals: visuals.slice(0, count) }
+                    : {}),
+                }),
+                status: {
+                  name,
+                  data: {
+                    question: "Saved authored question",
+                    totalAnswers: count,
+                    answers: answers.slice(0, count),
+                    time: 30,
+                    media,
+                  },
+                },
+              }),
+            )
+            expect(scene.kind).toBe(kind)
+
+            if (
+              scene.kind !== "question" &&
+              scene.kind !== "voting" &&
+              scene.kind !== "results"
+            ) {
+              throw new Error(
+                "Expected the original saved School question phase",
+              )
+            }
+
+            // The pre-School scene accepts its old four-text-answer question
+            // image in question/voting only; image choices never opt it into 1.1.
+            expect(scene.question.questionImage).toBe(
+              !withAnswerImages && count === 4 && name !== "SHOW_RESPONSES"
+                ? media.url
+                : undefined,
+            )
+
+            if (scene.kind === "voting" || scene.kind === "results") {
+              expect(
+                scene.question.options.map((option) => option.image),
+              ).toEqual(
+                withAnswerImages
+                  ? visuals.slice(0, count).map((visual) => visual.url)
+                  : Array.from({ length: count }, () => undefined),
+              )
+            }
+          }
+        }
+      }
+    }
+  })
 
   it("keeps the legacy four-text-answer photo eligibility and answers-only privacy", () => {
     const media = { type: "image", url: "/media/authored-question.webp" }
@@ -563,7 +645,8 @@ describe("approved question strips use current public team totals", () => {
   )
 
   it.each([
-    ...ORIGINAL_THEME_IDS.map((id) => ({ id, version: "1.0.0" })),
+    ...originalNativeV1Ids.map((id) => ({ id, version: "1.0.0" })),
+    { id: "school-files", version: "1.0.0" },
     { id: "crystal-future", version: APPROVED_THEME_VERSION },
     { id: "carnival-pop", version: APPROVED_THEME_VERSION },
     { id: "royal-quiz", version: "1.1.1" },
