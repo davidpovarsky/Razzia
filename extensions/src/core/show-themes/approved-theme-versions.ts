@@ -28,7 +28,9 @@ export function isCompiledOriginalThemeVersion(id: string, version: string) {
 }
 
 export function currentOriginalThemeVersion(id: string): string {
-  if (id === "family-mixup") return FAMILY_INHERITANCE_VERSION
+  if (id === "family-mixup") {
+    return FAMILY_INHERITANCE_VERSION
+  }
 
   return isApprovedThemeId(id) ? APPROVED_THEME_VERSION : "1.0.0"
 }

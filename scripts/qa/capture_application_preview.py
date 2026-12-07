@@ -833,7 +833,7 @@ class DockerCollector:
     def prepare(self) -> None:
         template = (
             '{"Id":{{json .Id}},"Revision":{{json (index .Config.Labels "'
-            + REVISION_LABEL + '")}},"Volumes":{{json .Config.Volumes}},'
+            + REVISION_LABEL + '")}},"Volumes":{{json (index .Config "Volumes")}},'
             '"Os":{{json .Os}},"Architecture":{{json .Architecture}}}'
         )
         image = strict_json(checked(

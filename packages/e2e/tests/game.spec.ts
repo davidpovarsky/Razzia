@@ -108,8 +108,18 @@ test("refuses players once the room is locked", async ({
   const pin = await createGame(manager)
   const player = await newPage()
 
+  const hostPin = manager
+    .getByTestId("manager-control-toolbar")
+    .getByTestId("host-room-pin")
+  const stagePin = manager.getByTestId("room-pin")
+
+  await expect(hostPin).toBeVisible()
+  await expect(hostPin).toHaveText(pin)
+  await expect(stagePin).toBeVisible()
+  await expect(stagePin).toHaveText(pin)
   await manager.getByRole("button", { name: t("game:lock.lock") }).click()
-  await expect(manager.getByText(pin)).toBeHidden()
+  await expect(hostPin).toBeHidden()
+  await expect(stagePin).toBeHidden()
 
   await enterPin(player, pin)
 

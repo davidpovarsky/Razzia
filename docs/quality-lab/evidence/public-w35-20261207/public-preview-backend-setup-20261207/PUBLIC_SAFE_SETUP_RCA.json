@@ -1,0 +1,67 @@
+{
+  "schema": "tadazz-public-preview-setup-rca-v1",
+  "at": "2026-12-07T14:32:10.508706+00:00",
+  "sourceCandidate": "e290e092e300ddd58d10b54b8c8750f4e019d4cb",
+  "faultCandidate": "ff8dcee889b0c1410ca9686ee3a779e79a72de82",
+  "classification": "QA_PRODUCER_OMITS_REQUIRED_BACKEND_PREVIEW_FLAGS",
+  "actualOriginalBrowser": {
+    "engine": "chromium",
+    "id": "the-big-12",
+    "status": "FAIL",
+    "at": "2026-12-07T14:27:07.161Z",
+    "origin": "http://127.0.0.1:3000",
+    "httpUrl": "http://127.0.0.1:3000/api/extensions/preview/public/the-big-12",
+    "statusCode": 404,
+    "payloadSha256": "e71a0d720b7e83f867b29acc3bce0a2b5349a0fcff4fa5d39cdfe0335e57fa0a",
+    "sourceDerivedExactMatchingBody": "{\"error\":\"Preview unavailable\"}",
+    "bodyWasNotSeparatelyCapturedByOriginalRunner": true,
+    "elapsedMs": 256,
+    "reportSha256": "b28a6cfc3f124a27a5950369b94ba8e76d40f42f1dabc233907143a47db5b89b"
+  },
+  "fixedBrowser": "NOT_RUN",
+  "intendedCssFaultComparison": "NOT_REACHED",
+  "original22CiJourneys": "NOT_RUN",
+  "original153Changed": false,
+  "productionChanged": false,
+  "sourceHashes": {
+    "scripts/qa/ci_public_previews.py": "5d1b8bd8d5c258a0a9a03a26e6bfdc47b04f3a7def7d70fdf640e88f96fdfd10",
+    "scripts/qa/ci_native_auth.py": "2200628af5d5a506f290f82d77fe29a65f12777df2e33e9afd62176f5154b297",
+    "extensions/src/server/api/routes.ts": "36576bd07765730d933d136e65dc39b19a1e2e2f73df852aa5eff5e8c4c97743",
+    "extensions/src/server/api/public-preview-source.ts": "522089bec4f1cce3fb07edd1df32930902b943dd70e20f9c127b45d113c9dff3",
+    "packages/socket/src/api/index.ts": "f931ae8e5432ced30b9ba13e63cda215e331a513c19a62d6328d7876f4843018",
+    "packages/socket/src/app.ts": "2d9cfd0826b5d8c7d56c15342f5c7dc916b8c03536e164259e340fe5c052ee0c",
+    "packages/web/vite.config.ts": "7f996a4034f06753229f8a6dd40434c5203f16179fec697738e96082110e6eaf",
+    "extensions/qa/site-fixture-server.ts": "e75a9547407d37b3dccd68c0cfe9aa6449cb5ab400864cd6904921002da4bb1e",
+    "extensions/qa/product-public-preview.mjs": "eefe7a47605b42ba88c18e1098f12ac9cfdd3250fd9b7c71708ffa2db8f71e58"
+  },
+  "sourceChain": [
+    "Original Vite preview proxies /api unchanged to original Hono server",
+    "app registers /api/extensions and extension route /preview/public/:id unconditionally",
+    "Original route returns404 Preview unavailable unless TADAZZ_INLINE_GAME_PREVIEW_ENABLED is true",
+    "Original public catalogue allows explicit public true or inherited inline true, except explicit public false",
+    "Native-auth clean_environment uses an allowlist and strips backend flags",
+    "New public-preview producer and local controller set frontend VITE_TADAZZ_INLINE_GAME_PREVIEW but omit backend INLINE/PUBLIC flags"
+  ],
+  "permanentProducerAffected": true,
+  "compiledStyleObservation": {
+    "rendererSha256": "233567828cd8dbfac0fe1aeaace5563e4829769c922ceaa840dc4d8ffc2d26a1",
+    "bytes": 3355834,
+    "consumerOffset": 2438598,
+    "reference": "pne",
+    "declarationOffset": 2309899,
+    "expectedImportedValue": "empty object",
+    "scope": "Bounded source observation; actual browser result remains separate"
+  },
+  "sourceRestoration": {
+    "head": "e290e092e300ddd58d10b54b8c8750f4e019d4cb",
+    "manifestRestored": true,
+    "sourceUnchanged": true
+  },
+  "terminalCleanupSha256": "33073c90f594548c4be2e0fa5d230f3d7230b319c27f0853d14e56a6bf70e101",
+  "limits": [
+    "Source-derived matching404 body is distinguished from separately retained original response bytes",
+    "This run did not navigate the preview or prove the intended CSS negative control",
+    "Previously confirmed live c0 empty-object renderer remains separate evidence",
+    "No original artwork, all-round or production acceptance"
+  ]
+}

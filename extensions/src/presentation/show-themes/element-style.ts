@@ -29,15 +29,21 @@ export function elementStyleCss(
   elements: Record<string, ThemeElementStyle> = {},
   declarations: readonly ThemeEditableElement[] = [],
 ): string {
-  if (!/^[a-zA-Z0-9_-]+$/u.test(scope)) return ""
+  if (!/^[a-zA-Z0-9_-]+$/u.test(scope)) {
+    return ""
+  }
 
   return Object.entries(elements)
     .map(([id, candidate], index) => {
-      if (!/^[a-zA-Z0-9:_-]+$/u.test(id)) return ""
+      if (!/^[a-zA-Z0-9:_-]+$/u.test(id)) {
+        return ""
+      }
 
       const parsed = themeElementStyleSchema.safeParse(candidate)
 
-      if (!parsed.success) return ""
+      if (!parsed.success) {
+        return ""
+      }
 
       const v = parsed.data
       const marker = id.startsWith("theme:")

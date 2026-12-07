@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact connected-manager private PLAYER_UPDATED guard and bounded native regression; not bulk shutdown/performance acceptance",
+  "status": "SCOPED_QUALIFICATION_PASS",
+  "sourceCommit": "cd4eaeedd414cda9e2b48395389a896a974c5a3a",
+  "sourceChain": [
+    "b348a489ab9905d3e21886a119d097f373fd5550",
+    "2570620773b20036ac09310e50578935d805d2a4",
+    "cd4eaeedd414cda9e2b48395389a896a974c5a3a"
+  ],
+  "baseCommit": "8b27cc34bb763c94bae2d8b683f979f5c61cbd8a",
+  "sourceFiles": [
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "bytes": 47908,
+      "sha256": "03e7ae377bee27d5ff3e725d8ed7f7cb7405981656ccf9bda06a5e577a7f76d0"
+    },
+    {
+      "path": "extensions/src/server/tql-disconnected-manager-delivery.test.ts",
+      "bytes": 18452,
+      "sha256": "3d60be058d8a2e3dfef2dbc6faeddacb552003d52bf1f5e6a4262811301f7728"
+    }
+  ],
+  "runtimeChange": "Before constructing/emitting the manager-only PLAYER_UPDATED payload, return only when the exact game namespace socket map has no connected manager socket. This is the same existing predicate used for other private delivery.",
+  "preservedContract": [
+    "Public TOTAL_PLAYERS then EXTENSIONS.STATE delivery order for each observed departure",
+    "Original player/roster/scoring and private-field exclusion assertions",
+    "Exact connected-manager replacement-player payload and fresh reconnect snapshot",
+    "Original3 joined and2 disconnected durable facts, plus the one observed replacement reconnect fact",
+    "Actual native Socket.IO transports and Activity durable enqueue; no fake transport, event suppression or acknowledgement change"
+  ],
+  "nativePhases": [
+    {
+      "name": "preimage",
+      "gameSourceSha256": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e",
+      "testSourceSha256": "3d60be058d8a2e3dfef2dbc6faeddacb552003d52bf1f5e6a4262811301f7728",
+      "actualExit": 1,
+      "startedAt": "2026-12-07T14:53:35.808974+00:00",
+      "finishedAt": "2026-12-07T14:53:45.867112+00:00",
+      "outerLimitSeconds": 90,
+      "outerTimeout": false,
+      "cleanupSignals": [],
+      "ownedGroupAbsent": true,
+      "totalCases": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "skips only absent-manager snapshots and delivery while preserving native player presence, durable facts and reconnect replay",
+          "status": "failed",
+          "durationMs": 7927.35569,
+          "failureCount": 2
+        }
+      ],
+      "reportSha256": "b0b5365dd9d79e68066215195d9f9ea33fce220be70c64574c303c183eaeec23"
+    },
+    {
+      "name": "fixed",
+      "gameSourceSha256": "03e7ae377bee27d5ff3e725d8ed7f7cb7405981656ccf9bda06a5e577a7f76d0",
+      "testSourceSha256": "3d60be058d8a2e3dfef2dbc6faeddacb552003d52bf1f5e6a4262811301f7728",
+      "actualExit": 0,
+      "startedAt": "2026-12-07T14:53:45.880468+00:00",
+      "finishedAt": "2026-12-07T14:53:55.636531+00:00",
+      "outerLimitSeconds": 90,
+      "outerTimeout": false,
+      "cleanupSignals": [],
+      "ownedGroupAbsent": true,
+      "totalCases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "skips only absent-manager snapshots and delivery while preserving native player presence, durable facts and reconnect replay",
+          "status": "passed",
+          "durationMs": 7860.279213000001,
+          "failureCount": 0
+        }
+      ],
+      "reportSha256": "57d05cf881f17fbe1d123327e226e50012748a30a66e27d737640d392d98bab2"
+    },
+    {
+      "name": "guard-bypass-fault",
+      "gameSourceSha256": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e",
+      "testSourceSha256": "3d60be058d8a2e3dfef2dbc6faeddacb552003d52bf1f5e6a4262811301f7728",
+      "actualExit": 1,
+      "startedAt": "2026-12-07T14:53:55.655915+00:00",
+      "finishedAt": "2026-12-07T14:54:07.878566+00:00",
+      "outerLimitSeconds": 90,
+      "outerTimeout": false,
+      "cleanupSignals": [],
+      "ownedGroupAbsent": true,
+      "totalCases": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "skips only absent-manager snapshots and delivery while preserving native player presence, durable facts and reconnect replay",
+          "status": "failed",
+          "durationMs": 10144.061244999999,
+          "failureCount": 2
+        }
+      ],
+      "reportSha256": "c4eebed0df5a9bc9e6f76966ef30c17fb81c7341ef9eab3252a1e43f22412c05"
+    },
+    {
+      "name": "restored",
+      "gameSourceSha256": "03e7ae377bee27d5ff3e725d8ed7f7cb7405981656ccf9bda06a5e577a7f76d0",
+      "testSourceSha256": "3d60be058d8a2e3dfef2dbc6faeddacb552003d52bf1f5e6a4262811301f7728",
+      "actualExit": 0,
+      "startedAt": "2026-12-07T14:54:07.896028+00:00",
+      "finishedAt": "2026-12-07T14:54:18.607447+00:00",
+      "outerLimitSeconds": 90,
+      "outerTimeout": false,
+      "cleanupSignals": [],
+      "ownedGroupAbsent": true,
+      "totalCases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "skips only absent-manager snapshots and delivery while preserving native player presence, durable facts and reconnect replay",
+          "status": "passed",
+          "durationMs": 8886.400832,
+          "failureCount": 0
+        }
+      ],
+      "reportSha256": "fb10f25ddb6e5f03d68ed050c0e098051bae4295cd87c9156f8dcd166d032867"
+    }
+  ],
+  "nativeRawExecutionTotals": {
+    "passed": 9,
+    "failed": 2,
+    "skipped": 0,
+    "executions": 11,
+    "distinctCaseIdentities": 8,
+    "note": "Two failures are deliberate preimage/guard-bypass controls; do not relabel their raw reports PASS."
+  },
+  "originalSevenAudience": {
+    "sourceSha256": "6a47a973be4288d480b2a95f0af3013569fbd9ded6b5988c2f07dae3e002dc62",
+    "reportSha256": "190b437cdeb8d4b4fd282a51030bbd3227f61bbb0787308bebdd8fbc50a08fef",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "title": "sends each audience socket once, preserving manager-only fields and excluding unrelated clients",
+        "status": "passed",
+        "durationMs": 207.28430299999854,
+        "failureCount": 0
+      },
+      {
+        "title": "never turns an empty recipient list into a server-wide audience broadcast",
+        "status": "passed",
+        "durationMs": 57.10953899999913,
+        "failureCount": 0
+      },
+      {
+        "title": "delivers to the current connection after replacement without widening the audience",
+        "status": "passed",
+        "durationMs": 60.56965599999967,
+        "failureCount": 0
+      },
+      {
+        "title": "preserves ordered answer progress for host, native players and display without cross-room delivery",
+        "status": "passed",
+        "durationMs": 10190.784940000001,
+        "failureCount": 0
+      },
+      {
+        "title": "publishes membership counts only on membership changes while answer ACKs and progress stay immediate",
+        "status": "passed",
+        "durationMs": 10116.103409,
+        "failureCount": 0
+      },
+      {
+        "title": "delivers the latest answer state once and never replays an earlier phase after completion",
+        "status": "passed",
+        "durationMs": 16276.177033,
+        "failureCount": 0
+      },
+      {
+        "title": "cancels an outstanding answer presence notification when the real room is disposed",
+        "status": "passed",
+        "durationMs": 10095.615355000002,
+        "failureCount": 0
+      }
+    ],
+    "startedAt": "2026-12-07T14:54:18.617156+00:00",
+    "finishedAt": "2026-12-07T14:55:15.044119+00:00",
+    "actualExit": 0,
+    "outerLimitSeconds": 90
+  },
+  "sourceGates": [
+    {
+      "name": "format",
+      "actualExit": 0,
+      "startedAt": "2026-12-07T14:52:58.399804+00:00",
+      "finishedAt": "2026-12-07T14:52:59.810819+00:00",
+      "outerLimitSeconds": 90,
+      "ownedGroupAbsent": true,
+      "stdoutSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "typed-lint",
+      "actualExit": 0,
+      "startedAt": "2026-12-07T14:52:59.821312+00:00",
+      "finishedAt": "2026-12-07T14:53:05.709621+00:00",
+      "outerLimitSeconds": 90,
+      "ownedGroupAbsent": true,
+      "stdoutSha256": "1c181d8cc860faa9c3b11daa0e8747dd00f0a6a5311dbba6bd570e18a3ca6f2d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ts7-socket",
+      "actualExit": 0,
+      "startedAt": "2026-12-07T14:53:05.715072+00:00",
+      "finishedAt": "2026-12-07T14:53:13.751036+00:00",
+      "outerLimitSeconds": 90,
+      "ownedGroupAbsent": true,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ts7-extensions",
+      "actualExit": 0,
+      "startedAt": "2026-12-07T14:53:13.756972+00:00",
+      "finishedAt": "2026-12-07T14:53:35.785764+00:00",
+      "outerLimitSeconds": 90,
+      "ownedGroupAbsent": true,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "configuredRuleCount": 233,
+  "lintErrors": 0,
+  "lintWarnings": 0,
+  "actualTypeScriptVersion": "7.0.2",
+  "actualNode": "v24.22.0",
+  "limits": {
+    "originalNativeTestTimeoutMs": 30000,
+    "originalNativeEventTimeoutMs": 3000,
+    "perNativePhaseOuterSeconds": 90,
+    "originalAudienceCases": 7,
+    "noSkipOrRetryAdded": true,
+    "noApplicationBuild": true,
+    "noBulkLoadExecuted": true,
+    "original5000msShutdownGuardChanged": false
+  },
+  "finalCustody": {
+    "receiptSha256": "a0e826ac8482fbf7c89b33390d2cf78525a110352f9e9c0fc114f9dd625bf045",
+    "startedAt": "2026-12-07T14:52:56.564782+00:00",
+    "finishedAt": "2026-12-07T14:55:17.276835+00:00",
+    "controllerAbsentObservedAt": "2026-12-07T14:55:37.948564+00:00",
+    "allStartedChildGroupsAbsent": true,
+    "forcedCleanupUsed": false,
+    "sourceRestored": true,
+    "fullMaterializedSourceBinding": {
+      "sourceFiles": 1845,
+      "sourceBytes": 17509089,
+      "allHashesMatched": true,
+      "dependencyLinks": 149,
+      "workspaceAliases": 35,
+      "manifestSha256": "f41f02a8f436ed613cf8adb6c83f7782fbe1be42aedded6b180a2720b4d9fab2",
+      "dependencySha256": "4f6fdb7f1b2c6399d4f7467b9d37efe2615e809dc99d5489901e7758395d986c"
+    },
+    "newTemporaryConfigsRemaining": [],
+    "ownedE2eConfigAbsent": true,
+    "portEvidence": {
+      "nativeCasesUseOriginalDynamicLoopbackPorts": true,
+      "terminalOwnedGroupChecksInEachProcessReceipt": true,
+      "independentHistoricalPortSamplingClaimed": false
+    }
+  },
+  "priorFailuresRetained": [
+    {
+      "attempt": "b348a489-attempt1",
+      "status": "FAIL",
+      "sourceCommit": "b348a489ab9905d3e21886a119d097f373fd5550",
+      "error": {
+        "type": "RuntimeError",
+        "message": "PROCESS_OUTCOME:format"
+      },
+      "startedAt": "2026-12-07T14:41:12.766482+00:00",
+      "finishedAt": "2026-12-07T14:41:17.146321+00:00",
+      "sourceRestored": true,
+      "nativeCasesExecuted": 0,
+      "receiptSha256": "a192b29766d4b5dddb5fdf6ec4556bfa36fb07ff620b1ac66a09fcfcadba6d43"
+    },
+    {
+      "attempt": "25706207-attempt2",
+      "status": "FAIL",
+      "sourceCommit": "2570620773b20036ac09310e50578935d805d2a4",
+      "error": {
+        "type": "RuntimeError",
+        "message": "PROCESS_OUTCOME:typed-lint"
+      },
+      "startedAt": "2026-12-07T14:48:37.626353+00:00",
+      "finishedAt": "2026-12-07T14:48:46.757426+00:00",
+      "sourceRestored": true,
+      "nativeCasesExecuted": 0,
+      "receiptSha256": "4467e29a65added3994bc007e436c7088d6f2ef53c119db08433652e15972ca6"
+    }
+  ],
+  "introducedLintCorrection": {
+    "originalDiagnostics": 3,
+    "legacyOverrideUsed": false,
+    "correction": "Use Array<union> and canonical schema parsing of the unknown public state payload inside the existing dynamic-import scope. No runtime guard or original oracle/time limit changed."
+  },
+  "privateCustody": {
+    "manifestName": "PRIVATE_CUSTODY.json",
+    "manifestSha256": "ef231f10eef9aee97ac49b615f2df6d2c7538f0976102cf84597e6a5ff706e27",
+    "fileCount": 121,
+    "bytes": 3069649,
+    "rawNotApprovedForPublicProjection": true
+  },
+  "remainingAcceptance": {
+    "originalStrict1250": "FAIL retained; not rerun on this guard",
+    "latencySloAcceptance": "NOT_QUALIFIED",
+    "fiveSecondShutdownCauseEstablished": false,
+    "deploymentOrMerge": "NOT_PERFORMED",
+    "wholeProductOrGlobalLintPassClaimed": false
+  }
+}

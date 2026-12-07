@@ -1,0 +1,171 @@
+{
+  "schema": "tadazz-public-big12-example-content-review-v1",
+  "candidate": "a0357197c4c7c08c29c50b1eddc9090649200068",
+  "status": "NO_WHOLE_FILE_OR_PIXEL_EXACT_DUPLICATE_FOUND",
+  "task": "Source-only content follow-up independent of loader regression acceptance",
+  "analyzedAt": "2026-12-07T15:00:51.810695+00:00",
+  "exactEquality": {
+    "encodedUniqueCount": 4,
+    "decodedFullRgbaUniqueCount": 4,
+    "totalPairs": 6,
+    "byteExactDuplicatePairs": [],
+    "pixelExactDuplicatePairs": [],
+    "firstAndFourthExactDuplicate": false,
+    "decoder": {
+      "pillow": "13.0.0",
+      "libwebp": "1.6.0",
+      "moduleSha256": "04050c2d4dd67931ce8c3cfdbc49ac4a6944d379d037c8f1d5eeeb67fba29a10"
+    },
+    "receiptSha256": "36079ce6782f4b957ecc4614e668963da7e86a3a28f9a3667d1dcbb3f56b1f00",
+    "scriptSha256": "1e09d9dd338b99ea9b47eb177afa030a3258fc81724b262a264afafe7960ba68"
+  },
+  "assets": [
+    {
+      "index": 1,
+      "name": "the-big-12-example-child-1.webp",
+      "encodedBytes": 30490,
+      "encodedSha256": "e219b0b6624c0cab3347497e575393a25fdd8ff7e4d3d882c57b0c38d2d0b5c4",
+      "format": "WEBP",
+      "originalMode": "RGB",
+      "dimensions": [
+        480,
+        320
+      ],
+      "frames": 1,
+      "decodedComparisonMode": "RGBA",
+      "decodedBytes": 614400,
+      "decodedPixelSha256": "b504dd687c85d162a443913c3e3d6bc61ef90b6e19cc42a2d20217f1865f384e"
+    },
+    {
+      "index": 2,
+      "name": "the-big-12-example-child-2.webp",
+      "encodedBytes": 31040,
+      "encodedSha256": "2797dbe90a2f2b9a816545295003d3615955931f04a6df10375796d2803cc389",
+      "format": "WEBP",
+      "originalMode": "RGB",
+      "dimensions": [
+        480,
+        320
+      ],
+      "frames": 1,
+      "decodedComparisonMode": "RGBA",
+      "decodedBytes": 614400,
+      "decodedPixelSha256": "e6287e1ad2436a4faf8ad2ed89ded8a0f480310a0d775fa3456815a7d52b4231"
+    },
+    {
+      "index": 3,
+      "name": "the-big-12-example-child-3.webp",
+      "encodedBytes": 30498,
+      "encodedSha256": "606f13369265b67b1f17da8dbad31b16c6001a1dfac05839d618e8da81de1602",
+      "format": "WEBP",
+      "originalMode": "RGB",
+      "dimensions": [
+        480,
+        320
+      ],
+      "frames": 1,
+      "decodedComparisonMode": "RGBA",
+      "decodedBytes": 614400,
+      "decodedPixelSha256": "c5b1fca8fa97b70ff635efa8f90ff6d5497c32838bbddf6be50a8c9a7f75e700"
+    },
+    {
+      "index": 4,
+      "name": "the-big-12-example-child-4.webp",
+      "encodedBytes": 29864,
+      "encodedSha256": "2848030733bf38b8c469ae08dac28a42c971661d5f1cf548ff58e0f25c115cf4",
+      "format": "WEBP",
+      "originalMode": "RGB",
+      "dimensions": [
+        480,
+        320
+      ],
+      "frames": 1,
+      "decodedComparisonMode": "RGBA",
+      "decodedBytes": 614400,
+      "decodedPixelSha256": "49d3cae7c39f1c6987819d11c28ce2a73be2261e494e7b9e929d2b25326057fb"
+    }
+  ],
+  "requirements": {
+    "ownerTask": "1221199798869966",
+    "ownerTaskUrl": "https://app.asana.com/1/1219597879016953/project/1219846276680200/task/1221199798869966",
+    "priorRequirementNotesModifiedAt": "2026-12-07T13:29:20.521Z",
+    "firstQuestion": "Four photos as four answer choices; a single verified answer for a scored event question, with personal facts/photos supplied by the family and illustrative demo data.",
+    "originalAcceptanceRemains": "Owner visual acceptance, art provenance and complete gameplay are separate requirements.",
+    "identicalExampleImageIntentFound": false,
+    "basis": "Full original task notes and the three exact authored-source files were read; no statement authorizing identical image bytes or pixels was found."
+  },
+  "authoredMapping": {
+    "contentSource": {
+      "path": "extensions/src/core/show-library/celebration-game-content.json",
+      "sha256": "5a96ae3b59637315b497ab3a97e886bd7e45335719145cfe63c7cacba21f81d9"
+    },
+    "mediaSource": {
+      "path": "extensions/src/core/show-library/celebration-media.ts",
+      "sha256": "23ac702ce895f8fbdcb5a0dfdcb1f16354f46d1f6511dbebe8a348d28238b205"
+    },
+    "cardSource": {
+      "path": "extensions/src/core/show-library/celebration-games.ts",
+      "sha256": "3a51d0a326c9419313ccc9090a29022951b9a4b857ce9334aa21ad34c1ba2287"
+    },
+    "quizHelperSource": {
+      "path": "extensions/src/core/show-library/public-demo-authoring.ts",
+      "sha256": "84835c4d367f9ad8a9d35f44c1d4bc1c206cdf9e88133a90f60fe04107ff4c1d"
+    },
+    "choiceMap": [
+      {
+        "answerIndex": 0,
+        "authoredLabel": "Childhood photo A",
+        "imageUrl": "/tadazz-show/gallery/the-big-12-example-child-1.webp",
+        "display": "image"
+      },
+      {
+        "answerIndex": 1,
+        "authoredLabel": "Childhood photo B",
+        "imageUrl": "/tadazz-show/gallery/the-big-12-example-child-2.webp",
+        "display": "image"
+      },
+      {
+        "answerIndex": 2,
+        "authoredLabel": "Childhood photo C",
+        "imageUrl": "/tadazz-show/gallery/the-big-12-example-child-3.webp",
+        "display": "image"
+      },
+      {
+        "answerIndex": 3,
+        "authoredLabel": "Childhood photo D",
+        "imageUrl": "/tadazz-show/gallery/the-big-12-example-child-4.webp",
+        "display": "image"
+      }
+    ],
+    "questionKind": "scored quiz",
+    "independentlyVerifiedAnswerForQuestion1": false,
+    "authoredFallbackCorrectValue": 1,
+    "helperStores": "correctAnswers: [correct]",
+    "actualPersonOrIdentityInference": false,
+    "editableTemplateNote": "Replace example choices and approved event photos, and confirm the correct answer before hosting.",
+    "sameExampleArrayAlsoUsedBy": "Birthday Spotlight question1",
+    "withinQuestionUrlCount": 4,
+    "uniquenessValidatorFoundInThreeFiles": false
+  },
+  "decision": {
+    "duplicateContentConfirmed": false,
+    "sourceOrArtworkRepairProposed": false,
+    "newRuntimeTestOrAssertionChangeProposed": false,
+    "reason": "The requested whole-file and exact-pixel checks did not establish duplication. No source-backed replacement asset is required by this evidence.",
+    "loaderResultUnchanged": "Targeted original Big12 loader fault FAIL then fixed PASS remains valid within its original scope."
+  },
+  "peerReview": {
+    "reviewer": "release_evidence",
+    "scope": "Independent read-only authored mapping in the three exact source files",
+    "confirms": "Four distinct numbered URL names and four answer slots; fallback example answer, editable replacement instructions; no intentional-identical-content statement.",
+    "didNotExecuteOrReadImages": true
+  },
+  "limitations": [
+    "No perceptual, face or identity analysis; images were not displayed.",
+    "Different encoded bytes and decoded pixels do not decide whether an underlying photo was reused after transformation.",
+    "No original-artwork approval, licensing or person identity conclusion.",
+    "No browser, application, compiler, provider call, media generation or image edit.",
+    "This is a content-review receipt, not a new game journey or whole-product PASS.",
+    "Local transport preparation errors are retained separately; all four analyzed binary hashes matched original public assets."
+  ]
+}

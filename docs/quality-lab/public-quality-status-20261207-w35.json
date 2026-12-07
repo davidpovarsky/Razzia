@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-07T15:20:12.690176+00:00",
+  "wave": "W35",
+  "releaseDecision": "NO_GO",
+  "currentCandidate": {
+    "binding": "Git commit containing this file",
+    "sourceSnapshot": "b2eca7f7008d38a4b2d54df23e9e6be4f84b3f18",
+    "publicParent": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+    "ciStatus": "NOT_RUN_AT_PUBLICATION",
+    "independentAcceptance": "NOT_ACCEPTED",
+    "deployment": "NOT_PERFORMED"
+  },
+  "historicalTestedParent": {
+    "commit": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+    "ciCheckRuns": {
+      "total": 27,
+      "success": 18,
+      "failure": 9
+    },
+    "independentlyAdmittedCoverage": {
+      "inventory": 786,
+      "executed": 27,
+      "passed": 18,
+      "failed": 9,
+      "blocked": 14,
+      "notRun": 745,
+      "notApplicable": 0,
+      "criticalRequired": 786,
+      "criticalPassed": 18
+    },
+    "protectedHistoryReceipts": 218,
+    "inventoryComplete": false,
+    "openFindings": 36,
+    "openP0P1": 20,
+    "protectedReportSha256": "3b098a5d8133de0f4e88031bb15ffd9f2748f43c71aeca870788ce16f833f8e2"
+  },
+  "productionLastObservation": {
+    "at": "2026-12-07T13:05:41.927000+00:00",
+    "commit": "c0d1ab1d95c58e4db91714affaacd1c9054218db",
+    "imageDigest": "sha256:a59887e91c1024bc840f23d25a1e03c1badd855b576fb00728019fe0931a6636",
+    "big12NativePreview": "FAIL",
+    "scope": "Read-only observation; never substitute this for current-candidate acceptance"
+  },
+  "scopedEvidence": {
+    "big12OriginalLocalBrowser": "One Chromium loader fault FAIL then restored first-question/image/close PASS; full11x2 new CI NOT_RUN",
+    "managerPrivateUpdateGuard": "Native9PASS/2deliberateFAIL across11 executions/8 identities; scoped format/lint/TS7socket/extensionsPASS",
+    "pausedResultPercentage": "Original Motion synthetic16PASS with actual preimage/guard-bypassFAIL controls; original new browser exact parity NOT_RUN",
+    "combinedPreviewPins": "Original Node24.22.0 generationPASS; strictNode26 reproduction NOT_RUN",
+    "strict1250Shutdown": "FAIL retained; not rerun on new manager guard",
+    "latencySlo": "BLOCKED; accepted-plus-duplicate metric is not accepted-answer-only latency; no approved numerical percentile budget",
+    "nativeAuthCleanup": "Owned cleanup repair source-qualified; original current-head CI NOT_RUN",
+    "publicPreviewBackendFlags": "Original new producer controls preimage8FAIL/fixed84PASS; real local original Big12 paired journey now PASS after fault detected"
+  },
+  "restrictions": {
+    "pstn": "USER_SKIPPED / NOT_RUN; documented in Asana; never PASS",
+    "newPaidCheckouts": "NOT_RUN / no separate cost authorization",
+    "normalDeployment": "BLOCKED while P0/P1 or unverified mandatory journeys remain",
+    "originalArtwork": "Creating Worlds four event images and approved School Files design still lack accepted source mapping"
+  },
+  "branchProtectionAtLastRead": {
+    "observedAt": "2026-12-07T15:10:35Z",
+    "requiredContexts": 27,
+    "allAppIds": 15368,
+    "strict": true,
+    "enforceAdmins": true,
+    "newPreviewContext": "Not added until actual check_run name/head/app observed"
+  },
+  "asanaMaster": "1221203579710515",
+  "allOriginal18DomainsCompleted": false
+}

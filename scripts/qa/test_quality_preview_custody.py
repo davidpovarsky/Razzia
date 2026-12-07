@@ -191,6 +191,7 @@ class FakeDocker(capture.Executor):
         self.nonce = None
         self.revision = fixture.candidate
         self.volumes = None
+        self.omit_config_volumes = False
         self.fail_copy_number = None
         self.copy_count = 0
         self.member_kind = None
@@ -217,6 +218,14 @@ class FakeDocker(capture.Executor):
         self.calls.append(list(arguments))
         command = arguments[1:]
         if command[:2] == ["image", "inspect"]:
+            template = command[command.index("--format") + 1]
+            # Reproduce the actual de42 Docker CLI boundary recorded in all three
+            # sealed CI receipts. This adapter does not execute Go templates.
+            if self.omit_config_volumes and ".Config.Volumes" in template:
+                return capture.CommandResult(
+                    1, b"\n",
+                    b'template parsing error: map has no entry for key "Volumes"\n',
+                )
             return self.result({
                 "Id": FAKE_IMAGE, "Revision": self.revision, "Volumes": self.volumes,
                 "Os": "linux", "Architecture": "amd64",
@@ -534,6 +543,28 @@ class PreviewCustodyControls(unittest.TestCase):
         self.assertEqual(create[create.index("--network") + 1], "none")
         for name, data in self.fixture.raw.items():
             self.assertEqual((destination / "raw" / name).read_bytes(), data)
+
+    def test_image_with_omitted_optional_volumes_captures_six_originals(self):
+        docker = FakeDocker(self.fixture)
+        docker.omit_config_volumes = True
+        result, destination = self.run_capture(docker=docker, image=FAKE_IMAGE)
+        self.assertEqual(result["status"], "COMPLETE", result["errors"])
+        self.assertEqual(result["imageCapture"]["copyCommands"], 6)
+        self.assertTrue(result["cleanup"]["complete"])
+        self.assertFalse(docker.exists)
+        for name, data in self.fixture.raw.items():
+            self.assertEqual((destination / "raw" / name).read_bytes(), data)
+
+    def test_explicit_null_and_empty_volume_maps_remain_valid(self):
+        for volumes in (None, {}):
+            with self.subTest(volumes=volumes):
+                docker = FakeDocker(self.fixture)
+                docker.volumes = volumes
+                result, _ = self.run_capture(docker=docker, image=FAKE_IMAGE)
+                self.assertEqual(result["status"], "COMPLETE", result["errors"])
+                self.assertEqual(result["imageCapture"]["copyCommands"], 6)
+                self.assertTrue(result["cleanup"]["complete"])
+                self.assertFalse(docker.exists)
 
     def test_mutable_image_tag_rejected_before_docker_creation(self):
         docker = FakeDocker(self.fixture)

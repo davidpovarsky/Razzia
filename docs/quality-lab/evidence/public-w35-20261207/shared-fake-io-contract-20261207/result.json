@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE_TEST_EVIDENCE_METADATA",
+  "sourceCommit": "610861504b8daec732c570f32ffbe6b5ddedd5b9",
+  "baseCommit": "be841368a9009372c06512b443e815e58f51ccd4",
+  "originalSourceAndAssertionsPreserved": true,
+  "runtimeFilesEdited": [],
+  "priorCi": {
+    "source": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+    "jobId": "146608487215",
+    "passed": 1095,
+    "failed": 66,
+    "total": 1161,
+    "scope": "original full root-unit job; unchanged historical result"
+  },
+  "preimage": {
+    "case": "notifies the manager and the players",
+    "status": "EXPECTED_FAIL",
+    "sameMissingNamespaceTypeError": true,
+    "oldHelperSha256": "fb53d8d169d28bf810da93d655af158e84f99c75b8e2ab2e4d29eed7ebb83315",
+    "exactFixedHelperRestored": true
+  },
+  "aggregate": {
+    "status": "FAIL",
+    "startedAt": "2026-12-07T12:31:39.594280+00:00",
+    "finishedAt": "2026-12-07T12:33:20.229772+00:00",
+    "passed": 111,
+    "failed": 1,
+    "total": 112,
+    "skipped": 0,
+    "files": 11,
+    "newControlsIncluded": 5,
+    "realNativeAudienceIncluded": 7,
+    "failure": {
+      "case": "managed-client HTTP/native boundaries launches the original installed custom theme with its music/media and charges/saves under its owner",
+      "reason": "ENOENT: exact tracked extensions/fixtures/packages/generated-video.mp4 omitted in owned checkout",
+      "classification": "HARNESS_SOURCE_MATERIALIZATION",
+      "assertionsChanged": false
+    },
+    "sourceUnchanged": true,
+    "controllerExitCaveat": "Controller process exited0 after writing FAIL; receipt and Vitest exit1 are authoritative."
+  },
+  "assetRestoration": {
+    "scope": "exact missing tracked fixture materialization only",
+    "restoredAt": "2026-12-07T12:36:30.599544+00:00",
+    "sourceCommit": "be841368a9009372c06512b443e815e58f51ccd4",
+    "path": "extensions/fixtures/packages/generated-video.mp4",
+    "bytes": 1736,
+    "sha256": "8e94de92d8154dc3d1daff31048698dfde212ff42eb2ce2c6ea2e76bc1f5e295",
+    "gitBlob": "83bb0255d86d40b74a466558b1faa5bab01f7382",
+    "newMediaGenerated": false,
+    "applicationOrOracleChange": false,
+    "testRerun": "NOT_RUN_QUEUED",
+    "historicalReceiptCapturedBeforeRecovery": true,
+    "subsequentResult": "singleCaseRecovery is separate; original restoration receipt remains unchanged"
+  },
+  "singleCaseRecovery": {
+    "status": "PASS",
+    "startedAt": "2026-12-07T12:42:57.805835+00:00",
+    "finishedAt": "2026-12-07T12:43:05.650082+00:00",
+    "executionStartedAt": "2026-12-07T12:42:57.869119+00:00",
+    "executionFinishedAt": "2026-12-07T12:43:05.567372+00:00",
+    "sourceUnchanged": true,
+    "caseTimeoutOverride": false,
+    "outerLimitSeconds": 120,
+    "forcedCleanup": false,
+    "groupFinal": {
+      "active": [],
+      "zombies": []
+    },
+    "selectionExact": true,
+    "selectedPassed": 1,
+    "selectedFailed": 0,
+    "otherCasesFiltered": 22,
+    "selected": [
+      {
+        "fullName": "managed-client HTTP/native boundaries launches the original installed custom theme with its music/media and charges/saves under its owner",
+        "status": "passed",
+        "durationMs": 518.2212259999997,
+        "failureMessages": []
+      }
+    ]
+  },
+  "gateResults": [
+    {
+      "name": "format-check",
+      "exit": 0,
+      "startedAt": "2026-12-07T12:33:10.630546+00:00",
+      "finishedAt": "2026-12-07T12:33:11.352072+00:00",
+      "forcedCleanup": false,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      }
+    },
+    {
+      "name": "configured-typed-lint",
+      "exit": 0,
+      "startedAt": "2026-12-07T12:33:11.387662+00:00",
+      "finishedAt": "2026-12-07T12:33:13.018613+00:00",
+      "forcedCleanup": false,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      }
+    },
+    {
+      "name": "actual-socket-ts7",
+      "exit": 0,
+      "startedAt": "2026-12-07T12:33:13.059082+00:00",
+      "finishedAt": "2026-12-07T12:33:20.196533+00:00",
+      "forcedCleanup": false,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      }
+    }
+  ],
+  "sourceFiles": {
+    "packages/socket/src/test/fake-io.ts": "81507ac8a9889926a872108d817558cee7f49de6c61f864243d9f8a107ccbdcd",
+    "packages/socket/src/test/fake-io.test.ts": "ab000f924b98cbd3490c75326dbfc96f7c27879247060bcf29bd3b4198d49d9c"
+  },
+  "immutableOriginalCases": {
+    "packages/socket/src/api/managed-clients.test.ts": "75e820511e89b0b8ade3ce7fbd99d47cd520c989023d7fc06abe1115b33eaa6d",
+    "packages/socket/src/api/pilot-phone.test.ts": "732a6c8f5bc17f211eb41c13eb6777dc9c8f6a182ee73ab015c69bb86385085f",
+    "packages/socket/src/services/activity-instrumentation.test.ts": "c166a143e56a2b2301d74992c6f30638c6a4cd9071f1e5be829b31ce9b3d1179",
+    "packages/socket/src/services/game/downstream-game.test.ts": "503b08ec9f0041aca0c2c0de62fb786cfa2fff204a262e439c2bb91c5875364d",
+    "packages/socket/src/services/game/game.test.ts": "5ffb9426dd240fc50807fe979eecbc0881f998a024f72ea641708a04acc340df",
+    "packages/socket/src/services/game/guest-admission.test.ts": "9722f57c47340d94d9d999b43b2597d80f717ebc1875535cc3ef9d945c20f5a9",
+    "packages/socket/src/services/game/platform-opening.test.ts": "2784ab09bc37021e5dc32f3fbf5b90b3e2a2653adec9b1f7baac676b4dcea62a",
+    "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+    "packages/socket/src/services/game/theme-vote-completion.test.ts": "5d39d8f146039acf1b8ef5104164bc37db6e29c78a526ef4bba48e032186805a"
+  },
+  "originalConfigSha256": "a83fd2f7d68452456a2f0bc9a8821b71e4fce7132734e077064e66c1e13bd7c9",
+  "runtimeHashesUnchanged": {
+    "extensions/src/server/game/audience.ts": "1f6cb65fd06e9279916f1bfd9a27306af92ed90292f097086c29d228e0e54faa",
+    "packages/socket/src/services/game/index.ts": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e"
+  },
+  "custody": {
+    "allRecordedOwnedGroupsAbsent": true,
+    "originalTempEntries": [
+      "tsx-999",
+      "node-compile-cache"
+    ],
+    "recoveryTempEntries": [],
+    "rawEvidence": "PRIVATE_RETAINED",
+    "broad112Repeat": false,
+    "wholeRootRepeat": false
+  },
+  "limits": {
+    "productionAccess": false,
+    "providerCalls": 0,
+    "realCharge": false,
+    "pstnCalls": 0,
+    "fullShowAcceptance": "OPEN_FAIL",
+    "strictFiveRoomShutdown": "OPEN_FAIL",
+    "performanceClosure": false,
+    "releaseApproval": false
+  }
+}

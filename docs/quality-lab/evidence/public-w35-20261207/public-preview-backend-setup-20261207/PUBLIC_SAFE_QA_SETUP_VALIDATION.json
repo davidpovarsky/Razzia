@@ -1,0 +1,61 @@
+{
+  "schema": "tadazz-public-preview-backend-setup-qualification-v1",
+  "sourceBase": "e290e092e300ddd58d10b54b8c8750f4e019d4cb",
+  "sourceFiles": [
+    {
+      "path": "scripts/qa/ci_public_previews.py",
+      "beforeSha256": "5d1b8bd8d5c258a0a9a03a26e6bfdc47b04f3a7def7d70fdf640e88f96fdfd10",
+      "afterSha256": "24dd03d534b779a72ade298320505524032477da53dc71f5e7f2e72861d8f679",
+      "bytes": 20013
+    },
+    {
+      "path": "scripts/qa/quality_public_preview_ci.py",
+      "beforeSha256": "baa36b26b861b4596313837ef1e273931ced969dde83b14220388023bd76013a",
+      "afterSha256": "5f19e7a8830f6791491ba3cdcbdf421803ab9ce040aae15311ea9c0672da4c7b",
+      "bytes": 25017
+    },
+    {
+      "path": "scripts/qa/test_quality_public_preview_ci.py",
+      "beforeSha256": "e1bde023fa80a8c3db3994c462746bdcd7c3927b9d58fa6c97779269d7f917cb",
+      "afterSha256": "87280ae8798fa99d98699bd06db908f9711044734382cff5dd224ff791617f30",
+      "bytes": 30520
+    }
+  ],
+  "diffSha256": "1782d4c7fd97e7a7a77e916b985aa042fce7bcb928ebe6b3e2f3d291b2552d1a",
+  "originalRunnerSha256": "eefe7a47605b42ba88c18e1098f12ac9cfdd3250fd9b7c71708ffa2db8f71e58",
+  "scope": "Explicit required backend preview flags in owned QA producer plus independent admission and regression controls; no product/router changes",
+  "original11IdsTimes2EnginesUnchanged": true,
+  "original153Unchanged": true,
+  "originalBrowserTimeoutsUnchanged": true,
+  "sourceSyntax": "PASS",
+  "executor": "LOCAL_SHARED_SCRATCH_NOT_GCP",
+  "preimage": {
+    "controls": 8,
+    "failures": 8,
+    "errors": 0,
+    "exit": 1,
+    "logSha256": "c75f80fbe01d71796e0cafeea4586270beb39b310fd11e4fb9cad82738d91030",
+    "receiptSha256": "2f9c4d24e2f400bb948e6ecc14e23e72e2718f8b2eaf17bbce90f6f396e9db32"
+  },
+  "fixed": {
+    "controls": 84,
+    "passed": 84,
+    "errors": 0,
+    "exit": 0,
+    "logSha256": "c4a622cb564668266f7fc03d85926a1dfc85a96ef1f3d8e7e960bbd9e90a045e",
+    "receiptSha256": "fe4cf38c9758a5b94ca2e000789bd2dc6a1c63ac93e5e56cebaf777aff27ab80",
+    "finishedAt": "2026-12-07T14:34:30.327863+00:00"
+  },
+  "noRemainingOwnedGroups": true,
+  "sourceUnchangedDuringControls": true,
+  "liveBrowserRevalidation": "NOT_RUN",
+  "intendedCssFaultComparison": "NOT_REACHED",
+  "priorReal404Preserved": true,
+  "priorSafeRcaSha256": "092bb8bf0adb55849069eb729b288e5fb5818078a359553c03253fd74e5668a6",
+  "limitations": [
+    "Synthetic launch inspection raises before any original process/HTTP starts",
+    "The original real404 remainsFAIL; backend flag controls do not retroactively admit it",
+    "Node26 CI and22original journeys remainpending",
+    "No production/deployment/original-artwork acceptance"
+  ]
+}

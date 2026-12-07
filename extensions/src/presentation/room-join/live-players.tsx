@@ -44,7 +44,9 @@ export function LiveLobbyPlayers({
     const pending = timeouts.current
 
     return () => {
-      for (const timeout of pending.values()) window.clearTimeout(timeout)
+      for (const timeout of pending.values()) {
+        window.clearTimeout(timeout)
+      }
       pending.clear()
     }
   }, [])
@@ -79,7 +81,9 @@ export function LiveLobbyPlayers({
     }
   }, [current, animate])
 
-  if (current.length === 0) return null
+  if (current.length === 0) {
+    return null
+  }
 
   return (
     <section

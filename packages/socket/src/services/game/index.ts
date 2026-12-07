@@ -1525,6 +1525,10 @@ class Game {
     player: Player,
     timedOut = false,
   ) {
+    if (!this.io.sockets.sockets.get(this._manager.id)?.connected) {
+      return
+    }
+
     this.io
       .to(this._manager.id)
       .emit(EVENTS.MANAGER.PLAYER_UPDATED, { previousId, player, timedOut })

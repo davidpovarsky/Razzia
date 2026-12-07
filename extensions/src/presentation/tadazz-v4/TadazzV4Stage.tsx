@@ -271,7 +271,7 @@ export const TadazzV4Stage = forwardRef<
         // Finishing a result or countdown here would reveal future information.
         engineRef.current?.finishAll()
       } else {
-        engineRef.current?.pause(liveCountdownRemainingMs)
+        engineRef.current?.pause(liveCountdownRemainingMs, liveResultElapsedMs)
       }
 
       wipeEngineRef.current?.pause()
@@ -497,7 +497,10 @@ export const TadazzV4Stage = forwardRef<
     if (playback.settleScene) {
       engine.finishAll()
     } else if (playback.pauseAfterCommit) {
-      engine.pause(playback.countdownRemainingMs)
+      engine.pause(
+        playback.countdownRemainingMs,
+        livePlaybackRef.current?.resultElapsedMs,
+      )
     }
 
     void playing.then((completed) => {

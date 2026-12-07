@@ -748,6 +748,7 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
     expect(
       Math.abs(reconnectedPartialPercentage - hostPartialPercentage),
     ).toBeLessThanOrEqual(5)
+    expect(reconnectedPartialPercentage).toBe(hostPartialPercentage)
     await expect(spectator.locator(".tz-card.is-favourite")).toHaveCount(0)
     await expect(
       spectator

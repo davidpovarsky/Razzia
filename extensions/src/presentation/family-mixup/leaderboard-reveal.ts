@@ -11,7 +11,9 @@ export function familyLeaderboardPages<T>(
     }),
   )
 
-  if (page === undefined) return all
+  if (page === undefined) {
+    return all
+  }
 
   const selected = all[Math.max(0, Math.min(all.length - 1, Math.trunc(page)))]
 
@@ -50,9 +52,13 @@ export function rollingLeaderboardScore(
 ): number {
   const p = Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0
 
-  if (p === 1) return target
+  if (p === 1) {
+    return target
+  }
 
-  if (p === 0) return 0
+  if (p === 0) {
+    return 0
+  }
 
   return Math.round(target * p)
 }

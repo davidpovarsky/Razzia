@@ -10,10 +10,11 @@ export function useAnswerImageLayout(answers: readonly TadazzV4Answer[]) {
   const allImages = answers.length > 0 && answers.every(hasImage)
   const hasImages = answers.some(hasImage)
   const fail = (url?: string | null) => {
-    if (url)
+    if (url) {
       setFailed((current) =>
         current.has(url) ? current : new Set([...current, url]),
       )
+    }
   }
 
   return { allImages, hasImages, hasImage, fail }

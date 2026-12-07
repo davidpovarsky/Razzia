@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE_SOURCE_DIAGNOSIS",
+  "scope": "complete first-cause census of original de42 root-unit failure output",
+  "sourceCommit": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+  "originalJobId": "146608487215",
+  "originalLog": {
+    "path": "docs/quality-lab/evidence/w34-ci-reconciliation-20261207/146608487215.log",
+    "sha256": "f2efd0244e3e79e7fe2aa9a91fe4e609a6f3c0d4b8460d7cab5810a33b4893d8",
+    "bytes": 298567
+  },
+  "originalOutcome": {
+    "failedCases": 66,
+    "passedCases": 1095,
+    "failedFiles": 9,
+    "passedFiles": 113,
+    "totalCases": 1161,
+    "totalFiles": 122
+  },
+  "firstCauses": [
+    {
+      "error": "TypeError: Cannot read properties of undefined (reading 'sockets')",
+      "frame": "❯ broadcastSessionSnapshot extensions/src/server/game/audience.ts:177:31",
+      "groups": 13,
+      "cases": 14
+    },
+    {
+      "error": "TypeError: Cannot read properties of undefined (reading 'sockets')",
+      "frame": "❯ Game.broadcastHostPresence packages/socket/src/services/game/index.ts:866:26",
+      "groups": 50,
+      "cases": 52
+    }
+  ],
+  "perFile": {
+    "packages/socket/src/api/managed-clients.test.ts": 1,
+    "packages/socket/src/api/pilot-phone.test.ts": 6,
+    "packages/socket/src/services/activity-instrumentation.test.ts": 1,
+    "packages/socket/src/services/game/downstream-game.test.ts": 5,
+    "packages/socket/src/services/game/game.test.ts": 39,
+    "packages/socket/src/services/game/guest-admission.test.ts": 6,
+    "packages/socket/src/services/game/platform-opening.test.ts": 1,
+    "packages/socket/src/services/game/player-answer-scope.test.ts": 4,
+    "packages/socket/src/services/game/theme-vote-completion.test.ts": 3
+  },
+  "originalSourceProof": [
+    {
+      "path": "extensions/src/server/game/audience.ts",
+      "de42Sha256": "1f6cb65fd06e9279916f1bfd9a27306af92ed90292f097086c29d228e0e54faa",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "de42Sha256": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/test/fake-io.ts",
+      "de42Sha256": "fb53d8d169d28bf810da93d655af158e84f99c75b8e2ab2e4d29eed7ebb83315",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/test/game-setup.ts",
+      "de42Sha256": "317115963b87640fa8483ca24e0a70bbd75ef4d7abef07950c8d137c5f82c11d",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/app.ts",
+      "de42Sha256": "2d9cfd0826b5d8c7d56c15342f5c7dc916b8c03536e164259e340fe5c052ee0c",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/common/src/types/game/socket.ts",
+      "de42Sha256": "14cc9f08092cccc800a9e073f9c0b58f28da6d9bb71217de528319fd8ac94d02",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/api/managed-clients.test.ts",
+      "de42Sha256": "75e820511e89b0b8ade3ce7fbd99d47cd520c989023d7fc06abe1115b33eaa6d",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/api/pilot-phone.test.ts",
+      "de42Sha256": "732a6c8f5bc17f211eb41c13eb6777dc9c8f6a182ee73ab015c69bb86385085f",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/activity-instrumentation.test.ts",
+      "de42Sha256": "c166a143e56a2b2301d74992c6f30638c6a4cd9071f1e5be829b31ce9b3d1179",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/downstream-game.test.ts",
+      "de42Sha256": "503b08ec9f0041aca0c2c0de62fb786cfa2fff204a262e439c2bb91c5875364d",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/game.test.ts",
+      "de42Sha256": "5ffb9426dd240fc50807fe979eecbc0881f998a024f72ea641708a04acc340df",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/guest-admission.test.ts",
+      "de42Sha256": "9722f57c47340d94d9d999b43b2597d80f717ebc1875535cc3ef9d945c20f5a9",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/platform-opening.test.ts",
+      "de42Sha256": "2784ab09bc37021e5dc32f3fbf5b90b3e2a2653adec9b1f7baac676b4dcea62a",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/player-answer-scope.test.ts",
+      "de42Sha256": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+      "rootBytesEqual": true
+    },
+    {
+      "path": "packages/socket/src/services/game/theme-vote-completion.test.ts",
+      "de42Sha256": "5d39d8f146039acf1b8ef5104164bc37db6e29c78a526ef4bba48e032186805a",
+      "rootBytesEqual": true
+    }
+  ],
+  "nativeDependencyProof": [
+    {
+      "path": "<PRIVATE_PATH_1>",
+      "sha256": "1012c78a94721e00d85b674934560c3420abfeebfbd2943599d45d3da6d3358c",
+      "methodLines": [
+        {
+          "line": 136,
+          "text": "        this.sockets = this.of(\"/\");"
+        }
+      ]
+    },
+    {
+      "path": "<PRIVATE_PATH_2>",
+      "sha256": "233b32d805aa5829bd3c1c57d3d2c0c24d1acfa7873782b931250c0ee6fc2614",
+      "methodLines": [
+        {
+          "line": 78,
+          "text": "        this.sockets = new Map();"
+        },
+        {
+          "line": 219,
+          "text": "            return this._doConnect(socket, fn);"
+        },
+        {
+          "line": 241,
+          "text": "                this._doConnect(socket, fn);"
+        },
+        {
+          "line": 267,
+          "text": "    _doConnect(socket, fn) {"
+        },
+        {
+          "line": 269,
+          "text": "        this.sockets.set(socket.id, socket);"
+        }
+      ]
+    },
+    {
+      "path": "<PRIVATE_PATH_3>",
+      "sha256": "1399d46576c8c9624976d275f2b6f5027ebe9fdc29d36b2c52072315fcfb6093",
+      "methodLines": [
+        {
+          "line": 90,
+          "text": "        this.connected = false;"
+        },
+        {
+          "line": 408,
+          "text": "        this.connected = true;"
+        },
+        {
+          "line": 547,
+          "text": "        this._cleanup();"
+        },
+        {
+          "line": 549,
+          "text": "        this.connected = false;"
+        },
+        {
+          "line": 550,
+          "text": "        this.emitReserved(\"disconnect\", reason, description);"
+        },
+        {
+          "line": 560,
+          "text": "        this.nsp._remove(this);"
+        }
+      ]
+    }
+  ],
+  "diagnosis": "All failing paths use createFakeIo directly or through game-setup. Its cast Server lacks the native default namespace registry, and created fake sockets lack connected. Real createSocketServer uses ServerIO whose default namespace and connected lifecycle are established before application callbacks.",
+  "correctionScope": "Shared fixture only: supply a per-fake namespace Map and socket room/connected lifecycle. Preserve original requested emission/disconnect logs and all9original test files. Runtime guards unchanged.",
+  "verificationState": "SOURCE_DIAGNOSIS_ONLY_AT_CAPTURE; execution results are a separate receipt",
+  "fullProductionAcceptance": "NOT_ESTABLISHED"
+}

@@ -115,8 +115,9 @@ export function packageRevealAudioTransition(
     reconnected ||
     input.stage === "pending" ||
     (highest !== undefined && order[input.stage] <= order[highest])
-  )
+  ) {
     return { state, cue: undefined }
+  }
 
   const cue = input.stage === "correct" ? "top-pick-reveal" : "survey-reveal"
   const at =

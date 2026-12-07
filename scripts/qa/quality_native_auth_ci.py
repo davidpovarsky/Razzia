@@ -395,6 +395,33 @@ def candidate_bytes(repository, candidate, expected_hashes):
             "qualification": "actual HEAD, committed blobs and current tracked bytes"}
 
 
+def verify_web_stop(receipt, repository, dist):
+    web = receipt["cleanup"]["web"]
+    code = web.get("exit")
+    require(type(code) is int and code in (0, -15, 143),
+            "Original web server did not stop normally")
+    if code == 0:
+        return
+    # Vite's closeServerAndExit may encode SIGTERM as 128 + 15. A numeric
+    # 143 alone does not prove that this runner requested the termination.
+    require(web.get("leaderRunningBeforeStop") is True
+            and web.get("groupActiveBeforeStop") is True
+            and web.get("requestedSignal") == "SIGTERM"
+            and web.get("signalSent") is True,
+            "Web signal exit lacks a successful owned SIGTERM request")
+    pid = web.get("pid")
+    require(type(pid) is int and pid > 0, "Invalid owned web process identity")
+    require(receipt.get("launches", {}).get("web") == {
+        "pid": pid, "processGroup": pid, "cwd": str(repository / "packages/web"),
+        "startNewSession": True,
+    }, "Web signal exit is not bound to the original owned process group")
+    require(receipt.get("commands", {}).get("web") == [
+        "node", "node_modules/vite/bin/vite.js", "preview",
+        "--port", "3000", "--strictPort", "--host", "127.0.0.1",
+        "--configLoader", "runner", "--outDir", str(dist),
+    ], "Web signal exit is not from the original native preview command")
+
+
 def verify_all(evidence, repository, candidate, dist):
     evidence = evidence.resolve(strict=True)
     repository = repository.resolve(strict=True)
@@ -440,9 +467,9 @@ def verify_all(evidence, repository, candidate, dist):
                     and value.get("forced") is False, "Forced or incomplete process cleanup")
         require(cleanup["browser"].get("exit") == receipt["browserExit"] == 0,
                 "Browser cleanup exit contradicts its original attempt")
-        require(cleanup["api"].get("exit") == 0 and
-                cleanup["web"].get("exit") in (0, -15),
-                "Original server did not stop normally")
+        require(cleanup["api"].get("exit") == 0,
+                "Original API server did not stop normally")
+        verify_web_stop(receipt, repository, dist)
         verify_config(load_json(directory / "config.json", evidence), mode)
         modes.append(verify_result(load_json(directory / "results.json", evidence),
                                    directory, mode))

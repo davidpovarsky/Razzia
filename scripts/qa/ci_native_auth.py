@@ -174,15 +174,21 @@ def signal_group(pgid, sig):
     try:
         os.killpg(pgid, sig)
     except ProcessLookupError:
-        pass
+        return False
+    return True
 
 
 def stop_owned(process):
     if process is None:
         return {"started": False, "forced": False, "groupAbsent": True}
     forced = False
-    if group_active(process.pid):
-        signal_group(process.pid, signal.SIGTERM)
+    leader_running = process.poll() is None
+    group_was_active = group_active(process.pid)
+    requested_signal = None
+    signal_sent = False
+    if group_was_active:
+        requested_signal = "SIGTERM"
+        signal_sent = signal_group(process.pid, signal.SIGTERM)
         deadline = time.monotonic() + 5
         while group_active(process.pid) and time.monotonic() < deadline:
             process.poll()
@@ -195,7 +201,10 @@ def stop_owned(process):
     except subprocess.TimeoutExpired:
         forced = True
     return {"started": True, "pid": process.pid, "exit": process.returncode,
-            "forced": forced, "groupAbsent": not group_active(process.pid)}
+            "forced": forced, "groupAbsent": not group_active(process.pid),
+            "leaderRunningBeforeStop": leader_running,
+            "groupActiveBeforeStop": group_was_active,
+            "requestedSignal": requested_signal, "signalSent": signal_sent}
 
 
 def evidence_bytes(evidence):
@@ -263,6 +272,7 @@ def run_mode(mode, evidence, dist, env, candidate, hashes):
     }
     receipt = {"schema": SCHEMA, "candidate": candidate, "mode": mode,
                "startedAt": now(), "state": "STARTING", "commands": commands,
+               "launches": {},
                "externalMail": "Original fixture captures Resend locally; other global fetches rejected",
                "limits": {"caseMs": 90_000, "expectMs": 20_000,
                           "workers": 1, "retries": 0, "outerProcessSeconds": 220}}
@@ -302,6 +312,10 @@ def run_mode(mode, evidence, dist, env, candidate, hashes):
                 api = process
             else:
                 web = process
+            receipt["launches"][role] = {
+                "pid": process.pid, "processGroup": os.getpgid(process.pid),
+                "cwd": str(cwd), "startNewSession": True,
+            }
         wait_ready("http://127.0.0.1:3001/api/health", (api, web))
         wait_ready("http://localhost:3000/manager", (api, web))
         with urllib.request.urlopen("http://localhost:3000/api/auth/mode", timeout=2) as response:

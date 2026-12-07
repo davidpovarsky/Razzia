@@ -551,7 +551,9 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     for (const variant of slot.variants) {
       variant.id = rename(variant.id)
 
-      if (!style.useClassicArtwork) variant.backgroundAssetId = backdropId
+      if (!style.useClassicArtwork) {
+        variant.backgroundAssetId = backdropId
+      }
     }
   }
   for (const event of Object.values(theme.audioEvents)) {

@@ -71,7 +71,9 @@ export function RoomDialNumberText({
   number?: string
   fallback?: ReactNode
 }) {
-  if (!number) return <>{fallback}</>
+  if (!number) {
+    return <>{fallback}</>
+  }
 
   const lines = number.split(" / ")
 

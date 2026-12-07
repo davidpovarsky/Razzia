@@ -64,7 +64,9 @@ export function resolveGameAudioEffect({
     normalizedName as SoundEffectId
   ]
 
-  if (local?.mode === "mute") return { volume: 0, loop: false }
+  if (local?.mode === "mute") {
+    return { volume: 0, loop: false }
+  }
 
   if (local?.mode === "custom" && local.url && isSafeMediaUrl(local.url)) {
     return { url: local.url, volume: local.volume, loop: false }

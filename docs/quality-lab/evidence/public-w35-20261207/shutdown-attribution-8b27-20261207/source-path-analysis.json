@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-07T14:06:37.984309+00:00",
+  "classification": "SOURCE_MAPPED_COMPLETED_PREFIX_NOT_COMPLETE_SHUTDOWN_RCA",
+  "candidate": "8b27cc34bb763c94bae2d8b683f979f5c61cbd8a",
+  "runtimeBaseline": "df020f039d79c8cc681db9c4feccd60741689f26",
+  "evidence": {
+    "safeResultSha256": "b7d8f335137146f42ba5e02a240adf8a36c88f577ff25f90c3102e1f9114ae2c",
+    "prefixAnalysisSha256": "13b01535c92d72849007ce979cb4712c40eac1bd5a52b23071c7d851d3daffa4",
+    "priorCompleteManagerInventorySha256": "649add63cb8bb4b6f6149d206bfdf4e244f379fa124be5e0d7bcb6ca4b810ffc",
+    "manifestScopeClarification": "The34 manifest entries comprise original run outputs plus preparation/controller receipts and derived post-exit analyses; they are not34 independent raw CI artifacts or34 original test executions."
+  },
+  "observed": {
+    "fromSequence": 8,
+    "toSequence": 15,
+    "managerCallbacksCompletedBefore": 5,
+    "nativeCallbackDelta": 222,
+    "gameDisconnectDelta": 222,
+    "publicBroadcastDelta": 222,
+    "publicSnapshotDelta": 222,
+    "rosterReconcileDelta": 222,
+    "adapterBroadcastDelta": 666,
+    "adapterEncodeDelta": 666,
+    "activityParticipantDelta": 222,
+    "activityEnqueueDelta": 222,
+    "activityDrainDelta": 0,
+    "sqliteBeginDelta": 222,
+    "sqliteCommitDelta": 222,
+    "sqliteRollbackDelta": 0,
+    "all1250DriverFinalStatus": "FINISHED",
+    "driverErrorCount": 0,
+    "eventSpecificAdapterTimingsRecorded": false,
+    "recipientCardinalityRecorded": false,
+    "databaseReceiverIdentityRecorded": false,
+    "enqueueReceiptValuesRecorded": false
+  },
+  "sourcePath": {
+    "entry": "Socket.IO Socket._onclose removes its namespace/rooms and marks connected=false before emitting the application disconnect event.",
+    "application": "handlers/game.ts157–175 resolves manager first, otherwise the player and calls Game.setPlayerDisconnected.",
+    "managerDeparture": "handleManagerDisconnect34–40 marks disconnected and registry empty; for an already-started game it does not terminate the remaining players or remove their socket rooms.",
+    "playerTransition": "Game.setPlayerDisconnected1498–1520 preserves player connected=false, count broadcast, round completion policy, roster mark, private player update, public presence and conditional Activity in that order."
+  },
+  "broadcasts": [
+    {
+      "id": "total-players",
+      "source": "player-manager.ts187–197 called from game/index.ts1502",
+      "event": "GAME.TOTAL_PLAYERS",
+      "target": "gameId room",
+      "payload": "joinedCount(): stored player count after start; connected-player count before start",
+      "delivery": "Adapter applies the current game-room membership; remaining eligible players and spectators still receive it after manager departure.",
+      "sideEffects": "No count mutation in broadcastCount; computation reflects authoritative PlayerManager state.",
+      "timing": "Not separately measured by event."
+    },
+    {
+      "id": "private-player-update",
+      "source": "game/index.ts1523–1530 called from1507–1510",
+      "event": "MANAGER.PLAYER_UPDATED",
+      "target": "previous current manager socket-ID room",
+      "payload": "previousId, original player object, timedOut",
+      "delivery": "After the manager's native _onclose that own socket room is absent; adapter still encodes before it discovers no recipients.",
+      "sideEffects": "Method itself only constructs/emits the private event. Player/roster mutation, public broadcast and Activity remain in the caller.",
+      "timing": "Not separately measured by event; no measured proof it dominates adapter cost."
+    },
+    {
+      "id": "public-extension-state",
+      "source": "game/index.ts852–875,973–980 and audience.ts154–197",
+      "event": "EXTENSIONS.STATE",
+      "target": "explicit union of retained player socket IDs and spectator IDs",
+      "payload": "role=player snapshot, after roster/session sequence increments; includes current public participation aggregate",
+      "delivery": "Manager guard does not affect public union. Adapter skips departed socket rooms and visits each distinct remaining eligible socket; empty explicit recipient lists never broadcast server-wide.",
+      "sideEffects": "Keep playerScores preparation, player snapshot, sequence changes, roster reconciliation, public participation and privacy filtering.",
+      "timing": "Not separately measured by event; one public-snapshot and one public-broadcast call per observed completed player transition."
+    }
+  ],
+  "transport": {
+    "adapterSha256": "03fdfacaed9bc8dc86afaca8d163f02de9e6d3ca9d88cecf00abe37870f41690",
+    "broadcastLines": [
+      112,
+      126
+    ],
+    "encodeLines": [
+      167,
+      183
+    ],
+    "applyLines": [
+      251,
+      278
+    ],
+    "interpretation": "All three source branches are room broadcasts. _encode executes once before recipient selection. apply deduplicates eligible sockets, calls outgoing listeners and client.writeToEngine. Engine.IO later drops writes for closing/closed connections; its per-recipient ready-state distribution was not recorded.",
+    "adapterExclusiveIncludes": "recipient selection, outgoing listener work, client/Engine.IO transport work and other synchronous callees except separately measured encoder; not a pure network or syscall profile.",
+    "threeTimes222": "The666 aggregate count is consistent with the three source calls for222 recognized finished-game player transitions; no emitted per-call stack/event log independently assigns all666 calls."
+  },
+  "publicState": {
+    "source": "session.ts313–315,483–486 and session-bridge.ts136–144",
+    "meaning": "Each presence transition increments session sequence; player/public extras.participation recomputes connected and answered counts. Dropping public STATE because the manager left would omit observable state for remaining players/displays.",
+    "unchangedTotalCount": "For started games the TOTAL_PLAYERS payload can stay250 despite a changed public connected count. Current GameWrapper316–318 stores the received value, but this alone is not authority to suppress existing protocol deliveries."
+  },
+  "sqlite": {
+    "collectorBoundary": "DatabaseSync.prototype.exec is wrapped globally; selectIndex645–659 admits exact BEGIN IMMEDIATE/COMMIT/ROLLBACK only while an observed enqueue/drain frame sets activityDepth at687–688/725–726; Reflect.apply765 preserves the original receiver.",
+    "applicationPath": "Game.recordActivityParticipant600–608 → emitActivity554–577 → recordActivity150–277 → singleton getActivityStore79–131 → ActivityStore.enqueue161–283.",
+    "sourceReachableStore": "The singleton constructs ActivityStore(resolveConfigRoot()/tadazz-activity.sqlite); ActivityStore constructs this.db=DatabaseSync(this.path), WAL+synchronous=FULL at95–98.",
+    "commitBranches": [
+      {
+        "line": 212,
+        "result": "erased/expired replay accepted as duplicate"
+      },
+      {
+        "line": 235,
+        "result": "known event accepted as duplicate"
+      },
+      {
+        "line": 249,
+        "result": "queue full, retryable rejection"
+      },
+      {
+        "line": 269,
+        "result": "new outbox row and accepted metric committed before accepted receipt"
+      }
+    ],
+    "drainDistinction": "enqueue does not call drain. The zero measured drain delta is compatible with222 independent durable-enqueue transactions; promotion/drain uses another method/transaction.",
+    "attributionStrength": "Source reachability plus observed frame/count correlation, not an emitted database identity or SQL branch trace.",
+    "notClaimed": [
+      "222 newly persisted events",
+      "222 accepted durable receipts",
+      "per-file I/O profiling",
+      "COMMIT time equals fsync time",
+      "all final disconnects persisted",
+      "zero unobserved tail work"
+    ],
+    "durabilityContract": "activity-store.ts57–59: accepted means durably queued, not an in-memory promise; recordActivity synchronously returns the enqueue receipt."
+  },
+  "repairProposal": {
+    "status": "SOURCE_ONLY_NOT_IMPLEMENTED_NOT_TESTED",
+    "minimalIndependentlySafeCandidate": "At notifyPlayerUpdated entry only, require the exact current manager socket exists in the native namespace and is connected before constructing/emitting PLAYER_UPDATED.",
+    "pathsIfAuthorized": [
+      "packages/socket/src/services/game/index.ts",
+      "extensions/src/server/tql-disconnected-manager-delivery.test.ts"
+    ],
+    "mustPreserve": [
+      "all caller player/roster mutations",
+      "round completion policy",
+      "all TOTAL_PLAYERS and public STATE deliveries/order",
+      "roster/session sequence and score/index reconciliation",
+      "Activity event production and FULL durable transaction/receipt boundary",
+      "HTTP host presence while no manager socket",
+      "complete fresh manager reconnect replay"
+    ],
+    "nativeQualificationProposal": [
+      "Extend the existing real native case: connected manager still receives exact previousId/player/timedOut payload.",
+      "After actual manager disconnect/namespace removal, spy on original adapter and encoder for this event only; require zero absent-manager PLAYER_UPDATED delivery/encoding.",
+      "Keep remaining member/spectator public count/state sequence and sanitized content assertions, outsider isolation, roster/score/identity parity and original durable facts.",
+      "Reconnect a genuine manager and retain complete private snapshot and current disconnected-player state.",
+      "Bypass only the new guard in a disposable copy: the zero-unobservable-work assertion must fail; restore exact bytes and pass original assertions."
+    ],
+    "shutdownClosure": "Not supported by current prefix. This removes one empty-room private sink, but the two public broadcasts and synchronous durable commits remain. It must not be advertised as the five-second fix or used to justify an unqualified bulk rerun."
+  },
+  "excludedShortcuts": [
+    {
+      "change": "Skip all broadcasts when the manager disappears",
+      "reason": "Remaining public participants/displays are legitimate receivers; current participation/sequence changes are observable."
+    },
+    {
+      "change": "Coalesce/drop per-player disconnect public updates or repeated TOTAL_PLAYERS",
+      "reason": "Changes existing event-delivery behavior; not authorized by the current source/receipt evidence."
+    },
+    {
+      "change": "Batch Activity commits behind already-returned accepted receipts or use an in-memory queue",
+      "reason": "Changes the explicit durable-before-accepted contract and crash window."
+    },
+    {
+      "change": "Set SQLite synchronous=NORMAL/OFF or disable Activity",
+      "reason": "Weakens the required durable fact boundary."
+    },
+    {
+      "change": "Change signal/request order,5000ms guard,240s wrapper,1250/125 workload or RSS caps",
+      "reason": "Would not qualify the original failing gate."
+    }
+  ],
+  "conclusion": "The complete root cause and a behavior-preserving repair sufficient for the original 5s normal shutdown are still unproven. The measured prefix identifies mandatory public delivery and durable enqueue as concrete synchronous work; it does not authorize removing either. Preserve the strict FAIL and unknown tail while reviewing the bounded independent private-sink proposal.",
+  "sourceFiles": [
+    {
+      "path": "packages/socket/src/handlers/game.ts",
+      "bytes": 4957,
+      "sha256": "bb4462434cd4b08d4b497d444393ca776c5bf2c760b9d1cc292dba3c0a40ebf0"
+    },
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "bytes": 47819,
+      "sha256": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e"
+    },
+    {
+      "path": "packages/socket/src/services/game/player-manager.ts",
+      "bytes": 4718,
+      "sha256": "283501bd5614fe6924317aa3bfcaaa33d5c0b9576bc3a9a39ada139857b31ce7"
+    },
+    {
+      "path": "packages/socket/src/services/game/round-manager.ts",
+      "bytes": 41376,
+      "sha256": "5808a727ab28202287957ee65ea0355d6e7624df6d8814d6fca0786b42586810"
+    },
+    {
+      "path": "packages/socket/src/services/registry.ts",
+      "bytes": 4487,
+      "sha256": "b3a05a1458fea796292d9a4073e24ac4e343845b62461b12c028a05a9f4afdae"
+    },
+    {
+      "path": "extensions/src/server/game/audience.ts",
+      "bytes": 7231,
+      "sha256": "1f6cb65fd06e9279916f1bfd9a27306af92ed90292f097086c29d228e0e54faa"
+    },
+    {
+      "path": "extensions/src/server/game/session.ts",
+      "bytes": 37829,
+      "sha256": "d2b3250a868a5f67cfdaf184b2129cccf7ea52191dc0a08282eb220ee4561209"
+    },
+    {
+      "path": "extensions/src/server/game/session-bridge.ts",
+      "bytes": 8449,
+      "sha256": "b2d148f351a053432bb17315986925e48f77605e084e1a86f1281f7e81894a2f"
+    },
+    {
+      "path": "packages/socket/src/services/activity-runtime.ts",
+      "bytes": 10081,
+      "sha256": "f0bba6ff6dbaa5cc680ed9f5e4b8515b5a8087db5a3f0c389f69fb8ce40df9cc"
+    },
+    {
+      "path": "packages/socket/src/services/activity-store.ts",
+      "bytes": 36311,
+      "sha256": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.mjs",
+      "bytes": 24365,
+      "sha256": "3c373c7d1c9b7c238c365f8148865f8a876a94e530ac5feb52777039d1598d15"
+    },
+    {
+      "path": "scripts/qa/socket_load.mjs",
+      "bytes": 29129,
+      "sha256": "6e4ff4d1d715b8308d42b4cf819fe491f3c75dac72cf5e31220e73ce2b40593b"
+    },
+    {
+      "path": "extensions/src/server/tql-disconnected-manager-delivery.test.ts",
+      "bytes": 14410,
+      "sha256": "dd81044d03b12fe339c9c427f1994c31d3a01ce8321c9395d805ef24707efffa"
+    },
+    {
+      "path": "packages/web/src/features/game/components/GameWrapper.tsx",
+      "bytes": 25763,
+      "sha256": "b762105273e9eb1a969a7fe12d3aa53bd4a532fbadc6377f95567d6e6140ab10"
+    }
+  ],
+  "peerReview": {
+    "agent": "commerce_telephony",
+    "scope": "Read-only collector activityDepth/Reflect.apply and ActivityStore/runtime singleton path",
+    "executionPerformed": false,
+    "matchesSourceInference": true
+  },
+  "newRuntimeExecutions": 0,
+  "applicationEdits": 0,
+  "databaseContentsRead": false
+}

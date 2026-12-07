@@ -3,12 +3,13 @@
 import copy
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import zipfile
 
 import ci_native_auth as runner
@@ -187,12 +188,118 @@ class NativeAuthAdmission(unittest.TestCase):
     def result(self, value):
         return value["suites"][0]["specs"][0]["tests"][0]["results"][0]
 
+    def owned_vite_stop(self, mode="account", code=143):
+        def change(value):
+            value["cleanup"]["web"].update({
+                "pid": 424242, "exit": code, "leaderRunningBeforeStop": True,
+                "groupActiveBeforeStop": True, "requestedSignal": "SIGTERM",
+                "signalSent": True,
+            })
+            value["commands"] = {"web": [
+                "node", "node_modules/vite/bin/vite.js", "preview",
+                "--port", "3000", "--strictPort", "--host", "127.0.0.1",
+                "--configLoader", "runner", "--outDir", str(self.dist),
+            ]}
+            value["launches"] = {"web": {
+                "pid": 424242, "processGroup": 424242,
+                "cwd": str(self.repo / "packages/web"), "startNewSession": True,
+            }}
+        self.change(mode + "/receipt.json", change)
+
     def test_complete_synthetic_receipt_qualifies_only_the_declared_scope(self):
         result = self.qualify()
         self.assertEqual((result["browserCases"], result["unitCases"]), (4, 23))
         self.assertFalse(result["productionAcceptance"])
         self.assertFalse(result["brandedAccountAcceptance"])
         self.assertFalse(result["original153Changed"])
+
+    def test_original_vite_owned_sigterm_exit_143_qualifies(self):
+        self.owned_vite_stop("fixture")
+        self.owned_vite_stop("account")
+        self.assertEqual(self.qualify()["browserCases"], 4)
+
+    def test_original_vite_direct_sigterm_exit_retains_owned_request_proof(self):
+        self.owned_vite_stop(code=-15)
+        self.assertEqual(self.qualify()["browserCases"], 4)
+
+    def test_exit_143_without_a_recorded_signal_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value:
+                    value["cleanup"]["web"].update(requestedSignal=None))
+        self.refuses()
+
+    def test_exit_143_after_another_signal_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value:
+                    value["cleanup"]["web"].update(requestedSignal="SIGINT"))
+        self.refuses()
+
+    def test_exit_143_after_failed_signal_send_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value:
+                    value["cleanup"]["web"].update(signalSent=False))
+        self.refuses()
+
+    def test_exit_143_from_an_already_exited_leader_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value:
+                    value["cleanup"]["web"].update(leaderRunningBeforeStop=False))
+        self.refuses()
+
+    def test_exit_143_without_a_live_original_group_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value:
+                    value["cleanup"]["web"].update(groupActiveBeforeStop=False))
+        self.refuses()
+
+    def test_exit_143_from_an_unrelated_command_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value:
+                    value["commands"].update(web=["sh", "-c", "exit 143"]))
+        self.refuses()
+
+    def test_exit_143_from_another_group_or_working_directory_is_rejected(self):
+        self.owned_vite_stop()
+        original = json.loads((self.evidence / "account/receipt.json").read_text())
+        for changed in ({"processGroup": 424243}, {"pid": 424243},
+                        {"cwd": str(self.repo)}, {"startNewSession": False}):
+            with self.subTest(changed=changed):
+                value = copy.deepcopy(original)
+                value["launches"]["web"].update(changed)
+                self.write("account/receipt.json", value)
+                self.refuses()
+        self.write("account/receipt.json", original)
+
+    def test_exit_143_without_original_launch_metadata_is_rejected(self):
+        self.owned_vite_stop()
+        self.change("account/receipt.json", lambda value: value.pop("launches"))
+        self.refuses()
+
+    def test_exit_143_does_not_authorize_api_or_browser_failure(self):
+        for role in ("api", "browser"):
+            with self.subTest(role=role):
+                self.owned_vite_stop()
+                original = json.loads((self.evidence / "account/receipt.json").read_text())
+                value = copy.deepcopy(original)
+                value["cleanup"][role]["exit"] = 143
+                self.write("account/receipt.json", value)
+                self.refuses()
+                self.write("account/receipt.json", original)
+
+    def test_exit_143_still_requires_unforced_complete_port_and_group_cleanup(self):
+        self.owned_vite_stop()
+        original = json.loads((self.evidence / "account/receipt.json").read_text())
+        for fault in ("forced", "group", "3000", "3001"):
+            with self.subTest(fault=fault):
+                value = copy.deepcopy(original)
+                if fault in ("3000", "3001"):
+                    value["portsClosed"][fault] = False
+                else:
+                    value["cleanup"]["web"]["forced" if fault == "forced" else "groupAbsent"] = (
+                        fault == "forced")
+                self.write("account/receipt.json", value)
+                self.refuses()
+        self.write("account/receipt.json", original)
 
     def test_missing_mode_is_not_zero_or_pass(self):
         (self.evidence / "account/receipt.json").unlink()
@@ -433,6 +540,51 @@ class NativeAuthAdmission(unittest.TestCase):
         result = subprocess.run(command, capture_output=True, timeout=5, check=False)
         self.assertNotEqual(result.returncode, 0)
 
+
+
+class OwnedSignalRecording(unittest.TestCase):
+    def process(self, initial=None):
+        process = Mock(pid=424242, returncode=initial)
+        process.poll.return_value = initial
+        def finish(timeout):
+            self.assertEqual(timeout, 3)
+            process.returncode = 143
+            return 143
+        process.wait.side_effect = finish
+        return process
+
+    def test_successful_sigterm_is_recorded_only_after_the_owned_send(self):
+        process = self.process()
+        with patch.object(runner, "group_active", side_effect=[True, False, False, False]), \
+                patch.object(runner.os, "killpg") as send:
+            result = runner.stop_owned(process)
+        send.assert_called_once_with(424242, signal.SIGTERM)
+        self.assertEqual(result["exit"], 143)
+        self.assertTrue(result["leaderRunningBeforeStop"])
+        self.assertTrue(result["groupActiveBeforeStop"])
+        self.assertEqual(result["requestedSignal"], "SIGTERM")
+        self.assertTrue(result["signalSent"])
+        self.assertFalse(result["forced"])
+        self.assertTrue(result["groupAbsent"])
+
+    def test_disappearing_group_never_claims_a_successful_signal_send(self):
+        process = self.process()
+        with patch.object(runner, "group_active", side_effect=[True, False, False, False]), \
+                patch.object(runner.os, "killpg", side_effect=ProcessLookupError):
+            result = runner.stop_owned(process)
+        self.assertEqual(result["requestedSignal"], "SIGTERM")
+        self.assertFalse(result["signalSent"])
+
+    def test_already_exited_process_never_claims_live_signal_cleanup(self):
+        process = self.process(initial=143)
+        with patch.object(runner, "group_active", side_effect=[False, False]), \
+                patch.object(runner.os, "killpg") as send:
+            result = runner.stop_owned(process)
+        send.assert_not_called()
+        self.assertFalse(result["leaderRunningBeforeStop"])
+        self.assertFalse(result["groupActiveBeforeStop"])
+        self.assertIsNone(result["requestedSignal"])
+        self.assertFalse(result["signalSent"])
 
 
 class RunnerFailureCustody(unittest.TestCase):

@@ -6,14 +6,18 @@ function Decoration({ id }: { id: string }) {
   const { declaration, style, attributes } = useThemeEditableElement(id)
   const placement = declaration?.placement
 
-  if (!placement || !theme) return null
+  if (!placement || !theme) {
+    return null
+  }
 
   const url =
     style?.imageUrl ??
     placement.imageUrl ??
     theme.definition.assets.find((asset) => asset.id === placement.assetId)?.url
 
-  if (!url) return null
+  if (!url) {
+    return null
+  }
 
   return (
     <div
@@ -46,7 +50,9 @@ function Decoration({ id }: { id: string }) {
 export function EditableThemeDecorations({ slot }: { slot: ShowThemeSlotId }) {
   const theme = useOptionalShowTheme()
 
-  if (!theme) return null
+  if (!theme) {
+    return null
+  }
 
   return (
     <>

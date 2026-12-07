@@ -284,7 +284,9 @@ export const showThemeDefinitionSchema = z
     }
 
     for (const element of theme.editableElements ?? []) {
-      if (!element.placement) continue
+      if (!element.placement) {
+        continue
+      }
 
       if (
         ![
@@ -545,7 +547,9 @@ export function showThemeText(
 export function defaultEditableElements(
   definition: ShowThemeDefinition,
 ): readonly ThemeEditableElement[] {
-  if (definition.editableElements) return definition.editableElements
+  if (definition.editableElements) {
+    return definition.editableElements
+  }
 
   return definition.id === "family-mixup" &&
     definition.rendererId === "tadazz-original-stage"
@@ -557,7 +561,9 @@ export function resolveEditableElementPolicy(
   definition: ShowThemeDefinition,
   input?: unknown,
 ): readonly ThemeEditableElement[] {
-  if (input === undefined) return defaultEditableElements(definition)
+  if (input === undefined) {
+    return defaultEditableElements(definition)
+  }
 
   const policy = themeEditableElementsSchema.parse(input)
 
@@ -601,14 +607,16 @@ export function resolveEditableElementPolicy(
               original.properties.includes("effect")
             ),
         )
-      )
+      ) {
         throw new Error("theme-builder:unsupported-native-property")
+      }
     } else {
       if (
         !element.placement ||
         element.properties.some((property) => !allowedDecoration.has(property))
-      )
+      ) {
         throw new Error("theme-builder:unsupported-decoration")
+      }
 
       if (
         element.placement.assetId &&
@@ -616,8 +624,9 @@ export function resolveEditableElementPolicy(
           (asset) =>
             asset.kind === "image" && asset.id === element.placement?.assetId,
         )
-      )
+      ) {
         throw new Error("theme-builder:unknown-decoration-asset")
+      }
     }
   }
 

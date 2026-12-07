@@ -91,6 +91,7 @@ export class TadazzV4Motion {
   private resultSweep: Animation | null = null
   private resultEffects: Animation[] = []
   private resultRepaint: (() => void) | null = null
+  private pausedResultDisplayElapsedMs: number | undefined = undefined
   private countdownTotal = 0
   private countdownUsesDeadlineAnchor = false
   private pausedCountdownRemainingMs: number | undefined = undefined
@@ -116,6 +117,7 @@ export class TadazzV4Motion {
     this.resultSweep = null
     this.resultEffects = []
     this.resultRepaint = null
+    this.pausedResultDisplayElapsedMs = undefined
     this.countdownUsesDeadlineAnchor = false
     this.pausedCountdownRemainingMs = undefined
     this.finalizers = []
@@ -135,7 +137,14 @@ export class TadazzV4Motion {
       flash.style.opacity = "0"
     }
   }
-  pause(countdownRemainingMs?: number) {
+  pause(countdownRemainingMs?: number, resultElapsedMs?: number) {
+    this.pausedResultDisplayElapsedMs =
+      this.scene === "survey-results" &&
+      typeof resultElapsedMs === "number" &&
+      Number.isFinite(resultElapsedMs) &&
+      resultElapsedMs >= 0
+        ? resultElapsedMs
+        : undefined
     for (const a of this.root().getAnimations?.({
       subtree: true,
     }) ?? []) {
@@ -168,8 +177,13 @@ export class TadazzV4Motion {
       sweep.currentTime = duration - remaining
       this.paintCountdown()
     }
+
+    if (this.pausedResultDisplayElapsedMs !== undefined) {
+      this.resultRepaint?.()
+    }
   }
   resume() {
+    this.pausedResultDisplayElapsedMs = undefined
     this.pausedCountdownRemainingMs = undefined
     this.active.forEach((a) => {
       try {
@@ -1059,7 +1073,7 @@ export class TadazzV4Motion {
         }
       }
     }
-    const paint = (progress: number) => {
+    const paint = (progress: number, labelProgress = progress) => {
       cards.forEach((slot, i) => {
         const number = query(slot, ".result-percentage")
         const track = query(slot, ".result-track")
@@ -1067,7 +1081,7 @@ export class TadazzV4Motion {
 
         if (number) {
           number.textContent = showPercentages
-            ? `${Math.round(percentages[i] * progress)}%`
+            ? `${Math.round(percentages[i] * labelProgress)}%`
             : ""
           number.style.visibility = showPercentages ? "visible" : "hidden"
           number.style.opacity = showPercentages ? "1" : "0"
@@ -1206,7 +1220,16 @@ export class TadazzV4Motion {
         }
 
         didReveal = false
-        paint(this.config.reducedMotion ? 1 : progress)
+        // A native hold can land either side of an integer rounding boundary.
+        // Only paused labels use server authority; choreography stays native.
+        const labelProgress =
+          this.pausedResultDisplayElapsedMs === undefined
+            ? progress
+            : ease(this.pausedResultDisplayElapsedMs / RESULT_PERCENTAGE_MS)
+        paint(
+          this.config.reducedMotion ? 1 : progress,
+          this.config.reducedMotion ? 1 : labelProgress,
+        )
       }
 
       if (!didReveal && !tickQueued) {

@@ -1,50 +1,47 @@
-# Quality Lab source checkpoint — 7 December 2026, W33
+# Tadazz Quality Lab — W35 source checkpoint
 
-## Release decision
+## Decision: NO_GO
 
-**NO_GO. All 18 audit domains remain open.** This is a source candidate awaiting its own complete CI execution. No merge into the integration branch or production deployment is included.
+This commit publishes reviewed source fixes and selected evidence metadata. Its new GitHub CI and independent acceptance are pending at publication. It does not approve a merge or deployment, and none of the original 18 Asana domains is marked complete.
 
-The preceding public candidate `dbbe8ea420be184e501a0255a89b10369c23c72e` finished 26 original checks: **19 PASS and 7 FAIL**. Its original results, flaky attempts, skips, failures and encrypted artifacts remain retained. The integration and most recently observed production revision remain `06e71ebee725134e4e7a1df78b48e2ff609a86d0`; the production image `sha256:6b214b5c483a18d6270e87e898f7839e976b90e0b5019e9688ae4d89ddd0cccc` was unchanged during the scoped read-only inspection ending at 11:34:17 UTC.
+The exact source snapshot is b2eca7f7008d38a4b2d54df23e9e6be4f84b3f18. The public parent is de42bf14be539c91be343fdeb8ac9dd1f2ef8907. The projection manifest binds every copied source file and metadata document by hash; no private Git ancestry is imported.
 
-The existing 26 required contexts remain enforced with strict branch checks. This candidate adds a separate four-case native authentication workflow. Its actual check-run name must be observed and added as a required context before release; no check is silently replaced.
+## Changes in this checkpoint
 
-The [projection manifest](public-source-projection-20261207.json) identifies every source file and exact reviewed metadata digest. It projects the qualified private source snapshot `be841368a9009372c06512b443e815e58f51ccd4` into the standalone public checkout, with public parent `dbbe8ea4`. No private Git objects or ancestry are imported.
+- Add the permanent public-preview CI lane for all 11 original catalogue sources in Chromium and WebKit, including genuine local backend preview flags and strict receipt validation.
+- Repair absent-manager private player-update work while retaining original public order, durability, roster and reconnect paths; add native fault-sensitive regression coverage.
+- Anchor the paused percentage label to the authoritative frozen result time and require exact same-answer integer equality in the original full-show browser scenario.
+- Repair the shared Socket.IO test namespace contract and retain the original locked-room pin across the lock transition.
+- Strengthen native-auth owned-process cleanup and real disconnect-attribution evidence collection; preserve incomplete and failed load evidence.
+- Apply the separately qualified 19-file brace-only corrections without suppressing the remaining lint findings.
+- Preserve the parallel Big12 catalogue cover/description work and regenerate native renderer pins for the combined source.
 
-## Changes and independently bounded evidence
+## Evidence scope
 
-| Area                          | Change and verified evidence                                                                                                                                                                                                                                                                                                       | Remaining acceptance                                                                                                                                                                                                            |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Native account session        | Authentication state ownership prevents a late genuine guest response from replacing the successful manager session. Four original native browser controls passed against the recorded 43b source; unit and portable CI controls retained their separate scopes.                                                                   | This new candidate's Node 26 workflow has not yet run. Prior ordinary-case failures/flaky attempts are not relabelled.                                                                                                          |
-| Paused result transition      | The rendered transition can settle against the frozen server clock without changing countdown timing or exposing answers early.                                                                                                                                                                                                    | The original full-show WebKit case still failed its 180-second limit. Its initial genuine pause/reload boundary passed at 1981 ms and 50%; that partial result is not a full-show pass.                                         |
-| Absent manager                | Private manager state/presence projection is skipped only when the exact manager socket is absent. Public state, roster identity/scores, durable Activity facts and reconnect replay remain required. Nine native presence controls and seven original audience cases passed; deliberate guard removal failed the relevant oracle. | Original five-room, 1,250-player shutdown acceptance still FAIL after this fix.                                                                                                                                                 |
-| Preview evidence custody      | A maintained bounded collector preserves the six native preview files, source/input pins and renderer identities. It handles an exited parent with a still-running owned child and retains failed transport bytes.                                                                                                                 | 53 source controls passed; actual original 43b bundle capture passed, a one-byte corruption was rejected, and exact restoration passed. New Docker extraction and fresh CI capture remain NOT_RUN.                              |
-| Runtime source formatting     | Exactly 29 files received 265 guarded-body braces and 87 blank lines. The original scoped lint fell from 452 to 100 errors, with all 100 non-target diagnostics unchanged. Actual TypeScript 7.0.2 common/socket/extensions leaves passed.                                                                                         | Scoped and global lint remain FAIL. Raw TS 5.9 emitted-byte proof stays 28/29 with its original failure; separate AST and canonical-JavaScript proof passed 29/29, with six negative controls. No global count is extrapolated. |
-| Immutable historical evidence | CI verifies the exact 16 reviewed historical executable evidence hashes before formatting. Maintained tests and drivers retain their rule coverage.                                                                                                                                                                                | No expanded rule waiver, test deletion or renamed acceptance context is introduced.                                                                                                                                             |
+The previous public head de42 completed 27 GitHub check runs: 18 succeeded and 9 failed. Its protected independent registry contains 786 inventoried scenarios: 27 executed, 18 passed, 9 failed, 14 blocked and 745 not run. The inventory remains incomplete. There are 36 retained findings, including 20 open P0/P1 findings, and 218 historical evidence receipts. Those numbers do not qualify this new candidate.
 
-The native authentication job is separate from the unchanged 153-case identity ledger. Original full-show timing, scoring, geometry, finale, privacy, participants and retry limits remain in force. The strict load still uses five rooms of 250 players, 125 reconnects, its original 240-second wrapper, per-process memory limit and five-second shutdown guard.
+The original local Big12 Chromium journey failed with the two deliberately restored loader omissions and passed after exact source restoration. The successful scope is its first authored question, decoded images and close action. The 20-question source payload, other browsers and all later phases are not additional passed cases.
 
-## Original failures remain visible
+The manager-update guard has 9 passed and 2 deliberately failed native executions across 8 distinct identities. Both negative reports remain FAIL. Scoped formatting, 233-rule two-file typed lint and actual TypeScript 7 socket/extensions checks passed. The original strict five-room × 250-player shutdown remains FAIL and was not rerun on this guard.
 
-On the original df020 load run, 2,500 answers and 2,500 duplicate rejections passed, but the process required SIGKILL after the unchanged shutdown guard. The diagnostic stayed **INCOMPLETE** with no recorded handler entry. All owned processes and listeners were independently verified absent afterward. No CPU, Node-version, observer or function-level cause has been established. The source inventory distinguishes private delivery from public/stateful effects and authenticated HTTP snapshots; it is not a timing profile.
+The paused-label regression passes 16 original-Motion synthetic cases and detects the boundary fault. Fresh browser equality on both engines remains pending. The previous Chromium 26% host / 27% reloaded observation remains an independent failure despite its old five-point-tolerance test passing.
 
-The later WebKit full-show diagnostic retained its original 180-second failure. Its final card-count assertion entered after the body deadline, so that attempt does not establish that cards were absent during a valid assertion budget. The initial paused/reloaded clock boundary passed. Required native question preparation, inclusive action timing and the incomplete live focus collector remain distinguished in the metadata.
+Combined preview pins were generated with Node 24.22.0 on x86_64. The new Node 26 CI lane generates and captures its own exact-head manifest, then restores the committed manifest. Runtime version contributes to the renderer artifact hash. This is not strict cross-version or historical recovery reproduction evidence.
 
-The preceding ordinary suite retains its 86 passing cases, ten flaky cases, one failure and seven guarded skips. Attempts are not discarded, and guarded cases remain unexecuted acceptance.
+## Remaining acceptance boundaries
 
-## Authentic connected-service observations
+Real PSTN was skipped at the user's explicit request and is documented as USER_SKIPPED / NOT_RUN in Asana. New paid transactions remain unexecuted. The strict shutdown failure, undefined percentile latency budget, missing authority for original Creating Worlds/School Files artwork, physical-device acceptance and other mandatory journeys remain open.
 
-The actual Tadazz MCP connector was exercised through 17 original responses from eight tools against one private two-card QA draft. Duplicate creation/edit, stale-revision rejection, request-key/body mismatch rejection and undo were verified; the final draft contents matched the original exactly. Supported `preview_show` returned ten demo chapters for revision 3 and rejected the stale revision. The host supplied API data only: interactive visual acceptance is **NOT_RUN**, and the service image/config identity is unbound. The legacy `preview_game` unavailability is deliberate documented behavior.
+The production version last observed at 13:05:41 UTC was c0d1ab1d95c58e4db91714affaacd1c9054218db, where the native Big12 preview still failed. Local fixes and this source publication do not establish a production repair.
 
-Fourteen genuine read-only app/Stripe/Creem GETs all returned HTTP 200. All four actual GBP Stripe offers and USD Creem base offers matched their configured products and active/live state. Source review verified currency/provider selection and the nine tax-disclosure locales. Creem prices are tax-exclusive; final checkout tax, charged totals, settlement, receipts, refunds and paid-licence-to-native-launch acceptance remain unverified. No new checkout, charge, refund or provider mutation was performed. Private historical customer/financial data is not included in this publication.
+All 27 existing required GitHub context/app pairs, strict checks and administrator enforcement remain in force. The public-preview requirement may be added only after GitHub returns its actual check-run identity on the new public SHA; existing requirements must be retained.
 
-Real PSTN is **USER_SKIPPED / NOT_RUN** following the user's explicit instruction. It must not be represented as a successful call or replaced with a simulation.
+## Review files
 
-## Coverage and publication boundaries
+- [Source projection and hashes](public-source-projection-20261207.json)
+- [W35 status and exact evidence boundaries](public-quality-status-20261207-w35.json)
+- [Reviewed evidence metadata](evidence/public-w35-20261207)
+- [Quality Lab PR 21](https://github.com/davidpovarsky/Razzia/pull/21)
+- [Asana master task](https://app.asana.com/0/1219846276680200/1221203579710515)
 
-The protected audit snapshot at 11:30:59 UTC contained **785 inventory scenarios**, **167 historical entries**, **35 findings** and **20 unresolved critical findings**. Its current-candidate results applied to public dbbe only: 19 PASS, 7 FAIL, 13 BLOCKED and 746 NOT_RUN. Inventory completeness is false. New source and historical component/service passes do not transfer automatically to this candidate.
-
-The existing public executable dashboard retains its earlier dated acceptance snapshot and is labelled as historical. The protected live board is updated separately. The [current publication status](public-quality-status-20261207-w33.json) explicitly separates the tested public parent, this projected source and production observation.
-
-Only the exact approved source delta and 15 reviewed source/numeric/hash summaries are published. Raw screenshots, traces, customer data, full mail/Asana payloads, private recovery material and historical financial aggregates remain outside this change. Each copied summary retains its original bytes and provenance; original-relative paths inside metadata refer to the protected source record, while the projection manifest maps them to their public locations.
-
-Fresh complete CI, global lint, strict shutdown, full-show completion, trusted operator cases, missing original customer assets, new authentic payments, physical-device checks, production arm64 parity and verified recovery remain open. No ordinary deployment is permitted with open P0/P1 defects or unverified critical journeys.
+Original raw logs, screenshots, customer/provider records and private custody remain protected. Published metadata with private-path placeholders records both its original hash and its published hash; it is not represented as unchanged raw evidence.

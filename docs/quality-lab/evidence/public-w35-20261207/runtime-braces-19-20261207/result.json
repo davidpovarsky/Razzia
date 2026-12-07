@@ -1,0 +1,796 @@
+{
+  "classification": "PUBLIC_SAFE_SCOPED_SOURCE_QUALIFICATION",
+  "observedAt": "2026-12-07T13:24:26.352536+00:00",
+  "sourceCommit": "7234f87846cd17cf32faa0742bbc3c546d1dc045",
+  "sourceParent": "c3f96a548cab17daa47d6186ab2651ea4178a1f4",
+  "sourceRepairStatus": "PASS",
+  "configuredScopedLintStatus": "FAIL",
+  "globalLintLatestReviewedStatus": "FAIL",
+  "wholeCandidateLintRerun": false,
+  "applicationRuntimeAcceptance": "NOT_RUN_IN_THIS_BATCH",
+  "scope": {
+    "files": [
+      "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+      "extensions/src/components/theme-builder/document.ts",
+      "extensions/src/core/show-themes/definition.ts",
+      "extensions/src/core/show-themes/selection.ts",
+      "extensions/src/core/show-themes/resolve.ts",
+      "extensions/src/core/show-themes/approved-theme-versions.ts",
+      "extensions/src/core/show-themes/bundled-gallery-themes.ts",
+      "extensions/src/core/show-themes/media.ts",
+      "extensions/src/presentation/room-join/contract.ts",
+      "extensions/src/presentation/room-join/live-players.tsx",
+      "extensions/src/presentation/room-join/view.tsx",
+      "extensions/src/presentation/show-themes/element-style.ts",
+      "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx",
+      "extensions/src/presentation/family-mixup/leaderboard-reveal.ts",
+      "extensions/src/presentation/answer-image-layout.ts",
+      "extensions/src/presentation/game-audio-effects.ts",
+      "extensions/src/presentation/tadazz-show/recap-playback.ts",
+      "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+      "extensions/src/presentation/package-runtime/reveal-clock.ts"
+    ],
+    "fileCount": 19,
+    "originalBytes": 157711,
+    "statementBodies": 72,
+    "heldUnchanged": {
+      "extensions/src/core/show-library/public-demo-catalogue.ts": "54acb1cbf48e525cecefd4a595b38860f8c99be175c65f3bef41d910780c03fc",
+      "extensions/src/core/show-library/family-mixup.ts": "1ad5e57445a0f9fefc64902863d064b8697b254a155af057ca79477f7474a73b"
+    },
+    "configSha256": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92",
+    "configuredRules": 233
+  },
+  "sourceProof": {
+    "helperSha256": "1bbe3a4ae16f46b55640e7f4ab1d61dd8613e56403a4366ab63c43194fa2e662",
+    "upstreamHelperSha256": "3c7f1cfbc31548895e0589e917a0610b05a95751632ff5ee7823a9570f5b888a",
+    "helperDelta": "Only Git maintenance.auto=false and GIT_NO_LAZY_FETCH=1 protections; proof oracles unchanged.",
+    "compilerApi": "TypeScript 5.9.3",
+    "compilerApiSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "method": "Actual after AST tokens and emitted JavaScript must equal the original AST with only permitted statement-body blocks added. Raw before/after JS byte identity is not claimed.",
+    "scopeLimit": "TypeScript transpilation is a per-file semantic guard, not the actual app leaf type gate or full browser acceptance.",
+    "files": [
+      {
+        "file": "extensions/src/components/theme-builder/document.ts",
+        "statements": 1,
+        "beforeSha256": "d48af781a2d188800a97dcc61a86ceacfba64ad6708d170642b8997b38bbc538",
+        "afterSha256": "dfe8964e8c591f215b47ecad07029b125392fe722a8a52e57aa7d03428b613e4",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "f3cd23e028b0012b3c8da411bf4f8247127bca14214c75b728b0e3fa354ad20a",
+        "actualAstSha256": "f3cd23e028b0012b3c8da411bf4f8247127bca14214c75b728b0e3fa354ad20a",
+        "expectedWrappedJavaScriptSha256": "0a50a589c9b9d0edbef275e4451f4304521c8ab2da14f62b25511e5c407a786a",
+        "actualJavaScriptSha256": "0a50a589c9b9d0edbef275e4451f4304521c8ab2da14f62b25511e5c407a786a"
+      },
+      {
+        "file": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "statements": 29,
+        "beforeSha256": "947b618fe1fe61e3af540bc4c8b1a5e97852b512f0f5a7db6a98232ae879c462",
+        "afterSha256": "8d23768ba2b56bd7432e7798bd7eaac17b73d38762381730336e140ff437df31",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "986017b449fd88033b4a8ae6ad0685cec89d6652332efa1209f79798c6f48a52",
+        "actualAstSha256": "986017b449fd88033b4a8ae6ad0685cec89d6652332efa1209f79798c6f48a52",
+        "expectedWrappedJavaScriptSha256": "a6ff10a07b4064c7f919bda6f6c776c4e8bb0219e53842852c393979acbaae52",
+        "actualJavaScriptSha256": "a6ff10a07b4064c7f919bda6f6c776c4e8bb0219e53842852c393979acbaae52"
+      },
+      {
+        "file": "extensions/src/core/show-themes/approved-theme-versions.ts",
+        "statements": 1,
+        "beforeSha256": "9da57cbcf2840e3455a84449e577efb9b78311da59131a1ae9e121d4acb8e6cb",
+        "afterSha256": "afb0ca8bae204dd0a82f07b518bfc2981c46f7de73c1c216cd0e34364895e9c0",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "a169cfbba67616c4f337143a6d64c991ac08c56967e4af2eb24df4e70415d6e5",
+        "actualAstSha256": "a169cfbba67616c4f337143a6d64c991ac08c56967e4af2eb24df4e70415d6e5",
+        "expectedWrappedJavaScriptSha256": "ee85fa9693b941e2ad0417e63c0c8f247cbbabd1694adeaf6536328c80ceb412",
+        "actualJavaScriptSha256": "ee85fa9693b941e2ad0417e63c0c8f247cbbabd1694adeaf6536328c80ceb412"
+      },
+      {
+        "file": "extensions/src/core/show-themes/bundled-gallery-themes.ts",
+        "statements": 1,
+        "beforeSha256": "3ec42b08d6828926946aac72f65c79945f093c8170fdea99dcd4c7cb5c6afd54",
+        "afterSha256": "e14c55799fce0bdd41d83e18fad04f696ece797cd0e9e74e26e98d9179a35ea7",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "dd19c05af95678bd8426e6418dfad38195a04201c1db15b8cb319480dfb1cc62",
+        "actualAstSha256": "dd19c05af95678bd8426e6418dfad38195a04201c1db15b8cb319480dfb1cc62",
+        "expectedWrappedJavaScriptSha256": "2136165fc4b9b0e9a43b20f6b6fce6fd63cb55ac66af15dbe4a1d1a788e5ad3d",
+        "actualJavaScriptSha256": "2136165fc4b9b0e9a43b20f6b6fce6fd63cb55ac66af15dbe4a1d1a788e5ad3d"
+      },
+      {
+        "file": "extensions/src/core/show-themes/definition.ts",
+        "statements": 6,
+        "beforeSha256": "3c85db2b3adba002594111d09553a29d9a2a07dbac6b0d6d294ed0b1d7d01c9f",
+        "afterSha256": "96b644ff6700ca35f8cd0523888888547bf79d872c07c01e7b3e7a17f41bb223",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "6d068e389bfaad9247e52f6f987e3ef1c6df43904b2ed818ac4a89596679cc05",
+        "actualAstSha256": "6d068e389bfaad9247e52f6f987e3ef1c6df43904b2ed818ac4a89596679cc05",
+        "expectedWrappedJavaScriptSha256": "d6a5ba03971f3ccb7383dc698886eaa7412aa45e83c57216b63b05b211faef81",
+        "actualJavaScriptSha256": "d6a5ba03971f3ccb7383dc698886eaa7412aa45e83c57216b63b05b211faef81"
+      },
+      {
+        "file": "extensions/src/core/show-themes/media.ts",
+        "statements": 1,
+        "beforeSha256": "fb2a3e1bc96c76cd8862a1271716928d37892d138e915237b2f82f604509dbc1",
+        "afterSha256": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "79202916bbfa2fec888225a88d135e5e7cc6d4d630249b5fafc3d7c357a3b85e",
+        "actualAstSha256": "79202916bbfa2fec888225a88d135e5e7cc6d4d630249b5fafc3d7c357a3b85e",
+        "expectedWrappedJavaScriptSha256": "51605d5ac658296521e7d1ce53e02ed8e58c8686ba4773eadb75dcdd3ce9dcac",
+        "actualJavaScriptSha256": "51605d5ac658296521e7d1ce53e02ed8e58c8686ba4773eadb75dcdd3ce9dcac"
+      },
+      {
+        "file": "extensions/src/core/show-themes/resolve.ts",
+        "statements": 2,
+        "beforeSha256": "c94dcf8f3c8561c9280fa0ee6182e7025fb9c44ea70a147e13d6e8cf6ebc8a55",
+        "afterSha256": "61a7097c4e11ceded8450bffeb03e572324b004a3fed65cb231054781698eaae",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "cb621c119baf5835101dbc7c00164c8e3b95eb766671bd076f4bd1758c1ddebd",
+        "actualAstSha256": "cb621c119baf5835101dbc7c00164c8e3b95eb766671bd076f4bd1758c1ddebd",
+        "expectedWrappedJavaScriptSha256": "8799f5d284e4892b38694f42c8604eabba651666e0b581f41a15de751d9bcaee",
+        "actualJavaScriptSha256": "8799f5d284e4892b38694f42c8604eabba651666e0b581f41a15de751d9bcaee"
+      },
+      {
+        "file": "extensions/src/core/show-themes/selection.ts",
+        "statements": 3,
+        "beforeSha256": "24e4f4563363f91bda8c81ae317908f05fe91c42f19cb7a9bc81a13f69845231",
+        "afterSha256": "a9345bb8daf74a69925fe472c9e37e37311a19372168e1b593e29a4d33fae2fc",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "25415b14ae2fe3dc5b85f8675990a4d79e80b9b2c3842d5d2f3d705f8f2f96fd",
+        "actualAstSha256": "25415b14ae2fe3dc5b85f8675990a4d79e80b9b2c3842d5d2f3d705f8f2f96fd",
+        "expectedWrappedJavaScriptSha256": "9177dc67f5cab2b645694e3675724bb876f90413507cc849ce579da8b4b03fb4",
+        "actualJavaScriptSha256": "9177dc67f5cab2b645694e3675724bb876f90413507cc849ce579da8b4b03fb4"
+      },
+      {
+        "file": "extensions/src/presentation/answer-image-layout.ts",
+        "statements": 1,
+        "beforeSha256": "634e789a244446aecaf492186f554c59b898019e8919878a38d2a1067305a1f6",
+        "afterSha256": "0a6260c6bdb32dabed846c34e5b80eaff153b53495c733964185d09007e631a3",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "3025cc8bafb3fd69ce3c83de4bbdcbfec434432c29bd87857fbc7a4a133aca9f",
+        "actualAstSha256": "3025cc8bafb3fd69ce3c83de4bbdcbfec434432c29bd87857fbc7a4a133aca9f",
+        "expectedWrappedJavaScriptSha256": "698862534e2be4fe5ef882db0b73cb5689af4c935eaa59a8c23ebef33f0e96a0",
+        "actualJavaScriptSha256": "698862534e2be4fe5ef882db0b73cb5689af4c935eaa59a8c23ebef33f0e96a0"
+      },
+      {
+        "file": "extensions/src/presentation/family-mixup/leaderboard-reveal.ts",
+        "statements": 3,
+        "beforeSha256": "25bcd887e7cb05dbd482d7b97f09b43ca282196ddff1e00b2f7943bee7ca6afd",
+        "afterSha256": "d16cbf29c95ec5ab05e10be7f348f9144494c2d05d6d4517dc2ad88964f3c6df",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "d73de1f41ee3e6f036ec1963ac9c9c992f68cf0bd9c9255929c870bbdadbcf18",
+        "actualAstSha256": "d73de1f41ee3e6f036ec1963ac9c9c992f68cf0bd9c9255929c870bbdadbcf18",
+        "expectedWrappedJavaScriptSha256": "ce9611197e0293a8588cebc5ac34907af0c589cff2b2679c220825ce5b3af2ea",
+        "actualJavaScriptSha256": "ce9611197e0293a8588cebc5ac34907af0c589cff2b2679c220825ce5b3af2ea"
+      },
+      {
+        "file": "extensions/src/presentation/game-audio-effects.ts",
+        "statements": 1,
+        "beforeSha256": "2c13ba3798dd591ecdfff2819ced62ad39fcbb7c65718d4efebd081ad5d0a3fa",
+        "afterSha256": "a07a970546505a6a75e06282fc8bfea9e045eb4d770d0e0b5feacf249b28d918",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "aa5d4fa8ecea37dc0f8bd50f4cc26c1e24368e5f0434e9fc02dfc0aded77a85f",
+        "actualAstSha256": "aa5d4fa8ecea37dc0f8bd50f4cc26c1e24368e5f0434e9fc02dfc0aded77a85f",
+        "expectedWrappedJavaScriptSha256": "5fdc2baba0ebd573fc6941bd0137e8edf2fb4297c7acd7212f34f61b679cfa57",
+        "actualJavaScriptSha256": "5fdc2baba0ebd573fc6941bd0137e8edf2fb4297c7acd7212f34f61b679cfa57"
+      },
+      {
+        "file": "extensions/src/presentation/package-runtime/reveal-clock.ts",
+        "statements": 1,
+        "beforeSha256": "b9fb5036b9bef02910bdc75f843dcce42f3899e4836508a7c71804d596cf6705",
+        "afterSha256": "624eef74bd5a0e436838d57d460c4d03248d41670ad9e8dd8158f1b6967523e3",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "5a768af9fb8ee24c02b7cb6c94a5eb24e0324b4ad70a3ef7d783879997956e6f",
+        "actualAstSha256": "5a768af9fb8ee24c02b7cb6c94a5eb24e0324b4ad70a3ef7d783879997956e6f",
+        "expectedWrappedJavaScriptSha256": "333ff32c3e2f155ca0194c2e064d05848c08c1f614c8803f16e9ae4895380d36",
+        "actualJavaScriptSha256": "333ff32c3e2f155ca0194c2e064d05848c08c1f614c8803f16e9ae4895380d36"
+      },
+      {
+        "file": "extensions/src/presentation/room-join/contract.ts",
+        "statements": 7,
+        "beforeSha256": "24b9c5fcfd88d5c860bf03e47cad769c4129b38740e2a7c5f58a0ffcd4ce9fc4",
+        "afterSha256": "feeab2cac40b26ab1874955e913edc04a8438261177927f8499d8dbbe983b8de",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "fd2daac419123f97ec022fdcb39b92bb7030d550c0db4928b84accf0c90beacd",
+        "actualAstSha256": "fd2daac419123f97ec022fdcb39b92bb7030d550c0db4928b84accf0c90beacd",
+        "expectedWrappedJavaScriptSha256": "6e0261bc08f764f8bb677a6cdfcfb73d2ac39ba24d2871b424c928433e42d12c",
+        "actualJavaScriptSha256": "6e0261bc08f764f8bb677a6cdfcfb73d2ac39ba24d2871b424c928433e42d12c"
+      },
+      {
+        "file": "extensions/src/presentation/room-join/live-players.tsx",
+        "statements": 2,
+        "beforeSha256": "2e572195ff6ce6922d7878f22ead0f7f26813aade26f755dadc355cdbc64352e",
+        "afterSha256": "1ca91ad0de752fcd8ae7a7c0b6166ec784925840487b1f211b6ba4cb4cc69627",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "2b174f278f227b554b8a29124c103eeae2e8de261e8f789d1a483fe75ed4b403",
+        "actualAstSha256": "2b174f278f227b554b8a29124c103eeae2e8de261e8f789d1a483fe75ed4b403",
+        "expectedWrappedJavaScriptSha256": "7349da6d91404a2fb59348c5479684b77d6386116af61e3b28541dd635ad02d7",
+        "actualJavaScriptSha256": "7349da6d91404a2fb59348c5479684b77d6386116af61e3b28541dd635ad02d7"
+      },
+      {
+        "file": "extensions/src/presentation/room-join/view.tsx",
+        "statements": 1,
+        "beforeSha256": "c82d0013bf0c73e5b0fc873f68a468046e7c51e4563959cff1ae74cc9c0b8d6e",
+        "afterSha256": "9eadc9a980f841a2edce8595ff552fca4dfafec3b0f4576fb257efcaa658daed",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "12ecb87c1f13975085deafbe159a911adf564923d8b50f8469eb37c8e10d173b",
+        "actualAstSha256": "12ecb87c1f13975085deafbe159a911adf564923d8b50f8469eb37c8e10d173b",
+        "expectedWrappedJavaScriptSha256": "ade51813e78374cb1d93ac5e7dc407cc747f0484f80bb69b2455064011c842f0",
+        "actualJavaScriptSha256": "ade51813e78374cb1d93ac5e7dc407cc747f0484f80bb69b2455064011c842f0"
+      },
+      {
+        "file": "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx",
+        "statements": 3,
+        "beforeSha256": "73406069a3202bfec14fee4825602d193595da2ea7cebb844662efb9aefc0533",
+        "afterSha256": "212aadb829c6bef3d550602218ef97fbf1a49e96d47a57c13faf4dbad045ad3b",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "b4f9939cc9529cf14d0d16ec0f8b139c328eaa97f45a194c6d66317e665f1355",
+        "actualAstSha256": "b4f9939cc9529cf14d0d16ec0f8b139c328eaa97f45a194c6d66317e665f1355",
+        "expectedWrappedJavaScriptSha256": "d9e088e530a8808b07ce71c2e4d73e5b01e3282577250b50d05737739f85e3d8",
+        "actualJavaScriptSha256": "d9e088e530a8808b07ce71c2e4d73e5b01e3282577250b50d05737739f85e3d8"
+      },
+      {
+        "file": "extensions/src/presentation/show-themes/element-style.ts",
+        "statements": 3,
+        "beforeSha256": "6b82047d035c66998143ea22f9f836ac309dcc2e58402664ed2595b7f605a3e1",
+        "afterSha256": "b51c601150328f0c4d055d755d0089f83611877202b573a824098ab15e043e83",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "29cad7328905f73f9d23d6ca25ed60863a513f83e6bb5c3a68566b2ff94c25d5",
+        "actualAstSha256": "29cad7328905f73f9d23d6ca25ed60863a513f83e6bb5c3a68566b2ff94c25d5",
+        "expectedWrappedJavaScriptSha256": "5eab00014d9e6f3011b29f6bb070e5e84076fff12acd0b34be4cc80e49e742a7",
+        "actualJavaScriptSha256": "5eab00014d9e6f3011b29f6bb070e5e84076fff12acd0b34be4cc80e49e742a7"
+      },
+      {
+        "file": "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+        "statements": 1,
+        "beforeSha256": "89299a55cfd4e931cafc730911b83181cd63cfd6a82997fc86308b28aa2c8fa0",
+        "afterSha256": "6ee8a95314d74e0f01a0bbdec5a59701a877a83b8971b93f24e7d1d58934a124",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "b4c7a33cf1b69a6498c186a7b8090e0760f60ca043609a37fe99c94e5ea9452f",
+        "actualAstSha256": "b4c7a33cf1b69a6498c186a7b8090e0760f60ca043609a37fe99c94e5ea9452f",
+        "expectedWrappedJavaScriptSha256": "11a658b1e082769e31a381508fc8c6e8260d52ec2f37b2ac6783e5660fcf3e58",
+        "actualJavaScriptSha256": "11a658b1e082769e31a381508fc8c6e8260d52ec2f37b2ac6783e5660fcf3e58"
+      },
+      {
+        "file": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+        "statements": 5,
+        "beforeSha256": "013d7c8395f3f57803238b3d7c64b21fcc7c4908c702a232fb571210c4d57f10",
+        "afterSha256": "97c8790ade7e28c84d5ee7f0cc3cd741d72d2dcf834c1bd89aa5d3953c6765b1",
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": true,
+        "expectedWrappedEmissionBytesEqual": true,
+        "expectedAstSha256": "2f375cdd62b9f9b1b1944cd113b9235221dbd13e732c6c310b08a9f486f98ef1",
+        "actualAstSha256": "2f375cdd62b9f9b1b1944cd113b9235221dbd13e732c6c310b08a9f486f98ef1",
+        "expectedWrappedJavaScriptSha256": "72ce888bcfc8f7d1065746335c756370d488bdc80872bb61653632f02324bb7d",
+        "actualJavaScriptSha256": "72ce888bcfc8f7d1065746335c756370d488bdc80872bb61653632f02324bb7d"
+      }
+    ],
+    "negativeControls": {
+      "realEditedBooleanToken": {
+        "file": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "oldToken": "false",
+        "newToken": "true",
+        "byteOffset": 5370,
+        "modifiedOnlyInMemory": true,
+        "rejected": true,
+        "onlyBraceOrWhitespaceBytesDiffer": false,
+        "expectedAstTokenSequenceEqual": false,
+        "expectedWrappedEmissionBytesEqual": false,
+        "expectedAstSha256": "986017b449fd88033b4a8ae6ad0685cec89d6652332efa1209f79798c6f48a52",
+        "actualAstSha256": "e4b4a4ed3c04f3877933150c7f5b35ab4dd855b9b0c692451346507c1962c93e",
+        "expectedWrappedJavaScriptSha256": "a6ff10a07b4064c7f919bda6f6c776c4e8bb0219e53842852c393979acbaae52",
+        "actualJavaScriptSha256": "40f1d44c04e53b3ac871d237463fc95fa2bb32c0438699f7d3161d38606312a8"
+      },
+      "wrongElseAssociation": {
+        "source": "function choose(outer, inner) { if (outer) if (inner) return 1; else return 2; return 3; }",
+        "deliberatelyWrongBracePlacement": "function choose(outer, inner) { if (outer) { if (inner) { return 1; } } else { return 2; } return 3; }",
+        "modifiedOnlyInMemory": true,
+        "originalTruthTable": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "goodTruthTable": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "wrongTruthTable": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "rejected": true,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "expectedAstTokenSequenceEqual": false,
+        "expectedWrappedEmissionBytesEqual": false,
+        "expectedAstSha256": "532fb6cad4b0a4ed12d9a4781f4b3dec9bc0adda254766db27e6b59196d30d4e",
+        "actualAstSha256": "be70b0fc0d957b9547f749a038f8dc0c8dadf19f268b96b88c678fc6cf9c33d3",
+        "expectedWrappedJavaScriptSha256": "b1059befe03ae4102b23b3589514591b9cc7f3007e7e136e30a692ed165d7041",
+        "actualJavaScriptSha256": "e7570cc6b6bc98427f650aa039ac83c4d3d4174a2d70643dd2d949aea2812039"
+      },
+      "unsafeDeclaration": {
+        "source": "if (flag) function scopedName() {}",
+        "rejectedBeforeEdit": true,
+        "statementKind": "FunctionDeclaration"
+      }
+    }
+  },
+  "configuredLint": {
+    "before": {
+      "startedAt": "2026-12-07T13:10:00.348220+00:00",
+      "finishedAt": "2026-12-07T13:10:04.643688+00:00",
+      "exit": 1,
+      "diagnostics": 120,
+      "curly": 72,
+      "padding": 0,
+      "other": 48,
+      "status": "FAIL",
+      "command": [
+        "/usr/local/bin/node",
+        "node_modules/oxlint/bin/oxlint",
+        "--format=json",
+        "--threads=1",
+        "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "extensions/src/components/theme-builder/document.ts",
+        "extensions/src/core/show-themes/definition.ts",
+        "extensions/src/core/show-themes/selection.ts",
+        "extensions/src/core/show-themes/resolve.ts",
+        "extensions/src/core/show-themes/approved-theme-versions.ts",
+        "extensions/src/core/show-themes/bundled-gallery-themes.ts",
+        "extensions/src/core/show-themes/media.ts",
+        "extensions/src/presentation/room-join/contract.ts",
+        "extensions/src/presentation/room-join/live-players.tsx",
+        "extensions/src/presentation/room-join/view.tsx",
+        "extensions/src/presentation/show-themes/element-style.ts",
+        "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx",
+        "extensions/src/presentation/family-mixup/leaderboard-reveal.ts",
+        "extensions/src/presentation/answer-image-layout.ts",
+        "extensions/src/presentation/game-audio-effects.ts",
+        "extensions/src/presentation/tadazz-show/recap-playback.ts",
+        "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+        "extensions/src/presentation/package-runtime/reveal-clock.ts"
+      ]
+    },
+    "after": {
+      "beforeTotal": 120,
+      "afterTotal": 48,
+      "beforeCurly": 72,
+      "afterCurly": 0,
+      "afterPadding": 0,
+      "otherDiagnosticIdentityEqual": true,
+      "otherIdentityDefinition": [
+        "filename",
+        "code",
+        "severity",
+        "message",
+        "multiplicity"
+      ],
+      "afterRules": 233,
+      "afterFiles": 19,
+      "addedOther": [],
+      "removedOther": []
+    },
+    "afterStatus": "FAIL",
+    "afterExit": 1,
+    "remainingByRule": [
+      {
+        "severity": "error",
+        "rule": "@stylistic(multiline-comment-style)",
+        "count": 2
+      },
+      {
+        "severity": "error",
+        "rule": "eslint(init-declarations)",
+        "count": 1
+      },
+      {
+        "severity": "error",
+        "rule": "eslint(max-params)",
+        "count": 1
+      },
+      {
+        "severity": "error",
+        "rule": "eslint(no-nested-ternary)",
+        "count": 11
+      },
+      {
+        "severity": "error",
+        "rule": "eslint(no-shadow)",
+        "count": 2
+      },
+      {
+        "severity": "error",
+        "rule": "eslint(prefer-destructuring)",
+        "count": 1
+      },
+      {
+        "severity": "error",
+        "rule": "eslint(prefer-template)",
+        "count": 7
+      },
+      {
+        "severity": "error",
+        "rule": "typescript(consistent-type-definitions)",
+        "count": 1
+      },
+      {
+        "severity": "error",
+        "rule": "typescript(no-non-null-assertion)",
+        "count": 2
+      },
+      {
+        "severity": "error",
+        "rule": "typescript(no-unnecessary-condition)",
+        "count": 17
+      },
+      {
+        "severity": "error",
+        "rule": "typescript(no-unsafe-assignment)",
+        "count": 1
+      },
+      {
+        "severity": "error",
+        "rule": "typescript(prefer-regexp-exec)",
+        "count": 2
+      }
+    ],
+    "remainingByPathRule": [
+      {
+        "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "severity": "error",
+        "rule": "eslint(no-nested-ternary)",
+        "count": 5
+      },
+      {
+        "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "severity": "error",
+        "rule": "eslint(prefer-template)",
+        "count": 7
+      },
+      {
+        "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "severity": "error",
+        "rule": "typescript(consistent-type-definitions)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "severity": "error",
+        "rule": "typescript(no-non-null-assertion)",
+        "count": 2
+      },
+      {
+        "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+        "severity": "error",
+        "rule": "typescript(no-unnecessary-condition)",
+        "count": 14
+      },
+      {
+        "path": "extensions/src/components/theme-builder/document.ts",
+        "severity": "error",
+        "rule": "typescript(no-unsafe-assignment)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/core/show-themes/definition.ts",
+        "severity": "error",
+        "rule": "@stylistic(multiline-comment-style)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/core/show-themes/definition.ts",
+        "severity": "error",
+        "rule": "eslint(no-shadow)",
+        "count": 2
+      },
+      {
+        "path": "extensions/src/core/show-themes/selection.ts",
+        "severity": "error",
+        "rule": "typescript(no-unnecessary-condition)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/family-mixup/leaderboard-reveal.ts",
+        "severity": "error",
+        "rule": "typescript(no-unnecessary-condition)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/package-runtime/reveal-clock.ts",
+        "severity": "error",
+        "rule": "eslint(no-nested-ternary)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/package-runtime/reveal-clock.ts",
+        "severity": "error",
+        "rule": "typescript(no-unnecessary-condition)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/room-join/contract.ts",
+        "severity": "error",
+        "rule": "typescript(prefer-regexp-exec)",
+        "count": 2
+      },
+      {
+        "path": "extensions/src/presentation/show-themes/element-style.ts",
+        "severity": "error",
+        "rule": "eslint(no-nested-ternary)",
+        "count": 5
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+        "severity": "error",
+        "rule": "@stylistic(multiline-comment-style)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+        "severity": "error",
+        "rule": "eslint(prefer-destructuring)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+        "severity": "error",
+        "rule": "eslint(init-declarations)",
+        "count": 1
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+        "severity": "error",
+        "rule": "eslint(max-params)",
+        "count": 1
+      }
+    ],
+    "originalConfigUnchanged": true,
+    "otherDiagnosticComparisonIgnoresOnlyChangedSourceLocations": true
+  },
+  "format": {
+    "original19": "PASS",
+    "actualFormatter": "Existing repository Prettier configuration"
+  },
+  "initialPipeline": {
+    "status": "FAIL",
+    "error": "RuntimeError:GROUP_FAILED:actual-extensions-ts7",
+    "startedAt": "2026-12-07T13:11:57.453665+00:00",
+    "finishedAt": "2026-12-07T13:12:31.198533+00:00",
+    "receiptSha256": "02fe4a63b581341f124837d5e69862e70b5d7d9fb67c60ee95ddfc6669d5c9af",
+    "missingOriginalSource": {
+      "path": "packages/web/vite/private-media.ts",
+      "bytes": 509,
+      "sha256": "bc1d6dde4bf4cd6954e7fbae6395daae8894bd63947ac312f2336acca766bf76",
+      "gitBlob": "b6ebe9f851e6bcac8b7b2fb76191720c7c72f686",
+      "diagnostic": "TS2307 in packages/web/vite.config.ts(14,8)",
+      "restoration": "Exact resident tracked c3 bytes; no configuration or code change"
+    }
+  },
+  "typeOnlyFollowup": {
+    "status": "PASS",
+    "compiler": "TypeScript 7.0.2",
+    "receiptSha256": "397c1411d535d977f5ae8fd4fa9366cb930c196511b6443ca581207b1ecfe196",
+    "startedAt": "2026-12-07T13:15:29.027404+00:00",
+    "finishedAt": "2026-12-07T13:16:03.668424+00:00",
+    "inputHashesBefore": {
+      "extensions/src/components/theme-builder/EditableElementsPanel.tsx": "8d23768ba2b56bd7432e7798bd7eaac17b73d38762381730336e140ff437df31",
+      "extensions/src/components/theme-builder/document.ts": "dfe8964e8c591f215b47ecad07029b125392fe722a8a52e57aa7d03428b613e4",
+      "extensions/src/core/show-themes/definition.ts": "96b644ff6700ca35f8cd0523888888547bf79d872c07c01e7b3e7a17f41bb223",
+      "extensions/src/core/show-themes/selection.ts": "a9345bb8daf74a69925fe472c9e37e37311a19372168e1b593e29a4d33fae2fc",
+      "extensions/src/core/show-themes/resolve.ts": "61a7097c4e11ceded8450bffeb03e572324b004a3fed65cb231054781698eaae",
+      "extensions/src/core/show-themes/approved-theme-versions.ts": "afb0ca8bae204dd0a82f07b518bfc2981c46f7de73c1c216cd0e34364895e9c0",
+      "extensions/src/core/show-themes/bundled-gallery-themes.ts": "e14c55799fce0bdd41d83e18fad04f696ece797cd0e9e74e26e98d9179a35ea7",
+      "extensions/src/core/show-themes/media.ts": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
+      "extensions/src/presentation/room-join/contract.ts": "feeab2cac40b26ab1874955e913edc04a8438261177927f8499d8dbbe983b8de",
+      "extensions/src/presentation/room-join/live-players.tsx": "1ca91ad0de752fcd8ae7a7c0b6166ec784925840487b1f211b6ba4cb4cc69627",
+      "extensions/src/presentation/room-join/view.tsx": "9eadc9a980f841a2edce8595ff552fca4dfafec3b0f4576fb257efcaa658daed",
+      "extensions/src/presentation/show-themes/element-style.ts": "b51c601150328f0c4d055d755d0089f83611877202b573a824098ab15e043e83",
+      "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx": "212aadb829c6bef3d550602218ef97fbf1a49e96d47a57c13faf4dbad045ad3b",
+      "extensions/src/presentation/family-mixup/leaderboard-reveal.ts": "d16cbf29c95ec5ab05e10be7f348f9144494c2d05d6d4517dc2ad88964f3c6df",
+      "extensions/src/presentation/answer-image-layout.ts": "0a6260c6bdb32dabed846c34e5b80eaff153b53495c733964185d09007e631a3",
+      "extensions/src/presentation/game-audio-effects.ts": "a07a970546505a6a75e06282fc8bfea9e045eb4d770d0e0b5feacf249b28d918",
+      "extensions/src/presentation/tadazz-show/recap-playback.ts": "97c8790ade7e28c84d5ee7f0cc3cd741d72d2dcf834c1bd89aa5d3953c6765b1",
+      "extensions/src/presentation/tadazz-show/native-scene-screens.tsx": "6ee8a95314d74e0f01a0bbdec5a59701a877a83b8971b93f24e7d1d58934a124",
+      "extensions/src/presentation/package-runtime/reveal-clock.ts": "624eef74bd5a0e436838d57d460c4d03248d41670ad9e8dd8158f1b6967523e3",
+      "extensions/src/core/show-library/public-demo-catalogue.ts": "54acb1cbf48e525cecefd4a595b38860f8c99be175c65f3bef41d910780c03fc",
+      "extensions/src/core/show-library/family-mixup.ts": "1ad5e57445a0f9fefc64902863d064b8697b254a155af057ca79477f7474a73b",
+      "oxlint.config.ts": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92",
+      "packages/web/vite/private-media.ts": "bc1d6dde4bf4cd6954e7fbae6395daae8894bd63947ac312f2336acca766bf76",
+      "extensions/tsconfig.json": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df",
+      "packages/web/tsconfig.app.json": "572c11faca80fc1bc246142c0d9927461dcf3db98ffb6f646a64b672ed99eb61"
+    },
+    "inputHashesAfter": {
+      "extensions/src/components/theme-builder/EditableElementsPanel.tsx": "8d23768ba2b56bd7432e7798bd7eaac17b73d38762381730336e140ff437df31",
+      "extensions/src/components/theme-builder/document.ts": "dfe8964e8c591f215b47ecad07029b125392fe722a8a52e57aa7d03428b613e4",
+      "extensions/src/core/show-themes/definition.ts": "96b644ff6700ca35f8cd0523888888547bf79d872c07c01e7b3e7a17f41bb223",
+      "extensions/src/core/show-themes/selection.ts": "a9345bb8daf74a69925fe472c9e37e37311a19372168e1b593e29a4d33fae2fc",
+      "extensions/src/core/show-themes/resolve.ts": "61a7097c4e11ceded8450bffeb03e572324b004a3fed65cb231054781698eaae",
+      "extensions/src/core/show-themes/approved-theme-versions.ts": "afb0ca8bae204dd0a82f07b518bfc2981c46f7de73c1c216cd0e34364895e9c0",
+      "extensions/src/core/show-themes/bundled-gallery-themes.ts": "e14c55799fce0bdd41d83e18fad04f696ece797cd0e9e74e26e98d9179a35ea7",
+      "extensions/src/core/show-themes/media.ts": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
+      "extensions/src/presentation/room-join/contract.ts": "feeab2cac40b26ab1874955e913edc04a8438261177927f8499d8dbbe983b8de",
+      "extensions/src/presentation/room-join/live-players.tsx": "1ca91ad0de752fcd8ae7a7c0b6166ec784925840487b1f211b6ba4cb4cc69627",
+      "extensions/src/presentation/room-join/view.tsx": "9eadc9a980f841a2edce8595ff552fca4dfafec3b0f4576fb257efcaa658daed",
+      "extensions/src/presentation/show-themes/element-style.ts": "b51c601150328f0c4d055d755d0089f83611877202b573a824098ab15e043e83",
+      "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx": "212aadb829c6bef3d550602218ef97fbf1a49e96d47a57c13faf4dbad045ad3b",
+      "extensions/src/presentation/family-mixup/leaderboard-reveal.ts": "d16cbf29c95ec5ab05e10be7f348f9144494c2d05d6d4517dc2ad88964f3c6df",
+      "extensions/src/presentation/answer-image-layout.ts": "0a6260c6bdb32dabed846c34e5b80eaff153b53495c733964185d09007e631a3",
+      "extensions/src/presentation/game-audio-effects.ts": "a07a970546505a6a75e06282fc8bfea9e045eb4d770d0e0b5feacf249b28d918",
+      "extensions/src/presentation/tadazz-show/recap-playback.ts": "97c8790ade7e28c84d5ee7f0cc3cd741d72d2dcf834c1bd89aa5d3953c6765b1",
+      "extensions/src/presentation/tadazz-show/native-scene-screens.tsx": "6ee8a95314d74e0f01a0bbdec5a59701a877a83b8971b93f24e7d1d58934a124",
+      "extensions/src/presentation/package-runtime/reveal-clock.ts": "624eef74bd5a0e436838d57d460c4d03248d41670ad9e8dd8158f1b6967523e3",
+      "extensions/src/core/show-library/public-demo-catalogue.ts": "54acb1cbf48e525cecefd4a595b38860f8c99be175c65f3bef41d910780c03fc",
+      "extensions/src/core/show-library/family-mixup.ts": "1ad5e57445a0f9fefc64902863d064b8697b254a155af057ca79477f7474a73b",
+      "oxlint.config.ts": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92",
+      "packages/web/vite/private-media.ts": "bc1d6dde4bf4cd6954e7fbae6395daae8894bd63947ac312f2336acca766bf76",
+      "extensions/tsconfig.json": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df",
+      "packages/web/tsconfig.app.json": "572c11faca80fc1bc246142c0d9927461dcf3db98ffb6f646a64b672ed99eb61"
+    },
+    "sourceUnchanged": true,
+    "groups": [
+      {
+        "name": "extensions",
+        "project": "extensions/tsconfig.json",
+        "startedAt": "2026-12-07T13:15:29.043485+00:00",
+        "freeBefore": 1660612608,
+        "outerSeconds": 90,
+        "forcedCleanup": false,
+        "command": [
+          "/usr/local/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--project",
+          "extensions/tsconfig.json"
+        ],
+        "pid": 1967324,
+        "exit": 0,
+        "groupFinal": {
+          "active": [],
+          "zombies": []
+        },
+        "finishedAt": "2026-12-07T13:15:53.735621+00:00",
+        "freeAfter": 1617649664,
+        "outputs": {
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      {
+        "name": "web-app",
+        "project": "packages/web/tsconfig.app.json",
+        "startedAt": "2026-12-07T13:15:53.736276+00:00",
+        "freeBefore": 1617645568,
+        "outerSeconds": 90,
+        "forcedCleanup": false,
+        "command": [
+          "/usr/local/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--project",
+          "packages/web/tsconfig.app.json"
+        ],
+        "pid": 1967439,
+        "exit": 0,
+        "groupFinal": {
+          "active": [],
+          "zombies": []
+        },
+        "finishedAt": "2026-12-07T13:16:03.667675+00:00",
+        "freeAfter": 1617616896,
+        "outputs": {
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    ]
+  },
+  "preparationHistory": {
+    "initialSwitchBoundSeconds": 5,
+    "initialSwitch": "HARNESS_TIMEOUT_BEFORE_GATES",
+    "secondStatusBoundSeconds": 10,
+    "secondStatus": "HARNESS_TIMEOUT_BEFORE_GATES",
+    "ordinaryFullStatusCompleted": false,
+    "residentTrackedMaterializationFiles": 4745,
+    "residentTrackedMaterializationBytes": 611780091,
+    "materializedCopiesRetained": true,
+    "sharedSparseConfigurationChanged": false,
+    "oldBranchAndIndicesPreserved": true,
+    "ownEmptyLockRecoveredOnlyAfterOwnerAbsenceVerified": true,
+    "ownIndexEqualsExactC3": true,
+    "sourceCommitLimitedToApproved19": true
+  },
+  "originalCiLintCensus": {
+    "source": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+    "runId": 47813150724,
+    "jobId": 146608487211,
+    "artifactId": 16057315766,
+    "originalCensusSha256": "68bbe6b54b4ae63b7204a5b246507e07037aae9ad2b3f5dbe17b5b849df7092a",
+    "errors": 6506,
+    "warnings": 49,
+    "exactRules": 76,
+    "paths": 349,
+    "originalLogSha256": "e52c1125a40be2705280e74e7d352fd0d01408a858c3d9a30441ae469254b581",
+    "allOriginalFileHashesVerified": 6,
+    "onlyLintLogExtracted": true,
+    "renderedMessageDifference": {
+      "severity": "error",
+      "path": "extensions/qa/approved-themes/renderer-fixture.tsx",
+      "line": 387,
+      "column": 17,
+      "originalMessageCharacters": 10648,
+      "renderedMessageCharacters": 4037,
+      "renderedIsExactStrictPrefix": true,
+      "originalMessageSha256": "f41f31228fad3c90e49f9953ef6c7ef3b226841a81428c71afb45c211c38440b",
+      "renderedMessageSha256": "8eeb8dc7c96336edc981717a854185b54ade25e1dbf96ccb4cea2c33dace2dbd",
+      "allOtherFullMessagesIdentical": 6554,
+      "classification": "OBSERVED_RENDERED_LOG_TRUNCATION",
+      "rule": "typescript(TS2353)"
+    },
+    "initialParserFailurePreservedSha256": "94083a074e71f783bd9f8fef74faf1d2a6eb8541a898c231189c488c34c9657e"
+  },
+  "ownershipCleanup": {
+    "allBaselineAndQualificationGroupsAbsent": true,
+    "allTypeFollowupGroupsAbsent": true,
+    "runtimeServersStarted": false,
+    "reserveBytes": 805306368,
+    "sourceCommitFreeAfter": 1397882880,
+    "sourceCommitFinishedAt": "2026-12-07T13:18:15.774614+00:00"
+  },
+  "limits": [
+    "Scoped lint still fails on 48 unchanged diagnostics; global lint remains open.",
+    "No global lint, root unit, application build, browser or load rerun.",
+    "Exact expected wrapped JavaScript equality, not raw unwrapped original byte equality.",
+    "AST/transpile controls do not independently prove browser or financial behavior.",
+    "Original Git preparation and TypeScript failures retained; recovery is separate.",
+    "No held files, lint rules, exclusions or product deadlines changed.",
+    "No production, provider, payment or PSTN operation."
+  ]
+}

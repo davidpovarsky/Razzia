@@ -19,6 +19,9 @@ import { io as connect, type Socket } from "socket.io-client"
 import { expect, it, vi } from "vitest"
 
 type NativeClient = Socket<ServerToClientEvents, ClientToServerEvents>
+type PlayerUpdate = Parameters<
+  ServerToClientEvents[typeof EVENTS.MANAGER.PLAYER_UPDATED]
+>[0]
 interface Member {
   socket: NativeClient
   clientId: string
@@ -112,7 +115,8 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
       await import("@razzia/socket/services/auth")
     const { createQuestion, createQuizz } =
       await import("@razzia/socket/test/fixtures")
-    const { lobbyPresentationSchema } = await import("@razzia/extensions/core")
+    const { extensionStateEnvelopeSchema, lobbyPresentationSchema } =
+      await import("@razzia/extensions/core")
     const { ExtensionGameSession } = await import("@razzia/extensions/server")
     const activity = await import("@razzia/socket/services/activity-runtime")
 
@@ -202,6 +206,11 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
       "getStateSnapshot",
     )
     const broadcasts = vi.spyOn(nativeServer.sockets.adapter, "broadcast")
+    // Observe the real adapter encoder without replacing its implementation.
+    const adapterEncoder = nativeServer.sockets.adapter as unknown as {
+      _encode: (packet: { data?: unknown }, options: unknown) => unknown
+    }
+    const encodes = vi.spyOn(adapterEncoder, "_encode")
     const manager = await open(SESSION_ROLES.MANAGER)
 
     vi.stubEnv("TADAZZ_ACTIVITY_TEST_ACCOUNTS", manager.clientId)
@@ -274,10 +283,24 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
 
     snapshotCalls.mockClear()
     broadcasts.mockClear()
+    encodes.mockClear()
     const projections = vi.spyOn(currentGame, "getHostPresenceSnapshot")
+    const publicEvents: Array<
+      { event: "count"; total: number } | { event: "state"; seq: number }
+    > = []
+
+    survivor.socket.on(EVENTS.GAME.TOTAL_PLAYERS, (total) => {
+      publicEvents.push({ event: "count", total })
+    })
+    survivor.socket.on(EVENTS.EXTENSIONS.STATE, (raw: unknown) => {
+      const state = extensionStateEnvelopeSchema.parse(raw)
+
+      publicEvents.push({ event: "state", seq: state.seq })
+    })
     let lastSequence = survivor.states.at(-1)!.seq
 
     for (const [index, departing] of members.slice(0, 2).entries()) {
+      const eventOffset = publicEvents.length
       const updated = nativeEvent<ExtensionStateEnvelope>((done) => {
         survivor.socket.once(EVENTS.EXTENSIONS.STATE, done)
 
@@ -290,6 +313,10 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
       await barrier()
       expect(state.seq).toBe(lastSequence + 1)
       lastSequence = state.seq
+      expect(publicEvents.slice(eventOffset)).toEqual([
+        { event: "count", total: 2 - index },
+        { event: "state", seq: state.seq },
+      ])
       expect(state.extras.participation).toEqual({
         connected: 2 - index,
         answered: 0,
@@ -327,9 +354,19 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
             options.rooms.has(oldManagerId) &&
             Array.isArray(data) &&
             (data[0] === EVENTS.EXTENSIONS.STATE ||
-              data[0] === EVENTS.MANAGER.HOST_PRESENCE)
+              data[0] === EVENTS.MANAGER.HOST_PRESENCE ||
+              data[0] === EVENTS.MANAGER.PLAYER_UPDATED)
           )
         }),
+      )
+      .toHaveLength(0)
+    expect
+      .soft(
+        encodes.mock.calls.filter(
+          ([packet]) =>
+            Array.isArray(packet.data) &&
+            packet.data[0] === EVENTS.MANAGER.PLAYER_UPDATED,
+        ),
       )
       .toHaveLength(0)
     expect(outsider.states).toHaveLength(0)
@@ -403,6 +440,78 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
     expect(state.extras.participation).toEqual({ connected: 1, answered: 0 })
     expect(outsider.states).toHaveLength(0)
 
+    // A real replacement connection still sends the exact private update to
+    // the current connected manager, without adding a player-disconnect fact.
+    const previousId = survivor.socket.id!
+    const replacement = await open(SESSION_ROLES.PLAYER, survivor)
+
+    broadcasts.mockClear()
+    encodes.mockClear()
+    const privateUpdate = nativeEvent<PlayerUpdate>((done) => {
+      returningManager.socket.once(EVENTS.MANAGER.PLAYER_UPDATED, done)
+
+      return () =>
+        returningManager.socket.off(EVENTS.MANAGER.PLAYER_UPDATED, done)
+    })
+    const replacementReady = nativeEvent<undefined>((done) => {
+      const ready = () => done(undefined)
+
+      replacement.socket.once(EVENTS.PLAYER.SUCCESS_RECONNECT, ready)
+
+      return () =>
+        replacement.socket.off(EVENTS.PLAYER.SUCCESS_RECONNECT, ready)
+    })
+    const replacedDisconnected = nativeEvent<undefined>((done) => {
+      const closed = () => done(undefined)
+
+      survivor.socket.once("disconnect", closed)
+
+      return () => survivor.socket.off("disconnect", closed)
+    })
+
+    replacement.socket.emit(EVENTS.PLAYER.RECONNECT, {
+      gameId: currentGame.gameId,
+    })
+    const [update] = await Promise.all([
+      privateUpdate,
+      replacementReady,
+      replacedDisconnected,
+    ])
+
+    await barrier()
+    const currentPlayer = currentGame.players.find(
+      (player) => player.clientId === survivor.clientId,
+    )
+
+    expect(currentPlayer).toBeDefined()
+    expect(currentPlayer?.connected).toBe(true)
+    expect(currentPlayer?.id).toBe(replacement.socket.id)
+    expect(nativeServer.sockets.sockets.has(previousId)).toBe(false)
+    expect(update).toEqual({
+      previousId,
+      player: currentPlayer,
+      timedOut: false,
+    })
+    expect(
+      broadcasts.mock.calls.filter(([packet, options]) => {
+        const { data } = packet as { data: unknown }
+
+        return (
+          options.rooms.has(returningManager.socket.id!) &&
+          Array.isArray(data) &&
+          data[0] === EVENTS.MANAGER.PLAYER_UPDATED
+        )
+      }),
+    ).toHaveLength(1)
+    expect(
+      encodes.mock.calls.filter(
+        ([packet]) =>
+          Array.isArray(packet.data) &&
+          packet.data[0] === EVENTS.MANAGER.PLAYER_UPDATED,
+      ),
+    ).toHaveLength(1)
+    expect(outsider.states).toHaveLength(0)
+
     const beforeClose = facts(config, currentGame.gameId)
     const disconnectIds = beforeClose
       .filter((event) => event.name === "player.disconnected")
@@ -414,6 +523,12 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
     ).toHaveLength(3)
     expect(disconnectIds).toHaveLength(2)
     expect(new Set(disconnectIds).size).toBe(2)
+    const reconnectIds = beforeClose
+      .filter((event) => event.name === "player.reconnected")
+      .map((event) => event.eventId)
+      .sort()
+
+    expect(reconnectIds).toHaveLength(1)
     activity.flushActivity()
     registry.removeGame(currentGame.gameId)
 
@@ -435,6 +550,12 @@ it("skips only absent-manager snapshots and delivery while preserving native pla
     expect(
       persisted.filter((event) => event.name === "player.joined"),
     ).toHaveLength(3)
+    expect(
+      persisted
+        .filter((event) => event.name === "player.reconnected")
+        .map((event) => event.eventId)
+        .sort(),
+    ).toEqual(reconnectIds)
   } finally {
     if (game) {
       registry?.removeGame(game.gameId)

@@ -193,7 +193,9 @@ export function themeElementEffectLabel(
 ): string {
   const custom = element?.customEffects?.find((effect) => effect.id === id)
 
-  if (custom) return (he && custom.label.he) || custom.label.en
+  if (custom) {
+    return (he && custom.label.he) || custom.label.en
+  }
 
   return (
     (he ? hebrewEffectLabels : themeElementEffectLabelKeys)[
@@ -367,7 +369,9 @@ export function allowedThemeElementStyle(
 ): ThemeElementStyle {
   const parsed = themeElementStyleSchema.safeParse(style)
 
-  if (!parsed.success) return {}
+  if (!parsed.success) {
+    return {}
+  }
 
   const values = parsed.data
 
@@ -384,7 +388,9 @@ export function allowedThemeElementStyle(
     return legacy
   }
 
-  if (!declaration || declaration.id !== id || declaration.locked) return {}
+  if (!declaration || declaration.id !== id || declaration.locked) {
+    return {}
+  }
 
   return Object.fromEntries(
     Object.entries(values).filter(

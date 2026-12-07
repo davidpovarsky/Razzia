@@ -1,0 +1,344 @@
+{
+  "schema": "tadazz-public-safe-big12-loader-pair-v1",
+  "at": "2026-12-07T14:50:24.730246+00:00",
+  "status": "LOCAL_FAULT_DETECTED_AND_FIXED_SINGLE_PREVIEW_PASS",
+  "defect": "TQL-D-NATIVE-PREVIEW",
+  "scenario": "TQL-06-PREVIEW-the-big-12",
+  "scope": "One original Chromium public Big12 journey, exact two-omission loader fault, then exact restored source. This is local generation and targeted browser evidence.",
+  "candidate": "a0357197c4c7c08c29c50b1eddc9090649200068",
+  "faultCandidate": "8c8dfc53042960c667bbceb30e95be513e694606",
+  "sourceDelta": {
+    "onlyFile": "extensions/qa/build-application-preview.mjs",
+    "omittedTextLoaderEntries": 2,
+    "diff": {
+      "path": "fault-source.diff",
+      "bytes": 947,
+      "sha256": "395737b2df9644c7a0773e4f91eab5320ed41beac4502e4c4527dfe83032be04"
+    },
+    "fixedBuilderSha256": "9321e55965ad615633f9cfba58203c6fbd0276e91cf1e42bcfe105e312c5e598",
+    "faultBuilderSha256": "46b6b73266419bbb3893cb2d38cf5895f4c6059ab0567d7147f70a80fbbea169",
+    "originalRunnerSha256": "eefe7a47605b42ba88c18e1098f12ac9cfdd3250fd9b7c71708ffa2db8f71e58",
+    "idsOnlyAdapterSha256": "d69c3067c27570350edb12a987286403f2e52423427c6304358174aaa0f30e24",
+    "runnerBodyAndOraclesUnchanged": true
+  },
+  "originalBounds": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "locale": "en-US",
+    "actionTimeoutMs": 15000,
+    "navigationTimeoutMs": 25000,
+    "imageReadinessTimeoutMs": 15000,
+    "maximumNextActions": 10,
+    "browserOuterSeconds": 600,
+    "controllerOuterSeconds": 1200,
+    "serviceOuterSeconds": 1260
+  },
+  "actualNode": "v24.22.0",
+  "pnpm": {
+    "status": "NOT_AVAILABLE",
+    "usedByProofCommands": false
+  },
+  "phases": {
+    "fault": {
+      "candidate": "8c8dfc53042960c667bbceb30e95be513e694606",
+      "phaseStartedAt": "2026-12-07T14:42:19.728462+00:00",
+      "phaseFinishedAt": "2026-12-07T14:43:11.110817+00:00",
+      "originalReportAt": "2026-12-07T14:42:53.761Z",
+      "originalStatus": "FAIL",
+      "browserExit": 1,
+      "elapsedMs": 16188,
+      "browserVersion": "156.0.8078.4",
+      "apiStatus": 200,
+      "apiPayloadSha256": "bb0e31f5c3676cbe05696fb1c4853f7e774c4315df864253db652d18b7cdc1f7",
+      "immutableRevision": "b52c42088c06465d4e244071d175dd00b568de757bb70cabd1ed2dfbbcd212cf",
+      "questionCount": 20,
+      "openedNative": false,
+      "initialPhase": null,
+      "observedPhase": null,
+      "firstQuestionReached": false,
+      "firstQuestionTextSha256": null,
+      "imageCount": 0,
+      "allImagesCompleteWithPositiveWidth": null,
+      "closedThroughOriginalUi": false,
+      "pageErrorCount": 0,
+      "retainedKnownBranding404Count": 1,
+      "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('[data-native-application-preview][data-preview-ready=\"true\"]') to be visible\n",
+      "report": {
+        "path": "fault/evidence/chromium/docs/quality-lab/product-evidence-20261207/public-preview-chromium/public-preview-results.json",
+        "bytes": 884,
+        "sha256": "42c0d962edb461f6d301084611f290035fb9408e978ea9261b8c551ca580adbb"
+      },
+      "screenshot": {
+        "path": "preview-the-big-12-failure.png",
+        "bytes": 55110,
+        "sha256": "4b99460284e5335d0dbc5bb30b97fade559b5aa7f86bbfe7926e9887bf87461c"
+      },
+      "compiledStyleObservation": {
+        "rendererSha256": "233567828cd8dbfac0fe1aeaace5563e4829769c922ceaa840dc4d8ffc2d26a1",
+        "bytes": 3355834,
+        "consumerOffset": 2438598,
+        "reference": "pne",
+        "declarationOffset": 2309899,
+        "expectedImportedValue": "empty object",
+        "scope": "Bounded source observation; actual browser result remains separate"
+      },
+      "sourceUnchanged": true,
+      "manifestRestored": true,
+      "build": {
+        "receipt": {
+          "path": "fault/evidence/build.json",
+          "bytes": 140459,
+          "sha256": "46ccd4ab89aa914cd0a89792555ca418603c67f3fb3c870fec5eb50d5a553488"
+        },
+        "fileCount": 728,
+        "bytes": 375216988,
+        "index": {
+          "path": "index.html",
+          "bytes": 4376,
+          "sha256": "f1957aa1fda43092ef2678d1a93fc89cf6ae1ee2069e27b587f108e9060d431f"
+        },
+        "siteEnabled": true,
+        "inlinePreviewEnabled": true,
+        "exit": 0
+      },
+      "previewCapture": {
+        "receipt": {
+          "path": "fault/evidence/preview-provenance/receipt.json",
+          "bytes": 432170,
+          "sha256": "cb1d83bd09a763bcbe3ce29e4f5b24a3912a9555de8bf5300eec27aa6b42e979"
+        },
+        "status": "COMPLETE",
+        "mode": "generate-manifest",
+        "qualification": "generation-evidence-only",
+        "strictStagingAdmission": false,
+        "independentReproductionExecuted": false,
+        "inputFiles": 4078,
+        "firstPartyInputsVerified": 1513,
+        "dependencyInputLabelsPreserved": 2565,
+        "dependencyPayloadsIndependentlyVerified": false,
+        "rendererFiles": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3355834,
+            "sha256": "233567828cd8dbfac0fe1aeaace5563e4829769c922ceaa840dc4d8ffc2d26a1"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 514868,
+            "sha256": "e9421db6ac756ddaed875f37650a9d0d5296905c4f3eea23a924c23058e5e79d"
+          }
+        ],
+        "capturedBytes": 5399284
+      },
+      "browserCommandInterval": {
+        "startedAt": "2026-12-07T14:42:52.145572+00:00",
+        "finishedAt": "2026-12-07T14:43:10.728531+00:00",
+        "outerBoundSeconds": 600
+      },
+      "normalOwnedCleanup": {
+        "apiExit": 0,
+        "webExit": 143,
+        "webSignalRequested": "SIGTERM",
+        "webSignalSent": true,
+        "browserExit": 1,
+        "groupsAbsent": true,
+        "forced": false,
+        "portsClosed": {
+          "3000": true,
+          "3001": true
+        }
+      }
+    },
+    "fixed": {
+      "candidate": "a0357197c4c7c08c29c50b1eddc9090649200068",
+      "phaseStartedAt": "2026-12-07T14:43:23.816884+00:00",
+      "phaseFinishedAt": "2026-12-07T14:43:57.110721+00:00",
+      "originalReportAt": "2026-12-07T14:43:48.641Z",
+      "originalStatus": "PASS",
+      "browserExit": 0,
+      "elapsedMs": 7799,
+      "browserVersion": "156.0.8078.4",
+      "apiStatus": 200,
+      "apiPayloadSha256": "bb0e31f5c3676cbe05696fb1c4853f7e774c4315df864253db652d18b7cdc1f7",
+      "immutableRevision": "b52c42088c06465d4e244071d175dd00b568de757bb70cabd1ed2dfbbcd212cf",
+      "questionCount": 20,
+      "openedNative": true,
+      "initialPhase": "opening",
+      "observedPhase": "voting",
+      "firstQuestionReached": true,
+      "firstQuestionTextSha256": "138414229015ca72a96736e600daa3e24624b1f8c809db255f2a3c193c1e8856",
+      "imageCount": 7,
+      "allImagesCompleteWithPositiveWidth": true,
+      "closedThroughOriginalUi": true,
+      "pageErrorCount": 0,
+      "retainedKnownBranding404Count": 1,
+      "error": null,
+      "report": {
+        "path": "fixed/evidence/chromium/docs/quality-lab/product-evidence-20261207/public-preview-chromium/public-preview-results.json",
+        "bytes": 1885,
+        "sha256": "8465b9171edb830c78dc8d1df74a7b076ae4757630f26b260ef7207328e6c4a5"
+      },
+      "screenshot": {
+        "path": "preview-the-big-12.png",
+        "bytes": 918647,
+        "sha256": "aa219a3df8b7d88c9291b6cd167ca9dc68f1b003e9c8225c0a3f6f93c2d7ce41"
+      },
+      "compiledStyleObservation": {
+        "rendererSha256": "94cf65818773a7a7666b734802eef0db8e36a5333d5af672ed24e9ecef9a2af1",
+        "bytes": 3371848,
+        "consumerOffset": 2454612,
+        "reference": "pne",
+        "declarationOffset": 2309899,
+        "expectedImportedValue": "text literal",
+        "scope": "Bounded source observation; actual browser result remains separate"
+      },
+      "sourceUnchanged": true,
+      "manifestRestored": true,
+      "build": {
+        "receipt": {
+          "path": "fixed/evidence/build.json",
+          "bytes": 140459,
+          "sha256": "ad8e651debde4aa1b70db42d33bcfa9580a51785ddd7756bab05d69a5cede250"
+        },
+        "fileCount": 728,
+        "bytes": 375219894,
+        "index": {
+          "path": "index.html",
+          "bytes": 4376,
+          "sha256": "da71ddc283e8fd5466715ffdef58baf6937f7c231f89a83dad3981bb91675bff"
+        },
+        "siteEnabled": true,
+        "inlinePreviewEnabled": true,
+        "exit": 0
+      },
+      "previewCapture": {
+        "receipt": {
+          "path": "fixed/evidence/preview-provenance/receipt.json",
+          "bytes": 432170,
+          "sha256": "1283f4447640cd81d0e9cc38643740ea9735876d12dec99c6fc1046d52882912"
+        },
+        "status": "COMPLETE",
+        "mode": "generate-manifest",
+        "qualification": "generation-evidence-only",
+        "strictStagingAdmission": false,
+        "independentReproductionExecuted": false,
+        "inputFiles": 4078,
+        "firstPartyInputsVerified": 1513,
+        "dependencyInputLabelsPreserved": 2565,
+        "dependencyPayloadsIndependentlyVerified": false,
+        "rendererFiles": [
+          {
+            "name": "renderer.mjs",
+            "bytes": 3371848,
+            "sha256": "94cf65818773a7a7666b734802eef0db8e36a5333d5af672ed24e9ecef9a2af1"
+          },
+          {
+            "name": "renderer.css",
+            "bytes": 501760,
+            "sha256": "21cfd3953c7e1396e279448e8d3f592e5d02913348d59f330ae3106e039bc710"
+          }
+        ],
+        "capturedBytes": 5402190
+      },
+      "browserCommandInterval": {
+        "startedAt": "2026-12-07T14:43:47.752487+00:00",
+        "finishedAt": "2026-12-07T14:43:56.799212+00:00",
+        "outerBoundSeconds": 600
+      },
+      "normalOwnedCleanup": {
+        "apiExit": 0,
+        "webExit": 143,
+        "webSignalRequested": "SIGTERM",
+        "webSignalSent": true,
+        "browserExit": 0,
+        "groupsAbsent": true,
+        "forced": false,
+        "portsClosed": {
+          "3000": true,
+          "3001": true
+        }
+      }
+    }
+  },
+  "comparison": {
+    "publicPayloadByteIdentical": true,
+    "sameRevisionAndQuestionCount": true,
+    "emptyCssImportObjectVersusTextLiteral": true,
+    "allowedBranding404RetainedInBoth": true,
+    "branding404IsNotAttributedCause": true
+  },
+  "cleanup": {
+    "actualControllerFinishedAt": "2026-12-07T14:44:00.776022+00:00",
+    "verifiedAt": "2026-12-07T14:46:42.264848+00:00",
+    "ownedProcessGroupCount": 15,
+    "remainingOwnedProcessCount": 0,
+    "portsReusable": {
+      "3000": true,
+      "3001": true
+    },
+    "ownedConfigAbsent": true,
+    "unitUnloaded": true,
+    "exactInvocationBindingVerified": true,
+    "exactSourceRestored": true,
+    "ownedSourceAdapterRemoved": true,
+    "oldBranchPreserved": true,
+    "oldDistUnchanged": true,
+    "oldEvidenceUnchanged": true,
+    "terminalReceipt": {
+      "path": "terminal-cleanup.json",
+      "bytes": 5965,
+      "sha256": "fb8dd6c693c9adace02579f06776ec31d91637784bef97eb4adc7ba9ca892ddd"
+    },
+    "runtimeReceipt": {
+      "path": "runtime-receipt.json",
+      "bytes": 20528,
+      "sha256": "e3598da1cc0008ede2e5222131793ee8c9ff26c45b21ea94c243f436efdabb49"
+    }
+  },
+  "custody": {
+    "privateRawOriginalsPreserved": true,
+    "selectedManifest": {
+      "path": "evidence-manifest.json",
+      "bytes": 9358,
+      "sha256": "548c4bd7d94ec2e73a0210edb3a7be54587262d7ae450acdfab85a09f80eb87d"
+    },
+    "faultSiteAfterReclaim": "Reconstructable from complete inventory and preserved source; not served again",
+    "reclaimedDuplicateStaticBytes": 240153656,
+    "retainedFaultSiteBytes": 135063332,
+    "uniqueGeneratedOutputsRetained": true,
+    "fixedSiteComplete": true,
+    "oldWorkingPreviewSnapshotBytes": 5531683,
+    "privateProofCapBytes": 671088640,
+    "minimumFreeReserveBytes": 805306368
+  },
+  "priorFailuresRetained": [
+    {
+      "attempt": 1,
+      "classification": "SETUP_EXECUTION_INTERRUPTED_BY_FOREGROUND_TOOL_TIMEOUT",
+      "browser": "NOT_RUN",
+      "cleanupSha256": "e739c620f110d947c9080c193189e0d1e7e00d8e392758d0583f2ccbee986577"
+    },
+    {
+      "attempt": 2,
+      "classification": "ACTUAL_ORIGINAL_BROWSER_FAIL_PUBLIC_SOURCE_404",
+      "cssFaultComparison": "NOT_REACHED",
+      "fixed": "NOT_RUN",
+      "cleanupSha256": "33073c90f594548c4be2e0fa5d230f3d7230b319c27f0853d14e56a6bf70e101",
+      "setupRcaSha256": "092bb8bf0adb55849069eb729b288e5fb5818078a359553c03253fd74e5668a6"
+    }
+  ],
+  "limitations": {
+    "full22OriginalCiJourneys": "NOT_RUN",
+    "node26Ci": "NOT_RUN",
+    "productionDeploymentOrRetest": "NOT_RUN",
+    "traces": "NOT_CAPTURED_BY_ORIGINAL_RUNNER",
+    "strictCrossEnvironmentReproduction": false,
+    "originalArtworkApproval": false,
+    "all20QuestionsOrFullRoundsAccepted": false,
+    "pauseFreezeOrAudioAcceptance": false,
+    "wholeProductAcceptance": false,
+    "rawScreenshotsNotApprovedForPublicGit": true
+  }
+}

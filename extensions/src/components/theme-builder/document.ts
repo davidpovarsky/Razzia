@@ -54,7 +54,9 @@ export function parseBuilderDocument(input: unknown): BuilderDocument {
       document.content.selection.version,
     )
 
-    if (!base) throw new Error("theme-builder:unknown-editable-family")
+    if (!base) {
+      throw new Error("theme-builder:unknown-editable-family")
+    }
 
     resolveEditableElementPolicy(base, document.content.editableElements)
   }

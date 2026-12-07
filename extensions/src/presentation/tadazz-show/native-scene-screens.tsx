@@ -275,8 +275,9 @@ export function TadazzRecapScreen({
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
 
-  if (theme?.definition.id === "family-mixup")
+  if (theme?.definition.id === "family-mixup") {
     return <FamilyMixupEvent scene={scene} />
+  }
 
   return (
     <TadazzMessageScreen

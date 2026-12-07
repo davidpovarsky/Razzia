@@ -48,23 +48,31 @@ const count = (value: unknown) =>
 
 /** Normalize recognized regional numbers only; leave unrelated or legacy values intact. */
 function regionalDialParts(number: string, country?: "il" | "uk") {
-  if (!/^[+0-9 ()-]+$/u.test(number)) return undefined
+  if (!/^[+0-9 ()-]+$/u.test(number)) {
+    return undefined
+  }
 
   const compact = number.replace(/[ ()-]/gu, "").replace(/^00/u, "+")
   const il = compact.match(/^\+972((?:[23489]\d{7}|[57]\d{8}))$/u)
 
-  if (il) return { country: "il" as const, national: il[1] }
+  if (il) {
+    return { country: "il" as const, national: il[1] }
+  }
 
   const uk = compact.match(/^\+44([1-9]\d{9})$/u)
 
-  if (uk) return { country: "uk" as const, national: uk[1] }
+  if (uk) {
+    return { country: "uk" as const, national: uk[1] }
+  }
   // The regional map, not a guess from the local digits, identifies the country.
 
-  if (country === "il" && /^0(?:[23489]\d{7}|[57]\d{8})$/u.test(compact))
+  if (country === "il" && /^0(?:[23489]\d{7}|[57]\d{8})$/u.test(compact)) {
     return { country, national: compact.slice(1) }
+  }
 
-  if (country === "uk" && /^0[1-9]\d{9}$/u.test(compact))
+  if (country === "uk" && /^0[1-9]\d{9}$/u.test(compact)) {
     return { country, national: compact.slice(1) }
+  }
 
   return undefined
 }
@@ -76,7 +84,9 @@ export function formatLobbyDialNumber(
 ) {
   const parts = regionalDialParts(number, country)
 
-  if (!parts) return number
+  if (!parts) {
+    return number
+  }
 
   const { national } = parts
 
@@ -118,7 +128,9 @@ export function displayLobbyDialNumbers(directory?: {
       : []
   // A regional map means both regions were selected, even if one line is unavailable.
 
-  if (numbers.length) return [...new Set(numbers)].join(" / ")
+  if (numbers.length) {
+    return [...new Set(numbers)].join(" / ")
+  }
 
   const raw =
     typeof directory?.dialNumber === "string" ? directory.dialNumber.trim() : ""
