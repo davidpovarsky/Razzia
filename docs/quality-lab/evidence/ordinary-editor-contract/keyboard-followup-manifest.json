@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2be7bc2b3e779202fefe009b5464e56643caab04",
+  "scope": "one actual original-config Chromium acceptance; retained failure is not overwritten",
+  "recordedAt": "2026-12-07T02:19:01.171265+00:00",
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/run-keyboard-followup.py",
+      "bytes": 5862,
+      "sha256": "202f14d0751590e06497886cd7acf78f9b046b86b5f777efad59ddf056aa0461",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-followup-console.log",
+      "bytes": 336,
+      "sha256": "8b84a19c1600ed763c2de5a0697c8c5dd8ace2c601a7c769488a7440ded52464",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-followup-summary.json",
+      "bytes": 2563,
+      "sha256": "540dcc5372da49e781e574797ec64e3a3cac6e1cb209d963152680b3ce4da8be",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/receipt.json",
+      "bytes": 8496,
+      "sha256": "38a6cb661405b24e7b7e67acb51efabb39d121aa1857bea7f1a6e2aabdbfcd63",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/report.json",
+      "bytes": 5453,
+      "sha256": "922b206861423b717ef1a8152502a424771fc49f3b4b83e34f964fced8ab8dbd",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/run.log.gz",
+      "bytes": 620,
+      "sha256": "80facebdbbe2ef7a6723cc89c782508e59d485433dd178a2bc95f313baf5f08e",
+      "retention": "git",
+      "encoding": "gzip",
+      "decodedOriginal": {
+        "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/run.log",
+        "bytes": 1358,
+        "sha256": "85c6cdf60fedb18fa9f6aa2da7acba12f63e7ed0ed94d419e2b48eebe947f530"
+      },
+      "originalRetainedAt": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/run.log"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/asset-preflight.json",
+      "bytes": 1118,
+      "sha256": "9b3260219ce6efe826950dbc365fbafd92f2d20801e32ed90d1b96eb3c58b4d0",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/native-editor-narrow.png",
+      "bytes": 296116,
+      "sha256": "8349b6a48c52a888ada5727c894d8dc30af1ad8c5f3949caf530005c57c03601",
+      "retention": "git"
+    },
+    {
+      "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/native-media-controls.png",
+      "bytes": 58734,
+      "sha256": "db8ed2a38fa3b2b1341905f37cf127a5f3668311bea9547c4bfc82460e89ecf0",
+      "retention": "git"
+    }
+  ],
+  "packagingNote": "Original runner output contains a trailing space emitted by the frontend build. Git stores its lossless gzip bytes; the original raw file is retained and the decoded SHA-256 must match the execution receipt. No runtime evidence was edited."
+}

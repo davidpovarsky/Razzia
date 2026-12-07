@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2be7bc2b3e779202fefe009b5464e56643caab04",
+  "startedAt": "2026-12-07T02:17:10.474110+00:00",
+  "cwd": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e",
+  "sourceHashesBefore": {
+    "packages/e2e/utils/editor.ts": "675d3e6f208706711cf75d176e31bee509f0c613c19c28ed90c4e3ce75132a70",
+    "packages/e2e/tests/editor.spec.ts": "d2a5e27568a3c968209e95834474943643d7fddda4aa5c9ff29615d43a3fefb3",
+    "packages/e2e/tests/browser-acceptance.spec.ts": "dbc6e64f5ab0c8c605d29678fdff7160fe59272c35d81101996b3af3040d95ae",
+    "packages/e2e/utils/manager.ts": "69630a7b2d8d4c34bbf5d6fc667ec826f2f954e38916d2686c6aba5b9fdca89e",
+    "packages/e2e/utils/seed-legacy-manager.ts": "79f3733d3a7bd02d82a46a7a90c98ebc03b2b92a2308759e167dc7ee989b0727",
+    "packages/e2e/playwright.config.ts": "57d58f1de78d6b0a205debc569b4315eafa812515e16752b7ff1f32bbcfcafe1",
+    "extensions/src/locales/index.ts": "59e4a77d364b9c3069793b8e761a6476d94381b1944b291fcde66843b970a955",
+    "extensions/src/locales/site-resources.ts": "7aa4a3cd58a88b02ba71c7e209c30a614a81d8ce7fd0e2c83b8201f62075d49c",
+    "extensions/src/site/locales/index.ts": "0bf8660dced2ae39babf1d7c5728b625f7aaf4cb5fb1ca38ad53c0062e4fa70c",
+    "packages/e2e/tests/manager.spec.ts": "cdefca4ecde2a4e84a64572ca30895ec132d58ac4c7cb1171010c5f935b102d3",
+    "packages/e2e/utils/i18n.ts": "0fbc3068b18bce6d6c60a4a90b32490717088c314d2dac99ef8e161a9aa442bf",
+    "packages/web/src/i18n-native.test.ts": "04e80c223aec9a9e311900772f97a30f98a42c8149ceb19ff377cba5fb937fbe",
+    "packages/web/src/i18n.ts": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+    "packages/web/src/features/quizz/components/QuestionEditor/index.tsx": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9",
+    "packages/web/src/features/quizz/components/studio/header-controls.tsx": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+    "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts": "2d63c2e8bf59c9c40426643b3cfc59c5a6e07e988016b055eb24f2cb32933429",
+    "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx": "7f72e407a09954091b3918a28d11ae0b63f588b1202190fac0cf2dc5678348bb",
+    "packages/web/src/features/quizz/components/studio/studio-snapshot.ts": "be1064f4a0795e3e51c05178f3a8293cccedd9d084d31249544ec8ca94a01f9f",
+    "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts": "8f6513252fe914e8a5c8f8c59012f62a8059850707978bd2239bd15bc787111f"
+  },
+  "productionActionsPerformed": false,
+  "rootOperatorSourceHandoff": "fc2eba4b5bacac994fa96cd108f402556aeb08d8",
+  "independentProofOfProductCommits": [
+    "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+    "28e87f6b319c8b64cacb1a802f7373b104abcf89"
+  ],
+  "config": "packages/e2e/playwright.config.ts",
+  "testTimeoutMs": 90000,
+  "expectTimeoutMs": 20000,
+  "workers": 1,
+  "retries": 0,
+  "assetPreflightExit": 0,
+  "stage": "completed",
+  "command": [
+    "/usr/local/bin/node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.config.ts",
+    "tests/editor.spec.ts",
+    "--project=chromium",
+    "--workers=1",
+    "--retries=0",
+    "--grep",
+    "uses original Studio controls for every card kind, keyboard navigation and media",
+    "--reporter=list,json",
+    "--output=/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/artifacts"
+  ],
+  "browserCache": "/mnt/development/tooling/tadazz/ms-playwright",
+  "reportPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/report.json",
+  "logPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/keyboard-original-2be7bc2b/run.log",
+  "trackedSourceCleanBefore": true,
+  "nodeVersion": "v24.22.0",
+  "playwrightVersion": "1.64.0",
+  "hostCpuCount": 4,
+  "hostLoadSamples": [
+    {
+      "observedAt": "2026-12-07T02:17:10.600597+00:00",
+      "loadAverage1m5m15m": [
+        0.58935546875,
+        1.20068359375,
+        1.10791015625
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T02:17:15.600865+00:00",
+      "loadAverage1m5m15m": [
+        0.70263671875,
+        1.21435546875,
+        1.11279296875
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T02:17:20.601126+00:00",
+      "loadAverage1m5m15m": [
+        1.287109375,
+        1.3271484375,
+        1.14990234375
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T02:17:25.601383+00:00",
+      "loadAverage1m5m15m": [
+        1.34423828125,
+        1.33837890625,
+        1.15478515625
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T02:17:30.601594+00:00",
+      "loadAverage1m5m15m": [
+        1.31640625,
+        1.33251953125,
+        1.15380859375
+      ]
+    },
+    {
+      "observedAt": "2026-12-07T02:17:35.601841+00:00",
+      "loadAverage1m5m15m": [
+        1.85205078125,
+        1.443359375,
+        1.19091796875
+      ]
+    }
+  ],
+  "sharedHostContext": "Shared host; root coordinates browser/build and load-probe windows. No performance threshold claim.",
+  "exitCode": 0,
+  "completedAt": "2026-12-07T02:17:36.824354+00:00",
+  "durationSeconds": 26.224807006074116,
+  "sourceCommitAfter": "2be7bc2b3e779202fefe009b5464e56643caab04",
+  "sourceHashesAfter": {
+    "packages/e2e/utils/editor.ts": "675d3e6f208706711cf75d176e31bee509f0c613c19c28ed90c4e3ce75132a70",
+    "packages/e2e/tests/editor.spec.ts": "d2a5e27568a3c968209e95834474943643d7fddda4aa5c9ff29615d43a3fefb3",
+    "packages/e2e/tests/browser-acceptance.spec.ts": "dbc6e64f5ab0c8c605d29678fdff7160fe59272c35d81101996b3af3040d95ae",
+    "packages/e2e/utils/manager.ts": "69630a7b2d8d4c34bbf5d6fc667ec826f2f954e38916d2686c6aba5b9fdca89e",
+    "packages/e2e/utils/seed-legacy-manager.ts": "79f3733d3a7bd02d82a46a7a90c98ebc03b2b92a2308759e167dc7ee989b0727",
+    "packages/e2e/playwright.config.ts": "57d58f1de78d6b0a205debc569b4315eafa812515e16752b7ff1f32bbcfcafe1",
+    "extensions/src/locales/index.ts": "59e4a77d364b9c3069793b8e761a6476d94381b1944b291fcde66843b970a955",
+    "extensions/src/locales/site-resources.ts": "7aa4a3cd58a88b02ba71c7e209c30a614a81d8ce7fd0e2c83b8201f62075d49c",
+    "extensions/src/site/locales/index.ts": "0bf8660dced2ae39babf1d7c5728b625f7aaf4cb5fb1ca38ad53c0062e4fa70c",
+    "packages/e2e/tests/manager.spec.ts": "cdefca4ecde2a4e84a64572ca30895ec132d58ac4c7cb1171010c5f935b102d3",
+    "packages/e2e/utils/i18n.ts": "0fbc3068b18bce6d6c60a4a90b32490717088c314d2dac99ef8e161a9aa442bf",
+    "packages/web/src/i18n-native.test.ts": "04e80c223aec9a9e311900772f97a30f98a42c8149ceb19ff377cba5fb937fbe",
+    "packages/web/src/i18n.ts": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+    "packages/web/src/features/quizz/components/QuestionEditor/index.tsx": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9",
+    "packages/web/src/features/quizz/components/studio/header-controls.tsx": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+    "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts": "2d63c2e8bf59c9c40426643b3cfc59c5a6e07e988016b055eb24f2cb32933429",
+    "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx": "7f72e407a09954091b3918a28d11ae0b63f588b1202190fac0cf2dc5678348bb",
+    "packages/web/src/features/quizz/components/studio/studio-snapshot.ts": "be1064f4a0795e3e51c05178f3a8293cccedd9d084d31249544ec8ca94a01f9f",
+    "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts": "8f6513252fe914e8a5c8f8c59012f62a8059850707978bd2239bd15bc787111f"
+  },
+  "sourceHashesUnchanged": true,
+  "trackedSourceCleanAfter": true,
+  "reportStats": {
+    "startTime": "2026-12-07T02:17:11.585Z",
+    "duration": 25182.346,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "artifacts": [
+    {
+      "path": "run.log",
+      "bytes": 1358,
+      "sha256": "85c6cdf60fedb18fa9f6aa2da7acba12f63e7ed0ed94d419e2b48eebe947f530"
+    },
+    {
+      "path": "report.json",
+      "bytes": 5453,
+      "sha256": "922b206861423b717ef1a8152502a424771fc49f3b4b83e34f964fced8ab8dbd"
+    },
+    {
+      "path": "asset-preflight.json",
+      "bytes": 1118,
+      "sha256": "9b3260219ce6efe826950dbc365fbafd92f2d20801e32ed90d1b96eb3c58b4d0"
+    }
+  ]
+}

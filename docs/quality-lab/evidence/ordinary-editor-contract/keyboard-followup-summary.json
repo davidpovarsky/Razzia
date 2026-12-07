@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2be7bc2b3e779202fefe009b5464e56643caab04",
+  "upstreamProductCommits": [
+    "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+    "28e87f6b319c8b64cacb1a802f7373b104abcf89"
+  ],
+  "localProductCherryCommits": [
+    "1fa2e96a",
+    "2be7bc2b"
+  ],
+  "maintainedOracleCommit": "60991279c8f1506cc60f05c50a872cd276dd869d",
+  "config": "packages/e2e/playwright.config.ts",
+  "case": {
+    "file": "tests/editor.spec.ts",
+    "title": "uses original Studio controls for every card kind, keyboard navigation and media",
+    "project": "chromium",
+    "status": "PASS",
+    "durationMs": 5931,
+    "attempts": 1,
+    "retries": 0
+  },
+  "runStartedAt": "2026-12-07T02:17:10.474110+00:00",
+  "completedAt": "2026-12-07T02:17:36.824354+00:00",
+  "buildAndRunSeconds": 26.224807006074116,
+  "actualResults": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "preservedLimits": {
+    "testTimeoutMs": 90000,
+    "expectTimeoutMs": 20000,
+    "workers": 1
+  },
+  "sourceHashesUnchanged": true,
+  "trackedSourceCleanBeforeAndAfter": true,
+  "originalAssetPreflight": "PASS",
+  "coveredByActualCase": [
+    "All eleven native select options present",
+    "ArrowDown survey and ArrowUp quiz retain focus",
+    "The originally captured SELECT remains connected and equals document.activeElement after both changes",
+    "Native answer image mode and media dialog",
+    "Rubik Variable font and 8px radius",
+    "No standalone-control source",
+    "Escape closes the media dialog",
+    "800x900 layout has no horizontal document overflow"
+  ],
+  "scopeLimit": "One original Chromium case only. This case does not save or exercise undo/redo; product lane has separate durable/history evidence. Full ordinary CI and release qualification remain separate.",
+  "firstFailure": {
+    "sourceCommit": "bc3926eebf68b930fa547975f1edb9dd45ad2480",
+    "status": "FAIL",
+    "reason": "Original toBeFocused assertion failed after native ArrowDown quiz-to-survey change",
+    "retainedManifest": "docs/quality-lab/evidence/ordinary-editor-contract/first-attempt-manifest.json",
+    "traceSha256": "15b8e69ffe9bc3ca4f0586641655268e344db0cc9db35b900c643a838cd9fab3"
+  },
+  "processRelease": {
+    "runnerPid": 1700652,
+    "runnerAbsent": true,
+    "ports3000And3001Closed": true
+  },
+  "sharedHostContext": "Shared host; root coordinates browser/build and load-probe windows. No performance threshold claim.",
+  "performanceQualificationClaimed": false,
+  "productionActionsPerformed": false,
+  "operatorStatusAccepted": false
+}
