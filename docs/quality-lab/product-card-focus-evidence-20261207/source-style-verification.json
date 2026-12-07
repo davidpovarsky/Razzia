@@ -1,0 +1,90 @@
+{
+  "startedAt": "2026-12-07T01:48:19.249844+00:00",
+  "sourceCommitBefore": "11c69e389a64e8f26b72acdbd374585261403c3e",
+  "status": "SOURCE_VERIFICATION_FAILED",
+  "steps": [
+    {
+      "label": "preimage-lint",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "--deny-warnings",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:48:19.261805+00:00",
+      "finishedAt": "2026-12-07T01:48:21.637602+00:00"
+    },
+    {
+      "label": "style-fix",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--fix",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:48:21.638271+00:00",
+      "finishedAt": "2026-12-07T01:48:24.166415+00:00"
+    },
+    {
+      "label": "format",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:48:24.166876+00:00",
+      "finishedAt": "2026-12-07T01:48:25.137373+00:00"
+    },
+    {
+      "label": "unit",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:48:25.137892+00:00",
+      "finishedAt": "2026-12-07T01:48:28.315384+00:00"
+    },
+    {
+      "label": "lint",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "--deny-warnings",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:48:28.315869+00:00",
+      "finishedAt": "2026-12-07T01:48:30.945292+00:00"
+    }
+  ],
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "caseTimeoutMs": 90000,
+  "focusTimeoutMs": 20000,
+  "workerCount": 1,
+  "gameSpeed": 1,
+  "preimageLintExitCode": 1,
+  "error": "lint",
+  "finishedAt": "2026-12-07T01:48:30.945974+00:00",
+  "sourceCommitAfter": "11c69e389a64e8f26b72acdbd374585261403c3e",
+  "trackedDiffAfter": [
+    "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+  ]
+}

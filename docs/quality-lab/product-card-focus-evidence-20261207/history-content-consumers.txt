@@ -1,0 +1,11 @@
+packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:713:      lastHistoryContent.current = studioContent(restored)
+packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:741:        studioContent(before) === studioContent(after)
+packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:811:    const content = studioContent(snapshot)
+packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:835:        studioContent(previous.after) === studioContent(before)
+packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:915:        lastHistoryContent.current = studioContent(after)
+packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts:346:    expect(studioContent(equivalent)).toBe(studioContent(before))
+packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts:377:    expect(studioContent(saved)).toBe(studioContent(initial))
+packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts:379:    expect(studioContent(saved)).not.toBe(studioContent(initial))
+packages/web/src/features/quizz/components/studio/studio-snapshot.ts:121:export function studioContent(snapshot: StudioSnapshot): string {
+packages/web/src/features/quizz/components/studio/studio-snapshot.ts:168:  if (studioContent(before) === studioContent(after)) {
+packages/web/src/features/quizz/components/studio/use-studio-draft.ts:262:        studioContent(current.snapshot) === studioContent(saved)

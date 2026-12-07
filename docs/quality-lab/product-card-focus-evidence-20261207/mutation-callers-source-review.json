@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-07T01:44:17.392564+00:00",
+  "path": "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx",
+  "callCount": 11,
+  "scope": "Only the existing question\u2192question quiz/survey branch sets updatedQuestionIndex. Structural insert/delete/duplicate/scene-conversion/reorder and bulk-mode paths retain array replacement. Source review only; not a broad browser acceptance.",
+  "calls": [
+    {
+      "line": 946,
+      "context": "\n        if (qIndex >= 0 && qIndex < currentQuestions.length) {\n          const currentQ = currentQuestions[qIndex]\n          const updatedQ = withQuestionPlayMode(currentQ, toKind)\n          const nextQuestions = currentQuestions.map((q, idx) =>\n            idx === qIndex ? updatedQ : q,\n          )\n\n          applyStudioMutation({\n            nextQuestions,\n            nextQuestionIds: currentQIds,\n            nextTimeline: currentTimeline,\n            nextScenes: currentScenes,\n            nextSelectedId: item.id,\n            nextCurrentIndex: qIndex,\n            updatedQuestionIndex: qIndex,\n          })\n        }\n\n        return\n      }"
+    },
+    {
+      "line": 1016,
+      "context": "          : undefined\n\n        if (nextPerQuestion && item.questionId in nextPerQuestion) {\n          /* oxlint-disable typescript/no-dynamic-delete -- Remove a keyed optional override from its mutable dictionary without replacing object identity. */\n          delete nextPerQuestion[item.questionId]\n          /* oxlint-enable typescript/no-dynamic-delete */\n        }\n\n        applyStudioMutation({\n          nextQuestions,\n          nextQuestionIds: nextQIds,\n          nextTimeline,\n          nextScenes,\n          nextSelectedId: item.id,\n          nextCurrentIndex,\n          nextPerQuestion,\n        })\n\n        return\n      }\n"
+    },
+    {
+      "line": 1077,
+      "context": "            ? Object.fromEntries(\n                Object.entries(currentScenes).filter(\n                  ([id]) => id !== item.sceneId,\n                ),\n              )\n            : {\n                ...currentScenes,\n              }\n        applyStudioMutation({\n          nextQuestions,\n          nextQuestionIds: nextQIds,\n          nextTimeline,\n          nextScenes,\n          nextSelectedId: item.id,\n          nextCurrentIndex,\n        })\n\n        return\n      }\n\n      // Case 4: Scene -> Another Scene"
+    },
+    {
+      "line": 1125,
+      "context": "          entry.id === item.id\n            ? {\n                id: item.id,\n                kind: toKind as never,\n                sceneId,\n              }\n            : entry,\n        )\n        applyStudioMutation({\n          nextQuestions: currentQuestions,\n          nextQuestionIds: currentQIds,\n          nextTimeline,\n          nextScenes,\n          nextSelectedId: item.id,\n          nextCurrentIndex: currentIndex,\n        })\n      }\n    },\n    [\n      timeline,\n      getValues,"
+    },
+    {
+      "line": 1250,
+      "context": "        const nextQuestions = [...currentQuestions, newQuestion]\n        const nextQIds = [...currentQIds, newQId]\n        const newItem: TimelineItem = {\n          id: crypto.randomUUID(),\n          kind: \"question\",\n          questionId: newQId,\n        }\n        const nextTimeline = [...currentTimeline, newItem]\n        applyStudioMutation({\n          nextQuestions,\n          nextQuestionIds: nextQIds,\n          nextTimeline,\n          nextScenes: currentScenes,\n          nextSelectedId: newItem.id,\n          nextCurrentIndex: nextQuestions.length - 1,\n        })\n      } else {\n        const sceneId = crypto.randomUUID()\n        const newScene = createDefaultScene(targetKind, sceneId)\n        const nextScenes = {\n          ...currentScenes,"
+    },
+    {
+      "line": 1271,
+      "context": "          [sceneId]: newScene,\n        }\n        const newItem: TimelineItem = {\n          id: crypto.randomUUID(),\n          kind: targetKind as never,\n          sceneId,\n        }\n        const nextTimeline = [...currentTimeline, newItem]\n        applyStudioMutation({\n          nextQuestions: currentQuestions,\n          nextQuestionIds: currentQIds,\n          nextTimeline,\n          nextScenes,\n          nextSelectedId: newItem.id,\n          nextCurrentIndex: currentIndex,\n        })\n      }\n    },\n    [\n      defaults,\n      getValues,"
+    },
+    {
+      "line": 1363,
+      "context": "        nextCurrentIndex = targetQIdx >= 0 ? targetQIdx : 0\n      } else {\n        nextCurrentIndex = Math.max(\n          0,\n          Math.min(currentIndex, nextQuestions.length - 1),\n        )\n      }\n\n      applyStudioMutation({\n        nextQuestions,\n        nextQuestionIds: nextQIds,\n        nextTimeline,\n        nextScenes,\n        nextSelectedId,\n        nextCurrentIndex,\n        nextPerQuestion,\n      })\n    },\n    [\n      timeline,\n      getValues,"
+    },
+    {
+      "line": 1442,
+      "context": "          ]\n\n          if (nextPerQuestion && item.questionId in nextPerQuestion) {\n            nextPerQuestion[newQId] = structuredClone(\n              nextPerQuestion[item.questionId],\n            )\n          }\n\n          applyStudioMutation({\n            nextQuestions,\n            nextQuestionIds: nextQIds,\n            nextTimeline,\n            nextScenes: currentScenes,\n            nextSelectedId: newItem.id,\n            nextCurrentIndex: qIndex + 1,\n            nextPerQuestion,\n            nextDefaults: cloneApplicationCardScope(\n              defaults,\n              item.questionId,\n              newQId,\n            ),"
+    },
+    {
+      "line": 1504,
+      "context": "          kind: item.kind,\n          sceneId: newSceneId,\n        }\n        const nextTimeline = [\n          ...currentTimeline.slice(0, index + 1),\n          newItem,\n          ...currentTimeline.slice(index + 1),\n        ]\n        applyStudioMutation({\n          nextQuestions: currentQuestions,\n          nextQuestionIds: currentQIds,\n          nextTimeline,\n          nextScenes,\n          nextSelectedId: newItem.id,\n          nextCurrentIndex: currentIndex,\n          nextDefaults: cloneApplicationCardScope(\n            defaults,\n            item.sceneId,\n            newSceneId,\n          ),\n        })"
+    },
+    {
+      "line": 1580,
+      "context": "      if (moved.kind === \"question\") {\n        const newQIdx = reorderedQIds.findIndex((id) => id === moved.questionId)\n\n        if (newQIdx >= 0) {\n          nextCurrentIndex = newQIdx\n        }\n      }\n\n      applyStudioMutation({\n        nextQuestions:\n          reorderedQuestions.length === currentQuestions.length\n            ? reorderedQuestions\n            : currentQuestions,\n        nextQuestionIds:\n          reorderedQIds.length === currentQIds.length\n            ? reorderedQIds\n            : currentQIds,\n        nextTimeline,\n        nextScenes: scenes,\n        nextSelectedId: moved.id,\n        nextCurrentIndex,"
+    },
+    {
+      "line": 1643,
+      "context": "      })\n    },\n    [setExtras],\n  )\n  const bulkApplyQuestionMode = useCallback(\n    (mode: \"quiz\" | \"survey\") => {\n      const currentQuestions = getValues(\"questions\")\n      const updated = currentQuestions.map((q) => withQuestionPlayMode(q, mode))\n      applyStudioMutation({\n        nextQuestions: updated,\n        nextQuestionIds: questionIds,\n        nextTimeline: timeline,\n        nextScenes: scenes,\n        nextSelectedId: selectedTimelineId ?? timeline[0]?.id ?? \"\",\n        nextCurrentIndex: currentIndex,\n      })\n      toast.success(t(\"extensions:studio.settings.bulkSuccess\"))\n    },\n    [\n      getValues,\n      applyStudioMutation,"
+    }
+  ]
+}

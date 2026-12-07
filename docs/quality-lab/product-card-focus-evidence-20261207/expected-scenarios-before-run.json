@@ -1,0 +1,55 @@
+{
+  "preparedAt": "2026-12-07T01:44:59.471033+00:00",
+  "scope": "One isolated editor behavior, not a whole-suite or production acceptance. WebKit is emulation, not physical Safari. The maintained ordinary editor case identity/count remains unchanged.",
+  "scenarios": [
+    {
+      "id": "focus-after-native-key",
+      "expected": "Quiz\u2192Poll and Poll\u2192Quiz keep the original native SELECT focused, without a corrective focus call.",
+      "baselineChromium": "FAIL",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    },
+    {
+      "id": "same-select-node",
+      "expected": "The original ElementHandle remains connected and is still the active element after native key changes.",
+      "baselineChromium": "FAIL",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    },
+    {
+      "id": "authored-question-values",
+      "expected": "The authored answer strings, correct-answer index, timing and adjacent multi-select question are unchanged except the chosen playMode.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    },
+    {
+      "id": "stable-identities",
+      "expected": "Saved question IDs and the authored timeline remain byte-equivalent JSON values.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    },
+    {
+      "id": "poll-durable",
+      "expected": "Real Save PUT200 and GET200 persist survey; full reload restores survey.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    },
+    {
+      "id": "mode-history",
+      "expected": "After a fresh reload, native quiz conversion can be undone to survey and redone to quiz through original More actions.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    },
+    {
+      "id": "quiz-durable",
+      "expected": "Real Save PUT200 and GET200 persist quiz after redo; full reload restores quiz.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "NOT_RUN",
+      "fixedWebKit": "NOT_RUN"
+    }
+  ]
+}

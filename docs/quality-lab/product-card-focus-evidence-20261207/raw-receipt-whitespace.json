@@ -1,0 +1,72 @@
+[
+  {
+    "file": "source-initial-lint.log",
+    "lineCount": 7,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "fixed-browser.log",
+    "lineCount": 4,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "baseline-browser.log",
+    "lineCount": 2,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "source-initial-fix.diff",
+    "lineCount": 2,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "preimage-lint.log",
+    "lineCount": 7,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "source-final-fix.diff",
+    "lineCount": 8,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "style-fix.log",
+    "lineCount": 2,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "history-source-fix.diff",
+    "lineCount": 3,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "resolved-build.log",
+    "lineCount": 1,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "build.log",
+    "lineCount": 1,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "history-diagnostic-browser.log",
+    "lineCount": 2,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "final-browser.log",
+    "lineCount": 4,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "source-style-lint.log",
+    "lineCount": 1,
+    "classification": "Original raw receipt; exact bytes retained."
+  },
+  {
+    "file": "history-diagnostic-build.log",
+    "lineCount": 1,
+    "classification": "Original raw receipt; exact bytes retained."
+  }
+]

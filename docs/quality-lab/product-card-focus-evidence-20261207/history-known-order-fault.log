@@ -1,0 +1,67 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207[39m
+
+ [31m❯[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts [2m([22m[2m16 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 184[2mms[22m[39m
+   [31m❯[39m Studio composite structural history [2m(10)[22m
+     [32m✓[39m accepts incomplete authoring and rejects broken linked identities[32m 9[2mms[22m[39m
+     [32m✓[39m retains omitted solutions in valid survey drafts through storage and history[32m 11[2mms[22m[39m
+     [32m✓[39m undoes mixed reorder atomically while retaining later text, audio and accepted revision[32m 3[2mms[22m[39m
+     [32m✓[39m restores deleted question IDs, answers, attachments and recap references[32m 4[2mms[22m[39m
+     [32m✓[39m redo restores a duplicated card with text authored after duplication[32m 4[2mms[22m[39m
+     [32m✓[39m restores converted question content and preserves subsequent edits to other scenes[32m 2[2mms[22m[39m
+     [32m✓[39m bounds history, ignores no-ops and drops redo on a new transaction[32m 95[2mms[22m[39m
+[31m     [31m×[31m ignores property-order-only changes without adding an undo transaction[39m[32m 28[2mms[22m[39m
+[31m     [31m×[31m undoes one mode change once after equivalent extras synchronization and preserves redo[39m[32m 8[2mms[22m[39m
+     [32m✓[39m compares saved content independently of server metadata and selection[32m 1[2mms[22m[39m
+   [32m✓[39m Studio browser backup records [2m(6)[22m
+     [32m✓[39m isolates accounts, quizzes, new drafts and concurrent editor instances[32m 3[2mms[22m[39m
+     [32m✓[39m does not clear a newer record after an earlier save or discard[32m 2[2mms[22m[39m
+     [32m✓[39m preserves a foreign newer version written between inspection and cleanup[32m 4[2mms[22m[39m
+     [32m✓[39m reports malformed and unknown versions without applying or deleting them[32m 1[2mms[22m[39m
+     [32m✓[39m propagates quota denial for the hook to report while retaining the previous record[32m 2[2mms[22m[39m
+     [32m✓[39m requires conflict handling for both revision and base changes[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts[2m > [22mStudio composite structural history[2m > [22mignores property-order-only changes without adding an undo transaction
+[31m[1mAssertionError[22m: expected '{"values":{"questions":[{"answers":["…' to be '{"values":{"subject":"Authored show",…' // Object.is equality[39m
+
+Expected: [32m"{"values":{"[7msubject":"Authored show","gameMode":"quiz","questions":[{[27m"type":"single","question":"Question 1","[7manswers":["Yes","No"],"[27msolutions":[0],"cooldown":2,"time":20},{"type":"single","question":"Question 2","answers":["Yes","No"],"solutions":[1],"cooldown":2,"time":20}]},"questionIds":["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],"extras":{"schemaVersion":2,"revision":0,"quizId":"","baseDigest":"","questionIds":["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],"timeline":[{"id":"221b709d-e0e1-499b-8ad7-db11ae2ca51d","kind":"question","questionId":"11111111-1111-4111-8111-111111111111"},{"id":"94d03b0f-207d-41b9-b787-bdaf03ce793a","kind":"question","questionId":"22222222-2222-4222-8222-222222222222"},{"id":"33333333-3333-4333-8333-333333333333","kind":"answerRecap","sceneId":"33333333-3333-4333-8333-333333333333"}],"scenes":{"33333333-3333-4333-8333-333333333333":{"id":"33333333-3333-4333-8333-333333333333","kind":"answerRecap","startQuestionId":"11111111-1111-4111-8111-111111111111","title":"Recap","mode":"mostSelected","maxItemsPerPage":4,"showCounts":true,"showPercentages":true,"durationMs":8000,"advance":"auto"}},"defaults":{"showTheme":{"id":"tadazz-classic","version":"1.0.0","overrides":{}},"newQuestionMode":"quiz","leaderboardPolicy":"cardOnly","advanceMode":"auto"},"audio":{"cues":{"start":{"source":"default","volume":0.8,"enabled":true,"loop":false},"showQuestion":{"source":"default","volume":0.8,"enabled":true,"loop":false},"answersMusic":{"source":"default","volume":0.38,"enabled":true,"loop":true},"answerPressed":{"source":"default","volume":0.8,"enabled":true,"loop":false},"revealResults":{"source":"default","volume":0.8,"enabled":true,"loop":false},"leaderboard":{"source":"default","volume":0.8,"enabled":true,"loop":false},"podium1":{"source":"default","volume":0.8,"enabled":true,"loop":false},"podium2":{"source":"default","volume":0.8,"enabled":true,"loop":false},"podium3":{"source":"default","volume":0.8,"enabled":true,"loop":false}},"soundtrack":{"openingIntro":{"mode":"inherit","volume":0.65,"loop":false,"fadeMs":0,"startOffsetSeconds":0,"maxDurationMs":12000},"lobby":{"mode":"inherit","volume":0.2,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"roundStart":{"mode":"inherit","volume":0.46,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"question":{"mode":"inherit","volume":0.26,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"results":{"mode":"inherit","volume":0.3,"loop":true,"fadeMs":400,"startOffsetSeconds":0},"leaderboard":{"mode":"inherit","volume":0.35,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"recap":{"mode":"inherit","volume":0.3,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"finale":{"mode":"inherit","volume":0.5,"loop":true,"fadeMs":650,"startOffsetSeconds":0}}},"teams":{"enabled":false,"teams":[],"autoAssign":"roundRobin"},"roster":{"phoneInviteOnly":false,"participants":[]}[7m,"perQuestion":{"11111111-1111-4111-8111-111111111111":{"answerVisuals":[{"answerIndex":0,"display":"image","url":"/media/original.png","alt":"Original image"}]}}[27m}}"[39m
+Received: [31m"{"values":{"[7mquestions":[{"answers":["Yes","No"],[27m"type":"single","question":"Question 1","solutions":[0],"cooldown":2,"time":20},{"type":"single","question":"Question 2","answers":["Yes","No"],"solutions":[1],"cooldown":2,"time":20}][7m,"subject":"Authored show","gameMode":"quiz"[27m},"questionIds":["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],"extras":{"[7mperQuestion":{"11111111-1111-4111-8111-111111111111":{"answerVisuals":[{"answerIndex":0,"display":"image","url":"/media/original.png","alt":"Original image"}]}},"[27mschemaVersion":2,"revision":0,"quizId":"","baseDigest":"","questionIds":["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],"timeline":[{"id":"221b709d-e0e1-499b-8ad7-db11ae2ca51d","kind":"question","questionId":"11111111-1111-4111-8111-111111111111"},{"id":"94d03b0f-207d-41b9-b787-bdaf03ce793a","kind":"question","questionId":"22222222-2222-4222-8222-222222222222"},{"id":"33333333-3333-4333-8333-333333333333","kind":"answerRecap","sceneId":"33333333-3333-4333-8333-333333333333"}],"scenes":{"33333333-3333-4333-8333-333333333333":{"id":"33333333-3333-4333-8333-333333333333","kind":"answerRecap","startQuestionId":"11111111-1111-4111-8111-111111111111","title":"Recap","mode":"mostSelected","maxItemsPerPage":4,"showCounts":true,"showPercentages":true,"durationMs":8000,"advance":"auto"}},"defaults":{"showTheme":{"id":"tadazz-classic","version":"1.0.0","overrides":{}},"newQuestionMode":"quiz","leaderboardPolicy":"cardOnly","advanceMode":"auto"},"audio":{"cues":{"start":{"source":"default","volume":0.8,"enabled":true,"loop":false},"showQuestion":{"source":"default","volume":0.8,"enabled":true,"loop":false},"answersMusic":{"source":"default","volume":0.38,"enabled":true,"loop":true},"answerPressed":{"source":"default","volume":0.8,"enabled":true,"loop":false},"revealResults":{"source":"default","volume":0.8,"enabled":true,"loop":false},"leaderboard":{"source":"default","volume":0.8,"enabled":true,"loop":false},"podium1":{"source":"default","volume":0.8,"enabled":true,"loop":false},"podium2":{"source":"default","volume":0.8,"enabled":true,"loop":false},"podium3":{"source":"default","volume":0.8,"enabled":true,"loop":false}},"soundtrack":{"openingIntro":{"mode":"inherit","volume":0.65,"loop":false,"fadeMs":0,"startOffsetSeconds":0,"maxDurationMs":12000},"lobby":{"mode":"inherit","volume":0.2,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"roundStart":{"mode":"inherit","volume":0.46,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"question":{"mode":"inherit","volume":0.26,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"results":{"mode":"inherit","volume":0.3,"loop":true,"fadeMs":400,"startOffsetSeconds":0},"leaderboard":{"mode":"inherit","volume":0.35,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"recap":{"mode":"inherit","volume":0.3,"loop":true,"fadeMs":650,"startOffsetSeconds":0},"finale":{"mode":"inherit","volume":0.5,"loop":true,"fadeMs":650,"startOffsetSeconds":0}}},"teams":{"enabled":false,"teams":[],"autoAssign":"roundRobin"},"roster":{"phoneInviteOnly":false,"participants":[]}}}"[39m
+
+[36m [2m❯[22m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts:[2m346:39[22m[39m
+    [90m344|[39m     equivalent.extras = { perQuestion, ...otherExtras }
+    [90m345|[39m
+    [90m346|[39m     expect(studioContent(equivalent)).toBe(studioContent(before))
+    [90m   |[39m                                       [31m^[39m
+    [90m347|[39m     const history = createStudioHistory()
+    [90m348|[39m     expect(recordStudioEdit(history, before, equivalent)).toBe(history)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts[2m > [22mStudio composite structural history[2m > [22mundoes one mode change once after equivalent extras synchronization and preserves redo
+[31m[1mAssertionError[22m: expected [ { before: { …(5) }, …(1) }, …(1) ] to have a length of 1 but got 2[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts:[2m362:27[22m[39m
+    [90m360|[39m
+    [90m361|[39m     const observed = recordStudioEdit(history, converted, synchronized)
+    [90m362|[39m     expect(observed.past).toHaveLength(1)
+    [90m   |[39m                           [31m^[39m
+    [90m363|[39m     const undone = moveStudioHistory(observed, synchronized, "undo")!
+    [90m364|[39m     expect(undone.snapshot.values.questions).toEqual(before.values.que…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m19 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 01:57:22
+[2m   Duration [22m 2.82s[2m (transform 58%, import 33%, tests 8%, worker 1%)[22m
+

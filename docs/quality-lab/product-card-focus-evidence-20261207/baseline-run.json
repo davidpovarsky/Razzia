@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "11c69e389a64e8f26b72acdbd374585261403c3e",
+  "runtimeBuildCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "entrySha256": "886d8f30ebf07b4d1375f7c71247dd06015a52f5c17c2cbbda28d58b877871c6",
+  "startedAt": "2026-12-07T01:40:39.964664+00:00",
+  "sourceHashes": {
+    "packages/web/src/features/quizz/components/studio/header-controls.tsx": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+    "packages/web/src/features/quizz/contexts/quizz-editor-context.tsx": "3166904c60e18d266a38a371617df5f162db39ef17f34ad74b59ca34dc3bc558",
+    "packages/web/src/features/quizz/components/QuestionEditor/index.tsx": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9"
+  },
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.product-card-focus-repro.config.ts",
+    "--project=chromium"
+  ],
+  "exitCode": 1,
+  "finishedAt": "2026-12-07T01:41:13.543033+00:00",
+  "sourceCommitAfter": "11c69e389a64e8f26b72acdbd374585261403c3e"
+}

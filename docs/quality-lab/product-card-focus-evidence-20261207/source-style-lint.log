@@ -1,0 +1,43 @@
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:170:5]
+ 169 |     }
+ 170 |     if (id) {
+     :     ^^^^^^^^^
+ 171 |       setInspectorRequest((previous) => ({
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:201:5]
+ 200 |     }
+ 201 |     if (hash === "#themes") {
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 202 |       return "design"
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:733:7]
+ 732 |       }
+ 733 |       const after = structuredClone(before)
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 734 |       change(after)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:742:7]
+ 741 |       }
+ 742 |       updateHistory(recordStudioEdit(historyRef.current, before, after))
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 743 |       restoreStudioSnapshot(after)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+      ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:1628:9]
+ 1627 |         }
+ 1628 |         const existing = previous.scenes[sceneId] as SceneConfig | undefined
+      :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 1629 | 
+      `----
+
+Found 0 warnings and 5 errors.
+Finished in 2.5s on 1 file with 233 rules using 4 threads.

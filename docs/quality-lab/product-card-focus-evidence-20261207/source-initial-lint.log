@@ -1,0 +1,181 @@
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:166:13]
+ 165 |     setSelectedElement(id)
+ 166 |     if (id) setCanvasEditing(true)
+     :             ^^^^^^^^^^^^^^^^^^^^^^
+ 167 |     if (id)
+     `----
+  help: Replace `setCanvasEditing(true)` with `{setCanvasEditing(true)}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:168:7]
+ 167 |         if (id)
+ 168 | ,->       setInspectorRequest((previous) => ({
+ 169 | |           id: "edit",
+ 170 | |           sequence: (previous?.sequence ?? 0) + 1,
+ 171 | `->       }))
+ 172 |       }, [])
+     `----
+  help: Replace `setInspectorRequest((previous) => ({
+                id: "edit",
+                sequence: (previous?.sequence ?? 0) + 1,
+              }))` with `{setInspectorRequest((previous) => ({
+                id: "edit",
+                sequence: (previous?.sequence ?? 0) + 1,
+              }))}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:194:35]
+ 193 | 
+ 194 |     if (hash === "#participants") return "participants"
+     :                                   ^^^^^^^^^^^^^^^^^^^^^
+ 195 |     if (hash === "#themes") return "design"
+     `----
+  help: Replace `return "participants"` with `{return "participants"}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:195:29]
+ 194 |     if (hash === "#participants") return "participants"
+ 195 |     if (hash === "#themes") return "design"
+     :                             ^^^^^^^^^^^^^^^
+ 196 | 
+     `----
+  help: Replace `return "design"` with `{return "design"}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:721:20]
+ 720 |       const before = captureStudioSnapshot()
+ 721 |       if (!before) return
+     :                    ^^^^^^
+ 722 |       const after = structuredClone(before)
+     `----
+  help: Replace `return` with `{return}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:728:9]
+ 727 |       )
+ 728 |         return
+     :         ^^^^^^
+ 729 |       updateHistory(recordStudioEdit(historyRef.current, before, after))
+     `----
+  help: Replace `return` with `{return}`.
+
+  x eslint(prefer-destructuring): Use Object destructuring.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:810:23]
+ 809 |       const now = Date.now()
+ 810 |       const current = historyRef.current
+     :                       ^^^^^^^^^^^^^^^^^^
+ 811 |       const previous = current.past.at(-1)
+     `----
+  help: Use object destructuring rather than direct member access.
+
+  x eslint(curly): Expected { after 'if' condition.
+      ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:1610:53]
+ 1609 |       setExtras((previous) => {
+ 1610 |         if (!previous || !isQuizExtrasV2(previous)) return previous
+      :                                                     ^^^^^^^^^^^^^^^
+ 1611 |         const existing = previous.scenes[sceneId] as SceneConfig | undefined
+      `----
+  help: Replace `return previous` with `{return previous}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+      ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:1613:24]
+ 1612 | 
+ 1613 |         if (!existing) return previous
+      :                        ^^^^^^^^^^^^^^^
+ 1614 | 
+      `----
+  help: Replace `return previous` with `{return previous}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+      ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:1629:53]
+ 1628 |       setExtras((previous) => {
+ 1629 |         if (!previous || !isQuizExtrasV2(previous)) return previous
+      :                                                     ^^^^^^^^^^^^^^^
+ 1630 | 
+      `----
+  help: Replace `return previous` with `{return previous}`.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:166:5]
+ 165 |     setSelectedElement(id)
+ 166 |     if (id) setCanvasEditing(true)
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 167 |     if (id)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:167:5]
+ 166 |     if (id) setCanvasEditing(true)
+ 167 |     if (id)
+     :     ^^^^^^^
+ 168 |       setInspectorRequest((previous) => ({
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:195:5]
+ 194 |     if (hash === "#participants") return "participants"
+ 195 |     if (hash === "#themes") return "design"
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 196 | 
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:721:7]
+ 720 |       const before = captureStudioSnapshot()
+ 721 |       if (!before) return
+     :       ^^^^^^^^^^^^^^^^^^^
+ 722 |       const after = structuredClone(before)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:722:7]
+ 721 |       if (!before) return
+ 722 |       const after = structuredClone(before)
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 723 |       change(after)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:724:7]
+ 723 |       change(after)
+ 724 |       if (
+     :       ^^^^
+ 725 |         !isStudioSnapshot(after) ||
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:729:7]
+ 728 |         return
+ 729 |       updateHistory(recordStudioEdit(historyRef.current, before, after))
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 730 |       restoreStudioSnapshot(after)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:797:5]
+ 796 |     const before = lastObservedSnapshot.current
+ 797 |     if (before && content !== lastHistoryContent.current) {
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 798 |       const focused =
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:829:5]
+ 828 |     }
+ 829 |     lastObservedSnapshot.current = snapshot
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 830 |     lastHistoryContent.current = content
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+      ,-[packages/web/src/features/quizz/components/studio/studio-editor-context.tsx:1611:9]
+ 1610 |         if (!previous || !isQuizExtrasV2(previous)) return previous
+ 1611 |         const existing = previous.scenes[sceneId] as SceneConfig | undefined
+      :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 1612 | 
+      `----
+
+Found 0 warnings and 20 errors.
+Finished in 3.1s on 1 file with 233 rules using 4 threads.

@@ -1,0 +1,10 @@
+{
+  "scope": "Fixture only; original source/build unchanged.",
+  "initialFailure": "Both engines failed before navigation because the fixture expected quizz.questions in the extensions extras response.",
+  "contractSources": [
+    "extensions/src/server/api/routes.ts: GET /quizzes/:id returns quizId, exists, extras, baseDigest",
+    "packages/socket/src/api/routes/quizz.ts: GET /quizz/:id returns original base quiz"
+  ],
+  "correction": "Fetch both original endpoints and independently require HTTP200; preserve exact authored-question, identity, focus, history and reload expectations.",
+  "timeoutsChanged": false
+}

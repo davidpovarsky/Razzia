@@ -1,0 +1,153 @@
+{
+  "startedAt": "2026-12-07T02:00:52.423Z",
+  "browser": "webkit-ipad",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "checkpoints": [
+    {
+      "label": "initial-original-reads",
+      "extrasStatus": 200,
+      "baseStatus": 200
+    },
+    {
+      "label": "ArrowDown:survey",
+      "oldIsConnected": true,
+      "originalIsCurrentSelect": true,
+      "originalIsActive": true,
+      "currentValue": "survey",
+      "activeTag": "SELECT"
+    },
+    {
+      "label": "ArrowUp:quiz",
+      "oldIsConnected": true,
+      "originalIsCurrentSelect": true,
+      "originalIsActive": true,
+      "currentValue": "quiz",
+      "activeTag": "SELECT"
+    },
+    {
+      "label": "ArrowDown:survey",
+      "oldIsConnected": true,
+      "originalIsCurrentSelect": true,
+      "originalIsActive": true,
+      "currentValue": "survey",
+      "activeTag": "SELECT"
+    },
+    {
+      "label": "survey-save",
+      "extrasStatus": 200,
+      "baseStatus": 200,
+      "firstPlayMode": "survey",
+      "questions": [
+        {
+          "type": "single",
+          "playMode": "survey",
+          "question": "Preserve the authored second answer",
+          "answers": [
+            "One",
+            "Two"
+          ],
+          "solutions": [
+            1
+          ],
+          "cooldown": 3,
+          "time": 30
+        },
+        {
+          "type": "multi",
+          "question": "Do not change the adjacent question",
+          "answers": [
+            "Alpha",
+            "Beta",
+            "Gamma"
+          ],
+          "solutions": [
+            0,
+            2
+          ],
+          "cooldown": 3,
+          "time": 40
+        }
+      ],
+      "questionIds": [
+        "2d959eaf-e149-45d6-b62c-51f97a7fced5",
+        "4d86f27a-3c95-41d2-a25b-a02ddac7b64c"
+      ],
+      "timeline": [
+        {
+          "id": "ff384cdb-d40d-4c15-981b-e3776c677fb5",
+          "kind": "question",
+          "questionId": "2d959eaf-e149-45d6-b62c-51f97a7fced5"
+        },
+        {
+          "id": "a9fd9c36-4e8a-4cc1-b6c3-9a5f62e81740",
+          "kind": "question",
+          "questionId": "4d86f27a-3c95-41d2-a25b-a02ddac7b64c"
+        }
+      ]
+    },
+    {
+      "label": "undo",
+      "observedMode": "survey"
+    },
+    {
+      "label": "redo",
+      "observedMode": "quiz"
+    },
+    {
+      "label": "quiz-redo-save",
+      "extrasStatus": 200,
+      "baseStatus": 200,
+      "firstPlayMode": "quiz",
+      "questions": [
+        {
+          "type": "single",
+          "playMode": "quiz",
+          "question": "Preserve the authored second answer",
+          "answers": [
+            "One",
+            "Two"
+          ],
+          "solutions": [
+            1
+          ],
+          "cooldown": 3,
+          "time": 30
+        },
+        {
+          "type": "multi",
+          "question": "Do not change the adjacent question",
+          "answers": [
+            "Alpha",
+            "Beta",
+            "Gamma"
+          ],
+          "solutions": [
+            0,
+            2
+          ],
+          "cooldown": 3,
+          "time": 40
+        }
+      ],
+      "questionIds": [
+        "2d959eaf-e149-45d6-b62c-51f97a7fced5",
+        "4d86f27a-3c95-41d2-a25b-a02ddac7b64c"
+      ],
+      "timeline": [
+        {
+          "id": "ff384cdb-d40d-4c15-981b-e3776c677fb5",
+          "kind": "question",
+          "questionId": "2d959eaf-e149-45d6-b62c-51f97a7fced5"
+        },
+        {
+          "id": "a9fd9c36-4e8a-4cc1-b6c3-9a5f62e81740",
+          "kind": "question",
+          "questionId": "4d86f27a-3c95-41d2-a25b-a02ddac7b64c"
+        }
+      ]
+    }
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-07T02:01:07.391Z"
+}

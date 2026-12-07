@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-12-07T01:40:49.063Z",
+  "input": "native ArrowDown",
+  "expected": "same SELECT node remains connected and focused after Quiz to Poll",
+  "before": {
+    "oldIsConnected": true,
+    "originalIsCurrentSelect": true,
+    "originalIsActive": true,
+    "currentSelectIsActive": true,
+    "oldValue": "quiz",
+    "currentValue": "quiz",
+    "active": {
+      "tag": "SELECT",
+      "id": "",
+      "testId": "studio-card-type-select",
+      "name": null
+    }
+  },
+  "afterArrow": {
+    "oldIsConnected": false,
+    "originalIsCurrentSelect": false,
+    "originalIsActive": false,
+    "currentSelectIsActive": false,
+    "oldValue": "survey",
+    "currentValue": "survey",
+    "active": {
+      "tag": "BODY",
+      "id": "",
+      "testId": null,
+      "name": null
+    }
+  },
+  "status": "FAIL",
+  "error": "\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+  "final": {
+    "oldIsConnected": false,
+    "originalIsCurrentSelect": false,
+    "originalIsActive": false,
+    "currentSelectIsActive": false,
+    "oldValue": "survey",
+    "currentValue": "survey",
+    "active": {
+      "tag": "BODY",
+      "id": "",
+      "testId": null,
+      "name": null
+    }
+  },
+  "finishedAt": "2026-12-07T01:41:12.252Z"
+}

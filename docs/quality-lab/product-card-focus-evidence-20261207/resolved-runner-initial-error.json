@@ -1,0 +1,6 @@
+{
+  "jobId": "job_e73b4b8db369",
+  "finishedAt": "2026-12-07T01:58:25.437333+00:00",
+  "status": "HARNESS_SYNTAX_ERROR",
+  "error": "Source guard omitted in after not; Python failed parsing before any execution. No source modification, build or test occurred."
+}

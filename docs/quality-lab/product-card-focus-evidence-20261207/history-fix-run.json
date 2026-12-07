@@ -1,0 +1,109 @@
+{
+  "startedAt": "2026-12-07T01:57:13.983875+00:00",
+  "sourceCommitBefore": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "status": "FAILED",
+  "steps": [
+    {
+      "label": "history-unit-before",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+        "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:57:13.988440+00:00",
+      "finishedAt": "2026-12-07T01:57:17.519220+00:00"
+    },
+    {
+      "label": "history-format",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:57:17.520331+00:00",
+      "finishedAt": "2026-12-07T01:57:18.438295+00:00"
+    },
+    {
+      "label": "history-unit-fixed",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+        "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:57:18.438884+00:00",
+      "finishedAt": "2026-12-07T01:57:22.273918+00:00"
+    },
+    {
+      "label": "history-known-order-fault",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+        "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:57:22.274754+00:00",
+      "finishedAt": "2026-12-07T01:57:25.807400+00:00"
+    },
+    {
+      "label": "history-unit-restored",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+        "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:57:25.808172+00:00",
+      "finishedAt": "2026-12-07T01:57:29.235969+00:00"
+    },
+    {
+      "label": "history-lint",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "--deny-warnings",
+        "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:57:29.236593+00:00",
+      "finishedAt": "2026-12-07T01:57:31.864287+00:00"
+    }
+  ],
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "negativeBaselineExitCode": 1,
+  "fixedSnapshotSha256": "be1064f4a0795e3e51c05178f3a8293cccedd9d084d31249544ec8ca94a01f9f",
+  "knownFaultExitCode": 1,
+  "restoredSnapshotSha256": "be1064f4a0795e3e51c05178f3a8293cccedd9d084d31249544ec8ca94a01f9f",
+  "error": "lint",
+  "finishedAt": "2026-12-07T01:57:31.864978+00:00",
+  "sourceCommitAfter": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a"
+}

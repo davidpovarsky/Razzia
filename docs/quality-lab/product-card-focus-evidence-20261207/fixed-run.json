@@ -1,0 +1,137 @@
+{
+  "startedAt": "2026-12-07T01:49:13.809958+00:00",
+  "sourceCommitBefore": "11c69e389a64e8f26b72acdbd374585261403c3e",
+  "status": "FINISHED",
+  "steps": [
+    {
+      "label": "format",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:13.814460+00:00",
+      "finishedAt": "2026-12-07T01:49:14.782531+00:00"
+    },
+    {
+      "label": "lint",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "--deny-warnings",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:14.782976+00:00",
+      "finishedAt": "2026-12-07T01:49:17.161403+00:00"
+    },
+    {
+      "label": "web-app-types",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:17.161907+00:00",
+      "finishedAt": "2026-12-07T01:49:29.790925+00:00"
+    },
+    {
+      "label": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:29.791510+00:00",
+      "finishedAt": "2026-12-07T01:49:29.808256+00:00"
+    },
+    {
+      "label": "source-commit",
+      "command": [
+        "git",
+        "commit",
+        "-m",
+        "fix(editor): preserve native focus during card mode changes"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:29.862859+00:00",
+      "finishedAt": "2026-12-07T01:49:29.929316+00:00"
+    },
+    {
+      "label": "asset-preflight",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-card-focus-evidence-20261207/asset-preflight.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:29.934547+00:00",
+      "finishedAt": "2026-12-07T01:49:30.049704+00:00"
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/web",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:49:30.050566+00:00",
+      "finishedAt": "2026-12-07T01:49:38.415547+00:00"
+    },
+    {
+      "label": "fixed-browser",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "-c",
+        "playwright.product-card-focus-acceptance.config.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e",
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:49:38.418705+00:00",
+      "finishedAt": "2026-12-07T01:49:50.188490+00:00"
+    }
+  ],
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "caseTimeoutMs": 90000,
+  "focusTimeoutMs": 20000,
+  "workerCount": 1,
+  "gameSpeed": 1,
+  "unitEvidence": "source-style-unit.log: 19 PASS before only five additional blank lines",
+  "sourceCommit": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "entrySha256": "7a157ebe01b493a976516fe74fb5cef30a788d20b7981b2a8fd10e30f1d3952a",
+  "runtimeBuildCommit": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "browserExitCode": 1,
+  "stats": {
+    "startTime": "2026-12-07T01:49:39.445Z",
+    "duration": 10661.255,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "finishedAt": "2026-12-07T01:49:50.189927+00:00",
+  "sourceCommitAfter": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "trackedDiffAfter": []
+}

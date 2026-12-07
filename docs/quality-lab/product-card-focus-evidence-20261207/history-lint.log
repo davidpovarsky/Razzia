@@ -1,0 +1,12 @@
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts:341:43]
+ 340 |     equivalent.values = { questions, ...otherValues }
+ 341 |     const { answers, ...otherQuestion } = equivalent.values.questions[0]
+     :                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 342 |     equivalent.values.questions[0] = { answers, ...otherQuestion }
+     `----
+  help: Use array destructuring rather than direct member access.
+
+Found 0 warnings and 1 error.
+Finished in 2.5s on 2 files with 233 rules using 4 threads.

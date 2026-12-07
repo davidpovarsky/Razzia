@@ -1,0 +1,191 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.product-card-focus-repro.config.ts",
+      "--project=chromium"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.product-card-focus-repro.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-card-focus-repro",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "product-card-focus-repro.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-card-focus-repro",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "product-card-focus-repro.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/product-card-focus-repro-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "product-card-focus-repro.spec.ts",
+      "file": "product-card-focus-repro.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "original card selector retains focus across native ArrowDown",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23829,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-repro.spec.ts:48:26",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-repro.spec.ts",
+                      "column": 26,
+                      "line": 48
+                    },
+                    "snippet": "  46 |     receipt.afterArrow = await inspect()\n  47 |     await page.screenshot({ path: join(evidence, \"baseline-after-arrow.png\") })\n> 48 |     await expect(select).toBeFocused({ timeout: 20_000 })\n     |                          ^\n  49 |     receipt.status = \"PASS\"\n  50 |   } catch (error) {\n  51 |     receipt.status = \"FAIL\""
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-repro.spec.ts",
+                        "column": 26,
+                        "line": 48
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  46 |     receipt.afterArrow = await inspect()\n  47 |     await page.screenshot({ path: join(evidence, \"baseline-after-arrow.png\") })\n> 48 |     await expect(select).toBeFocused({ timeout: 20_000 })\n     |                          ^\n  49 |     receipt.status = \"PASS\"\n  50 |   } catch (error) {\n  51 |     receipt.status = \"FAIL\"\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-repro.spec.ts:48:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:40:48.732Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-card-focus-repro/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-card-focus-repro/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-repro.spec.ts",
+                    "column": 26,
+                    "line": 48
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39b30bcf16e94eabd39c-c2fd25be6205a6e273be",
+          "file": "product-card-focus-repro.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:40:41.126Z",
+    "duration": 32371.968,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

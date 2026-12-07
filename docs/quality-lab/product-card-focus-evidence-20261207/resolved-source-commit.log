@@ -1,0 +1,2 @@
+[quality/tql-product-pin-helper-20261207 28e87f6b] fix(editor): ignore property order in undo history
+ 2 files changed, 48 insertions(+), 2 deletions(-)

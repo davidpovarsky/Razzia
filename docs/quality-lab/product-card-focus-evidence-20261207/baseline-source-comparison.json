@@ -1,0 +1,31 @@
+{
+  "baselineCommit": "11c69e389a64e8f26b72acdbd374585261403c3e",
+  "comparedWith": "9fa84ff1",
+  "note": "The initial runner used a nonexistent contexts/studio-editor-context.tsx path and omitted this source hash; this supplement uses the actual components/studio path. Original receipt retained.",
+  "files": [
+    {
+      "path": "packages/web/src/features/quizz/components/studio/header-controls.tsx",
+      "baselineSha256": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+      "root9faSha256": "f3e4982d6c7cf8d0aa269455cc85873ddc3d155a25eb65f5941bef8d76e294af",
+      "equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-editor-context.tsx",
+      "baselineSha256": "114e9ee97c671d3a0f14e8799740272ef9e68aed0abacab47959e1b096474f03",
+      "root9faSha256": "114e9ee97c671d3a0f14e8799740272ef9e68aed0abacab47959e1b096474f03",
+      "equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/contexts/quizz-editor-context.tsx",
+      "baselineSha256": "3166904c60e18d266a38a371617df5f162db39ef17f34ad74b59ca34dc3bc558",
+      "root9faSha256": "3166904c60e18d266a38a371617df5f162db39ef17f34ad74b59ca34dc3bc558",
+      "equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/QuestionEditor/index.tsx",
+      "baselineSha256": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9",
+      "root9faSha256": "74f1f5f38943b878591402e1ddec621a8300147d952d890b3351e9732a6286c9",
+      "equal": true
+    }
+  ]
+}
