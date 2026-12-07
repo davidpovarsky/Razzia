@@ -3,6 +3,7 @@ import {
   applyThemeAudioDefaults,
   resolvePlatformAudioDefaults,
   type AudioExtras,
+  type CardSoundEffects,
   type CueId,
   type ResolvedShowTheme,
   type SoundEffectId,
@@ -14,6 +15,94 @@ import {
   type ShowThemeSelection,
 } from "@razzia/extensions/core"
 import { resolveTadazzAudioPolicy } from "@razzia/extensions/presentation"
+
+/** One editor component, with three existing engine-owned playback stages.
+ * Keep the persisted event IDs for old shows and imported sound packs.
+ */
+export const TIMER_SOUND_STAGES = [
+  "timer-tick",
+  "timer-urgent",
+  "timer-final",
+] as const
+
+type TimerStage = (typeof TIMER_SOUND_STAGES)[number]
+type StageSound = { url?: string; volume: number; loop: boolean }
+
+export function visibleSoundEffectIds(ids: readonly SoundEffectId[]) {
+  return ids.filter((id) => id !== "timer-urgent" && id !== "timer-final")
+}
+
+export function timerSoundMode(effects?: CardSoundEffects) {
+  const modes = TIMER_SOUND_STAGES.map((id) => effects?.[id]?.mode ?? "inherit")
+  if (modes.every((mode) => mode === "mute")) return "mute"
+  return modes.every((mode) => mode === "inherit") ? "inherit" : "custom"
+}
+
+export function timerSoundTracks(resolve: (id: TimerStage) => StageSound) {
+  return TIMER_SOUND_STAGES.map(resolve)
+}
+
+export function timerSoundSummary(
+  resolve: (id: TimerStage) => StageSound,
+): StageSound {
+  const tracks = timerSoundTracks(resolve)
+  return {
+    url:
+      tracks.find((track) => track.url && track.volume > 0)?.url ??
+      tracks.find((track) => track.url)?.url,
+    volume: Math.max(...tracks.map((track) => track.volume)),
+    loop: false,
+  }
+}
+
+type TimerSoundChange =
+  | { mode: "inherit" | "mute" }
+  | { mode: "volume"; volume: number }
+  | { mode: "recording"; url: string }
+
+/** All three stages change atomically; gain changes preserve each recording
+ * and their relative levels. Unrelated effects, including timer-end, survive.
+ * Opening the editor or selecting an inherited pack never rewrites the profile.
+ */
+export function editTimerSound(
+  effects: CardSoundEffects | undefined,
+  resolve: (id: TimerStage) => StageSound,
+  change: TimerSoundChange,
+): CardSoundEffects {
+  const next = { ...effects }
+  const peak = timerSoundSummary(resolve).volume
+  const defaults = [0.27, 0.34, 0.42] as const
+  TIMER_SOUND_STAGES.forEach((id, index) => {
+    const stage = resolve(id)
+    if (change.mode === "inherit") {
+      delete next[id]
+    } else if (change.mode === "mute") {
+      next[id] = { mode: "mute", volume: 0, loop: false }
+    } else if (change.mode === "recording") {
+      next[id] = {
+        mode: "custom",
+        url: change.url,
+        volume: peak > 0 ? stage.volume : defaults[index],
+        loop: false,
+      }
+    } else if (change.mode === "volume" && stage.url) {
+      next[id] = {
+        mode: "custom",
+        url: stage.url,
+        volume: Math.max(
+          0,
+          Math.min(
+            1,
+            change.volume *
+              (peak > 0 ? stage.volume / peak : defaults[index] / defaults[2]),
+          ),
+        ),
+        loop: false,
+      }
+    }
+  })
+  return next
+}
 
 export function sceneSoundEvents(
   kind?: SceneConfig["kind"],
