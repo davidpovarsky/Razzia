@@ -3,6 +3,12 @@ import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupWinner } from "../family-mixup/FamilyMixupScene"
 import { StageFitText } from "../stage-fit-text"
 import {
+  SchoolFilesOpening,
+  SchoolFilesWinner,
+  SchoolFilesPlaybackProvider,
+} from "../school-files/SchoolFilesScene"
+import { SCHOOL_FILES_THEME_VERSION } from "../../core/show-themes/approved-theme-versions"
+import {
   forwardRef,
   useCallback,
   useEffect,
@@ -121,6 +127,9 @@ export const TadazzV4StageAdapter = forwardRef<
 ) {
   const theme = useOptionalShowTheme()
   const familyMixup = theme?.definition.id === "family-mixup"
+  const schoolFiles =
+    theme?.definition.id === "school-files" &&
+    theme.definition.version === SCHOOL_FILES_THEME_VERSION
   const stageLabels = useMemo<TadazzStageLabels>(
     () => ({
       ...DEFAULT_TADAZZ_STAGE_LABELS,
@@ -897,6 +906,17 @@ export const TadazzV4StageAdapter = forwardRef<
     theme?.definition.id === "the-big-12" &&
     screenMode === "win" &&
     Boolean(winner)
+  const schoolFinale = schoolFiles ? (
+    <SchoolFilesWinner
+      key={confettiKey}
+      name={winner?.name}
+      score={winner?.score}
+      title={screenText.title}
+      subtitle={screenText.subtitle}
+      paused={screenMode !== "win" || Boolean(livePlayback?.paused)}
+      reducedMotion={reducedMotion}
+    />
+  ) : null
   const customSlot: ReactNode = (
     <>
       <div
@@ -906,18 +926,29 @@ export const TadazzV4StageAdapter = forwardRef<
         data-testid="tadazz-intro-screen"
       >
         <div className="tz-screen-inner">
-          <div ref={shockRef} className="tz-shock" />
-          <img
-            ref={introLogoRef}
-            className="tz-intro-logo"
-            src={TADAZZ_LOGO_URL}
-            alt="TADAZZ!"
-          />
-          <StageSceneCaption
-            text={screenText}
-            variant="intro"
-            fallbackTitle={stageLabels.introCaption}
-          />
+          {schoolFiles ? (
+            <SchoolFilesOpening
+              title={screenText.title}
+              subtitle={screenText.subtitle}
+              paused={screenMode !== "intro" || Boolean(livePlayback?.paused)}
+              reducedMotion={reducedMotion}
+            />
+          ) : (
+            <>
+              <div ref={shockRef} className="tz-shock" />
+              <img
+                ref={introLogoRef}
+                className="tz-intro-logo"
+                src={TADAZZ_LOGO_URL}
+                alt="TADAZZ!"
+              />
+              <StageSceneCaption
+                text={screenText}
+                variant="intro"
+                fallbackTitle={stageLabels.introCaption}
+              />
+            </>
+          )}
         </div>
       </div>
 
@@ -929,7 +960,8 @@ export const TadazzV4StageAdapter = forwardRef<
         data-big12-winner={big12Winner ? "" : undefined}
       >
         <div className="tz-screen-inner">
-          {familyMixup ? (
+          {schoolFinale}
+          {!schoolFiles && familyMixup && (
             <FamilyMixupWinner
               key={confettiKey}
               name={winner?.name}
@@ -946,7 +978,8 @@ export const TadazzV4StageAdapter = forwardRef<
                 Boolean(livePlayback?.paused)
               }
             />
-          ) : (
+          )}
+          {!schoolFiles && !familyMixup && (
             <>
               {guessOffLook && <GuessOffWinnerDecoration />}
               {big12Winner && (
@@ -1055,7 +1088,20 @@ export const TadazzV4StageAdapter = forwardRef<
       className={className}
       underlay={underlay}
       overlay={overlay}
-      customScreen={customSlot}
+      customScreen={
+        schoolFiles ? (
+          <SchoolFilesPlaybackProvider
+            value={{
+              paused: Boolean(livePlayback?.paused),
+              reducedMotion,
+            }}
+          >
+            {customSlot}
+          </SchoolFilesPlaybackProvider>
+        ) : (
+          customSlot
+        )
+      }
       onCue={onCue}
       onQuestionPresented={onQuestionPresented}
     />

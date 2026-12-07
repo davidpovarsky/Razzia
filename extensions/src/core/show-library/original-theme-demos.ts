@@ -10,7 +10,7 @@ import { poll, quiz, type Round } from "./public-demo-authoring"
 
 /** Original public content. No account data or licensed television formats. */
 const legacyOriginalThemeRounds: Record<
-  Exclude<OriginalThemeId, "family-mixup">,
+  Exclude<OriginalThemeId, "family-mixup" | "school-files">,
   Round[]
 > = {
   "royal-quiz": [
