@@ -333,6 +333,41 @@ describe("Studio composite structural history", () => {
     expect(moveStudioHistory(createStudioHistory(), before, "undo")).toBeNull()
   })
 
+  it("ignores property-order-only changes without adding an undo transaction", () => {
+    const before = fixture()
+    const equivalent = structuredClone(before)
+    const { questions, ...otherValues } = equivalent.values
+    equivalent.values = { questions, ...otherValues }
+    const [{ answers, ...otherQuestion }] = equivalent.values.questions
+    equivalent.values.questions[0] = { answers, ...otherQuestion }
+    const { perQuestion, ...otherExtras } = equivalent.extras
+    equivalent.extras = { perQuestion, ...otherExtras }
+
+    expect(studioContent(equivalent)).toBe(studioContent(before))
+    const history = createStudioHistory()
+    expect(recordStudioEdit(history, before, equivalent)).toBe(history)
+  })
+
+  it("undoes one mode change once after equivalent extras synchronization and preserves redo", () => {
+    const before = fixture()
+    before.values.questions[0].playMode = "survey"
+    const converted = structuredClone(before)
+    converted.values.questions[0].playMode = "quiz"
+    const history = recordStudioEdit(createStudioHistory(), before, converted)
+    const synchronized = structuredClone(converted)
+    const { perQuestion, ...otherExtras } = synchronized.extras
+    synchronized.extras = { perQuestion, ...otherExtras }
+
+    const observed = recordStudioEdit(history, converted, synchronized)
+    expect(observed.past).toHaveLength(1)
+    const undone = moveStudioHistory(observed, synchronized, "undo")!
+    expect(undone.snapshot.values.questions).toEqual(before.values.questions)
+    expect(undone.snapshot.questionIds).toEqual(before.questionIds)
+    const redone = moveStudioHistory(undone.history, undone.snapshot, "redo")!
+    expect(redone.snapshot.values.questions).toEqual(converted.values.questions)
+    expect(redone.snapshot.extras).toEqual(converted.extras)
+  })
+
   it("compares saved content independently of server metadata and selection", () => {
     const initial = fixture()
     const saved = structuredClone(initial)
