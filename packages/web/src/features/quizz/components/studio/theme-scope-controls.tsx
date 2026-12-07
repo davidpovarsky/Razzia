@@ -19,7 +19,7 @@ import Button from "@razzia/web/components/Button"
 import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
 import ConfigSection from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigSection"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
-import { useStudioEditor } from "./studio-editor-context"
+import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
 import { ThemeAudioOptions } from "./theme-audio-options"
 import { sceneSoundEvents } from "./sound-pack-editor-model"
 import { StudioSelect } from "./studio-select"
@@ -69,8 +69,8 @@ export function ThemeScopeControls({
 }) {
   const { t, i18n } = useTranslation()
   const registry = useInstalledThemeCatalog()
-  const { defaults, selectedTimelineItem, scenes, updateSceneConfig } =
-    useStudioEditor()
+  const { selectedTimelineItem, scenes, updateSceneConfig } = useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
   const { extras, setExtras, currentQuestionId } = useQuizzEditor()
   const [picker, setPicker] = useState(false)
   const [archiveFull, setArchiveFull] = useState(false)
@@ -84,7 +84,7 @@ export function ThemeScopeControls({
     ? extras?.perQuestion[currentQuestionId]
     : undefined
   const card = sceneId ? scenes[sceneId] : questionCard
-  const selection = defaults.showTheme ?? createDefaultShowTheme()
+  const selection = activeTheme ?? createDefaultShowTheme()
   const theme = resolveShowTheme({
     selection,
     scope: card?.themeOverrides,

@@ -5,8 +5,10 @@ import {
   createDefaultShowTheme,
   isLegacyShowRollback,
   scopedThemeOverridesSchema,
+  sequenceThemeAssignmentSchema,
   showThemeSelectionSchema,
 } from "./show-themes/selection"
+import { validateThemeSequence } from "./show-themes/sequence"
 import {
   cardAudioModeSchema,
   cardSoundEffectsSchema,
@@ -60,6 +62,7 @@ export const timelineQuestionItemSchema = z.strictObject({
   id: z.uuid(),
   kind: z.literal("question"),
   questionId: z.uuid(),
+  themeAssignment: sequenceThemeAssignmentSchema.optional(),
 })
 
 export type TimelineQuestionItem = z.infer<typeof timelineQuestionItemSchema>
@@ -86,46 +89,55 @@ export const timelineItemSchema = z.discriminatedUnion("kind", [
     id: z.uuid(),
     kind: z.literal("transition"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("animation"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("media"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("leaderboard"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("interimResults"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("answerRecap"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("countdown"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("opening"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
   z.strictObject({
     id: z.uuid(),
     kind: z.literal("closing"),
     sceneId: z.uuid(),
+    themeAssignment: sequenceThemeAssignmentSchema.optional(),
   }),
 ])
 
@@ -767,6 +779,16 @@ export const quizExtrasV2Schema = z
     mediaCatalog: z.array(showMediaCatalogItemSchema).max(500).optional(),
   })
   .superRefine((extras, ctx) => {
+    for (const error of validateThemeSequence(
+      extras.defaults,
+      extras.timeline,
+    )) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["timeline", error.index, "themeAssignment", error.scope],
+        message: error.reason,
+      })
+    }
     // 1. questionIds must be unique
     const qIdSet = new Set(extras.questionIds)
 

@@ -172,6 +172,9 @@ export function authoredShowToNativeBundleDraft(
         id: timelineItemId,
         kind: "question",
         questionId: qId,
+        ...(card.themeAssignment
+          ? { themeAssignment: card.themeAssignment }
+          : {}),
       })
     } else {
       const sceneId = crypto.randomUUID()
@@ -586,6 +589,9 @@ export function authoredShowToNativeBundleDraft(
         id: timelineItemId,
         kind: card.kind,
         sceneId,
+        ...(card.themeAssignment
+          ? { themeAssignment: card.themeAssignment }
+          : {}),
       })
     }
   }
@@ -876,6 +882,9 @@ export function nativeBundleToAuthoredShow(
           stageAnimations: perQ?.stageAnimations,
           questionDecoration: perQ?.questionDecoration,
           themeOverrides: perQ?.themeOverrides,
+          ...(item.themeAssignment
+            ? { themeAssignment: item.themeAssignment }
+            : {}),
         })
       } else {
         const correctAnswers =
@@ -912,6 +921,9 @@ export function nativeBundleToAuthoredShow(
           stageAnimations: perQ?.stageAnimations,
           questionDecoration: perQ?.questionDecoration,
           themeOverrides: perQ?.themeOverrides,
+          ...(item.themeAssignment
+            ? { themeAssignment: item.themeAssignment }
+            : {}),
         })
       }
     } else {
@@ -926,6 +938,9 @@ export function nativeBundleToAuthoredShow(
       sceneIdToCardKey.set(item.sceneId, sKey)
 
       const sceneAppearance = {
+        ...(item.themeAssignment
+          ? { themeAssignment: item.themeAssignment }
+          : {}),
         ...(scene.background
           ? {
               background: scene.background,

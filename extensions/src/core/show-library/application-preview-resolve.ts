@@ -1,6 +1,7 @@
 import build from "./application-preview-build.json" with { type: "json" }
 import { MAX_ANSWERS } from "@razzia/common/constants"
 import { resolveShowTheme } from "../show-themes/resolve"
+import { resolveSequenceTheme } from "../show-themes/sequence"
 import { createShowThemeRegistry } from "../show-themes/registry"
 import { canonicalJson, sha256 } from "./digest"
 import { getPreviewIdentityId } from "./identity"
@@ -66,9 +67,13 @@ export function resolveApplicationPreviewPlan(
         }
       : undefined
   const pin = packagePin ?? nativePin
-  const supported = draft.show.cards.every((card) => {
+  const supported = draft.show.cards.every((card, index) => {
     const scoped = resolveShowTheme({
-      selection: draft.show.defaults?.showTheme,
+      selection: resolveSequenceTheme(
+        draft.show.defaults,
+        draft.show.cards,
+        index,
+      ),
       scope: card.themeOverrides,
       role,
       registry,
@@ -76,6 +81,10 @@ export function resolveApplicationPreviewPlan(
 
     return (
       scoped.diagnostics.length === 0 &&
+      (scoped.definition.rendererId === theme.definition.rendererId ||
+        manifest.pins.some(
+          (candidate) => candidate.renderer.id === scoped.definition.rendererId,
+        )) &&
       ((card.kind !== "quiz" && card.kind !== "survey") ||
         (card.answers.length <= MAX_ANSWERS &&
           (!card.media || card.media.type !== undefined)))

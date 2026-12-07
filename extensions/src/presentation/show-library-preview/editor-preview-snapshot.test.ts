@@ -4,6 +4,7 @@ import {
   nativeBundleToAuthoredShow,
 } from "../../core/show-authoring-convert"
 import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline"
+import { resolveSequenceTheme } from "../../core/show-themes/sequence"
 import { createEditorPreviewSnapshot } from "./editor-preview-snapshot"
 
 function editorSource() {
@@ -159,6 +160,36 @@ describe("live editor native snapshot boundary", () => {
       "Q03",
     ])
     expect(authoredShowToNativeBundleDraft(snapshot?.show).ok).toBe(true)
+  })
+
+  it("retains a theme round started on an omitted incomplete scene", () => {
+    const { source, timeline } = editorSource()
+    const theme = { id: "family-mixup", version: "1.1.0" }
+    const assignment = { round: theme }
+    source.cards.unshift({
+      key: "MEDIA_00",
+      kind: "media",
+      mediaUrl: "",
+      mediaType: "image",
+      durationMs: 5000,
+      advance: "auto",
+      themeAssignment: assignment,
+    })
+    timeline.unshift({
+      id: crypto.randomUUID(),
+      kind: "media",
+      sceneId: crypto.randomUUID(),
+      themeAssignment: assignment,
+    })
+    const snapshot = createEditorPreviewSnapshot(source, timeline, "Q01")
+    expect(snapshot?.show.cards.map((card) => card.key)).toEqual(["Q01"])
+    expect(
+      resolveSequenceTheme(
+        snapshot?.show.defaults,
+        snapshot?.show.cards ?? [],
+        0,
+      ),
+    ).toMatchObject(theme)
   })
 
   it("returns fallback for mismatched timeline instead of throwing in the editor", () => {

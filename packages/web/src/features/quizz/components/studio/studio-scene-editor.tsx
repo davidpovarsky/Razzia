@@ -74,7 +74,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
-import { useStudioEditor } from "./studio-editor-context"
+import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
 import { EditorCanvasFrame } from "./EditorCanvasFrame"
 import { StudioWorkspaceContent } from "./studio-persistent-workspace"
@@ -153,6 +153,7 @@ export const StudioSceneEditor = () => {
     updateSceneConfig,
     defaults,
   } = useStudioEditor()
+  const activeThemeSelection = useActiveStudioTheme()
   const { quizzId, questionIds, extras, gameMode } = useQuizzEditor()
   const { control } = useFormContext<QuizzFormValues>()
   const subject = useWatch({ control, name: "subject" })
@@ -431,7 +432,7 @@ export const StudioSceneEditor = () => {
                     preset: resolveThemeAnimationPreset(
                       candidate.preset,
                       resolveShowTheme({
-                        selection: defaults.showTheme,
+                        selection: activeThemeSelection,
                         scope: candidate.themeOverrides,
                         role: "manager",
                         registry,
@@ -489,7 +490,7 @@ export const StudioSceneEditor = () => {
   }
 
   const activeTheme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeThemeSelection,
     scope: scene.themeOverrides,
     role: "manager",
     registry,

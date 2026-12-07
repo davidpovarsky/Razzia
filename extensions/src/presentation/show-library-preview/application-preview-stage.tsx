@@ -1,3 +1,4 @@
+import { resolveSequenceTheme } from "../../core/show-themes/sequence"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { TadazzEstimationResultScreen } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen"
 import { TadazzEstimationPad } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad"
@@ -121,6 +122,15 @@ function NativeApplicationPreviewStage({
   )
   const chapter = chapters[frame.chapterIndex]
   const card = chapter ? frame.show.cards[chapter.cardIndex] : undefined
+  const activeSelection = useMemo(
+    () =>
+      resolveSequenceTheme(
+        frame.show.defaults,
+        frame.show.cards,
+        frame.stagePhase === "lobby" ? -1 : (chapter?.cardIndex ?? -1),
+      ),
+    [frame.show, chapter?.cardIndex, frame.stagePhase],
+  )
   const phase: PreviewPhase =
     frame.stagePhase ??
     applicationChapterPhase(chapter?.phase ?? "question", frame.role)
@@ -152,14 +162,14 @@ function NativeApplicationPreviewStage({
   const theme = useMemo(
     () =>
       resolveShowTheme({
-        selection: frame.show.defaults?.showTheme,
+        selection: activeSelection,
         scope: frame.stagePhase ? undefined : card?.themeOverrides,
         role: frame.role,
         registry,
         editableElements: frame.appearance?.document.editableElements,
       }),
     [
-      frame.show.defaults?.showTheme,
+      activeSelection,
       card,
       frame.role,
       frame.stagePhase,
@@ -236,7 +246,8 @@ function NativeApplicationPreviewStage({
   const guessOffLook =
     !original &&
     !originalFamily &&
-    resolveStageLook(frame.show.defaults) === "guess-off"
+    resolveStageLook({ ...frame.show.defaults, showTheme: activeSelection }) ===
+      "guess-off"
   const guessOffTextAnswers =
     guessOffLook &&
     (card?.kind === "quiz" || card?.kind === "survey") &&

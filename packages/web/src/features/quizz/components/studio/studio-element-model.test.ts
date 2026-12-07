@@ -139,6 +139,24 @@ describe("authored Studio element transactions", () => {
         : null
     expect(studioElementStyle(snapshot, "timer").color).toBeUndefined()
   })
+  it("limits alternate-theme game styling without changing the primary theme", () => {
+    const snapshot = fixture()
+    if (snapshot.extras.schemaVersion !== 2) throw Error("fixture")
+    const base = structuredClone(snapshot.extras.defaults.showTheme)
+    const family = { id: "family-mixup", version: "1.1.0" }
+    snapshot.extras.timeline[1].themeAssignment = { round: family }
+    snapshot.selectedTimelineId = snapshot.extras.timeline[1].id
+    applyStudioElementStyle(snapshot, {
+      id: "timer",
+      patch: { color: "#123456" },
+      scope: "game",
+    })
+    expect(snapshot.extras.defaults.showTheme).toEqual(base)
+    expect(studioElementStyle(snapshot, "timer").color).toBe("#123456")
+    snapshot.selectedTimelineId = snapshot.extras.timeline[0].id
+    expect(studioElementStyle(snapshot, "timer").color).toBeUndefined()
+  })
+
   it("preserves local styles when switching themes and returning", () => {
     const snapshot = fixture()
 
