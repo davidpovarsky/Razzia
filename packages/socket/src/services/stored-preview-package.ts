@@ -32,12 +32,15 @@ export function readStoredPreviewPackage(
     !selection ||
     showThemeRegistry.get(selection.id, selection.version) ||
     !packageInstallerEnabled()
-  )
+  ) {
     return undefined
+  }
 
   const definition = installedThemeForSelection(ownerId, selection)
 
-  if (!definition) throw new PreviewSourceError(409)
+  if (!definition) {
+    throw new PreviewSourceError(409)
+  }
 
   const store = packageStore()
   const rows = store.db
@@ -46,23 +49,32 @@ export function readStoredPreviewPackage(
     )
     .all(ownerId, selection.id, selection.version)
 
-  if (!rows.length) return undefined
+  if (!rows.length) {
+    return undefined
+  }
 
-  if (rows.length !== 1) throw new PreviewSourceError(409)
+  if (rows.length !== 1) {
+    throw new PreviewSourceError(409)
+  }
 
   const uploadId = String(rows[0].upload)
   const principal = { tenantId: ownerId, userId: ownerId, grants: [] }
   const receipt = store.details(principal, uploadId)
 
-  if (!receipt.buildDigest || (definition.sandbox && !packageRuntimeEnabled()))
+  if (
+    !receipt.buildDigest ||
+    (definition.sandbox && !packageRuntimeEnabled())
+  ) {
     throw new PreviewSourceError(409)
+  }
 
   if (
     definition.runtime &&
     (definition.runtime.sourceDigest !== receipt.sourceDigest ||
       definition.runtime.buildDigest !== receipt.buildDigest)
-  )
+  ) {
     throw new PreviewSourceError(409)
+  }
 
   const retained = readAccountPreviewAssets(
     {
@@ -74,8 +86,9 @@ export function readStoredPreviewPackage(
   for (const asset of definition.assets) {
     const actual = retained.find((item) => item.url === asset.url)
 
-    if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes)
+    if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes) {
       throw new PreviewSourceError(409)
+    }
   }
   const assets = new Map(
     sourceAssets
@@ -88,8 +101,9 @@ export function readStoredPreviewPackage(
     if (
       existing &&
       (existing.sha256 !== asset.sha256 || existing.bytes !== asset.bytes)
-    )
+    ) {
       throw new PreviewSourceError(409)
+    }
 
     assets.set(asset.url, asset)
   }
@@ -104,8 +118,9 @@ export function readStoredPreviewPackage(
       !parent ||
       new URL(origin).protocol !== "https:" ||
       new URL(origin).origin === new URL(parent).origin
-    )
+    ) {
       throw new PreviewSourceError(409)
+    }
 
     const ticket = issueRuntimeAccess(
       store,

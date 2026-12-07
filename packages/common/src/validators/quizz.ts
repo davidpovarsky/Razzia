@@ -15,8 +15,10 @@ import { z } from "zod"
 /** Bundled first-party show media has the same origin as uploaded /media files. */
 function isBundledQuestionMedia(url: string): boolean {
   if (!url.startsWith("/tadazz-show/") || /[\\?#%]/u.test(url)) return false
+
   try {
     const path = decodeURIComponent(url)
+
     return (
       !/[\\?#]/u.test(path) &&
       !path.split("/").some((part) => part === "." || part === "..")

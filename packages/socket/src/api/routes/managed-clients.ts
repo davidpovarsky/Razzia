@@ -254,8 +254,9 @@ export const clientAccess = apiFactory
   .get("/preview/runtime/:digest/:name", (c) => {
     requireManagedClientPrincipal(c.get("claims"))
 
-    if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true")
+    if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true") {
       return c.json({ error: "client-game-unavailable" }, 404)
+    }
 
     const runtime = readApplicationPreviewRuntime(
       c.req.param("digest"),

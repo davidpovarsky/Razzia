@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE",
+  "scope": "source_only_currency_provider_tax_mapping",
+  "observedAt": "2026-12-07T11:24:49.045710+00:00",
+  "applicationRevision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+  "providerReceipt": "docs/quality-lab/commerce/provider-readiness-20261207/receipt.json",
+  "providerReceiptSha256": "5861ca43beaf7a6fa123ef2be5d3f0adbd77e535ac203359fdfb5c4fb18561ec",
+  "result": "NO_MISMATCH_REPRODUCED_IN_SOURCE_AND_READONLY_CATALOG",
+  "newProviderRequests": 0,
+  "productionDatabaseReads": 0,
+  "renderedAuthenticatedCheckout": "NOT_RUN",
+  "chargedTotalAndReceipt": "NOT_RUN",
+  "sources": [
+    {
+      "path": "extensions/src/site/web/marketing/pricing-display.ts",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "c687ce3b3ca0fa16e16a8641862e76d996073f8f03b0db1c35b1c0158016809e",
+      "bytes": 822
+    },
+    {
+      "path": "extensions/src/site/web/marketing/Pricing.tsx",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "f5f36ff1682aa8893922099af8911b28a05bdf306e7a1a3bd4410e59f2c37901",
+      "bytes": 5715
+    },
+    {
+      "path": "packages/web/src/features/manager/billing/index.tsx",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "17b59fd7e8b2820aefcd00b2613c74e1350ac306195b2c676f33e4eb77473877",
+      "bytes": 7567
+    },
+    {
+      "path": "extensions/src/editor/billing/panel.tsx",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "455d3aed18f0e4ffe9c3c213d2c32df3ccd6d66ff1fdf0ea150bb01940c47de5",
+      "bytes": 4571
+    },
+    {
+      "path": "extensions/src/editor/billing/plan-list.tsx",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "70e4c802e2c5fa0d4f29a9b8d547c51a64aba302a5a984f03d565428244663d2",
+      "bytes": 2525
+    },
+    {
+      "path": "extensions/src/locales/billing.json",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "db9056687a561309659b9d92188bd9a699fd04ac6428937c0c7bb21bc374969a",
+      "bytes": 32175
+    },
+    {
+      "path": "extensions/src/server/billing/service.ts",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "3e928d3807f92a178ffc605b5ff4ce7d81d93b6658fe8f2aa000e1aab7bbd906",
+      "bytes": 5222
+    },
+    {
+      "path": "extensions/src/server/billing/public-catalog.ts",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "858325c1aa91149c85c5fcd9c02f6dfa6a945c1e0c29430d120119a99bdb229b",
+      "bytes": 1787
+    },
+    {
+      "path": "extensions/src/server/billing/creem/service.ts",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "sha256": "0ef7a63fbdfc8674dbf1491dab65704f85f90f3c583c89ab18aaa9a28f08fea3",
+      "bytes": 15347
+    }
+  ],
+  "taxLocalization": {
+    "locales": ["de", "en", "es", "fr", "he", "it", "ja", "tr", "vi"],
+    "taxNotePresent": {
+      "en": true,
+      "fr": true,
+      "de": true,
+      "es": true,
+      "it": true,
+      "ja": true,
+      "tr": true,
+      "vi": true,
+      "he": true
+    },
+    "englishTaxNote": "The final total, including applicable tax, is shown at checkout."
+  },
+  "limitations": [
+    "Exact source provenance is bound to the production-declared revision, not a reproducible byte comparison to the running compiled frontend.",
+    "GBP and USD are independent actual offers, not a promised exchange-rate equivalence.",
+    "Creem product prices are exclusive of tax; final tax and charged totals remain unverified.",
+    "Historical purchase/provider reconciliation remains a separate unexecuted proposal."
+  ]
+}

@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "classifiedAt": "2026-12-07T10:28:46.505970+00:00",
+  "originalSourceCommit": "dbbe8ea420be184e501a0255a89b10369c23c72e",
+  "reportSha256": "5c40a52776c37b78c613d5e91da5b22e1b312b6037a5428e76a23cadf0ddd5d1",
+  "originalStats": {
+    "startTime": "2026-12-07T07:36:33.043Z",
+    "duration": 503100.033,
+    "expected": 86,
+    "skipped": 7,
+    "unexpected": 1,
+    "flaky": 10
+  },
+  "originalRetryPolicy": 1,
+  "sourceBindings": {
+    "packages/e2e/tests/creating-worlds-full-game.spec.ts": {
+      "gitBlob": "2716dbb8de07217455f523c02988a257cb93cdc4",
+      "sha256": "00f5712bf5ac3f61f15ce3de6949b1bdff9728c3c2206b186f5075c6af3da1bb"
+    },
+    "packages/e2e/tests/live-production-smoke.spec.ts": {
+      "gitBlob": "e269f3dae8abd3353327fad2513320b6bf823716",
+      "sha256": "4b98093d3297c4619ca41aac4e701440463c2575ab2911dc9cecfb9b66eb1dd4"
+    },
+    "packages/e2e/tests/live-production-tzila.spec.ts": {
+      "gitBlob": "7949045b91123bcd4e66fd9a9611d446de900513",
+      "sha256": "6c054e6fb1c8e050d731cf340c541562d26a003047a8a219c24659762bca4438"
+    },
+    "packages/e2e/tests/theme-installation-flow.spec.ts": {
+      "gitBlob": "0a1b51e36886e3e5562e20acffa51d20c4a1cf23",
+      "sha256": "1e196f83e93e19108ca0d5e7a2474e681a58dabd84de6051640e0e215f1973db"
+    },
+    "packages/e2e/tests/theme-installation-preview.spec.ts": {
+      "gitBlob": "df2288bd27697d3775f47e14d4affe5d776fe34d",
+      "sha256": "b9ae917fae1b60bd7e515965e3f2969683e03c42c3778dd91d81bec0ece536e7"
+    },
+    "packages/e2e/playwright.creating-worlds.config.ts": {
+      "gitBlob": "d2691e1939b4ba7874ee6f734a2e4f353422a702",
+      "sha256": "05f217eb56d36648c2730e5ab48d1c8a737818d0f79f13edafb674eefec67a7a"
+    },
+    "packages/e2e/playwright.live-candidate.config.ts": {
+      "gitBlob": "0e91ff73212b76558865d1cecbb8be24a36e0e88",
+      "sha256": "b18fa3da714edc6a2a95c9fb13ba2f0b3afd7f707b3955c1b51ca621707c26b6"
+    },
+    "packages/e2e/playwright.live-production-smoke.config.ts": {
+      "gitBlob": "4bb390090e8a3aed8ff1aa355f019553649a777a",
+      "sha256": "22fbccd1951c4401f5ced31a278506d4242b1f940589540559a268370f5a4947"
+    },
+    "packages/e2e/playwright.live-production.config.ts": {
+      "gitBlob": "8c7ded87f996f1cc4521e682d7168dd46fda52de",
+      "sha256": "a615c5e9e9b7d43ba444fc0350bf86a10b23fac64f7911fd2dc07ff0c4797444"
+    },
+    "packages/e2e/playwright.theme-installation.config.ts": {
+      "gitBlob": "4a22c85b2abbef92f82bafe8aec3f2fb4d13c95f",
+      "sha256": "6e8a985837ecbb2f63825ffbb66abbe57ea22e86b312bc8fc5fb20cfe139e3f5"
+    },
+    "packages/e2e/playwright.theme-preview.config.ts": {
+      "gitBlob": "c3171e4286c22bddf7b605b8a5b31bf9a95edae0",
+      "sha256": "114c0f0a689ce726555e35e1bfb8149b5e630cddfde86f0807a54e7d85b01a8c"
+    }
+  },
+  "originalOrdinaryCandidateFlagPresent": false,
+  "caseClassifications": [
+    {
+      "file": "browser-acceptance.spec.ts",
+      "line": 558,
+      "title": "Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 22348,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 23178,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "creating-worlds-full-game.spec.ts",
+      "line": 57,
+      "title": "runs the complete Creating Worlds show with real assets, results, tie and finale",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 1,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "!fixturesPresent || testInfo.config.metadata.tzilaRepairCandidate !== true",
+        "prerequisites": [
+          "work/creating-worlds-base-rev7-release-20261107.json",
+          "work/tzila-repaired-private-20261108.json",
+          "metadata.tzilaRepairCandidate === true"
+        ],
+        "dedicatedConfigs": [
+          "playwright.creating-worlds.config.ts"
+        ],
+        "limit": "Private fixture contents were not inspected; original ordinary metadata lacks the required true flag."
+      },
+      "skipReasons": [
+        "Requires the isolated release candidate and private owner-supplied roster"
+      ]
+    },
+    {
+      "file": "creating-worlds-full-game.spec.ts",
+      "line": 336,
+      "title": "fits the 16:9 stage across projector and laptop viewports",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 1,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "!fixturesPresent || testInfo.config.metadata.tzilaRepairCandidate !== true",
+        "prerequisites": [
+          "work/creating-worlds-base-rev7-release-20261107.json",
+          "work/tzila-repaired-private-20261108.json",
+          "metadata.tzilaRepairCandidate === true"
+        ],
+        "dedicatedConfigs": [
+          "playwright.creating-worlds.config.ts"
+        ],
+        "limit": "Private fixture contents were not inspected; original ordinary metadata lacks the required true flag."
+      },
+      "skipReasons": [
+        "Requires the isolated release candidate and private owner-supplied roster"
+      ]
+    },
+    {
+      "file": "creating-worlds-full-game.spec.ts",
+      "line": 420,
+      "title": "survives skip, restart, pause, timer end, rapid input, and refresh",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 7,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "!fixturesPresent || testInfo.config.metadata.tzilaRepairCandidate !== true",
+        "prerequisites": [
+          "work/creating-worlds-base-rev7-release-20261107.json",
+          "work/tzila-repaired-private-20261108.json",
+          "metadata.tzilaRepairCandidate === true"
+        ],
+        "dedicatedConfigs": [
+          "playwright.creating-worlds.config.ts"
+        ],
+        "limit": "Private fixture contents were not inspected; original ordinary metadata lacks the required true flag."
+      },
+      "skipReasons": [
+        "Requires the isolated release candidate and private owner-supplied roster"
+      ]
+    },
+    {
+      "file": "extras.spec.ts",
+      "line": 20,
+      "title": "plays video and audio questions",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 22336,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 17821,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "flow.spec.ts",
+      "line": 113,
+      "title": "marks a player who did not answer in time as wrong",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 21695,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 20606,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "flow.spec.ts",
+      "line": 276,
+      "title": "keeps the waiting room when the manager reloads the page",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 21960,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 13595,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "game.spec.ts",
+      "line": 119,
+      "title": "submits the PIN with the Enter key",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 21992,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 8943,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "game.spec.ts",
+      "line": 182,
+      "title": "refuses to start a game without players",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 22333,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 6955,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "live-production-smoke.spec.ts",
+      "line": 7,
+      "title": "final live Tzila smoke: real room, host presentation, pause, vote, results audio",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 123,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "!token",
+        "prerequisites": [
+          "TADAZZ_LIVE_QA_TOKEN"
+        ],
+        "dedicatedConfigs": [
+          "playwright.live-production-smoke.config.ts"
+        ],
+        "limit": "No token value read and no live journey run."
+      },
+      "skipReasons": [
+        "TADAZZ_LIVE_QA_TOKEN is required"
+      ]
+    },
+    {
+      "file": "live-production-tzila.spec.ts",
+      "line": 11,
+      "title": "live production: original Tzila show, forty representatives, ten votes, tie, host presentation and audio",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 190,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "!token",
+        "prerequisites": [
+          "TADAZZ_LIVE_QA_TOKEN"
+        ],
+        "dedicatedConfigs": [
+          "playwright.live-candidate.config.ts",
+          "playwright.live-production.config.ts"
+        ],
+        "limit": "No token value read and no live journey run."
+      },
+      "skipReasons": [
+        "TADAZZ_LIVE_QA_TOKEN is required"
+      ]
+    },
+    {
+      "file": "quizz-types.spec.ts",
+      "line": 13,
+      "title": "scores every question type with its scoring settings",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 22019,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 24849,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "results.spec.ts",
+      "line": 155,
+      "title": "hides correctness in the result of a survey",
+      "project": "chromium",
+      "originalStatus": "FAIL",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 21550,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "failed",
+          "durationMs": 22396,
+          "sharedLoginManager49UrlTimeout": true
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "reveal.spec.ts",
+      "line": 64,
+      "title": "shows the question image inline on desktop",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 21945,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 22629,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "studio-native-parity.spec.ts",
+      "line": 52,
+      "title": "Studio preserves native question settings, category inheritance and saving",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 21623,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 17662,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    },
+    {
+      "file": "theme-installation-flow.spec.ts",
+      "line": 31,
+      "title": "package to private review, approved publication, Studio persistence and all real game roles",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 0,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "process.env.TADAZZ_REMOTE_QA !== 1",
+        "prerequisites": [
+          "TADAZZ_REMOTE_QA=1 and its genuine isolated account/package fixture"
+        ],
+        "dedicatedConfigs": [
+          "playwright.theme-installation.config.ts"
+        ],
+        "limit": "No flag/authorization bypass, package activity or equivalent-case acceptance inferred."
+      },
+      "skipReasons": [
+        "Remote QA only"
+      ]
+    },
+    {
+      "file": "theme-installation-preview.spec.ts",
+      "line": 23,
+      "title": "reviews all fifteen native slots, sixteen explicit audio events and eight locale maps",
+      "project": "chromium",
+      "originalStatus": "SKIP",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "durationMs": 0,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "coverage": "NOT_RUN",
+      "sharedSeedingRaceApplicability": false,
+      "guard": {
+        "condition": "!token || !tenant || !artifact",
+        "prerequisites": [
+          "TADAZZ_THEME_TOKEN",
+          "TADAZZ_THEME_WORKSPACE",
+          "TADAZZ_THEME_ARTIFACT"
+        ],
+        "dedicatedConfigs": [
+          "playwright.theme-preview.config.ts"
+        ],
+        "limit": "Report proves at least one prerequisite is absent; it does not identify all absent values."
+      },
+      "skipReasons": [
+        "Use the authenticated remote theme-preview configuration"
+      ]
+    },
+    {
+      "file": "wave1-card-editor-regression.spec.ts",
+      "line": 254,
+      "title": "C03: Header viewports 1024, 1280, 1440, 1920 keep top row & Save/Exit visible and lower row reachable",
+      "project": "chromium",
+      "originalStatus": "FLAKY",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "durationMs": 22411,
+          "sharedLoginManager49UrlTimeout": true
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "durationMs": 11289,
+          "sharedLoginManager49UrlTimeout": false
+        }
+      ],
+      "sharedSeedingRaceApplicability": true,
+      "individualPostFixRerun": "NOT_RUN by this classification",
+      "causalLimit": "Same shared helper/error surface; causal guest-delivery trace was not inspected separately for every identity. Do not relabel the historical result."
+    }
+  ],
+  "conclusions": {
+    "tenFlakyPlusOneFailedShareOriginalLoginTimeout": true,
+    "historicalResultsRelabeled": false,
+    "sevenGuardedJourneysRemainNotRun": true,
+    "fourNewAuthControlsSubstituteForTheseIdentities": false,
+    "originalPrivateFixturesExecuted": false,
+    "newBrowserOrProductionActions": false,
+    "skipGuardsOrRetryPolicyChanged": false
+  }
+}

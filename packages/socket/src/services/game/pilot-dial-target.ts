@@ -17,7 +17,9 @@ export function resolveSharedDialNumber(
   configuration: string | undefined,
   region: LobbyPhoneRegion,
 ): string | undefined {
-  if (!configuration) return undefined
+  if (!configuration) {
+    return undefined
+  }
 
   try {
     const lines = JSON.parse(configuration) as Partial<

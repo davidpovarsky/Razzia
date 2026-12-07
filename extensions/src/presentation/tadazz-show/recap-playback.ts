@@ -36,6 +36,7 @@ export function recapPageAt(
   const page = Math.floor(
     Math.max(0, elapsedMs) / (Math.max(1, durationMs) / count),
   )
+
   return repeat ? page % count : Math.min(count - 1, page)
 }
 
@@ -65,7 +66,9 @@ export function createRecapPager(
   const currentElapsed = () => elapsed + (paused ? 0 : Date.now() - anchor)
   const schedule = () => {
     cancel()
+
     if (!active) return
+
     const current = currentElapsed()
     const nextPage = recapPageAt(
       current,
@@ -73,15 +76,19 @@ export function createRecapPager(
       playback.durationMs,
       playback.repeat,
     )
+
     if (page !== nextPage) {
       page = nextPage
       onPage(page)
     }
+
     if (paused || pages <= 1 || (!playback.repeat && page === pages - 1)) return
+
     const pageMs = Math.max(1, playback.durationMs) / Math.max(1, pages)
     timer = setTimeout(schedule, Math.max(1, pageMs - (current % pageMs)))
   }
   schedule()
+
   return {
     get key() {
       return initial.key
@@ -91,6 +98,7 @@ export function createRecapPager(
     },
     update(next) {
       if (!active || next.key !== initial.key) return
+
       playback = next
       anchor = Date.now()
       elapsed = recapElapsedMs(next, anchor)
@@ -99,12 +107,14 @@ export function createRecapPager(
     },
     pause() {
       if (!active || paused) return
+
       elapsed = currentElapsed()
       paused = true
       schedule()
     },
     resume() {
       if (!active || !paused) return
+
       anchor = Date.now()
       paused = false
       schedule()

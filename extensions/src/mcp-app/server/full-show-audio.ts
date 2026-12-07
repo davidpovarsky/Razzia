@@ -191,6 +191,7 @@ export function projectFullShowAudioV3({
       ) {
         setting.url = `https://tadazz.com${setting.url}`
       }
+
       admitAudio(setting.url)
     }
   }

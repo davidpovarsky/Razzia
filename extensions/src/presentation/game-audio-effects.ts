@@ -63,10 +63,13 @@ export function resolveGameAudioEffect({
   const local = (sceneEffects ?? cardAudioCues?.effects)?.[
     normalizedName as SoundEffectId
   ]
+
   if (local?.mode === "mute") return { volume: 0, loop: false }
+
   if (local?.mode === "custom" && local.url && isSafeMediaUrl(local.url)) {
     return { url: local.url, volume: local.volume, loop: false }
   }
+
   const phaseCue = name.startsWith("phase-")
     ? normalizedName
     : SOUND_EFFECT_CUE_IDS[normalizedName as SoundEffectId]

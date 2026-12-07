@@ -2,6 +2,7 @@ import type { OriginalThemeId } from "../../core/show-themes/original-theme-fami
 
 /** New art is an explicit version, never a visual mutation of pinned 1.0 rooms. */
 export const APPROVED_THEME_VERSION = "1.1.0"
+
 export const APPROVED_THEME_IDS = [
   "royal-quiz",
   "neon-arcade",

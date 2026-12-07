@@ -1,574 +1,879 @@
 {
-  "schemaVersion": 1,
-  "createdAt": "2026-12-07T07:33:11.739314+00:00",
-  "publicParent": "93e2b7e98f01a5a4f5d50af89efe6341887c948c",
-  "reviewedSourceSnapshot": "62f4aa286c5157ad07ab980960fbc0ffccd9157c",
-  "runtimeSource": "37f511f20fa5d967a3daec0fc0a0b99a309a44d1",
+  "schemaVersion": 2,
+  "createdAt": "2026-12-07T11:41:47.561176+00:00",
+  "publicParent": "dbbe8ea420be184e501a0255a89b10369c23c72e",
+  "reviewedSourceSnapshot": "be841368a9009372c06512b443e815e58f51ccd4",
+  "sourceDeltaFrom": "62f4aa286c5157ad07ab980960fbc0ffccd9157c",
   "method": "Exact reviewed source file bytes projected into standalone public checkout; private objects and ancestry not imported",
   "sourceRoots": [".github/", "extensions/", "packages/", "scripts/"],
+  "explicitRootFiles": ["oxlint.config.ts"],
   "sourceFiles": [
     {
+      "path": ".github/workflows/ci.yml",
+      "sourceGitBlob": "b628be97e1c6b0973750fe33f96a6c316de68560",
+      "publicParentGitBlob": "59a01b9cc0cc41de82b208a77ede682d8b1d524a",
+      "bytes": 31503,
+      "sha256": "ebeb2bb16a730e1f69aa366228817d80d98f87912493565fd4f2307a14574d2c"
+    },
+    {
+      "path": ".github/workflows/tql-native-auth.yml",
+      "sourceGitBlob": "79b94ac17dbe5037b9c5026ca40604d45a08a468",
+      "publicParentGitBlob": null,
+      "bytes": 1463,
+      "sha256": "51fb6e29ca984315f653360140c3860d239d2535a908f86e068c4ace4217f273"
+    },
+    {
+      "path": "extensions/qa/site-fixture-server.ts",
+      "sourceGitBlob": "583c240cd21b1e40ea2a637bbf97692960528604",
+      "publicParentGitBlob": "27a0b64728133eb956831abf70117716f461b23e",
+      "bytes": 2991,
+      "sha256": "7821149969a4408c76f682aac094897beece3d9630802748cce398f4e896ec9e"
+    },
+    {
+      "path": "extensions/qa/tql-paused-lock-transition/README.md",
+      "sourceGitBlob": "3d6daf4b149bd5478c2f7832cd4ba3af10b9b12f",
+      "publicParentGitBlob": null,
+      "bytes": 2461,
+      "sha256": "8377c20a920402d92312c290032e5f683122b81a6a15bf1e2dfad2a3321567f5"
+    },
+    {
+      "path": "extensions/qa/tql-paused-lock-transition/browser-check.mjs",
+      "sourceGitBlob": "ae5ce0d13b1af0a9b0d6d317e0c86e853a5a5110",
+      "publicParentGitBlob": null,
+      "bytes": 15003,
+      "sha256": "de611c5a01ee07c52aa1aae62d7728bbb1581d3779d83044afe06b93695014b1"
+    },
+    {
+      "path": "extensions/qa/tql-paused-lock-transition/fixture.tsx",
+      "sourceGitBlob": "75f84b0783535eb5a5c6310b08d7d097096de248",
+      "publicParentGitBlob": null,
+      "bytes": 8470,
+      "sha256": "2d34c46e5dda131bde2a5e12abe207358f4f52822413d8022a2a541d0468ee13"
+    },
+    {
+      "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+      "sourceGitBlob": "2f07b20e990adc7aa86be124c88e633b3218a7af",
+      "publicParentGitBlob": "1368ff80e60fc0df46e1b578eda337370bcf4508",
+      "bytes": 26784,
+      "sha256": "947b618fe1fe61e3af540bc4c8b1a5e97852b512f0f5a7db6a98232ae879c462"
+    },
+    {
+      "path": "extensions/src/components/theme-builder/document.ts",
+      "sourceGitBlob": "588be794c867386c1fd4e21576ed6b5b31de25ae",
+      "publicParentGitBlob": "cf706e906b9204b5ee09b65c27f039ed2db322bc",
+      "bytes": 10339,
+      "sha256": "d48af781a2d188800a97dcc61a86ceacfba64ad6708d170642b8997b38bbc538"
+    },
+    {
       "path": "extensions/src/core/show-library/application-preview-build.json",
-      "operation": "M",
+      "sourceGitBlob": "8f331487ff3bb3b2538bd04314d2f84e72582d8b",
+      "publicParentGitBlob": "6b0d456abc4cea8c222663d63238c0d3239ec937",
       "bytes": 1754,
-      "sha256": "abf26aba38dc9f8ef006746a5d67f3b15ea573d1d807f2cfcb3afcb585b5f38a",
-      "gitMode": "100644"
+      "sha256": "3a2340dfbd32d110148433060f89d6f0ee7f72efd24ac700ee507f4edcb930e9"
     },
     {
-      "path": "extensions/src/locales/de/extensions.json",
-      "operation": "M",
-      "bytes": 68446,
-      "sha256": "2763988b42e17ce010893e963ac134b0c44c7668f7c9e07af37d79da26a33442",
-      "gitMode": "100644"
+      "path": "extensions/src/mcp-app/contracts/full-show-frame.ts",
+      "sourceGitBlob": "bf45b7f5ab0f583879f659e146f8437ec263c8f1",
+      "publicParentGitBlob": "7da764ba32e72f0d1cf4c83bede771ca4bb12123",
+      "bytes": 7216,
+      "sha256": "7f88f167b2cea9d9e3c581524aa8fc6dff44571a7fb070401b0b4295a79f14e2"
     },
     {
-      "path": "extensions/src/locales/en/extensions.json",
-      "operation": "M",
-      "bytes": 63296,
-      "sha256": "dd05636f97aa667e3995d79434247709242641f17c2f40e9abe79476324333a8",
-      "gitMode": "100644"
+      "path": "extensions/src/mcp-app/first-party/oauth-protocol.ts",
+      "sourceGitBlob": "d5096b9a521aa96f44d4f0c865751f1cc7973508",
+      "publicParentGitBlob": "8b297c66bf1f6e6d600e26fbe48623f8c035efd7",
+      "bytes": 21013,
+      "sha256": "4749b23050b97a7d9d8b736a7b74bab45c650759f00cab6373ec5ca27495483a"
     },
     {
-      "path": "extensions/src/locales/es/extensions.json",
-      "operation": "M",
-      "bytes": 69158,
-      "sha256": "a71d86169013d9e0928cfd8105e475740a6ba870c45f34020ab80f2f87ac9822",
-      "gitMode": "100644"
+      "path": "extensions/src/mcp-app/native-host/host.ts",
+      "sourceGitBlob": "af38b8c64addea9e7ce59b099c44807f8dbe745f",
+      "publicParentGitBlob": "2eb65c1b5a3deccb7212094661cb64290ffb5851",
+      "bytes": 17469,
+      "sha256": "2baae424d30f7ba1ece17a20799e8b28658ccc7ca0ff9e572d9c3350b1e9b038"
     },
     {
-      "path": "extensions/src/locales/fr/extensions.json",
-      "operation": "M",
-      "bytes": 70367,
-      "sha256": "231d37646306c908be85f3552588f3764dab8996522b1f2f834ccf0e36a0fdbe",
-      "gitMode": "100644"
+      "path": "extensions/src/mcp-app/native-host/node-bridge.ts",
+      "sourceGitBlob": "e8ba7f31cace7fbda11e82dc711ed16bf08be6cf",
+      "publicParentGitBlob": "8c68ffe60bd7a97509c1406654f23a763ab51877",
+      "bytes": 9641,
+      "sha256": "01b26dbe4256d528386b45c20452e056dabb16d6721d6585cc019c21b1f5ac23"
     },
     {
-      "path": "extensions/src/locales/he/extensions.json",
-      "operation": "M",
-      "bytes": 80029,
-      "sha256": "849318fae813b61fadf005dc2a351de400cb82a6874df1362fbd8cf687b64991",
-      "gitMode": "100644"
+      "path": "extensions/src/mcp-app/server/full-show-audio.ts",
+      "sourceGitBlob": "dc719f5b0b648e93013778518ff42db10906fac4",
+      "publicParentGitBlob": "e47ea14b5c298cf833a28736a363cbee33994b46",
+      "bytes": 6000,
+      "sha256": "ca2a6e3f2d7e3157010ae2f1b432ca4122facba4738370321c5efbddbbd4c161"
     },
     {
-      "path": "extensions/src/locales/it/extensions.json",
-      "operation": "M",
-      "bytes": 67989,
-      "sha256": "d21a0bade50ef1607fb3ee57fe939aeabba1e19ba24a95d341e98c07ab7817aa",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/answer-image-layout.ts",
+      "sourceGitBlob": "fe7f29ff6c97959d1666a4763d83102ec59747db",
+      "publicParentGitBlob": "478e1c3bf169b009fda89482e6cb826f681b70ae",
+      "bytes": 788,
+      "sha256": "634e789a244446aecaf492186f554c59b898019e8919878a38d2a1067305a1f6"
     },
     {
-      "path": "extensions/src/locales/ja/extensions.json",
-      "operation": "M",
-      "bytes": 76461,
-      "sha256": "ec8dd2fcebd4b35e503f333d564d764cb9c231433d4f8ab6e3cc6511078f81af",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/audio-cue-player.tsx",
+      "sourceGitBlob": "78a44d4d1f92a3a48765ece0afc2135a1b034241",
+      "publicParentGitBlob": "4f8fa1a9cea067ec0ccbe7facb432ef1e6baa334",
+      "bytes": 63945,
+      "sha256": "7e043d0203da017a6e38f282656b0df4b5443d7d2c500ea1590885501db927c2"
     },
     {
-      "path": "extensions/src/locales/tr/extensions.json",
-      "operation": "M",
-      "bytes": 67758,
-      "sha256": "da5f09c985f840fc05e9e187503953780acf6bb50fa09d952c93fdc2b2049b6a",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/family-mixup/FamilyMixupScene.tsx",
+      "sourceGitBlob": "9c489c11a298ed26c2b84e3c639d82197baa7b4d",
+      "publicParentGitBlob": "81c62f656b4896422c4dd8475abcf94e5c5990f4",
+      "bytes": 27527,
+      "sha256": "a2b4ca4d1d0ea7f90c68374737b784a2fe21600080f7443ff4e0391bc4b6441b"
     },
     {
-      "path": "extensions/src/locales/vi/extensions.json",
-      "operation": "M",
-      "bytes": 76111,
-      "sha256": "a1a5eb118217eeea8137abc187e21a7327e3de0c68cb9f243f63e8ae2b51e2cc",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/family-mixup/leaderboard-reveal.ts",
+      "sourceGitBlob": "5deadb66e9cc284ac07c02c05ebd8d7215c9064b",
+      "publicParentGitBlob": "3b762323b9b3839e377e3cde1eb741f9f3c275b7",
+      "bytes": 1744,
+      "sha256": "25bcd887e7cb05dbd482d7b97f09b43ca282196ddff1e00b2f7943bee7ca6afd"
     },
     {
-      "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
-      "operation": "M",
-      "bytes": 65083,
-      "sha256": "a9c6be262b544dc53e0c786c49286af1a39e17a863178dbdfe625d016421c724",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/game-audio-effects.ts",
+      "sourceGitBlob": "337d7b4693f2aa2038f77ea6cbfc3cb0a11a87f1",
+      "publicParentGitBlob": "c709dab086d7112e06729815757a344bbe710dee",
+      "bytes": 4630,
+      "sha256": "2c13ba3798dd591ecdfff2819ced62ad39fcbb7c65718d4efebd081ad5d0a3fa"
     },
     {
-      "path": "extensions/src/server/game/authored-coordinator.ts",
-      "operation": "M",
-      "bytes": 1546,
-      "sha256": "392512efd451ef1ee75ed4e88aa2b7bc359e4126620a0163ac925fdf11e5637e",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/index.ts",
+      "sourceGitBlob": "1aa4f29f355490ded757ae9c9c020c822a0da737",
+      "publicParentGitBlob": "0b1a092723b8d9c282843c566cea1d938559d76e",
+      "bytes": 3705,
+      "sha256": "5cc6d7bf5535123f3a9fc0dedaa72999dd3ff4bce893e5cad26b3956052cb0f2"
     },
     {
-      "path": "extensions/src/server/game/session.ts",
-      "operation": "M",
-      "bytes": 37829,
-      "sha256": "d2b3250a868a5f67cfdaf184b2129cccf7ea52191dc0a08282eb220ee4561209",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/original-themes/approved-theme-contract.ts",
+      "sourceGitBlob": "a8d0740947ddbc19fa4f7d5c3329b169f6612958",
+      "publicParentGitBlob": "29dfd4b8b5c557ba90bab2ccc47058b2eb588f0f",
+      "bytes": 997,
+      "sha256": "17eaf9fd81ef6b52bc29bf4a4dafb4e612ac6a514188e519e44d2caff1cd430e"
     },
     {
-      "path": "extensions/src/server/game/studio-show-coordinator.ts",
-      "operation": "M",
-      "bytes": 19040,
-      "sha256": "d8b7f80ebb10bf071fc22ca283d7d8bb732dc8111a99de3dec95491ed49c46e2",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/original-themes/approved-theme-motion.ts",
+      "sourceGitBlob": "5d5e490e1777b79e56e91fab66c88daf6addb55b",
+      "publicParentGitBlob": "c069684a452b02fa5147ea226c4877e0ef3a7c4b",
+      "bytes": 5351,
+      "sha256": "b5a85f4f5ffdbcb62cb9b1125a88f6e22997cbf17459534f984ecb951e536475"
     },
     {
-      "path": "extensions/src/server/game/tql-authored-result-hold.test.ts",
-      "operation": "A",
-      "bytes": 5671,
-      "sha256": "6e956481d71ff66acb1ba4db4a1f5fe439b9114781d9f55cf6bf6d447e338182",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/package-runtime/reveal-clock.ts",
+      "sourceGitBlob": "b59cecb2402ded8082764f1d652ff211407e263f",
+      "publicParentGitBlob": "525d748aceb4db47d7e44326d62da45393d6f498",
+      "bytes": 5062,
+      "sha256": "b9fb5036b9bef02910bdc75f843dcce42f3899e4836508a7c71804d596cf6705"
     },
     {
-      "path": "extensions/src/site/components/game-preview/account-provider.ts",
-      "operation": "M",
-      "bytes": 11105,
-      "sha256": "a57a179356750ec4a01398083349079b938078275e6ba5d87285a1f52d88de68",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/package-runtime/use-package-reveal.ts",
+      "sourceGitBlob": "8ed2f656a5721730b049d697a6482220f6e61c37",
+      "publicParentGitBlob": "8f4241bd1e8c9d859e5b5596b88e2e7b1f9c6710",
+      "bytes": 5170,
+      "sha256": "e9037667d3ec9c2392df06fe973a291f43718de223df3e7a5509e7e7657226b4"
     },
     {
-      "path": "extensions/src/site/components/game-preview/application-session.ts",
-      "operation": "M",
-      "bytes": 24798,
-      "sha256": "5c9d5dd6ad34146aeb940d8c51b65e70128d28604cf12f60f004f6c3182ad52b",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/room-join/contract.ts",
+      "sourceGitBlob": "89f7b27ad5608889da2f643176bc71c9a4f7441c",
+      "publicParentGitBlob": "294a40a188e1dd468cce44ef33bc77ff461621ee",
+      "bytes": 6417,
+      "sha256": "24b9c5fcfd88d5c860bf03e47cad769c4129b38740e2a7c5f58a0ffcd4ce9fc4"
     },
     {
-      "path": "extensions/src/site/components/game-preview/game-preview-surface.tsx",
-      "operation": "M",
-      "bytes": 23935,
-      "sha256": "9d5ca458edd2c969246f83ace3bf55e3d43a9994c4f695a0e4e579525979b193",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/room-join/live-players.tsx",
+      "sourceGitBlob": "b865076020edb9b6d618cc22d068f2c8fcd796e1",
+      "publicParentGitBlob": "48641581abf6231090201b57252de6ba5fbc0ca8",
+      "bytes": 3457,
+      "sha256": "2e572195ff6ce6922d7878f22ead0f7f26813aade26f755dadc355cdbc64352e"
     },
     {
-      "path": "extensions/src/site/components/game-preview/managed-client-provider.ts",
-      "operation": "M",
-      "bytes": 2813,
-      "sha256": "c971f5ac25f3d3788375e555e509029c458e1929591940a6e2c6ba17f0e327c8",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/room-join/view.tsx",
+      "sourceGitBlob": "b5fe0ec0c92c39718ae417998d50dd04f0464d38",
+      "publicParentGitBlob": "9d678e5a344ef2a2808b82f971b6b68668f0803e",
+      "bytes": 5375,
+      "sha256": "c82d0013bf0c73e5b0fc873f68a468046e7c51e4563959cff1ae74cc9c0b8d6e"
     },
     {
-      "path": "extensions/src/site/components/game-preview/preview-dismissal.ts",
-      "operation": "M",
-      "bytes": 676,
-      "sha256": "a79afa0af4d87e208c3e6faa10e46d5f4e9b318b90732988cb093eac99c21a9f",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-library-preview/live-editor-stage.tsx",
+      "sourceGitBlob": "45efb12c9dbd52066ff65b4c95e29dfd5e8b0a04",
+      "publicParentGitBlob": "c2ab6ad17cd1d2cbae0c8c2fa69f8b850aa8b099",
+      "bytes": 8074,
+      "sha256": "56fa6b40e47fd6b694e77ba64feb665b36a862e8f84612d5393400e83ce2277a"
     },
     {
-      "path": "extensions/src/site/components/game-preview/public-provider.ts",
-      "operation": "M",
-      "bytes": 4148,
-      "sha256": "21fd020354671f536b785e78e78fa6148422fa8f5c76f69a4650b446c552b4ec",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-library-preview/native-room-panel.tsx",
+      "sourceGitBlob": "9e97becfbcf4e298b3eaecfcb38f111895d0c2a3",
+      "publicParentGitBlob": "f449d5436cb2a82d553589206c727103d7fe61cc",
+      "bytes": 16892,
+      "sha256": "67116b02bd30724ffbba1450c0b5c26a0e420c695747baf2cf32cbf128752d3c"
     },
     {
-      "path": "extensions/src/site/components/game-preview/session-owner.ts",
-      "operation": "M",
-      "bytes": 8453,
-      "sha256": "5cd5705002c221c65728162335aff7f5edecbba9f6582b9c8450eff61f75c170",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-library-preview/preview-sample-scene-data.ts",
+      "sourceGitBlob": "e9f177d9e8443bc7da2bcb4365b96045cde10d45",
+      "publicParentGitBlob": "4cc5ed8c02cc6a6f7ce40fbe945e6a0676b3c5ad",
+      "bytes": 1116,
+      "sha256": "4ad0d62bd1a7cd1f65b2f4f817d6098887827bb1933d8ffe56ae08e1707218db"
     },
     {
-      "path": "extensions/src/site/web/account/AccountGateway.tsx",
-      "operation": "M",
-      "bytes": 22061,
-      "sha256": "faa81cdead519570b1e1975af7943ea5abdcb837155e6b48163f5fe69a0b3d96",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-library-preview/studio-preview-admission.ts",
+      "sourceGitBlob": "3651f3187f36ba0873164117029acd59026cfea7",
+      "publicParentGitBlob": "11e3f6f93aa50b81191f06140424765971610880",
+      "bytes": 8402,
+      "sha256": "1b3369d09b1731d70effee50c2f2ca59b12e30ffc2ff4fc6aa3def9ecefa69df"
     },
     {
-      "path": "extensions/src/site/web/account/social-login.ts",
-      "operation": "M",
-      "bytes": 1213,
-      "sha256": "a45f114ca405d47009f6915442bb2db385080c56ef5bde1a6373cf0fabdeaa44",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx",
+      "sourceGitBlob": "e9dfc135649094bfc8da72fddb5f653ef2fcdbee",
+      "publicParentGitBlob": "2314db2602600a8de8b438064d8c27f37dc448a4",
+      "bytes": 1787,
+      "sha256": "73406069a3202bfec14fee4825602d193595da2ea7cebb844662efb9aefc0533"
     },
     {
-      "path": "extensions/src/site/web/activity/ActivityIntelligence.tsx",
-      "operation": "M",
-      "bytes": 50720,
-      "sha256": "1a4b10337e838746b02d109859eb8fd8206e514337a2edee9d7545440acda80c",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-themes/context.tsx",
+      "sourceGitBlob": "2e16c7a42005b7404ed4e9caf878160d785f4147",
+      "publicParentGitBlob": "a3ddc6ed724acaaa7384e712686c3f456c9110e1",
+      "bytes": 6815,
+      "sha256": "9cf503a98bbbdc90808b1cc9814c96b7bf2478c332bea6f335ef9f68caac49d2"
     },
     {
-      "path": "extensions/src/site/web/activity/ActivityPrivacy.tsx",
-      "operation": "M",
-      "bytes": 9110,
-      "sha256": "9fd384d509c7bc505d1d1ec9c735f1186c02c85da9cfd0036317bcb223efe3c2",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-themes/element-style.ts",
+      "sourceGitBlob": "df0c64105a5ae80628bfb3abe3d619099f748823",
+      "publicParentGitBlob": "4ceba9e841353df99efc35de6529fe5074e495c6",
+      "bytes": 5239,
+      "sha256": "6b82047d035c66998143ea22f9f836ac309dcc2e58402664ed2595b7f605a3e1"
     },
     {
-      "path": "extensions/src/site/web/activity/activity-api.ts",
-      "operation": "M",
-      "bytes": 6026,
-      "sha256": "8d54dee98ec913c099955d844d908804f8854ae816ba2663be0adfbfbd1827ec",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/show-themes/scene.ts",
+      "sourceGitBlob": "0e1f7ee9621e4eba0cf6fb7f719e206822677de9",
+      "publicParentGitBlob": "67ce3eb9043d373aefcd2c4c46092b8bca90d3f9",
+      "bytes": 2946,
+      "sha256": "8ad346b4c78fb44bce760d18b427b3846b5d8788203eba6ac87b8f6770927ec8"
     },
     {
-      "path": "extensions/src/site/web/activity/browser-error-metadata.ts",
-      "operation": "M",
-      "bytes": 3207,
-      "sha256": "1bbb79a4f262c9e7357d81a34371bbaaad5dbe47e05637180f1a2bb48b98a2a4",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+      "sourceGitBlob": "adbd3d3c0524d4c9b6119d77799ab585ee6eed8e",
+      "publicParentGitBlob": "9a090b38c2ebbbf69fb014ab95ff21a538107e81",
+      "bytes": 8243,
+      "sha256": "89299a55cfd4e931cafc730911b83181cd63cfd6a82997fc86308b28aa2c8fa0"
     },
     {
-      "path": "extensions/src/site/web/activity/browser-telemetry.ts",
-      "operation": "M",
-      "bytes": 10148,
-      "sha256": "e94f9aab41aac74bc65d925cafb72131a24fee87b4e06bee857b2129809d07e4",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+      "sourceGitBlob": "887c3c0be0c1281d343a15eb9f0f2377a1c23625",
+      "publicParentGitBlob": "e714142069485a4329b8be9275a55b031f0c212c",
+      "bytes": 3006,
+      "sha256": "013d7c8395f3f57803238b3d7c64b21fcc7c4908c702a232fb571210c4d57f10"
     },
     {
-      "path": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
-      "operation": "M",
-      "bytes": 37406,
-      "sha256": "027a9708cf3222b5875237dcc9a4d4cce52329b14975a6a7b680138caa34a7aa",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "sourceGitBlob": "49fb4ad9b34187fa5ac49e7f131dc018d707bad9",
+      "publicParentGitBlob": "0c1c669c243f312d912424729b46417df1c45cfd",
+      "bytes": 20920,
+      "sha256": "24b4f2acf50d06fbd9385bbcb92b65e7ff9d032540c0578a9a44ff5bb4a7bacc"
     },
     {
-      "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
-      "operation": "M",
-      "bytes": 9270,
-      "sha256": "cd99260f3ac197934202dd605e246d140bfe762e5181ea75eef2dafd28addeae",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/tadazz-v4/live-playback.test.ts",
+      "sourceGitBlob": "436826af9c7a9223a02832d8edb0160ea8446a15",
+      "publicParentGitBlob": "c09f758206cccdcad4ee80b281de52c9afe84c1b",
+      "bytes": 7293,
+      "sha256": "947a8b67c9e0c9bd357c5d30a32926d1e9e3b8d4e22936126ec3210ddcd2fc0d"
     },
     {
-      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
-      "operation": "M",
-      "bytes": 23955,
-      "sha256": "a1f37fcc0a7feb4904dd22553d0c8bea0460899ca9565609dd52a597f0abd0ca",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/tadazz-v4/live-playback.ts",
+      "sourceGitBlob": "c3acf09d033f73b8df1edb00e980cf8676705246",
+      "publicParentGitBlob": "799e9fefd17460b093b7a3630480e76fa40e18bb",
+      "bytes": 2799,
+      "sha256": "9cfa58b0a4a7b7582d6d3d16c6d0e6a26b4206eadef991d9620ef73dbfc8412b"
     },
     {
-      "path": "extensions/src/site/web/marketing/OccasionCards.tsx",
-      "operation": "M",
-      "bytes": 1914,
-      "sha256": "3193aaf7a736c00e3c8814dbfba1b3e07a279cbb966b5a558a1675508d22655a",
-      "gitMode": "100644"
+      "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+      "sourceGitBlob": "ce6dcc84b09c3e94f01305ccea84e52e9482c802",
+      "publicParentGitBlob": "46cd060c244cee699b480cb81709bf2e45649022",
+      "bytes": 58274,
+      "sha256": "813e5a717b5c7f88254dde04422047587308057d95cd0e90c4d113cd89450358"
     },
     {
-      "path": "extensions/src/site/web/marketing/catalogue-authored-sequence.ts",
-      "operation": "M",
-      "bytes": 1284,
-      "sha256": "638837b3d21f080aa9cc2655ffc74e877fa586300e5cbfc3d0f4c302d72cd531",
-      "gitMode": "100644"
+      "path": "extensions/src/server/api/account-preview-source.ts",
+      "sourceGitBlob": "5f8f37da94018ffff90c916de044a1065dff4f79",
+      "publicParentGitBlob": "15af0aaf22cd1b2ca39e8701f54ee757d5fdfe33",
+      "bytes": 11043,
+      "sha256": "785a44b181a4a55372432027f3c1feda3393007c723fd3728ef97359d981806c"
     },
     {
-      "path": "extensions/src/site/web/marketing/use-catalogue-audio.ts",
-      "operation": "M",
-      "bytes": 4639,
-      "sha256": "732cc6607112195e664366a1d2079c7eea5756a97554418224ace7cd8556c27b",
-      "gitMode": "100644"
+      "path": "extensions/src/server/api/routes.ts",
+      "sourceGitBlob": "48b52611bd88c1260c850e46f9f068bbc362e815",
+      "publicParentGitBlob": "bad15956d7431581c164c1125ddb26dcdd3b3e16",
+      "bytes": 26931,
+      "sha256": "36576bd07765730d933d136e65dc39b19a1e2e2f73df852aa5eff5e8c4c97743"
     },
     {
-      "path": "extensions/src/site/web/shared/SupportChat.tsx",
-      "operation": "M",
-      "bytes": 4521,
-      "sha256": "f2a798c8a180fdf85dcec9d15e06c47734b39c3cb1c137f5e809228140ce171a",
-      "gitMode": "100644"
+      "path": "extensions/src/server/billing/checkout.ts",
+      "sourceGitBlob": "32d22959d5863d6c01d8cc46ef94e924caa483cf",
+      "publicParentGitBlob": "ee6267531956eb84dd6c4fc7cca12866f8b0ca15",
+      "bytes": 5607,
+      "sha256": "839e9a2240ff6c2d0802834a5b067c46ca305a0e8c559e09fb90d757eeb6cc43"
     },
     {
-      "path": "extensions/src/site/web/shared/support-chat-policy.ts",
-      "operation": "M",
-      "bytes": 1973,
-      "sha256": "68ae65d11bd959848425cccff9dd904ac0ada8ddfc5becc0ad2e08e4865a2cbd",
-      "gitMode": "100644"
+      "path": "extensions/src/server/billing/entitlements.ts",
+      "sourceGitBlob": "066163d96cdac6947653818ccf50259aaec1328f",
+      "publicParentGitBlob": "8e11f34bc0e86b9a3b6d97317c3adeaa617664ab",
+      "bytes": 8260,
+      "sha256": "fd11e25c833de9c09eee0a54a1ce9360703f56d92c0f7e6955a9a096dabbb4b8"
     },
     {
-      "path": "extensions/src/site/web/studio/EventLicences.tsx",
-      "operation": "M",
-      "bytes": 6030,
-      "sha256": "7413a9a442998c70420492b9ad59402eb0c91a9b4827808dfa2844e23eaa63a9",
-      "gitMode": "100644"
+      "path": "extensions/src/server/billing/event-licence.ts",
+      "sourceGitBlob": "b4ae8a3f362538ea035ed60cb39399ae390782c2",
+      "publicParentGitBlob": "0a1d3f1cca566530bfe33696807a5f4f504f77dd",
+      "bytes": 627,
+      "sha256": "99149ce6ac168212bb772835c10fbb7b307972026c6fe5c46d20e73be15cc4d7"
     },
     {
-      "path": "extensions/src/site/web/studio/Studio.tsx",
-      "operation": "M",
-      "bytes": 29405,
-      "sha256": "4b34a7c0852d66bb6677868c4c69e4272a1cbecd6d7c031eb704d39ffbe029f3",
-      "gitMode": "100644"
+      "path": "extensions/src/server/billing/grants.ts",
+      "sourceGitBlob": "c951af40aa7884fe471bb73042969f281fd74d30",
+      "publicParentGitBlob": "acc3f4e36c05b9e8d5d516569b1305eefe970f52",
+      "bytes": 4891,
+      "sha256": "1021ee1fb611ec65126b0a913d9cd89a6cfb4fed853fd3b6f2788e6ee2ee259a"
     },
     {
-      "path": "packages/e2e/tests/cinematic-video-overlays.spec.ts",
-      "operation": "M",
-      "bytes": 79404,
-      "sha256": "832769a62c064803e46eb86b46834cf2f8c66005711c67204f71aeee37169a7f",
-      "gitMode": "100644"
+      "path": "extensions/src/server/billing/maintenance.ts",
+      "sourceGitBlob": "0765344968837ec125f908f54921ed7f80455337",
+      "publicParentGitBlob": "b52f7551ad0aa51506f8c6d14b9f6af974d80483",
+      "bytes": 1554,
+      "sha256": "3b81d3e72065881d352262a21be01e455f794ead6c42e9b19eb8485246a183d1"
     },
     {
-      "path": "packages/e2e/tests/editor.spec.ts",
-      "operation": "M",
-      "bytes": 18990,
-      "sha256": "1a566bff636a6aa76796477a31f74c792e39d02b99b86b9513d869836b7f8429",
-      "gitMode": "100644"
+      "path": "extensions/src/server/game/audience.ts",
+      "sourceGitBlob": "24a3b9e0d0ab5c038cf1ce75e2396c23e0f3dcde",
+      "publicParentGitBlob": "cea15cf7f5c2248037bee6a9204390181f3247a8",
+      "bytes": 7231,
+      "sha256": "1f6cb65fd06e9279916f1bfd9a27306af92ed90292f097086c29d228e0e54faa"
     },
     {
-      "path": "packages/e2e/tests/media-appearance-stage-acceptance.spec.ts",
-      "operation": "M",
-      "bytes": 79717,
-      "sha256": "0e64757486c642f88c1acbfb601e759ce2e3165929be3ead7c9311f8bad634f0",
-      "gitMode": "100644"
+      "path": "extensions/src/server/game/extraction-contracts.test.ts",
+      "sourceGitBlob": "3e77e6fce50cb6620d2f3955a0a608ca2c47d9c8",
+      "publicParentGitBlob": "d7ce1f0c3914845f407d23506f087480473340a8",
+      "bytes": 10153,
+      "sha256": "8e64aea1dd374b5d1292af2dca3a54cfdc2b6f1cfbe13c23a8bcf407fb8593c8"
     },
     {
-      "path": "packages/e2e/tests/media-library.spec.ts",
-      "operation": "M",
-      "bytes": 6677,
-      "sha256": "3e1e278cecd2e6d886ef73b873545fd6c4cd392ae11dec29bde327c596fdde0a",
-      "gitMode": "100644"
+      "path": "extensions/src/server/game/phone-controller.ts",
+      "sourceGitBlob": "11a30de1b2fd8f176ccb10287f8d2640089bad2f",
+      "publicParentGitBlob": "8f9d093f10e0a5a1ca4fd16b1098d3d1911fcbd1",
+      "bytes": 20103,
+      "sha256": "69665ba2bdbd1ca64f3520736efab7637adbc84e3930737214c27322641e0778"
     },
     {
-      "path": "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
-      "operation": "M",
-      "bytes": 61923,
-      "sha256": "271cd8b7b1807e4533afdfc162144803c080c975e593723084a67ec4602a4151",
-      "gitMode": "100644"
+      "path": "extensions/src/server/game/roster/index.ts",
+      "sourceGitBlob": "e473fe7994d76d15831bf72f486117276c9d7d88",
+      "publicParentGitBlob": "c80b5532ce1a2cd18efc5217144eddb6651169e5",
+      "bytes": 6142,
+      "sha256": "35398ba123aa3f996a82fc0881c6c5dedf408b172c078701f926f55c8c89ba64"
     },
     {
-      "path": "packages/e2e/tests/wave1-card-editor-regression.spec.ts",
-      "operation": "M",
-      "bytes": 44800,
-      "sha256": "b67d68f0e08161816a05d876a5102f2626195fae1f2f224ab10c844b8f9f0a07",
-      "gitMode": "100644"
+      "path": "extensions/src/server/game/roster/presence.ts",
+      "sourceGitBlob": "86a722e55be087398e46bf0596e910ab31eec912",
+      "publicParentGitBlob": "3a8560dda6818a360026e95f695ef170b13c892b",
+      "bytes": 3145,
+      "sha256": "3c18ab2a1862539123ed2bab458e95764fa53f0f8fabe058554e101ff9237cc3"
     },
     {
-      "path": "packages/e2e/tests/wave1-completion.spec.ts",
-      "operation": "M",
-      "bytes": 15528,
-      "sha256": "748c1c71dea216812a0c447e22e0e62790913f74db98a34ef799ff23f4907af7",
-      "gitMode": "100644"
+      "path": "extensions/src/server/tql-disconnected-manager-delivery.test.ts",
+      "sourceGitBlob": "48e9d3933ee7d5093671e7b3ede88decf6858972",
+      "publicParentGitBlob": null,
+      "bytes": 14410,
+      "sha256": "dd81044d03b12fe339c9c427f1994c31d3a01ce8321c9395d805ef24707efffa"
     },
     {
-      "path": "packages/e2e/tests/wave1-show-import-acceptance.spec.ts",
-      "operation": "M",
-      "bytes": 26912,
-      "sha256": "154e1587c461e50780cbee0a08442d065ddedba4d4888bcdab3ea5312fb58f83",
-      "gitMode": "100644"
+      "path": "extensions/src/server/tql-fixture-shutdown.test.ts",
+      "sourceGitBlob": "089088305428b839a18588d002fe08bda1298f39",
+      "publicParentGitBlob": "a30d216a5a5f3b4ac1f0cb559e3bd269a936d727",
+      "bytes": 13857,
+      "sha256": "d89cd569c17ba83ffe092362a42ee3d28e123944dcf83b1ad1c89f1a0c6b5854"
     },
     {
-      "path": "packages/socket/src/services/game/tql-authored-result-phase.test.ts",
-      "operation": "A",
-      "bytes": 23931,
-      "sha256": "d29cae36762cd3d0cbb26f3849443101fcdba9c8ee3c7b5afc716775cbe4f5e2",
-      "gitMode": "100644"
+      "path": "extensions/src/telephony/aa-sip-runtime/aa-sip-adapter.cjs",
+      "sourceGitBlob": "ef08ed62a07e7face402be76a0c3d3fede62482b",
+      "publicParentGitBlob": "0928c65158eb876af693f895d9816c4031812d54",
+      "bytes": 13912,
+      "sha256": "e98e4b2b01dea85f04adf56641559abb507fd9e57775b2555eacc241f7dbc51b"
     },
     {
-      "path": "packages/web/src/branding.ts",
-      "operation": "M",
-      "bytes": 3846,
-      "sha256": "ce7f4e7f161c2d034f6713d765a6924ffdcec2fb96a674f9d2bf9aaa93cad57a",
-      "gitMode": "100644"
+      "path": "extensions/src/telephony/aa-sip-runtime/aa-sip-pilot.cjs",
+      "sourceGitBlob": "05c3e2b72a0d196c9f6f312a8b2789dfbe57fa0f",
+      "publicParentGitBlob": "02f62d8da353eb5744739f0f20acc32a38f046be",
+      "bytes": 7930,
+      "sha256": "d703594127e83f73ed6fa628df202ba9b7428d2ba45fac85eabb7aa8f40fec29"
     },
     {
-      "path": "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
-      "operation": "M",
-      "bytes": 30100,
-      "sha256": "4aea76cbb9cfb4f3149f05382715b78786e72bf6e31f3e4b63009bc476ba1844",
-      "gitMode": "100644"
+      "path": "extensions/src/telephony/aa-sip-runtime/tada-activity.cjs",
+      "sourceGitBlob": "f1a4e8e05a22964271b5b5f62847571d81b0beee",
+      "publicParentGitBlob": "559769afccbc065ed0a0dc855d7098f90c3d8bf3",
+      "bytes": 1010,
+      "sha256": "25ab7afb6166103b09f60340a162464ec14c62373514d40b3ed89961e0b0f835"
     },
     {
-      "path": "packages/web/src/features/game/components/roster-phone-owner.ts",
-      "operation": "M",
-      "bytes": 586,
-      "sha256": "e2d850b1e55205896f18200641310128f0f88f3aa70a843125b4fdf449567b5d",
-      "gitMode": "100644"
+      "path": "extensions/src/telephony/aa-sip-runtime/tada-audio-logic.cjs",
+      "sourceGitBlob": "94d76ae0d147779dbcd79d2a5cd1474865f13d00",
+      "publicParentGitBlob": "3a5fdc7484b9a5f5953d532837272137b1ba3bf2",
+      "bytes": 6466,
+      "sha256": "76570fb95d5f2cbd2ceb393346c088999eb82d04b2e372ab61053eb0366240e0"
     },
     {
-      "path": "packages/web/src/features/game/components/states/Result.tsx",
-      "operation": "M",
-      "bytes": 1686,
-      "sha256": "0009187d7119ebb1f7246f0dea03f189fb1181a7c1e9961e820bec82e473f467",
-      "gitMode": "100644"
+      "path": "oxlint.config.ts",
+      "sourceGitBlob": "3f086b4ba8833240a24ae00ca410ea5f993215da",
+      "publicParentGitBlob": "a067b7a0b9d109e7092e7986fc532c6ad3dd4b38",
+      "bytes": 21153,
+      "sha256": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92"
     },
     {
-      "path": "packages/web/src/features/game/components/tadazz-show/result-playback-clock.test.ts",
-      "operation": "M",
-      "bytes": 4838,
-      "sha256": "b9e86a3dd4d1ac448d93b3b7744dbce64e166d56e89dcaa12c6a860757510444",
-      "gitMode": "100644"
+      "path": "packages/common/src/types/activity.ts",
+      "sourceGitBlob": "4471a9d7e1fd187f3119c61f269d575fd6e65774",
+      "publicParentGitBlob": "df8c71b9fb5152986bc4d18b46d4f07daef1f341",
+      "bytes": 7644,
+      "sha256": "7831cedc03fc55693858bc09bf6defcb5e4ada72219f11ddd5700f767e904cea"
     },
     {
-      "path": "packages/web/src/features/game/components/tadazz-show/result-playback-clock.ts",
-      "operation": "M",
-      "bytes": 2877,
-      "sha256": "48245e41a0e7e2eeb7c58e5405419e4f83a51fe87ebcf0e83a7aff85441fbc7f",
-      "gitMode": "100644"
+      "path": "packages/common/src/validators/activity.ts",
+      "sourceGitBlob": "32c15b2ee864076ef5438607dac12c1f44444e3b",
+      "publicParentGitBlob": "36ae6de2144f3d1e7b92ef1a98b6cd1516d8c90f",
+      "bytes": 14705,
+      "sha256": "8cc6251750aadc670ca8c4485f78f79d8f18a46e53065851a974ef566d118002"
     },
     {
-      "path": "packages/web/src/features/game/components/tadazz-show/use-result-reveal-ready.ts",
-      "operation": "M",
-      "bytes": 1264,
-      "sha256": "9596fab9dfbdb5a771ca1f627fe9a6cc8bbf5a4f1468bf2fc0cb45ff6a77ec92",
-      "gitMode": "100644"
+      "path": "packages/common/src/validators/quizz.ts",
+      "sourceGitBlob": "127f5e8db02651105752be315ec1a86379ef0810",
+      "publicParentGitBlob": "dad817ce92c6462f4f69bebe259258c79b573e1f",
+      "bytes": 4488,
+      "sha256": "b706b47cd9c26d4e7195329d68b0fe5ff3dd1d595977c2fdd2656e5fe2303b80"
     },
     {
-      "path": "packages/web/src/features/game/utils/player-presentation.ts",
-      "operation": "M",
-      "bytes": 1078,
-      "sha256": "2359905570b98108ec89f53360a54a77ae02cb1a7de605bcdd4382d26c3e9c0d",
-      "gitMode": "100644"
+      "path": "packages/e2e/playwright.login-bootstrap.config.ts",
+      "sourceGitBlob": "b04c5905c7c6eb75bbd063043b903840c253266c",
+      "publicParentGitBlob": null,
+      "bytes": 1422,
+      "sha256": "45dc152ff9a475ab3b07d5ddaa673c0a01cb7c4dc164f6db1cecce2a5ca23072"
     },
     {
-      "path": "packages/web/src/features/manager/billing/host-checkout-continuation.ts",
-      "operation": "M",
-      "bytes": 2363,
-      "sha256": "2676ef91e1493f8865d58ace8af642476b1ceac1318bbeb04db9742b278faf96",
-      "gitMode": "100644"
+      "path": "packages/e2e/qa/full-show-completion-reporter.ts",
+      "sourceGitBlob": "acfee76474114c5805ad07f4e2af7324e1feb5c0",
+      "publicParentGitBlob": null,
+      "bytes": 2997,
+      "sha256": "4d1e844e4573234009c6f1d9321a9c458f6d806fe32cd4ee41f7d62d45c1049a"
     },
     {
-      "path": "packages/web/src/features/manager/billing/index.tsx",
-      "operation": "M",
-      "bytes": 7583,
-      "sha256": "b54bc1cdcdb62147315099283658a552748765313d73a67c9d23b010b6f4fcf7",
-      "gitMode": "100644"
+      "path": "packages/e2e/qa/full-show-focus-observer.ts",
+      "sourceGitBlob": "4fe3de4d585ff36e497692f26d6e741083dff297",
+      "publicParentGitBlob": null,
+      "bytes": 8442,
+      "sha256": "5420458cc04c9b8bf1f5f0844d5f7edeac07e02e1695c2d3e141f3fe07c0cab2"
     },
     {
-      "path": "packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaMetadata.tsx",
-      "operation": "M",
-      "bytes": 1922,
-      "sha256": "4dbec7e5247cf480512ec67cce52e947a0d01749e7a4e5de17b44da0261f41b9",
-      "gitMode": "100644"
+      "path": "packages/e2e/qa/login-bootstrap-fixture.spec.ts",
+      "sourceGitBlob": "57d11f1c744c4af5d02738b1ee887c1659fa5246",
+      "publicParentGitBlob": null,
+      "bytes": 3411,
+      "sha256": "fd96bf44fad1563e2eb9b651e06498e9122e64974aca6572ba3354df8f9c85df"
     },
     {
-      "path": "packages/web/src/features/quizz/components/QuizzEditorSidebar.tsx",
-      "operation": "M",
-      "bytes": 7334,
-      "sha256": "df3f7d598d7a1f6214414bdd954f4307d418645034652560acb62bbe4eb96833",
-      "gitMode": "100644"
+      "path": "packages/e2e/qa/native-account-session-race.spec.ts",
+      "sourceGitBlob": "ee14c543cce2881ba36a7fda824a359aa5e3635b",
+      "publicParentGitBlob": null,
+      "bytes": 4666,
+      "sha256": "773865f13785fa215a15f45daf6bbc13356cf61b812e37097c3906da6d06aefc"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/show-theme-choices.test.ts",
-      "operation": "A",
-      "bytes": 6552,
-      "sha256": "7854c19b7040645d7c2d36ac0daccd010d0acc00d65bc0c04ba25c85e3e3f034",
-      "gitMode": "100644"
+      "path": "packages/e2e/qa/real-guest-response-gate.ts",
+      "sourceGitBlob": "7cd5aaf8eab1301f5208ad5033229c39511b99e1",
+      "publicParentGitBlob": null,
+      "bytes": 5055,
+      "sha256": "4fe387825d9707c437869ffbf29d3aac57de42a6c2b0038a631cfd10f878d0c8"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/show-theme-choices.ts",
-      "operation": "A",
-      "bytes": 1894,
-      "sha256": "4081fcc6210e2743c2430dc3d24cce9f5eab4dffee1070ce8bae5e29140520e4",
-      "gitMode": "100644"
+      "path": "packages/e2e/qa/session-response-observer.ts",
+      "sourceGitBlob": "8b02a1aa6fb5de85a11e0ede8092c43631759768",
+      "publicParentGitBlob": null,
+      "bytes": 2477,
+      "sha256": "93e644e29614e2b7f30f46d9367611d885de358e26332c3e57d75c1904e21f43"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
-      "operation": "M",
-      "bytes": 26741,
-      "sha256": "27ea903f1bff2a066f283ec8e542cdb5b49d8e9cb3aa493ac7e6bb29ca03e84e",
-      "gitMode": "100644"
+      "path": "packages/e2e/utils/fixtures.ts",
+      "sourceGitBlob": "273318c759afdc8410e412b3642732b32b4c206a",
+      "publicParentGitBlob": "148659b0c7d66b57fe8bd9a0ed75042ccd18bc52",
+      "bytes": 1801,
+      "sha256": "3404816d103054f08b483391c8a3d687e2bd473901268f926d7440bff2928112"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/sound-pack-editor-model.ts",
-      "operation": "M",
-      "bytes": 7209,
-      "sha256": "cb7de355f7dfad00a7e75fc03f1b00987ade4e7d09f805db1f255cc4594d9a25",
-      "gitMode": "100644"
+      "path": "packages/e2e/utils/manager.ts",
+      "sourceGitBlob": "0bc3f812c74a2de29c9ab0349445d89cf777ba1c",
+      "publicParentGitBlob": "12dad214595ed2e483e63c5c7aad20d3157e5874",
+      "bytes": 3816,
+      "sha256": "b6e0e63ef8ed6c7eec3466b5aac8eaea91579aad42b5a6f9ea0a8dab3376e80f"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/studio-element-model.ts",
-      "operation": "M",
-      "bytes": 12808,
-      "sha256": "b8ea7cc4fdd9a85a09e1f3bd3f0276390a117e8410843cda4cbb3cec6f0ce9f2",
-      "gitMode": "100644"
+      "path": "packages/socket/src/api/activity-browser.ts",
+      "sourceGitBlob": "0796b24ee8edf115a4edf775fe18961829a621cc",
+      "publicParentGitBlob": "6806ec2d31e962e567786fb6528e9cee990fcee8",
+      "bytes": 5009,
+      "sha256": "6feaebee14d7ef81188683cf26776218ef45c56a567a845de9bae751b90d098e"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/studio-launch-page.tsx",
-      "operation": "M",
-      "bytes": 8479,
-      "sha256": "5f3964c03f7ad0f485bb2101ee721e8f619a0786459013f13b371be9d83d952f",
-      "gitMode": "100644"
+      "path": "packages/socket/src/api/activity-release.ts",
+      "sourceGitBlob": "f64beed96cd6b0edfaaa24229af080241dd94e16",
+      "publicParentGitBlob": "0fd912956745a4ba2bbdfb830dcded8ffde1f957",
+      "bytes": 2201,
+      "sha256": "1ab0baf11b2e9e0975065d5e0d662c6e6b8cea5681d971232a316af4ad3bcbec"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/studio-next-ui.tsx",
-      "operation": "M",
-      "bytes": 3286,
-      "sha256": "a620a8c4f769757606819095d8f38e833c732eafbd29d23f043887639e049073",
-      "gitMode": "100644"
+      "path": "packages/socket/src/api/activity/index.ts",
+      "sourceGitBlob": "8d4374b0baedb17d764553bc9fd5f898dfe79c39",
+      "publicParentGitBlob": "b13a5a7841a37e065963ca916921fc22df62c8ac",
+      "bytes": 21100,
+      "sha256": "b5ef47662b111ea3a44202bda870be3514abf0cc0b6e873c0a4bfd085d222e34"
     },
     {
-      "path": "packages/web/src/features/quizz/components/studio/studio-preview-source.ts",
-      "operation": "M",
-      "bytes": 9700,
-      "sha256": "48497d14addc967aed5da7c09d33df5071e5aa6e253baceaac047e4241385b3b",
-      "gitMode": "100644"
+      "path": "packages/socket/src/api/extensions/billing-routes.ts",
+      "sourceGitBlob": "74a5c9a9d3dca430d32035b6fc583d4f7f5c3ede",
+      "publicParentGitBlob": "59d6dd11ff97f77174a52303c23d4dbe1f2aa7e5",
+      "bytes": 9015,
+      "sha256": "f05ff6fc7223ea5aca1776a9ef8609299eea54ab2a96faf60322908e4b7ce2e7"
     },
     {
-      "path": "scripts/qa/ci_operator_packages.py",
-      "operation": "M",
-      "bytes": 30099,
-      "sha256": "48b32f8562a93d5f724440e4068953770644bd52a2ce93a57426fc1ee4af3be5",
-      "gitMode": "100644"
+      "path": "packages/socket/src/api/routes/managed-clients.ts",
+      "sourceGitBlob": "14aa72deb5b5573e37bc3f4cde60be7669cb9cdc",
+      "publicParentGitBlob": "0de49f6316e7c3ad97277ed098ba7ba5ad5d457a",
+      "bytes": 9970,
+      "sha256": "f7f7b3a71bdc2ea28b981849b22d7b2fa889b4a586eece43b7f2368b1b922279"
     },
     {
-      "path": "scripts/qa/operator_container_resources.py",
-      "operation": "A",
-      "bytes": 18826,
-      "sha256": "e82f20161b810102eff7c549719a9c54ecef63805af66a379ca3dc99ddae7913",
-      "gitMode": "100644"
+      "path": "packages/socket/src/api/routes/social-auth.ts",
+      "sourceGitBlob": "2fa0054edc9ac6f6c4f6a2b62a3b25aef3e498f2",
+      "publicParentGitBlob": "f3cdcd3a0ab28dc850b70f8c8c29b75e0c77afa1",
+      "bytes": 10620,
+      "sha256": "925db16d03b2d7b88f1aae5fdb83c1d5047876fb44a55fb43a8d48bd723ac95b"
     },
     {
-      "path": "scripts/qa/quality_lab.py",
-      "operation": "M",
-      "bytes": 15224,
-      "sha256": "36c9f9dc7fb05149d5051b86bbca1af8195f7cb454265e9f683faff43e46b0ea",
-      "gitMode": "100644"
+      "path": "packages/socket/src/services/activity-browser-session.ts",
+      "sourceGitBlob": "c4107682c10c0d259ce8b55e876db1ef28f0b9ff",
+      "publicParentGitBlob": "f823c67c5ef170b6c8a2bd93e5ae8982a0a847b9",
+      "bytes": 2164,
+      "sha256": "4b6ed6c97ff14fd7b15f81e23d72f9413d06988bc1cc903aa70722b2b84a1a7f"
     },
     {
-      "path": "scripts/qa/quality_lab_dashboard.py",
-      "operation": "M",
-      "bytes": 7206,
-      "sha256": "7c8cf3816a8ae9952ccc6f93cc84c91a3bf4c244a58670fb0f1ca2fdb24abd68",
-      "gitMode": "100644"
+      "path": "packages/socket/src/services/activity-directory.ts",
+      "sourceGitBlob": "8fe8a80c11b79580b982bd3901915ebb2e5c7b03",
+      "publicParentGitBlob": "a120c62ab512417ca67a8acd21bc201f48378845",
+      "bytes": 3326,
+      "sha256": "aab80082fc661c02e91f83676521f7210b71b0e25f82a31c35d8b5fe4641051e"
     },
     {
-      "path": "scripts/qa/test_operator_container_resources.py",
-      "operation": "A",
-      "bytes": 30481,
-      "sha256": "557755c3584c93e85e63f58a84440a30c1fa2ef62d069cffdfbf328636c3f7be",
-      "gitMode": "100644"
+      "path": "packages/socket/src/services/activity-geoip.ts",
+      "sourceGitBlob": "ed55941e9d5a86b9914a4df5e7df27924f00a59e",
+      "publicParentGitBlob": "9de410700e871430261f6294daa89ac126f94f54",
+      "bytes": 4421,
+      "sha256": "e168ac5ce2b8d5c3e1814b4098bf20ca0d83bbf2aea3eb3b8b3b4828e732e60f"
     },
     {
-      "path": "scripts/qa/test_quality_lab.py",
-      "operation": "M",
-      "bytes": 14527,
-      "sha256": "448e9f5c404131a56aa8a3d7e2ab8f70da0920dfe7d08d45b44c0ca4f6319786",
-      "gitMode": "100644"
+      "path": "packages/socket/src/services/activity-instrumentation.ts",
+      "sourceGitBlob": "4ed53c1077432c6ea8a9f1351323f070364ba4e8",
+      "publicParentGitBlob": "b3e4def7b5d9e3ef4de25f553c31990a309b1eeb",
+      "bytes": 5565,
+      "sha256": "4c4113fc59ea763f317ee4222f1fc57d24aeba9ad7c972cc4909d7f33016f8cb"
     },
     {
-      "path": "scripts/qa/test_seal_artifact.py",
-      "operation": "M",
-      "bytes": 16854,
-      "sha256": "d0b2c6f4770cc2dc27ae5d1962fc93e24a1bff9cd613ee52cc31fe815e58654b",
-      "gitMode": "100644"
+      "path": "packages/socket/src/services/activity-privacy.ts",
+      "sourceGitBlob": "bd23a6fc7758077e135eef202460b8a11b316489",
+      "publicParentGitBlob": "d061597db9909867ea6a07ef0facd6bfc4a7fa7a",
+      "bytes": 13552,
+      "sha256": "b6a350c3b44dcc34287af5556ba95fe9c29f8141ca081c059a430970aa6600c3"
+    },
+    {
+      "path": "packages/socket/src/services/activity-reconcile.ts",
+      "sourceGitBlob": "ec0ced4091b2910aa7d21c3445fa1e987d61646f",
+      "publicParentGitBlob": "f81850c239580d46b7b3b5ab8022255728c23662",
+      "bytes": 8972,
+      "sha256": "d7437cf442b08996a0ad05ef54028f3f21e4176059a2005ebaa910215805162e"
+    },
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "sourceGitBlob": "24435ccf02af3785732b2e00960833cd8035df76",
+      "publicParentGitBlob": "916efeddb21c376c8e117b0640304ceee15d579f",
+      "bytes": 47819,
+      "sha256": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e"
+    },
+    {
+      "path": "packages/socket/src/services/game/pilot-dial-target.ts",
+      "sourceGitBlob": "7c4da75d038155355cb9cc01f33bfe8c11c7fd56",
+      "publicParentGitBlob": "f87a218ea479fa957441d13e813d89a3d21b870c",
+      "bytes": 4387,
+      "sha256": "63938c6c3735ae030f8207f30f181842f8a22bc2298477e2623468a6906574f7"
+    },
+    {
+      "path": "packages/socket/src/services/managed-client-preview.ts",
+      "sourceGitBlob": "177e89b27c59b03e349dd9284fd246da60305680",
+      "publicParentGitBlob": "58e22d2c7eeaaba2a139089895d30bd4f25e7e75",
+      "bytes": 6416,
+      "sha256": "bf653023b5544209a4e78f543e125fed581ea1a7ea20d609236c615af341b7f3"
+    },
+    {
+      "path": "packages/socket/src/services/release-admission.ts",
+      "sourceGitBlob": "d62d17378f785a17ac780c1475fb10a3190155ab",
+      "publicParentGitBlob": "90b7ec7e0d6df52f94986af4f4ee328a265821da",
+      "bytes": 735,
+      "sha256": "c2b32d9cc709b0b78078dd0e54827870d073b10ac30bde8fd734ed94f430c79a"
+    },
+    {
+      "path": "packages/socket/src/services/social-identity.ts",
+      "sourceGitBlob": "66ff444de8abd727ef36bf2a854828f2eba21d6d",
+      "publicParentGitBlob": "de434904fc788573da0b7b8cbe1c6e7cc399ca29",
+      "bytes": 13522,
+      "sha256": "532e6335cd1213af76b0b320ef8824ece488f3347537c4cec2aca97fa0bf2b6f"
+    },
+    {
+      "path": "packages/socket/src/services/social-login-store.ts",
+      "sourceGitBlob": "18752c7bc8251655584ae898cd680b8a42f2d6db",
+      "publicParentGitBlob": "7eee709b02bbe7c845dad7bb4a2457d42c9a34bc",
+      "bytes": 10098,
+      "sha256": "1c45f916396d2cc2ef0d239ec0cf856e149b4784646b640c5d8d9e5513602f44"
+    },
+    {
+      "path": "packages/socket/src/services/stored-preview-package.ts",
+      "sourceGitBlob": "8595704cc06434619028cf584f603ffaef371540",
+      "publicParentGitBlob": "a46f88a9d384b7853f4022e8f6de22861b9a3f1a",
+      "bytes": 3811,
+      "sha256": "b250420cde57e8c8372544e732fc9dc0d031b38153e4ec708f05c5e411ddbdb4"
+    },
+    {
+      "path": "packages/web/src/lib/api.test.ts",
+      "sourceGitBlob": "cdab6c288986bee2c6ac4373738be3743afdecbb",
+      "publicParentGitBlob": null,
+      "bytes": 4215,
+      "sha256": "c096ab3676e8ca652d927333e2fec05c66df035a7fe46bee4677d115a8dc6240"
+    },
+    {
+      "path": "packages/web/src/lib/api.ts",
+      "sourceGitBlob": "c7ab10078cde59f5045c0d21bb129ea46bb25a4f",
+      "publicParentGitBlob": "21505206327fa16c980f471843817b41448995d7",
+      "bytes": 2468,
+      "sha256": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827"
+    },
+    {
+      "path": "packages/web/src/lib/session.test.ts",
+      "sourceGitBlob": "ecacf165ca497515ac313ccc46b79cdf8ab65194",
+      "publicParentGitBlob": "956c27c7c539071891608ea9ee1d0e367afac1da",
+      "bytes": 8544,
+      "sha256": "402a96b8cdc67804106e4cafde03d3d2fd7828722349854baafd1b838f77c2e5"
+    },
+    {
+      "path": "packages/web/src/lib/session.ts",
+      "sourceGitBlob": "c00f52032ead7da366d6c9b2b787f5ab14a68c08",
+      "publicParentGitBlob": "e9b614367a9c14b8e176576a8b514c889245e0e9",
+      "bytes": 3732,
+      "sha256": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b"
+    },
+    {
+      "path": "scripts/qa/capture_application_preview.py",
+      "sourceGitBlob": "95c2fdad5b287830d3223535daa3a45319ffda9f",
+      "publicParentGitBlob": null,
+      "bytes": 46806,
+      "sha256": "65fc1669f6947a9b5a1033005b56eebb4a177a1fe570d97c3c65dd7da1a12091"
+    },
+    {
+      "path": "scripts/qa/ci_native_auth.py",
+      "sourceGitBlob": "a9578d105335011886329e9c158a234e0d87e1f7",
+      "publicParentGitBlob": null,
+      "bytes": 22557,
+      "sha256": "ad17a545bd048bd7879d0beff1dfb24dc6b36a70f10cb405fd1f1e4e995f806f"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "sourceGitBlob": "9aa2dbf12505b8a4b4b8f53b9c1f726d8621cc8c",
+      "publicParentGitBlob": null,
+      "bytes": 2185,
+      "sha256": "6e6b6e1fab27849d72b5b2ed000cc351bc292ab417f493d172423321fa50522f"
+    },
+    {
+      "path": "scripts/qa/quality_native_auth_ci.py",
+      "sourceGitBlob": "dcd7cd1d267bee5efe918c709e2c6381df9bf6d9",
+      "publicParentGitBlob": null,
+      "bytes": 24387,
+      "sha256": "8cef676334f13b747e1b01bdd35ba57c925ecb9480b6f1ba80fd2d7a06e560b5"
+    },
+    {
+      "path": "scripts/qa/socket_load.mjs",
+      "sourceGitBlob": "b5002963bbaf3d1d07c370e32ff330fc0cd07713",
+      "publicParentGitBlob": "9a6ad58c0561642904124bdcd0306142459d2aaf",
+      "bytes": 29129,
+      "sha256": "6e4ff4d1d715b8308d42b4cf819fe491f3c75dac72cf5e31220e73ce2b40593b"
+    },
+    {
+      "path": "scripts/qa/socket_shutdown_observation.d.mts",
+      "sourceGitBlob": "f099bb4139d24138a4732b83cfc2b9c470bbfec3",
+      "publicParentGitBlob": null,
+      "bytes": 1122,
+      "sha256": "049427d35fdb6a470a279a064384d36645088d86b7caeaa05a01678093b8bad0"
+    },
+    {
+      "path": "scripts/qa/socket_shutdown_observation.mjs",
+      "sourceGitBlob": "75d8a4e00546879cd17dff9d8c42116565db49b9",
+      "publicParentGitBlob": null,
+      "bytes": 9105,
+      "sha256": "aedff524ff0a3dd40ca7d96a15fbdee5e6655859ba51cfb9bc18578389f2454b"
+    },
+    {
+      "path": "scripts/qa/socket_shutdown_observation.py",
+      "sourceGitBlob": "b2f90c755c6a529804a5a97d02c4a46d129b02a2",
+      "publicParentGitBlob": null,
+      "bytes": 11467,
+      "sha256": "df2f5ca7877c1cd69f4ac278638ea71b4baa5dd60106ecbcbd4c635d7bc5d51d"
+    },
+    {
+      "path": "scripts/qa/socket_shutdown_process_controls.mjs",
+      "sourceGitBlob": "e9d6968fdb2c743b630d632105ca2ef86ea41ad7",
+      "publicParentGitBlob": null,
+      "bytes": 9380,
+      "sha256": "13149052712744e30904bd01d812f10d5cdb36da8e911ddfdc6c81bc7fabe366"
+    },
+    {
+      "path": "scripts/qa/test_quality_native_auth_ci.py",
+      "sourceGitBlob": "b9f813a7b3df4d5870b96e8c3077345538386992",
+      "publicParentGitBlob": null,
+      "bytes": 23321,
+      "sha256": "4bdc022f2b2d8e48ffb41e5b47bf9c8eb37a1cc7c408d801f7012a660f2b684b"
+    },
+    {
+      "path": "scripts/qa/test_quality_preview_custody.py",
+      "sourceGitBlob": "e0e2afda01f6127590f1e6ae9cab30cb993f594b",
+      "publicParentGitBlob": null,
+      "bytes": 34171,
+      "sha256": "c2b1c38a3c9e481942167b42bc44beb2ed5376efd6cb5d942a64bb88add9e29d"
+    },
+    {
+      "path": "scripts/qa/test_socket_shutdown_observation.py",
+      "sourceGitBlob": "5a8988a11e681b2b1ffc10123e08abef58041e34",
+      "publicParentGitBlob": null,
+      "bytes": 9160,
+      "sha256": "15d87c2217cd5108b39a30feb299045d0cd5aea50085e3ad45f6d1359aca3f5b"
+    },
+    {
+      "path": "scripts/qa/verify_socket_shutdown_scope.py",
+      "sourceGitBlob": "341f16cffccaed57beb048907505123141d868fe",
+      "publicParentGitBlob": null,
+      "bytes": 5997,
+      "sha256": "c9878aaeb38b5e60aa020272a1f6b72c93df24af79e87a643212225a3105911d"
     }
   ],
   "reviewedMetadata": [
     {
-      "path": "docs/quality-lab/theme-access-evidence-20261207/PUBLIC_SAFE_SUMMARY.json",
-      "bytes": 8846,
-      "sha256": "4c7b182f26f9402a717bd36a7ae4a6860450c70f7ac27150c45110a6eda0c554",
-      "classification": "Manually reviewed source, numeric and hash summary; no raw customer evidence",
-      "reviewedOriginalSha256": "4c7b182f26f9402a717bd36a7ae4a6860450c70f7ac27150c45110a6eda0c554",
-      "formattingOnly": true
+      "path": "docs/quality-lab/evidence/public-w33-20261207/native-auth-integrated.json",
+      "originalPath": "docs/quality-lab/evidence/w31-combined-acceptance-20261207/native-auth-integrated-safe.json",
+      "bytes": 23310,
+      "sha256": "41fa8ee3dd67d1626434303469924be1741e716ddf48acc541e5b9030af504db",
+      "originalBytesPreserved": true
     },
     {
-      "path": "docs/quality-lab/operator-resource-evidence-20261207/PUBLIC_SAFE_SUMMARY.json",
-      "bytes": 3054,
-      "sha256": "d11bd77065c76bd6c9a376c5871b0ef79281fd9dbda9bd35d7fb89d956b05acc",
-      "classification": "Manually reviewed source, numeric and hash summary; no raw customer evidence",
-      "reviewedOriginalSha256": "d11bd77065c76bd6c9a376c5871b0ef79281fd9dbda9bd35d7fb89d956b05acc",
-      "formattingOnly": true
+      "path": "docs/quality-lab/evidence/public-w33-20261207/preview-provenance-source.json",
+      "originalPath": "docs/quality-lab/evidence/w31-combined-acceptance-20261207/preview-provenance-safe-review.json",
+      "bytes": 4707,
+      "sha256": "3331289549d3b1766cccee9069bce126a1f113c0acf6e3c97b090fb86ecafa64",
+      "originalBytesPreserved": true
     },
     {
-      "path": "docs/quality-lab/cinematic-roundtrip-evidence-20261207/reload-followup/PUBLIC_SAFE_SUMMARY.json",
-      "bytes": 7474,
-      "sha256": "9cd33adece6866cd018d302e908509fbd4f402f3ed97be9a5db81414d7c27b54",
-      "classification": "Manually reviewed source, numeric and hash summary; no raw customer evidence",
-      "reviewedOriginalSha256": "9cd33adece6866cd018d302e908509fbd4f402f3ed97be9a5db81414d7c27b54",
-      "formattingOnly": true
+      "path": "docs/quality-lab/evidence/public-w33-20261207/strict1250-original43.json",
+      "originalPath": "docs/quality-lab/evidence/w32-live-and-load-20261207/strict1250-safe.json",
+      "bytes": 7065,
+      "sha256": "015cff6e934ec92279e600186515ef0b181be55a698cf73922519e9843c42232",
+      "originalBytesPreserved": true
     },
     {
-      "path": "docs/quality-lab/required-checks-policy.json",
-      "bytes": 2564,
-      "sha256": "0d969576db1c3305ee241fe0e89e4661e696dfba4d68457f2469e82a3cd9bfcf",
-      "classification": "Applied public branch-protection policy;26 exact GitHub Actions contexts",
-      "reviewedOriginalSha256": "0d969576db1c3305ee241fe0e89e4661e696dfba4d68457f2469e82a3cd9bfcf",
-      "formattingOnly": true
+      "path": "docs/quality-lab/evidence/public-w33-20261207/ordinary-original-attempts.json",
+      "originalPath": "docs/quality-lab/evidence/w32-live-and-load-20261207/ordinary-original-classification.json",
+      "bytes": 19516,
+      "sha256": "f0ad0b1829fbc94949c14b5bde1c1e287fb1e0774db0da6a71473ec81814db49",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/native-auth-ci-source.json",
+      "originalPath": "docs/quality-lab/evidence/w32-live-and-load-20261207/native-auth-portable-source-summary.json",
+      "bytes": 2033,
+      "sha256": "3990dc3b53eb2c0030a232390a66789085e1e920b507edabddbbe932c289ee11",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/strict1250-df020.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/strict1250-df-safe.json",
+      "bytes": 5834,
+      "sha256": "6cb99624c95cc68ec5908fc8479ca364eb4061a84e7aa9fe59e077c3841ea910",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/manager-presence.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/presence-safe.json",
+      "bytes": 6463,
+      "sha256": "9abe494479e8f7a76963f58bb25daf0a0257fdf1b6d7ac718d1c0ef0c9a1f84a",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/webkit-original-diagnostic.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/webkit-diagnostic-safe.json",
+      "bytes": 8179,
+      "sha256": "f537f3ed1db0aa805b709c25873f9e5313596e707aa3bb1880f30ed98afad636",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/preview-custody-source.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/preview-custody-source-safe.json",
+      "bytes": 2167,
+      "sha256": "376affeae7387853424340be3c1bda685c83b802aac29b904387964acf1bfc5f",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/preview-custody-original43.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/preview-custody-actual-safe.json",
+      "bytes": 3118,
+      "sha256": "77c136bf2ad1d3e61e15b45a1d6415dce37afba98db6f4fe3550a10544527e31",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/connected-mcp-contracts.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/connected-mcp-safe.json",
+      "bytes": 2074,
+      "sha256": "a9802d0a2a74fff8ea13f818ad6c2daf8e01d7690bd4b8fcc6275a632a19df71",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/backend-style.json",
+      "originalPath": "docs/quality-lab/evidence/w33-combined-integration-20261207/backend-style-safe.json",
+      "bytes": 32191,
+      "sha256": "267bdbea1471ff42c0e696eddef8dfc0198d462b090f191f9e10f75ccfdb6b79",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/provider-catalog-readiness.json",
+      "originalPath": "docs/quality-lab/commerce/provider-readiness-20261207/receipt.json",
+      "bytes": 23664,
+      "sha256": "5861ca43beaf7a6fa123ef2be5d3f0adbd77e535ac203359fdfb5c4fb18561ec",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/provider-currency-source.json",
+      "originalPath": "docs/quality-lab/commerce/provider-readiness-20261207/currency-source.json",
+      "bytes": 3658,
+      "sha256": "f179b13f9eda7ec4eedf2f51f5ad96cb321f4891d6a870fcdeb20474e33d3b38",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w33-20261207/full-show-original-action-timing.json",
+      "originalPath": "docs/quality-lab/evidence/full-show-focus-20261207/action-timing.json",
+      "bytes": 10802,
+      "sha256": "1483fc4cf5536c12655d9ae7ac2ee1854e6c343e5c83050847003b5209fed688",
+      "originalBytesPreserved": true
     }
   ],
-  "previousProjection": "93e2b7e98f01a5a4f5d50af89efe6341887c948c:docs/quality-lab/public-source-projection-20261207.json",
-  "rawEvidencePublication": "No new raw docs, images, traces, customer data or mail/Asana payloads copied",
+  "previousProjection": "dbbe8ea420be184e501a0255a89b10369c23c72e:docs/quality-lab/public-source-projection-20261207.json",
+  "rawEvidencePublication": "No new raw traces, images, customer data, historical financial aggregates, mail/Asana payloads or recovery material copied",
   "currentCandidateAccepted": false,
   "releaseDecision": "NO_GO"
 }

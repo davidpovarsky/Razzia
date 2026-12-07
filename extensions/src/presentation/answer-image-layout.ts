@@ -15,5 +15,6 @@ export function useAnswerImageLayout(answers: readonly TadazzV4Answer[]) {
         current.has(url) ? current : new Set([...current, url]),
       )
   }
+
   return { allImages, hasImages, hasImage, fail }
 }

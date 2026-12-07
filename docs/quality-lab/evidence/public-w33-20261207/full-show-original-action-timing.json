@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE_METADATA",
+  "analysisKind": "read-only original trace and source analysis; no new runtime",
+  "sourceCommit": "791fbf9273acc523da00088d129b374ee8c64a9d",
+  "applicationCommit": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "originalSpecSha256": "271cd8b7b1807e4533afdfc162144803c080c975e593723084a67ec4602a4151",
+  "originalConfigSha256": "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791",
+  "originalDiagnosticReceiptSha256": "ca43230cf9286494ed28fb44913af8136a8912a5b914637f29a3ef22091ec063",
+  "traceEntries": [
+    {
+      "name": "test.trace",
+      "bytes": 794497,
+      "sha256": "3fae8b52198ce29e33e4a8c0f6566d908dcd613e201924b9fcf6e634becdee5d"
+    },
+    {
+      "name": "1-trace.trace",
+      "bytes": 2909005,
+      "sha256": "79c020e25525fb68a0ebbd6d414137da5e4a04e290eb6444eaa2ba53061670a0"
+    }
+  ],
+  "privateAnalysis": [
+    {
+      "name": "original-step-duration-analysis.json",
+      "sha256": "a003f7c35a2483c4ddeb5e31725d42ac0390081535595740bbf554a63d835994"
+    },
+    {
+      "name": "native-loop-action-analysis.json",
+      "sha256": "dff8f188ad6290d0e4793dd80a8758e7f63f13670e784aa2f4694f4b4061a20c"
+    }
+  ],
+  "originalOutcome": {
+    "pass": 0,
+    "fail": 1,
+    "skip": 0,
+    "retry": 0,
+    "bodyTimeoutMs": 180000,
+    "expectTimeoutMs": 20000,
+    "classification": "whole original WebKit case FAIL; initial partial pause/reload boundary PASS only",
+    "lastCardAssertionEnteredMs": 181710.784,
+    "lastCardAssertionSourceLine": 979,
+    "cardAbsenceProven": false
+  },
+  "loops": [
+    {
+      "segment": 1,
+      "kind": "completed question",
+      "startMs": 116601.119,
+      "endMs": 129958.9,
+      "wallMs": 13357.781,
+      "categoriesUnionMs": {
+        "host_next_command": 1870.794,
+        "cross_client_step_poll": 7.802,
+        "other_original_step": 0.294,
+        "recorded_voting_readiness": 3962.389,
+        "question_text_and_cards": 2006.149,
+        "zero_vote_count": 4.471,
+        "host_end_timer": 2651.042,
+        "result_step_readiness": 2752.298
+      },
+      "completeBeforeDeadline": true
+    },
+    {
+      "segment": 2,
+      "kind": "completed question",
+      "startMs": 129958.9,
+      "endMs": 142982.161,
+      "wallMs": 13023.261,
+      "categoriesUnionMs": {
+        "host_next_command": 2050.927,
+        "cross_client_step_poll": 16.437,
+        "other_original_step": 0.205,
+        "recorded_voting_readiness": 3884.532,
+        "question_text_and_cards": 1764.572,
+        "zero_vote_count": 7.4,
+        "host_end_timer": 1876.088,
+        "result_step_readiness": 3308.041
+      },
+      "completeBeforeDeadline": true
+    },
+    {
+      "segment": 3,
+      "kind": "authored transition",
+      "startMs": 142982.161,
+      "endMs": 145892.905,
+      "wallMs": 2910.744,
+      "categoriesUnionMs": {
+        "host_next_command": 1855.762,
+        "cross_client_step_poll": 3.352,
+        "other_original_step": 992.36
+      },
+      "completeBeforeDeadline": true
+    },
+    {
+      "segment": 4,
+      "kind": "completed question",
+      "startMs": 145892.905,
+      "endMs": 158730.154,
+      "wallMs": 12837.249,
+      "categoriesUnionMs": {
+        "host_next_command": 1699.64,
+        "cross_client_step_poll": 10.846,
+        "other_original_step": 0.118,
+        "recorded_voting_readiness": 4111.183,
+        "question_text_and_cards": 1672.976,
+        "zero_vote_count": 6.25,
+        "host_end_timer": 2431.729,
+        "result_step_readiness": 2816.821
+      },
+      "completeBeforeDeadline": true
+    },
+    {
+      "segment": 5,
+      "kind": "completed question",
+      "startMs": 158730.154,
+      "endMs": 174854.844,
+      "wallMs": 16124.69,
+      "categoriesUnionMs": {
+        "host_next_command": 1502.166,
+        "cross_client_step_poll": 11.518,
+        "other_original_step": 0.136,
+        "recorded_voting_readiness": 3938.596,
+        "question_text_and_cards": 2620.683,
+        "zero_vote_count": 6.439,
+        "host_end_timer": 4353.965,
+        "result_step_readiness": 3501.214
+      },
+      "completeBeforeDeadline": true
+    },
+    {
+      "segment": 6,
+      "kind": "partial fifth question",
+      "startMs": 174854.844,
+      "endMs": 180000,
+      "wallMs": 5145.156,
+      "categoriesUnionMs": {
+        "host_next_command": 1442.886,
+        "cross_client_step_poll": 19.7,
+        "other_original_step": 0.119,
+        "recorded_voting_readiness": 3646.699
+      },
+      "completeBeforeDeadline": false
+    }
+  ],
+  "lateNativeClicks": [
+    {
+      "callId": "hnko@1544",
+      "sourceLine": 956,
+      "testDurationMs": 1863.475,
+      "nativeDurationMs": 1515.98,
+      "stableWaitMs": 1148.331,
+      "scrollMs": 6.447,
+      "dispatchMs": 318.292,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1650",
+      "sourceLine": 956,
+      "testDurationMs": 2049.39,
+      "nativeDurationMs": 1831.294,
+      "stableWaitMs": 1384.065,
+      "scrollMs": 80.479,
+      "dispatchMs": 290.339,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1757",
+      "sourceLine": 956,
+      "testDurationMs": 1849.199,
+      "nativeDurationMs": 1670.115,
+      "stableWaitMs": 1305.458,
+      "scrollMs": 48.577,
+      "dispatchMs": 198.136,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1771",
+      "sourceLine": 956,
+      "testDurationMs": 1664.934,
+      "nativeDurationMs": 1461.496,
+      "stableWaitMs": 1128.246,
+      "scrollMs": 36.09,
+      "dispatchMs": 224.58,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1878",
+      "sourceLine": 956,
+      "testDurationMs": 1498.587,
+      "nativeDurationMs": 1289.781,
+      "stableWaitMs": 1083.132,
+      "scrollMs": 23.491,
+      "dispatchMs": 105.923,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1984",
+      "sourceLine": 956,
+      "testDurationMs": 1442.886,
+      "nativeDurationMs": 1318.715,
+      "stableWaitMs": 1077.72,
+      "scrollMs": 8.239,
+      "dispatchMs": 193.09,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1575",
+      "sourceLine": 985,
+      "testDurationMs": 2584.691,
+      "nativeDurationMs": 2338.086,
+      "stableWaitMs": 1947.88,
+      "scrollMs": 36.592,
+      "dispatchMs": 288.872,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1681",
+      "sourceLine": 985,
+      "testDurationMs": 1765.12,
+      "nativeDurationMs": 1557.603,
+      "stableWaitMs": 1356.391,
+      "scrollMs": 48.763,
+      "dispatchMs": 85.494,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1802",
+      "sourceLine": 985,
+      "testDurationMs": 2346.327,
+      "nativeDurationMs": 2306.765,
+      "stableWaitMs": 1556.287,
+      "scrollMs": 54.067,
+      "dispatchMs": 107.983,
+      "actionRetryMessages": [],
+      "error": null
+    },
+    {
+      "callId": "hnko@1909",
+      "sourceLine": 985,
+      "testDurationMs": 4026.226,
+      "nativeDurationMs": 3486.336,
+      "stableWaitMs": 2119.905,
+      "scrollMs": 53.707,
+      "dispatchMs": 854.502,
+      "actionRetryMessages": [],
+      "error": null
+    }
+  ],
+  "hostContext": {
+    "before": [
+      0.3583984375,
+      0.5634765625,
+      0.7275390625
+    ],
+    "after": [
+      12.841796875,
+      7.7021484375,
+      3.60546875
+    ],
+    "samples": 108,
+    "maximumOneMinuteLoad": 16.21533203125,
+    "minimumOneMinuteLoad": 0.3583984375
+  },
+  "sourceFindings": [
+    {
+      "path": "packages/socket/src/services/game/round-manager.ts",
+      "sha256": "5808a727ab28202287957ee65ea0355d6e7624df6d8814d6fca0786b42586810",
+      "finding": "SHOW_PREPARED awaits 2 seconds; SHOW_QUESTION then awaits QUESTION_LEAD_IN_SECONDS before voting opens."
+    },
+    {
+      "path": "packages/common/src/constants.ts",
+      "sha256": "8724c674cc0c650d8791ae4f1bba4ac50746e61d59b99ef86a379e4753104159",
+      "finding": "QUESTION_LEAD_IN_SECONDS is 2."
+    },
+    {
+      "path": "packages/socket/src/utils/sleep.ts",
+      "sha256": "0e330c609706b6bf68d16e790bfcf93662f1ed427ce86dc94465d9f95b83d42d",
+      "finding": "SECOND_MS is 1000/gameSpeed; original diagnostic used GAME_SPEED=1."
+    },
+    {
+      "path": "extensions/src/server/game/round-scheduling.ts",
+      "sha256": "ffc522405f65bd783ae43599fa955f66f84d623cbd9a14b709bad1586baf2669",
+      "finding": "cancellableSleep schedules sec*tickMs; four nominal seconds of preparation are part of the real server contract."
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/show-director.ts",
+      "sha256": "d65d740eaf5ea794861a5f3477164e192b51891728d817da2ff0e245aea22458",
+      "finding": "The plan explicitly sequences question/presentOptions/lockVoting/revealResults; runSteps awaits the native methods."
+    },
+    {
+      "path": "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "sha256": "6d303d9663330e8b4792d044552cb4849d369974283c7bf19f4d42b2edd0ba6d",
+      "finding": "The authoritative scene pump awaits the native plan and reconciles pending scene updates. This source read alone does not attribute the measured waits to a defect."
+    },
+    {
+      "path": "playwright@1.64.0/lib/matchers/expect.js",
+      "sha256": "0e5d49c2c2b2fb2a20f60726153cb0bd109d0124394029035f43497a82b05eed",
+      "finding": "Unconfigured expect.poll intervals are 100/250/500/1000ms; polling quantization is possible, not measured causality."
+    }
+  ],
+  "conclusions": [
+    "Six Next commands delimit four completed question cycles, one authored transition and an incomplete fifth question; they are not six equivalent question iterations.",
+    "Voting-readiness polls 3.884–4.111s overlap the nominal four-second server preparation contract and cannot all be classified as avoidable latency.",
+    "The ten measured late native clicks include 1.078–2.120s actionability/stability intervals and 85–855ms click-dispatch intervals; no instability/retry log establishes moving controls.",
+    "Question-text and result-title assertion times include native rendered transition readiness; neither source nor trace presently establishes a specific runtime defect for these delays.",
+    "The last card-count assertion begins after the 180s body budget. Its target-closed outcome does not establish absent cards.",
+    "Inclusive intervals, concurrent steps and category unions must not be added as independent CPU costs.",
+    "Host load is context only. No external-job, CPU, Node-version, production-capacity or SLA causal claim is made.",
+    "No deadline, authored timer, assertion, runtime behavior or retry policy was changed."
+  ]
+}

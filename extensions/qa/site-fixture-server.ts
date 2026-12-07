@@ -9,6 +9,7 @@ import { checkAccountConfiguration } from "../../packages/socket/src/services/ac
 import Registry from "../../packages/socket/src/services/registry"
 import { stopAccountActivityReconciliation } from "../../packages/socket/src/services/activity-reconcile"
 import { stopActivity } from "../../packages/socket/src/services/activity-runtime"
+import { createFixtureShutdownObservation } from "../../scripts/qa/socket_shutdown_observation.mjs"
 
 const root = process.env.CONFIG_PATH
 
@@ -59,14 +60,23 @@ const io = createSocketServer(server)
 server.listen(Number(process.env.SOCKET_PORT), "127.0.0.1", () =>
   console.log("Isolated site QA server ready"),
 )
+const shutdownObservation = createFixtureShutdownObservation()
 const stop = () => {
+  shutdownObservation.mark("handler-enter")
   // Match the original process lifecycle before transport disconnect handlers.
   Registry.getInstance().cleanup()
+  shutdownObservation.mark("registry-returned")
   stopAccountActivityReconciliation()
+  shutdownObservation.mark("reconciliation-returned")
   stopActivity()
+  shutdownObservation.mark("activity-returned")
   io.close()
+  shutdownObservation.mark("io-close-returned")
   server.close()
+  shutdownObservation.mark("server-close-returned")
+  shutdownObservation.mark("before-exit")
   process.exit(0)
 }
 process.on("SIGINT", stop)
 process.on("SIGTERM", stop)
+shutdownObservation.mark("signals-armed")

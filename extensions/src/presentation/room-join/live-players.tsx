@@ -42,6 +42,7 @@ export function LiveLobbyPlayers({
 
   useEffect(() => {
     const pending = timeouts.current
+
     return () => {
       for (const timeout of pending.values()) window.clearTimeout(timeout)
       pending.clear()
@@ -70,6 +71,7 @@ export function LiveLobbyPlayers({
           setHighlights((active) => {
             const remaining = new Set(active)
             remaining.delete(id)
+
             return remaining
           })
         }, 1100),

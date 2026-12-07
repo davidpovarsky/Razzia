@@ -62,7 +62,9 @@ const browserWrite = (c: Context) => {
 async function smallBody(c: Context, max: number): Promise<string> {
   const reader = c.req.raw.body?.getReader()
 
-  if (!reader) return ""
+  if (!reader) {
+    return ""
+  }
 
   const chunks: Uint8Array[] = []
   let size = 0
@@ -71,11 +73,15 @@ async function smallBody(c: Context, max: number): Promise<string> {
     for (;;) {
       const { value, done } = await reader.read()
 
-      if (done) break
+      if (done) {
+        break
+      }
 
       size += value.byteLength
 
-      if (size > max) throw new Error("request-too-large")
+      if (size > max) {
+        throw new Error("request-too-large")
+      }
 
       chunks.push(value)
     }
@@ -110,22 +116,28 @@ export function createSocialAuthRoutes(
       ? socialProviderConfig(provider)
       : null
 
-    if (!config) return c.json({ error: "social-provider-unavailable" }, 404)
+    if (!config) {
+      return c.json({ error: "social-provider-unavailable" }, 404)
+    }
 
-    if (!browserWrite(c)) return c.json({ error: "invalid-origin" }, 403)
+    if (!browserWrite(c)) {
+      return c.json({ error: "invalid-origin" }, 403)
+    }
 
     checkAccountConfiguration()
 
-    if (!limitAction("social-start:global", 5000, 3600000))
+    if (!limitAction("social-start:global", 5000, 3600000)) {
       return c.json({ error: "too-many-requests" }, 429)
+    }
 
     let returnTo: unknown
 
     try {
       const body: unknown = JSON.parse(await smallBody(c, 2048))
 
-      if (!body || typeof body !== "object" || Array.isArray(body))
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
         throw new Error()
+      }
 
       returnTo = (body as { returnTo?: unknown }).returnTo
     } catch {
@@ -156,13 +168,16 @@ export function createSocialAuthRoutes(
         ? socialProviderConfig(provider)
         : null
 
-    if (!config) return c.json({ error: "social-provider-unavailable" }, 404)
+    if (!config) {
+      return c.json({ error: "social-provider-unavailable" }, 404)
+    }
 
     if (
       (config.provider === "google" && c.req.method !== "GET") ||
       (config.provider === "apple" && c.req.method !== "POST")
-    )
+    ) {
       return c.json({ error: "invalid-request" }, 400)
+    }
 
     checkAccountConfiguration()
     const failed = (
@@ -179,8 +194,9 @@ export function createSocialAuthRoutes(
         c.req.method === "POST" &&
         c.req.header("Content-Type")?.split(";")[0].trim() !==
           "application/x-www-form-urlencoded"
-      )
+      ) {
         return failed()
+      }
 
       const parameters =
         c.req.method === "POST"
@@ -191,8 +207,9 @@ export function createSocialAuthRoutes(
         parameters.getAll("state").length !== 1 ||
         parameters.getAll("code").length > 1 ||
         parameters.getAll("error").length > 1
-      )
+      ) {
         return failed()
+      }
 
       const browser = getCookie(c, cookieName(config.provider))
       const flow = consumeSocialFlow(
@@ -201,9 +218,13 @@ export function createSocialAuthRoutes(
         browser,
       )
 
-      if (!flow) return failed()
+      if (!flow) {
+        return failed()
+      }
 
-      if (parameters.has("error")) return failed("cancelled", flow.return_path)
+      if (parameters.has("error")) {
+        return failed("cancelled", flow.return_path)
+      }
 
       const identity = await identityVerifier.exchange(
         config,
@@ -234,23 +255,29 @@ export function createSocialAuthRoutes(
   routes.post("/social/complete", async (c) => {
     noStore(c)
 
-    if (!accountsEnabled()) return c.json({ error: "accounts-disabled" }, 404)
+    if (!accountsEnabled()) {
+      return c.json({ error: "accounts-disabled" }, 404)
+    }
 
-    if (!browserWrite(c)) return c.json({ error: "invalid-origin" }, 403)
+    if (!browserWrite(c)) {
+      return c.json({ error: "invalid-origin" }, 403)
+    }
 
     checkAccountConfiguration()
     const pending = pendingCookie(c)
 
-    if (!pending || !socialProviderConfig(pending.provider))
+    if (!pending || !socialProviderConfig(pending.provider)) {
       return c.json({ error: "social-session-expired" }, 401)
+    }
 
     let password: string | undefined
 
     try {
       const body: unknown = JSON.parse(await smallBody(c, 2048))
 
-      if (!body || typeof body !== "object" || Array.isArray(body))
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
         throw new Error()
+      }
 
       const value = (body as { password?: unknown }).password
 
@@ -260,8 +287,9 @@ export function createSocialAuthRoutes(
           value.length < 12 ||
           value.length > 128 ||
           Buffer.byteLength(value) > 256)
-      )
+      ) {
         throw new Error()
+      }
 
       password = value as string | undefined
     } catch {
@@ -276,9 +304,11 @@ export function createSocialAuthRoutes(
         password,
       )
 
-      if (result.status === "link_required") return c.json(result)
+      if (result.status === "link_required") {
+        return c.json(result)
+      }
 
-      if (result.createdAccount)
+      if (result.createdAccount) {
         recordActivity({
           ...activityContextForAccount(result.account.id, c),
           name: "auth.signup",
@@ -286,6 +316,7 @@ export function createSocialAuthRoutes(
           dedupKey: `signup:${result.account.id}`,
           metadata: { method: "unknown", provenance: "accounts" },
         })
+      }
 
       ensureAccountStorage(result.account.id)
       const session = await mintToken(result.account.id, SESSION_ROLES.MANAGER)
@@ -333,9 +364,13 @@ export function createSocialAuthRoutes(
   routes.post("/social/cancel", async (c) => {
     noStore(c)
 
-    if (!accountsEnabled()) return c.json({ error: "accounts-disabled" }, 404)
+    if (!accountsEnabled()) {
+      return c.json({ error: "accounts-disabled" }, 404)
+    }
 
-    if (!browserWrite(c)) return c.json({ error: "invalid-origin" }, 403)
+    if (!browserWrite(c)) {
+      return c.json({ error: "invalid-origin" }, 403)
+    }
 
     const pending = pendingCookie(c)
 

@@ -73,7 +73,9 @@ export class AccountActivityReconciler {
       .prepare("SELECT value FROM activity_meta WHERE key=?")
       .get(cursorKey(source)) as { value: string } | undefined
 
-    if (!row) return { at: 0, row: 0 }
+    if (!row) {
+      return { at: 0, row: 0 }
+    }
 
     const parsed = JSON.parse(row.value) as Cursor
 
@@ -82,8 +84,9 @@ export class AccountActivityReconciler {
       parsed.at < 0 ||
       !Number.isSafeInteger(parsed.row) ||
       parsed.row < 0
-    )
+    ) {
       throw new Error("Invalid reconciliation cursor")
+    }
 
     return parsed
   }
@@ -211,7 +214,9 @@ export class AccountActivityReconciler {
           `historical-managed-session:${row.digest}`,
         )
 
-        if (!sessionId) return null
+        if (!sessionId) {
+          return null
+        }
 
         return {
           ...base(row),
@@ -252,11 +257,15 @@ let reconciler: AccountActivityReconciler | undefined
 let timer: ReturnType<typeof setInterval> | undefined
 
 export function reconcileAccountActivity(limit = 50): number {
-  if (!activityEnabled() || !accountsEnabled()) return 0
+  if (!activityEnabled() || !accountsEnabled()) {
+    return 0
+  }
 
   const target = getActivityStore()
 
-  if (!target) return 0
+  if (!target) {
+    return 0
+  }
 
   reconciler ??= new AccountActivityReconciler(getAccountDb(), target)
 
@@ -274,9 +283,13 @@ export function reconcileAccountActivity(limit = 50): number {
 }
 
 export function startAccountActivityReconciliation(): boolean {
-  if (timer) return true
+  if (timer) {
+    return true
+  }
 
-  if (!activityEnabled() || !accountsEnabled()) return false
+  if (!activityEnabled() || !accountsEnabled()) {
+    return false
+  }
 
   try {
     reconcileAccountActivity()
@@ -296,7 +309,9 @@ export function startAccountActivityReconciliation(): boolean {
 }
 
 export function stopAccountActivityReconciliation() {
-  if (timer) clearInterval(timer)
+  if (timer) {
+    clearInterval(timer)
+  }
 
   timer = undefined
   reconciler = undefined

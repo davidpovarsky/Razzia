@@ -135,8 +135,10 @@ async function runNativeStartup(configRoot: string): Promise<void> {
   activity.startActivity()
   const history = await import("@razzia/socket/services/activity-reconcile")
   history.startAccountActivityReconciliation()
+
   if (activity.activityEnabled()) {
     const billing = await import("@razzia/socket/services/billing")
+
     try {
       billing.getBilling()
     } catch {

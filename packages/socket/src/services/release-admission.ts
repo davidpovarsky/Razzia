@@ -23,5 +23,7 @@ export function roomAdmissionDraining(): boolean {
 }
 
 export function assertRoomAdmission(): void {
-  if (roomAdmissionDraining()) throw new ReleaseDrainingError()
+  if (roomAdmissionDraining()) {
+    throw new ReleaseDrainingError()
+  }
 }

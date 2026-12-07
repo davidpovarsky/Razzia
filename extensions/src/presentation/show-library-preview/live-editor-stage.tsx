@@ -138,7 +138,9 @@ export function LiveEditorStagePreview({
   const reducedMotion = useReducedMotion()
   const snapshot = useMemo(() => {
     const snapshot = createEditorPreviewSnapshot(source, timeline, authoredKey)
+
     if (!snapshot || !appearance) return snapshot
+
     return {
       ...snapshot,
       show: tadaShowV1Schema.parse({
@@ -153,6 +155,7 @@ export function LiveEditorStagePreview({
             snapshot.scopeIds?.[card.key] ?? card.key,
             card.themeOverrides,
           )
+
           return scope ? { ...card, themeOverrides: scope } : card
         }),
       }),

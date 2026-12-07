@@ -30,11 +30,15 @@ export function elementStyleCss(
   declarations: readonly ThemeEditableElement[] = [],
 ): string {
   if (!/^[a-zA-Z0-9_-]+$/u.test(scope)) return ""
+
   return Object.entries(elements)
     .map(([id, candidate], index) => {
       if (!/^[a-zA-Z0-9:_-]+$/u.test(id)) return ""
+
       const parsed = themeElementStyleSchema.safeParse(candidate)
+
       if (!parsed.success) return ""
+
       const v = parsed.data
       const marker = id.startsWith("theme:")
         ? `:is([data-theme-element="${id}"],[data-studio-element="${id}"])`
@@ -111,6 +115,7 @@ export function elementStyleCss(
         ${custom ? `@keyframes ${customName}{from{${customFrame(custom.from)}}to{${customFrame(custom.to)}}}` : ""}
       `
         : ""
+
       return `${selector}{${geometry};${text}}${text ? `${selector} :where(h1,h2,h3,p,span){${text}}` : ""}${motion}`
     })
     .join("\n")

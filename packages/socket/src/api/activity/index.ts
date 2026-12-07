@@ -53,16 +53,18 @@ export function resolveActivityAdmin(
     claims.role !== SESSION_ROLES.MANAGER ||
     claims.managedClientId ||
     !list(env.TADAZZ_ACTIVITY_ADMINS).has(claims.sub)
-  )
+  ) {
     return null
+  }
 
-  if (list(env.TADAZZ_ACTIVITY_GLOBAL_ADMINS).has(claims.sub))
+  if (list(env.TADAZZ_ACTIVITY_GLOBAL_ADMINS).has(claims.sub)) {
     return {
       accountId: claims.sub,
       scope: {},
       global: true,
       expiresAt: claims.exp * 1000,
     }
+  }
 
   let configured: unknown = {}
 
@@ -76,8 +78,9 @@ export function resolveActivityAdmin(
     !configured ||
     typeof configured !== "object" ||
     Array.isArray(configured)
-  )
+  ) {
     return null
+  }
 
   const value = (configured as Record<string, unknown>)[claims.sub]
   const tenants = value === undefined ? [claims.sub] : value
@@ -87,8 +90,9 @@ export function resolveActivityAdmin(
     !tenants.length ||
     tenants.length > 100 ||
     tenants.some((id) => typeof id !== "string" || !ID.test(id))
-  )
+  ) {
     return null
+  }
 
   return {
     accountId: claims.sub,
@@ -146,7 +150,9 @@ function parseFilters(c: Context): ActivityFilters {
   for (const field of queryFields) {
     const value = c.req.query(field)
 
-    if (value !== undefined) values[field] = value
+    if (value !== undefined) {
+      values[field] = value
+    }
   }
 
   return activityFiltersSchema.parse(values)
@@ -184,15 +190,20 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   const limited = (key: string, limit: number) => {
     const now = Date.now()
 
-    if (buckets.size > 1000)
+    if (buckets.size > 1000) {
       for (const [k, v] of buckets) {
-        if (now - v.at >= 60_000) buckets.delete(k)
+        if (now - v.at >= 60_000) {
+          buckets.delete(k)
+        }
       }
+    }
 
     const bucket = buckets.get(key)
 
     if (!bucket || now - bucket.at >= 60_000) {
-      if (buckets.size > 2000) return true
+      if (buckets.size > 2000) {
+        return true
+      }
 
       buckets.set(key, { at: now, count: 1 })
 
@@ -209,7 +220,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     c.header("X-Content-Type-Options", "nosniff")
     const claims = await authenticate(c)
 
-    if (!claims) return c.json({ error: "unauthorized" }, 401)
+    if (!claims) {
+      return c.json({ error: "unauthorized" }, 401)
+    }
 
     const admin = resolveActivityAdmin(
       claims,
@@ -220,19 +233,22 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       !admin ||
       admin.expiresAt <= Date.now() ||
       !accountActive(admin.accountId)
-    )
+    ) {
       return c.json({ error: "activity-admin-required" }, 403)
+    }
 
-    if (limited(`${admin.accountId}:requests`, 120))
+    if (limited(`${admin.accountId}:requests`, 120)) {
       return c.json({ error: "rate-limited" }, 429)
+    }
 
     c.set("activityAdmin", admin)
     await next()
   })
   router.onError((error, c) => {
     // No SQL, request path, query, event or exception payload enters responses.
-    if (error.name === "ZodError" || /Invalid .*cursor/u.test(error.message))
+    if (error.name === "ZodError" || /Invalid .*cursor/u.test(error.message)) {
       return c.json({ error: "invalid-activity-query" }, 400)
+    }
 
     return c.json({ error: "activity-unavailable" }, 503)
   })
@@ -254,7 +270,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     })
   })
   const context = (c: Context<ActivityApiEnv>) => {
-    if (!enabled()) return null
+    if (!enabled()) {
+      return null
+    }
 
     const store = getStore(),
       admin = c.get("activityAdmin"),
@@ -264,8 +282,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       filters.tenantId &&
       admin.scope.tenants &&
       !admin.scope.tenants.includes(filters.tenantId)
-    )
+    ) {
       return { forbidden: true as const }
+    }
 
     return store ? { store, admin, filters, forbidden: false as const } : null
   }
@@ -282,9 +301,13 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/overview", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
 
     const value = ctx.store.overview(ctx.filters, ctx.admin.scope)
 
@@ -295,10 +318,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         value.peakParticipants,
         live.peakParticipants,
       )
-    } else
+    } else {
       value.coverage.notes.push(
         "Current live-room count is unavailable without an authoritative runtime registry snapshot.",
       )
+    }
 
     audit(ctx.store, ctx.admin, ctx.filters, "overview", 1)
 
@@ -307,9 +331,13 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/events", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
 
     const value = ctx.store.events(ctx.filters, ctx.admin.scope)
     audit(ctx.store, ctx.admin, ctx.filters, "events", value.items.length)
@@ -319,9 +347,13 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/customers", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
 
     const search = ctx.filters.q
       ? directory?.search(ctx.filters.q, ctx.admin.scope, ctx.filters.tenantId)
@@ -332,7 +364,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       search?.matches,
     )
 
-    if (directory) value.items = directory.enrich(value.items, ctx.admin.scope)
+    if (directory) {
+      value.items = directory.enrich(value.items, ctx.admin.scope)
+    }
 
     if (search?.truncated) {
       c.header("X-Activity-Customer-Search-Truncated", "true")
@@ -346,26 +380,36 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/customers/:id/timeline", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
 
     const id = c.req.param("id")
 
-    if (!ID.test(id)) return c.json({ error: "invalid-subject" }, 400)
+    if (!ID.test(id)) {
+      return c.json({ error: "invalid-subject" }, 400)
+    }
 
     const subject = c.req.query("subject") ?? "client"
 
-    if (!["client", "account"].includes(subject))
+    if (!["client", "account"].includes(subject)) {
       return c.json({ error: "invalid-subject" }, 400)
+    }
 
     if (subject === "account") {
       // Account IDs are stable tenant identifiers in the existing account store.
-      if (ctx.admin.scope.tenants && !ctx.admin.scope.tenants.includes(id))
+      if (ctx.admin.scope.tenants && !ctx.admin.scope.tenants.includes(id)) {
         return c.json({ error: "tenant-forbidden" }, 403)
+      }
 
       ctx.filters.tenantId = id
-    } else ctx.filters.clientId = id
+    } else {
+      ctx.filters.clientId = id
+    }
 
     const value = ctx.store.events(ctx.filters, ctx.admin.scope)
     audit(ctx.store, ctx.admin, ctx.filters, "timeline", value.items.length)
@@ -375,9 +419,13 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/funnel", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
 
     const unit = c.req.query("unit") ?? "account",
       hours = Number(c.req.query("windowHours") ?? 24)
@@ -387,8 +435,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       !Number.isInteger(hours) ||
       hours < 1 ||
       hours > 168
-    )
+    ) {
       return c.json({ error: "invalid-funnel" }, 400)
+    }
 
     const value = ctx.store.funnel(
       ctx.filters,
@@ -403,14 +452,19 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/health", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
     // Ingestion/storage counters are system-wide. Scoped tenant admins may use
     // their error-event filters, but may not read other tenants' global counts.
 
-    if (!ctx.admin.global)
+    if (!ctx.admin.global) {
       return c.json({ error: "platform-scope-required" }, 403)
+    }
 
     const value = options.store
       ? ctx.store.health(ctx.filters, ctx.admin.scope)
@@ -422,17 +476,23 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/export", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
 
-    if (limited(`${ctx.admin.accountId}:export`, 5))
+    if (limited(`${ctx.admin.accountId}:export`, 5)) {
       return c.json({ error: "rate-limited" }, 429)
+    }
 
     const format = c.req.query("format") ?? "csv"
 
-    if (!["csv", "json"].includes(format))
+    if (!["csv", "json"].includes(format)) {
       return c.json({ error: "invalid-export-format" }, 400)
+    }
 
     const rows: Array<ReturnType<typeof exportRow>> = []
     let cursor: string | undefined
@@ -463,12 +523,13 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     )
     c.header("X-Activity-Export-Truncated", cursor ? "true" : "false")
 
-    if (format === "json")
+    if (format === "json") {
       return c.json({
         items: rows,
         truncated: Boolean(cursor),
         generatedAt: new Date().toISOString(),
       })
+    }
 
     const headers = Object.keys(exportRow({} as ActivityEvent))
     const body = [
@@ -486,23 +547,30 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   router.get("/stream", (c) => {
     const ctx = context(c)
 
-    if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
 
-    if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
     // An omitted end means a live tail for this bounded stream lifetime. An
     // explicit historical end remains authoritative in eventsSince.
 
-    if (c.req.query("to") === undefined)
+    if (c.req.query("to") === undefined) {
       ctx.filters.to = new Date(Date.now() + 121_000).toISOString()
+    }
 
-    if ((streams.get(ctx.admin.accountId) ?? 0) >= 2)
+    if ((streams.get(ctx.admin.accountId) ?? 0) >= 2) {
       return c.json({ error: "stream-limit" }, 429)
+    }
 
     const raw = c.req.header("Last-Event-ID") ?? c.req.query("after")
     let cursor = raw ? Number(raw) : ctx.store.latestSequence()
 
-    if (!Number.isSafeInteger(cursor) || cursor < 0)
+    if (!Number.isSafeInteger(cursor) || cursor < 0) {
       return c.json({ error: "invalid-stream-cursor" }, 400)
+    }
 
     audit(ctx.store, ctx.admin, ctx.filters, "stream", 0)
     streams.set(
@@ -521,7 +589,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         [...(ctx.admin.scope.tenants ?? [])].sort(),
       )
       const stillAuthorized = async () => {
-        if (closed || !enabled() || getStore() !== ctx.store) return false
+        if (closed || !enabled() || getStore() !== ctx.store) {
+          return false
+        }
 
         try {
           // readClaims rechecks the original bearer token against its revocable
@@ -553,7 +623,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
           Date.now() - started < 120_000 &&
           Date.now() < ctx.admin.expiresAt
         ) {
-          if (!(await stillAuthorized())) break
+          if (!(await stillAuthorized())) {
+            break
+          }
 
           const events = ctx.store.eventsSince(
             cursor,
@@ -582,7 +654,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
             })
           }
 
-          if (!(await stillAuthorized())) break
+          if (!(await stillAuthorized())) {
+            break
+          }
 
           await stream.writeSSE({
             event: "heartbeat",
@@ -597,8 +671,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       } finally {
         const remaining = (streams.get(ctx.admin.accountId) ?? 1) - 1
 
-        if (remaining > 0) streams.set(ctx.admin.accountId, remaining)
-        else streams.delete(ctx.admin.accountId)
+        if (remaining > 0) {
+          streams.set(ctx.admin.accountId, remaining)
+        } else {
+          streams.delete(ctx.admin.accountId)
+        }
       }
     })
   })
@@ -611,19 +688,27 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     async (c) => {
       const ctx = context(c)
 
-      if (!ctx) return c.json({ error: "activity-disabled" }, 503)
+      if (!ctx) {
+        return c.json({ error: "activity-disabled" }, 503)
+      }
 
-      if (ctx.forbidden) return c.json({ error: "tenant-forbidden" }, 403)
+      if (ctx.forbidden) {
+        return c.json({ error: "tenant-forbidden" }, 403)
+      }
 
-      if (c.req.header("X-Tadazz-Activity-Action") !== "erase-subject")
+      if (c.req.header("X-Tadazz-Activity-Action") !== "erase-subject") {
         return c.json({ error: "explicit-action-required" }, 400)
+      }
 
-      if (limited(`${ctx.admin.accountId}:erase`, 5))
+      if (limited(`${ctx.admin.accountId}:erase`, 5)) {
         return c.json({ error: "rate-limited" }, 429)
+      }
 
       const text = await c.req.text()
 
-      if (text.length > 2048) return c.json({ error: "request-too-large" }, 413)
+      if (text.length > 2048) {
+        return c.json({ error: "request-too-large" }, 413)
+      }
 
       let body: Record<string, unknown>
 
@@ -640,14 +725,16 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         body.confirm !== true ||
         typeof body.tenantId !== "string" ||
         !ID.test(body.tenantId)
-      )
+      ) {
         return c.json({ error: "invalid-request" }, 400)
+      }
 
       if (
         ctx.admin.scope.tenants &&
         !ctx.admin.scope.tenants.includes(body.tenantId)
-      )
+      ) {
         return c.json({ error: "tenant-forbidden" }, 403)
+      }
 
       const keys = ["accountId", "clientId", "sessionId"].filter(
         (key) => body[key] !== undefined,
@@ -657,8 +744,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         keys.length !== 1 ||
         typeof body[keys[0]] !== "string" ||
         !ID.test(String(body[keys[0]]))
-      )
+      ) {
         return c.json({ error: "invalid-subject" }, 400)
+      }
 
       audit(
         ctx.store,

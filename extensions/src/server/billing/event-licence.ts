@@ -18,7 +18,9 @@ export function eventLicenceExpiry(
   startsAt: number,
   expiresAt: number | null,
 ): number | null {
-  if (!isEventLicence(planId) || expiresAt !== null) return expiresAt
+  if (!isEventLicence(planId) || expiresAt !== null) {
+    return expiresAt
+  }
 
   return startsAt + eventLicenceDays() * dayMs
 }

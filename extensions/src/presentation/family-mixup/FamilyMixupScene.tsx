@@ -430,6 +430,7 @@ export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
       return "castlewood"
 
     case "our family up close":
+
     case "the freunds up close":
       return "freunds"
 
@@ -463,6 +464,7 @@ function FamilyFeatureArt({
   const editable = useThemeEditableElement(
     trophy ? "theme:trophy" : "theme:interim-art",
   )
+
   if (art === "winner" || art === "leaderboard") {
     return (
       <div

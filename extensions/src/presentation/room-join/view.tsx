@@ -72,7 +72,9 @@ export function RoomDialNumberText({
   fallback?: ReactNode
 }) {
   if (!number) return <>{fallback}</>
+
   const lines = number.split(" / ")
+
   return lines.length > 1 ? (
     <span
       data-room-dual-phone
@@ -116,6 +118,7 @@ export function RoomJoinStack({
 }) {
   const { t } = useTranslation()
   const website = roomWebsiteLabel(join)
+
   return (
     <div className="tdz-join-stack" data-room-join-stack>
       {join.showPhone && (

@@ -1,6 +1,7 @@
 /** Real original Hono/Game/Socket.IO protocol load. No fake engine or provider. */
 import assert from "node:assert/strict"
 import { parseSocketLoadOptions } from "./socket_load_options.mjs"
+import { createDriverShutdownObservation } from "./socket_shutdown_observation.mjs"
 import { spawn, execFileSync } from "node:child_process"
 import { createRequire } from "node:module"
 import { randomUUID, createHash } from "node:crypto"
@@ -327,6 +328,11 @@ const receipt = {
     "Shared development-host contention is recorded; no live customer data or external provider traffic",
   ],
 }
+const shutdownObservation = createDriverShutdownObservation({
+  enabled: process.env.TQL_SHUTDOWN_OBSERVE === "1",
+  sourceCommit: receipt.candidate.commit,
+  outputDirectory: output,
+})
 mkdirSync(output, { recursive: true })
 let ownedConfig = false
 
@@ -366,6 +372,7 @@ try {
     TADAZZ_ACTIVITY_ENVIRONMENT: "test",
     TQL_LOAD_MONITOR_OUTPUT: join(output, "server-metrics.ndjson"),
     TQL_LOAD_PHASE_FILE: phasePath,
+    ...shutdownObservation.environment,
   }
   child = spawn(
     process.execPath,
@@ -389,6 +396,7 @@ try {
       stdio: ["ignore", "pipe", "pipe"],
     },
   )
+  shutdownObservation.bindChild(child.pid)
   const serverLog = createWriteStream(join(output, "server.log"))
   child.stdout.pipe(serverLog)
   child.stderr.pipe(serverLog)
@@ -864,21 +872,34 @@ try {
   })
 } finally {
   clearInterval(healthTimer)
+  shutdownObservation.disconnectsBegin(sockets.length)
   for (const socket of sockets) {
     socket.disconnect()
   }
+  shutdownObservation.disconnectsEnd()
 
   if (child && child.exitCode === null && child.signalCode === null) {
     const exited = new Promise((done) => {
       child.once("exit", (code, signal) => {
         receipt.serverExit = { code, signal }
+        shutdownObservation.childExited(code, signal)
         done()
       })
     })
-    child.kill("SIGTERM")
-    const timer = setTimeout(() => child.kill("SIGKILL"), 5000)
+    shutdownObservation.signalRequested("SIGTERM")
+    const sigtermSent = child.kill("SIGTERM")
+    const timer = setTimeout(() => {
+      shutdownObservation.guardFired()
+      const sigkillSent = child.kill("SIGKILL")
+      shutdownObservation.guardSignalSent(sigkillSent)
+    }, 5000)
+    shutdownObservation.signalSent(sigtermSent)
     await exited
     clearTimeout(timer)
+  }
+
+  if (process.env.TQL_SHUTDOWN_OBSERVE === "1") {
+    receipt.shutdownDiagnostic = shutdownObservation.writeAfterExit(child)
   }
 
   if (ownedConfig && existsSync(join(config, "tql-load-owned"))) {

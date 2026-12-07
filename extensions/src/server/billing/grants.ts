@@ -86,7 +86,9 @@ export function remainingGames(
   db: BillingDatabase,
   grant: BillingGrant,
 ): number {
-  if (isEventLicence(grant.planId)) return grant.sourceQuizId ? 0 : 1
+  if (isEventLicence(grant.planId)) {
+    return grant.sourceQuizId ? 0 : 1
+  }
 
   const row = db.sql
     .prepare(
@@ -143,18 +145,25 @@ export function assignEventLicence(
       (g) => g.id === grantId && isEventLicence(g.planId),
     )
 
-    if (!grant) throw new BillingError("notFound", 404)
+    if (!grant) {
+      throw new BillingError("notFound", 404)
+    }
 
-    if (grant.sourceQuizId === quizId) return
+    if (grant.sourceQuizId === quizId) {
+      return
+    }
 
-    if (grant.sourceQuizId) throw new BillingError("invalidRequest", 400)
+    if (grant.sourceQuizId) {
+      throw new BillingError("invalidRequest", 400)
+    }
 
     if (
       activeGrants(db, tenantId, now).some(
         (g) => isEventLicence(g.planId) && g.sourceQuizId === quizId,
       )
-    )
+    ) {
       throw new BillingError("invalidRequest", 400)
+    }
 
     const result = db.sql
       .prepare(
@@ -162,7 +171,8 @@ export function assignEventLicence(
       )
       .run(quizId, grantId, tenantId)
 
-    if (Number(result.changes) !== 1)
+    if (Number(result.changes) !== 1) {
       throw new BillingError("invalidRequest", 400)
+    }
   })
 }

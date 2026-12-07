@@ -311,10 +311,13 @@ function bindAccountPreviewSource(
     if (
       existing &&
       (existing.sha256 !== asset.sha256 || existing.bytes !== asset.bytes)
-    )
+    ) {
       throw new PreviewSourceError(409)
+    }
 
-    if (!existing) assets.push(asset)
+    if (!existing) {
+      assets.push(asset)
+    }
   }
 
   if (

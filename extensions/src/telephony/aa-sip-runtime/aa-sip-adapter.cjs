@@ -33,7 +33,9 @@ function continueWith(...cues) {
 
 function readCallFrame(input, expectedDid) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null
+
   const { event, callId, eventId, did, caller, digit } = input
+
   if (
     !EVENT_TYPES.has(event) ||
     typeof callId !== "string" ||
@@ -55,6 +57,7 @@ function readCallFrame(input, expectedDid) {
   ) {
     return null
   }
+
   return {
     event,
     callId: callId.toLowerCase(),
@@ -66,6 +69,7 @@ function readCallFrame(input, expectedDid) {
 
 function callBinding(data) {
   const { gameId, inviteCode } = data?.state ?? {}
+
   if (
     data?.ok !== true ||
     data.joined !== true ||
@@ -105,6 +109,7 @@ function createCallAdapter({ backend, now = Date.now }) {
     const next = previous.then(operation)
     const tail = next.catch(() => {})
     callerQueues.set(call.callerKey, tail)
+
     return next.finally(() => {
       if (callerQueues.get(call.callerKey) === tail)
         callerQueues.delete(call.callerKey)
@@ -113,13 +118,16 @@ function createCallAdapter({ backend, now = Date.now }) {
 
   function closeCall(call) {
     if (call.closedAt !== undefined) return HANGUP
+
     call.ending = true
     call.closedAt = now()
     calls.delete(call.callId)
     closedCalls.set(call.callId, call.closedAt)
+
     if (closedCalls.size > MAX_CLOSED_CALLS) {
       closedCalls.delete(closedCalls.keys().next().value)
     }
+
     if (call.cleanup) {
       call.closedCleanup = {
         callId: call.callId,
@@ -133,36 +141,44 @@ function createCallAdapter({ backend, now = Date.now }) {
     } else {
       cleanupTargets.delete(call.callId)
     }
+
     if (rosterCalls.get(call.rosterKey) === call)
       rosterCalls.delete(call.rosterKey)
+
     return HANGUP
   }
 
   async function cleanup(target) {
     if (cleanupTargets.get(target.callId) !== target) return HANGUP
+
     const res = await backend({
       action: "hangup",
       callId: target.backendId,
       ...target.cleanup,
     })
+
     if (res.status === 404 || (res.ok && res.data?.ok === true)) {
       if (cleanupTargets.get(target.callId) === target) {
         cleanupTargets.delete(target.callId)
       }
+
       return HANGUP
     }
+
     return null
   }
 
   function playUnavailable(call) {
     // Keep the event receipt until hangup so the gateway can play it once.
     call.terminal = true
+
     return continueWith(UNAVAILABLE_CUE)
   }
 
   async function tryInviteCode(call, inviteCode) {
     // Reserve cleanup space before asking the local API to mutate a game.
     if (cleanupTargets.size >= MAX_CLEANUP_TARGETS) return closeCall(call)
+
     call.cleanup = { inviteCode, phone: call.caller }
     cleanupTargets.set(call.callId, call)
     const res = await backend({
@@ -170,6 +186,7 @@ function createCallAdapter({ backend, now = Date.now }) {
       callId: call.backendId,
       ...call.cleanup,
     })
+
     if (
       (res.status === 404 && res.data?.error === "errors:game.notFound") ||
       (res.status === 403 &&
@@ -180,29 +197,36 @@ function createCallAdapter({ backend, now = Date.now }) {
       call.cleanup = null
       cleanupTargets.delete(call.callId)
       call.codeAttempts += 1
+
       if (call.ending) return closeCall(call)
+
       return call.codeAttempts >= MAX_CODE_ATTEMPTS
         ? playUnavailable(call)
         : continueWith(INVALID_CODE_CUE)
     }
 
     const binding = res.ok ? callBinding(res.data) : null
+
     if (!binding) return closeCall(call)
+
     call.binding = binding
     call.cleanup = {
       gameId: binding.gameId,
       rosterPlayerId: binding.rosterPlayerId,
       phone: binding.phone,
     }
+
     if (call.ending || binding.inviteCode !== inviteCode) return closeCall(call)
 
     call.rosterKey = JSON.stringify([binding.gameId, binding.rosterPlayerId])
     const oldCall = rosterCalls.get(call.rosterKey)
+
     if (oldCall && oldCall !== call) {
       // The backend has already rebound the roster entry to the new call.
       oldCall.cleanup = null
       closeCall(oldCall)
     }
+
     rosterCalls.set(call.rosterKey, call)
 
     call.audio = createSession()
@@ -210,36 +234,48 @@ function createCallAdapter({ backend, now = Date.now }) {
       joinedConfirmed: true,
       serverState: res.data,
     })
+
     return continueWith(CUES.join)
   }
 
   async function collectCode(call, frame) {
     if (now() - call.startedAt >= CODE_TIMEOUT_MS) return playUnavailable(call)
+
     if (frame.event === "poll") return CONTINUE
+
     if (frame.digit === "*" || frame.digit === "#") {
       call.code = ""
+
       return frame.digit === "*"
         ? continueWith(CUES.intro)
         : continueWith(INVALID_CODE_CUE)
     }
+
     call.code += frame.digit
+
     if (call.code.length < 6) return CONTINUE
 
     const inviteCode = call.code
     call.code = ""
+
     return tryInviteCode(call, inviteCode)
   }
 
   async function playGame(call, frame) {
     const payload = { callId: call.backendId, ...call.cleanup }
     const poll = await backend({ action: "join_or_poll", ...payload })
+
     if (call.ending) return HANGUP
+
     if (poll.status === 404) return playUnavailable(call)
+
     if ([401, 403].includes(poll.status)) return closeCall(call)
+
     if (!poll.ok)
       return frame.event === "digit" ? continueWith(CUES.neutral) : CONTINUE
 
     const binding = callBinding(poll.data)
+
     if (
       !binding ||
       binding.gameId !== call.binding.gameId ||
@@ -252,15 +288,18 @@ function createCallAdapter({ backend, now = Date.now }) {
     const state = poll.data.state
     const audio = call.audio
     syncServerState(audio, poll.data)
+
     if (typeof state.answeredCurrentQuestion === "boolean") {
       audio.answered = state.answeredCurrentQuestion
     }
 
     let outcome = null
     const digits = new Map()
+
     if (frame.event === "digit") {
       digits.set("td" + audio.seq, frame.digit)
       const answerIndex = Number(frame.digit) - 1
+
       if (
         /^[1-5]$/.test(frame.digit) &&
         state.acceptingAnswers === true &&
@@ -279,8 +318,11 @@ function createCallAdapter({ backend, now = Date.now }) {
           answerIndex,
           epoch: state.epoch,
         })
+
         if (call.ending) return HANGUP
+
         if ([401, 403, 404].includes(res.status)) return closeCall(call)
+
         if (
           res.ok &&
           res.data?.ok === true &&
@@ -304,25 +346,31 @@ function createCallAdapter({ backend, now = Date.now }) {
       joinedConfirmed: true,
       serverState: outcome || poll.data,
     })
+
     if (outcome?.accepted === true) {
       if (result.cue === CUES.correct || result.cue === CUES.wrong) {
         return continueWith(ANSWER_RECEIVED_CUE, result.cue)
       }
+
       return continueWith(ANSWER_RECEIVED_CUE)
     }
+
     return result.cue === CUES.silence ? CONTINUE : continueWith(result.cue)
   }
 
   function handle(frame) {
     const at = now()
     let call = calls.get(frame.callId)
+
     if (!call) {
       const target = cleanupTargets.get(frame.callId)
+
       if (target) {
         return frame.event === "hangup" && frame.caller === target.caller
           ? serialize(target, () => cleanup(target))
           : HANGUP
       }
+
       if (
         frame.event !== "start" ||
         !frame.caller ||
@@ -330,6 +378,7 @@ function createCallAdapter({ backend, now = Date.now }) {
         calls.size >= MAX_ACTIVE_CALLS
       )
         return HANGUP
+
       call = {
         callId: frame.callId,
         // The call ID namespace is separate from Yemot's raw-ID hash.
@@ -348,31 +397,41 @@ function createCallAdapter({ backend, now = Date.now }) {
       }
       calls.set(frame.callId, call)
     }
+
     if (call.caller !== frame.caller) return HANGUP
+
     if (frame.event === "hangup") call.ending = true
     else if (call.ending) return HANGUP
+
     call.lastSeen = at
 
     return serialize(call, async () => {
       if (frame.event === "hangup") {
         closeCall(call)
+
         return call.closedCleanup ? cleanup(call.closedCleanup) : HANGUP
       }
+
       if (call.ending) return HANGUP
+
       if (frame.event === "start") {
         return frame.eventId === call.startId && !call.binding
           ? continueWith(CUES.intro)
           : HANGUP
       }
+
       if (frame.eventId === call.startId) return HANGUP
+
       const receipt =
         call.receipts.get(frame.eventId) ??
         (call.pollReceipt?.eventId === frame.eventId ? call.pollReceipt : null)
+
       if (receipt) {
         return receipt.event === frame.event && receipt.digit === frame.digit
           ? receipt.reply
           : HANGUP
       }
+
       if (
         frame.event === "digit" &&
         call.receipts.size >= MAX_ACTION_RECEIPTS
@@ -381,18 +440,23 @@ function createCallAdapter({ backend, now = Date.now }) {
       }
 
       if (call.terminal) return HANGUP
+
       const reply = call.binding
         ? await playGame(call, frame)
         : await collectCode(call, frame)
+
       if (call.ending) return HANGUP
+
       const nextReceipt = {
         eventId: frame.eventId,
         event: frame.event,
         digit: frame.digit,
         reply,
       }
+
       if (frame.event === "poll") call.pollReceipt = nextReceipt
       else call.receipts.set(frame.eventId, nextReceipt)
+
       return reply
     })
   }
@@ -404,10 +468,12 @@ function createCallAdapter({ backend, now = Date.now }) {
     }
     for (const call of calls.values()) {
       if (callerQueues.has(call.callerKey)) continue
+
       if (call.ending || at - call.lastSeen >= IDLE_TIMEOUT_MS) closeCall(call)
     }
     for (const target of cleanupTargets.values()) {
       if (target.closedAt === undefined) continue
+
       if (at - target.closedAt >= CLOSED_TTL_MS) {
         cleanupTargets.delete(target.callId)
       } else if (!callerQueues.has(target.callerKey)) {
@@ -434,6 +500,7 @@ function createCallAdapter({ backend, now = Date.now }) {
 
   function activityContext(callId) {
     const binding = calls.get(callId)?.binding
+
     return binding ? { gameId: binding.gameId } : {}
   }
 

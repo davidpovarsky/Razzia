@@ -87,33 +87,51 @@ export function reconcileThemeScene(
 export function themeSlotForStageScene(scene: string): ShowThemeSlotId {
   switch (scene) {
     case "company-opening":
+
     case "grand-opening":
       return "opening"
+
     case "representative-directory":
+
     case "phone-instructions":
+
     case "connection-readiness":
       return "lobby"
+
     case "picture-answers":
       return "answerCards"
+
     case "countdown":
+
     case "voting-open":
+
     case "chosen":
       return "voting"
+
     case "vote-locked":
       return "voteLock"
+
     case "survey-results":
+
     case "round-recap":
+
     case "top-pick":
       return "resultsReveal"
+
     case "leaderboard":
       return "leaderboard"
+
     case "grand-finale":
       return "closing"
+
     case "z-wipe":
       return "zzTransition"
+
     case "question":
+
     case "question-image":
       return "question"
+
     default:
       return "interlude"
   }

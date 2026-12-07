@@ -6,6 +6,27 @@ import {
 } from "../../../core/index"
 import type { RosterPorts, RosterState } from "./types"
 
+/** Preserve lazy roster identity initialization without materializing host rows. */
+export function ensureRosterPlayer(state: RosterState, player: Player): void {
+  let rosterPlayerId = state.clientIndex.get(player.clientId)
+
+  if (!rosterPlayerId) {
+    rosterPlayerId = generateRosterPlayerId()
+    state.clientIndex.set(player.clientId, rosterPlayerId)
+    state.entries.set(rosterPlayerId, {
+      rosterPlayerId,
+      clientId: player.clientId,
+      displayName: player.username,
+      phoneE164: null,
+      source: "web",
+      status: player.connected ? "connected" : "disconnected",
+      points: player.points,
+      lastSeenAt: Date.now(),
+      preRegistered: false,
+    })
+  }
+}
+
 export function projectHostPresence(
   state: RosterState,
   ports: RosterPorts,
@@ -28,23 +49,7 @@ export function projectHostPresence(
       playersByClientId.set(p.clientId, p)
     }
 
-    let rId = state.clientIndex.get(p.clientId)
-
-    if (!rId) {
-      rId = generateRosterPlayerId()
-      state.clientIndex.set(p.clientId, rId)
-      state.entries.set(rId, {
-        rosterPlayerId: rId,
-        clientId: p.clientId,
-        displayName: p.username,
-        phoneE164: null,
-        source: "web",
-        status: p.connected ? "connected" : "disconnected",
-        points: p.points,
-        lastSeenAt: Date.now(),
-        preRegistered: false,
-      })
-    }
+    ensureRosterPlayer(state, p)
   }
 
   let connectedNow = 0

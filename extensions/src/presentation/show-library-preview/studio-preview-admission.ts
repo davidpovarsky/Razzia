@@ -41,6 +41,7 @@ export function studioPreviewMediaUrls(value: unknown): string[] {
     }
   }
   visit(value)
+
   return [...urls].sort()
 }
 
@@ -62,6 +63,7 @@ export function admitStudioComposition(
   const build = getApplicationPreviewManifest().pins.find(
     (entry) => entry.renderer.id === theme.definition.rendererId,
   )
+
   if (
     theme.diagnostics.length ||
     !nativeRenderers.has(theme.definition.rendererId) ||
@@ -71,6 +73,7 @@ export function admitStudioComposition(
   ) {
     throw new SiteApiError(409, "preview-composition-changed")
   }
+
   const scopes = [
     undefined,
     ...appearance.document.composition.scopes.map((scope) => scope.scopeId),
@@ -84,6 +87,7 @@ export function admitStudioComposition(
       }
     }
   }
+
   return appearance
 }
 
@@ -131,6 +135,7 @@ export async function loadStudioPreviewAdmission({
 }): Promise<StudioPreviewAdmission> {
   const assertAccount = () => {
     signal.throwIfAborted()
+
     if (getClientId() !== accountId) {
       throw new SiteApiError(403, "preview-account-changed")
     }
@@ -140,6 +145,7 @@ export async function loadStudioPreviewAdmission({
   await access.assertSession(signal)
   assertAccount()
   const theme = resolveShowTheme({ selection, registry, role: "manager" })
+
   if (theme.diagnostics.length) {
     throw new SiteApiError(409, "preview-theme-unavailable")
   }
@@ -169,21 +175,28 @@ export async function loadStudioPreviewAdmission({
           throw new SiteApiError(403, "preview-composition-asset-denied")
         }
       }
+
       if (Array.isArray(value)) value.forEach((item) => check(item))
       else if (value && typeof value === "object") {
         Object.entries(value).forEach(([name, item]) => check(item, name))
       }
     }
     check(appearance)
+
     if (requested.size)
       await access.authorizeMedia([...requested].sort(), signal)
+
     assertAccount()
+
     return { appearance }
   }
 
   if (theme.definition.kind !== "sandboxed-react") return {}
+
   const runtime = theme.definition.runtime
+
   if (!runtime) throw new SiteApiError(409, "preview-package-unavailable")
+
   const listing = installedPackagesSchema.parse(
     await siteRequest("/api/packages/", { signal }),
   )
@@ -195,7 +208,9 @@ export async function loadStudioPreviewAdmission({
       entry.build === runtime.buildDigest &&
       entry.phase === "installed",
   )
+
   if (!row) throw new SiteApiError(409, "preview-package-changed")
+
   const receipt = packageReceiptSchema.parse(
     await siteRequest(
       `/api/packages/uploads/${encodeURIComponent(row.upload)}`,
@@ -203,6 +218,7 @@ export async function loadStudioPreviewAdmission({
     ),
   )
   assertAccount()
+
   if (
     receipt.uploadId !== row.upload ||
     receipt.revision !== row.revision ||
@@ -217,6 +233,7 @@ export async function loadStudioPreviewAdmission({
     )
   )
     throw new SiteApiError(409, "preview-package-changed")
+
   const bindingUrls = [
     ...new Set([
       ...theme.definition.assets.map((asset) => asset.url),
@@ -242,5 +259,6 @@ export async function loadStudioPreviewAdmission({
     runtimeUrls: { [theme.definition.id]: runtimeResponse.url },
     assets,
   })
+
   return { packageContext }
 }

@@ -187,8 +187,10 @@ export class TadazzV4Motion {
       this.scene !== "survey-results" ||
       !this.resultSweep ||
       !Number.isFinite(elapsedMs)
-    )
+    ) {
       return
+    }
+
     for (const animation of this.resultEffects) {
       try {
         animation.currentTime = Math.max(0, elapsedMs)
@@ -996,7 +998,10 @@ export class TadazzV4Motion {
     fill: FillMode = "both",
     elapsedMs = 0,
   ): Animation | null {
-    if (!node || typeof node.animate !== "function") return null
+    if (!node || typeof node.animate !== "function") {
+      return null
+    }
+
     const a = node.animate(frames, {
       duration,
       delay,
@@ -1006,9 +1011,17 @@ export class TadazzV4Motion {
     this.active.push(a)
     this.resultEffects.push(a)
     const time = a.timeline?.currentTime
-    if (typeof time === "number") a.startTime = time
-    if (elapsedMs > 0) a.currentTime = elapsedMs
+
+    if (typeof time === "number") {
+      a.startTime = time
+    }
+
+    if (elapsedMs > 0) {
+      a.currentTime = elapsedMs
+    }
+
     void a.finished.catch(() => undefined)
+
     return a
   }
 
@@ -1032,9 +1045,13 @@ export class TadazzV4Motion {
         slot.classList.toggle("is-correct", quiz && correct)
         slot.classList.toggle("is-incorrect", quiz && !correct)
         const label = accessibleLabels[i]
-        if (label !== null && label !== undefined)
+
+        if (label !== null && label !== undefined) {
           slot.setAttribute("aria-label", label)
+        }
+
         const badge = query(slot, ".answer-result-badge")
+
         if (badge && correct) {
           badge.style.visibility = "visible"
           badge.style.opacity = "1"
@@ -1047,6 +1064,7 @@ export class TadazzV4Motion {
         const number = query(slot, ".result-percentage")
         const track = query(slot, ".result-track")
         const fill = query(slot, ".result-track-fill")
+
         if (number) {
           number.textContent = showPercentages
             ? `${Math.round(percentages[i] * progress)}%`
@@ -1054,7 +1072,11 @@ export class TadazzV4Motion {
           number.style.visibility = showPercentages ? "visible" : "hidden"
           number.style.opacity = showPercentages ? "1" : "0"
         }
-        if (track) track.style.opacity = "1"
+
+        if (track) {
+          track.style.opacity = "1"
+        }
+
         if (fill) {
           fill.style.transition = "none"
           fill.style.transformOrigin = "left center"
@@ -1067,21 +1089,28 @@ export class TadazzV4Motion {
     const conceal = () => {
       for (const [i, slot] of cards.entries()) {
         slot.classList.remove("is-favourite", "is-correct", "is-incorrect")
-        if (accessibleLabels[i] !== null)
+
+        if (accessibleLabels[i] !== null) {
           slot.setAttribute(
             "aria-label",
             data.answers?.[i]?.title ?? data.answers?.[i]?.alt ?? String(i + 1),
           )
+        }
+
         const badge = query(slot, ".answer-result-badge")
+
         if (badge) {
           badge.style.visibility = "hidden"
           badge.style.opacity = "0"
           badge.setAttribute("aria-hidden", "true")
         }
+
         // An implicit color transition must not freeze at its old verdict style.
         // The authored WAAPI choreography is separate and remains untouched.
         for (const animation of slot.getAnimations({ subtree: true })) {
-          if ("transitionProperty" in animation) animation.cancel()
+          if ("transitionProperty" in animation) {
+            animation.cancel()
+          }
         }
       }
     }
@@ -1100,10 +1129,15 @@ export class TadazzV4Motion {
       initialElapsedMs,
     )
     this.resultSweep = clock
-    if (clock) clock.id = "tadazz-result-clock"
+
+    if (clock) {
+      clock.id = "tadazz-result-clock"
+    }
+
     if (!clock) {
       paint(1)
       reveal()
+
       return
     }
 
@@ -1139,27 +1173,42 @@ export class TadazzV4Motion {
         }
       }
     }
+
     const { token } = this
     let didReveal = false
     let cueConsumed = initialElapsedMs >= RESULT_PERCENTAGE_MS
     let tickQueued = false
     const sample = (emitCue = true) => {
-      if (token !== this.token) return
+      if (token !== this.token) {
+        return
+      }
+
       const progress = ease(
         Number(clock.currentTime ?? initialElapsedMs) / RESULT_PERCENTAGE_MS,
       )
+
       if (progress >= 1) {
         paint(1)
         reveal()
-        if (!didReveal && emitCue && quiz && !cueConsumed)
+
+        if (!didReveal && emitCue && quiz && !cueConsumed) {
           this.cue("top-pick-reveal")
+        }
+
         didReveal = true
-        if (quiz || !emitCue) cueConsumed = true
+
+        if (quiz || !emitCue) {
+          cueConsumed = true
+        }
       } else {
-        if (didReveal) conceal()
+        if (didReveal) {
+          conceal()
+        }
+
         didReveal = false
         paint(this.config.reducedMotion ? 1 : progress)
       }
+
       if (!didReveal && !tickQueued) {
         tickQueued = true
         this.tick(() => {
@@ -1176,7 +1225,11 @@ export class TadazzV4Motion {
       cueConsumed = true
     })
     void clock.finished.then(() => sample()).catch(() => undefined)
-    if (initialElapsedMs === 0) this.cue("survey-reveal")
+
+    if (initialElapsedMs === 0) {
+      this.cue("survey-reveal")
+    }
+
     sample()
   }
   private topPick(data: TadazzV4Data) {
@@ -1350,10 +1403,13 @@ export class TadazzV4Motion {
       },
     )
     const pages = all(root, ".fm-board-page")
+
     if (this.config.originalFamily === "family-mixup" && pages.length) {
       this.familyLeaderboard(pages)
+
       return
     }
+
     const rows = all(root, ".team-row")
     const bottomUp = Boolean(query(root, "[data-reveal-from-rank]"))
     rows.forEach((row, i) => {
@@ -1372,7 +1428,10 @@ export class TadazzV4Motion {
   }
 
   private familyLeaderboard(pages: HTMLElement[]) {
-    if (this.config.reducedMotion) return
+    if (this.config.reducedMotion) {
+      return
+    }
+
     const rows = pages.map((page) => all(page, ".team-row"))
     const plan = familyLeaderboardReveal(
       rows.map((pageRows) => pageRows.length),
@@ -1387,6 +1446,7 @@ export class TadazzV4Motion {
     const hidden = { opacity: 0, visibility: "hidden" }
     pages.forEach((page, index) => {
       const timing = plan.pages[index]
+
       // Overlap pages in one grid area. Reveal the lowest page first and
       // leave the highest page on screen when all the finite effects finish.
       if (pages.length > 1) {
@@ -1396,11 +1456,14 @@ export class TadazzV4Motion {
         const frames: Keyframe[] = [
           { ...(start === 0 ? visible : hidden), offset: 0 },
         ]
-        if (start > 0)
+
+        if (start > 0) {
           frames.push(
             { ...hidden, offset: start },
             { ...visible, offset: start + edge },
           )
+        }
+
         if (index === 0) {
           frames.push({ ...visible, offset: 1 })
         } else {
@@ -1410,8 +1473,10 @@ export class TadazzV4Motion {
             { ...hidden, offset: 1 },
           )
         }
+
         this.animate(page, frames, { duration: plan.totalMs, easing: "linear" })
       }
+
       rows[index].forEach((row, rowIndex) => {
         const { delayMs, entryMs, rollMs } = timing.rows[rowIndex]
         this.animate(
@@ -1425,6 +1490,7 @@ export class TadazzV4Motion {
         const value = query(row, ".fm-score-value")
         const rawScore = value?.dataset.fmScore
         const target = Number(rawScore)
+
         if (value && rawScore !== undefined && Number.isFinite(target)) {
           const finalText = target.toLocaleString()
           const settle = () => {
@@ -1440,16 +1506,20 @@ export class TadazzV4Motion {
               easing: "cubic-bezier(.2,.7,.3,1)",
             },
           )
+
           if (animation) {
             value.textContent = "0"
             runningScores.push({ node: value, target, animation })
             void animation.finished
               .then(() => {
-                if (token === this.token) settle()
+                if (token === this.token) {
+                  settle()
+                }
               })
               .catch(() => undefined)
           }
         }
+
         if (row.classList.contains("fm-first")) {
           this.animate(
             query(row, ".fm-rank"),
@@ -1467,7 +1537,10 @@ export class TadazzV4Motion {
       })
     })
     const paint = () => {
-      if (token !== this.token) return
+      if (token !== this.token) {
+        return
+      }
+
       let running = false
       for (const item of runningScores) {
         const p =
@@ -1478,11 +1551,20 @@ export class TadazzV4Motion {
           item.target,
           p,
         ).toLocaleString()
-        if (item.animation.playState !== "finished") running = true
+
+        if (item.animation.playState !== "finished") {
+          running = true
+        }
       }
-      if (running) this.tick(paint)
+
+      if (running) {
+        this.tick(paint)
+      }
     }
-    if (runningScores.length) paint()
+
+    if (runningScores.length) {
+      paint()
+    }
   }
   private recap() {
     const root = this.root()
@@ -1555,6 +1637,7 @@ export class TadazzV4Motion {
   }
   private interlude() {
     const root = this.root()
+
     if (this.config.originalFamily === "family-mixup") {
       // No stage-wide impact, rays or zoom: only the title and foreground move.
       this.animate(
@@ -1565,8 +1648,10 @@ export class TadazzV4Motion {
         ],
         { duration: 750 },
       )
+
       return
     }
+
     this.animate(
       query(root, ".interlude-ray"),
       [

@@ -227,7 +227,9 @@ export class GamePhoneController {
       : null
     // A survey never gives a personal correct/incorrect verdict to the gateway.
 
-    if (this.round.isSurvey()) return { lastVerdict: null, points }
+    if (this.round.isSurvey()) {
+      return { lastVerdict: null, points }
+    }
 
     const session = this.extensionSession
 

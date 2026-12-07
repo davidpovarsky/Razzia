@@ -2,6 +2,7 @@ import { spawn } from "node:child_process"
 import { createHash, randomUUID } from "node:crypto"
 import {
   existsSync,
+  lstatSync,
   mkdirSync,
   readFileSync,
   rmSync,
@@ -19,6 +20,19 @@ const root = fileURLToPath(new URL("../../../", import.meta.url))
 const config = join(root, "packages/e2e/.config")
 const fixture = join(root, "extensions/qa/site-fixture-server.ts")
 const marker = join(config, "tql-fixture-shutdown-owned")
+
+interface ShutdownObservationRecord {
+  schemaVersion: number
+  sequence: number
+  stage: string
+  runId: string
+  sourceCommit: string
+  observerModuleSha256: string
+  pid: number
+  parentPid: number
+  at: string
+  monotonicNs: string
+}
 
 interface Exit {
   code: number | null
@@ -93,6 +107,33 @@ it.each(["SIGTERM", "SIGINT"] as const)(
       false,
     )
     const owner = randomUUID()
+    const observeShutdown = process.env.TQL_SHUTDOWN_OBSERVE === "1"
+    const sourceCommit = process.env.TQL_SHUTDOWN_SOURCE
+    const evidenceRoot = process.env.TQL_SHUTDOWN_TEST_EVIDENCE
+
+    if (observeShutdown) {
+      expect(sourceCommit, "Exact instrumented source is required").toMatch(
+        /^[0-9a-f]{40}$/u,
+      )
+      expect(
+        evidenceRoot,
+        "Separate private evidence directory is required",
+      ).toMatch(/^\//u)
+    }
+
+    const shutdownDirectory = evidenceRoot
+      ? join(evidenceRoot, signal)
+      : undefined
+    const shutdownEnvironment: NodeJS.ProcessEnv = observeShutdown
+      ? {
+          TQL_LOAD_ISOLATED: "1",
+          TQL_SHUTDOWN_OBSERVE: "1",
+          TQL_SHUTDOWN_SOURCE: sourceCommit,
+          TQL_SHUTDOWN_DIRECTORY: shutdownDirectory,
+          TQL_SHUTDOWN_RUN: owner,
+          TQL_SHUTDOWN_PARENT_PID: String(process.pid),
+        }
+      : {}
     const port = await unusedPort()
     const api = `http://127.0.0.1:${port}`
     mkdirSync(config, { recursive: true, mode: 0o700 })
@@ -119,6 +160,7 @@ it.each(["SIGTERM", "SIGINT"] as const)(
           TADAZZ_BILLING_ENABLED: "false",
           TADAZZ_ACTIVITY_ENABLED: "true",
           TADAZZ_ACTIVITY_ENVIRONMENT: "test",
+          ...shutdownEnvironment,
         },
         stdio: ["ignore", "pipe", "pipe"],
       },
@@ -325,6 +367,68 @@ it.each(["SIGTERM", "SIGINT"] as const)(
         after.pending,
         "Small durable Activity outbox is drained by production shutdown",
       ).toBe(0)
+
+      if (observeShutdown && shutdownDirectory) {
+        // Every diagnostic read below occurs after the original actual exit.
+        // Child records live outside config, including when an assertion fails.
+        const file = join(shutdownDirectory, "server.ndjson")
+        expect(lstatSync(shutdownDirectory).mode & 0o7777).toBe(0o700)
+        expect(lstatSync(file).mode & 0o7777).toBe(0o600)
+        const raw = readFileSync(file, "utf8")
+        expect(Buffer.byteLength(raw)).toBeLessThanOrEqual(16 * 1024)
+        expect(raw.endsWith("\n")).toBe(true)
+        const records = raw
+          .trimEnd()
+          .split("\n")
+          .map((line) => JSON.parse(line) as ShutdownObservationRecord)
+        const expectedStages = [
+          "signals-armed",
+          "handler-enter",
+          "registry-returned",
+          "reconciliation-returned",
+          "activity-returned",
+          "io-close-returned",
+          "server-close-returned",
+          "before-exit",
+        ]
+        expect(records.map((record) => record.stage)).toEqual(expectedStages)
+        const observerHash = createHash("sha256")
+          .update(
+            readFileSync(
+              join(root, "scripts/qa/socket_shutdown_observation.mjs"),
+            ),
+          )
+          .digest("hex")
+        let previous = -1n
+        for (const [index, record] of records.entries()) {
+          expect(record).toMatchObject({
+            schemaVersion: 1,
+            sequence: index,
+            runId: owner,
+            sourceCommit,
+            observerModuleSha256: observerHash,
+            pid: child.pid,
+            parentPid: process.pid,
+          })
+          expect(record.monotonicNs).toMatch(/^[0-9]{1,24}$/u)
+          expect(Number.isFinite(Date.parse(record.at))).toBe(true)
+          const current = BigInt(record.monotonicNs)
+          expect(current >= previous).toBe(true)
+          previous = current
+        }
+        console.info(
+          JSON.stringify({
+            type: "real-fixture-shutdown-observation",
+            diagnosticOnly: true,
+            signal,
+            stages: expectedStages,
+            actualExit: exit,
+            sourceCommit,
+            observerModuleSha256: observerHash,
+            originalAcceptanceOverridden: false,
+          }),
+        )
+      }
     } finally {
       if (child.exitCode === null && child.signalCode === null) {
         child.kill("SIGKILL")

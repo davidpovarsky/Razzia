@@ -24,19 +24,24 @@ const signature = (payload: string) =>
 export function readActivityBrowserSession(c: Context): string | null {
   const value = getCookie(c, ACTIVITY_SESSION_COOKIE)
 
-  if (!value || value.length > 180 || (key()?.length ?? 0) < 32) return null
+  if (!value || value.length > 180 || (key()?.length ?? 0) < 32) {
+    return null
+  }
 
   const match = /^([a-f0-9-]{36})\.(\d{13})\.([a-f0-9]{64})$/u.exec(value)
 
-  if (!match) return null
+  if (!match) {
+    return null
+  }
 
   const issued = Number(match[2])
 
   if (
     issued > Date.now() + 1000 ||
     Date.now() - issued > ACTIVITY_SESSION_SECONDS * 1000
-  )
+  ) {
     return null
+  }
 
   const expected = Buffer.from(signature(`${match[1]}.${match[2]}`), "hex")
 
@@ -55,12 +60,16 @@ export function activityBrowserSessionId(c: Context): string | null {
 export function createActivityBrowserSession(
   c: Context,
 ): { raw: string; id: string } | null {
-  if ((key()?.length ?? 0) < 32) return null
+  if ((key()?.length ?? 0) < 32) {
+    return null
+  }
 
   const raw = randomUUID()
   const id = activityPseudonym("session", raw)
 
-  if (!id) return null
+  if (!id) {
+    return null
+  }
 
   const payload = `${raw}.${Date.now()}`
   setCookie(c, ACTIVITY_SESSION_COOKIE, `${payload}.${signature(payload)}`, {

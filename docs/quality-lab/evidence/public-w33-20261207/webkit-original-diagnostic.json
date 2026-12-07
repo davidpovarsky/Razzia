@@ -1,0 +1,211 @@
+{
+  "schema": "tadazz-quality-lab-full-show-focus-v1",
+  "classification": "PUBLIC_SAFE_METADATA_ONLY",
+  "applicationSource": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "diagnosticSource": "791fbf9273acc523da00088d129b374ee8c64a9d",
+  "originalSpecSha256": "271cd8b7b1807e4533afdfc162144803c080c975e593723084a67ec4602a4151",
+  "originalConfigSha256": "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791",
+  "runnerSha256": "ed67271b3dbe6bdadeaa94e0e856a10d3beb9af5c18b938523a877df237a4744",
+  "nodeVersion": "v24.22.0",
+  "combinedOriginalSix": {
+    "source": "864623e69b50288070609b51c49572eecbbdcd0e",
+    "applicationSource": "43b49587b8459d83d289ff695359f4c8e488795b",
+    "pass": 5,
+    "fail": 1,
+    "skip": 0,
+    "retry": 0,
+    "webkitFailureFrozenMs": 4096,
+    "originalBoundMs": 3000,
+    "chromiumRealPausedReloadClockMs": 1422,
+    "receiptSha256": "51c487e91868b0d01c867b8a2fafae8c6a10639307f9b279a3ecb1e439b3fa1d"
+  },
+  "oneCaseDiagnostic": {
+    "pass": 0,
+    "fail": 1,
+    "skip": 0,
+    "retry": 0,
+    "id": "5dd064ba826788198946-06808e074253a5ba7482",
+    "project": "webkit-ipad",
+    "status": "timedOut",
+    "caseTimeoutMs": 180000,
+    "expectTimeoutMs": 20000,
+    "outerCustodyBoundSeconds": 300,
+    "durationMs": 193101,
+    "runDurationMs": 228017.724,
+    "sourceUnchanged": true,
+    "harnessAbort": null
+  },
+  "initialAuthoredBoundary": {
+    "status": "PASS_SCOPED_REAL_BROWSER",
+    "phase": "scene",
+    "epoch": 3,
+    "serverStartedAtUtcMs": 1796639583989,
+    "frozenElapsedMs": 1981,
+    "hostResultClock": 1981,
+    "reconnectedResultClock": 1981,
+    "hostPartialPercentage": 50,
+    "reconnectedPartialPercentage": 50,
+    "observedPauseMs": 400,
+    "authoredAdvance": "manual",
+    "authoredDurationMs": 10000,
+    "anchorToleranceMs": 150,
+    "hostClockReadinessMs": 43,
+    "visiblePartialRevealBeforePointer": false,
+    "pausePointerDurationMs": 1265,
+    "reload": "real spectator document and socket reconnect"
+  },
+  "liveFocusCollection": {
+    "status": "INCOMPLETE",
+    "reason": "collection_timeout",
+    "boundMs": 1000,
+    "receiptUnchanged": true
+  },
+  "lateOfflineRecovery": {
+    "status": "RECOVERED_FROM_ORIGINAL_TRACE",
+    "changesOriginalCaseVerdict": false,
+    "changesLiveCollectorVerdict": false,
+    "evaluationMs": 1037.088000000018,
+    "snapshotSamples": 138,
+    "matchingTrustedClicks": 1,
+    "matchingClickUtcMs": 1796639585965,
+    "surroundingPhaseRafSamples": 9,
+    "exactPointerWindow": {
+      "startUtcMs": 1796639585186,
+      "endUtcMs": 1796639586451
+    },
+    "exactPointerRafSamples": [
+      {
+        "utcMs": 1796639585681,
+        "rafDeltaMs": 766,
+        "hasFocus": true,
+        "visibility": "visible"
+      },
+      {
+        "utcMs": 1796639585873,
+        "rafDeltaMs": 205,
+        "hasFocus": true,
+        "visibility": "visible"
+      },
+      {
+        "utcMs": 1796639585909,
+        "rafDeltaMs": 36,
+        "hasFocus": true,
+        "visibility": "visible"
+      },
+      {
+        "utcMs": 1796639585921,
+        "rafDeltaMs": 12,
+        "hasFocus": true,
+        "visibility": "visible"
+      },
+      {
+        "utcMs": 1796639586301,
+        "rafDeltaMs": 379,
+        "hasFocus": true,
+        "visibility": "visible"
+      }
+    ],
+    "exactPointerRecordedDeltaMedianMs": 205,
+    "qualification": "Five callbacks occur in the exact pointer window. Their first recorded delta includes a predecessor outside that window. These are instrumented diagnostic observations, not proof of a causal latency defect or a capacity SLA."
+  },
+  "lastAuthoredLoop": {
+    "sourceLine": 979,
+    "successfulEarlierCountChecksMsFromTestTraceOrigin": [
+      124456.156,
+      137653.919,
+      153327.187,
+      166622.134
+    ],
+    "lastCountEnteredMsFromTestTraceOrigin": 181710.784,
+    "wholeBodyDeadlineMs": 180000,
+    "classification": "The last count assertion was admitted after the body budget. Context closure is not evidence of a five-card rendering defect."
+  },
+  "originalTraceCustody": {
+    "rawExtractedBytes": 0,
+    "textBytesRead": 3703502,
+    "selectedEntries": [
+      {
+        "path": "test.trace",
+        "bytes": 794497,
+        "sha256": "3fae8b52198ce29e33e4a8c0f6566d908dcd613e201924b9fcf6e634becdee5d"
+      },
+      {
+        "path": "1-trace.trace",
+        "bytes": 2909005,
+        "sha256": "79c020e25525fb68a0ebbd6d414137da5e4a04e290eb6444eaa2ba53061670a0"
+      }
+    ],
+    "fullZipSha256Computed": false,
+    "receiptSha256": "ca43230cf9286494ed28fb44913af8136a8912a5b914637f29a3ef22091ec063",
+    "failureAnalysisSha256": "c99bcac07aec27e23eebdad2d84f44a8e69513e71a26c408bf74b2134e270b08",
+    "traceAnalysisSha256": "36d18b7293d486bfdbeb4984f1cfc5197446c5f269a59df4fbc2b0430779d110",
+    "lateRecoveryAnalysisSha256": "64fc65570ebbf2640c30121687ed81c9ce98ff34f7e17fc092cab02db5784b4a",
+    "rawEvidenceBytesAtRunEnd": 162308893
+  },
+  "immutableInputs": {
+    "nativeBuildBefore": {
+      "startedAt": "2026-12-07T10:31:38.599774+00:00",
+      "finishedAt": "2026-12-07T10:31:41.822629+00:00",
+      "receiptSha256": "8dd0fdea8be5d2b144efd12c49bfcbce6223f636113a2e2e3fb184baa5b73608",
+      "inventorySha256": "caa573b948122d3a5d2532f513d284ee14895faabe181cced48b8ea478160274",
+      "verifiedFiles": 558,
+      "verifiedBytes": 366629977,
+      "candidateSource": "43b49587b8459d83d289ff695359f4c8e488795b"
+    },
+    "nativeBuildAfter": {
+      "startedAt": "2026-12-07T10:35:31.105432+00:00",
+      "finishedAt": "2026-12-07T10:35:33.209901+00:00",
+      "receiptSha256": "8dd0fdea8be5d2b144efd12c49bfcbce6223f636113a2e2e3fb184baa5b73608",
+      "inventorySha256": "caa573b948122d3a5d2532f513d284ee14895faabe181cced48b8ea478160274",
+      "verifiedFiles": 558,
+      "verifiedBytes": 366629977,
+      "candidateSource": "43b49587b8459d83d289ff695359f4c8e488795b"
+    },
+    "workspaceAliasesBefore": 11,
+    "workspaceAliasesAfter": 11,
+    "fingerprintsBefore": {
+      "spec": "271cd8b7b1807e4533afdfc162144803c080c975e593723084a67ec4602a4151",
+      "config": "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791",
+      "reporter": "4d1e844e4573234009c6f1d9321a9c458f6d806fe32cd4ee41f7d62d45c1049a",
+      "focusObserver": "5420458cc04c9b8bf1f5f0844d5f7edeac07e02e1695c2d3e141f3fe07c0cab2",
+      "fixture": "3404816d103054f08b483391c8a3d687e2bd473901268f926d7440bff2928112",
+      "index": "fe6b1650daa3bb206a988ebb18d47d6c3b43e792e9bc848a211143e445dfc1ea",
+      "session": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+      "nativeStage": "24b4f2acf50d06fbd9385bbcb92b65e7ff9d032540c0578a9a44ff5bb4a7bacc",
+      "nativePlayback": "9cfa58b0a4a7b7582d6d3d16c6d0e6a26b4206eadef991d9620ef73dbfc8412b"
+    },
+    "fingerprintsAfter": {
+      "spec": "271cd8b7b1807e4533afdfc162144803c080c975e593723084a67ec4602a4151",
+      "config": "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791",
+      "reporter": "4d1e844e4573234009c6f1d9321a9c458f6d806fe32cd4ee41f7d62d45c1049a",
+      "focusObserver": "5420458cc04c9b8bf1f5f0844d5f7edeac07e02e1695c2d3e141f3fe07c0cab2",
+      "fixture": "3404816d103054f08b483391c8a3d687e2bd473901268f926d7440bff2928112",
+      "index": "fe6b1650daa3bb206a988ebb18d47d6c3b43e792e9bc848a211143e445dfc1ea",
+      "session": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+      "nativeStage": "24b4f2acf50d06fbd9385bbcb92b65e7ff9d032540c0578a9a44ff5bb4a7bacc",
+      "nativePlayback": "9cfa58b0a4a7b7582d6d3d16c6d0e6a26b4206eadef991d9620ef73dbfc8412b"
+    }
+  },
+  "cleanup": {
+    "browserEndedAt": "2026-12-07T10:35:31.040240+00:00",
+    "cleanupAt": "2026-12-07T10:35:31.098563+00:00",
+    "remainingOwnedPids": [],
+    "portsOpenAfter": {
+      "3010": false,
+      "3011": false
+    },
+    "harnessClean": true
+  },
+  "completionReporter": {
+    "complete": true,
+    "rows": 72,
+    "testBegin": 1,
+    "testEnd": 1,
+    "unmatchedSteps": [],
+    "timingScope": "Reporter observation includes IPC delay; worker start/duration retained separately."
+  },
+  "acceptance": "OPEN_NO_GO",
+  "pstn": "NOT_RUN_USER_SKIPPED",
+  "psp": "NO_NEW_AUTHENTIC_ACCEPTANCE",
+  "noNewProductionActions": true
+}

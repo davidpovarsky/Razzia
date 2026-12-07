@@ -5,12 +5,16 @@ function Decoration({ id }: { id: string }) {
   const theme = useOptionalShowTheme()
   const { declaration, style, attributes } = useThemeEditableElement(id)
   const placement = declaration?.placement
+
   if (!placement || !theme) return null
+
   const url =
     style?.imageUrl ??
     placement.imageUrl ??
     theme.definition.assets.find((asset) => asset.id === placement.assetId)?.url
+
   if (!url) return null
+
   return (
     <div
       {...attributes}
@@ -41,7 +45,9 @@ function Decoration({ id }: { id: string }) {
 /** Theme-defined decorations use the same DOM selection contract as native elements. */
 export function EditableThemeDecorations({ slot }: { slot: ShowThemeSlotId }) {
   const theme = useOptionalShowTheme()
+
   if (!theme) return null
+
   return (
     <>
       {(theme.editableElements ?? theme.definition.editableElements)

@@ -7,7 +7,9 @@ export function previewSampleSceneData(
   locale: string,
 ): ActiveSceneData | null | undefined {
   if (kind !== "leaderboard" && kind !== "closing") return supplied
+
   if (supplied?.leaderboard?.entries.length) return supplied
+
   const sampleNames: Record<string, string> = {
     en: "Sample player",
     he: "שחקן לדוגמה",
@@ -19,6 +21,7 @@ export function previewSampleSceneData(
     tr: "Örnek oyuncu",
     vi: "Người chơi mẫu",
   }
+
   return {
     ...supplied,
     leaderboard: {

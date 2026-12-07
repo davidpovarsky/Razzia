@@ -45,8 +45,9 @@ export class Entitlements {
   ): GameRow {
     const existing = this.game(tenantId, gameId)
 
-    if (existing && sourceQuizId && existing.source_quiz_id !== sourceQuizId)
+    if (existing && sourceQuizId && existing.source_quiz_id !== sourceQuizId) {
       throw new BillingError("invalidRequest", 400)
+    }
 
     const quizId = existing?.source_quiz_id ?? sourceQuizId ?? null
 

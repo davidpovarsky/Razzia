@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sourceCommits": [
+    "34245203b413add8d204cf8ffb165426504da20d",
+    "b76a77da63c8ab5decc00ef76647a78cf1318768"
+  ],
+  "sourceHashes": {
+    "scripts/qa/ci_native_auth.py": "ad17a545bd048bd7879d0beff1dfb24dc6b36a70f10cb405fd1f1e4e995f806f",
+    "scripts/qa/quality_native_auth_ci.py": "8cef676334f13b747e1b01bdd35ba57c925ecb9480b6f1ba80fd2d7a06e560b5",
+    "scripts/qa/test_quality_native_auth_ci.py": "4bdc022f2b2d8e48ffb41e5b47bf9c8eb37a1cc7c408d801f7012a660f2b684b",
+    ".github/workflows/tql-native-auth.yml": "51fb6e29ca984315f653360140c3860d239d2535a908f86e068c4ace4217f273"
+  },
+  "exactJobName": "Quality Lab native account session / 4 browser controls",
+  "changes": [
+    "Full tracked Git diff independently required, including omitted imports",
+    "utils/fixtures.ts explicitly pinned; exact optional full-show observer pinned when present",
+    "Actual job.name equals the reserved required-check identity"
+  ],
+  "validation": {
+    "syntheticControls": 48,
+    "passed": 48,
+    "failed": 0,
+    "seconds": 4.915,
+    "syntax": "PASS",
+    "yamlParse": "PASS",
+    "yamlFormat": "PASS",
+    "finishedAt": "2026-12-07T10:22:12.629716+00:00",
+    "receiptSha256": "84ab989e8ba4edf9ab8e6e2b50c4f89f919599f3dd6b4421908b3efd9f1b8f4a",
+    "sourceUnchanged": true
+  },
+  "priorSourceValidation": {
+    "commit": "34245203b413add8d204cf8ffb165426504da20d",
+    "syntheticControlsPassed": 46,
+    "safeSummarySha256": "1d7dbb74e2a128b9b06d495a92cfef7f06b3622bae170404f57666a3806f6213"
+  },
+  "unchangedApplicationContract": {
+    "nativeBrowserCases": 4,
+    "focusedUnitCases": 23,
+    "testMs": 90000,
+    "expectMs": 20000,
+    "retries": 0,
+    "original153Changed": false,
+    "caseBodiesChanged": false
+  },
+  "limits": {
+    "newCIExecuted": false,
+    "newNode26BuildOrBrowserExecuted": false,
+    "actualGitHubCheckRunsNameVerified": false,
+    "branchProtectionWired": false,
+    "productionAcceptance": false,
+    "brandedAcceptance": false,
+    "wholePlatformAcceptance": false
+  }
+}

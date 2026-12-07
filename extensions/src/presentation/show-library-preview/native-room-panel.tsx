@@ -355,6 +355,7 @@ export function NativeClassicLobbyPanel({
     publicPlayers.length > 0 ||
     instructions.length > 0 ||
     (isManager && mode === undefined && list.length > 0)
+
   return (
     <div
       className="tz-x-fill tz-unified-lobby"

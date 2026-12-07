@@ -140,7 +140,9 @@ export const createExtensionRoutes = (
     }
   }
   const themeId = (extras: unknown): string | null => {
-    if (!extras || typeof extras !== "object") return null
+    if (!extras || typeof extras !== "object") {
+      return null
+    }
 
     const value = (extras as { defaults?: { showTheme?: { id?: unknown } } })
       .defaults?.showTheme?.id
@@ -324,7 +326,7 @@ export const createExtensionRoutes = (
     try {
       const result = installPublicCatalogueGame(injections, c.req.param("id"))
 
-      if (result.created)
+      if (result.created) {
         observe(
           {
             name: "editor.created",
@@ -335,6 +337,7 @@ export const createExtensionRoutes = (
           },
           c,
         )
+      }
 
       return c.json(result, result.created ? 201 : 200)
     } catch (error) {
@@ -365,7 +368,7 @@ export const createExtensionRoutes = (
 
       const result = readSource(injections, c.req.param("id"))
 
-      if (c.req.query("purpose") !== "poster")
+      if (c.req.query("purpose") !== "poster") {
         observe(
           {
             name: "editor.previewed",
@@ -376,6 +379,7 @@ export const createExtensionRoutes = (
           },
           c,
         )
+      }
 
       return c.json(result)
     } catch (error) {
@@ -510,7 +514,7 @@ export const createExtensionRoutes = (
       )
       const nextTheme = themeId(body.extras)
 
-      if (previousTheme !== undefined && previousTheme !== nextTheme)
+      if (previousTheme !== undefined && previousTheme !== nextTheme) {
         observe(
           {
             name: "editor.theme.changed",
@@ -521,6 +525,7 @@ export const createExtensionRoutes = (
           },
           c,
         )
+      }
 
       return c.json(result, StatusCodes.OK)
     } catch (error) {

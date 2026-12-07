@@ -3,6 +3,7 @@ import { BASIC_QUIZZ, MANAGER_PASSWORD } from "@razzia/e2e/utils/constants"
 import { t } from "@razzia/e2e/utils/i18n"
 import {
   readSeededLegacyManagerToken,
+  usesOrdinaryManagerFixture,
   usesSeededManagerFixture,
 } from "./seed-legacy-manager"
 
@@ -43,10 +44,24 @@ export const loginManager = async (page: Page) => {
   }
 
   const token = readSeededLegacyManagerToken()
-  await page.goto("/manager")
-  await page.evaluate((value) => localStorage.setItem("token", value), token)
-  await page.reload()
-  await expect(page).toHaveURL(/\/manager\/config$/u)
+  const origin = usesOrdinaryManagerFixture()
+    ? "http://localhost:3000"
+    : "http://127.0.0.1:3010"
+  const initialization = await page.addInitScript(
+    ({ expectedOrigin, managerToken }) => {
+      if (window === window.top && window.location.origin === expectedOrigin) {
+        localStorage.setItem("token", managerToken)
+      }
+    },
+    { expectedOrigin: origin, managerToken: token },
+  )
+
+  try {
+    await page.goto("/manager")
+    await expect(page).toHaveURL(/\/manager\/config$/u)
+  } finally {
+    await initialization.dispose()
+  }
 }
 
 /** The manager toolbar owns this value; the public stage renders its own PIN. */

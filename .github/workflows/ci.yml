@@ -39,6 +39,12 @@ jobs:
           node --version > work/quality-lab/root-checks/node.txt
           pnpm --version > work/quality-lab/root-checks/pnpm.txt
 
+      - name: Verify immutable historical evidence inputs
+        shell: bash
+        run: |
+          set -o pipefail
+          sha256sum --check --strict scripts/qa/immutable-lint-evidence.sha256 2>&1 | tee work/quality-lab/root-checks/immutable-evidence.log
+
       - name: Check formatting
         shell: bash
         run: |
@@ -388,6 +394,9 @@ jobs:
       - name: Build original native preview
         run: pnpm --dir extensions preview:build
 
+      - name: Preserve original preview build provenance
+        run: python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$(git rev-parse HEAD)" --output work/quality-lab/golden/preview-provenance
+
       - name: Build original account and game site
         env:
           TADAZZ_SITE_ENABLED: "true"
@@ -445,6 +454,11 @@ jobs:
           printf '%s\n' "$tql_node_image" > work/quality-lab/managed-preview-base.txt
           docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/managed-preview-image.id .
 
+      - name: Preserve candidate image preview provenance
+        run: |
+          mkdir -p work/quality-lab/preview-provenance
+          python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/managed-preview-image.id)" --output work/quality-lab/preview-provenance/managed
+
       - name: Run original previews with real networkless package builds
         run: python3 -B scripts/qa/ci_managed_previews.py --image "$(cat work/quality-lab/managed-preview-image.id)"
 
@@ -457,6 +471,7 @@ jobs:
             work/quality-lab/managed-preview-source-assets.json
             work/quality-lab/managed-preview-base.txt
             work/quality-lab/managed-preview-image.id
+            work/quality-lab/preview-provenance/managed
             work/quality-lab/managed-preview/*.json
             work/quality-lab/managed-preview/*.txt
             work/quality-lab/managed-preview/*.log
@@ -498,6 +513,11 @@ jobs:
           printf '%s\n' "$tql_node_image" > work/quality-lab/operator-base.txt
           docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/operator-image.id .
 
+      - name: Preserve candidate image preview provenance
+        run: |
+          mkdir -p work/quality-lab/preview-provenance
+          python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/operator-image.id)" --output "work/quality-lab/preview-provenance/operator-${{ matrix.lane }}"
+
       - name: Run exact original operator package cases
         run: python3 -B scripts/qa/ci_operator_packages.py --image "$(cat work/quality-lab/operator-image.id)" --lane "${{ matrix.lane }}"
 
@@ -510,6 +530,7 @@ jobs:
             work/quality-lab/operator-source-assets.json
             work/quality-lab/operator-base.txt
             work/quality-lab/operator-image.id
+            work/quality-lab/preview-provenance/operator-${{ matrix.lane }}
             work/quality-lab/operator-packages/${{ matrix.lane }}
           if-no-files-found: error
           retention-days: 14

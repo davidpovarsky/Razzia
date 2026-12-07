@@ -54,7 +54,9 @@ function appearance(
 ) {
   const pin = show.defaults?.showComposition
 
-  if (!pin) return undefined
+  if (!pin) {
+    return undefined
+  }
 
   const published = publishedCompositionForPin(ownerId, pin)
 
@@ -62,8 +64,9 @@ function appearance(
     !published ||
     published.document.selection.id !== show.defaults?.showTheme?.id ||
     published.document.selection.version !== show.defaults?.showTheme?.version
-  )
+  ) {
     throw new ManagedClientFailure("client-game-theme-unavailable", 409)
+  }
 
   return projectApplicationComposition(
     { registry: published.registry, document: published.document },
@@ -76,7 +79,9 @@ function privateMediaUrls(
   urls = new Set<string>(),
 ): Set<string> {
   if (typeof value === "string") {
-    if (ownedMediaPath(value)) urls.add(value)
+    if (ownedMediaPath(value)) {
+      urls.add(value)
+    }
   } else if (Array.isArray(value)) {
     value.forEach((item) => privateMediaUrls(item, urls))
   } else if (value && typeof value === "object") {
@@ -103,15 +108,18 @@ async function readAssigned<T>(
   quizId: string,
   read: (ownerId: string) => T,
 ) {
-  if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true")
+  if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true") {
     throw new ManagedClientFailure("client-game-unavailable", 404)
+  }
 
   const principal = assigned(claims, quizId)
 
   try {
     return await withAccount(principal.ownerId, () => read(principal.ownerId))
   } catch (error) {
-    if (error instanceof ManagedClientFailure) throw error
+    if (error instanceof ManagedClientFailure) {
+      throw error
+    }
 
     throw new ManagedClientFailure(
       "client-game-unavailable",
@@ -141,8 +149,9 @@ export function readManagedClientPreviewAppearance(
     const source = projectAccountPreviewContent({ getPath }, quizId)
     const selected = appearance(ownerId, source.show)
 
-    if (!selected)
+    if (!selected) {
       throw new ManagedClientFailure("client-game-theme-unavailable", 404)
+    }
 
     return { pin: source.show.defaults?.showComposition, appearance: selected }
   })
@@ -159,8 +168,9 @@ export function readManagedClientPreviewAssets(
 ) {
   const request = mediaRequest.safeParse(input)
 
-  if (!request.success)
+  if (!request.success) {
     throw new ManagedClientFailure("client-invalid-request", 400)
+  }
 
   return readAssigned(claims, quizId, (ownerId) => {
     const source = projectAccountPreviewContent({ getPath }, quizId)
@@ -184,7 +194,9 @@ export async function managedClientPreviewMediaOwner(
   claims: SessionClaims,
   name: string,
 ) {
-  if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true") return null
+  if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true") {
+    return null
+  }
 
   const principal = requireManagedClientPrincipal(claims)
   const client = new ManagedClientStore().get(principal.ownerId, principal.id)

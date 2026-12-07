@@ -21,14 +21,18 @@ const MAINTENANCE_INTERVAL_MS = 15_000
 
 function readSecret(env, key) {
   const file = env[key + "_FILE"]
+
   if (file && env[key])
     throw new Error("Conflicting secret configuration for " + key)
+
   let secret
+
   try {
     secret = file ? readFileSync(file, "utf8").replace(/\r?\n$/, "") : env[key]
   } catch {
     throw new Error("Unable to read " + key + "_FILE")
   }
+
   if (
     typeof secret !== "string" ||
     secret.trim() !== secret ||
@@ -36,11 +40,13 @@ function readSecret(env, key) {
   ) {
     throw new Error("Missing or malformed secret for " + key)
   }
+
   return secret
 }
 
 function readConfig(env = process.env) {
   if (env.TADA_AA_SIP_ENABLED !== "1") return null
+
   if (env.TADA_ACTIVE_GAME_ID) {
     throw new Error(
       "TADA_ACTIVE_GAME_ID conflicts with SIP invite-code routing",
@@ -48,11 +54,13 @@ function readConfig(env = process.env) {
   }
 
   const did = env.TADA_AA_SIP_DID
+
   if (typeof did !== "string" || did.trim() !== did || !E164.test(did)) {
     throw new Error("TADA_AA_SIP_DID must be an E.164 number")
   }
 
   let url
+
   try {
     url = new URL(
       env.TADA_RAZZIA_API_URL || "http://" + BIND_HOST + ":3000" + PILOT_PATH,
@@ -60,6 +68,7 @@ function readConfig(env = process.env) {
   } catch {
     throw new Error("TADA_RAZZIA_API_URL must be a local pilot-phone URL")
   }
+
   if (
     url.protocol !== "http:" ||
     url.hostname !== BIND_HOST ||
@@ -74,8 +83,10 @@ function readConfig(env = process.env) {
 
   const token = readSecret(env, "TADA_AA_SIP_TOKEN")
   const pilotSecret = readSecret(env, "TADA_PILOT_SECRET")
+
   if (token === pilotSecret)
     throw new Error("The SIP token and pilot secret must be distinct")
+
   return {
     did,
     token,
@@ -103,6 +114,7 @@ function createBackend({ url, pilotSecret }) {
         redirect: "error",
         signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
       })
+
       return {
         status: res.status,
         ok: res.ok,
@@ -128,8 +140,10 @@ function reply(res, status, body) {
 
 async function parseBody(req) {
   const length = req.headers["content-length"]
+
   if (length !== undefined && Number(length) > MAX_BODY_BYTES) {
     req.resume()
+
     return { status: 413 }
   }
 
@@ -137,10 +151,13 @@ async function parseBody(req) {
   let count = 0
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     count += chunk.length
+
     if (count > MAX_BODY_BYTES) {
       req.resume()
+
       return { status: 413 }
     }
+
     chunks.push(chunk)
   }
 
@@ -167,6 +184,7 @@ function createServer(config, backend = createBackend(config), options = {}) {
     })
   const report = (frame, event) => {
     if (!config.activityEnabled) return
+
     try {
       reporter({
         callId: "aa-sip:" + frame.callId,
@@ -189,15 +207,19 @@ function createServer(config, backend = createBackend(config), options = {}) {
     },
     async (req, res) => {
       if (req.socket.remoteAddress !== BIND_HOST) return reply(res, 403, HANGUP)
+
       if (req.url === "/health" && req.method === "GET") {
         return reply(res, 200, { status: "ready" })
       }
+
       if (req.url === "/activity/status" && req.method === "GET") {
         const credential = hashAuthorization(
           String(req.headers["x-tada-pilot-secret"] || ""),
         )
+
         if (!timingSafeEqual(credential, expectedStatus))
           return reply(res, 404, HANGUP)
+
         return reply(res, 200, {
           service: "tadazz-aa-sip-adapter",
           schemaVersion: 1,
@@ -205,27 +227,37 @@ function createServer(config, backend = createBackend(config), options = {}) {
           ...adapter.snapshot(),
         })
       }
+
       if (req.url !== CALL_PATH || req.method !== "POST")
         return reply(res, 404, HANGUP)
+
       const credential = hashAuthorization(req.headers.authorization ?? "")
+
       if (!timingSafeEqual(credential, expected)) return reply(res, 401, HANGUP)
 
       const mediaType = req.headers["content-type"]
         ?.split(";", 1)[0]
         .trim()
         .toLowerCase()
+
       if (mediaType !== "application/json") return reply(res, 415, HANGUP)
 
       try {
         const body = await parseBody(req)
+
         if (body.status !== 200) return reply(res, body.status, HANGUP)
+
         const frame = readCallFrame(body.data, config.did)
+
         if (!frame) return reply(res, 400, HANGUP)
+
         if (frame.event === "start") report(frame, { name: "phone.inbound" })
+
         const directive = await adapter.handle(frame)
         reply(res, directive ? 200 : 503, directive ?? HANGUP)
         // These are instructions handed to FastAGI. The transport has no
         // provider playback receipt, so caller hearing is never asserted.
+
         if (directive?.cues?.includes("000"))
           report(frame, {
             name: "phone.playback",
@@ -233,6 +265,7 @@ function createServer(config, backend = createBackend(config), options = {}) {
             verification: "requested",
             occurrence: "greeting",
           })
+
         if (directive?.cues?.includes("001"))
           report(frame, {
             name: "phone.playback",
@@ -240,6 +273,7 @@ function createServer(config, backend = createBackend(config), options = {}) {
             verification: "requested",
             occurrence: "join_music",
           })
+
         return
       } catch {
         if (!res.destroyed) reply(res, 503, HANGUP)
@@ -250,12 +284,14 @@ function createServer(config, backend = createBackend(config), options = {}) {
   const maintenance = setInterval(adapter.reap, MAINTENANCE_INTERVAL_MS)
   maintenance.unref()
   server.once("close", () => clearInterval(maintenance))
+
   return server
 }
 
 if (require.main === module) {
   try {
     const config = readConfig()
+
     if (config) {
       createServer(config).listen(BIND_PORT, BIND_HOST)
     }

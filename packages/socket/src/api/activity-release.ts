@@ -14,14 +14,16 @@ export const activityRelease = new Hono()
     const expected = process.env.TADAZZ_ACTIVITY_OPERATOR_KEY
     const supplied = c.req.header("X-Tadazz-Release-Key") ?? ""
 
-    if (!expected || expected.length < 32 || supplied.length > 256)
+    if (!expected || expected.length < 32 || supplied.length > 256) {
       return c.json({ error: "not-found" }, 404)
+    }
 
     const left = Buffer.from(expected),
       right = Buffer.from(supplied)
 
-    if (left.byteLength !== right.byteLength || !timingSafeEqual(left, right))
+    if (left.byteLength !== right.byteLength || !timingSafeEqual(left, right)) {
       return c.json({ error: "not-found" }, 404)
+    }
 
     await next()
   })
@@ -43,8 +45,9 @@ export const activityRelease = new Hono()
         { flag: "wx", mode: 0o600 },
       )
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "EEXIST")
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") {
         return c.json({ error: "drain-unavailable" }, 503)
+      }
     }
 
     const activeRooms = Registry.getInstance().getGameCount()
@@ -58,8 +61,9 @@ export const activityRelease = new Hono()
     try {
       unlinkSync(releaseDrainPath())
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT")
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
         return c.json({ error: "resume-unavailable" }, 503)
+      }
     }
 
     return c.json({ draining: false })

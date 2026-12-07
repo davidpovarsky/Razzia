@@ -34,6 +34,7 @@ import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
   resultElapsedMsToReconcile,
+  shouldSettleLockedResultTransition,
 } from "./live-playback"
 import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
@@ -260,7 +261,19 @@ export const TadazzV4Stage = forwardRef<
     if (resultElapsedMs !== undefined)
       engineRef.current?.syncResults(resultElapsedMs)
     if (livePaused) {
-      engineRef.current?.pause(liveCountdownRemainingMs)
+      if (
+        shouldSettleLockedResultTransition(
+          viewRef.current?.scene,
+          livePlaybackRef.current,
+        )
+      ) {
+        // Let the director enter the already-authorized frozen results scene.
+        // Finishing a result or countdown here would reveal future information.
+        engineRef.current?.finishAll()
+      } else {
+        engineRef.current?.pause(liveCountdownRemainingMs)
+      }
+
       wipeEngineRef.current?.pause()
     } else {
       engineRef.current?.resume()

@@ -52,6 +52,7 @@ const reasonCode = z.enum([
   "unverified",
   "unknown",
 ])
+
 export const activityPageKeySchema = z.enum([
   "landing",
   "studio",
@@ -64,12 +65,14 @@ export const activityPageKeySchema = z.enum([
   "account",
   "unknown",
 ])
+
 const origin = z
   .string()
   .max(200)
   .refine((value) => {
     try {
       const url = new URL(value)
+
       return (
         ["https:", "http:"].includes(url.protocol) &&
         url.origin === value &&
@@ -421,54 +424,66 @@ function checkMetadata(
   const result = activityMetadataSchemas[value.name].safeParse(
     value.metadata ?? {},
   )
+
   if (!result.success) {
-    for (const issue of result.error.issues)
+    for (const issue of result.error.issues) {
       ctx.addIssue({
         code: "custom",
         path: ["metadata", ...issue.path],
         message: "Invalid or prohibited activity metadata",
       })
+    }
   }
 }
+
 export const activityEventSchema = z
   .strictObject(eventFields)
   .superRefine((value, ctx) => {
     checkMetadata(value, ctx)
-    if ((value.countryCode === null) !== (value.countrySource === "unknown"))
+
+    if ((value.countryCode === null) !== (value.countrySource === "unknown")) {
       ctx.addIssue({
         code: "custom",
         path: ["countryCode"],
         message: "Country and country provenance must agree",
       })
+    }
+
     if (
       value.source === "browser" &&
       (!BROWSER_ACTIVITY_NAMES.includes(
         value.name as (typeof BROWSER_ACTIVITY_NAMES)[number],
       ) ||
         value.evidence !== "browser_observed")
-    )
+    ) {
       ctx.addIssue({
         code: "custom",
         path: ["source"],
         message: "Browser events cannot assert authoritative business facts",
       })
+    }
+
     if (
       value.source === "backfill" &&
       (value.evidence !== "historical_source" || !value.metadata.provenance)
-    )
+    ) {
       ctx.addIssue({
         code: "custom",
         path: ["evidence"],
         message: "Backfill requires explicit historical provenance",
       })
-    if (value.evidence === "provider_verified" && value.source !== "provider")
+    }
+
+    if (value.evidence === "provider_verified" && value.source !== "provider") {
       ctx.addIssue({
         code: "custom",
         path: ["evidence"],
         message:
           "Provider verification must originate at the verified provider boundary",
       })
+    }
   })
+
 export const activityEventInputSchema = z
   .strictObject(eventFields)
   .omit({ schemaVersion: true, sequence: true, receivedAt: true })
@@ -484,6 +499,7 @@ const browserEvent = z
     metadata,
   })
   .superRefine(checkMetadata)
+
 export const browserActivityBatchSchema = z.strictObject({
   schemaVersion: z.literal(1),
   consent: z.literal("granted"),
@@ -502,6 +518,7 @@ export const activityFiltersSchema = z
       .refine((value) => {
         try {
           new Intl.DateTimeFormat("en", { timeZone: value })
+
           return true
         } catch {
           return false
@@ -531,10 +548,12 @@ export const activityFiltersSchema = z
   })
   .superRefine((value, ctx) => {
     const span = Date.parse(value.to) - Date.parse(value.from)
-    if (span <= 0 || span > 366 * 86_400_000)
+
+    if (span <= 0 || span > 366 * 86_400_000) {
       ctx.addIssue({
         code: "custom",
         path: ["to"],
         message: "The query window must be positive and at most 366 days",
       })
+    }
   })

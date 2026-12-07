@@ -174,7 +174,7 @@ export function broadcastSessionSnapshot({
     isConnected: p.connected,
   }))
 
-  if (managerId) {
+  if (managerId && io.sockets.sockets.get(managerId)?.connected) {
     io.to(managerId).emit(
       EVENTS.EXTENSIONS.STATE,
       session.getStateSnapshot("manager", playerScores),

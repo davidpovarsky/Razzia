@@ -167,8 +167,9 @@ export const billingRoutes = new Hono<ApiEnv>()
       })
       .parse(await c.req.json())
 
-    if (!getQuizzMeta().some((quiz) => quiz.id === body.quizId))
+    if (!getQuizzMeta().some((quiz) => quiz.id === body.quizId)) {
       throw new BillingError("notFound", 404)
+    }
 
     const billing = requireBilling()
     const tenantId = c.get("claims").sub
@@ -185,8 +186,9 @@ export const billingRoutes = new Hono<ApiEnv>()
       (!isEventLicence(body.planId) ||
         body.gameId ||
         !getQuizzMeta().some((quiz) => quiz.id === body.quizId))
-    )
+    ) {
       throw new BillingError("invalidRequest", 400)
+    }
 
     if (isLegacyBillingAccount(c.get("claims").sub)) {
       throw new BillingError("invalidRequest", 400)

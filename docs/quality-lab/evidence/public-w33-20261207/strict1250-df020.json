@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "original isolated functional Socket.IO load and strict shutdown gate",
+  "candidate": "df020f039d79c8cc681db9c4feccd60741689f26",
+  "node": "v24.22.0",
+  "startedAt": "2026-12-07T10:49:21.699520+00:00",
+  "finishedAt": "2026-12-07T10:50:50.542644+00:00",
+  "originalMatrixStatus": "FAIL",
+  "originalWrapperExit": 1,
+  "driverProtocolStatus": "PASS",
+  "error": "GateError: Original owned server did not stop normally",
+  "serverExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "retryCount": 0,
+  "originalAcceptanceOverridden": false,
+  "productionAcceptance": false,
+  "licenceCapacityAcceptance": false,
+  "runtimeVersionCausalityEstablished": false,
+  "teardownCauseEstablished": false,
+  "workload": {
+    "rooms": 5,
+    "participantsPerRoom": 250,
+    "actualParticipants": 1250,
+    "maximumSimultaneousConnectionsIncludingManagers": 1255,
+    "reconnects": 125,
+    "acceptedAnswers": 2500,
+    "duplicateRejections": 2500,
+    "activityEnabled": true
+  },
+  "unchangedBounds": {
+    "originalWrapperSeconds": 240,
+    "perProcessRssBytes": 1073741824,
+    "shutdownGuardMs": 5000,
+    "outerCustodySeconds": 290,
+    "outerCustodyTimedOut": false
+  },
+  "sourceCustody": {
+    "sourceFiles": 1864,
+    "sourceBytes": 21303361,
+    "dependencyLinks": 154,
+    "bothRootAndOwnedMatchGitBlobAndSha256BeforeAndAfter": true,
+    "ownedCleanAfter": true,
+    "ownedHead": "df020f039d79c8cc681db9c4feccd60741689f26",
+    "rootMetadataHeadObserved": "b55a96fbc7f5793265ec8f2ebf7c85584f22a79c",
+    "sourceBindingSha256": "a2a3b84d4b61d4c65453d4e17e1545af707fda187064b8e888ee4c6a9e600048",
+    "dependencyLinksSha256": "e1b2e98cce70d8fd47597565533db330aefe292a095e11de2cfbc4780583a64a",
+    "postSourceSha256": "afaa3407b0b55e9bf4622c18748d03455ccd7b262c51630d5f7e9da9279ca962"
+  },
+  "diagnostic": {
+    "parserExit": 1,
+    "status": "INCOMPLETE",
+    "problems": [
+      "FIXTURE_STAGE_RECORDS_INCOMPLETE",
+      "NORMAL_FIXTURE_EXIT_NOT_OBSERVED"
+    ],
+    "handlerEntryObserved": false,
+    "lastObservedFixtureStage": "signals-armed",
+    "originalExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "signalSendConfirmed": true,
+    "guardFiringObserved": true,
+    "driverIntervalsMs": {
+      "disconnectLoop": 66.65011,
+      "requestedSignalToExit": 5124.837103,
+      "requestedSignalToGuard": 5000.847724
+    },
+    "observerModuleSha256": "aedff524ff0a3dd40ca7d96a15fbdee5e6655859ba51cfb9bc18578389f2454b",
+    "assessmentSha256": "c75afa57c3bcdbb2d764a7c23d090c242dd936e3c7153ee245344863919766b5",
+    "limits": [
+      "Observation only; original strict protocol/exit verifier remains authoritative.",
+      "Missing entry is not proof of signal-handler starvation.",
+      "A recorded guard request is not exclusive attribution of the termination signal.",
+      "Intervals are within each process and include instrumentation overhead.",
+      "No production, capacity, durability or runtime-version cause acceptance."
+    ]
+  },
+  "cleanup": {
+    "initialObservationAt": "2026-12-07T10:50:50.542644+00:00",
+    "initialPlainBindSucceeded": false,
+    "initialWrapperAbsent": true,
+    "initialChildAbsent": true,
+    "initialConfigRemoved": true,
+    "followupAt": "2026-12-07T10:51:49.685499+00:00",
+    "followupAllOwnedPidsAbsent": true,
+    "followupListenerCount": 0,
+    "followupSocketStateCounts": {},
+    "followupReusableAddressBindSucceeded": true,
+    "followupConfigAbsent": true,
+    "initialBindFailureCause": "NOT_DETERMINED",
+    "bothObservationsPreserved": true,
+    "followupSha256": "65932f35a13e053d31b91f062e36abd9db5eed14af6267b8704dd446652a99f1"
+  },
+  "observedMetricsOnly": {
+    "joinP95Ms": 371.826522000003,
+    "answerWithDuplicateAckP95Ms": [
+      8018.786413000002,
+      7568.384571000002
+    ],
+    "httpHealthMaxMs": 7714.445820000001,
+    "httpHealthFailures": 0,
+    "maximumSampledServerRssBytes": 381800448,
+    "activeSampledCpuMs": 49716.07099999999,
+    "cpuProfiled": false,
+    "serverResourceSamples": 65,
+    "notTeardownAttribution": true,
+    "notApprovedSloOrCapacity": true
+  },
+  "originalReceipts": {
+    "executionSha256": "bdc52855fedb985a5a71d4b331390fc7e0f66f7bcad8ae696b8103d7b5eb54d4",
+    "originalDriverExecutionSha256": "21d84f61ac581b0cbbb76c73f1537841b88c06088e12d884c5207ba5d13efa5e",
+    "matrixSha256": "72b8c5f21d10fe627018f19628718c6b497aea5aca67478b30638d3580becf74",
+    "socketLoadSha256": "57efd6945aced0a9c2944ffda805f9c78429b4d3168440cd50eb04a88e7261bb",
+    "observerDriverSha256": "510e0422bfefaffb5e2b501a015ff654053c58540e548d70affd50ef0a347efa",
+    "observerServerSha256": "66ba1c50187bb8862e5aed2158dcfa344ed6d156fc348ab035efb59da9111a45",
+    "controllerSha256": "07db76232b8ba2b880c119c09848aa92c96b2fe547d4d4cfcb5540fcc0dcef1c",
+    "preparedPlanSha256": "c8e481d2de513fe49c6958b2327cd7e43a979c5b958f9f8989bfeaf5ee6a9402"
+  },
+  "history": {
+    "earlierStrictFailuresPreserved": true,
+    "preparationAttempt1AndCorrectionPreserved": true,
+    "initialReceiptPendingPostChecksPreserved": true,
+    "followupDoesNotRewriteOriginalReceipts": true
+  },
+  "privacy": {
+    "rawRemainsPrivate": true,
+    "containsCustomerOrSessionValues": false,
+    "containsScreenshotsOrRawLogs": false,
+    "publicProjectionRequiresSeparateReview": true
+  },
+  "scopeLimits": [
+    "A functional driver PASS does not override the original strict shutdown FAIL.",
+    "The observer is separately INCOMPLETE, not proof of handler starvation, a Node cause, or completed shutdown.",
+    "No acceptance on production image/architecture, paid licence, rendered-browser capacity, PSP or PSTN.",
+    "The second manager-presence optimization did not close this combined-source strict shutdown gate.",
+    "No retry, threshold change, source rewrite or production action occurred."
+  ]
+}

@@ -9,8 +9,10 @@ function createActivityReporter({
   request = fetch,
 }) {
   let inFlight = 0
+
   return (payload) => {
     if (!enabled || inFlight >= 8) return
+
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 1000)
     timer.unref?.()
@@ -35,4 +37,5 @@ function createActivityReporter({
       })
   }
 }
+
 module.exports = { createActivityReporter }

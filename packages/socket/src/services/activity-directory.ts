@@ -38,20 +38,23 @@ export class ActivityCustomerDirectory {
     const db = this.database()
 
     return customers.map((customer) => {
-      if (!permits(scope, customer.tenantId)) return customer
+      if (!permits(scope, customer.tenantId)) {
+        return customer
+      }
 
       let record: Record<string, unknown> | undefined
 
-      if (customer.clientId)
+      if (customer.clientId) {
         record = db
           .prepare(
             "SELECT name label FROM managed_clients WHERE id=? AND owner_id=?",
           )
           .get(customer.clientId, customer.tenantId)
-      else if (customer.accountId === customer.tenantId)
+      } else if (customer.accountId === customer.tenantId) {
         record = db
           .prepare("SELECT email label FROM accounts WHERE id=?")
           .get(customer.accountId)
+      }
 
       const displayName = label(record?.label)
 
@@ -63,11 +66,13 @@ export class ActivityCustomerDirectory {
     scope: ActivityScope,
     tenantId?: string,
   ): ActivityDirectorySearch {
-    if (tenantId && !permits(scope, tenantId))
+    if (tenantId && !permits(scope, tenantId)) {
       return { matches: [], truncated: false }
+    }
 
-    if (scope.tenants && !scope.tenants.length)
+    if (scope.tenants && !scope.tenants.length) {
       return { matches: [], truncated: false }
+    }
 
     const scopeIds = tenantId ? [tenantId] : scope.tenants
     const condition = (column: string) =>

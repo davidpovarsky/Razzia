@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE_METADATA",
+  "scope": "Authentic read-only live catalog and account readiness, not a checkout or financial transaction",
+  "originalReceiptSha256": "c598fcab57f820d2206ab4add65d61c514bdf9805840f4b436a92610f4444508",
+  "originalPresenceReceiptSha256": "d2fc350d9aa50ad1b13c93a7238ef082b8044cf51d8e3efe7279109d1ace4904",
+  "initialFailedReadReceiptSha256": "eb3beecaccf83db4535314e04f6f35d9e5346506a155e9900f79041fbb2607f0",
+  "sourceScriptSha256": "e5014c8fd2e50849b7818726be892d90541ee5017396586d9847c20cbc6ac02c",
+  "startedAt": "2026-12-07T11:04:21.463656+00:00",
+  "finishedAt": "2026-12-07T11:04:26.250269+00:00",
+  "observed": {
+    "verifiedHost": "tadazz-quiz-server",
+    "containerBefore": {
+      "image": "sha256:6b214b5c483a18d6270e87e898f7839e976b90e0b5019e9688ae4d89ddd0cccc",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "state": "running"
+    },
+    "containerAfter": {
+      "image": "sha256:6b214b5c483a18d6270e87e898f7839e976b90e0b5019e9688ae4d89ddd0cccc",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "state": "running"
+    },
+    "inspection": {
+      "schema": 1,
+      "startedAt": "2026-12-07T11:04:23.307Z",
+      "scope": "authentic configured live provider GETs only; no transaction or checkout acceptance",
+      "requestLimit": 14,
+      "globalLimitMs": 45000,
+      "responseLimitBytes": 524288,
+      "requests": [
+        {
+          "kind": "app-public-catalog",
+          "method": "GET",
+          "origin": "https://tadazz.com",
+          "pathTemplate": "app-public-catalog",
+          "startedAt": "2026-12-07T11:04:23.313Z",
+          "httpStatus": 200,
+          "responseBytes": 1000,
+          "bodySha256": "cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:23 GMT",
+          "finishedAt": "2026-12-07T11:04:23.558Z"
+        },
+        {
+          "kind": "stripe-configured-account",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-configured-account",
+          "startedAt": "2026-12-07T11:04:23.558Z",
+          "httpStatus": 200,
+          "responseBytes": 3227,
+          "bodySha256": "e252fc7bc2fd1e88dac9765ca50f2b7ad3d5c6034c99633ae634359b7398d570",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:23 GMT",
+          "finishedAt": "2026-12-07T11:04:23.891Z"
+        },
+        {
+          "kind": "stripe-price-single-20",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-price-single-20",
+          "startedAt": "2026-12-07T11:04:23.892Z",
+          "httpStatus": 200,
+          "responseBytes": 594,
+          "bodySha256": "6bdfea811bb9679fc28a8acc032431d6d63d8cb8a173e356eb4b592e5036e488",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.051Z"
+        },
+        {
+          "kind": "stripe-product-single-20",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-product-single-20",
+          "startedAt": "2026-12-07T11:04:24.051Z",
+          "httpStatus": 200,
+          "responseBytes": 716,
+          "bodySha256": "2e9a6ca312a10a739a6f18eb1d1a56a133e923221700d1e6dac6c4ebcc953c5a",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.185Z"
+        },
+        {
+          "kind": "stripe-price-single-50",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-price-single-50",
+          "startedAt": "2026-12-07T11:04:24.186Z",
+          "httpStatus": 200,
+          "responseBytes": 594,
+          "bodySha256": "2e01da05a119acf8cde825e3ee4071a9c867ca22164cf5ee6c46042a8452fd6c",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.319Z"
+        },
+        {
+          "kind": "stripe-product-single-50",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-product-single-50",
+          "startedAt": "2026-12-07T11:04:24.320Z",
+          "httpStatus": 200,
+          "responseBytes": 716,
+          "bodySha256": "f4df7c74f0c08c85969be982e6fd2bcc0887ff4b5373ff189c9612ee0af00984",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.453Z"
+        },
+        {
+          "kind": "stripe-price-single-100",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-price-single-100",
+          "startedAt": "2026-12-07T11:04:24.453Z",
+          "httpStatus": 200,
+          "responseBytes": 598,
+          "bodySha256": "8c84bcc30d3d2ea910676039ff4628e637e8f22127c8c10883a772f41f4aa084",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.591Z"
+        },
+        {
+          "kind": "stripe-product-single-100",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-product-single-100",
+          "startedAt": "2026-12-07T11:04:24.591Z",
+          "httpStatus": 200,
+          "responseBytes": 719,
+          "bodySha256": "df46f75522199f58efa4b0cedc246cacb6ce14fc01e4e5ef507b775158ab0004",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.727Z"
+        },
+        {
+          "kind": "stripe-price-single-250",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-price-single-250",
+          "startedAt": "2026-12-07T11:04:24.727Z",
+          "httpStatus": 200,
+          "responseBytes": 598,
+          "bodySha256": "8668b98fb01e7af526456df22ac648440fd34068cfdeb497a1718df8d5e20d19",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:24.870Z"
+        },
+        {
+          "kind": "stripe-product-single-250",
+          "method": "GET",
+          "origin": "https://api.stripe.com",
+          "pathTemplate": "stripe-product-single-250",
+          "startedAt": "2026-12-07T11:04:24.870Z",
+          "httpStatus": 200,
+          "responseBytes": 719,
+          "bodySha256": "6a3ed18f2fd94262b3681dffce9d1e6fe946fc8b4918938d8f92a55ccea70599",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:24 GMT",
+          "finishedAt": "2026-12-07T11:04:25.004Z"
+        },
+        {
+          "kind": "creem-product-single-20",
+          "method": "GET",
+          "origin": "https://api.creem.io",
+          "pathTemplate": "creem-product-single-20",
+          "startedAt": "2026-12-07T11:04:25.004Z",
+          "httpStatus": 200,
+          "responseBytes": 1000,
+          "bodySha256": "3a092751310ca1e1e1ece18bdaf4e24c9c08bcbace6e86383160f9d7be9c401f",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:25 GMT",
+          "finishedAt": "2026-12-07T11:04:25.286Z"
+        },
+        {
+          "kind": "creem-product-single-50",
+          "method": "GET",
+          "origin": "https://api.creem.io",
+          "pathTemplate": "creem-product-single-50",
+          "startedAt": "2026-12-07T11:04:25.287Z",
+          "httpStatus": 200,
+          "responseBytes": 1000,
+          "bodySha256": "6ffd2960bf88938b028994a1ae859ac1d4ecdd6a4db48c6ff0d1a9ce13fa39bf",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:25 GMT",
+          "finishedAt": "2026-12-07T11:04:25.741Z"
+        },
+        {
+          "kind": "creem-product-single-100",
+          "method": "GET",
+          "origin": "https://api.creem.io",
+          "pathTemplate": "creem-product-single-100",
+          "startedAt": "2026-12-07T11:04:25.741Z",
+          "httpStatus": 200,
+          "responseBytes": 1003,
+          "bodySha256": "aa79c7be61c034a9ac57f8eb2a3fe4f47c5681aa085236ea1088678db129df6b",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:25 GMT",
+          "finishedAt": "2026-12-07T11:04:25.890Z"
+        },
+        {
+          "kind": "creem-product-single-250",
+          "method": "GET",
+          "origin": "https://api.creem.io",
+          "pathTemplate": "creem-product-single-250",
+          "startedAt": "2026-12-07T11:04:25.890Z",
+          "httpStatus": 200,
+          "responseBytes": 1003,
+          "bodySha256": "bca89fd76652af2357e85b2672012a6d5dfe9da6763e5d5583b1ed9e9e4322e0",
+          "complete": true,
+          "responseDate": "Mon, 07 Dec 2026 11:04:26 GMT",
+          "finishedAt": "2026-12-07T11:04:26.043Z"
+        }
+      ],
+      "stripe": [
+        {
+          "planId": "single-20",
+          "expectedCurrency": "GBP",
+          "expectedAmountMinor": 5000,
+          "priceIdSha256": "78857d6787d2b743cb44aade625ac4be900b8dda69c8828cdaf3b6b6780553f4",
+          "productIdSha256": "dba90bc944b682b767fdcbb4f5adbd0e714ba3e6560a3e2cca0b16d95265957b",
+          "priceHttpStatus": 200,
+          "productHttpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "priceIdMatches": true,
+          "priceActive": true,
+          "liveMode": true,
+          "currency": "GBP",
+          "amountMinor": 5000,
+          "type": "one_time",
+          "taxBehavior": "inclusive",
+          "recurringAbsent": true,
+          "customUnitAmountAbsent": true,
+          "transformQuantityAbsent": true,
+          "configuredProductMatches": true,
+          "productIdMatches": true,
+          "productActive": true,
+          "productLiveMode": true,
+          "productDeleted": false,
+          "contractMatches": true
+        },
+        {
+          "planId": "single-50",
+          "expectedCurrency": "GBP",
+          "expectedAmountMinor": 7000,
+          "priceIdSha256": "8d45a192e055d8988d45f9a7aa78884a875b1e3de43a489932834a1e10dcfd16",
+          "productIdSha256": "472f1b9f169dbd864702a4e09e1c9167a96defbb6c9cba939e33c874f3ed6ac2",
+          "priceHttpStatus": 200,
+          "productHttpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "priceIdMatches": true,
+          "priceActive": true,
+          "liveMode": true,
+          "currency": "GBP",
+          "amountMinor": 7000,
+          "type": "one_time",
+          "taxBehavior": "inclusive",
+          "recurringAbsent": true,
+          "customUnitAmountAbsent": true,
+          "transformQuantityAbsent": true,
+          "configuredProductMatches": true,
+          "productIdMatches": true,
+          "productActive": true,
+          "productLiveMode": true,
+          "productDeleted": false,
+          "contractMatches": true
+        },
+        {
+          "planId": "single-100",
+          "expectedCurrency": "GBP",
+          "expectedAmountMinor": 10000,
+          "priceIdSha256": "d8ff9813e13df18228be2e0868c6800166169dea08425e2a38bab924a7a3b335",
+          "productIdSha256": "feeb130d0a3f76ea7d089165fbf2eaf63a00549258c78e8aad6ba93a359b6200",
+          "priceHttpStatus": 200,
+          "productHttpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "priceIdMatches": true,
+          "priceActive": true,
+          "liveMode": true,
+          "currency": "GBP",
+          "amountMinor": 10000,
+          "type": "one_time",
+          "taxBehavior": "inclusive",
+          "recurringAbsent": true,
+          "customUnitAmountAbsent": true,
+          "transformQuantityAbsent": true,
+          "configuredProductMatches": true,
+          "productIdMatches": true,
+          "productActive": true,
+          "productLiveMode": true,
+          "productDeleted": false,
+          "contractMatches": true
+        },
+        {
+          "planId": "single-250",
+          "expectedCurrency": "GBP",
+          "expectedAmountMinor": 20000,
+          "priceIdSha256": "acc58c5280aa6e91046755e51544ec23db2c6b47f779768447cf3c04b41b233d",
+          "productIdSha256": "9fc1b14e56410b88d264b103476852618fcb9acc983a1952c2393348a6bb713d",
+          "priceHttpStatus": 200,
+          "productHttpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "priceIdMatches": true,
+          "priceActive": true,
+          "liveMode": true,
+          "currency": "GBP",
+          "amountMinor": 20000,
+          "type": "one_time",
+          "taxBehavior": "inclusive",
+          "recurringAbsent": true,
+          "customUnitAmountAbsent": true,
+          "transformQuantityAbsent": true,
+          "configuredProductMatches": true,
+          "productIdMatches": true,
+          "productActive": true,
+          "productLiveMode": true,
+          "productDeleted": false,
+          "contractMatches": true
+        }
+      ],
+      "creem": [
+        {
+          "planId": "single-20",
+          "expectedCurrency": "USD",
+          "expectedAmountMinor": 6013,
+          "productIdSha256": "51042bd56aadc570b87cf3e0618af9d23a18c745ebb28091c9f574311672d694",
+          "httpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "productIdMatches": true,
+          "mode": "prod",
+          "status": "active",
+          "currency": "USD",
+          "amountMinor": 6013,
+          "billingType": "onetime",
+          "taxMode": "exclusive",
+          "payWhatYouWant": false,
+          "contractMatches": true
+        },
+        {
+          "planId": "single-50",
+          "expectedCurrency": "USD",
+          "expectedAmountMinor": 8351,
+          "productIdSha256": "bcab6fc1ad5d6a0e5f46331ba2731e9b4f0bc0537ad23eda55ee45d9b01d2527",
+          "httpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "productIdMatches": true,
+          "mode": "prod",
+          "status": "active",
+          "currency": "USD",
+          "amountMinor": 8351,
+          "billingType": "onetime",
+          "taxMode": "exclusive",
+          "payWhatYouWant": false,
+          "contractMatches": true
+        },
+        {
+          "planId": "single-100",
+          "expectedCurrency": "USD",
+          "expectedAmountMinor": 10689,
+          "productIdSha256": "cd74f59b2a42e4c178f4f5cc6b1d1166cc25261717fe0016da69a5dedad05619",
+          "httpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "productIdMatches": true,
+          "mode": "prod",
+          "status": "active",
+          "currency": "USD",
+          "amountMinor": 10689,
+          "billingType": "onetime",
+          "taxMode": "exclusive",
+          "payWhatYouWant": false,
+          "contractMatches": true
+        },
+        {
+          "planId": "single-250",
+          "expectedCurrency": "USD",
+          "expectedAmountMinor": 16702,
+          "productIdSha256": "88e28ac40b0b92de037fb728be3d88f0eefe447acd9f3dd492571612050be1f1",
+          "httpStatus": 200,
+          "complete": true,
+          "publicCatalogAmountMatches": true,
+          "productIdMatches": true,
+          "mode": "prod",
+          "status": "active",
+          "currency": "USD",
+          "amountMinor": 16702,
+          "billingType": "onetime",
+          "taxMode": "exclusive",
+          "payWhatYouWant": false,
+          "contractMatches": true
+        }
+      ],
+      "catalog": {
+        "httpStatus": 200,
+        "enabled": true,
+        "configured": true,
+        "environment": "live",
+        "plans": [
+          {
+            "id": "single-20",
+            "participants": 20,
+            "games": 1,
+            "phoneMinutes": 0,
+            "phoneUnlimited": true,
+            "validityDays": 30,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 6013
+              },
+              {
+                "currency": "GBP",
+                "amountMinor": 5000
+              }
+            ]
+          },
+          {
+            "id": "single-50",
+            "participants": 50,
+            "games": 1,
+            "phoneMinutes": 0,
+            "phoneUnlimited": true,
+            "validityDays": 30,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 8351
+              },
+              {
+                "currency": "GBP",
+                "amountMinor": 7000
+              }
+            ]
+          },
+          {
+            "id": "single-100",
+            "participants": 100,
+            "games": 1,
+            "phoneMinutes": 0,
+            "phoneUnlimited": true,
+            "validityDays": 30,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 10689
+              },
+              {
+                "currency": "GBP",
+                "amountMinor": 10000
+              }
+            ]
+          },
+          {
+            "id": "single-250",
+            "participants": 250,
+            "games": 1,
+            "phoneMinutes": 0,
+            "phoneUnlimited": true,
+            "validityDays": 30,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 16702
+              },
+              {
+                "currency": "GBP",
+                "amountMinor": 20000
+              }
+            ]
+          }
+        ]
+      },
+      "account": {
+        "httpStatus": 200,
+        "accessVerified": true,
+        "configuredIdMatches": true,
+        "accountIdSha256": "85907112137473857973a6e5a0fe917064f5b7c9819d88b3c659df2067c73d0f",
+        "chargesEnabled": true,
+        "payoutsEnabled": true,
+        "detailsSubmitted": true,
+        "cardPaymentsCapability": "active",
+        "transfersCapability": "active",
+        "hasCurrentlyDueRequirements": false,
+        "hasPastDueRequirements": false,
+        "disabledReasonPresent": false
+      },
+      "complete": true,
+      "configuration": {
+        "primaryProvider": "creem",
+        "environment": "live",
+        "stripeKeyKind": "restricted_live",
+        "primaryCatalogSha256": "65e78223db1bdf8be47eded14bd93d02652979805ffe14969421cf00acf69d40",
+        "stripeCatalogSha256": "46571ab1f7c8ce5bdd877b0d31cfa9b3835190c9b157ff466dafeaafa84022e6",
+        "primaryPlans": [
+          {
+            "id": "single-20",
+            "participants": 20,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 6013
+              }
+            ]
+          },
+          {
+            "id": "single-50",
+            "participants": 50,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 8351
+              }
+            ]
+          },
+          {
+            "id": "single-100",
+            "participants": 100,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 10689
+              }
+            ]
+          },
+          {
+            "id": "single-250",
+            "participants": 250,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "USD",
+                "amountMinor": 16702
+              }
+            ]
+          }
+        ],
+        "stripePlans": [
+          {
+            "id": "single-20",
+            "participants": 20,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 5000
+              }
+            ]
+          },
+          {
+            "id": "single-50",
+            "participants": 50,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 7000
+              }
+            ]
+          },
+          {
+            "id": "single-100",
+            "participants": 100,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 10000
+              }
+            ]
+          },
+          {
+            "id": "single-250",
+            "participants": 250,
+            "games": 1,
+            "phoneMinutes": 0,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 20000
+              }
+            ]
+          }
+        ],
+        "noSandboxCredentialObserved": true
+      },
+      "catalogFilesUnchanged": true,
+      "finishedAt": "2026-12-07T11:04:26.044Z"
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "extensions/src/server/billing/config.ts",
+      "sha256": "8a1ec0a49cdddfbd07ba9c944fd2ba6875f70df46a0bc9442ef11cf34e2b2ea7"
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/config.ts",
+      "sha256": "1f42cad1fd4dbd336031db0be4c7e30652718afddbc9f3aa82e4f602ad8287a9"
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/client.ts",
+      "sha256": "632be26043a7123bb720258cddc57dab7c65b1658a952d7619a8aa414fa0faa8"
+    },
+    {
+      "path": "extensions/src/server/billing/creem/client.ts",
+      "sha256": "5052c33fd83a5b3d2e0e0b40bb659d8be9f62310e87a8caf2a1c2420d4352a31"
+    }
+  ],
+  "documentation": [
+    "https://docs.stripe.com/api/prices/retrieve",
+    "https://docs.stripe.com/api/accounts/retrieve",
+    "https://docs.creem.io/skills/creem-api/REFERENCE",
+    "https://docs.creem.io/api-reference/endpoint/get-product"
+  ],
+  "qualifications": [
+    "All 14 HTTP responses were200. Keys stayed inside the existing production container; only selected fields and complete-response hashes were exported.",
+    "The first presence read returned 1; its exact stderr text was not retained, only its size/hash. It establishes no provider status. The corrected read is separate.",
+    "The first sk-only Stripe classifier reported unrecognized. Source accepts rk_live too; the authentic read confirmed restricted_live. No credential failure is inferred from the initial classifier.",
+    "Only the selected existing container configuration was inspected. No sandbox credential was verified there; this is not an exhaustive claim about other accounts or infrastructure.",
+    "Creem prices are tax-exclusive. The observed advertised/base amounts are not proven final checkout totals or delivered tax receipts.",
+    "Creem's source query-style product GET returned 200 for all four IDs even though the current endpoint page also documents the path-ID form. No compatibility failure was observed.",
+    "Paddle credentials remain present but the active primary provider is Creem. No Paddle customer/transaction request was made.",
+    "Provider bodies were projected and hashed in-host; raw account/provider bodies and credentials were not exported or retained by this lane.",
+    "The source SHA/image and catalogs stayed unchanged. No checkout, charge, refund, webhook, provider configuration, licence, room or customer data mutation occurred.",
+    "Authentic sandbox settlement, repeated-key behavior, lost-create-response recovery, customer receipt/tax delivery, refunds and provider-to-ledger-to-native-launch acceptance remain open.",
+    "Real PSTN remains NOT_RUN by explicit user skip; billing was not skipped."
+  ]
+}

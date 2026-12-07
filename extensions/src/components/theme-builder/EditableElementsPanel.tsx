@@ -87,10 +87,12 @@ function NumberField({
   useEffect(() => setDraft(String(value)), [value])
   const commit = () => {
     const next = Number(draft)
+
     if (draft.trim() && Number.isFinite(next) && next >= min && next <= max)
       onCommit(next)
     else setDraft(String(value))
   }
+
   return (
     <Input
       type="number"
@@ -136,6 +138,7 @@ export function EditableElementsPanel({
   const [images, setImages] = useState<ImageChoice[]>([])
   useEffect(() => {
     const controller = new AbortController()
+
     if (!readOnly)
       void siteRequest<{ media: ImageChoice[] }>("/api/media", {
         signal: controller.signal,
@@ -155,8 +158,10 @@ export function EditableElementsPanel({
             )
         })
         .catch(() => undefined)
+
     return () => controller.abort()
   }, [document.id, readOnly])
+
   if (
     !base ||
     ![
@@ -166,6 +171,7 @@ export function EditableElementsPanel({
     ].includes(base.rendererId)
   )
     return null
+
   const current = elements.find((item) => item.id === selected) ?? elements[0]
   const builtin = base.assets.filter((item) => item.kind === "image")
   const label = (item: { label: { en: string; he?: string } }) =>
@@ -173,13 +179,16 @@ export function EditableElementsPanel({
   const effectLabel = (id: string) => themeElementEffectLabel(id, he, current)
   const apply = (next: readonly ThemeEditableElement[]) => {
     if (readOnly) return false
+
     try {
       const policy = resolveEditableElementPolicy(base, next)
       edit({ type: "editable-elements", value: policy })
       setError(false)
+
       return true
     } catch {
       setError(true)
+
       return false
     }
   }
@@ -193,7 +202,9 @@ export function EditableElementsPanel({
   }
   const add = () => {
     if (!builtin.length || elements.length >= 64 || readOnly) return
+
     const id = "theme:decoration-" + crypto.randomUUID()
+
     if (
       apply([
         ...elements,
@@ -235,15 +246,22 @@ export function EditableElementsPanel({
     current?.customEffects?.[0]
   const toggleProperty = (property: Property, checked: boolean) => {
     if (!current) return
+
     const next = new Set(current.properties)
+
     if (checked) next.add(property)
     else next.delete(property)
+
     if (property === "effect" && !checked) next.delete("effectDurationMs")
+
     if (property === "effectDurationMs" && checked) next.add("effect")
+
     if (!next.size) {
       update({ locked: true })
+
       return
     }
+
     update({
       properties: [...next],
       effects: next.has("effect")
@@ -253,10 +271,14 @@ export function EditableElementsPanel({
   }
   const toggleEffect = (id: string, checked: boolean) => {
     if (!current) return
+
     const options = new Set(current.effects ?? [])
+
     if (checked) options.add(id)
     else options.delete(id)
+
     if (!options.size) options.add("none")
+
     update({ effects: [...options] })
   }
   const updateCustom = (patch: Partial<CustomThemeEffect>) => {
@@ -269,6 +291,7 @@ export function EditableElementsPanel({
   }
   const addCustom = () => {
     if (!current || (current.customEffects?.length ?? 0) >= 16) return
+
     const id = "custom-" + crypto.randomUUID()
     const effect = customThemeEffectSchema.parse({
       id,
@@ -279,6 +302,7 @@ export function EditableElementsPanel({
       from: { opacity: 0, scale: 0.7, x: 0, y: 12, rotation: 0 },
       to: {},
     })
+
     if (
       apply(
         elements.map((item) =>
@@ -299,6 +323,7 @@ export function EditableElementsPanel({
   }
   const removeCustom = () => {
     if (!current || !custom) return
+
     const effects = (current.effects ?? []).filter((id) => id !== custom.id)
     update({
       customEffects: current.customEffects?.filter(
@@ -320,6 +345,7 @@ export function EditableElementsPanel({
   }
   const propertyLabel = (property: Property) =>
     propertyNames[property][he ? 0 : 1]
+
   return (
     <section
       className="theme-builder-properties"
@@ -476,6 +502,7 @@ export function EditableElementsPanel({
                         const next = e.target.checked
                           ? [...old, slot]
                           : old.filter((item) => item !== slot)
+
                         if (next.length) updatePlacement({ slots: next })
                       }}
                     />{" "}
@@ -500,6 +527,7 @@ export function EditableElementsPanel({
                         const next = e.target.checked
                           ? [...old, role]
                           : old.filter((item) => item !== role)
+
                         if (next.length) updatePlacement({ roles: next })
                       }}
                     />{" "}

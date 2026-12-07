@@ -64,7 +64,9 @@ export function classifyActivityActor(
   context: ActivityActorContext,
   config: ActivityActorConfig = parseActivityActorConfig(),
 ): ActivityActorClass {
-  if (context.testSessionVerified === true) return "automated_test"
+  if (context.testSessionVerified === true) {
+    return "automated_test"
+  }
 
   const account = context.accountId
   // Merely knowing an account ID does not establish an authenticated actor.
@@ -74,11 +76,17 @@ export function classifyActivityActor(
     ACCOUNT_ID.test(account) &&
     (context.authenticated === true || context.managedClient === true)
   ) {
-    if (config.testAccounts.has(account)) return "automated_test"
+    if (config.testAccounts.has(account)) {
+      return "automated_test"
+    }
 
-    if (config.developerAccounts.has(account)) return "developer"
+    if (config.developerAccounts.has(account)) {
+      return "developer"
+    }
 
-    if (config.staffAccounts.has(account)) return "staff"
+    if (config.staffAccounts.has(account)) {
+      return "staff"
+    }
 
     return "customer"
   }
@@ -87,8 +95,9 @@ export function classifyActivityActor(
   if (
     typeof context.userAgent === "string" &&
     BOT_UA.test(context.userAgent.slice(0, 1024))
-  )
+  ) {
     return "bot"
+  }
 
   return "unknown"
 }
@@ -104,11 +113,13 @@ export function activityPseudonym(
     typeof value !== "string" ||
     value.length === 0 ||
     value.length > 4096
-  )
+  ) {
     return null
+  }
 
-  if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32)
+  if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32) {
     return null
+  }
 
   return createHmac("sha256", secret)
     .update(`tadazz:activity:v1:${kind}\u0000`, "utf8")
@@ -130,36 +141,48 @@ export function sanitizeActivityMetadata(
       .filter(Boolean),
   ),
 ): ActivityMetadata {
-  if (!Object.prototype.hasOwnProperty.call(activityMetadataSchemas, name))
+  if (!Object.prototype.hasOwnProperty.call(activityMetadataSchemas, name)) {
     return {}
+  }
 
-  if (input === null || typeof input !== "object" || Array.isArray(input))
+  if (input === null || typeof input !== "object" || Array.isArray(input)) {
     return {}
+  }
 
   const schema = activityMetadataSchemas[name as ActivityEventName]
   const projected: ActivityMetadata = Object.create(null)
   const source = input as Record<string, unknown>
   for (const key of Object.keys(schema.shape)) {
-    if (!Object.prototype.hasOwnProperty.call(source, key)) continue
+    if (!Object.prototype.hasOwnProperty.call(source, key)) {
+      continue
+    }
 
     const descriptor = Object.getOwnPropertyDescriptor(source, key)
     // Refuse getters: telemetry must not execute arbitrary object accessors.
 
-    if (!descriptor || !("value" in descriptor)) continue
+    if (!descriptor || !("value" in descriptor)) {
+      continue
+    }
 
     const value = descriptor.value as unknown
 
     if (typeof value === "string") {
-      if (value.length > 512 || /[\u0000-\u001f\u007f]/u.test(value)) continue
+      if (value.length > 512 || /[\u0000-\u001f\u007f]/u.test(value)) {
+        continue
+      }
 
       if (["utmSource", "utmMedium", "utmCampaign"].includes(key)) {
         const campaign = safeActivityCampaign(value, allowedCampaignValues)
 
-        if (campaign) projected[key] = campaign
+        if (campaign) {
+          projected[key] = campaign
+        }
       } else if (key === "referrerOrigin") {
         const origin = safeActivityReferrerOrigin(value)
 
-        if (origin) projected[key] = origin
+        if (origin) {
+          projected[key] = origin
+        }
       } else if (key === "lineId" && /^\+?\d{7,}$/u.test(value)) {
         continue
       } else {
@@ -181,9 +204,13 @@ export function sanitizeActivityMetadata(
 export type ActivityConsent = "granted" | "denied" | "unset"
 
 export function parseActivityConsent(value: unknown): ActivityConsent {
-  if (value === "granted") return "granted"
+  if (value === "granted") {
+    return "granted"
+  }
 
-  if (value === "denied") return "denied"
+  if (value === "denied") {
+    return "denied"
+  }
 
   return "unset"
 }
@@ -220,8 +247,9 @@ export function safeActivityReferrerOrigin(value: unknown): string | null {
     typeof value !== "string" ||
     value.length > 2048 ||
     /[\u0000-\u0020\u007f]/u.test(value)
-  )
+  ) {
     return null
+  }
 
   try {
     const url = new URL(value)
@@ -230,15 +258,17 @@ export function safeActivityReferrerOrigin(value: unknown): string | null {
       !["http:", "https:"].includes(url.protocol) ||
       url.username ||
       url.password
-    )
+    ) {
       return null
+    }
     // URLs with IP literals/localhost are not useful campaign provenance.
 
     if (
       isIP(url.hostname.replace(/^\[|\]$/gu, "")) ||
       url.hostname === "localhost"
-    )
+    ) {
       return null
+    }
 
     const origin = url.origin.toLowerCase()
 
@@ -256,8 +286,9 @@ export function safeActivityCampaign(
   if (
     typeof value !== "string" ||
     !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/u.test(value)
-  )
+  ) {
     return null
+  }
 
   return allowed.has(value) ? value : null
 }
@@ -265,12 +296,15 @@ export function safeActivityCampaign(
 export function coarseActivityDevice(
   userAgent: unknown,
 ): Pick<ActivityEvent, "device" | "browser"> {
-  if (typeof userAgent !== "string" || userAgent.length === 0)
+  if (typeof userAgent !== "string" || userAgent.length === 0) {
     return { device: "unknown", browser: "unknown" }
+  }
 
   const ua = userAgent.slice(0, 1024)
 
-  if (BOT_UA.test(ua)) return { device: "bot", browser: "unknown" }
+  if (BOT_UA.test(ua)) {
+    return { device: "bot", browser: "unknown" }
+  }
 
   const browser: ActivityEvent["browser"] = /Edg(?:e|A|iOS)?\//u.test(ua)
     ? "edge"
@@ -319,12 +353,15 @@ const COUNTRY_CODES = new Set(
 )
 
 function canonicalIp(value: unknown): string | null {
-  if (typeof value !== "string" || value.length > 64 || /[\s,%]/u.test(value))
+  if (typeof value !== "string" || value.length > 64 || /[\s,%]/u.test(value)) {
     return null
+  }
 
   let ip = value.toLowerCase()
 
-  if (ip.startsWith("::ffff:") && isIP(ip.slice(7)) === 4) ip = ip.slice(7)
+  if (ip.startsWith("::ffff:") && isIP(ip.slice(7)) === 4) {
+    ip = ip.slice(7)
+  }
 
   return isIP(ip) ? ip : null
 }
@@ -333,15 +370,21 @@ function headerValue(
   headers: ActivityHeaders | undefined,
   name: string,
 ): string | null {
-  if (!headers || !/^[a-z0-9-]{1,80}$/iu.test(name)) return null
+  if (!headers || !/^[a-z0-9-]{1,80}$/iu.test(name)) {
+    return null
+  }
 
-  if (headers instanceof Headers) return headers.get(name)
+  if (headers instanceof Headers) {
+    return headers.get(name)
+  }
 
   const key = Object.keys(headers).find(
     (candidate) => candidate.toLowerCase() === name.toLowerCase(),
   )
 
-  if (!key) return null
+  if (!key) {
+    return null
+  }
 
   const descriptor = Object.getOwnPropertyDescriptor(headers, key)
 
@@ -386,7 +429,9 @@ export function resolveActivityCountry(
   const unknown = { countryCode: null, countrySource: "unknown" } as const
   const peer = canonicalIp(context.peerAddress)
 
-  if (!peer) return unknown
+  if (!peer) {
+    return unknown
+  }
 
   const trusted = [...(config.trustedProxyAddresses ?? [])].some(
     (address) => canonicalIp(address) === peer,
@@ -397,7 +442,9 @@ export function resolveActivityCountry(
       headerValue(context.headers, config.trustedCountryHeader),
     )
 
-    if (code) return { countryCode: code, countrySource: "trusted_edge" }
+    if (code) {
+      return { countryCode: code, countrySource: "trusted_edge" }
+    }
   }
 
   const address = trusted
@@ -406,8 +453,9 @@ export function resolveActivityCountry(
       : null
     : peer
 
-  if (!address || !globallyRoutable(address) || !config.geoLookup)
+  if (!address || !globallyRoutable(address) || !config.geoLookup) {
     return unknown
+  }
 
   try {
     const code = countryCode(config.geoLookup(address))
@@ -423,7 +471,9 @@ export function safeActivityCsvCell(value: unknown): string {
   let text = value === null || value === undefined ? "" : String(value)
   text = text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/gu, "")
 
-  if (/^[\s]*[=+@-]/u.test(text) || /^[\t\r\n]/u.test(text)) text = `'${text}`
+  if (/^[\s]*[=+@-]/u.test(text) || /^[\t\r\n]/u.test(text)) {
+    text = `'${text}`
+  }
 
   return `"${text.replace(/"/gu, '""')}"`
 }

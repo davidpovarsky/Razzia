@@ -29,7 +29,9 @@ const requestCorrelations = new WeakMap<Context, string>()
 
 /** A context contains trusted application identities and coarse request facts only. */
 function requestFacts(request?: Context): ActivityContext {
-  if (!request) return {}
+  if (!request) {
+    return {}
+  }
 
   let correlationId = requestCorrelations.get(request)
 
@@ -125,8 +127,9 @@ export function activityContextForClaims(
         : requestFacts(request)
     }
 
-    if (claims?.role === SESSION_ROLES.MANAGER)
+    if (claims?.role === SESSION_ROLES.MANAGER) {
       return activityContextForAccount(claims.sub, request, claims.sid)
+    }
 
     return requestFacts(request)
   } catch {
@@ -178,7 +181,9 @@ export async function activityLogin(
   try {
     const claims = await verifyToken(token)
 
-    if (claims.sub === accountId) sessionId = claims.sid
+    if (claims.sub === accountId) {
+      sessionId = claims.sid
+    }
   } catch {
     /* Authentication already succeeded; telemetry must not change it. */
   }

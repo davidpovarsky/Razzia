@@ -53,10 +53,13 @@ function isDigit(v) {
 
 function syncServerState(s, serverState) {
   if (!serverState || typeof serverState !== "object") return
+
   if (serverState.rosterPlayerId) {
     s.rosterPlayerId = serverState.rosterPlayerId
   }
+
   const st = serverState.state || serverState
+
   if (typeof st.epoch === "number" && st.epoch >= 1) {
     if (s.questionEpoch !== st.epoch) {
       s.questionEpoch = st.epoch
@@ -65,9 +68,11 @@ function syncServerState(s, serverState) {
       s.answered = true
     }
   }
+
   if (typeof st.acceptingAnswers === "boolean") {
     s.acceptingAnswers = st.acceptingAnswers
   }
+
   if (
     typeof st.answersCount === "number" &&
     st.answersCount >= 2 &&
@@ -75,6 +80,7 @@ function syncServerState(s, serverState) {
   ) {
     s.answersCount = st.answersCount
   }
+
   if (
     st.lastVerdict &&
     typeof st.lastVerdict.epoch === "number" &&
@@ -100,6 +106,7 @@ function event(s, keyValue, current, options = {}) {
         ? options.joinedConfirmed
         : true
     s.joinedConfirmed = joinConfirmed
+
     return {
       cue: CUES.intro,
       body: introRead("td1", joinConfirmed),
@@ -110,6 +117,7 @@ function event(s, keyValue, current, options = {}) {
   // If caller was not joined on initial intro, and server now confirms join, play 001 once
   if (options && options.joinedConfirmed === true && !s.joinedConfirmed) {
     s.joinedConfirmed = true
+
     return {
       cue: CUES.join,
       body: AUDIO_READ(CUES.join, "td" + s.seq),
@@ -133,6 +141,7 @@ function event(s, keyValue, current, options = {}) {
     if (s.pendingVerdictCue) {
       const vCue = s.pendingVerdictCue
       s.pendingVerdictCue = null
+
       return {
         cue: vCue,
         body: AUDIO_READ(vCue, previous),
@@ -142,6 +151,7 @@ function event(s, keyValue, current, options = {}) {
             : "delayed_verdict_wrong",
       }
     }
+
     return {
       cue: CUES.silence,
       body: AUDIO_READ(CUES.silence, previous),
@@ -150,6 +160,7 @@ function event(s, keyValue, current, options = {}) {
   }
 
   const value = rawVal
+
   if (s.handled.has(previous)) {
     return {
       cue: CUES.silence,
@@ -157,6 +168,7 @@ function event(s, keyValue, current, options = {}) {
       event: "replayed_key_ignored",
     }
   }
+
   s.handled.add(previous)
 
   const maxAnswers = s.answersCount || 5
@@ -164,6 +176,7 @@ function event(s, keyValue, current, options = {}) {
     isDigit(value) &&
     /^[1-5]$/.test(value) &&
     Number.parseInt(value, 10) <= maxAnswers
+
   if (!valid) {
     return {
       cue: CUES.neutral,
@@ -189,6 +202,7 @@ function event(s, keyValue, current, options = {}) {
     // If question is a survey, produce neutral acknowledgement only, never right/wrong
     if (outcome.isSurvey) {
       s.pendingVerdictCue = null
+
       return {
         cue: CUES.neutral,
         body: AUDIO_READ(CUES.neutral, nextKey(s)),
@@ -209,6 +223,7 @@ function event(s, keyValue, current, options = {}) {
     s.lastDeliveredVerdictEpoch = s.questionEpoch
     s.pendingVerdictCue = null
     const cue = outcome.correct ? CUES.correct : CUES.wrong
+
     return {
       cue,
       body: AUDIO_READ(cue, nextKey(s)),
@@ -241,10 +256,13 @@ function event(s, keyValue, current, options = {}) {
 
 function newQuestion(s, epoch) {
   if (!Number.isSafeInteger(epoch) || epoch < 1) throw new Error("bad epoch")
+
   if (s.questionEpoch === epoch) return false
+
   s.questionEpoch = epoch
   s.answered = false
   s.acceptingAnswers = true
+
   return true
 }
 

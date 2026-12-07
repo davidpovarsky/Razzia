@@ -863,7 +863,15 @@ class Game {
       return
     }
 
+    if (!this.io.sockets.sockets.get(this._manager.id)?.connected) {
+      // Identity and score maintenance remains authoritative without a receiver.
+      this.roster.reconcilePresence()
+
+      return
+    }
+
     const snapshot = this.getHostPresenceSnapshot()
+
     this.io.to(this._manager.id).emit(EVENTS.MANAGER.HOST_PRESENCE, snapshot)
   }
 

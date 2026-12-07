@@ -23,6 +23,7 @@ function NativeSceneFrame({
 }) {
   const theme = useOptionalShowTheme()
   const activeSlot = useThemeVisualSlot() ?? slot
+
   if (
     !theme ||
     theme.definition.id === "tadazz-classic" ||
@@ -30,6 +31,7 @@ function NativeSceneFrame({
   ) {
     return children
   }
+
   const tone = theme.slots[activeSlot].surfaceTone
   const tokens = theme.definition.tokens
   const isDark = tone === "dark"
@@ -55,6 +57,7 @@ function NativeSceneFrame({
       {children}
     </div>
   )
+
   return theme.definition.id === "family-mixup" ? (
     <FamilyFrame slot={slot} className="fm-native-event">
       {content}
@@ -75,6 +78,7 @@ export function TadazzStartTitleScreen({
   countdown?: number
 }) {
   const family = useOptionalShowTheme()?.definition.id === "family-mixup"
+
   if (!family) {
     return (
       <div className="tz-x-center" data-testid="tadazz-screen-start">
@@ -270,8 +274,10 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
+
   if (theme?.definition.id === "family-mixup")
     return <FamilyMixupEvent scene={scene} />
+
   return (
     <TadazzMessageScreen
       headline={scene.title}
