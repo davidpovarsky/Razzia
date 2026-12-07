@@ -156,11 +156,18 @@ export function EditorWorkspace({
             button.getAttribute("aria-controls") === `${id}-${active}`,
         ) ?? trigger.current)
     cancelAnimationFrame(focusFrame.current)
-    pendingCloseFocus.current = {
-      target: returnTo,
-      previous: document.activeElement,
-      panel: active ? panelElements.current.get(active) : undefined,
+    const previous = document.activeElement
+    const panel = active ? panelElements.current.get(active) : undefined
+    // A rail toggle is not inert while its drawer is open. Move focus before
+    // hiding the drawer, avoiding WebKit retaining focus on a hidden button.
+    // Canvas triggers are inert until commit and use the deferred path below.
+    if (returnTo?.isConnected && !returnTo.closest("[inert],[hidden]")) {
+      returnTo.focus({ preventScroll: true })
     }
+    pendingCloseFocus.current =
+      document.activeElement === returnTo
+        ? null
+        : { target: returnTo, previous, panel }
     setActive(null)
   }
 
