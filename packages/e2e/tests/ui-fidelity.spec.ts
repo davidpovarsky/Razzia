@@ -13,7 +13,12 @@ import {
 } from "../../../extensions/src/core"
 import { join } from "node:path"
 import { skipPlatformOpening } from "@razzia/e2e/utils/manager"
-import { t } from "@razzia/e2e/utils/i18n"
+import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
+import {
+  openSceneAdvancedOptions,
+  openStudioSettings,
+  saveStudioQuiz,
+} from "../utils/studio-navigation"
 import {
   endRecordedVote,
   observeLiveFlow,
@@ -33,16 +38,9 @@ async function room(
   type = "single",
   scene: boolean | "overlay" = false,
   many = false,
+  webJoin = false,
 ) {
-  const login = await request.post("/api/auth/manager", {
-    data: {
-      password: "e2e-password",
-    },
-  })
-  expect(login.ok()).toBe(true)
-  const { token } = (await login.json()) as {
-    token: string
-  }
+  const token = readSeededLegacyManagerToken()
   const questionId = crypto.randomUUID()
   const question = {
     type,
@@ -106,6 +104,17 @@ async function room(
     version: id.startsWith("tadazz-demo-") ? "2.0.0" : "1.0.0",
     overrides: {},
   }
+
+  if (webJoin) {
+    extras.defaults.lobby = {
+      ...extras.defaults.lobby,
+      joinMode: "web-only",
+      showPin: true,
+      showQr: true,
+      showRoster: false,
+    }
+  }
+
   extras.scenes = {}
   extras.timeline = [
     {
@@ -324,7 +333,8 @@ for (const family of families) {
         await page
           .getByTestId("host-toggle-audio-mute")
           .evaluate((element) => getComputedStyle(element).borderRadius),
-      ).toBe("12px")
+        // Approved TDS v1 button radius: docs/extensions/plans/tds-tokens.json.
+      ).toBe("999px")
       await page.getByTestId("host-pause-resume-btn").click()
       await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
         "data-game-paused",
@@ -538,12 +548,7 @@ test("native game keeps timeline scenes and original editor remains outside game
   await page.getByTestId("host-next-screen-btn").click()
   await expect(page.getByTestId("game-question-title")).toBeVisible()
   await page.goto(`/manager/quizz/${game.quizId}`)
-  await page
-    .getByRole("button", {
-      name: t("extensions:studio.tabs.settings"),
-      exact: true,
-    })
-    .click()
+  await openStudioSettings(page)
   for (const id of families) {
     await expect(page.getByTestId(`show-theme-${id}`)).toBeVisible()
   }
@@ -729,7 +734,16 @@ test("native public lobby reuses the Razzia invitation and QR without management
   request,
   browser,
 }) => {
-  const game = await room(request, page, "razzia-original")
+  // QR is a per-show web-join choice; the approved default is phone-only.
+  const game = await room(
+    request,
+    page,
+    "razzia-original",
+    "single",
+    false,
+    false,
+    true,
+  )
   const context = await browser.newContext({
     locale: "en-US",
   })
@@ -742,12 +756,24 @@ test("native public lobby reuses the Razzia invitation and QR without management
         exact: true,
       }),
     ).toBeVisible()
-    await expect(
-      display.getByRole("button", {
-        name: "Show QR code",
-        exact: true,
-      }),
-    ).toBeVisible()
+    const qrTrigger = display.getByRole("button", {
+      name: "Show QR code",
+      exact: true,
+    })
+    await expect(qrTrigger).toBeVisible()
+    const joinUrl = `${game.origin}/game?pin=${game.inviteCode}`
+    await expect(qrTrigger.getByRole("img")).toHaveAttribute(
+      "data-qr-url",
+      joinUrl,
+    )
+    await qrTrigger.click()
+    const enlargedQr = display.getByRole("alertdialog")
+    await expect(enlargedQr.getByRole("img")).toHaveAttribute(
+      "data-qr-url",
+      joinUrl,
+    )
+    await enlargedQr.getByRole("button", { name: "Close", exact: true }).click()
+    await expect(enlargedQr).toBeHidden()
     await expect(display.getByTestId("manager-control-toolbar")).toHaveCount(0)
     await expect(display.getByTestId("host-bottom-players-btn")).toHaveCount(0)
     await expect(display.getByTestId("product-logo")).toHaveAttribute(
@@ -772,7 +798,7 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
       await drawer.click()
     }
   }
-  const openPanel = async (id: "timeline" | "edit" | "preview") => {
+  const openPanel = async (id: "timeline" | "edit") => {
     await closeDrawer()
     const panel = page.getByTestId(`editor-panel-${id}`)
 
@@ -781,6 +807,13 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
     }
 
     await expect(panel).toBeVisible()
+
+    if (id === "edit") {
+      await openSceneAdvancedOptions(
+        page,
+        page.getByTestId("studio-scene-preview-controls"),
+      )
+    }
   }
   await page.goto(`/manager/quizz/${game.quizId}`)
   await openPanel("timeline")
@@ -800,14 +833,13 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
   await expect(page.getByTestId("scene-title-input")).toHaveValue(
     "Native overlay controls",
   )
-  await openPanel("preview")
   await page.getByTestId("scene-preview-mode-layers").click()
   const track = page.getByTestId("studio-preview-track-native-edit-overlay")
   await expect(track).toHaveJSProperty("tagName", "BUTTON")
   await track.click()
   const scrub = page.getByTestId("studio-preview-scrub-slider")
   await scrub.fill("1000")
-  // Preview is a modal drawer; close it before interacting with the real canvas.
+  // Close the edit drawer before interacting with the original canvas.
   await closeDrawer()
   const overlay = page.getByTestId("cinematic-overlay-native-edit-overlay")
   await expect(overlay).toBeVisible()
@@ -872,8 +904,7 @@ test("native overlay and timeline buttons preserve keyboard positioning, pointer
   await page.screenshot({
     path: info.outputPath("native-overlay-controls.png"),
   })
-  await page.getByTestId("editor-save-btn").click()
-  await expect(page).toHaveURL(/\/manager\/config$/)
+  await saveStudioQuiz(page, game.quizId)
   const saved = await request.get(`/api/extensions/quizzes/${game.quizId}`, {
     headers: {
       Authorization: `Bearer ${game.token}`,

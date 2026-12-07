@@ -13,6 +13,12 @@ import {
   showThemeRegistry,
 } from "../../../extensions/src/core"
 import { join } from "node:path"
+import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
+import {
+  openSceneAdvancedOptions,
+  openStudioSettings,
+  saveStudioQuiz,
+} from "../utils/studio-navigation"
 import { getHostRoomPin, skipPlatformOpening } from "@razzia/e2e/utils/manager"
 import {
   endRecordedVote,
@@ -27,11 +33,7 @@ async function seed(
   options: { legacy?: boolean; detailed?: boolean; unknown?: boolean } = {},
 ) {
   const { legacy = false, detailed = false } = options
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  expect(login.ok()).toBe(true)
-  const { token } = (await login.json()) as { token: string }
+  const token = readSeededLegacyManagerToken()
   const questionId = crypto.randomUUID()
   const quizz = {
     subject: `Isolated cleanup ${crypto.randomUUID()}`,
@@ -276,38 +278,28 @@ test("explicit rollback uses extracted scene presenter and original Studio contr
     path: join(testInfo.outputDir, "rollback-scene.png"),
   })
   await page.goto(`/manager/quizz/${game.quizId}`)
-  let kinds = page.locator(
-    '[data-testid="studio-card-type-bar"][data-embedded="false"]',
-  )
-
-  if (!(await kinds.isVisible())) {
-    const editPanel = page.getByTestId("editor-panel-edit")
-
-    if (!(await editPanel.isVisible())) {
-      await page.getByTestId("editor-panel-toggle-edit").click()
-    }
-
-    await expect(editPanel).toBeVisible()
-    kinds = editPanel.locator(
-      '[data-testid="studio-card-type-bar"][data-embedded="true"]',
-    )
-  }
-
-  await expect(kinds).toHaveCount(1)
-  await expect(kinds).toBeVisible()
-  await expect(kinds.getByRole("radio", { name: /Transition/u })).toBeChecked()
   const editPanel = page.getByTestId("editor-panel-edit")
 
   if (!(await editPanel.isVisible())) {
     await page.getByTestId("editor-panel-toggle-edit").click()
   }
 
-  await expect(editPanel.getByTestId("scene-title-input")).toBeVisible()
-  await expect(editPanel.getByTestId("scene-title-input")).toHaveValue(
-    "Isolated scene",
-  )
-  await page.getByTestId("editor-save-btn").click()
-  await expect(page).toHaveURL(/\/manager\/config$/u)
+  const kinds = editPanel.getByTestId("studio-card-type-select")
+  await openSceneAdvancedOptions(page, kinds)
+  await expect(kinds).toHaveCount(1)
+  await expect(kinds).toHaveValue("transition")
+  const title = editPanel.getByTestId("scene-title-input")
+  await expect(title).toHaveValue("Isolated scene")
+  const savedTitle = "Isolated scene saved through original Studio"
+  await title.fill(savedTitle)
+  await saveStudioQuiz(page, game.quizId)
+  await page.reload()
+
+  if (!(await editPanel.isVisible())) {
+    await page.getByTestId("editor-panel-toggle-edit").click()
+  }
+
+  await expect(title).toHaveValue(savedTitle)
   await participantContext.close()
 })
 
@@ -536,7 +528,7 @@ test("Studio shows only registered built-in choices, previews locally, and persi
   await installProbes(page)
   const game = await seed(request, page, { detailed: true })
   await page.goto(`/manager/quizz/${game.quizId}`)
-  await page.getByTestId("studio-tab-settings").click()
+  await openStudioSettings(page)
   const settings = page.getByTestId("show-theme-settings")
   await expect(settings.getByTestId("show-theme-tadazz-classic")).toBeVisible()
   await expect(settings.getByTestId("show-theme-razzia-original")).toBeVisible()
@@ -578,8 +570,7 @@ test("Studio shows only registered built-in choices, previews locally, and persi
   await page.screenshot({
     path: join(testInfo.outputDir, "studio-theme-settings.png"),
   })
-  await page.getByTestId("editor-save-btn").click()
-  await expect(page).toHaveURL(/\/manager\/config$/u)
+  await saveStudioQuiz(page, game.quizId)
   const saved = await request.get(`/api/extensions/quizzes/${game.quizId}`, {
     headers: { Authorization: `Bearer ${game.token}` },
   })
@@ -589,7 +580,7 @@ test("Studio shows only registered built-in choices, previews locally, and persi
       ?.answersMusic?.variantId,
   ).toBe("tadazz-classic.audio.answersMusic.silent")
   await page.goto(`/manager/quizz/${game.quizId}`)
-  await page.getByTestId("studio-tab-settings").click()
+  await openStudioSettings(page)
   await page
     .getByTestId("show-theme-settings")
     .locator("summary")
