@@ -2,13 +2,20 @@
 import { appendFileSync, readFileSync } from "node:fs"
 import { monitorEventLoopDelay } from "node:perf_hooks"
 import { loadavg } from "node:os"
+
 if (
   process.env.TQL_LOAD_ISOLATED !== "1" ||
   process.env.NODE_ENV === "production"
-)
+) {
   throw new Error("Socket load monitor requires an isolated process")
+}
+
 const output = process.env.TQL_LOAD_MONITOR_OUTPUT
-if (!output) throw new Error("Monitor output required")
+
+if (!output) {
+  throw new Error("Monitor output required")
+}
+
 const delay = monitorEventLoopDelay({ resolution: 10 })
 delay.enable()
 let previous = process.resourceUsage(),
@@ -18,9 +25,13 @@ const timer = setInterval(() => {
     usage = process.resourceUsage()
   const memory = process.memoryUsage()
   let phase = "startup"
+
   try {
     phase = readFileSync(process.env.TQL_LOAD_PHASE_FILE, "utf8").trim()
-  } catch {}
+  } catch {
+    // Preserve the explicit startup label until the parent phase file exists.
+  }
+
   const row = {
     at: new Date().toISOString(),
     phase,
@@ -42,12 +53,18 @@ const timer = setInterval(() => {
       max: delay.max / 1e6,
     },
   }
-  if (memory.rss > 1_073_741_824)
+
+  if (memory.rss > 1_073_741_824) {
     row.resourceHold = "Owned server exceeded 1 GiB RSS"
-  appendFileSync(output, JSON.stringify(row) + "\n")
+  }
+
+  appendFileSync(output, `${JSON.stringify(row)}\n`)
   previous = usage
   previousAt = at
   delay.reset()
-  if (row.resourceHold) process.kill(process.pid, "SIGTERM")
+
+  if (row.resourceHold) {
+    process.kill(process.pid, "SIGTERM")
+  }
 }, 1000)
 timer.unref()

@@ -37,22 +37,29 @@ function event(): Omit<ActivityEvent, "sequence" | "receivedAt"> {
   }
 }
 function open(path?: string, clock = () => now) {
-  if (!path) {
+  let databasePath = path
+
+  if (!databasePath) {
     const directory = mkdtempSync(join(tmpdir(), "tql-batch-recovery-"))
     directories.push(directory)
-    path = join(directory, "activity.sqlite")
+    databasePath = join(directory, "activity.sqlite")
   }
-  const store = new ActivityStore(path, { now: clock })
+
+  const store = new ActivityStore(databasePath, { now: clock })
   stores.push(store)
+
   return store
 }
 const rows = (store: ActivityStore, table: string) =>
   Number(store.db.prepare(`SELECT count(*) AS n FROM ${table}`).get()!.n)
 afterEach(() => {
   vi.restoreAllMocks()
-  for (const store of stores.splice(0)) store.close()
-  for (const directory of directories.splice(0))
+  for (const store of stores.splice(0)) {
+    store.close()
+  }
+  for (const directory of directories.splice(0)) {
     rmSync(directory, { recursive: true, force: true })
+  }
 })
 
 describe("TQL-11/12 durable bounded activity drain", () => {
@@ -60,7 +67,9 @@ describe("TQL-11/12 durable bounded activity drain", () => {
     let clock = now
     const store = open(undefined, () => clock)
     const events = Array.from({ length: 100 }, () => event())
-    for (const input of events) expect(store.enqueue(input).accepted).toBe(true)
+    for (const input of events) {
+      expect(store.enqueue(input).accepted).toBe(true)
+    }
     store.db
       .exec(`CREATE TRIGGER isolated_reject BEFORE INSERT ON activity_events
       WHEN NEW.event_id='${events[50].eventId}'
@@ -76,25 +85,30 @@ describe("TQL-11/12 durable bounded activity drain", () => {
     expect(store.drain(100)).toBe(1)
     expect(rows(store, "activity_events")).toBe(100)
     expect(rows(store, "activity_outbox")).toBe(0)
-    for (const input of events)
+    for (const input of events) {
       expect(store.enqueue(input).duplicate).toBe(true)
+    }
     expect(store.drain(100)).toBe(0)
   })
 
   it("never reports rolled-back promotions as persisted when the batch commit fails", () => {
     const store = open()
-    for (let i = 0; i < 100; i++)
+    for (let i = 0; i < 100; i += 1) {
       expect(store.enqueue(event()).accepted).toBe(true)
+    }
     const realExec = store.db.exec.bind(store.db)
     const commitFault = vi.spyOn(store.db, "exec").mockImplementation((sql) => {
-      if (sql === "COMMIT") throw new Error("isolated commit failure")
+      if (sql === "COMMIT") {
+        throw new Error("isolated commit failure")
+      }
+
       return realExec(sql)
     })
     expect(store.drain(100)).toBe(0)
     expect(rows(store, "activity_events")).toBe(0)
     expect(rows(store, "activity_outbox")).toBe(100)
     commitFault.mockRestore()
-    const path = store.path
+    const { path } = store
     store.close()
     const restored = open(path)
     expect(restored.drain(100)).toBe(100)
@@ -110,7 +124,9 @@ describe("TQL-11/12 durable bounded activity drain", () => {
   it("recovers all accepted rows after a database-level transaction rollback", () => {
     const store = open()
     const events = Array.from({ length: 100 }, () => event())
-    for (const input of events) expect(store.enqueue(input).accepted).toBe(true)
+    for (const input of events) {
+      expect(store.enqueue(input).accepted).toBe(true)
+    }
     store.db
       .exec(`CREATE TRIGGER isolated_rollback BEFORE INSERT ON activity_events
       WHEN NEW.event_id='${events[50].eventId}'

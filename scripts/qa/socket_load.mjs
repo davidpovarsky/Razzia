@@ -41,19 +41,43 @@ const sockets = [],
   health = [],
   errors = []
 let phase = "preflight",
-  child,
-  healthTimer,
+  child = undefined,
+  healthTimer = undefined,
   sampling = false,
   failed = false,
   maxClients = 0
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex")
 const now = () => new Date().toISOString()
-const delay = (ms) => new Promise((done) => setTimeout(done, ms))
+const delay = (ms) =>
+  new Promise((done) => {
+    setTimeout(done, ms)
+  })
+const series = (items, action) =>
+  items.reduce(
+    (previous, item, index) => previous.then(() => action(item, index)),
+    Promise.resolve(),
+  )
+const repeatWhile = (iterations, condition, action) => {
+  async function next(index) {
+    if (index >= iterations || !condition()) {
+      return
+    }
+
+    await action(index)
+
+    return next(index + 1)
+  }
+
+  return next(0)
+}
 const stats = (values) => {
-  if (!values.length)
+  if (!values.length) {
     return { count: 0, p50: null, p95: null, p99: null, max: null }
+  }
+
   const sorted = [...values].sort((a, b) => a - b)
   const p = (value) => sorted[Math.ceil(sorted.length * value) - 1]
+
   return {
     count: values.length,
     p50: p(0.5),
@@ -83,39 +107,52 @@ const assertResourceBudget = () => {
     "RESOURCE_HOLD: owned client exceeded 1 GiB RSS",
   )
 }
-const until = async (fn, label, timeout = 20000) => {
+const until = (fn, label, timeout = 20000) => {
   const deadline = Date.now() + timeout
-  while (Date.now() < deadline) {
+
+  async function poll() {
+    if (Date.now() >= deadline) {
+      throw new Error(`Timed out: ${label}`)
+    }
+
     assertResourceBudget()
     const value = await fn()
-    if (value) return value
-    if (child && child.exitCode !== null)
+
+    if (value) {
+      return value
+    }
+
+    if (child && child.exitCode !== null) {
       throw new Error("Owned original server exited")
+    }
+
     await delay(50)
+
+    return poll()
   }
-  throw new Error("Timed out: " + label)
+
+  return poll()
 }
-const call = async (
-  path,
-  body,
-  token,
-  method = body === undefined ? "GET" : "POST",
-) => {
-  const response = await fetch(api + "/api" + path, {
+const call = async (path, body, token) => {
+  const method = body === undefined ? "GET" : "POST"
+  const response = await fetch(`${api}/api${path}`, {
     method,
     signal: AbortSignal.timeout(15000),
     headers: {
       Origin: api,
-      ...(token ? { Authorization: "Bearer " + token } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
   const value = await response.json()
-  if (!response.ok)
+
+  if (!response.ok) {
     throw new Error(
       `${method} ${path}: ${response.status} ${JSON.stringify(value)}`,
     )
+  }
+
   return value
 }
 const waitEvent = (socket, event, timeout = 15000) =>
@@ -133,7 +170,7 @@ const waitEvent = (socket, event, timeout = 15000) =>
     const timer = setTimeout(() => {
       socket.off(event, finish)
       socket.off("connect_error", bad)
-      reject(new Error("Socket event timeout: " + event))
+      reject(new Error(`Socket event timeout: ${event}`))
     }, timeout)
     socket.once(event, finish)
     socket.once("connect_error", bad)
@@ -154,21 +191,28 @@ const connect = async (token) => {
   socket.connect()
   await promise
   maxClients = Math.max(maxClients, sockets.filter((s) => s.connected).length)
+
   return socket
 }
 const ack = (socket, event, payload) =>
-  new Promise((done, reject) =>
+  new Promise((done, reject) => {
     socket
       .timeout(15000)
       .emit(event, payload, (error, value) =>
         error ? reject(error) : done(value),
-      ),
+      )
+  })
+const bounded = (items, action, concurrency = 10) => {
+  const batches = Array.from(
+    { length: Math.ceil(items.length / concurrency) },
+    (_, index) => items.slice(index * concurrency, (index + 1) * concurrency),
   )
-const bounded = async (items, action, concurrency = 10) => {
-  for (let at = 0; at < items.length; at += concurrency) {
+
+  return series(batches, (batch) => {
     assertResourceBudget()
-    await Promise.all(items.slice(at, at + concurrency).map(action))
-  }
+
+    return Promise.all(batch.map(action))
+  })
 }
 const publicParticipant = (p) => ({
   index: p.index,
@@ -201,6 +245,7 @@ const receipt = {
   environment:
     "isolated original Hono/Game server, loopback Socket.IO websocket protocol clients",
   productionAcceptance: false,
+  harnessSha256: digest(readFileSync(fileURLToPath(import.meta.url))),
   cpuProfiled: process.env.TQL_LOAD_CPU_PROFILE === "1",
   targetParticipants: count,
   targetRooms: 2,
@@ -247,12 +292,16 @@ const receipt = {
 }
 mkdirSync(output, { recursive: true })
 let ownedConfig = false
+
 try {
   assertResourceBudget()
-  if (count === 250 && loadavg()[0] > availableParallelism() * 2)
+
+  if (count === 250 && loadavg()[0] > availableParallelism() * 2) {
     throw new Error(
       "RESOURCE_HOLD: shared one-minute load exceeds twice available CPUs",
     )
+  }
+
   assert(
     !existsSync(config),
     "Existing isolated config must be preserved; choose a clean owned worktree",
@@ -287,7 +336,7 @@ try {
       ...(process.env.TQL_LOAD_CPU_PROFILE === "1"
         ? [
             "--cpu-prof",
-            "--cpu-prof-dir=" + output,
+            `--cpu-prof-dir=${output}`,
             "--cpu-prof-name=original-server.cpuprofile",
           ]
         : []),
@@ -318,15 +367,20 @@ try {
     60000,
   )
   mark("warmup")
-  for (let i = 0; i < 5; i++) {
+  async function warmupProbe() {
     await call("/health")
     await delay(100)
   }
+  await series(Array.from({ length: 5 }), warmupProbe)
   healthTimer = setInterval(async () => {
-    if (sampling) return
+    if (sampling) {
+      return
+    }
+
     sampling = true
     const started = performance.now(),
       currentPhase = phase
+
     try {
       const value = await call("/health")
       health.push({
@@ -348,7 +402,7 @@ try {
     }
   }, 250)
   mark("create-rooms")
-  for (let roomIndex = 0; roomIndex < 2; roomIndex++) {
+  async function createRoom(roomIndex) {
     const owner = await call("/auth/manager", { password: "e2e-password" })
     const quiz = await call(
       "/quizz",
@@ -396,6 +450,7 @@ try {
       results: [],
     })
   }
+  await series([0, 1], createRoom)
   mark("join-ramp")
   await bounded(
     Array.from({ length: count }, (_, index) => index),
@@ -435,8 +490,10 @@ try {
           name: value.name,
           questionNumber: value.data?.questionNumber,
         })
-        if (value.name === "SHOW_RESULT")
+
+        if (value.name === "SHOW_RESULT") {
           participant.resultPoints.push(value.data)
+        }
       })
       const joined = waitEvent(socket, "game:successJoin")
       socket.emit("player:login", { ticket: admission.ticket })
@@ -447,7 +504,7 @@ try {
   )
   assert.equal(participants.length, count)
   assert.equal(participants.filter((p) => p.socket.connected).length, count)
-  for (const room of rooms) {
+  async function verifyRoomAudience(room) {
     const check = waitEvent(room.manager, "manager:successReconnect")
     room.manager.emit("manager:reconnect", { gameId: room.gameId })
     const snapshot = await check
@@ -458,30 +515,33 @@ try {
       ),
     )
   }
+  await series(rooms, verifyRoomAudience)
   mark("start-rooms")
   // Follow the original explicit host opening, skip-to-lobby and game-start
   // sequence. Each transition is observed from the native server snapshot.
-  for (const stage of ["opening", "lobby", "running"]) {
-    for (const room of rooms)
+  async function runHostStage(stage) {
+    for (const room of rooms) {
       room.manager.emit("manager:startGame", { gameId: room.gameId })
+    }
     await until(
       () =>
         rooms.every(
           (room) =>
             room.extension.current?.extras?.presentationLaunch?.stage === stage,
         ),
-      "host presentation stage " + stage,
+      `host presentation stage ${stage}`,
       15000,
     )
   }
+  await series(["opening", "lobby", "running"], runHostStage)
   await until(
     () => participants.every((p) => p.status.name === "SELECT_ANSWER"),
     "first voting window",
     30000,
   )
   const answerRounds = []
-  for (let round = 0; round < 2; round++) {
-    mark("answer-burst-" + (round + 1))
+  async function runAnswerRound(round) {
+    mark(`answer-burst-${round + 1}`)
     const started = performance.now()
     const roundAcks = []
     // All clients emit without a bounded join-ramp throttle, representing synchronized answers.
@@ -489,7 +549,8 @@ try {
       participants.map(async (participant) => {
         const room = rooms[participant.roomIndex]
         const correct = (round === 0) === (participant.index % 2 === 0)
-        const value = correct ? (round === 0 ? 50 : 25) : 0
+        const solution = round === 0 ? 50 : 25
+        const value = correct ? solution : 0
         const at = performance.now()
         const payload = { gameId: room.gameId, data: { answerKeys: [value] } }
         const response = await ack(
@@ -523,11 +584,11 @@ try {
     for (const p of participants) {
       const correct = (round === 0) === (p.index % 2 === 0)
       const result = p.resultPoints[round]
-      assert.equal(result.points, correct ? (round === 0 ? 500 : 700) : 0)
-      assert.equal(
-        result.myPoints,
-        round === 0 ? (correct ? 500 : 0) : p.index % 2 === 0 ? 500 : 700,
-      )
+      const maximumPoints = round === 0 ? 500 : 700
+      const points = correct ? maximumPoints : 0
+      const finalPoints = p.index % 2 === 0 ? 500 : 700
+      assert.equal(result.points, points)
+      assert.equal(result.myPoints, round === 0 ? points : finalPoints)
     }
     answerRounds.push({
       round: round + 1,
@@ -536,6 +597,7 @@ try {
       ackIncludingDuplicateMs: stats(roundAcks),
       burstAndResultFanoutMs: performance.now() - started,
     })
+
     if (round === 0) {
       mark("reconnect-after-score")
       const reconnecting = participants.filter((_, index) => index % 10 === 0)
@@ -552,7 +614,10 @@ try {
               name: value.name,
               questionNumber: value.data?.questionNumber,
             })
-            if (value.name === "SHOW_RESULT") p.resultPoints.push(value.data)
+
+            if (value.name === "SHOW_RESULT") {
+              p.resultPoints.push(value.data)
+            }
           })
           const resumed = waitEvent(socket, "player:successReconnect")
           socket.emit("player:reconnect", { gameId: rooms[p.roomIndex].gameId })
@@ -563,28 +628,45 @@ try {
         5,
       )
       mark("advance-second-question")
-      for (let step = 0; step < 8; step++) {
-        for (const room of rooms) {
-          const own = participants.filter((p) => p.roomIndex === room.roomIndex)
+      const allVoting = () =>
+        participants.every(
+          (p) =>
+            p.status.name === "SELECT_ANSWER" &&
+            p.status.data.questionNumber === 2,
+        )
+      await repeatWhile(
+        8,
+        () => !allVoting(),
+        async () => {
+          for (const room of rooms) {
+            const own = participants.filter(
+              (p) => p.roomIndex === room.roomIndex,
+            )
+
+            if (
+              !own.every(
+                (p) =>
+                  p.status.name === "SELECT_ANSWER" &&
+                  p.status.data.questionNumber === 2,
+              )
+            ) {
+              room.manager.emit("manager:advance", { gameId: room.gameId })
+            }
+          }
+
           if (
-            !own.every(
+            participants.every(
               (p) =>
                 p.status.name === "SELECT_ANSWER" &&
                 p.status.data.questionNumber === 2,
             )
-          )
-            room.manager.emit("manager:advance", { gameId: room.gameId })
-        }
-        if (
-          participants.every(
-            (p) =>
-              p.status.name === "SELECT_ANSWER" &&
-              p.status.data.questionNumber === 2,
-          )
-        )
-          break
-        await delay(500)
-      }
+          ) {
+            return
+          }
+
+          await delay(500)
+        },
+      )
       await until(
         () =>
           participants.every(
@@ -597,29 +679,35 @@ try {
       )
     }
   }
+  await series([0, 1], runAnswerRound)
   mark("finish-and-persist")
-  for (let step = 0; step < 12; step++) {
-    if (participants.every((p) => p.status.name === "FINISHED")) break
-    for (const room of rooms) {
-      if (
-        participants.some(
-          (p) => p.roomIndex === room.roomIndex && p.status.name !== "FINISHED",
-        )
-      )
-        room.manager.emit("manager:advance", { gameId: room.gameId })
-    }
-    await delay(500)
-  }
+  await repeatWhile(
+    12,
+    () => !participants.every((p) => p.status.name === "FINISHED"),
+    async () => {
+      for (const room of rooms) {
+        if (
+          participants.some(
+            (p) =>
+              p.roomIndex === room.roomIndex && p.status.name !== "FINISHED",
+          )
+        ) {
+          room.manager.emit("manager:advance", { gameId: room.gameId })
+        }
+      }
+      await delay(500)
+    },
+  )
   assert(participants.every((p) => p.status.name === "FINISHED"))
   const resultLedgers = []
-  for (const room of rooms) {
+  async function verifyResultLedger(room) {
     const listing = await call("/results", undefined, room.owner.token)
     const matches = listing.results.filter(
       (row) => row.subject === `SYNTHETIC TQL load room ${room.roomIndex}`,
     )
     assert.equal(matches.length, 1)
     const result = await call(
-      "/results/" + matches[0].id,
+      `/results/${matches[0].id}`,
       undefined,
       room.owner.token,
     )
@@ -651,14 +739,15 @@ try {
         assert(answer)
         const correct = (round === 0) === (expected.index % 2 === 0)
         assert.equal(answer.correct, correct)
-        assert.equal(answer.points, correct ? (round === 0 ? 500 : 700) : 0)
-        assert.deepEqual(answer.answerIds, [
-          correct ? (round === 0 ? 50 : 25) : 0,
-        ])
+        const maximumPoints = round === 0 ? 500 : 700
+        const solution = round === 0 ? 50 : 25
+        assert.equal(answer.points, correct ? maximumPoints : 0)
+        assert.deepEqual(answer.answerIds, [correct ? solution : 0])
       }
     }
     resultLedgers.push(result)
   }
+  await series(rooms, verifyResultLedger)
   assert.equal(errors.length, 0, JSON.stringify(errors))
   Object.assign(receipt, {
     status: "PASS",
@@ -693,22 +782,29 @@ try {
   })
 } finally {
   clearInterval(healthTimer)
-  for (const socket of sockets) socket.disconnect()
+  for (const socket of sockets) {
+    socket.disconnect()
+  }
+
   if (child && child.exitCode === null && child.signalCode === null) {
-    const exited = new Promise((done) =>
+    const exited = new Promise((done) => {
       child.once("exit", (code, signal) => {
         receipt.serverExit = { code, signal }
         done()
-      }),
-    )
+      })
+    })
     child.kill("SIGTERM")
     const timer = setTimeout(() => child.kill("SIGKILL"), 5000)
     await exited
     clearTimeout(timer)
   }
-  if (ownedConfig && existsSync(join(config, "tql-load-owned")))
+
+  if (ownedConfig && existsSync(join(config, "tql-load-owned"))) {
     rmSync(config, { recursive: true, force: true })
+  }
+
   const monitor = join(output, "server-metrics.ndjson")
+
   if (existsSync(monitor)) {
     const samples = readFileSync(monitor, "utf8")
       .trim()
@@ -732,13 +828,15 @@ try {
       ),
     }
   }
+
   receipt.httpHealthLatencyMs = stats(health.map((row) => row.durationMs))
   receipt.httpHealthFailures = health.filter((row) => !row.ok).length
   writeFileSync(
     join(output, "socket-load.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
 }
+
 console.log(
   JSON.stringify({
     status: receipt.status,

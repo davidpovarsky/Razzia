@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "node",
+    "node_modules/oxlint/bin/oxlint",
+    "--config",
+    "oxlint.config.ts",
+    "--threads",
+    "1",
+    "--format",
+    "json",
+    "extensions/src/server/game/audience.ts",
+    "extensions/src/server/storage/native-binding-r2.test.ts",
+    "packages/e2e/playwright.config.ts",
+    "packages/socket/src/services/activity-runtime.ts",
+    "packages/socket/src/services/activity-store.ts",
+    "packages/socket/src/services/game/index.ts",
+    "packages/socket/src/test/fake-io.ts"
+  ],
+  "cwd": "/mnt/development/projects/tadazz-tql-infra-lint-baseline-20261207",
+  "sourceCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "returncode": 1,
+  "rootConfigSha256": "beb3b15821ab22c765d6106709c85e148764b73e4eaf0687d4d881b358a76de7",
+  "sourceFiles": {
+    "extensions/src/server/game/audience.ts": "5e7115d212cb967b48ef992840384035178a838f5e8547d35122e64ec483b1ac",
+    "extensions/src/server/storage/native-binding-r2.test.ts": "6dff22baca3c1f23cf51b03dd923a56f1ab2d4a25b2c4a2395e54fe5ba2c2386",
+    "packages/e2e/playwright.config.ts": "01cd177e8e6fd438fbb49a2d5716392a28e2e738aa02e35e73dc044e012f6d4d",
+    "packages/socket/src/services/activity-runtime.ts": "ce815f2538181f95ad58fd92a940a11b8800d66a2d7b7bd7329f08a1e7b4ac8a",
+    "packages/socket/src/services/activity-store.ts": "60db65b7950dd2170a0d6b7872f5d577ad349082767bdbbe6b5824195d28ed78",
+    "packages/socket/src/services/game/index.ts": "6e40e4431306315734f8a8e9d789e19c592d3f44cc3a5cc2561d93c1af111c3c",
+    "packages/socket/src/test/fake-io.ts": "e8ed35f20c9aad93127416784622fb61d91e82b50557818a9ba2cb998414df3d"
+  }
+}

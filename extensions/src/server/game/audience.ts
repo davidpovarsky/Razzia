@@ -189,6 +189,7 @@ export function broadcastSessionSnapshot({
   const recipients = [
     ...new Set([...players.map((player) => player.id), ...spectatorIds]),
   ]
+
   // An empty Socket.IO room union broadcasts to the entire server. Preserve
   // the exact explicit audience, including the legitimate empty-room case.
   if (recipients.length > 0) {

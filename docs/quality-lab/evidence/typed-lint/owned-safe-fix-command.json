@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "node",
+    "node_modules/oxlint/bin/oxlint",
+    "--config",
+    "oxlint.config.ts",
+    "--threads",
+    "1",
+    "--format",
+    "json",
+    "--fix",
+    "extensions/src/server/game/audience.ts",
+    "packages/socket/src/services/activity-runtime-health.test.ts",
+    "packages/socket/src/services/activity-runtime.ts",
+    "packages/socket/src/services/activity-store-batch-recovery.test.ts",
+    "packages/socket/src/services/activity-store.ts",
+    "packages/socket/src/services/game/audience-delivery.test.ts",
+    "packages/socket/src/services/game/index.ts",
+    "scripts/qa/activity_store_lab.ts",
+    "scripts/qa/socket_load.mjs",
+    "scripts/qa/socket_load_monitor.mjs"
+  ],
+  "returncode": 1,
+  "startedEpoch": 1796601444.1705441,
+  "finishedEpoch": 1796601449.4963841,
+  "fixSuggestions": false,
+  "fixDangerously": false
+}

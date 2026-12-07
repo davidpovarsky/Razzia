@@ -25,9 +25,12 @@ import type { ActivityDirectoryMatch } from "./activity-directory"
 type PendingEvent = Omit<ActivityEvent, "sequence" | "receivedAt">
 type SqlValue = string | number | null
 type Row = Record<string, string | number | null>
+
 export interface ActivityScope {
-  /** undefined is platform-wide; [] means no tenants. */ tenants?: readonly string[]
+  /** Undefined is platform-wide; [] means no tenants. */
+  tenants?: readonly string[]
 }
+
 export interface ActivityIngestReceipt {
   accepted: boolean
   duplicate: boolean
@@ -35,6 +38,7 @@ export interface ActivityIngestReceipt {
   eventId: string
   reason?: "disabled" | "invalid" | "queue_full" | "storage_unavailable"
 }
+
 export interface ActivityStoreOptions {
   maxPending?: number
   retentionDays?: number
@@ -50,10 +54,10 @@ const percentile = (values: number[], p: number) =>
 const clamp = (n: number, min: number, max: number) =>
   Math.max(min, Math.min(max, n))
 
-/** One private SQLite store, using the same native SQLite engine as accounts/billing.
- * Accepted means durably queued, never an in-memory promise. Promotion and dequeue
- * are one transaction, so an interrupted drain is safe to replay after restart.
- */
+// One private SQLite store, using the same native SQLite engine as accounts/billing.
+// Accepted means durably queued, never an in-memory promise. Promotion and dequeue
+// are one transaction, so an interrupted drain is safe to replay after restart.
+//
 export class ActivityStore {
   readonly db: DatabaseSync
   readonly path: string
@@ -75,16 +79,19 @@ export class ActivityStore {
       1,
       365,
     )
+
     if (this.path !== ":memory:") {
       mkdirSync(dirname(this.path), { recursive: true, mode: 0o700 })
       for (const file of [this.path, `${this.path}-wal`, `${this.path}-shm`]) {
         if (
           existsSync(file) &&
           (lstatSync(file).isSymbolicLink() || !lstatSync(file).isFile())
-        )
+        ) {
           throw new Error("Unsafe activity database path")
+        }
       }
     }
+
     this.db = new DatabaseSync(this.path)
     this.db.exec(
       "PRAGMA busy_timeout=50; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON;",
@@ -125,9 +132,13 @@ export class ActivityStore {
         "INSERT OR IGNORE INTO activity_meta(key,value) VALUES('collection_started_at',?)",
       )
       .run(iso(this.now()))
+
     if (this.path !== ":memory:") {
-      for (const file of [this.path, `${this.path}-wal`, `${this.path}-shm`])
-        if (existsSync(file)) chmodSync(file, 0o600)
+      for (const file of [this.path, `${this.path}-wal`, `${this.path}-shm`]) {
+        if (existsSync(file)) {
+          chmodSync(file, 0o600)
+        }
+      }
     }
   }
 
@@ -143,7 +154,7 @@ export class ActivityStore {
     try {
       this.metric("rejected")
     } catch {
-      this.storageFailures++
+      this.storageFailures += 1
     }
   }
 
@@ -154,8 +165,11 @@ export class ActivityStore {
       retryable: false,
       eventId: event.eventId,
     }
-    if (this.closed)
+
+    if (this.closed) {
       return { ...result, retryable: true, reason: "storage_unavailable" }
+    }
+
     if (
       !activityEventSchema.safeParse({
         ...event,
@@ -164,23 +178,31 @@ export class ActivityStore {
       }).success
     ) {
       this.reject()
+
       return { ...result, reason: "invalid" }
     }
+
     try {
       this.db.exec("BEGIN IMMEDIATE")
       // Reconciliation reads the unchanged business ledger again after a restart.
       // Retain only a digest/cutoff so an erased historical subject cannot return.
       const erased = ["accountId", "clientId", "sessionId"].some((key) => {
         const value = event[key as "accountId" | "clientId" | "sessionId"]
-        if (!event.tenantId || !value) return false
+
+        if (!event.tenantId || !value) {
+          return false
+        }
+
         const row = this.db
           .prepare(
             "SELECT erased_through FROM activity_erasure WHERE subject_digest=?",
           )
-          .get(this.subjectDigest(event.tenantId, key, value)) as
+          .get(ActivityStore.subjectDigest(event.tenantId, key, value)) as
           Row | undefined
+
         return row && Date.parse(event.occurredAt) <= Number(row.erased_through)
       })
+
       if (
         erased ||
         (event.source === "backfill" &&
@@ -188,8 +210,10 @@ export class ActivityStore {
       ) {
         this.metric(erased ? "erased_replay_skipped" : "expired_replay_skipped")
         this.db.exec("COMMIT")
+
         return { ...result, accepted: true, duplicate: true }
       }
+
       const known = this.db
         .prepare(
           `SELECT 1 AS found FROM activity_events WHERE event_id=? OR (name=? AND coalesce(tenant_id,'')=? AND dedup_key=?)
@@ -205,22 +229,28 @@ export class ActivityStore {
           event.tenantId ?? "",
           event.dedupKey ?? null,
         )
+
       if (known) {
         this.metric("duplicate")
         this.db.exec("COMMIT")
+
         return { ...result, accepted: true, duplicate: true }
       }
+
       const count = num(
         this.db
           .prepare("SELECT count(*) AS n FROM activity_outbox")
           .get() as Row,
         "n",
       )
+
       if (count >= this.maxPending) {
         this.metric("dropped")
         this.db.exec("COMMIT")
+
         return { ...result, retryable: true, reason: "queue_full" }
       }
+
       const now = this.now()
       this.db
         .prepare(
@@ -237,28 +267,39 @@ export class ActivityStore {
         )
       this.metric("accepted")
       this.db.exec("COMMIT")
+
       return { ...result, accepted: true }
     } catch {
       try {
         this.db.exec("ROLLBACK")
       } catch {
-        /* no transaction was started */
+        /* No transaction was started */
       }
-      this.storageFailures++
-      this.fallbackDropped++
+
+      this.storageFailures += 1
+      this.fallbackDropped += 1
+
       return { ...result, retryable: true, reason: "storage_unavailable" }
     }
   }
 
   drain(limit = 100): number {
-    if (this.closed) return 0
+    if (this.closed) {
+      return 0
+    }
+
     const pending = this.db
       .prepare(
         "SELECT event_id,accepted_at,attempts,payload FROM activity_outbox WHERE next_attempt_at<=? ORDER BY accepted_at,event_id LIMIT ?",
       )
       .all(this.now(), clamp(limit, 1, 500)) as Row[]
-    if (!pending.length) return 0
+
+    if (!pending.length) {
+      return 0
+    }
+
     let persisted = 0
+
     try {
       // One bounded durable commit avoids a FULL-sync fsync for every event on
       // the game server's event loop. Per-event savepoints still isolate poison
@@ -266,15 +307,19 @@ export class ActivityStore {
       this.db.exec("BEGIN IMMEDIATE")
       for (const row of pending) {
         this.db.exec("SAVEPOINT activity_promotion")
+
         try {
           const event = JSON.parse(String(row.payload)) as PendingEvent
           const exists = this.db
             .prepare("SELECT 1 AS n FROM activity_outbox WHERE event_id=?")
             .get(event.eventId)
+
           if (!exists) {
             this.db.exec("RELEASE SAVEPOINT activity_promotion")
+
             continue
           }
+
           const payload = { ...event, receivedAt: iso(Number(row.accepted_at)) }
           const inserted = this.db
             .prepare(
@@ -300,6 +345,7 @@ export class ActivityStore {
               event.dedupKey ?? null,
               JSON.stringify(payload),
             )
+
           if (Number(inserted.changes)) {
             this.db
               .prepare(
@@ -319,14 +365,20 @@ export class ActivityStore {
                 "INSERT INTO activity_meta(key,value) VALUES('last_persisted_at',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
               )
               .run(iso(this.now()))
-          } else this.metric("duplicate")
+          } else {
+            this.metric("duplicate")
+          }
+
           this.db
             .prepare("DELETE FROM activity_outbox WHERE event_id=?")
             .run(event.eventId)
           this.db.exec("RELEASE SAVEPOINT activity_promotion")
-          if (Number(inserted.changes)) persisted++
+
+          if (Number(inserted.changes)) {
+            persisted += 1
+          }
         } catch {
-          this.storageFailures++
+          this.storageFailures += 1
           // A rollback that invalidates the transaction also invalidates every
           // earlier count in this batch; let the outer catch retain its outbox.
           this.db.exec(
@@ -346,6 +398,7 @@ export class ActivityStore {
         }
       }
       this.db.exec("COMMIT")
+
       return persisted
     } catch {
       try {
@@ -353,32 +406,40 @@ export class ActivityStore {
       } catch {
         /* SQLite may already have rolled back. */
       }
-      this.storageFailures++
+
+      this.storageFailures += 1
+
       return 0
     }
   }
 
-  private where(
+  private static where(
     filters: ActivityFilters,
     scope: ActivityScope,
-    alias = "",
-    directoryMatches?: readonly ActivityDirectoryMatch[],
+    options: {
+      alias?: string
+      directoryMatches?: readonly ActivityDirectoryMatch[]
+    } = {},
   ) {
+    const { alias = "", directoryMatches } = options
     const p = alias ? `${alias}.` : ""
     const clauses = [`${p}occurred_at>=?`, `${p}occurred_at<?`]
     const values: SqlValue[] = [
       Date.parse(filters.from),
       Date.parse(filters.to),
     ]
+
     if (scope.tenants) {
-      if (!scope.tenants.length) clauses.push("0")
-      else {
+      if (!scope.tenants.length) {
+        clauses.push("0")
+      } else {
         clauses.push(
           `${p}tenant_id IN (${scope.tenants.map(() => "?").join(",")})`,
         )
         values.push(...scope.tenants)
       }
     }
+
     const pairs: Array<[string, string | undefined]> = [
       [
         "actor_class",
@@ -396,11 +457,13 @@ export class ActivityStore {
       ["room_id", filters.roomId],
       ["name", filters.name],
     ]
-    for (const [column, value] of pairs)
+    for (const [column, value] of pairs) {
       if (value) {
         clauses.push(`${p}${column}=?`)
         values.push(value)
       }
+    }
+
     if (filters.q) {
       const searchClauses = [
         "name",
@@ -412,7 +475,7 @@ export class ActivityStore {
         "event_id",
       ].map((c) => `${p}${c} LIKE ? ESCAPE '\\'`)
       const q = `%${filters.q.replace(/[\\%_]/g, "\\$&")}%`
-      values.push(...Array(7).fill(q))
+      values.push(...Array.from({ length: 7 }, () => q))
       for (const match of directoryMatches ?? []) {
         if (match.clientId) {
           searchClauses.push(`(${p}tenant_id=? AND ${p}client_id=?)`)
@@ -426,12 +489,18 @@ export class ActivityStore {
       }
       clauses.push(`(${searchClauses.join(" OR ")})`)
     }
+
     return { sql: clauses.join(" AND "), values }
   }
 
-  private decode(row: Row): ActivityEvent {
+  private static decode(row: Row): ActivityEvent {
+    const payload = JSON.parse(String(row.payload)) as Omit<
+      ActivityEvent,
+      "sequence"
+    >
+
     return {
-      ...JSON.parse(String(row.payload)),
+      ...payload,
       sequence: Number(row.sequence),
     }
   }
@@ -440,10 +509,13 @@ export class ActivityStore {
     filters: ActivityFilters,
     scope: ActivityScope = {},
   ): ActivityPage<ActivityEvent> {
-    const { sql, values } = this.where(filters, scope)
+    const { sql, values } = ActivityStore.where(filters, scope)
     const cursor = filters.cursor ? Number(filters.cursor) : null
-    if (cursor !== null && (!Number.isSafeInteger(cursor) || cursor < 1))
+
+    if (cursor !== null && (!Number.isSafeInteger(cursor) || cursor < 1)) {
       throw new Error("Invalid activity cursor")
+    }
+
     const rows = this.db
       .prepare(
         `SELECT sequence,payload FROM activity_events WHERE ${sql}${cursor ? " AND sequence<?" : ""} ORDER BY sequence DESC LIMIT ?`,
@@ -454,10 +526,24 @@ export class ActivityStore {
         clamp(filters.limit, 1, 200) + 1,
       ) as Row[]
     const more = rows.length > filters.limit
-    const items = rows.slice(0, filters.limit).map((r) => this.decode(r))
+    const items = rows
+      .slice(0, filters.limit)
+      .map((r) => ActivityStore.decode(r))
+    let nextCursor: string | null = null
+
+    if (more) {
+      const last = items.at(-1)
+
+      if (!last) {
+        throw new Error("Invalid activity page size")
+      }
+
+      nextCursor = String(last.sequence)
+    }
+
     return {
       items,
-      nextCursor: more ? String(items.at(-1)!.sequence) : null,
+      nextCursor,
       generatedAt: iso(this.now()),
     }
   }
@@ -467,17 +553,18 @@ export class ActivityStore {
     filters: ActivityFilters,
     scope: ActivityScope = {},
   ): ActivityEvent[] {
-    const { sql, values } = this.where(
+    const { sql, values } = ActivityStore.where(
       { ...filters, to: iso(Math.min(Date.parse(filters.to), this.now() + 1)) },
       scope,
     )
+
     return (
       this.db
         .prepare(
           `SELECT sequence,payload FROM activity_events WHERE ${sql} AND sequence>? ORDER BY sequence LIMIT 200`,
         )
         .all(...values, cursor) as Row[]
-    ).map((r) => this.decode(r))
+    ).map((r) => ActivityStore.decode(r))
   }
 
   latestSequence(): number {
@@ -492,12 +579,13 @@ export class ActivityStore {
   coverage(filters?: ActivityFilters): ActivityCoverage {
     const first = this.db
       .prepare("SELECT min(occurred_at) AS n FROM activity_events")
-      .get() as Row
+      .get() as Row | undefined
     const start = this.db
       .prepare(
         "SELECT value FROM activity_meta WHERE key='collection_started_at'",
       )
-      .get() as Row
+      .get() as Row | undefined
+
     return {
       collectionStartedAt: start ? String(start.value) : null,
       earliestEventAt: first?.n ? iso(Number(first.n)) : null,
@@ -521,7 +609,7 @@ export class ActivityStore {
     filters: ActivityFilters,
     scope: ActivityScope = {},
   ): ActivityOverview {
-    const { sql, values } = this.where(filters, scope)
+    const { sql, values } = ActivityStore.where(filters, scope)
     const row = this.db
       .prepare(
         `SELECT count(*) events,count(DISTINCT session_id) sessions,
@@ -548,6 +636,7 @@ export class ActivityStore {
       AND length(json_extract(payload,'$.metadata.currency'))=3 GROUP BY currency`,
       )
       .all(...values) as Row[]
+
     return {
       generatedAt: iso(this.now()),
       filters,
@@ -578,10 +667,15 @@ export class ActivityStore {
     scope: ActivityScope = {},
     directoryMatches?: readonly ActivityDirectoryMatch[],
   ): ActivityPage<ActivityCustomer> {
-    const { sql, values } = this.where(filters, scope, "", directoryMatches)
+    const { sql, values } = ActivityStore.where(filters, scope, {
+      directoryMatches,
+    })
     const offset = filters.cursor ? Number(filters.cursor) : 0
-    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1_000_000)
+
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1_000_000) {
       throw new Error("Invalid customer cursor")
+    }
+
     // Assignment records include the owner account; later client sessions do not.
     // Both belong to the same tenant/client, and mixed history must not split it.
     const canonicalAccount =
@@ -597,6 +691,7 @@ export class ActivityStore {
       GROUP BY tenant_id,client_id,${canonicalAccount} ORDER BY last DESC,tenant_id,client_id,${canonicalAccount} LIMIT ? OFFSET ?`,
       )
       .all(...values, filters.limit + 1, offset) as Row[]
+
     return {
       generatedAt: iso(this.now()),
       nextCursor:
@@ -626,7 +721,7 @@ export class ActivityStore {
     unit: "account" | "session" = "account",
     windowHours = 24,
   ): ActivityFunnel {
-    const steps: Array<{ name: string; events: ActivityEvent["name"][] }> =
+    const steps: Array<{ name: string; events: Array<ActivityEvent["name"]> }> =
       unit === "account"
         ? [
             { name: "Account created", events: ["auth.signup"] },
@@ -650,7 +745,7 @@ export class ActivityStore {
             },
             { name: "Live game started", events: ["room.started"] },
           ]
-    const { sql, values } = this.where(filters, scope)
+    const { sql, values } = ActivityStore.where(filters, scope)
     const column = unit === "account" ? "account_id" : "session_id"
     const hours = clamp(windowHours, 1, 168)
     const eventFilters = steps
@@ -668,32 +763,43 @@ export class ActivityStore {
       if (
         ["failure", "cancelled"].includes(String(r.outcome)) ||
         (r.name === "room.started" && r.mode !== "live")
-      )
+      ) {
         continue
+      }
+
       const actor = `${r.tenant_id}:${r.actor}`,
         at = Number(r.occurred_at)
       let state = states.get(actor)
+
       if (!state) {
-        if (!steps[0].events.includes(r.name as ActivityEvent["name"])) continue
+        if (!steps[0].events.includes(r.name as ActivityEvent["name"])) {
+          continue
+        }
+
         state = { step: 0, start: at }
         states.set(actor, state)
-        counts[0]++
+        counts[0] += 1
+
         continue
       }
+
       if (
         state.step + 1 < steps.length &&
         at - state.start <= hours * 3_600_000 &&
         steps[state.step + 1].events.includes(r.name as ActivityEvent["name"])
       ) {
-        state.step++
-        counts[state.step]++
+        state.step += 1
+        counts[state.step] += 1
       }
     }
     const coverage = this.coverage(filters)
-    if (rows.length > 100000)
+
+    if (rows.length > 100000) {
       coverage.notes.push(
         "Funnel is limited to the earliest 100,000 matching events; narrow the date range for complete counts.",
       )
+    }
+
     return {
       generatedAt: iso(this.now()),
       unit,
@@ -714,8 +820,8 @@ export class ActivityStore {
 
   health(filters: ActivityFilters, scope: ActivityScope = {}): ActivityHealth {
     const now = this.now(),
-      { sql, values } = this.where(filters, scope)
-    const metrics = Object.fromEntries(
+      { sql, values } = ActivityStore.where(filters, scope)
+    const metrics: Record<string, number | undefined> = Object.fromEntries(
       (
         this.db.prepare("SELECT key,value FROM activity_metrics").all() as Row[]
       ).map((r) => [String(r.key), Number(r.value)]),
@@ -744,7 +850,8 @@ export class ActivityStore {
     ).map((r) => ({ code: String(r.code), count: num(r, "n") }))
     let storageBytes: number | null = null,
       freeBytes: number | null = null
-    if (this.path !== ":memory:")
+
+    if (this.path !== ":memory:") {
       try {
         storageBytes = [
           this.path,
@@ -752,49 +859,62 @@ export class ActivityStore {
           `${this.path}-shm`,
         ].reduce((n, p) => n + (existsSync(p) ? statSync(p).size : 0), 0)
         const stat = statfsSync(dirname(this.path))
-        freeBytes = Number(stat.bavail) * Number(stat.bsize)
+        freeBytes = stat.bavail * stat.bsize
       } catch {
-        /* reported unknown, never zero */
+        /* Reported unknown, never zero */
       }
+    }
+
     const last = this.db
       .prepare("SELECT value FROM activity_meta WHERE key='last_persisted_at'")
       .get() as Row | undefined
     const lag = pending.oldest === null ? null : now - Number(pending.oldest)
     const dropped = (metrics.dropped ?? 0) + this.fallbackDropped
     const alerts: ActivityHealth["alerts"] = []
-    if (dropped)
+
+    if (dropped) {
       alerts.push({
         code: "events_not_accepted",
         severity: "critical",
         since: null,
       })
-    if (lag !== null && lag > 30_000)
+    }
+
+    if (lag !== null && lag > 30_000) {
       alerts.push({
         code: "ingest_backlog",
         severity: lag > 120_000 ? "critical" : "warning",
         since: iso(Number(pending.oldest)),
       })
-    if (freeBytes !== null && freeBytes < 512 * 1024 * 1024)
+    }
+
+    if (freeBytes !== null && freeBytes < 512 * 1024 * 1024) {
       alerts.push({
         code: "storage_pressure",
         severity: "critical",
         since: null,
       })
-    if (this.storageFailures)
+    }
+
+    if (this.storageFailures) {
       alerts.push({
         code: "storage_retry_observed",
         severity: "warning",
         since: null,
       })
+    }
+
     const reconciliation = this.db
       .prepare(
         "SELECT key,value FROM activity_meta WHERE key IN ('account_reconcile.last_failure_at','account_reconcile.last_success_at')",
       )
       .all() as Row[]
-    const reconciliationTimes = Object.fromEntries(
-      reconciliation.map((row) => [String(row.key), String(row.value)]),
-    )
+    const reconciliationTimes: Record<string, string | undefined> =
+      Object.fromEntries(
+        reconciliation.map((row) => [String(row.key), String(row.value)]),
+      )
     const failedAt = reconciliationTimes["account_reconcile.last_failure_at"]
+
     if (
       failedAt &&
       Date.parse(failedAt) >
@@ -802,12 +922,14 @@ export class ActivityStore {
           reconciliationTimes["account_reconcile.last_success_at"] ??
             "1970-01-01T00:00:00.000Z",
         )
-    )
+    ) {
       alerts.push({
         code: "account_reconciliation_failed",
         severity: "warning",
         since: failedAt,
       })
+    }
+
     return {
       generatedAt: iso(now),
       status: alerts.length ? "degraded" : "healthy",
@@ -855,6 +977,7 @@ export class ActivityStore {
   maintain() {
     const now = this.now()
     this.db.exec("BEGIN IMMEDIATE")
+
     try {
       const events = this.db
         .prepare("DELETE FROM activity_events WHERE occurred_at<?")
@@ -872,18 +995,22 @@ export class ActivityStore {
         .run(iso(now))
       this.db.exec("COMMIT")
       this.db.exec("PRAGMA wal_checkpoint(PASSIVE)")
+
       return { deletedEvents: Number(events.changes) }
     } catch (error) {
       try {
         this.db.exec("ROLLBACK")
-      } catch {}
+      } catch {
+        // SQLite may already have rolled back the failed transaction.
+      }
+
       throw error
     }
   }
 
-  /** Erasure is explicitly scoped, requires authenticated admin API invocation and
-   * touches only activity records. Purchase/account/game tables are never opened. */
-  private subjectDigest(tenantId: string, kind: string, value: string) {
+  // Erasure is explicitly scoped, requires authenticated admin API invocation and
+  // touches only activity records. Purchase/account/game tables are never opened.
+  private static subjectDigest(tenantId: string, kind: string, value: string) {
     return createHash("sha256")
       .update(JSON.stringify(["tadazz-erasure-v1", tenantId, kind, value]))
       .digest("hex")
@@ -894,34 +1021,46 @@ export class ActivityStore {
     subject: { accountId?: string; clientId?: string; sessionId?: string },
   ) {
     const entries = Object.entries(subject).filter(([, v]) => v)
-    if (entries.length !== 1)
+
+    if (entries.length !== 1) {
       throw new Error("Exactly one subject selector is required")
-    const [key, value] = entries[0]
+    }
+
+    const [[key, value]] = entries
     const column = {
       accountId: "account_id",
       clientId: "client_id",
       sessionId: "session_id",
     }[key]
-    if (!column) throw new Error("Invalid subject selector")
+
+    if (!column) {
+      throw new Error("Invalid subject selector")
+    }
+
     this.db.exec("BEGIN IMMEDIATE")
+
     try {
       this.db
         .prepare(
           `INSERT INTO activity_erasure(subject_digest,erased_through) VALUES(?,?)
         ON CONFLICT(subject_digest) DO UPDATE SET erased_through=max(erased_through,excluded.erased_through)`,
         )
-        .run(this.subjectDigest(tenantId, key, value!), this.now() + 60_000)
+        .run(
+          ActivityStore.subjectDigest(tenantId, key, value),
+          this.now() + 60_000,
+        )
       const result = this.db
         .prepare(
           `DELETE FROM activity_events WHERE tenant_id=? AND ${column}=?`,
         )
-        .run(tenantId, value!)
+        .run(tenantId, value)
       this.db
         .prepare(
           `DELETE FROM activity_outbox WHERE tenant_id=? AND json_extract(payload,?)=?`,
         )
-        .run(tenantId, `$.${key}`, value!)
+        .run(tenantId, `$.${key}`, value)
       this.db.exec("COMMIT")
+
       return Number(result.changes)
     } catch (error) {
       this.db.exec("ROLLBACK")

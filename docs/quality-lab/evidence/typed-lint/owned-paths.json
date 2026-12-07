@@ -1,0 +1,15 @@
+[
+  "extensions/src/server/game/audience.ts",
+  "extensions/src/server/storage/native-binding-r2.test.ts",
+  "packages/e2e/playwright.config.ts",
+  "packages/socket/src/services/activity-runtime-health.test.ts",
+  "packages/socket/src/services/activity-runtime.ts",
+  "packages/socket/src/services/activity-store-batch-recovery.test.ts",
+  "packages/socket/src/services/activity-store.ts",
+  "packages/socket/src/services/game/audience-delivery.test.ts",
+  "packages/socket/src/services/game/index.ts",
+  "packages/socket/src/test/fake-io.ts",
+  "scripts/qa/activity_store_lab.ts",
+  "scripts/qa/socket_load.mjs",
+  "scripts/qa/socket_load_monitor.mjs"
+]

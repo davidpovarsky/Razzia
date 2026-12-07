@@ -1,0 +1,11 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infra-lint-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1350[2mms[22m[39m
+   [32m✓[39m authorized activity queries [2m(11)[22m
+     [33m[2m✓[22m[39m promotes a bounded synthetic load with monotonic cursors and no missing accepted events[33m 713[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 36669[2mms[22m[39m
+   [32m✓[39m TQL-11 real observers for coalesced answer presence [2m(3)[22m
+     [33m[2m✓[22m[39m publishes membership counts only on membership changes while answer ACKs and progress stay immediate[33m 10135[2mms[22m[39m
+     [33m[2m✓[22m[39m delivers the latest answer state once and never replays an earlier phase after completion[33m 16233[2mms[22m[39m
+     [33m[2m✓[22m[39m cancels an outstanding answer presence notification when the real room is disposed[33m 10069[2mms[22m[39m

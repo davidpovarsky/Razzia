@@ -1,0 +1,8 @@
+{ "diagnostics": [{"message": "Function has too many parameters (4). Maximum allowed is 3.","code": "eslint(max-params)","severity": "error","url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-params.html","help": "This rule enforces a maximum number of parameters allowed in function definitions.","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 25001,"length": 133,"line": 718,"column": 9}}]},
+{"message": "Function has too many parameters (5). Maximum allowed is 3.","code": "eslint(max-params)","severity": "error","url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-params.html","help": "This rule enforces a maximum number of parameters allowed in function definitions.","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 32842,"length": 127,"line": 954,"column": 8}}]}],
+              "number_of_files": 13,
+              "number_of_rules": 233,
+              "threads_count": 1,
+              "start_time": 5.398452649
+            }
+            

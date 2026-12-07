@@ -15,7 +15,10 @@ import { tmpdir, availableParallelism } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { DatabaseSync } from "node:sqlite"
-import { ActivityStore } from "../../packages/socket/src/services/activity-store"
+import {
+  ActivityStore,
+  type ActivityIngestReceipt,
+} from "../../packages/socket/src/services/activity-store"
 import type {
   ActivityEvent,
   ActivityFilters,
@@ -29,6 +32,7 @@ const digest = (value: string | Buffer) =>
   createHash("sha256").update(value).digest("hex")
 const percentile = (values: number[], p: number) => {
   const sorted = [...values].sort((a, b) => a - b)
+
   return sorted[Math.max(0, Math.ceil(p * sorted.length) - 1)]
 }
 const stats = (values: number[]) => ({
@@ -41,6 +45,7 @@ const stats = (values: number[]) => ({
 })
 function event(index: number): Omit<ActivityEvent, "sequence" | "receivedAt"> {
   const tenant = index % 2 === 0 ? "tql-lab-tenant-a" : "tql-lab-tenant-b"
+
   return {
     schemaVersion: 1,
     eventId: `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`,
@@ -77,8 +82,12 @@ const filters: ActivityFilters = {
   source: "all",
   limit: 200,
 }
-const countRows = (store: ActivityStore, table: string) =>
-  Number(store.db.prepare(`SELECT count(*) AS n FROM ${table}`).get()!.n)
+const countRows = (store: ActivityStore, table: string) => {
+  const row = store.db.prepare(`SELECT count(*) AS n FROM ${table}`).get()
+  assert(row, "The count query must return its aggregate row")
+
+  return Number(row.n)
+}
 const logicalDigest = (store: ActivityStore) =>
   digest(
     JSON.stringify(
@@ -99,7 +108,7 @@ function assertIntegrity(store: ActivityStore) {
   )
 }
 
-async function writer(path: string, count: number, readyFile: string) {
+function writer(path: string, count: number, readyFile: string) {
   assert.equal(process.env.TQL_MUTATION_ISOLATED, "1")
   assert.notEqual(process.env.NODE_ENV, "production")
   assert(dirname(path).startsWith(join(tmpdir(), "tql-activity-lab-")))
@@ -109,7 +118,7 @@ async function writer(path: string, count: number, readyFile: string) {
     drainMs: number[] = []
   const before = process.resourceUsage()
   const started = performance.now()
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < count; i += 1) {
     const at = performance.now()
     const receipt = store.enqueue(event(i))
     enqueueMs.push(performance.now() - at)
@@ -150,9 +159,11 @@ async function writer(path: string, count: number, readyFile: string) {
       "DELETE FROM activity_outbox WHERE event_id IN (SELECT event_id FROM activity_outbox LIMIT 1)",
     )
     .run()
-  writeFileSync(readyFile, JSON.stringify(metrics, null, 2) + "\n")
+  writeFileSync(readyFile, `${JSON.stringify(metrics, null, 2)}\n`)
   process.stdout.write("TQL_READY\n")
-  setInterval(() => {}, 1000)
+  setInterval(() => {
+    // Keep this intentionally uncommitted writer alive until the parent SIGKILL.
+  }, 1000)
 }
 
 async function run(output: string, count: number) {
@@ -193,10 +204,11 @@ async function run(output: string, count: number) {
     },
   )
   let childOutput = ""
-  child.stderr.on("data", (data) => {
-    childOutput += data.toString()
+  child.stderr.setEncoding("utf8")
+  child.stderr.on("data", (data: string) => {
+    childOutput += data
   })
-  let active: ActivityStore | undefined
+  let active: ActivityStore | undefined = undefined
   const startedAt = iso()
   const receipt: Record<string, unknown> = {
     schemaVersion: 1,
@@ -247,6 +259,7 @@ async function run(output: string, count: number) {
       restoredLogicalDigestMatches: true,
     },
   }
+
   try {
     await new Promise<void>((resolveReady, reject) => {
       let stdout = ""
@@ -254,8 +267,10 @@ async function run(output: string, count: number) {
         () => reject(new Error("Owned writer readiness timed out")),
         60_000,
       )
-      child.stdout.on("data", (data) => {
-        stdout += data.toString()
+      child.stdout.setEncoding("utf8")
+      child.stdout.on("data", (data: string) => {
+        stdout += data
+
         if (stdout.includes("TQL_READY")) {
           clearTimeout(timer)
           resolveReady()
@@ -267,18 +282,26 @@ async function run(output: string, count: number) {
       })
       child.once("exit", (code, signal) => {
         clearTimeout(timer)
-        if (!stdout.includes("TQL_READY"))
+
+        if (!stdout.includes("TQL_READY")) {
           reject(
             new Error(
               `Owned writer exited early: ${code}/${signal}; ${childOutput}`,
             ),
           )
+        }
       })
     })
-    const writerReceipt = JSON.parse(readFileSync(readyFile, "utf8"))
+    const writerReceipt: unknown = JSON.parse(readFileSync(readyFile, "utf8"))
+    assert(
+      writerReceipt !== null &&
+        typeof writerReceipt === "object" &&
+        !Array.isArray(writerReceipt),
+      "The owned writer must produce an object receipt",
+    )
     writeFileSync(
       join(output, "writer-receipt.json"),
-      JSON.stringify(writerReceipt, null, 2) + "\n",
+      `${JSON.stringify(writerReceipt, null, 2)}\n`,
     )
     const recoveryStarted = performance.now()
     const stopped = new Promise<{ code: number | null; signal: string | null }>(
@@ -293,12 +316,13 @@ async function run(output: string, count: number) {
     assertIntegrity(active)
     assert.equal(countRows(active, "activity_outbox"), count / 4)
     assert.equal(countRows(active, "activity_events"), (count * 3) / 4)
-    for (let i = 0; i < count / 4; i += 100)
+    for (let i = 0; i < count / 4; i += 100) {
       assert.equal(active.drain(100), 100)
+    }
     assert.equal(countRows(active, "activity_outbox"), 0)
     assert.equal(countRows(active, "activity_events"), count)
     const crashRecoveryMs = performance.now() - recoveryStarted
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 200; i += 1) {
       assert.deepEqual(active.enqueue(event(i)), {
         accepted: true,
         duplicate: true,
@@ -337,8 +361,9 @@ async function run(output: string, count: number) {
 
     // Actual second SQLite connection locks this isolated database.
     const blocker = new DatabaseSync(restored)
-    let lockedReceipt
+    let lockedReceipt: ActivityIngestReceipt | undefined = undefined
     const lockedAt = performance.now()
+
     try {
       blocker.exec("BEGIN IMMEDIATE")
       lockedReceipt = active.enqueue(event(count))
@@ -349,6 +374,7 @@ async function run(output: string, count: number) {
       blocker.exec("ROLLBACK")
       blocker.close()
     }
+
     const lockRejectionMs = performance.now() - lockedAt
     assert.equal(active.enqueue(event(count)).accepted, true)
     assert.equal(active.drain(100), 1)
@@ -400,12 +426,14 @@ async function run(output: string, count: number) {
     })
     process.exitCode = 1
   } finally {
-    if (child.exitCode === null && child.signalCode === null)
+    if (child.exitCode === null && child.signalCode === null) {
       child.kill("SIGKILL")
+    }
+
     active?.close()
     writeFileSync(
       join(output, "activity-store-lab.json"),
-      JSON.stringify(receipt, null, 2) + "\n",
+      `${JSON.stringify(receipt, null, 2)}\n`,
     )
     writeFileSync(
       join(output, "owned-child-stderr.log"),
@@ -413,11 +441,12 @@ async function run(output: string, count: number) {
     )
     rmSync(temporary, { recursive: true, force: true })
   }
+
   console.log(JSON.stringify(receipt, null, 2))
 }
 
 if (process.argv[2] === "--writer") {
-  await writer(process.argv[3], Number(process.argv[4]), process.argv[5])
+  writer(process.argv[3], Number(process.argv[4]), process.argv[5])
 } else {
   assert.equal(process.argv[2], "--output-dir")
   await run(resolve(process.argv[3]), Number(process.argv[4] ?? 2000))

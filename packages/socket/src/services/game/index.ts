@@ -325,6 +325,7 @@ class Game {
       },
       onResultsReady: (result) => {
         const savedResult = quizzId ? { ...result, quizId: quizzId } : result
+
         return accountsEnabled()
           ? withAccountSync(this.contentOwnerId, () => saveResult(savedResult))
           : saveResult(savedResult)
@@ -405,6 +406,7 @@ class Game {
           },
           event,
         )
+
         if (event.name === "phone.joined") {
           this.recordActivityParticipant(
             event.reconnected ? "player.reconnected" : "player.joined",
@@ -527,6 +529,15 @@ class Game {
           },
           policy,
         )
+
+    let status: "ended" | "playing" | "lobby" = "lobby"
+
+    if (this.activityEndedAt !== null) {
+      status = "ended"
+    } else if (this.started) {
+      status = "playing"
+    }
+
     return {
       mode: "live" as const,
       actorClass,
@@ -536,12 +547,7 @@ class Game {
       participantCount: this.players.filter((player) => player.connected)
         .length,
       peakParticipants: this.activityPeakParticipants,
-      status:
-        this.activityEndedAt !== null
-          ? ("ended" as const)
-          : this.started
-            ? ("playing" as const)
-            : ("lobby" as const),
+      status,
     }
   }
 
@@ -579,8 +585,10 @@ class Game {
     if (
       !this.started ||
       (this.activityStartedAt !== null && this.activityEndedAt === null)
-    )
+    ) {
       return
+    }
+
     this.activityRun += 1
     this.activityStartedAt = Date.now()
     this.activityEndedAt = null
@@ -601,7 +609,10 @@ class Game {
   }
 
   private recordActivityEnded(reasonCode: "none" | "room_closed") {
-    if (this.activityEndedAt !== null) return
+    if (this.activityEndedAt !== null) {
+      return
+    }
+
     this.activityEndedAt = Date.now()
     this.emitActivity("room.ended", {
       dedupKey: `ended:${this.gameId}:${this.activityRun}`,
@@ -820,7 +831,10 @@ class Game {
   }
 
   private scheduleAnswerPresence(): void {
-    if (this.answerPresenceTask) return
+    if (this.answerPresenceTask) {
+      return
+    }
+
     this.answerPresenceTask = setImmediate(() => {
       this.answerPresenceTask = null
       this.broadcastHostPresence()
@@ -1268,11 +1282,13 @@ class Game {
       }
 
       this.broadcastHostPresence()
-      if (player?.connected)
+
+      if (player?.connected) {
         this.recordActivityParticipant(
           "player.disconnected",
           player.id.startsWith("phone-sock-") ? "phone" : "web",
         )
+      }
     }
   }
 
@@ -1425,8 +1441,9 @@ class Game {
       players: this.players,
     })
 
-    if (oldSocketId !== socket.id)
+    if (oldSocketId !== socket.id) {
       this.recordActivityParticipant("player.reconnected")
+    }
 
     console.log(
       `Player ${player.username} reconnected to game ${this.inviteCode}`,
@@ -1458,11 +1475,13 @@ class Game {
       this.io.to(this._manager.id).emit(EVENTS.MANAGER.REMOVE_PLAYER, player.id)
       this.playerManager.broadcastCount()
       this.broadcastHostPresence()
-      if (player.connected)
+
+      if (player.connected) {
         this.recordActivityParticipant(
           "player.disconnected",
           player.id.startsWith("phone-sock-") ? "phone" : "web",
         )
+      }
     }
 
     return player
@@ -1484,11 +1503,13 @@ class Game {
     }
 
     this.broadcastHostPresence()
-    if (wasConnected)
+
+    if (wasConnected) {
       this.recordActivityParticipant(
         "player.disconnected",
         socketId.startsWith("phone-sock-") ? "phone" : "web",
       )
+    }
   }
 
   private notifyPlayerUpdated(
@@ -1546,9 +1567,11 @@ class Game {
 
     const wasStarted = this.started
     const starting = this.round.start(socket)
+
     if (!wasStarted && this.started) {
       this.recordActivityStarted()
     }
+
     await starting
     this.broadcastHostPresence()
   }

@@ -1,8 +1,15 @@
 import { createAdaptorServer } from "@hono/node-server"
 import { EVENTS, SESSION_ROLES } from "@razzia/common/constants"
 import type { Player } from "@razzia/common/types/game"
-import type { Server } from "@razzia/common/types/game/socket"
-import { createDefaultQuizExtrasV2 } from "@razzia/extensions/core"
+import type {
+  Server,
+  ServerToClientEvents,
+  ClientToServerEvents,
+} from "@razzia/common/types/game/socket"
+import {
+  createDefaultQuizExtrasV2,
+  type HostPresenceSnapshot,
+} from "@razzia/extensions/core"
 import {
   ExtensionGameSession,
   broadcastSessionSnapshot,
@@ -11,7 +18,6 @@ import { app, createSocketServer } from "@razzia/socket/app"
 import Game from "@razzia/socket/services/game"
 import Registry from "@razzia/socket/services/registry"
 import { createQuestion, createQuizz } from "@razzia/socket/test/fixtures"
-import type { HostPresenceSnapshot } from "@razzia/extensions/core"
 import { mintJoinTicket, mintToken } from "@razzia/socket/services/auth"
 import { randomUUID } from "node:crypto"
 import type { AddressInfo } from "node:net"
@@ -19,14 +25,22 @@ import { io as connect, type Socket } from "socket.io-client"
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 
 const server = createAdaptorServer({ fetch: app.fetch })
-let io: Server
-let url: string
-const clients: Socket[] = []
+let io: Server | undefined = undefined
+let url = ""
+type NativeClient = Socket<ServerToClientEvents, ClientToServerEvents>
+const clients: NativeClient[] = []
+function activeServer() {
+  if (!io) {
+    throw new Error("The isolated Socket.IO fixture has not started")
+  }
+
+  return io
+}
 async function client(
   role: "manager" | "player" | "spectator" = SESSION_ROLES.PLAYER,
 ) {
   const { token, clientId } = await mintToken(randomUUID(), role)
-  const socket = connect(url, {
+  const socket: NativeClient = connect(url, {
     path: "/ws",
     auth: { token },
     transports: ["websocket"],
@@ -36,12 +50,17 @@ async function client(
   })
   clients.push(socket)
   const states: Array<{ phase: string; extras: Record<string, unknown> }> = []
-  socket.on(EVENTS.EXTENSIONS.STATE, (state) => states.push(state))
+  socket.on(
+    EVENTS.EXTENSIONS.STATE,
+    (state: { phase: string; extras: Record<string, unknown> }) =>
+      states.push(state),
+  )
   await new Promise<void>((done, fail) => {
     socket.once("connect", done)
     socket.once("connect_error", fail)
     socket.connect()
   })
+
   return { socket, states, clientId, token }
 }
 async function barrier() {
@@ -75,16 +94,21 @@ const session = () =>
   )
 beforeAll(async () => {
   io = createSocketServer(server)
-  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done))
+  await new Promise<void>((done) => {
+    server.listen(0, "127.0.0.1", done)
+  })
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
 })
 afterEach(() => {
-  for (const game of liveGames.splice(0))
+  for (const game of liveGames.splice(0)) {
     Registry.getInstance().removeGame(game.gameId)
-  for (const socket of clients.splice(0)) socket.disconnect()
+  }
+  for (const socket of clients.splice(0)) {
+    socket.disconnect()
+  }
 })
 afterAll(async () => {
-  await io.close()
+  await io?.close()
 })
 
 describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
@@ -96,7 +120,7 @@ describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
       unrelated = await client()
     broadcastSessionSnapshot({
       session: session(),
-      io,
+      io: activeServer(),
       managerId: manager.socket.id!,
       players: [asPlayer(first), asPlayer(second)],
       spectatorIds: [display.socket.id!, first.socket.id!, display.socket.id!],
@@ -121,7 +145,7 @@ describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
       unrelated = await client()
     broadcastSessionSnapshot({
       session: session(),
-      io,
+      io: activeServer(),
       managerId: manager.socket.id!,
       players: [],
       spectatorIds: [],
@@ -136,7 +160,7 @@ describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
       unrelated = await client()
     const oldId = old.socket.id!
     old.socket.disconnect()
-    const replacement = connect(url, {
+    const replacement: NativeClient = connect(url, {
       path: "/ws",
       auth: { token: old.token },
       transports: ["websocket"],
@@ -155,7 +179,7 @@ describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
     expect(replacement.id).not.toBe(oldId)
     broadcastSessionSnapshot({
       session: session(),
-      io,
+      io: activeServer(),
       managerId: "",
       players: [{ ...asPlayer(old), id: replacement.id! }],
       spectatorIds: [],
@@ -170,9 +194,15 @@ describe("TQL-11/13 exact audience delivery over real Socket.IO", () => {
 const liveGames: Game[] = []
 async function untilLive(predicate: () => boolean, label: string) {
   const deadline = Date.now() + 25_000
+
   while (!predicate()) {
-    if (Date.now() > deadline) throw new Error("Timed out: " + label)
-    await new Promise<void>((done) => setTimeout(done, 20))
+    if (Date.now() > deadline) {
+      throw new Error(`Timed out: ${label}`)
+    }
+
+    await new Promise<void>((done) => {
+      setTimeout(done, 20)
+    })
   }
 }
 async function originalRoom() {
@@ -185,7 +215,7 @@ async function originalRoom() {
     ]),
     { id: randomUUID() },
   )
-  const game = new Game(io, manager.clientId, quiz)
+  const game = new Game(activeServer(), manager.clientId, quiz)
   Registry.getInstance().addGame(game)
   liveGames.push(game)
   const presence: HostPresenceSnapshot[] = []
@@ -197,35 +227,38 @@ async function originalRoom() {
   manager.socket.on(EVENTS.GAME.PLAYER_ANSWER, (value) =>
     answerCounts.push(value),
   )
-  manager.socket.on(EVENTS.MANAGER.HOST_PRESENCE, (value) =>
-    presence.push(value),
+  manager.socket.on(
+    EVENTS.MANAGER.HOST_PRESENCE,
+    (value: HostPresenceSnapshot) => presence.push(value),
   )
-  const reconnected = new Promise<void>((done) =>
-    manager.socket.once(EVENTS.MANAGER.SUCCESS_RECONNECT, () => done()),
-  )
+  const reconnected = new Promise<void>((done) => {
+    manager.socket.once(EVENTS.MANAGER.SUCCESS_RECONNECT, () => done())
+  })
   manager.socket.emit(EVENTS.MANAGER.RECONNECT, { gameId: game.gameId })
   await reconnected
   for (const [index, member] of members.entries()) {
-    const joined = new Promise<void>((done) =>
-      member.socket.once(EVENTS.GAME.SUCCESS_JOIN, () => done()),
-    )
+    const joined = new Promise<void>((done) => {
+      member.socket.once(EVENTS.GAME.SUCCESS_JOIN, () => done())
+    })
     member.socket.emit(EVENTS.PLAYER.LOGIN, {
       ticket: await mintJoinTicket(
         member.clientId,
         game.gameId,
-        "Test " + index,
+        `Test ${index}`,
       ),
     })
     await joined
   }
   // Original host opening, skip, then start, in the native protocol order.
-  for (let i = 0; i < 3; i++)
+  for (let i = 0; i < 3; i += 1) {
     manager.socket.emit(EVENTS.MANAGER.START_GAME, { gameId: game.gameId })
+  }
   await untilLive(
     () => game.roundManager.isCurrentlyAcceptingAnswers,
     "original voting window",
   )
   await barrier()
+
   return { game, manager, members, presence, cardinality, answerCounts }
 }
 
@@ -236,13 +269,13 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
     expect(cardinality.at(-1)).toBe(3)
     const before = cardinality.length
     for (const member of members.slice(0, 2)) {
-      const result = await member.socket
+      const result: unknown = await member.socket
         .timeout(3000)
         .emitWithAck(EVENTS.PLAYER.SELECTED_ANSWER, {
           gameId: game.gameId,
           data: { answerKeys: [0] },
         })
-      expect(result.accepted).toBe(true)
+      expect(result).toEqual(expect.objectContaining({ accepted: true }))
     }
     await barrier()
     expect(answerCounts).toEqual([1, 2])
@@ -261,11 +294,14 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
   it("delivers the latest answer state once and never replays an earlier phase after completion", async () => {
     const { game, manager, members, presence } = await originalRoom()
     const before = presence.length
-    for (const member of members.slice(0, 2))
+    for (const member of members.slice(0, 2)) {
       expect(
-        game.selectAnswer(io.sockets.sockets.get(member.socket.id!)!, [0])
-          .accepted,
+        game.selectAnswer(
+          activeServer().sockets.sockets.get(member.socket.id!)!,
+          [0],
+        ).accepted,
       ).toBe(true)
+    }
     expect(
       game
         .getHostPresenceSnapshot()
@@ -277,8 +313,10 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
       presence.at(-1)!.players.filter((p) => p.answeredCurrentQuestion),
     ).toHaveLength(2)
     expect(
-      game.selectAnswer(io.sockets.sockets.get(members[2].socket.id!)!, [0])
-        .accepted,
+      game.selectAnswer(
+        activeServer().sockets.sockets.get(members[2].socket.id!)!,
+        [0],
+      ).accepted,
     ).toBe(true)
     game.advance()
     await untilLive(
@@ -297,10 +335,12 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
     for (
       let step = 0;
       step < 8 && game.roundManager.currentQuestionIndex === 0;
-      step++
+      step += 1
     ) {
       game.advance()
-      await new Promise<void>((done) => setTimeout(done, 40))
+      await new Promise<void>((done) => {
+        setTimeout(done, 40)
+      })
     }
     await untilLive(
       () =>
@@ -308,11 +348,14 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
         game.roundManager.isCurrentlyAcceptingAnswers,
       "second voting window",
     )
-    for (const member of members)
+    for (const member of members) {
       expect(
-        game.selectAnswer(io.sockets.sockets.get(member.socket.id!)!, [0])
-          .accepted,
+        game.selectAnswer(
+          activeServer().sockets.sockets.get(member.socket.id!)!,
+          [0],
+        ).accepted,
       ).toBe(true)
+    }
     game.advance()
     await untilLive(
       () => !game.roundManager.isCurrentlyAcceptingAnswers,
@@ -321,10 +364,12 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
     for (
       let step = 0;
       step < 12 && !manager.states.some((state) => state.phase === "finished");
-      step++
+      step += 1
     ) {
       game.advance()
-      await new Promise<void>((done) => setTimeout(done, 100))
+      await new Promise<void>((done) => {
+        setTimeout(done, 100)
+      })
     }
     await untilLive(
       () => manager.states.some((state) => state.phase === "finished"),
@@ -346,8 +391,10 @@ describe("TQL-11 real observers for coalesced answer presence", () => {
     const presenceBefore = presence.length,
       stateBefore = manager.states.length
     expect(
-      game.selectAnswer(io.sockets.sockets.get(members[0].socket.id!)!, [0])
-        .accepted,
+      game.selectAnswer(
+        activeServer().sockets.sockets.get(members[0].socket.id!)!,
+        [0],
+      ).accepted,
     ).toBe(true)
     game.dispose()
     await barrier()

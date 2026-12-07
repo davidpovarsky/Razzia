@@ -1,0 +1,11 @@
+{ "diagnostics": [{"message": "Function has too many parameters (4). Maximum allowed is 3.","code": "eslint(max-params)","severity": "error","url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-params.html","help": "This rule enforces a maximum number of parameters allowed in function definitions.","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 24998,"length": 133,"line": 715,"column": 9}}]},
+{"message": "Function has too many parameters (5). Maximum allowed is 3.","code": "eslint(max-params)","severity": "error","url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-params.html","help": "This rule enforces a maximum number of parameters allowed in function definitions.","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 32839,"length": 127,"line": 951,"column": 8}}]},
+{"message": "Expected blank line before this statement.","code": "@stylistic(padding-line-between-statements)","severity": "error","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 17818,"length": 11,"line": 533,"column": 5}}]},
+{"message": "Expected blank line before this statement.","code": "@stylistic(padding-line-between-statements)","severity": "error","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 17868,"length": 12,"line": 535,"column": 7}}]},
+{"message": "Expected blank line before this statement.","code": "@stylistic(padding-line-between-statements)","severity": "error","filename": "packages/socket/src/services/activity-store.ts","labels": [{"span": {"offset": 17949,"length": 34,"line": 538,"column": 7}}]}],
+              "number_of_files": 13,
+              "number_of_rules": 233,
+              "threads_count": 1,
+              "start_time": 6.056547841
+            }
+            
