@@ -1,0 +1,30 @@
+{
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/overlay-opacity-original-defect",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 96,
+      "sha256": "4640189608d8c06889d4e276c63b02778720a6e9fe0b4052ca0bca0166f4d981"
+    },
+    {
+      "path": "product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/error-context.md",
+      "bytes": 22424,
+      "sha256": "44a38ff147959cf08d1d41efd2743bf2c5bd90565fef92e1ade607601337fec2"
+    },
+    {
+      "path": "product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/opacity-reproduction.json",
+      "bytes": 276,
+      "sha256": "ea6fd1ffb2046cd1edf6baeabfc80b0f0d37a3bc969e59d4acd118248f797ce4"
+    },
+    {
+      "path": "product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/trace.zip",
+      "bytes": 11530501,
+      "sha256": "b66445c267a0ae4ba7a813317935356349a5eea14fda1dc0bccb39fc68a061e8"
+    },
+    {
+      "path": "product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/zero-opacity-before.png",
+      "bytes": 212069,
+      "sha256": "924deb10f6560d1598353c91ef92fdaa2696d809bd229673941e3c76f52a4161"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207[39m
+
+ [31m❯[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts [2m([22m[2m9 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 56[2mms[22m[39m
+   [31m❯[39m overlay opacity input [2m(9)[22m
+[31m     [31m×[31m zero means fully transparent[39m[32m 40[2mms[22m[39m
+     [32m✓[39m ordinary percent remains editable[32m 1[2mms[22m[39m
+     [32m✓[39m one hundred means fully opaque[32m 1[2mms[22m[39m
+     [32m✓[39m negative input is bounded at zero[32m 1[2mms[22m[39m
+     [32m✓[39m above one hundred is bounded at one[32m 0[2mms[22m[39m
+     [32m✓[39m fractional percent retains existing precision[32m 0[2mms[22m[39m
+     [32m✓[39m empty number input uses the existing default[32m 0[2mms[22m[39m
+     [32m✓[39m positive infinity is invalid and bounded[32m 0[2mms[22m[39m
+[31m     [31m×[31m negative infinity is invalid and bounded[39m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 01:24:23
+[2m   Duration [22m 740ms[2m (transform 51%, tests 23%, import 22%, worker 4%)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts[2m > [22moverlay opacity input[2m > [22mzero means fully transparent
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts:[2m16:46[22m[39m
+    [90m 14|[39m     ["negative infinity is invalid and bounded", Number.NEGATIVE_INFIN…
+    [90m 15|[39m   ] as const)("%s", (_label, input, expected) => {
+    [90m 16|[39m     expect(overlayOpacityFromPercent(input)).toBe(expected)
+    [90m   |[39m                                              [31m^[39m
+    [90m 17|[39m   })
+    [90m 18|[39m })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts[2m > [22moverlay opacity input[2m > [22mnegative infinity is invalid and bounded
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts:[2m16:46[22m[39m
+    [90m 14|[39m     ["negative infinity is invalid and bounded", Number.NEGATIVE_INFIN…
+    [90m 15|[39m   ] as const)("%s", (_label, input, expected) => {
+    [90m 16|[39m     expect(overlayOpacityFromPercent(input)).toBe(expected)
+    [90m   |[39m                                              [31m^[39m
+    [90m 17|[39m   })
+    [90m 18|[39m })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+

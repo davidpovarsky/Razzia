@@ -1,0 +1,9 @@
+{
+  "fixedFileSha256": "0f44b71ba353ee9b45f19671dd494f7c4d1c8ebed46efb04df0ab1703ff26040",
+  "mutantFileSha256": "53444ec9dffcd97f0a252d98cc5609e01aac0bbcbefc3e61f225b7530ae4f9cb",
+  "mutation": "Restore old falsy fallback percent || 100",
+  "zeroFaultDetected": true,
+  "sourceRestoredExactly": true,
+  "evidence": "unit-known-zero-fault.log",
+  "isolation": "owned helper source only; no server or production mutation"
+}

@@ -1,0 +1,10 @@
+extensions/src/site/components/game-viewer/GameViewer.tsx:121:      ].reduce((total, value) => total + (Number.parseFloat(value) || 0), 0)
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx:462:                        Math.min(5000, Number(event.target.value) || 0),
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx:482:                        Math.min(3600, Number(event.target.value) || 0),
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:1221:                  Math.min(120, Number(e.target.value) || 10),
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:1246:                  Math.min(60000, (Number(e.target.value) || 5) * 1000),
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2247:                                          Number(e.target.value) || 28,
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2364:                                          Number(e.target.value) || 100,
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2393:                                          Number(e.target.value) || 0,
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2460:                                          Number(e.target.value) || 0,
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2539:                                          Number(e.target.value) || 1,

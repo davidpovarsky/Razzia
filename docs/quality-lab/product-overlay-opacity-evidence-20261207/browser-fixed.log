@@ -1,0 +1,83 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving (26.3s)
+  ✘  2 [webkit-ipad] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving (34.9s)
+
+
+  1) [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')
+    Expected: "0"
+    Received: "0.35"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms
+      - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')
+        34 × locator resolved to <button type="button" data-overlay-order="0" data-overlay-visible="false" data-overlay-phase="playing" data-control-source="razzia" data-overlay-timebase="scene" data-overlay-layer="aboveTitle" data-overlay-id="native-edit-overlay" aria-label="Geometry preserved layer" data-studio-element="overlay:native-edit-overlay" data-testid="cinematic-overlay-native-edit-overlay" class="text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>
+           - unexpected value "0.35"
+
+
+      944 |   await closeDrawer()
+      945 |   await expectRetainedPosition()
+    > 946 |   await expect(overlay).toHaveCSS("opacity", "0")
+          |                         ^
+      947 |   await saveStudioQuiz(page, game.quizId)
+      948 |   const transparentOverlay = await readSavedOverlay()
+      949 |   expect(transparentOverlay.opacity).toBe(0)
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:946:25
+
+    Error Context: test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-ipad] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')
+    Expected: "0"
+    Received: "0.35"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms
+      - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')
+        33 × locator resolved to <button type="button" data-overlay-order="0" data-overlay-visible="false" data-overlay-phase="playing" data-control-source="razzia" data-overlay-timebase="scene" data-overlay-layer="aboveTitle" data-overlay-id="native-edit-overlay" aria-label="Geometry preserved layer" data-studio-element="overlay:native-edit-overlay" data-testid="cinematic-overlay-native-edit-overlay" class="text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>
+           - unexpected value "0.35"
+
+
+      944 |   await closeDrawer()
+      945 |   await expectRetainedPosition()
+    > 946 |   await expect(overlay).toHaveCSS("opacity", "0")
+          |                         ^
+      947 |   await saveStudioQuiz(page, game.quizId)
+      948 |   const transparentOverlay = await readSavedOverlay()
+      949 |   expect(transparentOverlay.opacity).toBe(0)
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:946:25
+
+    Error Context: test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving 
+    [webkit-ipad] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving 

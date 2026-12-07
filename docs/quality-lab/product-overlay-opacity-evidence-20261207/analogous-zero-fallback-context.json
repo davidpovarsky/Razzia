@@ -1,0 +1,50 @@
+[
+  {
+    "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx",
+    "line": 462,
+    "fallback": "0",
+    "context": "                <input\n                  type=\"number\"\n                  min={0}\n                  max={5000}\n                  value={sceneAudio?.fadeMs ?? 400}\n                  data-testid=\"scene-song-fade\"\n                  className=\"border-accent bg-background w-20 rounded border p-1\"\n                  onChange={(event) =>\n                    changeScenePlayback({\n                      fadeMs: Math.max(\n                        0,\n                        Math.min(5000, Number(event.target.value) || 0),\n                      ),\n                    })\n                  }\n                />\n              </label>\n              <label>"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardAudioConfig.tsx",
+    "line": 482,
+    "fallback": "0",
+    "context": "                  type=\"number\"\n                  min={0}\n                  max={3600}\n                  step={0.1}\n                  value={sceneAudio?.startOffsetSeconds ?? 0}\n                  data-testid=\"scene-song-offset\"\n                  className=\"border-accent bg-background w-20 rounded border p-1\"\n                  onChange={(event) =>\n                    changeScenePlayback({\n                      startOffsetSeconds: Math.max(\n                        0,\n                        Math.min(3600, Number(event.target.value) || 0),\n                      ),\n                    })\n                  }\n                />\n              </label>\n              <output data-testid=\"scene-song-duration\">"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "line": 1222,
+    "fallback": "10",
+    "context": "            )}\n          </label>\n          <Input\n            type=\"number\"\n            min={3}\n            max={120}\n            value={scene.durationSeconds}\n            onChange={(e) =>\n              updateSceneConfig(sceneId, {\n                durationSeconds: Math.max(\n                  3,\n                  Math.min(120, Number(e.target.value) || 10),\n                ),\n              })\n            }\n            variant=\"sm\"\n          />\n        </div>"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "line": 1247,
+    "fallback": "5",
+    "context": "          </label>\n          <Input\n            data-testid=\"scene-duration-seconds-input\"\n            type=\"number\"\n            min={1}\n            max={60}\n            value={Math.round(durationMs / 1000)}\n            onChange={(e) =>\n              updateSceneConfig(sceneId, {\n                durationMs: Math.max(\n                  500,\n                  Math.min(60000, (Number(e.target.value) || 5) * 1000),\n                ),\n              })\n            }\n            variant=\"sm\"\n          />\n        </div>"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "line": 2248,
+    "fallback": "28",
+    "context": "                                    type=\"number\"\n                                    data-testid={`studio-overlay-width-${ov.id}`}\n                                    min={1}\n                                    max={100}\n                                    step={1}\n                                    value={Math.round(ov.widthPct)}\n                                    onChange={(e) => {\n                                      const w = Math.max(\n                                        1,\n                                        Math.min(\n                                          100,\n                                          Number(e.target.value) || 28,\n                                        ),\n                                      )\n                                      handleUpdateOverlay(ov.id, {\n                                        widthPct: w,\n                                      })\n                                    }}"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "line": 2389,
+    "fallback": "0",
+    "context": "                                    type=\"number\"\n                                    data-testid={`studio-overlay-rotation-${ov.id}`}\n                                    min={-180}\n                                    max={180}\n                                    step={5}\n                                    value={ov.rotationDeg}\n                                    onChange={(e) => {\n                                      const deg = Math.max(\n                                        -180,\n                                        Math.min(\n                                          180,\n                                          Number(e.target.value) || 0,\n                                        ),\n                                      )\n                                      handleUpdateOverlay(ov.id, {\n                                        rotationDeg: deg,\n                                      })\n                                    }}"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "line": 2456,
+    "fallback": "0",
+    "context": "                                    min={0}\n                                    max={300}\n                                    step={0.1}\n                                    value={Number(\n                                      (ov.startMs / 1000).toFixed(2),\n                                    )}\n                                    onChange={(e) => {\n                                      const sec = Math.max(\n                                        0,\n                                        Math.min(\n                                          300,\n                                          Number(e.target.value) || 0,\n                                        ),\n                                      )\n                                      handleUpdateOverlay(ov.id, {\n                                        startMs: Math.round(sec * 1000),\n                                      })\n                                    }}"
+  },
+  {
+    "path": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "line": 2535,
+    "fallback": "1",
+    "context": "                                    type=\"number\"\n                                    data-testid={`studio-overlay-speed-${ov.id}`}\n                                    min={0.25}\n                                    max={3}\n                                    step={0.25}\n                                    value={ov.speed}\n                                    onChange={(e) => {\n                                      const sp = Math.max(\n                                        0.25,\n                                        Math.min(\n                                          3,\n                                          Number(e.target.value) || 1,\n                                        ),\n                                      )\n                                      handleUpdateOverlay(ov.id, {\n                                        speed: sp,\n                                      })\n                                    }}"
+  }
+]

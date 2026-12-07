@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/overlay-opacity-fixed",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 145,
+      "sha256": "9fdd23f7102c98098dce72d9e00556a8cda10a0bbcadc534e85996220b37edc4"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/error-context.md",
+      "bytes": 9772,
+      "sha256": "ff6bfca1b9ee5ae8617585df5771b4734e78a13fb7865a855cb9d3714988fdc9"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip",
+      "bytes": 27028729,
+      "sha256": "5228e947fc97a84e8c2443cfd094fe75bbac3365c4b349baf43e5660a010afcb"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/error-context.md",
+      "bytes": 9772,
+      "sha256": "3fafb6a0f1604edecc886d0effc4f7ecf41b466856009d9d3fccfeb6661ab223"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/trace.zip",
+      "bytes": 24949599,
+      "sha256": "d97fc7cb5977c12ff32850137ebd5b03f825a4cddc3b99fc6b2a0f3cbf3619d1"
+    }
+  ]
+}

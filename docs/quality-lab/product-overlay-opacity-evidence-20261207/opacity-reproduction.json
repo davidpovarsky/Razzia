@@ -1,0 +1,14 @@
+{
+  "requestedOpacityPercent": 0,
+  "observedInputPercent": "100",
+  "savedOpacity": 1,
+  "savedPosition": {
+    "x": 0.37,
+    "y": 0.62
+  },
+  "label": "Requested zero opacity",
+  "actualGetStatus": 200,
+  "expectedOpacity": 0,
+  "customerData": false,
+  "verdict": "FAIL"
+}
