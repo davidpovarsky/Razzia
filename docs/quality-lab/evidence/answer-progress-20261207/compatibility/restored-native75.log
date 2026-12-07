@@ -1,0 +1,18 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-response-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/game.test.ts [2m([22m[2m40 tests[22m[2m)[22m[33m 313[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/handlers/game.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 993[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 47540[2mms[22m[39m
+   [32m✓[39m TQL-11 real observers for coalesced answer presence [2m(4)[22m
+     [33m[2m✓[22m[39m preserves ordered answer progress for host, native players and display without cross-room delivery[33m 10339[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes membership counts only on membership changes while answer ACKs and progress stay immediate[33m 10210[2mms[22m[39m
+     [33m[2m✓[22m[39m delivers the latest answer state once and never replays an earlier phase after completion[33m 16312[2mms[22m[39m
+     [33m[2m✓[22m[39m cancels an outstanding answer presence notification when the real room is disposed[33m 10125[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/player-answer-scope.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 302[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m75 passed[39m[22m[90m (75)[39m
+[2m   Start at [22m 00:49:16
+[2m   Duration [22m 74.97s[2m (tests 67%, import 20%, transform 13%)[22m
+
