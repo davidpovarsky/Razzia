@@ -288,6 +288,27 @@ export async function verifyWorkspaceControls({
 
   const layout = []
   let studioChrome = null
+  const awaitDrawerFocus = async (id) => {
+    const target = `editor-panel-toggle-${id}`
+    try {
+      await child.waitForFunction(
+        (testId) =>
+          document.activeElement?.getAttribute("data-testid") === testId,
+        target,
+        { timeout: 1500 },
+      )
+    } catch (error) {
+      const actual = await child.evaluate(() => ({
+        tag: document.activeElement?.tagName,
+        testId: document.activeElement?.getAttribute("data-testid"),
+        hidden: Boolean(document.activeElement?.closest("[hidden],[inert]")),
+        viewport: innerWidth,
+      }))
+      throw new Error(`Drawer focus ${target}: ${JSON.stringify(actual)}`, {
+        cause: error,
+      })
+    }
+  }
   for (const [width, height] of [
     [320, 640],
     [390, 844],
@@ -428,12 +449,7 @@ export async function verifyWorkspaceControls({
         await title.press("Escape")
         await panel.waitFor({ state: "hidden" })
         // The shared workspace restores focus after the closed state commits.
-        await child.waitForFunction(
-          (target) =>
-            document.activeElement?.getAttribute("data-testid") === target,
-          `editor-panel-toggle-${id}`,
-          { timeout: 1500 },
-        )
+        await awaitDrawerFocus(id)
         await toggle.click()
         await panel.waitFor({ state: "visible" })
         assert.equal(await title.inputValue(), `${originalTitle} unsaved`)
@@ -454,12 +470,7 @@ export async function verifyWorkspaceControls({
 
       await iframe.getByTestId(`editor-panel-close-${id}`).press("Escape")
       await panel.waitFor({ state: "hidden" })
-      await child.waitForFunction(
-        (target) =>
-          document.activeElement?.getAttribute("data-testid") === target,
-        `editor-panel-toggle-${id}`,
-        { timeout: 1500 },
-      )
+      await awaitDrawerFocus(id)
     }
 
     if (theme === "razzia-original") {
