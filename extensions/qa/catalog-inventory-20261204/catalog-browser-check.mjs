@@ -155,16 +155,14 @@ try {
           item.url,
           { timeout: 12000 },
         )
-        const state = await page
-          .locator("audio")
-          .evaluate((a) => ({
-            duration: a.duration,
-            error: a.error?.code ?? null,
-            volume: a.volume,
-            muted: a.muted,
-            ended: a.ended,
-            currentTime: a.currentTime,
-          }))
+        const state = await page.locator("audio").evaluate((a) => ({
+          duration: a.duration,
+          error: a.error?.code ?? null,
+          volume: a.volume,
+          muted: a.muted,
+          ended: a.ended,
+          currentTime: a.currentTime,
+        }))
         assert.equal(state.error, null)
         assert(
           Math.abs(state.duration - item.durationSeconds) < 0.15,

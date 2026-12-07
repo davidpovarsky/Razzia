@@ -484,16 +484,14 @@ try {
       (audio) => !audio.paused && audio.currentTime > 0.08,
     ),
   )
-  const geometry = await page
-    .getByRole("dialog")
-    .evaluate((element) => ({
-      scroll: element.scrollWidth,
-      width: element.clientWidth,
-      rect: {
-        x: element.getBoundingClientRect().x,
-        width: element.getBoundingClientRect().width,
-      },
-    }))
+  const geometry = await page.getByRole("dialog").evaluate((element) => ({
+    scroll: element.scrollWidth,
+    width: element.clientWidth,
+    rect: {
+      x: element.getBoundingClientRect().x,
+      width: element.getBoundingClientRect().width,
+    },
+  }))
   assert(geometry.scroll <= geometry.width + 2)
   assert(geometry.rect.x >= 0 && geometry.rect.x + geometry.rect.width <= 392)
   assert.equal(await page.locator("html").getAttribute("dir"), "rtl")

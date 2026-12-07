@@ -16,14 +16,12 @@ import {
   ANSWERS_LABELS,
 } from "../../../packages/web/src/features/game/utils/answer-style"
 
-await i18n
-  .use(initReactI18next)
-  .init({
-    lng: "en",
-    fallbackLng: "en",
-    resources: { en: { translation: {} } },
-    interpolation: { escapeValue: false },
-  })
+await i18n.use(initReactI18next).init({
+  lng: "en",
+  fallbackLng: "en",
+  resources: { en: { translation: {} } },
+  interpolation: { escapeValue: false },
+})
 const node = document.getElementById("root")!
 const root = createRoot(node)
 const names = [

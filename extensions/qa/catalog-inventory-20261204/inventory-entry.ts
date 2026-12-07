@@ -66,13 +66,11 @@ console.log(
   JSON.stringify(
     {
       sourceRevision: "2a157094d9500298259d04890bad69b3bc33ff79",
-      themes: showThemeRegistry
-        .listLatest()
-        .map((theme) => ({
-          id: theme.id,
-          version: theme.version,
-          assets: theme.assets.length,
-        })),
+      themes: showThemeRegistry.listLatest().map((theme) => ({
+        id: theme.id,
+        version: theme.version,
+        assets: theme.assets.length,
+      })),
       items: [...items.values()],
     },
     null,
