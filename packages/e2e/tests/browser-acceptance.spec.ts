@@ -40,6 +40,7 @@ import {
   buildXlsxBuffer,
   SHOW_THEME_AUDIO_EVENTS,
   createDefaultQuizExtras,
+  createDefaultQuizExtrasV2,
   computeCanonicalBaseDigest,
   EXTENSION_EVENTS,
   upgradeLegacyExtrasToV2,
@@ -431,6 +432,9 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       "utf-8",
     )
 
+    // Complete shared authentication before installing the editor-only read gate.
+    await openQuizzTab(page)
+
     // Hold the real composite read before opening the editor. The current Studio
     // locks editing until identities and extras are ready, preventing this race.
     let releaseSidecar: () => void = () => undefined
@@ -449,14 +453,15 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
         res.request().method() === "GET" &&
         new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,
     )
-    await openQuizzTab(page)
-    await quizzRow(page, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await expect(page).toHaveURL(new RegExp(`/manager/quizz/${quizzId}$`, "u"))
     const questionInput = page.getByPlaceholder(t("quizz:question.placeholder"))
 
     try {
+      await quizzRow(page, subject)
+        .getByRole("button", { name: t("manager:quizz.edit") })
+        .click()
+      await expect(page).toHaveURL(
+        new RegExp(`/manager/quizz/${quizzId}$`, "u"),
+      )
       await expect(page.getByTestId("studio-load-state")).toBeVisible()
       await expect(questionInput).toHaveCount(0)
       await expect(page.getByTestId("editor-save-btn")).toBeDisabled()
@@ -528,7 +533,8 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     const subject = `Conflict 409 Quiz ${Date.now()}`
     const quizzId = subject.toLowerCase().replace(/\W+/gu, "-")
 
-    // 1. Seed quiz with sidecar extras (revision 1)
+    // 1. Seed the current V2 schema at revision 1. Legacy upgrade is covered by
+    // Scenario 5; an upgrade autosave must not consume this conflict baseline.
     seedQuizz(subject, {
       questions: [
         {
@@ -545,11 +551,12 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     const sidecarDir = join(CONFIG_PATH, "extensions", "quizzes")
     fs.mkdirSync(sidecarDir, { recursive: true })
     const qIds = [crypto.randomUUID()]
-    const extras = createDefaultQuizExtras(
+    const extras = createDefaultQuizExtrasV2(
       quizzId,
       qIds,
       computeCanonicalBaseDigest(seededQuizz(subject)),
     )
+    extras.defaults.leaderboardPolicy = "everyN"
     extras.leaderboard = { mode: "everyN", everyN: 1 }
     fs.writeFileSync(
       join(sidecarDir, `${quizzId}.json`),
@@ -557,23 +564,34 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       "utf-8",
     )
 
-    // 2. Open Session 1 and Session 2 on the same quiz
-    await openQuizzTab(session1)
-    await quizzRow(session1, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await expect(session1).toHaveURL(
-      new RegExp(`/manager/quizz/${quizzId}$`, "u"),
-    )
-
+    // 2. Both independent editing sessions must read the same current baseline.
+    const openInitialSession = async (session: Page) => {
+      await openQuizzTab(session)
+      const [loaded] = await Promise.all([
+        session.waitForResponse(
+          (response) =>
+            response.request().method() === "GET" &&
+            new URL(response.url()).pathname ===
+              `/api/extensions/quizzes/${quizzId}`,
+        ),
+        quizzRow(session, subject)
+          .getByRole("button", { name: t("manager:quizz.edit") })
+          .click(),
+      ])
+      expect(loaded.status()).toBe(200)
+      expect((await loaded.json()).extras).toMatchObject({
+        schemaVersion: 2,
+        revision: 1,
+        defaults: { leaderboardPolicy: "everyN" },
+        leaderboard: { mode: "everyN", everyN: 1 },
+      })
+      await expect(session).toHaveURL(
+        new RegExp(`/manager/quizz/${quizzId}$`, "u"),
+      )
+    }
+    await openInitialSession(session1)
     const session2 = await newPage()
-    await openQuizzTab(session2)
-    await quizzRow(session2, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await expect(session2).toHaveURL(
-      new RegExp(`/manager/quizz/${quizzId}$`, "u"),
-    )
+    await openInitialSession(session2)
 
     // 3. Session 1 modifies Leaderboard everyN to 5 and saves (revision becomes 2)
     await openStudioSettings(session1)

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "bc3926eebf68b930fa547975f1edb9dd45ad2480",
+  "evidenceRoot": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee",
+  "artifacts": [
+    {
+      "path": "artifacts/.last-run.json",
+      "bytes": 194,
+      "sha256": "5489f5282d6d56db3e0dd9ed0719b70dfd6d2bced1638c27fbca4e486b22415f",
+      "retention": "shared-host-original",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/.last-run.json"
+    },
+    {
+      "path": "artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/error-context.md",
+      "bytes": 9858,
+      "sha256": "6c660f85d526601f6bb6e4bf486f1d2216ed995c80bf54fc397b03b0258fdefc",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/error-context.md"
+    },
+    {
+      "path": "artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/trace.zip",
+      "bytes": 19092075,
+      "sha256": "b77c8ff2f538348dc9364da7f321045477ed0f9088777dc5c933b2f8a1433985",
+      "retention": "shared-host-original",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/trace.zip"
+    },
+    {
+      "path": "artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/error-context.md",
+      "bytes": 9632,
+      "sha256": "03f2ddec3ead6efe1f10c0e94d54c522ae5e851223ba856090327a4aee7b1e3f",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/error-context.md"
+    },
+    {
+      "path": "artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/trace.zip",
+      "bytes": 2734219,
+      "sha256": "cbec7f434677ec79c9a2dec3e8706644327cf7867aa7a0c1cc173998d28564f2",
+      "retention": "shared-host-original",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/trace.zip"
+    },
+    {
+      "path": "artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/error-context.md",
+      "bytes": 7001,
+      "sha256": "044165ffa3e3f13c8895f0e6649f018decd17853d9aab74ee9a5c2455c8a7b9d",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/error-context.md"
+    },
+    {
+      "path": "artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/trace.zip",
+      "bytes": 10240609,
+      "sha256": "15b8e69ffe9bc3ca4f0586641655268e344db0cc9db35b900c643a838cd9fab3",
+      "retention": "shared-host-original",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/trace.zip"
+    },
+    {
+      "path": "asset-preflight.json",
+      "bytes": 1118,
+      "sha256": "673d754f5663c89815c1a7e3e695cf53b44ae0110bfc55c8bc48587cbf7f8672",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/asset-preflight.json"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 8870,
+      "sha256": "ba240ce48d4692f7a816f9f525ae1ee7d21cdd856f7a03f75764ef6e5af1c7e5",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/receipt.json"
+    },
+    {
+      "path": "report.json",
+      "bytes": 24284,
+      "sha256": "4a70000a843010303fdc01fd5f39c259ffaac1217462d730819b58825326f7d9",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/report.json"
+    },
+    {
+      "path": "run.log",
+      "bytes": 9704,
+      "sha256": "7c80011040a50b512ab52aaf2383054396968af4a8bdd881e72b2888e54c237d",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/run.log"
+    },
+    {
+      "path": "synthetic-persistence/base-async-race-quizz-1796606566442.json",
+      "bytes": 234,
+      "sha256": "b28db8f8779037022ee187b38da705eaa328bf5a35bc143736987d0bb3526161",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/synthetic-persistence/base-async-race-quizz-1796606566442.json"
+    },
+    {
+      "path": "synthetic-persistence/base-conflict-409-quiz-1796606591967.json",
+      "bytes": 365,
+      "sha256": "3a8f8eef8783acddd679295ab970f896a5823bdcfb0f1e344c72aeb67e9bea84",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/synthetic-persistence/base-conflict-409-quiz-1796606591967.json"
+    },
+    {
+      "path": "synthetic-persistence/base-full-quizz-PIk6OTfI.json",
+      "bytes": 1149,
+      "sha256": "c4382680d4cb07e29b70eb0c24ebe1c331ee0782789b6569349ade7dff5b9d2d",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/synthetic-persistence/base-full-quizz-PIk6OTfI.json"
+    },
+    {
+      "path": "synthetic-persistence/extras-async-race-quizz-1796606566442.json",
+      "bytes": 3260,
+      "sha256": "1f088e1d54f288d21aeb4396dd6a94e777d6de24d3cd84d747b51a2e630d8e4d",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/synthetic-persistence/extras-async-race-quizz-1796606566442.json"
+    },
+    {
+      "path": "synthetic-persistence/extras-conflict-409-quiz-1796606591967.json",
+      "bytes": 3398,
+      "sha256": "aa44f735e8964353d88f0579167c6c54e79ab17deb3d55a105bd8f2ff4002d5e",
+      "retention": "repository-raw-evidence",
+      "hostPath": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/synthetic-persistence/extras-conflict-409-quiz-1796606591967.json"
+    }
+  ],
+  "traceContentScope": "isolated synthetic browser fixture only; raw traces retained without alteration on shared host",
+  "productionActionsPerformed": false
+}

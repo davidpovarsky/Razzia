@@ -1,0 +1,134 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 2000 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium] › tests/browser-acceptance.spec.ts:388:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling (22.8s)
+  ✘  2 [chromium] › tests/browser-acceptance.spec.ts:524:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite) (10.2s)
+  ✓  3 [chromium] › tests/editor.spec.ts:54:1 › saves every question type and setting (16.2s)
+  ✘  4 [chromium] › tests/editor.spec.ts:522:1 › uses original Studio controls for every card kind, keyboard navigation and media (25.3s)
+
+
+  1) [chromium] › tests/browser-acceptance.spec.ts:388:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/manager\/config$/u
+    Received string:  "http://localhost:3000/manager"
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 20000ms
+        43 × locator resolved to <html lang="en" dir="ltr">…</html>
+           - unexpected value "http://localhost:3000/manager"
+
+
+       at ../utils/manager.ts:49
+
+      47 |   await page.evaluate((value) => localStorage.setItem("token", value), token)
+      48 |   await page.reload()
+    > 49 |   await expect(page).toHaveURL(/\/manager\/config$/u)
+         |                      ^
+      50 | }
+      51 |
+      52 | /** The manager toolbar owns this value; the public stage renders its own PIN. */
+        at loginManager (/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/manager.ts:49:22)
+        at openQuizzTab (/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/editor.ts:14:3)
+        at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:452:5
+
+    Error: page.waitForResponse: Target page, context or browser has been closed
+
+      445 |       await route.continue()
+      446 |     })
+    > 447 |     const compositeResponse = page.waitForResponse(
+          |                                    ^
+      448 |       (res) =>
+      449 |         res.request().method() === "GET" &&
+      450 |         new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,
+        at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:447:36
+
+    Error Context: ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/browser-acceptance.spec.ts:524:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 3
+
+      589 |       fs.readFileSync(join(sidecarDir, `${quizzId}.json`), "utf-8"),
+      590 |     ) as { revision: number; leaderboard?: { everyN?: number } }
+    > 591 |     expect(diskSidecar1.revision).toBe(2)
+          |                                   ^
+      592 |     expect(diskSidecar1.leaderboard?.everyN).toBe(5)
+      593 |
+      594 |     // 4. Session 2 (has expectedRevision 1) modifies everyN to 3 and tries to save -> 409 Conflict
+        at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:591:35
+
+    Error Context: ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/editor.spec.ts:522:1 › uses original Studio controls for every card kind, keyboard navigation and media 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('studio-card-type-select')
+    Expected: focused
+    Received: inactive
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toBeFocused" getByTestId('studio-card-type-select') with timeout 20000ms
+      - waiting for getByTestId('studio-card-type-select')
+        43 × locator resolved to <select aria-label="Screen type" class="studio-card-type-select" data-testid="studio-card-type-select">…</select>
+           - unexpected value "inactive"
+
+
+      546 |   await kindSelect.focus()
+      547 |   await kindSelect.press("ArrowDown")
+    > 548 |   await expect(kindSelect).toBeFocused()
+          |                            ^
+      549 |   await expect(kindSelect).toHaveValue("survey")
+      550 |   await kindSelect.press("ArrowUp")
+      551 |   await expect(kindSelect).toBeFocused()
+        at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/editor.spec.ts:548:28
+
+    Error Context: ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › tests/browser-acceptance.spec.ts:388:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling 
+    [chromium] › tests/browser-acceptance.spec.ts:524:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite) 
+    [chromium] › tests/editor.spec.ts:522:1 › uses original Studio controls for every card kind, keyboard navigation and media 
+  1 passed (1.8m)

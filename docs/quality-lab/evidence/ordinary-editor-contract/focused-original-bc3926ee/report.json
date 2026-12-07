@@ -1,0 +1,407 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-browser-contract-20261207/extensions/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.config.ts",
+      "tests/editor.spec.ts",
+      "tests/browser-acceptance.spec.ts",
+      "--project=chromium",
+      "--workers=1",
+      "--retries=0",
+      "--grep",
+      "Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling|Scenario 3: HTTP 409 Conflict Handling|saves every question type and setting|uses original Studio controls for every card kind, keyboard navigation and media",
+      "--reporter=list,json",
+      "--output=/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/playwright.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests",
+        "testIgnore": [
+          "**/theme-lab.spec.ts",
+          "**/quality-lab-golden.spec.ts",
+          "**/managed-client-native-preview.spec.ts",
+          "**/managed-client-preview.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests",
+        "testIgnore": [
+          "**/theme-lab.spec.ts",
+          "**/quality-lab-golden.spec.ts",
+          "**/managed-client-native-preview.spec.ts",
+          "**/managed-client-preview.spec.ts"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "browser-acceptance.spec.ts",
+      "file": "browser-acceptance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "GATE 3: Browser Acceptance & Real-World UI Verification",
+          "file": "browser-acceptance.spec.ts",
+          "line": 96,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22751,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/manager\\/config$/u\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/manager\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 20000ms\u001b[22m\n\u001b[2m    43 × locator resolved to <html lang=\"en\" dir=\"ltr\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/manager\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/manager\\/config$/u\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/manager\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 20000ms\u001b[22m\n\u001b[2m    43 × locator resolved to <html lang=\"en\" dir=\"ltr\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/manager\"\u001b[22m\n\n    at loginManager (/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/manager.ts:49:22)\n    at openQuizzTab (/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/editor.ts:14:3)\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:452:5",
+                        "location": {
+                          "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/manager.ts",
+                          "column": 22,
+                          "line": 49
+                        },
+                        "snippet": "   at ../utils/manager.ts:49\n\n  47 |   await page.evaluate((value) => localStorage.setItem(\"token\", value), token)\n  48 |   await page.reload()\n> 49 |   await expect(page).toHaveURL(/\\/manager\\/config$/u)\n     |                      ^\n  50 | }\n  51 |\n  52 | /** The manager toolbar owns this value; the public stage renders its own PIN. */"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/manager.ts",
+                            "column": 22,
+                            "line": 49
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/manager\\/config$/u\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/manager\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 20000ms\u001b[22m\n\u001b[2m    43 × locator resolved to <html lang=\"en\" dir=\"ltr\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://localhost:3000/manager\"\u001b[22m\n\n\n   at ../utils/manager.ts:49\n\n  47 |   await page.evaluate((value) => localStorage.setItem(\"token\", value), token)\n  48 |   await page.reload()\n> 49 |   await expect(page).toHaveURL(/\\/manager\\/config$/u)\n     |                      ^\n  50 | }\n  51 |\n  52 | /** The manager toolbar owns this value; the public stage renders its own PIN. */\n    at loginManager (/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/manager.ts:49:22)\n    at openQuizzTab (/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/editor.ts:14:3)\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:452:5"
+                        },
+                        {
+                          "location": {
+                            "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts",
+                            "column": 36,
+                            "line": 447
+                          },
+                          "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n  445 |       await route.continue()\n  446 |     })\n> 447 |     const compositeResponse = page.waitForResponse(\n      |                                    ^\n  448 |       (res) =>\n  449 |         res.request().method() === \"GET\" &&\n  450 |         new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:447:36"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:22:46.044Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--e6841-ing-Race-Condition-Handling-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/utils/manager.ts",
+                        "column": 22,
+                        "line": 49
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5a1fbeb8c8eb406998d3-3eb62a0242bf15bf8d1e",
+              "file": "browser-acceptance.spec.ts",
+              "line": 388,
+              "column": 3
+            },
+            {
+              "title": "Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10220,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m3\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m3\u001b[39m\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:591:35",
+                        "location": {
+                          "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts",
+                          "column": 35,
+                          "line": 591
+                        },
+                        "snippet": "  589 |       fs.readFileSync(join(sidecarDir, `${quizzId}.json`), \"utf-8\"),\n  590 |     ) as { revision: number; leaderboard?: { everyN?: number } }\n> 591 |     expect(diskSidecar1.revision).toBe(2)\n      |                                   ^\n  592 |     expect(diskSidecar1.leaderboard?.everyN).toBe(5)\n  593 |\n  594 |     // 4. Session 2 (has expectedRevision 1) modifies everyN to 3 and tries to save -> 409 Conflict"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts",
+                            "column": 35,
+                            "line": 591
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m3\u001b[39m\n\n  589 |       fs.readFileSync(join(sidecarDir, `${quizzId}.json`), \"utf-8\"),\n  590 |     ) as { revision: number; leaderboard?: { everyN?: number } }\n> 591 |     expect(diskSidecar1.revision).toBe(2)\n      |                                   ^\n  592 |     expect(diskSidecar1.leaderboard?.everyN).toBe(5)\n  593 |\n  594 |     // 4. Session 2 (has expectedRevision 1) modifies everyN to 3 and tries to save -> 409 Conflict\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts:591:35"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:23:11.732Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/browser-acceptance.spec.ts",
+                        "column": 35,
+                        "line": 591
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5a1fbeb8c8eb406998d3-809fcc5b3b20997db42d",
+              "file": "browser-acceptance.spec.ts",
+              "line": 524,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "editor.spec.ts",
+      "file": "editor.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "saves every question type and setting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16187,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:23:24.995Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d2f56d7d370f0ba02e91-2d113b3109f2c3339a85",
+          "file": "editor.spec.ts",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "uses original Studio controls for every card kind, keyboard navigation and media",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 25277,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/editor.spec.ts:548:28",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/editor.spec.ts",
+                      "column": 28,
+                      "line": 548
+                    },
+                    "snippet": "  546 |   await kindSelect.focus()\n  547 |   await kindSelect.press(\"ArrowDown\")\n> 548 |   await expect(kindSelect).toBeFocused()\n      |                            ^\n  549 |   await expect(kindSelect).toHaveValue(\"survey\")\n  550 |   await kindSelect.press(\"ArrowUp\")\n  551 |   await expect(kindSelect).toBeFocused()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/editor.spec.ts",
+                        "column": 28,
+                        "line": 548
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: focused\nReceived: inactive\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByTestId('studio-card-type-select') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    43 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  546 |   await kindSelect.focus()\n  547 |   await kindSelect.press(\"ArrowDown\")\n> 548 |   await expect(kindSelect).toBeFocused()\n      |                            ^\n  549 |   await expect(kindSelect).toHaveValue(\"survey\")\n  550 |   await kindSelect.press(\"ArrowUp\")\n  551 |   await expect(kindSelect).toBeFocused()\n    at /mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/editor.spec.ts:548:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:23:41.370Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-browser-contract-20261207/packages/e2e/tests/editor.spec.ts",
+                    "column": 28,
+                    "line": 548
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d2f56d7d370f0ba02e91-2b63791c60f8dff9b1b0",
+          "file": "editor.spec.ts",
+          "line": 522,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:22:21.780Z",
+    "duration": 107705.19700000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

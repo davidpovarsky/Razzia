@@ -1,0 +1,4 @@
+Listing tests:
+Total: 0 tests in 0 files
+
+SyntaxError: The requested module '@razzia/extensions/core' does not provide an export named 'withLeaderboardPolicy'
