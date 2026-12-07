@@ -3,7 +3,6 @@ const covers = new Set<string>([
   "around-the-world",
   "birthday-quiz",
   "birthday-spotlight",
-  "classroom",
   "couple-quiz",
   "family-files",
   "family-generations",
@@ -25,6 +24,10 @@ const covers = new Set<string>([
   "work-quiz",
 ])
 export function gamePreviewCover(id: string): string | undefined {
+  if (id === "classroom") {
+    return "/tadazz-show/school-files/poster.png"
+  }
+
   return covers.has(id)
     ? "/tadazz-show/catalogue-previews/" + id + ".webp"
     : undefined
