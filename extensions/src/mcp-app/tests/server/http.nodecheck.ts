@@ -197,12 +197,12 @@ test("metadata and initial OAuth challenge advertise all current tool scopes", a
   assert.deepEqual(metadata.authorization_servers, [config.issuer])
   const expected = [
     "tadazz.catalog.read",
-    "tadazz.drafts.write",
     "tadazz.drafts.read",
     "tadazz.library.write",
+    "tadazz.drafts.write",
     "tadazz.exports.read",
   ]
-  assert.equal(toolNames.length, 25)
+  assert.equal(toolNames.length, 28)
   assert.deepEqual(
     [...new Set(toolNames.flatMap((tool) => scopes[tool]))],
     expected,
