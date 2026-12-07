@@ -317,9 +317,13 @@ const receipt = {
     ].map((path) => [path, digest(readFileSync(join(root, path)))]),
   ),
   limitations: [
-    "Node protocol clients, not 250 rendered browsers, physical devices or PSTN calls",
+    load.schemaVersion === 1
+      ? "Node protocol clients, not 250 rendered browsers, physical devices or PSTN calls"
+      : "Node protocol clients, not rendered browsers, physical devices or PSTN calls",
     "Billing/accounts disabled by the existing isolated fixture; no tier-entitlement capacity acceptance",
-    "Two short rooms and bounded reconnect exercise, not five-room soak or production SLA",
+    load.schemaVersion === 1
+      ? "Two short rooms and bounded reconnect exercise, not five-room soak or production SLA"
+      : `${roomCount} concurrent short rooms with ${seatsPerRoom} clients each and bounded reconnect; no long soak or production SLA`,
     "Shared development-host contention is recorded; no live customer data or external provider traffic",
   ],
 }
