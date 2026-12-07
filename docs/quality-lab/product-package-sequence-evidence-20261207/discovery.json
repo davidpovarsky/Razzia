@@ -1,0 +1,132 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.package-sequence.config.ts",
+      "--list",
+      "--reporter=json"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.package-sequence.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/evidence/browser/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "package-question-sequence.spec.ts"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/evidence/browser/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "package-question-sequence.spec.ts"
+        ],
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3190",
+          "actionTimeout": 20000,
+          "locale": "en-US",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "package-question-sequence.spec.ts",
+      "file": "package-question-sequence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "package question sequence, persistent iframe and real SDK failure recovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "ec8e2f8fe47bbd00d2cd-a8b83a6696d76a66d655",
+          "file": "package-question-sequence.spec.ts",
+          "line": 262,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T02:17:27.260Z",
+    "duration": 673.9850000000001,
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

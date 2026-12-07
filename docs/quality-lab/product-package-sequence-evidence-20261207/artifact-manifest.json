@@ -1,0 +1,126 @@
+{
+  "scope": "Historical source/configuration checks only; no runtime or production acceptance.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5277,
+      "sha256": "e9691c3a8648f5bc784790d73d07be80c936e9b8db6cb8577753155a908ce3d2"
+    },
+    {
+      "path": "diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "discovery-receipt.json",
+      "bytes": 1015,
+      "sha256": "02d49a21fd53cde8d6c6ecb7b5e20854ec5b41a73280ecd3006c9de8375bf6b9"
+    },
+    {
+      "path": "discovery.json",
+      "bytes": 3601,
+      "sha256": "6016878d9ea81eac96c58608257f2c086bbb08f9c40a7986c1a767bb516d78ec"
+    },
+    {
+      "path": "discovery.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "discovery.stdout.log",
+      "bytes": 175,
+      "sha256": "c624fff13f9a9bfab216a6e0c4ea4e87fe08a6933dc458edbf208b72a905c627"
+    },
+    {
+      "path": "format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "lint-after.json",
+      "bytes": 194,
+      "sha256": "e96c601d34743636dfee41b404f040f4dba185f56a1665f53119510aad28ee79"
+    },
+    {
+      "path": "lint-after.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lint-both.json",
+      "bytes": 195,
+      "sha256": "c47be7f61fdb432b96073d6f83b7e0b7ce2fb6f620253404e2e82bd0219f99f9"
+    },
+    {
+      "path": "lint-both.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lint-command.json",
+      "bytes": 624,
+      "sha256": "22b22ea4ea8acb58f52afd24f70142e66a471ec2ce18dc0de4ea4c4741f398ea"
+    },
+    {
+      "path": "lint-environment-attempt1.log",
+      "bytes": 103,
+      "sha256": "2d650e9fa5854f8dadd208c45fb9d796938845652dd47e9a533c1ad486ac538f"
+    },
+    {
+      "path": "lint-environment-attempt1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "load-format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "load-source-reconciliation.json",
+      "bytes": 990,
+      "sha256": "bb1685551a08e3424c6b5304e36a8a3d8917470af7dd4d990be8a44dff87d8af"
+    },
+    {
+      "path": "original-authority.json",
+      "bytes": 5182,
+      "sha256": "00d02aaf86f8d52cf4c3b1a1c027dc7de2069f60fd6c4634380ea5d433cd9204"
+    },
+    {
+      "path": "readme-format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "runtime-discovery-receipt.json",
+      "bytes": 3069,
+      "sha256": "93c0882e9766650f50976f6d9a3afa59f33fd491e5f0e3dfbf4ff2f08d1fe7c3"
+    },
+    {
+      "path": "runtime-discovery.json",
+      "bytes": 13360,
+      "sha256": "413a7379c054ae4108f927141b5b5712ef7ec9dad1cf7047f23cdd69b305c17e"
+    },
+    {
+      "path": "runtime-discovery.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime-discovery.stdout.log",
+      "bytes": 1720,
+      "sha256": "fb7135dd950c1a59308693c2c0718c13cd3c9bfae2e9038eec68d799a7378fb6"
+    },
+    {
+      "path": "source-reconciliation.json",
+      "bytes": 976,
+      "sha256": "4ea273ad87f1fbdfa4e8153e86cfed82f618be1916e5b8be427850f19cd91ec4"
+    },
+    {
+      "path": "verification-summary.json",
+      "bytes": 2972,
+      "sha256": "9f11123c50908107150cf52582ee2ce72287cf4619a4a281bcf7a2bf6746d4dc"
+    }
+  ],
+  "totalBytes": 39651
+}

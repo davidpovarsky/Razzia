@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-12-07T02:21:51.806396+00:00",
+  "baseRevision": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+  "scope": "Three existing original package browser cases; test-only governed-lobby oracle reconciliation.",
+  "sourceSha256": {
+    "packages/e2e/tests/package-question-sequence.spec.ts": "7c882d96c2728ff06cb95085f1f555a4ef484228a1e7d38bc3fd64f945a3a062",
+    "packages/e2e/tests/package-runtime-load.spec.ts": "d9d39be33ff49c5517f50acf967286de86cfd86f2e22692a0803864471a693bf"
+  },
+  "unchangedConfigsSha256": {
+    "packages/e2e/playwright.package-sequence.config.ts": "6d25d204f155d2096503f5a8a85387ec3db9d2a48f86af6e00a66d349bc03e0e",
+    "packages/e2e/playwright.package-runtime.config.ts": "322e7fbe4891c7ae031cbe4e294eba0b6f919a497428c4f02ad8e8cc4f196847"
+  },
+  "unchangedSequencePostStartSha256": "1a87409b5a7473bf3693419b77240f6c49a5224ad18ab16c27187f5e8a6b778c",
+  "checks": [
+    {
+      "name": "Original requirement reconciliation",
+      "status": "PASS",
+      "evidenceType": "READ_ONLY_PRIMARY_REQUIREMENTS",
+      "evidence": "original-authority.json"
+    },
+    {
+      "name": "Original operator lane discovery",
+      "status": "PASS",
+      "evidenceType": "CONFIGURATION_DISCOVERY_ONLY",
+      "sourceCases": 7,
+      "executionIdentities": 13,
+      "evidence": [
+        "discovery-receipt.json",
+        "runtime-discovery-receipt.json"
+      ]
+    },
+    {
+      "name": "Configured typed lint",
+      "status": "PASS",
+      "files": 2,
+      "rules": 233,
+      "errors": 0,
+      "warnings": 0,
+      "evidence": "lint-both.json"
+    },
+    {
+      "name": "Prettier",
+      "status": "PASS",
+      "evidence": [
+        "format.log",
+        "load-format.log"
+      ]
+    },
+    {
+      "name": "Case/config/time-bound/post-Start preservation",
+      "status": "PASS",
+      "evidenceType": "SOURCE_BYTE_COMPARISON",
+      "evidence": [
+        "source-reconciliation.json",
+        "load-source-reconciliation.json"
+      ]
+    },
+    {
+      "name": "Actual isolated package worker and browser sequence/load",
+      "status": "NOT_RUN",
+      "reason": "Local Docker unavailable; required same-revision network-isolated CI runtime remains mandatory."
+    }
+  ],
+  "timeBoundsUnchanged": {
+    "sequenceCaseMs": 240000,
+    "loadCaseMs": 420000,
+    "heavyCaseDefaultMs": 240000,
+    "expectMs": 20000,
+    "actionMs": 20000,
+    "buildPollMs": 120000,
+    "questionLeadMinMs": 1800,
+    "questionLeadMaxMs": 2500,
+    "answerTimerMaxSkewMs": 34,
+    "pauseSoakMs": 10000,
+    "heavyPauseMs": 2500,
+    "heartbeatFallbackMs": 9000
+  },
+  "unchangedDisplayCounts": {
+    "chromium": 40,
+    "webkit": 20
+  },
+  "noAppImplementationChange": true,
+  "noProductionAcceptance": true,
+  "preservedFailure": {
+    "check": "Initial lint environment",
+    "status": "FAIL_BEFORE_ANALYSIS",
+    "evidence": "lint-environment-attempt1.log",
+    "resolution": "Existing native tsgolint binary added to this process PATH only."
+  }
+}

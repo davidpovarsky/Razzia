@@ -1,0 +1,89 @@
+{
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config",
+    "playwright.package-runtime.config.ts",
+    "managed-clients.spec.ts",
+    "package-runtime-load.spec.ts",
+    "package-runtime.spec.ts",
+    "--list",
+    "--reporter=json"
+  ],
+  "cwd": "packages/e2e",
+  "exit": 0,
+  "sourceBaseRevision": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+  "sourceWasModified": true,
+  "kind": "CONFIGURATION_DISCOVERY_ONLY",
+  "serversStarted": false,
+  "browsersStarted": false,
+  "originalRuntimeSourceCases": 6,
+  "runtimeExecutionIdentities": 12,
+  "sequenceExecutionIdentities": 1,
+  "operatorTotalExecutionIdentities": 13,
+  "identityStatus": "PASS",
+  "cases": [
+    {
+      "file": "managed-clients.spec.ts",
+      "title": "managed client code opens only assigned canonical games with the native custom host and display",
+      "project": "chromium"
+    },
+    {
+      "file": "managed-clients.spec.ts",
+      "title": "managed client code opens only assigned canonical games with the native custom host and display",
+      "project": "webkit"
+    },
+    {
+      "file": "package-runtime-load.spec.ts",
+      "title": "concurrent package displays keep authoritative pause, results and reconnect",
+      "project": "chromium"
+    },
+    {
+      "file": "package-runtime-load.spec.ts",
+      "title": "bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room",
+      "project": "chromium"
+    },
+    {
+      "file": "package-runtime-load.spec.ts",
+      "title": "concurrent package displays keep authoritative pause, results and reconnect",
+      "project": "webkit"
+    },
+    {
+      "file": "package-runtime-load.spec.ts",
+      "title": "bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room",
+      "project": "webkit"
+    },
+    {
+      "file": "package-runtime.spec.ts",
+      "title": "declarative package previews decoded private assets before installation",
+      "project": "chromium"
+    },
+    {
+      "file": "package-runtime.spec.ts",
+      "title": "one-file complete React installation without review, independent layouts, live core and sandbox boundary",
+      "project": "chromium"
+    },
+    {
+      "file": "package-runtime.spec.ts",
+      "title": "networkless builder rejects unapproved dependencies and executable import tricks",
+      "project": "chromium"
+    },
+    {
+      "file": "package-runtime.spec.ts",
+      "title": "declarative package previews decoded private assets before installation",
+      "project": "webkit"
+    },
+    {
+      "file": "package-runtime.spec.ts",
+      "title": "one-file complete React installation without review, independent layouts, live core and sandbox boundary",
+      "project": "webkit"
+    },
+    {
+      "file": "package-runtime.spec.ts",
+      "title": "networkless builder rejects unapproved dependencies and executable import tricks",
+      "project": "webkit"
+    }
+  ],
+  "configDirectoryCleaned": "/evidence/package-staging-tql-product-discovery-a4a32f0e"
+}

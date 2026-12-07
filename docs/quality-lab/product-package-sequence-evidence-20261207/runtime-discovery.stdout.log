@@ -1,0 +1,14 @@
+Listing tests:
+  [chromium] › managed-clients.spec.ts:117:1 › managed client code opens only assigned canonical games with the native custom host and display
+  [chromium] › package-runtime-load.spec.ts:26:1 › concurrent package displays keep authoritative pause, results and reconnect
+  [chromium] › package-runtime-load.spec.ts:220:1 › bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room
+  [chromium] › package-runtime.spec.ts:33:1 › declarative package previews decoded private assets before installation
+  [chromium] › package-runtime.spec.ts:160:1 › one-file complete React installation without review, independent layouts, live core and sandbox boundary
+  [chromium] › package-runtime.spec.ts:646:1 › networkless builder rejects unapproved dependencies and executable import tricks
+  [webkit] › managed-clients.spec.ts:117:1 › managed client code opens only assigned canonical games with the native custom host and display
+  [webkit] › package-runtime-load.spec.ts:26:1 › concurrent package displays keep authoritative pause, results and reconnect
+  [webkit] › package-runtime-load.spec.ts:220:1 › bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room
+  [webkit] › package-runtime.spec.ts:33:1 › declarative package previews decoded private assets before installation
+  [webkit] › package-runtime.spec.ts:160:1 › one-file complete React installation without review, independent layouts, live core and sandbox boundary
+  [webkit] › package-runtime.spec.ts:646:1 › networkless builder rejects unapproved dependencies and executable import tricks
+Total: 12 tests in 3 files

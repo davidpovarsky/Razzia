@@ -1,0 +1,31 @@
+{
+  "scope": "Exact selected original Asana fields, read with full notes/comments. Other customer-specific comments are not copied.",
+  "tasks": [
+    {
+      "gid": "1221142426876881",
+      "name": "P0 | Tadazz Lobby — מצבי הצטרפות, רשימה חיה/רשומה ואנימציית התחברות בכל הערכות",
+      "modifiedAt": "2026-12-06T19:05:35.887Z",
+      "notes": "ביצוע מאושר 03.12.2026. Preview נשאר הדגמה בלבד. השלם: בחירה טלפון/QR/שניהם; הגדרה נפרדת להצגת מחוברים, כל הרשומים מראש או הסתרת שמות; חיבור אמת בין מזהי roster לבין תצוגת ה-host/projector בכל ערכות הנושא, כולל Family Mix-Up, Classic, שאר שמונת המשחקים; אנימציה עדינה בעת שינוי disconnected->connected בלבד ולא בטעינה ראשונה/חיבור מחדש, כיבוד reduced-motion; ללא הבהוב רקע או חשיפת טלפונים/פרטים פרטיים; בדיקות join/reconnect/guest/security/accessibility, QA חזותית ופריסה בטוחה עם rollback. אין לעקוף תנאי קבלה; לתעד commits, test IDs וראיות ייצור. שלב ראשון בענף מבודד על development-server. Heartbeat conversation conv-11eeaeeb2a1a4c7d8d4736d9d69f692b.",
+      "selectedComments": [
+        {
+          "gid": "1221201809281836",
+          "createdAt": "2026-12-06T18:02:34.385Z",
+          "text": "06.12.2026 — מיזוג תיקוני ההצטרפות שאושרו לענף integration/tadazz-next-20261206 בוצע ואומת מול GitHub: cb60c6e77d504e1670115d0b39884d2252daa953 (מיזוג a7a327e8 כולל 6ecb2806, feca4c2d, 893c1fd9, תוך שמירת 62b44c73 של ערכות החגיגות). מספרים גדולים בטור, PIN ממורכז בצבע מובחן, כתובת רק אם web מופעל, רקע זהה בכל מצב, מספר מקומי עם 0 במקום קידומת במדינה יחידה וקידומות בשתי מדינות. 196/196 בדיקות Chromium על 29 ערכות מובנות (ספירה לפי receipt), 124/124 unit, TypeScript extensions PASS, native preview build + --verify-manifest PASS. כל הנתונים סינתטיים; עדיין לא בוצעה פריסה לייצור או בדיקת PSTN חי במסגרת מיזוג זה. משאירים את המשימה פתוחה עד הקבלה החיה. Heartbeat conv-01785df2539947f6baf85ae4489679e2. המשך בדיקת ענפים נוספים מתבצע בנפרד."
+        }
+      ]
+    },
+    {
+      "gid": "1221151734956951",
+      "name": "P0 — הצגת קוד חדר (PIN) כברירת מחדל בכל המשחקים",
+      "modifiedAt": "2026-12-06T12:16:47.045Z",
+      "notes": "דרישת בעלת המוצר: Show room PIN מופעל כברירת מחדל בכל משחק חדש וקיים שבו לא נקבעה העדפה מפורשת. כאשר משתמשים במספר טלפון משותף הדורש קוד חדר, חובה להציג את ה-PIN גם אם ההגדרה הישנה כבויה; אין לאפשר הסתרתו במצב זה. להציג מתחת למספר הטלפון באופן ברור, בכל ערכות הנושא, במסך המארח והקהל. לסנכרן ברירות מחדל, checkbox בהגדרות How players join, הקרנת מצב השרת ו-renderer. במשחק חני נמצא showPin=false; המשתמשת מצאה את הבורר. לבדוק בפועל חיוג ישראלי ובריטי והזנת הקוד, ולא להסתפק בהצגת הקוד. לשמור על משחקים פעילים ולא לדרוס שינויים מקבילים. לא לסמן הושלם עד אימות ופריסה.\n\nעדכון דחוף נוסף — בדיקת המשתמשת 4.12.2026: המשתמשת מצאה את האפשרות Show room PIN, אך מבקשת שה-PIN יוצג כברירת מחדל בכל המשחקים, גם בהצטרפות טלפונית בלבד. כאשר קוד נדרש עבור מספר משותף, הצגתו חובה גם אם ערך ישן כבוי. דיווח קודם: חיוג למספר הישראלי לא הביא למשחק. בדיקת קבלה חייבת לכלול את החיוג והניתוב בפועל לקוד החדר הנכון, בשני האזורים, לא להסתפק בתיקון תצוגה. לתאם עם משימת תיקוני חני https://app.asana.com/0/0/1221150885678999. להשאיר פתוח עד פריסה ואימות."
+    }
+  ],
+  "supportingImplementation": {
+    "unifiedLobbyCommit": "0177a017b6a3c048ca2bc9aee732b7bcb96ffc36",
+    "approvedOwnerIntegration": "893c1fd98c5303cf55056fea8c22a6fa8252cb3b",
+    "precedentTestCorrection": "51f03877715f612a17964723f1540f19023d7b4e"
+  },
+  "inference": "The owner requires common live joining and actual PIN presentation across themes. The approved unified-lobby implementation assigns that phase to the platform, including installed packages. The sequence case must accept the platform lobby and still require the original package renderer after Start.",
+  "retrievedAt": "2026-12-07T02:17:00.670507+00:00"
+}
