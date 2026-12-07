@@ -196,11 +196,14 @@ and is retained explicitly as `HARNESS_TIMEOUT`.
 
 ## CI continuation
 
-A separate functional CI wrapper is being validated around the unchanged
-reviewed 20/250 driver. It will require exact candidate and source hashes,
-all original personal and durable scoring oracles, phase/host metrics,
-and a real isolated 20-client known-score fault that the original driver
-must reject. Empty evidence, resource holds and partial runs cannot pass.
+The separate [functional CI wrapper](socket-load-ci.md) was implemented as
+f61dabd43c3c083e7ce0294d01beae80c6887ebe and passed local validation around the
+unchanged reviewed 20/250 driver. It requires exact candidate and source
+hashes, all original personal and durable scoring oracles, phase/host metrics,
+and a real isolated 20-client known-score fault. The original driver rejected
+the actual injected score501 against expected500, and the source was
+restored exactly. Empty evidence, resource holds and partial runs cannot
+pass. The initial local port-collision failure is retained separately.
 
 Its gate is explicitly about original protocol functionality. The full
 50/100-seat matrix, five-room exercise, long soak, numeric latency budget,

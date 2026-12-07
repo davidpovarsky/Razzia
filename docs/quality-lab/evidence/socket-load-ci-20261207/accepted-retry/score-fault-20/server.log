@@ -1,0 +1,62 @@
+Game cleanup task started
+Isolated site QA server ready
+New game created: 701979 subject: SYNTHETIC TQL load room 0
+Game 01a24e04-5c52-7574-ad0a-e8c28f6e8ea3 added. Total games: 1
+Game 01a24e04-5c52-7574-ad0a-e8c28f6e8ea3 marked as empty. Total empty games: 1
+A user connected: socketId: 8UMcZ9_6SanRecieAAAA, clientId: 01a24e04-5bd0-74fb-9acb-fba79895c12b
+Game 01a24e04-5c52-7574-ad0a-e8c28f6e8ea3 reactivated. Remaining empty games: 0
+Manager reconnected to game 701979
+New game created: 064501 subject: SYNTHETIC TQL load room 1
+Game 01a24e04-5cb3-7239-a386-1fce91823893 added. Total games: 2
+Game 01a24e04-5cb3-7239-a386-1fce91823893 marked as empty. Total empty games: 1
+A user connected: socketId: pXLcx9KBJ38Cljv8AAAB, clientId: 01a24e04-5c94-74b2-b27f-d12097e3b680
+Game 01a24e04-5cb3-7239-a386-1fce91823893 reactivated. Remaining empty games: 0
+Manager reconnected to game 064501
+A user connected: socketId: 0BXBG0J9J_h2ljE_AAAC, clientId: 01a24e04-5cd9-7135-8acb-7b2a29d7fb35
+A user connected: socketId: SXQVD-x9OFfoo1geAAAD, clientId: 01a24e04-5cd7-733b-b08d-1cfc86febc84
+A user connected: socketId: 1MaxVFaToBIPCLU6AAAE, clientId: 01a24e04-5cda-7058-8598-d490dd2f884c
+A user connected: socketId: XmouoT6vLUJZfzzhAAAF, clientId: 01a24e04-5cdc-77b6-97d7-790b6b437936
+A user connected: socketId: UKoU-IYucZjxsAQ4AAAG, clientId: 01a24e04-5cf3-7788-9024-94cbac438285
+A user connected: socketId: 1won7vr9BE2_YW5DAAAH, clientId: 01a24e04-5cf7-72f1-b6e5-1cab7a3fdcb6
+A user connected: socketId: hgVQ2Az7uVIwW8IgAAAI, clientId: 01a24e04-5d06-753f-8ae9-ba467bc4ffdc
+A user connected: socketId: wPTbT6ygYAAttyODAAAJ, clientId: 01a24e04-5d22-71f5-af80-ce316722cbc2
+A user connected: socketId: Qichk2dfXITMYW5DAAAK, clientId: 01a24e04-5cd5-72a2-86e2-6169f553978e
+A user connected: socketId: GRiTTCJ5fndD8hTHAAAL, clientId: 01a24e04-5d2b-7397-9f5c-c34bd8e6c5fd
+A user connected: socketId: wgVmsAjHj39Z_WBCAAAM, clientId: 01a24e04-5dbe-736b-a6fd-f7d1537a931e
+A user connected: socketId: OeqZgZQah44uLd1GAAAN, clientId: 01a24e04-5dbf-754a-8a3c-62828f9bf533
+A user connected: socketId: _xtY02ub9ymYjBT5AAAO, clientId: 01a24e04-5dc1-7128-abf3-2eed9df1436c
+A user connected: socketId: Wn0-G6OgrvhmloZ0AAAP, clientId: 01a24e04-5dc2-7682-b99e-d2806e809c0d
+A user connected: socketId: y6BB_IUzhdC6sbuhAAAQ, clientId: 01a24e04-5dc3-71f7-acf2-b058b69cf353
+A user connected: socketId: Xd5wiTp3deE6fnKKAAAR, clientId: 01a24e04-5dc4-7126-9f1a-59560e17479e
+A user connected: socketId: 89DfZog3NxQ7rsfpAAAS, clientId: 01a24e04-5dc5-70e5-b903-e008ce1059a4
+A user connected: socketId: XqhYkxxO7BYUu9BzAAAT, clientId: 01a24e04-5dc6-77c6-919f-5de5786d7e95
+A user connected: socketId: -7OkGvInrs3_Y7LmAAAU, clientId: 01a24e04-5dc6-77c6-919f-607ecfb556ea
+A user connected: socketId: 2FyHSdxsdQBAhiCfAAAV, clientId: 01a24e04-5dc7-7449-8db8-bd7c9649c44a
+Manager reconnected to game 701979
+Manager reconnected to game 064501
+A user disconnected : 8UMcZ9_6SanRecieAAAA
+Manager disconnected from game 701979
+Game 01a24e04-5c52-7574-ad0a-e8c28f6e8ea3 marked as empty. Total empty games: 1
+A user disconnected : pXLcx9KBJ38Cljv8AAAB
+Manager disconnected from game 064501
+Game 01a24e04-5cb3-7239-a386-1fce91823893 marked as empty. Total empty games: 2
+A user disconnected : SXQVD-x9OFfoo1geAAAD
+A user disconnected : 0BXBG0J9J_h2ljE_AAAC
+A user disconnected : 1MaxVFaToBIPCLU6AAAE
+A user disconnected : XmouoT6vLUJZfzzhAAAF
+A user disconnected : UKoU-IYucZjxsAQ4AAAG
+A user disconnected : 1won7vr9BE2_YW5DAAAH
+A user disconnected : hgVQ2Az7uVIwW8IgAAAI
+A user disconnected : wPTbT6ygYAAttyODAAAJ
+A user disconnected : Qichk2dfXITMYW5DAAAK
+A user disconnected : GRiTTCJ5fndD8hTHAAAL
+A user disconnected : wgVmsAjHj39Z_WBCAAAM
+A user disconnected : OeqZgZQah44uLd1GAAAN
+A user disconnected : _xtY02ub9ymYjBT5AAAO
+A user disconnected : Wn0-G6OgrvhmloZ0AAAP
+A user disconnected : y6BB_IUzhdC6sbuhAAAQ
+A user disconnected : Xd5wiTp3deE6fnKKAAAR
+A user disconnected : 89DfZog3NxQ7rsfpAAAS
+A user disconnected : XqhYkxxO7BYUu9BzAAAT
+A user disconnected : -7OkGvInrs3_Y7LmAAAU
+A user disconnected : 2FyHSdxsdQBAhiCfAAAV
