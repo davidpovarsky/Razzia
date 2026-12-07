@@ -746,6 +746,7 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
 
 export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
+  const big12 = useOptionalShowTheme()?.definition.id === "the-big-12"
   const allTeams = data.teams ?? []
   const page = Math.max(0, data.page ?? 0)
   const visibleTeams =
@@ -762,6 +763,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       style={{ position: "absolute", inset: 0 }}
       data-total-entries={allTeams.length}
       data-reveal-from-rank={data.revealFromRank}
+      data-big12-podium={big12 && data.revealFromRank === 3 ? "" : undefined}
     >
       <header className="leader-head">
         <h2 data-studio-element="title">
@@ -778,6 +780,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               className="team-row tz-leader-row"
               key={team.id ?? rank}
               data-id={team.id ?? String(rank)}
+              data-place={rank}
             >
               <div className="team-rank tz-rank">{id2(rank)}</div>
               <div
@@ -793,9 +796,24 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               >
                 {team.icon || team.name[0] || ""}
               </div>
-              <div className="team-name tz-team-name">{team.name}</div>
+              {big12 ? (
+                <StageFitText
+                  as="div"
+                  className="team-name tz-team-name"
+                  text={team.name}
+                  minFontSize={24}
+                />
+              ) : (
+                <div className="team-name tz-team-name">{team.name}</div>
+              )}
               <div className="team-score tz-team-score">
-                {team.score}
+                {data.revealFromRank ? (
+                  <span className="tz-rolling-score" data-score={team.score}>
+                    {team.score.toLocaleString()}
+                  </span>
+                ) : (
+                  team.score
+                )}
                 <small>{tx.points}</small>
               </div>
             </div>

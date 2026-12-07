@@ -55,6 +55,11 @@ interface AnimOptions {
   easing?: string
   iterations?: number
 }
+interface RollingScore {
+  node: HTMLElement
+  target: number
+  animation: Animation
+}
 const raf = (cb: FrameRequestCallback) => requestAnimationFrame(cb)
 const ease = (p: number) => Math.max(0, Math.min(1, p))
 const seededRandom = (initialSeed: number) => {
@@ -1356,19 +1361,41 @@ export class TadazzV4Motion {
     }
     const rows = all(root, ".team-row")
     const bottomUp = Boolean(query(root, "[data-reveal-from-rank]"))
+    const podium = Boolean(query(root, "[data-big12-podium]"))
+    const timing = bottomUp
+      ? familyLeaderboardReveal([rows.length]).pages[0]
+      : undefined
+    const runningScores: RollingScore[] = []
     rows.forEach((row, i) => {
+      const roll = timing?.rows[i]
       this.animate(
         row,
         [
-          { opacity: 0, transform: "translate3d(-190px,45px,0) scale(.96)" },
+          {
+            opacity: 0,
+            transform: podium
+              ? "translateY(80px) scale(.96)"
+              : "translate3d(-190px,45px,0) scale(.96)",
+          },
           { opacity: 1, transform: "none" },
         ],
         {
-          duration: 1100,
-          delay: 270 + (bottomUp ? rows.length - 1 - i : i) * 180,
+          duration: roll?.entryMs ?? 1100,
+          delay: roll?.delayMs ?? 270 + i * 180,
         },
       )
+      if (roll) {
+        const value = query(row, ".tz-rolling-score")
+        this.startRollingScore(
+          value,
+          value?.dataset.score,
+          roll.delayMs,
+          roll.rollMs,
+          runningScores,
+        )
+      }
     })
+    this.paintRollingScores(runningScores)
   }
 
   private familyLeaderboard(pages: HTMLElement[]) {
@@ -1377,12 +1404,7 @@ export class TadazzV4Motion {
     const plan = familyLeaderboardReveal(
       rows.map((pageRows) => pageRows.length),
     )
-    const runningScores: Array<{
-      node: HTMLElement
-      target: number
-      animation: Animation
-    }> = []
-    const { token } = this
+    const runningScores: RollingScore[] = []
     const visible = { opacity: 1, visibility: "visible" }
     const hidden = { opacity: 0, visibility: "hidden" }
     pages.forEach((page, index) => {
@@ -1423,33 +1445,13 @@ export class TadazzV4Motion {
           { duration: entryMs, delay: delayMs },
         )
         const value = query(row, ".fm-score-value")
-        const rawScore = value?.dataset.fmScore
-        const target = Number(rawScore)
-        if (value && rawScore !== undefined && Number.isFinite(target)) {
-          const finalText = target.toLocaleString()
-          const settle = () => {
-            value.textContent = finalText
-          }
-          this.finalizers.push(settle)
-          const animation = this.animate(
-            value,
-            [{ transform: "translateY(0.22em)" }, { transform: "none" }],
-            {
-              duration: rollMs,
-              delay: delayMs,
-              easing: "cubic-bezier(.2,.7,.3,1)",
-            },
-          )
-          if (animation) {
-            value.textContent = "0"
-            runningScores.push({ node: value, target, animation })
-            void animation.finished
-              .then(() => {
-                if (token === this.token) settle()
-              })
-              .catch(() => undefined)
-          }
-        }
+        this.startRollingScore(
+          value,
+          value?.dataset.fmScore,
+          delayMs,
+          rollMs,
+          runningScores,
+        )
         if (row.classList.contains("fm-first")) {
           this.animate(
             query(row, ".fm-rank"),
@@ -1466,6 +1468,42 @@ export class TadazzV4Motion {
         }
       })
     })
+    this.paintRollingScores(runningScores)
+  }
+
+  private startRollingScore(
+    node: HTMLElement | null,
+    rawScore: string | undefined,
+    delay: number,
+    duration: number,
+    runningScores: RollingScore[],
+  ) {
+    const target = Number(rawScore)
+    if (this.config.reducedMotion || !node || !Number.isFinite(target)) return
+
+    const animation = this.animate(
+      node,
+      [{ transform: "translateY(0.22em)" }, { transform: "none" }],
+      { duration, delay, easing: "cubic-bezier(.2,.7,.3,1)" },
+    )
+    if (!animation) return
+
+    const { token } = this
+    const settle = () => {
+      node.textContent = target.toLocaleString()
+    }
+    this.finalizers.push(settle)
+    node.textContent = "0"
+    runningScores.push({ node, target, animation })
+    void animation.finished
+      .then(() => {
+        if (token === this.token) settle()
+      })
+      .catch(() => undefined)
+  }
+
+  private paintRollingScores(runningScores: RollingScore[]) {
+    const { token } = this
     const paint = () => {
       if (token !== this.token) return
       let running = false
