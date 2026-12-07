@@ -427,11 +427,12 @@ export async function verifyWorkspaceControls({
         await title.fill(`${originalTitle} unsaved`)
         await title.press("Escape")
         await panel.waitFor({ state: "hidden" })
-        assert.equal(
-          await child.evaluate(() =>
-            document.activeElement?.getAttribute("data-testid"),
-          ),
+        // The shared workspace restores focus after the closed state commits.
+        await child.waitForFunction(
+          (target) =>
+            document.activeElement?.getAttribute("data-testid") === target,
           `editor-panel-toggle-${id}`,
+          { timeout: 1500 },
         )
         await toggle.click()
         await panel.waitFor({ state: "visible" })
@@ -453,11 +454,11 @@ export async function verifyWorkspaceControls({
 
       await iframe.getByTestId(`editor-panel-close-${id}`).press("Escape")
       await panel.waitFor({ state: "hidden" })
-      assert.equal(
-        await child.evaluate(() =>
-          document.activeElement?.getAttribute("data-testid"),
-        ),
+      await child.waitForFunction(
+        (target) =>
+          document.activeElement?.getAttribute("data-testid") === target,
         `editor-panel-toggle-${id}`,
+        { timeout: 1500 },
       )
     }
 
