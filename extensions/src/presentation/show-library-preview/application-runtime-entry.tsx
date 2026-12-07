@@ -8,7 +8,7 @@ import {
   type ApplicationPreviewFrame,
 } from "../../core/show-library/application-preview-schema"
 import { ApplicationPreviewStage } from "./application-preview-stage"
-import { applicationPackagePreviewSchema } from "../../core/show-library/application-package-preview"
+import { applicationThemePreviewContextSchema } from "../../core/show-library/application-package-preview"
 import "../legacy-effects.css"
 import "@fontsource-variable/rubik/wght.css"
 import { acquireNativePreviewFonts } from "./native-fonts"
@@ -128,7 +128,9 @@ export function mount(
                 raw.packageContext === previousPackageContext &&
                 Object.isFrozen(raw.packageContext)
                   ? requireLibraryValue(parsedPackageContext)
-                  : applicationPackagePreviewSchema.parse(raw.packageContext),
+                  : applicationThemePreviewContextSchema.parse(
+                      raw.packageContext,
+                    ),
             }),
       }
       previousShow = raw.show

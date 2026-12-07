@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-07T22:04:20.794Z",
+  "at": "2026-12-07T22:39:30.747Z",
   "status": "passed",
   "scope": "Isolated compiled native preview, manager desktop and player portrait; one mounted show; not a live production room.",
   "renderer": [
     {
       "name": "renderer.mjs",
-      "bytes": 3337459,
-      "sha256": "72dc1d46ad45020f6c457d1e3ce294d778de9e97df444d1c54f0781795f2a5a5"
+      "bytes": 3340190,
+      "sha256": "0180eab824dc5a17187e8b55c211ccb0b27299a4bccf54eef161267f9803b64d"
     },
     {
       "name": "renderer.css",
@@ -66,7 +66,7 @@
     },
     {
       "name": "manager-6-family-mixup.png",
-      "sha256": "d6e9d31635378abfced17d6eeaaab1a3cff1b95fc852a72f7216f7eb0cbd7979"
+      "sha256": "f139d0c94b8c4ef643f23b8e5432c3902edcbf026f76c83469447ba47e16efd0"
     },
     {
       "name": "manager-7-tadazz-classic.png",
@@ -86,7 +86,7 @@
     },
     {
       "name": "player-11-royal-quiz.png",
-      "sha256": "7b04bb719e086ea29c126080b1566a00cd95af0e5e4700a459164c1527aaafad"
+      "sha256": "5e6e63262e409e0a39a5954ae439cda6d17c273acdcc042fa4cbb93e41ee7d8e"
     },
     {
       "name": "player-12-family-mixup.png",
@@ -94,7 +94,7 @@
     },
     {
       "name": "player-13-tadazz-classic.png",
-      "sha256": "e5dfd46743922e989f50c320154aa7bbb02233f68ceb02ace0e70f88d8018e8e"
+      "sha256": "24ba764facd005a779b6fe09cba705cb5fca3183ec83ac55f87e913f8ba5296d"
     },
     {
       "name": "player-14-family-mixup.png",

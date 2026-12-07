@@ -40,7 +40,10 @@ export function createManagedClientPreviewProvider(clientId: string) {
         const result = await clientRequest<{
           pin: unknown
           appearance: unknown
-        }>(`${path}/appearance`, { signal })
+        }>(
+          `${path}/appearance?pin=${encodeURIComponent(JSON.stringify(pin))}`,
+          { signal },
+        )
         const actualPin = applicationCompositionPinSchema.parse(result.pin)
         if (JSON.stringify(actualPin) !== JSON.stringify(pin)) {
           throw new SiteApiError(409, "preview-composition-changed")

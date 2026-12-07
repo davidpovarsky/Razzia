@@ -107,6 +107,7 @@ function CatalogueContent() {
               locale={catalogue.locale}
               themeRegistry={catalogue.themeRegistry}
               appearance={catalogue.appearance}
+              appearances={catalogue.appearances}
               packageContext={catalogue.packageContext}
               admission={catalogue.admission}
               phase={q ? phase : undefined}
@@ -132,6 +133,7 @@ function CatalogueContent() {
                     locale={catalogue.locale}
                     themeRegistry={catalogue.themeRegistry}
                     appearance={catalogue.appearance}
+                    appearances={catalogue.appearances}
                     packageContext={catalogue.packageContext}
                     admission={catalogue.admission}
                     title={labelForKind(sample.kind)}

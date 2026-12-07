@@ -138,7 +138,7 @@ function getManagerAuthHeaders(
 export const StudioSceneEditor = () => {
   const { t, i18n } = useTranslation()
   const registry = useInstalledThemeCatalog()
-  const { themeRegistry, appearance, packageContext, admission } =
+  const { themeRegistry, appearance, appearances, packageContext, admission } =
     useStudioPreviewSource()
   const {
     selectedTimelineItem,
@@ -3043,6 +3043,7 @@ export const StudioSceneEditor = () => {
                     source={authoredSource}
                     themeRegistry={themeRegistry}
                     appearance={appearance}
+                    appearances={appearances}
                     packageContext={packageContext}
                     authoredKey={authoredKey}
                     phase={scene.kind}

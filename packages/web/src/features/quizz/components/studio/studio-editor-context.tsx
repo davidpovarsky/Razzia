@@ -17,6 +17,7 @@ import {
   isLegacyShowRollback,
   resolveShowTheme,
   resolveSequenceTheme,
+  sequenceAppearanceReferences,
   upgradeLegacyExtrasToV2,
 } from "@razzia/extensions/core"
 import { resolveThemeAnimationPreset } from "@razzia/extensions/presentation"
@@ -1457,6 +1458,9 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
               defaults,
               item.questionId,
               newQId,
+              sequenceAppearanceReferences(defaults, currentTimeline).some(
+                (entry) => entry.composition,
+              ),
             ),
           })
         }
@@ -1522,6 +1526,9 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             defaults,
             item.sceneId,
             newSceneId,
+            sequenceAppearanceReferences(defaults, currentTimeline).some(
+              (entry) => entry.composition,
+            ),
           ),
         })
       }

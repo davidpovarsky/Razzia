@@ -1,5 +1,4 @@
 import { lazy, Suspense, useState } from "react"
-import toast from "react-hot-toast"
 import { ChevronDown, Palette, SlidersHorizontal, Volume2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import {
@@ -11,7 +10,6 @@ import {
   resolveShowTheme,
   preserveCompatibleThemeAudio,
   showThemeText,
-  supportsThemeSequence,
   type ShowThemeSelection,
   type ThemeOverrides,
   type ThemeInheritance,
@@ -93,21 +91,6 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     next: ShowThemeSelection,
     composition?: ApplicationCompositionPin,
   ) => {
-    if (
-      timeline.some(
-        (item) =>
-          item.themeAssignment?.round !== undefined ||
-          item.themeAssignment?.card !== undefined,
-      ) &&
-      !supportsThemeSequence({ showTheme: next, showComposition: composition })
-    ) {
-      toast.error(
-        i18n.dir() === "rtl"
-          ? "יש להסיר את בחירות הערכה המקומיות לפני בחירת ערכת חבילה או קומפוזיציה."
-          : "Remove local theme selections before choosing a package or composition.",
-      )
-      return false
-    }
     const history = defaults.themeHistory ?? []
     const archived = history.filter(
       (item) =>
@@ -134,7 +117,13 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     updateDefaults({
       showTheme: nextSelection,
       showComposition: composition,
-      showCompositionScopeAliases: undefined,
+      showCompositionScopeAliases: timeline.some((item) =>
+        [item.themeAssignment?.round, item.themeAssignment?.card].some(
+          (choice) => typeof choice === "object" && choice.composition,
+        ),
+      )
+        ? defaults.showCompositionScopeAliases
+        : undefined,
       motionKit: undefined,
       themeHistory: defaults.showTheme
         ? [...archived, structuredClone(selected)]

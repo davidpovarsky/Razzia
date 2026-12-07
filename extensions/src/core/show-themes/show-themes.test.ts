@@ -20,8 +20,13 @@ const selection = createDefaultShowTheme()
 
 describe("show theme manifest and immutable registry", () => {
   it("registers one real complete Classic with verified bundled asset hashes", () => {
-    expect(showThemeRegistry.list()).toHaveLength(27)
-    expect(showThemeRegistry.listLatest()).toHaveLength(20)
+    const definitions = showThemeRegistry.list()
+    expect(
+      new Set(definitions.map((theme) => `${theme.id}@${theme.version}`)).size,
+    ).toBe(definitions.length)
+    expect(showThemeRegistry.listLatest().length).toBe(
+      new Set(definitions.map((theme) => theme.id)).size,
+    )
     const definition = showThemeRegistry.classic()
     expect(Object.keys(definition.slots)).toHaveLength(15)
     expect(Object.keys(definition.audioEvents)).toHaveLength(16)
@@ -106,8 +111,12 @@ describe("show theme manifest and immutable registry", () => {
     })
     expect(resolved.definition.id).toBe("test-client")
     expect(resolved.slots.question.id).toBe("test-client.question.default")
-    expect(showThemeRegistry.list()).toHaveLength(27)
-    expect(showThemeRegistry.listLatest()).toHaveLength(20)
+    expect(
+      showThemeRegistry.get(synthetic.id, synthetic.version),
+    ).toBeUndefined()
+    expect(
+      showThemeRegistry.listLatest().some((entry) => entry.id === synthetic.id),
+    ).toBe(false)
   })
 })
 
@@ -198,10 +207,7 @@ describe("safe deterministic theme resolution", () => {
     expect(result.slots.question.id).toBe("tadazz-classic.question.default")
     expect(result.slots.question.mediaUrl).toBeUndefined()
     expect(result.diagnostics.map((d) => d.code)).toEqual(
-      expect.arrayContaining([
-        "invalid-variant",
-        "disallowed-media",
-      ]),
+      expect.arrayContaining(["invalid-variant", "disallowed-media"]),
     )
   })
 

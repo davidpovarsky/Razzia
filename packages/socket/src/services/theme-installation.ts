@@ -21,6 +21,13 @@ import {
 } from "@razzia/extensions/server"
 import {
   applicationCompositionPinSchema,
+  hasThemeSequence,
+  sequenceAppearanceReferences,
+  themeSelectionKey,
+  compositionSelectionKey,
+  showThemeRegistry,
+  type AnyQuizExtras,
+  isQuizExtrasV2,
   type ShowThemeDefinition,
 } from "@razzia/extensions/core"
 import { resolveConfigRoot } from "./config-scope"
@@ -311,4 +318,45 @@ export async function readThemePreviewMedia(ticket: string, name: string) {
     name,
     value.revision,
   )
+}
+
+/** Resolve every pinned choice from the room's content owner before allocating a
+ * room or billing grant. Never let a timeline reference grant package access. */
+export function admitRoomThemeSequence(
+  ownerId: string,
+  extras: AnyQuizExtras | null,
+  title: string,
+) {
+  const definitions = new Map<string, ShowThemeDefinition>()
+  const compositions = new Map<
+    string,
+    NonNullable<ReturnType<typeof publishedCompositionForPin>>
+  >()
+  if (!extras || !isQuizExtrasV2(extras) || !hasThemeSequence(extras.timeline))
+    return { definitions: [], compositions }
+  for (const { selection, composition } of sequenceAppearanceReferences(
+    extras.defaults,
+    extras.timeline,
+  )) {
+    if (!selection) continue
+    const builtIn = showThemeRegistry.get(selection.id, selection.version)
+    const definition = builtIn ?? installedThemeForSelection(ownerId, selection)
+    if (!definition)
+      throw new ThemeInstallationError("Selected theme unavailable", 409)
+    if (!builtIn) definitions.set(themeSelectionKey(definition), definition)
+    if (composition) {
+      const published = publishedCompositionForPin(ownerId, composition, title)
+      if (
+        !published ||
+        published.document.selection.id !== selection.id ||
+        published.document.selection.version !== selection.version
+      )
+        throw new ThemeInstallationError(
+          "Selected composition unavailable",
+          409,
+        )
+      compositions.set(compositionSelectionKey(composition), published)
+    }
+  }
+  return { definitions: [...definitions.values()], compositions }
 }

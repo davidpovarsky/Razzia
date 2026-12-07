@@ -21,6 +21,8 @@ import {
   resolveThemeBackdrop,
 } from "../../core/show-themes/resolve"
 import type { CueId } from "../../core/constants"
+import { resolveSequenceTheme } from "../../core/show-themes/sequence"
+import { previewRuntimeUrl } from "../../core/show-library/application-package-preview"
 import { createDefaultShowTheme } from "../../core/show-themes/selection"
 import { ThemeSandboxHost } from "../package-runtime/ThemeSandboxHost"
 import {
@@ -83,21 +85,24 @@ export function PackageApplicationPreviewStage({
   const phase =
     frame.stagePhase ??
     applicationChapterPhase(chapter?.phase ?? "question", frame.role)
+  const activeSelection = useMemo(
+    () =>
+      resolveSequenceTheme(
+        frame.show.defaults,
+        frame.show.cards,
+        frame.stagePhase ? -1 : (chapter?.cardIndex ?? -1),
+      ),
+    [frame.show, frame.stagePhase, chapter?.cardIndex],
+  )
   const theme = useMemo(
     () =>
       resolveShowTheme({
-        selection: frame.show.defaults?.showTheme,
+        selection: activeSelection,
         scope: frame.stagePhase ? undefined : card?.themeOverrides,
         role: frame.role,
         registry,
       }),
-    [
-      frame.show.defaults?.showTheme,
-      frame.stagePhase,
-      card,
-      frame.role,
-      registry,
-    ],
+    [activeSelection, frame.stagePhase, card, frame.role, registry],
   )
   const labels = useMemo(
     () => previewNativeLabels(effectiveLocale),
@@ -112,14 +117,15 @@ export function PackageApplicationPreviewStage({
       ...frame.show,
       defaults: { ...frame.show.defaults, showTheme: createDefaultShowTheme() },
       cards: frame.show.cards.map(
-        ({ themeOverrides: _scope, ...item }) => item,
+        ({ themeOverrides: _scope, themeAssignment: _assignment, ...item }) =>
+          item,
       ),
     }),
     [frame.show],
   )
   const callbacks = useRef({ onCommitted, onUnavailable })
   callbacks.current = { onCommitted, onUnavailable }
-  const runtimeUrl = context?.runtimeUrls[theme.definition.id]
+  const runtimeUrl = previewRuntimeUrl(context, theme.definition)
   const sandbox = theme.definition.kind === "sandboxed-react"
   const unsupportedQuestion =
     !frame.stagePhase &&
@@ -448,8 +454,18 @@ export function PackageApplicationPreviewStage({
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}
           data-preview-question-total={count}
-          data-preview-package={context.uploadId}
-          data-preview-build={context.buildDigest}
+          data-preview-package={
+            "kind" in context
+              ? context.receipts.find(
+                  (receipt) =>
+                    receipt.sourceDigest ===
+                      theme.definition.runtime?.sourceDigest &&
+                    receipt.buildDigest ===
+                      theme.definition.runtime?.buildDigest,
+                )?.uploadId
+              : context.uploadId
+          }
+          data-preview-build={theme.definition.runtime?.buildDigest}
           style={{
             ...showThemeStyle(theme),
             position: "relative",

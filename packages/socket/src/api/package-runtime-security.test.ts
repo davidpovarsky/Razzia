@@ -19,6 +19,8 @@ import { EVENTS } from "@razzia/common/constants"
 import {
   computeCanonicalBaseDigest,
   createDefaultQuizExtrasV2,
+  createDefaultShowTheme,
+  nativeBundleToAuthoredShow,
 } from "@razzia/extensions/core"
 import {
   issueRuntimeAccess,
@@ -34,6 +36,7 @@ import { closeAccountDb, getAccountDb } from "../services/account-db"
 import { withAccount } from "../services/account-scope"
 import { mintToken } from "../services/auth"
 import { getPath, getQuizzById, saveQuizz } from "../services/config"
+import { readStoredPreviewPackage } from "../services/stored-preview-package"
 import { launchNativeGame } from "../services/game-launch"
 import { setIo } from "../services/io"
 import {
@@ -105,7 +108,7 @@ function prepare(bytes: Buffer, bundle: Record<string, unknown> = {}) {
   return store.details(author, draft.uploadId)
 }
 
-async function roomFixture() {
+async function roomFixture(mixed = false) {
   const fixture = createPackageFixture("theme")
   const sibling = Buffer.from(
     fixture.files
@@ -168,7 +171,11 @@ async function roomFixture() {
   ])
   const game = await withAccount(owner, () => {
     mkdirSync(getPath("quizz"), { recursive: true })
-    const saved = saveQuizz(createQuizz([createQuestion()]))
+    const saved = saveQuizz(
+      createQuizz(
+        Array.from({ length: mixed ? 4 : 1 }, () => createQuestion()),
+      ),
+    )
     const quiz = getQuizzById(saved.id)
     const extras = createDefaultQuizExtrasV2(
       quiz.id,
@@ -180,6 +187,27 @@ async function roomFixture() {
       version: "1.0.0",
       legacyPolicy: "theme-defaults",
       overrides: {},
+    }
+    if (mixed) {
+      extras.defaults.showTheme = createDefaultShowTheme()
+      extras.timeline[1].themeAssignment = {
+        round: { id: selectedId, version: "1.0.0" },
+      }
+      extras.timeline[2].themeAssignment = {
+        card: { id: siblingId, version: "1.0.0" },
+      }
+      extras.timeline[3].themeAssignment = { round: "default" }
+      const preview = readStoredPreviewPackage(
+        owner,
+        nativeBundleToAuthoredShow({ quizz: quiz, extras }),
+        [],
+      )
+      expect(preview?.definitions.map((d) => d.id).sort()).toEqual(
+        [selectedId, siblingId].sort(),
+      )
+      expect(Object.keys(preview?.runtimeUrls ?? {}).sort()).toEqual(
+        [selectedId + "@1.0.0", siblingId + "@1.0.0"].sort(),
+      )
     }
     writeSidecar(getPath, quiz.id, extras)
 
@@ -245,6 +273,68 @@ afterEach(() => {
 afterAll(() => Registry.getInstance().stopCleanupTask())
 
 describe("room and package capability boundaries", () => {
+  it("switches between installed package themes in one authorized room and on reverse seeks", async () => {
+    const { game, receipt, runtime, privateName } = await roomFixture(true)
+    const session = game["extensionSession"]!
+    const pin = game.inviteCode
+    const roomId = game.gameId
+    const defaultId = createDefaultShowTheme().id
+    for (const index of [0, 1, 2, 3, 2, 1, 0]) {
+      expect(session.coordinator?.restoreQuestionPosition(index)).toBe(true)
+      session.onQuestionStart(index)
+      const id = [defaultId, selectedId, siblingId, defaultId][index]
+      for (const role of ["manager", "player"] as const) {
+        const state = session.getStateSnapshot(role, [])
+        expect(state.gameId).toBe(roomId)
+        expect(state.extras.defaults).toMatchObject({
+          showTheme: { id, version: "1.0.0" },
+        })
+        if (id === defaultId)
+          expect(state.extras.themeDefinitionJson).toBeUndefined()
+        else
+          expect(
+            JSON.parse(String(state.extras.themeDefinitionJson)),
+          ).toMatchObject({
+            id,
+            runtime: {
+              sourceDigest: receipt.sourceDigest,
+              buildDigest: receipt.buildDigest,
+            },
+          })
+      }
+      expect(game.inviteCode).toBe(pin)
+    }
+    for (const id of [selectedId, siblingId]) {
+      expect(
+        game.canViewRuntimeTheme(
+          receipt.sourceDigest,
+          id,
+          receipt.buildDigest!,
+        ),
+      ).toBe(true)
+      expect(
+        game.canViewRuntimeTheme(receipt.sourceDigest, id, "wrong-build"),
+      ).toBe(false)
+      const response = await request(runtime + id + "?roomId=" + roomId)
+      expect(response.status).toBe(200)
+      const url = new URL(((await response.json()) as { url: string }).url)
+      const access = readRuntimeAccess(
+        packageStore(),
+        url.searchParams.get("ticket")!,
+        packageRuntimeSecret(),
+      )
+      expect(Object.keys(access.bundle)).toEqual([id])
+    }
+    const display = await request("/api/games/" + roomId + "/display-media")
+    const cookie = display.headers
+      .getSetCookie()
+      .find((c) => c.startsWith("tdz_room="))!
+      .split(";")[0]
+    expect(
+      (await request("/api/media/raw/" + privateName, { cookie })).status,
+    ).toBe(404)
+  })
+
   it("keeps a public locked-room projector and its selected assets without admitting sibling themes", async () => {
     const { game, receipt, runtime, selectedEntry, imageName, privateName } =
       await roomFixture()

@@ -9,10 +9,7 @@ import {
   type TimelineItem,
 } from "../../core/studio-timeline-schema"
 import { sequenceThemeAssignmentSchema } from "../../core/show-themes/selection"
-import {
-  resolveSequenceTheme,
-  validateThemeSequence,
-} from "../../core/show-themes/sequence"
+import { resolveSequenceAppearance } from "../../core/show-themes/sequence"
 
 /** Materialize only the open editor's data into the native preview's JSON contract. */
 export function createEditorPreviewSnapshot(
@@ -83,7 +80,6 @@ export function createEditorPreviewSnapshot(
             .optional()
             .parse("defaults" in input ? input.defaults : undefined)
         : undefined
-      if (mixed && validateThemeSequence(defaults, sequence).length) return null
 
       const cards: Array<ReturnType<typeof authoredCardSchema.parse>> = []
       const contextTimeline: TimelineItem[] = []
@@ -102,15 +98,21 @@ export function createEditorPreviewSnapshot(
           card.data.kind === "survey"
         ) {
           const effective = mixed
-            ? resolveSequenceTheme(defaults, sequence, index)
+            ? resolveSequenceAppearance(defaults, sequence, index)
             : undefined
           cards.push(
             mixed
               ? {
                   ...card.data,
                   themeAssignment: {
-                    card: effective
-                      ? { id: effective.id, version: effective.version }
+                    card: effective?.selection
+                      ? {
+                          id: effective.selection.id,
+                          version: effective.selection.version,
+                          ...(effective.composition
+                            ? { composition: effective.composition }
+                            : {}),
+                        }
                       : "default",
                   },
                 }

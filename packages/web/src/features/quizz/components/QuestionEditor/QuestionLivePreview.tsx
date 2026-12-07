@@ -306,6 +306,7 @@ export function QuestionLivePreview({
     source: authoredSource,
     themeRegistry,
     appearance,
+    appearances,
     packageContext,
     admission,
   } = useStudioPreviewSource()
@@ -434,6 +435,7 @@ export function QuestionLivePreview({
                 source={authoredSource}
                 themeRegistry={themeRegistry}
                 appearance={appearance}
+                appearances={appearances}
                 packageContext={packageContext}
                 authoredKey={authoredKey}
                 phase={phase === "answers" ? "voting" : phase}

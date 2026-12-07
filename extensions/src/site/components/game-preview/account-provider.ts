@@ -1,4 +1,11 @@
-import { applicationPackagePreviewSchema } from "../../../core/show-library/application-package-preview"
+import {
+  compositionSelectionKey,
+  sequenceAppearanceReferences,
+  hasThemeSequence,
+} from "../../../core/show-themes/sequence"
+import { createShowThemeRegistry } from "../../../core/show-themes/registry"
+import type { ApplicationPreviewFrame } from "../../../core/show-library/application-preview-schema"
+import { applicationThemePreviewContextSchema } from "../../../core/show-library/application-package-preview"
 import { requireLibraryValue } from "../../../core/show-library/required"
 // oxlint-disable typescript/no-unnecessary-condition -- Persisted optional theme fields are checked at the runtime account boundary.
 import { z } from "zod"
@@ -10,7 +17,10 @@ import {
 } from "../../adapters/client"
 import { tadaShowV1Schema } from "../../../core/show-authoring-schema"
 import { normalizeApplicationPreviewDraft } from "../../../core/show-library/application-preview-input"
-import { resolveApplicationPreviewPlan } from "../../../core/show-library/application-preview-resolve"
+import {
+  resolveApplicationPreviewPlan,
+  getApplicationPreviewManifest,
+} from "../../../core/show-library/application-preview-resolve"
 import {
   previewSourceSchema,
   type GamePreviewProvider,
@@ -18,10 +28,7 @@ import {
 } from "./contracts"
 import { loadApplicationPreviewRuntime } from "./application-runtime"
 import { createApplicationPreviewSession } from "./application-session"
-import {
-  applicationCompositionPinSchema,
-  type ApplicationCompositionPin,
-} from "../../../core/show-library/application-composition-pin"
+import { type ApplicationCompositionPin } from "../../../core/show-library/application-composition-pin"
 import {
   builderDigest,
   parseBuilderDocument,
@@ -30,7 +37,7 @@ import {
 export const sourceSchema = z.strictObject({
   source: previewSourceSchema,
   show: tadaShowV1Schema,
-  packageContext: applicationPackagePreviewSchema.optional(),
+  packageContext: applicationThemePreviewContextSchema.optional(),
   assets: z
     .array(
       z.strictObject({
@@ -234,41 +241,51 @@ export function createStoredGamePreviewProvider(
           return { status: "unavailable", reason: "renderer-unavailable" }
         }
 
+        const mixed = hasThemeSequence(source.show.cards)
         const pin = source.show.defaults?.showComposition
-          ? applicationCompositionPinSchema.parse(
-              source.show.defaults.showComposition,
-            )
-          : undefined
-
-        if (
-          pin &&
-          plan.resolution.pin?.rendererBuildSha256 !== pin.rendererBuildSha256
-        ) {
-          return { status: "unavailable", reason: "renderer-unavailable" }
+        const registry = createShowThemeRegistry(
+          source.packageContext?.definitions,
+        )
+        const appearances: Record<
+          string,
+          NonNullable<ApplicationPreviewFrame["appearance"]>
+        > = {}
+        const references = sequenceAppearanceReferences(
+          source.show.defaults,
+          source.show.cards,
+        )
+        for (const { selection, composition } of references) {
+          if (!composition) continue
+          if (!selection) throw new SiteApiError(409, "preview-theme-changed")
+          const definition = registry.get(selection.id, selection.version)
+          const rendererPin = getApplicationPreviewManifest().pins.find(
+            (entry) => entry.renderer.id === definition?.rendererId,
+          )
+          if (
+            !rendererPin ||
+            rendererPin.rendererBuildSha256 !== composition.rendererBuildSha256
+          )
+            throw new SiteApiError(409, "preview-composition-changed")
+          const published = await readComposition(composition, signal)
+          if (
+            published.document.selection.id !== selection.id ||
+            published.document.selection.version !== selection.version
+          )
+            throw new SiteApiError(409, "preview-theme-changed")
+          const isBase =
+            pin &&
+            compositionSelectionKey(pin) ===
+              compositionSelectionKey(composition)
+          appearances[compositionSelectionKey(composition)] = {
+            ...published,
+            document: {
+              ...published.document,
+              selection: isBase ? selection : published.document.selection,
+            },
+          }
         }
-
-        const published = pin ? await readComposition(pin, signal) : undefined
-
-        if (
-          published &&
-          (published.document.selection.id !==
-            source.show.defaults?.showTheme?.id ||
-            published.document.selection.version !==
-              source.show.defaults?.showTheme?.version)
-        ) {
-          throw new SiteApiError(409, "preview-theme-changed")
-        }
-
-        const appearance = published
-          ? {
-              ...published,
-              document: {
-                ...published.document,
-                selection: requireLibraryValue(
-                  requireLibraryValue(source.show.defaults).showTheme,
-                ),
-              },
-            }
+        const appearance = pin
+          ? appearances[compositionSelectionKey(pin)]
           : undefined
         const runtime = await loadApplicationPreviewRuntime(signal, runtimeMode)
         signal.throwIfAborted()
@@ -280,6 +297,7 @@ export function createStoredGamePreviewProvider(
           plan,
           preferences,
           runtime,
+          ...(mixed ? { sequenceAppearances: appearances } : {}),
           ...(packageContext
             ? { getPackageContext: () => packageContext }
             : {}),
@@ -303,13 +321,13 @@ export function createStoredGamePreviewProvider(
               packageReceiptAt = Date.now()
             }
 
-            if (pin) {
-              await readComposition(pin, nextSignal)
+            for (const { composition } of references) {
+              if (composition) await readComposition(composition, nextSignal)
             }
           },
         })
 
-        if (appearance) {
+        if (appearance && !mixed) {
           try {
             await requireLibraryValue(session.setAppearance?.bind(session))(
               appearance,

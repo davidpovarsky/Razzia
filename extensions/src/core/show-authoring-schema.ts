@@ -2,7 +2,6 @@ import {
   scopedThemeOverridesSchema,
   sequenceThemeAssignmentSchema,
 } from "./show-themes/selection"
-import { validateThemeSequence } from "./show-themes/sequence"
 import { z } from "zod"
 import { gamePosterUrlSchema } from "./game-poster"
 import {
@@ -760,13 +759,6 @@ export const tadaShowV1Schema = z
     settings: z.array(authoredSettingSchema).default([]),
   })
   .superRefine((show, ctx) => {
-    for (const error of validateThemeSequence(show.defaults, show.cards)) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["cards", error.index, "themeAssignment", error.scope],
-        message: error.reason,
-      })
-    }
     const cardKeys = new Set<string>()
     const questionKeys = new Set<string>()
     let questionCount = 0
