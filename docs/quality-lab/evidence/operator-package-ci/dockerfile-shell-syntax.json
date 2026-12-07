@@ -1,0 +1,21 @@
+{
+  "scope": "shell syntax only, no image build or runtime",
+  "instructions": [
+    {
+      "instruction": 1,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "instruction": 2,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "instruction": 3,
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "dockerExecuted": false
+}

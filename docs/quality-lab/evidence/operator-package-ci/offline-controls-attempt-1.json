@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline metadata mutation controls only",
+  "baseRevision": "1e0e16f05b2430ab0f82571531f60e6c04267316",
+  "completedAt": "2026-12-07T02:09:32.633794+00:00",
+  "unitTestsPassed": 16,
+  "dockerExecuted": false,
+  "browserExecuted": false,
+  "operatorCasesPassed": 0,
+  "sourceArtifacts": [
+    {
+      "path": "scripts/qa/ci_operator_packages.py",
+      "bytes": 22323,
+      "sha256": "44db7435a86d4f4b4a0d2c1ce21d45eef54af86d96f86da053e31a6e63c80529"
+    },
+    {
+      "path": "scripts/qa/test_ci_operator_packages.py",
+      "bytes": 17049,
+      "sha256": "6e56756eb8cd9321efdc267f873dd35b5f7ff070e4f64e1f49c443aff0a87f99"
+    },
+    {
+      "path": "scripts/qa/managed-preview-ci.Dockerfile",
+      "bytes": 2119,
+      "sha256": "f4232a6e6264890d9e21303b9c2cbbcf90eabf9064a9a06836b6375ee059095a"
+    }
+  ],
+  "log": {
+    "path": "docs/quality-lab/evidence/operator-package-ci/offline-controls-attempt-1.log",
+    "bytes": 2947,
+    "sha256": "32bf39726e054dde1761ece711d99b6e651374d61bdc830b48758fc573d17a3a"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline metadata mutation controls only",
+  "baseRevision": "1e0e16f05b2430ab0f82571531f60e6c04267316",
+  "unitTestsPassed": 17,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/qa",
+        "-p",
+        "test_ci_operator_packages.py",
+        "-v"
+      ],
+      "startedAt": "2026-12-07T02:11:55.626934+00:00",
+      "completedAt": "2026-12-07T02:11:56.823832+00:00",
+      "exit": 0,
+      "path": "docs/quality-lab/evidence/operator-package-ci/offline-controls-attempt-2.log",
+      "bytes": 3104,
+      "sha256": "f6dd8db0e8b438ca61d634b99aed4241a1ced772bff2cc1faddd9f9610c77010"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/qa/ci_operator_packages.py",
+        "scripts/qa/test_ci_operator_packages.py"
+      ],
+      "startedAt": "2026-12-07T02:11:56.824182+00:00",
+      "completedAt": "2026-12-07T02:11:56.894400+00:00",
+      "exit": 0,
+      "path": "docs/quality-lab/evidence/operator-package-ci/python-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": ["git", "diff", "--check"],
+      "startedAt": "2026-12-07T02:11:56.894741+00:00",
+      "completedAt": "2026-12-07T02:11:56.966666+00:00",
+      "exit": 0,
+      "path": "docs/quality-lab/evidence/operator-package-ci/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dockerExecuted": false,
+  "browserExecuted": false,
+  "operatorCasesPassed": 0,
+  "productionAcceptance": false,
+  "operatorStatusAccepted": false,
+  "stagedTzilaExecuted": false,
+  "sourceArtifacts": [
+    {
+      "path": "scripts/qa/ci_operator_packages.py",
+      "bytes": 22727,
+      "sha256": "ffb4c8723903a46ffbe73b2e82e46cfe9df444e75ac6ccee7bd8f0742abd30d2"
+    },
+    {
+      "path": "scripts/qa/test_ci_operator_packages.py",
+      "bytes": 17737,
+      "sha256": "90c9b98c6182ae0cd0945cc9bf8687624e198be795161592ba717cd9550b288b"
+    },
+    {
+      "path": "scripts/qa/managed-preview-ci.Dockerfile",
+      "bytes": 2363,
+      "sha256": "d7bd8ab6aa8d3c9ab698dc67876d2f975cb239e412959898dc03ff95dbd9cb73"
+    }
+  ]
+}
