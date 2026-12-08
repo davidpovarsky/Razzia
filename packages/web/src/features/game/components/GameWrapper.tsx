@@ -515,7 +515,30 @@ const GameWrapperView = ({
                 role={effectiveRole}
                 statusName={statusName}
               >
-                <NativeGameSurface theme={theme}>
+                <NativeGameSurface
+                  theme={theme}
+                  answerEntrancePlayback={
+                    effectiveRole !== "player" &&
+                    statusName === STATUS.SELECT_ANSWER
+                      ? {
+                          epoch: String(
+                            extensionState?.questionId ??
+                              questionStates?.current ??
+                              "question",
+                          ),
+                          paused: extensionState?.pause?.paused,
+                          ...(extensionState?.startedAt
+                            ? {
+                                elapsedMs: Math.max(
+                                  0,
+                                  Date.now() - extensionState.startedAt,
+                                ),
+                              }
+                            : {}),
+                        }
+                      : undefined
+                  }
+                >
                   <ViewportBackdropLayer
                     component={LegacyStageBackdrops}
                     contained

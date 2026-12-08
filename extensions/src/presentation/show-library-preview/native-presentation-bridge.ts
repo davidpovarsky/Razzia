@@ -14,3 +14,8 @@ export * from "../reveal-timeline"
 export * from "../tadazz-answer-cards"
 
 export * from "../question-underline"
+
+export {
+  useSharedAnswerEntrance,
+  type NativeAnswerEntrancePlayback,
+} from "../use-shared-answer-entrance"
