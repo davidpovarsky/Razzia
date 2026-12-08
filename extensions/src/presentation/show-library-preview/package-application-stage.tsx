@@ -577,6 +577,7 @@ export function PackageApplicationPreviewStage({
             allowPosterCapture
             url={runtimeUrl}
             snapshot={snapshot}
+            themeDefinition={theme.definition}
             title={frame.show.title}
             onAnswer={() => undefined}
             onSelectElement={(elementId, rect, action) => {

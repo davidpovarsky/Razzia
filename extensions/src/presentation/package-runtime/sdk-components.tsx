@@ -561,7 +561,7 @@ export function AnswerButton({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { answerId: string }) {
   const snapshot = useThemeSnapshot()
   const selection = useAnswerSelection()
-  const labels = themeControlLabels(snapshot.locale)
+  const labels = themeControlLabels(snapshot.locale, snapshot.presentationCopy)
   const { answer } = answerView(snapshot, answerId)
 
   if (!answer) {
@@ -639,7 +639,7 @@ export function EstimationInput({
 }: InputHTMLAttributes<HTMLInputElement>) {
   const snapshot = useThemeSnapshot()
   const config = snapshot.estimation
-  const labels = themeControlLabels(snapshot.locale)
+  const labels = themeControlLabels(snapshot.locale, snapshot.presentationCopy)
 
   if (snapshot.questionType !== "estimation" || !config) {
     return null
@@ -691,7 +691,7 @@ export function Timer({
 }) {
   const snapshot = useThemeSnapshot()
   const seconds = Math.max(0, Math.ceil(snapshot.remainingMs / 1000))
-  const labels = themeControlLabels(snapshot.locale)
+  const labels = themeControlLabels(snapshot.locale, snapshot.presentationCopy)
 
   return (
     <output
@@ -791,7 +791,7 @@ export function Leaderboard({
   ) => ReactNode
 }) {
   const snapshot = useThemeSnapshot()
-  const labels = themeControlLabels(snapshot.locale)
+  const labels = themeControlLabels(snapshot.locale, snapshot.presentationCopy)
 
   return (
     <ol
@@ -824,7 +824,7 @@ export function RoomJoin({
 }: HTMLAttributes<HTMLDivElement> & { showQR?: boolean; qrSize?: number }) {
   const runtime = useThemeSDK()
   const { snapshot } = runtime
-  const labels = themeControlLabels(snapshot.locale)
+  const labels = themeControlLabels(snapshot.locale, snapshot.presentationCopy)
 
   return (
     <div

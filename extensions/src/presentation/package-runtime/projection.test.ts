@@ -416,7 +416,7 @@ describe("public package scene projection", () => {
     expect(
       rendererMessageSchema.safeParse({
         ...capability,
-        snapshotMetadataVersion: 4,
+        snapshotMetadataVersion: 5,
       }).success,
     ).toBe(false)
   })

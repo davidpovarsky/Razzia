@@ -90,6 +90,7 @@ export function SandboxShowThemePreview(props: ShowThemePreviewProps) {
     <ThemeSandboxHost
       url={url}
       snapshot={snapshot}
+      themeDefinition={theme.definition}
       onAnswer={() => undefined}
       fallback={fallback}
       title={previewTitle}
