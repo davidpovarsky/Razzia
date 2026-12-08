@@ -1,6 +1,6 @@
 import {
-  applicationPackagePreviewSchema,
-  type ApplicationPackagePreview,
+  applicationThemePreviewContextSchema,
+  type ApplicationThemePreviewContext,
 } from "../../core/show-library/application-package-preview"
 import fs from "node:fs"
 import path from "node:path"
@@ -15,6 +15,7 @@ import {
   quizExtrasV1Schema,
   quizExtrasV2Schema,
   isQuizExtrasV2,
+  resolveSequenceAppearance,
   upgradeLegacyExtrasToV2,
 } from "../../core"
 import { nativePreviewScopeIds } from "../../core/show-library/native-preview-scopes"
@@ -51,7 +52,7 @@ export type AccountPreviewInjections = Pick<StorageInjections, "getPath"> & {
   readPackageContext?: (
     show: ReturnType<typeof projectAccountPreviewContent>["show"],
     assets: readonly { url: string; bytes: number; sha256: string }[],
-  ) => ApplicationPackagePreview | undefined
+  ) => ApplicationThemePreviewContext | undefined
 }
 
 function readFile(file: string, maxBytes: number): Buffer {
@@ -243,9 +244,27 @@ export function readAccountPosterSource(
     .slice(0, 8)
 
   for (const card of candidates) {
+    const effective = resolveSequenceAppearance(
+      result.show.defaults,
+      result.show.cards,
+      result.show.cards.indexOf(card),
+    )
+    const { themeAssignment: _assignment, ...posterCard } = card
+    const {
+      showTheme: _baseTheme,
+      showComposition: _baseComposition,
+      ...otherDefaults
+    } = result.show.defaults ?? {}
     const show = {
       ...result.show,
-      cards: [card],
+      defaults: {
+        ...otherDefaults,
+        ...(effective.selection ? { showTheme: effective.selection } : {}),
+        ...(effective.composition
+          ? { showComposition: effective.composition }
+          : {}),
+      },
+      cards: [posterCard],
       settings: result.show.settings.filter(
         ({ scope }) => scope !== "leaderboard",
       ),
@@ -303,7 +322,7 @@ function bindAccountPreviewSource(
   ]
   const packageInput = injections.readPackageContext?.(show, assets)
   const packageContext = packageInput
-    ? applicationPackagePreviewSchema.parse(packageInput)
+    ? applicationThemePreviewContextSchema.parse(packageInput)
     : undefined
   for (const asset of packageContext?.assets ?? []) {
     const existing = assets.find((item) => item.url === asset.url)

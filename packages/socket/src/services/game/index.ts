@@ -24,6 +24,8 @@ import {
   createDefaultQuizExtrasV2,
   computeCanonicalBaseDigest,
   RAZZIA_THEME_ID,
+  hasThemeSequence,
+  isQuizExtrasV2,
   type HostPresenceSnapshot,
   type ExtensionStateEnvelope,
   type LobbyPresentation,
@@ -58,6 +60,7 @@ import {
 } from "@razzia/socket/services/account-scope"
 import { getPath, saveResult } from "@razzia/socket/services/config"
 import {
+  admitRoomThemeSequence,
   installedThemeForSelection,
   publishedCompositionForPin,
 } from "@razzia/socket/services/theme-installation"
@@ -110,6 +113,7 @@ class Game {
   private readonly extensionSession: ExtensionGameSession | null
   private readonly showCoordinator: StudioShowCoordinator | null = null
   private readonly isCreatingWorldsShow: boolean
+  private readonly hasMixedThemes: boolean
   private readonly presentationLaunch: PresentationLaunch | null
   private readonly temporaryGuestsAllowed: boolean
   private lastCompletedDistribution: RevealDistributionSnapshot | null = null
@@ -184,7 +188,6 @@ class Game {
     }
 
     this.gameId = uuid()
-    reserveBilledGame(this.contentOwnerId, this.gameId, this.sourceQuizId)
     this.inviteCode = createInviteCode(
       6,
       registry.getAllGames().map((game) => game.inviteCode),
@@ -233,8 +236,19 @@ class Game {
       }
     }
 
+    const themeResources = admitRoomThemeSequence(
+      this.contentOwnerId,
+      runtimeExtras,
+      quizz.subject,
+    )
+    reserveBilledGame(this.contentOwnerId, this.gameId, this.sourceQuizId)
     const isCreatingWorlds = isCreatingWorldsProgram(sidecar)
     this.isCreatingWorldsShow = isCreatingWorlds
+    this.hasMixedThemes = Boolean(
+      runtimeExtras &&
+      isQuizExtrasV2(runtimeExtras) &&
+      hasThemeSequence(runtimeExtras.timeline),
+    )
     this.temporaryGuestsAllowed = allowsTemporaryGuests(
       quizzId,
       this.contentOwnerId,
@@ -257,6 +271,7 @@ class Game {
               : undefined,
             quizz.subject,
           ),
+          themeResources,
         )
       : null
     this.presentationLaunch = this.extensionSession
@@ -467,13 +482,14 @@ class Game {
 
   /** The immutable theme pin selected when this room was created is public. */
   canViewRuntimeTheme(source: string, themeId: string, build: string): boolean {
-    const definition = this.extensionSession?.themeDefinition
-
-    return Boolean(
-      definition?.runtime &&
-      definition.id === themeId &&
-      definition.runtime.sourceDigest === source &&
-      definition.runtime.buildDigest === build,
+    return (
+      this.extensionSession?.themeDefinitions.some(
+        (definition) =>
+          definition.runtime &&
+          definition.id === themeId &&
+          definition.runtime.sourceDigest === source &&
+          definition.runtime.buildDigest === build,
+      ) ?? false
     )
   }
 
@@ -484,8 +500,8 @@ class Game {
     }
 
     if (
-      this.extensionSession?.themeDefinition?.assets.some(
-        (asset) => asset.url === `/media/${name}`,
+      this.extensionSession?.themeDefinitions.some((definition) =>
+        definition.assets.some((asset) => asset.url === `/media/${name}`),
       )
     ) {
       return true
@@ -1007,13 +1023,20 @@ class Game {
     // For Creating Worlds, the per-question image/answer metadata MUST arrive
     // before the five-card voting status. Otherwise the browser briefly pairs
     // the next question text with the previous question pictures.
-    if (this.isCreatingWorldsShow && this.extensionSession) {
+    if (
+      (this.isCreatingWorldsShow || this.hasMixedThemes) &&
+      this.extensionSession
+    ) {
       this.syncExtensionStatus(status)
     }
 
     this.io.to(this.gameId).emit(EVENTS.GAME.STATUS, publicStatus)
 
-    if (!this.isCreatingWorldsShow && this.extensionSession) {
+    if (
+      !this.isCreatingWorldsShow &&
+      !this.hasMixedThemes &&
+      this.extensionSession
+    ) {
       this.syncExtensionStatus(status)
     }
   }

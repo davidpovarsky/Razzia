@@ -9,12 +9,13 @@ import defaultBackground from "@razzia/web/assets/background.png"
 import { getBranding } from "@razzia/web/branding"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useInstalledThemeCatalog } from "./installed-theme-catalog"
-import { useStudioEditor } from "./studio-editor-context"
+import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
 
 /** Editor chrome stays Razzia; the surrounding stage follows current game/card. */
 export function EditorGameBackdrop() {
   const { extras, currentQuestionId } = useQuizzEditor()
   const { defaults, selectedTimelineItem, scenes } = useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
   const registry = useInstalledThemeCatalog()
   const card = (() => {
     if (selectedTimelineItem?.kind === "question") {
@@ -28,7 +29,7 @@ export function EditorGameBackdrop() {
     return undefined
   })()
   const theme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeTheme,
     scope: card?.themeOverrides,
     role: "manager",
     registry,

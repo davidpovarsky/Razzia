@@ -1,3 +1,4 @@
+import { ThemeInstallationError } from "@razzia/extensions/server"
 import { lobbyPresentationSchema } from "@razzia/extensions/core"
 import { gameExtensionRoutes } from "@razzia/socket/api/extensions/game-routes"
 import { zValidator } from "@hono/zod-validator"
@@ -67,6 +68,11 @@ const routes = apiFactory
           StatusCodes.CREATED,
         )
       } catch (error) {
+        if (error instanceof ThemeInstallationError)
+          return c.json(
+            { error: "errors:extensions.themeUnavailable" },
+            StatusCodes.CONFLICT,
+          )
         if (error instanceof GameCreationRequestConflict) {
           return c.json({ error: error.message }, StatusCodes.CONFLICT)
         }

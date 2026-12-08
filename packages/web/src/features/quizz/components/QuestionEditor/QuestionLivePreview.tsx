@@ -40,7 +40,10 @@ import { ChoiceResultsView } from "@razzia/web/features/game/components/tadazz-s
 import { QUESTION_PRESENTATIONS } from "@razzia/web/features/questions/presentation"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useInstalledThemeCatalog } from "../studio/installed-theme-catalog"
-import { useStudioEditor } from "../studio/studio-editor-context"
+import {
+  useActiveStudioTheme,
+  useStudioEditor,
+} from "../studio/studio-editor-context"
 import { Eye, EyeOff, RotateCcw } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import {
@@ -80,6 +83,7 @@ export function QuestionLivePreview({
     canvasEditing,
     setCanvasEditing,
   } = useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
   const registry = useInstalledThemeCatalog()
   const reducedMotion = useReducedMotion()
   const [phase, setPhase] = useState<PreviewPhase>("answers")
@@ -249,7 +253,7 @@ export function QuestionLivePreview({
     globalDecoration: defaults.questionDecoration,
   })
   const theme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeTheme,
     scope: perQuestion?.themeOverrides,
     role: "manager",
     registry,
@@ -302,6 +306,7 @@ export function QuestionLivePreview({
     source: authoredSource,
     themeRegistry,
     appearance,
+    appearances,
     packageContext,
     admission,
   } = useStudioPreviewSource()
@@ -430,6 +435,7 @@ export function QuestionLivePreview({
                 source={authoredSource}
                 themeRegistry={themeRegistry}
                 appearance={appearance}
+                appearances={appearances}
                 packageContext={packageContext}
                 authoredKey={authoredKey}
                 phase={phase === "answers" ? "voting" : phase}

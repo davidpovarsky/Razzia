@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-07T22:39:30.747Z",
+  "status": "passed",
+  "scope": "Isolated compiled native preview, manager desktop and player portrait; one mounted show; not a live production room.",
+  "renderer": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3340190,
+      "sha256": "0180eab824dc5a17187e8b55c211ccb0b27299a4bccf54eef161267f9803b64d"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 513281,
+      "sha256": "f2b62aafe8d6bf0375898e6aaaf5284eb89f88a7fb367549bfa77a6f5842fa21"
+    }
+  ],
+  "checks": [
+    "manager: Q0 / voting -> tadazz-classic",
+    "manager: ROUND2 / transition -> family-mixup",
+    "manager: Q1 / voting -> family-mixup",
+    "manager: Q2 / voting -> royal-quiz",
+    "manager: Q3 / results -> family-mixup",
+    "manager: Q4 / voting -> tadazz-classic",
+    "manager: Q1 / voting -> family-mixup",
+    "manager: Q0 / voting -> tadazz-classic",
+    "player: Q0 / voting -> tadazz-classic",
+    "player: ROUND2 / transition -> family-mixup",
+    "player: Q1 / voting -> family-mixup",
+    "player: Q2 / voting -> royal-quiz",
+    "player: Q3 / results -> family-mixup",
+    "player: Q4 / voting -> tadazz-classic",
+    "player: Q1 / voting -> family-mixup",
+    "player: Q0 / voting -> tadazz-classic"
+  ],
+  "errors": [],
+  "missingAssets": [
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "manager-0-tadazz-classic.png",
+      "sha256": "747ddac98e008c195554f748fbece9f3dd7977be33197b3bfb46336dab99a311"
+    },
+    {
+      "name": "manager-1-family-mixup.png",
+      "sha256": "4a98aaeecaaca36f3ca2ae0d6c196e5b93886240f50dd55cc314d31bda379af6"
+    },
+    {
+      "name": "manager-2-family-mixup.png",
+      "sha256": "d6e9d31635378abfced17d6eeaaab1a3cff1b95fc852a72f7216f7eb0cbd7979"
+    },
+    {
+      "name": "manager-3-royal-quiz.png",
+      "sha256": "bc52d11f055fcdf087c93ba547379374e0e55271749af66ddf12bf84b93833dd"
+    },
+    {
+      "name": "manager-4-family-mixup.png",
+      "sha256": "d9aec7b775f54acfe5413d7c85f832850e26fbbd8d5b59ff37a53dbe4795932e"
+    },
+    {
+      "name": "manager-5-tadazz-classic.png",
+      "sha256": "f23a59bd77aa07335da5bca512d6afbead546653b2be89cdf43696700d7ebc58"
+    },
+    {
+      "name": "manager-6-family-mixup.png",
+      "sha256": "f139d0c94b8c4ef643f23b8e5432c3902edcbf026f76c83469447ba47e16efd0"
+    },
+    {
+      "name": "manager-7-tadazz-classic.png",
+      "sha256": "23d19f92b145181a472ec4d0784158ffb8e04b60289da08c591ab93bf2dbff57"
+    },
+    {
+      "name": "player-8-tadazz-classic.png",
+      "sha256": "92aa88c848bf40fb7231bc8395346b2ad74814cb2013ce6c7de51e346f5f0d76"
+    },
+    {
+      "name": "player-9-family-mixup.png",
+      "sha256": "5b9951257a378fb06c1850a0dadf05e2846ff0580ad652f3e916b8b59ff6e691"
+    },
+    {
+      "name": "player-10-family-mixup.png",
+      "sha256": "ab4a4de9aae2e66c9813671ef66918671fe7682ddca1d9155d16704130c40183"
+    },
+    {
+      "name": "player-11-royal-quiz.png",
+      "sha256": "5e6e63262e409e0a39a5954ae439cda6d17c273acdcc042fa4cbb93e41ee7d8e"
+    },
+    {
+      "name": "player-12-family-mixup.png",
+      "sha256": "66bff283a5d3365355a5f52b5a92e702280ca399965ca81a3fc5f790addc9f91"
+    },
+    {
+      "name": "player-13-tadazz-classic.png",
+      "sha256": "24ba764facd005a779b6fe09cba705cb5fca3183ec83ac55f87e913f8ba5296d"
+    },
+    {
+      "name": "player-14-family-mixup.png",
+      "sha256": "ab4a4de9aae2e66c9813671ef66918671fe7682ddca1d9155d16704130c40183"
+    },
+    {
+      "name": "player-15-tadazz-classic.png",
+      "sha256": "5f7e24e8c2541a21512010a348f33f099a6a1d36b4f6ecfc4cb190d3a62f9d02"
+    }
+  ]
+}

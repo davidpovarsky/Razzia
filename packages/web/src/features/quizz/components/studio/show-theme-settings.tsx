@@ -60,7 +60,7 @@ const ThemePackageImporter = lazy(() =>
 
 export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
   const { t, i18n } = useTranslation()
-  const { defaults, updateDefaults, setActiveTab } = useStudioEditor()
+  const { defaults, timeline, updateDefaults, setActiveTab } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
   const available = useAvailableShowThemes()
   const catalog = useThemeCatalogStatus()
@@ -122,7 +122,13 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     updateDefaults({
       showTheme: nextSelection,
       showComposition: composition,
-      showCompositionScopeAliases: undefined,
+      showCompositionScopeAliases: timeline.some((item) =>
+        [item.themeAssignment?.round, item.themeAssignment?.card].some(
+          (choice) => typeof choice === "object" && choice.composition,
+        ),
+      )
+        ? defaults.showCompositionScopeAliases
+        : undefined,
       motionKit: undefined,
       themeHistory: defaults.showTheme
         ? [...archived, structuredClone(selected)]

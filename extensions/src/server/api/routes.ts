@@ -48,6 +48,7 @@ import {
 } from "./public-preview-source"
 import { publicDemoCatalogue } from "../../core/show-library/public-demo-catalogue"
 import { installPublicCatalogueGame } from "./public-catalogue-install"
+import { readPublicQuestionLibrary } from "./public-question-library"
 
 let cachedDotLottieWasmBytes: Uint8Array | null = null
 
@@ -315,6 +316,15 @@ export const createExtensionRoutes = (
       }
     },
   )
+
+  app.get("/catalogue/questions", (c) => {
+    c.header("Cache-Control", "private, no-store")
+    if (!requireManagerMiddleware)
+      return c.json({ error: "Authentication required" }, 401)
+    if (!publicGameCatalogueEnabled())
+      return c.json({ error: "Public games unavailable" }, 404)
+    return c.json({ questions: readPublicQuestionLibrary() })
+  })
 
   app.post("/catalogue/:id/install", (c) => {
     c.header("Cache-Control", "private, no-store")

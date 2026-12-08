@@ -13,9 +13,17 @@ import {
   resolveGameAudioEffect,
   AudioCuePlayer,
 } from "@razzia/extensions/presentation"
-import { useStudioEditor } from "@razzia/web/features/quizz/components/studio/studio-editor-context"
+import {
+  useActiveStudioTheme,
+  useStudioEditor,
+} from "@razzia/web/features/quizz/components/studio/studio-editor-context"
 import {
   cardEffectGroups,
+  editTimerSound,
+  timerSoundMode,
+  timerSoundSummary,
+  timerSoundTracks,
+  visibleSoundEffectIds,
   clearCurrentThemeSound,
   inheritedCardMusic,
   sceneMusicSlot,
@@ -71,13 +79,9 @@ function CardAudioPanel({
 }: CardAudioConfigProps) {
   const { currentQuestionId, extras, setExtras } = useQuizzEditor()
   const { t } = useTranslation()
-  const {
-    defaults,
-    selectedTimelineItem,
-    selectedKind,
-    scenes,
-    updateSceneConfig,
-  } = useStudioEditor()
+  const { selectedTimelineItem, selectedKind, scenes, updateSceneConfig } =
+    useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
   const registry = useInstalledThemeCatalog()
   const sceneId =
     selectedTimelineItem?.kind !== "question"
@@ -89,13 +93,13 @@ function CardAudioPanel({
     : undefined
   const card = kind === "scene" ? scene : currentPerQ
   const theme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeTheme,
     scope: card?.themeOverrides,
     role: "manager",
     registry,
   })
   const playerTheme = resolveShowTheme({
-    selection: defaults.showTheme,
+    selection: activeTheme,
     scope: card?.themeOverrides,
     role: "player",
     registry,
@@ -108,6 +112,7 @@ function CardAudioPanel({
   const [previewTrack, setPreviewTrack] = useState<{
     key: string
     value: Resolved
+    remaining?: Resolved[]
   } | null>(null)
   const playing = previewTrack?.key ?? null
   const [duration, setDuration] = useState<{
@@ -153,16 +158,26 @@ function CardAudioPanel({
     }
   }
 
-  function change(target: Target, next: CardAudioCueOverride | undefined) {
+  function change(
+    target: Target,
+    next: CardAudioCueOverride | undefined,
+    timerChange?: Parameters<typeof editTimerSound>[2],
+  ) {
     stopPreview()
 
     if (kind === "scene") {
       const existing = sceneAudio
-      const effects = { ...existing?.effects }
+      let effects = { ...existing?.effects }
       let audio: SceneAudio | undefined = undefined
 
       if (target.kind === "effect") {
-        if (next && next.mode !== "inherit") {
+        if (target.key === "timer-tick") {
+          effects = editTimerSound(
+            effects,
+            resolveTimerStage,
+            timerChange ?? { mode: next?.mode === "mute" ? "mute" : "inherit" },
+          )
+        } else if (next && next.mode !== "inherit") {
           effects[target.key] = next
         } else {
           delete effects[target.key]
@@ -202,7 +217,7 @@ function CardAudioPanel({
             ? {
                 themeOverrides: clearCurrentThemeSound(
                   scene.themeOverrides,
-                  defaults.showTheme,
+                  activeTheme,
                   sceneSoundEvents(scene.kind),
                 ),
               }
@@ -228,9 +243,15 @@ function CardAudioPanel({
       const nextCues: CardAudioOverrides = { ...item.audioCues }
 
       if (target.kind === "effect") {
-        const effects = { ...nextCues.effects }
+        let effects = { ...nextCues.effects }
 
-        if (next && next.mode !== "inherit") {
+        if (target.key === "timer-tick") {
+          effects = editTimerSound(
+            effects,
+            resolveTimerStage,
+            timerChange ?? { mode: next?.mode === "mute" ? "mute" : "inherit" },
+          )
+        } else if (next && next.mode !== "inherit") {
           effects[target.key] = next
         } else {
           delete effects[target.key]
@@ -250,7 +271,7 @@ function CardAudioPanel({
 
         item.themeOverrides = clearCurrentThemeSound(
           item.themeOverrides,
-          defaults.showTheme,
+          activeTheme,
           [target.key],
         )
       }
@@ -328,12 +349,19 @@ function CardAudioPanel({
 
     return inherited
   }
+  const resolveTimerStage = (id: SoundEffectId) =>
+    effectiveFor({ kind: "effect", key: id })
   function selectAudio(item: UploadedMedia) {
     if (!picking || item.type !== "audio") {
       return
     }
 
     const previous = effectiveFor(picking)
+    if (picking.kind === "effect" && picking.key === "timer-tick") {
+      change(picking, undefined, { mode: "recording", url: item.url })
+      setPicking(null)
+      return
+    }
     change(picking, {
       mode: "custom",
       url: item.url,
@@ -346,13 +374,18 @@ function CardAudioPanel({
     const key = target.kind === "effect" ? `effect-${target.key}` : target.key
     const inherited = inheritedFor(target)
     const local = overrideFor(target)
-    const mode = local?.mode ?? "inherit"
-    const value = effectiveFor(target)
+    const isTimer = target.kind === "effect" && target.key === "timer-tick"
+    const mode = isTimer
+      ? timerSoundMode(localEffects)
+      : (local?.mode ?? "inherit")
+    const value = isTimer
+      ? timerSoundSummary(resolveTimerStage)
+      : effectiveFor(target)
     const noSound = t("extensions:audioPacks.mute")
     const name = (setting: Resolved) =>
       setting.url ? soundRecordingName(setting.url, catalog) : noSound
     const defaultLabel = t("extensions:cardAudio.defaultRecording", {
-      name: name(inherited),
+      name: isTimer ? label : name(inherited),
     })
 
     return (
@@ -392,7 +425,9 @@ function CardAudioPanel({
                 value: "custom",
                 label:
                   mode === "custom"
-                    ? name(value)
+                    ? isTimer
+                      ? label
+                      : name(value)
                     : t("extensions:audioPacks.choose"),
               },
             ]}
@@ -424,7 +459,25 @@ function CardAudioPanel({
                 : "extensions:audioPacks.play",
               { name: name(value) },
             )}
-            onClick={() => preview(key, value)}
+            onClick={() => {
+              if (!isTimer) {
+                preview(key, value)
+                return
+              }
+              setFailed(null)
+              const [first, ...remaining] = timerSoundTracks(
+                resolveTimerStage,
+              ).filter((track) => track.url && track.volume > 0)
+              setPreviewTrack(
+                playing === key || !first
+                  ? null
+                  : {
+                      key,
+                      value: first,
+                      remaining,
+                    },
+              )
+            }}
           >
             {playing === key ? (
               <Square className="size-4" />
@@ -526,14 +579,18 @@ function CardAudioPanel({
               data-testid={`card-audio-volume-${key}`}
               aria-label={t("extensions:audioPacks.volumeFor", { name: label })}
               value={value.volume}
-              onChange={(event) =>
-                change(target, {
-                  mode: "custom",
-                  url: value.url,
-                  volume: Number(event.target.value),
-                  loop: value.loop,
-                })
-              }
+              onChange={(event) => {
+                const volume = Number(event.target.value)
+                if (isTimer)
+                  change(target, undefined, { mode: "volume", volume })
+                else
+                  change(target, {
+                    mode: "custom",
+                    url: value.url,
+                    volume,
+                    loop: value.loop,
+                  })
+              }}
             />
             <span className="text-muted-foreground tabular-nums">
               {Math.round(value.volume * 100)}%
@@ -610,10 +667,12 @@ function CardAudioPanel({
                         {t(`extensions:audioPacks.slots.${group.key}`)}
                       </span>
                     )}
-                    {group.ids.map((id) =>
+                    {visibleSoundEffectIds(group.ids).map((id) =>
                       row(
                         { kind: "effect", key: id },
-                        t(`extensions:audioPacks.events.${id}`),
+                        t(
+                          `extensions:audioPacks.events.${id === "timer-tick" ? "timer-sound" : id}`,
+                        ),
                       ),
                     )}
                   </div>
@@ -625,11 +684,17 @@ function CardAudioPanel({
       )}
       {expanded && previewTrack?.value.url && (
         <AudioCuePlayer
-          key={previewTrack.key}
+          key={`${previewTrack.key}:${previewTrack.remaining?.length ?? 0}`}
           gameId="card-audio-editor-preview"
           screenKey={previewTrack.key}
           sceneAudio={{ mode: "custom", ...previewTrack.value }}
-          onEnded={stopPreview}
+          onEnded={() =>
+            setPreviewTrack((current) => {
+              if (!current || current !== previewTrack) return current
+              const [next, ...remaining] = current.remaining ?? []
+              return next ? { key: current.key, value: next, remaining } : null
+            })
+          }
           onDuration={(seconds, url) => setDuration({ seconds, url })}
           onError={() => {
             setFailed(previewTrack.key)

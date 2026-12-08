@@ -4,7 +4,12 @@ import {
 } from "../../core/show-authoring-schema"
 import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline"
 import { nativePreviewScopeIds } from "../../core/show-library/native-preview-scopes"
-import type { TimelineItem } from "../../core/studio-timeline-schema"
+import {
+  studioDefaultsSchema,
+  type TimelineItem,
+} from "../../core/studio-timeline-schema"
+import { sequenceThemeAssignmentSchema } from "../../core/show-themes/selection"
+import { resolveSequenceAppearance } from "../../core/show-themes/sequence"
 
 /** Materialize only the open editor's data into the native preview's JSON contract. */
 export function createEditorPreviewSnapshot(
@@ -50,6 +55,32 @@ export function createEditorPreviewSnapshot(
         }
       }
 
+      // Resolve before trimming: an earlier incomplete scene may start the
+      // selected question's theme round even when that scene cannot render.
+      const sequence = input.cards.map((candidate: unknown, index: number) => ({
+        themeAssignment: sequenceThemeAssignmentSchema
+          .optional()
+          .parse(
+            timeline?.[index]?.themeAssignment ??
+              (candidate &&
+              typeof candidate === "object" &&
+              "themeAssignment" in candidate
+                ? candidate.themeAssignment
+                : undefined),
+          ),
+      }))
+      const mixed = sequence.some(
+        (item) =>
+          item.themeAssignment?.round !== undefined ||
+          item.themeAssignment?.card !== undefined,
+      )
+      const defaults = mixed
+        ? studioDefaultsSchema
+            .partial()
+            .optional()
+            .parse("defaults" in input ? input.defaults : undefined)
+        : undefined
+
       const cards: Array<ReturnType<typeof authoredCardSchema.parse>> = []
       const contextTimeline: TimelineItem[] = []
       for (const [index, candidate] of input.cards.entries()) {
@@ -66,7 +97,27 @@ export function createEditorPreviewSnapshot(
           card.data.kind === "quiz" ||
           card.data.kind === "survey"
         ) {
-          cards.push(card.data)
+          const effective = mixed
+            ? resolveSequenceAppearance(defaults, sequence, index)
+            : undefined
+          cards.push(
+            mixed
+              ? {
+                  ...card.data,
+                  themeAssignment: {
+                    card: effective?.selection
+                      ? {
+                          id: effective.selection.id,
+                          version: effective.selection.version,
+                          ...(effective.composition
+                            ? { composition: effective.composition }
+                            : {}),
+                        }
+                      : "default",
+                  },
+                }
+              : card.data,
+          )
 
           if (timeline) {
             contextTimeline.push(timeline[index])

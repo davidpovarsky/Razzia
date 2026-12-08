@@ -1,22 +1,13 @@
 import { z } from "zod"
-import { digestSchema, exactRefSchema, identifierSchema } from "./primitives"
 import {
   scopedThemeOverridesSchema,
   type ThemeOverrides,
 } from "../show-themes/selection"
 
-/** An immutable private workspace configuration reference, never a code grant. */
-export const applicationCompositionPinSchema = z.strictObject({
-  workspaceId: z.uuid(),
-  documentId: identifierSchema,
-  version: exactRefSchema.shape.version,
-  digest: digestSchema,
-  rendererBuildSha256: digestSchema,
-})
-
-export type ApplicationCompositionPin = z.infer<
-  typeof applicationCompositionPinSchema
->
+export {
+  applicationCompositionPinSchema,
+  type ApplicationCompositionPin,
+} from "./application-composition-pin-schema"
 
 export type ApplicationCompositionAppearance = z.infer<
   typeof import("./application-preview-schema").applicationAppearanceSchema
@@ -45,8 +36,13 @@ export function cloneApplicationCardScope<
     showComposition?: unknown
     showCompositionScopeAliases?: Record<string, string>
   },
->(defaults: T, sourceId: string, newId: string): T {
-  return defaults.showComposition
+>(
+  defaults: T,
+  sourceId: string,
+  newId: string,
+  hasComposition = Boolean(defaults.showComposition),
+): T {
+  return hasComposition
     ? {
         ...defaults,
         showCompositionScopeAliases: {

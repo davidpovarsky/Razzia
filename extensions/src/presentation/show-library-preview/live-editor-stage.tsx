@@ -11,6 +11,11 @@ import {
 import { useReducedMotion } from "motion/react"
 import { useTranslation } from "react-i18next"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
+import {
+  resolveSequenceAppearance,
+  compositionSelectionKey,
+  hasThemeSequence,
+} from "../../core/show-themes/sequence"
 import { applicationCardThemeScope } from "../../core/show-library/application-composition-pin"
 import type { ShowThemeRegistry } from "../../core/show-themes/registry"
 import { tadaShowV1Schema } from "../../core/show-authoring-schema"
@@ -37,6 +42,10 @@ interface StageProps {
   /** Static live thumbnails never own animation, sound or a ticking clock. */
   staticPreview?: boolean
   appearance?: ApplicationPreviewFrame["appearance"]
+  appearances?: Record<
+    string,
+    NonNullable<ApplicationPreviewFrame["appearance"]>
+  >
   packageContext?: ApplicationPreviewFrame["packageContext"]
   themeRegistry?: ShowThemeRegistry
   onQuestionCommitted?: (replay: number) => void
@@ -128,18 +137,46 @@ export function LiveEditorStagePreview({
   replay = 0,
   mediaRevealed = false,
   staticPreview = false,
-  appearance,
+  appearance: baseAppearance,
+  appearances,
   packageContext,
   themeRegistry,
   onQuestionCommitted,
   activeSceneData,
   children,
 }: StageProps) {
+  const rawSnapshot = useMemo(
+    () => createEditorPreviewSnapshot(source, timeline, authoredKey),
+    [source, timeline, authoredKey],
+  )
+  const selectedAppearance = useMemo(() => {
+    if (!rawSnapshot)
+      return { appearance: baseAppearance, required: false, mixed: false }
+    const show = rawSnapshot.show
+    const mixed = hasThemeSequence(show.cards)
+    if (!mixed)
+      return {
+        appearance: baseAppearance,
+        required: Boolean(show.defaults?.showComposition),
+        mixed,
+      }
+    const index = show.cards.findIndex((card) => card.key === authoredKey)
+    const pin = resolveSequenceAppearance(
+      show.defaults,
+      show.cards,
+      index,
+    ).composition
+    return {
+      appearance: pin ? appearances?.[compositionSelectionKey(pin)] : undefined,
+      required: Boolean(pin),
+      mixed,
+    }
+  }, [rawSnapshot, authoredKey, baseAppearance, appearances])
+  const { appearance } = selectedAppearance
   const reducedMotion = useReducedMotion()
   const snapshot = useMemo(() => {
-    const snapshot = createEditorPreviewSnapshot(source, timeline, authoredKey)
-
-    if (!snapshot || !appearance) {
+    const snapshot = rawSnapshot
+    if (!snapshot || !appearance || selectedAppearance.mixed) {
       return snapshot
     }
 
@@ -157,12 +194,11 @@ export function LiveEditorStagePreview({
             snapshot.scopeIds?.[card.key] ?? card.key,
             card.themeOverrides,
           )
-
           return scope ? { ...card, themeOverrides: scope } : card
         }),
       }),
     }
-  }, [source, timeline, authoredKey, appearance])
+  }, [rawSnapshot, appearance, selectedAppearance.mixed])
   const chapterIndex =
     snapshot?.chapters.findIndex(
       (chapter) =>
@@ -205,7 +241,7 @@ export function LiveEditorStagePreview({
     enabled &&
     snapshot &&
     chapterIndex >= 0 &&
-    (!snapshot.show.defaults?.showComposition || appearance),
+    (!selectedAppearance.required || appearance),
   )
   const committedCallback = useRef(onQuestionCommitted)
   committedCallback.current = onQuestionCommitted
@@ -220,7 +256,7 @@ export function LiveEditorStagePreview({
       data-editor-preview-fallback-reason={
         !snapshot
           ? "incomplete-draft"
-          : snapshot.show.defaults?.showComposition && !appearance
+          : selectedAppearance.required && !appearance
             ? "composition-not-admitted"
             : "renderer-unavailable"
       }
@@ -237,7 +273,7 @@ export function LiveEditorStagePreview({
   if (
     !snapshot ||
     chapterIndex < 0 ||
-    (snapshot.show.defaults?.showComposition && !appearance)
+    (selectedAppearance.required && !appearance)
   ) {
     return fallback
   }

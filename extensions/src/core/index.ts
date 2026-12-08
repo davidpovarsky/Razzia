@@ -80,6 +80,8 @@ export * from "./packages/index"
 
 export * from "./show-library/application-composition-pin"
 
+export * from "./show-library/application-package-preview"
+
 export * from "./sound-events"
 
 export * from "./sound-packs"

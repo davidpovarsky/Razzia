@@ -7,6 +7,11 @@ import {
   isQuizExtrasV2,
   nativeBundleToAuthoredShow,
   resolveShowTheme,
+  sequenceAppearanceReferences,
+  resolveSequenceAppearance,
+  mergeApplicationThemeContexts,
+  compositionSelectionKey,
+  type ApplicationPackagePreview,
   showThemeSelectionSchema,
   tadaShowV1Schema,
 } from "@razzia/extensions/core"
@@ -41,29 +46,72 @@ function useStudioThemeAdmission(
     [selection, themeRegistry],
   )
   const mediaUrls = useMemo(() => studioPreviewMediaUrls(source), [source])
-  const required = Boolean(pin) || theme.definition.kind === "sandboxed-react"
+  const references = useMemo(
+    () =>
+      source ? sequenceAppearanceReferences(source.defaults, source.cards) : [],
+    [source],
+  )
+  const requiredReferences = useMemo(
+    () =>
+      references.filter(
+        ({ selection, composition }) =>
+          composition ||
+          (selection &&
+            themeRegistry.get(selection.id, selection.version)?.kind ===
+              "sandboxed-react"),
+      ),
+    [references, themeRegistry],
+  )
+  const required = requiredReferences.length > 0
+  const unresolved = references.some(
+    ({ selection }) =>
+      selection && !themeRegistry.get(selection.id, selection.version),
+  )
   const query = useQuery({
     queryKey: [
       "studio-preview-admission",
       accountId,
-      selection.id,
-      selection.version,
-      pin,
-      theme.definition,
+      requiredReferences,
       mediaUrls,
     ],
     enabled: Boolean(
-      source && accountId && required && !theme.diagnostics.length,
+      source &&
+      accountId &&
+      required &&
+      !unresolved &&
+      !theme.diagnostics.length,
     ),
-    queryFn: ({ signal }) =>
-      loadStudioPreviewAdmission({
-        accountId,
-        selection,
-        pin,
-        registry: themeRegistry,
-        mediaUrls,
-        signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
-      }),
+    queryFn: async ({ signal }) => {
+      const abort = AbortSignal.any([signal, AbortSignal.timeout(30_000)])
+      const contexts: ApplicationPackagePreview[] = []
+      const appearances: Record<
+        string,
+        NonNullable<
+          Awaited<ReturnType<typeof loadStudioPreviewAdmission>>["appearance"]
+        >
+      > = {}
+      for (const reference of requiredReferences) {
+        const selected = reference.selection ?? createDefaultShowTheme()
+        const admission = await loadStudioPreviewAdmission({
+          accountId,
+          selection: selected,
+          pin: reference.composition,
+          registry: themeRegistry,
+          mediaUrls,
+          signal: abort,
+        })
+        if (admission.appearance && reference.composition)
+          appearances[compositionSelectionKey(reference.composition)] =
+            admission.appearance
+        if (admission.packageContext && !("kind" in admission.packageContext))
+          contexts.push(admission.packageContext)
+      }
+      return {
+        appearance: pin ? appearances[compositionSelectionKey(pin)] : undefined,
+        appearances,
+        packageContext: mergeApplicationThemeContexts(contexts),
+      }
+    },
     staleTime: 180_000,
     gcTime: 0,
     retry: false,
@@ -80,26 +128,36 @@ function useStudioThemeAdmission(
         : undefined,
     [query.data?.appearance, selection],
   )
-  const admission = theme.diagnostics.length
-    ? { status: "unavailable" as const, reason: "preview-theme-unavailable" }
-    : required && (!accountId || query.isError)
+  const appearances = useMemo(() => {
+    if (!query.data?.appearances) return undefined
+    return pin && appearance
       ? {
-          status: "unavailable" as const,
-          reason: !accountId
-            ? "preview-account-unavailable"
-            : query.error instanceof Error
-              ? query.error.message
-              : "preview-admission-unavailable",
+          ...query.data.appearances,
+          [compositionSelectionKey(pin)]: appearance,
         }
-      : required && !query.data
-        ? { status: "loading" as const }
-        : { status: "ready" as const }
-
+      : query.data.appearances
+  }, [query.data?.appearances, pin, appearance])
+  const admission =
+    unresolved || theme.diagnostics.length
+      ? { status: "unavailable" as const, reason: "preview-theme-unavailable" }
+      : required && (!accountId || query.isError)
+        ? {
+            status: "unavailable" as const,
+            reason: !accountId
+              ? "preview-account-unavailable"
+              : query.error instanceof Error
+                ? query.error.message
+                : "preview-admission-unavailable",
+          }
+        : required && !query.data
+          ? { status: "loading" as const }
+          : { status: "ready" as const }
   return {
     themeRegistry,
     appearance: admission.status === "ready" ? appearance : undefined,
     packageContext:
       admission.status === "ready" ? query.data?.packageContext : undefined,
+    appearances: admission.status === "ready" ? appearances : undefined,
     admission,
   }
 }
@@ -133,23 +191,20 @@ export function provisionalStudioSource<
           : "Thanks for playing"
     }
   }
-
   return source
 }
 
 export function useStudioPreviewSource() {
   const { i18n } = useTranslation()
   const { extras, questionIds, gameMode } = useQuizzEditor()
-  const { timeline, scenes, defaults } = useStudioEditor()
+  const { timeline, scenes, defaults, selectedTimelineIndex } =
+    useStudioEditor()
   const { control } = useFormContext<QuizzFormValues>()
   const questions = useWatch({ control, name: "questions" })
   const subject = useWatch({ control, name: "subject" })
   const locale = defaults.presentationLocale ?? i18n.language
   const source = useMemo(() => {
-    if (!extras) {
-      return null
-    }
-
+    if (!extras) return null
     try {
       return provisionalStudioSource(
         nativeBundleToAuthoredShow(
@@ -180,7 +235,6 @@ export function useStudioPreviewSource() {
   const keys = useMemo(() => {
     let question = 0,
       scene = 0
-
     return timeline.map((item) =>
       item.kind === "question"
         ? `Q${String(++question).padStart(2, "0")}`
@@ -188,8 +242,18 @@ export function useStudioPreviewSource() {
     )
   }, [timeline])
   const admission = useStudioThemeAdmission(source)
-
-  return { source, keys, locale, timeline, ...admission }
+  const active = source
+    ? resolveSequenceAppearance(
+        source.defaults,
+        source.cards,
+        selectedTimelineIndex,
+      )
+    : undefined
+  const activePin = active?.composition
+  const appearance = activePin
+    ? admission.appearances?.[compositionSelectionKey(activePin)]
+    : undefined
+  return { source, keys, locale, timeline, ...admission, appearance }
 }
 
 /** Complete catalogue fixtures, kept separate from the author's game. */
@@ -218,7 +282,6 @@ export function useStudioCatalogueSource() {
       answers: words.map((text) => ({ text, display: "text" })),
       timeSeconds: 20,
     }
-
     return tadaShowV1Schema.parse({
       format: "tada-show",
       version: 1,
@@ -298,7 +361,6 @@ export function useStudioCatalogueSource() {
     registry,
   ])
   const admission = useStudioThemeAdmission(source)
-
   return {
     source,
     keys: source.cards.map((card) => card.key),

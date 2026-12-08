@@ -160,6 +160,16 @@ describe("public gallery installation", () => {
     }
     const app = createExtensionRoutes(owner.injections, auth)
     expect((await app.request("/catalogue")).status).toBe(200)
+    expect((await app.request("/catalogue/questions")).status).toBe(401)
+    const library = await app.request("/catalogue/questions", {
+      headers: { Authorization: "Bearer gallery-test" },
+    })
+    expect(library.status).toBe(200)
+    expect(library.headers.get("Cache-Control")).toBe("private, no-store")
+    expect(
+      ((await library.json()) as { questions: unknown[] }).questions.length,
+    ).toBeGreaterThan(0)
+    expect(owner.quizzes.size).toBe(0)
     expect((await app.request("/preview/public/family-mixup")).status).toBe(200)
     expect(
       (await app.request("/catalogue/family-mixup/install", { method: "POST" }))

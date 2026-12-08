@@ -1,7 +1,13 @@
 import build from "./application-preview-build.json" with { type: "json" }
 import { MAX_ANSWERS } from "@razzia/common/constants"
 import { resolveShowTheme } from "../show-themes/resolve"
+import {
+  resolveSequenceTheme,
+  validateThemeSequence,
+  sequenceAppearanceReferences,
+} from "../show-themes/sequence"
 import { createShowThemeRegistry } from "../show-themes/registry"
+import { previewRuntimeUrl } from "./application-package-preview"
 import { canonicalJson, sha256 } from "./digest"
 import { getPreviewIdentityId } from "./identity"
 import {
@@ -66,21 +72,49 @@ export function resolveApplicationPreviewPlan(
         }
       : undefined
   const pin = packagePin ?? nativePin
-  const supported = draft.show.cards.every((card) => {
-    const scoped = resolveShowTheme({
-      selection: draft.show.defaults?.showTheme,
-      scope: card.themeOverrides,
-      role,
-      registry,
-    })
+  const supported =
+    sequenceAppearanceReferences(draft.show.defaults, draft.show.cards).every(
+      ({ selection }) => {
+        if (!selection) return true
+        const definition = registry.get(selection.id, selection.version)
+        return (
+          !!definition &&
+          (definition.kind === "sandboxed-react"
+            ? Boolean(previewRuntimeUrl(draft.packageContext, definition))
+            : manifest.pins.some(
+                (pin) => pin.renderer.id === definition.rendererId,
+              ))
+        )
+      },
+    ) &&
+    validateThemeSequence(draft.show.defaults, draft.show.cards, registry)
+      .length === 0 &&
+    draft.show.cards.every((card, index) => {
+      const scoped = resolveShowTheme({
+        selection: resolveSequenceTheme(
+          draft.show.defaults,
+          draft.show.cards,
+          index,
+        ),
+        scope: card.themeOverrides,
+        role,
+        registry,
+      })
 
-    return (
-      scoped.diagnostics.length === 0 &&
-      ((card.kind !== "quiz" && card.kind !== "survey") ||
-        (card.answers.length <= MAX_ANSWERS &&
-          (!card.media || card.media.type !== undefined)))
-    )
-  })
+      return (
+        scoped.diagnostics.length === 0 &&
+        (scoped.definition.kind === "sandboxed-react"
+          ? Boolean(previewRuntimeUrl(draft.packageContext, scoped.definition))
+          : scoped.definition.rendererId === theme.definition.rendererId ||
+            manifest.pins.some(
+              (candidate) =>
+                candidate.renderer.id === scoped.definition.rendererId,
+            )) &&
+        ((card.kind !== "quiz" && card.kind !== "survey") ||
+          (card.answers.length <= MAX_ANSWERS &&
+            (!card.media || card.media.type !== undefined)))
+      )
+    })
   const ready = Boolean(
     pin &&
     registry.get(theme.definition.id, theme.definition.version) &&

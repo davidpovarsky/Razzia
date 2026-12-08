@@ -1,6 +1,7 @@
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupWinner } from "../family-mixup/FamilyMixupScene"
+import { StageFitText } from "../stage-fit-text"
 import {
   SchoolFilesOpening,
   SchoolFilesWinner,
@@ -901,6 +902,10 @@ export const TadazzV4StageAdapter = forwardRef<
     [auxEngine, buildQuestionData, setMode],
   )
   useImperativeHandle(ref, () => api, [api])
+  const big12Winner =
+    theme?.definition.id === "the-big-12" &&
+    screenMode === "win" &&
+    Boolean(winner)
   const schoolFinale = schoolFiles ? (
     <SchoolFilesWinner
       key={confettiKey}
@@ -952,6 +957,7 @@ export const TadazzV4StageAdapter = forwardRef<
           .filter(Boolean)
           .join(" ")}
         data-testid="tadazz-finale-screen"
+        data-big12-winner={big12Winner ? "" : undefined}
       >
         <div className="tz-screen-inner">
           {schoolFinale}
@@ -976,6 +982,11 @@ export const TadazzV4StageAdapter = forwardRef<
           {!schoolFiles && !familyMixup && (
             <>
               {guessOffLook && <GuessOffWinnerDecoration />}
+              {big12Winner && (
+                <div className="big12-winner-rosette" aria-hidden="true">
+                  <span>★</span>
+                </div>
+              )}
               <div className="tz-confetti">
                 {confettiKey > 0 &&
                   Array.from(
@@ -1022,7 +1033,16 @@ export const TadazzV4StageAdapter = forwardRef<
                 className="tz-win-name"
                 data-testid="tadazz-winner-name"
               >
-                {winner?.name ?? ""}
+                {big12Winner && winner ? (
+                  <StageFitText
+                    as="span"
+                    className="big12-winning-name"
+                    text={winner.name}
+                    minFontSize={40}
+                  />
+                ) : (
+                  (winner?.name ?? "")
+                )}
               </div>
               <div ref={winScoreRef} className="tz-win-score">
                 {winner ? stageLabels.points(winner.score) : ""}

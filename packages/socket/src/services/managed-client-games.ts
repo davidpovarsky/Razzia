@@ -1,3 +1,4 @@
+import { ThemeInstallationError } from "@razzia/extensions/server"
 import type { SessionClaims } from "@razzia/common/types/auth"
 import type {
   ManagedClientGamesResponse,
@@ -107,6 +108,8 @@ export async function launchManagedClientGame(
         hostUrl: `/party/manager/${game.gameId}`,
       }
     } catch (error) {
+      if (error instanceof ThemeInstallationError)
+        throw new ManagedClientFailure("client-game-theme-unavailable", 409)
       if (error instanceof GameCreationRequestConflict) {
         throw new ManagedClientFailure("client-launch-request-conflict", 409)
       }

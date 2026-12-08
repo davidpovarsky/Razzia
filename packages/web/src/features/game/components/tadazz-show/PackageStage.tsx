@@ -167,7 +167,7 @@ export function PackageStage({
   const mountedFrameKey = useRef<string | null>(null)
   // Keep the already loaded document and ticket through preparation and reading.
   const capabilityLifetime = frame.scene.kind === "other" ? scene.key : frameKey
-  const capabilityKey = `${roomId}/${sourceDigest}/${theme.definition.id}`
+  const capabilityKey = `${roomId}/${sourceDigest}/${theme.definition.id}@${theme.definition.version}/${theme.definition.runtime?.buildDigest ?? ""}`
   const [capabilityState, setCapability] = useState<CapabilityState>(() => ({
     key: capabilityKey,
     lifetime: capabilityLifetime,

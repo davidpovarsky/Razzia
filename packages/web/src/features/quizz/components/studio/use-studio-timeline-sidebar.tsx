@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from "@razzia/web/components/Select"
 import { useStudioNextUi } from "./studio-next-ui"
+import { StudioQuestionImportControls } from "./studio-question-import-controls"
 import {
   useStudioPreviewSource,
   useStudioCatalogueSource,
@@ -206,6 +207,7 @@ export function useStudioTimelineSidebar({
         timeline={previewSource.timeline}
         themeRegistry={previewSource.themeRegistry}
         appearance={previewSource.appearance}
+        appearances={previewSource.appearances}
         packageContext={previewSource.packageContext}
         admission={previewSource.admission}
         title={title}
@@ -356,6 +358,7 @@ export function useStudioTimelineSidebar({
                         locale={catalogueSource.locale}
                         themeRegistry={catalogueSource.themeRegistry}
                         appearance={catalogueSource.appearance}
+                        appearances={catalogueSource.appearances}
                         packageContext={catalogueSource.packageContext}
                         admission={catalogueSource.admission}
                         title={item.label}
@@ -396,6 +399,7 @@ export function useStudioTimelineSidebar({
           <Plus size={20} aria-hidden="true" />
         </Button>
       </div>
+      <StudioQuestionImportControls />
     </div>
   )
 

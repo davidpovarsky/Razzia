@@ -1,0 +1,16 @@
+# Include only in a NEW verified TLS virtual host after review and DNS setup.
+# Do not add a wildcard proxy to the support service. Internal signed routes
+# are reachable only on a separate private TLS listener or localhost.
+location = /webhooks/crisp {
+  client_max_body_size 256k;
+  proxy_pass http://127.0.0.1:18778;
+}
+location = /webhooks/whatsapp {
+  client_max_body_size 256k;
+  proxy_pass http://127.0.0.1:18778;
+}
+location = /webhooks/resend {
+  client_max_body_size 256k;
+  proxy_pass http://127.0.0.1:18778;
+}
+location / { return 404; }

@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next"
 import { DropdownMenu } from "radix-ui"
 import { MoreHorizontal } from "lucide-react"
 import { StudioHelpButton } from "./studio-help"
+import { StudioCardThemeControls } from "./studio-card-theme-controls"
 
 export function StudioHeaderNavigation({
   disabled = false,
@@ -139,28 +140,31 @@ export function StudioCardKindBar({
   const label = i18n.dir() === "rtl" ? "סוג מסך" : "Screen type"
 
   return (
-    <label
-      data-testid="studio-card-type-bar"
-      data-embedded={embedded}
-      className="studio-card-type-field"
-    >
-      <span>{label}</span>
-      <select
-        className="studio-card-type-select"
-        data-testid="studio-card-type-select"
-        aria-label={label}
-        value={selectedKind}
-        onChange={(event) =>
-          changeSelectedCardKind(event.target.value as TimelineItemKind)
-        }
+    <>
+      <label
+        data-testid="studio-card-type-bar"
+        data-embedded={embedded}
+        className="studio-card-type-field"
       >
-        {timelineKinds.map((item) => (
-          <option key={item.value} value={item.value}>
-            {item.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        <span>{label}</span>
+        <select
+          className="studio-card-type-select"
+          data-testid="studio-card-type-select"
+          aria-label={label}
+          value={selectedKind}
+          onChange={(event) =>
+            changeSelectedCardKind(event.target.value as TimelineItemKind)
+          }
+        >
+          {timelineKinds.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <StudioCardThemeControls />
+    </>
   )
 }
 

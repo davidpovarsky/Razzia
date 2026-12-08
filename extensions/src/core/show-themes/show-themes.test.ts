@@ -20,6 +20,13 @@ const selection = createDefaultShowTheme()
 
 describe("show theme manifest and immutable registry", () => {
   it("registers one real complete Classic with verified bundled asset hashes", () => {
+    const definitions = showThemeRegistry.list()
+    expect(
+      new Set(definitions.map((theme) => `${theme.id}@${theme.version}`)).size,
+    ).toBe(definitions.length)
+    expect(showThemeRegistry.listLatest().length).toBe(
+      new Set(definitions.map((theme) => theme.id)).size,
+    )
     const definition = showThemeRegistry.classic()
     const registered = showThemeRegistry.list()
     expect(
@@ -123,6 +130,12 @@ describe("show theme manifest and immutable registry", () => {
     expect(resolved.slots.question.id).toBe("test-client.question.default")
     expect(showThemeRegistry.list()).toEqual(registeredBefore)
     expect(showThemeRegistry.listLatest()).toEqual(latestBefore)
+    expect(
+      showThemeRegistry.get(synthetic.id, synthetic.version),
+    ).toBeUndefined()
+    expect(
+      showThemeRegistry.listLatest().some((entry) => entry.id === synthetic.id),
+    ).toBe(false)
   })
 })
 

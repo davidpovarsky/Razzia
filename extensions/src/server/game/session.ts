@@ -13,6 +13,9 @@ import {
   type LobbyPresentation,
   normalizeLegacyStageLook,
   resolveStageLook,
+  resolveSequenceAppearance,
+  compositionSelectionKey,
+  themeSelectionKey,
   type ActiveSceneData,
   type AnyQuizExtras,
   type ExtensionCommand,
@@ -100,7 +103,15 @@ export class ExtensionGameSession {
   readonly gameId: string
   readonly extras: AnyQuizExtras | null
   readonly themeDefinition: ShowThemeDefinition | null
-  private readonly themeDefinitionJson: string | null
+  readonly themeDefinitions: readonly ShowThemeDefinition[]
+  private readonly roomThemeDefinitions: ReadonlyMap<
+    string,
+    ShowThemeDefinition
+  >
+  private readonly roomCompositions: ReadonlyMap<
+    string,
+    ApplicationCompositionAppearance & { showTitle?: string }
+  >
   private readonly compositionDefinitionJson: string | null
   private readonly publicCompositionDefinitionJson: string | null
   private readonly compositionTitle: string
@@ -132,6 +143,13 @@ export class ExtensionGameSession {
     themeDefinition: ShowThemeDefinition | null = null,
     composition:
       (ApplicationCompositionAppearance & { showTitle?: string }) | null = null,
+    resources?: {
+      definitions: readonly ShowThemeDefinition[]
+      compositions: ReadonlyMap<
+        string,
+        ApplicationCompositionAppearance & { showTitle?: string }
+      >
+    },
   ) {
     this.gameId = gameId
     const appearance = composition
@@ -157,9 +175,25 @@ export class ExtensionGameSession {
           themeDefinition.version,
         ) ?? null)
       : null
-    this.themeDefinitionJson = this.themeDefinition
-      ? JSON.stringify(this.themeDefinition)
-      : null
+    const definitions = new Map(
+      (resources?.definitions ?? []).map((entry) => [
+        themeSelectionKey(entry),
+        entry,
+      ]),
+    )
+    if (this.themeDefinition)
+      definitions.set(
+        themeSelectionKey(this.themeDefinition),
+        this.themeDefinition,
+      )
+    const registry = createShowThemeRegistry([...definitions.values()])
+    this.themeDefinitions = [...definitions.values()].map((entry) =>
+      registry.get(entry.id, entry.version)!,
+    )
+    this.roomThemeDefinitions = new Map(
+      this.themeDefinitions.map((entry) => [themeSelectionKey(entry), entry]),
+    )
+    this.roomCompositions = new Map(resources?.compositions ?? [])
   }
 
   setDelegate(delegate: ExtensionSessionDelegate | null): void {
@@ -167,7 +201,12 @@ export class ExtensionGameSession {
   }
 
   canViewCompositionMedia(name: string): boolean {
-    return this.compositionMediaNames.has(name)
+    return (
+      this.compositionMediaNames.has(name) ||
+      [...this.roomCompositions.values()].some((appearance) =>
+        publicApplicationCompositionMediaNames(appearance).includes(name),
+      )
+    )
   }
 
   setShowCoordinator(coordinator: StudioShowCoordinator | null): void {
@@ -446,32 +485,84 @@ export class ExtensionGameSession {
         : undefined
 
     const extrasPayload: Record<string, unknown> = {}
+    const studio =
+      this.extras && isQuizExtrasV2(this.extras) ? this.extras : undefined
+    const activeIndex =
+      !studio ||
+      (this.phase === "lobby" && !this.showCoordinator?.isSceneActive())
+        ? -1
+        : (this.showCoordinator?.currentStep?.index ??
+          studio.timeline.findIndex(
+            (item) =>
+              item.kind === "question" && item.questionId === questionId,
+          ))
+    const activeAppearance = studio
+      ? resolveSequenceAppearance(studio.defaults, studio.timeline, activeIndex)
+      : { selection: undefined, composition: undefined }
+    const activePin = activeAppearance.composition
+    const admittedComposition = activePin
+      ? this.roomCompositions.get(compositionSelectionKey(activePin))
+      : undefined
+    const originalPin = studio?.defaults.showComposition
+    const isOriginalComposition =
+      activePin &&
+      originalPin &&
+      compositionSelectionKey(activePin) ===
+        compositionSelectionKey(originalPin)
+    const publicComposition =
+      admittedComposition && forRole === "player"
+        ? projectApplicationComposition(admittedComposition, false)
+        : undefined
+    const activeTheme =
+      admittedComposition && !isOriginalComposition
+        ? (publicComposition ?? admittedComposition).document.selection
+        : activeAppearance.selection
+    const activeDefaults = studio
+      ? {
+          ...studio.defaults,
+          showTheme: activeTheme,
+          showComposition: activePin,
+          ...(activeTheme?.id !== studio.defaults.showTheme?.id ||
+          activeTheme?.version !== studio.defaults.showTheme?.version
+            ? { motionKit: undefined, stageLook: undefined }
+            : {}),
+        }
+      : undefined
 
     if (
       this.extras &&
       isQuizExtrasV2(this.extras) &&
-      resolveStageLook(this.extras.defaults) === "guess-off"
+      resolveStageLook(activeDefaults) === "guess-off"
     ) {
       extrasPayload.stageLook = "guess-off"
     }
 
-    if (this.themeDefinitionJson) {
-      extrasPayload.themeDefinitionJson = this.themeDefinitionJson
-    }
+    const installed = activeTheme
+      ? this.roomThemeDefinitions.get(themeSelectionKey(activeTheme))
+      : undefined
+    if (installed) extrasPayload.themeDefinitionJson = JSON.stringify(installed)
 
-    const compositionJson =
-      forRole === "manager"
-        ? this.compositionDefinitionJson
-        : this.publicCompositionDefinitionJson
-
+    const activeComposition = admittedComposition
+    const original = isOriginalComposition
+    const compositionJson = activeComposition
+      ? JSON.stringify(
+          forRole === "manager"
+            ? {
+                registry: activeComposition.registry,
+                document: activeComposition.document,
+              }
+            : publicComposition,
+        )
+      : original
+        ? forRole === "manager"
+          ? this.compositionDefinitionJson
+          : this.publicCompositionDefinitionJson
+        : null
     if (compositionJson) {
       extrasPayload.applicationCompositionJson = compositionJson
-      extrasPayload.applicationCompositionTitle = this.compositionTitle
-    } else if (
-      this.extras &&
-      isQuizExtrasV2(this.extras) &&
-      this.extras.defaults.showComposition
-    ) {
+      extrasPayload.applicationCompositionTitle =
+        activeComposition?.showTitle ?? this.compositionTitle
+    } else if (activePin) {
       extrasPayload.applicationCompositionUnavailable = true
     }
 
@@ -594,7 +685,7 @@ export class ExtensionGameSession {
 
     // Studio V2 timeline & scene payload
     if (this.extras && isQuizExtrasV2(this.extras)) {
-      const publicDefaults = { ...this.extras.defaults }
+      const publicDefaults = { ...this.extras.defaults, ...activeDefaults }
       delete publicDefaults.lobby
       extrasPayload.defaults = publicDefaults
 
@@ -648,12 +739,9 @@ export class ExtensionGameSession {
           const stepKind = currentStep?.item.kind
 
           const familyWinner =
-            stepKind === "closing" &&
-            this.extras.defaults.showTheme?.id === "family-mixup"
+            stepKind === "closing" && activeTheme?.id === "family-mixup"
 
-          const celebration = celebrationGame(
-            this.extras.defaults.showTheme?.id ?? "",
-          )
+          const celebration = celebrationGame(activeTheme?.id ?? "")
           const remaining = currentStep
             ? this.extras.timeline.slice(currentStep.index + 1)
             : []
@@ -670,8 +758,7 @@ export class ExtensionGameSession {
             const rawEntries = this.delegate?.getLeaderboard?.() ?? []
             const sorted = [...rawEntries].sort((a, b) => b.points - a.points)
             const visibleRanks =
-              this.extras.defaults.showTheme?.id === "family-mixup" ||
-              celebrationWinner
+              activeTheme?.id === "family-mixup" || celebrationWinner
                 ? sorted
                 : sorted.slice(0, 10)
             const entries: PublicRankEntry[] = visibleRanks.map((e, idx) => ({
@@ -784,7 +871,7 @@ export class ExtensionGameSession {
       if (forRole === "manager") {
         extrasPayload.timeline = this.extras.timeline
         extrasPayload.scenes = this.extras.scenes
-        extrasPayload.defaults = this.extras.defaults
+        extrasPayload.defaults = activeDefaults
       }
     }
 

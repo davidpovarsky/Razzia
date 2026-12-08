@@ -7,6 +7,7 @@ import { MessageCircle, X } from "lucide-react"
 import { isManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { allowSupportChat, crispChatUrl } from "./support-chat-policy"
 import "./support-chat.css"
+import { SupportAccess } from "./SupportAccess"
 
 // The Website ID is a public client identifier supplied by the Tadazz owner.
 const productionSite = ["tadazz.com", "www.tadazz.com"].includes(
@@ -67,6 +68,7 @@ function SupportPanel({ url }: { url: string }) {
               <X size={20} aria-hidden="true" />
             </TadazzButton>
           </header>
+          <SupportAccess />
           <iframe
             src={url}
             title={t("Live support chat")}

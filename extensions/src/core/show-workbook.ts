@@ -2,6 +2,7 @@
 import {
   showThemeSelectionSchema,
   scopedThemeOverridesSchema,
+  sequenceThemeAssignmentSchema,
   type ScopedThemeOverrides,
 } from "./show-themes/selection"
 import {
@@ -1467,6 +1468,10 @@ export function parseTadaShowWorkbook(
       }
     }
 
+    const themeAssignmentJson = getTVal(row, "themeAssignmentJson")
+    const themeAssignment = themeAssignmentJson
+      ? sequenceThemeAssignmentSchema.parse(JSON.parse(themeAssignmentJson))
+      : undefined
     const sceneThemeJson = getTVal(row, "themeOverridesJson")
     const sceneTheme = sceneThemeJson
       ? scopedThemeOverridesSchema.parse(JSON.parse(sceneThemeJson))
@@ -1487,6 +1492,7 @@ export function parseTadaShowWorkbook(
     }
 
     const sceneAppearance = {
+      ...(themeAssignment ? { themeAssignment } : {}),
       ...(tBackground
         ? {
             background: tBackground,
@@ -1539,6 +1545,7 @@ export function parseTadaShowWorkbook(
           audioCues: qData.audioCues,
           stageAnimations: qData.stageAnimations ?? tStageAnimations,
           themeOverrides: qData.themeOverrides ?? sceneTheme,
+          ...(themeAssignment ? { themeAssignment } : {}),
           questionDecoration: qData.questionDecoration,
           extraJson,
         })
@@ -1568,6 +1575,7 @@ export function parseTadaShowWorkbook(
           audioCues: qData.audioCues,
           stageAnimations: qData.stageAnimations ?? tStageAnimations,
           themeOverrides: qData.themeOverrides ?? sceneTheme,
+          ...(themeAssignment ? { themeAssignment } : {}),
           questionDecoration: qData.questionDecoration,
           extraJson,
         })
@@ -1935,6 +1943,21 @@ export function parseTadaShowWorkbook(
   const motionKit = showMap.get("motionKit")
   const presentationLocale = showMap.get("presentationLocale")
   const preservedDefaults = createStudioDefaults({
+    ...(showMap.has("showCompositionJson")
+      ? {
+          showComposition: studioDefaultsSchema.shape.showComposition.parse(
+            JSON.parse(showMap.get("showCompositionJson")!),
+          ),
+        }
+      : {}),
+    ...(showMap.has("showCompositionScopeAliasesJson")
+      ? {
+          showCompositionScopeAliases:
+            studioDefaultsSchema.shape.showCompositionScopeAliases.parse(
+              JSON.parse(showMap.get("showCompositionScopeAliasesJson")!),
+            ),
+        }
+      : {}),
     ...(presentationLocale
       ? {
           presentationLocale:
@@ -2106,6 +2129,16 @@ export function exportTadaShowWorkbook(
     }
   }
 
+  if (show.defaults?.showComposition)
+    showData.push([
+      "showCompositionJson",
+      JSON.stringify(show.defaults.showComposition),
+    ])
+  if (show.defaults?.showCompositionScopeAliases)
+    showData.push([
+      "showCompositionScopeAliasesJson",
+      JSON.stringify(show.defaults.showCompositionScopeAliases),
+    ])
   if (show.defaults?.themeHistory) {
     showData.push([
       "themeHistoryJson",
@@ -2136,6 +2169,7 @@ export function exportTadaShowWorkbook(
       "stageAnimationsJson",
       "themeOverridesJson",
       "sceneConfigJson",
+      "themeAssignmentJson",
     ],
   ]
 
@@ -2201,6 +2235,8 @@ export function exportTadaShowWorkbook(
         "",
         "",
         "",
+        "",
+        card.themeAssignment ? JSON.stringify(card.themeAssignment) : "",
       ])
       const correctAnsStr =
         card.kind === "quiz" ? card.correctAnswers.join(";") : ""
@@ -2557,6 +2593,7 @@ export function exportTadaShowWorkbook(
         card.stageAnimations ? JSON.stringify(card.stageAnimations) : "",
         card.themeOverrides ? JSON.stringify(card.themeOverrides) : "",
         sceneConfigObj ? JSON.stringify(sceneConfigObj) : "",
+        card.themeAssignment ? JSON.stringify(card.themeAssignment) : "",
       ])
     }
   }
