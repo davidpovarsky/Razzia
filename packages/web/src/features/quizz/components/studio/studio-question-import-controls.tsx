@@ -16,6 +16,7 @@ import { ShowImportModal } from "@razzia/web/features/manager/components/configu
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useStudioEditor } from "./studio-editor-context"
 import { studioContent } from "./studio-snapshot"
+import { StudioQuestionShuffleControls } from "./studio-question-shuffle-controls"
 import {
   canReplaceImportedQuestions,
   countImportedDuplicates,
@@ -299,7 +300,10 @@ export function StudioQuestionImportControls() {
 
   return (
     <>
-      <div className="studio-next-question-import-row" dir={i18n.dir()}>
+      <div
+        className="studio-next-question-import-row studio-question-actions"
+        dir={i18n.dir()}
+      >
         <Button
           type="button"
           className="studio-next-question-import-action"
@@ -320,6 +324,10 @@ export function StudioQuestionImportControls() {
           <FileSpreadsheet size={15} aria-hidden="true" />
           <span>{label("excel")}</span>
         </Button>
+        <StudioQuestionShuffleControls
+          compact
+          disabled={busy || Boolean(preflight) || openLibrary}
+        />
         <input
           type="file"
           accept=".xlsx"
