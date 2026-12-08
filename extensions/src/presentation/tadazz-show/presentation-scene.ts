@@ -8,11 +8,7 @@ import { isNativeFinaleContentPending } from "../../core/platform-opening"
 import type { Status } from "@razzia/common/types/game/status"
 import { isLegacyShowRollback } from "../../core/show-themes/selection"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
-import {
-  APPROVED_THEME_VERSION,
-  isApprovedThemeId,
-  isCompiledOriginalThemeVersion,
-} from "../../core/show-themes/approved-theme-versions"
+import { isCompiledOriginalThemeVersion } from "../../core/show-themes/approved-theme-versions"
 import type {
   ActiveSceneData,
   PublicRankEntry,
@@ -246,6 +242,9 @@ export function buildStageQuestion(input: {
 
       return {
         label,
+        ...(showImage && visual?.display !== "text"
+          ? { display: visual?.display }
+          : {}),
         image: showImage ? visual?.url : undefined,
         ...(visual?.imageTreatment
           ? { imageTreatment: visual.imageTreatment }
@@ -279,16 +278,9 @@ function currentQuestionTeamScores(
   }
 
   const { extras } = envelope
-  const selection = asRecord(asRecord(extras.defaults).showTheme)
   const raw = extras.teamScores
 
-  if (
-    typeof selection.id !== "string" ||
-    !isApprovedThemeId(selection.id) ||
-    selection.version !== APPROVED_THEME_VERSION ||
-    asRecord(extras.teams).enabled !== true ||
-    !Array.isArray(raw)
-  ) {
+  if (asRecord(extras.teams).enabled !== true || !Array.isArray(raw)) {
     return undefined
   }
 

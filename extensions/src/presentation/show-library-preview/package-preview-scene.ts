@@ -71,6 +71,7 @@ export function packagePreviewScene(
         ? []
         : card.answers.map((answer) => ({
             label: answer.text,
+            ...(answer.display !== "text" ? { display: answer.display } : {}),
             ...(answer.display !== "text" && answer.imageUrl
               ? {
                   image: answer.imageUrl,
@@ -102,6 +103,20 @@ export function packagePreviewScene(
       key: card.key,
       question,
       questionType: card.questionType,
+      questionMediaType: card.media?.type,
+      ...(card.questionType === "estimation" &&
+      card.options &&
+      "min" in card.options
+        ? {
+            estimation: {
+              min: card.options.min,
+              max: card.options.max,
+              target: authoredQuestionSolutions(card)?.[0] ?? card.options.min,
+              guessesCount: 0,
+              guesses: [],
+            },
+          }
+        : {}),
       reveal: {
         mode: card.kind,
         counts: card.answers.map(() => 0),
@@ -119,6 +134,11 @@ export function packagePreviewScene(
       key: card.key,
       question,
       questionType: card.questionType,
+      questionMediaType: card.media?.type,
+      media: card.media?.type
+        ? { type: card.media.type, url: card.media.url }
+        : undefined,
+      options: card.options,
       seconds: card.timeSeconds > 0 ? card.timeSeconds : null,
       remainingSeconds:
         frame.clock.deadlineMs === null
@@ -130,5 +150,15 @@ export function packagePreviewScene(
     }
   }
 
-  return { kind: "question", key: card.key, question }
+  return {
+    kind: "question",
+    key: card.key,
+    question,
+    questionType: card.questionType,
+    questionMediaType: card.media?.type,
+    media:
+      card.media?.type === "image"
+        ? { type: card.media.type, url: card.media.url }
+        : undefined,
+  }
 }

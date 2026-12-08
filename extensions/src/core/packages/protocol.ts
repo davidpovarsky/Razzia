@@ -1,5 +1,17 @@
 import { z } from "zod"
+import { backgroundPresentationSchema } from "../background-settings"
 import { packageDigestSchema } from "./manifest"
+import { answerEntrancePresetSchema } from "../answer-entrances"
+import { answerImageTreatmentSchema } from "../media"
+import {
+  cardStageAnimationsSchema,
+  questionDecorationPresetSchema,
+} from "../card-appearance"
+import {
+  SHOW_THEME_SLOTS,
+  themeEditableElementsSchema,
+  themeOverridesSchema,
+} from "../show-themes/selection"
 
 export const RUNTIME_PHASES = [
   "opening",
@@ -16,6 +28,135 @@ export const RUNTIME_PHASES = [
 ] as const
 
 const text = z.string().max(1000)
+
+const imageData = z
+  .string()
+  .max(7_000_000)
+  .regex(/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/u)
+const color = z
+  .string()
+  .regex(/^#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{4}|[a-fA-F0-9]{6}|[a-fA-F0-9]{8})$/u)
+
+/** Public rendering choices. Code, account state and arbitrary CSS never cross this bridge. */
+export const runtimePresentationSchema = z.strictObject({
+  editing: z.boolean().optional(),
+  background: backgroundPresentationSchema.omit({ fill: true }).optional(),
+  answerEntrance: answerEntrancePresetSchema.optional(),
+  answerEntranceKey: text.optional(),
+  answerEntranceElapsedMs: z.number().min(0).max(86_400_000).optional(),
+  elements: themeOverridesSchema.shape.elements,
+  editableElements: themeEditableElementsSchema.optional(),
+  images: z
+    .record(z.string().max(2048), imageData)
+    .refine((items) => Object.keys(items).length <= 128)
+    .optional(),
+  slot: z.enum(SHOW_THEME_SLOTS).optional(),
+  animationId: z.string().max(160).optional(),
+  stageAnimations: cardStageAnimationsSchema.optional(),
+  questionDecoration: z
+    .strictObject({
+      enabled: z.boolean(),
+      preset: questionDecorationPresetSchema,
+      color: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/u)
+        .optional(),
+      lottieKey: text.optional(),
+    })
+    .optional(),
+  slotVariant: z
+    .strictObject({
+      id: z.string().max(160),
+      inheritance: z.enum(["inherited", "extended", "independent"]),
+      surfaceTone: z.enum(["light", "dark"]).optional(),
+      logoAssetId: z.string().max(160).optional(),
+      mediaAssetId: z.string().max(160).optional(),
+      overlayAssetId: z.string().max(160).optional(),
+    })
+    .optional(),
+  tokens: z
+    .strictObject({
+      background: color,
+      foreground: color,
+      accent: color,
+      fontId: z.enum(["rubik", "goldy-canonical"]),
+      stageAspect: z.literal("16:9"),
+      imageSizing: z.enum(["square-contain", "square-cover"]),
+      palette: z.strictObject({
+        night: color,
+        purple: color,
+        violet: color,
+        pink: color,
+        blue: color,
+        royal: color,
+        lime: color,
+        gold: color,
+        cream: color,
+        ink: color,
+      }),
+      effects: z.enum(["goldy-canonical-v4", "original-theme-v1"]),
+      contrast: z.enum([
+        "light-on-dark-with-selected-outline",
+        "dark-on-light-with-selected-outline",
+      ]),
+    })
+    .optional(),
+})
+
+export const runtimeEstimationSchema = z
+  .strictObject({
+    min: z.number(),
+    max: z.number(),
+    step: z.number().positive(),
+    inputMode: z.enum(["slider", "input"]),
+  })
+  .refine((value) => value.max > value.min)
+
+export const runtimeMediaRectSchema = z
+  .strictObject({
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    width: z.number().min(0).max(1),
+    height: z.number().min(0).max(1),
+  })
+  .refine(
+    (rect) =>
+      rect.x + rect.width <= 1.000001 && rect.y + rect.height <= 1.000001,
+  )
+
+export type RuntimeElementSelectionAction =
+  "select" | "edit" | "menu" | "hover" | "leave" | "measure"
+export type RuntimeMediaRect = z.infer<typeof runtimeMediaRectSchema>
+export type RuntimePresentation = z.infer<typeof runtimePresentationSchema>
+export type RuntimeSnapshotMetadataVersion = 1 | 2 | 3
+
+export const runtimeMediaDescriptorSchema = z.strictObject({
+  key: text,
+  type: z.enum(["image", "video", "audio", "lottie"]),
+  fit: z.enum(["contain", "cover"]),
+  assetId: z.string().max(160).optional(),
+})
+
+const publicOption = z.strictObject({
+  answerIndex: z.number().int().nonnegative().optional(),
+  label: text,
+  count: z.number().int().nonnegative(),
+  percentage: z.number().min(0).max(100),
+  imageUrl: imageData.optional(),
+  alt: text.optional(),
+  isCorrect: z.boolean().optional(),
+})
+const recapBadge = z.enum([
+  "mostSelected",
+  "correctAnswer",
+  "tiedMostSelected",
+  "noResponses",
+])
+const publicArtwork = z.strictObject({
+  title: text,
+  imageUrl: imageData.nullable().optional(),
+  alt: text.optional(),
+})
 
 export const sandboxDefinitionSchema = z.strictObject({
   runtimeApi: z.literal(1),
@@ -47,6 +188,153 @@ export const runtimeSnapshotSchema = z.strictObject({
   reducedMotion: z.boolean(),
   title: text,
   question: text,
+  // v3: the same public content and presentation contract for every renderer.
+  questionType: z.enum(["single", "multi", "estimation"]).optional(),
+  questionNote: text.optional(),
+  questionImageAlt: text.optional(),
+  estimation: runtimeEstimationSchema.optional(),
+  estimationResult: z
+    .strictObject({
+      min: z.number(),
+      max: z.number(),
+      guessesCount: z.number().int().nonnegative(),
+      target: z.number().optional(),
+      closestGuess: z.number().optional(),
+      median: z.number().optional(),
+      guesses: z.array(z.number()).max(2000).optional(),
+    })
+    .optional(),
+  presentation: runtimePresentationSchema.optional(),
+  media: runtimeMediaDescriptorSchema.optional(),
+  mediaSlots: z
+    .array(runtimeMediaDescriptorSchema)
+    .max(258)
+    .refine(
+      (slots) => new Set(slots.map((slot) => slot.key)).size === slots.length,
+    )
+    .optional(),
+  scene: z
+    .strictObject({
+      durationMs: z.number().nonnegative().max(86_400_000).optional(),
+      durationSeconds: z.number().nonnegative().max(86400).optional(),
+      maxItemsPerPage: z.number().int().min(1).max(100).optional(),
+      advance: z.string().max(64).optional(),
+      stageLayout: z.enum(["card", "cinema"]).optional(),
+      textOverlay: z.boolean().optional(),
+      subtitle: text.optional(),
+      description: text.optional(),
+      preset: z.string().max(160).optional(),
+      round: z.number().int().nonnegative().optional(),
+      roundNumber: z.number().int().nonnegative().optional(),
+      recapItems: z
+        .array(z.strictObject({ label: text, image: imageData.optional() }))
+        .max(100)
+        .optional(),
+    })
+    .optional(),
+  answerRecap: z
+    .strictObject({
+      title: text.optional(),
+      subtitle: text.optional(),
+      fromQuestionNumber: z.number().int().nonnegative().optional(),
+      toQuestionNumber: z.number().int().nonnegative().optional(),
+      totalQuestionsInRange: z.number().int().nonnegative(),
+      completedQuestionsCount: z.number().int().nonnegative(),
+      mode: z.enum(["mostSelected", "correctAnswer"]),
+      maxItemsPerPage: z.number().int().min(1).max(100),
+      showCounts: z.boolean(),
+      showPercentages: z.boolean(),
+      items: z
+        .array(
+          z.strictObject({
+            questionId: text,
+            questionNumber: z.number().int().positive(),
+            questionText: text,
+            questionImageUrl: imageData.optional(),
+            questionType: z.enum(["single", "multi", "estimation"]).optional(),
+            playMode: z.enum(["quiz", "survey"]),
+            totalResponders: z.number().int().nonnegative(),
+            badge: recapBadge.optional(),
+            badgeType: recapBadge.optional(),
+            isTie: z.boolean().optional(),
+            winningOptions: z.array(publicOption).max(64),
+            correctOptions: z.array(publicOption).max(64).optional(),
+          }),
+        )
+        .max(1024),
+    })
+    .optional(),
+  lobby: z
+    .strictObject({
+      joinMode: z
+        .enum(["standard", "web-only", "phone-only", "both"])
+        .optional(),
+      joinPrimary: z.enum(["phone", "web"]).optional(),
+      showPin: z.boolean().optional(),
+      pinRequired: z.boolean().optional(),
+      showQr: z.boolean().optional(),
+      playerDisplay: z.enum(["hidden", "connected", "registered"]).optional(),
+      animateConnections: z.boolean().optional(),
+      dialNumbers: z
+        .strictObject({
+          il: z.string().max(100).optional(),
+          uk: z.string().max(100).optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  fullShow: z
+    .strictObject({
+      winners: z.array(publicArtwork).max(256).optional(),
+      contestants: z.array(publicArtwork).max(256).optional(),
+      voteCount: z.number().int().nonnegative().optional(),
+      resolvedIndex: z.number().int().nonnegative().nullable().optional(),
+      eventArtworkUrl: imageData.optional(),
+      curtainLeftUrl: imageData.optional(),
+      curtainRightUrl: imageData.optional(),
+      storyRoles: z.array(text).max(256).optional(),
+      connectedTables: z
+        .array(z.number().int().nonnegative())
+        .max(2000)
+        .optional(),
+      representatives: z
+        .array(
+          z.strictObject({ table: z.number().int().nonnegative(), name: text }),
+        )
+        .max(2000)
+        .optional(),
+      seatingPlan: z.boolean().optional(),
+      isLive: z.boolean().optional(),
+      tieCandidates: z.array(publicOption).max(64).optional(),
+      tieResolvedIndex: z.number().int().nonnegative().nullable().optional(),
+      round: z.number().int().nonnegative().optional(),
+      completed: z.number().int().nonnegative().optional(),
+      groupPage: z.number().int().nonnegative().optional(),
+    })
+    .optional(),
+  teams: z
+    .array(
+      z.strictObject({
+        id: z.string().max(100),
+        label: z.string().max(160),
+        score: z.number(),
+      }),
+    )
+    .max(100)
+    .optional(),
+  personalSummary: z
+    .strictObject({
+      message: text,
+      totalPoints: z.number(),
+      aheadOfMe: text.nullable(),
+    })
+    .optional(),
+  summary: z
+    .strictObject({
+      totalPlayers: z.number().int().nonnegative(),
+      totalQuestions: z.number().int().nonnegative(),
+    })
+    .optional(),
   // Additive public presentation metadata. Older packages/snapshots may omit it.
   questionNumber: z.number().int().positive().optional(),
   questionCount: z.number().int().nonnegative().nullable().optional(),
@@ -91,6 +379,9 @@ export const runtimeSnapshotSchema = z.strictObject({
       z.strictObject({
         id: z.string().max(64),
         label: text,
+        alt: text.optional(),
+        display: z.enum(["text", "image", "both"]).optional(),
+        imageTreatment: answerImageTreatmentSchema.optional(),
         image: z
           .string()
           .max(7_000_000)
@@ -131,13 +422,36 @@ export type RuntimeSnapshot = z.infer<typeof runtimeSnapshotSchema>
 /** Old SDK bundles validate snapshots strictly; only send additions after negotiation. */
 export function runtimeSnapshotForCapabilities(
   snapshot: RuntimeSnapshot,
-  snapshotMetadataVersion?: 1 | 2,
+  snapshotMetadataVersion?: RuntimeSnapshotMetadataVersion,
 ): RuntimeSnapshot {
-  if (snapshotMetadataVersion === 2) {
+  if (snapshotMetadataVersion === 3) {
     return snapshot
   }
 
   const legacy = { ...snapshot }
+  delete legacy.questionType
+  delete legacy.questionNote
+  delete legacy.questionImageAlt
+  legacy.answers = legacy.answers.map(
+    ({ alt: _alt, display: _display, imageTreatment: _treatment, ...answer }) =>
+      answer,
+  )
+  delete legacy.estimation
+  delete legacy.estimationResult
+  delete legacy.presentation
+  delete legacy.media
+  delete legacy.mediaSlots
+  delete legacy.scene
+  delete legacy.answerRecap
+  delete legacy.fullShow
+  delete legacy.lobby
+  delete legacy.teams
+  delete legacy.personalSummary
+  delete legacy.summary
+
+  if (snapshotMetadataVersion === 2) {
+    return legacy
+  }
   delete legacy.joinPhoneNumber
   delete legacy.lobbyInstructions
   delete legacy.roster
@@ -174,17 +488,59 @@ export const rendererMessageSchema = z.discriminatedUnion("type", [
     runtimeApi: z.literal(1),
   }),
   z.strictObject({ ...envelope, type: z.literal("RENDER_HEALTH") }),
+  z.strictObject({ ...envelope, type: z.literal("JOIN_INTENT") }),
   // Separate from READY so a new SDK still handshakes with an older host.
   z.strictObject({
     ...envelope,
     type: z.literal("RUNTIME_CAPABILITIES"),
-    snapshotMetadataVersion: z.union([z.literal(1), z.literal(2)]),
+    snapshotMetadataVersion: z.union([
+      z.literal(1),
+      z.literal(2),
+      z.literal(3),
+    ]),
   }),
   z.strictObject({
     ...envelope,
     type: z.literal("ANSWER_INTENT"),
     questionId: text,
     optionIds: z.array(z.string().max(64)).min(1).max(64),
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal("ESTIMATION_ANSWER_INTENT"),
+    value: z.number(),
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal("ELEMENT_SELECT"),
+    rect: runtimeMediaRectSchema.nullable().optional(),
+    action: z
+      .enum(["select", "edit", "menu", "hover", "leave", "measure"])
+      .optional(),
+    elementId: z
+      .string()
+      .max(100)
+      .regex(
+        /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|answer:[0-9]{1,2}|answer-badge:[0-9]{1,2}|overlay:[a-zA-Z0-9_-]{1,80}|theme:[a-zA-Z0-9_-]{1,80})$/u,
+      ),
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal("MEDIA_LAYOUT_BATCH"),
+    layouts: z
+      .array(
+        z.strictObject({
+          mediaKey: text,
+          rect: runtimeMediaRectSchema.nullable(),
+        }),
+      )
+      .max(258),
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal("MEDIA_LAYOUT"),
+    mediaKey: text,
+    rect: runtimeMediaRectSchema.nullable(),
   }),
   z.strictObject({
     ...envelope,
@@ -239,6 +595,8 @@ export class RendererMessageGuard {
       !input ||
       typeof input !== "object" ||
       Object.keys(input).length > 12 ||
+      ("layouts" in input &&
+        (!Array.isArray(input.layouts) || input.layouts.length > 258)) ||
       ("optionIds" in input &&
         (!Array.isArray(input.optionIds) || input.optionIds.length > 64))
     ) {
@@ -263,4 +621,60 @@ export class RendererMessageGuard {
 
     return parsed.data
   }
+}
+
+/** Apply the same native input authority before forwarding a package intent. */
+export function packageChoiceAnswerAllowed(
+  snapshot: RuntimeSnapshot,
+  optionIds: string[],
+): boolean {
+  return (
+    snapshot.role === "player" &&
+    snapshot.canAnswer &&
+    !snapshot.paused &&
+    snapshot.phase === "voting" &&
+    snapshot.questionType !== "estimation" &&
+    (snapshot.questionType !== "single" || optionIds.length === 1) &&
+    optionIds.length > 0 &&
+    new Set(optionIds).size === optionIds.length &&
+    optionIds.every((id) => snapshot.answers.some((answer) => answer.id === id))
+  )
+}
+
+export function packageEstimationAnswerAllowed(
+  snapshot: RuntimeSnapshot,
+  value: number,
+): boolean {
+  return (
+    snapshot.role === "player" &&
+    snapshot.canAnswer &&
+    !snapshot.paused &&
+    snapshot.phase === "voting" &&
+    snapshot.questionType === "estimation" &&
+    Boolean(
+      snapshot.estimation &&
+      Number.isFinite(value) &&
+      value >= snapshot.estimation.min &&
+      value <= snapshot.estimation.max,
+    )
+  )
+}
+
+export function packageEditableElementAllowed(
+  snapshot: RuntimeSnapshot,
+  elementId: string,
+): boolean {
+  if (!snapshot.presentation?.editing) return false
+  if (elementId.startsWith("theme:")) {
+    return Boolean(
+      snapshot.presentation.editableElements?.some(
+        (element) => element.id === elementId,
+      ),
+    )
+  }
+  const match = /^(?:answer|answer-badge):([0-9]{1,2})$/u.exec(elementId)
+  if (match) return Number(match[1]) < snapshot.answers.length
+  return /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|overlay:[a-zA-Z0-9_-]{1,80})$/u.test(
+    elementId,
+  )
 }

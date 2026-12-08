@@ -8,6 +8,12 @@ import {
 } from "react"
 import {
   RendererMessageGuard,
+  packageChoiceAnswerAllowed,
+  packageEditableElementAllowed,
+  packageEstimationAnswerAllowed,
+  type RuntimeMediaRect,
+  type RuntimeElementSelectionAction,
+  type RuntimeSnapshotMetadataVersion,
   runtimeSnapshotForCapabilities,
   runtimeSnapshotSchema,
   type RuntimeSnapshot,
@@ -17,6 +23,11 @@ export function ThemeSandboxHost({
   url,
   snapshot,
   onAnswer,
+  onEstimation,
+  onSelectElement,
+  trustedMedia,
+  trustedMediaSlots,
+  minimumSnapshotMetadataVersion,
   onAudioCue,
   onReady,
   onFallback,
@@ -27,6 +38,16 @@ export function ThemeSandboxHost({
   url: string
   snapshot: RuntimeSnapshot
   onAnswer: (ids: string[]) => void
+  onEstimation?: (value: number) => void
+  onSelectElement?: (
+    elementId: string,
+    rect?: RuntimeMediaRect | null,
+    action?: RuntimeElementSelectionAction,
+  ) => void
+  /** Trusted native media rendered in the SDK's declared viewport slot. */
+  trustedMedia?: ReactNode
+  trustedMediaSlots?: Readonly<Record<string, ReactNode>>
+  minimumSnapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
   onAudioCue?: (id: string) => void
   /** Fires once after the frame's authenticated READY, not its load event. */
   onReady?: () => void
@@ -39,14 +60,43 @@ export function ThemeSandboxHost({
   const current = useRef({
     snapshot,
     onAnswer,
+    onEstimation,
+    onSelectElement,
+    minimumSnapshotMetadataVersion,
     onAudioCue,
     onReady,
     onFallback,
   })
   useLayoutEffect(() => {
-    current.current = { snapshot, onAnswer, onAudioCue, onReady, onFallback }
-  }, [snapshot, onAnswer, onAudioCue, onReady, onFallback])
+    current.current = {
+      snapshot,
+      onAnswer,
+      onEstimation,
+      onSelectElement,
+      minimumSnapshotMetadataVersion,
+      onAudioCue,
+      onReady,
+      onFallback,
+    }
+  }, [
+    snapshot,
+    onAnswer,
+    onEstimation,
+    onSelectElement,
+    minimumSnapshotMetadataVersion,
+    onAudioCue,
+    onReady,
+    onFallback,
+  ])
   const [failed, setFailed] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [metadataVersion, setMetadataVersion] = useState<
+    RuntimeSnapshotMetadataVersion | undefined
+  >()
+  const [mediaLayouts, setMediaLayouts] = useState<
+    Record<string, RuntimeMediaRect>
+  >({})
+  const [joinFallbackHref, setJoinFallbackHref] = useState("")
   const [failureCode, setFailureCode] = useState("")
   const fail = useCallback((code: string) => {
     setFailureCode(code)
@@ -63,7 +113,9 @@ export function ThemeSandboxHost({
     ready: boolean
     loaded: boolean
     lastHealth: number
-    snapshotMetadataVersion?: 1 | 2
+    snapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
+    notified: boolean
+    negotiationTimer?: ReturnType<typeof setTimeout>
   } | null>(null)
   useLayoutEffect(() => {
     const { origin } = new URL(url)
@@ -136,6 +188,10 @@ export function ThemeSandboxHost({
     }
 
     setFailed(false)
+    setReady(false)
+    setMetadataVersion(undefined)
+    setMediaLayouts({})
+    setJoinFallbackHref("")
     const channel = Array.from(
       crypto.getRandomValues(new Uint8Array(32)),
       (b) => b.toString(16).padStart(2, "0"),
@@ -147,9 +203,32 @@ export function ThemeSandboxHost({
       ready: false,
       loaded: false,
       lastHealth: Date.now(),
+      notified: false,
     }
     connection.current = connectionState
     const createdAt = Date.now()
+    const notifyReady = () => {
+      if (!connectionState.ready || connectionState.notified) {
+        return
+      }
+      const required = current.current.minimumSnapshotMetadataVersion
+      if (
+        required &&
+        (connectionState.snapshotMetadataVersion ?? 0) < required
+      ) {
+        if (connectionState.negotiationTimer === undefined) {
+          connectionState.negotiationTimer = setTimeout(() => {
+            fail("SDK_CAPABILITY_UNSUPPORTED")
+          }, 500)
+        }
+        return
+      }
+      clearTimeout(connectionState.negotiationTimer)
+      connectionState.negotiationTimer = undefined
+      connectionState.notified = true
+      setReady(true)
+      current.current.onReady?.()
+    }
     const listener = (event: MessageEvent) => {
       if (
         event.source !== frame.current?.contentWindow ||
@@ -169,40 +248,102 @@ export function ThemeSandboxHost({
       }
 
       if (data.type === "READY") {
-        const firstReady = !connectionState.ready
         connectionState.ready = true
         connectionState.loaded = true
         connectionState.lastHealth = Date.now()
         send()
 
-        if (firstReady) {
-          current.current.onReady?.()
-        }
+        notifyReady()
       } else if (data.type === "RENDER_HEALTH") {
         connectionState.loaded = true
         connectionState.lastHealth = Date.now()
       } else if (data.type === "RUNTIME_CAPABILITIES") {
-        connectionState.snapshotMetadataVersion = data.snapshotMetadataVersion
-
+        connectionState.snapshotMetadataVersion = Math.max(
+          connectionState.snapshotMetadataVersion ?? 1,
+          data.snapshotMetadataVersion,
+        ) as RuntimeSnapshotMetadataVersion
+        setMetadataVersion(connectionState.snapshotMetadataVersion)
         if (connectionState.ready) {
           send()
+          notifyReady()
         }
+      } else if (data.type === "JOIN_INTENT") {
+        const snapshot = current.current.snapshot
+        if (
+          connectionState.snapshotMetadataVersion !== 3 ||
+          snapshot.phase !== "lobby" ||
+          !snapshot.joinUrl ||
+          !navigator.userActivation?.isActive
+        )
+          return
+        const target = new URL(snapshot.joinUrl, window.location.origin)
+        if (
+          target.origin !== window.location.origin ||
+          target.pathname !== "/game" ||
+          target.search ||
+          target.hash
+        )
+          return
+        const opened = window.open(target.href, "_blank", "noopener,noreferrer")
+        // The fallback remains a real host link when browser popup policy blocks a message-triggered open.
+        if (!opened) setJoinFallbackHref(target.href)
       } else if (data.type === "RUNTIME_ERROR") {
         fail("RENDER_FAILED")
       } else if (data.type === "ANSWER_INTENT") {
         const s = current.current.snapshot
-
         if (
-          s.role === "player" &&
-          s.canAnswer &&
-          !s.paused &&
           data.questionId === s.questionId &&
-          new Set(data.optionIds).size === data.optionIds.length &&
-          data.optionIds.every((id) => s.answers.some((a) => a.id === id))
+          packageChoiceAnswerAllowed(s, data.optionIds)
         ) {
           current.current.onAnswer(data.optionIds)
         }
-      } else {
+      } else if (data.type === "ESTIMATION_ANSWER_INTENT") {
+        if (
+          connectionState.snapshotMetadataVersion === 3 &&
+          packageEstimationAnswerAllowed(current.current.snapshot, data.value)
+        ) {
+          current.current.onEstimation?.(data.value)
+        }
+      } else if (data.type === "ELEMENT_SELECT") {
+        if (
+          connectionState.snapshotMetadataVersion === 3 &&
+          packageEditableElementAllowed(
+            current.current.snapshot,
+            data.elementId,
+          )
+        ) {
+          current.current.onSelectElement?.(
+            data.elementId,
+            data.rect,
+            data.action,
+          )
+        }
+      } else if (
+        data.type === "MEDIA_LAYOUT" ||
+        data.type === "MEDIA_LAYOUT_BATCH"
+      ) {
+        if (connectionState.snapshotMetadataVersion !== 3) return
+        const snapshot = current.current.snapshot
+        const admitted = new Set(
+          [
+            snapshot.media?.key,
+            ...(snapshot.mediaSlots ?? []).map((slot) => slot.key),
+          ].filter(Boolean),
+        )
+        const layouts = data.type === "MEDIA_LAYOUT" ? [data] : data.layouts
+        setMediaLayouts((previous) => {
+          const next = Object.fromEntries(
+            Object.entries(previous).filter(([key]) => admitted.has(key)),
+          )
+          for (const layout of layouts) {
+            if (!admitted.has(layout.mediaKey)) continue
+            if (layout.rect && layout.rect.width > 0 && layout.rect.height > 0)
+              next[layout.mediaKey] = layout.rect
+            else delete next[layout.mediaKey]
+          }
+          return next
+        })
+      } else if (data.type === "AUDIO_CUE_REQUEST") {
         current.current.onAudioCue?.(data.cueId)
       }
     }
@@ -228,6 +369,7 @@ export function ThemeSandboxHost({
     return () => {
       window.removeEventListener("message", listener)
       clearInterval(watch)
+      clearTimeout(connectionState.negotiationTimer)
       connection.current = null
     }
   }, [url, send, fail])
@@ -273,8 +415,55 @@ export function ThemeSandboxHost({
         }}
         onError={() => fail("FRAME_LOAD_FAILED")}
         data-testid="package-runtime-frame"
+        data-runtime-metadata={metadataVersion}
+        aria-busy={!ready}
+        style={{
+          visibility:
+            minimumSnapshotMetadataVersion && !ready ? "hidden" : "visible",
+        }}
         className="h-full w-full border-0"
       />
+      {ready &&
+        Object.entries(mediaLayouts).map(([key, rect]) => {
+          const active =
+            snapshot.media?.key === key ||
+            snapshot.mediaSlots?.some((slot) => slot.key === key)
+          const media =
+            snapshot.media?.key === key
+              ? trustedMedia
+              : trustedMediaSlots?.[key]
+          if (!active || !media) return null
+          return (
+            <div
+              key={key}
+              data-testid="package-runtime-media"
+              data-runtime-media-key={key}
+              style={{
+                position: "absolute",
+                left: String(rect.x * 100) + "%",
+                top: String(rect.y * 100) + "%",
+                width: String(rect.width * 100) + "%",
+                height: String(rect.height * 100) + "%",
+                overflow: "hidden",
+                zIndex: 2,
+              }}
+            >
+              {media}
+            </div>
+          )
+        })}
+      {joinFallbackHref && snapshot.phase === "lobby" && (
+        <a
+          href={joinFallbackHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-4 bottom-4 z-10 rounded bg-white px-4 py-2 text-black underline"
+          onClick={() => setJoinFallbackHref("")}
+          data-testid="package-runtime-join-link"
+        >
+          {new URL(joinFallbackHref).host}/game
+        </a>
+      )}
       {overlay}
     </>
   )

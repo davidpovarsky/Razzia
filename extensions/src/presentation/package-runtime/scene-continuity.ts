@@ -1,3 +1,4 @@
+import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
 import type { BackgroundFill } from "../../core/background-fill"
 
@@ -10,6 +11,9 @@ export interface PackageScenePresentation {
   deadline: number | null
   backgroundUrl?: string
   backgroundFill?: BackgroundFill
+  backgroundPresentation?: NonNullable<
+    RuntimeSnapshot["presentation"]
+  >["background"]
   phaseElapsedMs?: number
   revealStage?: "pending" | "audience" | "correct"
 }
@@ -45,6 +49,7 @@ export function createPackageSceneContinuity() {
           scene: current.scene,
           backgroundUrl: current.backgroundUrl,
           backgroundFill: current.backgroundFill,
+          backgroundPresentation: current.backgroundPresentation,
         }
 
         return { presentation: current, holding: true }

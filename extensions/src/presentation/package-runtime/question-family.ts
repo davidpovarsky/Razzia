@@ -22,9 +22,9 @@ export function packageUsesSandboxForPhase(
   slots: PackageSlots | undefined,
   phase: RuntimeSnapshot["phase"],
 ): boolean {
-  // Lobby joining is always platform-owned, including installed packages.
-  // This keeps phone, QR, PIN and lock authority identical to native themes.
-  if (phase === "lobby" || slots?.[phase] !== "implemented") {
+  // Declared slots use the same public engine contract. Legacy SDK capability
+  // negotiation happens in the host before expanded content becomes visible.
+  if (slots?.[phase] !== "implemented") {
     return false
   }
 
@@ -95,8 +95,9 @@ export function packageQuestionContentSupported(
   }
 
   return (
-    ["single", "multi"].includes(content.questionType) &&
-    content.mediaType?.toLowerCase() !== "video"
+    ["single", "multi", "estimation"].includes(content.questionType) &&
+    (!content.mediaType ||
+      ["image", "video", "audio"].includes(content.mediaType.toLowerCase()))
   )
 }
 

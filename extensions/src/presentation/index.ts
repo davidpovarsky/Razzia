@@ -111,6 +111,9 @@ export {
   packageRuntimePhase,
   projectPackageClock,
   projectPackageScene,
+  projectPackagePresentation,
+  packageSceneImageUrls,
+  packageSceneMedia,
   type PackageSceneProjection,
   type PackageSceneProjectionInput,
 } from "./package-runtime/projection"
