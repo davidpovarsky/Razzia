@@ -35,7 +35,8 @@ const digest = (bytes) => createHash("sha256").update(bytes).digest("hex")
 const sourcePins = {}
 const result = {
   kind: "COUNTDOWN_TEXT_OWNERSHIP_REGRESSION",
-  version: 1,
+  version: 2,
+  contractRevision: "strict-per-theme-clock-format",
   sourceRoot,
   dependencies,
   sourcePins,
@@ -55,6 +56,65 @@ const result = {
     "Real production Stage/Scenes/Motion, React DOM and native Chromium WAAPI",
   scope: "Focused regression only; not a full-game or release qualification",
 }
+function parseCountdownText(text, format) {
+  const pattern =
+    format === "mm:ss"
+      ? /^(\d{2,}):([0-5]\d)$/
+      : format === "seconds"
+        ? /^(\d{2,})$/
+        : null
+  const match = typeof text === "string" ? pattern?.exec(text) : null
+  if (!match || match[0] !== text) {
+    throw new Error("COUNTDOWN_TEXT_FORMAT_MISMATCH")
+  }
+  const seconds =
+    format === "mm:ss" ? Number(match[1]) * 60 + Number(match[2]) : Number(match[1])
+  if (!Number.isSafeInteger(seconds)) {
+    throw new Error("COUNTDOWN_TEXT_FORMAT_MISMATCH")
+  }
+  return seconds
+}
+
+function validateClockFormatContract() {
+  const valid = [
+    ["mm:ss", "00:08", 8],
+    ["mm:ss", "01:02", 62],
+    ["mm:ss", "00:00", 0],
+    ["seconds", "08", 8],
+    ["seconds", "62", 62],
+    ["seconds", "00", 0],
+  ]
+  const invalid = [
+    ["mm:ss", "08"],
+    ["mm:ss", "0:08"],
+    ["mm:ss", "00:8"],
+    ["mm:ss", "00:60"],
+    ["mm:ss", " 00:08"],
+    ["mm:ss", "00:08 "],
+    ["mm:ss", "00:08\n"],
+    ["mm:ss", "NaN"],
+    ["mm:ss", "--:--"],
+    ["seconds", "00:08"],
+    ["seconds", "8"],
+    ["seconds", "08x"],
+    ["seconds", "08\n"],
+    ["seconds", "-01"],
+    ["seconds", "Infinity"],
+    ["seconds", "--"],
+    ["unknown", "08"],
+  ]
+  for (const [format, text, seconds] of valid) {
+    assert.equal(parseCountdownText(text, format), seconds)
+  }
+  for (const [format, text] of invalid) {
+    assert.throws(
+      () => parseCountdownText(text, format),
+      /COUNTDOWN_TEXT_FORMAT_MISMATCH/,
+    )
+  }
+  return { valid: valid.length, malformedRejected: invalid.length }
+}
+
 const fixtureSource = `import React, { createRef } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
@@ -93,7 +153,20 @@ const dataFor = (key: string, seconds: number, deadlineMs?: number) => ({
     Math.min(seconds, Math.max(0, (deadlineMs - Date.now()) / 1000)),
   deadlineMs, cardsAlreadyOnStage: true, questionAlreadyOnStage: true,
 })
-const numberText = (node: Element) => Number(node.textContent)
+const parseCountdownText = ${parseCountdownText.toString()}
+const expectedTimerText = (seconds: number, original = false) => {
+  const left = Math.ceil(seconds)
+  return original
+    ? String(left).padStart(2, "0")
+    : [Math.floor(left / 60), left % 60]
+        .map((part) => String(part).padStart(2, "0"))
+        .join(":")
+}
+const numberText = (node: Element) =>
+  parseCountdownText(
+    node.textContent,
+    node.closest("[data-clock-format]")?.getAttribute("data-clock-format") ?? "seconds",
+  )
 const cleanup: Array<() => void> = []
 const rootFor = () => {
   const element = document.createElement("div")
@@ -170,6 +243,8 @@ async function run(name: string) {
       const stage = live(original, 20)
       const host = stage.timer()
       const tag = original ? "SPAN" : "DIV"
+      const format = host.closest("[data-clock-format]")?.getAttribute("data-clock-format") ?? "seconds"
+      check(format === (original ? "seconds" : "mm:ss"), "CLOCK_FORMAT_MARKER_CHANGED", { original, format })
       check(host.tagName === tag, "HOST_TAG_CHANGED", { actual: host.tagName, expected: tag })
       await waitFor(() => Math.ceil((stage.deadline - Date.now()) / 1000) < 20 &&
         numberText(host) > 1, "capture-real-remaining")
@@ -196,13 +271,13 @@ async function run(name: string) {
           : <StageSceneV4 scene="countdown" assetBase="/assets/"
               data={{ ...dataFor("standalone", 20), remainingSeconds: remaining }} />
         const html = renderToString(wrap(render(7.25), original))
-        check(/data-testid="tadazz-timer"[^>]*>08</.test(html),
+        check(new RegExp('data-testid="tadazz-timer"[^>]*>' + expectedTimerText(8, original) + "<").test(html),
           "STATIC_INITIAL_SEED_WRONG", { original, html: html.match(/.{0,50}tadazz-timer.{0,60}/)?.[0] })
         flushSync(() => root.render(wrap(render(7.25), original)))
         const host = oneTimer(element)
-        check(host.textContent === "08", "INITIAL_REACT_SEED_WRONG", { original, text: host.textContent })
+        check(host.textContent === expectedTimerText(8, original), "INITIAL_REACT_SEED_WRONG", { original, text: host.textContent })
         flushSync(() => root.render(wrap(render(3.25), original)))
-        check(host === oneTimer(element) && host.textContent === "04",
+        check(host === oneTimer(element) && host.textContent === expectedTimerText(4, original),
           "STANDALONE_REACT_UPDATE_LOST", { original, text: host.textContent })
       }
     } else if (name === "new-question-and-replay") {
@@ -212,13 +287,13 @@ async function run(name: string) {
         const secondData = dataFor("new-question", 9, Date.now() + 9000)
         flushSync(() => { void stage.ref.current.play("countdown", secondData) })
         const second = stage.timer()
-        check(first !== second && second.textContent === "09",
+        check(first !== second && second.textContent === expectedTimerText(9, original),
           "NEW_QUESTION_NOT_RESEEDED", { original, remounted: first !== second, text: second.textContent })
         const replayData = { ...dataFor("new-question", 4, Date.now() + 4000),
           questionAlreadyOnStage: false, cardsAlreadyOnStage: false }
         flushSync(() => { void stage.ref.current.play("countdown", replayData) })
         const replay = stage.timer()
-        check(replay !== second && replay.textContent === "04",
+        check(replay !== second && replay.textContent === expectedTimerText(4, original),
           "REPLAY_NOT_RESEEDED", { original, remounted: replay !== second, text: replay.textContent })
       }
     } else if (name === "deadline-clock-task-skew") {
@@ -236,7 +311,7 @@ async function run(name: string) {
       const initial = direct(20, deadline)
       const immediate = sample(initial)
       observations.immediateInitial = immediate
-      check(immediate.text === String(Math.ceil(immediate.expectedRemainingMs! / 1000)).padStart(2, "0"),
+      check(immediate.text === expectedTimerText(immediate.expectedRemainingMs! / 1000),
         "INITIAL_TEXT_USES_STALE_TIMELINE", immediate)
       await nextFrame()
       await nextFrame()
@@ -252,7 +327,7 @@ async function run(name: string) {
         check(point.playbackRate === 1, "CLOCK_RATE_CHANGED", { role, point })
         check(Math.abs(point.ringRemainingMs - point.expectedRemainingMs!) < 100,
           "CLOCK_AHEAD_OF_AUTHORITATIVE_DEADLINE", { role, point })
-        check(point.text === String(Math.ceil(point.expectedRemainingMs! / 1000)).padStart(2, "0"),
+        check(point.text === expectedTimerText(point.expectedRemainingMs! / 1000),
           "TEXT_DISAGREES_WITH_AUTHORITATIVE_DEADLINE", { role, point })
       }
     } else if (name === "clock-future-pause-resume-finish") {
@@ -261,7 +336,7 @@ async function run(name: string) {
       await nextFrame()
       const future = sample(clock)
       observations.future = future
-      check(future.text === "04" && future.ringRemainingMs === 4000,
+      check(future.text === expectedTimerText(4) && future.ringRemainingMs === 4000,
         "FUTURE_CLOCK_DRAINS_BEFORE_OPEN", future)
       await waitFor(() => Date.now() >= deadline - 4000 + 300, "future-clock-opens")
       const opened = sample(clock)
@@ -269,12 +344,12 @@ async function run(name: string) {
       check(Math.abs(opened.ringRemainingMs - opened.expectedRemainingMs!) < 100,
         "FUTURE_OPEN_DELAY_DOUBLED", opened)
       clock.motion.pause(1307)
-      check(clock.timer().textContent === "02", "INITIAL_PAUSE_REMAINDER_WRONG", sample(clock))
+      check(clock.timer().textContent === expectedTimerText(2), "INITIAL_PAUSE_REMAINDER_WRONG", sample(clock))
       clock.motion.pause(2307)
       const held = clock.timer().textContent
       clock.motion.syncCountdown({ deadlineMs: Date.now() + 9000 })
       await nextFrame()
-      check(held === "03" && clock.timer().textContent === "03" &&
+      check(held === expectedTimerText(3) && clock.timer().textContent === expectedTimerText(3) &&
         clock.sweep().playState === "paused", "AUTHORITATIVE_PAUSE_HOLD_LOST", sample(clock))
       clock.motion.resume()
       const resumedDeadline = Date.now() + 2307
@@ -288,26 +363,26 @@ async function run(name: string) {
       clock.motion.finishAll()
       await clock.completion
       await Promise.resolve()
-      check(clock.timer().textContent === "00" &&
+      check(clock.timer().textContent === expectedTimerText(0) &&
         clock.cues.filter((x) => x === "countdown-ended").length === 1,
         "FINISH_ALL_COMPLETION_CHANGED", { text: clock.timer().textContent, cues: clock.cues })
       const local = direct(4)
       local.motion.pause()
       local.motion.syncCountdown({ deadlineMs: Date.now() + 2000 })
       await nextFrame()
-      check(local.sweep().playState === "paused" && local.timer().textContent === "02",
+      check(local.sweep().playState === "paused" && local.timer().textContent === expectedTimerText(2),
         "PAUSED_PREVIEW_SEEK_RESUMED", sample(local))
       local.motion.pause(2307)
-      check(local.timer().textContent === "03", "LOCAL_PAUSED_PREVIEW_CHANGED", sample(local))
+      check(local.timer().textContent === expectedTimerText(3), "LOCAL_PAUSED_PREVIEW_CHANGED", sample(local))
       local.motion.syncCountdown({ deadlineMs: Date.now() + 10000 })
-      check(local.sweep().playState === "paused" && local.timer().textContent === "03",
+      check(local.sweep().playState === "paused" && local.timer().textContent === expectedTimerText(3),
         "PAUSED_SYNC_RESUMED_CLOCK", sample(local))
       local.motion.finishAll()
       await local.completion
       const natural = direct(1, Date.now() + 650)
       await natural.completion
       await Promise.resolve()
-      check(natural.timer().textContent === "00" &&
+      check(natural.timer().textContent === expectedTimerText(0) &&
         natural.cues.filter((x) => x === "countdown-ended").length === 1,
         "NATURAL_COMPLETION_CUE_CHANGED", { text: natural.timer().textContent, cues: natural.cues })
     } else {
@@ -332,6 +407,7 @@ let browser = undefined
 let server = undefined
 
 try {
+  result.formatContractControls = validateClockFormatContract()
   const requireDependencies = createRequire(
     path.join(dependencies, "package.json"),
   )
