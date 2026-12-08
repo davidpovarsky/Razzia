@@ -92,6 +92,7 @@ describe("in-editor question import", () => {
     const original = structuredClone(before)
     const questions = imported()
     const next = mergeImportedQuestions(before, questions, {
+      quizzId: "existing-game",
       insertion: "append",
     })!
     expect(next).not.toBeNull()
@@ -119,6 +120,7 @@ describe("in-editor question import", () => {
   it("inserts after the selected question and keeps remaining identities", () => {
     const before = fixture()
     const next = mergeImportedQuestions(before, imported(), {
+      quizzId: "existing-game",
       insertion: "after-selected",
     })!
     expect(next.questionIds[0]).toBe(before.questionIds[0])
@@ -129,6 +131,7 @@ describe("in-editor question import", () => {
     const before = fixture()
     expect(canReplaceImportedQuestions(before.extras)).toBe(true)
     const next = mergeImportedQuestions(before, imported(), {
+      quizzId: "existing-game",
       insertion: "replace",
     })!
     expect(next.values.questions).toHaveLength(3)
@@ -150,9 +153,13 @@ describe("in-editor question import", () => {
       advance: "auto",
     }
     expect(
-      mergeImportedQuestions(before, imported(), { insertion: "replace" }),
+      mergeImportedQuestions(before, imported(), {
+        quizzId: "existing-game",
+        insertion: "replace",
+      }),
     ).toBeNull()
     const appended = mergeImportedQuestions(before, imported(), {
+      quizzId: "existing-game",
       insertion: "append",
     })!
     expect(appended.extras).toMatchObject({ scenes: before.extras.scenes })
@@ -175,15 +182,215 @@ describe("in-editor question import", () => {
       },
     ]
     const next = mergeImportedQuestions(before, imported(), {
+      quizzId: null,
       insertion: "append",
     })!
     expect(next.values.questions).toHaveLength(3)
     before.values.questions[0].question = "My draft"
     expect(
-      mergeImportedQuestions(before, imported(), { insertion: "append" })
-        ?.values.questions,
+      mergeImportedQuestions(before, imported(), {
+        quizzId: null,
+        insertion: "append",
+      })?.values.questions,
     ).toHaveLength(4)
   })
+  it.each([3, 15])(
+    "preserves a blank question with an authored %i-second lead-in when appending Excel questions",
+    (cooldown) => {
+      const before = fixture(1)
+      before.extras.perQuestion = {}
+      before.values.questions = [
+        {
+          type: "single",
+          question: "",
+          answers: ["", ""],
+          solutions: [0],
+          cooldown,
+          time: 20,
+        },
+      ]
+      const original = structuredClone(before)
+      const questions = imported()
+
+      const next = mergeImportedQuestions(before, questions, {
+        quizzId: null,
+        insertion: "append",
+      })!
+
+      expect(next).not.toBeNull()
+      expect(before).toEqual(original)
+      expect(next.values.questions).toEqual([
+        ...before.values.questions,
+        ...questions.map((item) => item.question),
+      ])
+      expect(hasEmptyQuestionScaffold(before, null)).toBe(false)
+      expect(next.questionIds[0]).toBe(before.questionIds[0])
+      expect(next.selectedTimelineId).toBe(before.selectedTimelineId)
+      const history = recordStudioEdit(createStudioHistory(), before, next)
+      expect(moveStudioHistory(history, next, "undo")?.snapshot).toEqual(before)
+    },
+  )
+
+  it.each([
+    [2, true],
+    [3, false],
+    [15, false],
+  ] as const)(
+    "handles the original registered blank form at %i seconds without losing authored settings",
+    (cooldown, replaceScaffold) => {
+      const before = fixture(1)
+      before.extras.perQuestion = {}
+      before.values.questions = [
+        {
+          type: "single",
+          question: "",
+          answers: ["", ""],
+          solutions: [0],
+          cooldown,
+          time: 20,
+          // The original React Hook Form provider creates this own key before editing.
+          maxPoints: undefined,
+        },
+      ]
+      const original = structuredClone(before)
+      const questions = imported()
+      const next = mergeImportedQuestions(before, questions, {
+        quizzId: null,
+        insertion: "append",
+      })
+
+      expect(next).not.toBeNull()
+
+      if (!next) {
+        throw new Error("Valid registered question snapshot must import")
+      }
+
+      expect(Object.keys(before.values.questions[0])).toContain("maxPoints")
+      expect(before).toEqual(original)
+      expect(hasEmptyQuestionScaffold(before, null)).toBe(replaceScaffold)
+      expect(next.values.questions).toEqual([
+        ...(replaceScaffold ? [] : before.values.questions),
+        ...questions.map((item) => item.question),
+      ])
+      expect(next.questionIds).toHaveLength(replaceScaffold ? 3 : 4)
+
+      if (replaceScaffold) {
+        expect(next.questionIds).not.toContain(before.questionIds[0])
+      } else {
+        expect(next.questionIds[0]).toBe(before.questionIds[0])
+        expect(next.selectedTimelineId).toBe(before.selectedTimelineId)
+      }
+
+      const history = recordStudioEdit(createStudioHistory(), before, next)
+      expect(moveStudioHistory(history, next, "undo")?.snapshot).toEqual(before)
+    },
+  )
+
+  it.each([0, 1000])(
+    "preserves an explicitly authored maxPoints value of %i on a blank question",
+    (maxPoints) => {
+      const before = fixture(1)
+      before.extras.perQuestion = {}
+      before.values.questions[0] = {
+        type: "single",
+        question: "",
+        answers: ["", ""],
+        solutions: [0],
+        cooldown: 2,
+        time: 20,
+        maxPoints,
+      }
+      const original = structuredClone(before)
+      const questions = imported()
+      const next = mergeImportedQuestions(before, questions, {
+        quizzId: null,
+        insertion: "append",
+      })
+      expect(hasEmptyQuestionScaffold(before, null)).toBe(false)
+      expect(next?.values.questions).toEqual([
+        ...before.values.questions,
+        ...questions.map((item) => item.question),
+      ])
+      expect(next?.questionIds[0]).toBe(before.questionIds[0])
+      expect(before).toEqual(original)
+    },
+  )
+
+  it.each([null, false, "", 0])(
+    "preserves a defined unknown setting %j instead of dropping an authored question",
+    (value) => {
+      const before = fixture(1)
+      before.extras.perQuestion = {}
+      before.values.questions[0] = {
+        type: "single",
+        question: "",
+        answers: ["", ""],
+        solutions: [0],
+        cooldown: 2,
+        time: 20,
+      }
+      Object.assign(before.values.questions[0], { futureSetting: value })
+      const original = structuredClone(before)
+      const questions = imported()
+      const next = mergeImportedQuestions(before, questions, {
+        quizzId: null,
+        insertion: "append",
+      })
+      expect(hasEmptyQuestionScaffold(before, null)).toBe(false)
+      expect(next?.values.questions).toEqual([
+        ...before.values.questions,
+        ...questions.map((item) => item.question),
+      ])
+      expect(next?.questionIds[0]).toBe(before.questionIds[0])
+      expect(before).toEqual(original)
+    },
+  )
+
+  it.each([false, true])(
+    "preserves a saved default-lead-in question with registered optional keys=%s",
+    (registered) => {
+      const before = fixture(1)
+      before.extras.perQuestion = {}
+      before.values.questions[0] = {
+        type: "single",
+        question: "",
+        answers: ["", ""],
+        solutions: [0],
+        cooldown: 2,
+        time: 20,
+      }
+
+      if (registered) {
+        Object.assign(before.values.questions[0], { maxPoints: undefined })
+      }
+
+      const original = structuredClone(before)
+      const questions = imported()
+      const next = mergeImportedQuestions(before, questions, {
+        quizzId: "existing-game",
+        insertion: "append",
+      })
+
+      expect(hasEmptyQuestionScaffold(before, "existing-game")).toBe(false)
+      expect(next?.values.questions).toEqual([
+        ...before.values.questions,
+        ...questions.map((item) => item.question),
+      ])
+      expect(next?.questionIds[0]).toBe(before.questionIds[0])
+      expect(next?.selectedTimelineId).toBe(before.selectedTimelineId)
+      expect(before).toEqual(original)
+
+      if (!next) {
+        throw new Error(
+          "Saved blank question must accept non-destructive append",
+        )
+      }
+
+      const history = recordStudioEdit(createStudioHistory(), before, next)
+      expect(moveStudioHistory(history, next, "undo")?.snapshot).toEqual(before)
+    },
+  )
+
   it("counts normalized duplicates without removing them silently", () => {
     const before = fixture()
     const question = {
@@ -203,6 +410,7 @@ describe("in-editor question import", () => {
     const original = structuredClone(before)
     const questions = imported().slice(0, 1)
     const next = mergeImportedQuestions(before, questions, {
+      quizzId: "existing-game",
       insertion: "replace",
     })!
 
@@ -229,9 +437,12 @@ describe("in-editor question import", () => {
     before.values.questions = []
     const original = structuredClone(before)
 
-    expect(hasEmptyQuestionScaffold(before)).toBe(false)
+    expect(hasEmptyQuestionScaffold(before, null)).toBe(false)
     expect(
-      mergeImportedQuestions(before, imported(), { insertion: "append" }),
+      mergeImportedQuestions(before, imported(), {
+        quizzId: "existing-game",
+        insertion: "append",
+      }),
     ).toBeNull()
     expect(before).toEqual(original)
   })
@@ -249,6 +460,7 @@ describe("in-editor question import", () => {
 
       expect(() =>
         mergeImportedQuestions(before, imported(), {
+          quizzId: "existing-game",
           insertion: "append",
           makeId: () => identities[kind],
         }),
@@ -263,6 +475,7 @@ describe("in-editor question import", () => {
     const identities = Array.from({ length: 4 }, () => crypto.randomUUID())
     let issued = 0
     const next = mergeImportedQuestions(before, questions, {
+      quizzId: "existing-game",
       insertion: "append",
       makeId: () => {
         const identity = identities.at(issued)

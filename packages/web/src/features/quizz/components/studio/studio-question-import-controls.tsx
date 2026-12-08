@@ -68,7 +68,9 @@ export function StudioQuestionImportControls() {
     [preflight],
   )
   const existingCount =
-    snapshot && hasEmptyQuestionScaffold(snapshot) ? 0 : questions.length
+    snapshot && hasEmptyQuestionScaffold(snapshot, quizzId)
+      ? 0
+      : questions.length
   const importedCount = prepared?.length ?? 0
   const canReplace = Boolean(
     snapshot &&
@@ -267,7 +269,10 @@ export function StudioQuestionImportControls() {
           return
         }
 
-        const next = mergeImportedQuestions(draft, prepared, { insertion })
+        const next = mergeImportedQuestions(draft, prepared, {
+          insertion,
+          quizzId,
+        })
 
         if (!next) {
           return
