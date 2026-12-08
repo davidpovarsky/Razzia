@@ -902,6 +902,57 @@ export function ThemeQuestionDecoration(props: HTMLAttributes<HTMLDivElement>) {
   )
 }
 
+type StoryTieCandidate = NonNullable<
+  NonNullable<RuntimeSnapshot["fullShow"]>["tieCandidates"]
+>[number]
+
+/** Manager choice among the host's published tied options; the engine resolves the result. */
+export function StoryTieChoices({
+  children,
+  ...props
+}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+  children?: (candidate: StoryTieCandidate, index: number) => ReactNode
+}) {
+  const runtime = useThemeSDK()
+  const { snapshot } = runtime
+  const candidates = snapshot.fullShow?.tieCandidates
+  if (!candidates?.length) return null
+  const allowed =
+    snapshot.canResolveStoryTie === true &&
+    snapshot.role === "manager" &&
+    !snapshot.paused &&
+    snapshot.fullShow?.tieResolvedIndex == null
+  return (
+    <div
+      {...props}
+      role="group"
+      aria-label={props["aria-label"] ?? snapshot.title}
+      data-tadazz-story-tie=""
+    >
+      {candidates.map((candidate, index) => (
+        <button
+          type="button"
+          key={index}
+          disabled={!allowed || candidate.answerIndex === undefined}
+          aria-pressed={snapshot.fullShow?.tieResolvedIndex === index}
+          onClick={() => runtime.resolveStoryTie(index)}
+        >
+          {children ? (
+            children(candidate, index)
+          ) : (
+            <>
+              {candidate.imageUrl ? (
+                <img src={candidate.imageUrl} alt={candidate.alt ?? ""} />
+              ) : null}
+              <span>{candidate.label}</span>
+            </>
+          )}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function ThemeMotion({
   preset,
   durationMs,

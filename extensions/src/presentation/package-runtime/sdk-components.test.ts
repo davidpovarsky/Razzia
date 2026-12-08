@@ -15,6 +15,7 @@ import {
   ResultMeter,
   ResultFill,
   ThemeQuestionDecoration,
+  StoryTieChoices,
   RoomJoin,
   ThemeElement,
   ThemeStage,
@@ -63,6 +64,7 @@ function render(
     submitEstimation: () => {},
     requestAudioCue: () => {},
     openJoinLink: () => {},
+    resolveStoryTie: () => {},
     reportMediaLayout: () => {},
     selectElement: () => {},
   }
@@ -348,5 +350,35 @@ describe("theme SDK public presentation components", () => {
         }),
       ).toContain("tada-underline-" + preset)
     }
+  })
+  it("keeps Story tie selection under the live manager's authority", () => {
+    const fullShow = {
+      tieCandidates: [
+        { answerIndex: 3, label: "Candidate", count: 2, percentage: 50 },
+      ],
+      tieResolvedIndex: null,
+    }
+    expect(
+      render(createElement(StoryTieChoices, {}), {
+        role: "manager",
+        canResolveStoryTie: true,
+        fullShow,
+      }),
+    ).not.toContain('disabled=""')
+    for (const changes of [
+      { role: "player" as const, canResolveStoryTie: true },
+      { role: "manager" as const, canResolveStoryTie: false },
+      { role: "manager" as const, canResolveStoryTie: true, paused: true },
+    ])
+      expect(
+        render(createElement(StoryTieChoices, {}), { ...changes, fullShow }),
+      ).toContain('disabled=""')
+    expect(
+      render(createElement(StoryTieChoices, {}), {
+        role: "manager",
+        canResolveStoryTie: true,
+        fullShow: { ...fullShow, tieResolvedIndex: 0 },
+      }),
+    ).toContain('disabled=""')
   })
 })

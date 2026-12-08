@@ -15,6 +15,7 @@ export interface ThemeSDK {
   submitEstimation: (value: number) => void
   requestAudioCue: (cueId: string) => void
   openJoinLink: () => void
+  resolveStoryTie: (candidateIndex: number) => void
 }
 
 export interface ThemeMediaRect {

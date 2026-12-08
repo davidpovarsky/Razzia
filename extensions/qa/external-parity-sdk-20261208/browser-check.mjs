@@ -567,6 +567,60 @@ try {
   )
   record("selected geometry tracks authored size changes")
 
+  await send({
+    questionId: "story-tie",
+    role: "manager",
+    phase: "interlude",
+    paused: false,
+    canResolveStoryTie: true,
+    presentation: { ...current.presentation, editing: false },
+    fullShow: {
+      tieCandidates: [
+        { answerIndex: 3, label: "Candidate Three", count: 2, percentage: 50 },
+      ],
+      tieResolvedIndex: null,
+    },
+  })
+  await child.locator("[data-tadazz-story-tie] button").click()
+  assert.equal(
+    await page.evaluate(
+      () =>
+        window.sdkHost.messages
+          .filter((m) => m.type === "STORY_TIE_INTENT")
+          .at(-1).candidateIndex,
+    ),
+    0,
+  )
+  const ties = await page.evaluate(
+    () =>
+      window.sdkHost.messages.filter((m) => m.type === "STORY_TIE_INTENT")
+        .length,
+  )
+  await child.evaluate(() => {
+    window.sdkQA.resolveTie(-1)
+    window.sdkQA.resolveTie(1)
+    window.sdkQA.resolveTie(0.5)
+  })
+  assert.equal(
+    await page.evaluate(
+      () =>
+        window.sdkHost.messages.filter((m) => m.type === "STORY_TIE_INTENT")
+          .length,
+    ),
+    ties,
+  )
+  await send({ canResolveStoryTie: false })
+  assert(await child.locator("[data-tadazz-story-tie] button").isDisabled())
+  await child.evaluate(() => window.sdkQA.resolveTie(0))
+  assert.equal(
+    await page.evaluate(
+      () =>
+        window.sdkHost.messages.filter((m) => m.type === "STORY_TIE_INTENT")
+          .length,
+    ),
+    ties,
+  )
+  record("Story tie action preserves manager authority and candidate offset")
   const previous = await sample()
   await page.evaluate(() => {
     const snapshot = { roomId: "ignored" }

@@ -28,6 +28,7 @@ export {
   ThemeBackground,
   ThemeElement,
   ThemeDecorations,
+  StoryTieChoices,
   QuestionTitle,
   AnswerCard,
   AnswerBadge,
@@ -166,6 +167,22 @@ export function mount(
                   questionId: snapshot.questionId,
                   value,
                 })
+              },
+              resolveStoryTie: (candidateIndex) => {
+                const candidate =
+                  snapshot.fullShow?.tieCandidates?.[candidateIndex]
+                if (
+                  !snapshot.canResolveStoryTie ||
+                  snapshot.role !== "manager" ||
+                  snapshot.paused ||
+                  !Number.isSafeInteger(candidateIndex) ||
+                  candidateIndex < 0 ||
+                  candidateIndex > 63 ||
+                  snapshot.fullShow?.tieResolvedIndex != null ||
+                  candidate?.answerIndex === undefined
+                )
+                  return
+                send({ type: "STORY_TIE_INTENT", candidateIndex })
               },
               openJoinLink: () => {
                 if (snapshot.joinUrl) send({ type: "JOIN_INTENT" })

@@ -14,6 +14,7 @@ import {
   ThemeMedia,
   ThemeElement,
   ThemeDecorations,
+  StoryTieChoices,
   EstimationInput,
   type ThemeSDK,
 } from "../../src/presentation/package-runtime/sdk"
@@ -69,6 +70,9 @@ Object.assign(window, {
     submit(ids: string[]) {
       latest?.submitAnswer(ids)
     },
+    resolveTie(index: number) {
+      latest?.resolveStoryTie(index)
+    },
     estimate(value: number) {
       latest?.submitEstimation(value)
     },
@@ -106,6 +110,7 @@ function Fixture(sdk: ThemeSDK) {
         }}
       />
       <ThemeDecorations />
+      <StoryTieChoices />
       {snapshot.phase === "lobby" ? <RoomJoin /> : null}
       {snapshot.media ? (
         <ThemeMedia
