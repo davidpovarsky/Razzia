@@ -55,17 +55,25 @@ const start = (name, args, cwd = root) => {
 const until = async (action, label, timeout = 30000) => {
   const deadline = Date.now() + timeout
 
-  while (Date.now() < deadline) {
+  async function pollUntil() {
+    if (!(Date.now() < deadline)) {
+      throw new Error(`Timed out: ${label}`)
+    }
+
     const result = await action()
 
     if (result) {
       return result
     }
 
-    await new Promise((done) => setTimeout(done, 700))
+    await new Promise((done) => {
+      setTimeout(done, 700)
+    })
+
+    return pollUntil()
   }
 
-  throw new Error(`Timed out: ${label}`)
+  return await pollUntil()
 }
 const ready = (url) =>
   until(
@@ -88,18 +96,18 @@ const require = createRequire(
   ),
   { chromium, expect } = require("@playwright/test"),
   { io } = require("socket.io-client")
-let browser,
-  ownerPage,
-  clientPage,
-  ownerToken,
-  quizId,
-  clientId,
-  room,
-  playerToken
+let browser = undefined,
+  ownerPage = undefined,
+  clientPage = undefined,
+  ownerToken = undefined,
+  quizId = undefined,
+  clientId = undefined,
+  room = undefined,
+  playerToken = undefined
 let captureFailed = false
 const capture = async (page, path) => {
   try {
-    let foregroundDeadline
+    let foregroundDeadline = undefined
 
     try {
       await Promise.race([
@@ -129,8 +137,7 @@ const capture = async (page, path) => {
 const call = async (
   path,
   body,
-  method = body === undefined ? "GET" : "POST",
-  token = ownerToken,
+  { method = body === undefined ? "GET" : "POST", token = ownerToken } = {},
 ) => {
   const response = await fetch(`${api}/api${path}`, {
     method,
@@ -258,7 +265,7 @@ try {
   const saved = await call(
     `/quizz/${quizId}`,
     { ...content, subject: "SYNTHETIC Activity Journey Saved" },
-    "PATCH",
+    { method: "PATCH" },
   )
   expect(saved.id).toBe(quizId)
   expect((await call(`/quizz/${quizId}`)).subject).toBe(
@@ -371,16 +378,16 @@ try {
   await clientPage.waitForURL(/\/party\/manager\/[^?]+\?client=1$/u)
   // A real idempotent retry also proves that the redirect cannot duplicate a room.
   room = await clientPage.evaluate(
-    async ({ quizId, request }) => {
+    async ({ quizId: launchedQuizId, request: launchPayload }) => {
       const response = await fetch(
-        `/api/client-access/games/${quizId}/launch`,
+        `/api/client-access/games/${launchedQuizId}/launch`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "X-Tadazz-Session": "managed-client",
           },
-          body: JSON.stringify(request),
+          body: JSON.stringify(launchPayload),
         },
       )
 
@@ -423,7 +430,11 @@ try {
       }),
     room.gameId,
   )
-  const session = await call("/auth/session", {}, "POST", null)
+  const session = await call(
+    "/auth/session",
+    {},
+    { method: "POST", token: null },
+  )
   playerToken = session.token
   const join = await call(
     "/games/join",
@@ -432,8 +443,7 @@ try {
       username: "Synthetic participant",
       source: "web",
     },
-    "POST",
-    playerToken,
+    { method: "POST", token: playerToken },
   )
   expect(join.gameId).toBe(room.gameId)
   const player = io(api, {
@@ -466,20 +476,31 @@ try {
   mark(
     "Client launches exactly one real room; an authenticated participant joins through admission ticket and Socket.IO",
   )
-  for (let index = 0; index < 12; index++) {
-    await clientPage.evaluate((gameId) => {
-      window.__socket.emit("manager:startGame", { gameId })
-    }, room.gameId)
-    await new Promise((done) => setTimeout(done, 350))
+  {
+    async function sendStartAttempt(index) {
+      if (!(index < 12)) {
+        return
+      }
 
-    if (
-      (await events()).some(
-        (event) =>
-          event.name === "room.started" && event.roomId === room.gameId,
-      )
-    ) {
-      break
+      await clientPage.evaluate((gameId) => {
+        window.__socket.emit("manager:startGame", { gameId })
+      }, room.gameId)
+      await new Promise((done) => {
+        setTimeout(done, 350)
+      })
+
+      if (
+        (await events()).some(
+          (event) =>
+            event.name === "room.started" && event.roomId === room.gameId,
+        )
+      ) {
+        return
+      }
+
+      return sendStartAttempt(index + 1)
     }
+    await sendStartAttempt(0)
   }
   await expectEvent("room.started", (event) => event.roomId === room.gameId)
   await until(
@@ -487,27 +508,39 @@ try {
     "real question opened for participant",
     30000,
   )
-  const answer = await new Promise((done) =>
+  const answer = await new Promise((done) => {
     player.emit(
       "player:selectedAnswer",
       { gameId: room.gameId, data: { answerKeys: [0] } },
       done,
-    ),
-  )
+    )
+  })
   expect(answer.accepted).toBe(true)
-  for (let index = 0; index < 20; index++) {
-    await clientPage.evaluate((gameId) => {
-      window.__socket.emit("manager:advance", { gameId })
-    }, room.gameId)
-    await new Promise((done) => setTimeout(done, 350))
+  {
+    async function sendAdvanceAttempt(index) {
+      if (!(index < 20)) {
+        return
+      }
 
-    if (
-      (await events()).some(
-        (event) => event.name === "room.ended" && event.roomId === room.gameId,
-      )
-    ) {
-      break
+      await clientPage.evaluate((gameId) => {
+        window.__socket.emit("manager:advance", { gameId })
+      }, room.gameId)
+      await new Promise((done) => {
+        setTimeout(done, 350)
+      })
+
+      if (
+        (await events()).some(
+          (event) =>
+            event.name === "room.ended" && event.roomId === room.gameId,
+        )
+      ) {
+        return
+      }
+
+      return sendAdvanceAttempt(index + 1)
     }
+    await sendAdvanceAttempt(0)
   }
   const ended = await expectEvent(
     "room.ended",
@@ -652,12 +685,19 @@ try {
 
   // Persist the failure first. A failed capture is never retried or treated as a pass.
   if (!captureFailed) {
-    for (const [page, name] of [
+    const failureCaptures = [
       [ownerPage, "synthetic-owner-failure.png"],
       [clientPage, "synthetic-client-failure.png"],
-    ]) {
+    ]
+    async function captureNextFailure(captureIndex) {
+      if (captureIndex >= failureCaptures.length) {
+        return
+      }
+
+      const [page, name] = failureCaptures[captureIndex]
+
       if (!page) {
-        continue
+        return captureNextFailure(captureIndex + 1)
       }
 
       try {
@@ -669,9 +709,12 @@ try {
         })
       } catch {
         // The original failure receipt is already durable; stop diagnostic captures.
-        break
+        return
       }
+
+      return captureNextFailure(captureIndex + 1)
     }
+    await captureNextFailure(0)
   }
 } finally {
   for (const socket of sockets) {
