@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react"
+import { useLayoutEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { BookOpen, FileSpreadsheet } from "lucide-react"
 import { Dialog } from "@razzia/extensions/platform-ui"
@@ -26,7 +26,7 @@ import {
   type QuestionInsertion,
 } from "./studio-question-import"
 
-type LibraryEntry = {
+interface LibraryEntry {
   id: string
   gameId: string
   gameTitle: string
@@ -45,7 +45,9 @@ export function StudioQuestionImportControls() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const inFlight = useRef(false)
   const owner = useRef(quizzId)
-  owner.current = quizzId
+  useLayoutEffect(() => {
+    owner.current = quizzId
+  }, [quizzId])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [preflight, setPreflight] = useState<ShowPreflightResult | null>(null)
@@ -95,7 +97,7 @@ export function StudioQuestionImportControls() {
     (entry) =>
       (!game || entry.gameId === game) &&
       (!query.trim() ||
-        (entry.question + " " + entry.gameTitle)
+        `${entry.question} ${entry.gameTitle}`
           .toLocaleLowerCase()
           .includes(query.trim().toLocaleLowerCase())),
   )
@@ -104,15 +106,19 @@ export function StudioQuestionImportControls() {
   ]
   const selectedCards = selected.flatMap((id) => {
     const card = library.find((entry) => entry.id === id)?.card
+
     return card ? [{ ...card, key: id }] : []
   })
 
   const beginReview = (result: ShowPreflightResult, name: string) => {
     const current = captureStudioSnapshot()
+
     if (!current) {
       setError(label("notReady"))
+
       return
     }
+
     setBaseline(studioContent(current))
     setInsertion("append")
     setConfirmed(false)
@@ -136,18 +142,28 @@ export function StudioQuestionImportControls() {
   }
 
   const readFile = async (file: File) => {
-    if (inFlight.current) return
+    if (inFlight.current) {
+      return
+    }
+
     const currentOwner = owner.current
     inFlight.current = true
     setBusy(true)
     setError("")
+
     try {
       if (!isQuestionWorkbookFile(file.name, file.size)) {
         setError(label("fileRule"))
+
         return
       }
+
       const bytes = new Uint8Array(await file.arrayBuffer())
-      if (owner.current !== currentOwner) return
+
+      if (owner.current !== currentOwner) {
+        return
+      }
+
       beginReview(preflightShowImport(bytes, file.name), file.name)
     } catch {
       setError(label("readError"))
@@ -158,7 +174,10 @@ export function StudioQuestionImportControls() {
   }
 
   const browse = async () => {
-    if (inFlight.current) return
+    if (inFlight.current) {
+      return
+    }
+
     const currentOwner = owner.current
     setError("")
     setOpenLibrary(true)
@@ -169,16 +188,27 @@ export function StudioQuestionImportControls() {
     setGame("")
     setVisible(50)
     inFlight.current = true
+
     try {
       const response = await fetch("/api/extensions/catalogue/questions", {
         headers: await requestAuthHeaders(),
         cache: "no-store",
       })
-      if (!response.ok) throw new Error("Question library unavailable")
+
+      if (!response.ok) {
+        throw new Error("Question library unavailable")
+      }
+
       const result = (await response.json()) as { questions?: LibraryEntry[] }
-      if (!Array.isArray(result.questions))
+
+      if (!Array.isArray(result.questions)) {
         throw new Error("Invalid question library")
-      if (owner.current !== currentOwner) return
+      }
+
+      if (owner.current !== currentOwner) {
+        return
+      }
+
       setLibrary(result.questions)
     } catch {
       setError(label("libraryError"))
@@ -189,7 +219,10 @@ export function StudioQuestionImportControls() {
   }
 
   const reviewSelection = () => {
-    if (!selectedCards.length) return
+    if (!selectedCards.length) {
+      return
+    }
+
     const result = preflightShowImport(
       JSON.stringify({
         format: "tada-show",
@@ -212,25 +245,42 @@ export function StudioQuestionImportControls() {
       !snapshot ||
       (insertion === "replace" && (!confirmed || !canReplace)) ||
       (insertion === "after-selected" && !canInsert)
-    )
+    ) {
       return
+    }
+
     const current = captureStudioSnapshot()
+
     if (!current || studioContent(current) !== baseline) {
       setError(label("changed"))
       setPreflight(null)
+
       return
     }
+
     inFlight.current = true
+
     try {
-      let applied = false
+      const result = { applied: false }
       editStudioContent((draft) => {
-        if (studioContent(draft) !== baseline) return
-        const next = mergeImportedQuestions(draft, prepared, insertion)
-        if (!next) return
+        if (studioContent(draft) !== baseline) {
+          return
+        }
+
+        const next = mergeImportedQuestions(draft, prepared, { insertion })
+
+        if (!next) {
+          return
+        }
+
         Object.assign(draft, next)
-        applied = true
+        result.applied = true
       })
-      if (!applied) throw new Error("Invalid import")
+
+      if (!result.applied) {
+        throw new Error("Invalid import")
+      }
+
       setPreflight(null)
       setSelected([])
       setError("")
@@ -274,7 +324,10 @@ export function StudioQuestionImportControls() {
           onChange={(event) => {
             const file = event.target.files?.[0]
             event.target.value = ""
-            if (file) void readFile(file)
+
+            if (file) {
+              void readFile(file)
+            }
           }}
         />
       </div>
@@ -397,7 +450,7 @@ export function StudioQuestionImportControls() {
                               {entry.card.answers.map((answer, index) => (
                                 <li key={index}>
                                   {answer.text}
-                                  {answer.imageUrl && " · " + label("image")}
+                                  {answer.imageUrl && ` · ${label("image")}`}
                                   {entry.card?.kind === "quiz" &&
                                     entry.card.questionType !== "estimation" &&
                                     entry.card.correctAnswers.includes(
@@ -447,7 +500,9 @@ export function StudioQuestionImportControls() {
         open={Boolean(preflight)}
         preflight={preflight}
         onOpenChange={(open) => {
-          if (!open) setPreflight(null)
+          if (!open) {
+            setPreflight(null)
+          }
         }}
         isImporting={false}
         onConfirm={commit}
@@ -477,11 +532,8 @@ export function StudioQuestionImportControls() {
                       value={mode}
                       checked={insertion === mode}
                       disabled={
-                        mode === "replace"
-                          ? !canReplace
-                          : mode === "after-selected"
-                            ? !canInsert
-                            : false
+                        (mode === "replace" && !canReplace) ||
+                        (mode === "after-selected" && !canInsert)
                       }
                       onChange={() => {
                         setInsertion(mode)
