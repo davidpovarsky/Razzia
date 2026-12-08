@@ -434,6 +434,67 @@ class OwnershipControls(unittest.TestCase):
             query.assert_not_called()
 
 
+class ProcessCensusControls(unittest.TestCase):
+    """Synthetic proc files test the census contract, not a running service."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.unit = "tadazz-school-ci-" + "d" * 32 + "-census-source-control.service"
+        self.cgroup = "/system.slice/" + self.unit
+        self.directory = self.root / "424242"
+        self.directory.mkdir()
+        (self.directory / "cgroup").write_text("0::" + self.cgroup + "\n")
+        (self.directory / "stat").write_text(stat_line(424242, 87654))
+        self.real_read = producer.read_small
+
+    def snapshot(self, denied=None):
+        def source_path(value):
+            return self.root if str(value) == "/proc" else Path(value)
+
+        def read(path, limit=65536):
+            if denied is not None and path == self.directory / denied:
+                raise PermissionError(13, "Permission denied", str(path))
+            return self.real_read(path, limit)
+
+        with patch.object(producer, "Path", side_effect=source_path), \
+                patch.object(producer, "read_small", side_effect=read), \
+                patch.object(producer.os, "readlink", side_effect=PermissionError(13, "Permission denied")) as auxiliary:
+            value = producer.group_snapshot(self.unit)
+        return value, auxiliary
+
+    def test_unreadable_auxiliary_metadata_cannot_erase_owned_identity(self):
+        value, auxiliary = self.snapshot()
+        self.assertEqual(value["scanErrors"], [])
+        self.assertEqual(check.raw_members(value, self.cgroup), {424242})
+        self.assertEqual(value["proc"], [{"pid": 424242, "stat": stat_line(424242, 87654),
+                                         "cgroup": "0::" + self.cgroup + "\n"}])
+        auxiliary.assert_not_called()
+
+    def test_zombie_identity_is_still_part_of_complete_census(self):
+        (self.directory / "stat").write_text(stat_line(424242, 87654, state="Z"))
+        value, _ = self.snapshot()
+        self.assertEqual(value["scanErrors"], [])
+        self.assertEqual(check.raw_members(value, self.cgroup), {424242})
+        identity = check.proc_stat(value["proc"][0]["stat"])
+        self.assertEqual((identity["state"], identity["startTicks"]), ("Z", 87654))
+
+    def test_unreadable_membership_remains_an_incomplete_census(self):
+        value, _ = self.snapshot(denied="cgroup")
+        self.assertTrue(value["scanErrors"])
+        self.assertEqual(value["scanErrors"][0]["type"], "PermissionError")
+        with self.assertRaisesRegex(ValueError, "Incomplete process/cgroup census"):
+            check.raw_members(value, self.cgroup)
+
+    def test_unreadable_identity_stat_remains_an_incomplete_census(self):
+        value, _ = self.snapshot(denied="stat")
+        self.assertTrue(value["scanErrors"])
+        self.assertEqual(value["scanErrors"][0]["type"], "PermissionError")
+        with self.assertRaisesRegex(ValueError, "Incomplete process/cgroup census"):
+            check.raw_members(value, self.cgroup)
+
+
 class PayloadControls(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

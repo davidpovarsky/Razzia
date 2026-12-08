@@ -120,12 +120,10 @@ def group_snapshot(unit):
                     continue
                 raw = read_small(directory / "stat")
                 parsed = check.proc_stat(raw)
-                try:
-                    cwd = os.readlink(directory / "cwd")
-                except FileNotFoundError:
-                    cwd = None
-                value["proc"].append({"pid": parsed["pid"], "stat": raw, "cgroup": membership,
-                                      "cwd": cwd, "cmdline": read_small(directory / "cmdline", 16384).replace("\0", " ")})
+                # Census admission uses raw membership and PID/start-tick identity.
+                # Auxiliary cwd/cmdline reads can be denied during service setup;
+                # neither is an ownership predicate in verify_unit_records.
+                value["proc"].append({"pid": parsed["pid"], "stat": raw, "cgroup": membership})
             except (FileNotFoundError, ProcessLookupError):
                 continue
     except Exception as error:
