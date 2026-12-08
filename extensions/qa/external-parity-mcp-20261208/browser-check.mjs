@@ -7,11 +7,19 @@ import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 import { build } from "esbuild"
-import { chromium } from "@playwright/test"
+import { chromium, webkit } from "@playwright/test"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "../../..")
-const output = path.join(root, ".sdk-parity-evidence/mcp-browser")
+const engine = process.env.QA_BROWSER ?? "chromium"
+if (engine !== "chromium" && engine !== "webkit")
+  throw new Error("QA_BROWSER must be chromium or webkit")
+const browserType = { chromium, webkit }[engine]
+const output = path.join(
+  root,
+  ".sdk-parity-evidence",
+  engine === "chromium" ? "mcp-browser" : "mcp-browser-" + engine,
+)
 await mkdir(output, { recursive: true })
 const require = createRequire(path.join(root, "extensions/package.json"))
 const plugin = {
@@ -246,16 +254,21 @@ const parentServer = createServer(tls, (request, response) => {
 })
 await new Promise((resolve) => parentServer.listen(0, "127.0.0.1", resolve))
 parentOrigin = "https://127.0.0.1:" + parentServer.address().port
-const browser = await chromium.launch({
-  executablePath:
-    process.env.QA_CHROMIUM ?? "/opt/credit-monitor/browser/chrome",
+const browser = await browserType.launch({
   headless: true,
-  args: ["--no-sandbox"],
+  ...(engine === "chromium"
+    ? {
+        executablePath:
+          process.env.QA_CHROMIUM ?? "/opt/credit-monitor/browser/chrome",
+        args: ["--no-sandbox"],
+      }
+    : {}),
 })
 const checks = [],
   errors = [],
   violations = [],
   externalRequests = []
+let localObjectUrlRequests = 0
 const record = (name) => {
   checks.push(name)
   console.log("PASS", name)
@@ -269,6 +282,11 @@ try {
   page.on("pageerror", (error) => errors.push(String(error)))
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url())
+    // WebKit reports local Blob reads through routing; they never leave their owning origin.
+    if (url.protocol === "blob:" && url.origin === parentOrigin) {
+      localObjectUrlRequests += 1
+      return route.continue()
+    }
     if (url.hostname !== "127.0.0.1") {
       externalRequests.push(url.origin + url.pathname)
       return route.abort()
@@ -577,6 +595,8 @@ try {
     path.join(output, "receipt.json"),
     JSON.stringify(
       {
+        engine,
+        browserVersion: browser.version(),
         fixture:
           "Actual full-show widget stage, playback, runtime host, SDK and strict production sandbox CSP",
         checks,
@@ -584,6 +604,7 @@ try {
         errors,
         violations,
         externalRequests,
+        localObjectUrlRequests,
         scope:
           "Synthetic loopback capabilities; server-side capability issuance is qualified separately",
       },

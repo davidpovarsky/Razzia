@@ -5,11 +5,19 @@ import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 import { build } from "esbuild"
-import { chromium } from "@playwright/test"
+import { chromium, webkit } from "@playwright/test"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "../../..")
-const output = path.join(root, ".sdk-parity-evidence")
+const engine = process.env.QA_BROWSER ?? "chromium"
+if (engine !== "chromium" && engine !== "webkit")
+  throw new Error("QA_BROWSER must be chromium or webkit")
+const browserType = { chromium, webkit }[engine]
+const output = path.join(
+  root,
+  ".sdk-parity-evidence",
+  engine === "chromium" ? "" : engine,
+)
 await mkdir(output, { recursive: true })
 await build({
   absWorkingDir: root,
@@ -83,11 +91,15 @@ const server = createServer((req, res) => {
   )
 })
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const browser = await chromium.launch({
-  executablePath:
-    process.env.QA_CHROMIUM ?? "/opt/credit-monitor/browser/chrome",
+const browser = await browserType.launch({
   headless: true,
-  args: ["--no-sandbox"],
+  ...(engine === "chromium"
+    ? {
+        executablePath:
+          process.env.QA_CHROMIUM ?? "/opt/credit-monitor/browser/chrome",
+        args: ["--no-sandbox"],
+      }
+    : {}),
 })
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
@@ -728,6 +740,8 @@ try {
     path.join(output, "browser-receipt.json"),
     JSON.stringify(
       {
+        engine,
+        browserVersion: browser.version(),
         status: process.exitCode ? "FAIL" : "PASS",
         checks,
         errors,
