@@ -281,12 +281,13 @@ test("external package creation, editing, publication and real three-role game p
   save("studio-edit-save-and-publication")
   const library = structuredClone(getApplicationShowLibrary())
   const documentId = `parity-${Date.now()}`
+  const documentName = `Parity composition ${documentId}`
   const ref = { id: definition.id, version: definition.version }
   const document = parseBuilderDocument({
     format: "tadazz-theme-builder-draft",
     formatVersion: 1,
     id: documentId,
-    name: "Parity composition",
+    name: documentName,
     registry: library,
     themeDefinition: definition,
     content: {
@@ -383,10 +384,62 @@ test("external package creation, editing, publication and real three-role game p
     digest: published.digest,
     rendererBuildSha256: published.admission.rendererBuildSha256,
   }
+  save("apply-publication-and-edit-real-canvas")
+  await page.goto(`/manager/quizz/${quizId}?lng=en`)
+  await expect(page.getByTestId("editor-timeline")).toBeVisible()
+  await page.getByTestId("studio-navigation-menu").click()
+  await page.getByTestId("studio-tab-design").click()
+  await page
+    .getByTestId("show-theme-settings")
+    .locator("details.ux-advanced-options > summary")
+    .click()
+  await page
+    .getByRole("combobox", { name: "Published theme", exact: true })
+    .click()
+  await page
+    .getByRole("option", { name: `${documentName} · 1.0.0`, exact: true })
+    .click()
+  await page.getByTestId("editor-question-card-0").click()
+  let editorFrame = await runtime(page)
+  expect((await snapshot(editorFrame)).presentation.editing).toBe(true)
+  await editorFrame.locator('[data-studio-element="theme:emblem"]').click()
+  const inspector = page.getByTestId("studio-element-inspector")
+  await expect(inspector).toHaveAttribute(
+    "data-selected-element",
+    "theme:emblem",
+  )
+  await inspector.getByRole("tab", { name: "Design", exact: true }).click()
+  await inspector
+    .getByRole("spinbutton", { name: "Opacity", exact: true })
+    .fill("0.7")
+  await inspector
+    .getByRole("spinbutton", { name: "Opacity", exact: true })
+    .press("Tab")
+  await expect(
+    editorFrame.locator('[data-studio-element="theme:emblem"]'),
+  ).toHaveCSS("opacity", "0.7")
+  const gameSaved = page.waitForResponse(
+    (response) =>
+      response.request().method() === "PUT" &&
+      new URL(response.url()).pathname === `/api/extensions/quizzes/${quizId}`,
+  )
+  await page.getByTestId("editor-save-btn").click()
+  expect((await gameSaved).ok()).toBe(true)
+  await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
+  await page.reload()
+  await page.getByTestId("editor-question-card-0").click()
+  editorFrame = await runtime(page)
+  await expect(
+    editorFrame.locator('[data-studio-element="theme:emblem"]'),
+  ).toHaveCSS("opacity", "0.7")
+  await expect(
+    editorFrame.locator('[data-studio-element="theme:emblem"]'),
+  ).toHaveCSS("color", "rgb(253, 240, 219)")
+  proof.checks.publishedCompositionAppliedAndCanvasEditSaved = true
   save("real-room-and-three-roles")
   const roomResponse = await request.post("/api/games", {
     headers,
-    data: { quizzId },
+    data: { quizzId: quizId },
   })
   expect(roomResponse.ok(), await roomResponse.text()).toBe(true)
   const room = await roomResponse.json()
@@ -439,6 +492,14 @@ test("external package creation, editing, publication and real three-role game p
     await expect(host.getByTestId("sdk-room-join").locator("svg")).toHaveCount(
       1,
     )
+    const joiningWindow = page.waitForEvent("popup")
+    await host.getByTestId("sdk-room-join").locator("a").click()
+    const joinedWindow = await joiningWindow
+    await expect(joinedWindow).toHaveURL(
+      new RegExp(`/game\\?pin=${room.inviteCode}`),
+    )
+    await joinedWindow.close()
+    proof.checks.roomJoinUsesTrustedHostAction = true
     const player = await playerContext.newPage()
     player.on("pageerror", (error) => errors.push(error.message))
     await player.goto(
@@ -476,6 +537,12 @@ test("external package creation, editing, publication and real three-role game p
       effects.filter((effect) => effect.target?.startsWith("answer:")),
     ).toHaveLength(5)
     expect(new Set(effects.map((effect) => effect.delay)).size).toBe(5)
+    await expect(
+      host.locator('[data-studio-element="theme:emblem"]'),
+    ).toHaveCSS("opacity", "0.7")
+    await expect(
+      host.locator('[data-studio-element="theme:emblem"]'),
+    ).toHaveCSS("color", "rgb(253, 240, 219)")
     const beforeVote = await snapshot(host)
     expect(
       beforeVote.answers.every(
@@ -601,7 +668,8 @@ test("external package creation, editing, publication and real three-role game p
           .evaluateAll((videos) =>
             videos.some(
               (video) =>
-                video.videoWidth > 0 && video.getBoundingClientRect().width > 0,
+                (video as HTMLVideoElement).videoWidth > 0 &&
+                video.getBoundingClientRect().width > 0,
             ),
           ),
       )

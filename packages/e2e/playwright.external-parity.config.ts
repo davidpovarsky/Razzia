@@ -42,7 +42,10 @@ const secret = "external-parity-qa-not-production-20261208"
 const common = {
   CONFIG_PATH: config,
   TADAZZ_REMOTE_QA: "1",
+  VITE_TADAZZ_INLINE_GAME_PREVIEW: "true",
+  VITE_TADAZZ_THEME_BUILDER_ENABLED: "true",
   TADAZZ_ACCOUNTS_ENABLED: "true",
+  TADAZZ_SITE_ENABLED: "true",
   TADAZZ_PACKAGE_INSTALLER_ENABLED: "true",
   TADAZZ_PACKAGE_RUNTIME_ENABLED: "true",
   TADAZZ_THEME_INSTALLER_ENABLED: "true",
@@ -95,6 +98,15 @@ export default defineConfig({
         },
       },
     },
+    {
+      name: "webkit-tablet",
+      use: {
+        browserName: "webkit",
+        viewport: { width: 1024, height: 768 },
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
   ],
   webServer: [
     {
@@ -108,7 +120,7 @@ export default defineConfig({
     },
     {
       command:
-        "node --experimental-strip-types node_modules/vite/bin/vite.js preview --configLoader runner --host 127.0.0.1 --port 3290 --strictPort",
+        "node --experimental-strip-types node_modules/vite/bin/vite.js preview --config ../../extensions/site.vite.config.ts --configLoader runner --host 127.0.0.1 --port 3290 --strictPort",
       cwd: path.join(root, "packages/web"),
       url: "http://127.0.0.1:3290",
       env: common,

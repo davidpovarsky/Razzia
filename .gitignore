@@ -20,3 +20,7 @@ docs/extensions/qa-evidence/unified-site-20261110/traces/
 
 # Original c22 managed traces are retained by hash in the complete archived ZIP.
 /docs/quality-lab/evidence/ci-c22fb9d1/managed-preview-artifact/managed-preview/artifacts/**/trace.zip
+
+# Isolated parity browser receipts and synthetic account state
+/.parity-evidence/
+/scripts/qa/__pycache__/

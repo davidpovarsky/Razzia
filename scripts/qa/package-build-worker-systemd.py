@@ -49,6 +49,7 @@ def run_job(source, job):
             "extensions/node_modules", "extensions/src",
             "extensions/qa/package-builder.ts", "extensions/qa/package-media-probe.ts",
             "packages/common", "packages/web/package.json", "packages/web/node_modules",
+            "packages/web/src/locales",
         ]
         for relative in source_paths:
             item = source / relative
