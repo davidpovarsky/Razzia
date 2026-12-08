@@ -83,17 +83,26 @@ export function requireBilling(): BillingService {
   return billing
 }
 
+// oxlint-disable-next-line eslint/max-params -- Trusted game reservation coordinates.
 export function reserveBilledGame(
   tenantId: string,
   gameId: string,
   sourceQuizId?: string,
+  mode: "live" | "practice" = "live",
 ) {
   try {
-    gameBilling(tenantId)?.entitlements.reserve(
+    const billing = gameBilling(tenantId)
+
+    if (!billing && mode === "practice") {
+      throw new BillingError("noGames")
+    }
+
+    billing?.entitlements.reserve(
       tenantId,
       gameId,
       Date.now(),
       sourceQuizId,
+      mode,
     )
   } catch (error) {
     if (error instanceof BillingError) {
@@ -127,12 +136,21 @@ export function admitBilledParticipant(
   gameId: string,
   identity: string,
   join: () => string | null,
+  licenceIdentity = identity,
+  rebind = false,
 ) {
   try {
     const billing = gameBilling(tenantId)
 
     return billing
-      ? billing.entitlements.admit(tenantId, gameId, identity, join)
+      ? billing.entitlements.admit(
+          tenantId,
+          gameId,
+          identity,
+          join,
+          licenceIdentity,
+          rebind,
+        )
       : join()
   } catch {
     return "extensions:billing.errors.unavailable"
@@ -146,6 +164,7 @@ export function admitBilledPhone(
   identity: string,
   callId: string,
   join: () => string | null,
+  licenceIdentity = identity,
 ): string | null {
   const billing = gameBilling(tenantId)
 
@@ -157,7 +176,13 @@ export function admitBilledPhone(
 
   try {
     created = beginPhoneCall(billing.database, tenantId, gameId, callId)
-    const error = billing.entitlements.admit(tenantId, gameId, identity, join)
+    const error = billing.entitlements.admit(
+      tenantId,
+      gameId,
+      identity,
+      join,
+      licenceIdentity,
+    )
 
     if (error && created) {
       cancelPhoneCallReservation(billing.database, gameId, callId)

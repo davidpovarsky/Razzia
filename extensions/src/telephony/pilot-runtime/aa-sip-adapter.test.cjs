@@ -102,6 +102,20 @@ test("collects six digits before admission and re-prompts for an unknown code", 
   })
 })
 
+test("a room at its licence cap plays unavailable instead of requesting another PIN", async () => {
+  const requests = []
+  const adapter = createCallAdapter({
+    backend: async (payload) => {
+      requests.push(payload)
+      return { status: 403, ok: false, data: { reason: "participant_limit" } }
+    },
+  })
+  const frame = makeFrameFactory()
+  await adapter.handle(frame("start"))
+  assert.deepEqual(await enterCode(adapter, frame), cues("008"))
+  assert.equal(requests.length, 1)
+})
+
 test("pins game and roster and maps only an eligible keypad digit into the authoritative epoch", async () => {
   const requests = []
   let allowedAnswers = 5

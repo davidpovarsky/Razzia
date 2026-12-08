@@ -26,7 +26,7 @@
     "unique": "{{count}} / {{limit}} unique participants",
     "phoneUsage": "{{used}} / {{limit}} telephone minutes",
     "phoneUsageUnlimited": "{{used}} telephone minutes used · unlimited",
-    "licencePolicy": "Valid for {{days}} days · unlimited phone participation",
+    "licencePolicy": "Valid for {{days}} days · unique participants across all sessions · unlimited phone participation",
     "waiting": "Waiting for payment confirmation. Your allowance updates after the payment provider confirms it.",
     "currencies": {
       "ILS": "Israeli shekel (ILS)",
@@ -48,7 +48,7 @@
     },
     "errors": {
       "noGames": "Purchase a game or renew your plan to continue.",
-      "participantLimit": "This game has reached its participant limit. The host can upgrade the game.",
+      "participantLimit": "This licence has reached its unique participant limit. The host can upgrade it.",
       "phoneLimit": "The telephone allowance has been used. The host can upgrade the game.",
       "notFound": "This billing item is unavailable.",
       "invalidRequest": "Check the requested action and try again.",
@@ -61,9 +61,13 @@
       "unavailable": "Billing is temporarily unavailable. Please try again later.",
       "disabled": "Billing is not enabled.",
       "signature": "The payment notification could not be verified.",
-      "invalidEvent": "The payment notification is invalid."
+      "invalidEvent": "The payment notification is invalid.",
+      "practiceParticipantLimit": "This practice licence has reached its five-participant allowance. Use a live room for the event."
     },
-    "legacyAccess": "Your existing account access is preserved. No purchase is required."
+    "legacyAccess": "Your existing account access is preserved. No purchase is required.",
+    "licenceUnique": "Licence: {{count}} / {{limit}} unique participants",
+    "licencePractice": "Practice: {{count}} / {{limit}}",
+    "practiceRoom": "Practice room · up to 5 participants"
   },
   "fr": {
     "tab": "Facturation",
@@ -92,7 +96,7 @@
     "unique": "{{count}} / {{limit}} participants uniques",
     "phoneUsage": "{{used}} / {{limit}} minutes téléphoniques",
     "phoneUsageUnlimited": "{{used}} minutes téléphoniques utilisées · illimitées",
-    "licencePolicy": "Valable {{days}} jours · participation téléphonique illimitée",
+    "licencePolicy": "Valable {{days}} jours · participants uniques sur toutes les sessions · participation téléphonique illimitée",
     "waiting": "En attente de la confirmation du paiement. Vos droits seront mis à jour après confirmation du prestataire.",
     "currencies": {
       "ILS": "Shekel israélien (ILS)",
@@ -114,7 +118,7 @@
     },
     "errors": {
       "noGames": "Achetez une partie ou renouvelez votre offre pour continuer.",
-      "participantLimit": "La limite de participants est atteinte. L’animateur peut augmenter le forfait.",
+      "participantLimit": "Cette licence a atteint sa limite de participants uniques. L’animateur peut l’améliorer.",
       "phoneLimit": "Le forfait téléphonique est épuisé. L’animateur peut l’augmenter.",
       "notFound": "Cet élément de facturation est indisponible.",
       "invalidRequest": "Vérifiez l’action demandée et réessayez.",
@@ -127,9 +131,13 @@
       "unavailable": "La facturation est temporairement indisponible.",
       "disabled": "La facturation n’est pas activée.",
       "signature": "La notification de paiement n’a pas pu être vérifiée.",
-      "invalidEvent": "La notification de paiement est invalide."
+      "invalidEvent": "La notification de paiement est invalide.",
+      "practiceParticipantLimit": "Les 5 places de test sont utilisées. Ouvrez une salle normale pour l’événement."
     },
-    "legacyAccess": "Votre accès actuel est conservé. Aucun achat n’est nécessaire."
+    "legacyAccess": "Votre accès actuel est conservé. Aucun achat n’est nécessaire.",
+    "licenceUnique": "Licence : {{count}} / {{limit}} participants uniques",
+    "licencePractice": "Test : {{count}} / {{limit}}",
+    "practiceRoom": "Salle de test · 5 participants maximum"
   },
   "de": {
     "tab": "Abrechnung",
@@ -158,7 +166,7 @@
     "unique": "{{count}} / {{limit}} eindeutige Teilnehmende",
     "phoneUsage": "{{used}} / {{limit}} Telefonminuten",
     "phoneUsageUnlimited": "{{used}} Telefonminuten genutzt · unbegrenzt",
-    "licencePolicy": "{{days}} Tage gültig · unbegrenzte Telefonteilnahme",
+    "licencePolicy": "{{days}} Tage gültig · eindeutige Teilnehmer in allen Sitzungen · unbegrenzte Telefonteilnahme",
     "waiting": "Zahlungsbestätigung steht aus. Ihr Kontingent wird nach Bestätigung durch den Zahlungsanbieter aktualisiert.",
     "currencies": {
       "ILS": "Israelischer Schekel (ILS)",
@@ -180,7 +188,7 @@
     },
     "errors": {
       "noGames": "Kaufen Sie ein Spiel oder verlängern Sie Ihren Tarif.",
-      "participantLimit": "Die Teilnehmergrenze wurde erreicht. Der Spielleiter kann den Tarif erweitern.",
+      "participantLimit": "Diese Lizenz hat ihr Limit für eindeutige Teilnehmer erreicht. Der Spielleiter kann sie erweitern.",
       "phoneLimit": "Die Telefonminuten sind aufgebraucht. Der Spielleiter kann das Kontingent erweitern.",
       "notFound": "Dieser Abrechnungseintrag ist nicht verfügbar.",
       "invalidRequest": "Prüfen Sie die Aktion und versuchen Sie es erneut.",
@@ -193,9 +201,13 @@
       "unavailable": "Die Abrechnung ist vorübergehend nicht verfügbar.",
       "disabled": "Die Abrechnung ist nicht aktiviert.",
       "signature": "Die Zahlungsbenachrichtigung konnte nicht geprüft werden.",
-      "invalidEvent": "Die Zahlungsbenachrichtigung ist ungültig."
+      "invalidEvent": "Die Zahlungsbenachrichtigung ist ungültig.",
+      "practiceParticipantLimit": "Die fünf Testplätze sind belegt. Öffnen Sie für die Veranstaltung einen regulären Raum."
     },
-    "legacyAccess": "Ihr bestehender Kontozugang bleibt erhalten. Ein Kauf ist nicht erforderlich."
+    "legacyAccess": "Ihr bestehender Kontozugang bleibt erhalten. Ein Kauf ist nicht erforderlich.",
+    "licenceUnique": "Lizenz: {{count}} / {{limit}} eindeutige Teilnehmer",
+    "licencePractice": "Test: {{count}} / {{limit}}",
+    "practiceRoom": "Testraum · bis zu 5 Teilnehmer"
   },
   "es": {
     "tab": "Facturación",
@@ -224,7 +236,7 @@
     "unique": "{{count}} / {{limit}} participantes únicos",
     "phoneUsage": "{{used}} / {{limit}} minutos telefónicos",
     "phoneUsageUnlimited": "{{used}} minutos telefónicos usados · ilimitados",
-    "licencePolicy": "Válida durante {{days}} días · participación telefónica ilimitada",
+    "licencePolicy": "Válida durante {{days}} días · participantes únicos en todas las sesiones · participación telefónica ilimitada",
     "waiting": "Esperando la confirmación del pago. Tu saldo se actualizará cuando lo confirme el proveedor.",
     "currencies": {
       "ILS": "Séquel israelí (ILS)",
@@ -246,7 +258,7 @@
     },
     "errors": {
       "noGames": "Compra una partida o renueva tu plan para continuar.",
-      "participantLimit": "Se alcanzó el límite de participantes. El anfitrión puede ampliar el plan.",
+      "participantLimit": "Esta licencia alcanzó su límite de participantes únicos. El anfitrión puede ampliarla.",
       "phoneLimit": "Se agotaron los minutos telefónicos. El anfitrión puede ampliar el plan.",
       "notFound": "Este elemento de facturación no está disponible.",
       "invalidRequest": "Revisa la acción y vuelve a intentarlo.",
@@ -259,9 +271,13 @@
       "unavailable": "La facturación no está disponible temporalmente.",
       "disabled": "La facturación no está activada.",
       "signature": "No se pudo verificar la notificación de pago.",
-      "invalidEvent": "La notificación de pago no es válida."
+      "invalidEvent": "La notificación de pago no es válida.",
+      "practiceParticipantLimit": "Se agotaron las cinco plazas de prueba. Abre una sala normal para el evento."
     },
-    "legacyAccess": "Se mantiene el acceso de tu cuenta actual. No necesitas comprar."
+    "legacyAccess": "Se mantiene el acceso de tu cuenta actual. No necesitas comprar.",
+    "licenceUnique": "Licencia: {{count}} / {{limit}} participantes únicos",
+    "licencePractice": "Prueba: {{count}} / {{limit}}",
+    "practiceRoom": "Sala de prueba · hasta 5 participantes"
   },
   "it": {
     "tab": "Fatturazione",
@@ -290,7 +306,7 @@
     "unique": "{{count}} / {{limit}} partecipanti unici",
     "phoneUsage": "{{used}} / {{limit}} minuti telefonici",
     "phoneUsageUnlimited": "{{used}} minuti telefonici utilizzati · illimitati",
-    "licencePolicy": "Valida per {{days}} giorni · partecipazione telefonica illimitata",
+    "licencePolicy": "Valida per {{days}} giorni · partecipanti unici in tutte le sessioni · partecipazione telefonica illimitata",
     "waiting": "In attesa della conferma del pagamento. La disponibilità sarà aggiornata dopo la conferma del fornitore.",
     "currencies": {
       "ILS": "Shekel israeliano (ILS)",
@@ -312,7 +328,7 @@
     },
     "errors": {
       "noGames": "Acquista una partita o rinnova il piano per continuare.",
-      "participantLimit": "È stato raggiunto il limite di partecipanti. Il conduttore può ampliare il piano.",
+      "participantLimit": "La licenza ha raggiunto il limite di partecipanti unici. L’organizzatore può ampliarla.",
       "phoneLimit": "I minuti telefonici sono esauriti. Il conduttore può ampliare il piano.",
       "notFound": "Questo elemento di fatturazione non è disponibile.",
       "invalidRequest": "Controlla l’azione e riprova.",
@@ -325,9 +341,13 @@
       "unavailable": "La fatturazione è temporaneamente non disponibile.",
       "disabled": "La fatturazione non è attiva.",
       "signature": "Impossibile verificare la notifica di pagamento.",
-      "invalidEvent": "La notifica di pagamento non è valida."
+      "invalidEvent": "La notifica di pagamento non è valida.",
+      "practiceParticipantLimit": "I cinque posti di prova sono esauriti. Apri una sala normale per l’evento."
     },
-    "legacyAccess": "L’accesso esistente al tuo account è mantenuto. Non è necessario acquistare."
+    "legacyAccess": "L’accesso esistente al tuo account è mantenuto. Non è necessario acquistare.",
+    "licenceUnique": "Licenza: {{count}} / {{limit}} partecipanti unici",
+    "licencePractice": "Prova: {{count}} / {{limit}}",
+    "practiceRoom": "Sala di prova · fino a 5 partecipanti"
   },
   "ja": {
     "tab": "お支払い",
@@ -356,7 +376,7 @@
     "unique": "参加者数 {{count}} / {{limit}}人",
     "phoneUsage": "電話利用 {{used}} / {{limit}}分",
     "phoneUsageUnlimited": "通話 {{used}} 分使用 · 無制限",
-    "licencePolicy": "有効期間 {{days}} 日 · 電話参加無制限",
+    "licencePolicy": "有効期間 {{days}} 日 · 全セッションのユニーク参加者 · 電話参加無制限",
     "waiting": "支払いの確認を待っています。決済事業者の確認後に利用枠が更新されます。",
     "currencies": {
       "ILS": "イスラエル・シェケル (ILS)",
@@ -378,7 +398,7 @@
     },
     "errors": {
       "noGames": "ゲームを購入するかプランを更新してください。",
-      "participantLimit": "参加人数の上限に達しました。主催者は利用枠を拡張できます。",
+      "participantLimit": "ライセンスのユニーク参加者上限に達しました。ホストはアップグレードできます。",
       "phoneLimit": "電話の利用枠を使い切りました。主催者は利用枠を拡張できます。",
       "notFound": "この請求情報は利用できません。",
       "invalidRequest": "操作内容を確認して、もう一度お試しください。",
@@ -391,9 +411,13 @@
       "unavailable": "お支払い機能を一時的に利用できません。",
       "disabled": "お支払い機能は有効になっていません。",
       "signature": "決済通知を確認できませんでした。",
-      "invalidEvent": "決済通知が無効です。"
+      "invalidEvent": "決済通知が無効です。",
+      "practiceParticipantLimit": "5名のテスト枠を使い切りました。本番イベント用のルームを開いてください。"
     },
-    "legacyAccess": "既存のアカウントのアクセスは維持されます。購入は不要です。"
+    "legacyAccess": "既存のアカウントのアクセスは維持されます。購入は不要です。",
+    "licenceUnique": "ライセンス：ユニーク参加者 {{count}} / {{limit}} 名",
+    "licencePractice": "テスト：{{count}} / {{limit}} 名",
+    "practiceRoom": "テストルーム · 最大5名"
   },
   "tr": {
     "tab": "Faturalandırma",
@@ -422,7 +446,7 @@
     "unique": "{{count}} / {{limit}} benzersiz katılımcı",
     "phoneUsage": "{{used}} / {{limit}} telefon dakikası",
     "phoneUsageUnlimited": "{{used}} dakika telefon kullanımı · sınırsız",
-    "licencePolicy": "{{days}} gün geçerli · sınırsız telefon katılımı",
+    "licencePolicy": "{{days}} gün geçerli · tüm oturumlarda benzersiz katılımcılar · sınırsız telefon katılımı",
     "waiting": "Ödeme onayı bekleniyor. Ödeme sağlayıcısı onayladığında kullanım hakkınız güncellenir.",
     "currencies": {
       "ILS": "İsrail şekeli (ILS)",
@@ -444,7 +468,7 @@
     },
     "errors": {
       "noGames": "Devam etmek için oyun satın alın veya planınızı yenileyin.",
-      "participantLimit": "Katılımcı sınırına ulaşıldı. Sunucu oyunu yükseltebilir.",
+      "participantLimit": "Lisansın benzersiz katılımcı sınırına ulaşıldı. Sunucu lisansı yükseltebilir.",
       "phoneLimit": "Telefon kullanım hakkı tükendi. Sunucu oyunu yükseltebilir.",
       "notFound": "Bu faturalandırma öğesi kullanılamıyor.",
       "invalidRequest": "İşlemi kontrol edip yeniden deneyin.",
@@ -457,9 +481,13 @@
       "unavailable": "Faturalandırma geçici olarak kullanılamıyor.",
       "disabled": "Faturalandırma etkin değil.",
       "signature": "Ödeme bildirimi doğrulanamadı.",
-      "invalidEvent": "Ödeme bildirimi geçersiz."
+      "invalidEvent": "Ödeme bildirimi geçersiz.",
+      "practiceParticipantLimit": "Beş test katılımcısı hakkı kullanıldı. Etkinlik için normal bir oda açın."
     },
-    "legacyAccess": "Mevcut hesap erişiminiz korunur. Satın alma gerekmez."
+    "legacyAccess": "Mevcut hesap erişiminiz korunur. Satın alma gerekmez.",
+    "licenceUnique": "Lisans: {{count}} / {{limit}} benzersiz katılımcı",
+    "licencePractice": "Test: {{count}} / {{limit}}",
+    "practiceRoom": "Test odası · en fazla 5 katılımcı"
   },
   "vi": {
     "tab": "Thanh toán",
@@ -488,7 +516,7 @@
     "unique": "{{count}} / {{limit}} người tham gia duy nhất",
     "phoneUsage": "{{used}} / {{limit}} phút điện thoại",
     "phoneUsageUnlimited": "Đã dùng {{used}} phút gọi · không giới hạn",
-    "licencePolicy": "Hiệu lực {{days}} ngày · tham gia qua điện thoại không giới hạn",
+    "licencePolicy": "Hiệu lực {{days}} ngày · người tham gia duy nhất trong mọi phiên · tham gia qua điện thoại không giới hạn",
     "waiting": "Đang chờ xác nhận thanh toán. Hạn mức sẽ được cập nhật sau khi nhà cung cấp xác nhận.",
     "currencies": {
       "ILS": "Shekel Israel (ILS)",
@@ -510,7 +538,7 @@
     },
     "errors": {
       "noGames": "Mua trò chơi hoặc gia hạn gói để tiếp tục.",
-      "participantLimit": "Đã đạt giới hạn người tham gia. Người dẫn có thể nâng cấp trò chơi.",
+      "participantLimit": "Giấy phép đã đạt giới hạn người tham gia duy nhất. Người tổ chức có thể nâng cấp.",
       "phoneLimit": "Đã dùng hết hạn mức điện thoại. Người dẫn có thể nâng cấp trò chơi.",
       "notFound": "Mục thanh toán này không khả dụng.",
       "invalidRequest": "Kiểm tra thao tác rồi thử lại.",
@@ -523,9 +551,13 @@
       "unavailable": "Chức năng thanh toán tạm thời không khả dụng.",
       "disabled": "Chưa bật thanh toán.",
       "signature": "Không thể xác minh thông báo thanh toán.",
-      "invalidEvent": "Thông báo thanh toán không hợp lệ."
+      "invalidEvent": "Thông báo thanh toán không hợp lệ.",
+      "practiceParticipantLimit": "Đã dùng hết 5 chỗ thử. Hãy mở phòng chính thức cho sự kiện."
     },
-    "legacyAccess": "Quyền truy cập hiện tại của tài khoản được giữ nguyên. Bạn không cần mua."
+    "legacyAccess": "Quyền truy cập hiện tại của tài khoản được giữ nguyên. Bạn không cần mua.",
+    "licenceUnique": "Giấy phép: {{count}} / {{limit}} người tham gia duy nhất",
+    "licencePractice": "Thử: {{count}} / {{limit}}",
+    "practiceRoom": "Phòng thử · tối đa 5 người"
   },
   "he": {
     "tab": "תשלומים",
@@ -554,7 +586,7 @@
     "unique": "{{count}} מתוך {{limit}} משתתפים ייחודיים",
     "phoneUsage": "{{used}} מתוך {{limit}} דקות טלפון",
     "phoneUsageUnlimited": "{{used}} דקות שיחה נוצלו · ללא הגבלה",
-    "licencePolicy": "בתוקף למשך {{days}} ימים · השתתפות טלפונית ללא הגבלה",
+    "licencePolicy": "בתוקף למשך {{days}} ימים · משתתפים ייחודיים בכל ההפעלות · השתתפות טלפונית ללא הגבלה",
     "waiting": "ממתינים לאישור התשלום. המכסה תתעדכן לאחר אישור מספק התשלום.",
     "currencies": {
       "ILS": "שקל חדש (ILS)",
@@ -576,7 +608,7 @@
     },
     "errors": {
       "noGames": "רכשו משחק או חדשו את התוכנית כדי להמשיך.",
-      "participantLimit": "המשחק הגיע למכסת המשתתפים שלו. המנחה יכול לשדרג את המשחק.",
+      "participantLimit": "הרישיון הגיע למכסת המשתתפים הייחודיים שלו. המנחה יכול לשדרג את הרישיון.",
       "phoneLimit": "מכסת הטלפון נוצלה. המנחה יכול לשדרג את המשחק.",
       "notFound": "פריט התשלום הזה אינו זמין.",
       "invalidRequest": "בדקו את הפעולה המבוקשת ונסו שוב.",
@@ -589,8 +621,12 @@
       "unavailable": "התשלומים אינם זמינים זמנית. נסו שוב מאוחר יותר.",
       "disabled": "התשלומים אינם מופעלים.",
       "signature": "לא ניתן לאמת את הודעת התשלום.",
-      "invalidEvent": "הודעת התשלום אינה תקינה."
+      "invalidEvent": "הודעת התשלום אינה תקינה.",
+      "practiceParticipantLimit": "מכסת חמשת משתתפי הניסיון מוצתה. לאירוע יש לפתוח חדר רגיל."
     },
-    "legacyAccess": "הגישה הקיימת לחשבונך נשמרת. אין צורך ברכישה."
+    "legacyAccess": "הגישה הקיימת לחשבונך נשמרת. אין צורך ברכישה.",
+    "licenceUnique": "רישיון: {{count}} / {{limit}} משתתפים ייחודיים",
+    "licencePractice": "ניסיון: {{count}} / {{limit}}",
+    "practiceRoom": "חדר ניסיון · עד 5 משתתפים"
   }
 }
