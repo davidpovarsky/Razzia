@@ -12,6 +12,8 @@ import {
 } from "@razzia/e2e/utils/manager"
 import {
   endRecordedVote,
+  latestState,
+  liveRecord,
   observeLiveFlow,
   setManualProgression,
   waitForRecordedVoting,
@@ -2578,5 +2580,392 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     }
     await spectatorContext.close()
     await playerContext.close()
+  })
+
+  test("TQL09-MEDIA-PAUSED-RECONNECT: live MP4 stays at authoritative paused time across display reload and resumes through one media-ended transition", async ({
+    page: manager,
+    browser,
+  }, testInfo) => {
+    const socketOrigin = `http://127.0.0.1:${process.env.TQL_MEDIA_SOCKET_PORT ?? "39772"}`
+    const observations = observeLiveFlow(manager)
+    const questionId = "00000000-0000-4000-8000-00000000a901"
+    const sceneId = "00000000-0000-4000-8000-00000000a902"
+    const subject = "TQL09 synthetic paused video reconnect"
+    const samples: Array<Record<string, unknown>> = []
+    await loginManager(manager)
+    const token = await manager.evaluate(() => localStorage.getItem("token"))
+    expect(token).toBeTruthy()
+    const headers = { Authorization: `Bearer ${token}` }
+    const upload = await manager.request.post(`${socketOrigin}/api/media`, {
+      headers,
+      multipart: {
+        file: {
+          name: "tql09-paused-reconnect-16s.mp4",
+          mimeType: "video/mp4",
+          buffer: createMovingTestMp4Buffer(16),
+        },
+      },
+    })
+    expect(upload.status()).toBe(201)
+    const videoAsset = (await upload.json()) as { url: string }
+    const created = await manager.request.post(
+      `${socketOrigin}/api/extensions/quizzes`,
+      {
+        headers,
+        data: {
+          quizz: {
+            subject,
+            gameMode: "quiz",
+            questions: [
+              {
+                type: "single",
+                playMode: "quiz",
+                question: "The complete video ended before this question",
+                answers: ["Yes", "No"],
+                solutions: [0],
+                cooldown: 3,
+                time: 30,
+              },
+            ],
+          },
+          extras: {
+            schemaVersion: 2,
+            revision: 1,
+            quizId: "temp-tql09-media-reconnect",
+            baseDigest: "0".repeat(64),
+            questionIds: [questionId],
+            timeline: [
+              {
+                id: "00000000-0000-4000-8000-00000000a903",
+                kind: "opening",
+                sceneId,
+              },
+              {
+                id: "00000000-0000-4000-8000-00000000a904",
+                kind: "question",
+                questionId,
+              },
+            ],
+            scenes: {
+              [sceneId]: {
+                id: sceneId,
+                kind: "opening",
+                title: "Paused video reconnect",
+                subtitle: "Synthetic media acceptance",
+                mediaUrl: videoAsset.url,
+                mediaType: "video",
+                stageLayout: "cinema",
+                mediaFit: "contain",
+                textOverlay: true,
+                muted: true,
+                loop: false,
+                durationMs: 5000,
+                mediaEndFallbackMs: 60000,
+                advance: "onMediaEnd",
+              },
+            },
+            defaults: {
+              newQuestionMode: "quiz",
+              leaderboardPolicy: "cardOnly",
+              advanceMode: "manual",
+            },
+          },
+        },
+      },
+    )
+    expect(created.status()).toBe(201)
+    await manager.reload()
+    const pin = await createGame(manager, subject)
+    await setManualProgression(manager)
+    const gameId = /\/party\/manager\/([^/?#]+)/u.exec(manager.url())?.[1]
+    expect(gameId).toBeTruthy()
+    const displayContext = await browser.newContext({
+      viewport: { width: 1366, height: 768 },
+      locale: "en-US",
+      recordVideo: {
+        dir: testInfo.outputPath("display-video"),
+        size: { width: 1366, height: 768 },
+      },
+    })
+    const playerContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      locale: "en-US",
+    })
+    // Read-only diagnostics: observe native events/ranges without changing
+    // currentTime, media events, clocks, waits, assertions, or HTTP responses.
+    await displayContext.addInitScript(() => {
+      const target = window as unknown as {
+        __tqlMediaEvents?: Array<Record<string, unknown>>
+      }
+      const records: Array<Record<string, unknown>> = []
+      target.__tqlMediaEvents = records
+      const watched = new WeakSet<HTMLVideoElement>()
+      const ranges = (value: TimeRanges) =>
+        Array.from({ length: value.length }, (_, index) => [
+          value.start(index),
+          value.end(index),
+        ])
+      const watch = () => {
+        for (const element of document.querySelectorAll<HTMLVideoElement>(
+          'video[data-testid="scene-video"]',
+        )) {
+          if (watched.has(element)) {
+            continue
+          }
+
+          watched.add(element)
+          const record = (event: string) => {
+            if (records.length >= 2000) {
+              return
+            }
+
+            const stage = element.closest("[data-scene-time-ms]")
+            records.push({
+              event,
+              at: Date.now(),
+              monotonicMs: performance.now(),
+              currentTime: element.currentTime,
+              duration: element.duration,
+              seeking: element.seeking,
+              paused: element.paused,
+              ended: element.ended,
+              readyState: element.readyState,
+              networkState: element.networkState,
+              seekable: ranges(element.seekable),
+              buffered: ranges(element.buffered),
+              playbackRate: element.playbackRate,
+              currentSrc: element.currentSrc,
+              errorCode: element.error?.code,
+              renderedSceneTimeMs: stage?.getAttribute("data-scene-time-ms"),
+              renderedVideoTimeMs: stage?.getAttribute("data-video-time-ms"),
+            })
+          }
+          record("attached")
+          for (const name of [
+            "loadedmetadata",
+            "loadeddata",
+            "durationchange",
+            "canplay",
+            "play",
+            "playing",
+            "pause",
+            "seeking",
+            "seeked",
+            "timeupdate",
+            "progress",
+            "waiting",
+            "stalled",
+            "emptied",
+            "ended",
+            "error",
+          ]) {
+            element.addEventListener(name, () => record(name))
+          }
+        }
+      }
+      new MutationObserver(watch).observe(document, {
+        childList: true,
+        subtree: true,
+      })
+      watch()
+    })
+    const display = await displayContext.newPage()
+    const displayObservations = observeLiveFlow(display)
+    const player = await playerContext.newPage()
+    // Playwright trace:on owns tracing for every context in this test.
+    const video = display.getByTestId("scene-video")
+    const sample = async (label: string) => {
+      const media = await video.evaluate((element: HTMLVideoElement) => ({
+        currentTime: element.currentTime,
+        duration: element.duration,
+        paused: element.paused,
+        ended: element.ended,
+        readyState: element.readyState,
+        currentSrc: element.currentSrc,
+        seeking: element.seeking,
+        networkState: element.networkState,
+        seekable: Array.from(
+          { length: element.seekable.length },
+          (_, index) => [
+            element.seekable.start(index),
+            element.seekable.end(index),
+          ],
+        ),
+        buffered: Array.from(
+          { length: element.buffered.length },
+          (_, index) => [
+            element.buffered.start(index),
+            element.buffered.end(index),
+          ],
+        ),
+        renderedSceneTimeMs: element
+          .closest("[data-scene-time-ms]")
+          ?.getAttribute("data-scene-time-ms"),
+        renderedVideoTimeMs: element
+          .closest("[data-video-time-ms]")
+          ?.getAttribute("data-video-time-ms"),
+        lifecycle: (
+          window as unknown as {
+            __tqlMediaEvents?: Array<Record<string, unknown>>
+          }
+        ).__tqlMediaEvents,
+      }))
+      const sampleSnapshot = {
+        label,
+        at: Date.now(),
+        media,
+        authoritativeState: latestState(observations),
+        displayState: latestState(displayObservations),
+      }
+      samples.push(sampleSnapshot)
+      await display.screenshot({
+        path: testInfo.outputPath(`${label}.png`),
+        animations: "allow",
+      })
+
+      return media
+    }
+
+    try {
+      await display.goto(`/display/${gameId}`)
+      await expect(display.getByTestId("audience-display")).toBeVisible()
+      await joinGame(player, pin, "MediaReconnectTest")
+      await expect(
+        manager
+          .getByTestId("host-bottom-players-btn")
+          .getByTestId("host-connected-counter"),
+      ).toHaveText(/^1(?:\s*\/\s*1)?$/u)
+      await startGame(manager)
+      await expect(video).toBeVisible()
+      await expect
+        .poll(() =>
+          video.evaluate((element: HTMLVideoElement) => element.currentTime),
+        )
+        .toBeGreaterThanOrEqual(2)
+      await sample("01-playing-before-pause")
+
+      await manager.getByTestId("host-pause-resume-btn").click()
+      await expect
+        .poll(() => liveRecord(latestState(observations)?.pause).paused)
+        .toBe(true)
+      await expect
+        .poll(() =>
+          video.evaluate((element: HTMLVideoElement) => element.paused),
+        )
+        .toBe(true)
+      const frozenState = latestState(observations)
+      const frozenMs = liveRecord(frozenState?.extras).sceneElapsedMs
+      expect(frozenMs).toEqual(expect.any(Number))
+      const frozenSeconds = Number(frozenMs) / 1000
+      const beforeReload = await sample("02-paused-before-reload")
+      expect
+        .soft(
+          Math.abs(beforeReload.currentTime - frozenSeconds),
+          "Existing display must freeze at the authoritative media time",
+        )
+        .toBeLessThan(0.5)
+
+      // Real elapsed wall time is essential: no mocked clocks, manual seeks,
+      // synthetic media events, or socket commands are used in this case.
+      await display.waitForTimeout(4000)
+      const afterWait = await sample("03-paused-after-wall-time")
+      expect
+        .soft(
+          Math.abs(afterWait.currentTime - beforeReload.currentTime),
+          "Video must stay frozen throughout a pause",
+        )
+        .toBeLessThan(0.12)
+
+      await display.reload()
+      await expect(video).toBeVisible()
+      await expect
+        .poll(() =>
+          video.evaluate((element: HTMLVideoElement) => element.readyState),
+        )
+        .toBeGreaterThanOrEqual(2)
+      await expect
+        .poll(() =>
+          video.evaluate((element: HTMLVideoElement) => element.paused),
+        )
+        .toBe(true)
+      await display.waitForTimeout(300)
+      const afterReload = await sample("04-paused-after-display-reload")
+      expect(latestState(observations)?.phase).toBe("scene")
+      expect(latestState(observations)?.epoch).toBe(frozenState?.epoch)
+      expect
+        .soft(
+          Math.abs(afterReload.currentTime - frozenSeconds),
+          "Reload during Pause must not include paused wall time or reset to zero",
+        )
+        .toBeLessThan(0.5)
+
+      await manager.getByTestId("host-pause-resume-btn").click()
+      await expect
+        .poll(() => liveRecord(latestState(observations)?.pause).paused)
+        .toBe(false)
+      await expect
+        .poll(() =>
+          video.evaluate((element: HTMLVideoElement) => element.paused),
+        )
+        .toBe(false)
+      const resumed = await sample("05-resumed")
+      expect
+        .soft(
+          Math.abs(resumed.currentTime - frozenSeconds),
+          "Resume must continue from the frozen frame",
+        )
+        .toBeLessThan(1)
+      await expect
+        .poll(() =>
+          video.evaluate((element: HTMLVideoElement) => element.currentTime),
+        )
+        .toBeGreaterThan(resumed.currentTime + 0.7)
+      await sample("06-resumed-progress")
+
+      await expect
+        .poll(() => latestState(observations)?.questionId, {
+          timeout: 25000,
+        })
+        .toBe(questionId)
+      await expect(display.getByTestId("tadazz-card-0")).toBeVisible()
+      await display.screenshot({
+        path: testInfo.outputPath("07-question-after-media-ended.png"),
+        animations: "allow",
+      })
+      const mediaEndedCommands = observations.filter(
+        (row) =>
+          row.name.startsWith("sent:") &&
+          row.data.action === "ADVANCE_TIMELINE_SCENE" &&
+          liveRecord(row.data.payload).reason === "mediaEnded",
+      )
+      expect(mediaEndedCommands).toHaveLength(1)
+      expect(liveRecord(mediaEndedCommands[0].data.payload).sceneId).toBe(
+        sceneId,
+      )
+    } finally {
+      fs.writeFileSync(
+        testInfo.outputPath("media-clock-evidence.json"),
+        JSON.stringify(
+          {
+            testId: "TQL09-MEDIA-PAUSED-RECONNECT",
+            sourceVersion: execFileSync("git", ["rev-parse", "HEAD"], {
+              cwd: import.meta.dirname,
+              encoding: "utf8",
+            }).trim(),
+            browser: testInfo.project.name,
+            locale: "en-US",
+            viewport: { width: 1366, height: 768 },
+            route: `/display/${gameId}`,
+            samples,
+            managerEvents: observations,
+            displayEvents: displayObservations,
+          },
+          null,
+          2,
+        ),
+      )
+      await displayContext.close()
+      await playerContext.close()
+    }
   })
 })
