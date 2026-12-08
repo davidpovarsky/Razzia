@@ -1,5 +1,9 @@
 import { buttonStyles } from "@razzia/extensions/platform-ui"
-import { Link, type AnyRouter } from "@tanstack/react-router"
+import {
+  defaultParseSearch,
+  Link,
+  type AnyRouter,
+} from "@tanstack/react-router"
 import type { AnchorHTMLAttributes } from "react"
 
 /** Keep site navigation in the existing router/cache; native editor/show links reload. */
@@ -34,7 +38,9 @@ export function SiteLink({
     <Link<AnyRouter, string, string>
       {...linkProps}
       to={url.pathname}
-      search={() => Object.fromEntries(url.searchParams)}
+      // Decode with the router before it serializes: numeric flags such as
+      // faq=1 and import=1 must not become JSON-quoted strings.
+      search={() => defaultParseSearch(url.search)}
       hash={url.hash.slice(1)}
       activeOptions={exact ? { exact: true, includeSearch: false } : undefined}
       preload="intent"
