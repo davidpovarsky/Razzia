@@ -873,3 +873,119 @@ test("failed deletion stays in the dialog and can be retried without a false suc
     page.getByRole("heading", { name: "Delete retry fixture", exact: true }),
   ).toHaveCount(0)
 })
+
+test("empty Studio actions keep their control size and open the library", async ({
+  page,
+}) => {
+  const errors: string[] = []
+  const measurements: Array<Record<string, unknown>> = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  await register(page, email())
+  for (const labels of [
+    {
+      language: "en",
+      direction: "ltr",
+      games: "My Games",
+      empty: "Your shows start here.",
+      browse: "Browse games",
+      gallery: "Ready-made games",
+      studioLoading: "Loading your studio…",
+      gamesLoading: "Loading your games…",
+    },
+    {
+      language: "he",
+      direction: "rtl",
+      games: "המשחקים שלי",
+      empty: "המופעים שלכם מתחילים כאן.",
+      browse: "לגלות משחקים",
+      gallery: "משחקים מוכנים",
+      studioLoading: "טוען את הסטודיו שלכם…",
+      gamesLoading: "טוען את המשחקים שלכם…",
+    },
+  ]) {
+    for (const [width, height] of [
+      [1440, 900],
+      [1024, 768],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.goto(`/studio?lng=${labels.language}`)
+      await expect(
+        page.getByRole("heading", { name: labels.empty, exact: true }),
+      ).toBeVisible()
+      await expect(
+        page.getByRole("status", { name: labels.studioLoading, exact: true }),
+      ).toHaveCount(0)
+      await expect(
+        page.getByText(labels.gamesLoading, { exact: true }),
+      ).toHaveCount(0)
+      const games = page.getByRole("region", {
+        name: labels.games,
+        exact: true,
+      })
+      const action = games.getByRole("link", {
+        name: labels.browse,
+        exact: true,
+      })
+      const headerAction = page.locator(".section-head").getByRole("link", {
+        name: labels.browse,
+        exact: true,
+      })
+      await expect(action).toBeVisible()
+      await expect(headerAction).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
+      const actionBox = await action.boundingBox()
+      const headerBox = await headerAction.boundingBox()
+      expect(actionBox).not.toBeNull()
+      expect(headerBox).not.toBeNull()
+
+      if (!actionBox || !headerBox) {
+        throw new Error(
+          "Expected both original Browse games controls to be visible",
+        )
+      }
+
+      const direction = await games.evaluate(
+        (element) => getComputedStyle(element).direction,
+      )
+      measurements.push({
+        language: labels.language,
+        viewport: { width, height },
+        direction,
+        action: actionBox,
+        headerAction: headerBox,
+      })
+      writeFileSync(
+        join(evidence, "studio-empty-actions-measurements.json"),
+        JSON.stringify(measurements, null, 2),
+      )
+      await page.screenshot({
+        path: join(
+          evidence,
+          `studio-empty-actions-${labels.language}-${width}.png`,
+        ),
+        fullPage: true,
+      })
+      // The same original button in the header supplies the control-size reference.
+      expect(Math.abs(actionBox.height - headerBox.height)).toBeLessThanOrEqual(
+        1,
+      )
+      expect(direction).toBe(labels.direction)
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true)
+      await action.click()
+      await expect(page).toHaveURL(/\/studio\/explore(?:\?.*)?$/u)
+      await expect(
+        page.getByRole("heading", { name: labels.gallery, exact: true }),
+      ).toBeVisible()
+      await expect(
+        page.getByRole("region", { name: labels.gallery, exact: true }),
+      ).toBeVisible()
+    }
+  }
+  expect(measurements).toHaveLength(6)
+  expect(errors).toEqual([])
+})
