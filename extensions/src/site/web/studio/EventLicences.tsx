@@ -58,16 +58,16 @@ export function QuizLicenceStatus({
     return null
   }
 
+  let tone: "success" | "danger" | "neutral" = "neutral"
+
+  if (licence?.status === "active") {
+    tone = "success"
+  } else if (licence?.status === "revoked") {
+    tone = "danger"
+  }
+
   return (
-    <Badge
-      tone={
-        licence?.status === "active"
-          ? "success"
-          : licence?.status === "revoked"
-            ? "danger"
-            : "neutral"
-      }
-    >
+    <Badge tone={tone}>
       {t(licence ? statusLabel[licence.status] : "No active licence")}
     </Badge>
   )
@@ -124,6 +124,34 @@ function LicenceCard({
         <span>{t("Valid until")}</span>
         <strong>{new Date(licence.expiresAt).toLocaleDateString()}</strong>
       </div>
+      {licence.uniqueParticipantsUsed !== undefined && (
+        <div className="site-event-licence-date">
+          <span>{t("Unique participants used")}</span>
+          <strong>
+            <bdi>
+              {licence.uniqueParticipantsUsed} / {licence.participants}
+            </bdi>
+          </strong>
+        </div>
+      )}
+      {licence.practiceParticipantLimit !== undefined && (
+        <div className="site-event-licence-date">
+          <span>{t("Practice participants used")}</span>
+          <strong>
+            <bdi>
+              {licence.practiceParticipantsUsed ?? 0} /{" "}
+              {licence.practiceParticipantLimit}
+            </bdi>
+          </strong>
+        </div>
+      )}
+      {licence.status === "active" &&
+        licence.uniqueParticipantsUsed !== undefined &&
+        licence.uniqueParticipantsUsed >= licence.participants && (
+          <SiteLink className="btn ghost" href="/studio/account">
+            {t("Manage licence or upgrade")}
+          </SiteLink>
+        )}
       <p>{t("Unlimited game sessions")}</p>
       <p>{t("Unlimited phone participation")}</p>
       {licence.status === "unassigned" && (
@@ -206,7 +234,7 @@ export function EventLicenceCards({
       <div className="site-event-licence-grid">
         {items.map((licence) => (
           <LicenceCard
-            key={licence.id + ":" + (selectedId ?? "")}
+            key={`${licence.id}:${selectedId ?? ""}`}
             accountId={accountId}
             licence={licence}
             games={games}

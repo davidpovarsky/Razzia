@@ -566,5 +566,11 @@
   "Storytelling": "物語づくり",
   "Maths": "算数・数学",
   "History": "歴史",
-  "Geography": "地理"
+  "Geography": "地理",
+  "Test game (up to 5 participants)": "ゲームをテスト（最大5名）",
+  "Open practice room": "テストルームを開く",
+  "Unique participants used": "利用済みのユニーク参加者数",
+  "Practice participants used": "利用済みのテスト参加者数",
+  "Manage licence or upgrade": "ライセンスの管理・アップグレード",
+  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "各ライセンスは全セッションのユニーク参加者と、追加のテスト参加者5名を対象とします。再参加者は追加枠を消費しません。"
 }

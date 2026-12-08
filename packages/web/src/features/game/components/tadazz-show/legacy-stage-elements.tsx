@@ -329,6 +329,14 @@ export function HostPresenceButton({
         )}
       >
         <Users className="size-5" />
+        {hostPresence?.billingMode === "practice" && (
+          <span
+            data-testid="practice-room-badge"
+            className="text-xs font-semibold text-amber-300"
+          >
+            {t("extensions:billing.practiceRoom")}
+          </span>
+        )}
         <span data-testid="host-connected-counter">
           {(() => {
             const connectedCount =
