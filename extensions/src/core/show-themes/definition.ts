@@ -295,6 +295,7 @@ export const showThemeDefinitionSchema = z
           "tadazz-classic-stage",
           "tadazz-original-stage",
           "razzia-native-stage",
+          "tadazz-sandbox-stage",
         ].includes(theme.rendererId) ||
         (element.placement.assetId &&
           !theme.assets.some(
@@ -305,7 +306,7 @@ export const showThemeDefinitionSchema = z
         ctx.addIssue({
           code: "custom",
           message:
-            "Editable decoration requires a cinematic renderer and declared image asset",
+            "Editable decoration requires a supported renderer and declared image asset",
           path: ["editableElements", element.id, "placement"],
         })
       }
@@ -575,6 +576,7 @@ export function resolveEditableElementPolicy(
       "tadazz-classic-stage",
       "tadazz-original-stage",
       "razzia-native-stage",
+      "tadazz-sandbox-stage",
     ].includes(definition.rendererId)
   ) {
     throw new Error("theme-builder:unsupported-editable-renderer")

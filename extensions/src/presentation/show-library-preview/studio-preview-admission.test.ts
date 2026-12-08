@@ -265,6 +265,34 @@ describe("Studio theme admission", () => {
     })
     expect(result.packageContext?.definitions[0].id).toBe(f.definition.id)
   })
+  it("keeps external published composition and executable admission together", async () => {
+    const fixture = packageFixture()
+    const value = appearance()
+    value.document.selection = fixture.options.selection
+    value.document.composition.baseTheme = {
+      id: fixture.definition.id,
+      version: fixture.definition.version,
+    }
+    mocks.readComposition.mockResolvedValue(value)
+    const publishedPin = {
+      ...pin,
+      rendererBuildSha256: fixture.receipt.buildDigest,
+    }
+    const result = await loadStudioPreviewAdmission({
+      ...fixture.options,
+      pin: publishedPin,
+    })
+    expect(result.appearance?.document.selection).toEqual(
+      fixture.options.selection,
+    )
+    expect(result.packageContext?.runtimeUrls).toEqual({
+      [fixture.definition.id]: fixture.url,
+    })
+    expect(mocks.readComposition).toHaveBeenCalledWith(
+      publishedPin,
+      fixture.options.signal,
+    )
+  })
   it("rejects package receipt drift before requesting an executable runtime", async () => {
     const f = packageFixture()
     f.receipt.sourceDigest = "f".repeat(64)

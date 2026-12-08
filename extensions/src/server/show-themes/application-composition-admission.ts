@@ -3,15 +3,22 @@ import { z } from "zod"
 import { getApplicationPreviewManifest } from "../../core/show-library/application-preview-resolve"
 import { resolveApplicationTemplate } from "../../core/show-library/application-library"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
-import { showThemeRegistry } from "../../core/show-themes/registry"
+import {
+  createShowThemeRegistry,
+  showThemeRegistry,
+} from "../../core/show-themes/registry"
+import type { ShowThemeDefinition } from "../../core/show-themes/definition"
+import { canonicalJson } from "../../core/show-library/digest"
 import build from "../../core/show-library/application-preview-build.json" with { type: "json" }
 import {
   parseBuilderDocument,
   type BuilderDocument,
 } from "../../components/theme-builder/document"
 import { readApplicationPreviewRuntime } from "../api/application-preview-runtime"
-import { readAccountPreviewAssets } from "../api/account-preview-source"
-import type { StorageInjections } from "../storage/sidecar"
+import {
+  readAccountPreviewAssets,
+  type AccountPreviewInjections,
+} from "../api/account-preview-source"
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/u)
 
@@ -33,26 +40,47 @@ export type BuilderPublicationAdmission = z.infer<
   typeof builderPublicationAdmissionSchema
 >
 
-// Bounded configuration for existing application components only. This cannot
-// approve portable code, extend a renderer registry or publish an executable.
+// Bounded configuration around an existing renderer. External definitions must
+// match the account's already installed immutable package; authoring cannot
+// approve portable code or grant execution authority.
 export function admitApplicationComposition(
   input: BuilderDocument,
-  injections: Pick<StorageInjections, "getPath">,
+  injections: AccountPreviewInjections,
+  installedDefinitions: readonly ShowThemeDefinition[] = [],
 ): BuilderPublicationAdmission {
   const document = parseBuilderDocument(input)
+  const registry = createShowThemeRegistry(installedDefinitions)
+  const { selection } = document.content
+  const definition = registry.get(selection.id, selection.version)
+
+  if (
+    !definition ||
+    (document.themeDefinition &&
+      canonicalJson(document.themeDefinition) !== canonicalJson(definition)) ||
+    (!showThemeRegistry.get(selection.id, selection.version) &&
+      !document.themeDefinition)
+  ) {
+    throw new Error("theme-builder:installed-definition-mismatch")
+  }
+
+  const sandbox = definition.kind === "sandboxed-react"
+
+  if (sandbox && !definition.runtime) {
+    throw new Error("theme-builder:runtime-unavailable")
+  }
   const pin = getApplicationPreviewManifest().pins.find(
     (candidate) =>
       candidate.renderer.id ===
-      resolveShowTheme({
-        selection: document.content.selection,
-        editableElements: document.content.editableElements,
-        role: "spectator",
-      }).definition.rendererId,
+      (sandbox ? "tadazz-classic-stage" : definition.rendererId),
   )
 
+  const rendererBuildSha256 = sandbox
+    ? definition.runtime?.buildDigest
+    : pin?.rendererBuildSha256
   if (
     !build.available ||
     !pin ||
+    !rendererBuildSha256 ||
     (build.files as Array<{ sha256: string; name: string }>).some(
       (file) => !readApplicationPreviewRuntime(file.sha256, file.name),
     )
@@ -67,6 +95,7 @@ export function admitApplicationComposition(
       selection: document.content.selection,
       editableElements: document.content.editableElements,
       role,
+      registry,
     })
 
     if (
@@ -75,6 +104,7 @@ export function admitApplicationComposition(
         "tadazz-classic-stage",
         "razzia-native-stage",
         "tadazz-original-stage",
+        "tadazz-sandbox-stage",
       ].includes(theme.definition.rendererId)
     ) {
       throw new Error("theme-builder:unsupported-family")
@@ -87,6 +117,7 @@ export function admitApplicationComposition(
           editableElements: document.content.editableElements,
           scope: scope.selection,
           role,
+          registry,
         }).diagnostics.length
       ) {
         throw new Error("theme-builder:unsupported-scope")
@@ -122,7 +153,7 @@ export function admitApplicationComposition(
 
   return builderPublicationAdmissionSchema.parse({
     kind: "first-party-composition",
-    rendererBuildSha256: pin.rendererBuildSha256,
+    rendererBuildSha256,
     assets: readAccountPreviewAssets(injections, [...urls].sort()),
   })
 }

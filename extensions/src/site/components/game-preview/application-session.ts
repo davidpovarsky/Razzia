@@ -18,8 +18,15 @@ import {
 } from "../../../core/show-library/primitives"
 import { tadaShowV1Schema } from "../../../core/show-authoring-schema"
 import { resolveShowTheme } from "../../../core/show-themes/resolve"
-import { SHOW_THEME_AUDIO_EVENTS } from "../../../core/show-themes/selection"
-import { showThemeRegistry } from "../../../core/show-themes/registry"
+import {
+  SHOW_THEME_AUDIO_EVENTS,
+  type ShowThemeSelection,
+} from "../../../core/show-themes/selection"
+import {
+  createShowThemeRegistry,
+  showThemeRegistry,
+} from "../../../core/show-themes/registry"
+import { previewRuntimeUrl } from "../../../core/show-library/application-package-preview"
 import type { PreviewPlan } from "../../../core/show-library/preview-schemas"
 import { compileFullShowPreviewTimeline } from "../../../core/show-library/full-show-preview-timeline"
 import type {
@@ -52,6 +59,10 @@ export function createApplicationPreviewSession(options: {
     signal: AbortSignal,
   ) => Promise<Array<{ url: string; sha256: string; bytes: number }>>
   getPackageContext?: () => ApplicationPreviewFrame["packageContext"]
+  authorizeTheme?: (
+    selection: Pick<ShowThemeSelection, "id" | "version">,
+    signal: AbortSignal,
+  ) => Promise<void>
   sequenceAppearances?: Record<
     string,
     NonNullable<ApplicationPreviewFrame["appearance"]>
@@ -721,15 +732,36 @@ export function createApplicationPreviewSession(options: {
       assertBoundedJson(value)
       const next = applicationAppearanceSchema.parse(value)
       const { selection } = next.document
-      const theme = resolveShowTheme({ selection, role: "spectator" })
+      generation += 1
+      const ticket = generation
+      stop()
+      const combinedSignal = AbortSignal.any([signal, abort.signal])
+      await options.authorizeTheme?.(selection, combinedSignal)
+
+      if (disposed || signal.aborted || ticket !== generation) {
+        return
+      }
+
+      const packageContext = options.getPackageContext?.()
+      const registry = createShowThemeRegistry(packageContext?.definitions)
+      const theme = resolveShowTheme({
+        selection,
+        role: "spectator",
+        editableElements: next.document.editableElements,
+        registry,
+      })
 
       if (
         ![
           "tadazz-classic-stage",
           "tadazz-original-stage",
           "razzia-native-stage",
+          "tadazz-sandbox-stage",
         ].includes(theme.definition.rendererId) ||
-        theme.diagnostics.length
+        theme.diagnostics.length ||
+        (theme.definition.kind === "sandboxed-react" &&
+          (!theme.definition.runtime ||
+            !previewRuntimeUrl(packageContext, theme.definition)))
       ) {
         throw new Error("Unsupported preview theme")
       }
@@ -774,14 +806,7 @@ export function createApplicationPreviewSession(options: {
           resolveApplicationTemplate(next, "spectator", template.phase)
         }
       }
-      generation += 1
-
-      const ticket = generation
-      stop()
-      await retryPreviewValidation(
-        options.revalidate,
-        AbortSignal.any([signal, abort.signal]),
-      )
+      await retryPreviewValidation(options.revalidate, combinedSignal)
       const assets = requested.size
         ? await options.authorizeMedia(
             [...requested].sort(),

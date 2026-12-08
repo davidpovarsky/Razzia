@@ -76,9 +76,21 @@ export function publishedCompositionForPin(
     }
 
     const root = join(resolveConfigRoot(), "tenants", pin.workspaceId)
-    const admission = admitApplicationComposition(publication.document, {
-      getPath: (relative = "") => join(root, relative),
-    })
+    const admission = admitApplicationComposition(
+      publication.document,
+      {
+        getPath: (relative = "") => join(root, relative),
+        readInstalledMedia: (name) =>
+          readInstalledThemeMedia(pin.workspaceId, name),
+      },
+      enabledDemoThemes().concat(
+        themeInstallationStore().catalog(pin.workspaceId),
+        pin.workspaceId === "platform"
+          ? []
+          : themeInstallationStore().catalog("platform"),
+        installedPackageThemes(pin.workspaceId),
+      ),
+    )
 
     if (JSON.stringify(admission) !== JSON.stringify(publication.admission)) {
       return null

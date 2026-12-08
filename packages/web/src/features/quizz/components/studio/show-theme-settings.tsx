@@ -402,7 +402,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
           </Button>
         </div>
         {showPreview && <ShowThemePreview />}
-        {theme.definition.rendererId !== "tadazz-sandbox-stage" && (
+        <>
           <ConfigField>
             <ConfigField.Label
               label={i18n.dir() === "rtl" ? "כניסת תשובות" : "Answer entrance"}
@@ -446,7 +446,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
               </ConfigField.Description>
             )}
           </ConfigField>
-        )}
+        </>
         {!isLegacyShowRollback(defaults) && (
           <>
             <details className="group border-accent rounded-lg border p-3">

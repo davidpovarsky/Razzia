@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Button, Input, Select } from "../../platform-ui"
 import { siteRequest } from "../../site/adapters/client"
-import { showThemeRegistry } from "../../core/show-themes/registry"
 import {
   SHOW_THEME_ROLES,
   SHOW_THEME_SLOTS,
@@ -16,7 +15,11 @@ import {
   defaultEditableElements,
   resolveEditableElementPolicy,
 } from "../../core/show-themes/definition"
-import type { BuilderDocument, BuilderEdit } from "./document"
+import {
+  builderThemeDefinition,
+  type BuilderDocument,
+  type BuilderEdit,
+} from "./document"
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
 
 type Property = ThemeEditableElement["properties"][number]
@@ -129,10 +132,7 @@ export function EditableElementsPanel({
 }) {
   const he = locale === "he",
     say = (h: string, e: string) => (he ? h : e)
-  const base = showThemeRegistry.get(
-    document.content.selection.id,
-    document.content.selection.version,
-  )
+  const base = builderThemeDefinition(document)
   const elements =
     document.content.editableElements ??
     (base ? defaultEditableElements(base) : [])
@@ -174,6 +174,7 @@ export function EditableElementsPanel({
       "tadazz-classic-stage",
       "tadazz-original-stage",
       "razzia-native-stage",
+      "tadazz-sandbox-stage",
     ].includes(base.rendererId)
   ) {
     return null

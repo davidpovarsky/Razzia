@@ -26,6 +26,7 @@ const nativeRenderers = new Set([
   "razzia-native-stage",
   "tadazz-classic-stage",
   "tadazz-original-stage",
+  "tadazz-sandbox-stage",
 ])
 
 /** Keep account-owned URL bindings separate from authored values. */
@@ -64,10 +65,15 @@ export function admitStudioComposition(
     (entry) => entry.renderer.id === theme.definition.rendererId,
   )
 
+  const expectedBuild =
+    theme.definition.kind === "sandboxed-react"
+      ? theme.definition.runtime?.buildDigest
+      : build?.rendererBuildSha256
   if (
     theme.diagnostics.length ||
     !nativeRenderers.has(theme.definition.rendererId) ||
-    build?.rendererBuildSha256 !== pin.rendererBuildSha256 ||
+    !expectedBuild ||
+    expectedBuild !== pin.rendererBuildSha256 ||
     appearance.document.selection.id !== selection.id ||
     appearance.document.selection.version !== selection.version
   ) {
@@ -150,20 +156,16 @@ export async function loadStudioPreviewAdmission({
     throw new SiteApiError(409, "preview-theme-unavailable")
   }
 
+  let appearance: StudioPreviewAdmission["appearance"] = undefined
+  const requested = new Set<string>(mediaUrls)
   if (pin) {
     const published = await access.readComposition(pin, signal)
-    const appearance = admitStudioComposition(
-      published,
-      selection,
-      pin,
-      registry,
-    )
+    appearance = admitStudioComposition(published, selection, pin, registry)
     const builtins = new Set(
       registry
         .list()
         .flatMap((entry) => entry.assets.map((asset) => asset.url)),
     )
-    const requested = new Set<string>(mediaUrls)
     const check = (value: unknown, key = "") => {
       if (typeof value === "string" && /url$/iu.test(key) && value) {
         if (value.startsWith("/media/")) {
@@ -187,11 +189,11 @@ export async function loadStudioPreviewAdmission({
       await access.authorizeMedia([...requested].sort(), signal)
 
     assertAccount()
-
-    return { appearance }
   }
 
-  if (theme.definition.kind !== "sandboxed-react") return {}
+  if (theme.definition.kind !== "sandboxed-react") {
+    return appearance ? { appearance } : {}
+  }
 
   const runtime = theme.definition.runtime
 
@@ -237,7 +239,7 @@ export async function loadStudioPreviewAdmission({
   const bindingUrls = [
     ...new Set([
       ...theme.definition.assets.map((asset) => asset.url),
-      ...mediaUrls,
+      ...requested,
     ]),
   ].sort()
   const [runtimeResponse, assets] = await Promise.all([
@@ -260,5 +262,5 @@ export async function loadStudioPreviewAdmission({
     assets,
   })
 
-  return { packageContext }
+  return { packageContext, ...(appearance ? { appearance } : {}) }
 }

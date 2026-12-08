@@ -154,3 +154,11 @@ export {
   useSharedAnswerEntrance,
   type NativeAnswerEntrancePlayback,
 } from "./use-shared-answer-entrance"
+
+export {
+  StudioElementSelectionProvider,
+  useStudioElementSelection,
+  type StudioElementSelection,
+  type StudioElementRect,
+  type StudioElementAction,
+} from "./show-library-preview/studio-element-selection"

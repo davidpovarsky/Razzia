@@ -27,6 +27,7 @@ import {
   themeWorkspaceAssignments,
   themeWorkspacePrincipal,
   createThemePreviewTicket,
+  readInstalledThemeMedia,
 } from "@razzia/socket/services/theme-installation"
 import { withAccount } from "@razzia/socket/services/account-scope"
 import { getPath } from "@razzia/socket/services/config"
@@ -385,9 +386,31 @@ export const themeRoutes = apiFactory
       principal: (claims, tenantId) =>
         themeWorkspacePrincipal(claims.sub, tenantId),
       store: themeInstallationStore,
+      catalog: (principal) =>
+        enabledDemoThemes().concat(
+          themeInstallationStore().catalog(principal.tenantId),
+          principal.tenantId === "platform"
+            ? []
+            : themeInstallationStore().catalog("platform"),
+          installedPackageThemes(principal.tenantId),
+        ),
       admitPublication: (principal, document) =>
         withAccount(principal.tenantId, () =>
-          admitApplicationComposition(document, { getPath }),
+          admitApplicationComposition(
+            document,
+            {
+              getPath,
+              readInstalledMedia: (name) =>
+                readInstalledThemeMedia(principal.tenantId, name),
+            },
+            enabledDemoThemes().concat(
+              themeInstallationStore().catalog(principal.tenantId),
+              principal.tenantId === "platform"
+                ? []
+                : themeInstallationStore().catalog("platform"),
+              installedPackageThemes(principal.tenantId),
+            ),
+          ),
         ),
     }),
   )

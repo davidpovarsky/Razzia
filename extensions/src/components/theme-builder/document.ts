@@ -1,5 +1,9 @@
 import { z } from "zod"
-import { resolveEditableElementPolicy } from "../../core/show-themes/definition"
+import {
+  resolveEditableElementPolicy,
+  showThemeDefinitionSchema,
+  type ShowThemeDefinition,
+} from "../../core/show-themes/definition"
 import { showThemeRegistry } from "../../core/show-themes/registry"
 import {
   compositionDocumentSchema,
@@ -31,6 +35,9 @@ const documentSchema = z.strictObject({
   id: identifierSchema,
   name: z.string().trim().min(1).max(120),
   registry: libraryRegistrySchema,
+  // Authoring metadata only. Publication separately verifies this exact snapshot
+  // against the current account's installed immutable definition.
+  themeDefinition: showThemeDefinitionSchema.optional(),
   content: compositionDocumentSchema,
 })
 
@@ -47,13 +54,29 @@ export function parseBuilderDocument(input: unknown): BuilderDocument {
   assertBoundedJson(input)
   const document = documentSchema.parse(input)
   parseCompositionDocument(document.content)
+  const base = builderThemeDefinition(document)
+
+  if (document.themeDefinition) {
+    const { selection } = document.content
+
+    if (
+      document.themeDefinition.id !== selection.id ||
+      document.themeDefinition.version !== selection.version
+    ) {
+      throw new Error("theme-builder:definition-identity")
+    }
+
+    const bundled = showThemeRegistry.get(selection.id, selection.version)
+
+    if (
+      bundled &&
+      canonicalJson(bundled) !== canonicalJson(document.themeDefinition)
+    ) {
+      throw new Error("theme-builder:bundled-definition-mismatch")
+    }
+  }
 
   if (document.content.editableElements !== undefined) {
-    const base = showThemeRegistry.get(
-      document.content.selection.id,
-      document.content.selection.version,
-    )
-
     if (!base) {
       throw new Error("theme-builder:unknown-editable-family")
     }
@@ -69,6 +92,19 @@ export function parseBuilderDocument(input: unknown): BuilderDocument {
 
   // Unknown saved refs survive roundtrip; core's contextual inspector reports them.
   return document
+}
+
+/** A document never registers a definition outside its own editor scope. */
+export function builderThemeDefinition(
+  document: BuilderDocument,
+): ShowThemeDefinition | undefined {
+  return (
+    document.themeDefinition ??
+    showThemeRegistry.get(
+      document.content.selection.id,
+      document.content.selection.version,
+    )
+  )
 }
 
 export function builderDigest(input: BuilderDocument): string {
@@ -126,7 +162,9 @@ export function editBuilderDocument(
       JSON.stringify(themeEditableElementsSchema.parse(edit.value)),
     )
   } else if (edit.type === "native-overrides") {
-    const overrides = themeOverridesSchema.parse(edit.value)
+    const overrides = themeOverridesSchema.parse(
+      JSON.parse(JSON.stringify(edit.value)),
+    )
 
     if (!edit.scopeId) {
       next.content.selection.overrides = overrides
