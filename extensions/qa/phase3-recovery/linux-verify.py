@@ -25,6 +25,8 @@ SSH = ["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHo
 CONTAINER = "tadazz-phase2-20261116"
 SHA = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 CACHE_CONFIG = load_cache_config(CACHE_ARGS, ROOT, SHA)
+if CACHE_CONFIG is not None:
+    CONTAINER = CACHE_CONFIG["qaContainer"]
 SUITE = sys.argv[1] if len(sys.argv) > 1 else "recovery"
 if SUITE not in ("recovery", "native-consent", "native-proxy", "native-launch", "full-show-assets", "full-show-selection"):
     raise SystemExit("Expected recovery, native-consent, native-proxy, native-launch, full-show-assets or full-show-selection")
@@ -135,7 +137,7 @@ with tarfile.open(fileobj=sys.stdin.buffer,mode="r|gz") as archive:
 REMOTE = r'''
 import hashlib, json, pathlib, subprocess, sys, time
 c = CONFIG
-container = "tadazz-phase2-20261116"
+container = c["sdkCache"]["qaContainer"] if c.get("sdkCache") else "tadazz-phase2-20261116"
 def execute(argv, **kw):
     return subprocess.run(argv, capture_output=True, text=True, **kw)
 inspection = json.loads(subprocess.check_output(["docker", "inspect", container]))[0]
@@ -335,6 +337,9 @@ def check_legacy_lint():
         assert policy["sha256"] == c["manifest"]["oxlint.config.ts"] and policy["sourceSha"] == c["sha"]
         command += ["--policy-sha256", policy["sha256"]]
     return check("semantic-integration-lint-baseline", 240, command)
+if c["suite"] == "native-launch":
+    check("sdk-cache-contracts", 60, ["python3", "-B", "extensions/qa/test_sdk_cache.py"])
+
 if c["suite"] in ("full-show-assets", "full-show-selection"):
     scope = ["extensions/src/mcp-app/server/full-show-assets.ts", "extensions/qa/phase3-full-show/assets.nodecheck.ts"]
     prefix[4:4] = ["-e", "TMPDIR=" + fixture]
@@ -450,7 +455,7 @@ print(json.dumps({"sha": SHA, "evidence": str(EVIDENCE), "sourceFilesVerified": 
 required_gate = SUITE if SUITE.startswith("full-show-") else "ext4-full8" if SUITE == "recovery" else "native-http" if SUITE == "native-proxy" else "native-launch-build" if SUITE == "native-launch" else "native-site-build"
 passed = receipt["allHashesVerifiedBeforeAfter"] and all(item["exit"] == 0 for item in receipt["checks"]) and any(item["label"] == required_gate for item in receipt["checks"])
 if SUITE == "native-launch":
-    passed = passed and {"package-runtime-deploy-self-test", "package-runtime-operator-tests", "native-site-build", "native-application-preview-build", "native-application-package", "semantic-types", "full-show-widget-types", "full-show-widget-lint", "full-show-widget-format", "semantic-lint", "semantic-format", "semantic-integration-lint-baseline"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
+    passed = passed and {"sdk-cache-contracts", "package-runtime-deploy-self-test", "package-runtime-operator-tests", "native-site-build", "native-application-preview-build", "native-application-package", "semantic-types", "full-show-widget-types", "full-show-widget-lint", "full-show-widget-format", "semantic-lint", "semantic-format", "semantic-integration-lint-baseline"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
 if SUITE == "full-show-selection":
     passed = passed and {"semantic-edits", "semantic-integration-lint-baseline"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
 if LINT_BASELINE is not None:

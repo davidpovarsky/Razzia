@@ -22,6 +22,8 @@ def add_cache_arguments(parser):
     parser.add_argument("--sdk-cache-manifest", type=pathlib.Path)
     parser.add_argument("--sdk-cache-sha256")
     parser.add_argument("--sdk-cache-path")
+    parser.add_argument("--qa-container")
+    parser.add_argument("--qa-evidence-root")
 
 
 def split_cache_arguments(argv, *, base_image=False):
@@ -38,7 +40,9 @@ def cache_forward_arguments(args):
         return []
     return ["--sdk-cache-manifest", str(args.sdk_cache_manifest),
             "--sdk-cache-sha256", args.sdk_cache_sha256,
-            "--sdk-cache-path", args.sdk_cache_path]
+            "--sdk-cache-path", args.sdk_cache_path] + (
+                ["--qa-container", args.qa_container, "--qa-evidence-root", args.qa_evidence_root]
+                if args.qa_container is not None else [])
 
 
 def _unique_object(pairs):
@@ -59,6 +63,8 @@ def cache_identity(config):
         "environmentKind": manifest["environmentKind"],
         "manifestSha256": config["manifestSha256"],
         "cachePath": config["path"],
+        "qaContainer": config["qaContainer"],
+        "evidenceRoot": config["evidenceRoot"],
         "qaImage": manifest["qaImage"],
         "treeSha256": manifest["treeSha256"],
         "entryCount": manifest["entryCount"],
@@ -73,7 +79,11 @@ def cache_identity(config):
 
 def load_cache_config(args, root, source_sha):
     values = (args.sdk_cache_manifest, args.sdk_cache_sha256, args.sdk_cache_path)
+    qa_container = getattr(args, "qa_container", None)
+    evidence_root = getattr(args, "qa_evidence_root", None)
     if all(value is None for value in values):
+        if qa_container is not None or evidence_root is not None:
+            raise ValueError("Explicit QA routing requires explicit SDK cache inputs")
         return None
     if any(value is None for value in values):
         raise ValueError("Explicit SDK cache requires manifest, SHA256 and path together")
@@ -81,6 +91,16 @@ def load_cache_config(args, root, source_sha):
         raise ValueError("SDK cache manifest SHA256 must be exact lower-case hexadecimal")
     if not re.fullmatch(CACHE_PATH, args.sdk_cache_path):
         raise ValueError("SDK cache must be a dedicated absolute task cache path")
+    if (qa_container is None) != (evidence_root is None):
+        raise ValueError("QA container and evidence root must be supplied together")
+    if qa_container is not None:
+        if not re.fullmatch(r"tadazz-qa-source-[a-z0-9][a-z0-9-]{0,95}", qa_container):
+            raise ValueError("QA container must use a dedicated source-cache name")
+        if evidence_root != "/home/ubuntu/" + qa_container + "/evidence":
+            raise ValueError("QA evidence must be the matching new dedicated root")
+    else:
+        qa_container = "tadazz-phase2-20261116"
+        evidence_root = "/home/ubuntu/tadazz-phase2-20261116/evidence"
     path = args.sdk_cache_manifest
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024**2:
         raise ValueError("SDK cache manifest must be a bounded plain file")
@@ -134,7 +154,8 @@ def load_cache_config(args, root, source_sha):
     helper_bytes = subprocess.check_output(
         ["git", "show", source_sha + ":extensions/qa/_sdk_cache.py"], cwd=root, timeout=30)
     assert pathlib.Path(__file__).read_bytes() == helper_bytes, "SDK cache controller differs from qualified source"
-    return {"path": args.sdk_cache_path, "manifestSha256": args.sdk_cache_sha256, "manifest": manifest}
+    return {"path": args.sdk_cache_path, "manifestSha256": args.sdk_cache_sha256,
+            "qaContainer": qa_container, "evidenceRoot": evidence_root, "manifest": manifest}
 
 
 def check_source_cache(config, source_packet):
@@ -154,7 +175,7 @@ REMOTE_CACHE = r'''
 import os,stat
 def _sdk_identity(config):
     manifest=config["manifest"]
-    return {"format":manifest["format"],"environmentKind":manifest["environmentKind"],"manifestSha256":config["manifestSha256"],"cachePath":config["path"],"qaImage":manifest["qaImage"],"treeSha256":manifest["treeSha256"],"entryCount":manifest["entryCount"],"fileBytes":manifest["fileBytes"],"sdkVersions":manifest["sdkVersions"],"inputHashes":manifest["inputHashes"],"dependencySourceSha":manifest["sourceSha"],"nodeVersion":manifest["nodeVersion"],"pnpmVersion":manifest["pnpmVersion"]}
+    return {"format":manifest["format"],"environmentKind":manifest["environmentKind"],"manifestSha256":config["manifestSha256"],"cachePath":config["path"],"qaContainer":config["qaContainer"],"evidenceRoot":config["evidenceRoot"],"qaImage":manifest["qaImage"],"treeSha256":manifest["treeSha256"],"entryCount":manifest["entryCount"],"fileBytes":manifest["fileBytes"],"sdkVersions":manifest["sdkVersions"],"inputHashes":manifest["inputHashes"],"dependencySourceSha":manifest["sourceSha"],"nodeVersion":manifest["nodeVersion"],"pnpmVersion":manifest["pnpmVersion"]}
 def _verify_sdk_cache(config):
     manifest=config["manifest"]
     image=json.loads(subprocess.check_output(["docker","image","inspect",manifest["qaImage"]],timeout=20))[0]
@@ -191,7 +212,12 @@ def _verify_sdk_cache(config):
 _SDK_CACHE_BEFORE=_verify_sdk_cache(c["sdkCache"]) if c.get("sdkCache") else None
 def sdk_cache_container(facts):
     if c.get("sdkCache"):
+        assert facts["Name"]=="/"+c["sdkCache"]["qaContainer"], "QA container identity differs"
         assert facts["Image"]==c["sdkCache"]["manifest"]["qaImage"], "QA container image differs from SDK environment"
+        evidence=pathlib.Path(c["sdkCache"]["evidenceRoot"])
+        assert evidence.is_dir() and not evidence.is_symlink() and evidence.resolve()==evidence, "QA evidence root is not a real private directory"
+        mounts=[m for m in facts["Mounts"] if m["Destination"]=="/evidence"]
+        assert len(mounts)==1 and mounts[0]["Type"]=="bind" and mounts[0]["Source"]==str(evidence) and mounts[0]["RW"], "QA evidence mount differs"
         matches=[m for m in facts["Mounts"] if m["Destination"]=="/tmp/phase3-999ed90c/deps"]
         assert len(matches)==1 and matches[0]["Type"]=="bind" and matches[0]["Source"]==c["sdkCache"]["path"] and not matches[0]["RW"], "QA SDK mount differs from explicit read-only cache"
 def sdk_cache_receipt(receipt):
@@ -214,7 +240,7 @@ def preflight_cache(config):
         return
     code = """import hashlib,json,pathlib,subprocess
 c=CONFIG
-facts=json.loads(subprocess.check_output(["docker","inspect","tadazz-phase2-20261116"],timeout=20))[0]
+facts=json.loads(subprocess.check_output(["docker","inspect",c["sdkCache"]["qaContainer"]],timeout=20))[0]
 sdk_cache_container(facts)
 assert facts["State"]["Running"] and facts["HostConfig"]["NetworkMode"]=="none"
 assert not facts["HostConfig"].get("PortBindings")

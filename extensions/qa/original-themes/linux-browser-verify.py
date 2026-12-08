@@ -51,7 +51,7 @@ SSH = ["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHo
 remote = render_cache_remote(r'''
 import pathlib,json,hashlib,subprocess,time,atexit,stat
 c=CONFIG
-base=pathlib.Path('/home/ubuntu/tadazz-phase2-20261116/evidence')
+base=pathlib.Path(c['sdkCache']['evidenceRoot'] if c.get('sdkCache') else '/home/ubuntu/tadazz-phase2-20261116/evidence')
 source=base/c['sourceRun']/'source'
 owned=base/c['run'];owned.mkdir(mode=0o700,exist_ok=False)
 assert not source.is_symlink() and source.is_dir()
@@ -76,7 +76,7 @@ def artifact_tree(root):
 artifact_roots={'web':source/'packages/web/dist','widget':source/'extensions/src/mcp-app/widget/dist','application':source/'extensions/dist/application-preview','backend':base/c['sourceRun']/'fixtures/native-host-build'}
 def artifact_hashes():return {name:artifact_tree(root) for name,root in artifact_roots.items()}
 artifacts_before=artifact_hashes()
-facts=json.loads(subprocess.check_output(['docker','inspect','tadazz-phase2-20261116']))[0]
+facts=json.loads(subprocess.check_output(['docker','inspect',c['sdkCache']['qaContainer'] if c.get('sdkCache') else 'tadazz-phase2-20261116']))[0]
 sdk_cache_container(facts)
 rootfs=pathlib.Path('/var/lib/docker/rootfs/overlayfs')/facts['Id']
 assert (rootfs/'cleanup').is_dir() and (rootfs/'root/.cache/ms-playwright').is_dir()
@@ -134,7 +134,7 @@ with tarfile.open(fileobj=sys.stdout.buffer,mode='w|gz') as archive:
    size+=path.stat().st_size;assert size<100*1024**2
    archive.add(path,arcname=str(path.relative_to(root)))
 '''
-result = subprocess.run([*SSH, "sudo -n python3 -c " + shlex.quote(pull) + " " + shlex.quote("/home/ubuntu/tadazz-phase2-20261116/evidence/" + run)], capture_output=True, timeout=180, check=True)
+result = subprocess.run([*SSH, "sudo -n python3 -c " + shlex.quote(pull) + " " + shlex.quote((CACHE_CONFIG["evidenceRoot"] if CACHE_CONFIG is not None else "/home/ubuntu/tadazz-phase2-20261116/evidence") + "/" + run)], capture_output=True, timeout=180, check=True)
 with tarfile.open(fileobj=io.BytesIO(result.stdout), mode="r:gz") as archive:
     for member in archive:
         relative = pathlib.PurePosixPath(member.name)

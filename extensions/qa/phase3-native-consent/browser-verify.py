@@ -34,7 +34,7 @@ if CACHE_CONFIG is not None:
 REMOTE = r'''
 import hashlib,json,pathlib,shutil,subprocess,time
 c=CONFIG
-old="tadazz-phase2-20261116"
+old=c["sdkCache"]["qaContainer"] if c.get("sdkCache") else "tadazz-phase2-20261116"
 facts=json.loads(subprocess.check_output(["docker","inspect",old]))[0]
 sdk_cache_container(facts)
 assert facts["State"]["Running"] and facts["HostConfig"]["NetworkMode"]=="none"

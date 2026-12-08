@@ -47,7 +47,7 @@ c=CONFIG
 assert c["mode"] in ("full-show","transport-race")
 expected_prefix="tadazz-codex-"+("transport" if c["mode"]=="transport-race" else "fullshow")+"-"+c["sha"][:12]+"-"
 assert c["run"].startswith(expected_prefix),"QA_MODE_NAMESPACE_MISMATCH"
-old="tadazz-phase2-20261116"
+old=c["sdkCache"]["qaContainer"] if c.get("sdkCache") else "tadazz-phase2-20261116"
 facts=json.loads(subprocess.check_output(["docker","inspect",old]))[0]
 sdk_cache_container(facts)
 assert facts["State"]["Running"] and facts["HostConfig"]["NetworkMode"]=="none"

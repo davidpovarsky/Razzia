@@ -55,10 +55,10 @@ image=c['baseImage']
 assert re.fullmatch(r'sha256:[a-f0-9]{64}',image), 'Immutable release image required'
 image_facts=json.loads(subprocess.check_output(['docker','image','inspect',image]))[0]
 assert image_facts['Id']==image and image_facts.get('Os')=='linux' and image_facts.get('Architecture')=='arm64', 'Release image identity or platform changed'
-facts=json.loads(subprocess.check_output(['docker','inspect','tadazz-phase2-20261116']))[0]
+facts=json.loads(subprocess.check_output(['docker','inspect',c['sdkCache']['qaContainer'] if c.get('sdkCache') else 'tadazz-phase2-20261116']))[0]
 sdk_cache_container(facts)
 assert facts['State']['Running'] and facts['HostConfig']['NetworkMode']=='none' and not facts['HostConfig']['PortBindings']
-base=pathlib.Path('/home/ubuntu/tadazz-phase2-20261116/evidence')
+base=pathlib.Path(c['sdkCache']['evidenceRoot'] if c.get('sdkCache') else '/home/ubuntu/tadazz-phase2-20261116/evidence')
 source=base/c['sourceRun']/'source'
 assert source.resolve()==source and source.is_dir()
 before={p:hashlib.sha256((source/p).read_bytes()).hexdigest() for p in c['manifest']}
