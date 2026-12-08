@@ -17,6 +17,22 @@ import {
 import { showThemeRegistry } from "./registry"
 
 describe("original celebration cover identity", () => {
+  it("retains the owner-approved full-resolution Big 12 cover from the current catalogue", () => {
+    const artwork = celebrationCover("the-big-12")!
+    const original = readFileSync(
+      join(
+        import.meta.dirname,
+        "../../../../packages/web/public/tadazz-show/catalogue-previews/the-big-12.webp",
+      ),
+    )
+    expect(artwork.width).toBe(1600)
+    expect(artwork.height).toBe(900)
+    expect(artwork.sha256).toBe(
+      createHash("sha256").update(original).digest("hex"),
+    )
+    expect(artwork.bytes).toBe(original.byteLength)
+  })
+
   it.each(celebrationGames)(
     "binds $id to the same original artwork across catalogue and editable selection",
     (game) => {

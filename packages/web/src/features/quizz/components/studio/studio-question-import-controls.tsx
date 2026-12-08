@@ -20,6 +20,7 @@ import {
   canReplaceImportedQuestions,
   countImportedDuplicates,
   hasEmptyQuestionScaffold,
+  isQuestionWorkbookFile,
   mergeImportedQuestions,
   questionsFromPreflight,
   type QuestionInsertion,
@@ -141,7 +142,7 @@ export function StudioQuestionImportControls() {
     setBusy(true)
     setError("")
     try {
-      if (!/\\.xlsx$/iu.test(file.name) || file.size > 5 * 1024 * 1024) {
+      if (!isQuestionWorkbookFile(file.name, file.size)) {
         setError(label("fileRule"))
         return
       }
