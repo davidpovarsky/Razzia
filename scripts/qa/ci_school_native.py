@@ -21,6 +21,9 @@ import tarfile
 import time
 import uuid
 
+# Source provenance checks must not create untracked helper bytecode.
+sys.dont_write_bytecode = True
+
 import quality_school_native_ci as check
 
 PROPERTIES = (

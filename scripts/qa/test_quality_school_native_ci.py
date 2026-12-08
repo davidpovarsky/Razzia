@@ -508,6 +508,49 @@ class SourceControls(unittest.TestCase):
     def git(self, *args):
         return check.git(self.repo, *args)
 
+    def install_real_helper_entrypoints(self):
+        source = Path(producer.__file__).resolve().parent
+        for name in ("ci_school_native.py", "quality_school_native_ci.py",
+                     "quality_native_auth_ci.py", "quality_public_preview_ci.py",
+                     "capture_application_preview.py"):
+            (self.repo / "scripts/qa" / name).write_bytes((source / name).read_bytes())
+        self.git("add", ".")
+        self.git("-c", "user.name=Synthetic Control", "-c", "user.email=control@example.invalid",
+                 "commit", "-qm", "real helper entrypoints")
+        self.head = self.git("rev-parse", "HEAD").decode().strip()
+
+    def run_real_helper_command(self, *arguments):
+        environment = dict(os.environ)
+        for key in ("PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX", "PYTHONPATH", "PYTHONHOME"):
+            environment.pop(key, None)
+        environment["PYTHONNOUSERSITE"] = "1"
+        result = subprocess.run([sys.executable, *arguments], cwd=self.repo, env=environment,
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return result
+
+    def assert_read_only_helper_entrypoint(self, name):
+        self.install_real_helper_entrypoints()
+        result = self.run_real_helper_command("scripts/qa/" + name, "--help")
+        self.assertIn("usage:", result.stdout)
+        untracked = self.git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
+        untracked = [name for name in untracked if name]
+        self.assertEqual(untracked, [], "Read-only helper created untracked source inputs")
+        rows = check.committed_sources(self.repo, self.head, required=("package.json",))
+        self.assertEqual(len(rows), 8)
+
+    def test_producer_entrypoint_preserves_committed_source_without_external_bytecode_flag(self):
+        self.assert_read_only_helper_entrypoint("ci_school_native.py")
+
+    def test_verifier_entrypoint_preserves_committed_source_without_external_bytecode_flag(self):
+        self.assert_read_only_helper_entrypoint("quality_school_native_ci.py")
+
+    def test_real_generated_bytecode_remains_an_untracked_source_shadow(self):
+        self.run_real_helper_command("-m", "py_compile", "scripts/qa/entry.py")
+        self.assertTrue(list((self.repo / "scripts/qa/__pycache__").glob("entry.*.pyc")))
+        with self.assertRaisesRegex(ValueError, "Untracked source shadow"):
+            check.committed_sources(self.repo, self.head, required=("package.json",))
+
     def test_real_temp_git_committed_bytes_are_admitted(self):
         rows = check.committed_sources(self.repo, self.head, required=("package.json",))
         self.assertEqual(len(rows), 3)

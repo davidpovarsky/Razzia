@@ -26,6 +26,9 @@ import tempfile
 import zipfile
 import zlib
 
+# Source provenance checks must not create untracked helper bytecode.
+sys.dont_write_bytecode = True
+
 from quality_native_auth_ci import file_record, regular_file, require, sha256
 from quality_public_preview_ci import build_inventory
 
