@@ -13,6 +13,19 @@
 .tds-scope[data-platform-scope="platform.marketing"] {
   --marketing-title-tracking: -0.025em;
   --marketing-heading-tracking: -0.015em;
+  --marketing-header-height: 80px;
+}
+
+/* Section navigation must leave its heading below the shared sticky header. */
+.tds-scope[data-platform-scope="platform.marketing"] .ux-faq {
+  scroll-margin-block-start: calc(
+    var(--marketing-header-height) + var(--tds-space-4)
+  );
+}
+@media (max-width: 640px) {
+  .tds-scope[data-platform-scope="platform.marketing"] {
+    --marketing-header-height: 67px;
+  }
 }
 
 .tds-scope[data-platform-scope="platform.marketing"]
@@ -191,6 +204,7 @@
 
 /* Keep the tablet menu distinct from the account actions in both directions. */
 .tds-scope[data-platform-scope="platform.marketing"] .header-inner {
+  height: var(--marketing-header-height);
   min-width: 0;
   gap: clamp(8px, 2vw, 26px);
 }
