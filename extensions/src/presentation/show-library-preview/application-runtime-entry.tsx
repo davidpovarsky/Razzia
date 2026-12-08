@@ -1,3 +1,4 @@
+import { captureApplicationPoster } from "./capture-application-poster"
 import { requireLibraryValue } from "../../core/show-library/required"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
@@ -74,6 +75,7 @@ export function mount(
         }
       }),
   })
+  const lifetime = new AbortController()
   let disposed = false
   let previousShow: unknown = undefined,
     parsedShow:
@@ -180,12 +182,23 @@ export function mount(
       return commit.promise
     },
     mediaElement: () => shadow.querySelector<HTMLMediaElement>("video, audio"),
+    capturePoster(signal: AbortSignal) {
+      if (disposed) {
+        return Promise.reject(new Error("Preview disposed"))
+      }
+
+      return captureApplicationPoster(
+        target,
+        AbortSignal.any([signal, lifetime.signal]),
+      )
+    },
     dispose() {
       if (disposed) {
         return
       }
 
       disposed = true
+      lifetime.abort()
       commits.dispose()
 
       if ("adoptedStyleSheets" in shadow) {

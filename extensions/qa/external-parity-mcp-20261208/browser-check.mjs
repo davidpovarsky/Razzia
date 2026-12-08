@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process"
 import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
-import { build } from "esbuild"
+import { build, version } from "esbuild"
 import { chromium, webkit } from "@playwright/test"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -25,6 +25,10 @@ const output = path.join(
 )
 await mkdir(output, { recursive: true })
 const require = createRequire(path.join(root, "extensions/package.json"))
+const buildCapture = require(
+  path.join(root, "extensions/deployment/package-runtime/build-capture.cjs"),
+)
+const captureBridge = await buildCapture({ build, version }, root)
 const plugin = {
   name: "native-widget-import-boundaries",
   setup(builder) {
@@ -204,6 +208,8 @@ const childServer = createServer(tls, (request, response) => {
       themeJs.toString(),
       `${themeCss.toString()}\nhtml,body,#root{width:100%;height:100%;margin:0}*{box-sizing:border-box}`,
       parentOrigin,
+      undefined,
+      captureBridge.source,
     )
     response.writeHead(200, {
       "Content-Type": "text/html",
@@ -637,6 +643,9 @@ try {
         violations,
         externalRequests,
         localObjectUrlRequests,
+        captureBridgeSha256: createHash("sha256")
+          .update(captureBridge.source)
+          .digest("hex"),
         scope:
           "Synthetic loopback capabilities; server-side capability issuance is qualified separately",
       },

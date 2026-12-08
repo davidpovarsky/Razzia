@@ -133,6 +133,8 @@ export interface GamePreviewSession {
   ): Promise<void>
   setSoundEnabled?(enabled: boolean, signal: AbortSignal): Promise<void>
   setMediaRevealed?: (revealed: boolean, signal: AbortSignal) => Promise<void>
+  /** The original renderer composes admitted sandbox pixels with managed media. */
+  capturePoster?: (signal: AbortSignal) => Promise<Blob>
   /** Revokes transitions/audio immediately; resolves after resource teardown. */
   dispose(): void | Promise<void>
 }

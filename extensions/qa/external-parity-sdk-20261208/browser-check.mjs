@@ -4,11 +4,16 @@ import { createServer } from "node:http"
 import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
-import { build } from "esbuild"
+import { build, version } from "esbuild"
+import { createHash } from "node:crypto"
 import { chromium, webkit } from "@playwright/test"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "../../..")
+const buildCapture = createRequire(import.meta.url)(
+  path.join(root, "extensions/deployment/package-runtime/build-capture.cjs"),
+)
+const captureBridge = await buildCapture({ build, version }, root)
 const engine = process.env.QA_BROWSER ?? "chromium"
 
 if (engine !== "chromium" && engine !== "webkit") {
@@ -90,6 +95,8 @@ const server = createServer((req, res) => {
       js.toString(),
       `${css.toString()}\nhtml,body,#root{margin:0;width:100%;height:100%}*{box-sizing:border-box}`,
       `http://127.0.0.1:${server.address().port}`,
+      undefined,
+      captureBridge.source,
     )
     res.setHeader("Content-Security-Policy", doc.csp)
     res.end(doc.html)
@@ -773,6 +780,9 @@ try {
         errors,
         bundleBytes: js.length,
         cssBytes: css.length,
+        captureBridgeSha256: createHash("sha256")
+          .update(captureBridge.source)
+          .digest("hex"),
       },
       null,
       2,

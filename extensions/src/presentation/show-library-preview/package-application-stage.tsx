@@ -573,6 +573,7 @@ export function PackageApplicationPreviewStage({
           }}
         >
           <ThemeSandboxHost
+            allowPosterCapture
             url={runtimeUrl}
             snapshot={snapshot}
             title={frame.show.title}

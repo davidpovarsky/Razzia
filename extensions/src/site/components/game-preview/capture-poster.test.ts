@@ -2,10 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { captureGamePoster } from "./capture-poster"
 import type { GamePreviewProvider, GamePreviewSession } from "./contracts"
 
-const { domToBlob } = vi.hoisted(() => ({
-  domToBlob: vi.fn<() => Promise<Blob>>(),
+const { rasterizePreview } = vi.hoisted(() => ({
+  rasterizePreview: vi.fn<() => Promise<Blob>>(),
 }))
-vi.mock("modern-screenshot", () => ({ domToBlob }))
+vi.mock("../../../presentation/package-runtime/capture-raster", () => ({
+  rasterizePreview,
+}))
 
 const unavailable = {
   status: "unavailable",
@@ -72,11 +74,11 @@ function readyPoster() {
     ),
   }
 
-  return { provider, mount, dispose, seekChapter, host, frame }
+  return { provider, mount, dispose, seekChapter, host, frame, session }
 }
 
 beforeEach(() => {
-  domToBlob.mockReset()
+  rasterizePreview.mockReset()
   vi.stubGlobal("window", new EventTarget())
 })
 
@@ -261,7 +263,7 @@ describe("poster capture document lifecycle", () => {
       expect(dispose).toHaveBeenCalledOnce()
       expect(host.remove).toHaveBeenCalledOnce()
       expect(seekChapter).not.toHaveBeenCalled()
-      expect(domToBlob).not.toHaveBeenCalled()
+      expect(rasterizePreview).not.toHaveBeenCalled()
       expect(remove).toHaveBeenCalledWith("beforeunload", expect.any(Function))
       expect(remove).toHaveBeenCalledWith("pagehide", expect.any(Function))
     },
@@ -294,14 +296,14 @@ describe("poster capture document lifecycle", () => {
       expect(dispose).toHaveBeenCalledOnce()
       expect(host.remove).toHaveBeenCalledOnce()
       expect(seekChapter).not.toHaveBeenCalled()
-      expect(domToBlob).not.toHaveBeenCalled()
+      expect(rasterizePreview).not.toHaveBeenCalled()
     },
   )
 
   it("captures a ready frame and disposes it once without retaining departure listeners", async () => {
     const { provider, mount, dispose, seekChapter, host, frame } = readyPoster()
     const image = new Blob(["poster"], { type: "image/webp" })
-    domToBlob.mockResolvedValue(image)
+    rasterizePreview.mockResolvedValue(image)
     const caller = new AbortController()
     const remove = vi.spyOn(window, "removeEventListener")
 
@@ -311,9 +313,10 @@ describe("poster capture document lifecycle", () => {
 
     expect(mount).toHaveBeenCalledWith(host, { muted: true })
     expect(seekChapter).toHaveBeenCalledWith("voting", expect.any(AbortSignal))
-    expect(domToBlob).toHaveBeenCalledWith(
+    expect(rasterizePreview).toHaveBeenCalledWith(
       frame,
       expect.objectContaining({ type: "image/webp" }),
+      expect.any(AbortSignal),
     )
     expect(dispose).toHaveBeenCalledOnce()
     expect(host.remove).toHaveBeenCalledOnce()
@@ -322,6 +325,22 @@ describe("poster capture document lifecycle", () => {
 
     caller.abort()
     window.dispatchEvent(new Event("pagehide"))
+    expect(dispose).toHaveBeenCalledOnce()
+    expect(host.remove).toHaveBeenCalledOnce()
+  })
+
+  it("uses the original renderer's composed poster without cloning a foreign document", async () => {
+    const { provider, session, dispose, host } = readyPoster()
+    const image = new Blob(["composed-theme-and-media"], { type: "image/webp" })
+    const capture = vi.fn(() => Promise.resolve(image))
+    session.capturePoster = capture
+
+    await expect(
+      captureGamePoster(request(provider), new AbortController().signal),
+    ).resolves.toBe(image)
+
+    expect(capture).toHaveBeenCalledWith(expect.any(AbortSignal))
+    expect(rasterizePreview).not.toHaveBeenCalled()
     expect(dispose).toHaveBeenCalledOnce()
     expect(host.remove).toHaveBeenCalledOnce()
   })

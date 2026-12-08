@@ -35,6 +35,81 @@ async function readJson<T>(response: APIResponse): Promise<T> {
   return (await response.json()) as T
 }
 
+async function generatedPosterPixels(image: HTMLElement | SVGElement) {
+  if (!(image instanceof HTMLImageElement)) {
+    throw new Error("Generated poster is not an image")
+  }
+
+  await image.decode()
+  const canvas = document.createElement("canvas")
+  canvas.width = image.naturalWidth
+  canvas.height = image.naturalHeight
+  const drawing = canvas.getContext("2d", { willReadFrequently: true })
+
+  if (!drawing || canvas.width === 0 || canvas.height === 0) {
+    throw new Error("Generated poster could not be decoded")
+  }
+
+  drawing.drawImage(image, 0, 0)
+  const { width, height } = canvas
+  const { data } = drawing.getImageData(0, 0, width, height)
+  let tealCardRuns = 0
+  let amberPixels = 0
+  let inspectedPixels = 0
+  for (
+    let y = Math.floor(height * 0.64);
+    y <= Math.floor(height * 0.8);
+    y += Math.max(1, Math.floor(height * 0.02))
+  ) {
+    let currentRun = 0
+    let broadRuns = 0
+    for (let x = 0; x <= width; x += 1) {
+      const offset = (y * width + x) * 4
+      const teal =
+        x < width &&
+        Math.abs(data[offset] - 33) <= 12 &&
+        Math.abs(data[offset + 1] - 68) <= 12 &&
+        Math.abs(data[offset + 2] - 82) <= 12
+
+      if (teal) {
+        currentRun += 1
+      } else {
+        if (currentRun >= width * 0.06) {
+          broadRuns += 1
+        }
+
+        currentRun = 0
+      }
+
+      if (x < width) {
+        inspectedPixels += 1
+
+        if (
+          Math.abs(data[offset] - 243) <= 12 &&
+          Math.abs(data[offset + 1] - 173) <= 12 &&
+          Math.abs(data[offset + 2] - 67) <= 12
+        ) {
+          amberPixels += 1
+        }
+      }
+    }
+
+    tealCardRuns = Math.max(tealCardRuns, broadRuns)
+  }
+
+  const gutterY = Math.floor(height * 0.55)
+  const left = (gutterY * width + Math.floor(width * 0.01)) * 4
+  const right = (gutterY * width + Math.floor(width * 0.99)) * 4
+
+  return {
+    width,
+    height,
+    tealCardRuns,
+    amberPixelRatio: amberPixels / inspectedPixels,
+    nativeBackdropRedDelta: data[right] - data[left],
+  }
+}
+
 async function openQuestionTimeline(page: Page) {
   await expect(page.getByTestId("editor-workspace")).toBeVisible()
   const toggle = page.getByTestId("editor-panel-toggle-timeline")
@@ -647,6 +722,43 @@ test("external package creation, editing, publication and real three-role game p
   await expect(canvasElement).toHaveCSS("opacity", "0.7")
   await expect(canvasElement).toHaveCSS("color", "rgb(253, 240, 219)")
   proof.checks.publishedCompositionAppliedAndCanvasEditSaved = true
+  save("generated-external-poster")
+  const gameMetadataResponse = await request.get("/api/quizz", { headers })
+  expect(gameMetadataResponse.ok(), await gameMetadataResponse.text()).toBe(
+    true,
+  )
+  const gameMetadata = await readJson<{
+    quizz: Array<{ id: string; posterUrl?: string }>
+  }>(gameMetadataResponse)
+  const posterMetadata = gameMetadata.quizz.find((game) => game.id === quizId)
+  expect(posterMetadata).toBeDefined()
+  expect(posterMetadata?.posterUrl).toBeUndefined()
+  const posterPage = await context.newPage()
+  posterPage.on("pageerror", (error) => errors.push(error.message))
+
+  try {
+    await posterPage.goto("/studio/games?lng=en")
+    const generatedPoster = posterPage.locator(
+      `[data-game-id="${quizId}"] img.site-game-cover`,
+    )
+    await generatedPoster.scrollIntoViewIfNeeded()
+    await expect(generatedPoster).toHaveAttribute(
+      "data-cover-source",
+      "game-frame",
+      { timeout: 60000 },
+    )
+    const pixels = await generatedPoster.evaluate(generatedPosterPixels)
+    expect(pixels.width).toBeGreaterThan(256)
+    expect(pixels.width / pixels.height).toBeCloseTo(16 / 9, 1)
+    expect(pixels.tealCardRuns).toBe(5)
+    expect(pixels.amberPixelRatio).toBeGreaterThan(0.001)
+    expect(pixels.nativeBackdropRedDelta).toBeGreaterThan(30)
+    proof.generatedPoster = pixels
+    proof.checks.generatedExternalPosterContainsTheme = true
+  } finally {
+    await posterPage.close()
+  }
+
   save("real-room-and-three-roles")
   const roomResponse = await request.post("/api/games", {
     headers,

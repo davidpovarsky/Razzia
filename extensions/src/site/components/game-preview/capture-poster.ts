@@ -101,28 +101,41 @@ async function renderPoster(
     }
 
     signal.throwIfAborted()
+
+    if (session.capturePoster) {
+      const image = await session.capturePoster(signal)
+      signal.throwIfAborted()
+
+      return image.size ? image : null
+    }
+
     const frame = host.shadowRoot?.querySelector<HTMLElement>("div")
 
     if (!frame) {
       return null
     }
 
-    const { domToBlob } = await import("modern-screenshot")
-    const image = await domToBlob(frame, {
-      type: "image/webp",
-      quality: 0.82,
-      scale: 0.75,
-      timeout: 5000,
-      fetchFn: fetchPosterAsset,
-      fetch: {
-        requestInit: {
-          credentials: "same-origin",
-          cache: "no-store",
-          redirect: "error",
-          signal,
+    const { rasterizePreview } =
+      await import("../../../presentation/package-runtime/capture-raster")
+    const image = await rasterizePreview(
+      frame,
+      {
+        type: "image/webp",
+        quality: 0.82,
+        scale: 0.75,
+        timeout: 5000,
+        fetchFn: fetchPosterAsset,
+        fetch: {
+          requestInit: {
+            credentials: "same-origin",
+            cache: "no-store",
+            redirect: "error",
+            signal,
+          },
         },
       },
-    })
+      signal,
+    )
     signal.throwIfAborted()
 
     return image.size ? image : null

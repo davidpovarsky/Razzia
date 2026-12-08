@@ -21,7 +21,18 @@ manifest, in addition to the normal application inputs:
 - `extensions/deployment/deploy-mcp-site.py`
 - `extensions/deployment/package-runtime/bootstrap.mjs`
 - `extensions/deployment/package-runtime/build-runtime.cjs`
+- `extensions/deployment/package-runtime/build-capture.cjs`
 - `scripts/qa/package-build-worker.py`
+
+The normal application inventory must also include
+`extensions/src/presentation/package-runtime/capture-bridge-entry.ts` and all
+first-party modules reached by that browser entry. The worker qualifier stages
+exactly the canonical input-manifest files, so include the capture build helper
+in that manifest before the native-launch run. Both build helpers are executed
+build inputs and must appear explicitly in the runtime source inventory. The
+canonical runner archives the complete tracked `extensions` tree, so these
+files are admitted automatically once committed. Start a fresh run from the
+final commit; an earlier inventory or `--reuse-run` cannot qualify new files.
 
 The native-launch runner must execute the actual final source with its pinned
 Node/dependency toolchain, retain before/after source hashes, and produce a
@@ -39,6 +50,7 @@ VITE_TADAZZ_THEME_BUILDER_ENABLED=true \
   node extensions/deployment/build-production-site.mjs
 TADAZZ_REMOTE_QA=1 node extensions/qa/phase2/runtime-package-probe.mjs
 TADAZZ_WIDGET_PUBLIC_ORIGIN=https://tadazz.com \
+TADAZZ_WIDGET_PACKAGE_RUNTIME_ORIGIN=https://www.tadazz.com \
 TADAZZ_PACKAGE_RUNTIME_ORIGIN=https://www.tadazz.com \
   node extensions/src/mcp-app/widget/build-full-show.mjs
 node extensions/deployment/build-native-host.mjs
@@ -56,8 +68,11 @@ freezing a new final commit; do not regenerate tracked pins during qualification
 
 `unified-site.Dockerfile` copies these artifacts; it does not build them.
 The inline-preview and theme-builder flags must be set during the site build;
-the widget runtime origin must also be set during its build. Use the
-freshly inspected immutable application image as `TADAZZ_BASE_IMAGE` and the
+both widget runtime-origin aliases must also be set during its build so an
+inherited widget-specific value cannot override this release pin. The canonical
+`extensions/qa/phase3-recovery/linux-verify.py` runner sets these same values
+before widget compilation and enables the theme builder before its site build.
+Use the freshly inspected immutable application image as `TADAZZ_BASE_IMAGE` and the
 final commit as `TADAZZ_SOURCE_REVISION`. Normalize staged web files to
 0644 and directories to 0755. Existing stage, restored-backup qualification and
 application deployment gates remain required.
@@ -103,6 +118,20 @@ source bytes in the new immutable worker image, builds a real external theme
 package, installs its game into a synthetic native store, decodes and re-exports
 its media, and checks a rejected below-minimum cooldown. It also compiles the
 runtime with `esbuild@0.28.2` inside that same image.
+
+The existing `compiled-runtime` qualification command runs `build-runtime.cjs`,
+which calls `build-capture.cjs` to compile the trusted browser capture bridge
+with the same compiler. The browser result is an in-memory IIFE embedded into
+`runtime.mjs`; it is not a separately deployed asset. No dependency installation
+or standalone capture-helper invocation is required.
+
+The emitted `runtime-source-manifest.json` must inventory the union of server
+and browser compiler inputs, plus both build helper files. In particular, its
+`sourceInputs` must include `build-runtime.cjs`, `build-capture.cjs` and
+`capture-bridge-entry.ts` under their complete repository paths. The qualifier
+checks every recorded first-party hash against the canonical input manifest and
+verifies the emitted runtime byte hash. Keep these checks active for the new
+capture code; a successful server-only build is insufficient.
 
 Accept only `matching-worker-proof.json` with `ok:true`, the final
 revision, successful positive/negative cases, matching runtime hashes,

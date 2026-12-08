@@ -561,6 +561,24 @@ export function createApplicationPreviewSession(options: {
         throw new Error("Preview unavailable")
       }
     },
+    async capturePoster(signal) {
+      signal.throwIfAborted()
+
+      if (disposed || !native?.capturePoster || !clock.snapshot().paused) {
+        throw new Error("Poster capture requires a ready paused preview")
+      }
+
+      const ticket = generation
+      const combined = AbortSignal.any([signal, abort.signal])
+      const result = await native.capturePoster(combined)
+      combined.throwIfAborted()
+
+      if (disposed || generation !== ticket) {
+        throw new DOMException("Preview frame changed", "AbortError")
+      }
+
+      return result
+    },
     snapshot: () => {
       if (disposed) {
         throw new Error("Preview disposed")

@@ -2,6 +2,7 @@
 import { createServer } from "node:https"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { createRequire } from "node:module"
 import {
   PackageStore,
   readRuntimeAccess,
@@ -21,6 +22,15 @@ if (
 ) {
   throw new Error("Isolated parity runtime configuration required")
 }
+
+const extensionsRequire = createRequire(
+  resolve(root, "extensions/package.json"),
+)
+const compilerRequire = createRequire(extensionsRequire.resolve("vite"))
+const buildCaptureBridge = extensionsRequire(
+  resolve(root, "extensions/deployment/package-runtime/build-capture.cjs"),
+) as (compiler: unknown, sourceRoot: string) => Promise<{ source: string }>
+const captureBridge = await buildCaptureBridge(compilerRequire("esbuild"), root)
 
 let store: PackageStore | undefined = undefined
 const server = createServer(
@@ -80,7 +90,13 @@ const server = createServer(
         return
       }
 
-      const document = sandboxDocument(theme.js, theme.css, parent)
+      const document = sandboxDocument(
+        theme.js,
+        theme.css,
+        parent,
+        undefined,
+        captureBridge.source,
+      )
       response
         .writeHead(200, {
           "Content-Type": "text/html; charset=utf-8",

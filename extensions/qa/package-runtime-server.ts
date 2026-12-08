@@ -14,6 +14,11 @@ const root = process.env.TADAZZ_PACKAGE_STORE
 const secret = process.env.TADAZZ_RUNTIME_CAPABILITY_SECRET
 const parentOrigin = process.env.TADAZZ_PACKAGE_PARENT_ORIGIN
 const runtimeOrigin = process.env.TADAZZ_PACKAGE_RUNTIME_ORIGIN
+declare const __TADAZZ_PACKAGE_CAPTURE_SOURCE__: string | undefined
+const trustedCaptureSource =
+  typeof __TADAZZ_PACKAGE_CAPTURE_SOURCE__ === "string"
+    ? __TADAZZ_PACKAGE_CAPTURE_SOURCE__
+    : ""
 
 if (
   !root ||
@@ -77,6 +82,7 @@ app.get("/render", (c) => {
       theme.css,
       new URL(parentOrigin).origin,
       "ancestors" in access ? access.ancestors : undefined,
+      trustedCaptureSource,
     )
     c.header("Content-Security-Policy", doc.csp)
 

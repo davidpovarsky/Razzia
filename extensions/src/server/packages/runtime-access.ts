@@ -193,6 +193,7 @@ export function sandboxDocument(
   css: string,
   parentOrigin: string,
   ancestors?: readonly string[],
+  trustedCaptureJs = "",
 ) {
   if (
     ancestors?.some((value) => {
@@ -213,12 +214,29 @@ export function sandboxDocument(
   const allowedParents = ancestors?.length ? ancestors.join(" ") : parentOrigin
   const styleNonce = randomBytes(18).toString("base64url")
   const scriptHash = `sha256-${Buffer.from(packageSha(js), "hex").toString("base64")}`
+  const captureHash = trustedCaptureJs
+    ? `sha256-${Buffer.from(packageSha(trustedCaptureJs), "hex").toString("base64")}`
+    : undefined
+  const scriptPolicy = [scriptHash, captureHash]
+    .filter(Boolean)
+    .map((hash) => `'${hash}'`)
+    .join(" ")
+  const captureParents = encodeURIComponent(
+    JSON.stringify(ancestors?.length ? ancestors : [parentOrigin]),
+  )
+  const captureMeta = trustedCaptureJs
+    ? `<meta name="tadazz-capture-parents" content="${captureParents}">`
+    : ""
+  const captureScript = trustedCaptureJs
+    ? `<script>${trustedCaptureJs}</script>`
+    : ""
+
   const styleHash = `sha256-${Buffer.from(packageSha(css), "hex").toString("base64")}`
-  const csp = `default-src 'none'; script-src '${scriptHash}'; style-src '${styleHash}' 'nonce-${styleNonce}'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${allowedParents}; sandbox allow-scripts`
+  const csp = `default-src 'none'; script-src ${scriptPolicy}; style-src '${styleHash}' 'nonce-${styleNonce}'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${allowedParents}; sandbox allow-scripts`
 
   // Esbuild output uses escaped <; style closing tags are rejected by the builder.
   return {
     csp,
-    html: `<!doctype html><html><head><meta charset="utf-8"><meta name="tadazz-style-nonce" content="${styleNonce}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`,
+    html: `<!doctype html><html><head><meta charset="utf-8">${captureMeta}<meta name="tadazz-style-nonce" content="${styleNonce}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div>${captureScript}<script>${js}</script></body></html>`,
   }
 }

@@ -35,4 +35,32 @@ describe("isolated renderer style nonce", () => {
     expect(first.html).not.toBe(second.html)
     expect(first.csp).not.toBe(second.csp)
   })
+
+  it("hashes the trusted capture bridge separately without widening sandbox access", () => {
+    const js = "window.themeLoaded = true"
+    const capture = "window.captureLoaded = true"
+    const parents = ["https://tadazz.example", "https://chatgpt.com"]
+    const result = sandboxDocument(js, "", parents[0], parents, capture)
+    const scriptPolicy = result.csp
+      .split(";")
+      .find((entry) => entry.trim().startsWith("script-src"))
+    expect(scriptPolicy).toContain(
+      createHash("sha256").update(js).digest("base64"),
+    )
+    expect(scriptPolicy).toContain(
+      createHash("sha256").update(capture).digest("base64"),
+    )
+    expect(scriptPolicy).not.toMatch(/unsafe-inline|unsafe-eval|nonce/u)
+    const configured = /name="tadazz-capture-parents" content="([^"]+)"/u.exec(
+      result.html,
+    )?.[1]
+    expect(JSON.parse(decodeURIComponent(configured ?? ""))).toEqual(parents)
+    expect(result.html.indexOf(`<script>${capture}`)).toBeLessThan(
+      result.html.indexOf(`<script>${js}`),
+    )
+    expect(result.csp).toContain("sandbox allow-scripts")
+    expect(result.csp).not.toContain("allow-same-origin")
+    expect(result.csp).toContain("connect-src 'none'")
+    expect(result.csp).toContain("frame-src 'none'")
+  })
 })

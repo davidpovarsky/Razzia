@@ -1,3 +1,4 @@
+import { RuntimePosterCapture, registerRuntimeCapture } from "./runtime-capture"
 import {
   useEffect,
   useCallback,
@@ -27,6 +28,7 @@ export function ThemeSandboxHost({
   onEstimation,
   onSelectElement,
   onResolveStoryTie,
+  allowPosterCapture = false,
   trustedMedia,
   trustedMediaSlots,
   minimumSnapshotMetadataVersion,
@@ -42,6 +44,8 @@ export function ThemeSandboxHost({
   onAnswer: (ids: string[]) => void
   onEstimation?: (value: number) => void
   onResolveStoryTie?: (candidateIndex: number) => void
+  /** Read-only application previews may request pixels through the trusted bridge. */
+  allowPosterCapture?: boolean
   onSelectElement?: (
     elementId: string,
     rect?: RuntimeMediaRect | null,
@@ -123,6 +127,18 @@ export function ThemeSandboxHost({
     notified: boolean
     negotiationTimer?: ReturnType<typeof setTimeout>
   } | null>(null)
+  const [captures] = useState(
+    () =>
+      new RuntimePosterCapture((message) => {
+        const target = frame.current?.contentWindow
+
+        if (!connection.current?.ready || !target) {
+          throw new Error("Preview capture frame unavailable")
+        }
+
+        target.postMessage(message, "*")
+      }),
+  )
   useLayoutEffect(() => {
     const { origin } = new URL(url)
 
@@ -146,6 +162,8 @@ export function ThemeSandboxHost({
       if (!state || !frame.current?.contentWindow) {
         return
       }
+
+      captures.reset()
 
       const parsed = runtimeSnapshotSchema.safeParse(current.current.snapshot)
 
@@ -179,7 +197,7 @@ export function ThemeSandboxHost({
         "*",
       )
     },
-    [fail],
+    [captures, fail],
   )
   useLayoutEffect(() => {
     const { origin } = new URL(url)
@@ -241,6 +259,20 @@ export function ThemeSandboxHost({
       if (
         event.source !== frame.current?.contentWindow ||
         event.origin !== "null"
+      ) {
+        return
+      }
+
+      const active = current.current.snapshot
+
+      if (
+        captures.accept(event.data, {
+          channel: connectionState.channel,
+          roomId: active.roomId,
+          questionId: active.questionId,
+          role: active.role,
+          epoch: active.epoch,
+        })
       ) {
         return
       }
@@ -412,14 +444,57 @@ export function ThemeSandboxHost({
       window.removeEventListener("message", listener)
       clearInterval(watch)
       clearTimeout(connectionState.negotiationTimer)
+      captures.reset()
       connection.current = null
     }
-  }, [url, send, fail])
+  }, [url, send, fail, captures])
   useEffect(() => {
     if (connection.current?.ready) {
       send()
     }
   }, [snapshot, send])
+  useLayoutEffect(() => {
+    captures.reset()
+  }, [captures, snapshot])
+  useLayoutEffect(() => {
+    const target = frame.current
+
+    if (!allowPosterCapture || failed || !ready || !target) {
+      return
+    }
+
+    const unregister = registerRuntimeCapture(target, (signal) => {
+      const state = connection.current
+      const active = current.current.snapshot
+
+      if (!state?.notified) {
+        throw new Error("Preview capture frame is not ready")
+      }
+
+      // The trusted capture listener sees this state before its request.
+      send()
+
+      return captures.request(
+        {
+          channel: state.channel,
+          roomId: active.roomId,
+          questionId: active.questionId,
+          role: active.role,
+          epoch: active.epoch,
+        },
+        {
+          width: target.clientWidth,
+          height: target.clientHeight,
+        },
+        signal,
+      )
+    })
+
+    return () => {
+      unregister()
+      captures.reset()
+    }
+  }, [allowPosterCapture, captures, failed, ready, send])
 
   if (failed) {
     return (
