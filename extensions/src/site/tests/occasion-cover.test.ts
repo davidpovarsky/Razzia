@@ -59,11 +59,29 @@ describe("occasion-first website", () => {
     expect(new Set(ordered.map((x) => x.id))).toEqual(
       new Set(publicDemoCatalogue.map((x) => x.id)),
     )
-    expect(ordered.slice(0, 4).map((x) => x.id)).toEqual([
+    expect(ordered.slice(0, 6).map((x) => x.id)).toEqual([
+      "great-guessoff",
       "perfect-pair",
       "birthday-spotlight",
       "through-the-years",
       "the-big-12",
+      "family-mixup",
     ])
+    expect(ordered.some((game) => game.id === "staff-party")).toBe(false)
+
+    // Ordering an admitted future template does not publish it in the catalogue.
+    const withStaff = [
+      ...publicDemoCatalogue.map(({ id }) => ({ id })),
+      { id: "staff-party" },
+    ]
+    const withStaffOrder = prioritiseCatalogue(withStaff, "")
+    expect(withStaffOrder.slice(0, 2).map(({ id }) => id)).toEqual([
+      "great-guessoff",
+      "staff-party",
+    ])
+    expect(withStaffOrder.filter(({ id }) => id !== "staff-party")).toEqual(
+      ordered.map(({ id }) => ({ id })),
+    )
+    expect(withStaff.at(-1)?.id).toBe("staff-party")
   })
 })
