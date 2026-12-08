@@ -356,8 +356,12 @@ function FamilyQuestion({
     >
       {data.showQuestionNumber !== false && data.number ? (
         <div className="fm-round-pill">
-          {data.mode === "survey" ? "FAMILY SURVEY" : labels.questionLabel}{" "}
-          <b>{pad(data.number)}</b>
+          {data.round && (
+            <span>
+              {labels.storyRound} {pad(data.round)} ·
+            </span>
+          )}
+          {labels.questionLabel} <b>{pad(data.number)}</b>
           {data.totalQuestions ? (
             <span>/ {pad(data.totalQuestions)}</span>
           ) : null}

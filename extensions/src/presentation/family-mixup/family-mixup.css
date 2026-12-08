@@ -609,6 +609,7 @@
   .fm-choice-number {
   top: auto;
   bottom: -27px;
+  inset-inline: auto;
   left: calc(50% - 45px);
   width: 90px;
   height: 72px;
@@ -1209,8 +1210,7 @@
   .fm-choice-number {
   top: 10px;
   bottom: 10px;
-  left: -24px;
-  right: auto;
+  inset-inline: -24px auto;
   height: auto;
 }
 .tzv4-stage[data-original-family="family-mixup"]
@@ -2435,19 +2435,22 @@
   min-height: 0;
   max-height: none;
 }
-/* Center shorter answer lists alongside the photo and fit four or five rows to its frame. */
+/* Preserve answer slot coordinates and size the photo to the occupied rows. */
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture
   .fm-answers[data-images="false"] {
   top: var(--fm-question-photo-top);
   height: var(--fm-question-photo-height);
-  align-content: center;
+  align-content: start;
+  bottom: auto;
+  width: auto;
   grid-auto-rows: 110px;
   row-gap: 26px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture
   .fm-answers[data-images="false"][data-count="5"] {
+  top: var(--fm-question-photo-top);
   grid-auto-rows: 88px;
   row-gap: 20px;
 }
@@ -2684,4 +2687,114 @@
   .fm-trophy-art {
   left: 30px;
   right: auto;
+}
+
+/* Stable Family question geometry, including the result animation's 1.14x
+   scale and the separate locked-status strip. Keep semantic indices intact. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world:not(.fm-with-picture):not(.fm-recap-world)
+  .fm-answers[data-images="false"][data-count] {
+  grid-auto-rows: 130px;
+  column-gap: 96px;
+  row-gap: 72px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world:not(.fm-with-picture):not(.fm-recap-world)
+  .fm-answers[data-images="false"][data-count="5"] {
+  grid-auto-rows: 90px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="1"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="1"]) {
+  --fm-question-photo-height: 110px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="2"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="2"]) {
+  --fm-question-photo-height: 246px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="3"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="3"]) {
+  --fm-question-photo-height: 382px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="4"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="4"]) {
+  --fm-question-photo-height: 518px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"] {
+  top: var(--fm-question-photo-top);
+  bottom: auto;
+  width: auto;
+  align-content: start;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"]) {
+  grid-auto-rows: 228px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"])
+  .fm-choice:last-child {
+  grid-column: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"] {
+  top: var(--fm-question-photo-top);
+  grid-auto-rows: 80px;
+  row-gap: 30px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="true"][data-count="2"]
+  ) {
+  --fm-question-photo-height: 228px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="true"][data-count="1"]
+  ) {
+  --fm-question-photo-height: 228px;
+}
+.tzv4-stage[data-original-family="family-mixup"][data-v4-scene="vote-locked"]
+  .fm-world.fm-question-world
+  .fm-status {
+  inset: auto 320px 54px;
+  height: 52px;
+  width: auto;
+  margin: 0;
+  padding: 8px 24px;
+  clip-path: none;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 750;
+  color: var(--fm-ink);
+  white-space: normal;
+  text-align: center;
 }
