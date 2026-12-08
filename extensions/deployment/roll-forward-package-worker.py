@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,11 @@ import stat
 import subprocess
 import time
 from dataclasses import dataclass
+
+
+_guard_spec = importlib.util.spec_from_file_location("worker_release_guard", Path(__file__).with_name("deploy-mcp-site.py"))
+guard = importlib.util.module_from_spec(_guard_spec)
+_guard_spec.loader.exec_module(guard)
 
 
 class GuardFailure(RuntimeError):
@@ -171,12 +177,10 @@ def preflight(plan, paths, ops):
     return old, current_bytes, unit, timer, source, timer_state, command[2]
 
 
-def roll_forward(plan, paths=Paths(), ops=None):
+def roll_forward(plan, paths=Paths(), ops=None, inherited_lock_fd=None):
     ops = ops or Operations()
-    lock = os.open(paths.lock, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    lock = guard.acquire_deploy_lock(inherited_lock_fd, paths.lock)
     try:
-        need(stat.S_ISREG(os.fstat(lock).st_mode), "UNSAFE_DEPLOY_LOCK")
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         old, current, unit, timer, source, timer_state, store = preflight(plan, paths, ops)
         report_dir = Path(plan["report_dir"])
         need(report_dir.is_absolute() and report_dir.parent.resolve() == report_dir.parent, "UNSAFE_REPORT_PATH")
@@ -280,12 +284,13 @@ def roll_forward(plan, paths=Paths(), ops=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--release-lock-fd", type=int, help="Inherited verified canonical flock FD from the release transaction owner")
     args = parser.parse_args()
     need(os.geteuid() == 0, "ROOT_REQUIRED")
     os.umask(0o077)
     try:
         plan = json.loads(read_owned(args.plan))
-        report = roll_forward(plan)
+        report = roll_forward(plan, inherited_lock_fd=args.release_lock_fd)
     except Exception as error:
         report = {"success": False, "phase": "preflight", "failureCode": str(error) if isinstance(error, GuardFailure) else type(error).__name__}
     print(json.dumps(report))

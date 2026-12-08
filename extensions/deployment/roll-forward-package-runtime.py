@@ -399,14 +399,10 @@ def rollback(plan, secret, run_id, candidate_name, rollback_name, failed_name, c
     unchanged_shared(plan, secret, ops)
 
 
-def deploy(plan, ops=None, lock_path=LOCK):
+def deploy(plan, ops=None, lock_path=LOCK, inherited_lock_fd=None):
     ops = ops or Operations()
-    fd = os.open(lock_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    fd = guard.acquire_deploy_lock(inherited_lock_fd, lock_path)
     try:
-        info = os.fstat(fd)
-        need(stat.S_ISREG(info.st_mode) and info.st_uid == os.geteuid() and
-             not info.st_mode & 0o022, "UNSAFE_DEPLOY_LOCK")
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         observation, labels = preflight(plan, ops)
         original, secret = observation["container"], observation["secret"]
         root = Path(plan["report_dir"])
@@ -510,6 +506,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--action", choices=("inspect", "preflight", "deploy"), default="preflight")
     parser.add_argument("--plan", type=Path)
+    parser.add_argument("--release-lock-fd", type=int, help="Inherited verified canonical flock FD from the release transaction owner")
     args = parser.parse_args()
     try:
         need(os.geteuid() == 0, "ROOT_REQUIRED")
@@ -530,7 +527,7 @@ def main():
                     "nextGate": "stopped-candidate-artifact-verification-before-live-replacement",
                 }
             else:
-                report = deploy(plan, ops)
+                report = deploy(plan, ops, inherited_lock_fd=args.release_lock_fd)
     except Exception as error:
         report = {"success": False, "phase": "preflight", "failureCode": failure_code(error)}
     print(json.dumps(report, sort_keys=True))

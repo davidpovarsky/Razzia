@@ -17,6 +17,8 @@ all release-tool changes are merged. Pin a clean source inventory to that
 commit. Include these operator files in the canonical native-launch input
 manifest, in addition to the normal application inputs:
 
+- `extensions/deployment/release-transaction.py`
+- `extensions/deployment/roll-forward-package-worker.py`
 - `extensions/deployment/roll-forward-package-runtime.py`
 - `extensions/deployment/deploy-mcp-site.py`
 - `extensions/deployment/package-runtime/bootstrap.mjs`
@@ -40,6 +42,30 @@ successful receipt. Required check labels are `native-site-build`,
 `native-application-preview-build`, `native-widget-build` and
 `native-launch-build`. All other reported checks must pass too. Do not
 write a replacement receipt by hand or substitute local test output for it.
+
+For the approved fresh QA/cache route, use the exact manifest, cache tree,
+container and evidence root selected for this final source. The three cache
+arguments are all-or-none; the two QA location arguments bind that route.
+Historical defaults remain a separate mode. Do not mix receipts between modes.
+
+```bash
+TADAZZ_QA_ARGS=(
+  --sdk-cache-manifest "$TADAZZ_SDK_MANIFEST"
+  --sdk-cache-sha256 "$TADAZZ_SDK_MANIFEST_SHA256"
+  --sdk-cache-path "$TADAZZ_SDK_CACHE_PATH"
+  --qa-container "$TADAZZ_QA_CONTAINER"
+  --qa-evidence-root "$TADAZZ_QA_EVIDENCE_ROOT"
+)
+python3 -B extensions/qa/phase3-recovery/linux-verify.py native-launch \
+  --base-image "$TADAZZ_BASE_IMAGE" "${TADAZZ_QA_ARGS[@]}"
+```
+
+Native-launch automatically invokes production-launch after its native matrix
+passes, forwards the same image/cache/QA pins and retains that result. Do not
+launch a duplicate production-launch qualification. The native acceptance also
+requires the `sdk-cache-contracts` regression label. Browser, full-show and
+original-theme qualification must use the same source run and five QA/cache
+arguments; preserve their existing independent acceptance gates.
 
 The corresponding build commands, in the frozen source root, are:
 
@@ -93,7 +119,7 @@ The source run and immutable build base are also explicit proxy-runner inputs:
 ```bash
 python3 -B extensions/qa/phase3-native-consent/proxy-verify.py \
   --source-run "$TADAZZ_SOURCE_RUN" --immutable \
-  --base-image "$TADAZZ_BASE_IMAGE"
+  --base-image "$TADAZZ_BASE_IMAGE" "${TADAZZ_QA_ARGS[@]}"
 ```
 
 The proxy runner verifies the local image's exact ID and Linux/arm64 platform
@@ -113,8 +139,10 @@ docs/extensions/plans/original-themes-20261122/worker-base-inventory-fe25457aa5c
 
 The directory name is historical; all invocation pins must be from this release.
 Use the genuine successful native-launch run
-`tadazz-codex-<final-sha12>-<8hex>` and its exact canonical source directory
-`/home/ubuntu/tadazz-phase2-20261116/evidence/<source-run>/source`.
+`tadazz-codex-<final-sha12>-<8hex>` and the exact canonical source directory
+bound by that run's input packet and receipts. For a selected fresh QA root this
+is `$TADAZZ_QA_EVIDENCE_ROOT/$TADAZZ_SOURCE_RUN/source`. Do not infer an old
+QA container or evidence root from a historical directory name.
 
 Run the reviewed controller as root in the approved qualification resource
 window. The following variables are required, each filled from the final
@@ -261,122 +289,174 @@ and localhost/public HTTP boundaries. Its result deliberately reports
 `imageBytesVerified:false`: inspecting actual candidate artifact bytes is
 the next deployment gate, completed while that candidate is still stopped.
 
-## Owned room admission gate across the release
+## One owned transaction for admission, runtime, application and worker
 
-Before the runtime, restored-backup qualification, application or worker
-activation, one release owner must hold native room admission closed across the
-whole transaction. Existing rooms continue running; a drain does not make them
-safe to stop until the native registry reports exactly zero.
+Use `release-transaction.py` as the parent of the three canonical operators.
+It holds one exclusive `/run/lock/tadazz-mcp-deploy.lock` from preflight through
+compensation and final receipt writing. Each child receives the same open file
+description through an explicit inherited FD. It validates the exact private
+regular file, owner, inode, exclusive flock and parent ownership, then duplicates
+that descriptor. Closing a child descriptor does not unlock the parent. There
+is no skip-lock option. Standalone helper invocations still acquire the lock
+themselves. Do not use the older `/var/lock/tadazz-release.lock` mechanism.
 
-Use the existing reviewed `OwnedDrainFlag` primitive from
-`scripts/activity/deploy-activity.py`, as the activity upgrade operator does.
-It creates `CONFIG_PATH/tadazz-release-drain.json` exclusively, with mode 0600,
-a transaction identity and no symlink following; it verifies inode and exact
-contents before removing only its own flag. Bind its source hash, transaction
-identity, actual config mount and current application container/image IDs in
-the private release plan. If a flag already exists, reconcile its owner; do not
-adopt or delete it.
+Copy all four final source files beside each other in a private root-owned
+operator directory, with byte hashes matching the qualified source manifest:
 
-All canonical mutating helpers use `/run/lock/tadazz-mcp-deploy.lock`.
-The release owner must coordinate those lock acquisitions and verify its
-unchanged admission flag before each activation and after each helper returns.
-Do not hold a second independent descriptor to the same lock while invoking a
-helper that acquires it itself. The old `/var/lock/tadazz-release.lock` is a
-different lock and is not a substitute. A single release owner and the
-exclusively owned native flag cover the intervals between helper invocations;
-each helper still rechecks its own exact mutable state under the canonical lock.
+- `release-transaction.py`
+- `deploy-mcp-site.py`
+- `roll-forward-package-runtime.py`
+- `roll-forward-package-worker.py`
 
-`deploy-mcp-site.py` reads only the existing authenticated loopback
-`GET /api/internal/activity-release` endpoint. It obtains the operator key
-from the freshly inspected application environment in memory and sends it only
-as the request header. Never copy that key into command arguments, environment
-overrides, reports, receipts or log output. The probe disables proxies and
-redirects, bounds the body and socket reads, validates the exact response
-schema and timestamp, and pins the container, image, configuration and start
-time before and after the request. The reported revision is checked against
-that exact container's `TADAZZ_RELEASE_REVISION`; a legitimate `unknown`
-remains `unknown` in evidence and does not qualify a source revision.
+Finish source/native/CI qualification, image builds, stage smoke qualification
+and the matching package worker/runtime proof before invoking this controller.
+The parent validates those existing inputs before creating its admission flag.
+The runtime helper also verifies the actual three artifact bytes in a stopped
+candidate before stopping its live predecessor. Restored-candidate qualification
+uses a genuine private snapshot taken by the application helper after admission
+is held and the existing worker has settled; it cannot be replaced by an old or
+synthetic receipt.
 
-Both `qualify-backup` and `deploy` require a fresh zero count and
-`draining:true` immediately before their first Docker stop. Missing keys,
-unavailable or stale status, changed identity, active rooms or unheld admission
-stop the operation before any application stop. Generic startup messages, a
-quiet log and absent room events never establish zero active rooms. Preflight
-can report an unheld zero-room observation, but this does not authorize a stop
-and does not assert ownership of the admission flag.
+### Prepare the exact parent plan
 
-The release owner must use this sequence:
+Retain the freshly inspected runtime plan above and a worker plan pinned to the
+same final revision, source-manifest hash, matching-worker-proof hash and worker
+image. All three report directories must be fresh, distinct, canonical paths
+with existing root-owned parents. Use root-owned 0600 plan files.
 
-1. Verify the current exact container and mounted config, create its owned
-   native admission flag, and obtain a fresh authenticated zero-room proof.
-   If rooms remain, keep them running and defer activation; do not force-close
-   a room. A missing operator key or endpoint is a release blocker to resolve
-   through a separately reviewed bootstrap, never a reason to infer zero.
-2. Keep the same owned flag through runtime activation, restored-backup and
-   candidate-boot qualification, application cutover and worker activation.
-   Recheck ownership and fresh native zero-room evidence before each helper;
-   the two application pre-stops independently enforce their own evidence.
-3. On success, verify the intended application is healthy, remove only this
-   transaction's flag through `OwnedDrainFlag.remove()`, and confirm a fresh
-   authenticated response reports `draining:false`.
-4. On any failure, finish or reconcile the affected helper's rollback, verify
-   which exact application is healthy, and execute the same compensating
-   admission resume in the owner's `finally` path. Preserve receipts of the
-   actual activation and resume outcomes. If ownership changed or application
-   identity/health is unresolved, retain the flag, record that admission remains
-   closed and reconcile the conflict; never remove another owner's gate.
+Create a private application-pins JSON file with these keys. They map directly
+to the existing application operator arguments; the controller does not infer
+a current container or replace a missing pin:
 
-This ownership/resume plan is required release evidence. The read-only room
-probe does not create, adopt or remove the flag and reports
-`checkStopRaceEliminated:false` because it does not own the release-wide
-transaction.
+| Keys | Required binding |
+| --- | --- |
+| `image`, `image_sha256` | The same final immutable application image ID |
+| `expected_container`, `expected_image` | Fresh exact current application ID and rollback image; also equal the runtime plan's application observation |
+| `expected_build_base_image` | Actual immutable base qualified by the stage/proxy evidence |
+| `expected_gateway`, `expected_running_count` | Fresh gateway ID and steady running count after an existing worker job settles |
+| `release_dir`, `stage_manifest_sha256` | Final qualified application stage and exact stage-manifest hash |
+| `expected_config_sha256`, `expected_jwk_x`, `client_id`, `redirect_uri` | Existing OAuth configuration proof, public JWK x, client ID and an array of exact callbacks |
+| Optional `contact_email_to`, `managed_client_proxy_config_sha256` | The reviewed explicit contact recipient and active managed proxy proof, when required |
 
-## Activation sequence and recovery
+No operator key, capability value, signing private key, complete Docker
+environment or arbitrary command belongs in this plan. The config mount is
+fixed to the existing canonical config root, and the package runtime origin
+is fixed to `https://www.tadazz.com`.
 
-After the release owner holds and verifies the admission gate above, confirm
-the restorable application backup required by the existing application
-operator. The runtime helper uses the same canonical lock but does not itself
-own or resume native admission.
-
-1. Run the runtime helper with the freshly reviewed exact plan.
-2. Re-inspect the new runtime ID, image and revision. Use those exact pins for
-   application/MCP preflight, restored-backup qualification and deployment.
-3. Roll forward the package worker last, using its newly qualified image and the
-   fresh effective systemd state. This prevents new SDK bundles being produced
-   before their runtime and application host are active.
+The following preparation writes a new plan without changing production. The
+controller independently validates its complete schema and every source/input
+binding before doing any work:
 
 ```bash
-python3 -B "$TADAZZ_OPERATOR_ROOT/roll-forward-package-runtime.py" \
-  --action deploy --plan "$TADAZZ_RUNTIME_PLAN"
+python3 -B - "$TADAZZ_RUNTIME_PLAN" "$TADAZZ_WORKER_PLAN" \
+  "$TADAZZ_APPLICATION_PINS" "$TADAZZ_TRANSACTION_REPORT_DIR" \
+  "$TADAZZ_TRANSACTION_PLAN" <<'PY'
+import hashlib, json, os, pathlib, sys
+runtime_file, worker_file, app_file, report_dir, output = map(pathlib.Path, sys.argv[1:])
+runtime_raw, worker_raw = runtime_file.read_bytes(), worker_file.read_bytes()
+runtime, worker = json.loads(runtime_raw), json.loads(worker_raw)
+application = json.loads(app_file.read_bytes())
+manifest_file = pathlib.Path(runtime["qualified_root"]) / "source-manifest.json"
+manifest_raw = manifest_file.read_bytes()
+manifest = json.loads(manifest_raw)
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+revision = runtime["revision"]
+assert worker["revision"] == manifest["revision"] == manifest["appRevision"] == revision
+assert runtime["qualified_root"] == worker["qualified_root"]
+assert runtime["source_manifest_sha256"] == worker["source_manifest_sha256"] == sha(manifest_raw)
+assert runtime["qualification_sha256"] == worker["qualification_sha256"]
+assert runtime["worker_image"] == worker["image"]
+plan = {
+    "format": "tadazz-release-transaction-v1", "revision": revision,
+    "source_manifest": str(manifest_file), "source_manifest_sha256": sha(manifest_raw),
+    "runtime_plan": str(runtime_file), "runtime_plan_sha256": sha(runtime_raw),
+    "worker_plan": str(worker_file), "worker_plan_sha256": sha(worker_raw),
+    "application": application, "report_dir": str(report_dir),
+    "drain_seconds": 90, "settle_seconds": 600,
+}
+raw = (json.dumps(plan, sort_keys=True, indent=2) + "\n").encode()
+fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+with os.fdopen(fd, "wb") as stream:
+    stream.write(raw)
+    stream.flush()
+    os.fsync(stream.fileno())
+print(json.dumps({"plan": str(output), "sha256": sha(raw)}))
+PY
 ```
 
-Require `success:true`, `phase:verified`,
-`imageBytesVerified:true`, `previousContainerRetained:true`,
-`capabilityFileUnchanged:true` and `receiptPersisted:true`.
-The helper clones the exact current runtime configuration and host policy,
-updates only the image/source labels plus its operation marker, verifies the
-stopped candidate's bytes, and repeats preflight before stopping the old
-runtime. It retains the previous container under its unique rollback name.
+Review and retain the emitted plan hash as `TADAZZ_TRANSACTION_PLAN_SHA256`.
+This is the one mutating invocation, to be made by the release owner only after
+the final source qualification and the concrete plan are accepted:
 
-Any activation or health failure attempts to restore the exact previous
-container. Lost Docker responses are reconciled through fresh identity,
-policy, name and state inspections, including compensating operations.
-Unrecognized ownership, policy changes, secret rotation or an occupied canonical
-name produce `reconciliationRequired:true`; the helper never overwrites
-the conflicting resource. Preserve the report and inspect before taking further
-action. There is no broad container deletion or customer-data restore.
+```bash
+python3 -B "$TADAZZ_OPERATOR_ROOT/release-transaction.py" \
+  --plan "$TADAZZ_TRANSACTION_PLAN" \
+  --plan-sha256 "$TADAZZ_TRANSACTION_PLAN_SHA256"
+```
 
-If only final receipt persistence fails, stdout retains the actual live outcome
-and IDs with `receiptPersisted:false` and a sanitized error code. The CLI
-exits nonzero. Preserve that stdout and reconcile the receipt; do not rerun
-deployment or revert a healthy runtime solely because reporting failed.
+Do not also invoke the runtime, application or worker activation separately.
+The child `--release-lock-fd` argument is an inherited-descriptor contract used
+by this parent, not a way to supply an arbitrary unlocked descriptor.
 
-The helper's rollback is part of its failed activation transaction. It does not
-provide a separate post-success rollback command. A later application failure
-must be handled by the application operator's exact rollback; the new runtime
-can remain while the previous application is restored. If a later runtime
-reversion is needed, inspect both exact containers and use a separately reviewed
-recovery plan. Never guess an old image or rewrite installed immutable pins.
+### Executed phases and exact bindings
+
+| Phase | Required evidence and action |
+| --- | --- |
+| Preflight | Bind final source, all four operator hashes, subordinate plan hashes, stage, qualified images, current runtime/app policy, worker configuration and fresh native status. Preserve the timer's original active/inactive state. |
+| Owned drain | Exclusively create `tadazz-release-drain.json` with a transaction ID and mode 0600. Verify inode and exact contents; poll the authenticated native registry until zero active rooms while admission is closed. A busy room is never force-closed. |
+| Worker quiescence | Stop only `tadazz-package-builder.timer`, then wait for its existing service job to settle. Never stop or kill `tadazz-package-builder.service`. Recheck the exact steady running-container baseline. |
+| Runtime | Invoke the canonical runtime helper under the inherited lock. Require its genuine successful receipt and fresh exact candidate ID/image/revision/policy, unchanged capability metadata and actual artifact-byte proof. |
+| Restored backup | Use that newly verified runtime identity with application `qualify-backup --qualify-candidate`. Require the actual private receipt and hash, exact old app/image, final candidate image/revision/config and successful restored-candidate policy probes. Refresh the old app's authorized restart timestamp. |
+| Application | Pass only that actual restored-candidate receipt and hash to the canonical app deploy helper. Its pre-stop guard independently requires a fresh zero-room, draining response. Verify its replacement, retained old container and genuine persisted receipt. |
+| Worker | Invoke the qualified worker helper last. It sees an already inactive timer, performs a real worker invocation, requires success and preserves the timer's inactive state for the parent. |
+| Resume | Verify the recognized healthy app/runtime pair and exact known worker configuration. Restore the timer's original state. Independently verify/remove only this parent's admission flag and require a fresh `draining:false` response. New rooms after reopening are legitimate and may make the count positive. |
+
+The native status reader obtains the operator key from the freshly inspected
+application environment in memory and sends it only in the authenticated
+loopback GET header. Proxies and redirects are disabled; exact response schema,
+timestamp, body size, read deadlines and before/after container/image/config/
+start-time identity remain mandatory. A legitimate reported revision of
+`unknown` stays `unknown` and is bound only to that actual container environment;
+it is never promoted to a qualified source revision.
+
+Both application pre-stops still require exactly zero rooms and
+`draining:true`. The parent's read-only observations before draining and after
+resuming do not assert zero. Missing keys, stale status or an unsupported endpoint
+block release; logs and absent activity events cannot establish zero rooms.
+
+### Recovery and partial outcomes
+
+Every helper remains responsible for its own bounded activation rollback. The
+parent preserves each actual stdout result, original receipt path/hash and a
+private phase journal. Its `finally` path attempts timer recovery and admission
+recovery separately while holding the same canonical lock.
+
+| Failure point | Recovery and retained state |
+| --- | --- |
+| Before owned drain | No activation. A foreign existing admission flag is not adopted or deleted; reconcile its actual owner. |
+| Rooms do not drain | No helper runs and existing rooms keep running. Remove only this owned flag after verifying the same healthy app/runtime pair. The timer was never touched. |
+| Existing worker does not settle | No activation and no worker termination. Restore the original timer only after its job settles safely; independently resume owned admission when the recognized app/runtime pair is healthy. |
+| Runtime activation | The runtime helper restores its exact prior container when possible. The parent recognizes only that pinned prior state or a genuinely verified new state. Unknown policy, capability, name or container ownership leaves the gate held for reconciliation. |
+| Restored-backup qualification | Resume the exact previous application; a successfully verified new runtime may remain. Preserve all backup and qualification evidence. |
+| Application activation | The app helper restores its exact prior container without restoring old customer data. A verified new runtime can remain with that previous app. An unrecognized partial replacement leaves admission held. |
+| Worker activation | The worker helper restores its exact owned old override when possible. A verified new app/runtime can remain; do not roll back application data to match a worker failure. Unknown override/unit/timer edits stay untouched and the timer stays paused. |
+| Receipt write fails after verified activation | Stop later phases, retain the actual live outcome, and reconcile the missing receipt. Do not repeat the activation or revert a healthy runtime solely for reporting I/O. |
+| Timer restoration fails | Record the failure and leave the timer paused when appropriate. This failure does not suppress a separately safe owned-admission resume. |
+| Admission removal succeeds but confirmation fails | Record `admissionRemoved:true` and `admissionResumeVerified:false`. Do not recreate the flag after users may already have entered. Inspect the live state before any further action. |
+
+SIGTERM, SIGINT and SIGHUP request cancellation at the next safe helper boundary.
+They do not kill the in-flight child or interrupt its rollback; children are
+started in separate sessions with the lock FD explicitly inherited. Run the
+controller through an owned execution channel whose lifetime covers compensation.
+A forced process/cgroup kill, host failure or lost lock ownership requires
+inspection of the private phase journal, exact containers, timer and owned flag.
+Never delete a leftover flag merely by filename or restart a release blindly.
+
+The final result is successful only when all four original child operations and
+their receipts pass, the original timer state is restored, admission resume is
+verified and the parent receipt is persisted. No path restores live customer
+data from an earlier snapshot.
+
 
 ## Effective worker and application pins
 
@@ -423,6 +503,8 @@ These tests use temporary synthetic files and stateful Docker substitutes; they
 make no production, Docker, systemd or network changes:
 
 ```bash
+python3 -B -m unittest discover -s extensions/deployment \
+  -p test_release_transaction.py -v
 python3 -B -m unittest discover -s extensions/deployment \
   -p test_roll_forward_package_runtime.py -v
 python3 -B extensions/deployment/test-deploy-mcp-site-runtime.py

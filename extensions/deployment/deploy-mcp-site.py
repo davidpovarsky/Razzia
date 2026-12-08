@@ -486,7 +486,7 @@ def decode_logs(raw, tty=False):
     return b"".join(parts).decode("utf-8", errors="replace")
 
 
-def game_count_evidence(original, *, require_draining=False):
+def native_activity_status(original):
     """Read the authenticated native registry; logs never establish an empty room set.
 
     The release owner holds its own admission flag across the full transaction.
@@ -574,14 +574,19 @@ def game_count_evidence(original, *, require_draining=False):
             "ROOM_STATUS_STALE")
     require(value["revision"] == expected_revision, "ROOM_STATUS_REVISION_MISMATCH")
     same_container(inspect("tadazz"))
-    require(value["activeRooms"] == 0, "ACTIVE_ROOMS_PRESENT")
-    require(not require_draining or value["draining"] is True, "ROOM_ADMISSION_NOT_HELD")
     return {"count": value["activeRooms"], "source": "authenticated-native-registry",
             "container": original["Id"], "image": original["Image"], "lastCountAt": value["checkedAt"],
             "observedAt": ended.isoformat(), "reportedRevision": expected_revision,
             "reportedRevisionBoundToContainerEnvironment": True,
             "newRoomAdmissionHeld": value["draining"], "requiresOwnedDrainAcrossCutover": True,
             "checkStopRaceEliminated": False}
+
+
+def game_count_evidence(original, *, require_draining=False):
+    status = native_activity_status(original)
+    require(status["count"] == 0, "ACTIVE_ROOMS_PRESENT")
+    require(not require_draining or status["newRoomAdmissionHeld"] is True, "ROOM_ADMISSION_NOT_HELD")
+    return status
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -1016,13 +1021,66 @@ def validate_config(args, config_root=CONFIG_ROOT):
     return data
 
 
-def acquire_deploy_lock():
+def acquire_deploy_lock(inherited_fd=None, lock_path=Path("/run/lock/tadazz-mcp-deploy.lock")):
+    """Own the canonical flock, or duplicate a verified parent's held flock.
+
+    An inherited descriptor must already refer to an exclusive flock on this
+    exact private regular file. Reopening the path is never a substitute for
+    sharing its open file description. Closing our duplicate leaves the parent
+    owner locked across helper boundaries; no helper calls LOCK_UN. All three
+    production CLIs require root; synthetic library callers use their own UID.
+    """
     import fcntl
-    fd = os.open("/run/lock/tadazz-mcp-deploy.lock", os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
-    info = os.fstat(fd)
-    require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600, "DEPLOY_LOCK_UNSAFE")
-    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    return fd
+    path = Path(lock_path)
+    plain_path(path.parent)
+    require(path.is_absolute() and path == Path(os.path.normpath(path)), "DEPLOY_LOCK_PATH_UNSAFE")
+    owned = None
+
+    def identity(fd):
+        current, info = path.lstat(), os.fstat(fd)
+        require(stat.S_ISREG(current.st_mode) and stat.S_ISREG(info.st_mode) and
+                info.st_uid == os.geteuid() and info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600 and
+                (current.st_dev, current.st_ino) == (info.st_dev, info.st_ino) and
+                fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDWR,
+                "DEPLOY_LOCK_UNSAFE")
+        return info
+
+    def held_exclusively(fd, info):
+        records = []
+        for line in Path(f"/proc/self/fdinfo/{fd}").read_text().splitlines():
+            if line.startswith("lock:") and " FLOCK " in line:
+                records.append(line.split())
+        require(len(records) == 1 and len(records[0]) == 9, "INHERITED_RELEASE_LOCK_NOT_HELD")
+        fields = records[0]
+        require(fields[2:5] == ["FLOCK", "ADVISORY", "WRITE"] and
+                fields[5].isdigit() and int(fields[5]) in {os.getpid(), os.getppid()} and
+                fields[7:] == ["0", "EOF"], "INHERITED_RELEASE_LOCK_NOT_EXCLUSIVE")
+        device = fields[6].split(":")
+        require(len(device) == 3 and
+                (int(device[0], 16), int(device[1], 16), int(device[2])) ==
+                (os.major(info.st_dev), os.minor(info.st_dev), info.st_ino),
+                "INHERITED_RELEASE_LOCK_IDENTITY_CHANGED")
+
+    try:
+        if inherited_fd is None:
+            owned = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+            identity(owned)
+            fcntl.flock(owned, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:
+            require(type(inherited_fd) is int and inherited_fd >= 3, "INHERITED_RELEASE_LOCK_FD_INVALID")
+            info = identity(inherited_fd)
+            held_exclusively(inherited_fd, info)
+            # This succeeds only for the same inherited open file description;
+            # a separately opened FD conflicts even within the same process.
+            fcntl.flock(inherited_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            owned = os.dup(inherited_fd)
+            held_exclusively(owned, identity(owned))
+        identity(owned)
+        return owned
+    except BaseException:
+        if owned is not None:
+            os.close(owned)
+        raise
 
 
 def clone_boot(args, original, image, work, run_id, result):
@@ -1243,7 +1301,7 @@ def validate_qualification(args, original, image):
 
 
 def qualify_backup(args, stage, original, image, others):
-    lock_fd = acquire_deploy_lock()
+    lock_fd = acquire_deploy_lock(getattr(args, "release_lock_fd", None))
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     work = stage / ("backup-qualification-" + run_id)
     work.mkdir(mode=0o700)
@@ -1542,7 +1600,7 @@ def rollback_container(original, replacement_id, failed_name, report):
 
 
 def deploy(args, stage, config, original, image, others):
-    lock_fd = acquire_deploy_lock()
+    lock_fd = acquire_deploy_lock(getattr(args, "release_lock_fd", None))
     qualification = validate_qualification(args, original, image)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     work = stage / ("deployment-" + run_id)
@@ -2416,6 +2474,7 @@ def main():
         return self_test()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--action", choices=("preflight", "qualify-backup", "deploy"), default="preflight")
+    parser.add_argument("--release-lock-fd", type=int, help="Inherited verified canonical flock FD from the release transaction owner")
     parser.add_argument("--image", required=True)
     parser.add_argument("--image-sha256", required=True)
     parser.add_argument("--revision", required=True)
