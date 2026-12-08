@@ -1,6 +1,8 @@
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
+import { Phone } from "lucide-react"
+import { StageFitText } from "../stage-fit-text"
 import { PlatformButton } from "../platform-controls"
 import type { RoomJoin } from "../room-join/contract"
 import {
@@ -18,7 +20,6 @@ export function FamilyMixupLobby({
   players,
   isManager,
   onKick,
-  text,
   playerBoard,
   instructions = [],
   hasRoster = false,
@@ -33,33 +34,53 @@ export function FamilyMixupLobby({
   hasRoster?: boolean
 }) {
   const { t } = useTranslation()
+  const hasLegacyPlayers = playerBoard === undefined && players.length > 0
+  const hasDetails = hasRoster || instructions.length > 0 || hasLegacyPlayers
 
   return (
     <FamilyFrame
       slot="lobby"
-      className={`fm-lobby fm-unified-lobby ${hasRoster || instructions.length || players.length ? "fm-lobby-has-details" : ""}`}
+      className={`fm-lobby fm-unified-lobby ${hasDetails ? "fm-lobby-has-details" : ""}`}
     >
-      <h1 className="fm-lobby-heading">Get the family together.</h1>
+      <h1 className="fm-lobby-heading">
+        <StageFitText
+          as="span"
+          className="fm-lobby-heading-fit"
+          text={t("extensions:familyLobby.heading", "Get the family together!")}
+          minFontSize={60}
+        />
+      </h1>
       <section
         className="fm-join-panel"
-        data-has-qr={join.showQr}
+        data-has-qr={join.showQr && Boolean(join.qrUrl)}
+        data-has-phone={join.showPhone}
+        data-phone-available={Boolean(join.dialNumber)}
         data-testid="tadazz-screen-lobby"
         data-room-lock-state={join.lockState}
       >
         <RoomJoinStack
           join={join}
-          phoneLabel={t("extensions:roster.phoneLabel", "CALL TO JOIN")}
+          phoneLabel={
+            <>
+              <span className="fm-call-icon" aria-hidden="true">
+                <Phone />
+              </span>
+              <span>{t("extensions:familyLobby.call", "CALL TO JOIN")}</span>
+            </>
+          }
+          pinLabel={t("extensions:familyLobby.pin", "GAME PIN")}
         />
         {join.showQr && join.qrUrl && (
           <div className="fm-qr">
             <RoomQrCode value={join.qrUrl} size={240} level="M" />
           </div>
         )}
+        {(join.pending || join.locked) && (
+          <div className="fm-join-status">
+            <RoomJoinMetadata join={join} includePhone={false} />
+          </div>
+        )}
       </section>
-      <RoomJoinMetadata join={join} includePhone={false} />
-      <p className="fm-lobby-note">
-        {text || "Choose a name. Find your team. Get ready to play."}
-      </p>
       {instructions.length > 0 && (
         <ol
           className="fm-lobby-instructions"
@@ -70,7 +91,8 @@ export function FamilyMixupLobby({
           ))}
         </ol>
       )}
-      {playerBoard ?? (
+      {playerBoard}
+      {hasLegacyPlayers && (
         <div className="fm-roster" data-testid="tadazz-lobby-players">
           <span className="fm-roster-label">
             {players.filter((player) => player.connected).length} connected

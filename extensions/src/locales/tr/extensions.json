@@ -1359,5 +1359,10 @@
       "fun-playful": "Eğlenceli ve Neşeli",
       "dramatic": "Dramatik"
     }
+  },
+  "familyLobby": {
+    "heading": "Tüm aile bir araya gelsin!",
+    "call": "KATILMAK İÇİN ARA",
+    "pin": "OYUN PIN KODU"
   }
 }
