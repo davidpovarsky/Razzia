@@ -3,6 +3,7 @@ import type { readAccountPreviewSource } from "../../../extensions/src/server/ap
 import type { QuizzWithId } from "../../common/src/types/game"
 import { test, expect, type Page } from "@playwright/test"
 import { observeAdvancingPreviewAudio } from "../fixtures/observe-preview-audio"
+import { expectRuntimeLobby } from "../utils/package-lobby"
 import { EXTENSION_EVENTS } from "../../../extensions/src/core/constants"
 import { createPackageFixture } from "../../../extensions/src/testkit/package-fixtures"
 import { packageSha } from "../../../extensions/src/server/packages/archive"
@@ -573,11 +574,8 @@ test("assigned client rehearses the canonical installed game with native private
       "data-show-theme",
       `fixture-${style}`,
     )
-    // Joining remains platform-owned even when this package implements lobby.
-    const hostLobby = page.getByTestId("tadazz-screen-lobby")
-    await expect(hostLobby).toBeVisible()
-    await expect(hostLobby.getByTestId("tadazz-lobby-pin")).toHaveText(roomPin)
-    await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
+    // The engine owns joining; the declared SDK lobby paints its public PIN.
+    await expectRuntimeLobby(page, roomPin, { kind: "sandbox", layout: style })
     const guestJoin = page.getByTestId("host-guest-join-toggle")
 
     if ((await guestJoin.getAttribute("aria-checked")) !== "true") {
@@ -596,12 +594,10 @@ test("assigned client rehearses the canonical installed game with native private
       "data-role",
       "spectator",
     )
-    const displayLobby = display.getByTestId("tadazz-screen-lobby")
-    await expect(displayLobby).toBeVisible()
-    await expect(displayLobby.getByTestId("tadazz-lobby-pin")).toHaveText(
-      roomPin,
-    )
-    await expect(display.getByTestId("package-runtime-frame")).toHaveCount(0)
+    await expectRuntimeLobby(display, roomPin, {
+      kind: "sandbox",
+      layout: style,
+    })
     const participantContext = await browser.newContext({
       baseURL,
       ignoreHTTPSErrors: true,

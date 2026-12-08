@@ -152,7 +152,7 @@ function installProbe() {
     }
 
     const answersVisible = Array.from(
-      stage?.querySelectorAll(".answers button") ?? [],
+      stage?.querySelectorAll(".answers [data-tadazz-answer]") ?? [],
     ).some(visible)
     const timerVisible = visible(
       stage?.querySelector('aside[aria-label="timer"]') ?? null,
@@ -468,7 +468,9 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     proof.currentStep = "visible-question-two-second-sequence"
     save()
     const first = await getQuestionFrame(page, "Question 1")
-    await expect(first.frame.locator(".answers button")).toHaveCount(0)
+    await expect(
+      first.frame.locator(".answers [data-tadazz-answer]"),
+    ).toHaveCount(0)
     await expect(first.frame.locator('aside[aria-label="timer"]')).toHaveCount(
       0,
     )
