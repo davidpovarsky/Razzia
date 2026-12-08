@@ -9,6 +9,7 @@ export const platformComponentCss = `
 .tds-scope .tds-button:not([data-variant="unstyled"]){${buttonBase};min-width:var(--tds-button-min-height)}
 .tds-scope.tds-host-control-bar > :where(button),.tds-scope.tds-host-control-bar > div > :where(button),.tds-scope.tds-host-toolbar > div > :where(button[aria-pressed]),.tds-scope.tds-host-toolbar .tds-host-toolbar-session-controls > :where(button[aria-pressed]),.tds-scope.tds-host-audio-controls button{${buttonBase}}
 .tds-scope.tds-host-audio-controls input[type="range"]{accent-color:var(--tds-action);min-height:var(--tds-button-min-height);cursor:pointer}
+.tds-scope:is(.tds-host-toolbar,.tds-host-audio-controls,.tds-host-control-bar){background:var(--tds-surface);color:var(--tds-text)}
 .tds-scope.tds-host-audio-controls{flex-shrink:0}
 .tds-scope.tds-host-control-bar :where(button):focus-visible,.tds-scope.tds-host-toolbar :where(button[aria-pressed]):focus-visible,.tds-scope.tds-host-audio-controls :where(button,input):focus-visible{outline:2px solid var(--tds-focus);outline-offset:var(--tds-space-1)}
 .tds-scope.tds-host-toolbar .tds-presentation-controls .tds-presentation-control{border-radius:var(--tds-button-radius)}
