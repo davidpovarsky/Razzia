@@ -41,7 +41,9 @@ describe("joining a game", () => {
     (enhanced) => {
       const quiz = createQuizz([createQuestion()])
 
-      if (enhanced) Object.assign(quiz, { id: crypto.randomUUID() })
+      if (enhanced) {
+        Object.assign(quiz, { id: crypto.randomUUID() })
+      }
 
       const { game, createSocket, lastEvent } = setup(quiz, ["Alice"])
       const mode = enhanced ? "extensions" : "legacy"
