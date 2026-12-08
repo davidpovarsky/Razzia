@@ -64,6 +64,10 @@ export class ActivityStore {
   private readonly maxPending: number
   private readonly retentionDays: number
   private readonly aggregateRetentionDays: number
+  private readonly enqueueStatements = new Map<
+    string,
+    ReturnType<DatabaseSync["prepare"]>
+  >()
   private closed = false
   private storageFailures = 0
   private fallbackDropped = 0
@@ -139,6 +143,18 @@ export class ActivityStore {
       }
     }
   }
+  private prepareEnqueue(sql: string) {
+    const cached = this.enqueueStatements.get(sql)
+
+    if (cached) {
+      return cached
+    }
+
+    const statement = this.db.prepare(sql)
+    this.enqueueStatements.set(sql, statement)
+
+    return statement
+  }
   private metric(key: string, delta = 1) {
     this.db
       .prepare(
@@ -188,11 +204,9 @@ export class ActivityStore {
           return false
         }
 
-        const row = this.db
-          .prepare(
-            "SELECT erased_through FROM activity_erasure WHERE subject_digest=?",
-          )
-          .get(ActivityStore.subjectDigest(event.tenantId, key, value)) as
+        const row = this.prepareEnqueue(
+          "SELECT erased_through FROM activity_erasure WHERE subject_digest=?",
+        ).get(ActivityStore.subjectDigest(event.tenantId, key, value)) as
           Row | undefined
 
         return row && Date.parse(event.occurredAt) <= Number(row.erased_through)
@@ -209,21 +223,19 @@ export class ActivityStore {
         return { ...result, accepted: true, duplicate: true }
       }
 
-      const known = this.db
-        .prepare(
-          `SELECT 1 AS found FROM activity_events WHERE event_id=? OR (name=? AND coalesce(tenant_id,'')=? AND dedup_key=?)
+      const known = this.prepareEnqueue(
+        `SELECT 1 AS found FROM activity_events WHERE event_id=? OR (name=? AND coalesce(tenant_id,'')=? AND dedup_key=?)
         UNION ALL SELECT 1 FROM activity_outbox WHERE event_id=? OR (name=? AND coalesce(tenant_id,'')=? AND dedup_key=?) LIMIT 1`,
-        )
-        .get(
-          event.eventId,
-          event.name,
-          event.tenantId ?? "",
-          event.dedupKey ?? null,
-          event.eventId,
-          event.name,
-          event.tenantId ?? "",
-          event.dedupKey ?? null,
-        )
+      ).get(
+        event.eventId,
+        event.name,
+        event.tenantId ?? "",
+        event.dedupKey ?? null,
+        event.eventId,
+        event.name,
+        event.tenantId ?? "",
+        event.dedupKey ?? null,
+      )
 
       if (known) {
         this.metric("duplicate")
@@ -233,9 +245,9 @@ export class ActivityStore {
       }
 
       const count = num(
-        this.db
-          .prepare("SELECT count(*) AS n FROM activity_outbox")
-          .get() as Row,
+        this.prepareEnqueue(
+          "SELECT count(*) AS n FROM activity_outbox",
+        ).get() as Row,
         "n",
       )
 
@@ -247,19 +259,17 @@ export class ActivityStore {
       }
 
       const now = this.now()
-      this.db
-        .prepare(
-          "INSERT INTO activity_outbox(event_id,name,tenant_id,dedup_key,accepted_at,next_attempt_at,payload) VALUES(?,?,?,?,?,?,?)",
-        )
-        .run(
-          event.eventId,
-          event.name,
-          event.tenantId,
-          event.dedupKey ?? null,
-          now,
-          now,
-          JSON.stringify(event),
-        )
+      this.prepareEnqueue(
+        "INSERT INTO activity_outbox(event_id,name,tenant_id,dedup_key,accepted_at,next_attempt_at,payload) VALUES(?,?,?,?,?,?,?)",
+      ).run(
+        event.eventId,
+        event.name,
+        event.tenantId,
+        event.dedupKey ?? null,
+        now,
+        now,
+        JSON.stringify(event),
+      )
       this.metric("accepted")
       this.db.exec("COMMIT")
 
@@ -1075,6 +1085,7 @@ export class ActivityStore {
     if (!this.closed) {
       this.closed = true
       this.db.close()
+      this.enqueueStatements.clear()
     }
   }
 }
