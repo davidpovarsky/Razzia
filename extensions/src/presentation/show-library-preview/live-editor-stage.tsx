@@ -139,7 +139,9 @@ export function LiveEditorStagePreview({
   const snapshot = useMemo(() => {
     const snapshot = createEditorPreviewSnapshot(source, timeline, authoredKey)
 
-    if (!snapshot || !appearance) return snapshot
+    if (!snapshot || !appearance) {
+      return snapshot
+    }
 
     return {
       ...snapshot,

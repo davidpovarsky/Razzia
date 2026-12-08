@@ -176,26 +176,32 @@ export async function loadStudioPreviewAdmission({
         }
       }
 
-      if (Array.isArray(value)) value.forEach((item) => check(item))
-      else if (value && typeof value === "object") {
+      if (Array.isArray(value)) {
+        value.forEach((item) => check(item))
+      } else if (value && typeof value === "object") {
         Object.entries(value).forEach(([name, item]) => check(item, name))
       }
     }
     check(appearance)
 
-    if (requested.size)
+    if (requested.size) {
       await access.authorizeMedia([...requested].sort(), signal)
+    }
 
     assertAccount()
 
     return { appearance }
   }
 
-  if (theme.definition.kind !== "sandboxed-react") return {}
+  if (theme.definition.kind !== "sandboxed-react") {
+    return {}
+  }
 
   const runtime = theme.definition.runtime
 
-  if (!runtime) throw new SiteApiError(409, "preview-package-unavailable")
+  if (!runtime) {
+    throw new SiteApiError(409, "preview-package-unavailable")
+  }
 
   const listing = installedPackagesSchema.parse(
     await siteRequest("/api/packages/", { signal }),
@@ -209,7 +215,9 @@ export async function loadStudioPreviewAdmission({
       entry.phase === "installed",
   )
 
-  if (!row) throw new SiteApiError(409, "preview-package-changed")
+  if (!row) {
+    throw new SiteApiError(409, "preview-package-changed")
+  }
 
   const receipt = packageReceiptSchema.parse(
     await siteRequest(
@@ -231,8 +239,9 @@ export async function loadStudioPreviewAdmission({
         entry.id === theme.definition.id &&
         entry.kind === "sandboxed-react-theme",
     )
-  )
+  ) {
     throw new SiteApiError(409, "preview-package-changed")
+  }
 
   const bindingUrls = [
     ...new Set([

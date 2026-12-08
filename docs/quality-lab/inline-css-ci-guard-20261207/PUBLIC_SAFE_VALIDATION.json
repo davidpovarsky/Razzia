@@ -25,12 +25,7 @@
     "check": "Quality Lab public previews / 11 original sources in 2 browsers",
     "existingRequiredCheckIdentities": 28,
     "workflowChanged": false,
-    "originalPreflightBounds": [
-      90,
-      30,
-      360,
-      90
-    ],
+    "originalPreflightBounds": [90, 30, 360, 90],
     "originalSiteBuildBoundSeconds": 360,
     "originalBrowserBoundSeconds": 600,
     "originalWorkflowMinutes": 40,

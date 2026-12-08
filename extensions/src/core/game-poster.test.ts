@@ -2,6 +2,27 @@ import { describe, expect, it } from "vitest"
 import { gamePosterUrlSchema } from "./game-poster"
 
 describe("bounded game poster URLs", () => {
+  it("admits only the exact qualified School Files poster", () => {
+    expect(
+      gamePosterUrlSchema.safeParse("/tadazz-show/school-files/poster.png")
+        .success,
+    ).toBe(true)
+    for (const url of [
+      "/tadazz-show/school-files/poster-unreviewed.png",
+      "/tadazz-show/school-files/archive-backdrop.png",
+      "/tadazz-show/school-files/1.2.0/poster.png",
+      "/tadazz-show/school-files/poster.png?custom=true",
+      "/tadazz-show/school-files/poster.png#fragment",
+      "/tadazz-show/school-files/poster.png\n",
+      "/tadazz-show/school-files/../school-files/poster.png",
+      "/tadazz-show/school-files/%2e%2e/school-files/poster.png",
+      "//untrusted.example/tadazz-show/school-files/poster.png",
+      "https://untrusted.example/tadazz-show/school-files/poster.png",
+    ]) {
+      expect(gamePosterUrlSchema.safeParse(url).success, url).toBe(false)
+    }
+  })
+
   it.each([
     "royal-quiz",
     "neon-arcade",

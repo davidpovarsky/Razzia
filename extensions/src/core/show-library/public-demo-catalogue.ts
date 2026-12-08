@@ -827,7 +827,9 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
       scene("story-live", round),
     )
 
-    if (round === 1) cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+    if (round === 1) {
+      cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+    }
   }
   cards.push(scene("grand-finale", 2))
 
@@ -837,7 +839,9 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   const celebration = celebrationGame(metadata.id)
 
-  if (celebration) return celebrationShow(celebration)
+  if (celebration) {
+    return celebrationShow(celebration)
+  }
 
   const questions = structuredClone(rounds[metadata.id])
 

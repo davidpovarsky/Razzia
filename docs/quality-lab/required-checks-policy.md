@@ -14,7 +14,6 @@ Exactly27 observed GitHub Actions contexts are required. The actual Quality Lab 
 
 ## Earlier policy history
 
-
 Status: **APPLIED AND READ BACK** at2026-12-07T02:32:05.504Z. Exactly25 observed GitHub Actions contexts are required on the named integration branch. A separately isolated, exclusive negative merge-enforcement experiment remains unproven; release acceptance is NO_GO.
 
 ## Target and evidence
@@ -52,7 +51,6 @@ Four additional independent disposable jobs run five original rooms with20,50,10
 ## Original package operator components
 
 Two separate required jobs execute the original synthetic package runtime and question-sequence lanes in the same-candidate, network-disabled Docker boundary. They preserve seven source cases and 13 browser executions. The original eight-case trusted operator gate remains independently required: these component jobs neither execute the private staged Tzila case nor publish its trusted acceptance status. Expected compiler rejections require the specific original dependency-policy diagnostic, not a generic build failure. The applied policy lists25 exact GitHub Actions contexts.
-
 
 ## Observed Node24 context enforced —2026-12-07
 

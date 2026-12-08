@@ -630,6 +630,14 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
+      - name: Prepare School continuation provenance and ownership
+        if: matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py prepare
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+
       - name: Verify exact dedicated discovery
         shell: bash
         run: |
@@ -645,10 +653,21 @@ jobs:
         run: python3 scripts/qa/quality_original_assets.py --output "work/ci-e2e/${{ matrix.lane }}/original-assets.json"
 
       - name: Build ordinary frontend for preview servers
+        id: native_build
         if: matrix.buildOrdinarySite
         env:
           TADAZZ_SITE_ENABLED: "false"
         run: pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
+
+      - name: Capture original build for School continuation
+        if: always() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py capture-build
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+          --dist packages/web/dist
+          --build-step-outcome "${{ steps.native_build.outcome }}"
 
       - name: Get Playwright version
         id: playwright
@@ -685,11 +704,45 @@ jobs:
         run: |
           evidence="work/ci-e2e/${{ matrix.lane }}"
           mapfile -t files < "$evidence/selectors.txt"
-          pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
+          if [[ "${{ matrix.lane }}" == "tadazz-show" ]]; then
+            python3 scripts/qa/ci_school_native.py run-original \
+              --repo-root . \
+              --candidate "${{ github.event.pull_request.head.sha || github.sha }}" \
+              --output "$evidence/school-native" \
+              -- pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
+          else
+            pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
+          fi
 
       - name: Verify exact actual results
         if: always() && steps.run.outcome != 'skipped'
         run: python3 scripts/qa/ci-e2e-routing.py verify-result "${{ matrix.lane }}" "$PLAYWRIGHT_JSON_OUTPUT_FILE" > "work/ci-e2e/${{ matrix.lane }}/result-verification.json"
+
+      - name: Continue with the two School native cases
+        if: always() && !cancelled() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py continue
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+          --dist packages/web/dist
+
+      - name: Finalize owned native resources and preserve evidence
+        if: always() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py finalize
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+
+      - name: Require exact School continuation evidence
+        if: always() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/quality_school_native_ci.py verify
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+          --dist packages/web/dist
 
       - name: Upload Playwright evidence
         if: always()

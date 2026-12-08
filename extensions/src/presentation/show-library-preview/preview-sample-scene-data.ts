@@ -6,9 +6,13 @@ export function previewSampleSceneData(
   supplied: ActiveSceneData | null | undefined,
   locale: string,
 ): ActiveSceneData | null | undefined {
-  if (kind !== "leaderboard" && kind !== "closing") return supplied
+  if (kind !== "leaderboard" && kind !== "closing") {
+    return supplied
+  }
 
-  if (supplied?.leaderboard?.entries.length) return supplied
+  if (supplied?.leaderboard?.entries.length) {
+    return supplied
+  }
 
   const sampleNames: Record<string, string> = {
     en: "Sample player",

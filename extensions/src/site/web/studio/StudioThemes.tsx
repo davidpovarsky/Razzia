@@ -133,7 +133,9 @@ export function StudioThemes({
               .listLatest()
               .find((theme) => theme.id === id)
 
-            if (!definition) return []
+            if (!definition) {
+              return []
+            }
 
             const demo =
               authoredDemoCatalogue.find((game) => game.id === id) ??
