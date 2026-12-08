@@ -1,4 +1,5 @@
 /* oxlint-disable typescript/no-non-null-assertion -- The trusted immutable document creates the root before the SDK loads. */
+import { restoreNativeCspConfiguration } from "../show-library-preview/renderer-csp-admission"
 import { useEffect, useMemo, useState, type ComponentType } from "react"
 import { createRoot } from "react-dom/client"
 import {
@@ -15,6 +16,8 @@ import {
 import { ThemeRuntimeBoundary } from "./sdk-components"
 import "../legacy-effects.css"
 import "@fontsource-variable/rubik/index.css"
+
+restoreNativeCspConfiguration()
 
 export type { ThemeSDK, ThemeMediaRect } from "./sdk-context"
 export {

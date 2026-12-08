@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { createRequire } from "node:module"
 import { createServer } from "node:http"
 import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
@@ -30,6 +31,23 @@ assert(
   js.length + css.length < 3_000_000,
   "SDK remains within the real package output budget",
 )
+await build({
+  absWorkingDir: root,
+  stdin: {
+    contents:
+      'export { sandboxDocument } from "./extensions/src/server/packages/runtime-access.ts"',
+    resolveDir: root,
+    loader: "ts",
+  },
+  outfile: path.join(output, "sandbox-document.cjs"),
+  bundle: true,
+  platform: "node",
+  format: "cjs",
+  logLevel: "silent",
+})
+const { sandboxDocument } = createRequire(import.meta.url)(
+  path.join(output, "sandbox-document.cjs"),
+)
 const checks = [],
   errors = []
 const server = createServer((req, res) => {
@@ -50,9 +68,14 @@ const server = createServer((req, res) => {
   }
   res.setHeader("content-type", "text/html")
   if (req.url === "/frame") {
-    res.end(
-      '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"><style>html,body,#root{margin:0;width:100%;height:100%}*{box-sizing:border-box}</style></head><body><div id="root"></div><script src="/fixture.js"></script></body></html>',
+    const doc = sandboxDocument(
+      js.toString(),
+      css.toString() +
+        "\nhtml,body,#root{margin:0;width:100%;height:100%}*{box-sizing:border-box}",
+      "http://127.0.0.1:" + server.address().port,
     )
+    res.setHeader("Content-Security-Policy", doc.csp)
+    res.end(doc.html)
     return
   }
   res.end(
@@ -69,6 +92,19 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.on("pageerror", (error) => errors.push(String(error)))
+  await page.addInitScript(() => {
+    window.__runtimePolicyViolations = []
+    document.addEventListener("securitypolicyviolation", (event) =>
+      window.__runtimePolicyViolations.push({
+        directive: event.violatedDirective,
+        effective: event.effectiveDirective,
+        blocked: event.blockedURI,
+        source: event.sourceFile,
+        line: event.lineNumber,
+        sample: event.sample,
+      }),
+    )
+  })
   await page.goto("http://127.0.0.1:" + server.address().port)
   const child = page.frames().find((frame) => frame !== page.mainFrame())
   await child.waitForFunction(() => !!window.sdkQA)
@@ -632,6 +668,24 @@ try {
     ties,
   )
   record("Story tie action preserves manager authority and candidate offset")
+  assert.deepEqual(
+    await child.evaluate(() => window.__runtimePolicyViolations),
+    [],
+  )
+  assert(
+    await child.evaluate(() => {
+      const nonce = document.querySelector(
+        'meta[name="tadazz-style-nonce"]',
+      )?.content
+      return (
+        nonce &&
+        [...document.querySelectorAll("[data-studio-theme-scope] style")].every(
+          (style) => style.nonce === nonce,
+        )
+      )
+    }),
+  )
+  record("production CSP admits nonce-bound SDK styles without violations")
   const previous = await sample()
   await page.evaluate(() => {
     const snapshot = { roomId: "ignored" }

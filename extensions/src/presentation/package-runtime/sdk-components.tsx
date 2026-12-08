@@ -104,6 +104,12 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
       scheduleMeasurement()
   })
 
+  const styleNonce =
+    typeof document === "undefined"
+      ? undefined
+      : document.querySelector<HTMLMetaElement>(
+          'meta[name="tadazz-style-nonce"]',
+        )?.content
   const scope = useId().replace(/[^a-zA-Z0-9_-]/gu, "")
   const css = useMemo(
     () =>
@@ -192,7 +198,7 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
       data-tadazz-runtime-reduced={snapshot.reducedMotion ? "true" : "false"}
       style={{ display: "contents", ...themeTokenStyle(snapshot) }}
     >
-      <style>
+      <style nonce={styleNonce}>
         {css +
           "\n" +
           '[data-studio-theme-scope="' +
